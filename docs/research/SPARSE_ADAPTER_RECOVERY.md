@@ -1,6 +1,6 @@
 # Can matched continued training recover sparse attention quality?
 
-All six matched checkpoints finished training. HPG canceled the frozen-holdout evaluation array before it produced a complete paired panel. The results below cover training fidelity, compute cost and checkpoint identity.
+The resumed HPG evaluation recovered the full three-seed panel. Training under protected attention gave a small, consistent perplexity advantage over training under Flash when both used protected attention at inference. It yielded no consistent gain in mirrored retrieval. The best 8K protected-runtime perplexity was 11.87, versus 10.44 with Flash at both training and inference.
 
 Three frozen Llama checkpoints gave lower perplexity and better 4K retrieval under Flash than under all-layer protected shortlisting. Continue the same four live-token adapters under each runtime with the Llama backbone fixed. Cross the training runtime with the evaluation runtime to distinguish sparse-specific recovery from ordinary domain adaptation.
 
@@ -20,3 +20,33 @@ On the GPU reference test, the largest absolute forward difference between the s
 Across three seeds, the measured training loop used 9,068–9,079 input tokens per second for Flash and 7,387–7,615 for the differentiable protected route. Peak allocated memory was about 31.24 GiB in both cases. These measurements cover the 128-update adapter continuation and use an explicit differentiable adapter path. Evaluation uses the frozen serving kernels.
 
 [Paired training receipts and archived checks](../../results/general_benchmarks_sparse_adaptation_training/summary.json) · [Scheduler records](../../results/general_benchmarks_sparse_adaptation_training/scheduler.tsv)
+
+## Frozen-holdout results
+
+Every row uses the same three starting checkpoints. At each width, the language panel scores 1,024 next-token targets per book on 23 PG-19 books. Each retrieval panel has 128 questions, and mirrored accuracy measures whether swapping A and B moves the logit margin toward the correct endpoint. The width and evidence are fixed within each comparison.
+
+| Context | Continued training | Inference | PG-19 perplexity ↓ | MuSiQue mirrored ↑ | HotpotQA mirrored ↑ |
+| --- | --- | --- | ---: | ---: | ---: |
+| 4K | None | Flash | 11.02 | 74.48% | 62.24% |
+| 4K | None | Protected | 12.25 | 59.64% | 43.49% |
+| 4K | Flash | Flash | 10.67 | 75.26% | 62.50% |
+| 4K | Protected | Flash | 10.70 | 75.52% | 62.50% |
+| 4K | Flash | Protected | 11.86 | 59.90% | 46.35% |
+| 4K | Protected | Protected | 11.80 | 58.07% | 44.01% |
+| 8K | None | Flash | 10.81 | 55.47% | 42.71% |
+| 8K | None | Protected | 12.35 | 50.78% | 49.22% |
+| 8K | Flash | Flash | 10.44 | 55.21% | 44.53% |
+| 8K | Protected | Flash | 10.46 | 57.03% | 43.23% |
+| 8K | Flash | Protected | 11.92 | 48.18% | 49.22% |
+| 8K | Protected | Protected | 11.87 | 45.83% | 48.70% |
+
+With protected inference held fixed, switching training from Flash to protected attention reduced next-token loss by 0.00462 nats at 4K and 0.00475 at 8K, about 0.5% in perplexity at either width. The train-by-inference interaction in next-token loss was −0.00717 nats [−0.00935, −0.00500] at 4K and −0.00698 [−0.00925, −0.00482] at 8K. The interaction subtracts the effect of switching training under Flash inference from the effect under protected inference. Both training arms lowered PG-19 perplexity under both inference modes.
+
+| Context | MuSiQue mirrored interaction, points [95% interval] | HotpotQA mirrored interaction, points [95% interval] |
+| --- | ---: | ---: |
+| 4K | −2.08 [−7.09, +2.89] | −2.34 [−7.03, +2.34] |
+| 8K | −4.17 [−10.68, +2.34] | +0.78 [−4.69, +6.51] |
+
+Intervals resample books or question families and condition on the three seed checkpoints. At fixed protected inference, the point estimates from switching training to protected were lower on both retrieval panels at both lengths. The 128-step continuation optimized next-token loss and teacher KL. It recovered a small portion of the protected inference language-modeling gap while leaving evidence retrieval unresolved. Protected training also used 16.7% fewer input tokens per second than Flash at the median of the three seeds.
+
+[Verified evaluation summary and strata](../../results/general_benchmarks_sparse_adaptation_training/evaluation-summary.json) · [Raw evaluation receipts](../../results/general_benchmarks_sparse_adaptation_training/evaluation-outcomes.json.gz) · [Resumed HPG tasks](../../results/general_benchmarks_resumed_hpg_nov28/tasks.tsv) · [Replay script](../../scripts/summarize_kam_sparse_adaptation.py)

@@ -259,6 +259,8 @@ Forcing the marked earlier passage into the same shortlist budget raised 4K gold
 
 With a fixed four/twelve block-budget histogram, selecting layers by dense output reconstruction reached 59.64% on 8K HotpotQA and 55.21% on 8K MuSiQue, compared with 42.71% and 55.47% for Flash. Prefill was 9.21% faster at 8K, and PG-19 perplexity rose from 10.81 to 12.60. At 4K, the same schedule reduced MuSiQue accuracy versus uniform eight by 10.94 points. [Layer budgets, latency and paired quality](LAYER_BLOCK_BUDGET.md)
 
+On 256 fresh 8K HotpotQA questions, the locked output-selected schedule reached 53.13% mirrored accuracy versus 47.01% for Flash. Its +6.12-point gain [−2.08, +14.19] was positive in all three seeds and missed the prespecified replication criterion on uncertainty. Linked accuracy was 48.18% versus 42.19%. Unlinked accuracy was 58.07% versus 51.82%. Relative to the equal-budget alternating schedule, the overall gain was +4.56 points [−1.43, +10.55]. Median prefill fell from 444.70 to 403.43 ms with identical measured peak allocation. [Independent HotpotQA replication](HOTPOT_8K_BUDGET_REPLICATION.md)
+
 Bitwise-gated launch tuning reduced isolated protected attention CUDA time by 12.70–18.02% on the RTX PRO 6000. Full-reader prefill saved 0.49–0.63% over the same protected policy across 4K/8K and batches one/four. [Tuned kernel and full-reader cost](SPARSE_KERNEL_TUNING.md)
 
 ### Native long-document comprehension
@@ -285,7 +287,7 @@ At the same 512 dense layer–head pairs on Llama, allowing four mixed layers ra
 
 The fraction of MuSiQue predictions where Flash led by at most half a logit rose from 44.79% at 4K to 86.46% at 8K. The final window changed 20.05% and 51.04% of decisions at those widths, even as its median centered logit error fell. On intact QuALITY it changed 3 of 689 decisions with a Flash lead above two logits. [Decision stability across corpora](DECISION_MARGIN_STABILITY.md)
 
-Six matched adapter continuation jobs completed at 9,068–9,079 input tokens/s for Flash and 7,387–7,615 tokens/s for differentiable sparse attention. HPG canceled the quality evaluation array. [Training fidelity and receipts](SPARSE_ADAPTER_RECOVERY.md)
+In the three-seed sparse-adapter continuation, both training arms improved PG-19 perplexity. At 8K with protected inference, training under protected attention brought perplexity to 11.87 versus 11.92 after Flash training. Flash at training and inference reached 10.44. The train-by-inference interaction in mirrored retrieval was −4.17 points [−10.68, +2.34] on MuSiQue and +0.78 [−4.69, +6.51] on HotpotQA at 8K. Protected training processed 16.7% fewer tokens per second at the median. [Matched 4K and 8K results, training fidelity and receipts](SPARSE_ADAPTER_RECOVERY.md)
 
 ### Release-clock follow-up
 
