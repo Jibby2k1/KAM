@@ -32,6 +32,12 @@ In the previous 8K pilot, the output-selected mask improved mirrored retrieval b
 
 The pilot effect reweighted to 7.4% linked is 4.71 points. That estimate concerns the eligible source mix. It supplies no outcome for the staged panel. The fresh balanced 256 tests the earlier large effect, while the larger available-mix design would address a separate population.
 
+## Extending the source to both official training shards
+
+Repeat the exact capacity calculation after adding the pinned first shard and keeping the same reserves. Across both shards, at most 406 more balanced questions qualify, bringing the staged plus additional balanced design to 662. Its estimated 80%-power effect is 6.42 points, and its power for five points is 58.77%. The largest available-mix expansion contains 188 linked and 2,230 unlinked questions. At that 7.78% linked share the 80%-power effect is 3.51 points, with 97.88% estimated power at five points. The reweighted pilot effect is 4.83 points. The larger source can support an available-mix test even though a five-point 50/50 test still needs more linked evidence. [Pinned first shard](https://huggingface.co/datasets/hotpotqa/hotpot_qa/blob/1908d6afbbead072334abe2965f91bd2709910ab/distractor/train-00000-of-00002.parquet)
+
 [Capacity and solver receipts](../../results/general_benchmarks_long_hotpot/replication-capacity.json) · [Audit implementation](../../scripts/audit_kam_hotpot_replication_capacity.py)
 
 [Paired stratum power calculation](../../results/general_benchmarks_long_hotpot/replication-stratified-power.json) · [Replay script](../../scripts/analyze_kam_hotpot_stratified_power.py)
+
+[Both-shard solver receipts](../../results/general_benchmarks_long_hotpot/replication-capacity-both-shards.json) · [Both-shard power analysis](../../results/general_benchmarks_long_hotpot/replication-power-both-shards.json)

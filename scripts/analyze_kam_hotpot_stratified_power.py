@@ -30,13 +30,13 @@ def power(cohorts, counts, weights):
             "pilot_effect_at_target_mix": sum(c["delta"] * w for c, w in zip(cohorts, weights, strict=True))}
 
 
-def summarize(repo):
+def summarize(repo, capacity_override=None):
     hot = repo / "results" / "general_benchmarks_long_hotpot"
     layer = repo / "results" / "general_benchmarks_layer_budget"
     manifest = hot / "hotpot-manifest.json"
     flash = hot / "outcomes.json.gz"
     selected = layer / "outcomes.json.gz"
-    capacity = hot / "replication-capacity.json"
+    capacity = capacity_override if capacity_override is not None else hot / "replication-capacity.json"
     rows = read(manifest)["fixture"]["8192"]["questions"]
     assert len({r["family"] for r in rows}) == len(rows) == 128
     a = retrieval(archive(flash), "8192", "hotpot", "flash", rows)
@@ -56,19 +56,29 @@ def summarize(repo):
     assert natural["solver_optimal"] and available["strict_balanced_additional"]["solver_optimal"]
     inputs = {"pilot_manifest": manifest, "flash_outcomes": flash,
               "selected_outcomes": selected, "capacity": capacity}
+    designs = {
+        "staged_balanced": power(groups, [128, 128], [.5, .5]),
+        "staged_plus_additional_balanced": power(groups, [128 + additional] * 2, [.5, .5]),
+        "additional_natural_mix": power(groups, natural_counts, [n / sum(natural_counts) for n in natural_counts]),
+        "additional_natural_sample_for_balanced_target": power(groups, natural_counts, [.5, .5]),
+    }
+    if "both_shards_balanced_additional" in available:
+        balanced = available["both_shards_balanced_additional"]
+        natural = available["both_shards_natural_mix_additional"]
+        assert balanced["solver_optimal"] and natural["solver_optimal"]
+        n_linked = 128 + balanced["feasible_linked"]
+        counts = [natural["feasible_linked"], natural["feasible_unlinked"]]
+        designs["both_shards_plus_staged_balanced"] = power(groups, [n_linked, n_linked], [.5, .5])
+        designs["both_shards_additional_natural_mix"] = power(groups, counts, [n / sum(counts) for n in counts])
     return {"protocol": PROTOCOL, "target_power": POWER, "two_sided_alpha": ALPHA,
             "pilot": groups, "input_digests": {name: digest(path) for name, path in inputs.items()},
-            "designs": {
-                "staged_balanced": power(groups, [128, 128], [.5, .5]),
-                "staged_plus_additional_balanced": power(groups, [128 + additional] * 2, [.5, .5]),
-                "additional_natural_mix": power(groups, natural_counts,
-                                                [n / sum(natural_counts) for n in natural_counts]),
-                "additional_natural_sample_for_balanced_target": power(groups, natural_counts, [.5, .5])}}
+            "designs": designs}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--capacity", type=Path)
     args = parser.parse_args()
-    write_json(args.output, summarize(args.repository))
+    write_json(args.output, summarize(args.repository, args.capacity))

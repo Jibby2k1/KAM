@@ -32,7 +32,7 @@ Scale variance by the number of future independent clusters using the observed $
 
 The prior 128-question HotpotQA run observed a 16.93-point difference. A 256-question replication has useful sensitivity to a large effect and less power for a five-point effect. Expand question-family coverage if the fresh effect is closer to five points.
 
-An inventory of the same official source shard found only 190 additional title-disjoint balanced questions beyond the locked 256. The 1,235-case natural-mix expansion is 7.4% linked. Use additional linked-rich sources for the balanced target or compute a distinct natural-mix power estimate. [Candidate capacity audit](HOTPOT_REPLICATION_CAPACITY.md)
+An inventory of both official training shards found only 406 additional title-disjoint balanced questions beyond the locked 256. The 2,418-case available-mix expansion is 7.78% linked. Its 80%-power effect under the pilot dispersion is 3.51 points for that source mix, while the combined balanced panel's is 6.42 points. Use additional linked-rich sources for the five-point balanced target. [Capacity and stratified power](HOTPOT_REPLICATION_CAPACITY.md)
 
 On QuALITY, the observed final-window difference was −2.51 points. If that difference were the true effect, a two-point noninferiority condition would fail and a three-point margin would require about 6,063 independent articles under the same planning calculation. A five-point noninferiority tolerance under that same observed effect requires about 237 articles. Use independent article sources when increasing the number of questions from the released panel would mainly repeat the same article clusters.
 

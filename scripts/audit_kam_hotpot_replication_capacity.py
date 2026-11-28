@@ -17,6 +17,7 @@ from prepare_kam_natural_router import title_key
 
 PROTOCOL = "kam-hotpot-replication-capacity-v1"
 ROLES = ("earlier", "gold", "foil")
+FIRST_SHARD_SHA256 = "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68"
 
 
 def eligible(source_path, reserved, previously_staged):
@@ -88,7 +89,7 @@ def capacity(records, *, balance, title_count):
                 int(np.floor(-result.mip_dual_bound + 1e-6))}
 
 
-def audit(source_path, prior_path, reservation_path, staged_path):
+def audit(source_path, prior_path, reservation_path, staged_path, *, additional_shard=None):
     before = json.loads(prior_path.read_text())
     staged = json.loads(staged_path.read_text())
     hash_source = digest(source_path)
@@ -101,7 +102,7 @@ def audit(source_path, prior_path, reservation_path, staged_path):
     records, staged_titles = eligible(source_path, excluded, staged_ids)
     before_stage = {key: row for key, row in records.items() if not (set(row["titles"]) & prior_titles)}
     unused = {key: row for key, row in before_stage.items() if not (set(row["titles"]) & staged_titles)}
-    return {"protocol": PROTOCOL, "source_sha256": hash_source,
+    result = {"protocol": PROTOCOL, "source_sha256": hash_source,
             "prior_questions_sha256": digest(prior_path), "reservation_sha256": digest(reservation_path),
             "staged_manifest_sha256": digest(staged_path), "excluded_question_ids": len(excluded),
             "excluded_titles_from_prior": len(prior_titles), "staged_question_ids": len(staged_ids),
@@ -111,11 +112,22 @@ def audit(source_path, prior_path, reservation_path, staged_path):
                 "strict_natural_mix_additional": capacity(unused, balance=False, title_count=3),
                 "support_only_balanced_additional": capacity(unused, balance=True, title_count=2),
             }}
+    if additional_shard is not None:
+        assert digest(additional_shard) == FIRST_SHARD_SHA256
+        extra, _ = eligible(additional_shard, excluded, {})
+        assert not extra.keys() & records.keys()
+        more = {key: row for key, row in extra.items() if not (set(row["titles"]) & (prior_titles | staged_titles))}
+        result["additional_shard_sha256"] = FIRST_SHARD_SHA256
+        result["counts"]["both_shards_balanced_additional"] = capacity(unused | more, balance=True, title_count=3)
+        result["counts"]["both_shards_natural_mix_additional"] = capacity(unused | more, balance=False, title_count=3)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "prior", "reservations", "staged", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--additional-shard", type=Path)
     args = parser.parse_args()
-    write_json(args.output, audit(args.source, args.prior, args.reservations, args.staged))
+    write_json(args.output, audit(args.source, args.prior, args.reservations, args.staged,
+                                  additional_shard=args.additional_shard))
