@@ -1,0 +1,20 @@
+EvidenceBinding.lean compiler check
+Date 2026-11-28
+Lean 4.23.0, arm64-apple-darwin23.6.0, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87
+Mathlib v4.23.0, commit 37df177aaa770670452312393d4e84aaad56e7b6
+Proof SHA-256 c642a27bd5883de29dde4c2e2c0858019f3e0e5a3df88635f07250414e78493c
+
+From the pinned Mathlib checkout with the proof staged in a sibling proof directory:
+lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+lake env lean -DwarningAsError=true --root=../proof -o ../proof/EvidenceBinding.olean ../proof/EvidenceBinding.lean
+
+Compilation exited 0 and produced an olean file. The staged source matched the workspace source byte for byte.
+An audit appended the seven #print axioms commands to a temporary copy and checked it with the same Lean flags.
+
+'KAM.EvidenceBinding.affine_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.no_affine_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.affine_three_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.contrast_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.positive_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.product_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.product_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
