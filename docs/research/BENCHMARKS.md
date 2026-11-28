@@ -1,6 +1,6 @@
 # KAM benchmark scorecard
 
-November 28, 2026 · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+November 28, 2026 · [Long-context research handoff](../../reports/long_context_nov28/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
