@@ -19,4 +19,19 @@ Only 95 linked candidates survive the stitched eligibility and reservation rules
 
 The counts establish candidate supply before the tokenizer and the adapter-training overlap audit. They use question provenance and title uniqueness rather than a guarantee of distinct abstract reasoning templates.
 
+## Power for each available comparison
+
+In the previous 8K pilot, the output-selected mask improved mirrored retrieval by 31.25 points on 64 linked families and 2.60 points on 64 unlinked families. Use the within-stratum paired dispersion of seed-averaged outcomes. For target linked weight $w$, the planned variance is $w^2 s_L^2/n_L+(1-w)^2 s_U^2/n_U$. The estimates below use a two-sided 5% test and 80% target power, conditional on the pilot variance and independent question families.
+
+| Design | Minimum detectable effect at 80% power | Power for a true five-point effect |
+| --- | ---: | ---: |
+| Staged balanced 256 | 10.33 points | 27.36% |
+| Staged plus maximum balanced additional, 446 | 7.82 points | 43.28% |
+| Additional available mix, 1,235, weighted to its 7.4% linked share | 4.91 points | 81.34% |
+| Same 1,235 cases estimating a 50/50 target | 8.57 points | 37.26% |
+
+The pilot effect reweighted to 7.4% linked is 4.71 points. That estimate concerns the eligible source mix. It supplies no outcome for the staged panel. The fresh balanced 256 tests the earlier large effect, while the larger available-mix design would address a separate population.
+
 [Capacity and solver receipts](../../results/general_benchmarks_long_hotpot/replication-capacity.json) · [Audit implementation](../../scripts/audit_kam_hotpot_replication_capacity.py)
+
+[Paired stratum power calculation](../../results/general_benchmarks_long_hotpot/replication-stratified-power.json) · [Replay script](../../scripts/analyze_kam_hotpot_stratified_power.py)
