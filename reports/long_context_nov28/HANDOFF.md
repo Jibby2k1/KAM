@@ -50,7 +50,7 @@ Median prefill is synchronized wall time on an NVIDIA RTX PRO 6000 with weights 
 
 ## Independent native-document check on Apple M5
 
-On 48 questions from 24 separate intact QuALITY articles, SmolLM2-1.7B achieved 50.00% with fused dense SDPA, 45.83% with protected shortlisting, 52.08% with the final 256 dense queries, and 50.00% with the final 1,024 dense queries. These accuracies balance all four cyclic answer orders. The separate synchronized prefill profile is still running.
+On 48 questions from 24 separate intact QuALITY articles, SmolLM2-1.7B achieved 50.00% with fused dense SDPA, 45.83% with protected shortlisting, 52.08% with the final 256 dense queries, and 50.00% with the final 1,024 dense queries. These accuracies balance all four cyclic answer orders. Final-256's paired accuracy difference versus dense was +2.08 points [−8.33, +12.50], and four-choice NLL increased by 0.023. The Apple MLX gather prototype took 8.81 s at 8K, compared with 5.13 s for native dense. The corresponding peak allocations were 1,315.29 and 896.00 MiB above the resident model and input. This prototype missed the combined accuracy, loss and speed gate. [Full native transfer and timing](../../docs/research/QUALITY_SMOLLM2_TRANSFER.md)
 
 ## What remains after the HPG pause
 

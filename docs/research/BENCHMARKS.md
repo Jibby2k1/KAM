@@ -269,6 +269,8 @@ On held-out QuALITY articles, the fitted two-pass margin gate deferred 1.34% of 
 
 On a five-fold article-held-out replay of the same questions, a learned final-window rescue ranker reran 8.63% of cases and gained eight correct answers while breaking eight. The margin rule gained eight with 1.70% reruns. Both use first-pass logits and modeled timing. [Cost-aware learned rescue ranking](QUALITY_RESCUE_RANKING.md)
 
+On 48 questions from 24 independent QuALITY articles, untouched SmolLM2-1.7B-Instruct reached 50.00% order-balanced accuracy with native dense attention, 45.83% with protected shortlisting, 52.08% with final-256 and 50.00% with final-1024. The final-256 paired accuracy interval versus dense spans zero. At 8K, Apple M5 MLX prefill was 5.13 s for native dense and 8.81 s for the gather-based final-256 implementation. [Independent reader and matched hardware transfer](QUALITY_SMOLLM2_TRANSFER.md)
+
 ### Frozen attention reconstruction and sparse training checks
 
 On 13 leave-one-book-out calibration folds, a four/eight/twelve layer allocation reduced relative squared output error from 4.755% to 4.444% at the same nominal block budget. Mass gain and output-error reduction had layerwise Pearson correlation −0.01. These are frozen-activation reconstruction metrics. [Derivation, counterexample and calibration replay](ATTENTION_MASS_AND_RECONSTRUCTION.md)
