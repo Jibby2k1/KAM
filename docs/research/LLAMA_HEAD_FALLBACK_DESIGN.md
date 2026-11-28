@@ -1,6 +1,6 @@
 # Test selective dense head groups on Llama
 
-On SmolLM2 a fixed split of full and short-listed key–value head groups lowered held-book perplexity relative to assigning the same dense budget to whole layers. All current larger-reader latency and retrieval evidence comes from layer-level or query-window fallback. A matched Llama comparison can determine whether the gain transfers across a wider grouped-query model and to relevant retrieval. [SmolLM2 selection and live measurements](HEAD_SELECTIVE_FLASH.md) · [Original Llama fallback](DISTANT_EVIDENCE_FALLBACK.md)
+On SmolLM2 a fixed split of full and short-listed key–value head groups lowered held-book perplexity relative to assigning the same dense budget to whole layers. All current larger-reader latency and retrieval evidence comes from layer-level or query-window fallback. A replay of the Llama attention audit increased frozen final-choice evidence coverage from 75.43% to 78.71% by mixing four layers at the same head count. A live Llama comparison can test the larger grouped-query model and retrieval. [SmolLM2 selection and live measurements](HEAD_SELECTIVE_FLASH.md) · [Frozen Llama head evidence](HEAD_EVIDENCE_ALLOCATION.md)
 
 ## Freeze the comparison
 
