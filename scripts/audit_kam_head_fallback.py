@@ -10,6 +10,7 @@ import torch
 from audit_kam_omitted_attention import (
     BLOCK, BOOKS, CONTEXT, REVISION, WEIGHTS, dataset, load_model, local_outputs, observe_dense, sha, write_json,
 )
+from kam_dense_head_schedule import select_dense_heads
 
 PROTOCOL = "kam-head-fallback-v1"
 HEADS = 9
@@ -53,33 +54,7 @@ def schedule_errors(covariance, schedule):
 
 
 def optimize(covariance, *, allowance, group_width):
-    dense_heads = HEAD_MASKS.sum(axis=1)
-    mixed = (dense_heads > 0) & (dense_heads < HEADS)
-    group_shape = HEAD_MASKS.reshape(-1, HEADS // group_width, group_width)
-    valid = (group_shape.all(axis=-1) == group_shape.any(axis=-1)).all(axis=-1)
-    sparse = (~HEAD_MASKS).astype(float)
-    error = np.einsum("mi,lij,mj->lm", sparse, covariance, sparse)
-    states = {(0, 0): (0.0, ())}
-    for layer, costs in enumerate(error):
-        choices = []
-        for count in range(0, HEADS + 1, group_width):
-            feasible = np.flatnonzero(valid & (dense_heads == count))
-            best = int(feasible[np.argmin(costs[feasible])])
-            choices.append((best, count, int(mixed[best])))
-        next_states = {}
-        for (used, split), (cost, mask) in states.items():
-            for choice, count, local_split in choices:
-                pair = (used + count, split + local_split)
-                if pair[0] > BUDGET or pair[0] + (LAYERS - layer - 1) * HEADS < BUDGET or pair[1] > allowance:
-                    continue
-                old = next_states.get(pair)
-                value = cost + costs[choice]
-                if old is None or value < old[0]:
-                    next_states[pair] = (value, mask + (choice,))
-        states = next_states
-    _, (_, result) = min(states.items(), key=lambda pair: (pair[1][0], pair[0][1], pair[1][1]))
-    assert sum(dense_heads[m] for m in result) == BUDGET and sum(mixed[m] for m in result) <= allowance
-    return result
+    return select_dense_heads(covariance, budget=BUDGET, group_width=group_width, max_mixed=allowance)
 
 
 def compare(books):
