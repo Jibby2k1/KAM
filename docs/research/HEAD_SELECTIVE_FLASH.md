@@ -34,4 +34,6 @@ Use the same 512 next-token targets per held-out book for each policy. During li
 
 The four-mixed-layer arm improved language loss at broadly similar prefill to the whole-layer schedule. The unrestricted groups recovered 31.82% of the calibrated whole-layer excess NLL above dense in this comparison. The timing uses one fixed 4,096-token prompt, Apple M5 PyTorch 2.10.0 MPS, FP32, two warm-ups per mode and nine synchronized interleaved trials, including shortlist construction, mixed-head dispatch, full backbone, and one-position vocabulary projection. Per-policy timings varied across trials. This is a result for the measured local PyTorch implementation. An RTX fused Flash baseline and task quality require a separate comparison.
 
+![Layer-by-layer dense head counts and paired live loss for the matched allocations](../../results/general_benchmarks_pretrained_sparse_local/head-fallback.png)
+
 [Masks and frozen holdout](../../results/general_benchmarks_pretrained_sparse_local/head-selection.json) · [Live losses and individual latency samples](../../results/general_benchmarks_pretrained_sparse_local/head-live.json) · [Calibration code](../../scripts/audit_kam_head_fallback.py) · [Live evaluation](../../scripts/eval_kam_head_fallback.py)
