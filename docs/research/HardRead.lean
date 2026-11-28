@@ -58,6 +58,32 @@ theorem topk_logits_maximize_mass {I : Type*} [DecidableEq I]
   · intro i hi hkeep
     exact Real.exp_le_exp.mpr (low i hi hkeep)
 
+/-- A uniform proxy-weight error of ε costs at most 2kε in retained weight. -/
+theorem approximate_topk_weight_regret {I : Type*} [DecidableEq I]
+    (keep ideal : Finset I) (actual proxy : I → ℝ) (boundary ε : ℝ)
+    (size : keep.card = ideal.card)
+    (high : ∀ i ∈ keep, boundary ≤ proxy i)
+    (low : ∀ i ∈ ideal, i ∉ keep → proxy i ≤ boundary)
+    (err : ∀ i, |actual i - proxy i| ≤ ε) :
+    (∑ i ∈ ideal, actual i) - (∑ i ∈ keep, actual i) ≤ 2 * keep.card * ε := by
+  have left : (∑ i ∈ ideal, actual i) ≤ (∑ i ∈ ideal, proxy i) + ideal.card * ε := by
+    calc
+      _ ≤ ∑ i ∈ ideal, (proxy i + ε) := by
+        apply Finset.sum_le_sum
+        intro i _
+        linarith [(abs_le.mp (err i)).2]
+      _ = _ := by simp [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
+  have right : (∑ i ∈ keep, proxy i) ≤ (∑ i ∈ keep, actual i) + keep.card * ε := by
+    calc
+      _ ≤ ∑ i ∈ keep, (actual i + ε) := by
+        apply Finset.sum_le_sum
+        intro i _
+        linarith [(abs_le.mp (err i)).1]
+      _ = _ := by simp [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
+  have optimal := threshold_maximizes_retained_weight keep ideal proxy boundary size high low
+  rw [← size] at left
+  linarith
+
 /-- A k-address mask omits some required item if the required set is larger. -/
 theorem required_item_omitted {I : Type*} [DecidableEq I]
     (keep required : Finset I) (budget : keep.card < required.card) :

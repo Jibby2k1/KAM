@@ -193,6 +193,38 @@ theorem online_softmax_append [DecidableEq Index] (past block : Finset Index) (d
     exact congrArg (fun x => x + weighted block (fun i => Real.exp (score i - new)) v)
       (pivot_weighted past score v old new)
 
+/-- A valid finite row with at least one key has a positive exponential denominator. -/
+theorem exponential_mass_positive (set : Finset Index) (nonempty : set.Nonempty)
+    (score : Index → ℝ) (pivot : ℝ) : 0 < mass set (fun i => Real.exp (score i - pivot)) := by
+  unfold mass
+  exact Finset.sum_pos (fun i _ => Real.exp_pos (score i - pivot)) nonempty
+
+/-- The final normalized read is independent of the real-arithmetic pivot. -/
+theorem online_softmax_read_invariant (set : Finset Index) (nonempty : set.Nonempty)
+    (score : Index → ℝ) (v : Index → V) (old new : ℝ) :
+    read set (fun i => Real.exp (score i - new)) v = read set (fun i => Real.exp (score i - old)) v := by
+  have hα : Real.exp (old - new) ≠ 0 := (Real.exp_pos _).ne'
+  have hz : mass set (fun i => Real.exp (score i - old)) ≠ 0 :=
+    (exponential_mass_positive set nonempty score old).ne'
+  have cancel : (Real.exp (old - new) * mass set (fun i => Real.exp (score i - old)))⁻¹ *
+      Real.exp (old - new) = (mass set (fun i => Real.exp (score i - old)))⁻¹ := by
+    field_simp [hα, hz]
+  unfold read
+  rw [pivot_mass set score old new, pivot_weighted set score v old new, smul_smul, cancel]
+
+/-- Separate perturbations of the value numerator and denominator after normalization. -/
+theorem final_normalization_error (numerator approximate : V) (z z' : ℝ) (nonneg : 0 ≤ z') :
+    ‖z⁻¹ • numerator - (z')⁻¹ • approximate‖ ≤
+      |z⁻¹ - (z')⁻¹| * ‖numerator‖ + (z')⁻¹ * ‖numerator - approximate‖ := by
+  have split : z⁻¹ • numerator - (z')⁻¹ • approximate =
+      (z⁻¹ - (z')⁻¹) • numerator + (z')⁻¹ • (numerator - approximate) := by
+    rw [sub_smul, smul_sub]
+    abel
+  rw [split]
+  apply (norm_add_le _ _).trans_eq
+  simp only [norm_smul, Real.norm_eq_abs]
+  rw [abs_of_nonneg (inv_nonneg.mpr nonneg)]
+
 /-- If the effective normalized coefficients change, their L1 error bounds the value error. -/
 theorem normalized_weight_error (set : Finset Index) (w w' : Index → ℝ) (v : Index → V)
     (total : mass set w = 1) (total' : mass set w' = 1) (radius : ℝ)
