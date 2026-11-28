@@ -263,6 +263,10 @@ On 256 fresh 8K HotpotQA questions, the locked output-selected schedule reached 
 
 Bitwise-gated launch tuning reduced isolated protected attention CUDA time by 12.70–18.02% on the RTX PRO 6000. Full-reader prefill saved 0.49–0.63% over the same protected policy across 4K/8K and batches one/four. [Tuned kernel and full-reader cost](SPARSE_KERNEL_TUNING.md)
 
+In a separate profile, the tuned native attention kernels accounted for 1.73–1.89% of traced GPU activity, and feed-forward layers accounted for 32.66–34.49%. More than half the activity remained outside the assigned scopes. Runtime-length kernels reproduced tested routes and logits, cut the 24-width cold sweep from 32.26 to 2.35 s, and increased warmed full-model p50 by median 1.20–1.33% across eight real prompt lengths. [Component profiling](PREFILL_COMPONENT_COST.md) · [Cold and warm runtime-length results](RUNTIME_PREFILL_LENGTHS.md)
+
+Moving the same earlier evidence near the endpoints on 4K HotpotQA improved protected mirrored accuracy by 9.64 points [+1.30, +18.23] and reduced Flash by 10.68 [−19.53, −1.56]. The 8K placement interactions versus Flash included zero on HotpotQA and MuSiQue. [Token-matched evidence placement](EVIDENCE_POSITION_INTERVENTION.md)
+
 ### Native long-document comprehension
 
 On 452 QuALITY questions, final-window Flash reached 61.43% original-order accuracy and 66.59% after balancing four option positions, compared with 60.91% and 69.10% for Flash. Protected shortlisting and the reconstruction-selected layer schedule reached 58.04% and 58.78% rotation-balanced accuracy. At 8,189 tokens the final window used 415.91 ms versus 453.37 ms with Flash. [Intact articles, answer calibration and timing](NATIVE_LONG_DOCUMENT_QA.md)
