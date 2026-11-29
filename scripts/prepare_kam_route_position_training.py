@@ -33,7 +33,7 @@ def reorder(tokens, span, shift):
     return tokens[:begin] + tokens[end:end+shift] + tokens[begin:end] + tokens[end+shift:]
 
 
-def training_span(tokenizer, row, prompts):
+def training_span(tokenizer, row, prompts, *, width=WIDTH, max_shift=max(SHIFTS)):
     def encode(text, limit=None):
         options = {} if limit is None else {"truncation": True, "max_length": limit}
         return tokenizer.encode(text, add_special_tokens=False, **options)
@@ -56,9 +56,9 @@ def training_span(tokenizer, row, prompts):
     tails = (encode(right), encode(mirrored))
     for prompt, tail in zip(prompts, tails, strict=True):
         tokens = prompt["ids"]
-        assert len(tokens) == WIDTH and tokens[:len(tagged["input_ids"])] == tagged["input_ids"]
-        assert tokens[-len(tail):] == tail and len(tagged["input_ids"]) + max(SHIFTS) < WIDTH - len(tail)
-        assert tokens[:end+max(SHIFTS)] == prompts[0]["ids"][:end+max(SHIFTS)]
+        assert len(tokens) == width and tokens[:len(tagged["input_ids"])] == tagged["input_ids"]
+        assert tokens[-len(tail):] == tail and len(tagged["input_ids"]) + max_shift < width - len(tail)
+        assert tokens[:end+max_shift] == prompts[0]["ids"][:end+max_shift]
     return {"span": [begin,end], "mentions": mentions}
 
 

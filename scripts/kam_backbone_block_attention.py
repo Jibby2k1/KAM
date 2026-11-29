@@ -28,7 +28,8 @@ def _routes(Q, Means, Route, Span, N: tl.constexpr, M: tl.constexpr, T: tl.const
             KV: tl.constexpr, QB: tl.constexpr, QH: tl.constexpr, QT: tl.constexpr, R: tl.constexpr,
             B: tl.constexpr, SR: tl.constexpr, TS: tl.constexpr, SB: tl.constexpr,
             D: tl.constexpr, DOT_DIM: tl.constexpr, SLOTS: tl.constexpr, KEEP_FIRST: tl.constexpr, PINNED: tl.constexpr,
-            USE_SPAN: tl.constexpr, SPAN_FROM: tl.constexpr, GROUP_OFFSET: tl.constexpr):
+            USE_SPAN: tl.constexpr, SPAN_FROM: tl.constexpr, GROUP_OFFSET: tl.constexpr,
+            PACKED_TOPK: tl.constexpr):
     group, head, batch = tl.program_id(0), tl.program_id(1), tl.program_id(2)
     group += GROUP_OFFSET
     tiles = group * R + tl.arange(0, R)
@@ -59,19 +60,38 @@ def _routes(Q, Means, Route, Span, N: tl.constexpr, M: tl.constexpr, T: tl.const
     tl.store(output, position, tiles < T)
     tl.store(output + 1, position - 1, tiles < T)
     has_first = position < 2
-    for rank in tl.static_range(2, SLOTS):
-        loc = tl.argmax(coarse, axis=1, tie_break_left=True)
-        if rank - 2 < len(PINNED):
-            loc = tl.where(PINNED[rank - 2] < position - 1, PINNED[rank - 2], loc)
-        if USE_SPAN and rank < SLOTS - 1:
-            pin = first + rank - 2
-            loc = tl.where(active & (pin < stop) & (pin < position - 1), pin, loc)
-        if KEEP_FIRST and rank == SLOTS - 1:
-            loc = tl.where(has_first, loc, 0)
-        tl.store(output + rank, loc, tiles < T)
-        coarse = tl.where(blocks[None, :] != loc[:, None], coarse, float("-inf"))
-        if KEEP_FIRST:
+    if PACKED_TOPK and SB // SR >= 8:
+        # IEEE float32 ordering for finite scores and the -inf mask. Treat both
+        # signed zeros as one score before preferring smaller block IDs on ties.
+        bits = tl.where(coarse == 0.0, 0, coarse.to(tl.uint32, bitcast=True)).to(tl.uint32)
+        score_order = tl.where((bits & 0x80000000) != 0, ~bits, bits ^ 0x80000000)
+        stride: tl.constexpr = SB // SR
+        priority = score_order.to(tl.uint64) * stride + (stride - 1 - blocks[None, :]).to(tl.uint64)
+        ordered = tl.topk(priority, k=8)
+        for rank in tl.static_range(2, SLOTS):
+            index = tl.full((R, 1), rank - 2, tl.int32)
+            best = tl.gather(ordered, index, axis=1).reshape((R,))
+            loc = (stride - 1 - best % stride).to(tl.int32)
+            # Argmax of an entirely masked row returns index zero repeatedly.
+            loc = tl.where(best // stride == 0x007fffff, 0, loc)
+            if rank == SLOTS - 1:
+                loc = tl.where(has_first, loc, 0)
+            tl.store(output + rank, loc, tiles < T)
             has_first = has_first | (loc == 0)
+    else:
+        for rank in tl.static_range(2, SLOTS):
+            loc = tl.argmax(coarse, axis=1, tie_break_left=True)
+            if rank - 2 < len(PINNED):
+                loc = tl.where(PINNED[rank - 2] < position - 1, PINNED[rank - 2], loc)
+            if USE_SPAN and rank < SLOTS - 1:
+                pin = first + rank - 2
+                loc = tl.where(active & (pin < stop) & (pin < position - 1), pin, loc)
+            if KEEP_FIRST and rank == SLOTS - 1:
+                loc = tl.where(has_first, loc, 0)
+            tl.store(output + rank, loc, tiles < T)
+            coarse = tl.where(blocks[None, :] != loc[:, None], coarse, float("-inf"))
+            if KEEP_FIRST:
+                has_first = has_first | (loc == 0)
 
 
 @triton.jit
@@ -79,20 +99,21 @@ def _causal_routes(Q, Means, Route, Span, N: tl.constexpr, M: tl.constexpr, T: t
                    KV: tl.constexpr, QB: tl.constexpr, QH: tl.constexpr, QT: tl.constexpr, R: tl.constexpr,
                    B: tl.constexpr, SR: tl.constexpr, TS: tl.constexpr, SB: tl.constexpr, D: tl.constexpr,
                    DOT_DIM: tl.constexpr, SLOTS: tl.constexpr, KEEP_FIRST: tl.constexpr,
-                   PINNED: tl.constexpr, USE_SPAN: tl.constexpr, SPAN_FROM: tl.constexpr, GROUP_OFFSET: tl.constexpr):
+                   PINNED: tl.constexpr, USE_SPAN: tl.constexpr, SPAN_FROM: tl.constexpr, GROUP_OFFSET: tl.constexpr,
+                   PACKED_TOPK: tl.constexpr):
     # The branch is uniform inside each program. Specializing the dot width saves future work
     # without issuing a separate CUDA kernel launch for each range of query programs.
     group = tl.program_id(0)
     mean_stride: tl.constexpr = R * TS // B * SR
     if group < SB // (4 * mean_stride):
         _routes(Q, Means, Route, Span, N, M, T, H, KV, QB, QH, QT, R, B, SR, TS, SB // 4, D,
-                DOT_DIM, SLOTS, KEEP_FIRST, PINNED, USE_SPAN, SPAN_FROM, GROUP_OFFSET)
+                DOT_DIM, SLOTS, KEEP_FIRST, PINNED, USE_SPAN, SPAN_FROM, GROUP_OFFSET, PACKED_TOPK)
     elif group < SB // (2 * mean_stride):
         _routes(Q, Means, Route, Span, N, M, T, H, KV, QB, QH, QT, R, B, SR, TS, SB // 2, D,
-                DOT_DIM, SLOTS, KEEP_FIRST, PINNED, USE_SPAN, SPAN_FROM, GROUP_OFFSET)
+                DOT_DIM, SLOTS, KEEP_FIRST, PINNED, USE_SPAN, SPAN_FROM, GROUP_OFFSET, PACKED_TOPK)
     else:
         _routes(Q, Means, Route, Span, N, M, T, H, KV, QB, QH, QT, R, B, SR, TS, SB, D,
-                DOT_DIM, SLOTS, KEEP_FIRST, PINNED, USE_SPAN, SPAN_FROM, GROUP_OFFSET)
+                DOT_DIM, SLOTS, KEEP_FIRST, PINNED, USE_SPAN, SPAN_FROM, GROUP_OFFSET, PACKED_TOPK)
 
 
 @triton.jit
@@ -145,7 +166,7 @@ def _proxy_tiles(nmeans, groups, bucket):
 
 
 def block_routes(q, k, *, keep_first=False, pinned=(), block_span=None, span_from=0, budget=BUDGET,
-                 bucket_routes=False, local_proxy_tile=False, dispatch_proxy=False):
+                 bucket_routes=False, local_proxy_tile=False, dispatch_proxy=False, packed_topk=False):
     """Find the fixed-budget shortlist for every query tile and head."""
     assert q.is_cuda and q.dtype == k.dtype == torch.bfloat16
     assert q.size(0) == k.size(0) and q.shape[-2:] == k.shape[-2:]
@@ -157,6 +178,7 @@ def block_routes(q, k, *, keep_first=False, pinned=(), block_span=None, span_fro
     assert not dispatch_proxy or not bucket_routes
     assert len(pinned) <= budget-2 and tuple(sorted(set(pinned))) == pinned
     assert not pinned or (pinned[0] >= 0 and not keep_first)
+    assert not packed_topk or (keep_first and not pinned and block_span is None and budget == BUDGET)
     if block_span is not None:
         # Each row gives an interval of at most budget minus three older blocks after block zero.
         assert keep_first and not pinned and block_span.shape == (batch, 2)
@@ -175,19 +197,19 @@ def block_routes(q, k, *, keep_first=False, pinned=(), block_span=None, span_fro
         build[(stop-start, heads, batch)](
             q, means, route, route if block_span is None else block_span, tokens, nmeans, ntiles, heads, kv, *q.stride()[:3],
             16, BLOCK, BLOCK // GROUP, QUERY_TILE, tile_size, dim, dot_dim, budget, keep_first, pinned,
-            block_span is not None, span_from, start, num_warps=4, num_stages=stages,
+            block_span is not None, span_from, start, packed_topk, num_warps=4, num_stages=stages,
         )
     return route
 
 
 def block_attention(q, k, v, scaling=None, *, record_routes=False, keep_first=False, flash_queries=None, pinned=(),
                     block_span=None, span_from=0, budget=BUDGET, bucket_routes=False, local_proxy_tile=False,
-                    dispatch_proxy=False, prefill_launch=None):
+                    dispatch_proxy=False, prefill_launch=None, packed_topk=False):
     """Construct proxies, shortlist blocks, and softmax over the retained token keys."""
     assert k.shape == v.shape and v.dtype == k.dtype and v.stride(-1) == 1
     route = block_routes(q, k, keep_first=keep_first, pinned=pinned, block_span=block_span, span_from=span_from,
                          budget=budget, bucket_routes=bucket_routes, local_proxy_tile=local_proxy_tile,
-                         dispatch_proxy=dispatch_proxy)
+                         dispatch_proxy=dispatch_proxy, packed_topk=packed_topk)
     batch, heads, tokens, dim = q.shape
     kv, ntiles = k.size(1), route.size(-2)
     scale = 1 / math.sqrt(dim) if scaling is None else scaling

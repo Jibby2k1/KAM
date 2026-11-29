@@ -73,7 +73,7 @@ BlockMassCertificate.lean 44e2afeaf453cb0bba932f7bef95b28219d4a4ed64716f1c5df747
 'KAM.BlockMassCertificate.bounded_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.retained_fraction_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.target_mass_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
-PrefixRouting.lean 45ed2993f8a8bc94e31df91ac51d190a72c56d5f006ee1da083830e71f803b3c
+PrefixRouting.lean adc43d269fc7c807efc7a76c8da53e32fee2865e362c85016a69636bdc6bb3d2
 'KAM.PrefixRouting.tile_stays_in_block' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.tile_starts_in_prefix' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.eligible_group_reads_only_prefix' depends on axioms: [propext, Quot.sound]
@@ -81,6 +81,8 @@ PrefixRouting.lean 45ed2993f8a8bc94e31df91ac51d190a72c56d5f006ee1da083830e71f803
 'KAM.PrefixRouting.eligible_proxy_eq' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.eligible_scores_eq' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.protected_route_eq' depends on axioms: [propext, Quot.sound]
+'KAM.PrefixRouting.interior_tile_start_strictly_earlier' depends on axioms: [propext, Quot.sound]
+'KAM.PrefixRouting.protected_route_eq_after_interior_row_edit' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.masked_read_eq' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.routed_read_causal' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.causal_comp' does not depend on any axioms
@@ -259,3 +261,9 @@ FixedMaskRisk.lean e7133e05a13c8e1a889e5276328acc828206af08d9492e90d117eda863fa4
 'KAM.FixedMaskRisk.independent_mixture_cannot_exceed_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FixedMaskRisk.uniform_fixed_budget_accuracy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FixedMaskRisk.sequential_read_recovers_payload' depends on axioms: [propext]
+RoutePriority.lean 9101809b5a85e6505179a19cec21d17e7db40916b4c0b67cc525a76cef4ee847
+'KAM.RoutePriority.low_digit_in_range' depends on axioms: [propext, Quot.sound]
+'KAM.RoutePriority.higher_score_wins' depends on axioms: [propext, Quot.sound]
+'KAM.RoutePriority.smaller_block_wins_same_score' depends on axioms: [propext, Quot.sound]
+'KAM.RoutePriority.packed_priority_iff' depends on axioms: [propext, Quot.sound]
+'KAM.RoutePriority.low_digit_recovers_block' depends on axioms: [propext, Quot.sound]

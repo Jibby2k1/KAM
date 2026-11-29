@@ -71,6 +71,28 @@ theorem protected_route_eq {Q K P S R : Type*} (proxy : (Fin 16 → K) → P)
       (fun g => proxy (fun i => rk (b.val * 64 + g.val * 16 + i.val)))) :=
   congrArg route (eligible_scores_eq proxy score q sq sk)
 
+theorem interior_tile_start_strictly_earlier {q : ℕ} (interior : q % 32 ≠ 0) :
+    q / 32 * 32 < q := by omega
+
+/-- Editing an interior row's query and key cannot change its own shortlist. -/
+theorem protected_route_eq_after_interior_row_edit {Q K P S R : Type*} (proxy : (Fin 16 → K) → P)
+    (score : Q → (Fin 4 → P) → S) (q : ℕ) (route : (Eligible q → S) → R)
+    {lq rq : ℕ → Q} {lk rk : ℕ → K} (interior : q % 32 ≠ 0)
+    (sq : ∀ t < q, lq t = rq t) (sk : ∀ t < q, lk t = rk t) :
+    route (fun b => score (lq (q / 32 * 32))
+      (fun g => proxy (fun i => lk (b.val * 64 + g.val * 16 + i.val)))) =
+    route (fun b => score (rq (q / 32 * 32))
+      (fun g => proxy (fun i => rk (b.val * 64 + g.val * 16 + i.val)))) := by
+  apply congrArg route
+  funext b
+  have earlier := interior_tile_start_strictly_earlier interior
+  rw [sq _ earlier]
+  apply congrArg (score _)
+  funext g
+  apply congrArg proxy
+  funext i
+  exact sk _ ((eligible_group_reads_only_prefix b.property g.isLt i.isLt).trans earlier)
+
 /-- A masked read with unchanged inputs at the selected positions has identical output. -/
 theorem masked_read_eq {V R : Type*} {q : ℕ} (selected : Finset ℕ)
     (valid : ∀ t ∈ selected, t ≤ q) (read : (↑selected → V) → R) {l r : ℕ → V}
