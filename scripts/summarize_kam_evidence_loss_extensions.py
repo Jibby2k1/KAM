@@ -116,10 +116,13 @@ def transfer(work):
             "outcomes": outcomes, "effect_shift_8k_minus_4k": shift}
 
 
-def drift(work):
+def drift(work, *, signed=False):
     results = {}
+    hashes = {}
     for corpus, prefix in zip(CORPORA, ("transfer", "hotpot"), strict=True):
-        data = read(work / f"{prefix}-manifest.json")
+        fixture = work / f"{prefix}-manifest.json"
+        data = read(fixture)
+        hashes[fixture.stem] = digest(fixture)
         cases = data["fixture"]["4096"]["questions"]
         assert [r["id"] for r in cases] == [r["id"] for r in data["fixture"]["8192"]["questions"]]
         families = np.array([r["family"] for r in cases])
@@ -130,7 +133,10 @@ def drift(work):
         for mode in ARMS:
             for objective in OBJECTIVES:
                 fit = f"{mode}-{objective}"
-                source = [read(work / f"eval-{s}-{fit}.json")["outcomes"] for s in SEEDS]
+                paths = [work / f"eval-{s}-{fit}.json" for s in SEEDS]
+                source = [read(path)["outcomes"] for path in paths]
+                if signed:
+                    hashes.update({p.stem: digest(p) for p in paths if p.stem not in hashes})
                 for infer in ARMS:
                     expected = labels(cases)
                     tensor = []
@@ -142,6 +148,9 @@ def drift(work):
                             matrix.append([x["margin"] for x in r])
                         tensor.append(np.asarray(matrix).reshape(len(SEEDS), len(cases), 2))
                     near, far = tensor
+                    if signed:
+                        out[f"{fit}_{infer}"] = signed_drift(near, far, families, calibration, target)
+                        continue
                     change = np.abs(far - near).max(axis=(0, 2))
                     group_values = sorted(float(change[families == g].max()) for g in calibration)
                     idx = math.ceil(.95 * (len(group_values) + 1)) - 1
@@ -155,14 +164,42 @@ def drift(work):
                         "presentations_audited": int(accept.size), "certified_sign_flips": int(errors.sum()),
                         "uncertified_sign_flips": int((((m0 > 0) != (m1 > 0)) & ~accept).sum())}
         results[corpus] = {"calibration_families": len(calibration), "conditions": out}
+    if signed:
+        return {"protocol": "kam-signed-length-drift-v1", "nominal_calibration_quantile": .95,
+                "raw_sha256": hashes, "outcomes": results}
     return {"protocol": "kam-length-bound-v1", "nominal_calibration_quantile": .95, "outcomes": results}
+
+
+def signed_drift(near, far, families, calibration, target):
+    m0, m1 = (x[:, :, 1]-x[:, :, 0] for x in (near, far))
+    distance = np.abs(m0)
+    direction = np.sign(m0)
+    erosion = direction * (m0-m1)
+    assert np.isfinite(erosion).all()
+    values = sorted(float(erosion[:, families == g].max()) for g in calibration)
+    index = math.ceil(.95 * (len(values) + 1)) - 1
+    assert index < len(values)
+    bound = values[index]
+    accepted = (distance[:, target] > bound) & (direction[:, target] != 0)
+    within = erosion[:, target] <= bound
+    changed = direction[:, target] != np.sign(m1[:, target])
+    assert not (accepted & within & changed).any()
+    group_coverage = [bool((erosion[:, families == f] <= bound).all()) for f in set(families[target])]
+    return {"drift_bound": bound, "audit_questions": int(target.sum()), "accepted": int(accepted.sum()),
+            "decisions_audited": int(accepted.size), "decisions_changed": int(changed.sum()),
+            "accepted_changed": int((accepted & changed).sum()), "audit_family_max_coverage": float(np.mean(group_coverage)),
+            "audit_family_covered": sum(group_coverage), "audit_families": len(group_coverage),
+            "case_seed_bound_coverage": float(within.mean())}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("analysis", choices=("intervention", "transfer", "drift"))
+    parser.add_argument("analysis", choices=("intervention", "transfer", "drift", "signed-drift"))
     parser.add_argument("work", type=Path)
     parser.add_argument("output", type=Path)
     a = parser.parse_args()
-    report = {"intervention": intervention, "transfer": transfer, "drift": drift}[a.analysis](a.work)
+    if a.analysis in ("drift", "signed-drift"):
+        report = drift(a.work, signed=a.analysis == "signed-drift")
+    else:
+        report = {"intervention": intervention, "transfer": transfer}[a.analysis](a.work)
     write_json(a.output, report)

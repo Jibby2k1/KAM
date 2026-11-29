@@ -104,7 +104,7 @@ def read_member(source, expected):
     return out
 
 
-def prepare(root, work, source, native, references, *, publisher=None, dev=None):
+def prepare(root, work, source, native, references, *, publisher=None, dev=None, placed_after=None):
     tokenizer, tokenizer_path, train_path, train, weights = fitted(root, work)
     native_data = read(native)
     split = "train" if publisher else "dev"
@@ -117,6 +117,23 @@ def prepare(root, work, source, native, references, *, publisher=None, dev=None)
     rows = read_member(source, member)
     old_rows = read_member(dev, authority["member_sha256"]["dev"]) if dev else []
     ids, wordings, blocked = exclusions((*rows, *old_rows), train, references[-2:], [native, *references])
+    if placed_after is not None:
+        from kam_musique_placed_chain import PROTOCOL as placement_protocol, placed_chain
+
+        assert publisher is not None
+        previous = read(placed_after)
+        assert previous["protocol"] == PROTOCOL and previous["source_member_sha256"] == member
+        previous_cases = previous["fixture"]["4096"]["questions"]
+        used_ids = {r["id"] for r in previous_cases}
+        used_docs = {d for r in previous_cases for d in (*r["support_ids"], *r["premise_source_ids"], r["foil_id"], *r["filler_ids"])}
+        ids |= used_ids
+        for row in rows:
+            if row["id"] in used_ids:
+                wordings.add(question_key(row["question"]))
+            for item in row["paragraphs"]:
+                doc = paragraph(item)
+                if doc["id"] in used_docs:
+                    blocked.update(doc_keys(doc))
     audit = work / "evidence-train-documents.json"
     match = read(audit)
     assert match["training_manifest_sha256"] == digest(train_path)
@@ -169,19 +186,28 @@ def prepare(root, work, source, native, references, *, publisher=None, dev=None)
                    "anchored_foil": group[1], "distractors": []}
             trial = bank_payload | {"cases": [raw]}
             pairs = {w: tokenize_retrieval(tokenizer, trial, 1, context=w) for w in LENGTHS}
-            annotation = bridge_cover(tokenizer, raw, pairs[LENGTHS[0]][0])
-            if not annotation["whole_mention_outside_first"]:
-                continue
-            intervention = editable(tokenizer, raw, {w: p[0] for w, p in pairs.items()})
-            if intervention is None:
-                continue
-            info, edited = intervention
+            examples = {w: p[0] for w, p in pairs.items()}
+            if placed_after is None:
+                annotation = bridge_cover(tokenizer, raw, pairs[LENGTHS[0]][0])
+                if not annotation["whole_mention_outside_first"]:
+                    continue
+                intervention = editable(tokenizer, raw, examples)
+                if intervention is None:
+                    continue
+                info, edited = intervention
+            else:
+                intervention = placed_chain(tokenizer, raw, examples)
+                if intervention is None:
+                    continue
+                aligned, info, edited = intervention
+                pairs = {w: (aligned[w], make[1]) for w, make in pairs.items()}
             joined[group].append((q, pairs, info, edited, margins))
             used.update(titles)
             seen.add(q["id"])
             seen_words.add(key)
     balanced = {depth: min(len(joined[g]) for g in GROUPS if g[0] == depth) for depth in (2, 4)}
-    out = work / ("musique-lexical-challenge-train-v2" if publisher else "musique-lexical-challenge-dev-v2")
+    name = "musique-lexical-challenge-train-v2" if publisher else "musique-lexical-challenge-dev-v2"
+    out = work / ("musique-placed-chain" if placed_after is not None else name)
     out.mkdir(exist_ok=True)
     status = {"protocol": PROTOCOL, "source_member_sha256": member, "publisher_split": split,
               "publisher_receipt_sha256": digest(publisher) if publisher else None, "native_fixture_sha256": digest(native),
@@ -191,6 +217,8 @@ def prepare(root, work, source, native, references, *, publisher=None, dev=None)
               "lexically_eligible": {str(k): len({item[0]["id"] for item in eligible[k]}) for k in GROUPS},
               "editable_and_title_disjoint": {str(k): len(joined[k]) for k in GROUPS},
               "count_per_link_by_depth": {str(d): n for d, n in balanced.items() if n >= MIN_PER_GROUP}}
+    if placed_after is not None:
+        status.update(protocol=placement_protocol, previous_challenge_sha256=digest(placed_after))
     write_json(out / "eligibility.json", status)
     print(status, flush=True)
     if not status["count_per_link_by_depth"]:
@@ -222,6 +250,7 @@ if __name__ == "__main__":
     cli.add_argument("references", type=Path, nargs=3)
     cli.add_argument("--publisher", type=Path)
     cli.add_argument("--dev-member", type=Path)
+    cli.add_argument("--placed-after", type=Path)
     a = cli.parse_args()
     assert (a.publisher is None) == (a.dev_member is None)
-    prepare(a.root, a.work, a.source, a.native, a.references, publisher=a.publisher, dev=a.dev_member)
+    prepare(a.root, a.work, a.source, a.native, a.references, publisher=a.publisher, dev=a.dev_member, placed_after=a.placed_after)
