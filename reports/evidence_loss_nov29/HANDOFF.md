@@ -117,6 +117,8 @@ The original 20-passage prompts limited the gain of widening the tail. The 256-q
 
 A fixed, label-free A/B offset fitted on 128 disjoint HotpotQA questions raised the 256-query window from **12.24% to 39.71%** both-orders accuracy on the frozen test, **+27.47 points [23.83, 31.25]**. Calibrated protected reached 39.19% and full Flash reached 51.04%. Mirrored accuracy was unchanged for every example. This captures a correctable output-slot preference and leaves the evidence-use conclusions to the matched interventions. [Independent offset and paired results](../../docs/research/RESPONSE_WINDOW_ANSWER_ORDER.md#held-out-calibration-result)
 
+The next independent open-answer test has sufficient source material. The exact tokenizer audit found **643 prior-unused 8K QASPER papers** with uniquely mapped open-answer support, **301** with multiple required annotated paragraphs among successfully mapped support sets, and **175** with native unanswerable questions. The protocol freezes the response windows, targets separate intact and native rejection metrics, and defines an evidence replacement diagnostic. No QASPER reader scores were generated in this feasibility audit. [Prospective scientific-paper test](../../docs/research/QASPER_OPEN_ANSWER_WINDOW.md)
+
 ## Runtime
 
 The matched RTX PRO 6000 training loops processed 9,271 and 9,201 input tokens/s for Flash control and evidence supervision, and 7,923 and 7,847 for protected control and evidence supervision. Peak allocation was approximately 31.25 GiB. The protected training path was slower at matched exposure. [Training throughput receipts](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)
