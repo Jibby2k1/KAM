@@ -41,6 +41,8 @@ Control and evidence arms saw the same ordered inputs within seed. The result in
 
 A subsequent lexical control recovered 75.78% on the fresh 8K HotpotQA panel from just the question and endpoint text, and 92.97% with the earlier passage. The same control reached 58.59% on MuSiQue with earlier text, below supervised Flash at 77.34%. [Lexical control and interpretation](ENDPOINT_SHORTCUT_BASELINE.md)
 
+A length-matched earlier-bridge edit retained a 36.81-point supervised protected advantage on the 8K HotpotQA diagnostic. That model’s increased earlier-bridge sensitivity on 8K MuSiQue remains uncertain. [Intervention and margin transfer](EVIDENCE_LOSS_MECHANISM.md)
+
 ## Held-out retrieval
 
 | Panel | Context | Train | Inference | Questions | Control | +Evidence | Paired effect, pp [95% CI] |
