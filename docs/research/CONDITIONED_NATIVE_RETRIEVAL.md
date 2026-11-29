@@ -1,0 +1,7 @@
+# Does conditioning a second retrieval step recover additional evidence?
+
+The blind four-passage selector found the first annotated hop on 74.14% of intact contexts, yet only 7.76% of complete cases kept all support. Use the published 116 native pools as a follow-up diagnostic. Retain the first BM25 result as the anchor and rerank the remaining candidates at the same four-passage budget. Compare with the exact locked blind result for every question before scoring the new route. [Native blind coverage](COMPACT_RETRIEVE_READ.md#frozen-cpu-retrieval)
+
+The second retrieval step adds at most eight train-IDF-weighted anchor cues that occur in another candidate. Fuse the direct and anchor-cue reciprocal ranks. An optional bonus uses a visible candidate title mentioned in the other excerpt. Choose both weights on the earlier disjoint MuSiQue fitting pool by all-support retention, then by joint recovery of the first two hops. Score the previously frozen 116 test pools after selecting this pair of weights. Use the same width cap and the same 3,430 train-only documents. Report first hop, second hop, both hops and all required support; also stratify by whether the first hop includes a visible link to the second title.
+
+Predefine a useful diagnostic effect of +5 points in full support retention with a positive paired family interval. This is a fixed-pool CPU retrieval experiment. The two-step route scores the already frozen natural candidate pools rather than searching the corpus, and no generator outcome enters selection.
