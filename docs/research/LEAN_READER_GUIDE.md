@@ -51,3 +51,15 @@ Lean proves that propagating whole candidate sets through finite ordered relatio
 For each of $m$ predeclared policies, suppose the validation loss is in $[0,1]$ on each of $n$ independent family draws, with a common mean per policy. Lean proves a two-sided Hoeffding bound and a union bound. With probability at least $1-2m e^{-2n\epsilon^2}$, a policy that beats a fixed comparator on validation has target expected loss at most $2(\epsilon+\delta)$ above that comparator. Here $\delta$ bounds the change in each policy's expected loss between validation and target populations. The policies may all use the same families, and one family loss can average its paired contexts and fixed seeds.
 
 If eight policies were compared on 48 independent families under zero shift, the 95% bound allows about 49 points of regret. It illustrates why a small calibration grid can give weak evidence even with a genuinely independent sample. The curated MuSiQue split does not establish that sampling premise or the population shift bound. [Finite-grid generalization proof](ValidationSelection.lean)
+
+## 9. How certified layer errors compose
+
+Let $b$ bound the difference between two inputs to a layer. If the reference layer changes by at most $L b$ locally and the alternative implementation differs from the reference by at most $e$ on that neighborhood, the next bound is $L b+e$. A residual path can increase the total gain to $1+L$. Lean proves this recurrence for a complete stack and requires each input budget to fit its layer's local radius. A strict shortlist score gap can supply a radius for staying on one hard route.
+
+For example, an input difference of 0.01 followed by gains 1.5 and 0.8 with additive errors 0.002 and 0.001 gives budgets 0.017 and 0.0146. With vocabulary margin sensitivity at most 3, every original winner margin above 0.0438 is preserved. This certificate still needs valid layer gains, neighborhoods and implementation errors. [Layer recurrence and stable decision](LayerErrorCertificate.lean)
+
+## 10. When evidence supervision can preserve task-loss descent
+
+For task gradient $g$, remove any component of the auxiliary update that opposes $g$. Clip the result to a norm of at most $C\|g\|$. In the exact gradient step, the resulting auxiliary direction has nonnegative inner product with $g$ and the total step direction has norm at most $(1+C)\|g\|$. If the task loss admits a local quadratic upper bound with curvature $L$ and the step size obeys $L\eta(1+C)^2\leq1$, Lean verifies a task-loss decrease of at least $\eta\|g\|^2/2$. With a fixed positive step size and a lower-bounded loss, the smallest squared gradient in the first $T$ steps is at most $2(f_0-f_{\min})/(\eta T)$, and the squared gradients converge to zero.
+
+This describes a deterministic full-gradient update with that curvature bound. It provides a training rule to test and a reason to log gradient alignment and scale. Generalization, training-time behavior of AdamW and the suitability of the auxiliary objective still need experiment. [Compatible clipped update and convergence](AuxiliaryGradient.lean)
