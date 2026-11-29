@@ -13,3 +13,14 @@ A descriptive replay diagnoses the remaining limit after the frozen test decisio
 ## Frozen development choice
 
 The 48-question development set yielded 0.69% joint exact success (one of 144 paired seed-question outcomes) at every cutoff. The prespecified tie-break selected +10 logits. It had 5.56% intact exact match and 0.69% incomplete rejection. Different thresholds substantially changed abstention without solving more pairs. The held-out evaluation uses +10 as frozen. [Exact choice and grid results](../../results/general_benchmarks_evidence_loss/abstention-threshold-choice.json) · [Numeric development receipts](../../results/general_benchmarks_evidence_loss/abstention-threshold-dev-outcomes.json.gz)
+
+## Held-out HPG results
+
+| 8K protected panel | Ordinary balanced joint | Frozen cutoff joint | Intact EM, ordinary → cutoff | Incomplete exact rejection, ordinary → cutoff |
+| --- | ---: | ---: | ---: | ---: |
+| Native 116 pairs | 3.45% | 0.00% | 6.32% → 12.64% | 83.62% → 0.57% |
+| Clean deletion 36 pairs | 7.41% | 0.00% | 25.93% → 39.81% | 67.59% → 0.00% |
+
+The native joint change was **−3.45 points [−5.88, −1.42]**, with all three seeds negative. Intact EM versus the answer-only control improved by 1.15 points [−2.50, 5.01] and cleared its own guardrail. Joint correction failed. The test choice remains the one frozen from the independent development set.
+
+The exact retrospective native ceiling for any shared cutoff was **4.89%** joint. Allowing a separate cutoff for every seed-question outcome raises the ceiling to **9.20%**, and the alternate decoder's own intact EM limits it to **12.64%**. The clean deletion panel's corresponding ceilings were 8.33%, 27.78% and 39.81%. These ceilings use test labels only to diagnose this decoder and score. They show that tuning a shared first-token cutoff could never supply the predeclared +5-point native gain over 3.45%. [Full matched outcomes](../../results/general_benchmarks_evidence_loss/abstention-threshold-summary.json) · [Numeric provenance](../../results/general_benchmarks_evidence_loss/abstention-threshold-outcomes.json.gz) · [Exact ceiling proof](AbstentionThreshold.lean)

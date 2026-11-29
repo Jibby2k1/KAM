@@ -39,3 +39,9 @@ Lean proves this characterization including the case where the alternate decoder
 For a finite table of strictly positive attention probabilities $P_{ij}$, choose a reference key $r$ and form the matrix $L_{ij}=\log(P_{ij}/P_{ir})$. Row softmax of $L$ recovers $P$. If queries and keys are free embeddings of width $d$, then $L_{ij}=q_i\cdot(k_j-k_r)$ gives $\operatorname{rank}(L)\le d$. In the other direction, choosing a basis for the column space of $L$ gives a factorization at exactly $\operatorname{rank}(L)$ dimensions. Lean proves both directions and independence of the chosen reference key.
 
 For example, the probability rows $(1/4,1/2,1/4)$ and $(1/4,1/4,1/2)$ give log-odds rows $(0,\log 2,0)$ and $(0,0,\log 2)$ relative to the first key. They require width two. The proof allows free embeddings for the finite table. A fixed encoder and learned projection must produce those embeddings, which is where the additive binding limitation in the first example can arise. [Exact width theorem](AttentionGeometry.lean)
+
+## 7. How a complete evidence chain can resolve an ambiguous alias
+
+Suppose the first relation leaves possible entities $\{A,B\}$. The next required relation is available only for $B$ and gives answer $C$. Keeping both candidates until the second relation leaves the unique endpoint $C$. A local read cannot certify one alias from its candidate set, and choosing $A$ loses the path.
+
+Lean proves that propagating whole candidate sets through finite ordered relations returns exactly the endpoints with a complete path. If the reference graph has one endpoint, removing edges can preserve that answer or force abstention. The answer survives precisely when a complete path survives. These guarantees start from supplied relations. Whether a text model extracts sound edges and captures real ambiguity needs separate measurement. [Composition and ambiguity proofs](EvidenceComposition.lean)

@@ -523,3 +523,7 @@ Blind BM25 improved native 1K protected joint correctness over first-four by **6
 On the 116 native MuSiQue pairs at 8K, protected balanced generation reached **3.45% joint**, versus **1.72%** without auxiliary loss and **0.00%** with answer-only. It missed the native transfer gate. The balanced fit rejected **83.62%** of incomplete contexts and **78.16%** of intact contexts. [Matched native free generation](NATIVE_GENERATION_TRANSFER.md#protected-hpg-results)
 
 On the same native data, a linear classifier on frozen 8K response states gave **58.91%** protected within-pair rank versus **54.17%** for the first abstention token, a **+4.74-point [−0.69, 10.03]** change that missed the primary criterion. The corresponding Flash rank was **77.30%** versus **71.84%**. [Frozen-state probe](FROZEN_SUFFIX_PROBE.md#matched-hpg-results)
+
+A fixed abstention cutoff calibrated on 48 separate pairs raised native intact EM from **6.32% to 12.64%** and reduced incomplete rejection from **83.62% to 0.57%**. Joint accuracy fell from **3.45% to 0.00%**. The exact retrospective common-cutoff ceiling was **4.89% joint**. [Frozen cutoff and formal ceiling](ABSTENTION_THRESHOLD_DECODING.md#held-out-hpg-results)
+
+Both annotated 1K and original 8K protected prompts retained every intact candidate witness on all 116 pairs. The 1K annotated version scored **27.30% vs 6.32%** intact EM and **17.53% vs 3.45%** joint exact. Context length, distractors and placement vary together. [Matched witness audit](NATIVE_DISPLAYED_WITNESSES.md#held-out-native-replay)

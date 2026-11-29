@@ -60,7 +60,7 @@ def select(row,displayed,status,fit):
 
 
 def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-retrieve-read",
-            protocol=PROTOCOL, extra=None):
+            protocol=PROTOCOL, extra=None, encode_candidates=None):
     base=work/"native-sufficiency-broad"
     train,heldout=base/"fit",base/"test"
     fit_path,eval_path,raw_path=train/"manifest.json",heldout/"manifest.json",heldout/"native-pairs.json"
@@ -83,6 +83,10 @@ def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-re
 
     def encode(text):
         return tokenizer.encode(text,add_special_tokens=False)
+
+    if encode_candidates is None:
+        def encode_candidates(encode, passages):
+            return encode("Candidate passages:\n\n" + "\n\n".join(passages))
 
     def excerpt(doc):
         return tokenizer.decode(encode(display(doc))[:cap])
@@ -133,7 +137,7 @@ def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-re
                     assert selected==available
                 coverage[status][mode]={"r1":row["support_ids"][0] in selected,"all":selected==wanted,
                                              "available":len(available),"retained":len(selected)}
-                body=encode("Candidate passages:\n\n"+"\n\n".join(shown[i] for i in ids))
+                body=encode_candidates(encode,[shown[i] for i in ids])
                 filler=WIDTH-DECODE_CAP-len(prefix)-len(suffix)-len(body)
                 assert filler>len(encode("Additional reference passages:\n\n"))
                 ids_full=prefix+fill[:filler]+body+suffix
