@@ -323,6 +323,8 @@ In simultaneous groups of eight 8K requests, protected margin gating raised thro
 
 The corrected BF16 SwiGLU fusion passed **587,520 bitwise cases per shape** and matched all sampled model activations and logits. It reduced warmed full-model median prefill by **1.98–2.45%** across Flash and protected at batch sizes one and four and both widths, with approximately **6.8% higher incremental peak allocation**. [Fusion results](EVIDENCE_SYSTEM_DIAGNOSTICS.md#corrected-small-magnitude-branch)
 
+On **66 native MuSiQue-Full answerability pairs** spanning two through four hops, 8K protected balanced accuracy was **50.25% → 49.24%** after endpoint supervision (−1.01 points [−2.91, +0.77]). At 8K the fitted model correctly identified 98.48% of supported versions and 0.00% of incomplete versions. Flash measured 49.49% → 47.73% balanced accuracy. [Native-pair metrics at 4K and 8K](MUSIQUE_NATIVE_ANSWERABILITY.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

@@ -11,3 +11,7 @@ The primary routing diagnostic is the change in shifted 8K bridge-hit fraction r
 ## Input audit
 
 HPG CPU job 53270716 verified all 128 original training questions, both A/B orders and each allowed shift. Every new input preserved the exact token multiset and endpoint suffix. The original anchor block labels agreed with the independent earlier audit. Lean verifies the token permutation, the unchanged query and suffix, and the new evidence offset under the supplied segmentation. [Exact relocation proof](TokenRelocation.lean) [Frozen token spans and seed assignments](../../results/general_benchmarks_evidence_loss/route-position-training.json)
+
+## Training-only position control
+
+Exhaustive enumeration of fixed five-block subsets hits 128 of 128 original training questions using only four distinct positions. Under the frozen varied placements, the best shared five-block mask hits 63, 61 and 62 of 128 questions in the three seed assignments, respectively. The singleton empirical entropy over 119 questions rises from 0.954 nats to 2.635, 2.661 and 2.637 nats. Lean verifies that entropy is the minimum expected cross-entropy for a fixed predictor on these singleton labels. This static routing reference shares one mask across all questions and heads. It does not bound a head- or content-dependent router, or loss on targets spanning multiple blocks. [Proof](PositionalLoss.lean) · [Exact train-only audit](../../results/general_benchmarks_evidence_loss/route-position-prior.json)

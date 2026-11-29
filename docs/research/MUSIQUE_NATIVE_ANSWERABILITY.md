@@ -11,3 +11,16 @@ Use the same two labels in mirrored A/B order to detect whether each input conta
 ## Frozen HPG fixture
 
 The tokenizer audit in CPU job 53269745 retained 22 pairs at each depth, 66 pairs in 63 question families. The paired native contexts shared a median of 18, 17 and 15 documents at two, three and four hops. The four-hop overlap ranged from 6 to 17. The panel therefore supports a native-label recognition comparison across depth. Differences in the rest of the natural contexts may contribute to depth effects. [CPU source eligibility](../../results/general_benchmarks_evidence_loss/mu-native-source-eligibility.json) · [Visible-support gate](../../results/general_benchmarks_evidence_loss/mu-native-input-eligibility.json) · [Frozen manifest](../../results/general_benchmarks_evidence_loss/mu-native-answerability-manifest.json)
+
+## Matched HPG results
+
+| Inference | Balanced accuracy, control → endpoint CE | Paired effect, points [95% interval] | Both versions correct | Within-question ranking |
+| --- | ---: | ---: | ---: | ---: |
+| 4K Flash | 49.49% → 48.74% | −0.76 [−6.57, +5.03] | 20.71% → 11.11% | 54.29% → 55.56% |
+| 4K protected | 50.51% → 51.26% | +0.76 [−4.36, +5.99] | 15.66% → 13.13% | 55.05% → 50.00% |
+| 8K Flash | 49.49% → 47.73% | −1.77 [−4.52, +0.78] | 0.00% → 3.03% | 44.70% → 51.77% |
+| 8K protected | 50.25% → 49.24% | −1.01 [−2.91, +0.77] | 2.02% → 0.00% | 42.68% → 43.94% |
+
+At 8K under protected inference, the supervised checkpoint identified 98.48% of supported versions and 0.00% of incomplete versions, averaged over the three seeds. Its AUROC ranged from 0.437 to 0.490. The three two-, three- and four-hop balanced accuracies were 50.00%, 49.24% and 48.48%. Flash at 8K also favored the supported label, recognizing 90.40% of supported versions and 5.05% of incomplete versions after supervision. The rank metrics show little separation on this panel even when the decision threshold can vary. The HotpotQA supervision improved endpoint choice on its original task, with balanced sufficiency near chance here under both attention policies.
+
+HPG jobs 53266052, 53267683, 53273975, 53273974 and 53273758 completed the six evaluations. [Results by depth, class and seed](../../results/general_benchmarks_evidence_loss/mu-native-answerability-summary.json) · [Original receipts](../../results/general_benchmarks_evidence_loss/mu-native-answerability-outcomes.json.gz)
