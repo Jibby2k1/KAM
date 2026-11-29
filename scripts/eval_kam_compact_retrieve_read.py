@@ -19,7 +19,7 @@ from prepare_kam_musique_answerability import CLASSES
 
 
 @torch.inference_mode()
-def run(root,source,work,index,shard):
+def run(root,source,work,index,shard,policy=None):
     assert torch.cuda.get_device_name()==GPU
     name,model,stack,attention,fit=load_trained(root,source,work,index)
     tokenizer,lock=load_locked_tokenizer(root)
@@ -40,11 +40,13 @@ def run(root,source,work,index,shard):
         data=read(path)
         assert [(r["id"],r["status"]) for r in data]==expect
         with attention.installed():
-            outcome[selection]={policy:evaluate(model,stack,attention,tokenizer,data[first:last],policy,WIDTH)
-                                for policy in ARMS}
+            outcome[selection]={mode:evaluate(model,stack,attention,tokenizer,data[first:last],mode,WIDTH)
+                                for mode in ((policy,) if policy else ARMS)}
     identity=fit | {"fit_protocol":fit["protocol"],"protocol":PROTOCOL,
         "test_fixture_sha256":digest(fixture),"width":WIDTH,"shard":shard,"batch":BATCH,"decode_cap":DECODE_CAP}
-    write_json(work/f"compact-retrieve-read-eval-{name}-{shard}.json",identity | {"results":outcome})
+    suffix=f"-{policy}" if policy else ""
+    write_json(work/f"compact-retrieve-read-eval-{name}-{shard}{suffix}.json",identity |
+               {"results":outcome,"split_policy":policy})
 
 
 if __name__=="__main__":
@@ -53,5 +55,6 @@ if __name__=="__main__":
         p.add_argument(k,type=Path)
     p.add_argument("index",type=int,choices=range(len(RUNS)))
     p.add_argument("shard",type=int,choices=range(len(CHUNKS)))
+    p.add_argument("--policy",choices=ARMS)
     a=p.parse_args()
-    run(a.root,a.source,a.work,a.index,a.shard)
+    run(a.root,a.source,a.work,a.index,a.shard,a.policy)

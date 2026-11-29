@@ -53,7 +53,15 @@ def receipts(work,manifest):
     return keys, records, hashes
 
 
-def summarize_panels(work,manifest,keys,hashes,*,native=False):
+def split_policy_receipts(path, policies):
+    if path.is_file():
+        yield path, None
+    else:
+        for policy in policies:
+            yield path.with_name(f"{path.stem}-{policy}.json"), policy
+
+
+def summarize_panels(work,manifest,keys,hashes,policies,*,native=False):
     spec=read(manifest)
     cases=spec["cases"]
     contexts={NATIVE_WIDTH:CHUNKS} if native else PORTIONS
@@ -71,30 +79,34 @@ def summarize_panels(work,manifest,keys,hashes,*,native=False):
     for width,spans in contexts.items():
         scored={}
         for (seed,arm),fit in keys.items():
-            grouped={policy:[] for policy in ARMS}
+            grouped={policy:[] for policy in policies}
             for shard,(start,end) in enumerate(spans):
                 path=work/(f"native-generation-eval-{seed}-{arm}-{shard}.json" if native else
                            f"answer-abstention-eval-{seed}-{arm}-{width}-{shard}.json")
-                data=read(path)
-                hashes[path.stem]=digest(path)
-                assert all(data[k]==v for k,v in fit.items() if k!="protocol")
-                assert data["protocol"]==(NATIVE if native else PROTOCOL)
-                if native:
-                    assert data["fit_protocol"]==PROTOCOL
-                assert (data["test_fixture_sha256"],data["shard"],data["width"],data["decode_cap"],data["batch"])==(
-                    digest(manifest),shard,width,24,4)
-                assert set(data["results"])==set(ARMS)
-                for policy,row in data["results"].items():
-                    lines=row["records"]
-                    assert [(r["id"],r["status"]) for r in lines]==expected[start:end]
-                    assert row["exact_future_mutation_logits"]==513024
-                    assert len(row["elapsed_seconds_by_batch"])*4==len(lines)
-                    grouped[policy].extend(lines)
+                for receipt,policy_hint in split_policy_receipts(path,policies):
+                    data=read(receipt)
+                    hashes[receipt.stem]=digest(receipt)
+                    assert all(data[k]==v for k,v in fit.items() if k!="protocol")
+                    assert data["protocol"]==(NATIVE if native else PROTOCOL)
+                    assert data.get("split_policy")==policy_hint
+                    if native:
+                        assert data["fit_protocol"]==PROTOCOL
+                    assert (data["test_fixture_sha256"],data["shard"],data["width"],data["decode_cap"],data["batch"])==(
+                        digest(manifest),shard,width,24,4)
+                    assert set(data["results"])==({policy_hint} if policy_hint else set(ARMS))
+                    for policy,row in data["results"].items():
+                        if policy not in grouped:
+                            continue
+                        lines=row["records"]
+                        assert [(r["id"],r["status"]) for r in lines]==expected[start:end]
+                        assert row["exact_future_mutation_logits"]==513024
+                        assert len(row["elapsed_seconds_by_batch"])*4==len(lines)
+                        grouped[policy].extend(lines)
             for policy,table in grouped.items():
                 assert len(table)==len(expected)
                 scored[seed,arm,policy]=metrics(table)
         results[str(width)]={}
-        for policy in ARMS:
+        for policy in policies:
             results[str(width)][policy]={}
             for cohort,mask in masks.items():
                 values={arm:{k:np.stack([scored[s,arm,policy][k][mask] for s in SEEDS])
@@ -130,7 +142,9 @@ def language_results(work,keys,hashes):
                        for arm in OBJECTIVES} for policy in ARMS} for w in ("4096","8192")}
 
 
-def summarize(work,*,native=False):
+def summarize(work,*,native=False,protected_only=False):
+    assert native or not protected_only
+    policies=("protected",) if protected_only else ARMS
     fixture=work/"answer-abstention-fit"/"manifest.json"
     keys,training,hashes=receipts(work,fixture)
     target=work/("native-generation" if native else "candidate-free-deletion")/"manifest.json"
@@ -140,7 +154,7 @@ def summarize(work,*,native=False):
         assert read(target)["native_manifest_sha256"]==fit["reference_sha256"]["native"]
     else:
         assert fit["reference_sha256"]["exact"]==digest(target)
-    results=summarize_panels(work,target,keys,hashes,native=native)
+    results=summarize_panels(work,target,keys,hashes,policies,native=native)
     primary=results["8192"]["protected"]["all" if native else "clean"]["effects"]
     accepted=all(
         row["pair_correct"]["mean_delta"]>=.05 and row["pair_correct"]["paired_family_bootstrap95_given_seeds"][0]>0.
@@ -162,5 +176,6 @@ if __name__=="__main__":
     parser.add_argument("work",type=Path)
     parser.add_argument("output",type=Path)
     parser.add_argument("--native",action="store_true")
+    parser.add_argument("--protected-only",action="store_true")
     argv=parser.parse_args()
-    write_json(argv.output,summarize(argv.work,native=argv.native))
+    write_json(argv.output,summarize(argv.work,native=argv.native,protected_only=argv.protected_only))

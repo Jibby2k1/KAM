@@ -19,7 +19,7 @@ from prepare_kam_native_generation import CHUNKS, PROTOCOL, WIDTH
 
 
 @torch.inference_mode()
-def run(root, source, work, index, shard):
+def run(root, source, work, index, shard, policy=None):
     assert torch.cuda.get_device_name()==GPU
     name,model,stack,attention,fit=load_trained(root,source,work,index)
     tokenizer,lock=load_locked_tokenizer(root)
@@ -37,10 +37,13 @@ def run(root, source, work, index, shard):
     rows=samples[first:last]
     assert len(rows)%BATCH==0
     with attention.installed():
-        output={mode:evaluate(model,stack,attention,tokenizer,rows,mode,WIDTH) for mode in ARMS}
+        output={mode:evaluate(model,stack,attention,tokenizer,rows,mode,WIDTH)
+                for mode in ((policy,) if policy else ARMS)}
     identity=fit | {"fit_protocol":fit["protocol"],"protocol":PROTOCOL,
           "test_fixture_sha256":digest(fixture),"width":WIDTH,"shard":shard,"batch":BATCH,"decode_cap":DECODE_CAP}
-    write_json(work/f"native-generation-eval-{name}-{shard}.json",identity | {"results":output})
+    suffix=f"-{policy}" if policy else ""
+    write_json(work/f"native-generation-eval-{name}-{shard}{suffix}.json",identity |
+               {"results":output,"split_policy":policy})
 
 
 if __name__=="__main__":
@@ -49,5 +52,6 @@ if __name__=="__main__":
         p.add_argument(name,type=Path)
     p.add_argument("index",type=int,choices=range(len(RUNS)))
     p.add_argument("shard",type=int,choices=range(len(CHUNKS)))
+    p.add_argument("--policy",choices=ARMS)
     a=p.parse_args()
-    run(a.root,a.source,a.work,a.index,a.shard)
+    run(a.root,a.source,a.work,a.index,a.shard,a.policy)

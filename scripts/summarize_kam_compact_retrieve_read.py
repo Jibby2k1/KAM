@@ -10,7 +10,7 @@ from kam_math_kl_protocol import write_json
 from kam_paired_evidence_metrics import continuous_interval
 from prepare_kam_compact_retrieve_read import CHUNKS, MODES, PROTOCOL, WIDTH
 from prepare_kam_evidence_loss import read
-from summarize_kam_answer_abstention_fit import ARMS, GROUNDED, OBJECTIVES, receipts
+from summarize_kam_answer_abstention_fit import ARMS, GROUNDED, OBJECTIVES, receipts, split_policy_receipts
 from summarize_kam_candidate_free_deletion import metrics
 
 
@@ -45,7 +45,8 @@ def coverage(spec):
     return output
 
 
-def summarize(work):
+def summarize(work,*,protected_only=False):
+    policies=("protected",) if protected_only else ARMS
     manifest=work/"compact-retrieve-read"/"manifest.json"
     original=work/"native-generation"/"manifest.json"
     fitted=work/"answer-abstention-fit"/"manifest.json"
@@ -61,24 +62,28 @@ def summarize(work):
     fit,_,hashes=receipts(work,fitted)
     decoded,timing={},{}
     for (seed,arm),key in fit.items():
-        values={(mode,policy):[] for mode in MODES for policy in ARMS}
+        values={(mode,policy):[] for mode in MODES for policy in policies}
         wall={k:[] for k in values}
         for shard,(first,last) in enumerate(CHUNKS):
             path=work/f"compact-retrieve-read-eval-{seed}-{arm}-{shard}.json"
-            raw=read(path)
-            hashes[path.stem]=digest(path)
-            assert all(raw[k]==v for k,v in key.items() if k!="protocol")
-            assert raw["fit_protocol"]==key["protocol"] and raw["protocol"]==PROTOCOL
-            assert (raw["test_fixture_sha256"],raw["shard"],raw["width"],raw["decode_cap"],raw["batch"])==(
-                digest(manifest),shard,WIDTH,24,4)
-            assert set(raw["results"])==set(MODES)
-            for mode,policies in raw["results"].items():
-                assert set(policies)==set(ARMS)
-                for policy,row in policies.items():
-                    assert row["exact_future_mutation_logits"]==513024
-                    assert [(r["id"],r["status"]) for r in row["records"]]==expected[first:last]
-                    values[mode,policy].extend(row["records"])
-                    wall[mode,policy].extend(row["elapsed_seconds_by_batch"])
+            for receipt,policy_hint in split_policy_receipts(path,policies):
+                raw=read(receipt)
+                hashes[receipt.stem]=digest(receipt)
+                assert all(raw[k]==v for k,v in key.items() if k!="protocol")
+                assert raw["fit_protocol"]==key["protocol"] and raw["protocol"]==PROTOCOL
+                assert raw.get("split_policy")==policy_hint
+                assert (raw["test_fixture_sha256"],raw["shard"],raw["width"],raw["decode_cap"],raw["batch"])==(
+                    digest(manifest),shard,WIDTH,24,4)
+                assert set(raw["results"])==set(MODES)
+                for mode,readers in raw["results"].items():
+                    assert set(readers)==({policy_hint} if policy_hint else set(ARMS))
+                    for policy,row in readers.items():
+                        if policy not in policies:
+                            continue
+                        assert row["exact_future_mutation_logits"]==513024
+                        assert [(r["id"],r["status"]) for r in row["records"]]==expected[first:last]
+                        values[mode,policy].extend(row["records"])
+                        wall[mode,policy].extend(row["elapsed_seconds_by_batch"])
         for mode,policy in values:
             assert len(values[mode,policy])==232 and len(wall[mode,policy])==58
             decoded[seed,arm,mode,policy]=metrics(values[mode,policy])
@@ -86,7 +91,7 @@ def summarize(work):
     outcomes={}
     for arm in OBJECTIVES:
         out={}
-        for policy in ARMS:
+        for policy in policies:
             tables={}
             for label,mask in subsets(cases).items():
                 values={mode:{k:np.stack([decoded[s,arm,mode,policy][k][mask] for s in SEEDS])
@@ -112,5 +117,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("work",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--protected-only",action="store_true")
     a=p.parse_args()
-    write_json(a.output,summarize(a.work))
+    write_json(a.output,summarize(a.work,protected_only=a.protected_only))
