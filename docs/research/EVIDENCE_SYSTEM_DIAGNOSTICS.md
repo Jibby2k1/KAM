@@ -28,6 +28,17 @@ The isolated GPU activation repeated the same 508 failures before the product. E
 
 The follow-up directly rounds half of the raw magnitude for the two affected exponent classes and retains the input sign. Lean proves the integer operation rounds to the nearest magnitude with ties to even, and bounds the output by the smallest normal endpoint. The GPU gate now checks every finite BF16 gate encoding against nine fixed multipliers before measuring full-model latency. It also repeats the natural activation and output-logit comparisons. [Integer rounding proof](TinyRounding.lean) · [Corrected benchmark](../../scripts/benchmark_kam_fused_swiglu.py)
 
+The corrected path reproduced all 587,520 finite-gate and fixed-multiplier cases per shape and every sampled activation at layers 0, 16 and 31. All 128 audited output logits matched across shape and attention-policy cells. This passed the expanded gate and enabled the synchronized full-model comparison with the separately rounded PyTorch reference.
+
+| Batch and width | Flash p50, separate → fused | Protected p50, separate → fused | Incremental peak allocation growth |
+| --- | ---: | ---: | ---: |
+| 1 × 4K | 197.30 → 192.77 ms | 188.75 → 184.13 ms | +6.82% |
+| 4 × 4K | 836.04 → 818.00 ms | 807.60 → 790.71 ms | +6.85% |
+| 1 × 8K | 448.25 → 438.91 ms | 406.10 → 397.76 ms | +6.84% |
+| 4 × 8K | 1,776.99 → 1,741.39 ms | 1,620.36 → 1,588.32 ms | +6.86% |
+
+Median prefill decreased 1.98–2.45% and p95 decreased 1.91–2.29%. The extra output buffer is a candidate source of the allocation increase. An independent trial will test overwriting the ephemeral gate tensor under the same parity contract. HPG jobs 53267683, 53274861 and 53270971 completed the corrected comparisons. [Expanded audit and timing summary](../../results/general_benchmarks_evidence_loss/fused-swiglu-corrected-summary.json) · [Original receipts](../../results/general_benchmarks_evidence_loss/fused-swiglu-corrected-outcomes.json.gz)
+
 ## When exact SiLU expressivity survives finite precision
 
 Lean proves that four bias-free SiLU units compute the sign of the interaction of two real cues. The measured numerical check covers 3,300 signed pairs of power-of-two magnitudes on CPU and on RTX PRO 6000.

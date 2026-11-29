@@ -321,6 +321,8 @@ On the second 2Wiki panel, moving the same annotated bridge 512 tokens reduced r
 
 In simultaneous groups of eight 8K requests, protected margin gating raised throughput **1.23 → 1.88 requests/s**, reduced p95 **6.51 → 4.98 seconds**, and halved incremental peak allocation from 14.57 to 7.29 GiB versus full mirroring. At batch one, a matched Flash second pass increased the protected gate's p95 from 827.02 to 868.45 ms. [Batched serving](EVIDENCE_BATCHED_SERVING.md#measured-hpg-serving-results) · [Mixed-runtime timing](EVIDENCE_CROSS_RUNTIME_FALLBACK.md#measured-single-request-result) With eight simultaneous requests, the same protected-first gate with Flash reruns retained **1.83 requests/s** and **5.19 s p95**, compared with **1.87** and **5.03 s** with protected reruns. [Mixed-runtime batching](EVIDENCE_CROSS_RUNTIME_FALLBACK.md#measured-mixed-runtime-batching)
 
+The corrected BF16 SwiGLU fusion passed **587,520 bitwise cases per shape** and matched all sampled model activations and logits. It reduced warmed full-model median prefill by **1.98–2.45%** across Flash and protected at batch sizes one and four and both widths, with approximately **6.8% higher incremental peak allocation**. [Fusion results](EVIDENCE_SYSTEM_DIAGNOSTICS.md#corrected-small-magnitude-branch)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

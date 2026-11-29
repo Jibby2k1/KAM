@@ -1,0 +1,292 @@
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Module.BigOperators
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-!
+### Score perturbations on a common finite attention support
+
+The premise bounds the *real* scores on an identical nonempty key set. It
+can be supplied by a numerical or representation bound. Values are held
+fixed in the final read error statement.
+-/
+
+namespace KAM.SoftmaxStability
+
+open scoped BigOperators
+
+noncomputable def partition {I : Type*} (keys : Finset I) (score : I → ℝ) : ℝ :=
+  ∑ i ∈ keys, Real.exp (score i)
+
+noncomputable def probability {I : Type*} (keys : Finset I) (score : I → ℝ) (i : I) : ℝ :=
+  Real.exp (score i) / partition keys score
+
+theorem partition_positive {I : Type*} (keys : Finset I) (score : I → ℝ) (nonempty : keys.Nonempty) :
+    0 < partition keys score := by
+  unfold partition
+  exact Finset.sum_pos (fun i _ => Real.exp_pos (score i)) nonempty
+
+theorem probability_normalized {I : Type*} (keys : Finset I) (score : I → ℝ) (nonempty : keys.Nonempty) :
+    (∑ i ∈ keys, probability keys score i) = 1 := by
+  simp only [probability, div_eq_mul_inv, ← Finset.sum_mul]
+  exact mul_inv_cancel₀ (partition_positive keys score nonempty).ne'
+
+theorem partition_lower {I : Type*} (keys : Finset I) (before after : I → ℝ) (ε : ℝ)
+    (bound : ∀ i ∈ keys, |after i - before i| ≤ ε) :
+    Real.exp (-ε) * partition keys before ≤ partition keys after := by
+  unfold partition
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  rw [← Real.exp_add]
+  apply Real.exp_le_exp.mpr
+  linarith [(abs_le.mp (bound i hi)).1]
+
+/-- A uniform score perturbation yields an explicit row probability ratio bound. -/
+theorem probability_ratio_upper {I : Type*} (keys : Finset I) (before after : I → ℝ) (ε : ℝ)
+    (nonempty : keys.Nonempty) (bound : ∀ i ∈ keys, |after i - before i| ≤ ε) {i : I} (hi : i ∈ keys) :
+    probability keys after i ≤ Real.exp (2 * ε) * probability keys before i := by
+  have numerator : Real.exp (after i) ≤ Real.exp ε * Real.exp (before i) := by
+    rw [← Real.exp_add]
+    exact Real.exp_le_exp.mpr (by linarith [(abs_le.mp (bound i hi)).2])
+  have denom := partition_lower keys before after ε bound
+  have denomPos := mul_pos (Real.exp_pos (-ε)) (partition_positive keys before nonempty)
+  unfold probability
+  calc
+    _ ≤ (Real.exp ε * Real.exp (before i)) / partition keys after :=
+        div_le_div_of_nonneg_right numerator (partition_positive keys after nonempty).le
+    _ ≤ (Real.exp ε * Real.exp (before i)) / (Real.exp (-ε) * partition keys before) :=
+        div_le_div_of_nonneg_left (by positivity) denomPos denom
+    _ = _ := by
+      rw [Real.exp_neg, two_mul, Real.exp_add, div_eq_mul_inv, mul_inv_rev, inv_inv, div_eq_mul_inv]
+      ring
+
+theorem symmetric_ratio_controls_difference (p q scale : ℝ) (atLeastOne : 1 ≤ scale)
+    (pq : p ≤ scale * q) (qp : q ≤ scale * p) :
+    |p - q| ≤ (scale - 1)/(scale + 1) * (p + q) := by
+  rw [div_mul_eq_mul_div]
+  apply (le_div_iff₀ (by linarith : 0 < scale + 1)).mpr
+  by_cases side : 0 ≤ p - q
+  · rw [abs_of_nonneg side]
+    nlinarith [pq]
+  · rw [abs_of_neg (lt_of_not_ge side)]
+    nlinarith [qp]
+
+noncomputable def driftFactor (ε : ℝ) : ℝ := (Real.exp (2*ε)-1) / (Real.exp (2*ε)+1)
+
+/-- The row's total absolute probability change is bounded independently of key count. -/
+theorem row_change_bound {I : Type*} (keys : Finset I) (before after : I → ℝ) (ε : ℝ)
+    (nonempty : keys.Nonempty) (nonnegative : 0 ≤ ε)
+    (bound : ∀ i ∈ keys, |after i - before i| ≤ ε) :
+    (∑ i ∈ keys, |probability keys after i - probability keys before i|) ≤ 2 * driftFactor ε := by
+  have flipped : ∀ i ∈ keys, |before i - after i| ≤ ε := by
+    intro i hi
+    rw [abs_sub_comm]
+    exact bound i hi
+  have scale : 1 ≤ Real.exp (2*ε) := by
+    rw [← Real.exp_zero]
+    apply Real.exp_le_exp.mpr
+    positivity
+  calc
+    _ ≤ ∑ i ∈ keys, driftFactor ε * (probability keys after i + probability keys before i) := by
+      apply Finset.sum_le_sum
+      intro i mi
+      exact symmetric_ratio_controls_difference _ _ _ scale
+        (probability_ratio_upper keys before after ε nonempty bound mi)
+        (probability_ratio_upper keys after before ε nonempty flipped mi)
+    _ = _ := by
+      rw [← Finset.mul_sum, Finset.sum_add_distrib, probability_normalized keys after nonempty,
+        probability_normalized keys before nonempty]
+      ring
+
+theorem absolute_deviation_chord (lower upper center weight : ℝ)
+    (h₁ : lower ≤ center) (h₂ : center ≤ upper) (h₃ : lower ≤ weight) (h₄ : weight ≤ upper) :
+    (upper-lower) * |weight-center| ≤
+      (upper-weight)*(center-lower) + (weight-lower)*(upper-center) := by
+  by_cases h : 0 ≤ weight-center
+  · rw [abs_of_nonneg h]
+    nlinarith [mul_nonneg (sub_nonneg.mpr h₄) (sub_nonneg.mpr h₁)]
+  · rw [abs_of_neg (lt_of_not_ge h)]
+    nlinarith [mul_nonneg (sub_nonneg.mpr h₃) (sub_nonneg.mpr h₂)]
+
+theorem expected_deviation_bound {I : Type*} (keys : Finset I) (mass weight : I → ℝ)
+    (lower upper center : ℝ) (norm : (∑ i ∈ keys, mass i) = 1)
+    (mean : (∑ i ∈ keys, mass i * weight i) = center)
+    (h₁ : lower ≤ center) (h₂ : center ≤ upper)
+    (range : ∀ i ∈ keys, lower ≤ weight i ∧ weight i ≤ upper)
+    (nonnegative : ∀ i ∈ keys, 0 ≤ mass i) :
+    (upper-lower)*(∑ i ∈ keys, mass i*|weight i-center|) ≤ 2*(upper-center)*(center-lower) := by
+  have upperMean : (∑ i ∈ keys, mass i*(upper-weight i)) = upper-center := by
+    simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, norm, mean, one_mul]
+  have lowerMean : (∑ i ∈ keys, mass i*(weight i-lower)) = center-lower := by
+    simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, norm, mean, one_mul]
+  rw [Finset.mul_sum]
+  calc
+    _ ≤ ∑ i ∈ keys, ((mass i*(upper-weight i))*(center-lower) + (mass i*(weight i-lower))*(upper-center)) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have h := mul_le_mul_of_nonneg_left (absolute_deviation_chord lower upper center (weight i) h₁ h₂
+        (range i hi).1 (range i hi).2) (nonnegative i hi)
+      nlinarith
+    _ = _ := by
+      rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_mul, upperMean, lowerMean]
+      ring
+
+noncomputable def sharpFactor (ε : ℝ) : ℝ := (Real.exp ε - 1) / (Real.exp ε + 1)
+
+/-- Uniform score error at most ε changes total softmax mass by at most
+    2 (exp(ε) - 1) / (exp(ε) + 1). -/
+theorem row_change_sharp_bound {I : Type*} (keys : Finset I) (before after : I → ℝ) (ε : ℝ)
+    (nonempty : keys.Nonempty) (nonnegative : 0 ≤ ε)
+    (bound : ∀ i ∈ keys, |after i-before i| ≤ ε) :
+    (∑ i ∈ keys, |probability keys after i - probability keys before i|) ≤ 2 * sharpFactor ε := by
+  rcases eq_or_lt_of_le nonnegative with zero | positive
+  · subst ε
+    simpa [sharpFactor, driftFactor] using row_change_bound keys before after 0 nonempty le_rfl bound
+  let a := Real.exp ε
+  let b := Real.exp (-ε)
+  let p := probability keys before
+  let q := probability keys after
+  let w := fun i => Real.exp (after i-before i)
+  let center := partition keys after / partition keys before
+  have hbefore := partition_positive keys before nonempty
+  have hafter := partition_positive keys after nonempty
+  have hcenter : 0 < center := div_pos hafter hbefore
+  have ha : 0 < a := Real.exp_pos _
+  have h₁ : 1 < a := by
+    rw [← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr positive
+  have h₂ : b < a := Real.exp_lt_exp.mpr (by linarith)
+  have prod : a*b=1 := by
+    dsimp [a,b]
+    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  have range : ∀ i ∈ keys, b ≤ w i ∧ w i ≤ a := by
+    intro i hi
+    exact ⟨Real.exp_le_exp.mpr (abs_le.mp (bound i hi)).1, Real.exp_le_exp.mpr (abs_le.mp (bound i hi)).2⟩
+  have posMass : ∀ i, 0 ≤ p i := fun i => (div_pos (Real.exp_pos (before i)) hbefore).le
+  have p_w : ∀ i, p i * w i = Real.exp (after i)/partition keys before := by
+    intro i
+    dsimp [p,w,probability]
+    rw [div_mul_eq_mul_div, ← Real.exp_add]
+    have shift : before i + (after i-before i)=after i := by ring
+    rw [shift]
+  have mean : (∑ i ∈ keys, p i * w i) = center := by
+    simp only [p_w,div_eq_mul_inv,← Finset.sum_mul,center,partition]
+  have normalized : (∑ i ∈ keys, p i) = 1 := probability_normalized keys before nonempty
+  have b_center : b ≤ center := by
+    have h := Finset.sum_le_sum (fun i hi => mul_le_mul_of_nonneg_left (range i hi).1 (posMass i))
+    rwa [← Finset.sum_mul, normalized, one_mul, mean] at h
+  have center_a : center ≤ a := by
+    have h := Finset.sum_le_sum (fun i hi => mul_le_mul_of_nonneg_left (range i hi).2 (posMass i))
+    rwa [← Finset.sum_mul, normalized, one_mul, mean] at h
+  have ratio : ∀ i, center * q i = p i * w i := by
+    intro i
+    rw [p_w]
+    dsimp [center,q,probability]
+    field_simp [hbefore.ne', hafter.ne']
+  have identity : (∑ i ∈ keys, p i*|w i-center|) = center * (∑ i ∈ keys, |q i-p i|) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    calc
+      _ = |p i * (w i-center)| := by rw [abs_mul, abs_of_nonneg (posMass i)]
+      _ = |center * (q i-p i)| := by congr 1; rw [mul_sub, mul_sub,ratio]; ring
+      _ = _ := by rw [abs_mul, abs_of_pos hcenter]
+  have chord := expected_deviation_bound keys p w b a center normalized mean b_center center_a range
+    (fun i _ => posMass i)
+  rw [identity] at chord
+  have optimum : 2*(a-center)*(center-b) ≤ 2*center*(a+b-2) := by
+    nlinarith [sq_nonneg (center-1)]
+  have canceled : (a-b)*(∑ i ∈ keys, |q i-p i|) ≤ 2*(a+b-2) := by
+    apply (mul_le_mul_iff_right₀ hcenter).mp
+    calc
+      _ = (a-b)*(center*(∑ i ∈ keys, |q i-p i|)) := by ring
+      _ ≤ 2*center*(a+b-2) := chord.trans optimum
+      _ = _ := by ring
+  have fraction : (a+b-2)/(a-b) = (a-1)/(a+1) := by
+    apply (div_eq_div_iff (sub_pos.mpr h₂).ne' (by linarith : a+1 ≠ 0)).mpr
+    nlinarith
+  change (∑ i ∈ keys, |q i-p i|) ≤ 2 * ((a-1)/(a+1))
+  rw [← fraction, ← mul_div_assoc]
+  apply (le_div_iff₀ (sub_pos.mpr h₂)).mpr
+  simpa only [mul_comm (a-b)] using canceled
+
+/-- Two keys with opposing score shifts attain the uniform row bound. -/
+theorem two_keys_attain_row_change (ε : ℝ) (nonnegative : 0 ≤ ε) :
+    ∃ before after : Bool → ℝ,
+      (∀ i, |after i-before i| = ε) ∧
+      (∑ i : Bool, |probability Finset.univ after i - probability Finset.univ before i|) = 2 * sharpFactor ε := by
+  let before : Bool → ℝ := fun i => if i then ε else 0
+  let after : Bool → ℝ := fun i => if i then 0 else ε
+  refine ⟨before,after,?_,?_⟩
+  · intro i
+    cases i <;> simp [before,after,abs_of_nonneg nonnegative,abs_of_nonpos (neg_nonpos.mpr nonnegative)]
+  · have keys : (Finset.univ : Finset Bool) = {false,true} := by decide
+    have scale : 1 ≤ Real.exp ε := by
+      rw [← Real.exp_zero]
+      exact Real.exp_le_exp.mpr nonnegative
+    have step : |Real.exp ε/(1+Real.exp ε) - (1+Real.exp ε)⁻¹| = sharpFactor ε := by
+      rw [← one_div (1+Real.exp ε), ← sub_div, add_comm 1]
+      exact abs_of_nonneg (div_nonneg (sub_nonneg.mpr scale) (by positivity))
+    have reverse : |(1+Real.exp ε)⁻¹ - Real.exp ε/(1+Real.exp ε)| = sharpFactor ε := by
+      rw [abs_sub_comm]
+      exact step
+    simp [keys,probability,partition,before,after,add_comm,step,reverse,two_mul]
+
+/-- Bounded fixed values turn score stability into a bound on readout error. -/
+theorem value_read_change_bound {I V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
+    (keys : Finset I) (before after : I → ℝ) (value : I → V) (ε radius : ℝ)
+    (nonempty : keys.Nonempty) (errNonnegative : 0 ≤ ε) (radiusNonnegative : 0 ≤ radius)
+    (scoreBound : ∀ i ∈ keys, |after i - before i| ≤ ε) (valueBound : ∀ i ∈ keys, ‖value i‖ ≤ radius) :
+    ‖(∑ i ∈ keys, probability keys after i • value i) - (∑ i ∈ keys, probability keys before i • value i)‖ ≤
+      2 * sharpFactor ε * radius := by
+  rw [← Finset.sum_sub_distrib]
+  simp only [← sub_smul]
+  calc
+    _ ≤ ∑ i ∈ keys, ‖(probability keys after i - probability keys before i) • value i‖ := norm_sum_le _ _
+    _ ≤ ∑ i ∈ keys, |probability keys after i - probability keys before i| * radius := by
+      apply Finset.sum_le_sum
+      intro i hi
+      rw [norm_smul, Real.norm_eq_abs]
+      exact mul_le_mul_of_nonneg_left (valueBound i hi) (abs_nonneg _)
+    _ ≤ _ := by
+      rw [← Finset.sum_mul]
+      exact mul_le_mul_of_nonneg_right (row_change_sharp_bound keys before after ε nonempty errNonnegative scoreBound)
+        radiusNonnegative
+
+/-- Uniform value drift contributes additively to the sharp score-drift bound. -/
+theorem score_and_value_drift {I V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
+    (keys : Finset I) (before after : I → ℝ) (value valueAfter : I → V) (ε radius δ : ℝ)
+    (nonempty : keys.Nonempty) (errNonnegative : 0 ≤ ε) (radiusNonnegative : 0 ≤ radius)
+    (scoreBound : ∀ i ∈ keys, |after i-before i| ≤ ε)
+    (valueBound : ∀ i ∈ keys, ‖value i‖ ≤ radius) (drift : ∀ i ∈ keys, ‖valueAfter i-value i‖ ≤ δ) :
+    ‖(∑ i ∈ keys, probability keys after i • valueAfter i) - (∑ i ∈ keys, probability keys before i • value i)‖ ≤
+      δ + 2 * sharpFactor ε * radius := by
+  let near := ∑ i ∈ keys, probability keys before i • value i
+  let middle := ∑ i ∈ keys, probability keys after i • value i
+  let far := ∑ i ∈ keys, probability keys after i • valueAfter i
+  have scores : ‖middle - near‖ ≤ 2 * sharpFactor ε * radius :=
+    value_read_change_bound keys before after value ε radius nonempty errNonnegative radiusNonnegative scoreBound valueBound
+  have valueDrift : ‖far - middle‖ ≤ δ := by
+    dsimp only [far,middle]
+    rw [← Finset.sum_sub_distrib]
+    simp only [← smul_sub]
+    calc
+      _ ≤ ∑ i ∈ keys, ‖probability keys after i • (valueAfter i-value i)‖ := norm_sum_le _ _
+      _ ≤ ∑ i ∈ keys, probability keys after i * δ := by
+        apply Finset.sum_le_sum
+        intro i hi
+        have pos : 0 ≤ probability keys after i :=
+          (div_pos (Real.exp_pos (after i)) (partition_positive keys after nonempty)).le
+        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg pos]
+        exact mul_le_mul_of_nonneg_left (drift i hi) pos
+      _ = δ := by rw [← Finset.sum_mul, probability_normalized keys after nonempty, one_mul]
+  change ‖far-near‖ ≤ _
+  calc
+    _ = ‖(far-middle)+(middle-near)‖ := by congr 1; abel
+    _ ≤ ‖far-middle‖ + ‖middle-near‖ := norm_add_le _ _
+    _ ≤ _ := add_le_add valueDrift scores
+
+end KAM.SoftmaxStability
