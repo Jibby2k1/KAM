@@ -329,6 +329,8 @@ Reusing the BF16 SwiGLU gate passed the same device and sampled model parity che
 
 On **452 four-option QuALITY questions**, protected training and inference produced **52.36% → 54.28%** original-order accuracy and **59.22% → 59.14%** rotation-balanced accuracy after endpoint supervision (−0.07 points [−2.14, +1.99]). Flash training and inference produced **59.66% → 69.32%** original-order accuracy and **68.88% → 71.02%** rotation-balanced accuracy (+2.14 [+0.07, +4.28]). [Matched checkpoint and choice-format results](EVIDENCE_LOSS_QUALITY_TRANSFER.md#matched-hpg-results)
 
+Position-diverse direct route training recovered **42.72 points of shifted 8K bridge coverage** on 2Wiki (24.76% → 67.48%, 95% interval [+40.63, +44.72]). Against the matched varied-position endpoint-only control, accuracy fell **51.56% → 44.27%** (−7.29 points [−13.81, −0.78]). Routing recovery passed the locked criterion and endpoint noninferiority failed. [Matched inference policies, strata and perplexity](DIRECT_ROUTE_POSITION_TRAINING.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

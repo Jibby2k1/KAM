@@ -120,4 +120,61 @@ theorem retained_read_ignores_omitted {I V : Type*} (keep : Finset I)
   funext i
   exact same _ i.property
 
+noncomputable def goldFraction (gold other u : ℝ) : ℝ :=
+  Real.exp u * gold / (Real.exp u * gold + other)
+
+noncomputable def groupRead (gold other vGold vOther u : ℝ) : ℝ :=
+  vOther + goldFraction gold other u * (vGold - vOther)
+
+noncomputable def expMoment {I : Type*} (s : Finset I) (score value : I → ℝ) : ℝ :=
+  ∑ i ∈ s, Real.exp (score i) * value i
+
+/-- Under a common shift, the two groups retain their own internal projected value means. -/
+theorem exact_group_read_from_moments {I : Type*} (gold other : Finset I)
+    (score value : I → ℝ) (hg : gold.Nonempty) (ho : other.Nonempty) (u : ℝ) :
+    (expMoment gold (fun i => u + score i) value + expMoment other score value) /
+      (expMass gold (fun i => u + score i) + expMass other score) =
+      groupRead (expMass gold score) (expMass other score)
+        (expMoment gold score value / expMass gold score) (expMoment other score value / expMass other score) u := by
+  have gp := expMass_positive gold hg score
+  have op := expMass_positive other ho score
+  have tp := add_pos (mul_pos (Real.exp_pos u) gp) op
+  have shift : expMoment gold (fun i => u + score i) value = Real.exp u * expMoment gold score value := by
+    simp [expMoment, Real.exp_add, Finset.mul_sum, mul_assoc]
+  rw [expMass_shift, shift]
+  unfold groupRead goldFraction
+  field_simp [gp.ne', op.ne', tp.ne']
+  ring
+
+theorem gold_fraction_shift_derivative {gold other : ℝ} (hg : 0 < gold) (ho : 0 < other) (u : ℝ) :
+    HasDerivAt (goldFraction gold other)
+      ((Real.exp u * gold) * other / (Real.exp u * gold + other)^2) u := by
+  have total := add_pos (mul_pos (Real.exp_pos u) hg) ho
+  have num := (Real.hasDerivAt_exp u).mul_const gold
+  have denom := num.add_const other
+  unfold goldFraction
+  convert num.div denom total.ne' using 1
+  ring
+
+theorem group_read_shift_derivative {gold other : ℝ} (hg : 0 < gold) (ho : 0 < other)
+    (vGold vOther u : ℝ) : HasDerivAt (groupRead gold other vGold vOther)
+      ((Real.exp u * gold) * other / (Real.exp u * gold + other)^2 * (vGold - vOther)) u := by
+  unfold groupRead
+  exact ((gold_fraction_shift_derivative hg ho u).mul_const (vGold - vOther)).const_add vOther
+
+theorem group_read_derivative_positive_iff {gold other : ℝ} (hg : 0 < gold) (ho : 0 < other)
+    (vGold vOther u : ℝ) : 0 < deriv (groupRead gold other vGold vOther) u ↔ vOther < vGold := by
+  rw [(group_read_shift_derivative hg ho vGold vOther u).deriv]
+  have factor : 0 < (Real.exp u * gold) * other / (Real.exp u * gold + other)^2 := by positivity
+  rw [mul_pos_iff_of_pos_left factor, sub_pos]
+
+/-- Better routing loss can mean a worse signed read in the very same local direction. -/
+theorem better_route_loss_with_worse_signed_read {gold other vGold vOther : ℝ} (hg : 0 < gold)
+    (ho : 0 < other) (adverse : vGold < vOther) (u : ℝ) :
+    deriv (fun x => groupLoss (Real.exp x * gold) other) u < 0 ∧
+      deriv (groupRead gold other vGold vOther) u < 0 := by
+  refine ⟨groupLoss_shift_strict hg ho u, ?_⟩
+  rw [(group_read_shift_derivative hg ho vGold vOther u).deriv]
+  exact mul_neg_of_pos_of_neg (by positivity) (sub_neg.mpr adverse)
+
 end KAM.RouteSupervision

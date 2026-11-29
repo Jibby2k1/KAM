@@ -85,7 +85,7 @@ PrefixRouting.lean 45ed2993f8a8bc94e31df91ac51d190a72c56d5f006ee1da083830e71f803
 'KAM.PrefixRouting.routed_read_causal' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.causal_comp' does not depend on any axioms
 'KAM.PrefixRouting.causal_layers' depends on axioms: [propext]
-RouteSupervision.lean a74de0ef25bddbf646f6201916001f7c282be9759031ed656c02aafaae831a1b
+RouteSupervision.lean 86cab831e7fc670173e899fcc52a296dc830b467cac07e9a4c4fd615f37a7f8f
 'KAM.RouteSupervision.expMass_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.groupLoss_eq_negative_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.groupLoss_eq_logsumexp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -96,6 +96,11 @@ RouteSupervision.lean a74de0ef25bddbf646f6201916001f7c282be9759031ed656c02aafaae
 'KAM.RouteSupervision.grouped_descent_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.grouped_descent_separates_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.retained_read_ignores_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.exact_group_read_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.gold_fraction_shift_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.group_read_shift_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.group_read_derivative_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.better_route_loss_with_worse_signed_read' depends on axioms: [propext, Classical.choice, Quot.sound]
 AttentionGeometry.lean 4ff4430f436df1517dc2ff66c45d259f379f7d80fe6daa1d2cf254bafa589d46
 'KAM.AttentionGeometry.distance_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AttentionGeometry.radial_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -243,3 +248,14 @@ ChoiceRotation.lean 0fd9c6d94fde2a6a605334ac40a0765d8fecd28d741c642223dbd7056c4e
 'KAM.ChoiceRotation.pooled_strict_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ChoiceRotation.uniform_interaction_sum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ChoiceRotation.pooled_margin_survives_interactions' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedMaskRisk.lean e7133e05a13c8e1a889e5276328acc828206af08d9492e90d117eda863fa4b28
+'KAM.FixedMaskRisk.correctCount_at_most_two' does not depend on any axioms
+'KAM.FixedMaskRisk.identical_read_exactly_one' does not depend on any axioms
+'KAM.FixedMaskRisk.fixed_mask_accuracy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.reveal_independent_outside' depends on axioms: [propext, Quot.sound]
+'KAM.FixedMaskRisk.fixed_mask_accuracy_attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.uniform_visible_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.uniform_fixed_mask_accuracy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.independent_mixture_cannot_exceed_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.uniform_fixed_budget_accuracy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.sequential_read_recovers_payload' depends on axioms: [propext]
