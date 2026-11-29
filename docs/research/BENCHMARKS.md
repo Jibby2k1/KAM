@@ -317,6 +317,8 @@ On the second independent 2Wiki panel, a direct route loss raised final-query pr
 
 On 128 native two-hop MuSiQue challenges selected with a frozen lexical foil rule, protected endpoint supervision increased mirrored accuracy **60.68% → 77.60%** at 4K (+16.93 points [9.31, 24.44]) and **53.91% → 54.95%** at 8K (+1.04 [−7.47, 9.55]). Flash inference on the same weights gained **15.89 points** at 8K [7.34, 24.72]. The earlier-aware lexical control reached 59.38%. The protected 8K accuracy sensitivity interaction was inconclusive. [Frozen challenge and paired results](MUSIQUE_LEXICAL_CHALLENGE.md#hpg-results-on-128-frozen-two-hop-questions)
 
+On the second 2Wiki panel, moving the same annotated bridge 512 tokens reduced route-trained 8K bridge hits **99.66% → 24.76%**. The paired shift was 61.93 points larger than for endpoint-only weights. Route-trained accuracy stayed below its matched control for both placements. The training-selected block pin improved early 4K accuracy by 4.43 points [0.52, 8.33], and its 8K interval included zero. [Fixed pin and position intervention](DIRECT_ROUTE_POSITION_TEST.md#hpg-result)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)
