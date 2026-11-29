@@ -295,6 +295,8 @@ The fraction of MuSiQue predictions where Flash led by at most half a logit rose
 
 In the three-seed sparse-adapter continuation, both training arms improved PG-19 perplexity. At 8K with protected inference, training under protected attention brought perplexity to 11.87 versus 11.92 after Flash training. Flash at training and inference reached 10.44. The train-by-inference interaction in mirrored retrieval was −4.17 points [−10.68, +2.34] on MuSiQue and +0.78 [−4.69, +6.51] on HotpotQA at 8K. Protected training processed 16.7% fewer tokens per second at the median. [Matched 4K and 8K results, training fidelity and receipts](SPARSE_ADAPTER_RECOVERY.md)
 
+The matched endpoint-supervision factorial passed its prespecified fresh 8K HotpotQA criterion. With protected attention in training and inference, mirrored accuracy increased from 48.57% to 67.58% (+19.01 points [13.54, 24.48], all three seeds positive). Linked and unlinked gains were +15.36 and +22.66 points. The matched Flash arm increased from 46.74% to 80.21% (+33.46 points). Protected MuSiQue increased by 16.93 points at 4K and 8.59 at 8K. Protected PG-19 perplexity rose from 11.8016 to 11.8435 at 4K and 11.8679 to 11.9220 at 8K. [Matched results, held-out metrics and HPG receipts](EVIDENCE_LOSS.md#hpg-result-and-decision)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

@@ -233,3 +233,14 @@ The empirical paired dispersion implies about 1,149 independent HotpotQA familie
 The two official HotpotQA training shards can add only 406 fully title-disjoint balanced cases after the prepared panel. The resulting balanced total of 662 has about 59% estimated power for a five-point effect. A 2,418-case available-mix expansion is 7.78% linked and has about 98% power for five points in that mix. Extend linked coverage across sources for the five-point balanced contrast. The next matched head-group test on Llama fixes the dense budget and accounts for the complete hybrid dispatch. [HotpotQA supply and stratified power](HOTPOT_REPLICATION_CAPACITY.md) · [Llama head-group protocol](LLAMA_HEAD_FALLBACK_DESIGN.md)
 
 After excluding archived 2Wiki questions and previous HotpotQA titles, the 2Wiki development release can supply up to 336 balanced title-disjoint native cases. Use a separate source-specific effect estimate and paired dispersion before combining corpus-level evidence. [Independent 2Wiki eligibility](HOTPOT_REPLICATION_CAPACITY.md#an-independent-source-for-linked-distractors)
+
+### Separate successful endpoint supervision from earlier evidence access
+
+The matched evidence-loss factorial cleared its locked 8K criterion, increasing fresh protected HotpotQA mirrored accuracy by 19.01 points [13.54, 24.48]. Matched Flash benefited as well. The fixed-protected interaction between training runtime and evidence loss was +5.08 points [−0.78, +10.81]. Endpoint supervision is now a control for subsequent routing experiments. [Matched evidence-loss results](EVIDENCE_LOSS.md#hpg-result-and-decision)
+
+1. Compare earlier-bridge replacement against a length-matched background replacement under both inference policies. Track the evidence-loss interaction on signed margins as well as the final mirrored decision.
+2. Replicate the fixed weights on separately sourced 2WikiMultiHopQA with linked and unlinked panels at both widths. Treat retrieval under supplied passages and free-form QA as separate tasks.
+3. Hold endpoint supervision fixed in the direct-route comparison. Measure actual earlier-bridge block hits and mirrored accuracy together on a second disjoint 2Wiki panel. The route-gradient diagnostic connects the exact objective to local shared-adapter behavior.
+4. Validate the model behavior and its costs separately. The Lean suite checks score geometry, routing causality and exact error bounds. The HPG probes measure finite-precision agreement and full-prefill CUDA attribution. Time updated checkpoints before claiming a new latency–quality frontier.
+
+[Direct route supervision](DIRECT_ROUTE_SUPERVISION.md) · [Formal verification](FORMAL_VERIFICATION.md)
