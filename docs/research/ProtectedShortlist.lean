@@ -231,6 +231,54 @@ theorem forceFirst_keeps_ranked_nonzero (ranked : List ℕ) (distinct : ranked.N
 
 end ActiveRoute
 
+section RequiredOverlay
+
+variable {Slot : Type*} [DecidableEq Slot]
+
+def replaceSlot (slots : Finset Slot) (removed added : Slot) : Finset Slot :=
+  insert added (slots.erase removed)
+
+/-- If a mandatory slot is absent and all mandatory slots fit, an occupied
+    nonmandatory slot is available for replacement. -/
+theorem missing_required_has_flexible_slot {slots required : Finset Slot} {added : Slot}
+    (requiredSize : required.card ≤ slots.card) (wanted : added ∈ required) (absent : added ∉ slots) :
+    ∃ removed ∈ slots, removed ∉ required := by
+  by_contra! allRequired
+  have subset : slots ⊆ required := fun i hi => allRequired i hi
+  have equal := Finset.eq_of_subset_of_card_le subset requiredSize
+  exact absent (equal.symm ▸ wanted)
+
+/-- Removing an occupied slot and inserting an absent one preserves the physical budget. -/
+theorem replace_slot_preserves_card {slots : Finset Slot} {removed added : Slot}
+    (occupied : removed ∈ slots) (absent : added ∉ slots) :
+    (replaceSlot slots removed added).card = slots.card := by
+  have absentInErase : added ∉ slots.erase removed := fun h => absent (Finset.mem_of_mem_erase h)
+  rw [replaceSlot, Finset.card_insert_of_notMem absentInErase, Finset.card_erase_add_one occupied]
+
+/-- All previously retained required slots survive when the removed slot was flexible. -/
+theorem replace_slot_preserves_required {slots required : Finset Slot} {removed added : Slot}
+    (flexible : removed ∉ required) :
+    slots ∩ required ⊆ replaceSlot slots removed added := by
+  intro i hi
+  obtain ⟨wasSelected, needed⟩ := Finset.mem_inter.mp hi
+  have different : i ≠ removed := fun eq => flexible (eq ▸ needed)
+  exact Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨different, wasSelected⟩)
+
+theorem replace_slot_includes_added (slots : Finset Slot) (removed added : Slot) :
+    added ∈ replaceSlot slots removed added := by
+  simp [replaceSlot]
+
+/-- A fixed-budget overlay stays admissible when every new slot is admissible. -/
+theorem replace_slot_preserves_admissibility {slots eligible : Finset Slot} {removed added : Slot}
+    (before : slots ⊆ eligible) (valid : added ∈ eligible) :
+    replaceSlot slots removed added ⊆ eligible := by
+  intro i hi
+  rcases Finset.mem_insert.mp hi with rfl | retained
+  · exact valid
+  · exact before (Finset.mem_of_mem_erase retained)
+
+end RequiredOverlay
+
 section RealAttention
 
 variable {Index V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
