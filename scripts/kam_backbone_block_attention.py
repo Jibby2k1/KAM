@@ -122,7 +122,7 @@ def _prefill(Q, K, V, Route, Out, N: tl.constexpr, T: tl.constexpr, H: tl.conste
              KB: tl.constexpr, KH: tl.constexpr, KT: tl.constexpr,
              VB: tl.constexpr, VH: tl.constexpr, VT: tl.constexpr,
              B: tl.constexpr, TS: tl.constexpr, D: tl.constexpr, SLOTS: tl.constexpr, SCALE: tl.constexpr,
-             SKIP_AT: tl.constexpr, SKIP_TILES: tl.constexpr):
+             SKIP_AT: tl.constexpr, SKIP_TILES: tl.constexpr, ROUTE_SHARE: tl.constexpr):
     tile, head, batch = tl.program_id(0), tl.program_id(1), tl.program_id(2)
     if SKIP_TILES:
         tile += tl.where(tile >= SKIP_AT, SKIP_TILES, 0)
@@ -133,8 +133,9 @@ def _prefill(Q, K, V, Route, Out, N: tl.constexpr, T: tl.constexpr, H: tl.conste
     top = tl.full((TS,), float("-inf"), tl.float32)
     mass = tl.full((TS,), 0, tl.float32)
     total = tl.full((TS, D), 0, tl.float32)
+    route_row = tile // ROUTE_SHARE
     for i in range(tl.minimum((tile * TS) // B + 1, SLOTS)):
-        start = tl.load(Route + ((batch * H + head) * T + tile) * SLOTS + i) * B
+        start = tl.load(Route + ((batch * H + head) * T + route_row) * SLOTS + i) * B
         tokens = start + tl.arange(0, B)
         k = tl.load(K + batch * KB + kgroup * KH + tokens[None, :] * KT + dims[:, None], tokens[None, :] < N, 0)
         value = tl.load(V + batch * VB + kgroup * VH + tokens[:, None] * VT + dims[None, :], tokens[:, None] < N, 0)
@@ -151,13 +152,13 @@ def _prefill(Q, K, V, Route, Out, N: tl.constexpr, T: tl.constexpr, H: tl.conste
     tl.store(Out + ((batch * N + qrow[:, None]) * H + head) * D + dims[None, :], out, qrow[:, None] < N)
 
 
-def _proxy_tiles(nmeans, groups, bucket):
+def _proxy_tiles(nmeans, groups, bucket, route_tile):
     full = max(16, triton.next_power_of_2(nmeans))
     if not bucket:
         yield 0, groups, full
         return
-    # A program handles 16 query tiles, or at most 32 more prefix means than the preceding program.
-    mean_stride = 16 * QUERY_TILE // GROUP
+    # A program advances by 16 tiles of eligible prefix means.
+    mean_stride = 16 * route_tile // GROUP
     start, tile = 0, min(mean_stride, full)
     while start < groups:
         stop = min(groups, max(1, tile // mean_stride))
@@ -166,7 +167,8 @@ def _proxy_tiles(nmeans, groups, bucket):
 
 
 def block_routes(q, k, *, keep_first=False, pinned=(), block_span=None, span_from=0, budget=BUDGET,
-                 bucket_routes=False, local_proxy_tile=False, dispatch_proxy=False, packed_topk=False):
+                 bucket_routes=False, local_proxy_tile=False, dispatch_proxy=False, packed_topk=False,
+                 share_route=False):
     """Find the fixed-budget shortlist for every query tile and head."""
     assert q.is_cuda and q.dtype == k.dtype == torch.bfloat16
     assert q.size(0) == k.size(0) and q.shape[-2:] == k.shape[-2:]
@@ -184,19 +186,22 @@ def block_routes(q, k, *, keep_first=False, pinned=(), block_span=None, span_fro
         assert keep_first and not pinned and block_span.shape == (batch, 2)
         assert block_span.device == q.device and block_span.dtype == torch.int32 and block_span.is_contiguous()
         assert 0 <= span_from < tokens and span_from % QUERY_TILE == 0
+    assert not share_route or (keep_first and not pinned and block_span is None and budget == BUDGET
+                               and not packed_topk)
+    route_tile = BLOCK if share_route else QUERY_TILE
     nmeans = triton.cdiv(tokens, GROUP)
-    ntiles = triton.cdiv(tokens, QUERY_TILE)
+    ntiles = triton.cdiv(tokens, route_tile)
     means = torch.empty((batch, kv, nmeans, dim), device=q.device, dtype=q.dtype)
     route = torch.empty((batch, heads, ntiles, budget), device=q.device, dtype=torch.int32)
     _mean_keys[(nmeans, kv, batch)](k, means, tokens, nmeans, kv, *k.stride()[:3], GROUP, dim, num_warps=4)
-    for start, stop, tile_size in _proxy_tiles(nmeans, triton.cdiv(ntiles, 16), bucket_routes):
+    for start, stop, tile_size in _proxy_tiles(nmeans, triton.cdiv(ntiles, 16), bucket_routes, route_tile):
         # Split wide proxy dots along the head dimension to fit on-chip memory.
         proxy_width = tile_size if local_proxy_tile else nmeans
         dot_dim, stages = (32, 1) if proxy_width > 256 else (dim, 3)
         build = _causal_routes if dispatch_proxy and tile_size >= 128 else _routes
         build[(stop-start, heads, batch)](
             q, means, route, route if block_span is None else block_span, tokens, nmeans, ntiles, heads, kv, *q.stride()[:3],
-            16, BLOCK, BLOCK // GROUP, QUERY_TILE, tile_size, dim, dot_dim, budget, keep_first, pinned,
+            16, BLOCK, BLOCK // GROUP, route_tile, tile_size, dim, dot_dim, budget, keep_first, pinned,
             block_span is not None, span_from, start, packed_topk, num_warps=4, num_stages=stages,
         )
     return route
@@ -204,14 +209,22 @@ def block_routes(q, k, *, keep_first=False, pinned=(), block_span=None, span_fro
 
 def block_attention(q, k, v, scaling=None, *, record_routes=False, keep_first=False, flash_queries=None, pinned=(),
                     block_span=None, span_from=0, budget=BUDGET, bucket_routes=False, local_proxy_tile=False,
-                    dispatch_proxy=False, prefill_launch=None, packed_topk=False):
+                    dispatch_proxy=False, prefill_launch=None, packed_topk=False, share_route=False):
     """Construct proxies, shortlist blocks, and softmax over the retained token keys."""
     assert k.shape == v.shape and v.dtype == k.dtype and v.stride(-1) == 1
     route = block_routes(q, k, keep_first=keep_first, pinned=pinned, block_span=block_span, span_from=span_from,
                          budget=budget, bucket_routes=bucket_routes, local_proxy_tile=local_proxy_tile,
-                         dispatch_proxy=dispatch_proxy, packed_topk=packed_topk)
+                         dispatch_proxy=dispatch_proxy, packed_topk=packed_topk, share_route=share_route)
+    route_share = BLOCK // QUERY_TILE if share_route else 1
+    out = _read_prefill(q, k, v, route, scaling, flash_queries, prefill_launch, route_share)
+    return (out, route) if record_routes else out
+
+
+def _read_prefill(q, k, v, route, scaling, flash_queries, prefill_launch, route_share):
     batch, heads, tokens, dim = q.shape
-    kv, ntiles = k.size(1), route.size(-2)
+    kv, budget = k.size(1), route.size(-1)
+    ntiles = triton.cdiv(tokens, QUERY_TILE)
+    assert route.size(-2) == triton.cdiv(ntiles, route_share)
     scale = 1 / math.sqrt(dim) if scaling is None else scaling
     out = torch.empty((batch, tokens, heads, dim), device=q.device, dtype=q.dtype)
     skip_at, skip_tiles = ntiles, 0
@@ -227,8 +240,8 @@ def block_attention(q, k, v, scaling=None, *, record_routes=False, keep_first=Fa
         assert warps in (2,4,8) and stages in (1,2,3)
         launch.update(num_warps=warps, num_stages=stages)
     _prefill[(ntiles-skip_tiles, heads, batch)](
-        q, k, v, route, out, tokens, ntiles, heads, kv, *q.stride()[:3], *k.stride()[:3], *v.stride()[:3],
-        BLOCK, QUERY_TILE, dim, budget, scale * math.log2(math.e), skip_at, skip_tiles, **launch,
+        q, k, v, route, out, tokens, route.size(-2), heads, kv, *q.stride()[:3], *k.stride()[:3], *v.stride()[:3],
+        BLOCK, QUERY_TILE, dim, budget, scale * math.log2(math.e), skip_at, skip_tiles, route_share, **launch,
     )
     if flash_queries is not None:
         from torch.nn.attention.bias import causal_lower_right
@@ -238,4 +251,4 @@ def block_attention(q, k, v, scaling=None, *, record_routes=False, keep_first=Fa
             attn_mask=causal_lower_right(stop-start, stop), scale=scale, enable_gqa=heads != kv,
         )
         out[:, start:stop].copy_(rows.transpose(1, 2))
-    return (out, route) if record_routes else out
+    return out
