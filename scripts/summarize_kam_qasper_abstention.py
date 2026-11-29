@@ -91,9 +91,12 @@ def override(margins, cutoff):
     return np.zeros_like(margins, dtype=bool) if cutoff is None else margins >= cutoff
 
 
-def sweep(base, margins, native):
+def sweep(base, margins, native, extra_cutoff=None):
     result = []
-    for cutoff in (None, *np.unique(margins)[::-1].tolist()):
+    cutoffs = set(np.unique(margins).tolist())
+    if extra_cutoff is not None:
+        cutoffs.add(extra_cutoff)
+    for cutoff in (None, *sorted(cutoffs, reverse=True)):
         emit = override(margins, cutoff)
         answer_loss = (base["answer_f1"][:, ~native] * emit[:, ~native]).mean(axis=1)
         new = emit & ~base["abstained"]
@@ -166,12 +169,12 @@ def summarize(work, manifest, choice):
               "native_gain_positive_lower_bound": recovery["paired_paper_bootstrap95_given_seeds"][0] > 0,
               "native_gain_two_positive_seeds": sum(p > 0 for p in recovery["by_seed"]) >= 2,
               "supported_f1_noninferiority": f1["paired_paper_bootstrap95_given_seeds"][0] >= -TEST_F1_LIMIT}
-    hindsight = sweep(base, margins, native)
+    hindsight = sweep(base, margins, native, frozen["threshold"])
     bounds = {str(limit): best(hindsight, limit, 1.) for limit in (0., DEV_MEAN_F1_LIMIT, TEST_F1_LIMIT)}
     return {"protocol": PROTOCOL, "threshold": frozen["threshold"], "raw_sha256": hashes, "runtime": runtime,
             "checks": checks, "passed": all(checks.values()), "test_supported_f1_loss_limit": TEST_F1_LIMIT,
             "test_native_rejection_target": TEST_REJECTION_TARGET, "scores": results,
-            "diagnostic_retrospective_best_by_mean_f1_limit": bounds}
+            "diagnostic_retrospective_best_by_mean_f1_limit": bounds, "diagnostic_retrospective_sweep": hindsight}
 
 
 if __name__ == "__main__":
