@@ -10,7 +10,7 @@ trap 'rm -rf -- "$verification_dir"' EXIT
 cd "$mathlib_dir"
 lake env lean --version
 
-for name in EvidenceBinding SiLUBinding EvidenceLoss HardRead RoutingDepth ProtectedShortlist BlockMassCertificate PrefixRouting; do
+for name in EvidenceBinding SiLUBinding EvidenceLoss HardRead RoutingDepth ProtectedShortlist BlockMassCertificate PrefixRouting RouteSupervision; do
     source="$repo_dir/docs/research/$name.lean"
     audit="$verification_dir/$name.lean"
     cp "$source" "$audit"
