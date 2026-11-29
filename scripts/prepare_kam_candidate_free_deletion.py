@@ -15,6 +15,7 @@ from prepare_kam_musique_oracle_answerability import LABELS
 
 PROTOCOL = "kam-candidate-free-support-deletion-v1"
 WIDTHS = (4096, 8192)
+COMPACT_WIDTH = 1024
 DECODE_CAP = 24
 MARKER = "__MATCHED_PASSAGES__"
 
@@ -39,7 +40,8 @@ def freeze_gold(archive, parent_path, deletion_path, output):
                         "train_member_sha256":observed.hexdigest()})
 
 
-def prepare(root, work, gold_path):
+def prepare(root, work, gold_path, *, compact=False):
+    widths = (COMPACT_WIDTH,) if compact else WIDTHS
     deletion = work / "musique-oracle-answerability"
     native = work / "musique-native-answerability"
     prior = read(deletion/"manifest.json")
@@ -64,7 +66,7 @@ def prepare(root, work, gold_path):
                                                  add_generation_prompt=True)
         return tuple(map(encode,rendered.split(MARKER)))
 
-    layouts = {w: [] for w in WIDTHS}
+    layouts = {w: [] for w in widths}
     public = []
     candidate_header = encode("Candidate passages:\n\n")
     filler_header = encode("Additional reference passages:\n\n")
@@ -131,18 +133,18 @@ def prepare(root, work, gold_path):
             assert a[:begin] == b[:begin] and a[stop_index:] == b[stop_index:] and a[begin:stop_index] != b[begin:stop_index]
         public.append({k:info[k] for k in ("id","family","depth","same_witness_elsewhere","removed_tokens")})
     assert len(public) == 60 and sum(not row["same_witness_elsewhere"] for row in public) == 36
-    out = work/"candidate-free-deletion"
+    out = work/("candidate-free-deletion-compact" if compact else "candidate-free-deletion")
     out.mkdir(exist_ok=True)
     hashes = {}
     for width, samples in layouts.items():
         dest = out/f"tokens-{width}.json"
         write_json(dest,samples)
         hashes[str(width)] = digest(dest)
-    write_json(out/"manifest.json", {"protocol":PROTOCOL,"cases":public,"widths":WIDTHS,"decode_cap":DECODE_CAP,
+    write_json(out/"manifest.json", {"protocol":PROTOCOL,"cases":public,"widths":widths,"decode_cap":DECODE_CAP,
                                    "parent_sha256":digest(deletion/"manifest.json"),"tokenizer_sha256":digest(lock),
                                    "input_sha256":hashes,"gold_sha256":digest(gold_path),
                                    "gold_member_sha256":gold["train_member_sha256"]})
-    print(f"Frozen {len(public)} original exact replacements with identical candidate IDs at both widths.",flush=True)
+    print(f"Frozen {len(public)} original exact replacements with identical candidate sections across {len(widths)} width(s).",flush=True)
 
 
 if __name__ == "__main__":
@@ -150,5 +152,6 @@ if __name__ == "__main__":
     p.add_argument("root",type=Path)
     p.add_argument("work",type=Path)
     p.add_argument("gold",type=Path)
+    p.add_argument("--compact",action="store_true")
     a=p.parse_args()
-    prepare(a.root,a.work,a.gold)
+    prepare(a.root,a.work,a.gold,compact=a.compact)

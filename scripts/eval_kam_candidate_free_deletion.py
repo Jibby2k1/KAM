@@ -12,7 +12,7 @@ from kam_live_token_factorial import GPU
 from kam_math_kl_protocol import write_json
 from kam_paired_evidence_metrics import answer_metrics
 from kam_pretrained_adapters import mixed_precision
-from prepare_kam_candidate_free_deletion import DECODE_CAP, PROTOCOL, WIDTHS
+from prepare_kam_candidate_free_deletion import COMPACT_WIDTH, DECODE_CAP, PROTOCOL, WIDTHS
 from prepare_kam_evidence_loss import read
 from prepare_kam_long_sparse import load_locked_tokenizer
 
@@ -94,12 +94,14 @@ def evaluate(model,stack,attention,tokenizer,samples,mode,width):
 def run(root,source,work,index,width,pilot,shard=None):
     assert shard is None or (width==8192 and not pilot and 0<=shard<3)
     assert torch.cuda.get_device_name()==GPU
-    folder = work/"candidate-free-deletion"
+    compact = width==COMPACT_WIDTH
+    assert not compact or not pilot
+    folder = work/("candidate-free-deletion-compact" if compact else "candidate-free-deletion")
     manifest = folder/"manifest.json"
     spec = read(manifest)
     tokenizer,tokenfile = load_locked_tokenizer(root)
     assert spec["protocol"]==PROTOCOL and spec["tokenizer_sha256"]==digest(tokenfile)
-    assert spec["decode_cap"]==DECODE_CAP and spec["widths"]==list(WIDTHS)
+    assert spec["decode_cap"]==DECODE_CAP and spec["widths"]==([COMPACT_WIDTH] if compact else list(WIDTHS))
     name,info,model,stack,_,attention = load_checkpoint(root,source,work,index)
     results = {}
     for length in (WIDTHS if pilot else (width,)):
@@ -126,7 +128,7 @@ if __name__=="__main__":
     for n in ("root","source","work"):
         p.add_argument(n,type=Path)
     p.add_argument("index",type=int,choices=range(len(RUNS)))
-    p.add_argument("width",type=int,choices=WIDTHS)
+    p.add_argument("width",type=int,choices=(COMPACT_WIDTH,*WIDTHS))
     p.add_argument("--pilot",action="store_true")
     p.add_argument("--shard",type=int,choices=range(3))
     a=p.parse_args()

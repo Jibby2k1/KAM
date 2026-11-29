@@ -9,7 +9,7 @@ from kam_adapter_preservation import SEEDS,digest
 from kam_evidence_loss import ARMS, OBJECTIVES
 from kam_math_kl_protocol import write_json
 from kam_paired_evidence_metrics import continuous_interval
-from prepare_kam_candidate_free_deletion import DECODE_CAP,PROTOCOL,WIDTHS
+from prepare_kam_candidate_free_deletion import COMPACT_WIDTH,DECODE_CAP,PROTOCOL,WIDTHS
 from prepare_kam_evidence_loss import read
 
 
@@ -27,17 +27,18 @@ def metrics(rows):
     return result
 
 
-def summarize(work):
-    manifest = work/"candidate-free-deletion"/"manifest.json"
+def summarize(work,compact=False):
+    widths=(COMPACT_WIDTH,) if compact else WIDTHS
+    manifest = work/("candidate-free-deletion-compact" if compact else "candidate-free-deletion")/"manifest.json"
     spec = read(manifest)
-    assert spec["protocol"]==PROTOCOL and spec["decode_cap"]==DECODE_CAP and spec["widths"]==list(WIDTHS)
+    assert spec["protocol"]==PROTOCOL and spec["decode_cap"]==DECODE_CAP and spec["widths"]==list(widths)
     cases = spec["cases"]
     expected = [(q["id"],s) for q in cases for s in ("present","missing")]
     families = np.asarray([q["family"] for q in cases])
     clean = np.asarray([not q["same_witness_elsewhere"] for q in cases])
     assert len(cases)==60 and clean.sum()==36
     hashes,tables = {},{}
-    for width in WIDTHS:
+    for width in widths:
         collect,timing = {},{}
         for seed in SEEDS:
             for obj in OBJECTIVES:
@@ -83,16 +84,20 @@ def summarize(work):
             by_arm[arm]={"subsets":subsets,"elapsed_gpu_seconds":{
                 obj:[timing[seed,obj,arm] for seed in SEEDS] for obj in OBJECTIVES}}
         tables[str(width)]=by_arm
+    outcome = {"protocol":PROTOCOL,"fixture_sha256":digest(manifest),"raw_sha256":hashes,"results":tables}
+    if compact:
+        return outcome
     primary = tables["8192"]["protected"]["subsets"]["clean"]["matched_delta"]["pair_correct"]
     passed = (primary["mean_delta"]>=.05 and primary["paired_family_bootstrap95_given_seeds"][0]>0
               and sum(x>0 for x in primary["by_seed"])>=2)
-    return {"protocol":PROTOCOL,"fixture_sha256":digest(manifest),"raw_sha256":hashes,
-            "positive_transfer_pass":passed,"results":tables}
+    return outcome | {"positive_transfer_pass":passed}
+
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("work",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--compact",action="store_true")
     a=p.parse_args()
-    write_json(a.output,summarize(a.work))
+    write_json(a.output,summarize(a.work,compact=a.compact))
