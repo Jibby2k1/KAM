@@ -7,28 +7,11 @@ import numpy as np
 
 from kam_adapter_preservation import SEEDS, digest
 from kam_math_kl_protocol import write_json
+from kam_paired_evidence_metrics import family_components
 from kam_route_supervision_protocol import LAYERS, OBJECTIVES
 from prepare_kam_evidence_loss import read
 from prepare_kam_route_query_specificity import PROTOCOL, VIEWS
 from summarize_kam_distant_ablation import continuous_interval, margin_panel
-
-
-def family_components(rows):
-    members = {}
-    for row in rows:
-        for family in row["families"]:
-            members.setdefault(family, set()).update(row["families"])
-    group, unseen = {}, set(members)
-    while unseen:
-        root = min(unseen)
-        queue = [root]
-        while queue:
-            node = queue.pop()
-            if node in unseen:
-                unseen.remove(node)
-                group[node] = root
-                queue.extend(members[node] & unseen)
-    return np.array([group[row["families"][0]] for row in rows])
 
 
 def contrasts(samples):

@@ -318,6 +318,8 @@ Independent 2Wiki gave +0.23 points under the same +10-point protection gate. Th
 
 The replay found that the question-only objective raised both real bridges' hit rates and kept held-out gold-versus-rival preference near 50%. Shortening context while holding their positions fixed raised absolute hits for both. Use explicitly question-conditioned relevance as the next control, and keep the final answer criterion alongside routing quality. [Matched score frontier](QUESTION_ROUTE_SCORE_FRONTIER.md#matched-hpg-results)
 
+The blind BM25 all-block control cleared both original 8K route gates, with gold-minus-rival advantages of 60.94 and 87.50 points. Test a fixed-budget last-tile insertion against wrong-question pins and an annotation ceiling on native answer selection. [All-block lexical results](QUESTION_LEXICAL_BLOCKS.md#all-block-results)
+
 CUDA graphs previously changed long-prefill latency by less than 1%. Compare separate projections and the verified in-place activation inside fixed-shape capture, including the memory kept live by each graph. [Graph and activation factorial](CUDA_GRAPH_PREFILL.md)
 
 The native lexical control separates complete from incomplete contexts at 77.59% within-pair rank using question match and coverage alone. Test direct paired ranking on exact support replacements to distinguish meaningful differences from overall lexical confidence. CPU job 53293595 verified 27 clean intervention pairs per depth, with matched early and late token layouts at both widths. [Lexical control](NATIVE_SUFFICIENCY_LEXICAL_CONTROL.md) · [Paired training protocol](PAIRED_SUFFICIENCY_LOSS.md)

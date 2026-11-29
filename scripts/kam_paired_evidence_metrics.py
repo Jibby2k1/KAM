@@ -46,3 +46,21 @@ def answer_metrics(prediction, answers):
         ratio = 2 * common / (len(predicted) + len(expected)) if predicted or expected else 1.0
         f1 = max(f1, ratio)
     return em, f1
+
+
+def family_components(rows):
+    members = {}
+    for row in rows:
+        for family in row["families"]:
+            members.setdefault(family, set()).update(row["families"])
+    group, unseen = {}, set(members)
+    while unseen:
+        root = min(unseen)
+        queue = [root]
+        while queue:
+            node = queue.pop()
+            if node in unseen:
+                unseen.remove(node)
+                group[node] = root
+                queue.extend(members[node] & unseen)
+    return np.array([group[row["families"][0]] for row in rows])

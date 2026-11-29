@@ -359,6 +359,8 @@ The independent 2Wiki route-preference effect was **+0.23 points [0.03, 0.42]** 
 
 Under the question-only fit, the original MuSiQue gold hit rate **7.67% → 8.81%** and rival hit rate **7.63% → 8.59%** rose together. The differentiable group preference remained **49.82%** on MuSiQue and 49.82% on 2Wiki. [Score frontier](QUESTION_ROUTE_SCORE_FRONTIER.md#matched-hpg-results)
 
+With all eligible blocks ranked and five flexible slots, blind question BM25 retrieved the gold bridge in **64.06%** of native MuSiQue and **92.50%** of independent 2Wiki views. The respective rival hit rates were **3.12%** and **5.00%**. [All-block lexical control](QUESTION_LEXICAL_BLOCKS.md#all-block-results)
+
 At a **1,536-token bridge displacement** on 64 native MuSiQue questions, 8K protected hit rate was **3.72% → 63.04%** after varying training positions (+59.32 points [57.93, 60.70]). Against varied endpoint-only, adding route supervision reduced accuracy **55.21% → 43.23%** (−11.98 [−19.75, −3.45]). Flash inference on the same weights also declined. [Cross-corpus position transfer](MUSIQUE_ROUTE_POSITION_TRANSFER.md#matched-hpg-results)
 
 On the same far-position panel, combining varied placements with best-four supervision at weight 0.1 gave **32.73% bridge hits** versus 63.04% for varied all-head supervision and **54.17% protected endpoint accuracy** versus 55.21% for varied endpoint-only. Both noninferiority gates failed. Intact 2Wiki protected accuracy was 70.31% at 4K and 47.40% at 8K for the combined recipe. [Position-by-head-count factorial](POSITION_FOUR_HEAD_SUPERVISION.md#matched-hpg-results)
