@@ -122,6 +122,61 @@ theorem scalar_margin_descent_unbounded (trajectory : ℕ → ℝ) (η : ℝ) (h
   have cross := (div_lt_iff₀ hi).mp hn
   linarith [lower n, bounded n]
 
+/-- In the exact scalar update, exponentiated margin grows by at least a fixed amount each step. -/
+theorem scalar_exp_margin_lower (trajectory : ℕ → ℝ) (η : ℝ) (hη : 0 < η)
+    (step : ∀ n, trajectory (n + 1) = trajectory n + η / (1 + Real.exp (trajectory n))) (n : ℕ) :
+    Real.exp (trajectory 0) + (n : ℝ) * (η * Real.exp (trajectory 0) /
+      (1 + Real.exp (trajectory 0))) ≤ Real.exp (trajectory n) := by
+  let base := Real.exp (trajectory 0)
+  let rate := η * base / (1 + base)
+  have monotoneTrajectory : Monotone trajectory := monotone_nat_of_le_succ (fun k => by
+    rw [step]
+    exact le_add_of_nonneg_right (by positivity))
+  change base + (n : ℝ) * rate ≤ Real.exp (trajectory n)
+  induction n with
+  | zero => simp [base]
+  | succ k ih =>
+    let current := Real.exp (trajectory k)
+    have grew : base ≤ current := Real.exp_le_exp.mpr (monotoneTrajectory (Nat.zero_le _))
+    have p₀ : 0 < base := Real.exp_pos _
+    have p₁ : 0 < current := Real.exp_pos _
+    have quotient : base / (1 + base) ≤ current / (1 + current) := by
+      apply (div_le_div_iff₀ (by linarith [p₀]) (by linarith [p₁])).mpr
+      nlinarith [grew]
+    have rateLe : rate ≤ current * (η / (1 + current)) := by
+      dsimp [rate]
+      calc
+        η * base / (1 + base) = η * (base / (1 + base)) := by ring
+        _ ≤ η * (current / (1 + current)) := mul_le_mul_of_nonneg_left quotient hη.le
+        _ = current * (η / (1 + current)) := by ring
+    have lowerStep : current + rate ≤ Real.exp (trajectory (k + 1)) := by
+      rw [step, Real.exp_add]
+      change current + rate ≤ current * Real.exp (η / (1 + current))
+      calc
+        _ ≤ current * (η / (1 + current) + 1) := by linarith [mul_add current (η / (1 + current)) 1,
+          rateLe]
+        _ ≤ _ := mul_le_mul_of_nonneg_left (Real.add_one_le_exp _) p₁.le
+    rw [Nat.cast_succ]
+    change base + ((k : ℝ) + 1) * rate ≤ Real.exp (trajectory (k + 1))
+    change base + (k : ℝ) * rate ≤ current at ih
+    nlinarith
+
+/-- The scalar logistic training loss is bounded above by the reciprocal of a linear function of steps. -/
+theorem scalar_logistic_loss_rate (trajectory : ℕ → ℝ) (η : ℝ) (hη : 0 < η)
+    (step : ∀ n, trajectory (n + 1) = trajectory n + η / (1 + Real.exp (trajectory n))) (n : ℕ) :
+    choiceLoss (trajectory n) ≤
+      (Real.exp (trajectory 0) + (n : ℝ) * (η * Real.exp (trajectory 0) /
+        (1 + Real.exp (trajectory 0))))⁻¹ := by
+  have h := Real.log_le_sub_one_of_pos (show 0 < 1 + Real.exp (-trajectory n) by positivity)
+  calc
+    choiceLoss (trajectory n) ≤ Real.exp (-trajectory n) := by
+      unfold choiceLoss
+      linarith
+    _ ≤ _ := by
+      rw [Real.exp_neg]
+      exact (inv_le_inv₀ (Real.exp_pos _) (by positivity)).mpr
+        (scalar_exp_margin_lower trajectory η hη step n)
+
 /-- Subtract the rows of the readout and the two hidden states before
 accumulating. This identity holds for the exact finite real expression. -/
 theorem mirrored_readout_factored {D : Type*} (coords : Finset D)
