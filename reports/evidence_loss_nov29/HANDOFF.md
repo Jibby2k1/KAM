@@ -107,6 +107,8 @@ Extending the original four-passage annotated input to 8K with only earlier refe
 
 The 32-query Flash window raised padded 8K intact EM **11.78% → 23.56%** and joint accuracy **8.62% → 13.22%**, clearing both gates. It raised intact EM **6.32% → 11.78%** on the original 20-passage inputs. At matched B4 first-token timing it ran **0.36% slower than protected and 8.30% faster than Flash**, with equal 3.64 GiB incremental allocated peak. Flash retained the highest exact match. [Response-window quality and timing](../../docs/research/RESPONSE_TAIL_FLASH.md#completed-matched-hpg-results)
 
+The corresponding finite device proof check matched **50.63 billion** BF16 hidden values before the window across the two layouts, two window sizes, three checkpoints and 32 layers. Earlier states agreed in every checked bit pattern, while the response logits changed. [BF16 prefix audit](../../docs/research/RESPONSE_WINDOW_DEVICE_PARITY.md#completed-hpg-parity-audit)
+
 The first-query FP32 trace over all heads and layers showed that the dense reference on the protected execution's own projections allocated **11.36% → 6.73%** attention mass to support passages when the long prefix was added. The share of this mass kept by the actual shortlist fell **76.73% → 65.16%**. Flash went **10.50% → 8.58%** on its own projected states. The main absolute protected loss was already present in the dense reference probabilities. [Layer and head attribution](../../docs/research/COMPACT_PREFIX_MASS.md#precision-corrected-hpg-trace)
 
 ## Runtime
