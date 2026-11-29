@@ -77,7 +77,7 @@ BlockMassCertificate.lean 44e2afeaf453cb0bba932f7bef95b28219d4a4ed64716f1c5df747
 'KAM.BlockMassCertificate.bounded_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.retained_fraction_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.target_mass_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
-PrefixRouting.lean adc43d269fc7c807efc7a76c8da53e32fee2865e362c85016a69636bdc6bb3d2
+PrefixRouting.lean 34a856f1e3b5dc8ba824ff8ad5e96ccd25f39af15db2a6a8c18132430913f4b3
 'KAM.PrefixRouting.tile_stays_in_block' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.tile_starts_in_prefix' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.eligible_group_reads_only_prefix' depends on axioms: [propext, Quot.sound]
@@ -87,6 +87,11 @@ PrefixRouting.lean adc43d269fc7c807efc7a76c8da53e32fee2865e362c85016a69636bdc6bb
 'KAM.PrefixRouting.protected_route_eq' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.interior_tile_start_strictly_earlier' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.protected_route_eq_after_interior_row_edit' depends on axioms: [propext, Quot.sound]
+'KAM.PrefixRouting.shared_route_row' depends on axioms: [propext, Quot.sound]
+'KAM.PrefixRouting.shared_seed_is_first_tile' depends on axioms: [propext, Quot.sound]
+'KAM.PrefixRouting.shared_seed_in_prefix' depends on axioms: [propext, Quot.sound]
+'KAM.PrefixRouting.shared_proxies_before_seed' depends on axioms: [propext, Quot.sound]
+'KAM.PrefixRouting.shared_route_eq' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.masked_read_eq' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.routed_read_causal' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.causal_comp' does not depend on any axioms
@@ -130,11 +135,13 @@ AnswerOrder.lean 732a8c99ce81d90a09ccdf29d469aa13f43a0941036fab9c4569ee9d515b0df
 'KAM.AnswerOrder.both_orders_possible_iff_mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AnswerOrder.shared_offset_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AnswerOrder.positive_mirrors_can_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
-RoutingWork.lean 6c394824bb580d5da94e9c01e41774d1d4aaa1397f526314c575eac56a9c51ad
+RoutingWork.lean 86abd67a5f850c2511fc342e0d41b59b8daf47404ad317abf3ed303286ee3087
 'KAM.RoutingWork.no_routing_at_first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RoutingWork.sum_older_blocks_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RoutingWork.eligible_proxy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RoutingWork.eligible_proxy_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RoutingWork.shared_proxy_count_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RoutingWork.shared_proxy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RoutingWork.dense_pairs_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RoutingWork.fixed_selected_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 AdapterInitialization.lean e87fed158ee50f66f9a40b4fb59b5dc3c43bc4293eee24b5af7e8d19f9b696ff

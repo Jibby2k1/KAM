@@ -177,10 +177,9 @@ def train(root, source, work, index, *, pilot=False):
 
 
 @torch.inference_mode()
-def evaluate(root, source, work, index):
+def load_fitted(root, source, work, index, gate):
     seed, objective = RUNS[index]
     name = f"{seed}-{objective}"
-    _, inputs, fixture_hash, gate = fixtures(work, "test")
     model, stack, projection, _, checkpoint, attention = load(root, source, work, seed, WindowAttention)
     receipt_path = work / f"native-sufficiency-train-{name}.json"
     fit = read(receipt_path)
@@ -192,6 +191,13 @@ def evaluate(root, source, work, index):
     assert all(fit[k] == v for k,v in keys.items())
     stack.modules.load_state_dict(saved["adapter"])
     assert fingerprint(stack.modules.state_dict()) == fit["parameter_sha256"]
+    return name, keys, fit, receipt_path, model, stack, projection, attention
+
+
+@torch.inference_mode()
+def evaluate(root, source, work, index):
+    _, inputs, fixture_hash, gate = fixtures(work, "test")
+    name, keys, fit, receipt_path, model, stack, projection, attention = load_fitted(root, source, work, index, gate)
     manifest = work / "transfer-manifest.json"
     pg19 = read(manifest)
     result = {}

@@ -20,6 +20,13 @@ MATCHED = ("source_checkpoint_sha256", "warm_adapter_sha256", "warm_parameter_sh
            "fit_exposure_sha256", "input_gate_sha256", "teacher_sha256", "exposure_sha256", "training_manifest_sha256")
 
 
+def tie_diagnostics(margins):
+    ties = margins == 0
+    return {"ties": int(ties.sum()), "decisions": int(margins.size),
+            "tie_credit_accuracy": float(((margins > 0) + .5*ties).mean()),
+            "median_absolute_mirror_margin": float(np.median(np.abs(margins)))}
+
+
 def summarize(work):
     folder = work / "native-sufficiency-broad"
     gate = folder / "input-audit.json"
@@ -104,6 +111,7 @@ def summarize(work):
                 result[width].setdefault(mode, {})[label] = {"questions": int(keep.sum()),
                     "control": answerability(off) | {"choice_nll": float(loss["control"][:, keep].mean())},
                     "sufficiency": answerability(on) | {"choice_nll": float(loss["sufficiency"][:, keep].mean())},
+                    "exploratory_tie_diagnostics": {"control": tie_diagnostics(off), "sufficiency": tie_diagnostics(on)},
                     "paired_effects": diff, "pg19_perplexity": language}
     primary = result["8192"]["protected"]["all"]["paired_effects"]
     acc = primary["balanced_accuracy"]

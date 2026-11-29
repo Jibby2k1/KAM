@@ -93,6 +93,41 @@ theorem protected_route_eq_after_interior_row_edit {Q K P S R : Type*} (proxy : 
   funext i
   exact sk _ ((eligible_group_reads_only_prefix b.property g.isLt i.isLt).trans earlier)
 
+/-- The two 32-token compute tiles in a block address that block's shared route. -/
+theorem shared_route_row (q : ℕ) : (q / 32) / 2 = q / 64 := by omega
+
+theorem shared_seed_is_first_tile (q : ℕ) :
+    (q / 64 * 64) / 32 * 32 = q / 64 * 64 := by omega
+
+theorem shared_seed_in_prefix (q : ℕ) : q / 64 * 64 ≤ q := by omega
+
+/-- Sharing the first tile's route requires no key beyond that tile's seed. -/
+theorem shared_proxies_before_seed {q block group offset : ℕ}
+    (older : block < q / 64 - 1) (hgroup : group < 4) (hoffset : offset < 16) :
+    block * 64 + group * 16 + offset < q / 64 * 64 := by omega
+
+/-- For every row in the block, preserving the prefix through the shared seed
+preserves every score used by its deterministic route selection. -/
+theorem shared_route_eq {Q K P S R : Type*} (proxy : (Fin 16 → K) → P)
+    (score : Q → (Fin 4 → P) → S) (q : ℕ) (route : (Eligible (q / 64 * 64) → S) → R)
+    {lq rq : ℕ → Q} {lk rk : ℕ → K}
+    (sq : AgreesThrough (q / 64 * 64) lq rq) (sk : AgreesThrough (q / 64 * 64) lk rk) :
+    route (fun b => score (lq (q / 64 * 64))
+      (fun g => proxy (fun i => lk (b.val * 64 + g.val * 16 + i.val)))) =
+    route (fun b => score (rq (q / 64 * 64))
+      (fun g => proxy (fun i => rk (b.val * 64 + g.val * 16 + i.val)))) := by
+  apply congrArg route
+  funext b
+  rw [sq _ le_rfl]
+  apply congrArg (score _)
+  funext g
+  apply congrArg proxy
+  funext i
+  have older : b.val < q / 64 - 1 := calc
+    b.val < ((q / 64 * 64) / 32 * 32) / 64 - 1 := b.property
+    _ = q / 64 - 1 := by omega
+  exact sk _ (shared_proxies_before_seed older g.isLt i.isLt).le
+
 /-- A masked read with unchanged inputs at the selected positions has identical output. -/
 theorem masked_read_eq {V R : Type*} {q : ℕ} (selected : Finset ℕ)
     (valid : ∀ t ∈ selected, t ≤ q) (read : (↑selected → V) → R) {l r : ℕ → V}

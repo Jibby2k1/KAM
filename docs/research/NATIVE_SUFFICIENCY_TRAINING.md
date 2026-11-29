@@ -15,3 +15,18 @@ The primary contrast is 8K protected balanced accuracy. Require an increase of a
 HPG CPU job 53285586 found 81 eligible fit pairs in each depth and 86 two-hop and 58 three-hop test pairs. Freeze 64 per depth for fitting and 58 per depth for evaluation. Keep the exact tokenization and disjointness checks. The amended gate allows as few as 48 eligible test pairs per depth and preserves the planned 128 training updates. No neural run began before this change.
 
 The fitting set has 128 pairs in 100 families, including 99 incomplete versions with a missing terminal support. The test has 116 pairs in 83 families, including 86 with a missing terminal support. Report the other 30 test pairs separately. The revised CPU receipt reads the original manifests byte-for-byte. [Strict source audit](../../results/general_benchmarks_evidence_loss/native-sufficiency-strict-source-audit.json) · [Broader source audit](../../results/general_benchmarks_evidence_loss/native-sufficiency-source-audit.json) · [Frozen input certificate](../../results/general_benchmarks_evidence_loss/native-sufficiency-input-audit.json) · [Test manifest](../../results/general_benchmarks_evidence_loss/native-sufficiency-test-manifest.json)
+
+## Matched HPG results
+
+Both width pilots, six matched fits and six evaluations completed. The primary 8K protected balanced-accuracy criterion failed. Correct rejection increased by 18.39 points [13.66, 23.36], while correct acceptance dropped by 41.09 points. Balanced accuracy fell in every seed, with deltas −14.66, −14.66 and −4.74 points. Intervals condition on the three seeds and resample the 83 question families.
+
+| Width and inference policy | Balanced accuracy, control → fit | Correct rejection, control → fit | Paired complete-context rank, control → fit | PG-19 perplexity, control → fit |
+| --- | ---: | ---: | ---: | ---: |
+| 4K protected | 47.56% → 32.04% | 38.51% → 35.06% | 41.52% → 48.28% | 11.8027 → 11.8108 |
+| 4K Flash | 49.43% → 43.25% | 49.43% → 72.99% | 57.04% → 56.18% | 10.7178 → 10.7138 |
+| 8K protected | 50.72% → 39.37% | 2.87% → 21.26% | 50.29% → 52.59% | 11.8713 → 11.8648 |
+| 8K Flash | 50.00% → 36.06% | 6.61% → 45.69% | 55.03% → 54.31% | 10.4747 → 10.4768 |
+
+At 8K protected, the primary accuracy change was −11.35 points [−14.71, −7.98]. Both versions correct rose from 2.87% to 9.77%, and binary label NLL dropped from 0.8472 to 0.6938, close to the 0.6931 uniform-prediction value. The earlier-only subset also lost 11.67 points of balanced accuracy [−19.44, −4.30]. The 4K and Flash results show that the strict accuracy decline extends across both widths and readers.
+
+A post-result audit found 3 versus 172 exact mirrored ties out of 696 primary decisions. The median absolute mirrored margin fell from 1.50 to 0.125 logits. Giving each tie half credit yields 50.93% versus 51.72% on the 8K protected panel. This leaves the registered strict result and shows why the sign and rank metrics deserve a separate precision check. [Paired summary](../../results/general_benchmarks_evidence_loss/native-sufficiency-summary.json) · [Hashed receipts](../../results/general_benchmarks_evidence_loss/native-sufficiency-outcomes.json.gz) · [Precision follow-up](SUFFICIENCY_READOUT_PRECISION.md)

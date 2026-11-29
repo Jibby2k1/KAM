@@ -41,6 +41,22 @@ theorem eligible_proxy_quadratic (n : ℕ) : 4 * (n*n) ≤ eligiblePairs (n+2) :
   rw [eligible_proxy_count]
   exact Nat.mul_le_mul_left 4 (Nat.mul_le_mul_left n (Nat.le_succ n))
 
+def sharedEligiblePairs (blocks : ℕ) : ℕ := 4 * (∑ b ∈ Finset.range blocks, (b - 1))
+
+/-- Sharing one route between the two read tiles exactly halves the eligible
+proxy score count for complete blocks. -/
+theorem shared_proxy_count_half (blocks : ℕ) :
+    eligiblePairs blocks = 2 * sharedEligiblePairs blocks := by
+  unfold eligiblePairs sharedEligiblePairs
+  ring
+
+theorem shared_proxy_count (n : ℕ) :
+    sharedEligiblePairs (n+2) = 2 * (n * (n+1)) := by
+  unfold sharedEligiblePairs
+  calc
+    _ = 2 * (2 * ∑ b ∈ Finset.range (n+2), (b - 1)) := by ring
+    _ = _ := by rw [sum_older_blocks_twice]
+
 /-- Full causal attention includes the query's own token. -/
 theorem dense_pairs_twice (tokens : ℕ) : 2 * densePairs tokens = tokens * (tokens+1) := by
   induction tokens with
