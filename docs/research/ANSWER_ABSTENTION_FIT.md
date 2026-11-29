@@ -19,3 +19,22 @@ All three GPU pilots and all nine full fits passed source, seed, exposure, check
 | Answer and abstention | 1.0921 | 0.1332 |
 
 The table averages the matched sampled fit examples at steps 32, 64, 96 and 128 across three seeds. The answer-only objective learned its positive target while the incomplete-context target's CE increased. The balanced objective reduced both target losses versus the no-auxiliary control. Held-out generation remains a separate evaluation. [Training system and objective audit](../../results/general_benchmarks_evidence_loss/answer-abstention-fit-audit-summary.json) · [Twelve numeric fit and pilot receipts](../../results/general_benchmarks_evidence_loss/answer-abstention-fit-audit-outcomes.json.gz)
+
+## Held-out matched HPG results
+
+The balanced objective cleared both prespecified joint-gain comparisons on the 36 clean 8K pairs with protected inference. Joint correctness improved by **5.56 points [0.98, 10.78]** over the no-auxiliary continuation and **7.41 points [1.96, 13.89]** over the answer-only fit. All three seeds improved against both. It missed the intact-answer noninferiority guardrail. Intact exact match fell by **13.89 points [−25.44, −4.17]** against answer-only training. The full primary decision was therefore negative.
+
+The table averages all three seeds on the 36 clean pairs. Triples are no auxiliary gradient, answer-only, and answer-and-abstention.
+
+| Reader | Width | Intact EM | Intact word F1 | Edited rejection | Both versions correct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Protected | 4K | 26.85 / 44.44 / 27.78% | 29.08 / 50.73 / 30.58% | 53.70 / 0.00 / 74.07% | 6.48 / 0.00 / 12.04% |
+| Protected | 8K | 16.67 / 39.81 / 25.93% | 23.14 / 49.31 / 30.24% | 44.44 / 0.00 / 67.59% | 1.85 / 0.00 / 7.41% |
+| Flash | 4K | 29.63 / 52.78 / 35.19% | 37.26 / 60.18 / 43.38% | 47.22 / 0.00 / 38.89% | 8.33 / 0.00 / 5.56% |
+| Flash | 8K | 17.59 / 49.07 / 37.96% | 26.08 / 59.05 / 46.33% | 62.96 / 0.00 / 42.59% | 4.63 / 0.00 / 7.41% |
+
+On all 60 pairs, protected joint correctness was 6.67 / 0.00 / 13.89% at 4K and 2.78 / 0.00 / 10.00% at 8K. The balanced 8K protected arm abstained on 51.85% of intact clean cases, versus 39.81% for the no-auxiliary continuation. The answer-only arm produced no exact rejection on any clean or full 4K/8K cell. At 8K the corresponding PG-19 perplexities were 11.8713 / 11.9470 / 11.9236 for protected and 10.4747 / 10.5454 / 10.5261 for Flash. Every generation shard preserved the exact 513,024-logit future-token mutation check.
+
+![Exact match, rejection, and both-version correctness at 4K and 8K](../../results/general_benchmarks_evidence_loss/answer-abstention.png)
+
+[Complete metrics by width and reader](../../results/general_benchmarks_evidence_loss/answer-abstention-summary.json) · [54 original numeric receipts](../../results/general_benchmarks_evidence_loss/answer-abstention-outcomes.json.gz) · [Reproducible figure](../../scripts/plot_kam_answer_abstention.py)
