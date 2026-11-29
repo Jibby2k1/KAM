@@ -310,6 +310,8 @@ The audited question-only protocol uses two real bridges, with no choice text in
 
 A pre-fit third 2Wiki split supplies 20 independent pairs after title and document exclusions and token visibility checks. The six fitted checkpoints will be assessed under the same question-only decision gate. [Locked independent confirmation](QUESTION_ROUTE_2WIKI_CONFIRMATION.md)
 
+The question-only fit improved 8K native MuSiQue route preference by only 0.17 points and failed the native accuracy preservation gate. Diagnose soft score contrast and all-block cutoff separately. Replay the same held-out evidence at training-range sites and two widths to distinguish optimization failure from position and context transfer. [Matched question-only results](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
+
 CUDA graphs previously changed long-prefill latency by less than 1%. Compare separate projections and the verified in-place activation inside fixed-shape capture, including the memory kept live by each graph. [Graph and activation factorial](CUDA_GRAPH_PREFILL.md)
 
 The native lexical control separates complete from incomplete contexts at 77.59% within-pair rank using question match and coverage alone. Test direct paired ranking on exact support replacements to distinguish meaningful differences from overall lexical confidence. CPU job 53293595 verified 27 clean intervention pairs per depth, with matched early and late token layouts at both widths. [Lexical control](NATIVE_SUFFICIENCY_LEXICAL_CONTROL.md) · [Paired training protocol](PAIRED_SUFFICIENCY_LOSS.md)
