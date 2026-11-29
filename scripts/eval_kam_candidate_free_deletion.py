@@ -6,11 +6,11 @@ from time import perf_counter
 
 import torch
 
-from analyze_kam_musique_transfer import answer_metrics
 from eval_kam_evidence_loss_extensions import ARMS, RUNS, load_checkpoint
 from kam_adapter_preservation import digest
 from kam_live_token_factorial import GPU
 from kam_math_kl_protocol import write_json
+from kam_paired_evidence_metrics import answer_metrics
 from kam_pretrained_adapters import mixed_precision
 from prepare_kam_candidate_free_deletion import DECODE_CAP, PROTOCOL, WIDTHS
 from prepare_kam_evidence_loss import read
