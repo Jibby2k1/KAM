@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Tactic.Linarith
@@ -368,5 +369,80 @@ theorem perplexity_ratio_bound {T : Type*} (steps : Finset T) (nonempty : steps.
   · rw [← Finset.sum_neg_distrib]
     exact Finset.sum_le_sum (fun t ht => (abs_le.mp (bound t ht)).1)
   · exact Finset.sum_le_sum (fun t ht => (abs_le.mp (bound t ht)).2)
+
+
+section Projection
+
+open scoped InnerProductSpace
+
+variable {I E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+noncomputable def projected (row : I → E) (bias : I → ℝ) (x : E) (i : I) : ℝ :=
+  ⟪row i, x⟫_ℝ + bias i
+
+theorem projected_margin_difference (row : I → E) (bias : I → ℝ) (x y : E) (i j : I) :
+    (projected row bias y i-projected row bias y j) -
+      (projected row bias x i-projected row bias x j) = ⟪row i-row j, y-x⟫_ℝ := by
+  simp only [projected, inner_sub_left, inner_sub_right]
+  ring
+
+theorem projected_margin_drift (row : I → E) (bias : I → ℝ) (x y : E) (i j : I) (ε : ℝ)
+    (normBound : ‖y-x‖ ≤ ε) :
+    |(projected row bias y i-projected row bias y j) -
+      (projected row bias x i-projected row bias x j)| ≤ ‖row i-row j‖*ε := by
+  rw [projected_margin_difference]
+  exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left normBound (norm_nonneg _))
+
+/-- Different competitors can use different output-row distance bounds. -/
+theorem projected_argmax_stable (vocab : Finset I) (row : I → E) (bias : I → ℝ) (x y : E)
+    (winner : I) (ε : ℝ) (normBound : ‖y-x‖ ≤ ε)
+    (margin : ∀ i ∈ vocab, i ≠ winner →
+      ‖row winner-row i‖*ε < projected row bias x winner-projected row bias x i) :
+    ∀ i ∈ vocab, i ≠ winner → projected row bias y i < projected row bias y winner := by
+  intro i hi different
+  have drift := (abs_le.mp (projected_margin_drift row bias x y winner i ε normBound)).1
+  linarith [margin i hi different]
+
+/-- A target-centered vocabulary readout needs only distances from the target row. -/
+theorem projected_nll_bound (vocab : Finset I) (row : I → E) (bias : I → ℝ)
+    (x y : E) (gold : I) (member : gold ∈ vocab) (ε D : ℝ) (εnonneg : 0 ≤ ε)
+    (normBound : ‖y-x‖ ≤ ε) (rows : ∀ i ∈ vocab, ‖row i-row gold‖ ≤ D) :
+    |tokenNll vocab (projected row bias y) gold-tokenNll vocab (projected row bias x) gold| ≤ D*ε := by
+  let before := fun i => projected row bias x i-projected row bias x gold
+  let after := fun i => projected row bias y i-projected row bias y gold
+  have nonempty : vocab.Nonempty := ⟨gold,member⟩
+  have premise : ∀ i ∈ vocab, -(D*ε) ≤ after i-before i ∧ after i-before i ≤ D*ε := by
+    intro i hi
+    apply abs_le.mp
+    exact (projected_margin_drift row bias x y i gold ε normBound).trans
+      (mul_le_mul_of_nonneg_right (rows i hi) εnonneg)
+  have h := nll_drift_interval vocab before after nonempty gold (-(D*ε)) (D*ε) premise
+  have exactGold : after gold-before gold=0 := by simp [after,before]
+  rw [exactGold, sub_zero, sub_zero] at h
+  have shiftX : tokenNll vocab before gold=tokenNll vocab (projected row bias x) gold := by
+    simpa only [before,sub_eq_add_neg] using
+      token_nll_shift_invariant vocab (projected row bias x) nonempty gold (-(projected row bias x gold))
+  have shiftY : tokenNll vocab after gold=tokenNll vocab (projected row bias y) gold := by
+    simpa only [after,sub_eq_add_neg] using
+      token_nll_shift_invariant vocab (projected row bias y) nonempty gold (-(projected row bias y gold))
+  rw [shiftX,shiftY] at h
+  exact abs_le.mpr h
+
+/-- A full finite-panel perplexity certificate from checked hidden-state radii. -/
+theorem projected_perplexity_bound {T : Type*} (steps : Finset T) (nonempty : steps.Nonempty)
+    (vocab : Finset I) (row : I → E) (bias : I → ℝ)
+    (x y : T → E) (gold : T → I) (ε D : T → ℝ)
+    (member : ∀ t ∈ steps, gold t ∈ vocab) (εnonneg : ∀ t ∈ steps, 0 ≤ ε t)
+    (normBound : ∀ t ∈ steps, ‖y t-x t‖ ≤ ε t)
+    (rows : ∀ t ∈ steps, ∀ i ∈ vocab, ‖row i-row (gold t)‖ ≤ D t) :
+    let δ := (∑ t ∈ steps, D t*ε t) / (steps.card : ℝ)
+    let before := perplexity steps (fun t => tokenNll vocab (projected row bias (x t)) (gold t))
+    let after := perplexity steps (fun t => tokenNll vocab (projected row bias (y t)) (gold t))
+    Real.exp (-δ) ≤ after/before ∧ after/before ≤ Real.exp δ := by
+  exact perplexity_ratio_bound steps nonempty _ _ (fun t => D t*ε t)
+    (fun t ht => projected_nll_bound vocab row bias (x t) (y t) (gold t)
+      (member t ht) (ε t) (D t) (εnonneg t ht) (normBound t ht) (rows t ht))
+
+end Projection
 
 end KAM.SoftmaxStability
