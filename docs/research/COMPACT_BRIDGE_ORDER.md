@@ -7,3 +7,12 @@ The test uses all 58 held-out three-hop native pairs and runs the same three bal
 Whole-body BPE changed the token multiset on one incomplete context at the preparation gate. Before evaluating models, the protocol was amended to encode the headers, separators and each passage independently using the same frozen tokenizer. This isolates the reading-order intervention at the token level and applies equally to both arms. The original compact benchmark retains its original whole-body tokenization.
 
 HPG CPU job 53322300 verified all 232 token multisets and the 116 identical two-hop controls. It also confirmed a real swap on all 58 three-hop intact inputs. The manifest was frozen before GPU evaluation. [Verified fixture audit](../../results/general_benchmarks_evidence_loss/compact-bridge-order-manifest.json)
+
+## Matched HPG results
+
+| Reader | Swapped intact EM | Chain intact EM | Chain minus swapped | Swapped joint | Chain joint |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Protected | 38.51% | 33.91% | −4.60 points [−13.44, 3.28] | 18.97% | 12.64% |
+| Flash | 35.63% | 33.33% | −2.30 points [−5.75, 0.58] | 16.67% | 13.79% |
+
+The protected EM criterion failed. In the secondary joint metric, chain order was lower by 6.32 points [−13.11, −0.61] with protected attention and 2.87 points [−6.11, −0.56] with Flash. Each reader reproduced the numeric outputs on all 123 seed-context comparisons whose incomplete tokens did not change. The swap is evidence that passage order can affect this reader. It provides no evidence that putting the links in logical order improves implicit multi-hop processing. [Paired metrics and latency](../../results/general_benchmarks_evidence_loss/compact-bridge-order-summary.json) · [21 numeric receipts](../../results/general_benchmarks_evidence_loss/compact-bridge-order-outcomes.json.gz) · [Matched replay](../../scripts/summarize_kam_compact_bridge_order.py)

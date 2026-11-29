@@ -101,6 +101,8 @@ The fixed first-token cutoff recovered intact answers on native 8K, **6.32% → 
 
 All 1,160 candidate sections in the five native policies matched the frozen token buffers. Every annotated 1K and full 8K intact prompt contained all source witnesses. Their paired intact EM difference was **+20.98 points [14.16, 28.16]** in favor of annotated 1K with the same checkpoints. The prompt variants also change length, placement and distractor count. [Visible evidence audit](../../docs/research/NATIVE_DISPLAYED_WITNESSES.md#held-out-native-replay)
 
+With the same annotated 1K inputs, Flash reached **41.09%** intact EM and **20.98%** joint. In a separate token-identical three-hop comparison with terminal evidence fixed, chain order yielded **33.91%** protected intact EM versus **38.51%** with its two previous supports swapped. This missed the improvement gate. [Matched compact readers](../../docs/research/COMPACT_RETRIEVE_READ.md#completed-flash-comparison) · [Test of bridge order](../../docs/research/COMPACT_BRIDGE_ORDER.md#matched-hpg-results)
+
 ## Runtime
 
 The matched RTX PRO 6000 training loops processed 9,271 and 9,201 input tokens/s for Flash control and evidence supervision, and 7,923 and 7,847 for protected control and evidence supervision. Peak allocation was approximately 31.25 GiB. The protected training path was slower at matched exposure. [Training throughput receipts](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)
