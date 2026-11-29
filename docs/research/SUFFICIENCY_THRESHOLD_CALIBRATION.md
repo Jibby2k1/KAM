@@ -1,0 +1,13 @@
+# Can a shared threshold recover the answerability gain?
+
+Use the already scored factored FP64 margins from the 116 native 8K MuSiQue-Full pairs and the 60 late 8K exact deletions. Orient the two presentations to a single signed support score for each context. A strict threshold counts a complete context correct above the threshold and an incomplete context correct below it. Each correctly ordered pair contributes an interval of thresholds that classify both versions correctly. This permits an oracle measure of how much any single threshold can do. [Fixed hidden-state precision experiment](SUFFICIENCY_READOUT_PRECISION.md#matched-hpg-results)
+
+Compare zero threshold, a native-only four-fold family cross-fit, and the native all-item oracle. Fit one cutoff per reader, objective and seed by maximizing strict balanced accuracy over score regions, with ties resolved by absolute cutoff then its numeric value. Separately report the oracle maximizing both-version correctness. Carry the same all-native fitted cutoff unchanged into the exact-deletion panel, which shares neither question identifiers nor families with the native calibration panel. This is a retrospective calibration analysis on existing checkpoints, with an independent exact-edit transfer panel. The oracle uses evaluation labels and supplies a ceiling.
+
+## Matched results
+
+The native calibration folds held 28, 28, 32 and 28 paired questions. Under protected inference with the dedicated sufficiency fit, native strict balanced accuracy was **53.45%** at threshold zero, **50.86%** with a cross-fitted cutoff, and **55.32%** with the balanced-accuracy oracle. Cross-fitting changed balanced accuracy by **−2.59 points [−5.56, +0.29]**. Both-version accuracy changed from **20.69% to 15.80%**. Even a cutoff chosen specifically to maximize both-version accuracy on the test labels reached only **25.00%**.
+
+Moving the protected sufficiency cutoff learned on all 116 native pairs to the disjoint exact-deletion task changed balanced accuracy **51.94% → 52.50%**, or **+0.56 points [−2.92, +3.91]**. Rejection rose by 5.56 points, while complete-context accuracy fell by 4.44 points. Both-version accuracy moved **13.33% → 12.22%**. The Flash sufficiency fit also gained only 0.56 balanced points [−2.54, +3.70] on the exact panel. A better global operating point can change which label the model favors. These saved scores and this calibration did little to improve joint discrimination.
+
+[Paired estimates, thresholds, and source hashes](../../results/general_benchmarks_evidence_loss/sufficiency-thresholds.json) · [Calibration replay](../../scripts/summarize_kam_sufficiency_thresholds.py)

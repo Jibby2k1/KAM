@@ -304,6 +304,8 @@ The dedicated native sufficiency fit lowered NLL, raised correct rejection and m
 
 The precision test removed all 172 8K ties and raised strict accuracy by 14.08 points on the exact same BF16 hidden states. The matched rank effect remains uncertain, and protected 8K late exact rank was 51.11% versus a disjoint-fit lexical control at 68.33%. Use the high-precision signed readout and preserve the lexical reference for the paired exact-deletion fit. [Precision and exact lexical results](SUFFICIENCY_READOUT_PRECISION.md#matched-hpg-results)
 
+Adjusting a shared FP64 cutoff changed the class tradeoff and barely improved exact-deletion balanced accuracy. The protected native cutoff oracle recovered both versions on only 25.00% of questions. Prioritize tests that improve within-question ranking over additional threshold tuning on these same scores. [Threshold limits](SUFFICIENCY_THRESHOLD_CALIBRATION.md#matched-results)
+
 The route builder scores two tiles inside each block. Evaluate a single route per block while preserving the tuned exact 32-token read. The Lean model counts half as many eligible proxy scores and preserves causal dependencies. Require BF16 expanded-table identity and measured speed plus accuracy before selecting the policy. [Shared-route protocol](SHARED_BLOCK_ROUTE.md)
 
 The audited question-only protocol uses two real bridges, with no choice text in the auxiliary input and identical exposures in both arms. The CPU gate verified 64 matched HotpotQA pairs and 32 held-out native MuSiQue pairs. Check whether a question-specific route effect survives an independent second corpus before extending the objective. [Question-only training protocol](QUESTION_CONDITIONED_ROUTE_TRAINING.md)

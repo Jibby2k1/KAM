@@ -10,6 +10,7 @@ from benchmark_kam_sparse_live_read import profile
 from eval_kam_evidence_loss_extensions import RUNS,load_checkpoint
 from eval_kam_pretrained import next_logits
 from kam_adapter_preservation import SEEDS,digest
+import kam_backbone_block_attention as prefill_source
 from kam_backbone_block_attention import QUERY_TILE,block_attention
 from kam_cached_protected_decode import FlashCache,ProtectedCache
 from kam_live_token_factorial import GPU
@@ -107,7 +108,9 @@ def run(root,source,work,index):
     if passed:
         result |= timing(live)
     write_json(work/f"cached-decode-{batch}x{width}.json",info | {"protocol":PROTOCOL,
-        "shape":[batch,width],"layer":LAYER,"fixture_sha256":digest(fixture),"results":result})
+        "shape":[batch,width],"layer":LAYER,"fixture_sha256":digest(fixture),
+        "prefill_source_sha256":digest(Path(prefill_source.__file__)),
+        "cached_source_sha256":digest(Path(ProtectedCache.step.__code__.co_filename)), "results":result})
 
 
 if __name__=="__main__":
