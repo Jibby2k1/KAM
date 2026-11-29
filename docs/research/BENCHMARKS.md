@@ -357,6 +357,8 @@ The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects
 
 The independent 2Wiki route-preference effect was **+0.23 points [0.03, 0.42]** on 20 matched pairs. It missed the +10-point threshold and one seed was slightly negative. [Independent 2Wiki confirmation](QUESTION_ROUTE_2WIKI_CONFIRMATION.md#matched-hpg-confirmation)
 
+Under the question-only fit, the original MuSiQue gold hit rate **7.67% → 8.81%** and rival hit rate **7.63% → 8.59%** rose together. The differentiable group preference remained **49.82%** on MuSiQue and 49.82% on 2Wiki. [Score frontier](QUESTION_ROUTE_SCORE_FRONTIER.md#matched-hpg-results)
+
 At a **1,536-token bridge displacement** on 64 native MuSiQue questions, 8K protected hit rate was **3.72% → 63.04%** after varying training positions (+59.32 points [57.93, 60.70]). Against varied endpoint-only, adding route supervision reduced accuracy **55.21% → 43.23%** (−11.98 [−19.75, −3.45]). Flash inference on the same weights also declined. [Cross-corpus position transfer](MUSIQUE_ROUTE_POSITION_TRANSFER.md#matched-hpg-results)
 
 On the same far-position panel, combining varied placements with best-four supervision at weight 0.1 gave **32.73% bridge hits** versus 63.04% for varied all-head supervision and **54.17% protected endpoint accuracy** versus 55.21% for varied endpoint-only. Both noninferiority gates failed. Intact 2Wiki protected accuracy was 70.31% at 4K and 47.40% at 8K for the combined recipe. [Position-by-head-count factorial](POSITION_FOUR_HEAD_SUPERVISION.md#matched-hpg-results)
@@ -364,6 +366,8 @@ On the same far-position panel, combining varied placements with best-four super
 Sharing one 64-token route across two 32-token reads halved logical proxy scores. At **4×8K**, matched p50 changed **1,605.02 → 1,603.09 ms**, and incremental peak stayed at 3.64 GiB. The 8K protected accuracy lower bounds were −3.06 points on native MuSiQue and −3.91 on fresh HotpotQA, both below the −3-point gate. [Shared-route timing and quality](SHARED_BLOCK_ROUTE.md#matched-hpg-results)
 
 At 4×8K, CUDA graph replay changed synchronized p50 **1,590.31 → 1,590.22 ms** for the gate-reusing protected reader and **1,753.75 → 1,755.02 ms** for matched Flash. Both missed the 2% target. Gate reuse cut per-capture reserved memory from **4.47 to 3.59 GiB**. Preserving the original rank-three output projection restored exact 4×4K parity. On that corrected cell, protected gate-reuse replay changed p50 from **789.50 to 788.43 ms**. [CUDA graph comparison](CUDA_GRAPH_PREFILL.md#hpg-results)
+
+For one cached attention layer at **4×8K**, a 64-token trace changed **3.186 → 1.548 ms** against forced Flash, including cache writes, proxy updates and route refresh. All audited routes and outputs matched prefill across four shapes. Protected held 5.03 MiB more resident state in that layer. [Cached attention benchmark](CACHED_PROTECTED_DECODE.md#hpg-fidelity-and-latency)
 
 Swapping a real MuSiQue bridge and an equal-length background span between two older sites raised the within-site hit rate by **40.70 points [37.99, 43.24]** after varied-position all-head supervision, versus +2.42 points for varied endpoint-only. Endpoint accuracy for the varied all-head weights was 46.35% / 49.48% under the two orders, versus 51.04% / 51.56% for varied endpoint-only. [Exact content crossover](ROUTE_CONTENT_CROSSOVER.md#matched-hpg-results)
 

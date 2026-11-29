@@ -12,7 +12,9 @@ from kam_paired_evidence_metrics import continuous_interval
 from kam_route_supervision_protocol import LAYERS,OBJECTIVES
 from prepare_kam_evidence_loss import read
 from prepare_kam_query_routing_fit import CUES,PROTOCOL as PARENT
-from probe_kam_question_route_frontier import METRICS,PANELS,PROTOCOL
+from kam_route_supervision_protocol import FRONTIER_METRICS as METRICS
+from kam_route_supervision_protocol import FRONTIER_PANELS as PANELS
+from kam_route_supervision_protocol import FRONTIER_PROTOCOL as PROTOCOL
 from summarize_kam_route_query_specificity import family_components
 
 

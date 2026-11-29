@@ -22,10 +22,9 @@ from prepare_kam_long_sparse import load_locked_tokenizer
 from prepare_kam_query_routing_fit import CUES, PROTOCOL as PARENT, template
 from probe_kam_route_gradients import final_tile_proxy
 
-PROTOCOL = "kam-question-route-score-frontier-v1"
-PANELS = ("fit-4k", "native-original-8k", "native-near-8k", "native-near-4k", "2wiki-8k")
-METRICS = ("logmean_margin", "relative_correct", "two_group_loss", "cutoff_margin",
-           "reconstructed_correct", "selected_margin", "gold_hit", "rival_hit", "flex_set_parity")
+from kam_route_supervision_protocol import FRONTIER_METRICS as METRICS
+from kam_route_supervision_protocol import FRONTIER_PANELS as PANELS
+from kam_route_supervision_protocol import FRONTIER_PROTOCOL as PROTOCOL
 
 
 def transport(cases, frames, width):

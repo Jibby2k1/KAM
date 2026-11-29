@@ -316,6 +316,8 @@ The question-only fit improved 8K native MuSiQue route preference by only 0.17 p
 
 Independent 2Wiki gave +0.23 points under the same +10-point protection gate. The follow-up replays both corpora with score instrumentation and matched native locations at 4K and 8K. [2Wiki confirmation](QUESTION_ROUTE_2WIKI_CONFIRMATION.md#matched-hpg-confirmation) · [Frozen score-cutoff diagnostic](QUESTION_ROUTE_SCORE_FRONTIER.md)
 
+The replay found that the question-only objective raised both real bridges' hit rates and kept held-out gold-versus-rival preference near 50%. Shortening context while holding their positions fixed raised absolute hits for both. Use explicitly question-conditioned relevance as the next control, and keep the final answer criterion alongside routing quality. [Matched score frontier](QUESTION_ROUTE_SCORE_FRONTIER.md#matched-hpg-results)
+
 CUDA graphs previously changed long-prefill latency by less than 1%. Compare separate projections and the verified in-place activation inside fixed-shape capture, including the memory kept live by each graph. [Graph and activation factorial](CUDA_GRAPH_PREFILL.md)
 
 The native lexical control separates complete from incomplete contexts at 77.59% within-pair rank using question match and coverage alone. Test direct paired ranking on exact support replacements to distinguish meaningful differences from overall lexical confidence. CPU job 53293595 verified 27 clean intervention pairs per depth, with matched early and late token layouts at both widths. [Lexical control](NATIVE_SUFFICIENCY_LEXICAL_CONTROL.md) · [Paired training protocol](PAIRED_SUFFICIENCY_LOSS.md)
@@ -325,3 +327,5 @@ Sharing a route within each block passed exact device checks and halved logical 
 On fixed-shape adapted prefill, graph replay missed the 2% full-reader target at 4×8K. Gate reuse reduced both eager time and graph reservation. Keep the validated eager path and isolate the 4×4K discrepancy before considering capture for production. [Graph timing and fidelity](CUDA_GRAPH_PREFILL.md#hpg-results)
 
 The exact-deletion task now has a frozen candidate-free rendering of the same 60 pairs and matched 4K and 8K input widths. Greedy generation will measure conventional answer EM and F1, alongside expected rejection after removal, while preserving all candidate evidence tokens. [Open-answer protocol](CANDIDATE_FREE_DELETION.md)
+
+Cached group means and tile routes preserved all audited layer outputs and reduced the matched 4×8K layer trace by 51.43%. Investigate end-to-end decode with a common static K/V allocation and the original model architecture. Compare cached and full-reference token decisions before reporting integrated latency. [Cached route and reader](CACHED_PROTECTED_DECODE.md#hpg-fidelity-and-latency)
