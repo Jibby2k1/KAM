@@ -371,6 +371,8 @@ At 4×8K, CUDA graph replay changed synchronized p50 **1,590.31 → 1,590.22 ms*
 
 For one cached attention layer at **4×8K**, a 64-token trace changed **3.186 → 1.548 ms** against forced Flash, including cache writes, proxy updates and route refresh. All audited routes and outputs matched prefill across four shapes. Protected held 5.03 MiB more resident state in that layer. [Cached attention benchmark](CACHED_PROTECTED_DECODE.md#hpg-fidelity-and-latency)
 
+The complete cached reader missed its fidelity gate. At 4×8K, cached Flash matched 940 of 952 reference token choices with zero high-confidence changes. Protected matched 935 with four high-confidence changes. Full-model timing was withheld on all four shapes. [Integrated cache result](FULL_CACHED_PROTECTED_DECODE.md#integrated-result)
+
 Swapping a real MuSiQue bridge and an equal-length background span between two older sites raised the within-site hit rate by **40.70 points [37.99, 43.24]** after varied-position all-head supervision, versus +2.42 points for varied endpoint-only. Endpoint accuracy for the varied all-head weights was 46.35% / 49.48% under the two orders, versus 51.04% / 51.56% for varied endpoint-only. [Exact content crossover](ROUTE_CONTENT_CROSSOVER.md#matched-hpg-results)
 
 On 32 pairs with two genuine bridges, all-head supervision raised the congruent question-and-terminal hit contrast from **+2.99 to +4.16 points** (+1.17 [0.20, 2.07]). Switching the question alone gave a **−0.09-point** supervision effect [−0.40, +0.12]. Congruent mirrored accuracy fell **63.28% → 51.04%**. [Question and candidate cue factorial](ROUTE_QUERY_SPECIFICITY.md#matched-hpg-results)

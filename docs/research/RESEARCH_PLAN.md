@@ -331,3 +331,6 @@ On fixed-shape adapted prefill, graph replay missed the 2% full-reader target at
 The exact-deletion task now has a frozen candidate-free rendering of the same 60 pairs and matched 4K and 8K input widths. Greedy generation will measure conventional answer EM and F1, alongside expected rejection after removal, while preserving all candidate evidence tokens. [Open-answer protocol](CANDIDATE_FREE_DELETION.md)
 
 Cached group means and tile routes preserved all audited layer outputs and reduced the matched 4×8K layer trace by 51.43%. Investigate end-to-end decode with a common static K/V allocation and the original model architecture. Compare cached and full-reference token decisions before reporting integrated latency. [Cached route and reader](CACHED_PROTECTED_DECODE.md#hpg-fidelity-and-latency)
+
+
+The complete cache comparison missed the locked vocabulary parity gate at all four shapes. Quantify projected-state differences and shortlist switches by layer at a frozen input width. Keep the unchanged full prefill as the reference before any integrated latency claim. [Integrated cache result](FULL_CACHED_PROTECTED_DECODE.md#integrated-result)
