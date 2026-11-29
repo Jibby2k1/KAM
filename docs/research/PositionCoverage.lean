@@ -2,7 +2,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Positivity
-
+import Mathlib.Tactic.Ring
 /-!
 ### Fixed positional pins under exact evidence relocation
 
@@ -76,5 +76,12 @@ theorem positive_crossover_witnesses_content_switch {I : Type*} (sites : Finset 
     · exact False.elim (absent i hi hg hf)
     · simp [hitScore]
   exact (not_lt_of_ge below) positive
+
+/-- For two cues crossed at two levels, the congruent-cue difference is
+exactly the sum of the two balanced marginal differences. -/
+theorem congruent_cue_difference_decomposes (r00 r01 r10 r11 : ℝ) :
+    (r00 - r11) / 2 =
+      ((r00 - r10) + (r01 - r11)) / 4 + ((r00 - r01) + (r10 - r11)) / 4 := by
+  ring
 
 end KAM.PositionCoverage

@@ -161,13 +161,14 @@ HeadRoles.lean 9f0ed88ab74bf94af5f973fc1d3fbac52408a58dc09236ca3bd36ab5d1c4e5ce
 'KAM.HeadRoles.perfect_subset_attains_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HeadRoles.added_routes_change_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HeadRoles.coverage_monotone_iff_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
-PositionCoverage.lean 916d3edd86606902034330bb18c30f6481a9b082e3ac6d83216052f16cecc50b
+PositionCoverage.lean b04aef1dc6671b93210b7b56f723ae3ddfa8ac815c9fb2428c720c3a91d995f1
 'KAM.PositionCoverage.whole_block_shift' depends on axioms: [propext]
 'KAM.PositionCoverage.fixed_pin_cannot_hit_both' depends on axioms: [propext, Quot.sound]
 'KAM.PositionCoverage.static_hit_count_le_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.PositionCoverage.uniform_static_coverage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.PositionCoverage.static_route_has_zero_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.PositionCoverage.positive_crossover_witnesses_content_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.PositionCoverage.congruent_cue_difference_decomposes' depends on axioms: [propext, Classical.choice, Quot.sound]
 HardRouterStability.lean 4def778d8479e9e6a3196f442d415a1a8f4f5c77f6428aeeb914202cebea3e93
 'KAM.HardRouterStability.exact_topset_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRouterStability.router_only_read_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -269,9 +270,13 @@ FixedMaskRisk.lean e7133e05a13c8e1a889e5276328acc828206af08d9492e90d117eda863fa4
 'KAM.FixedMaskRisk.independent_mixture_cannot_exceed_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FixedMaskRisk.uniform_fixed_budget_accuracy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FixedMaskRisk.sequential_read_recovers_payload' depends on axioms: [propext]
-RoutePriority.lean 9101809b5a85e6505179a19cec21d17e7db40916b4c0b67cc525a76cef4ee847
+RoutePriority.lean 3f889000e4a87cd423a8d6b3b6a12e35345deff08aa7009445a749a38c10ff19
 'KAM.RoutePriority.low_digit_in_range' depends on axioms: [propext, Quot.sound]
 'KAM.RoutePriority.higher_score_wins' depends on axioms: [propext, Quot.sound]
 'KAM.RoutePriority.smaller_block_wins_same_score' depends on axioms: [propext, Quot.sound]
 'KAM.RoutePriority.packed_priority_iff' depends on axioms: [propext, Quot.sound]
 'KAM.RoutePriority.low_digit_recovers_block' depends on axioms: [propext, Quot.sound]
+'KAM.RoutePriority.high_digit_recovers_rank' depends on axioms: [propext, Quot.sound]
+'KAM.RoutePriority.packed_priority_injective' depends on axioms: [propext, Quot.sound]
+'KAM.RoutePriority.greedyTop_eq_take_of_sorted_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RoutePriority.greedyTop_eq_sort_take' depends on axioms: [propext, Classical.choice, Quot.sound]

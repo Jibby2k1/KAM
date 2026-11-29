@@ -349,6 +349,8 @@ On the same far-position panel, combining varied placements with best-four super
 
 Swapping a real MuSiQue bridge and an equal-length background span between two older sites raised the within-site hit rate by **40.70 points [37.99, 43.24]** after varied-position all-head supervision, versus +2.42 points for varied endpoint-only. Endpoint accuracy for the varied all-head weights was 46.35% / 49.48% under the two orders, versus 51.04% / 51.56% for varied endpoint-only. [Exact content crossover](ROUTE_CONTENT_CROSSOVER.md#matched-hpg-results)
 
+On 32 pairs with two genuine bridges, all-head supervision raised the congruent question-and-terminal hit contrast from **+2.99 to +4.16 points** (+1.17 [0.20, 2.07]). Switching the question alone gave a **−0.09-point** supervision effect [−0.40, +0.12]. Congruent mirrored accuracy fell **63.28% → 51.04%**. [Question and candidate cue factorial](ROUTE_QUERY_SPECIFICITY.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

@@ -1,4 +1,5 @@
 import Mathlib.Data.Nat.Basic
+import Mathlib.Data.List.Sort
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -53,5 +54,58 @@ theorem low_digit_recovers_block {stride rank block : ℕ} (valid : block < stri
   simp only [key, Nat.mul_add_mod_self_left]
   rw [Nat.mod_eq_of_lt (low_digit_in_range valid)]
   omega
+
+theorem high_digit_recovers_rank {stride rank block : ℕ} (valid : block < stride) :
+    key stride rank block / stride = rank := by
+  unfold key
+  rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by omega),
+      Nat.div_eq_of_lt (low_digit_in_range valid), Nat.zero_add]
+
+theorem packed_priority_injective {stride rankA rankB blockA blockB : ℕ}
+    (va : blockA < stride) (vb : blockB < stride)
+    (equal : key stride rankA blockA = key stride rankB blockB) :
+    rankA = rankB ∧ blockA = blockB := by
+  constructor
+  · calc
+      rankA = key stride rankA blockA / stride := (high_digit_recovers_rank va).symm
+      _ = key stride rankB blockB / stride := by rw [equal]
+      _ = rankB := high_digit_recovers_rank vb
+  · calc
+      blockA = stride - 1 - key stride rankA blockA % stride := (low_digit_recovers_block va).symm
+      _ = stride - 1 - key stride rankB blockB % stride := by rw [equal]
+      _ = blockB := low_digit_recovers_block vb
+
+def greedyTop : ℕ → List ℕ → List ℕ
+  | 0, _ => []
+  | k + 1, keys =>
+    match keys.max? with
+    | none => []
+    | some winner => winner :: greedyTop k (keys.erase winner)
+
+theorem greedyTop_eq_take_of_sorted_perm (k : ℕ) {keys sorted : List ℕ}
+    (hperm : keys.Perm sorted) (horder : sorted.Pairwise (· ≥ ·)) :
+    greedyTop k keys = sorted.take k := by
+  induction k generalizing keys sorted with
+  | zero => rfl
+  | succ k ih =>
+    cases sorted with
+    | nil =>
+      rw [hperm.eq_nil]
+      simp [greedyTop]
+    | cons winner tail =>
+      have valid : keys.max? = some winner := List.max?_eq_some_iff.mpr ⟨
+        hperm.mem_iff.mpr (by simp), fun candidate h => by
+          rcases List.mem_cons.mp (hperm.mem_iff.mp h) with rfl | h
+          · exact le_rfl
+          · exact (List.pairwise_cons.mp horder).1 _ h⟩
+      have rest : (keys.erase winner).Perm tail := by
+        simpa only [List.erase_cons_head] using hperm.erase winner
+      simp only [greedyTop, valid, List.take_succ_cons, ih rest (List.pairwise_cons.mp horder).2]
+
+theorem greedyTop_eq_sort_take (k : ℕ) (keys : List ℕ) :
+    greedyTop k keys = (keys.mergeSort fun a b => decide (a ≥ b)).take k := by
+  apply greedyTop_eq_take_of_sorted_perm k
+  · exact (List.mergeSort_perm _ _).symm
+  · exact List.sorted_mergeSort' (· ≥ ·) keys
 
 end KAM.RoutePriority
