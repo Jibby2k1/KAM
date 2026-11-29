@@ -2,6 +2,8 @@
 
 The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, matched scores by dataset, and general benchmark coverage.
 
+[November 29 research handoff](../../reports/evidence_loss_nov29/HANDOFF.md) collects matched evidence-loss results, native transfer diagnostics, selective Flash windows, and the Lean audit. The [quality and first-token latency comparison](RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-matched-hpg-results) includes an independent PG-19 perplexity check.
+
 [November 27 research handoff](../../reports/nonlinear_retrieval_natural/OVERNIGHT_2026-11-27.md) consolidates the frozen 1,024-question HotpotQA comparison, cross-domain evidence and temporal controls, and HPG hardware measurements.
 
 ## Recent controlled and cross-domain results

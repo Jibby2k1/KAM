@@ -29,6 +29,8 @@ The [dataset breadth and temporal memory report](reports/nonlinear_retrieval_nat
 
 The [November 29 research handoff](reports/evidence_loss_nov29/HANDOFF.md) covers matched Flash and protected evidence supervision, natural transfer, GPU fidelity and latency, and machine-checked representation and routing results.
 
+The [matched response-window comparison](docs/research/RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-matched-hpg-results) plots native MuSiQue exact match, first-token latency, and held-out PG-19 perplexity for four readers. The [worked Lean examples](docs/research/LEAN_READER_GUIDE.md) explain which representation, routing and convergence properties are proved and what assumptions they use.
+
 The [November 27 research handoff](reports/nonlinear_retrieval_natural/OVERNIGHT_2026-11-27.md) covers conditioned HotpotQA search, natural MuSiQue routing, temporal cutoff reliability, and matched training and inference benchmarks on three HPG GPU types.
 
 The open-corpus HotpotQA and MuSiQue studies use frozen encoders and readers with separate retrieval heads. The matched MuSiQue adapter study runs the KAM and dot Llama checkpoints directly on supplied candidate passages. [Decoding efficiency on HPG](docs/research/MATH_DECODING_DIAGNOSTICS.md)

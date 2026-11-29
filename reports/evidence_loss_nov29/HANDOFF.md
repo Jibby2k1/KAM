@@ -115,6 +115,8 @@ The 256-query window reached **31.90%** padded 8K intact EM, up **8.33 points [2
 
 The original 20-passage prompts limited the gain of widening the tail. The 256-query variant reached **16.09%** intact EM and **6.61%** joint, versus **6.32%** and **3.45%** for protected. The +4.31-point intact gain over 32 queries missed the criterion. In separate HotpotQA, 32 queries raised mirrored accuracy **67.19% → 71.35%** and missed the +5-point target. Accuracy in both individual answer orders fell under both windows. [Native full-list confirmation](../../docs/research/RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-native-full-list-confirmation) · [Separate HotpotQA](../../docs/research/RESPONSE_WINDOW_HOTPOT_TRANSFER.md#completed-8k-hotpotqa-comparison)
 
+A fixed, label-free A/B offset fitted on 128 disjoint HotpotQA questions raised the 256-query window from **12.24% to 39.71%** both-orders accuracy on the frozen test, **+27.47 points [23.83, 31.25]**. Calibrated protected reached 39.19% and full Flash reached 51.04%. Mirrored accuracy was unchanged for every example. This captures a correctable output-slot preference and leaves the evidence-use conclusions to the matched interventions. [Independent offset and paired results](../../docs/research/RESPONSE_WINDOW_ANSWER_ORDER.md#held-out-calibration-result)
+
 ## Runtime
 
 The matched RTX PRO 6000 training loops processed 9,271 and 9,201 input tokens/s for Flash control and evidence supervision, and 7,923 and 7,847 for protected control and evidence supervision. Peak allocation was approximately 31.25 GiB. The protected training path was slower at matched exposure. [Training throughput receipts](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)
