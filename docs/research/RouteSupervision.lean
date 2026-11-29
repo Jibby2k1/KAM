@@ -177,4 +177,52 @@ theorem better_route_loss_with_worse_signed_read {gold other vGold vOther : ℝ}
   rw [(group_read_shift_derivative hg ho vGold vOther u).deriv]
   exact mul_neg_of_pos_of_neg (by positivity) (sub_neg.mpr adverse)
 
+section PairedGroups
+
+variable {I : Type*}
+
+noncomputable def meanExp (s : Finset I) (score : I → ℝ) : ℝ :=
+  expMass s score / (s.card : ℝ)
+
+theorem meanExp_positive (s : Finset I) (nonempty : s.Nonempty) (score : I → ℝ) :
+    0 < meanExp s score := by
+  exact div_pos (expMass_positive s nonempty score) (by exact_mod_cast nonempty.card_pos)
+
+theorem meanExp_shift (s : Finset I) (score : I → ℝ) (u : ℝ) :
+    meanExp s (fun i => u + score i) = Real.exp u * meanExp s score := by
+  rw [meanExp, meanExp, expMass_shift, mul_div_assoc]
+
+/-- A constant exact group score is independent of the number of blocks. -/
+theorem constant_group_meanExp (s : Finset I) (nonempty : s.Nonempty) (c : ℝ) :
+    meanExp s (fun _ => c) = Real.exp c := by
+  have nonzero : (s.card : ℝ) ≠ 0 := by exact_mod_cast nonempty.card_pos.ne'
+  simp [meanExp, expMass, nonzero]
+
+/-- The two-group training loss is the logistic loss of their log-mean-exp gap. -/
+theorem paired_mean_loss_is_logistic (gold other : Finset I)
+    (hg : gold.Nonempty) (ho : other.Nonempty) (score : I → ℝ) :
+    groupLoss (meanExp gold score) (meanExp other score) =
+      Real.log (1 + Real.exp (Real.log (meanExp other score) - Real.log (meanExp gold score))) := by
+  have g := meanExp_positive gold hg score
+  have o := meanExp_positive other ho score
+  have both : 0 < meanExp gold score + meanExp other score := add_pos g o
+  rw [groupLoss, ← Real.log_div both.ne' g.ne', Real.exp_sub, Real.exp_log o, Real.exp_log g, add_div,
+    div_self g.ne']
+
+/-- Changing logits outside the two comparison groups leaves this loss fixed. -/
+theorem paired_mean_loss_ignores_outside (gold other : Finset I) (before after : I → ℝ)
+    (hg : ∀ i ∈ gold, before i = after i) (ho : ∀ i ∈ other, before i = after i) :
+    groupLoss (meanExp gold before) (meanExp other before) =
+      groupLoss (meanExp gold after) (meanExp other after) := by
+  have matchMass (s : Finset I) (same : ∀ i ∈ s, before i = after i) :
+      meanExp s before = meanExp s after := by
+    unfold meanExp expMass
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [same i hi]
+  rw [matchMass gold hg, matchMass other ho]
+
+end PairedGroups
+
 end KAM.RouteSupervision

@@ -155,6 +155,29 @@ theorem fair_ties_difference {Case : Type*} (panel : Finset Case) (margin : Case
   rw [← Finset.sum_filter]
   simp [div_eq_mul_inv]
 
+/-- A binary rank comparison is invariant to a shared additive offset. -/
+theorem paired_gap_shared_offset (present missing c : ℝ) :
+    (present + c) - (missing + c) = present - missing := by ring
+
+/-- Correct within-pair ranks do not imply that a common classification cutoff exists. -/
+theorem perfect_pair_rank_can_fail_common_threshold :
+    ∃ presentA missingA presentB missingB : ℝ, missingA < presentA ∧ missingB < presentB ∧
+      ¬ ∃ cutoff : ℝ, missingA < cutoff ∧ missingB < cutoff ∧ cutoff < presentA ∧ cutoff < presentB := by
+  refine ⟨1, 0, 3, 2, by norm_num, by norm_num, ?_⟩
+  rintro ⟨cutoff, _, missing, present, _⟩
+  linarith
+
+/-- A scalar directional derivative of the paired loss is the sum of the
+per-input derivatives, with the same coefficient from the joint margin. -/
+theorem paired_logistic_replay_derivative {Case : Type*}
+    (panel : Finset Case) (score : Case → ℝ → ℝ) (slope : Case → ℝ) (x : ℝ)
+    (diff : ∀ i ∈ panel, HasDerivAt (score i) (slope i) x) :
+    HasDerivAt (fun t => choiceLoss (∑ i ∈ panel, score i t))
+      ((-1 / (1 + Real.exp (∑ i ∈ panel, score i x))) * ∑ i ∈ panel, slope i) x := by
+  have inside := HasDerivAt.fun_sum diff
+  have composed := (choiceLoss_hasDerivAt (∑ i ∈ panel, score i x)).comp x inside
+  simpa only [Function.comp_def] using composed
+
 section SharedReadout
 
 variable {Case : Type*}

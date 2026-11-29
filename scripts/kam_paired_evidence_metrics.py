@@ -1,0 +1,26 @@
+"""Paired evidence metrics with no model-runtime dependencies."""
+import numpy as np
+
+
+
+def continuous_interval(delta, family):
+    groups, index = np.unique(family, return_inverse=True)
+    count = np.bincount(index)
+    values = np.bincount(index, weights=delta.mean(axis=0))
+    draw = np.random.default_rng(821590).multinomial(len(groups), np.full(len(groups), 1/len(groups)), size=20000)
+    bootstrap = (draw @ values) / (draw @ count)
+    return {"mean_delta": float(delta.mean()), "by_seed": delta.mean(axis=1).tolist(),
+            "paired_family_bootstrap95_given_seeds": np.quantile(bootstrap, (.025, .975)).tolist()}
+
+
+def answerability(margins):
+    # Both stored columns are signed toward their respective correct decisions.
+    present, missing = margins.transpose(2, 0, 1)
+    correct_present, correct_missing = present > 0, missing > 0
+    same_question = present + missing
+    all_questions = present[:, :, None] + missing[:, None, :]
+    return {"accuracy_present": float(correct_present.mean()), "accuracy_missing": float(correct_missing.mean()),
+            "balanced_accuracy": float((correct_present.mean()+correct_missing.mean())/2),
+            "both_versions_correct": float((correct_present & correct_missing).mean()),
+            "matched_question_ranking": float(((same_question > 0)+.5*(same_question == 0)).mean()),
+            "answerability_auroc_by_seed": ((all_questions > 0)+.5*(all_questions == 0)).mean(axis=(1,2)).tolist()}

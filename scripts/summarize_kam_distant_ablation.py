@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+from kam_paired_evidence_metrics import continuous_interval
+
 from kam_adapter_preservation import SEEDS, digest
 from kam_distant_evidence_ablation import ARMS, EDITS, read
 from kam_math_kl_protocol import write_json
@@ -21,16 +23,6 @@ def margin_panel(rows, expected, *, exact):
     values = np.array([lookup[k]["margin"] for k in expected]).reshape(-1, 2)
     assert np.isfinite(values).all()
     return values[:, 1]-values[:, 0]
-
-
-def continuous_interval(delta, family):
-    groups, index = np.unique(family, return_inverse=True)
-    count = np.bincount(index)
-    values = np.bincount(index, weights=delta.mean(axis=0))
-    draw = np.random.default_rng(821590).multinomial(len(groups), np.full(len(groups), 1/len(groups)), size=20000)
-    bootstrap = (draw @ values) / (draw @ count)
-    return {"mean_delta": float(delta.mean()), "by_seed": delta.mean(axis=1).tolist(),
-            "paired_family_bootstrap95_given_seeds": np.quantile(bootstrap, (.025, .975)).tolist()}
 
 
 def summarize(work, fixture_path, prior_paths):

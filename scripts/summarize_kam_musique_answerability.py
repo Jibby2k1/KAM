@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from kam_paired_evidence_metrics import answerability
+
 from kam_adapter_preservation import SEEDS, digest
 from kam_math_kl_protocol import write_json
 from prepare_kam_evidence_loss import read
@@ -13,19 +15,6 @@ from summarize_kam_distant_ablation import continuous_interval, margin_panel
 from summarize_kam_pretrained_endpoint_selection import family_difference
 
 OBJECTIVES = ("control", "evidence")
-
-
-def answerability(margins):
-    # Both stored columns are signed toward their respective correct decisions.
-    present, missing = margins.transpose(2, 0, 1)
-    correct_present, correct_missing = present > 0, missing > 0
-    same_question = present + missing
-    all_questions = present[:, :, None] + missing[:, None, :]
-    return {"accuracy_present": float(correct_present.mean()), "accuracy_missing": float(correct_missing.mean()),
-            "balanced_accuracy": float((correct_present.mean()+correct_missing.mean())/2),
-            "both_versions_correct": float((correct_present & correct_missing).mean()),
-            "matched_question_ranking": float(((same_question > 0)+.5*(same_question == 0)).mean()),
-            "answerability_auroc_by_seed": ((all_questions > 0)+.5*(all_questions == 0)).mean(axis=(1,2)).tolist()}
 
 
 def summarize(work):

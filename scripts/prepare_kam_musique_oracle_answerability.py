@@ -22,7 +22,7 @@ def word_set(text):
     return set(re.findall(r"\w{3,}", text.casefold()))
 
 
-def make_case(tokenizer, row, parent, pool):
+def make_case(tokenizer, row, parent, pool, *, layouts=LAYOUTS):
     def encode(text):
         return tokenizer.encode(text, add_special_tokens=False)
 
@@ -79,12 +79,12 @@ def make_case(tokenizer, row, parent, pool):
     filler_tokens = []
     for k in parent["supplemental_ids"]:
         filler_tokens.extend(encode(display(pool[k]) + "\n\n")[:192])
-        if len(filler_tokens) >= max(LAYOUTS.values()):
+        if len(filler_tokens) >= max(layouts.values()):
             break
 
     marker = "__MATCHED_PASSAGES__"
-    prompts = {layout: [] for layout in LAYOUTS}
-    offsets = {layout: {} for layout in LAYOUTS}
+    prompts = {layout: [] for layout in layouts}
+    offsets = {layout: {} for layout in layouts}
     for status in CLASSES:
         labels = LABELS if status == "present" else LABELS[::-1]
         for expected, order in enumerate((labels, labels[::-1])):
@@ -95,14 +95,14 @@ def make_case(tokenizer, row, parent, pool):
                                                      add_generation_prompt=True)
             prefix, suffix = map(encode, rendered.split(marker))
             evidence = sections[status]
-            for layout, width in LAYOUTS.items():
+            for layout, width in layouts.items():
                 size = width - len(prefix) - len(suffix) - len(filler_head) - len(evidence)
                 assert 0 < size <= len(filler_tokens)
                 filler = filler_head + filler_tokens[:size]
-                body = (evidence, filler) if layout == "early" else (filler, evidence)
+                body = (evidence, filler) if layout.endswith("early") else (filler, evidence)
                 tokens = prefix + body[0] + body[1] + suffix
                 assert len(tokens) == width
-                offset = len(prefix) + replaced_start + (0 if layout == "early" else len(filler))
+                offset = len(prefix) + replaced_start + (0 if layout.endswith("early") else len(filler))
                 order_id = expected if status == "present" else 1 - expected
                 assert offsets[layout].setdefault(order_id, offset) == offset
                 prompts[layout].append({"id": row["id"] + "@" + status, "family": row["family"],
@@ -113,8 +113,13 @@ def make_case(tokenizer, row, parent, pool):
             end = start + len(removed_tokens)
             pos, neg = rows[i]["ids"], rows[3-i]["ids"]  # Identical choice strings.
             assert pos != neg and pos[:start] == neg[:start] and pos[end:] == neg[end:]
-    for a, b in zip(prompts["early"], prompts["late"], strict=True):
-        assert Counter(a["ids"]) == Counter(b["ids"])
+    for layout in layouts:
+        if layout.endswith("early"):
+            partner = layout.removesuffix("early") + "late"
+            if partner in layouts:
+                assert layouts[layout] == layouts[partner]
+                for a, b in zip(prompts[layout], prompts[partner], strict=True):
+                    assert Counter(a["ids"]) == Counter(b["ids"])
     return (prompts, {k: parent[k] for k in ("id", "family", "depth", "removed_step")} | {
         "removed_tokens": len(removed_tokens), "removed_offsets": offsets, "replacement_id": replacement,
         "same_witness_elsewhere": any(literal(term, tokenizer.decode(tokens))

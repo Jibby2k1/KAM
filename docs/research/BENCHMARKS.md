@@ -327,6 +327,8 @@ On **66 native MuSiQue-Full answerability pairs** spanning two through four hops
 
 Fitting the native labels directly on **128 disjoint MuSiQue-Full train pairs** changed 8K protected strict balanced accuracy from **50.72% to 39.37%** on 116 test pairs (−11.35 points [−14.71, −7.98]). Correct rejection rose **2.87% → 21.26%**, exact mirrored ties rose **3 → 172/696**, paired rank was **50.29% → 52.59%**, and PG-19 perplexity **11.8713 → 11.8648**. [Dedicated native sufficiency fit](NATIVE_SUFFICIENCY_TRAINING.md#matched-hpg-results)
 
+On those same 116 native pairs, a fitted BM25-and-coverage control reached **77.59% within-pair rank** versus 52.59% for the protected 8K neural fit. Adding title-link features reached **61.64% strict balanced accuracy**, with 56.03% correct rejection. [Lexical sufficiency control](NATIVE_SUFFICIENCY_LEXICAL_CONTROL.md)
+
 Reusing the BF16 SwiGLU gate passed the same device and sampled model parity checks. In the matched three-way retest, reuse lowered incremental peak allocation by **17.05–17.15%** and full-model median prefill by **1.92–2.55%** relative to the separate reference across the eight Flash/protected shape cells. [In-place timing and parity](EVIDENCE_SYSTEM_DIAGNOSTICS.md#reusing-the-gate-buffer)
 
 On **452 four-option QuALITY questions**, protected training and inference produced **52.36% → 54.28%** original-order accuracy and **59.22% → 59.14%** rotation-balanced accuracy after endpoint supervision (−0.07 points [−2.14, +1.99]). Flash training and inference produced **59.66% → 69.32%** original-order accuracy and **68.88% → 71.02%** rotation-balanced accuracy (+2.14 [+0.07, +4.28]). [Matched checkpoint and choice-format results](EVIDENCE_LOSS_QUALITY_TRANSFER.md#matched-hpg-results)

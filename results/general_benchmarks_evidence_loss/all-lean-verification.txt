@@ -29,7 +29,7 @@ SiLUBinding.lean ea99e63fe11e047d8a97e0f61d4a832afc1c86641e3939c0346ac33482dc056
 'KAM.SiLUBinding.interaction_projection_removes_univariate_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SiLUBinding.interaction_projection_keeps_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SiLUBinding.project_sum_of_hidden_units' depends on axioms: [propext, Classical.choice, Quot.sound]
-EvidenceLoss.lean 2d7aec559d27d6efa76affc4ad327f79922874c6c737f14808fd95e24c8b6017
+EvidenceLoss.lean ae7953b2fedc1e571a5619764994336a4a2543a2b53116144bd2a9884e0d9b2a
 'KAM.EvidenceLoss.choiceLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.mirrored_error_loss_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.loss_floor_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -41,6 +41,9 @@ EvidenceLoss.lean 2d7aec559d27d6efa76affc4ad327f79922874c6c737f14808fd95e24c8b60
 'KAM.EvidenceLoss.scalar_margin_descent_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.mirrored_readout_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.fair_ties_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.paired_gap_shared_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.perfect_pair_rank_can_fail_common_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.paired_logistic_replay_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.shared_scale_loss_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.shared_scale_push_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.shared_scale_descent_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -102,7 +105,7 @@ PrefixRouting.lean 34a856f1e3b5dc8ba824ff8ad5e96ccd25f39af15db2a6a8c18132430913f
 'KAM.PrefixRouting.routed_read_causal' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.causal_comp' does not depend on any axioms
 'KAM.PrefixRouting.causal_layers' depends on axioms: [propext]
-RouteSupervision.lean 86cab831e7fc670173e899fcc52a296dc830b467cac07e9a4c4fd615f37a7f8f
+RouteSupervision.lean 265ae3668d770c2ed45025b8bfb5d132ef9f70457973109127662deae550cfad
 'KAM.RouteSupervision.expMass_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.groupLoss_eq_negative_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.groupLoss_eq_logsumexp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -118,6 +121,11 @@ RouteSupervision.lean 86cab831e7fc670173e899fcc52a296dc830b467cac07e9a4c4fd615f3
 'KAM.RouteSupervision.group_read_shift_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.group_read_derivative_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RouteSupervision.better_route_loss_with_worse_signed_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.meanExp_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.meanExp_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.constant_group_meanExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.paired_mean_loss_is_logistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RouteSupervision.paired_mean_loss_ignores_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
 AttentionGeometry.lean 4ff4430f436df1517dc2ff66c45d259f379f7d80fe6daa1d2cf254bafa589d46
 'KAM.AttentionGeometry.distance_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AttentionGeometry.radial_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
