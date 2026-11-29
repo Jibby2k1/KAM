@@ -1,6 +1,6 @@
 # Reading the KAM Lean proofs
 
-These four examples show what the proofs guarantee and what an experiment must supply. Each example links to its exact statement. The full index gives the scope and axiom audit for every module. [Formal verification index](FORMAL_VERIFICATION.md)
+These examples show what the proofs guarantee and what an experiment must supply. Each example links to its exact statement. The full index gives the scope and axiom audit for every module. [Formal verification index](FORMAL_VERIFICATION.md)
 
 ## 1. Why an interaction can beat an affine ranker
 
@@ -27,3 +27,9 @@ The HPG controlled probe supplied the same projected BF16 tensors to both paths.
 A logit-order claim can transfer when the original winning score has enough margin. For example, if its lead is 0.30 logits and the change in every score lies within an interval of width 0.15, the winner remains unique. The same interval bounds the change in per-token loss by 0.15. Averaging per-token error budgets gives a multiplicative perplexity bound. HPG has to estimate or certify the error intervals for the target execution. A separate theorem makes the same point for hard route selection. [Token and perplexity stability](SoftmaxStability.lean) · [Hard-route margin](HardRouterStability.lean)
 
 In the scalar training model, every signed strength is fixed and positive and the optimizer updates only their common scalar with exact gradient descent. The derivative has a fixed improving sign and the scalar eventually reaches any finite requested margin. The proof also supplies an inverse-step loss bound for direct scalar logistic optimization. The vector-head proof allows every coefficient of a linear readout to train on frozen signed features. A step below the proved curvature limit yields a comparator loss gap bounded by $\|w_0-z\|^2/(2\eta n)$ after $n$ full-batch steps. If a fixed vector gives every training feature positive signed margin, every trained margin ultimately exceeds any specified finite level. The HPG adapter jointly changes its features with AdamW, so its trajectory and transfer to new examples remain empirical. [Scalar convergence](EvidenceLoss.lean) · [Vector-head convergence](FrozenHeadConvergence.lean)
+
+## 5. When changing the abstention cutoff can help
+
+The tested decoder emits its canonical abstention when the first abstention token leads the best alternative by at least the threshold $t$. Otherwise it uses a separately decoded answer. Suppose the intact example's lead is 1, the incomplete example's is 3, and the alternate decoder answers the intact example correctly. If the incomplete alternate does not abstain, joint success requires $1<t\leq 3$. If the intact alternate is wrong, every threshold fails the pair.
+
+Lean proves this characterization including the case where the alternate decoder can itself abstain. It also proves that every threshold's decisions on a finite panel can be replayed at an observed score or above every score. That gives an exact retrospective ceiling for this gate. A deployed threshold must be chosen on separate development data. [Threshold proof](AbstentionThreshold.lean) · [Experiment protocol](ABSTENTION_THRESHOLD_DECODING.md)

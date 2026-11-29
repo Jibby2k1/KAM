@@ -30,6 +30,28 @@ def scoring_rows(raw,threshold):
     return metrics(decisions)
 
 
+def diagnostic_ceilings(raw):
+    """Describe the held-out ceiling without exporting any test-tuned threshold."""
+    intact = raw[::2]
+    incomplete = raw[1::2]
+    assert len(intact) == len(incomplete) and len(intact) > 0
+    assert all(a["id"] == b["id"] and a["status"] == "present" and b["status"] == "missing"
+               for a, b in zip(intact, incomplete, strict=True))
+    lower = np.asarray([row["abstention_lead"] for row in intact])
+    upper = np.asarray([row["abstention_lead"] for row in incomplete])
+    answers = np.asarray([row["alternate"]["answer_em"] for row in intact], dtype=bool)
+    rejects = np.asarray([row["alternate"]["abstain_exact"] for row in incomplete], dtype=bool)
+    observed = np.unique(np.concatenate((lower, upper)))
+    above = np.nextafter(observed[-1], np.inf)
+    assert np.isfinite(above)
+    at = np.append(observed, above)[:, None]
+    best_shared = (answers & (lower < at) & (rejects | (at <= upper))).mean(axis=1).max()
+    per_pair = (answers & (rejects | (lower < upper))).mean()
+    assert best_shared <= per_pair <= answers.mean()
+    return {"alternate_answer_em": float(answers.mean()), "per_pair_threshold_joint": float(per_pair),
+            "shared_threshold_joint": float(best_shared)}
+
+
 def audit_evidence(work,manifest,phase,spans,keys,hashes,threshold=None,pin=None):
     cases=read(manifest)["cases"]
     expected=[(q["id"],label) for q in cases for label in ("present","missing")]
@@ -146,7 +168,11 @@ def summarize(work):
                   for arm,per_seed in methods.items()}
             effects={arm:{k:continuous_interval(mode["threshold"][k]-v,families[mask]) for k,v in mode[arm].items()}
                      for arm in (GROUNDED,ANSWER_ONLY)}
-            results[label][cohort]={"size":int(mask.sum()),
+            index = np.flatnonzero(mask)
+            ceilings = diagnostic_ceilings([converted[s][2 * i + status]
+                                            for s in SEEDS for i in index for status in (0, 1)])
+            assert float(mode["threshold"]["pair_correct"].mean()) <= ceilings["shared_threshold_joint"]
+            results[label][cohort]={"size":int(mask.sum()), "diagnostic_ceilings":ceilings,
                 "metrics":{arm:{k:{"mean":float(v.mean()),"by_seed":v.mean(axis=1).tolist()} for k,v in data.items()}
                            for arm,data in mode.items()},"effects":effects}
     primary=results["native"]["all"]["effects"]
