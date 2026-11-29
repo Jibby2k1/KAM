@@ -1,0 +1,119 @@
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Linarith
+
+/-!
+### Prefix dependence for protected block routing
+
+Every eligible proxy reads a complete older block. An unchanged token prefix therefore
+fixes the ranking inputs for that query tile. This result concerns the exact reference
+and requires a deterministic ranker with fixed tie-breaking on the eligible candidates.
+-/
+
+namespace KAM.PrefixRouting
+
+def AgreesThrough {A : Type*} (q : ℕ) (left right : ℕ → A) : Prop :=
+  ∀ t ≤ q, left t = right t
+
+def PrefixCausal {A B : Type*} (f : (ℕ → A) → ℕ → B) : Prop :=
+  ∀ ⦃q left right⦄, AgreesThrough q left right → AgreesThrough q (f left) (f right)
+
+/-- A 32-token query tile never straddles the implementation's 64-token blocks. -/
+theorem tile_stays_in_block (q : ℕ) : (q / 32 * 32) / 64 = q / 64 := by omega
+
+theorem tile_starts_in_prefix (q : ℕ) : q / 32 * 32 ≤ q := by omega
+
+/-- A proxy in an eligible block depends only on keys before the tile starts. -/
+theorem eligible_group_reads_only_prefix {q block group offset : ℕ}
+    (older : block < (q / 32 * 32) / 64 - 1) (hgroup : group < 4) (hoffset : offset < 16) :
+    block * 64 + group * 16 + offset < q / 32 * 32 := by omega
+
+/-- Eligible proxy groups never use an end-of-sequence partial mean. -/
+theorem eligible_group_is_complete {q tokens block group offset : ℕ}
+    (valid : q < tokens) (older : block < (q / 32 * 32) / 64 - 1)
+    (hgroup : group < 4) (hoffset : offset < 16) :
+    block * 64 + group * 16 + offset < tokens := by
+  exact ((eligible_group_reads_only_prefix older hgroup hoffset).trans_le (tile_starts_in_prefix q)).trans valid
+
+/-- Identical prefix keys give identical work for every eligible proxy group. -/
+theorem eligible_proxy_eq {K P : Type*} (proxy : (Fin 16 → K) → P)
+    {q block group : ℕ} {left right : ℕ → K} (same : AgreesThrough q left right)
+    (older : block < (q / 32 * 32) / 64 - 1) (hgroup : group < 4) :
+    proxy (fun i => left (block * 64 + group * 16 + i.val)) =
+      proxy (fun i => right (block * 64 + group * 16 + i.val)) := by
+  apply congrArg proxy
+  funext i
+  exact same _ ((eligible_group_reads_only_prefix older hgroup i.isLt).le.trans (tile_starts_in_prefix q))
+
+def Eligible (q : ℕ) := {b : ℕ // b < (q / 32 * 32) / 64 - 1}
+
+/-- The fixed query-tile input and all eligible older block scores agree under suffix edits. -/
+theorem eligible_scores_eq {Q K P S : Type*} (proxy : (Fin 16 → K) → P)
+    (score : Q → (Fin 4 → P) → S) (q : ℕ)
+    {lq rq : ℕ → Q} {lk rk : ℕ → K} (sq : AgreesThrough q lq rq) (sk : AgreesThrough q lk rk) :
+    (fun b : Eligible q => score (lq (q / 32 * 32))
+      (fun g => proxy (fun i => lk (b.val * 64 + g.val * 16 + i.val)))) =
+    (fun b : Eligible q => score (rq (q / 32 * 32))
+      (fun g => proxy (fun i => rk (b.val * 64 + g.val * 16 + i.val)))) := by
+  funext b
+  rw [sq _ (tile_starts_in_prefix q)]
+  apply congrArg (score _)
+  funext g
+  exact eligible_proxy_eq proxy sk b.property g.isLt
+
+/-- Any deterministic ranking of these scores has the same route after a suffix edit. -/
+theorem protected_route_eq {Q K P S R : Type*} (proxy : (Fin 16 → K) → P)
+    (score : Q → (Fin 4 → P) → S) (q : ℕ) (route : (Eligible q → S) → R)
+    {lq rq : ℕ → Q} {lk rk : ℕ → K} (sq : AgreesThrough q lq rq) (sk : AgreesThrough q lk rk) :
+    route (fun b => score (lq (q / 32 * 32))
+      (fun g => proxy (fun i => lk (b.val * 64 + g.val * 16 + i.val)))) =
+    route (fun b => score (rq (q / 32 * 32))
+      (fun g => proxy (fun i => rk (b.val * 64 + g.val * 16 + i.val)))) :=
+  congrArg route (eligible_scores_eq proxy score q sq sk)
+
+/-- A masked read with unchanged inputs at the selected positions has identical output. -/
+theorem masked_read_eq {V R : Type*} {q : ℕ} (selected : Finset ℕ)
+    (valid : ∀ t ∈ selected, t ≤ q) (read : (↑selected → V) → R) {l r : ℕ → V}
+    (same : AgreesThrough q l r) : read (fun t => l t.val) = read (fun t => r t.val) := by
+  apply congrArg read
+  funext t
+  exact same _ (valid _ t.property)
+
+/-- A prefix-dependent router followed by a prefix-masked read is itself causal. -/
+theorem routed_read_causal {A B : Type*} (route : (ℕ → A) → ℕ → Finset ℕ)
+    (routerCausal : PrefixCausal route)
+    (valid : ∀ x q t, t ∈ route x q → t ≤ q)
+    (read : ∀ _q (selected : Finset ℕ), (↑selected → A) → B) :
+    PrefixCausal (fun x q => read q (route x q) (fun t => x t.val)) := by
+  intro q l r h t ht
+  have prefixAtT : AgreesThrough t l r := fun i hi => h i (hi.trans ht)
+  have eqRoute := routerCausal h t ht
+  calc
+    read t (route l t) (fun i => l i.val) = read t (route l t) (fun i => r i.val) :=
+      masked_read_eq (route l t) (valid l t) (read t (route l t)) prefixAtT
+    _ = read t (route r t) (fun i => r i.val) :=
+      congrArg (fun selected => read t selected (fun i => r i.val)) eqRoute
+
+/-- Causality composes across tokenwise and masked sequence transformations. -/
+theorem causal_comp {A B C : Type*} {f : (ℕ → A) → ℕ → B}
+    {g : (ℕ → B) → ℕ → C} (hf : PrefixCausal f) (hg : PrefixCausal g) :
+    PrefixCausal (g ∘ f) := by
+  intro q l r h
+  exact hg (hf h)
+
+def runLayers {A : Type*} (layers : List ((ℕ → A) → ℕ → A)) (x : ℕ → A) : ℕ → A :=
+  layers.foldl (fun state layer => layer state) x
+
+/-- If each layer preserves equal prefixes, any finite stack preserves equal prefixes. -/
+theorem causal_layers {A : Type*} (layers : List ((ℕ → A) → ℕ → A))
+    (causal : ∀ layer ∈ layers, PrefixCausal layer) : PrefixCausal (runLayers layers) := by
+  induction layers with
+  | nil =>
+      intro _ _ _ h
+      exact h
+  | cons f fs ih =>
+      have h₁ : PrefixCausal f := causal f (by simp)
+      have h₂ : PrefixCausal (runLayers fs) := ih (fun l hl => causal l (by simp [hl]))
+      exact causal_comp h₁ h₂
+
+end KAM.PrefixRouting
