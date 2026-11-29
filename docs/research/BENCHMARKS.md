@@ -347,6 +347,8 @@ At a **1,536-token bridge displacement** on 64 native MuSiQue questions, 8K prot
 
 On the same far-position panel, combining varied placements with best-four supervision at weight 0.1 gave **32.73% bridge hits** versus 63.04% for varied all-head supervision and **54.17% protected endpoint accuracy** versus 55.21% for varied endpoint-only. Both noninferiority gates failed. Intact 2Wiki protected accuracy was 70.31% at 4K and 47.40% at 8K for the combined recipe. [Position-by-head-count factorial](POSITION_FOUR_HEAD_SUPERVISION.md#matched-hpg-results)
 
+Swapping a real MuSiQue bridge and an equal-length background span between two older sites raised the within-site hit rate by **40.70 points [37.99, 43.24]** after varied-position all-head supervision, versus +2.42 points for varied endpoint-only. Endpoint accuracy for the varied all-head weights was 46.35% / 49.48% under the two orders, versus 51.04% / 51.56% for varied endpoint-only. [Exact content crossover](ROUTE_CONTENT_CROSSOVER.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)
