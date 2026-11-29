@@ -81,14 +81,16 @@ def prepare(root,work,gold):
         prompt=tokenizer.apply_chat_template([{"role":"user","content":user}],tokenize=False,add_generation_prompt=True)
         prefix,suffix=map(encode,prompt.split(MARKER))
         for status in CLASSES:
-            sections={doc["id"]:excerpt(doc) for doc in row[status]}
+            sections=[(doc["id"],excerpt(doc)) for doc in row[status]]
             assert len(sections)==20
+            by_id=dict(sections)
+            assert all(by_id[key]==text for key,text in sections)
             if status=="present":
-                assert all(any(literal(needle,sections[check["doc"]]) for needle in check["literals"])
+                assert all(any(literal(needle,by_id[check["doc"]]) for needle in check["literals"])
                            for check in row["support_checks"])
             else:
-                assert any(doc_id not in sections for doc_id in ref["support_ids"])
-            visible=encode("Candidate passages:\n\n"+"\n\n".join(sections.values()))
+                assert any(doc_id not in by_id for doc_id in ref["support_ids"])
+            visible=encode("Candidate passages:\n\n"+"\n\n".join(text for _,text in sections))
             start=WIDTH-DECODE_CAP-len(visible)-len(prefix)-len(suffix)
             assert start>len(encode("Additional reference passages:\n\n"))
             ids=prefix+filler[:start]+visible+suffix
