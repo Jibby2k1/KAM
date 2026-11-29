@@ -1,0 +1,5 @@
+# Does the actual BF16 model preserve earlier states with a dense response tail?
+
+The exact causal specification proves that changing only the last query rows preserves earlier hidden states through the stack. Compare that certificate with the actual RTX PRO 6000 model. For all three frozen balanced checkpoints, record and compare every post-layer BF16 hidden value using protected versus 32-query and 256-query response tails. Each layout uses one B4 batch selected by a fixed ID hash without model outcomes. Use the immutable padded 8K and full 20-passage inputs. Hold the token buffer and RoPE positions fixed.
+
+Count equal and unequal hidden values before and after each tail boundary, per layer. Require exact equality before the boundary to pass device prefix parity on this fixture. Count changes in the first response vocabulary vector to verify the audited hybrid actually reaches the response. This is a finite device audit of a reference property whose mathematical statement assumes causal layers. It measures no latency. [Exact prefix preservation](ResponseTailWindow.lean) · [Full-model device audit](../../scripts/audit_kam_response_window_prefix.py)
