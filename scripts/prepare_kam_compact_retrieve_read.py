@@ -60,7 +60,7 @@ def select(row,displayed,status,fit):
 
 
 def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-retrieve-read",
-            protocol=PROTOCOL, extra=None, encode_candidates=None):
+            protocol=PROTOCOL, extra=None, encode_candidates=None, width=WIDTH, preserve_suffix_from=None):
     base=work/"native-sufficiency-broad"
     train,heldout=base/"fit",base/"test"
     fit_path,eval_path,raw_path=train/"manifest.json",heldout/"manifest.json",heldout/"native-pairs.json"
@@ -88,6 +88,8 @@ def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-re
         def encode_candidates(encode, passages):
             return encode("Candidate passages:\n\n" + "\n\n".join(passages))
 
+    reference_heading=encode("Additional reference passages:\n\n")
+
     def excerpt(doc):
         return tokenizer.decode(encode(display(doc))[:cap])
 
@@ -98,6 +100,7 @@ def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-re
     supports={doc_id for row in rows for doc_id in row["support_ids"]}
     pool={doc["id"]:doc for row in rows for status in CLASSES for doc in row[status] if doc["id"] not in supports}
     cases,score_ms=[],[]
+    prefix_lengths=set()
     outputs={mode:[] for mode in modes}
     for row,meta in zip(rows,ref["cases"],strict=True):
         assert (row["id"],row["family"],row["depth"])==(meta["id"],meta["family"],meta["depth"])
@@ -109,14 +112,15 @@ def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-re
               +MARKER+"\n\nQuestion: "+row["question"])
         text=tokenizer.apply_chat_template([{"role":"user","content":user}],tokenize=False,add_generation_prompt=True)
         prefix,suffix=map(encode,text.split(MARKER))
-        fill=encode("Additional reference passages:\n\n")
+        prefix_lengths.add(len(prefix)+len(reference_heading))
+        fill=reference_heading.copy()
         for doc_id in meta["supplemental_ids"]:
             text=display(pool[doc_id])
             assert not any(literal(term,text) for term in row["fill_terms"])
             fill+=encode(text+"\n\n")[:192]
-            if len(fill)>=WIDTH:
+            if len(fill)>=width:
                 break
-        assert len(fill)>=WIDTH
+        assert len(fill)>=width
         coverage={}
         wanted=set(row["support_ids"])
         for status in CLASSES:
@@ -138,10 +142,16 @@ def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-re
                 coverage[status][mode]={"r1":row["support_ids"][0] in selected,"all":selected==wanted,
                                              "available":len(available),"retained":len(selected)}
                 body=encode_candidates(encode,[shown[i] for i in ids])
-                filler=WIDTH-DECODE_CAP-len(prefix)-len(suffix)-len(body)
-                assert filler>len(encode("Additional reference passages:\n\n"))
-                ids_full=prefix+fill[:filler]+body+suffix
-                assert len(ids_full)==WIDTH-DECODE_CAP
+                filler=width-DECODE_CAP-len(prefix)-len(suffix)-len(body)
+                assert filler>len(reference_heading)
+                references=fill[:filler]
+                if preserve_suffix_from is not None:
+                    original=filler-(width-preserve_suffix_from)
+                    heading=len(reference_heading)
+                    assert heading<original<filler
+                    references=fill[:heading]+fill[original:filler]+fill[heading:original]
+                ids_full=prefix+references+body+suffix
+                assert len(ids_full)==width-DECODE_CAP
                 outputs[mode].append({"id":row["id"],"status":status,"ids":ids_full,"answers":answer["answers"]})
         cases.append({k:meta[k] for k in ("id","family","depth","terminal_missing")} | {"coverage":coverage})
     assert len(cases)==116 and all(len(rows)==232 for rows in outputs.values())
@@ -152,11 +162,15 @@ def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-re
         path=out/f"tokens-{mode}.json"
         write_json(path,rows)
         hashes[mode]=digest(path)
-    write_json(out/"manifest.json",{"protocol":protocol,"width":WIDTH,"decode_cap":DECODE_CAP,
+    suffix_audit={}
+    if preserve_suffix_from is not None:
+        assert len(prefix_lengths)==1
+        suffix_audit={"fixed_prefix_tokens":prefix_lengths.pop(),"preserve_suffix_from":preserve_suffix_from}
+    write_json(out/"manifest.json",{"protocol":protocol,"width":width,"decode_cap":DECODE_CAP,
         "chunks":CHUNKS,"candidate_limit":LIMIT,"idfs_from_training_native_documents":fit_weights[2],
         "cpu_selection_ms_p50_p95":np.quantile(score_ms,[.5,.95]).tolist(),"training_manifest_sha256":digest(fit_path),
         "original_native_fixture_sha256":digest(spec),"tokenizer_sha256":digest(lock),
-        "input_sha256":hashes,"cases":cases} | (extra or {}))
+        "input_sha256":hashes,"cases":cases} | suffix_audit | (extra or {}))
     print(f"Verified equal four-passage selection and coverage labels across {len(cases)} native pairs.",flush=True)
 
 

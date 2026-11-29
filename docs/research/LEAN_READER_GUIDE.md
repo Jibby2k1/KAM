@@ -45,3 +45,9 @@ For example, the probability rows $(1/4,1/2,1/4)$ and $(1/4,1/4,1/2)$ give log-o
 Suppose the first relation leaves possible entities $\{A,B\}$. The next required relation is available only for $B$ and gives answer $C$. Keeping both candidates until the second relation leaves the unique endpoint $C$. A local read cannot certify one alias from its candidate set, and choosing $A$ loses the path.
 
 Lean proves that propagating whole candidate sets through finite ordered relations returns exactly the endpoints with a complete path. If the reference graph has one endpoint, removing edges can preserve that answer or force abstention. The answer survives precisely when a complete path survives. These guarantees start from supplied relations. Whether a text model extracts sound edges and captures real ambiguity needs separate measurement. [Composition and ambiguity proofs](EvidenceComposition.lean)
+
+## 8. How a locked validation grid can generalize
+
+For each of $m$ predeclared policies, suppose the validation loss is in $[0,1]$ on each of $n$ independent family draws, with a common mean per policy. Lean proves a two-sided Hoeffding bound and a union bound. With probability at least $1-2m e^{-2n\epsilon^2}$, a policy that beats a fixed comparator on validation has target expected loss at most $2(\epsilon+\delta)$ above that comparator. Here $\delta$ bounds the change in each policy's expected loss between validation and target populations. The policies may all use the same families, and one family loss can average its paired contexts and fixed seeds.
+
+If eight policies were compared on 48 independent families under zero shift, the 95% bound allows about 49 points of regret. It illustrates why a small calibration grid can give weak evidence even with a genuinely independent sample. The curated MuSiQue split does not establish that sampling premise or the population shift bound. [Finite-grid generalization proof](ValidationSelection.lean)

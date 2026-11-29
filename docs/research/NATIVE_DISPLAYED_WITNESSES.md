@@ -19,3 +19,7 @@ HPG CPU job 53321505 matched all **1,160** reconstructed candidate sections to t
 The annotated compact and full rows use the same three protected checkpoints and both show all literal witnesses in the 116 intact contexts. Compact annotated selection gained **20.98 points [14.16, 28.16]** in intact EM and **14.08 [7.96, 20.90]** in joint exact. Context length, position and distractor count change together. This comparison establishes that the earlier literal coverage difference cannot account for the score difference by itself.
 
 Conditioned retrieval introduced all source witnesses on 20 cases that lacked them under blind BM25 and lost complete coverage on one. In the gaining subset, intact EM improved by 20.00 points [3.33, 36.67] and joint improved by 15.00 [−1.67, 31.67]. Those subgroup results use measured evidence sets and are exploratory. Across all 116 pairs the two blind selectors gave identical joint rates. [Witness availability and joined metrics](../../results/general_benchmarks_evidence_loss/native-displayed-witnesses-summary.json) · [Numeric audit receipts](../../results/general_benchmarks_evidence_loss/native-displayed-witnesses-outcomes.json.gz)
+
+![Evidence witness availability and generated performance under the matched native reader](../../results/general_benchmarks_evidence_loss/native-displayed-witnesses.png)
+
+[Reproduce the figure](../../scripts/plot_kam_native_witnesses.py)
