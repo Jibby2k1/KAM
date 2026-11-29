@@ -20,6 +20,7 @@ from kam_math_kl_protocol import write_json
 
 PROTOCOL = "kam-bf16-swiglu-fusion-v1"
 CORRECTED_PROTOCOL = "kam-bf16-swiglu-fusion-preserve-tiny-v1"
+REUSE_PROTOCOL = "kam-bf16-swiglu-gate-reuse-v1"
 POLICIES = ("flash", "tuned")
 MODES = ("separate", "fused")
 SCALES = (2.0**-120, .25, .5, 1., 1.5, 2., 4., 2.0**100, -1.)
@@ -45,10 +46,12 @@ def fused_kernel(gate, up, out, count, block: tl.constexpr, preserve_tiny: tl.co
     tl.store(out + i, activated.to(tl.float32) * expanded, mask)
 
 
-def fused_swiglu(gate, up, *, preserve_tiny=False):
+def fused_swiglu(gate, up, *, preserve_tiny=False, reuse_gate=False):
     assert gate.shape == up.shape and gate.is_contiguous() and up.is_contiguous()
     assert gate.dtype == up.dtype == torch.bfloat16 and gate.is_cuda and up.is_cuda
-    output = torch.empty_like(gate)
+    if reuse_gate:
+        assert torch.is_inference_mode_enabled() and gate.untyped_storage().data_ptr() != up.untyped_storage().data_ptr()
+    output = gate if reuse_gate else torch.empty_like(gate)
     elems = gate.numel()
     assert 0 < elems < 2**31
     fused_kernel[(triton.cdiv(elems, 1024),)](gate, up, output, elems, 1024, preserve_tiny)
@@ -61,7 +64,7 @@ def bit_audit(ordinary, fused):
             "max_abs_error": float((ordinary.float() - fused.float()).abs().max())}
 
 
-def exhaustive_gate_audit(preserve_tiny):
+def exhaustive_gate_audit(preserve_tiny, *, reuse_gate=False):
     encoded = torch.arange(65536, device="cuda", dtype=torch.int32).to(torch.int16).view(torch.bfloat16)
     gate = encoded[encoded.isfinite()]
     activation = torch.nn.functional.silu(gate)
@@ -71,7 +74,9 @@ def exhaustive_gate_audit(preserve_tiny):
     audits = {}
     for scale in SCALES:
         up = torch.full_like(gate, scale)
-        a, b = activation*up, fused_swiglu(gate, up, preserve_tiny=True)
+        source = gate.clone() if reuse_gate else gate
+        a = activation*up
+        b = fused_swiglu(source, up, preserve_tiny=True, reuse_gate=reuse_gate)
         both = a.isfinite() & b.isfinite()
         equal = a.view(torch.int16)==b.view(torch.int16)
         audits[str(scale)] = {"elements": a.numel(), "equal": int(equal.sum()),
@@ -84,7 +89,7 @@ class LlamaSwiGLU:
     def __init__(self, model, preserve_tiny):
         assert model.config.hidden_act == "silu"
         self.preserve_tiny = preserve_tiny
-        self.active = False
+        self.mode = "separate"
         self.audit = False
         self.records = []
         self.modules = [(layer.mlp, layer.mlp.forward) for layer in model.model.layers]
@@ -94,12 +99,14 @@ class LlamaSwiGLU:
     def installed(self):
         for idx, (mlp, original) in enumerate(self.modules):
             def forward(hidden, mlp=mlp, original=original, idx=idx):
-                if not self.active:
+                if self.mode == "separate":
                     return original(hidden)
                 gate, up = mlp.gate_proj(hidden), mlp.up_proj(hidden)
-                activated = fused_swiglu(gate, up, preserve_tiny=self.preserve_tiny)
-                if self.audit and idx in (0, len(self.modules)//2, len(self.modules)-1):
-                    self.records.append({"layer": idx} | bit_audit(mlp.act_fn(gate) * up, activated))
+                inspect = self.audit and idx in (0, len(self.modules)//2, len(self.modules)-1)
+                reference = mlp.act_fn(gate)*up if inspect else None
+                activated = fused_swiglu(gate, up, preserve_tiny=self.preserve_tiny, reuse_gate=self.mode=="reuse")
+                if inspect:
+                    self.records.append({"layer": idx} | bit_audit(reference, activated))
                 return mlp.down_proj(activated)
             mlp.forward = forward
         try:
@@ -110,7 +117,7 @@ class LlamaSwiGLU:
 
 
 @torch.inference_mode()
-def run(root, source, work, index, *, preserve_tiny=False):
+def run(root, source, work, index, *, preserve_tiny=False, reuse_gate=False):
     assert torch.cuda.get_device_name() == GPU
     batch, width = SHAPES[index]
     shape = f"{batch}x{width}"
@@ -120,41 +127,57 @@ def run(root, source, work, index, *, preserve_tiny=False):
     model, stack, projection, _, checkpoint, attention = load(root, source, work, SEEDS[0], TunedAttention)
     attention.config = read(schedule)["selected"][shape]
     data = read(inputs)
+    preserve_tiny = preserve_tiny or reuse_gate
     activation = LlamaSwiGLU(model, preserve_tiny)
+    modes = (*MODES, "reuse") if reuse_gate else MODES
+    primary = modes[-1]
     gates = exhaustive_gate_audit(preserve_tiny)
+    all_gates = {"fused": gates}
+    if reuse_gate:
+        all_gates["reuse"] = exhaustive_gate_audit(preserve_tiny, reuse_gate=True)
 
     def run_logits(policy, mode, tokens):
         attention.mode = policy
-        activation.active = mode == "fused"
+        activation.mode = mode
         mask = torch.ones_like(tokens, dtype=torch.bool)
         return next_logits(model, stack, tokens, mask, projection=projection)[0]
 
     outcomes = {}
     with attention.installed(), activation.installed():
         for policy in POLICIES:
-            rows = []
-            activation.records.clear()
+            trials = {name: {"activations": [], "logits": []} for name in modes[1:]}
             activation.audit = True
             for start in range(0, 8, batch):
                 tokens = torch.tensor([row["ids"] for row in data["retrieval"][start:start+batch]], device="cuda")
-                original, fused = (run_logits(policy, name, tokens) for name in MODES)
-                rows.append({"elements": original.numel(), "equal": int((original == fused).sum()),
-                             "max_abs_error": float((original-fused).abs().max())})
+                original = run_logits(policy, "separate", tokens)
+                for name in modes[1:]:
+                    activation.records.clear()
+                    candidate = run_logits(policy, name, tokens)
+                    trials[name]["activations"].extend(activation.records)
+                    trials[name]["logits"].append({"elements": original.numel(), "equal": int((original == candidate).sum()),
+                                                   "max_abs_error": float((original-candidate).abs().max())})
             activation.audit = False
-            verify = [*gates.values(), *activation.records, *rows]
-            correct = all(row["elements"] == row["equal"] for row in verify)
+            for name, trial in trials.items():
+                verify = (*all_gates[name].values(), *trial["activations"], *trial["logits"])
+                trial["pass"] = all(r["elements"] == r["equal"] for r in verify)
+            correct = all(t["pass"] for t in trials.values())
             timing = None
             if correct:
                 tokens = torch.tensor([book["windows"][0][:-1] for book in data["pg19"][:batch]], device="cuda")
-                timing = profile({name: lambda name=name: run_logits(policy, name, tokens) for name in MODES}, repeats=15)
-            outcomes[policy] = {"pass": correct, "logits": rows, "activations": activation.records.copy(), "timing": timing}
-    name = f"fused-swiglu-corrected-{shape}" if preserve_tiny else f"fused-swiglu-{shape}"
-    identity = {"protocol": CORRECTED_PROTOCOL if preserve_tiny else PROTOCOL, "shape": shape, "gpu": GPU,
+                timing = profile({name: lambda name=name: run_logits(policy, name, tokens) for name in modes}, repeats=15)
+            outcomes[policy] = trials[primary] | {"pass": correct, "timing": timing}
+            if reuse_gate:
+                outcomes[policy]["variants"] = trials
+    protocol = REUSE_PROTOCOL if reuse_gate else CORRECTED_PROTOCOL if preserve_tiny else PROTOCOL
+    suffix = "reuse-" if reuse_gate else "corrected-" if preserve_tiny else ""
+    identity = {"protocol": protocol, "shape": shape, "gpu": GPU,
         "checkpoint_sha256": checkpoint, "fixture_sha256": digest(fixture), "config_sha256": digest(schedule),
-        "gate_audit": gates["1.0"], "outcomes": outcomes}
+        "gate_audit": all_gates[primary]["1.0"], "outcomes": outcomes}
     if preserve_tiny:
-        identity["scale_audits"] = gates
-    write_json(work / f"{name}.json", identity)
+        identity["scale_audits"] = all_gates[primary]
+    if reuse_gate:
+        identity["out_of_place_scale_audits"] = all_gates["fused"]
+    write_json(work / f"fused-swiglu-{suffix}{shape}.json", identity)
 
 
 if __name__ == "__main__":
@@ -162,6 +185,8 @@ if __name__ == "__main__":
     for arg in ("root", "source", "work"):
         parser.add_argument(arg, type=Path)
     parser.add_argument("index", type=int, choices=range(len(SHAPES)))
-    parser.add_argument("--preserve-tiny", action="store_true")
+    choices = parser.add_mutually_exclusive_group()
+    choices.add_argument("--preserve-tiny", action="store_true")
+    choices.add_argument("--reuse-gate", action="store_true")
     a = parser.parse_args()
-    run(a.root, a.source, a.work, a.index, preserve_tiny=a.preserve_tiny)
+    run(a.root, a.source, a.work, a.index, preserve_tiny=a.preserve_tiny, reuse_gate=a.reuse_gate)

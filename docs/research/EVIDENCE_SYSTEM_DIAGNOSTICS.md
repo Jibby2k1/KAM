@@ -39,6 +39,21 @@ The corrected path reproduced all 587,520 finite-gate and fixed-multiplier cases
 
 Median prefill decreased 1.98–2.45% and p95 decreased 1.91–2.29%. The extra output buffer is a candidate source of the allocation increase. An independent trial will test overwriting the ephemeral gate tensor under the same parity contract. HPG jobs 53267683, 53274861 and 53270971 completed the corrected comparisons. [Expanded audit and timing summary](../../results/general_benchmarks_evidence_loss/fused-swiglu-corrected-summary.json) · [Original receipts](../../results/general_benchmarks_evidence_loss/fused-swiglu-corrected-outcomes.json.gz)
 
+### Reusing the gate buffer
+
+Reuse the inference-only gate output as the product buffer after the up projection has allocated disjoint storage. Each contiguous lane reads its original gate and up values and overwrites its own gate value once. Lean proves this pointwise equality under disjoint inputs and a complete unique schedule, and verifies the address map for valid uniform tile lanes. The GPU checks separately cover BF16 arithmetic and the downstream model. [Pointwise reuse proof](PointwiseReuse.lean)
+
+The three-way interleaved HPG retest compared separate PyTorch, corrected fusion with a new output, and corrected fusion reusing the gate. Both fused versions passed all 587,520 activation-input cases per shape and reproduced all sampled natural activations and 128 output logits. Reuse improved median full-model prefill by 1.92–2.55% and p95 by 1.81–2.30% versus the separate path, while reducing incremental peak allocation by 17.05–17.15% across the eight cells.
+
+| Batch and width | Flash median, separate → reuse | Protected median, separate → reuse | Incremental peak, separate → allocating → reuse |
+| --- | ---: | ---: | ---: |
+| 1 × 4K | 195.86 → 191.21 ms | 187.62 → 182.85 ms | 0.458 → 0.489 → 0.380 GiB |
+| 4 × 4K | 837.36 → 820.46 ms | 809.45 → 792.12 ms | 1.823 → 1.948 → 1.511 GiB |
+| 1 × 8K | 453.75 → 445.03 ms | 410.77 → 402.20 ms | 0.913 → 0.976 → 0.757 GiB |
+| 4 × 8K | 1,762.47 → 1,728.65 ms | 1,606.79 → 1,571.78 ms | 3.644 → 3.894 → 3.019 GiB |
+
+Peak allocation is the incremental PyTorch allocation above the loaded benchmark baseline. Model weights, client queues and tokenization are outside this difference. Only the inference benchmark uses the in-place patch. GPU jobs 53273975, 53273974 and 53273758 completed the comparisons. [Matched sample results](../../results/general_benchmarks_evidence_loss/fused-swiglu-reuse-summary.json) · [Original receipts](../../results/general_benchmarks_evidence_loss/fused-swiglu-reuse-outcomes.json.gz)
+
 ## When exact SiLU expressivity survives finite precision
 
 Lean proves that four bias-free SiLU units compute the sign of the interaction of two real cues. The measured numerical check covers 3,300 signed pairs of power-of-two magnitudes on CPU and on RTX PRO 6000.
