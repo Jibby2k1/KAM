@@ -24,3 +24,9 @@ The same protected reader's first-response full-row support mass fell **4.63 poi
 ![Layerwise and headwise protected readout probability changes after adding the same long prefix](../../results/general_benchmarks_evidence_loss/compact-prefix-mass.png)
 
 [Reproduce the attribution figure](../../scripts/plot_kam_compact_prefix_mass.py)
+
+## Normalization and redistribution
+
+The added tokens and the original prompt form disjoint exact token sets at the response query. For each query and layer, average the 32 heads' probabilities, then divide the 8K support mass by the probability on all original tokens. This gives the support mass within the old token set. The difference from the 1K support mass measures redistribution within that set. The remaining difference to the observed 8K mass measures the extra-key contribution to normalization.
+
+The protected dense-reference loss of 4.63 points decomposed into **1.95 points [1.47, 2.44]** of redistribution within the original tokens and **2.68 [2.50, 2.87]** from added-key normalization. Flash's corresponding losses were **0.80 points [0.45, 1.17]** and **1.11 [1.03, 1.20]**. Both terms are larger for this protected model. This is an exact accounting decomposition of the recorded probability mixtures, before shortlist masking. [Conditional replay metrics](../../results/general_benchmarks_evidence_loss/compact-prefix-mass-summary.json) · [Lean algebra](SoftmaxStability.lean)

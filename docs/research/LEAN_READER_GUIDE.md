@@ -69,3 +69,9 @@ This describes a deterministic full-gradient update with that curvature bound. I
 For a fixed boundary, each exact causal layer can use sparse attention before the boundary and a dense read for subsequent queries. Lean proves by induction that the earlier hidden states are the same as those from the entirely sparse stack. The changed suffix will then read the earlier states produced by the sparse stack. It need not match a model that used dense attention in every earlier query.
 
 With $p$ earlier rows and $w$ dense rows at the end, the dense work counts $p+1$ through $p+w$ allowable keys per row, so the sum is $w(2p+w+1)/2$. At 8,192 tokens and 32 dense query rows, this is 261,648 query-key pairs per head. The response query positions used by the 24-token limit all fit in the window. The pair count is exact and omits launch and memory overhead. [Window causality and work](ResponseTailWindow.lean) · [HPG comparison](RESPONSE_TAIL_FLASH.md)
+
+## 12. Why extra tokens can reduce attention on unchanged evidence
+
+If all original logits stay fixed, add a group of new keys that absorbs a fraction $d$ of the extended softmax row. Each original probability is multiplied by $1-d$, so removing and renormalizing the added keys returns the same original distribution. If the model also changes the original keys' or query's scores, compare the old distribution with the new distribution conditioned on original keys. Lean verifies that the total support-mass change equals that redistribution plus the mass lost to added-key normalization.
+
+This separates two one-row accounting terms. Observing either term in adapted Llama states does not identify the cause of a generation change. The HPG analysis applies the decomposition to a uniform mixture of the sampled heads for each query and layer. [Exact mass decomposition](SoftmaxStability.lean) · [Measured decomposition](COMPACT_PREFIX_MASS.md#normalization-and-redistribution)

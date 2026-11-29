@@ -193,4 +193,29 @@ theorem trajectory_gradient_tends_to_zero (loss energy : ℕ → ℝ) (step lowe
       exact (accumulated_progress loss energy step descent n).trans (by linarith [bounded n])))
   exact summable.tendsto_atTop_zero
 
+/-- The actual repeated clipped update inherits the rate and stationarity guarantees. -/
+theorem clipped_training_convergence (loss : E → ℝ) (state task proposal : ℕ → E)
+    (ratio rate curvature lower : ℝ) (ratioNonnegative : 0 ≤ ratio)
+    (curvatureNonnegative : 0 ≤ curvature) (positiveRate : 0 < rate)
+    (smallRate : curvature * rate * (1 + ratio) ^ 2 ≤ 1)
+    (bounded : ∀ i, lower ≤ loss (state i))
+    (advance : ∀ i, state (i + 1) = state i +
+      (-rate) • (task i + clippedDirection (task i) (proposal i) ratio))
+    (model : ∀ i, let d := (-rate) • (task i + clippedDirection (task i) (proposal i) ratio)
+      loss (state i + d) ≤ loss (state i) + ⟪task i, d⟫_ℝ + curvature / 2 * ‖d‖ ^ 2) :
+    Tendsto (fun i => ‖task i‖ ^ 2) atTop (𝓝 0) ∧
+      ∀ n > 0, ∃ i < n, ‖task i‖ ^ 2 ≤ (loss (state 0) - lower) / ((rate / 2) * n) := by
+  have step : ∀ i, loss (state (i + 1)) + rate / 2 * ‖task i‖ ^ 2 ≤ loss (state i) := by
+    intro i
+    rw [advance i]
+    exact clipped_auxiliary_step loss (state i) (task i) (proposal i) ratio rate curvature
+      ratioNonnegative curvatureNonnegative positiveRate smallRate (model i)
+  have positive : 0 < rate / 2 := half_pos positiveRate
+  constructor
+  · exact trajectory_gradient_tends_to_zero (fun i => loss (state i)) (fun i => ‖task i‖ ^ 2)
+      (rate / 2) lower positive bounded (fun i => sq_nonneg _) step
+  · intro n hn
+    exact best_iterate_gradient_bound (fun i => loss (state i)) (fun i => ‖task i‖ ^ 2)
+      (rate / 2) lower positive bounded step n hn
+
 end KAM.AuxiliaryGradient

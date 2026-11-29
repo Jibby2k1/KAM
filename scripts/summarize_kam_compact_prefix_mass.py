@@ -34,7 +34,7 @@ def summarize(work):
     families = np.asarray([c["family"] for c in fixture["cases"]])
     fit, _, _ = receipts(work, work / "answer-abstention-fit" / "manifest.json")
     hashes = {targets.stem: digest(targets)}
-    outcomes, effects = {}, {}
+    outcomes, effects, conditioning = {}, {}, {}
     for reader in POLICIES:
         cells = {width: [] for width in WIDTHS}
         heads = {width: [] for width in WIDTHS}
@@ -80,8 +80,24 @@ def summarize(work):
             row = effects[reader][group]
             d = row["dense_reference_mass"]["mean_delta"] + row["extra_discarded_mass"]["mean_delta"]
             assert abs(d - row["dense_reference_mass_kept"]["mean_delta"]) < 1e-8
+        support = GROUPS.index("support")
+        added = GROUPS.index("added_reference")
+        short_support = cases["1024"][..., support, 0]
+        long_support = cases["8192"][..., support, 0]
+        added_mass = cases["8192"][..., added, 0]
+        assert np.all((added_mass >= 0) & (added_mass < 1))
+        conditional_support = long_support / (1 - added_mass)
+        redistribution = short_support - conditional_support
+        dilution = conditional_support * added_mass
+        assert np.allclose(redistribution + dilution, short_support - long_support, atol=1e-8)
+        conditioning[reader] = {"short_supported_mass": float(short_support.mean()),
+            "long_supported_mass": float(long_support.mean()),
+            "long_support_conditional_on_original_tokens": float(conditional_support.mean()),
+            "mass_drop_within_original_tokens": continuous_interval(redistribution.mean(axis=2), families),
+            "mass_drop_from_appended_normalization": continuous_interval(dilution.mean(axis=2), families)}
     return {"protocol": PROTOCOL, "queries": 64, "groups": GROUPS, "measures": MEASURES,
-            "readers": outcomes, "one_k_minus_eight_k": effects, "raw_sha256": hashes}
+            "readers": outcomes, "one_k_minus_eight_k": effects,
+            "conditional_prefix_diagnostic": conditioning, "raw_sha256": hashes}
 
 
 if __name__ == "__main__":

@@ -34,6 +34,72 @@ theorem probability_normalized {I : Type*} (keys : Finset I) (score : I → ℝ)
   simp only [probability, div_eq_mul_inv, ← Finset.sum_mul]
   exact mul_inv_cancel₀ (partition_positive keys score nonempty).ne'
 
+noncomputable def groupMass {I : Type*} (keys group : Finset I) (score : I → ℝ) : ℝ :=
+  ∑ i ∈ group, probability keys score i
+
+theorem group_mass_partition_ratio {I : Type*} (keys group : Finset I) (score : I → ℝ) :
+    groupMass keys group score = partition group score / partition keys score := by
+  simp only [groupMass, probability, partition, div_eq_mul_inv, ← Finset.sum_mul]
+
+theorem appended_partition {I : Type*} [DecidableEq I] (original added : Finset I) (score : I → ℝ)
+    (disjoint : Disjoint original added) :
+    partition (original ∪ added) score = partition original score + partition added score := by
+  exact Finset.sum_union disjoint
+
+theorem remaining_mass_ratio {I : Type*} [DecidableEq I] (original added : Finset I) (score : I → ℝ)
+    (disjoint : Disjoint original added) (nonempty : original.Nonempty) :
+    1 - groupMass (original ∪ added) added score =
+      partition original score / partition (original ∪ added) score := by
+  have positive := partition_positive (original ∪ added) score (nonempty.mono Finset.subset_union_left)
+  rw [group_mass_partition_ratio]
+  field_simp [positive.ne']
+  rw [appended_partition original added score disjoint]
+  ring
+
+/-- New keys dilute every existing probability by one common factor if the original scores stay fixed. -/
+theorem appended_probability_dilution {I : Type*} [DecidableEq I] (original added : Finset I)
+    (score : I → ℝ) (disjoint : Disjoint original added) (nonempty : original.Nonempty) (key : I) :
+    probability (original ∪ added) score key =
+      probability original score key * (1 - groupMass (original ∪ added) added score) := by
+  rw [remaining_mass_ratio original added score disjoint nonempty]
+  have old := partition_positive original score nonempty
+  have all := partition_positive (original ∪ added) score (nonempty.mono Finset.subset_union_left)
+  unfold probability
+  field_simp [old.ne', all.ne']
+
+theorem appended_group_dilution {I : Type*} [DecidableEq I] (original added group : Finset I)
+    (score : I → ℝ) (disjoint : Disjoint original added) (nonempty : original.Nonempty) :
+    groupMass (original ∪ added) group score =
+      groupMass original group score * (1 - groupMass (original ∪ added) added score) := by
+  rw [groupMass, groupMass]
+  simp_rw [appended_probability_dilution original added score disjoint nonempty]
+  rw [Finset.sum_mul]
+
+/-- Renormalizing after removing the newly added keys recovers the original distribution. -/
+theorem conditioned_original_group {I : Type*} [DecidableEq I] (original added group : Finset I)
+    (score : I → ℝ) (disjoint : Disjoint original added) (nonempty : original.Nonempty) :
+    groupMass (original ∪ added) group score / (1 - groupMass (original ∪ added) added score) =
+      groupMass original group score := by
+  have positive : 0 < 1 - groupMass (original ∪ added) added score := by
+    rw [remaining_mass_ratio original added score disjoint nonempty]
+    exact div_pos (partition_positive original score nonempty)
+      (partition_positive (original ∪ added) score (nonempty.mono Finset.subset_union_left))
+  calc
+    _ = (groupMass original group score * (1 - groupMass (original ∪ added) added score)) /
+        (1 - groupMass (original ∪ added) added score) := by
+      congr 1
+      exact appended_group_dilution original added group score disjoint nonempty
+    _ = _ := mul_div_cancel_right₀ _ positive.ne'
+
+/-- Exact separation of same-key redistribution from appended-key dilution in a mass difference. -/
+theorem redistribution_and_dilution {I : Type*} [DecidableEq I] (original added group : Finset I)
+    (before after : I → ℝ) (disjoint : Disjoint original added) (nonempty : original.Nonempty) :
+    groupMass original group before - groupMass (original ∪ added) group after =
+      (groupMass original group before - groupMass original group after) +
+      groupMass original group after * groupMass (original ∪ added) added after := by
+  rw [appended_group_dilution original added group after disjoint nonempty]
+  ring
+
 theorem partition_lower {I : Type*} (keys : Finset I) (before after : I → ℝ) (ε : ℝ)
     (bound : ∀ i ∈ keys, |after i - before i| ≤ ε) :
     Real.exp (-ε) * partition keys before ≤ partition keys after := by
