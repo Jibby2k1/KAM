@@ -1,0 +1,406 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "examples": 3300,
+  "magnitude_gap": [
+    0,
+    24
+  ],
+  "protocol": "kam-silu-binding-precision-v1",
+  "scales": [
+    -16,
+    16
+  ],
+  "scores": {
+    "bfloat16": {
+      "direct_product": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1716,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 0
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "all": {
+          "correct": 3300,
+          "incorrect": 0,
+          "rows": 3300,
+          "ties": 0
+        }
+      },
+      "four_silu": {
+        "0\u20133": {
+          "correct": 388,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 140
+        },
+        "12\u201324": {
+          "correct": 0,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 1716
+        },
+        "4\u20137": {
+          "correct": 340,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 188
+        },
+        "8\u201311": {
+          "correct": 88,
+          "incorrect": 4,
+          "rows": 528,
+          "ties": 436
+        },
+        "all": {
+          "correct": 816,
+          "incorrect": 4,
+          "rows": 3300,
+          "ties": 2480
+        }
+      },
+      "wide_hidden_compute": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1292,
+          "incorrect": 28,
+          "rows": 1716,
+          "ties": 396
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 504,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 24
+        },
+        "all": {
+          "correct": 2852,
+          "incorrect": 28,
+          "rows": 3300,
+          "ties": 420
+        }
+      },
+      "wide_output_accumulation": {
+        "0\u20133": {
+          "correct": 388,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 140
+        },
+        "12\u201324": {
+          "correct": 0,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 1716
+        },
+        "4\u20137": {
+          "correct": 340,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 188
+        },
+        "8\u201311": {
+          "correct": 88,
+          "incorrect": 4,
+          "rows": 528,
+          "ties": 436
+        },
+        "all": {
+          "correct": 816,
+          "incorrect": 4,
+          "rows": 3300,
+          "ties": 2480
+        }
+      }
+    },
+    "float32": {
+      "direct_product": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1716,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 0
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "all": {
+          "correct": 3300,
+          "incorrect": 0,
+          "rows": 3300,
+          "ties": 0
+        }
+      },
+      "four_silu": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1292,
+          "incorrect": 28,
+          "rows": 1716,
+          "ties": 396
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 504,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 24
+        },
+        "all": {
+          "correct": 2852,
+          "incorrect": 28,
+          "rows": 3300,
+          "ties": 420
+        }
+      },
+      "wide_hidden_compute": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1716,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 0
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "all": {
+          "correct": 3300,
+          "incorrect": 0,
+          "rows": 3300,
+          "ties": 0
+        }
+      },
+      "wide_output_accumulation": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1292,
+          "incorrect": 28,
+          "rows": 1716,
+          "ties": 396
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 504,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 24
+        },
+        "all": {
+          "correct": 2852,
+          "incorrect": 28,
+          "rows": 3300,
+          "ties": 420
+        }
+      }
+    },
+    "float64": {
+      "direct_product": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1716,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 0
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "all": {
+          "correct": 3300,
+          "incorrect": 0,
+          "rows": 3300,
+          "ties": 0
+        }
+      },
+      "four_silu": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1716,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 0
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "all": {
+          "correct": 3300,
+          "incorrect": 0,
+          "rows": 3300,
+          "ties": 0
+        }
+      },
+      "wide_hidden_compute": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1716,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 0
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "all": {
+          "correct": 3300,
+          "incorrect": 0,
+          "rows": 3300,
+          "ties": 0
+        }
+      },
+      "wide_output_accumulation": {
+        "0\u20133": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "12\u201324": {
+          "correct": 1716,
+          "incorrect": 0,
+          "rows": 1716,
+          "ties": 0
+        },
+        "4\u20137": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "8\u201311": {
+          "correct": 528,
+          "incorrect": 0,
+          "rows": 528,
+          "ties": 0
+        },
+        "all": {
+          "correct": 3300,
+          "incorrect": 0,
+          "rows": 3300,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "torch": "2.8.0+cu128"
+}

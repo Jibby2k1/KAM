@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Audit protected Triton route and output prefix invariance on synthetic BF16 inputs."""
 import argparse
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+import sys
 
 import torch
 
-from kam_backbone_block_attention import BLOCK, BUDGET, HEAD_DIM, QUERY_TILE, block_attention
+import kam_backbone_block_attention as core
+from kam_adapter_preservation import digest
+from kam_backbone_block_attention import BLOCK, BUDGET, HEAD_DIM, QUERY_TILE
 from kam_live_token_factorial import GPU
 from kam_math_kl_protocol import write_json
 
@@ -39,11 +43,12 @@ def sample_tensors(length, ties):
     return q, k, v
 
 
-def check(prefix, full, ties, dispatch):
+def check(prefix, full, ties, scorer, dispatch):
     q, k, v = sample_tensors(full, ties)
 
     def score(*states):
-        out, routes = block_attention(*states, keep_first=True, record_routes=True, dispatch_proxy=dispatch)
+        options = {"dispatch_proxy": True} if dispatch else {}
+        out, routes = scorer(*states, keep_first=True, record_routes=True, **options)
         valid = layout(routes, states[0].size(-2))
         assert bool(torch.isfinite(out).all())
         return out, valid
@@ -64,16 +69,29 @@ def check(prefix, full, ties, dispatch):
             "truncated_output_max_abs": float((prefix_out.float() - short.float()).abs().max())}
 
 
+def dispatch_module(path):
+    spec = spec_from_file_location("kam_prefix_dispatch_kernel", path)
+    module = module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    assert (module.BLOCK, module.BUDGET, module.HEAD_DIM, module.QUERY_TILE) == (BLOCK, BUDGET, HEAD_DIM, QUERY_TILE)
+    return module
+
+
 @torch.inference_mode()
-def run(output):
+def run(output, dispatch_path):
     assert torch.cuda.get_device_name() == GPU
+    dispatch = dispatch_module(dispatch_path)
     torch.manual_seed(731279)
-    rows = [check(prefix, width, ties, dispatch)
-            for prefix, width, ties in CASES for dispatch in (False, True)]
-    write_json(output, {"protocol": PROTOCOL, "gpu": GPU, "torch": str(torch.__version__), "cases": rows})
+    rows = [check(prefix, width, ties, module.block_attention, enabled)
+            for prefix, width, ties in CASES for module, enabled in ((core, False), (dispatch, True))]
+    write_json(output, {"protocol": PROTOCOL, "gpu": GPU, "torch": str(torch.__version__), "cases": rows,
+                        "default_kernel_sha256": digest(Path(core.__file__)), "dispatch_kernel_sha256": digest(dispatch_path)})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    run(parser.parse_args().output)
+    parser.add_argument("--dispatch-kernel", required=True, type=Path)
+    a = parser.parse_args()
+    run(a.output, a.dispatch_kernel)

@@ -267,6 +267,8 @@ Bitwise-gated launch tuning reduced isolated protected attention CUDA time by 12
 
 In a separate profile, the tuned native attention kernels accounted for 1.73–1.89% of traced GPU activity, and feed-forward layers accounted for 32.66–34.49%. More than half the activity remained outside the assigned scopes. Runtime-length kernels reproduced tested routes and logits, cut the 24-width cold sweep from 32.26 to 2.35 s, and increased warmed full-model p50 by median 1.20–1.33% across eight real prompt lengths. [Component profiling](PREFILL_COMPONENT_COST.md) · [Cold and warm runtime-length results](RUNTIME_PREFILL_LENGTHS.md)
 
+A separate CUDA correlation audit attributed 53.31–60.72% of traced activity to operator scopes. Packed feed-forward projections reproduced all 128 sampled logits, changed median full-model prefill by −0.05% to +0.99%, and raised incremental peak memory by 23.87–24.01%. Both BF16 routing builds preserved every checked prefix slot and output after suffix perturbation and truncation. [System parity and cost](EVIDENCE_SYSTEM_DIAGNOSTICS.md)
+
 Moving the same earlier evidence near the endpoints on 4K HotpotQA improved protected mirrored accuracy by 9.64 points [+1.30, +18.23] and reduced Flash by 10.68 [−19.53, −1.56]. The 8K placement interactions versus Flash included zero on HotpotQA and MuSiQue. [Token-matched evidence placement](EVIDENCE_POSITION_INTERVENTION.md)
 
 ### Native long-document comprehension
