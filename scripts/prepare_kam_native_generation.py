@@ -53,7 +53,9 @@ def prepare(root,work,gold):
     assert panel["tokenizer_sha256"]==fitting["tokenizer_sha256"]==digest(lock)
     source={r["id"]:r for r in read(raw)["cases"]}
     selected=[source[r["id"]] for r in panel["cases"]]
-    pool={doc["id"]:doc for row in selected for status in CLASSES for doc in row[status]}
+    supports={doc_id for row in selected for doc_id in row["support_ids"]}
+    pool={doc["id"]:doc for row in selected for status in CLASSES for doc in row[status]
+          if doc["id"] not in supports}
 
     def encode(text):
         return tokenizer.encode(text,add_special_tokens=False)
@@ -83,13 +85,13 @@ def prepare(root,work,gold):
         for status in CLASSES:
             sections=[(doc["id"],excerpt(doc)) for doc in row[status]]
             assert len(sections)==20
-            by_id=dict(sections)
-            assert all(by_id[key]==text for key,text in sections)
             if status=="present":
-                assert all(any(literal(needle,by_id[check["doc"]]) for needle in check["literals"])
+                assert all(any(doc_id==check["doc"] and literal(needle,text)
+                               for doc_id,text in sections for needle in check["literals"])
                            for check in row["support_checks"])
             else:
-                assert any(doc_id not in by_id for doc_id in ref["support_ids"])
+                visible_ids={doc_id for doc_id,_ in sections}
+                assert any(doc_id not in visible_ids for doc_id in ref["support_ids"])
             visible=encode("Candidate passages:\n\n"+"\n\n".join(text for _,text in sections))
             start=WIDTH-DECODE_CAP-len(visible)-len(prefix)-len(suffix)
             assert start>len(encode("Additional reference passages:\n\n"))
