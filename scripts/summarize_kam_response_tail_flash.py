@@ -11,6 +11,7 @@ from kam_math_kl_protocol import write_json
 from kam_native_attention_protocols import TAIL_LAYOUTS as LAYOUTS, TAIL_POLICY as TAIL
 from kam_native_attention_protocols import TAIL_PROTOCOL as PROTOCOL, TAIL_READERS as MODES
 from kam_native_attention_protocols import TAIL_TIMING_QUESTIONS as TIMING_QUESTIONS, TAIL_TIMING_REPEATS as TIMING_REPEATS
+from kam_native_attention_protocols import WIDE_TAIL_POLICY, WIDE_TAIL_PROTOCOL, WIDE_TAIL_READERS
 from kam_paired_evidence_metrics import continuous_interval
 from prepare_kam_compact_width import PROTOCOL as PADDED_PROTOCOL
 from prepare_kam_evidence_loss import read
@@ -24,8 +25,9 @@ def load_quality(work, layout, policy, checkpoint, expected, fixture_hash, hashe
     result = []
     for part, (a, b) in enumerate(CHUNKS):
         seed = checkpoint["seed"]
-        if policy == TAIL:
-            name = f"response-tail-quality-{seed}-{GROUNDED}-{layout}-{part}"
+        if policy in (TAIL, WIDE_TAIL_POLICY):
+            prefix = "response-tail" if policy == TAIL else "response-wide-tail"
+            name = f"{prefix}-quality-{seed}-{GROUNDED}-{layout}-{part}"
         else:
             base = "compact-width-padding" if layout == "padded" else "native-generation"
             name = f"{base}-eval-{seed}-{GROUNDED}-{part}-{policy}"
@@ -36,8 +38,9 @@ def load_quality(work, layout, policy, checkpoint, expected, fixture_hash, hashe
         assert raw["fit_protocol"] == checkpoint["protocol"]
         assert (raw["width"], raw["batch"], raw["decode_cap"], raw["shard"], raw["test_fixture_sha256"]) == (
             8192, 4, 24, part, fixture_hash)
-        if policy == TAIL:
-            assert (raw["protocol"], raw["layout"], raw["tail_queries"]) == (PROTOCOL, layout, 32)
+        if policy in (TAIL, WIDE_TAIL_POLICY):
+            window, protocol = (32, PROTOCOL) if policy == TAIL else (256, WIDE_TAIL_PROTOCOL)
+            assert (raw["protocol"], raw["layout"], raw["tail_queries"]) == (protocol, layout, window)
             data = raw["outcomes"]
         elif layout == "padded":
             assert raw["protocol"] == PADDED_PROTOCOL and raw["reader"] == policy
@@ -51,13 +54,16 @@ def load_quality(work, layout, policy, checkpoint, expected, fixture_hash, hashe
     return metrics(result)
 
 
-def summarize_timing(work, fixtures, keys, hashes):
-    buckets = {layout: {m: [] for m in MODES} for layout in LAYOUTS}
+def summarize_timing(work, fixtures, keys, hashes, *, wide=False):
+    prefix, selected, modes, limit, protocol = (
+        ("response-wide-tail", WIDE_TAIL_POLICY, WIDE_TAIL_READERS, 256, WIDE_TAIL_PROTOCOL) if wide else
+        ("response-tail", TAIL, MODES, 32, PROTOCOL))
+    buckets = {layout: {m: [] for m in modes} for layout in LAYOUTS}
     for seed in SEEDS:
-        path = work / f"response-tail-timing-{seed}-{GROUNDED}.json"
+        path = work / f"{prefix}-timing-{seed}-{GROUNDED}.json"
         raw = read(path)
         hashes[path.stem] = digest(path)
-        assert raw["protocol"] == PROTOCOL and raw["tail_queries"] == 32
+        assert raw["protocol"] == protocol and raw["tail_queries"] == limit
         checkpoint = keys[seed, GROUNDED]
         assert all(raw[k] == v for k, v in checkpoint.items() if k != "protocol")
         assert raw["fit_protocol"] == checkpoint["protocol"] and raw["timing_cap"] == TIMING_REPEATS
@@ -72,20 +78,20 @@ def summarize_timing(work, fixtures, keys, hashes):
             for block in records["paired_measurements"]:
                 assert len(block) == TIMING_REPEATS
                 for cell in block:
-                    assert set(cell) == set(MODES)
-                    for mode in MODES:
+                    assert set(cell) == set(modes)
+                    for mode in modes:
                         buckets[layout][mode].append(cell[mode])
     results = {}
-    for layout, modes in buckets.items():
-        times = {m: np.asarray([r["seconds"] for r in cells]) for m, cells in modes.items()}
-        peak = {m: np.asarray([r["incremental_peak_bytes"] for r in cells]) for m, cells in modes.items()}
+    for layout, measurements in buckets.items():
+        times = {m: np.asarray([r["seconds"] for r in cells]) for m, cells in measurements.items()}
+        peak = {m: np.asarray([r["incremental_peak_bytes"] for r in cells]) for m, cells in measurements.items()}
         assert all(np.isfinite(row).all() and (row > 0).all() for row in (*times.values(), *peak.values()))
         assert all(len(row) == 24 for row in times.values())
         results[layout] = {"paired_groups": 24,
             "latency_seconds_p50_p95": {m: np.quantile(v, [.5, .95]).tolist() for m, v in times.items()},
             "incremental_peak_bytes_median_max": {m: [float(np.median(v)), int(v.max())] for m, v in peak.items()},
-            "paired_tail_seconds_ratio_p50_p95": {m: np.quantile(times[TAIL] / times[m], [.5, .95]).tolist()
-                                                  for m in ("protected", "flash")}}
+            "paired_tail_seconds_ratio_p50_p95": {m: np.quantile(times[selected] / times[m], [.5, .95]).tolist()
+                                                  for m in modes if m != selected}}
     return results
 
 

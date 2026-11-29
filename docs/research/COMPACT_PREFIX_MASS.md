@@ -20,3 +20,7 @@ The six initial probes confirmed unchanged model logits and exposed BF16 autocas
 | Flash 8K | 8.58% | 8.58% | 100.00% | 9.81% |
 
 The same protected reader's first-response full-row support mass fell **4.63 points [4.10, 5.18]** before applying its actual set mask. The retained mass fell **4.33 points [3.95, 4.71]**, with 0.30 points less absolute mass removed by the mask after padding. The share of its already smaller support mass that survived also fell. This arithmetic identifies the largest part of the retained-mass change in the dense reference on the protected execution's projected states. It does not attribute a causal effect to those probabilities or claim that renormalized protected weights have the same absolute values. Flash's dense support mass fell **1.92 points [1.55, 2.30]**. [All 32 layers, heads and paired effects](../../results/general_benchmarks_evidence_loss/compact-prefix-mass-summary.json) · [FP32 numeric receipts](../../results/general_benchmarks_evidence_loss/compact-prefix-mass-outcomes.json.gz) · [Reader capture and verification](../../scripts/summarize_kam_compact_prefix_mass.py)
+
+![Layerwise and headwise protected readout probability changes after adding the same long prefix](../../results/general_benchmarks_evidence_loss/compact-prefix-mass.png)
+
+[Reproduce the attribution figure](../../scripts/plot_kam_compact_prefix_mass.py)
