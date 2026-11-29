@@ -43,6 +43,8 @@ A subsequent lexical control recovered 75.78% on the fresh 8K HotpotQA panel fro
 
 A length-matched earlier-bridge edit retained a 36.81-point supervised protected advantage on the 8K HotpotQA diagnostic. That model’s increased earlier-bridge sensitivity on 8K MuSiQue remains uncertain. [Intervention and margin transfer](EVIDENCE_LOSS_MECHANISM.md)
 
+The fixed protected checkpoint transferred positively at 4K and negatively at 8K on disjoint 2Wiki. [2Wiki length interaction](EVIDENCE_LOSS_TWOWIKI_TRANSFER.md)
+
 ## Held-out retrieval
 
 | Panel | Context | Train | Inference | Questions | Control | +Evidence | Paired effect, pp [95% CI] |

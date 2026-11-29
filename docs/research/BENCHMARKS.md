@@ -295,6 +295,8 @@ The fraction of MuSiQue predictions where Flash led by at most half a logit rose
 
 In the three-seed sparse-adapter continuation, both training arms improved PG-19 perplexity. At 8K with protected inference, training under protected attention brought perplexity to 11.87 versus 11.92 after Flash training. Flash at training and inference reached 10.44. The train-by-inference interaction in mirrored retrieval was −4.17 points [−10.68, +2.34] on MuSiQue and +0.78 [−4.69, +6.51] on HotpotQA at 8K. Protected training processed 16.7% fewer tokens per second at the median. [Matched 4K and 8K results, training fidelity and receipts](SPARSE_ADAPTER_RECOVERY.md)
 
+### Matched evidence supervision and transfer
+
 The matched endpoint-supervision factorial passed its prespecified fresh 8K HotpotQA criterion. With protected attention in training and inference, mirrored accuracy increased from 48.57% to 67.58% (+19.01 points [13.54, 24.48], all three seeds positive). Linked and unlinked gains were +15.36 and +22.66 points. The matched Flash arm increased from 46.74% to 80.21% (+33.46 points). Protected MuSiQue increased by 16.93 points at 4K and 8.59 at 8K. Protected PG-19 perplexity rose from 11.8016 to 11.8435 at 4K and 11.8679 to 11.9220 at 8K. [Matched results, held-out metrics and HPG receipts](EVIDENCE_LOSS.md#hpg-result-and-decision)
 
 After evidence supervision, the protected reader reached 63.67% expected single-presentation accuracy on fresh 8K HotpotQA after calibration. A low-margin second pass reached 66.67% with an expected 1.30 prefill forwards per question, compared with 67.58% and 2.00 forwards for always mirroring. At the same forward count, a random second pass reached 64.89%. [Calibration and second-pass replay](SINGLE_PRESENTATION_CALIBRATION.md)
@@ -302,6 +304,8 @@ After evidence supervision, the protected reader reached 63.67% expected single-
 The disjoint lexical control scored 75.78% on fresh HotpotQA using question and endpoint text, and 92.97% with the earlier text. It reached 58.59% with earlier text on MuSiQue, compared with 77.34% supervised Flash and 54.43% supervised protected at 8K. [Lexical controls and paired held-out comparisons](ENDPOINT_SHORTCUT_BASELINE.md)
 
 On the matched 48-question intervention, supervised protected HotpotQA retained a +36.81-point advantage after removing the earlier bridge at 8K. On MuSiQue the protected 8K interaction was −0.69 points [−8.33, +6.94], while Flash earlier-bridge margin sensitivity increased by 0.154 logits [0.075, 0.238]. [Length-matched evidence edits and drift analysis](EVIDENCE_LOSS_MECHANISM.md)
+
+On 128 disjoint 2Wiki questions, evidence supervision changed protected mirrored accuracy from 52.08% to 63.54% at 4K and from 61.72% to 52.34% at 8K. The paired change in effect was −20.83 points [−31.25, −10.16]. The lexical reference with earlier text scored 85.16%. [2Wiki length interaction and controls](EVIDENCE_LOSS_TWOWIKI_TRANSFER.md)
 
 ### Release-clock follow-up
 

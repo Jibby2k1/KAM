@@ -85,7 +85,7 @@ def load_inputs(path, sha, data_key=None):
     return data[data_key] if data_key else data
 
 
-def run(root, work):
+def fitted(root, work):
     tokenizer, tokenizer_path = load_locked_tokenizer(root)
     train_path = work / "evidence-manifest.json"
     train = read(train_path)
@@ -93,6 +93,11 @@ def run(root, work):
     x, _ = panel(tokenizer, load_inputs(work / "evidence-inputs.json", train["input_sha256"]), train["questions"])
     assert x.shape == (128, MODES["earlier"])
     weights = {name: fit(x[:, :columns]) for name, columns in MODES.items()}
+    return tokenizer, tokenizer_path, train_path, train, weights
+
+
+def run(root, work):
+    tokenizer, tokenizer_path, train_path, train, weights = fitted(root, work)
     results, hashes = {}, {}
     training = {r["id"] for r in train["questions"]}
     for corpus, prefix in (("musique", "transfer"), ("hotpot", "hotpot"), ("fresh_hotpot", "replication")):
@@ -127,9 +132,45 @@ def run(root, work):
         "fixtures": hashes, "l2": L2, "weights": {k: v.tolist() for k,v in weights.items()}, "outcomes": results})
 
 
+def run_twowiki(root, work):
+    tokenizer, tokenizer_path, train_path, train, weights = fitted(root, work)
+    hashes, outcomes = {}, {}
+    for name, folder in (("transfer", work), ("direct-route", work / "direct-route-holdout")):
+        manifest_path = folder / "twowiki-manifest.json"
+        manifest = read(manifest_path)
+        hashes[name] = digest(manifest_path)
+        assert manifest["training_manifest_sha256"] == digest(train_path)
+        assert manifest["tokenizer_sha256"] == digest(tokenizer_path)
+        if name == "direct-route":
+            assert manifest["previous_fixture_sha256"] == hashes["transfer"]
+        by_width = {}
+        for width in (4096, 8192):
+            fixture = manifest["fixture"][str(width)]
+            records = load_inputs(folder / f"twowiki-{width}.json", fixture["sha256"])
+            cases = fixture["questions"]
+            ids = [r["id"] for r in cases]
+            assert len(ids) == len(set(ids)) == 128
+            assert sum(r["anchored_foil"] for r in cases) == 64
+            assert {r["id"] for r in train["questions"]}.isdisjoint(ids)
+            values, text = panel(tokenizer, records, cases)
+            if width == 4096:
+                short = list(zip(ids, text, strict=True))
+            else:
+                assert list(zip(ids, text, strict=True)) == short
+            numbers = {key: values[:, :MODES[key]] @ coef for key, coef in weights.items()}
+            by_width[str(width)] = [{"id": ident, "family": case["family"], "linked": case["anchored_foil"],
+                "margins": {key: float(values[i]) for key, values in numbers.items()}}
+                for i, (ident, case) in enumerate(zip(ids, cases, strict=True))]
+        outcomes[name] = by_width
+    write_json(work / "endpoint-lexical-twowiki.json", {"protocol": PROTOCOL, "fit_sha256": digest(train_path),
+        "fixtures": hashes, "l2": L2, "weights": {k: v.tolist() for k,v in weights.items()}, "outcomes": outcomes})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("work", type=Path)
+    parser.add_argument("--twowiki", action="store_true")
     a = parser.parse_args()
-    run(a.root, a.work)
+    target = run_twowiki if a.twowiki else run
+    target(a.root, a.work)

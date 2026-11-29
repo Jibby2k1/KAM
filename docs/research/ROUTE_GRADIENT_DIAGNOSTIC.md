@@ -9,3 +9,11 @@ Tap layers 8, 16 and 24 immediately after the first three live-token adapter ins
 A positive inner product between the two gradients means a sufficiently small endpoint-loss descent step decreases the differentiable route loss to first order. A negative value means local conflict. Report whole-adapter and individual adapter-group cosine similarity by question and seed. These are training-set, local derivatives. Changes in hard route membership and heldout retrieval require separate evidence.
 
 With a single gold block and five optional slots, a missed gold key has at least five competitors at or above its probability. The log-loss floor is therefore \(\log 6\) under normalized exact proxy probabilities. [Top-\(k\) supervision proof](HardRead.lean)
+
+## Results on the frozen HPG adapters
+
+Across 48 views of eight training questions at the three fixed initializations, **34 gradient inner products were positive and 14 were negative**. The median whole-adapter cosine was **0.01295**. Positive counts by seed were 12, 10 and 12 of 16. The median cosine for linked views was 0.01196 and for unlinked views 0.01795. Thus an infinitesimal endpoint update more often points toward lower route loss on this fixed sample, but the normalized alignment is small and can be negative.
+
+Actual initial protected routes hit an eligible bridge block for 3.52%, 10.48% and 5.01% of the observed heads at layers 8, 16 and 24. The auxiliary loss has no derivative into the final adapter, which is downstream of the measured route layers. These results establish a weak local relationship in the shared adapter parameters at initialization. The matched direct-route experiment separately tests whether actual routes and held-out accuracy change.
+
+[Gradient summary](../../results/general_benchmarks_evidence_loss/route-gradient-summary.json) · [Three original gradient receipts](../../results/general_benchmarks_evidence_loss/route-gradient-outcomes.json.gz) · [Token-offset audit](../../results/general_benchmarks_evidence_loss/bridge-block-audit.json)

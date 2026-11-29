@@ -91,9 +91,13 @@ def transfer(work):
     path = work / "twowiki-manifest.json"
     spec = read(path)
     assert spec["protocol"] == PROTOCOLS["transfer"]
-    outcomes = {}
+    outcomes, decisions = {}, {}
+    questions = None
     for width in WIDTHS:
         test = spec["fixture"][width]["questions"]
+        aligned = [(q["id"], q["family"], q["anchored_foil"]) for q in test]
+        assert questions is None or aligned == questions
+        questions = aligned
         assert len(test) == len({r["id"] for r in test}) == 128 and sum(r["anchored_foil"] for r in test) == 64
         panel = {}
         for kind, records_ in rows.items():
@@ -103,7 +107,13 @@ def transfer(work):
                 margins.append(margin_panel(report["outcomes"][width], labels(test), exact=True))
             panel[kind] = np.stack(margins)
         outcomes[width] = retrieval_summary(panel, test, (("evidence", "control"),))
-    return {"protocol": PROTOCOLS["transfer"], "manifest_sha256": digest(path), "raw_sha256": hashes, "outcomes": outcomes}
+        decisions[width] = (panel["evidence"] > 0).astype(np.int8) - (panel["control"] > 0).astype(np.int8)
+    families = np.array([f for _, f, _ in questions])
+    linked = np.array([a for _, _, a in questions], dtype=bool)
+    shift = {cohort: family_difference(decisions["8192"][:, keep], decisions["4096"][:, keep], families[keep])
+             for cohort, keep in (("all", np.ones_like(linked)), ("linked", linked), ("unlinked", ~linked))}
+    return {"protocol": PROTOCOLS["transfer"], "manifest_sha256": digest(path), "raw_sha256": hashes,
+            "outcomes": outcomes, "effect_shift_8k_minus_4k": shift}
 
 
 def drift(work):
