@@ -182,3 +182,9 @@ The frozen-head proof also covers positive ridge and an exact coefficient-space 
 ## Audit trail
 
 The benchmark scorecard links the public reports, exact signed outcomes, protocol and data hashes, GPU timing receipts, and the paired summarizers. Slurm account checks count allocated GPUs across the entire Bala account. A separate account user's job briefly raised Bala's total to three. The monitor released the campaign's own GPU and the next snapshot returned to two. Eligible UF-DSI and UF-SPS slots ran the same device class where available. [Scorecard](../../docs/research/BENCHMARKS.md) · [Reassessed research plan](../../docs/research/RESEARCH_PLAN.md)
+
+At the 8:00 AM Eastern cutoff, all **692 registered GPU-worker tasks** had completed across **152 reported Slurm worker IDs**. Two native-generation attempts reached their first time limit and completed on retry with identical inputs. The ledger excludes 66 superseded task records. Completed task durations sum to **56.29 GPU-worker hours** and describe work inside the workers. The largest observed concurrent campaign allocation was **12 GPUs** across Bala, UF-DSI and UF-SPS. [Cutoff ledger and job receipts](../../results/general_benchmarks_evidence_loss/campaign-ledger.json) · [Ledger script](../../scripts/summarize_kam_campaign.py)
+
+![Sampled GPU allocations by HiPerGator account and cumulative completed GPU-worker tasks through 8 AM](gpu-campaign-timeline.png)
+
+The final source audit matched every published theorem to the compiler transcript and replayed the primary evidence loss from its 24 underlying fit and score receipts. The repository test suite passed 108 tests with one skip. [Compiler and axiom transcript](../../results/general_benchmarks_evidence_loss/all-lean-verification.txt) · [Primary replay](../../results/general_benchmarks_evidence_loss/summary.json)
