@@ -15,3 +15,7 @@ Estimate each runtime's slot offset and median absolute centered score on the in
 Relative to the protected swapped second pass, the mixed Flash swapped score improved on all three panels and in all three measured seeds. Its mean paired gains were +2.41 points [0.65, 4.23] on fresh 8K HotpotQA, +3.78 [1.55, 6.17] on 4K MuSiQue, and +3.39 [1.03, 5.81] on 8K MuSiQue. The Flash same-order control also improved the two MuSiQue panels. Its fresh HotpotQA interval includes zero. The gain therefore does not depend entirely on mirroring, although the swapped condition is a useful fixed policy for timing.
 
 The gated variants use the same first-pass scores and second-pass counts. The replay estimates retrieval at those counts. The mixed-runtime wall cost and tail need a separate live measurement. [Frozen replay results](../../results/general_benchmarks_evidence_loss/cross-runtime-fallback.json) · [Replay code](../../scripts/analyze_kam_cross_runtime_fallback.py)
+
+## Live timing protocol
+
+Use the same 32-question 8K timing sample and first-order assignment for all three protected-trained supervised seeds. Interleave protected swapped gating, Flash swapped gating, and always mirroring with protected batch-two prefill over three repeats per request. Include mode switching and both score readbacks in the wall interval. Report median and tail latency over per-request medians, actual fallback rate, and equality of branch decisions with the paired replay. The full replay's accuracy and the sampled live timing answer separate questions.

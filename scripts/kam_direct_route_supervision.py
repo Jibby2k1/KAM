@@ -17,7 +17,8 @@ from kam_evidence_loss import PROBE_STEPS, choice_loss, evidence_schedule, pilot
 from kam_live_token_factorial import GPU, PEAK_LR, fingerprint
 from kam_math_kl_protocol import write_json
 from kam_query_window_flash import WindowAttention
-from kam_route_supervision_protocol import DIRECT_PROTOCOL as PROTOCOL, LAYERS, OBJECTIVES, ROUTE_WEIGHT
+from kam_route_supervision_protocol import DIRECT_PROTOCOL as PROTOCOL, HEAD_BUDGET_PROTOCOL, HEAD_BUDGET_RECIPES
+from kam_route_supervision_protocol import LAYERS, OBJECTIVES, ROUTE_WEIGHT
 from kam_sparse_adapter_training import KL, STEPS, WARMUP, WIDTHS, SparseTrainingAttention, identity, optimizer_state, step_loss
 from prepare_kam_evidence_loss import LOSS_WEIGHT, PROTOCOL as ENDPOINT_PROTOCOL, read
 from prepare_kam_long_sparse import load_locked_tokenizer
@@ -25,16 +26,21 @@ from probe_kam_route_gradients import final_tile_proxy
 from train_kam_pretrained import save
 
 RUNS = tuple((seed, objective) for seed in SEEDS for objective in OBJECTIVES)
+HEAD_BUDGET_RUNS = tuple((seed, recipe) for seed in SEEDS for recipe in HEAD_BUDGET_RECIPES)
 
 
 class RouteLossAttention(SparseTrainingAttention):
     positives = None
+    head_budget = None
 
     def forward(self, module, q, k, v, mask, dropout=0.0, scaling=None, **kwargs):
         if self.positives is not None and module.layer_idx in LAYERS:
             logits = final_tile_proxy(q, k)
             positives = logits.index_select(-1, self.positives - 1)
-            self.route_losses[module.layer_idx] = (logits.logsumexp(-1) - positives.logsumexp(-1)).mean()
+            per_head = logits.logsumexp(-1) - positives.logsumexp(-1)
+            if self.head_budget is not None:
+                per_head = per_head.topk(self.head_budget, dim=1, largest=False).values
+            self.route_losses[module.layer_idx] = per_head.mean()
         return super().forward(module, q, k, v, mask, dropout, scaling, **kwargs)
 
 
@@ -61,20 +67,29 @@ def choice_targets(work, seed):
     return evidence, [torch.tensor(k, device="cuda") for k in keys], fixture, exposure, digest(audit)
 
 
-def train(root, source, work, index, pilot=False):
-    seed, objective = RUNS[index]
+def train(root, source, work, index, pilot=False, *, head_budget=False):
+    seed, objective = (HEAD_BUDGET_RUNS if head_budget else RUNS)[index]
+    if head_budget:
+        protocol, prefix = HEAD_BUDGET_PROTOCOL, "head-budget"
+        weight, heads = HEAD_BUDGET_RECIPES[objective]
+    else:
+        protocol, prefix = PROTOCOL, "direct"
+        weight = ROUTE_WEIGHT if objective == OBJECTIVES[1] else 0.
+        heads = None
     assert torch.cuda.get_device_name() == GPU
     pilot_gate(work)
     if not pilot:
-        checks = [read(work / f"direct-train-{SEEDS[0]}-{o}-pilot.json") for o in OBJECTIVES]
-        assert checks[0]["parameter_sha256"] != checks[1]["parameter_sha256"]
+        expected = tuple(HEAD_BUDGET_RECIPES) if head_budget else OBJECTIVES
+        checks = [read(work / f"{prefix}-train-{SEEDS[0]}-{o}-pilot.json") for o in expected]
+        assert len({r["parameter_sha256"] for r in checks}) == len(expected)
         assert all(len(r["history"]) == 3 for r in checks)
         match = ("source_checkpoint_sha256", "initial_adapter_sha256", "exposure_sha256", "evidence_exposure_sha256", "teacher_sha256")
-        assert all(checks[0][k] == checks[1][k] for k in match)
+        assert all(all(row[k] == checks[0][k] for k in match) for row in checks)
     model, stack, projection, _, checkpoint, attention = load(root, source, work, seed, RouteLossAttention)
     stack.backend("explicit")
     stack.context(None, False)
     attention.mode = "protected"
+    attention.head_budget = heads
     windows, original = identity(work, seed, checkpoint, stack)
     teacher_path = work / f"sparse-teacher-{seed}.pt"
     teacher_receipt = read(work / f"sparse-teacher-{seed}.json")
@@ -84,12 +99,13 @@ def train(root, source, work, index, pilot=False):
     tape = saved_teacher["tape"].cuda()
     del saved_teacher
     evidence, bridge, fixture, exposure, bridge_sha = choice_targets(work, seed)
-    weight = ROUTE_WEIGHT if objective == OBJECTIVES[1] else 0.
-    signature = original | {"protocol": PROTOCOL, "objective": objective, "route_weight": weight,
+    signature = original | {"protocol": protocol, "objective": objective, "route_weight": weight,
         "bridge_sha256": bridge_sha, "evidence_manifest_sha256": fixture, "evidence_exposure_sha256": exposure,
         "teacher_sha256": tea_sha, "peak_lr": PEAK_LR, "lm_kl": KL, "endpoint_weight": LOSS_WEIGHT}
+    if head_budget:
+        signature["auxiliary_query_head_budget"] = heads
     name = f"{seed}-{objective}" + ("-pilot" if pilot else "")
-    restart = work / f"direct-restart-{name}.pt"
+    restart = work / f"{prefix}-restart-{name}.pt"
     params, outer = optimizer_state(model, stack)
     start, elapsed, history = 0, 0., []
     if restart.is_file():
@@ -140,9 +156,9 @@ def train(root, source, work, index, pilot=False):
                 stamp = perf_counter()
     parameter_hash = fingerprint(stack.modules.state_dict())
     assert history[-1]["step"] == end and parameter_hash != signature["initial_adapter_sha256"]
-    path = work / f"direct-adapter-{name}.pt"
+    path = work / f"{prefix}-adapter-{name}.pt"
     save(path, {"identity": signature, "step": end, "adapter": stack.modules.state_dict()})
-    write_json(work / f"direct-train-{name}.json", signature | {"adapter_sha256": digest(path),
+    write_json(work / f"{prefix}-train-{name}.json", signature | {"adapter_sha256": digest(path),
                "parameter_sha256": parameter_hash, "history": history, "peak_bytes": torch.cuda.max_memory_allocated()})
 
 
@@ -167,20 +183,26 @@ def annotate(root, holdout):
     write_json(holdout / "bridge-targets.json", {"protocol": PROTOCOL, "manifest_sha256": digest(manifest), "targets": targets})
 
 
-@torch.inference_mode()
-def evaluate(root, source, work, index):
-    seed, objective = RUNS[index]
+def load_updated(root, source, work, index, attention_type=CoverageAttention, *, head_budget=False):
+    seed, objective = (HEAD_BUDGET_RUNS if head_budget else RUNS)[index]
     name = f"{seed}-{objective}"
-    path = work / f"direct-adapter-{name}.pt"
+    prefix = "head-budget" if head_budget else "direct"
+    path = work / f"{prefix}-adapter-{name}.pt"
     saved = torch.load(path, map_location="cpu", weights_only=True)
-    receipt = read(work / f"direct-train-{name}.json")
+    receipt = read(work / f"{prefix}-train-{name}.json")
     assert saved["step"] == STEPS and digest(path) == receipt["adapter_sha256"]
     keys = saved["identity"]
     assert keys["seed"] == seed and keys["objective"] == objective
-    model, stack, projection, _, checkpoint, attention = load(root, source, work, seed, CoverageAttention)
+    assert keys["protocol"] == (HEAD_BUDGET_PROTOCOL if head_budget else PROTOCOL)
+    model, stack, projection, _, checkpoint, attention = load(root, source, work, seed, attention_type)
     assert checkpoint == keys["source_checkpoint_sha256"] and all(receipt[k] == v for k, v in keys.items())
     stack.modules.load_state_dict(saved["adapter"])
     assert fingerprint(stack.modules.state_dict()) == receipt["parameter_sha256"]
+    return name, keys, receipt["adapter_sha256"], model, stack, projection, attention
+
+
+@torch.inference_mode()
+def score_2wiki(work, keys, model, stack, projection, attention):
     holdout = work / "direct-route-holdout"
     spec, ann = (holdout / n for n in ("twowiki-manifest.json", "bridge-targets.json"))
     manifest, labels = map(read, (spec, ann))
@@ -213,8 +235,14 @@ def evaluate(root, source, work, index):
                     attention.positives = None
                 views[policy] = {"pg19": perplexity, "retrieval": accuracy, "bridge_hits": hits}
             outcomes[str(width)] = views
-    write_json(work / f"direct-eval-{name}.json", keys | {"adapter_sha256": digest(path),
-        "transfer_sha256": digest(transfer_path), "holdout_sha256": digest(spec), "labels_sha256": digest(ann), "outcomes": outcomes})
+    return {"transfer_sha256": digest(transfer_path), "holdout_sha256": digest(spec),
+            "labels_sha256": digest(ann), "outcomes": outcomes}
+
+
+def evaluate(root, source, work, index):
+    name, keys, adapter_sha, model, stack, projection, attention = load_updated(root, source, work, index)
+    results = score_2wiki(work, keys, model, stack, projection, attention)
+    write_json(work / f"direct-eval-{name}.json", keys | {"adapter_sha256": adapter_sha} | results)
 
 
 if __name__ == "__main__":

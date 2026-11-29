@@ -5,3 +5,10 @@ DIRECT_PROTOCOL = "kam-direct-route-supervision-v1"
 LAYERS = (8, 16, 24)
 ROUTE_WEIGHT = .1
 OBJECTIVES = ("endpoint", "endpoint-and-route")
+
+HEAD_BUDGET_PROTOCOL = "kam-head-budget-route-supervision-v1"
+HEAD_BUDGET_RECIPES = {
+    "all-low": (.01, None),
+    "top4-low": (.01, 4),
+    "top4-high": (.1, 4),
+}
