@@ -1,4 +1,5 @@
 import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -85,5 +86,69 @@ theorem signed_drift_preserves_margin (direction near far bound : ℝ)
     0 < direction * far := by
   rw [mul_sub] at erosion
   linarith
+
+section WeakRank
+
+/-- Count all greater or tied scores, including the item itself when present. -/
+def weakRank {I S : Type*} [LinearOrder S] (sample : Finset I) (score : I → S) (i : I) : ℕ :=
+  (sample.filter fun j => score i ≤ score j).card
+
+/-- Dropping the test item reduces its weak rank by one. -/
+theorem weak_rank_erase_add_one {I S : Type*} [DecidableEq I] [LinearOrder S]
+    (sample : Finset I) (score : I → S) (i : I) (member : i ∈ sample) :
+    weakRank (sample.erase i) score i + 1 = weakRank sample score i := by
+  unfold weakRank
+  have setEq : (sample.erase i).filter (fun j => score i ≤ score j) =
+      (sample.filter (fun j => score i ≤ score j)).erase i := by
+    ext j
+    simp only [Finset.mem_erase, Finset.mem_filter]
+    tauto
+  rw [setEq]
+  apply Finset.card_erase_add_one
+  simp [member]
+
+/-- The worst within-tie rank gives a conservative finite count without a distinct-score premise. -/
+theorem weak_rank_extremes_at_most {I S : Type*} [LinearOrder S]
+    (sample : Finset I) (score : I → S) (cutoff : ℕ) :
+    (sample.filter fun i => weakRank sample score i ≤ cutoff).card ≤ cutoff := by
+  let selected := sample.filter fun i => weakRank sample score i ≤ cutoff
+  obtain empty | someMember := selected.eq_empty_or_nonempty
+  · change selected.card ≤ cutoff
+    simp [empty]
+  · obtain ⟨worst, mem, minimal⟩ := selected.exists_min_image score someMember
+    have subset : selected ⊆ sample.filter fun j => score worst ≤ score j := by
+      intro i hi
+      exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hi).1, minimal i hi⟩
+    exact (Finset.card_le_card subset).trans (Finset.mem_filter.mp mem).2
+
+/-- Under uniformly assigned held-out indices, inclusive ties preserve the rank bound. -/
+theorem weak_holdout_exceedance_bound {I S : Type*} [DecidableEq I] [LinearOrder S]
+    (sample : Finset I) (score : I → S) (cutoff : ℕ) :
+    ((sample.filter fun i => weakRank (sample.erase i) score i + 1 ≤ cutoff).card : ℝ) / sample.card ≤
+      (cutoff : ℝ) / sample.card := by
+  have equal : (sample.filter fun i => weakRank (sample.erase i) score i + 1 ≤ cutoff) =
+      (sample.filter fun i => weakRank sample score i ≤ cutoff) := by
+    apply Finset.filter_congr
+    intro i hi
+    rw [weak_rank_erase_add_one sample score i hi]
+  rw [equal]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact_mod_cast weak_rank_extremes_at_most sample score cutoff
+
+end WeakRank
+
+/-- The fully certified share of a fixed paired panel lower bounds target accuracy.
+    This holds for any per-item erosion bounds, including margins within a family. -/
+theorem certified_panel_accuracy_lower {I : Type*} (sample : Finset I)
+    (source target erosion : I → ℝ) (bounded : ∀ i ∈ sample, source i - target i ≤ erosion i) :
+    ((sample.filter fun i => erosion i < source i).card : ℝ) / sample.card ≤
+      ((sample.filter fun i => 0 < target i).card : ℝ) / sample.card := by
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact_mod_cast Finset.card_le_card (show (sample.filter fun i => erosion i < source i) ⊆
+      (sample.filter fun i => 0 < target i) from by
+    intro i hi
+    obtain ⟨inPanel, positive⟩ := Finset.mem_filter.mp hi
+    refine Finset.mem_filter.mpr ⟨inPanel, ?_⟩
+    linarith [bounded i inPanel])
 
 end KAM.CalibrationRank
