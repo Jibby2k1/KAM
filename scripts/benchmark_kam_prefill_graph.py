@@ -78,26 +78,44 @@ def one_policy(model, stack, projection, policy, attention, activation, tokens, 
         expected = [ordinary(sample) for sample in dataset]
     bits = sum(x.numel() for x in expected)
     modes = ("separate","reuse")
-    graphs, residency = {}, {}
+    graphs, residency, rejected = {}, {}, {}
+    checks = list(zip(dataset,expected,strict=True))
     with unpadded_dispatch(model,attention):
         for mode in modes:
-            for sample, want in zip(dataset,expected,strict=True):
-                assert torch.equal(want,static_eager(sample,mode))
+            differences = []
+            for i,(sample,want) in enumerate(checks):
+                actual = static_eager(sample,mode)
+                if not torch.equal(want,actual):
+                    differences.append({"arrival_group":i,"max_abs_delta":float((want-actual).abs().max()),
+                                        "changed_logits":int((want!=actual).sum())})
+            if differences:
+                rejected[f"{mode}_eager"] = differences
+        if rejected:
+            return {"fidelity_failure":rejected}
+        for mode in modes:
             graph, replay, capture_ms, memory = capture(lambda x: static_eager(x,mode),tokens)
-            checks = list(zip(dataset,expected,strict=True))
             evaluated = 0
-            for sample,want in [*checks,checks[0]]:
-                assert torch.equal(want,replay(sample))
-                evaluated += want.numel()
+            for i,(sample,want) in enumerate([*checks,checks[0]]):
+                actual = replay(sample)
+                if torch.equal(want,actual):
+                    evaluated += want.numel()
+                else:
+                    rejected.setdefault(f"{mode}_graph",[]).append(
+                        {"arrival_group":i,"max_abs_delta":float((want-actual).abs().max()),
+                         "changed_logits":int((want!=actual).sum())})
             graphs[mode] = (graph,replay)
             residency[mode] = {"replay_equal_logits":evaluated,"graph_capture_ms":capture_ms,
                                "graph_retained_bytes":memory}
-        actions = {f"{mode}_eager":lambda mode=mode: static_eager(tokens,mode) for mode in modes}
-        actions.update({f"{mode}_graph":lambda mode=mode: graphs[mode][1](tokens) for mode in modes})
-        timings = profile(actions,repeats=25)
+        timings = None
+        if not rejected:
+            actions = {f"{mode}_eager":lambda mode=mode: static_eager(tokens,mode) for mode in modes}
+            actions.update({f"{mode}_graph":lambda mode=mode: graphs[mode][1](tokens) for mode in modes})
+            timings = profile(actions,repeats=25)
     torch.cuda.synchronize()
     for graph, _ in graphs.values():
         graph.reset()
+    if rejected:
+        return {"fidelity_failure":rejected,"capture":residency}
     return {"eager_equal_logits_per_activation":bits,"capture":residency,"timing":timings}
 
 

@@ -308,8 +308,12 @@ The route builder scores two tiles inside each block. Evaluate a single route pe
 
 The audited question-only protocol uses two real bridges, with no choice text in the auxiliary input and identical exposures in both arms. The CPU gate verified 64 matched HotpotQA pairs and 32 held-out native MuSiQue pairs. Check whether a question-specific route effect survives an independent second corpus before extending the objective. [Question-only training protocol](QUESTION_CONDITIONED_ROUTE_TRAINING.md)
 
+A pre-fit third 2Wiki split supplies 20 independent pairs after title and document exclusions and token visibility checks. The six fitted checkpoints will be assessed under the same question-only decision gate. [Locked independent confirmation](QUESTION_ROUTE_2WIKI_CONFIRMATION.md)
+
 CUDA graphs previously changed long-prefill latency by less than 1%. Compare separate projections and the verified in-place activation inside fixed-shape capture, including the memory kept live by each graph. [Graph and activation factorial](CUDA_GRAPH_PREFILL.md)
 
 The native lexical control separates complete from incomplete contexts at 77.59% within-pair rank using question match and coverage alone. Test direct paired ranking on exact support replacements to distinguish meaningful differences from overall lexical confidence. CPU job 53293595 verified 27 clean intervention pairs per depth, with matched early and late token layouts at both widths. [Lexical control](NATIVE_SUFFICIENCY_LEXICAL_CONTROL.md) · [Paired training protocol](PAIRED_SUFFICIENCY_LOSS.md)
 
 Sharing a route within each block passed exact device checks and halved logical proxy scores. Full 4×8K prefill improved 0.12% while both frozen accuracy intervals missed noninferiority. Keep the current independent tile routes. Test software optimizations on the full reader to factor in feed-forward cost and retained graph memory. [Matched route-sharing result](SHARED_BLOCK_ROUTE.md#matched-hpg-results)
+
+On fixed-shape adapted prefill, graph replay missed the 2% full-reader target at 4×8K. Gate reuse reduced both eager time and graph reservation. Keep the validated eager path and isolate the 4×4K discrepancy before considering capture for production. [Graph timing and fidelity](CUDA_GRAPH_PREFILL.md#hpg-results)
