@@ -297,6 +297,8 @@ In the three-seed sparse-adapter continuation, both training arms improved PG-19
 
 The matched endpoint-supervision factorial passed its prespecified fresh 8K HotpotQA criterion. With protected attention in training and inference, mirrored accuracy increased from 48.57% to 67.58% (+19.01 points [13.54, 24.48], all three seeds positive). Linked and unlinked gains were +15.36 and +22.66 points. The matched Flash arm increased from 46.74% to 80.21% (+33.46 points). Protected MuSiQue increased by 16.93 points at 4K and 8.59 at 8K. Protected PG-19 perplexity rose from 11.8016 to 11.8435 at 4K and 11.8679 to 11.9220 at 8K. [Matched results, held-out metrics and HPG receipts](EVIDENCE_LOSS.md#hpg-result-and-decision)
 
+After evidence supervision, the protected reader reached 63.67% expected single-presentation accuracy on fresh 8K HotpotQA after calibration. A low-margin second pass reached 66.67% with an expected 1.30 prefill forwards per question, compared with 67.58% and 2.00 forwards for always mirroring. At the same forward count, a random second pass reached 64.89%. [Calibration and second-pass replay](SINGLE_PRESENTATION_CALIBRATION.md)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)
