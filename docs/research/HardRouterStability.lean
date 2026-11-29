@@ -41,6 +41,64 @@ theorem exact_topset_stable {I : Type*} [DecidableEq I] (eligible keep candidate
     linarith
   exact (Finset.eq_of_subset_of_card_le contains size.symm.le).symm
 
+
+section Sharpness
+
+/-- Opposite perturbations attain the two-score error limit exactly. -/
+theorem two_score_gap_erosion_attained (winner loser error : ℝ) (nonneg : 0 ≤ error) :
+    |(winner - error) - winner| = error ∧ |(loser + error) - loser| = error ∧
+      (winner - error) - (loser + error) = (winner - loser) - 2 * error := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [sub_right_comm, sub_self, zero_sub, abs_neg, abs_of_nonneg nonneg]
+  · rw [add_sub_cancel_left, abs_of_nonneg nonneg]
+  · ring
+
+/-- Below the strict certificate there are admissible perturbations that reverse the winner. -/
+theorem two_score_can_flip (winner loser error : ℝ) (nonneg : 0 ≤ error)
+    (gap : winner - loser < 2 * error) :
+    ∃ score₁ score₂ : ℝ, |score₁ - winner| ≤ error ∧ |score₂ - loser| ≤ error ∧ score₁ < score₂ := by
+  obtain ⟨bound₁, bound₂, decr⟩ := two_score_gap_erosion_attained winner loser error nonneg
+  refine ⟨winner - error, loser + error, bound₁.le, bound₂.le, ?_⟩
+  linarith
+
+/-- At the boundary the same admissible perturbations can make the candidates tie. -/
+theorem two_score_can_tie (winner loser error : ℝ) (nonneg : 0 ≤ error)
+    (gap : winner - loser = 2 * error) :
+    ∃ score : ℝ, |score - winner| ≤ error ∧ |score - loser| ≤ error := by
+  obtain ⟨bound₁, bound₂, decr⟩ := two_score_gap_erosion_attained winner loser error nonneg
+  have same : winner - error = loser + error := by linarith
+  refine ⟨winner - error, bound₁.le, ?_⟩
+  rw [same]
+  exact bound₂.le
+
+/-- With scores `t` and zero, a fixed tie-break chooses the first read at zero. -/
+noncomputable def twoKeyRead (first second t : ℝ) : ℝ :=
+  if 0 ≤ t then first else second
+
+/-- Strictly positive input radii contain a score perturbation causing the full output jump. -/
+theorem two_key_jump_arbitrarily_close (first second radius : ℝ) (positive : 0 < radius) :
+    ∃ t : ℝ, |t| < radius ∧ |twoKeyRead first second t - twoKeyRead first second 0| =
+      |second - first| := by
+  refine ⟨-(radius / 2), ?_, ?_⟩
+  · rw [abs_neg, abs_of_nonneg (by positivity)]
+    linarith
+  · have negative : ¬ 0 ≤ -(radius / 2) := by linarith
+    simp [twoKeyRead, negative]
+
+/-- A hard read at a tie is discontinuous whenever its candidate outputs differ. -/
+theorem two_key_not_continuous_at_tie (first second : ℝ) (different : first ≠ second) :
+    ¬ ContinuousAt (twoKeyRead first second) 0 := by
+  intro continuous
+  have positive : 0 < |second - first| := abs_pos.mpr (sub_ne_zero.mpr different.symm)
+  obtain ⟨radius, hr, bound⟩ := (Metric.continuousAt_iff.mp continuous) |second - first| positive
+  obtain ⟨t, ht, jump⟩ := two_key_jump_arbitrarily_close first second radius hr
+  have near : dist t 0 < radius := by simpa [Real.dist_eq] using ht
+  have out := bound near
+  rw [Real.dist_eq, jump] at out
+  exact (lt_irrefl _) out
+
+end Sharpness
+
 section VectorPerturbations
 
 open scoped InnerProductSpace

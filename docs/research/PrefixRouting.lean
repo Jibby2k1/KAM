@@ -173,4 +173,49 @@ theorem causal_layers {A : Type*} (layers : List ((ℕ → A) → ℕ → A))
       have h₂ : PrefixCausal (runLayers fs) := ih (fun l hl => causal l (by simp [hl]))
       exact causal_comp h₁ h₂
 
+section GreedyReplay
+
+/-- Overwrite the first token outside an already available prefix. -/
+def writeNext {A : Type*} (q : ℕ) (token : A) (buffer : ℕ → A) : ℕ → A :=
+  fun t => if t = q + 1 then token else buffer t
+
+/-- Matching writes extend prefix agreement by exactly the next index. -/
+theorem equal_next_write {A : Type*} {q : ℕ} {left right : ℕ → A}
+    (same : AgreesThrough q left right) (token : A) :
+    AgreesThrough (q + 1) (writeNext q token left) (writeNext q token right) := by
+  intro t ht
+  by_cases atNext : t = q + 1
+  · simp [writeNext, atNext]
+  · simp [writeNext, atNext, same t (by omega)]
+
+/-- Fixed-budget deterministic decoding that fills the envelope one token at a time. -/
+def greedyReplay {A B : Type*} (reader : (ℕ → A) → ℕ → B) (pick : B → A) :
+    ℕ → ℕ → (ℕ → A) → (ℕ → A)
+  | 0, _, buffer => buffer
+  | n + 1, q, buffer =>
+    greedyReplay reader pick n (q + 1) (writeNext q (pick (reader buffer q)) buffer)
+
+/-- Every generated token is independent of the initially unused suffix. -/
+theorem greedy_replay_prefix_independent {A B : Type*} {reader : (ℕ → A) → ℕ → B}
+    (causal : PrefixCausal reader) (pick : B → A) (steps q : ℕ)
+    {left right : ℕ → A} (same : AgreesThrough q left right) :
+    AgreesThrough (q + steps) (greedyReplay reader pick steps q left) (greedyReplay reader pick steps q right) := by
+  induction steps generalizing q left right with
+  | zero => simpa [greedyReplay] using same
+  | succ n ih =>
+    have readEqual := causal same q le_rfl
+    have nextPrefix := equal_next_write same (pick (reader left q))
+    have updated := ih (q + 1) nextPrefix
+    rw [show q + (n + 1) = q + 1 + n by omega]
+    simpa only [greedyReplay, ← readEqual] using updated
+
+/-- An EOS predicate cannot disagree at any generated index in the used envelope. -/
+theorem greedy_replay_eos_agrees {A B : Type*} {reader : (ℕ → A) → ℕ → B}
+    (causal : PrefixCausal reader) (pick : B → A) (steps q t : ℕ) {left right : ℕ → A}
+    (same : AgreesThrough q left right) (generated : t ≤ q + steps) (eos : A → Prop) :
+    eos (greedyReplay reader pick steps q left t) ↔ eos (greedyReplay reader pick steps q right t) := by
+  rw [greedy_replay_prefix_independent causal pick steps q same t generated]
+
+end GreedyReplay
+
 end KAM.PrefixRouting
