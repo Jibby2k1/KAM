@@ -22,12 +22,12 @@ ARMS = ("reference", "bridge", "neighbor")
 def summarize(work):
     fixture = work / "direct-route-position" / "manifest.json"
     locked = read(fixture)["fixture"]["8192"]["questions"]
-    cases = [q for group in (False, True) for q in sorted((r for r in locked if r["linked"] == group),
+    cases = [q for group in (False, True) for q in sorted((r for r in locked if r["anchored_foil"] == group),
                  key=lambda r: stable(PROTOCOL + r["id"]))[:32]]
     assert len(cases) == 64
     expected_ids = [r["id"] for r in cases]
     expect = [(r["id"], r["family"], order) for r in cases for order in (0, 1)]
-    family, linked = (np.asarray([r[k] for r in cases]) for k in ("family", "linked"))
+    family, linked = (np.asarray([r[k] for r in cases]) for k in ("family", "anchored_foil"))
     raw, hashes, pilots = {}, {}, {}
     tags = tuple(product(SEEDS, OBJECTIVES))
     for seed, objective in tags:

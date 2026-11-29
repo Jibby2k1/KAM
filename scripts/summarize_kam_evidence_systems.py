@@ -119,6 +119,41 @@ def summarize_fusion(work, component_record, *, preserve_tiny=False, reuse_gate=
             "raw_sha256": hashes, "shapes": outputs}
 
 
+def summarize_packed_topk(work, component_record):
+    prior = read(component_record)
+    hashes, results, checkpoint = {}, {}, None
+    for shape in SHAPES:
+        file = work / f"packed-topk-{shape}.json"
+        raw = read(file)
+        assert (raw["protocol"], raw["shape"], raw["gpu"]) == ("kam-protected-packed-topk-v1", shape, prior["gpu"])
+        assert (raw["config_sha256"], raw["fixture_sha256"]) == (prior["selection_sha256"], prior["fixture_sha256"])
+        assert checkpoint is None or raw["checkpoint_sha256"] == checkpoint
+        checkpoint = raw["checkpoint_sha256"]
+        assert raw["max_model_abs_difference"] == 0. and raw["exact_model_values"] == 16
+        batch, width = map(int, shape.split("x"))
+        audit = raw["audit"]
+        cases = {"random": (batch, width), "all_tied": (batch, width),
+                 "odd_width": (1, 617 if width == 4096 else 4093), "few_blocks": (1, 103)}
+        assert set(audit) == set(cases)
+        for name, (b, tokens) in cases.items():
+            assert audit[name] == {"route_values": b * 32 * math.ceil(tokens/32) * 8,
+                                   "prefill_values": b * tokens * 32 * 128}
+        counts = {"means_and_routes": 25, "whole_attention": 25, "full_prefill": 15}
+        assert set(raw["timing"]) == set(counts)
+        measures = {}
+        for step, repeats in counts.items():
+            observed = timing(raw["timing"][step], repeats)
+            assert set(observed) == {"greedy", "packed"}
+            measures[step] = {"timings": observed,
+                "wall_median_speedup": 1 - observed["packed"]["wall_p50_ms"] / observed["greedy"]["wall_p50_ms"],
+                "cuda_median_speedup": 1 - observed["packed"]["cuda_p50_ms"] / observed["greedy"]["cuda_p50_ms"]}
+        results[shape] = {"audit": audit, "config": raw["config"], "exact_model_values": 16, "measurements": measures}
+        hashes[file.stem] = digest(file)
+    return {"protocol": "kam-protected-packed-topk-v1", "checkpoint_sha256": checkpoint, "gpu": prior["gpu"],
+            "raw_sha256": hashes, "shapes": results,
+            "full_prefill_practical_gain": results["4x8192"]["measurements"]["full_prefill"]["wall_median_speedup"] >= .01}
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for arg in ("work", "component_summary", "output"):
@@ -127,9 +162,12 @@ if __name__ == "__main__":
     options.add_argument("--fused-swiglu", action="store_true")
     options.add_argument("--preserve-tiny", action="store_true")
     options.add_argument("--reuse-gate", action="store_true")
+    options.add_argument("--packed-topk", action="store_true")
     a = cli.parse_args()
     if a.fused_swiglu or a.preserve_tiny or a.reuse_gate:
         result = summarize_fusion(a.work, a.component_summary, preserve_tiny=a.preserve_tiny, reuse_gate=a.reuse_gate)
+    elif a.packed_topk:
+        result = summarize_packed_topk(a.work, a.component_summary)
     else:
         result = summarize(a.work, a.component_summary)
     write_json(a.output, result)

@@ -22,3 +22,13 @@ Jobs 53263626, 53266052 and 53267683 completed the six RTX PRO 6000 timing cells
 ## In-place feed-forward retest
 
 Use the frozen eight-request groups, the same three protected-trained adapters and the same protected and mixed-runtime fallback calibration. Interleave the separate and gate-reusing SwiGLU implementations within every group and policy. Time both waves and measure per-request p50 and p95, request throughput and incremental device allocation. Confirm exact paired fallback bits and decision margins before interpreting throughput. The existing workload supplies three warmed repeats per group. [Local fusion parity tests](EVIDENCE_SYSTEM_DIAGNOSTICS.md#reusing-the-gate-buffer)
+
+All 96 paired decision margins and fallback bits agreed exactly for each of the three policies. The protected and mixed two-wave policies each reran 31.25% of requests.
+
+| Policy | Requests/s, separate → reuse | Per-request p95, separate → reuse | Incremental peak, separate → reuse |
+| --- | ---: | ---: | ---: |
+| Mirror every request | 1.229 → 1.255 | 6.558 → 6.424 s | 14.57 → 12.07 GiB |
+| Protected fallback | 1.872 → 1.909 | 4.978 → 4.881 s | 7.29 → 6.04 GiB |
+| Flash fallback | 1.832 → 1.867 | 5.139 → 5.044 s | 7.29 → 6.04 GiB |
+
+For these pretokenized arrival groups, the same implementation change improved throughput by about 2% and lowered incremental peak by about 17% under every policy. Peak is measured above each resident benchmark baseline. Jobs 53274861, 53281984 and 53282010 completed the three interleaved comparisons. [Timing and parity summary](../../results/general_benchmarks_evidence_loss/fused-serving-summary.json) · [Original timings](../../results/general_benchmarks_evidence_loss/fused-serving-outcomes.json.gz)

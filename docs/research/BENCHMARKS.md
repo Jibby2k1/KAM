@@ -331,6 +331,14 @@ On **452 four-option QuALITY questions**, protected training and inference produ
 
 Position-diverse direct route training recovered **42.72 points of shifted 8K bridge coverage** on 2Wiki (24.76% → 67.48%, 95% interval [+40.63, +44.72]). Against the matched varied-position endpoint-only control, accuracy fell **51.56% → 44.27%** (−7.29 points [−13.81, −0.78]). Routing recovery passed the locked criterion and endpoint noninferiority failed. [Matched inference policies, strata and perplexity](DIRECT_ROUTE_POSITION_TRAINING.md#matched-hpg-results)
 
+On the **60 matched MuSiQue support deletions**, the supervised protected model ranked the complete context above the incomplete version **69.72%** at 1K and **54.44%** at 8K with the candidate passages near the choice. Late 8K balanced accuracy was 50.56%, and the primary ranking criterion failed. [Exact deletion and position controls](MUSIQUE_SUPPORT_DELETION.md#matched-hpg-results)
+
+In the fixed eight-request 8K serving workload, in-place fusion raised protected-gated throughput from **1.872 to 1.909 requests/s** and lowered incremental peak allocation from **7.29 to 6.04 GiB**. Flash-gated throughput was 1.832 → 1.867 at the same peak change. All **96/96 decision margins and fallback choices** per policy matched exactly. [Matched serving comparison](EVIDENCE_BATCHED_SERVING.md#in-place-feed-forward-retest)
+
+On the primary 8K protected MuSiQue condition, supervising four heads at weight 0.01 scored **58.07%** versus **54.95%** endpoint-only (paired +3.12 points [−2.51, +9.04]) and **50.26%** all-head at weight 0.1 (+7.81 [+2.13, +13.50]). At weight 0.1, the four-head fit retained **86.86%** of audited 8K 2Wiki bridge hits and improved accuracy **44.53% → 53.65%** versus all-head supervision. [Head-count and loss-weight comparison](HEAD_BUDGET_ROUTE_SUPERVISION.md#matched-hpg-results)
+
+Packed top-k matched **all tested routes, BF16 outputs and 64 model logits**. Routing CUDA time increased 21.60–68.16%, and matched full 4×8K model prefill was **1,640.01 → 1,642.35 ms**. The measured greedy selector retained its speed advantage. [Exact packed-routing comparison](PACKED_ROUTE_TOPK.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

@@ -3,16 +3,14 @@
 import argparse
 from collections import Counter
 from pathlib import Path
-from zipfile import ZipFile
 
 from audit_kam_natural_data import stable
 from kam_adapter_preservation import digest
 from kam_math_kl_protocol import write_json
 from prepare_kam_evidence_loss import read
 from prepare_kam_long_sparse import load_locked_tokenizer
-from prepare_kam_musique_answerability import member
 from prepare_kam_musique_endpoint_pairs import candidate
-from prepare_kam_musique_lexical_challenge import paragraph
+from prepare_kam_musique_lexical_challenge import paragraph, read_member
 from prepare_kam_route_position_training import SHIFTS, reorder, training_span
 
 
@@ -23,19 +21,19 @@ PER_LINK = 32
 OFFSET = {"early": 0, "shifted": 512, "far": 1536}
 
 
-def prepare(root, work, archive):
+def prepare(root, work, native_member):
     source = work / "musique-lexical-challenge-train-v2"
     path = source / "manifest.json"
     native, authority = map(read, (path, work / "musique-publisher-source.json"))
-    assert native["publisher_split"] == "train" and authority["archive_sha256"] == digest(archive)
+    assert native["publisher_split"] == "train"
     assert native["publisher_receipt_sha256"] == digest(work / "musique-publisher-source.json")
     assert native["endpoint_training_sha256"] == digest(work / "evidence-manifest.json")
     assert all(x not in SHIFTS for x in (OFFSET["shifted"], OFFSET["far"]))
     tokenizer, lock = load_locked_tokenizer(root)
     assert digest(lock) == native["tokenizer_sha256"]
-    with ZipFile(archive) as release:
-        records, sha = member(release, "train")
-    assert sha == native["source_member_sha256"] == authority["member_sha256"]["train"]
+    sha = native["source_member_sha256"]
+    assert sha == authority["member_sha256"]["train"]
+    records = read_member(native_member, sha)
     rows = {r["id"]: r for r in records if r["answerable"]}
     tokens = source / f"challenge-{WIDTH}.json"
     panel = native["fixture"][str(WIDTH)]
@@ -88,7 +86,7 @@ def prepare(root, work, archive):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("root", "work", "archive"):
+    for name in ("root", "work", "native_member"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
-    prepare(args.root, args.work, args.archive)
+    prepare(args.root, args.work, args.native_member)

@@ -28,7 +28,7 @@ ARMS = ("reference", "bridge", "neighbor")
 def select(questions):
     return [
         q for group in (False, True)
-        for q in sorted((q for q in questions if q["linked"] == group),
+        for q in sorted((q for q in questions if q["anchored_foil"] == group),
                         key=lambda q: stable(PROTOCOL + q["id"]))[:PER_STRATUM]
     ]
 
@@ -155,7 +155,7 @@ def run(root, source, work, index, *, pilot=False):
             assert all(r["margin"] == reference[q, r["expected"]] for r in scores["reference"])
             assert audits["bridge"]["matched_heads"] == audits["neighbor"]["matched_heads"]
             assert audits["bridge"]["mean_added_mass_active_heads"] == audits["neighbor"]["mean_added_mass_active_heads"]
-            reports.append({"id": q, "linked": case["linked"], "routes_preserved": route_parity,
+            reports.append({"id": q, "linked": case["anchored_foil"], "routes_preserved": route_parity,
                             "audits": audits, "scores": scores})
     assert any(r["audits"]["reference"]["matched_heads"] for r in reports)
     assert all(any(r["audits"][label]["changed_head_outputs"] for r in reports) for label in ARMS[1:])

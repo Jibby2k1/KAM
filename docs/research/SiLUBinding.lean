@@ -98,6 +98,86 @@ theorem bias_free_silu_zero (x y : ℝ) (binding : x * y = 0) : biasFreeScore x 
   · simp [biasFreeScore, h, interaction_even]
   · simp [biasFreeScore, h]
 
+/-- On a bounded interval the even interaction preserves a quantitative squared gap. -/
+theorem interaction_squared_gap_lower {a b bound : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ bound) :
+    (b^2 - a^2) / 2 ≤ (Real.exp bound + 1) * (interaction b - interaction a) := by
+  let ra := (Real.exp a - 1) / (Real.exp a + 1)
+  let rb := (Real.exp b - 1) / (Real.exp b + 1)
+  have dia : 0 < Real.exp a + 1 := by positivity
+  have dib : 0 < Real.exp b + 1 := by positivity
+  have dm : 0 < Real.exp bound + 1 := by positivity
+  have order : ra ≤ rb := by
+    apply (div_le_div_iff₀ dia dib).mpr
+    nlinarith [Real.exp_le_exp.mpr hab]
+  have lower : b / (Real.exp bound + 1) ≤ rb := by
+    calc
+      _ ≤ b / (Real.exp b + 1) :=
+        div_le_div_of_nonneg_left (ha.trans hab) dib (add_le_add_right (Real.exp_le_exp.mpr hb) 1)
+      _ ≤ _ := div_le_div_of_nonneg_right (by linarith [Real.add_one_le_exp b]) dib.le
+  have slope : (b - a) * (b / (Real.exp bound + 1)) ≤ interaction b - interaction a := by
+    rw [interaction_formula, interaction_formula]
+    change (b - a) * (b / (Real.exp bound + 1)) ≤ b * rb - a * ra
+    exact (mul_le_mul_of_nonneg_left lower (sub_nonneg.mpr hab)).trans (by
+      nlinarith [mul_nonneg ha (sub_nonneg.mpr order)])
+  rw [← mul_div_assoc] at slope
+  have multiplied := (div_le_iff₀ dm).mp slope
+  rw [mul_comm (interaction b - interaction a)] at multiplied
+  nlinarith [sq_nonneg (b - a)]
+
+/-- The four-unit witness has a margin proportional to the cue product on bounded inputs. -/
+theorem bias_free_binding_margin_lower (x y bound : ℝ)
+    (sumBound : |x + y| ≤ bound) (diffBound : |x - y| ≤ bound) :
+    2 * |x * y| ≤ (Real.exp bound + 1) * |biasFreeScore x y| := by
+  have nonnegative : 0 ≤ Real.exp bound + 1 := by positivity
+  by_cases order : |x - y| ≤ |x + y|
+  · have sign : 0 ≤ x*y := by
+      have e := sq_le_sq₀ (abs_nonneg (x-y)) (abs_nonneg (x+y)) |>.mpr order
+      rw [sq_abs, sq_abs] at e
+      nlinarith
+    have h := interaction_squared_gap_lower (abs_nonneg (x-y)) order sumBound
+    rw [sq_abs, sq_abs, interaction_of_abs, interaction_of_abs] at h
+    rw [abs_of_nonneg sign]
+    have lower : 2*x*y ≤ (Real.exp bound+1)*biasFreeScore x y := by
+      unfold biasFreeScore
+      linarith only [h, show ((x+y)^2 - (x-y)^2)/2 = 2*x*y by ring]
+    exact (by simpa only [mul_assoc] using lower : 2*(x*y) ≤ _).trans
+      (mul_le_mul_of_nonneg_left (le_abs_self _) nonnegative)
+  · have reverse : |x+y| ≤ |x-y| := (lt_of_not_ge order).le
+    have sign : x*y ≤ 0 := by
+      have e := sq_le_sq₀ (abs_nonneg (x+y)) (abs_nonneg (x-y)) |>.mpr reverse
+      rw [sq_abs, sq_abs] at e
+      nlinarith
+    have h := interaction_squared_gap_lower (abs_nonneg (x+y)) reverse diffBound
+    rw [sq_abs, sq_abs, interaction_of_abs, interaction_of_abs] at h
+    rw [abs_of_nonpos sign]
+    have lower : 2 * (-(x*y)) ≤ (Real.exp bound+1)*(-biasFreeScore x y) := by
+      unfold biasFreeScore
+      have exactGap : ((x-y)^2 - (x+y)^2)/2 = 2*(-(x*y)) := by ring
+      rw [exactGap] at h
+      convert h using 1
+      ring
+    exact lower.trans (mul_le_mul_of_nonneg_left (neg_le_abs _) nonnegative)
+
+theorem bias_free_positive_sign_survives_absolute_error (x y bound actual error : ℝ)
+    (sumBound : |x + y| ≤ bound) (diffBound : |x - y| ≤ bound) (product : 0 < x*y)
+    (within : |actual - biasFreeScore x y| ≤ error)
+    (small : (Real.exp bound + 1) * error < 2 * (x*y)) : 0 < actual := by
+  have h := bias_free_binding_margin_lower x y bound sumBound diffBound
+  rw [abs_of_pos product, abs_of_pos (bias_free_silu_same_sign x y product)] at h
+  have d : 0 < Real.exp bound + 1 := by positivity
+  have separation := lt_of_mul_lt_mul_left (small.trans_le h) d.le
+  linarith [(abs_le.mp within).1]
+
+theorem bias_free_negative_sign_survives_absolute_error (x y bound actual error : ℝ)
+    (sumBound : |x + y| ≤ bound) (diffBound : |x - y| ≤ bound) (product : x*y < 0)
+    (within : |actual - biasFreeScore x y| ≤ error)
+    (small : (Real.exp bound + 1) * error < 2 * (-(x*y))) : actual < 0 := by
+  have h := bias_free_binding_margin_lower x y bound sumBound diffBound
+  rw [abs_of_neg product, abs_of_neg (bias_free_silu_opposite_sign x y product)] at h
+  have d : 0 < Real.exp bound + 1 := by positivity
+  have separation := lt_of_mul_lt_mul_left (small.trans_le h) d.le
+  linarith [(abs_le.mp within).2]
+
 /-- Project any real score onto the component odd in both cue coordinates. -/
 noncomputable def interactionProjection (f : ℝ → ℝ → ℝ) (x y : ℝ) : ℝ :=
   (f x y + f (-x) (-y) - f (-x) y - f x (-y)) / 4
