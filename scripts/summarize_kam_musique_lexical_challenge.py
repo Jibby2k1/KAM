@@ -36,7 +36,7 @@ def summarize(work):
             assert result["adapter_sha256"] == base["updated_adapter_sha256"] and result["gpu"] == base["gpu"]
             raw[seed, arm] = result["outcomes"]
             hashes[path.stem] = digest(path)
-    report = {}
+    report, intact_effects = {}, {}
     old_order = None
     for width in map(str, LENGTHS):
         rows = fixture["fixture"][width]["questions"]
@@ -74,8 +74,15 @@ def summarize(work):
                     "sensitivity_accuracy": family_difference(removed[e], removed[c], family[keep]),
                     "sensitivity_margin": continuous_interval(intervention[e] - intervention[c], family[keep])}
             heads[policy] = outcomes
+            intact_effects[width, policy] = (values["evidence", "original"] > 0).astype(np.int8) - (
+                values["control", "original"] > 0).astype(np.int8)
         report[width] = heads
-    return {"protocol": PROTOCOL, "fixture_sha256": digest(manifest_path), "raw_sha256": hashes, "outcomes": report}
+    width_effects = {policy: family_difference(intact_effects["8192", policy], intact_effects["4096", policy], family)
+                     for policy in ("flash", "protected")}
+    reader_effects = {width: family_difference(intact_effects[width, "flash"], intact_effects[width, "protected"], family)
+                      for width in map(str, LENGTHS)}
+    return {"protocol": PROTOCOL, "fixture_sha256": digest(manifest_path), "raw_sha256": hashes, "outcomes": report,
+            "exploratory_paired_width_interaction": width_effects, "exploratory_paired_reader_interaction": reader_effects}
 
 
 if __name__ == "__main__":
