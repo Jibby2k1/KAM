@@ -19,6 +19,15 @@ Keep all three feed-forward weight matrices and both attention policies fixed. F
 All four RTX PRO 6000 shapes returned the same fidelity decision. The fused path agreed on 64,772 of 65,280 finite BF16 gate encodings at unit multiplier. The 508 disagreements had a maximum absolute error of \(1.1755\times10^{-38}\). At layers 0, 16 and 31, every sampled native SwiGLU activation agreed, and all 128 audited logits across the shape and attention-policy cells agreed. The exhaustive gate failed. The benchmark omits performance numbers under that predeclared rule. HPG job 53267683 completed all four checks. [Parity summary](../../results/general_benchmarks_evidence_loss/fused-swiglu-summary.json) · [Original parity receipts](../../results/general_benchmarks_evidence_loss/fused-swiglu-outcomes.json.gz)
 
 
+
+### Why the original fusion failed the gate
+
+The isolated GPU activation repeated the same 508 failures before the product. Every disagreement arose in the two lowest gate magnitude exponent classes and produced a signed zero in the candidate. For example, the positive gate encoding `0x0002` produced native activation `0x0001` and candidate `0x0000`. Across nine finite scales, the candidate fused output agreed bit for bit with an ordinary product fed the candidate's isolated activation. The mismatch is therefore localized to the rounded activation in this diagnostic. [Original bit-pattern probe](../../results/general_benchmarks_evidence_loss/fused-swiglu-rounding.json) · [Probe implementation](../../scripts/probe_kam_fused_swiglu_rounding.py)
+
+### Corrected small-magnitude branch
+
+The follow-up directly rounds half of the raw magnitude for the two affected exponent classes and retains the input sign. Lean proves the integer operation rounds to the nearest magnitude with ties to even, and bounds the output by the smallest normal endpoint. The GPU gate now checks every finite BF16 gate encoding against nine fixed multipliers before measuring full-model latency. It also repeats the natural activation and output-logit comparisons. [Integer rounding proof](TinyRounding.lean) · [Corrected benchmark](../../scripts/benchmark_kam_fused_swiglu.py)
+
 ## When exact SiLU expressivity survives finite precision
 
 Lean proves that four bias-free SiLU units compute the sign of the interaction of two real cues. The measured numerical check covers 3,300 signed pairs of power-of-two magnitudes on CPU and on RTX PRO 6000.

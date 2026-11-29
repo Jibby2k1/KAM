@@ -60,18 +60,24 @@ def summarize(work, component_record):
     return {"gpu": prior["gpu"], "checkpoint_sha256": identity, "raw_sha256": hashes, "shapes": outputs}
 
 
-def summarize_fusion(work, component_record):
+def summarize_fusion(work, component_record, *, preserve_tiny=False):
     prior = read(component_record)
     hashes, outputs, identity = {}, {}, None
+    stem = "fused-swiglu-corrected" if preserve_tiny else "fused-swiglu"
+    protocol = "kam-bf16-swiglu-fusion-preserve-tiny-v1" if preserve_tiny else "kam-bf16-swiglu-fusion-v1"
     for shape in SHAPES:
-        path = work / f"fused-swiglu-{shape}.json"
+        path = work / f"{stem}-{shape}.json"
         raw = read(path)
-        assert (raw["protocol"], raw["shape"], raw["gpu"]) == ("kam-bf16-swiglu-fusion-v1", shape, prior["gpu"])
+        assert (raw["protocol"], raw["shape"], raw["gpu"]) == (protocol, shape, prior["gpu"])
         assert (raw["fixture_sha256"], raw["config_sha256"]) == (prior["fixture_sha256"], prior["selection_sha256"])
         assert identity is None or raw["checkpoint_sha256"] == identity
         identity = raw["checkpoint_sha256"]
         gate = raw["gate_audit"]
         assert gate["elements"] == 65280 and 0 <= gate["equal"] <= gate["elements"]
+        gates = raw["scale_audits"] if preserve_tiny else {"1.0": gate}
+        if preserve_tiny:
+            assert gates["1.0"] == gate and len(gates) == 9
+            assert all(r["elements"] == 65280 and 0 <= r["equal"] <= 65280 for r in gates.values())
         assert set(raw["outcomes"]) == {"flash", "tuned"}
         policies = {}
         for policy, report in raw["outcomes"].items():
@@ -84,13 +90,15 @@ def summarize_fusion(work, component_record):
                 assert all(0 <= r["equal"] <= r["elements"] and math.isfinite(r["max_abs_error"]) for r in rows)
                 samples[field] = {"elements": sum(r["elements"] for r in rows), "equal": sum(r["equal"] for r in rows),
                                   "max_abs_error": max(r["max_abs_error"] for r in rows)}
-            passes = all(x["elements"] == x["equal"] for x in (gate, *samples.values()))
+            passes = all(x["elements"] == x["equal"] for x in (*gates.values(), *samples.values()))
             assert report["pass"] == passes == (report["timing"] is not None)
             policies[policy] = samples | {"passed": passes,
                                          "timings": timing(report["timing"], 15) if passes else None}
         outputs[shape] = {"gate_audit": gate, "policies": policies}
+        if preserve_tiny:
+            outputs[shape]["scale_audits"] = gates
         hashes[path.stem] = digest(path)
-    return {"protocol": "kam-bf16-swiglu-fusion-v1", "gpu": prior["gpu"], "checkpoint_sha256": identity,
+    return {"protocol": protocol, "gpu": prior["gpu"], "checkpoint_sha256": identity,
             "raw_sha256": hashes, "shapes": outputs}
 
 
@@ -98,7 +106,12 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for arg in ("work", "component_summary", "output"):
         cli.add_argument(arg, type=Path)
-    cli.add_argument("--fused-swiglu", action="store_true")
+    options = cli.add_mutually_exclusive_group()
+    options.add_argument("--fused-swiglu", action="store_true")
+    options.add_argument("--preserve-tiny", action="store_true")
     a = cli.parse_args()
-    replay = summarize_fusion if a.fused_swiglu else summarize
-    write_json(a.output, replay(a.work, a.component_summary))
+    if a.fused_swiglu or a.preserve_tiny:
+        result = summarize_fusion(a.work, a.component_summary, preserve_tiny=a.preserve_tiny)
+    else:
+        result = summarize(a.work, a.component_summary)
+    write_json(a.output, result)

@@ -37,3 +37,20 @@ Jobs 53266052 and 53263626 produced these measurements. [Timing summary](../../r
 ## Mixed-runtime batch protocol
 
 Use the same three protected-trained checkpoints, 32 sampled questions, first orders and fixed thresholds. Compare always protected mirroring, protected swaps gated by the first batch, and Flash swaps gated by the same first batch. Use the independently frozen runtime offsets and scales from the single-request comparison. Warm every realized first- and second-wave shape, then interleave three repetitions per group. Keep only the selected rows in the fallback batch and verify both gate membership and decision signs against the archive. Report requests per second, median and p95 latency, and incremental allocated memory at simultaneous group sizes four and eight.
+
+## Measured mixed-runtime batching
+
+The same 31.25% of timed requests took a second pass under both gates. All 96 gate choices and all 96 decision signs per policy and arrival-group size matched their archive references.
+
+| 8K arrival group | Policy | Requests/s | P50 | P95 | Peak incremental allocation |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4 | Always mirror, protected | 1.23 | 3.25 s | 3.28 s | 7.28 GiB |
+| 4 | Protected swapped fallback | 1.86 | 1.63 s | 2.86 s | 3.64 GiB |
+| 4 | Flash swapped fallback | 1.82 | 1.63 s | 2.98 s | 3.64 GiB |
+| 8 | Always mirror, protected | 1.23 | 6.51 s | 6.56 s | 14.57 GiB |
+| 8 | Protected swapped fallback | 1.87 | 3.25 s | 5.03 s | 7.29 GiB |
+| 8 | Flash swapped fallback | 1.83 | 3.25 s | 5.19 s | 7.29 GiB |
+
+In groups of eight, the Flash fallback cost 2.21% throughput and 3.16% p95 relative to the protected fallback. Both gates improved throughput and tail latency relative to full protected mirroring. The separate paired accuracy replay estimates the benefit of that Flash pass. These results include runtime switching, prefill and score readback for one simultaneous group. They use already tokenized device inputs.
+
+Jobs 53267683 and 53266052 produced the three RTX PRO 6000 receipts. [Paired timing summary](../../results/general_benchmarks_evidence_loss/mixed-batched-serving-summary.json) · [Original timing data](../../results/general_benchmarks_evidence_loss/mixed-batched-serving-outcomes.json.gz)

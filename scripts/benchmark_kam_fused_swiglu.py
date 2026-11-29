@@ -19,28 +19,39 @@ from kam_live_token_factorial import GPU
 from kam_math_kl_protocol import write_json
 
 PROTOCOL = "kam-bf16-swiglu-fusion-v1"
+CORRECTED_PROTOCOL = "kam-bf16-swiglu-fusion-preserve-tiny-v1"
 POLICIES = ("flash", "tuned")
 MODES = ("separate", "fused")
+SCALES = (2.0**-120, .25, .5, 1., 1.5, 2., 4., 2.0**100, -1.)
 
 
 @triton.jit
-def fused_kernel(gate, up, out, count, block: tl.constexpr):
+def fused_kernel(gate, up, out, count, block: tl.constexpr, preserve_tiny: tl.constexpr):
     i = tl.program_id(0) * block + tl.arange(0, block)
     mask = i < count
-    value = tl.load(gate + i, mask, other=0).to(tl.float32)
+    encoded = tl.load(gate + i, mask, other=0)
+    value = encoded.to(tl.float32)
     expanded = tl.load(up + i, mask, other=0).to(tl.float32)
     # Match the separate SiLU's rounding before the BF16 product is formed.
-    activated = tl.div_rn(value, 1.0 + libdevice.exp(-value)).to(tl.bfloat16).to(tl.float32)
-    tl.store(out + i, activated * expanded, mask)
+    activated = tl.div_rn(value, 1.0 + libdevice.exp(-value)).to(tl.bfloat16)
+    if preserve_tiny:
+        source = encoded.to(tl.uint16, bitcast=True)
+        magnitude = source & 0x7FFF
+        # In the first two exponent classes the float32 SiLU is x/2, with
+        # one common quantum through the minimum normal. Round odd halves to even.
+        half = (source & 0x8000) | ((magnitude >> 1) + ((magnitude & 3) == 3).to(tl.uint16))
+        result_bits = tl.where(magnitude < 256, half, activated.to(tl.uint16, bitcast=True)).to(tl.uint16)
+        activated = result_bits.to(tl.bfloat16, bitcast=True)
+    tl.store(out + i, activated.to(tl.float32) * expanded, mask)
 
 
-def fused_swiglu(gate, up):
+def fused_swiglu(gate, up, *, preserve_tiny=False):
     assert gate.shape == up.shape and gate.is_contiguous() and up.is_contiguous()
     assert gate.dtype == up.dtype == torch.bfloat16 and gate.is_cuda and up.is_cuda
     output = torch.empty_like(gate)
     elems = gate.numel()
     assert 0 < elems < 2**31
-    fused_kernel[(triton.cdiv(elems, 1024),)](gate, up, output, elems, 1024)
+    fused_kernel[(triton.cdiv(elems, 1024),)](gate, up, output, elems, 1024, preserve_tiny)
     return output
 
 
@@ -50,18 +61,29 @@ def bit_audit(ordinary, fused):
             "max_abs_error": float((ordinary.float() - fused.float()).abs().max())}
 
 
-def exhaustive_gate_audit():
+def exhaustive_gate_audit(preserve_tiny):
     encoded = torch.arange(65536, device="cuda", dtype=torch.int32).to(torch.int16).view(torch.bfloat16)
     gate = encoded[encoded.isfinite()]
-    one = torch.ones_like(gate)
-    reference = torch.nn.functional.silu(gate) * one
-    candidate = fused_swiglu(gate, one)
-    return bit_audit(reference, candidate)
+    activation = torch.nn.functional.silu(gate)
+    if not preserve_tiny:
+        unit = torch.ones_like(gate)
+        return {"1.0": bit_audit(activation*unit, fused_swiglu(gate,unit))}
+    audits = {}
+    for scale in SCALES:
+        up = torch.full_like(gate, scale)
+        a, b = activation*up, fused_swiglu(gate, up, preserve_tiny=True)
+        both = a.isfinite() & b.isfinite()
+        equal = a.view(torch.int16)==b.view(torch.int16)
+        audits[str(scale)] = {"elements": a.numel(), "equal": int(equal.sum()),
+                              "max_abs_error": float((a[both].float()-b[both].float()).abs().max()),
+                              "nonfinite_disagreements": int((~equal & ~both).sum())}
+    return audits
 
 
 class LlamaSwiGLU:
-    def __init__(self, model):
+    def __init__(self, model, preserve_tiny):
         assert model.config.hidden_act == "silu"
+        self.preserve_tiny = preserve_tiny
         self.active = False
         self.audit = False
         self.records = []
@@ -75,7 +97,7 @@ class LlamaSwiGLU:
                 if not self.active:
                     return original(hidden)
                 gate, up = mlp.gate_proj(hidden), mlp.up_proj(hidden)
-                activated = fused_swiglu(gate, up)
+                activated = fused_swiglu(gate, up, preserve_tiny=self.preserve_tiny)
                 if self.audit and idx in (0, len(self.modules)//2, len(self.modules)-1):
                     self.records.append({"layer": idx} | bit_audit(mlp.act_fn(gate) * up, activated))
                 return mlp.down_proj(activated)
@@ -88,7 +110,7 @@ class LlamaSwiGLU:
 
 
 @torch.inference_mode()
-def run(root, source, work, index):
+def run(root, source, work, index, *, preserve_tiny=False):
     assert torch.cuda.get_device_name() == GPU
     batch, width = SHAPES[index]
     shape = f"{batch}x{width}"
@@ -98,8 +120,8 @@ def run(root, source, work, index):
     model, stack, projection, _, checkpoint, attention = load(root, source, work, SEEDS[0], TunedAttention)
     attention.config = read(schedule)["selected"][shape]
     data = read(inputs)
-    activation = LlamaSwiGLU(model)
-    gate = exhaustive_gate_audit()
+    activation = LlamaSwiGLU(model, preserve_tiny)
+    gates = exhaustive_gate_audit(preserve_tiny)
 
     def run_logits(policy, mode, tokens):
         attention.mode = policy
@@ -119,16 +141,20 @@ def run(root, source, work, index):
                 rows.append({"elements": original.numel(), "equal": int((original == fused).sum()),
                              "max_abs_error": float((original-fused).abs().max())})
             activation.audit = False
-            verify = [gate, *activation.records, *rows]
+            verify = [*gates.values(), *activation.records, *rows]
             correct = all(row["elements"] == row["equal"] for row in verify)
             timing = None
             if correct:
                 tokens = torch.tensor([book["windows"][0][:-1] for book in data["pg19"][:batch]], device="cuda")
                 timing = profile({name: lambda name=name: run_logits(policy, name, tokens) for name in MODES}, repeats=15)
             outcomes[policy] = {"pass": correct, "logits": rows, "activations": activation.records.copy(), "timing": timing}
-    write_json(work / f"fused-swiglu-{shape}.json", {"protocol": PROTOCOL, "shape": shape, "gpu": GPU,
+    name = f"fused-swiglu-corrected-{shape}" if preserve_tiny else f"fused-swiglu-{shape}"
+    identity = {"protocol": CORRECTED_PROTOCOL if preserve_tiny else PROTOCOL, "shape": shape, "gpu": GPU,
         "checkpoint_sha256": checkpoint, "fixture_sha256": digest(fixture), "config_sha256": digest(schedule),
-        "gate_audit": gate, "outcomes": outcomes})
+        "gate_audit": gates["1.0"], "outcomes": outcomes}
+    if preserve_tiny:
+        identity["scale_audits"] = gates
+    write_json(work / f"{name}.json", identity)
 
 
 if __name__ == "__main__":
@@ -136,5 +162,6 @@ if __name__ == "__main__":
     for arg in ("root", "source", "work"):
         parser.add_argument(arg, type=Path)
     parser.add_argument("index", type=int, choices=range(len(SHAPES)))
+    parser.add_argument("--preserve-tiny", action="store_true")
     a = parser.parse_args()
-    run(a.root, a.source, a.work, a.index)
+    run(a.root, a.source, a.work, a.index, preserve_tiny=a.preserve_tiny)
