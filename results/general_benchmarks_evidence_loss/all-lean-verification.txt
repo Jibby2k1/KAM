@@ -159,10 +159,14 @@ HardRouterStability.lean df004c6a9b14efc95f60925a2394bfd5e8eb090827ce8d1fea69621
 'KAM.HardRouterStability.exact_topset_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRouterStability.router_only_read_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRouterStability.router_only_margin_derivative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-AuxiliaryGradient.lean 319f1d221dcc70b61bce6850695bb3641667731d59618b82add739a756cfd4e6
+AuxiliaryGradient.lean 6c09f32f6e66014c69ea77b4d5ebe46395d7643a72b90446b5134c7b2bc43293
 'KAM.AuxiliaryGradient.combined_directional_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AuxiliaryGradient.opposing_gradient_can_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AuxiliaryGradient.auxiliary_step_decreases_task' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AuxiliaryGradient.compatible_update_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AuxiliaryGradient.conflicting_update_becomes_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AuxiliaryGradient.protected_update_preserves_base_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AuxiliaryGradient.protected_update_norm_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 InteractionOrder.lean fa8bde69cf7d775ab4eca9e7fea51f996cbd4704bf625c45936a2784741ec624
 'KAM.InteractionOrder.contrast_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.InteractionOrder.contrast_add' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -185,3 +189,9 @@ CalibrationRank.lean f70b6ff2425b705ee22cfa37d17b977d337e326219632ff7c45c6e22ca6
 'KAM.CalibrationRank.extreme_holdouts_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.CalibrationRank.uniform_holdout_exceedance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.CalibrationRank.signed_drift_preserves_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+TokenRelocation.lean b645b7369e78967336a939dc8711a823dc97fa7309d3d0db75f80eb83752e8f6
+'KAM.TokenRelocation.relocation_perm' depends on axioms: [propext]
+'KAM.TokenRelocation.relocation_preserves_length' depends on axioms: [propext]
+'KAM.TokenRelocation.relocation_preserves_query' does not depend on any axioms
+'KAM.TokenRelocation.relocation_preserves_suffix' depends on axioms: [propext]
+'KAM.TokenRelocation.relocation_places_payload' depends on axioms: [propext]

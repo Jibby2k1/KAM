@@ -12,6 +12,10 @@ Lean verifies the exact block-address shift and the coverage limit for any fixed
 
 ## HPG result
 
+![Paired endpoint transfer effects and 8K bridge-hit versus accuracy comparisons](../../results/general_benchmarks_evidence_loss/evidence-transfer-position.png)
+
+The left panel compares endpoint supervision by corpus and reader. The right panel follows the same three routing policies before and after moving the bridge on the second 2Wiki holdout. [Plot source](../../scripts/plot_kam_evidence_transfer.py)
+
 The training-selected optional pin was block one, containing a labeled bridge block on 74 of 128 training questions. On the 128 re-encoded evaluation questions it overlaps the early target on 104 cases and the shifted target on zero. The measured hit fraction below averages all 32 query heads in layers 8, 16 and 24. The classification metric is mirrored endpoint accuracy over the same three seeds.
 
 | Width | Policy | Early hits | Shifted hits | Early accuracy | Shifted accuracy |

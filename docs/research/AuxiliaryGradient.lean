@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 ### A sufficient condition for an auxiliary gradient to preserve local descent
@@ -38,5 +39,53 @@ theorem auxiliary_step_decreases_task (loss : E → ℝ) (x task route : E) (wei
   rw [real_inner_smul_right, combined_directional_progress, norm_smul, Real.norm_eq_abs,
     abs_neg, abs_of_pos positive] at model
   nlinarith [mul_lt_mul_of_pos_left margin positive]
+
+/-- Remove an opposing component from a proposed auxiliary update. -/
+noncomputable def protectDirection (task update : E) : E :=
+  if ⟪task, update⟫_ℝ < 0 then update - (⟪task, update⟫_ℝ / ‖task‖ ^ 2) • task else update
+
+theorem compatible_update_unchanged (task update : E) (compatible : 0 ≤ ⟪task, update⟫_ℝ) :
+    protectDirection task update = update := by
+  simp [protectDirection, not_lt.mpr compatible]
+
+theorem conflicting_update_becomes_orthogonal (task update : E) (conflict : ⟪task, update⟫_ℝ < 0) :
+    ⟪task, protectDirection task update⟫_ℝ = 0 := by
+  have nonzero : task ≠ 0 := by
+    rintro rfl
+    simp at conflict
+  have square : ‖task‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.mpr nonzero)
+  rw [protectDirection, if_pos conflict, inner_sub_right, real_inner_smul_right, real_inner_self_eq_norm_sq,
+    div_mul_cancel₀ _ square, sub_self]
+
+/-- The projection preserves at least the base update's first-order task gain,
+    irrespective of how the base and auxiliary directions were proposed. -/
+theorem protected_update_preserves_base_progress (task base update : E) (weight : ℝ) (positive : 0 ≤ weight) :
+    ⟪task, base⟫_ℝ ≤ ⟪task, base + weight • protectDirection task update⟫_ℝ := by
+  have alignment : 0 ≤ ⟪task, protectDirection task update⟫_ℝ := by
+    by_cases conflict : ⟪task, update⟫_ℝ < 0
+    · simp [conflicting_update_becomes_orthogonal task update conflict]
+    · rw [compatible_update_unchanged task update (not_lt.mp conflict)]
+      exact not_lt.mp conflict
+  rw [inner_add_right, real_inner_smul_right]
+  exact le_add_of_nonneg_right (mul_nonneg positive alignment)
+
+/-- Projecting the auxiliary update onto the compatible half-space cannot increase its norm. -/
+theorem protected_update_norm_nonincreasing (task update : E) :
+    ‖protectDirection task update‖ ≤ ‖update‖ := by
+  by_cases conflict : ⟪task, update⟫_ℝ < 0
+  · have nonzero : task ≠ 0 := by
+      rintro rfl
+      simp at conflict
+    have square : ‖task‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.mpr nonzero)
+    let c := ⟪task, update⟫_ℝ / ‖task‖ ^ 2
+    have c_def : c * ‖task‖ ^ 2 = ⟪task, update⟫_ℝ := div_mul_cancel₀ _ square
+    have difference : ‖protectDirection task update‖ ^ 2 = ‖update‖ ^ 2 - (c * ‖task‖) ^ 2 := by
+      rw [protectDirection, if_pos conflict]
+      change ‖update - c • task‖ ^ 2 = _
+      rw [norm_sub_sq_real, real_inner_smul_right, real_inner_comm task update, ← c_def,
+        norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+      ring
+    nlinarith [norm_nonneg (protectDirection task update), norm_nonneg update, sq_nonneg (c * ‖task‖)]
+  · rw [compatible_update_unchanged task update (not_lt.mp conflict)]
 
 end KAM.AuxiliaryGradient

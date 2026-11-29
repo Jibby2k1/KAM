@@ -10,4 +10,4 @@ The primary routing diagnostic is the change in shifted 8K bridge-hit fraction r
 
 ## Input audit
 
-HPG CPU job 53270716 verified all 128 original training questions, both A/B orders and each allowed shift. Every new input preserved the exact token multiset and endpoint suffix. The original anchor block labels agreed with the independent earlier audit. [Frozen token spans and seed assignments](../../results/general_benchmarks_evidence_loss/route-position-training.json)
+HPG CPU job 53270716 verified all 128 original training questions, both A/B orders and each allowed shift. Every new input preserved the exact token multiset and endpoint suffix. The original anchor block labels agreed with the independent earlier audit. Lean verifies the token permutation, the unchanged query and suffix, and the new evidence offset under the supplied segmentation. [Exact relocation proof](TokenRelocation.lean) [Frozen token spans and seed assignments](../../results/general_benchmarks_evidence_loss/route-position-training.json)
