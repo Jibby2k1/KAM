@@ -1,0 +1,5 @@
+# How much of the decode mismatch comes from hard route changes?
+
+The layer diagnostic reproduced protected attention exactly when it used identical projected BF16 queries, keys and values. In the integrated reader 7.04% of audited protected route memberships changed. This experiment holds only the selected block lists fixed in all 32 backbone layers. It preserves the incremental projections, KV updates, shortlist softmax and adapter behavior. Treat the ordinary full prefill's two tail-tile routes as an oracle. They are available on the diagnostic replay only. [Layer diagnosis](DECODE_LAYER_ATTRIBUTION.md#hpg-attribution)
+
+Reuse both frozen 4×8K prompt groups, their exact checkpoint and both initial cache alignments. Require the untreated replay to reproduce the original token mismatch and high-confidence mismatch counts per group and alignment before interpreting the controlled variant. Report fixed and newly introduced decisions, fixed and newly introduced high-confidence changes, overall agreement, and absolute logit statistics. The outcome describes an intervention on the existing diagnostic split. It offers no estimate of deployable decode speed.
