@@ -9,3 +9,7 @@ Measure clean exact-deletion and published native results at 8K. The primary is 
 The HPG preparation job passed all disjointness gates. The public audit preserves the fixture hashes and depth counts. [Calibration split audit](../../results/general_benchmarks_evidence_loss/abstention-calibration-manifest.json)
 
 A descriptive replay diagnoses the remaining limit after the frozen test decision. Report the share whose alternate answers the intact question, the share individually solvable with some cutoff, and the largest share solvable by one common cutoff across the three seeds. The exact shared ceiling enumerates the observed leads and one point above the maximum. It reports the attainable rate only and leaves development selection unchanged. The three ceilings expose failures in generation, within-pair ordering and threshold sharing respectively. [Lean characterization](AbstentionThreshold.lean)
+
+## Frozen development choice
+
+The 48-question development set yielded 0.69% joint exact success (one of 144 paired seed-question outcomes) at every cutoff. The prespecified tie-break selected +10 logits. It had 5.56% intact exact match and 0.69% incomplete rejection. Different thresholds substantially changed abstention without solving more pairs. The held-out evaluation uses +10 as frozen. [Exact choice and grid results](../../results/general_benchmarks_evidence_loss/abstention-threshold-choice.json) · [Numeric development receipts](../../results/general_benchmarks_evidence_loss/abstention-threshold-dev-outcomes.json.gz)
