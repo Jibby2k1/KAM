@@ -71,8 +71,8 @@ def one_policy(model, stack, projection, policy, attention, activation, tokens, 
         activation.mode = mode
         stack.context(None,False)
         with mixed_precision():
-            hidden = model.model(input_ids=sample,position_ids=positions,use_cache=False).last_hidden_state[:, -1]
-            return F.linear(hidden,projection).float()
+            hidden = model.model(input_ids=sample,position_ids=positions,use_cache=False).last_hidden_state
+            return F.linear(hidden[:, -1:, :],projection)[:, 0, :].float()
 
     with attention.installed():
         expected = [ordinary(sample) for sample in dataset]
@@ -120,7 +120,7 @@ def one_policy(model, stack, projection, policy, attention, activation, tokens, 
 
 
 @torch.inference_mode()
-def run(root,source,work,index):
+def run(root,source,work,index,output=None):
     assert torch.cuda.get_device_name()==GPU
     batch,width = SHAPES[index]
     shape = f"{batch}x{width}"
@@ -143,7 +143,7 @@ def run(root,source,work,index):
         for policy in ("tuned","flash"):
             result[policy]=one_policy(model,stack,projection,policy,attention,activation,tokens,dataset)
             torch.cuda.empty_cache()
-    write_json(work/f"prefill-graph-{shape}.json",info | {"protocol":PROTOCOL,"shape":shape,
+    write_json(output or work/f"prefill-graph-{shape}.json",info | {"protocol":PROTOCOL,"shape":shape,
         "fixture_sha256":digest(manifest),"config_sha256":digest(schedule),"config":attention.config,
         "results":result})
 
@@ -153,5 +153,6 @@ if __name__=="__main__":
     for key in ("root","source","work"):
         p.add_argument(key,type=Path)
     p.add_argument("index",type=int,choices=range(len(SHAPES)))
+    p.add_argument("--output",type=Path)
     args=p.parse_args()
-    run(args.root,args.source,args.work,args.index)
+    run(args.root,args.source,args.work,args.index,args.output)

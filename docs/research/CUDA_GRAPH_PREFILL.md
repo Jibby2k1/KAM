@@ -22,3 +22,7 @@ The 4×8K measurements include the static input copy inside replay. Graph captur
 All four 4×8K comparisons missed the 2% replay target. At 1×4K and 1×8K the replay gain ranged from 0.068% to 0.708%. The gate reuse improvement held inside the graph. At 4×8K it saved 1.94–2.04% elapsed time and 0.88 GiB of per-capture reservation across the readers. The measured replay allocation above its resident baseline was zero at the reported precision. Use gate reuse in the validated eager path. A separate diagnostic isolates the 4×4K path before graph capture.
 
 [Benchmark](../../scripts/benchmark_kam_prefill_graph.py) · [Fidelity diagnostic](../../scripts/diagnose_kam_prefill_graph_fidelity.py) · [Summary and timing hashes](../../results/general_benchmarks_evidence_loss/prefill-graph-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/prefill-graph-outcomes.json.gz)
+
+### 4×4K numerical isolation
+
+With ordinary versus unpadded input dispatch, all sampled hidden activations and the full terminal hidden state matched bitwise in both readers. Applying the rank-two projection to the very same hidden state reproduced the original logit discrepancy exactly. Applying the ordinary rank-three projection with a single token dimension recovered all logits for both readers. The corrective repeat preserves the original dimension and the original bitwise gate. [Numerical isolation receipt](../../results/general_benchmarks_evidence_loss/prefill-graph-fidelity.json)

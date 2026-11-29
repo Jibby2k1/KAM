@@ -317,3 +317,5 @@ The native lexical control separates complete from incomplete contexts at 77.59%
 Sharing a route within each block passed exact device checks and halved logical proxy scores. Full 4×8K prefill improved 0.12% while both frozen accuracy intervals missed noninferiority. Keep the current independent tile routes. Test software optimizations on the full reader to factor in feed-forward cost and retained graph memory. [Matched route-sharing result](SHARED_BLOCK_ROUTE.md#matched-hpg-results)
 
 On fixed-shape adapted prefill, graph replay missed the 2% full-reader target at 4×8K. Gate reuse reduced both eager time and graph reservation. Keep the validated eager path and isolate the 4×4K discrepancy before considering capture for production. [Graph timing and fidelity](CUDA_GRAPH_PREFILL.md#hpg-results)
+
+The exact-deletion task now has a frozen candidate-free rendering of the same 60 pairs and matched 4K and 8K input widths. Greedy generation will measure conventional answer EM and F1, alongside expected rejection after removal, while preserving all candidate evidence tokens. [Open-answer protocol](CANDIDATE_FREE_DELETION.md)
