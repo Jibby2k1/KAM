@@ -29,3 +29,14 @@ Both windows cleared the 8K perplexity guardrail on the 23 held-out books. The 2
 ## Native full-list confirmation protocol
 
 After the 256-query window cleared the padded criterion, freeze a separate comparison on the publisher’s original 20-passage layouts. Score the same 116 native pairs and three balanced checkpoints with the already locked 32-query, protected and full-Flash baselines. Apply the padded decision criteria for intact exact match and joint exact versus 32 queries. Report the same paired results and use the already completed four-way full-layout first-token timing. This transfers across input rendering for these native questions. The independent HotpotQA check tests another dataset. [Original 20-passage inputs](NATIVE_GENERATION_TRANSFER.md) · [Separate HotpotQA protocol](RESPONSE_WINDOW_HOTPOT_TRANSFER.md)
+
+## Completed native full-list confirmation
+
+| Reader | Intact EM | Intact F1 | Incomplete rejection | Joint exact | Median B4 first token |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Protected | 6.32% | 8.63% | 83.62% | 3.45% | 1.624 s |
+| 32-query Flash | 11.78% | 17.67% | 61.49% | 5.17% | 1.630 s |
+| 256-query Flash | 16.09% | 22.02% | 55.17% | 6.61% | 1.642 s |
+| Full Flash | 20.11% | 26.58% | 59.20% | 6.90% | 1.776 s |
+
+The 256-query window improved intact EM by **9.77 points [4.64, 15.34]** relative to all-protected. The gain over 32 queries was **4.31 points [−0.28, 8.85]**, with every seed positive, and missed the prespecified increment. Joint exact improved **1.44 points [−2.10, 5.17]** over 32 and cleared the noninferiority requirement for that metric. The gap to Flash was −4.02 points [−8.33, 0.28] for intact EM and −0.29 [−4.10, 3.25] for joint exact. The 256-query paired median time was 0.77% greater than 32 queries and 7.63% lower than full Flash. The runtime comparison uses the earlier locked same-batch measurements. [Full-list results and paired intervals](../../results/general_benchmarks_evidence_loss/response-window-native-summary.json) · [57 numeric receipts](../../results/general_benchmarks_evidence_loss/response-window-native-outcomes.json.gz)

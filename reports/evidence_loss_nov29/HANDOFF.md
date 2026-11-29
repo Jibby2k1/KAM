@@ -113,6 +113,8 @@ The first-query FP32 trace over all heads and layers showed that the dense refer
 
 The 256-query window reached **31.90%** padded 8K intact EM, up **8.33 points [2.63, 14.81]** from 32 queries. The median paired first-token overhead was **0.64%** relative to 32 queries and the latency was **7.67% lower** than Flash. On 23 independent PG-19 books, 8K perplexity was **11.924** protected, **11.879** for 32 queries, **11.588** for 256 and **10.526** for Flash. Both window sizes passed the perplexity guardrail. [Wider window and held-out book metrics](../../docs/research/RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-matched-hpg-results)
 
+The original 20-passage prompts limited the gain of widening the tail. The 256-query variant reached **16.09%** intact EM and **6.61%** joint, versus **6.32%** and **3.45%** for protected. The +4.31-point intact gain over 32 queries missed the criterion. In separate HotpotQA, 32 queries raised mirrored accuracy **67.19% → 71.35%** and missed the +5-point target. Accuracy in both individual answer orders fell under both windows. [Native full-list confirmation](../../docs/research/RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-native-full-list-confirmation) · [Separate HotpotQA](../../docs/research/RESPONSE_WINDOW_HOTPOT_TRANSFER.md#completed-8k-hotpotqa-comparison)
+
 ## Runtime
 
 The matched RTX PRO 6000 training loops processed 9,271 and 9,201 input tokens/s for Flash control and evidence supervision, and 7,923 and 7,847 for protected control and evidence supervision. Peak allocation was approximately 31.25 GiB. The protected training path was slower at matched exposure. [Training throughput receipts](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)
