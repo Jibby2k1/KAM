@@ -17,6 +17,7 @@ from kam_backbone_block_attention import BLOCK, block_routes
 from kam_evidence_loss import PROBE_STEPS, choice_loss, evidence_schedule, pilot_gate
 from kam_live_token_factorial import GPU, PEAK_LR, fingerprint
 from kam_math_kl_protocol import write_json
+from kam_pretrained_adapters import mixed_precision
 from kam_query_window_flash import WindowAttention
 from kam_route_supervision_protocol import DIRECT_PROTOCOL as PROTOCOL, HEAD_BUDGET_PROTOCOL, HEAD_BUDGET_RECIPES
 from kam_route_supervision_protocol import LAYERS, OBJECTIVES, ROUTE_WEIGHT
@@ -33,7 +34,11 @@ HEAD_BUDGET_RUNS = tuple((seed, recipe) for seed in SEEDS for recipe in HEAD_BUD
 POSITION_HEAD_RUNS = tuple((seed, recipe) for seed in SEEDS for recipe in POSITION_HEAD_RECIPES)
 
 
-def run_family(head_budget, position_train):
+def run_family(head_budget, position_train, *, question_route=False):
+    if question_route:
+        from prepare_kam_query_routing_fit import PROTOCOL as QUERY_ROUTE_PROTOCOL
+        assert position_train and not head_budget
+        return RUNS, QUERY_ROUTE_PROTOCOL, "question-route"
     if head_budget and position_train:
         return POSITION_HEAD_RUNS, POSITION_HEAD_PROTOCOL, "position-head"
     if head_budget:
@@ -45,13 +50,20 @@ def run_family(head_budget, position_train):
 
 class RouteLossAttention(SparseTrainingAttention):
     positives = None
+    competitor = None
     head_budget = None
 
     def forward(self, module, q, k, v, mask, dropout=0.0, scaling=None, **kwargs):
         if self.positives is not None and module.layer_idx in LAYERS:
             logits = final_tile_proxy(q, k)
             positives = logits.index_select(-1, self.positives - 1)
-            per_head = logits.logsumexp(-1) - positives.logsumexp(-1)
+            if self.competitor is None:
+                per_head = logits.logsumexp(-1) - positives.logsumexp(-1)
+            else:
+                alternative = logits.index_select(-1, self.competitor - 1)
+                gold_logmean = positives.logsumexp(-1) - math.log(self.positives.numel())
+                other_logmean = alternative.logsumexp(-1) - math.log(self.competitor.numel())
+                per_head = torch.nn.functional.softplus(other_logmean - gold_logmean)
             if self.head_budget is not None:
                 per_head = per_head.topk(self.head_budget, dim=1, largest=False).values
             self.route_losses[module.layer_idx] = per_head.mean()
@@ -95,8 +107,36 @@ def choice_targets(work, seed, placement=None):
     return evidence, [torch.tensor(k, device="cuda") for k in keys], fixture, exposure, digest(audit)
 
 
-def train(root, source, work, index, pilot=False, *, head_budget=False, position_train=False):
-    runs, protocol, prefix = run_family(head_budget, position_train)
+def query_route_schedule(work, seed, fixture):
+    from prepare_kam_query_routing_fit import PROTOCOL as QUERY_ROUTE_PROTOCOL
+
+    folder = work / "question-route-fit"
+    path, manifest = folder / "train-inputs.json", folder / "train-manifest.json"
+    spec = read(manifest)
+    pairs = read(path)
+    assert spec["protocol"] == QUERY_ROUTE_PROTOCOL and spec["source_sha256"] == fixture
+    assert spec["input_sha256"] == digest(path) and len(pairs) == len(spec["pairs"]) == 64
+    lookup = {}
+    for case, prompts in zip(spec["pairs"], pairs, strict=True):
+        orientation = int(stable(f"{QUERY_ROUTE_PROTOCOL}:{seed}:{case['id']}")[:12], 16) % 2
+        for i in range(2):
+            payload = prompts[f"{orientation}{i}"]
+            assert payload["id"] == case["id"] and stable(payload["question"]) == case["question_sha256"][i]
+            a, b = case["block_targets"][orientation]
+            assert a and b and not set(a)&set(b)
+            assert all(0 < block < WIDTHS[0] // BLOCK - 2 for block in (*a, *b))
+            lookup[payload["question"]] = (payload["ids"], (a,b)[orientation^i], (a,b)[1^(orientation^i)])
+    order = sorted(lookup, key=lambda q: stable(f"{ENDPOINT_PROTOCOL}:{seed}:{q}"))
+    assert len(order) == STEPS and set(order) == {row["id"] for row in read(work/"evidence-manifest.json")["questions"]}
+    rows = [lookup[q] for q in order]
+    tokens = torch.tensor([r[0] for r in rows])
+    assert tokens.shape == (STEPS,WIDTHS[0])
+    labels = [(torch.tensor(a,device="cuda"),torch.tensor(b,device="cuda")) for _,a,b in rows]
+    return tokens.cuda(), labels, digest(manifest), sha256(tokens.numpy().tobytes()).hexdigest()
+
+
+def train(root, source, work, index, pilot=False, *, head_budget=False, position_train=False, question_route=False):
+    runs, protocol, prefix = run_family(head_budget, position_train, question_route=question_route)
     seed, objective = runs[index]
     if head_budget:
         weight, heads = HEAD_BUDGET_RECIPES[objective]
@@ -112,6 +152,9 @@ def train(root, source, work, index, pilot=False, *, head_budget=False, position
         assert all(len(r["history"]) == 3 for r in checks)
         match = ("source_checkpoint_sha256", "initial_adapter_sha256", "exposure_sha256", "evidence_exposure_sha256", "teacher_sha256")
         assert all(all(row[k] == checks[0][k] for k in match) for row in checks)
+        if question_route:
+            assert checks[0]["query_route_fixture_sha256"] == checks[1]["query_route_fixture_sha256"]
+            assert checks[0]["query_route_exposure_sha256"] == checks[1]["query_route_exposure_sha256"]
         if head_budget and position_train:
             control = read(work / f"position-train-{SEEDS[0]}-{OBJECTIVES[0]}-pilot.json")
             assert all(checks[0][k] == control[k] for k in (*match, "position_plan_sha256"))
@@ -138,6 +181,11 @@ def train(root, source, work, index, pilot=False, *, head_budget=False, position
         signature["auxiliary_query_head_budget"] = heads
     if position_train:
         signature["position_plan_sha256"] = digest(placement_path)
+    auxiliary = None
+    if question_route:
+        auxiliary, auxiliary_targets, aux_fixture, aux_exposure = query_route_schedule(work, seed, fixture)
+        signature["query_route_fixture_sha256"] = aux_fixture
+        signature["query_route_exposure_sha256"] = aux_exposure
     name = f"{seed}-{objective}" + ("-pilot" if pilot else "")
     restart = work / f"{prefix}-restart-{name}.pt"
     params, outer = optimizer_state(model, stack)
@@ -165,15 +213,29 @@ def train(root, source, work, index, pilot=False, *, head_budget=False, position
             mean_ce = torch.zeros((), device="cuda")
             mean_route = torch.zeros((), device="cuda")
             for order in range(2):
-                attention.positives = bridge[step - 1]
+                attention.positives = None if question_route else bridge[step - 1]
                 attention.route_losses = {}
                 ce = choice_loss(model, projection, evidence[step - 1, order:order + 1], targets[order:order + 1])
                 attention.positives = None
+                if question_route:
+                    assert not attention.route_losses
+                    (LOSS_WEIGHT * ce / 2).backward()
+                else:
+                    assert set(attention.route_losses) == set(LAYERS)
+                    route = torch.stack(list(attention.route_losses.values())).mean()
+                    ((LOSS_WEIGHT * ce + weight * route) / 2).backward()
+                    mean_route += route.detach() / 2
+                mean_ce += ce.detach() / 2
+                attention.route_losses.clear()
+            if question_route:
+                attention.positives, attention.competitor = auxiliary_targets[step - 1]
+                with mixed_precision():
+                    model.model(input_ids=auxiliary[step - 1:step], use_cache=False)
+                attention.positives = attention.competitor = None
                 assert set(attention.route_losses) == set(LAYERS)
                 route = torch.stack(list(attention.route_losses.values())).mean()
-                ((LOSS_WEIGHT * ce + weight * route) / 2).backward()
-                mean_ce += ce.detach() / 2
-                mean_route += route.detach() / 2
+                (weight * route).backward()
+                mean_route += route.detach()
                 attention.route_losses.clear()
             norm = torch.nn.utils.clip_grad_norm_(params, 1., error_if_nonfinite=True)
             outer.step()
@@ -217,8 +279,9 @@ def annotate(root, holdout):
     write_json(holdout / "bridge-targets.json", {"protocol": PROTOCOL, "manifest_sha256": digest(manifest), "targets": targets})
 
 
-def load_updated(root, source, work, index, attention_type=CoverageAttention, *, head_budget=False, position_train=False):
-    runs, protocol, prefix = run_family(head_budget, position_train)
+def load_updated(root, source, work, index, attention_type=CoverageAttention, *, head_budget=False, position_train=False,
+                 question_route=False):
+    runs, protocol, prefix = run_family(head_budget, position_train, question_route=question_route)
     seed, objective = runs[index]
     name = f"{seed}-{objective}"
     path = work / f"{prefix}-adapter-{name}.pt"

@@ -29,7 +29,7 @@ SiLUBinding.lean ea99e63fe11e047d8a97e0f61d4a832afc1c86641e3939c0346ac33482dc056
 'KAM.SiLUBinding.interaction_projection_removes_univariate_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SiLUBinding.interaction_projection_keeps_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SiLUBinding.project_sum_of_hidden_units' depends on axioms: [propext, Classical.choice, Quot.sound]
-EvidenceLoss.lean 410db890ae9d2dafff85501607e76495ef50ec5a7eb7b9a9c8cad40214d35f20
+EvidenceLoss.lean 2d7aec559d27d6efa76affc4ad327f79922874c6c737f14808fd95e24c8b6017
 'KAM.EvidenceLoss.choiceLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.mirrored_error_loss_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.loss_floor_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,6 +39,12 @@ EvidenceLoss.lean 410db890ae9d2dafff85501607e76495ef50ec5a7eb7b9a9c8cad40214d35f
 'KAM.EvidenceLoss.retained_pair_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.choiceLoss_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.scalar_margin_descent_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.mirrored_readout_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.fair_ties_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.shared_scale_loss_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.shared_scale_push_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.shared_scale_descent_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.shared_scale_eventual_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
 HardRead.lean 4960803b87743c3bd11cc1a583a185a464bcf4e7fae4397f3b813a798c829dbb
 'KAM.HardRead.threshold_maximizes_retained_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRead.topk_pair_order_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -176,8 +182,11 @@ PositionCoverage.lean b04aef1dc6671b93210b7b56f723ae3ddfa8ac815c9fb2428c720c3a91
 'KAM.PositionCoverage.static_route_has_zero_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.PositionCoverage.positive_crossover_witnesses_content_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.PositionCoverage.congruent_cue_difference_decomposes' depends on axioms: [propext, Classical.choice, Quot.sound]
-HardRouterStability.lean 4def778d8479e9e6a3196f442d415a1a8f4f5c77f6428aeeb914202cebea3e93
+HardRouterStability.lean e3fe4ffbb4461d8852c451ce7efa50294c5e0579436b822f07f18b710bc7ac52
 'KAM.HardRouterStability.exact_topset_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.HardRouterStability.dot_score_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.HardRouterStability.max_proxy_score_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.HardRouterStability.exact_topset_stable_of_vector_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRouterStability.router_only_read_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRouterStability.router_only_margin_derivative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRouterStability.strict_best_head_sum_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]

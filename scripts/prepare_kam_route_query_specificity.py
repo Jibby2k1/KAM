@@ -67,12 +67,13 @@ def compatible(a, b):
                for x, y in ((a, b), (b, a)))
 
 
-def match_questions(questions):
+def match_questions(questions, *, per_link=32):
     pairs = []
     for linked in (False, True):
         rows = sorted((r for r in questions if r["linked"] == linked), key=lambda r: stable(PROTOCOL + r["id"]))
-        assert len(rows) == 32
-        front, back = rows[:16], rows[16:]
+        assert len(rows) == per_link and per_link % 2 == 0
+        half = per_link // 2
+        front, back = rows[:half], rows[half:]
         edges = [[j for j, b in sorted(enumerate(back),
                                       key=lambda item: (abs(len(a["tagged"])-len(item[1]["tagged"])),
                                                         stable(a["id"]+item[1]["id"])))

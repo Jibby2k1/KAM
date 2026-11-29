@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -119,5 +121,132 @@ theorem scalar_margin_descent_unbounded (trajectory : ℕ → ℝ) (η : ℝ) (h
   obtain ⟨n, hn⟩ := exists_nat_gt ((bound - trajectory 0) / increment)
   have cross := (div_lt_iff₀ hi).mp hn
   linarith [lower n, bounded n]
+
+/-- Subtract the rows of the readout and the two hidden states before
+accumulating. This identity holds for the exact finite real expression. -/
+theorem mirrored_readout_factored {D : Type*} (coords : Finset D)
+    (weightA weightB hiddenA hiddenB : D → ℝ) :
+    ((∑ d ∈ coords, weightB d * hiddenB d) - (∑ d ∈ coords, weightA d * hiddenB d)) -
+      ((∑ d ∈ coords, weightB d * hiddenA d) - (∑ d ∈ coords, weightA d * hiddenA d)) =
+      ∑ d ∈ coords, (weightB d - weightA d) * (hiddenB d - hiddenA d) := by
+  have expanded : (∑ d ∈ coords, (weightB d - weightA d) * (hiddenB d - hiddenA d)) =
+      ∑ d ∈ coords, ((weightB d * hiddenB d - weightA d * hiddenB d) -
+                       (weightB d * hiddenA d - weightA d * hiddenA d)) := by
+    apply Finset.sum_congr rfl
+    intro d _
+    ring
+  rw [expanded]
+  simp only [Finset.sum_sub_distrib]
+
+noncomputable def strictScore (m : ℝ) : ℝ := if 0 < m then 1 else 0
+
+noncomputable def fairTieScore (m : ℝ) : ℝ := if m = 0 then 1/2 else strictScore m
+
+/-- Giving a fair random decision on exact ties adds one half of the tie count. -/
+theorem fair_ties_difference {Case : Type*} (panel : Finset Case) (margin : Case → ℝ) :
+    (∑ i ∈ panel, fairTieScore (margin i)) =
+      (∑ i ∈ panel, strictScore (margin i)) + ((panel.filter fun i => margin i = 0).card : ℝ)/2 := by
+  classical
+  have split : ∀ i, fairTieScore (margin i) = strictScore (margin i) +
+      if margin i = 0 then 1/2 else 0 := by
+    intro i
+    by_cases isTie : margin i = 0 <;> simp [isTie, fairTieScore, strictScore]
+  simp only [split, Finset.sum_add_distrib]
+  rw [← Finset.sum_filter]
+  simp [div_eq_mul_inv]
+
+section SharedReadout
+
+variable {Case : Type*}
+
+noncomputable def sharedLoss (panel : Finset Case) (strength : Case → ℝ) (scale : ℝ) : ℝ :=
+  ∑ i ∈ panel, choiceLoss (scale * strength i)
+
+noncomputable def sharedPush (panel : Finset Case) (strength : Case → ℝ) (scale : ℝ) : ℝ :=
+  ∑ i ∈ panel, strength i / (1 + Real.exp (scale * strength i))
+
+/-- All examples can share a scalar linear readout of a fixed signed witness. -/
+theorem shared_scale_loss_derivative
+    (panel : Finset Case) (strength : Case → ℝ) (scale : ℝ) :
+    HasDerivAt (sharedLoss panel strength) (-sharedPush panel strength scale) scale := by
+  have perExample (i : Case) : HasDerivAt
+      (fun a => choiceLoss (a * strength i))
+      (-(strength i / (1 + Real.exp (scale * strength i)))) scale := by
+    have affine : HasDerivAt (fun a : ℝ => a * strength i) (strength i) scale := by
+      simpa using (hasDerivAt_id scale).mul_const (strength i)
+    have h := (choiceLoss_hasDerivAt (scale * strength i)).comp scale affine
+    simpa [Function.comp_def, div_eq_mul_inv, mul_comm] using h
+  simpa only [sharedLoss, sharedPush, Finset.sum_neg_distrib] using
+    (HasDerivAt.fun_sum (fun i (_ : i ∈ panel) => perExample i))
+
+theorem shared_scale_push_positive
+    {panel : Finset Case} (someCase : panel.Nonempty) (strength : Case → ℝ)
+    (positive : ∀ i ∈ panel, 0 < strength i) (scale : ℝ) :
+    0 < sharedPush panel strength scale := by
+  obtain ⟨i, hi⟩ := someCase
+  have term : 0 < strength i / (1 + Real.exp (scale * strength i)) :=
+    div_pos (positive i hi) (by positivity)
+  apply term.trans_le
+  apply Finset.single_le_sum _ hi
+  intro j hj
+  exact div_nonneg (positive j hj).le (by positivity)
+
+/-- Exact constant-step descent on the one shared readout crosses any finite
+threshold when every frozen witness has positive signed strength. -/
+theorem shared_scale_descent_unbounded
+    {panel : Finset Case} (someCase : panel.Nonempty) (strength : Case → ℝ)
+    (positive : ∀ i ∈ panel, 0 < strength i) (trajectory : ℕ → ℝ)
+    (η : ℝ) (rate : 0 < η)
+    (step : ∀ n, trajectory (n+1) = trajectory n + η * sharedPush panel strength (trajectory n)) :
+    ∀ threshold : ℝ, ∃ n, threshold < trajectory n := by
+  intro threshold
+  by_contra! bounded
+  obtain ⟨probe, hp⟩ := someCase
+  let increment := η * (strength probe / (1 + Real.exp (threshold * strength probe)))
+  have hpPos := positive probe hp
+  have incPos : 0 < increment := by
+    dsimp [increment]
+    exact mul_pos rate (div_pos hpPos (by positivity))
+  have minStep (n : ℕ) : increment ≤ η * sharedPush panel strength (trajectory n) := by
+    apply mul_le_mul_of_nonneg_left _ rate.le
+    calc
+      _ ≤ strength probe / (1 + Real.exp (trajectory n * strength probe)) := by
+        apply div_le_div_of_nonneg_left hpPos.le (by positivity)
+        exact add_le_add_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (bounded n) hpPos.le)) _
+      _ ≤ _ := by
+        apply Finset.single_le_sum _ hp
+        intro i hi
+        exact div_nonneg (positive i hi).le (by positivity)
+  have growth (n : ℕ) : trajectory 0 + (n : ℝ)*increment ≤ trajectory n := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.cast_succ, step n]
+      linarith [minStep n]
+  obtain ⟨n, hn⟩ := exists_nat_gt ((threshold - trajectory 0) / increment)
+  have cross := (div_lt_iff₀ incPos).mp hn
+  linarith [growth n, bounded n]
+
+/-- After a finite step, all margins exceed any given target for every later
+step. The features are frozen and only their common scalar is trained. -/
+theorem shared_scale_eventual_margins
+    {panel : Finset Case} (someCase : panel.Nonempty) (strength : Case → ℝ)
+    (positive : ∀ i ∈ panel, 0 < strength i) (trajectory : ℕ → ℝ)
+    (η : ℝ) (rate : 0 < η)
+    (step : ∀ n, trajectory (n+1) = trajectory n + η * sharedPush panel strength (trajectory n))
+    (target : ℝ) :
+    ∃ start : ℕ, ∀ n ≥ start, ∀ i ∈ panel, target < trajectory n * strength i := by
+  let cutoff := panel.sup' someCase (fun i => target / strength i)
+  obtain ⟨start, beyond⟩ := shared_scale_descent_unbounded someCase strength positive trajectory η rate step cutoff
+  have monotone : Monotone trajectory := by
+    apply monotone_nat_of_le_succ
+    intro n
+    rw [step n]
+    exact le_add_of_nonneg_right (mul_pos rate (shared_scale_push_positive someCase strength positive _)).le
+  refine ⟨start, fun n hn i hi => ?_⟩
+  have atCutoff : target / strength i ≤ cutoff := Finset.le_sup' (fun j => target / strength j) hi
+  exact (div_lt_iff₀ (positive i hi)).mp (atCutoff.trans_lt (beyond.trans_le (monotone hn)))
+
+end SharedReadout
 
 end KAM.EvidenceLoss
