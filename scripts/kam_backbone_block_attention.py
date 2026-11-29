@@ -122,10 +122,35 @@ def _prefill(Q, K, V, Route, Out, N: tl.constexpr, T: tl.constexpr, H: tl.conste
              KB: tl.constexpr, KH: tl.constexpr, KT: tl.constexpr,
              VB: tl.constexpr, VH: tl.constexpr, VT: tl.constexpr,
              B: tl.constexpr, TS: tl.constexpr, D: tl.constexpr, SLOTS: tl.constexpr, SCALE: tl.constexpr,
-             SKIP_AT: tl.constexpr, SKIP_TILES: tl.constexpr, ROUTE_SHARE: tl.constexpr):
+             SKIP_AT: tl.constexpr, SKIP_TILES: tl.constexpr, ROUTE_SHARE: tl.constexpr,
+             Bounds, HAS_BOUNDS: tl.constexpr):
     tile, head, batch = tl.program_id(0), tl.program_id(1), tl.program_id(2)
     if SKIP_TILES:
         tile += tl.where(tile >= SKIP_AT, SKIP_TILES, 0)
+    if HAS_BOUNDS:
+        start = tl.load(Bounds + 2 * batch)
+        stop = tl.load(Bounds + 2 * batch + 1)
+        if tile * TS >= stop:
+            row = tile * TS + tl.arange(0, TS)
+            dim = tl.arange(0, D)
+            tl.store(Out + ((batch * N + row[:, None]) * H + head) * D + dim[None, :],
+                     0, row[:, None] < N)
+        elif (tile * TS < start) | ((tile + 1) * TS > stop):
+            _prefill_tile(Q, K, V, Route, Out, tile, head, batch, N, T, H, KV, QB, QH, QT, KB, KH, KT,
+                          VB, VH, VT, B, TS, D, SLOTS, SCALE, ROUTE_SHARE)
+    else:
+        _prefill_tile(Q, K, V, Route, Out, tile, head, batch, N, T, H, KV, QB, QH, QT, KB, KH, KT,
+                      VB, VH, VT, B, TS, D, SLOTS, SCALE, ROUTE_SHARE)
+
+
+@triton.jit
+def _prefill_tile(Q, K, V, Route, Out, tile, head, batch,
+                  N: tl.constexpr, T: tl.constexpr, H: tl.constexpr, KV: tl.constexpr,
+                  QB: tl.constexpr, QH: tl.constexpr, QT: tl.constexpr,
+                  KB: tl.constexpr, KH: tl.constexpr, KT: tl.constexpr,
+                  VB: tl.constexpr, VH: tl.constexpr, VT: tl.constexpr,
+                  B: tl.constexpr, TS: tl.constexpr, D: tl.constexpr, SLOTS: tl.constexpr,
+                  SCALE: tl.constexpr, ROUTE_SHARE: tl.constexpr):
     qrow = tile * TS + tl.arange(0, TS)
     dims = tl.arange(0, D)
     kgroup = head // (H // KV)
@@ -220,7 +245,7 @@ def block_attention(q, k, v, scaling=None, *, record_routes=False, keep_first=Fa
     return (out, route) if record_routes else out
 
 
-def _read_prefill(q, k, v, route, scaling, flash_queries, prefill_launch, route_share):
+def _read_prefill(q, k, v, route, scaling, flash_queries, prefill_launch, route_share, *, row_bounds=None):
     batch, heads, tokens, dim = q.shape
     kv, budget = k.size(1), route.size(-1)
     ntiles = triton.cdiv(tokens, QUERY_TILE)
@@ -228,6 +253,9 @@ def _read_prefill(q, k, v, route, scaling, flash_queries, prefill_launch, route_
     scale = 1 / math.sqrt(dim) if scaling is None else scaling
     out = torch.empty((batch, tokens, heads, dim), device=q.device, dtype=q.dtype)
     skip_at, skip_tiles = ntiles, 0
+    if row_bounds is not None:
+        assert flash_queries is None and row_bounds.shape == (batch, 2)
+        assert row_bounds.device == q.device and row_bounds.dtype == torch.int32 and row_bounds.is_contiguous()
     if flash_queries is not None:
         start, stop = flash_queries
         assert 0 <= start < stop <= tokens and (stop-start) < tokens
@@ -241,7 +269,8 @@ def _read_prefill(q, k, v, route, scaling, flash_queries, prefill_launch, route_
         launch.update(num_warps=warps, num_stages=stages)
     _prefill[(ntiles-skip_tiles, heads, batch)](
         q, k, v, route, out, tokens, route.size(-2), heads, kv, *q.stride()[:3], *k.stride()[:3], *v.stride()[:3],
-        BLOCK, QUERY_TILE, dim, budget, scale * math.log2(math.e), skip_at, skip_tiles, route_share, **launch,
+        BLOCK, QUERY_TILE, dim, budget, scale * math.log2(math.e), skip_at, skip_tiles, route_share,
+        route if row_bounds is None else row_bounds, row_bounds is not None, **launch,
     )
     if flash_queries is not None:
         from torch.nn.attention.bias import causal_lower_right

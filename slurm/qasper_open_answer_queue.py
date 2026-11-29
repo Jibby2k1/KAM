@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Reconcile fixed QASPER evaluation shards against shared HiPerGator allocations."""
+
+import argparse
+from collections import Counter
+from datetime import datetime
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+
+SEEDS = (731201, 731211, 731221)
+SHARDS = 24
+CAMPAIGN = {"bala1s": "kam-qa-bala", "uf-dsi": "kam-qa-dsi", "uf-sps": "kam-qa-sps"}
+LIMITS = {"bala1s": 2, "uf-dsi": 8, "uf-sps": 8}
+LIVE = "RUNNING,CONFIGURING,COMPLETING"
+RETRY = {"NODE_FAIL", "PREEMPTED", "REQUEUED", "TIMEOUT", "BOOT_FAIL"}
+
+
+def slurm(*parts):
+    return subprocess.check_output(parts, text=True, timeout=18)
+
+
+def gpu_count(tres):
+    counts = dict(re.findall(r"(gres/gpu[^=,]*)=(\d+)", tres or ""))
+    return int(counts["gres/gpu"]) if "gres/gpu" in counts else sum(map(int, counts.values()))
+
+
+def queue_status():
+    bala = json.loads(slurm("squeue", "--json", "-A", "bala1s", "-t", LIVE))["jobs"]
+    alternatives = json.loads(slurm("squeue", "--json", "--qos=uf-dsi,uf-sps", "-t", LIVE))["jobs"]
+    totals, cpus = Counter(), Counter()
+    for row, account in [(r, "bala1s") for r in bala] + [(r, r["qos"]) for r in alternatives]:
+        tres = row["tres_alloc_str"] or ""
+        totals[account] += gpu_count(tres)
+        match = re.search(r"(?:^|,)cpu=(\d+)", tres)
+        cpus[account] += int(match[1]) if match else 0
+    return totals, cpus
+
+
+def active_shards():
+    names = ",".join(CAMPAIGN.values())
+    output = slurm("squeue", "-r", "-h", "-u", os.environ["USER"], "-n", names,
+                   "-t", f"PENDING,{LIVE}", "-o", "%i|%a|%T")
+    visible = {}
+    for line in output.splitlines():
+        job, account, status = line.split("|")
+        index = int(job.rsplit("_", 1)[1])
+        if index in visible:
+            raise RuntimeError(f"Two active Slurm tasks for array index {index}")
+        visible[index] = (job, account, status)
+    return visible
+
+
+def completed_shards(work):
+    return {i * SHARDS + j for i, seed in enumerate(SEEDS) for j in range(SHARDS)
+            if (work / f"test-{seed}-{j:02d}.json").is_file()}
+
+
+def states(job):
+    lines = slurm("sacct", "-X", "-n", "-P", "-j", job, "-o", "JobID,State").splitlines()
+    return {ident: state.split()[0].rstrip("+") for ident, state in (line.split("|")[:2] for line in lines)}
+
+
+def save(path, scheduler):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(scheduler, sort_keys=True, separators=(",", ":")) + "\n")
+    temp.replace(path)
+
+
+def admit(scheduler, done, active, now):
+    history = {}
+    for record in scheduler["submissions"]:
+        for index in record["indices"]:
+            history.setdefault(index, []).append(record)
+    sla = {}
+    blocked, ready = {}, []
+    for index in range(len(SEEDS) * SHARDS):
+        if index in done or index in active:
+            continue
+        attempts = history.get(index, [])
+        if not attempts:
+            ready.append(index)
+            continue
+        record = attempts[-1]
+        if now-record["at"] < 75:
+            continue
+        job = record["job"]
+        if job not in sla:
+            sla[job] = states(job)
+        item = f"{job}_{index}"
+        status = sla[job].get(item)
+        if status in RETRY or item in scheduler["released"]:
+            if len(attempts) < 3:
+                ready.append(index)
+            else:
+                blocked[index] = (item, status)
+        elif status is not None:
+            blocked[index] = (item, status)
+    return sorted(ready, key=lambda index: (-(index % SHARDS), index)), blocked
+
+
+def main(args):
+    work = Path.cwd()
+    path = work / "scheduler.json"
+    allocation, cpus = queue_status()
+    active = active_shards()
+    scheduler = json.loads(path.read_bytes()) if path.exists() else {"submissions": [], "released": []}
+    if allocation["bala1s"] > LIMITS["bala1s"]:
+        affected = sorted((job for job, account, state in active.values() if account == "bala1s"
+                           and state in {"RUNNING", "CONFIGURING"}), reverse=True)
+        excess = allocation["bala1s"] - LIMITS["bala1s"]
+        for job in affected[:excess]:
+            if job not in scheduler["released"]:
+                slurm("scancel", job)
+                scheduler["released"].append(job)
+        if affected:
+            save(path, scheduler)
+    done = completed_shards(work)
+    now = int(time.time())
+    ready, blocked = admit(scheduler, done, active, now)
+    pending = Counter(account for _, account, state in active.values() if state == "PENDING")
+    occ = Counter(account for _, account, state in active.values() if state != "PENDING")
+    print(json.dumps({"time": datetime.now().astimezone().isoformat(timespec="seconds"),
+                      "shared_allocated": {a: allocation[a] for a in LIMITS}, "active": dict(occ),
+                      "pending": dict(pending), "done": len(done), "ready": len(ready),
+                      "blocked": blocked, "released": scheduler["released"]}), flush=True)
+    if not args.submit or blocked or not (work / "dev-731201.json").is_file():
+        return
+    for account in ("uf-dsi", "uf-sps", "bala1s"):
+        slots = LIMITS[account] - allocation[account]
+        if account != "bala1s":
+            slots = min(slots, (128-cpus[account])//4)
+        selected = ready[:max(0, slots-pending[account])]
+        if not selected:
+            continue
+        ready = ready[len(selected):]
+        array = ",".join(map(str, sorted(selected))) + f"%{len(selected)}"
+        job = slurm("sbatch", "--parsable", f"--account={account}", f"--qos={account}",
+                    f"--job-name={CAMPAIGN[account]}", f"--array={array}", "--time=00:24:00",
+                    "--time-min=00:12:00", "--output=score-%A_%a.out", "--error=score-%A_%a.err",
+                    "qasper_open_answer.sbatch", "test").strip().split(";", 1)[0]
+        scheduler["submissions"].append({"at": now, "job": job, "account": account, "indices": selected})
+        save(path, scheduler)
+        print(json.dumps({"submitted": scheduler["submissions"][-1]}), flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--submit", action="store_true")
+    with Path(".scheduler.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        main(parser.parse_args())
