@@ -39,6 +39,8 @@ The protected-trained and protected-evaluated adapter also improved mirrored MuS
 
 Control and evidence arms saw the same ordered inputs within seed. The result includes all four pilot tasks, 12 fits and 12 held-out evaluation tasks. Each evaluated checkpoint was the last update. All four cells used the same NVIDIA RTX PRO 6000 model. Raw margins, all stratum effects, interval data and run fingerprints are available below.
 
+A subsequent lexical control recovered 75.78% on the fresh 8K HotpotQA panel from just the question and endpoint text, and 92.97% with the earlier passage. The same control reached 58.59% on MuSiQue with earlier text, below supervised Flash at 77.34%. [Lexical control and interpretation](ENDPOINT_SHORTCUT_BASELINE.md)
+
 ## Held-out retrieval
 
 | Panel | Context | Train | Inference | Questions | Control | +Evidence | Paired effect, pp [95% CI] |

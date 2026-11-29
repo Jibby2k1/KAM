@@ -244,3 +244,5 @@ The matched evidence-loss factorial cleared its locked 8K criterion, increasing 
 4. Validate the model behavior and its costs separately. The Lean suite checks score geometry, routing causality and exact error bounds. The HPG probes measure finite-precision agreement and full-prefill CUDA attribution. Time updated checkpoints before claiming a new latency–quality frontier.
 
 [Direct route supervision](DIRECT_ROUTE_SUPERVISION.md) · [Formal verification](FORMAL_VERIFICATION.md)
+
+The simple lexical control reached 92.97% on fresh HotpotQA with earlier text. Prioritize MuSiQue and independent 2Wiki for evidence-use and routing decisions. Report lexical ranking on every new evidence panel, and preserve the existing HotpotQA endpoint-adaptation result as a within-protocol measurement. On a fresh native panel, freeze difficult candidate selection without reference to model scores and evaluate interaction with earlier-passage replacement. [Lexical baseline](ENDPOINT_SHORTCUT_BASELINE.md)

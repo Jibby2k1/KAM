@@ -26,3 +26,7 @@ In the protected condition, low-margin selection beat the random second pass by 
 Lean verifies the exact reason a global offset only recovers some of the paired benefit. Let the two raw B-minus-A scores be (a) when A is correct and (b) when B is correct. Both orders are recovered by offset (c) exactly when its distance from the pair center ((a+b)/2) is smaller than the half-gap ((b-a)/2). Full mirroring cancels the offset. Lean also verifies an example in which every pair has a positive mirrored decision but their permissible offset intervals are disjoint. [Answer-order proof](AnswerOrder.lean)
 
 [Replay outcomes and all thresholds](../../results/general_benchmarks_evidence_loss/single-presentation.json) · [Replay code](../../scripts/analyze_kam_single_presentation.py)
+
+## Live timing protocol
+
+Time all three matched supervised seeds under their training runtimes on HPG RTX PRO 6000. Hash-select 16 linked and 16 unlinked questions from the fresh 8K panel and assign half of each stratum to each first order. Compare one calibrated prefill, always-mirror with batch two, always-mirror with two serial singleton prefills, and the locked sequential gate from the 25% calibration threshold. Warm each policy and collect three wall-clock samples per question in hash-interleaved policy order. The measured interval includes score readback, the routing decision and the requested model forwards. Prompt construction and device input transfer occur before timing. Report median and p95 over request medians and check live decisions against the archived batched logits.

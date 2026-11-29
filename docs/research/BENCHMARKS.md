@@ -299,6 +299,8 @@ The matched endpoint-supervision factorial passed its prespecified fresh 8K Hotp
 
 After evidence supervision, the protected reader reached 63.67% expected single-presentation accuracy on fresh 8K HotpotQA after calibration. A low-margin second pass reached 66.67% with an expected 1.30 prefill forwards per question, compared with 67.58% and 2.00 forwards for always mirroring. At the same forward count, a random second pass reached 64.89%. [Calibration and second-pass replay](SINGLE_PRESENTATION_CALIBRATION.md)
 
+The disjoint lexical control scored 75.78% on fresh HotpotQA using question and endpoint text, and 92.97% with the earlier text. It reached 58.59% with earlier text on MuSiQue, compared with 77.34% supervised Flash and 54.43% supervised protected at 8K. [Lexical controls and paired held-out comparisons](ENDPOINT_SHORTCUT_BASELINE.md)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)
