@@ -13,16 +13,13 @@ from kam_answer_abstention_fit import RUNS, load_trained
 from kam_backbone_block_attention import BLOCK, QUERY_TILE, block_attention
 from kam_live_token_factorial import GPU
 from kam_math_kl_protocol import write_json
+from kam_native_attention_protocols import MASS_GROUPS as GROUPS, MASS_LAYERS as LAYERS, MASS_MEASURES as MEASURES
+from kam_native_attention_protocols import MASS_PROTOCOL as PROTOCOL, MASS_READERS as POLICIES
 from kam_query_window_flash import WindowAttention
 from prepare_kam_candidate_free_deletion import DECODE_CAP
 from prepare_kam_evidence_loss import read
 
-PROTOCOL = "kam-compact-prefix-evidence-mass-v1"
-LAYERS = 32
-GROUPS = ("bridge", "terminal", "support", "candidate", "added_reference")
-MEASURES = ("dense_reference_mass", "dense_reference_mass_kept")
 OBJECTIVE = "answer_and_abstention"
-POLICIES = ("protected", "flash")
 INPUTS = ((1024, "compact-retrieve-read", "compact"), (8192, "compact-width-padding", "padded"))
 
 
@@ -34,18 +31,24 @@ class PrefixMassAttention(WindowAttention):
             return super().forward(module, q, k, v, mask, dropout, scaling, **kwargs)
         assert mask is None and not dropout and module.is_causal and q.size(-2) == k.size(-2)
         assert self.mode in POLICIES
-        position = self.position
         routes = None
         if self.mode == "protected":
             output, routes = block_attention(q, k, v, scaling, keep_first=True, record_routes=True)
             answer = output, None
         else:
             answer = super().forward(module, q, k, v, mask, dropout, scaling, **kwargs)
+        self.measured[module.layer_idx] = self.measure(q, k, routes, scaling)
+        return answer
+
+    @torch.autocast(device_type="cuda", enabled=False)
+    def measure(self, q, k, routes, scaling):
+        position = self.position
         batch, heads, _, dim = q.shape
         kv_groups = k.size(1)
         lookup = k[:, :, :position + 1].float().transpose(-1, -2)
         query = q[:, :, position].float().reshape(batch, kv_groups, heads // kv_groups, dim)
         logits = (query @ lookup).reshape(batch, heads, position + 1)
+        assert logits.dtype == torch.float32
         weights = (logits * (scaling if scaling is not None else 1 / math.sqrt(dim))).softmax(-1)
         dense = weights @ self.group_masks
         if routes is None:
@@ -56,8 +59,8 @@ class PrefixMassAttention(WindowAttention):
             mask_kept = ((chosen[..., None] == self.blocks) & valid[..., None]).any(-2)
             assert mask_kept[:, :, position].all()
             kept = (weights * mask_kept) @ self.group_masks
-        self.measured[module.layer_idx] = torch.stack((dense, kept), -1)
-        return answer
+        assert dense.dtype == kept.dtype == torch.float32
+        return torch.stack((dense, kept), -1)
 
 
 def masks_for_cases(cases, position, extension, prefix):
@@ -128,7 +131,7 @@ def run(root, source, work, index, policy):
                                   "case_by_layer": values.mean(2).tolist()}
     write_json(work / f"compact-prefix-mass-{name}-{policy}.json", fit | {
         "protocol": PROTOCOL, "fit_protocol": fit["protocol"], "target_sha256": digest(fixture),
-        "reader": policy, "groups": GROUPS, "measures": MEASURES, "widths": widths,
+        "reader": policy, "groups": GROUPS, "measures": MEASURES, "widths": widths, "audit_dtype": "float32",
     })
 
 

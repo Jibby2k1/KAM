@@ -1,0 +1,110 @@
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Data.Nat.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+
+/-!
+### Causality and work of selective dense attention at the response boundary
+
+An exact layer is causal when equal prefixes give equal output prefixes. A
+hybrid layer chooses the sparse or dense implementation by query row, using a
+fixed boundary. The theorem composes this rule through all model layers. Dot
+pair counts include only the dense suffix, before any hardware overhead.
+-/
+
+namespace KAM.ResponseTailWindow
+
+open scoped BigOperators
+
+abbrev Sequence (State : Type*) := ℕ → State
+abbrev Transform (State : Type*) := Sequence State → Sequence State
+
+variable {State : Type*}
+
+def agree (cutoff : ℕ) (a b : Sequence State) : Prop := ∀ i < cutoff, a i = b i
+
+def causal (read : Transform State) : Prop :=
+  ∀ cutoff a b, agree cutoff a b → agree cutoff (read a) (read b)
+
+structure Layer (State : Type*) where
+  sparse : Transform State
+  dense : Transform State
+
+def Layer.mixed (step : Layer State) (boundary : ℕ) : Transform State := fun input i =>
+  if i < boundary then step.sparse input i else step.dense input i
+
+/-- An exact hybrid layer agrees with its sparse branch before the fixed switch. -/
+theorem mixed_layer_uses_sparse_prefix (step : Layer State) (boundary : ℕ) (input : Sequence State) :
+    agree boundary (step.mixed boundary input) (step.sparse input) := by
+  intro i hi
+  simp [Layer.mixed, hi]
+
+/-- At and after the switch, a hybrid layer uses the dense branch on the same input. -/
+theorem mixed_layer_uses_dense_tail (step : Layer State) (boundary i : ℕ) (input : Sequence State)
+    (inside : boundary ≤ i) : step.mixed boundary input i = step.dense input i := by
+  simp [Layer.mixed, not_lt.mpr inside]
+
+/-- A fixed rowwise switch between causal implementations is causal. -/
+theorem mixed_layer_causal (step : Layer State) (boundary : ℕ)
+    (sparse : causal step.sparse) (dense : causal step.dense) : causal (step.mixed boundary) := by
+  intro cutoff a b common i hi
+  by_cases earlier : i < boundary
+  · simpa only [Layer.mixed, if_pos earlier] using sparse cutoff a b common i hi
+  · simpa only [Layer.mixed, if_neg earlier] using dense cutoff a b common i hi
+
+def run (choose : Layer State → Transform State) : List (Layer State) → Transform State
+  | [], input => input
+  | step :: rest, input => run choose rest (choose step input)
+
+/-- The complete hybrid stack preserves causal dependence on the observed input prefix. -/
+theorem mixed_stack_causal (steps : List (Layer State)) (boundary : ℕ)
+    (sound : ∀ step ∈ steps, causal step.sparse ∧ causal step.dense) :
+    causal (run (fun step => step.mixed boundary) steps) := by
+  induction steps with
+  | nil => intro _ _ _ common; exact common
+  | cons step rest ih =>
+      intro cutoff a b common
+      obtain ⟨hs, hd⟩ := sound step (List.mem_cons_self)
+      exact ih (fun prev hp => sound prev (List.mem_cons_of_mem _ hp)) cutoff _ _
+        (mixed_layer_causal step boundary hs hd cutoff a b common)
+
+/-- A layerwise tail change leaves the earlier full-stack hidden states exactly unchanged. -/
+theorem mixed_stack_preserves_sparse_prefix (steps : List (Layer State)) (boundary : ℕ)
+    (alternate reference : Sequence State) (inputs : agree boundary alternate reference)
+    (sound : ∀ step ∈ steps, causal step.sparse) :
+    agree boundary (run (fun step => step.mixed boundary) steps alternate)
+      (run Layer.sparse steps reference) := by
+  induction steps generalizing alternate reference with
+  | nil => exact inputs
+  | cons step rest ih =>
+      have agreed : agree boundary (step.mixed boundary alternate) (step.sparse reference) := by
+        intro i hi
+        exact (mixed_layer_uses_sparse_prefix step boundary alternate i hi).trans
+          (sound step List.mem_cons_self boundary alternate reference inputs i hi)
+      exact ih _ _ agreed (fun prev hp => sound prev (List.mem_cons_of_mem _ hp))
+
+def densePairs (earlier rows : ℕ) : ℕ :=
+  ∑ i ∈ Finset.range rows, (earlier + i + 1)
+
+/-- Each suffix row includes one more allowed key than the preceding row. -/
+theorem twice_dense_tail_pairs (earlier rows : ℕ) :
+    2 * densePairs earlier rows = rows * (2 * earlier + rows + 1) := by
+  induction rows with
+  | zero => simp [densePairs]
+  | succ rows ih =>
+      simp only [densePairs, Finset.sum_range_succ, Nat.mul_add] at *
+      rw [ih]
+      ring
+
+/-- A 32-query window at 8,192 tokens uses 261,648 dense causal token pairs per head. -/
+theorem fixed_eight_k_dense_tail_count : densePairs 8160 32 = 261648 := by
+  have h := twice_dense_tail_pairs 8160 32
+  norm_num at h
+  omega
+
+/-- The prefix and response ranges used by the 24-token cap are entirely inside the 32-query window. -/
+theorem response_queries_are_inside_window (i : ℕ) (starts : 8192 - 24 - 1 ≤ i) (ends : i < 8192) :
+    8192 - 32 ≤ i ∧ i < 8192 := by omega
+
+end KAM.ResponseTailWindow

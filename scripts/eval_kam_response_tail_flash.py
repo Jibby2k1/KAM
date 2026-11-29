@@ -12,19 +12,17 @@ from kam_adapter_preservation import digest
 from kam_answer_abstention_fit import RUNS, load_trained
 from kam_live_token_factorial import GPU
 from kam_math_kl_protocol import write_json
+from kam_native_attention_protocols import TAIL_LAYOUTS as LAYOUTS, TAIL_POLICY as TAIL
+from kam_native_attention_protocols import TAIL_PROTOCOL as PROTOCOL, TAIL_READERS as MODES
+from kam_native_attention_protocols import TAIL_TIMING_QUESTIONS as TIMING_QUESTIONS, TAIL_TIMING_REPEATS as TIMING_REPEATS
+from kam_native_attention_protocols import WIDE_TAIL_POLICY, WIDE_TAIL_PROTOCOL, WIDE_TAIL_READERS
 from prepare_kam_candidate_free_deletion import DECODE_CAP
 from prepare_kam_evidence_loss import read
 from prepare_kam_long_sparse import load_locked_tokenizer
 from prepare_kam_musique_answerability import CLASSES
 from prepare_kam_native_generation import CHUNKS, WIDTH
 
-PROTOCOL = "kam-native-response-tail-flash-v1"
 OBJECTIVE = "answer_and_abstention"
-TAIL = "tail-32"
-MODES = ("protected", TAIL, "flash")
-LAYOUTS = {"padded": ("compact-width-padding", "annotated"), "full": ("native-generation", "8192")}
-TIMING_QUESTIONS = 4
-TIMING_REPEATS = 4
 
 
 def open_fixture(work, layout, lock):
@@ -44,7 +42,7 @@ def open_fixture(work, layout, lock):
     return manifest, cases
 
 
-def time_first_token(model, stack, attention, samples):
+def time_first_token(model, stack, attention, samples, modes):
     ids = sorted({r["id"] for r in samples}, key=lambda k: sha256((PROTOCOL + k).encode()).digest())[:TIMING_QUESTIONS]
     lookup = {(r["id"], r["status"]): r["ids"] for r in samples}
     records = [lookup[i, s] for i in ids for s in CLASSES]
@@ -63,15 +61,15 @@ def time_first_token(model, stack, attention, samples):
     for at in range(0, len(records), BATCH):
         tokens = torch.zeros((BATCH, WIDTH), device="cuda", dtype=torch.long)
         tokens[:, :end] = torch.tensor(records[at:at + BATCH], device="cuda")
-        for mode in MODES:
+        for mode in modes:
             logits = invoke(mode, tokens)
             assert logits.shape == (BATCH, 128256) and torch.isfinite(logits).all()
             del logits
         paired = []
         for repeat in range(TIMING_REPEATS):
             cell = {}
-            shift = (repeat + at // BATCH) % len(MODES)
-            for mode in MODES[shift:] + MODES[:shift]:
+            shift = (repeat + at // BATCH) % len(modes)
+            for mode in modes[shift:] + modes[:shift]:
                 torch.cuda.synchronize()
                 before = torch.cuda.memory_allocated()
                 torch.cuda.reset_peak_memory_stats()
@@ -89,28 +87,30 @@ def time_first_token(model, stack, attention, samples):
 
 
 @torch.inference_mode()
-def run(root, source, work, index, mode, layout, shard):
+def run(root, source, work, index, mode, layout, shard, wide=False):
     assert torch.cuda.get_device_name() == GPU and RUNS[index][1] == OBJECTIVE
     name, model, stack, attention, checkpoint = load_trained(root, source, work, index)
     tokenizer, lock = load_locked_tokenizer(root)
-    metadata = checkpoint | {"protocol": PROTOCOL, "fit_protocol": checkpoint["protocol"],
-        "width": WIDTH, "decode_cap": DECODE_CAP, "batch": BATCH, "tail_queries": 32}
+    window, protocol, modes, output = ((256, WIDE_TAIL_PROTOCOL, WIDE_TAIL_READERS, "response-wide-tail")
+                                       if wide else (32, PROTOCOL, MODES, "response-tail"))
+    metadata = checkpoint | {"protocol": protocol, "fit_protocol": checkpoint["protocol"],
+        "width": WIDTH, "decode_cap": DECODE_CAP, "batch": BATCH, "tail_queries": window}
     with attention.installed():
         if mode == "quality":
             assert layout is not None and shard is not None
             fixture, rows = open_fixture(work, layout, lock)
             start, stop = CHUNKS[shard]
-            outcome = evaluate(model, stack, attention, tokenizer, rows[start:stop], TAIL, WIDTH)
+            outcome = evaluate(model, stack, attention, tokenizer, rows[start:stop], WIDE_TAIL_POLICY if wide else TAIL, WIDTH)
             metadata |= {"layout": layout, "shard": shard, "test_fixture_sha256": digest(fixture), "outcomes": outcome}
-            path = work / f"response-tail-quality-{name}-{layout}-{shard}.json"
+            path = work / f"{output}-quality-{name}-{layout}-{shard}.json"
         else:
             assert mode == "timing" and layout is None and shard is None
             timing = {}
             for label in LAYOUTS:
                 fixture, rows = open_fixture(work, label, lock)
-                timing[label] = {"fixture_sha256": digest(fixture), **time_first_token(model, stack, attention, rows)}
+                timing[label] = {"fixture_sha256": digest(fixture), **time_first_token(model, stack, attention, rows, modes)}
             metadata |= {"timing_cap": TIMING_REPEATS, "timing": timing}
-            path = work / f"response-tail-timing-{name}.json"
+            path = work / f"{output}-timing-{name}.json"
     write_json(path, metadata)
 
 
@@ -122,5 +122,6 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=("quality", "timing"))
     parser.add_argument("--layout", choices=LAYOUTS)
     parser.add_argument("--shard", type=int, choices=range(len(CHUNKS)))
+    parser.add_argument("--wide", action="store_true")
     args = parser.parse_args()
-    run(args.root, args.source, args.work, args.index, args.mode, args.layout, args.shard)
+    run(args.root, args.source, args.work, args.index, args.mode, args.layout, args.shard, args.wide)
