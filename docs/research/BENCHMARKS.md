@@ -511,3 +511,5 @@ The protected decode cache reproduced **67.1 million** layer output values with 
 At 4×8K, supplying the full-reference routes reduced protected decode maximum absolute logit drift from **4.875 to 1.28125** and confident mismatches from **4 to 1**, with **940/952** exact token decisions. The controlled variant still missed the original fidelity gate. [Route replay](DECODE_ROUTE_REPLAY.md#hpg-result)
 
 Across 36,928 head-query rows with a changed protected cache route, fixed-input attention probability moved **0.61% at the median** and **5.61% at p95**, with a **92.62%** maximum. Every measured value shift lay within the machine-checked norm bound. [Support-change distribution](DECODE_SUPPORT_OVERLAP.md#hpg-fixed-projection-results)
+
+A conditioned second retrieval step increased four-passage all-support recovery on the 116 native pools from **7.76% to 24.14%** [+9.65, +23.68 points]. Both first hops recovered rose from **12.07% to 33.62%**. Three-hop all-support recovery reached 5.17%. [Fixed-budget conditioned picker](CONDITIONED_NATIVE_RETRIEVAL.md#held-out-result)
