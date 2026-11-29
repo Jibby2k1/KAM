@@ -91,7 +91,8 @@ def evaluate(model,stack,attention,tokenizer,samples,mode,width):
 
 
 @torch.inference_mode()
-def run(root,source,work,index,width,pilot):
+def run(root,source,work,index,width,pilot,shard=None):
+    assert shard is None or (width==8192 and not pilot and 0<=shard<3)
     assert torch.cuda.get_device_name()==GPU
     folder = work/"candidate-free-deletion"
     manifest = folder/"manifest.json"
@@ -106,12 +107,18 @@ def run(root,source,work,index,width,pilot):
         assert digest(path)==spec["input_sha256"][str(length)]
         samples = read(path)
         assert [(r["id"],r["status"]) for r in samples]==[(q["id"],s) for q in spec["cases"] for s in ("present","missing")]
+        if shard is not None:
+            assert len(samples)==120
+            samples=samples[40*shard:40*(shard+1)]
         with attention.installed():
             results[str(length)] = {mode:evaluate(model,stack,attention,tokenizer,samples[:8] if pilot else samples,mode,length)
                                     for mode in ARMS}
     suffix = "pilot" if pilot else f"{name}-{width}"
+    if shard is not None:
+        suffix += f"-chunk-{shard}"
     write_json(work/f"candidate-free-deletion-{suffix}.json",info | {"protocol":PROTOCOL,
-        "fixture_sha256":digest(manifest),"decode_cap":DECODE_CAP,"batch":BATCH,"results":results})
+        "fixture_sha256":digest(manifest),"decode_cap":DECODE_CAP,"batch":BATCH,"results":results}
+        | ({"shard":[shard,3]} if shard is not None else {}))
 
 
 if __name__=="__main__":
@@ -121,5 +128,6 @@ if __name__=="__main__":
     p.add_argument("index",type=int,choices=range(len(RUNS)))
     p.add_argument("width",type=int,choices=WIDTHS)
     p.add_argument("--pilot",action="store_true")
+    p.add_argument("--shard",type=int,choices=range(3))
     a=p.parse_args()
-    run(a.root,a.source,a.work,a.index,a.width,a.pilot)
+    run(a.root,a.source,a.work,a.index,a.width,a.pilot,a.shard)

@@ -42,21 +42,33 @@ def summarize(work):
         for seed in SEEDS:
             for obj in OBJECTIVES:
                 name=f"{seed}-protected-{obj}"
-                path=work/f"candidate-free-deletion-{name}-{width}.json"
-                raw=read(path)
+                regular=work/f"candidate-free-deletion-{name}-{width}.json"
+                count=1 if regular.is_file() else 3
                 core=work/f"eval-{name}.json"
-                assert raw["core_eval_sha256"]==digest(core)
-                assert raw["adapter_sha256"]==read(core)["updated_adapter_sha256"]
-                assert (raw["protocol"],raw["seed"],raw["objective"],raw["fixture_sha256"],raw["decode_cap"])==(
-                    PROTOCOL,seed,obj,digest(manifest),DECODE_CAP)
-                assert raw["batch"]==4 and set(raw["results"])=={str(width)}
-                hashes[path.stem]=digest(path)
-                for arm,data in raw["results"][str(width)].items():
-                    rows=data["records"]
-                    assert [((r["id"]),r["status"]) for r in rows]==expected
-                    assert data["exact_future_mutation_logits"]>500_000 and len(data["elapsed_seconds_by_batch"])==30
-                    collect[seed,obj,arm]=metrics(rows)
-                    timing[seed,obj,arm]=sum(data["elapsed_seconds_by_batch"])
+                data={arm:[] for arm in ARMS}
+                timings={arm:[] for arm in ARMS}
+                for shard in range(count):
+                    path=regular if count==1 else regular.with_name(f"{regular.stem}-chunk-{shard}.json")
+                    raw=read(path)
+                    assert raw["core_eval_sha256"]==digest(core)
+                    assert raw["adapter_sha256"]==read(core)["updated_adapter_sha256"]
+                    assert (raw["protocol"],raw["seed"],raw["objective"],raw["fixture_sha256"],raw["decode_cap"])==(
+                        PROTOCOL,seed,obj,digest(manifest),DECODE_CAP)
+                    assert raw["batch"]==4 and set(raw["results"])=={str(width)}
+                    assert raw.get("shard")==(None if count==1 else [shard,3])
+                    hashes[path.stem]=digest(path)
+                    block=len(expected)//count
+                    for arm,record in raw["results"][str(width)].items():
+                        rows=record["records"]
+                        assert [(r["id"],r["status"]) for r in rows]==expected[shard*block:(shard+1)*block]
+                        assert record["exact_future_mutation_logits"]>500_000
+                        assert len(record["elapsed_seconds_by_batch"])==30//count
+                        data[arm].extend(rows)
+                        timings[arm].extend(record["elapsed_seconds_by_batch"])
+                for arm in ARMS:
+                    assert len(data[arm])==len(expected) and len(timings[arm])==30
+                    collect[seed,obj,arm]=metrics(data[arm])
+                    timing[seed,obj,arm]=sum(timings[arm])
         by_arm={}
         for arm in ARMS:
             subsets={}
