@@ -319,6 +319,8 @@ On 128 native two-hop MuSiQue challenges selected with a frozen lexical foil rul
 
 On the second 2Wiki panel, moving the same annotated bridge 512 tokens reduced route-trained 8K bridge hits **99.66% → 24.76%**. The paired shift was 61.93 points larger than for endpoint-only weights. Route-trained accuracy stayed below its matched control for both placements. The training-selected block pin improved early 4K accuracy by 4.43 points [0.52, 8.33], and its 8K interval included zero. [Fixed pin and position intervention](DIRECT_ROUTE_POSITION_TEST.md#hpg-result)
 
+In simultaneous groups of eight 8K requests, protected margin gating raised throughput **1.23 → 1.88 requests/s**, reduced p95 **6.51 → 4.98 seconds**, and halved incremental peak allocation from 14.57 to 7.29 GiB versus full mirroring. At batch one, a matched Flash second pass increased the protected gate's p95 from 827.02 to 868.45 ms. [Batched serving](EVIDENCE_BATCHED_SERVING.md#measured-hpg-serving-results) · [Mixed-runtime timing](EVIDENCE_CROSS_RUNTIME_FALLBACK.md#measured-single-request-result)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

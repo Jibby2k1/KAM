@@ -19,3 +19,21 @@ The gated variants use the same first-pass scores and second-pass counts. The re
 ## Live timing protocol
 
 Use the same 32-question 8K timing sample and first-order assignment for all three protected-trained supervised seeds. Interleave protected swapped gating, Flash swapped gating, and always mirroring with protected batch-two prefill over three repeats per request. Include mode switching and both score readbacks in the wall interval. Report median and tail latency over per-request medians, actual fallback rate, and equality of branch decisions with the paired replay. The full replay's accuracy and the sampled live timing answer separate questions.
+
+## Measured single-request result
+
+All three RTX PRO 6000 timing jobs completed. The protected-first gate sent the same 30 of 96 sample requests to a second pass with either fallback runtime. Every live branch and decision sign matched the archive over all sampled modes.
+
+| Policy | Mean | P50 | P95 |
+| --- | ---: | ---: | ---: |
+| Always mirror, protected | 815.46 ms | 817.77 ms | 820.23 ms |
+| Protected swapped fallback | 540.12 ms | 413.55 ms | 827.02 ms |
+| Flash swapped fallback | 553.05 ms | 413.67 ms | 868.45 ms |
+
+The mixed fallback kept the protected gate's median and increased its p95 by 5.01%. Mean latency increased by 2.40% compared with the protected fallback and decreased 32.18% compared with full protected mirroring. The separate full-panel replay gives the accuracy improvement at a fixed fallback count, together with its paired uncertainty. Test mixed fallbacks in simultaneous groups before generalizing the batch-one tail result to serving under concurrency.
+
+Jobs 53266052 and 53263626 produced these measurements. [Timing summary](../../results/general_benchmarks_evidence_loss/cross-runtime-timing-summary.json) · [Original timing receipts](../../results/general_benchmarks_evidence_loss/cross-runtime-timing-outcomes.json.gz) · [Benchmark implementation](../../scripts/benchmark_kam_cross_runtime_fallback.py)
+
+## Mixed-runtime batch protocol
+
+Use the same three protected-trained checkpoints, 32 sampled questions, first orders and fixed thresholds. Compare always protected mirroring, protected swaps gated by the first batch, and Flash swaps gated by the same first batch. Use the independently frozen runtime offsets and scales from the single-request comparison. Warm every realized first- and second-wave shape, then interleave three repetitions per group. Keep only the selected rows in the fallback batch and verify both gate membership and decision signs against the archive. Report requests per second, median and p95 latency, and incremental allocated memory at simultaneous group sizes four and eight.

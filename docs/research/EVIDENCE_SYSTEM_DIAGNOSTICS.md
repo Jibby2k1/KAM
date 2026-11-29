@@ -16,6 +16,9 @@ Packing the gate and up projections into one matrix reproduced all 128 audited l
 
 Keep all three feed-forward weight matrices and both attention policies fixed. Fuse only the BF16 gate SiLU and its product with the up projection, preserving the intermediate BF16 rounding. Require bitwise agreement on every finite BF16 gate input at unit multiplier, three sampled layers on native held-out batches, and all sampled output logits. Benchmark the candidate only if it passes all three fidelity checks. Use synchronized interleaved full-model prefill at batch sizes one and four, both at 4K and 8K. [Matched fusion benchmark](../../scripts/benchmark_kam_fused_swiglu.py)
 
+All four RTX PRO 6000 shapes returned the same fidelity decision. The fused path agreed on 64,772 of 65,280 finite BF16 gate encodings at unit multiplier. The 508 disagreements had a maximum absolute error of \(1.1755\times10^{-38}\). At layers 0, 16 and 31, every sampled native SwiGLU activation agreed, and all 128 audited logits across the shape and attention-policy cells agreed. The exhaustive gate failed. The benchmark omits performance numbers under that predeclared rule. HPG job 53267683 completed all four checks. [Parity summary](../../results/general_benchmarks_evidence_loss/fused-swiglu-summary.json) · [Original parity receipts](../../results/general_benchmarks_evidence_loss/fused-swiglu-outcomes.json.gz)
+
+
 ## When exact SiLU expressivity survives finite precision
 
 Lean proves that four bias-free SiLU units compute the sign of the interaction of two real cues. The measured numerical check covers 3,300 signed pairs of power-of-two magnitudes on CPU and on RTX PRO 6000.
