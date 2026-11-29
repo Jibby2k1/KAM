@@ -329,6 +329,8 @@ Fitting the native labels directly on **128 disjoint MuSiQue-Full train pairs** 
 
 On those same 116 native pairs, a fitted BM25-and-coverage control reached **77.59% within-pair rank** versus 52.59% for the protected 8K neural fit. Adding title-link features reached **61.64% strict balanced accuracy**, with 56.03% correct rejection. [Lexical sufficiency control](NATIVE_SUFFICIENCY_LEXICAL_CONTROL.md)
 
+Holding the 8K protected sufficiency hidden states fixed and using a factored FP64 readout removed all 172 BF16 ties and raised strict balanced accuracy **39.37% → 53.45%**. On 60 exact one-support replacements, the protected late-8K model ranked **51.11%** and a disjoint-fit lexical scorer ranked **68.33%**, or **75.00%** without duplicate literal evidence. [Precision isolation and exact lexical control](SUFFICIENCY_READOUT_PRECISION.md#matched-hpg-results)
+
 Reusing the BF16 SwiGLU gate passed the same device and sampled model parity checks. In the matched three-way retest, reuse lowered incremental peak allocation by **17.05–17.15%** and full-model median prefill by **1.92–2.55%** relative to the separate reference across the eight Flash/protected shape cells. [In-place timing and parity](EVIDENCE_SYSTEM_DIAGNOSTICS.md#reusing-the-gate-buffer)
 
 On **452 four-option QuALITY questions**, protected training and inference produced **52.36% → 54.28%** original-order accuracy and **59.22% → 59.14%** rotation-balanced accuracy after endpoint supervision (−0.07 points [−2.14, +1.99]). Flash training and inference produced **59.66% → 69.32%** original-order accuracy and **68.88% → 71.02%** rotation-balanced accuracy (+2.14 [+0.07, +4.28]). [Matched checkpoint and choice-format results](EVIDENCE_LOSS_QUALITY_TRANSFER.md#matched-hpg-results)

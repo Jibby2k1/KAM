@@ -4,6 +4,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Prod
+import Mathlib.Data.List.Infix
+import Mathlib.Data.List.Nodup
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -88,6 +90,104 @@ theorem token_budget (q width : ℕ) (blocks : Finset ℕ) (positive : 0 < width
   calc
     (causalTokens q width blocks).card ≤ pairs.card := Finset.card_le_card_of_injOn key hm hi
     _ = blocks.card * width := by simp [pairs]
+
+section ActiveRoute
+
+/-- Preserve the greedy prefix unless a nonempty prefix lacks block zero.
+In that case the final active candidate slot is used for block zero. -/
+def forceFirst (chosen : List ℕ) : List ℕ :=
+  if chosen = [] ∨ 0 ∈ chosen then chosen else chosen.dropLast ++ [0]
+
+theorem forceFirst_length (chosen : List ℕ) :
+    (forceFirst chosen).length = chosen.length := by
+  by_cases already : chosen = [] ∨ 0 ∈ chosen
+  · simp [forceFirst, already]
+  · have h := List.ne_nil_iff_length_pos.mp (fun e => already (Or.inl e))
+    simp only [forceFirst, if_neg already, List.length_append, List.length_dropLast, List.length_singleton]
+    omega
+
+theorem forceFirst_mem_zero {chosen : List ℕ} (nonempty : chosen ≠ []) :
+    0 ∈ forceFirst chosen := by
+  by_cases haveZero : 0 ∈ chosen
+  · simp [forceFirst, haveZero]
+  · simp [forceFirst, nonempty, haveZero]
+
+theorem forceFirst_mem_origin {chosen : List ℕ} {block : ℕ} (selected : block ∈ forceFirst chosen) :
+    block = 0 ∨ block ∈ chosen := by
+  by_cases already : chosen = [] ∨ 0 ∈ chosen
+  · exact Or.inr (by simpa [forceFirst, already] using selected)
+  · have h : block ∈ chosen.dropLast ∨ block = 0 := by simpa [forceFirst, already] using selected
+    exact h.elim (fun v => Or.inr (List.mem_of_mem_dropLast v)) Or.inl
+
+theorem forceFirst_no_duplicates {chosen : List ℕ} (distinct : chosen.Nodup) :
+    (forceFirst chosen).Nodup := by
+  by_cases already : chosen = [] ∨ 0 ∈ chosen
+  · simpa [forceFirst, already] using distinct
+  · rw [forceFirst, if_neg already, List.nodup_append]
+    refine ⟨List.Nodup.sublist (List.dropLast_sublist _) distinct, by simp, ?_⟩
+    intro a ha b hb equal
+    have hz : b = 0 := by simpa using hb
+    have hit : 0 ∈ chosen := (equal.trans hz) ▸ List.mem_of_mem_dropLast ha
+    exact already (Or.inr hit)
+
+/-- The list models the slots actually read. The current and previous blocks
+precede the pinned greedy prefix of a complete ranked list of older candidates. -/
+def activeBlockList (query budget : ℕ) (rankedOlder : List ℕ) : List ℕ :=
+  match query with
+  | 0 => [0]
+  | q + 1 => (q+1) :: q :: forceFirst (rankedOlder.take (budget-2))
+
+theorem activeBlockList_length {query budget : ℕ} (rankedOlder : List ℕ)
+    (complete : rankedOlder.length = query - 1) (enough : 3 ≤ budget) :
+    (activeBlockList query budget rankedOlder).length = min budget (query+1) := by
+  cases query with
+  | zero => simp [activeBlockList, show 1 ≤ budget by omega]
+  | succ q =>
+    simp only [activeBlockList, List.length_cons, forceFirst_length, List.length_take, complete,
+      Nat.succ_sub_one]
+    omega
+
+theorem activeBlockList_contains_forced {query budget : ℕ} (rankedOlder : List ℕ)
+    (complete : rankedOlder.length = query - 1) (enough : 3 ≤ budget) :
+    query ∈ activeBlockList query budget rankedOlder ∧
+      query-1 ∈ activeBlockList query budget rankedOlder ∧
+      0 ∈ activeBlockList query budget rankedOlder := by
+  cases query with
+  | zero => simp [activeBlockList]
+  | succ q =>
+    simp only [activeBlockList, Nat.succ_sub_one, List.mem_cons, true_or, or_true, true_and]
+    by_cases empty : q = 0
+    · simp [empty]
+    · apply Or.inr
+      apply Or.inr
+      apply forceFirst_mem_zero
+      apply List.ne_nil_iff_length_pos.mpr
+      rw [List.length_take, complete, Nat.succ_sub_one]
+      omega
+
+theorem activeBlockList_no_duplicates {query budget : ℕ} (rankedOlder : List ℕ)
+    (complete : rankedOlder.length = query - 1) (distinct : rankedOlder.Nodup)
+    (older : ∀ b ∈ rankedOlder, b < query - 1) :
+    (activeBlockList query budget rankedOlder).Nodup := by
+  cases query with
+  | zero => simp [activeBlockList]
+  | succ q =>
+    cases q with
+    | zero =>
+      have empty : rankedOlder = [] := List.length_eq_zero_iff.mp (by simpa using complete)
+      simp [activeBlockList, empty, forceFirst]
+    | succ q =>
+      have strictlyOlder {b : ℕ} (h : b ∈ forceFirst (rankedOlder.take (budget-2))) : b < q+1 := by
+        rcases forceFirst_mem_origin h with rfl | prior
+        · omega
+        · exact older _ (List.mem_of_mem_take prior)
+      rw [activeBlockList, List.nodup_cons, List.nodup_cons]
+      refine ⟨?_, ?_, forceFirst_no_duplicates (List.Nodup.sublist (List.take_sublist _ _) distinct)⟩
+      · simp only [List.mem_cons, Nat.succ.injEq, Nat.succ_ne_self, false_or]
+        exact fun h => (not_lt_of_ge (Nat.le_succ _)) (strictlyOlder h)
+      · exact fun h => (lt_irrefl _) (strictlyOlder h)
+
+end ActiveRoute
 
 section RealAttention
 
