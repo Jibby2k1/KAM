@@ -93,6 +93,10 @@ Changing the output from a choice to actual generation exposed a tradeoff. On th
 
 Direct supervision on actual answers and abstentions raised clean 8K protected joint correctness from **1.85% to 7.41%** [0.98, 10.78-point gain]. Answer-only reached **0.00%** joint with zero rejection but **39.81%** intact EM. The balanced arm's **25.93%** intact EM missed the answer-only guardrail. Its overall 8K PG-19 perplexity was **11.9236** versus **11.8713** for the matched no-auxiliary model. All nine fits used 2.10 million matched input tokens, peaked at 53.40 GiB and ran at 7.13–7.25K input tokens per second. [Matched generation and training](../../docs/research/ANSWER_ABSTENTION_FIT.md#held-out-matched-hpg-results)
 
+Matched 8K protected generation on the publisher's original 20-passage MuSiQue lists scored **1.72%** joint without auxiliary loss, **0.00%** with answer-only, and **3.45%** with balanced training. The balanced objective missed its native gate and rejected 78.16% of intact inputs. The native panel is disjoint from the fit set by IDs and relation families, and retains native distractors and incomplete lists. [Native generation](../../docs/research/NATIVE_GENERATION_TRANSFER.md#protected-hpg-results)
+
+The frozen-state probe found a numerical training separator on all six policy-seed panels. Protected native within-pair rank moved **54.17% → 58.91%** with a linear probe, +4.74 points [−0.69, 10.03], and missed the primary criterion. Flash rank moved **71.84% → 77.30%**. These probes classify sufficiency on frozen response states. [Frozen-state experiment](../../docs/research/FROZEN_SUFFIX_PROBE.md#matched-hpg-results)
+
 ## Runtime
 
 The matched RTX PRO 6000 training loops processed 9,271 and 9,201 input tokens/s for Flash control and evidence supervision, and 7,923 and 7,847 for protected control and evidence supervision. Peak allocation was approximately 31.25 GiB. The protected training path was slower at matched exposure. [Training throughput receipts](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)
