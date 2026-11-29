@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Lattice.Fold
@@ -96,6 +98,58 @@ theorem two_key_not_continuous_at_tie (first second : ℝ) (different : first �
   have out := bound near
   rw [Real.dist_eq, jump] at out
   exact (lt_irrefl _) out
+
+/-- Exact two-key softmax applied to scalar projected values at a signed score gap. -/
+noncomputable def twoKeySoftRead (first second gap : ℝ) : ℝ :=
+  second + (first - second) / (1 + Real.exp (-gap))
+
+/-- The gradient at a tie is one quarter of the difference between the candidate values. -/
+theorem two_key_soft_read_derivative (first second gap : ℝ) :
+    HasDerivAt (twoKeySoftRead first second)
+      ((first - second) * Real.exp (-gap) / (1 + Real.exp (-gap)) ^ 2) gap := by
+  have hexp := (Real.hasDerivAt_exp (-gap)).comp gap (hasDerivAt_id gap).neg
+  have den := (hasDerivAt_const gap (1 : ℝ)).add hexp
+  have positive : 0 < 1 + Real.exp (-gap) := by positivity
+  have h := (hasDerivAt_const gap second).add
+    ((hasDerivAt_const gap (first-second)).div den positive.ne')
+  convert h using 1
+  simp only [Pi.add_apply, Function.comp_apply]
+  ring
+
+theorem two_key_soft_read_derivative_at_tie (first second : ℝ) :
+    HasDerivAt (twoKeySoftRead first second) ((first - second) / 4) 0 := by
+  have h := two_key_soft_read_derivative first second 0
+  simp only [neg_zero, Real.exp_zero, mul_one] at h
+  norm_num at h
+  exact h
+
+/-- The soft read differs from the hard read by exactly the rejected probability times the value gap. -/
+theorem two_key_soft_hard_error (first second gap : ℝ) :
+    |twoKeySoftRead first second gap - twoKeyRead first second gap| =
+      |first - second| / (1 + Real.exp |gap|) := by
+  by_cases positive : 0 ≤ gap
+  · have expPos := Real.exp_pos gap
+    have denPos : 0 < 1 + Real.exp gap := by linarith
+    have posInv : 0 < 1 + (Real.exp gap)⁻¹ := by positivity
+    have exactError : twoKeySoftRead first second gap - twoKeyRead first second gap =
+        (second - first) / (1 + Real.exp gap) := by
+      simp only [twoKeySoftRead, twoKeyRead, if_pos positive, Real.exp_neg]
+      field_simp [expPos.ne', denPos.ne', posInv.ne']
+      ring
+    rw [exactError, abs_of_nonneg positive, abs_div, abs_sub_comm, abs_of_pos denPos]
+  · have exactError : twoKeySoftRead first second gap - twoKeyRead first second gap =
+        (first - second) / (1 + Real.exp (-gap)) := by
+      simp [twoKeySoftRead, twoKeyRead, positive]
+    have denPos : 0 < 1 + Real.exp (-gap) := by positivity
+    rw [exactError, abs_of_nonpos (le_of_not_ge positive), abs_div, abs_of_pos denPos]
+
+/-- Away from ties, the discrepancy decays at least exponentially in the absolute gap. -/
+theorem two_key_soft_hard_exponential_bound (first second gap : ℝ) :
+    |twoKeySoftRead first second gap - twoKeyRead first second gap| ≤
+      |first - second| * Real.exp (-|gap|) := by
+  rw [two_key_soft_hard_error, Real.exp_neg, ← div_eq_mul_inv]
+  apply div_le_div_of_nonneg_left (abs_nonneg _) (Real.exp_pos _)
+  linarith
 
 end Sharpness
 

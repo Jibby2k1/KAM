@@ -27,6 +27,8 @@ Move the query, narrow the bandwidth, or change the learned metric in the [atten
 
 The [dataset breadth and temporal memory report](reports/nonlinear_retrieval_natural/DATASET_BREADTH_2026-11-26.md) compares frozen transfer across domains, archived revisions, controlled noise, and the KAM decoder’s length generalization.
 
+The [November 29 research handoff](reports/evidence_loss_nov29/HANDOFF.md) covers matched Flash and protected evidence supervision, natural transfer, GPU fidelity and latency, and machine-checked representation and routing results.
+
 The [November 27 research handoff](reports/nonlinear_retrieval_natural/OVERNIGHT_2026-11-27.md) covers conditioned HotpotQA search, natural MuSiQue routing, temporal cutoff reliability, and matched training and inference benchmarks on three HPG GPU types.
 
 The open-corpus HotpotQA and MuSiQue studies use frozen encoders and readers with separate retrieval heads. The matched MuSiQue adapter study runs the KAM and dot Llama checkpoints directly on supplied candidate passages. [Decoding efficiency on HPG](docs/research/MATH_DECODING_DIAGNOSTICS.md)

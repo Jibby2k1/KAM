@@ -351,6 +351,8 @@ At fixed 8K shortlist support, moving five points of probability mass to the kno
 
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
 
+The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects these experiments to the systems results and formal specifications.
+
 The independent 2Wiki route-preference effect was **+0.23 points [0.03, 0.42]** on 20 matched pairs. It missed the +10-point threshold and one seed was slightly negative. [Independent 2Wiki confirmation](QUESTION_ROUTE_2WIKI_CONFIRMATION.md#matched-hpg-confirmation)
 
 At a **1,536-token bridge displacement** on 64 native MuSiQue questions, 8K protected hit rate was **3.72% → 63.04%** after varying training positions (+59.32 points [57.93, 60.70]). Against varied endpoint-only, adding route supervision reduced accuracy **55.21% → 43.23%** (−11.98 [−19.75, −3.45]). Flash inference on the same weights also declined. [Cross-corpus position transfer](MUSIQUE_ROUTE_POSITION_TRANSFER.md#matched-hpg-results)
