@@ -8,10 +8,14 @@ November 28–29, 2026 · Overnight research handoff
 
 | Panel | Policy in training and inference | Endpoint weight 0 | Endpoint weight 0.25 | Paired difference |
 | --- | --- | ---: | ---: | ---: |
+| HotpotQA, 4K · 128 questions | Protected | 44.01% | 85.42% | +41.41 points [32.81, 49.74] |
+| HotpotQA, 4K · same questions | Flash | 61.72% | 93.49% | +31.77 points [24.22, 39.58] |
 | Fresh HotpotQA, 8K · 256 questions | Protected | 48.57% | 67.58% | +19.01 points [13.54, 24.48] |
 | Fresh HotpotQA, 8K · same questions | Flash | 46.74% | 80.21% | +33.46 points [27.47, 39.19] |
 | PG-19, 4K · 23 books | Protected | 11.8016 PPL | 11.8435 PPL | +0.36% |
+| PG-19, 4K · same books | Flash | 10.6714 PPL | 10.6982 PPL | +0.25% |
 | PG-19, 8K · same books | Protected | 11.8679 PPL | 11.9220 PPL | +0.46% |
+| PG-19, 8K · same books | Flash | 10.4382 PPL | 10.4680 PPL | +0.29% |
 
 Each effect pairs the same three seeds. Adaptation uses 128 HotpotQA questions balanced by linked status, a common frozen Flash teacher and matched PG-19 exposure. Both inference policies score all 12 checkpoints. Mirrored accuracy compares the signed answer margin across both A/B presentations, with a tie scored as a failure. The locked primary interval resamples question families conditional on the fitted seeds. The +5-point threshold, positive interval and multiple positive seeds all passed. [Training and evaluation ledger](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)
 
@@ -117,7 +121,7 @@ The original 20-passage prompts limited the gain of widening the tail. The 256-q
 
 A fixed, label-free A/B offset fitted on 128 disjoint HotpotQA questions raised the 256-query window from **12.24% to 39.71%** both-orders accuracy on the frozen test, **+27.47 points [23.83, 31.25]**. Calibrated protected reached 39.19% and full Flash reached 51.04%. Mirrored accuracy was unchanged for every example. This captures a correctable output-slot preference and leaves the evidence-use conclusions to the matched interventions. [Independent offset and paired results](../../docs/research/RESPONSE_WINDOW_ANSWER_ORDER.md#held-out-calibration-result)
 
-The next independent open-answer test is staged on **384 frozen QASPER papers**. The exact tokenizer audit found **643 prior-unused 8K papers** with uniquely mapped open-answer support, **301** with multiple required annotated paragraphs among successfully mapped support sets, and **175** with native unanswerable questions. The protocol sets separate answer and native rejection metrics and defines an evidence replacement diagnostic. The CPU audit precedes generation. [Prospective scientific-paper test and frozen paper manifest](../../docs/research/QASPER_OPEN_ANSWER_WINDOW.md)
+The next independent open-answer sample is frozen across **384 QASPER papers**. The exact tokenizer audit found **643 prior-unused 8K papers** with uniquely mapped open-answer support, **301** with multiple required annotated paragraphs among successfully mapped support sets, and **175** with native unanswerable questions. The protocol sets separate answer and native rejection metrics and defines an evidence replacement diagnostic. The CPU audit precedes generation. [Prospective scientific-paper test and frozen paper manifest](../../docs/research/QASPER_OPEN_ANSWER_WINDOW.md)
 
 ## Runtime
 

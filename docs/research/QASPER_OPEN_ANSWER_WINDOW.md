@@ -17,6 +17,8 @@ For a literal deletion candidate every answer is extractive, every annotated evi
 
 The frozen native manifest has 384 distinct articles, questions and prompt hashes. First reserve the 128 native unanswerable papers. Then select 128 papers with multiple mapped support paragraphs and 128 with at least one single-paragraph support option. Each step ranks paper IDs by a fixed SHA-256 key and selects one question per paper by a second hash. Normalized question surfaces are also unique across all three cohorts. The respective 4K subsets contain 46, 39 and 48 of the same papers. [Frozen question and token manifest](../../results/general_benchmarks_evidence_loss/qasper-open-selection.json)
 
+Disjointness covers the recorded adapter fits and earlier KAM studies. Exposure to these public papers in the Llama pretraining corpus is unknown.
+
 ## Confirmatory comparison
 
 1. Use official development papers for renderer and grader checks. Verify the exact native prompt hashes and the three 8K cohorts against the frozen manifest. Keep test scores blinded through the development checks.
