@@ -7,7 +7,7 @@ import torch
 
 from eval_kam_long_sparse import retrieval_score
 from kam_adapter_preservation import digest
-from kam_direct_route_supervision import LAYERS, OBJECTIVES, RUNS, load_updated
+from kam_direct_route_supervision import LAYERS, OBJECTIVES, RUNS, load_updated, run_family, score_2wiki
 from kam_live_token_factorial import GPU
 from kam_math_kl_protocol import write_json
 from prepare_kam_evidence_loss import read
@@ -15,13 +15,15 @@ from prepare_kam_musique_route_transfer import OFFSET, PER_LINK, PROTOCOL, WIDTH
 
 
 @torch.inference_mode()
-def evaluate(root, source, work, index, *, fixed=False):
+def evaluate(root, source, work, index, *, fixed=False, top4=False):
     assert torch.cuda.get_device_name() == GPU
+    assert not (fixed and top4)
     assert not fixed or RUNS[index][1] == OBJECTIVES[1]
     name, identity, adapter, model, stack, projection, attention = load_updated(
-        root, source, work, index, position_train=not fixed)
-    mode = "fixed" if fixed else "varied"
-    archive = work / f"{'direct-train' if fixed else 'position-train'}-{name}.json"
+        root, source, work, index, position_train=not fixed, head_budget=top4)
+    mode = "varied-top4" if top4 else ("fixed" if fixed else "varied")
+    _, _, prefix = run_family(top4, not fixed)
+    archive = work / f"{prefix}-train-{name}.json"
     assert read(archive)["adapter_sha256"] == adapter
     data = work / "musique-route-transfer"
     manifest, input_path = data / "manifest.json", data / "inputs.json"
@@ -49,7 +51,8 @@ def evaluate(root, source, work, index, *, fixed=False):
                         assert set(attention.hits) == set(LAYERS)
                         hits.append({"id": case["id"], "fraction": attention.hits})
                 output[runtime][key] = {"retrieval": results, "route_hits": hits}
-    write_json(work / f"musique-route-transfer-{mode}-{name}.json", identity | {
+    secondary = {"intact": score_2wiki(work, identity, model, stack, projection, attention)} if top4 else {}
+    write_json(work / f"musique-route-transfer-{mode}-{name}.json", identity | secondary | {
         "protocol": PROTOCOL, "training_placement": mode, "fixture_sha256": digest(manifest),
         "adapter_sha256": adapter, "fit_receipt_sha256": digest(archive), "width": WIDTH, "outcomes": output})
 
@@ -59,6 +62,8 @@ if __name__ == "__main__":
     for name in ("root", "source", "work"):
         parser.add_argument(name, type=Path)
     parser.add_argument("index", type=int, choices=range(len(RUNS)))
-    parser.add_argument("--fixed", action="store_true")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--fixed", action="store_true")
+    options.add_argument("--top4", action="store_true")
     args = parser.parse_args()
-    evaluate(args.root, args.source, args.work, args.index, fixed=args.fixed)
+    evaluate(args.root, args.source, args.work, args.index, fixed=args.fixed, top4=args.top4)

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Linarith
 
@@ -60,5 +61,54 @@ theorem router_only_margin_derivative_zero {I : Type*} [DecidableEq I]
     HasDerivAt (fun t => margin (choose t)) 0 center := by
   apply (hasDerivAt_const center (margin keep)).congr_of_eventuallyEq
   exact router_only_read_locally_constant eligible keep score choose margin center error inside gap around
+
+/-- The derivative of a strict best-head objective uses only selected head losses. -/
+theorem strict_best_head_sum_derivative {H : Type*} [DecidableEq H]
+    (eligible keep : Finset H) (loss : ℝ → H → ℝ) (choose : ℝ → Finset H)
+    (slope : H → ℝ) (center error : ℝ) (inside : keep ⊆ eligible)
+    (gap : ∀ i ∈ keep, ∀ j ∈ eligible, j ∉ keep → 2 * error < loss center j - loss center i)
+    (around : ∀ᶠ t in 𝓝 center, (choose t).card = keep.card ∧ topSet eligible (choose t) (fun i => -loss t i) ∧
+         ∀ i ∈ eligible, |loss t i - loss center i| ≤ error)
+    (differentiable : ∀ i ∈ keep, HasDerivAt (fun t => loss t i) (slope i) center) :
+    HasDerivAt (fun t => ∑ i ∈ choose t, loss t i) (∑ i ∈ keep, slope i) center := by
+  apply (HasDerivAt.fun_sum differentiable).congr_of_eventuallyEq
+  filter_upwards [around] with t h
+  have scoreGap : ∀ i ∈ keep, ∀ j ∈ eligible, j ∉ keep → 2 * error < -loss center i - (-loss center j) := by
+    intro i hi j hj outside
+    linarith [gap i hi j hj outside]
+  have scoreBound : ∀ i ∈ eligible, |(-loss t i) - (-loss center i)| ≤ error := by
+    intro i hi
+    rw [neg_sub_neg, abs_sub_comm]
+    exact h.2.2 i hi
+  rw [exact_topset_stable eligible keep (choose t) (fun i => -loss center i) (fun i => -loss t i)
+    error inside h.1.symm h.2.1 scoreGap scoreBound]
+
+/-- An independently improving selected set can stay selected for every update. -/
+theorem strict_best_head_set_persists {H : Type*} [DecidableEq H]
+    (eligible keep : Finset H) (loss : ℕ → H → ℝ) (choose : ℕ → Finset H)
+    (inside : keep ⊆ eligible) (size : ∀ n, (choose n).card = keep.card)
+    (picks : ∀ n, topSet eligible (choose n) (fun i => -loss n i))
+    (initial : ∀ i ∈ keep, ∀ j ∈ eligible, j ∉ keep → loss 0 i < loss 0 j)
+    (selectedProgress : ∀ n i, i ∈ choose n → loss (n+1) i ≤ loss n i)
+    (unselectedProgress : ∀ n j, j ∉ choose n → loss n j ≤ loss (n+1) j) :
+    ∀ n, choose n = keep := by
+  have identify (n : ℕ) (strict : ∀ i ∈ keep, ∀ j ∈ eligible, j ∉ keep → loss n i < loss n j) :
+      choose n = keep := by
+    apply exact_topset_stable eligible keep (choose n) (fun i => -loss n i) (fun i => -loss n i)
+      0 inside (size n).symm (picks n)
+    · intro i hi j hj outside
+      linarith [strict i hi j hj outside]
+    · simp
+  have invariant : ∀ n i, i ∈ keep → ∀ j ∈ eligible, j ∉ keep → loss n i < loss n j := by
+    intro n
+    induction n with
+    | zero => exact initial
+    | succ n ih =>
+      intro i hi j hj outside
+      have same := identify n ih
+      have iSelected : i ∈ choose n := same.symm ▸ hi
+      have jOmitted : j ∉ choose n := same.symm ▸ outside
+      exact (selectedProgress n i iSelected).trans_lt ((ih i hi j hj outside).trans_le (unselectedProgress n j jOmitted))
+  exact fun n => identify n (invariant n)
 
 end KAM.HardRouterStability

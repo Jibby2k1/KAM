@@ -339,6 +339,12 @@ On the primary 8K protected MuSiQue condition, supervising four heads at weight 
 
 Packed top-k matched **all tested routes, BF16 outputs and 64 model logits**. Routing CUDA time increased 21.60–68.16%, and matched full 4×8K model prefill was **1,640.01 → 1,642.35 ms**. The measured greedy selector retained its speed advantage. [Exact packed-routing comparison](PACKED_ROUTE_TOPK.md#matched-hpg-results)
 
+On **128 questions from 64 disjoint QuALITY articles**, frozen single-forward slot calibration changed primary protected accuracy **47.92% → 47.66%** (−0.26 points [−3.13, +2.60]) and improved NLL **1.4285 → 1.3675**. Four-order evaluation reached 48.96% and 1.2118 NLL. The one-forward method failed both prespecified accuracy criteria. [Independent order calibration](QUALITY_SINGLE_ORDER_CALIBRATION.md#matched-hpg-results)
+
+At fixed 8K shortlist support, moving five points of probability mass to the known bridge instead of an equal-size neighbor group changed the route-trained mean gold margin by **−0.00033 logits** [−0.00846, +0.00781]. The same comparison moved mirrored accuracy **44.79% → 46.88%**, a paired +2.08 points [0.00, +4.69]. Every archived no-edit score and audited route matched exactly. [Matched within-shortlist intervention](GROUPED_READ_MASS.md#matched-hpg-results)
+
+At a **1,536-token bridge displacement** on 64 native MuSiQue questions, 8K protected hit rate was **3.72% → 63.04%** after varying training positions (+59.32 points [57.93, 60.70]). Against varied endpoint-only, adding route supervision reduced accuracy **55.21% → 43.23%** (−11.98 [−19.75, −3.45]). Flash inference on the same weights also declined. [Cross-corpus position transfer](MUSIQUE_ROUTE_POSITION_TRANSFER.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

@@ -12,3 +12,6 @@ HEAD_BUDGET_RECIPES = {
     "top4-low": (.01, 4),
     "top4-high": (.1, 4),
 }
+
+POSITION_HEAD_PROTOCOL = "kam-position-diverse-four-head-training-v1"
+POSITION_HEAD_RECIPES = ("top4-high", "top4-low")

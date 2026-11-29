@@ -20,6 +20,7 @@ from kam_math_kl_protocol import write_json
 from kam_query_window_flash import WindowAttention
 from kam_route_supervision_protocol import DIRECT_PROTOCOL as PROTOCOL, HEAD_BUDGET_PROTOCOL, HEAD_BUDGET_RECIPES
 from kam_route_supervision_protocol import LAYERS, OBJECTIVES, ROUTE_WEIGHT
+from kam_route_supervision_protocol import POSITION_HEAD_PROTOCOL, POSITION_HEAD_RECIPES
 from kam_sparse_adapter_training import KL, STEPS, WARMUP, WIDTHS, SparseTrainingAttention, identity, optimizer_state, step_loss
 from prepare_kam_evidence_loss import LOSS_WEIGHT, PROTOCOL as ENDPOINT_PROTOCOL, read
 from prepare_kam_long_sparse import load_locked_tokenizer
@@ -29,6 +30,17 @@ from train_kam_pretrained import save
 
 RUNS = tuple((seed, objective) for seed in SEEDS for objective in OBJECTIVES)
 HEAD_BUDGET_RUNS = tuple((seed, recipe) for seed in SEEDS for recipe in HEAD_BUDGET_RECIPES)
+POSITION_HEAD_RUNS = tuple((seed, recipe) for seed in SEEDS for recipe in POSITION_HEAD_RECIPES)
+
+
+def run_family(head_budget, position_train):
+    if head_budget and position_train:
+        return POSITION_HEAD_RUNS, POSITION_HEAD_PROTOCOL, "position-head"
+    if head_budget:
+        return HEAD_BUDGET_RUNS, HEAD_BUDGET_PROTOCOL, "head-budget"
+    if position_train:
+        return RUNS, POSITION_TRAIN_PROTOCOL, "position"
+    return RUNS, PROTOCOL, "direct"
 
 
 class RouteLossAttention(SparseTrainingAttention):
@@ -84,24 +96,25 @@ def choice_targets(work, seed, placement=None):
 
 
 def train(root, source, work, index, pilot=False, *, head_budget=False, position_train=False):
-    assert not (head_budget and position_train)
-    seed, objective = (HEAD_BUDGET_RUNS if head_budget else RUNS)[index]
+    runs, protocol, prefix = run_family(head_budget, position_train)
+    seed, objective = runs[index]
     if head_budget:
-        protocol, prefix = HEAD_BUDGET_PROTOCOL, "head-budget"
         weight, heads = HEAD_BUDGET_RECIPES[objective]
     else:
-        protocol, prefix = (POSITION_TRAIN_PROTOCOL, "position") if position_train else (PROTOCOL, "direct")
         weight = ROUTE_WEIGHT if objective == OBJECTIVES[1] else 0.
         heads = None
     assert torch.cuda.get_device_name() == GPU
     pilot_gate(work)
     if not pilot:
-        expected = tuple(HEAD_BUDGET_RECIPES) if head_budget else OBJECTIVES
+        expected = [recipe for seed, recipe in runs if seed == SEEDS[0]]
         checks = [read(work / f"{prefix}-train-{SEEDS[0]}-{o}-pilot.json") for o in expected]
         assert len({r["parameter_sha256"] for r in checks}) == len(expected)
         assert all(len(r["history"]) == 3 for r in checks)
         match = ("source_checkpoint_sha256", "initial_adapter_sha256", "exposure_sha256", "evidence_exposure_sha256", "teacher_sha256")
         assert all(all(row[k] == checks[0][k] for k in match) for row in checks)
+        if head_budget and position_train:
+            control = read(work / f"position-train-{SEEDS[0]}-{OBJECTIVES[0]}-pilot.json")
+            assert all(checks[0][k] == control[k] for k in (*match, "position_plan_sha256"))
     model, stack, projection, _, checkpoint, attention = load(root, source, work, seed, RouteLossAttention)
     stack.backend("explicit")
     stack.context(None, False)
@@ -205,12 +218,9 @@ def annotate(root, holdout):
 
 
 def load_updated(root, source, work, index, attention_type=CoverageAttention, *, head_budget=False, position_train=False):
-    assert not (head_budget and position_train)
-    seed, objective = (HEAD_BUDGET_RUNS if head_budget else RUNS)[index]
+    runs, protocol, prefix = run_family(head_budget, position_train)
+    seed, objective = runs[index]
     name = f"{seed}-{objective}"
-    prefix, protocol = ("head-budget", HEAD_BUDGET_PROTOCOL) if head_budget else ("direct", PROTOCOL)
-    if position_train:
-        prefix, protocol = "position", POSITION_TRAIN_PROTOCOL
     path = work / f"{prefix}-adapter-{name}.pt"
     saved = torch.load(path, map_location="cpu", weights_only=True)
     receipt = read(work / f"{prefix}-train-{name}.json")
