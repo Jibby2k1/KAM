@@ -289,4 +289,84 @@ theorem score_and_value_drift {I V : Type*} [SeminormedAddCommGroup V] [NormedSp
     _ ≤ ‖far-middle‖ + ‖middle-near‖ := norm_add_le _ _
     _ ≤ _ := add_le_add valueDrift scores
 
+
+/-- Cross entropy for one fixed target in a finite nonempty vocabulary. -/
+noncomputable def tokenNll {I : Type*} (vocab : Finset I) (score : I → ℝ) (gold : I) : ℝ :=
+  Real.log (partition vocab score) - score gold
+
+theorem partition_shift {I : Type*} (vocab : Finset I) (score : I → ℝ) (shift : ℝ) :
+    partition vocab (fun i => score i + shift) = Real.exp shift * partition vocab score := by
+  simp only [partition, Real.exp_add, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact mul_comm _ _
+
+theorem token_nll_shift_invariant {I : Type*} (vocab : Finset I) (score : I → ℝ)
+    (nonempty : vocab.Nonempty) (gold : I) (shift : ℝ) :
+    tokenNll vocab (fun i => score i + shift) gold = tokenNll vocab score gold := by
+  unfold tokenNll
+  rw [partition_shift, Real.log_mul (Real.exp_pos shift).ne' (partition_positive vocab score nonempty).ne',
+    Real.log_exp]
+  ring
+
+/-- The error interval uses logit offsets relative to the target logit drift. -/
+theorem nll_drift_interval {I : Type*} (vocab : Finset I) (before after : I → ℝ)
+    (nonempty : vocab.Nonempty) (gold : I) (lower upper : ℝ)
+    (range : ∀ i ∈ vocab, lower ≤ after i - before i ∧ after i - before i ≤ upper) :
+    lower - (after gold - before gold) ≤ tokenNll vocab after gold - tokenNll vocab before gold ∧
+    tokenNll vocab after gold - tokenNll vocab before gold ≤ upper - (after gold - before gold) := by
+  have totalBounds :
+      partition vocab (fun i => before i + lower) ≤ partition vocab after ∧
+      partition vocab after ≤ partition vocab (fun i => before i + upper) := by
+    constructor <;> (
+      unfold partition
+      apply Finset.sum_le_sum
+      intro i hi
+      apply Real.exp_le_exp.mpr
+      linarith [(range i hi).1, (range i hi).2])
+  have low := Real.log_le_log (partition_positive vocab _ nonempty) totalBounds.1
+  have high := Real.log_le_log (partition_positive vocab _ nonempty) totalBounds.2
+  rw [partition_shift, Real.log_mul (Real.exp_pos lower).ne' (partition_positive vocab before nonempty).ne',
+    Real.log_exp] at low
+  rw [partition_shift, Real.log_mul (Real.exp_pos upper).ne' (partition_positive vocab before nonempty).ne',
+    Real.log_exp] at high
+  unfold tokenNll
+  constructor <;> linarith
+
+/-- Uniform shifts cancel: only the span of logit errors matters. -/
+theorem nll_drift_span_bound {I : Type*} (vocab : Finset I) (before after : I → ℝ)
+    (gold : I) (inVocab : gold ∈ vocab) (lower upper : ℝ)
+    (range : ∀ i ∈ vocab, lower ≤ after i - before i ∧ after i - before i ≤ upper) :
+    |tokenNll vocab after gold - tokenNll vocab before gold| ≤ upper - lower := by
+  have h := nll_drift_interval vocab before after ⟨gold, inVocab⟩ gold lower upper range
+  have offset := range gold inVocab
+  exact abs_le.mpr ⟨by linarith [h.1,offset.2], by linarith [h.2,offset.1]⟩
+
+/-- With a larger reference margin, an argmax token survives any drift in the interval. -/
+theorem argmax_stable_of_drift_span {I : Type*} (vocab : Finset I) (before after : I → ℝ)
+    (winner : I) (included : winner ∈ vocab) (lower upper : ℝ)
+    (range : ∀ i ∈ vocab, lower ≤ after i - before i ∧ after i - before i ≤ upper)
+    (margin : ∀ i ∈ vocab, i ≠ winner → upper - lower < before winner - before i) :
+    ∀ i ∈ vocab, i ≠ winner → after i < after winner := by
+  intro i hi hne
+  linarith [(range i hi).2,(range winner included).1,margin i hi hne]
+
+noncomputable def perplexity {T : Type*} (steps : Finset T) (nll : T → ℝ) : ℝ :=
+  Real.exp ((∑ t ∈ steps, nll t) / (steps.card : ℝ))
+
+/-- The average token error budget bounds the perplexity ratio in both directions. -/
+theorem perplexity_ratio_bound {T : Type*} (steps : Finset T) (nonempty : steps.Nonempty)
+    (before after error : T → ℝ)
+    (bound : ∀ t ∈ steps, |after t - before t| ≤ error t) :
+    let δ := (∑ t ∈ steps, error t) / (steps.card : ℝ)
+    Real.exp (-δ) ≤ perplexity steps after / perplexity steps before ∧
+      perplexity steps after / perplexity steps before ≤ Real.exp δ := by
+  dsimp only
+  rw [perplexity, perplexity, ← Real.exp_sub, ← sub_div, ← Finset.sum_sub_distrib, ← neg_div]
+  have positive : 0 < (steps.card : ℝ) := by exact_mod_cast nonempty.card_pos
+  constructor <;> apply Real.exp_le_exp.mpr <;> apply (div_le_div_iff_of_pos_right positive).mpr
+  · rw [← Finset.sum_neg_distrib]
+    exact Finset.sum_le_sum (fun t ht => (abs_le.mp (bound t ht)).1)
+  · exact Finset.sum_le_sum (fun t ht => (abs_le.mp (bound t ht)).2)
+
 end KAM.SoftmaxStability
