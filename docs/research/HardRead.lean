@@ -99,4 +99,39 @@ theorem top1_distinct_state_capacity {Input Address State : Type*} [Fintype Inpu
   intro x y same
   exact distinct (congrArg read same)
 
+/-- A gold token behind k other keys has probability at most one over k plus one. -/
+theorem ranked_gold_probability_bound {I : Type*} [DecidableEq I]
+    (visibleKeys competitors : Finset I) (p : I → ℝ) (gold : I)
+    (gold_visible : gold ∈ visibleKeys) (competitors_visible : competitors ⊆ visibleKeys)
+    (distinct : gold ∉ competitors) (nonneg : ∀ i ∈ visibleKeys, 0 ≤ p i)
+    (normalized : (∑ i ∈ visibleKeys, p i) = 1)
+    (outranks : ∀ i ∈ competitors, p gold ≤ p i) :
+    ((competitors.card : ℝ) + 1) * p gold ≤ 1 := by
+  have within : insert gold competitors ⊆ visibleKeys := by
+    intro i hi
+    rcases Finset.mem_insert.mp hi with rfl | h
+    · exact gold_visible
+    · exact competitors_visible h
+  have q := Finset.sum_le_sum_of_subset_of_nonneg within (fun i hi _ => nonneg i hi)
+  rw [normalized, Finset.sum_insert distinct] at q
+  have mass : ((competitors.card : ℝ) + 1) * p gold ≤ p gold + ∑ i ∈ competitors, p i := by
+    calc
+      _ = p gold + ∑ _i ∈ competitors, p gold := by simp [Finset.sum_const, nsmul_eq_mul]; ring
+      _ ≤ _ := add_le_add_left (Finset.sum_le_sum outranks) _
+  exact mass.trans q
+
+/-- A missed singleton route costs at least log(k+1) under direct softmax supervision. -/
+theorem ranked_gold_logloss_floor {I : Type*} [DecidableEq I]
+    (visibleKeys competitors : Finset I) (p : I → ℝ) (gold : I)
+    (gold_visible : gold ∈ visibleKeys) (competitors_visible : competitors ⊆ visibleKeys)
+    (distinct : gold ∉ competitors) (positive : 0 < p gold) (nonneg : ∀ i ∈ visibleKeys, 0 ≤ p i)
+    (normalized : (∑ i ∈ visibleKeys, p i) = 1)
+    (outranks : ∀ i ∈ competitors, p gold ≤ p i) :
+    Real.log ((competitors.card : ℝ) + 1) ≤ -Real.log (p gold) := by
+  have bound := ranked_gold_probability_bound visibleKeys competitors p gold gold_visible competitors_visible distinct
+    nonneg normalized outranks
+  rw [← Real.log_inv]
+  apply Real.log_le_log (by positivity)
+  simpa only [one_div] using (le_div_iff₀ positive).mpr bound
+
 end KAM.HardRead

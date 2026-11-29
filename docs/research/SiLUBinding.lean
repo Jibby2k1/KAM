@@ -1,7 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+open scoped BigOperators
 
 namespace KAM.SiLUBinding
 
@@ -94,5 +97,48 @@ theorem bias_free_silu_zero (x y : ℝ) (binding : x * y = 0) : biasFreeScore x 
   rcases mul_eq_zero.mp binding with h | h
   · simp [biasFreeScore, h, interaction_even]
   · simp [biasFreeScore, h]
+
+/-- Project any real score onto the component odd in both cue coordinates. -/
+noncomputable def interactionProjection (f : ℝ → ℝ → ℝ) (x y : ℝ) : ℝ :=
+  (f x y + f (-x) (-y) - f (-x) y - f x (-y)) / 4
+
+theorem projected_neg_left (f : ℝ → ℝ → ℝ) (x y : ℝ) :
+    interactionProjection f (-x) y = -interactionProjection f x y := by
+  simp only [interactionProjection, neg_neg]
+  ring
+
+theorem projected_neg_right (f : ℝ → ℝ → ℝ) (x y : ℝ) :
+    interactionProjection f x (-y) = -interactionProjection f x y := by
+  simp only [interactionProjection, neg_neg]
+  ring
+
+theorem interaction_projection_idempotent (f : ℝ → ℝ → ℝ) (x y : ℝ) :
+    interactionProjection (interactionProjection f) x y = interactionProjection f x y := by
+  simp only [interactionProjection, neg_neg]
+  ring
+
+theorem interaction_projection_removes_univariate_terms (u v : ℝ → ℝ) (c x y : ℝ) :
+    interactionProjection (fun a b => u a + v b + c) x y = 0 := by
+  unfold interactionProjection
+  ring
+
+theorem interaction_projection_keeps_bilinear (weight x y : ℝ) :
+    interactionProjection (fun a b => weight * a * b) x y = weight * x * y := by
+  unfold interactionProjection
+  ring
+
+/-- A projected shallow network can fold the four sign evaluations into one wider layer. -/
+theorem project_sum_of_hidden_units {Unit : Type*} (units : Finset Unit)
+    (activation : ℝ → ℝ) (wx wy out : Unit → ℝ) (bias x y : ℝ) :
+    interactionProjection
+        (fun a b => bias + ∑ u ∈ units, out u * activation (wx u * a + wy u * b)) x y =
+      ∑ u ∈ units, out u / 4 *
+        (activation (wx u * x + wy u * y) + activation (wx u * (-x) + wy u * (-y)) -
+          activation (wx u * (-x) + wy u * y) - activation (wx u * x + wy u * (-y))) := by
+  have factor (f : Unit → ℝ) : (∑ u ∈ units, f u / 4) = (∑ u ∈ units, f u) / 4 := by
+    simp only [div_eq_mul_inv, Finset.sum_mul]
+  simp only [interactionProjection, div_mul_eq_mul_div, factor, mul_sub, mul_add,
+    Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  ring
 
 end KAM.SiLUBinding

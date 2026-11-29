@@ -16,7 +16,10 @@ for name in EvidenceBinding SiLUBinding EvidenceLoss HardRead RoutingDepth Prote
     cp "$source" "$audit"
     printf '\n' >> "$audit"
     awk -v module="KAM.$name" '/^theorem / { print "#print axioms " module "." $2 }' "$source" >> "$audit"
-    lake env lean -DwarningAsError=true --root="$verification_dir" "$audit" > "$verification_dir/$name.log"
+    if ! lake env lean -DwarningAsError=true --root="$verification_dir" "$audit" > "$verification_dir/$name.log"; then
+        cat "$verification_dir/$name.log" >&2
+        exit 1
+    fi
     python3 - "$source" "$verification_dir/$name.log" <<'PY'
 import hashlib
 from pathlib import Path
@@ -26,7 +29,13 @@ import sys
 source, report = map(Path, sys.argv[1:])
 text = source.read_text()
 names = re.findall(r"^theorem (\w+)", text, re.M)
-rows = report.read_text().splitlines()
+rows = []
+for line in report.read_text().splitlines():
+    if line.startswith("'KAM."):
+        rows.append(line)
+    else:
+        assert rows and line.startswith((" ", "\t")), line
+        rows[-1] += " " + line.strip()
 assert len(rows) == len(names), rows
 standard = {"propext", "Classical.choice", "Quot.sound"}
 for name, row in zip(names, rows):

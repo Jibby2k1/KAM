@@ -191,6 +191,8 @@ The same cached dense retriever gave KAM a gap of −11.74 percentage points ver
 
 ### Routing capacity and nonlinear transfer controls
 
+On controlled additive coordinates, the five seed-matched SiLU fits solved all 1,280 in-range binding quartets and zero when both cues were scaled by 1/8. The verified explicit SiLU construction solved all 1,280 in both conditions. On a second disjoint panel, projecting the frozen learned score onto its two-cue interaction solved all 6,400 quartets spanning five magnitude conditions. The projection folded into one wider hidden layer and reproduced all signs in float64. [Magnitude transfer and readout intervention](SILU_MAGNITUDE_TRANSFER.md)
+
 With the verified first passage supplied on 96 new MuSiQue relation families, native KAM recovered the endpoint in both orders on 68.40%, and reading the full KAM bank also gave 68.40%. Explicit dense dot reached 74.31%, and limiting dot to four live keys gave 71.88%. Their paired difference was −2.43 points [−6.94, +2.08]. Untouched Llama reached 55.21%. In a separate fixed-E5 first-hop probe, frozen E5, an added linear query map and a matched SiLU map gave 76.04%, 70.49% and 70.83% R@1 on 96 unseen families at the largest fit budget. [Controlled probes and learning curves](ROUTING_BOTTLENECKS.md)
 
 ### Matched live-token training

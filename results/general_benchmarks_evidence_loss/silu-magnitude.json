@@ -1,0 +1,780 @@
+{
+  "aggregates": {
+    "first_cue_1_over_32": {
+      "explicit_silu_witness": {
+        "complete_quartets": 1280,
+        "correct_views": 5120,
+        "tied_views": 0
+      },
+      "linear": {
+        "complete_quartets": 0,
+        "correct_views": 2549,
+        "tied_views": 0
+      },
+      "silu": {
+        "complete_quartets": 10,
+        "correct_views": 2889,
+        "tied_views": 0
+      }
+    },
+    "in_range": {
+      "explicit_silu_witness": {
+        "complete_quartets": 1280,
+        "correct_views": 5120,
+        "tied_views": 0
+      },
+      "linear": {
+        "complete_quartets": 0,
+        "correct_views": 2153,
+        "tied_views": 0
+      },
+      "silu": {
+        "complete_quartets": 1280,
+        "correct_views": 5120,
+        "tied_views": 0
+      }
+    },
+    "second_cue_1_over_32": {
+      "explicit_silu_witness": {
+        "complete_quartets": 1280,
+        "correct_views": 5120,
+        "tied_views": 0
+      },
+      "linear": {
+        "complete_quartets": 0,
+        "correct_views": 2518,
+        "tied_views": 0
+      },
+      "silu": {
+        "complete_quartets": 9,
+        "correct_views": 2846,
+        "tied_views": 0
+      }
+    },
+    "shared_scale_1_over_8": {
+      "explicit_silu_witness": {
+        "complete_quartets": 1280,
+        "correct_views": 5120,
+        "tied_views": 0
+      },
+      "linear": {
+        "complete_quartets": 0,
+        "correct_views": 2431,
+        "tied_views": 0
+      },
+      "silu": {
+        "complete_quartets": 0,
+        "correct_views": 2560,
+        "tied_views": 0
+      }
+    },
+    "shared_scale_8": {
+      "explicit_silu_witness": {
+        "complete_quartets": 1280,
+        "correct_views": 5120,
+        "tied_views": 0
+      },
+      "linear": {
+        "complete_quartets": 0,
+        "correct_views": 2428,
+        "tied_views": 0
+      },
+      "silu": {
+        "complete_quartets": 1234,
+        "correct_views": 5073,
+        "tied_views": 0
+      }
+    }
+  },
+  "cpu_dtype": "float64",
+  "holdout_quartets_per_seed": 256,
+  "lr": 0.03,
+  "optimizer": "AdamW",
+  "protocol": "kam-silu-magnitude-transfer-v1",
+  "results": {
+    "731201": {
+      "holdout": {
+        "first_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6651340598606208,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 4,
+            "correct_views": 573,
+            "nll": 0.9514291909909833,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "in_range": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.2227564992116226,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 497,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.0027205075265693632,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "second_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6648727709845991,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599452,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 563,
+            "nll": 0.946431995941732,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_1_over_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6752177746000638,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 386,
+            "nll": 0.6931471805599453,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 1.7017412172878368,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 5.587262886771923e-05,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 242,
+            "correct_views": 1009,
+            "nll": 0.09897189100246459,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        }
+      },
+      "train_loss": {
+        "linear": {
+          "0": 0.7369062959619049,
+          "32": 0.6931487857937826,
+          "128": 0.6931471806760909,
+          "256": 0.6931471805599461,
+          "512": 0.6931471805599453
+        },
+        "silu": {
+          "0": 0.6710228364825571,
+          "32": 0.37999152974042216,
+          "128": 0.015348338317645772,
+          "256": 0.005362950071770205,
+          "512": 0.0021273148735012227
+        }
+      }
+    },
+    "731211": {
+      "holdout": {
+        "first_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6640852155276309,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 502,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 5,
+            "correct_views": 586,
+            "nll": 0.7926606410302084,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "in_range": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.21173855355616555,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 293,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.00233337981810488,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "second_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6639442053853346,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 501,
+            "nll": 0.6931471805599453,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 559,
+            "nll": 0.9686745818443405,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_1_over_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6745685364974893,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 1.4567235261853764,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 3.71697914859672e-05,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 470,
+            "nll": 0.6931471805599453,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 251,
+            "correct_views": 1019,
+            "nll": 0.02702194673448996,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        }
+      },
+      "train_loss": {
+        "linear": {
+          "0": 0.7229090808286305,
+          "32": 0.6934563929578235,
+          "128": 0.6931471875707673,
+          "256": 0.6931471805599605,
+          "512": 0.6931471805599453
+        },
+        "silu": {
+          "0": 0.6914467346473797,
+          "32": 0.29123023204885495,
+          "128": 0.018071239502623015,
+          "256": 0.006600381456161271,
+          "512": 0.0026437132728826004
+        }
+      }
+    },
+    "731221": {
+      "holdout": {
+        "first_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6652490959896185,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599452,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 585,
+            "nll": 0.8675361651604026,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "in_range": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.21987443407872426,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 397,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.0024331244106795113,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "second_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6650808219442844,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 481,
+            "nll": 0.6931471805599453,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 6,
+            "correct_views": 581,
+            "nll": 0.8985069165141495,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_1_over_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6754591196904645,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 509,
+            "nll": 0.6931471805599452,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 1.5692111738249426,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 3.852794741667195e-05,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 499,
+            "nll": 0.6931471805599452,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 249,
+            "correct_views": 1017,
+            "nll": 0.04134005597697006,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        }
+      },
+      "train_loss": {
+        "linear": {
+          "0": 0.7098194641601596,
+          "32": 0.6932843205877083,
+          "128": 0.6931471887871684,
+          "256": 0.6931471805599643,
+          "512": 0.6931471805599452
+        },
+        "silu": {
+          "0": 0.6862530578828487,
+          "32": 0.20740876304205008,
+          "128": 0.01870296363434784,
+          "256": 0.006926359543605135,
+          "512": 0.0027788405587242677
+        }
+      }
+    },
+    "731231": {
+      "holdout": {
+        "first_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6654306025800427,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 511,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 556,
+            "nll": 0.8663812456638091,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "in_range": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.22397498844690233,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 454,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.0038793588329991825,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "second_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6652132096697936,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 3,
+            "correct_views": 554,
+            "nll": 0.9449552717610197,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_1_over_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6754748898060262,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 1.388469201098176,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 4.954722214066961e-05,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 489,
+            "nll": 0.6931471805599453,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 241,
+            "correct_views": 1009,
+            "nll": 0.12886732303185755,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        }
+      },
+      "train_loss": {
+        "linear": {
+          "0": 0.7222630153770411,
+          "32": 0.6935417000192956,
+          "128": 0.6931471955293087,
+          "256": 0.6931471805599929,
+          "512": 0.6931471805599454
+        },
+        "silu": {
+          "0": 0.7210046144934317,
+          "32": 0.2967737606799189,
+          "128": 0.021098788151806235,
+          "256": 0.0073682700195936476,
+          "512": 0.002917885306434725
+        }
+      }
+    },
+    "731241": {
+      "holdout": {
+        "first_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6635429813886721,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599453,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 1,
+            "correct_views": 589,
+            "nll": 0.8143471904086999,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "in_range": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.21105420486137755,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.003151292024846519,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "second_cue_1_over_32": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6637041714793821,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599454,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 589,
+            "nll": 0.8166538740093379,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_1_over_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 0.6742076642700803,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 0.6931471805599452,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 0,
+            "correct_views": 512,
+            "nll": 1.4024773710920635,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        },
+        "shared_scale_8": {
+          "explicit_silu_witness": {
+            "complete_quartets": 256,
+            "correct_views": 1024,
+            "nll": 3.9102584793267846e-05,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "linear": {
+            "complete_quartets": 0,
+            "correct_views": 458,
+            "nll": 0.6931471805599452,
+            "quartets": 256,
+            "tied_views": 0
+          },
+          "silu": {
+            "complete_quartets": 251,
+            "correct_views": 1019,
+            "nll": 0.025193671457778188,
+            "quartets": 256,
+            "tied_views": 0
+          }
+        }
+      },
+      "train_loss": {
+        "linear": {
+          "0": 0.7186520360060613,
+          "32": 0.6933725376827164,
+          "128": 0.6931471815793434,
+          "256": 0.6931471805599547,
+          "512": 0.6931471805599452
+        },
+        "silu": {
+          "0": 0.7270650861322354,
+          "32": 0.3966259302389032,
+          "128": 0.02248169465759298,
+          "256": 0.008059410706304624,
+          "512": 0.0032500579823230603
+        }
+      }
+    }
+  },
+  "seeds": [
+    731201,
+    731211,
+    731221,
+    731231,
+    731241
+  ],
+  "steps": 512,
+  "train_quartets_per_seed": 256
+}
