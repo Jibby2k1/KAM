@@ -1,0 +1,11 @@
+# When exact prompt collisions rule out both-version correctness
+
+For a complete and incomplete question pair, successful generation requires an exact answer on the complete input and an exact abstention on the incomplete input. When their accepted outputs are disjoint and the observed input is identical, a deterministic decoder cannot satisfy both. The formal statement applies to token buffers or another retained representation. For a finite panel, the number of correct pairs is bounded by the number with distinct observations. Distinct observations are sufficient for selecting an exact arbitrary decoder on a single pair. [Lean evidence-collision proof](EvidenceCollision.lean)
+
+Audit the frozen original and compact MuSiQue fixtures. Compare the complete input token sequences directly without inspecting model outputs. Check that the abstention word INSUFFICIENT is disjoint from every accepted exact answer under the registered normalization. Compute the resulting joint ceiling per selector and the distinctness of observations across question IDs. A high ceiling leaves room for further improvements, while a collision cannot be resolved by a later deterministic stage under the same observed information.
+
+## Frozen input audit
+
+HPG CPU job 53315464 compared 760 intact/incomplete token-buffer pairs. All were distinct. The audit covered 60 exact-deletion cases at each of 1K, 4K and 8K and 116 native cases in each of five layouts. The five layouts were original 8K, four native first passages, blind BM25 top four, the available-support ceiling and conditioned top four. The measured bound on joint deterministic correctness from token equality is 100% for every layout. No observed prompt belonged to two different question IDs.
+
+The result removes exact prompt identity as an explanation for the low joint accuracy. It leaves open collisions or weak margins in a reader's retained hidden representation. The oracle in the theorem has access to the accepted output sets, so its attainability result quantifies representational capacity on the finite panel. [Numeric collision audit](../../results/general_benchmarks_evidence_loss/compact-input-collision-audit.json) · [Audit source](../../scripts/audit_kam_compact_input_collisions.py)
