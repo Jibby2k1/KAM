@@ -1,0 +1,29 @@
+# Reading the KAM Lean proofs
+
+These four examples show what the proofs guarantee and what an experiment must supply. Each example links to its exact statement. The full index gives the scope and axiom audit for every module. [Formal verification index](FORMAL_VERIFICATION.md)
+
+## 1. Why an interaction can beat an affine ranker
+
+Let two independent cues be $x,y \in \{-1,+1\}$. A binder must rank key A above key B when the cues agree, and reverse that ranking when they disagree. The desired sign is $xy$. With two fixed keys and an additive cue representation, the difference of affine scores has the form $g(x,y)=ax+by+c$.
+
+If $g(1,1)>0$ and $g(-1,-1)>0$, their sum gives $2c>0$. If $g(1,-1)<0$ and $g(-1,1)<0$, their sum gives $2c<0$. Four strict successes are impossible. The score $g(x,y)=x+y-1$ gets three right. The score $xy$ gets all four right.
+
+A second proof verifies a bias-free SiLU construction at arbitrary real cue strengths. Set $\psi(t)=\operatorname{SiLU}(t)+\operatorname{SiLU}(-t)$. This is an even function that strictly increases with $|t|$. Since $(x+y)^2-(x-y)^2=4xy$, the difference $\psi(x+y)-\psi(x-y)$ has the sign of $xy$. This construction uses four SiLU units. The result applies to the stated cue representation. A pretrained encoder that already exposes the product as a feature can make the same binding affine in that feature space. [Sharp affine bound](EvidenceBinding.lean) · [SiLU witness and margin](SiLUBinding.lean)
+
+## 2. When a second read adds capability
+
+Suppose a pointer identifies one of four memory addresses, and the addressed value is an independent fair bit. A fixed mask can read one of those four payload addresses. On a hit, it can recover the bit. On a miss, the specified observations are indistinguishable between payloads zero and one. The best expected accuracy is therefore $1/4+(3/4)(1/2)=62.5\%$. Lean proves the corresponding sharp bound for arbitrary hit probability and equally likely payload labels.
+
+An adaptive second read can follow the pointer to the payload. This result applies to a fixed partial mask and the specified memory observations. The data-dependent protected reader must be measured for its actual hit distribution and what it can infer from the retained representations. [Two-read separation](RoutingDepth.lean) · [Expected accuracy bound](FixedMaskRisk.lean)
+
+## 3. What exact cached reading preserves
+
+A 16-token projected key group becomes eligible only when the entire group lies in the causal prefix. The actual protected policy uses the first query in each 32-token tile. It can reuse the group's completed proxy and the current tile's deterministic route. Lean proves the cache invariant by induction over one-token updates, including initialization partway through a tile. The invariant gives the same active route and causal output as full prefill for common projected inputs and exact reads.
+
+The HPG controlled probe supplied the same projected BF16 tensors to both paths. Protected attention matched all 67,108,864 checked values. The integrated reader independently formed its projected tensors, changed some block selections and missed the token fidelity gate. These measurements isolate different assumptions in the proof. [Exact cache invariant](CachedRouting.lean) · [Controlled GPU result](DECODE_LAYER_ATTRIBUTION.md#hpg-attribution)
+
+## 4. How a conditional result can support generalization or convergence
+
+A logit-order claim can transfer when the original winning score has enough margin. For example, if its lead is 0.30 logits and the change in every score lies within an interval of width 0.15, the winner remains unique. The same interval bounds the change in per-token loss by 0.15. Averaging per-token error budgets gives a multiplicative perplexity bound. HPG has to estimate or certify the error intervals for the target execution. A separate theorem makes the same point for hard route selection. [Token and perplexity stability](SoftmaxStability.lean) · [Hard-route margin](HardRouterStability.lean)
+
+In the scalar training model, every signed strength is fixed and positive and the optimizer updates only their common scalar with exact gradient descent. The derivative has a fixed improving sign and the scalar eventually reaches any finite requested margin. The proof also supplies an inverse-step loss bound for direct scalar logistic optimization. The learned adapter updates many shared weights with AdamW, so its full trajectory remains an empirical question. [Scalar and finite-panel convergence](EvidenceLoss.lean)
