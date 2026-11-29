@@ -334,3 +334,9 @@ Cached group means and tile routes preserved all audited layer outputs and reduc
 
 
 The complete cache comparison missed the locked vocabulary parity gate at all four shapes. Quantify projected-state differences and shortlist switches by layer at a frozen input width. Keep the unchanged full prefill as the reference before any integrated latency claim. [Integrated cache result](FULL_CACHED_PROTECTED_DECODE.md#integrated-result)
+
+The blinded block overlay improved coverage in both MuSiQue placements, with a reliable answer gain only in the earlier condition. Exact annotated distant coverage also fell below the default reader in point estimate. Prioritize joint composition after evidence selection. Compare compact reading and an original long-context control before changing the learned route objective again. [Blind and annotated insertion](BLIND_BLOCK_HYBRID.md#matched-hpg-results)
+
+Matched paired answerability supervision missed its locked absolute and pointwise superiority gates. Test training on the actual generated answer and rejection strings, with matched both-context exposures and an answer-only format control. Carry fixed intact EM and exact missing-context rejection alongside the same-question joint score. [Paired ranking outcome](PAIRED_SUFFICIENCY_LOSS.md#matched-hpg-results) · [Candidate-free outcome](CANDIDATE_FREE_DELETION.md#matched-hpg-results) · [Direct supervision protocol](ANSWER_ABSTENTION_FIT.md)
+
+With identical projected inputs the protected cache matched all model-layer outputs. The full integrated probe found key and value differences at layer zero and 1,154 changed route memberships. Measure whether preserving the reference selection restores vocabulary fidelity to quantify the downstream role of these hard decisions. [Layer attribution](DECODE_LAYER_ATTRIBUTION.md#hpg-attribution)

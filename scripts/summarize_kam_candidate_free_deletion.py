@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from kam_adapter_preservation import SEEDS,digest
-from kam_evidence_loss import ARMS, OBJECTIVES
+from summarize_kam_evidence_loss import ARMS, OBJECTIVES
 from kam_math_kl_protocol import write_json
 from kam_paired_evidence_metrics import continuous_interval
 from prepare_kam_candidate_free_deletion import COMPACT_WIDTH,DECODE_CAP,PROTOCOL,WIDTHS

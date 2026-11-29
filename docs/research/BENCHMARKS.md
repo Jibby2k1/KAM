@@ -499,3 +499,11 @@ Generalization is the score on a specified held-out condition, such as new artic
 | [Radial training](../../reports/nonlinear_retrieval_natural/RADIAL_CURRICULUM_CAPTURE.md), B200, 19,200 updates | Eager → CUDA Graph, **159.38 → 30.04 s** excluding setup | Complete optimizer trajectories matched under tested deterministic settings |
 
 Latency p50 and p95 describe typical and tail requests. Throughput measures completed requests or processed tokens per second. Compare at the same workload, hardware, context length and quality target. [Serving and training details](RESULTS.md)
+
+### Grounded generation and cached-decoder checkpoint
+
+The frozen clean MuSiQue 8K free-generation panel showed higher protected intact exact match with endpoint supervision, from **4.63% to 15.74%**, and lower edited rejection, from **82.41% to 48.15%**. Correct on both versions moved from **0.93% to 2.78%** and missed the primary gate. The same clean pairs at 1K gave 30.56 → 33.33% intact EM. [Generation transfer](CANDIDATE_FREE_DELETION.md#matched-hpg-results) · [Compact transfer](CANDIDATE_FREE_COMPACT.md#hpg-readout)
+
+Three-seed explicit paired answerability training reached **58.89%** rank on the 8K late exact-deletion holdout, below the 60% gate and the **62.22%** pointwise arm. On the more distant MuSiQue retrieval panel, blind BM25 insertion moved head coverage from **7.04% to 65.39%** and mirrored accuracy from **57.29% to 55.73%**. Annotated 100% coverage also scored 55.73%. [Matched paired training](PAIRED_SUFFICIENCY_LOSS.md#matched-hpg-results) · [Blind block insertion](BLIND_BLOCK_HYBRID.md#matched-hpg-results)
+
+The protected decode cache reproduced **67.1 million** layer output values with fixed BF16 projected inputs in the integrated diagnostic. Full incremental evaluation changed **7.04%** of protected head-by-tile route memberships. [Cache attribution](DECODE_LAYER_ATTRIBUTION.md#hpg-attribution)
