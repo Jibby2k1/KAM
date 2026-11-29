@@ -37,3 +37,38 @@ The timing includes model execution and greedy selection from GPU-resident token
 The exact `INSUFFICIENT` rejection is case-sensitive after trimming surrounding whitespace. Report that rate on the native unanswerable cases, the same action on supported cases as false abstention, and the publisher's answer F1 separately. The native comparison covers the frozen 384-paper panel. The edited evidence-replacement and active-prefix comparisons have independent input requirements.
 
 The successful HPG pilot used eight official development papers outside the frozen panel. All **4,104,192** checked first-token logits were identical after future tokens changed. On synthetic ragged 512- and 8,192-position buffers, the protected regions matched the ordinary sparse reference at every checked BF16 value. The dense regions matched separately evaluated Flash with maximum absolute error **0.00390625**. These checks preceded release of the held-out jobs. [Causal response-window reference](ResponseTailWindow.lean)
+
+## Completed matched HPG results
+
+All 384 frozen papers were evaluated under all four readers at each of the three seeds. The prompts ranged from 1,180 to 8,001 tokens with a median of 4,766. Answer F1 is the publisher's score on a 0–100 scale. The supported columns use 256 papers, with 128 papers in each evidence-depth stratum. Native exact abstention uses the separate 128 unanswerable papers. [Paired summary](../../results/general_benchmarks_evidence_loss/qasper-open-summary.json) · [77 hashed numeric receipts](../../results/general_benchmarks_evidence_loss/qasper-open-outcomes.json.gz) · [Reproduction script](../../scripts/summarize_kam_qasper_open_answer.py)
+
+| Reader | Supported answer F1 | Supported EM | Native exact abstention | Supported false abstention | Overall answer F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Protected | 14.60 | 0.52% | 71.88% | 47.40% | 33.69 |
+| 32-query Flash | 28.54 | 4.30% | 60.94% | 24.22% | 39.34 |
+| 256-query Flash | 29.66 | 5.47% | 59.38% | 22.79% | 39.56 |
+| Full Flash | 29.47 | 5.47% | 61.46% | 20.96% | 40.13 |
+
+| Reader | First token p50 | First token p95 | Whole batch p50 | Whole batch p95 | Subsequent step p50 | Peak incremental |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Protected | 1,021 ms | 1,527 ms | 16.33 s | 34.69 s | 1,020 ms | 3.63 GiB |
+| 32-query Flash | 1,028 ms | 1,535 ms | 22.17 s | 36.84 s | 1,027 ms | 3.63 GiB |
+| 256-query Flash | 1,030 ms | 1,543 ms | 20.52 s | 36.99 s | 1,031 ms | 3.63 GiB |
+| Full Flash | 1,082 ms | 1,679 ms | 21.71 s | 38.03 s | 1,083 ms | 3.63 GiB |
+
+![Supported answer F1, native exact abstention, and first-token p50 and p95 for the four QASPER readers](../../results/general_benchmarks_evidence_loss/qasper-open-results.png)
+
+The 256-query window improved supported answer F1 over protected by **15.05 points [12.21, 18.07]**, with per-seed gains of 16.73, 12.83 and 15.61 points. Native exact abstention fell **12.50 points [−17.97, −7.29]**, missing the five-point noninferiority bound. Its paired median first-token latency was **4.83% lower than full Flash [4.15%, 5.45%]**, just short of the 5% target. The full decision therefore failed on abstention and latency even though it passed every answer F1 criterion. Intervals resample papers within the frozen strata, or matched batches for latency, conditional on the three fitted seeds.
+
+The 32-query window improved F1 by **13.93 points [11.24, 16.77]** over protected and reduced first-token latency by **5.12% [4.38%, 5.75%]** versus full Flash. Its F1 was 0.93 points below full Flash [−2.59, +0.73]. The 256-query gain over 32 queries was only **1.12 points [−0.10, 2.37]** and the F1 difference versus full Flash was **+0.19 points [−1.34, 1.70]**. The paired median first-token savings of 32 and 256 queries versus Flash increased from **2.69% and 2.57%** in buffers through 4K to **7.81% and 7.39%** in buffers above 6K. These width bands are descriptive.
+
+For the 256-query window, responses that switched from exact abstention to an answer contributed **10.67** of the **15.05** F1 points. The cases where neither reader used the abstention marker contributed **4.97** points, and switches in the opposite direction cost **0.59** points. Protected reached the 24-token cap in 12.59% of presentations, versus 20.92%, 22.66% and 23.61% for the two windows and full Flash. This changes how many uncached forward steps a batch executes and helps explain the latency difference between first token and whole batch. Native answerability and the separate evidence-replacement intervention address different questions.
+
+| Supported cohort | Papers | Protected F1 | 32-query F1 | 256-query F1 | Full Flash F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Single mapped paragraph | 128 | 16.98 | 32.29 | 32.81 | 31.99 |
+| Multiple mapped paragraphs | 128 | 12.23 | 24.79 | 26.50 | 26.94 |
+| Extractive annotations | 194 | 14.58 | 31.84 | 33.03 | 32.59 |
+| Abstractive annotations | 62 | 14.70 | 18.21 | 19.12 | 19.69 |
+
+HiPerGator completed all 72 shards on RTX PRO 6000 GPUs using the Bala and UF-DSI queues. The campaign reached ten concurrent workers. Every shared Bala allocation sample was at or below two GPUs. One pending Bala shard was released and evaluated on UF-DSI under the same protocol. [Job and cap receipts](../../results/general_benchmarks_evidence_loss/qasper-open-scheduling.json)

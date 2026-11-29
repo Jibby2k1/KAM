@@ -109,6 +109,8 @@ def main(args):
     path = work / "scheduler.json"
     allocation, cpus = queue_status()
     active = active_shards()
+    pending = Counter(account for _, account, state in active.values() if state == "PENDING")
+    occ = Counter(account for _, account, state in active.values() if state != "PENDING")
     scheduler = json.loads(path.read_bytes()) if path.exists() else {"submissions": [], "released": []}
     if allocation["bala1s"] > LIMITS["bala1s"]:
         affected = sorted((job for job, account, state in active.values() if account == "bala1s"
@@ -120,11 +122,20 @@ def main(args):
                 scheduler["released"].append(job)
         if affected:
             save(path, scheduler)
+    # A shard can start between the shared and per-job queries. Including both snapshots
+    # prevents that race from admitting a third Bala task while two are already allocated.
+    bala_spare = max(0, LIMITS["bala1s"] - max(allocation["bala1s"], occ["bala1s"]))
+    pending_excess = max(0, pending["bala1s"] - bala_spare)
+    queued_bala = sorted((job for job, account, state in active.values()
+                          if account == "bala1s" and state == "PENDING"), reverse=True)
+    for job in queued_bala[:pending_excess]:
+        if job not in scheduler["released"]:
+            slurm("scancel", "--state=PENDING", job)
+            scheduler["released"].append(job)
+            save(path, scheduler)
     done = completed_shards(work)
     now = int(time.time())
     ready, blocked = admit(scheduler, done, active, now)
-    pending = Counter(account for _, account, state in active.values() if state == "PENDING")
-    occ = Counter(account for _, account, state in active.values() if state != "PENDING")
     print(json.dumps({"time": datetime.now().astimezone().isoformat(timespec="seconds"),
                       "shared_allocated": {a: allocation[a] for a in LIMITS}, "active": dict(occ),
                       "pending": dict(pending), "done": len(done), "ready": len(ready),
@@ -132,7 +143,7 @@ def main(args):
     if not args.submit or blocked or not (work / "dev-731201.json").is_file():
         return
     for account in ("uf-dsi", "uf-sps", "bala1s"):
-        slots = LIMITS[account] - allocation[account]
+        slots = LIMITS[account] - max(allocation[account], occ[account])
         if account != "bala1s":
             slots = min(slots, (128-cpus[account])//4)
         selected = ready[:max(0, slots-pending[account])]

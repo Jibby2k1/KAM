@@ -547,3 +547,16 @@ On separate 8K HotpotQA with the same balanced-generation checkpoints, the 32-qu
 A label-free A/B offset fitted on **128 separate HotpotQA questions** raised the 256-query window's both-order accuracy on the frozen 256-question test from **12.24% to 39.71%** [+23.83, +31.25 points]. Calibrated protected reached **39.19%**, 32 queries **37.63%**, and full Flash **51.04%**. Mirrored accuracy was unchanged in all four readers. [Held-out calibration and linked strata](RESPONSE_WINDOW_ANSWER_ORDER.md#held-out-calibration-result)
 
 On the original 20-passage MuSiQue input, the 256-query Flash window reached **16.09% intact EM and 6.61% joint**, versus **6.32% and 3.45% protected**. Its **4.31-point [−0.28, 8.85]** intact increment over 32 queries missed the locked criterion. First-token latency was **7.63% below full Flash** by paired median. [Native full-list confirmation](RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-native-full-list-confirmation)
+
+### QASPER native open-answer reading
+
+All four readers scored **384 frozen papers** with three balanced-generation Llama-3 8B adapters. Supported F1 uses 256 papers and exact abstention uses 128 native unanswerable papers. The first-token timings use warmed HPG batches of four.
+
+| Reader | Supported F1 | Native exact abstention | Supported false abstention | First-token p50 / p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Protected | 14.60 | 71.88% | 47.40% | 1,021 / 1,527 ms |
+| 32-query Flash | 28.54 | 60.94% | 24.22% | 1,028 / 1,535 ms |
+| 256-query Flash | 29.66 | 59.38% | 22.79% | 1,030 / 1,543 ms |
+| Full Flash | 29.47 | 61.46% | 20.96% | 1,082 / 1,679 ms |
+
+The 256-query window gained **15.05 F1 points [12.21, 18.07]** over protected and lost **12.50 points [7.29, 17.97]** of native abstention. It missed the abstention guardrail and its **4.83%** paired first-token savings versus full Flash fell just short of 5%. The 32-query window saved **5.12%** and its F1 interval versus full Flash spanned zero. [Full results, generation timing, and paired receipts](QASPER_OPEN_ANSWER_WINDOW.md#completed-matched-hpg-results)

@@ -119,6 +119,21 @@ def quality_summary(cases, data):
                            "paired": {f"{a}_minus_{b}": {key: contrasts(compact[a][key]-compact[b][key], cohorts[keep])
                                                             for key in ("answer_f1", "answer_em", "abstained")}
                                       for a, b in COMPARISONS}}
+        if section == "supported":
+            base = compact["protected"]
+            transitions = {}
+            for mode in READERS[1:]:
+                other = compact[mode]
+                delta = other["answer_f1"] - base["answer_f1"]
+                parts = {}
+                for before in (0, 1):
+                    for after in (0, 1):
+                        mask = (base["abstained"] == before) & (other["abstained"] == after)
+                        parts[f"{before}_to_{after}"] = {"seed_papers": int(mask.sum()),
+                                                         "contribution": float(np.where(mask, delta, 0).mean())}
+                assert np.isclose(sum(p["contribution"] for p in parts.values()), delta.mean())
+                transitions[mode] = parts
+            result[section]["abstention_transitions_vs_protected"] = transitions
     return result
 
 
@@ -138,7 +153,19 @@ def timing_summary(timing):
                         "generation_max_incremental_bytes": int(fields["generation_peak_bytes"].max())}
     paired = {f"{a}_minus_{b}": {key: latency_ratios(values[a][key]/values[b][key])
                                  for key in ("first_seconds", "generation_seconds")} for a, b in COMPARISONS}
-    return {"batches_per_seed": len(timing[SEEDS[0]]), "summary": report, "paired": paired}
+    width = np.asarray([batch["buffer_width"] for batch in timing[SEEDS[0]]])
+    assert all([batch["buffer_width"] for batch in timing[seed]] == width.tolist() for seed in SEEDS)
+    bands = {"through_4k": width <= 4096, "over_4k_through_6k": (width > 4096) & (width <= 6144),
+             "over_6k_through_8k": width > 6144}
+    width_results = {}
+    for name, keep in bands.items():
+        if keep.any():
+            first = {mode: fields["first_seconds"][:, keep] for mode, fields in values.items()}
+            width_results[name] = {"batches_per_seed": int(keep.sum()),
+                                   "first_p50": {mode: float(np.median(panel)) for mode, panel in first.items()},
+                                   "paired_first_relative_change": {
+                                       f"{a}_minus_{b}": float(np.median(first[a]/first[b])-1) for a, b in COMPARISONS}}
+    return {"batches_per_seed": len(width), "summary": report, "paired": paired, "width_bands": width_results}
 
 
 def summarize(work, manifest):
