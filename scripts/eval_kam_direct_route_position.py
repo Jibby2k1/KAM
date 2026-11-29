@@ -31,9 +31,7 @@ class FixedPositionAttention(CoverageAttention):
 
 
 @torch.inference_mode()
-def run(root,source,work,index):
-    assert torch.cuda.get_device_name() == GPU
-    name,keys,adapter,model,stack,projection,attention = load_updated(root,source,work,index,FixedPositionAttention)
+def score_positions(work,keys,model,stack,projection,attention,policies):
     folder=work/"direct-route-position"
     path=folder/"manifest.json"
     fixture=read(path)
@@ -42,7 +40,6 @@ def run(root,source,work,index):
     assert fixture["training_annotation_sha256"]==keys["bridge_sha256"]
     attention.pin=fixture["static_block_pin"]
     attention.pin_span=torch.tensor([[attention.pin,attention.pin+1]]*2,device="cuda",dtype=torch.int32)
-    policies=("protected","static-pin") if keys["objective"]==OBJECTIVES[0] else ("protected",)
     results={}
     with attention.installed():
         for width in WIDTHS:
@@ -65,16 +62,25 @@ def run(root,source,work,index):
                         attention.hits={}
                         positives=case["bridge_blocks"][spot]
                         assert min(positives)>0 and max(positives)<width//64-2
-                        attention.positives=torch.tensor(positives,device="cuda")
+                        attention.positives=torch.tensor(positives,device="cuda") if policy != "flash" else None
                         accuracy.extend(retrieval_score(model,stack,projection,{"retrieval":pair},context=width))
-                        assert set(attention.hits)==set(LAYERS)
-                        hits.append({"id":case["id"],"fractions":attention.hits})
+                        if policy != "flash":
+                            assert set(attention.hits)==set(LAYERS)
+                            hits.append({"id":case["id"],"fractions":attention.hits})
                         attention.positives=None
                     outcomes[spot]={"retrieval":accuracy,"hits":hits}
                 reports[policy]=outcomes
             results[str(width)]=reports
+    return {"fixture_sha256":digest(path),"outcomes":results}
+
+
+def run(root,source,work,index):
+    assert torch.cuda.get_device_name() == GPU
+    name,keys,adapter,model,stack,projection,attention = load_updated(root,source,work,index,FixedPositionAttention)
+    policies=("protected","static-pin") if keys["objective"]==OBJECTIVES[0] else ("protected",)
+    scores=score_positions(work,keys,model,stack,projection,attention,policies)
     write_json(work/f"direct-position-eval-{name}.json",keys | {
-        "protocol":PROTOCOL,"adapter_sha256":adapter,"fixture_sha256":digest(path),"outcomes":results})
+        "protocol":PROTOCOL,"adapter_sha256":adapter} | scores)
 
 
 if __name__ == "__main__":

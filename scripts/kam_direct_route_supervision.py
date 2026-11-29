@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Add direct block supervision to the matched protected sparse adapter continuation."""
 import argparse
+from hashlib import sha256
 import math
 from pathlib import Path
 from time import perf_counter
@@ -22,6 +23,7 @@ from kam_route_supervision_protocol import LAYERS, OBJECTIVES, ROUTE_WEIGHT
 from kam_sparse_adapter_training import KL, STEPS, WARMUP, WIDTHS, SparseTrainingAttention, identity, optimizer_state, step_loss
 from prepare_kam_evidence_loss import LOSS_WEIGHT, PROTOCOL as ENDPOINT_PROTOCOL, read
 from prepare_kam_long_sparse import load_locked_tokenizer
+from prepare_kam_route_position_training import PROTOCOL as POSITION_TRAIN_PROTOCOL, SHIFTS, reorder
 from probe_kam_route_gradients import final_tile_proxy
 from train_kam_pretrained import save
 
@@ -54,7 +56,7 @@ class CoverageAttention(WindowAttention):
         return super().forward(module, q, k, v, mask, dropout, scaling, **kwargs)
 
 
-def choice_targets(work, seed):
+def choice_targets(work, seed, placement=None):
     evidence, fixture, exposure = evidence_schedule(work, seed)
     audit = work / "bridge-block-audit.json"
     labels = read(audit)
@@ -63,17 +65,32 @@ def choice_targets(work, seed):
     order = sorted(questions, key=lambda q: stable(f"{ENDPOINT_PROTOCOL}:{seed}:{q}"))
     assert len(order) == evidence.size(0) == STEPS
     keys = [[b for b in questions[q]["blocks"] if b > 0] for q in order]
+    if placement is not None:
+        assert placement["protocol"] == POSITION_TRAIN_PROTOCOL and placement["source_manifest_sha256"] == fixture
+        assert placement["source_bridge_labels_sha256"] == digest(audit)
+        assert placement["source_inputs_sha256"] == digest(work / "evidence-inputs.json")
+        positions = placement["placement_by_seed"][str(seed)]
+        assert set(positions) == set(order) and set(positions.values()) == set(SHIFTS)
+        schedules, keys = [], []
+        for q, pair in zip(order, evidence.tolist(), strict=True):
+            span = placement["positions"][q]
+            shift = positions[q]
+            schedules.append([reorder(p, span["span"], shift) for p in pair])
+            keys.append(sorted({(i+shift)//BLOCK for hits in span["mentions"] for i in hits} - {0}))
+        evidence = torch.tensor(schedules, dtype=evidence.dtype)
+        exposure = sha256(evidence.numpy().tobytes()).hexdigest()
     assert all(k and max(k) < WIDTHS[0] // BLOCK - 1 for k in keys)
     return evidence, [torch.tensor(k, device="cuda") for k in keys], fixture, exposure, digest(audit)
 
 
-def train(root, source, work, index, pilot=False, *, head_budget=False):
+def train(root, source, work, index, pilot=False, *, head_budget=False, position_train=False):
+    assert not (head_budget and position_train)
     seed, objective = (HEAD_BUDGET_RUNS if head_budget else RUNS)[index]
     if head_budget:
         protocol, prefix = HEAD_BUDGET_PROTOCOL, "head-budget"
         weight, heads = HEAD_BUDGET_RECIPES[objective]
     else:
-        protocol, prefix = PROTOCOL, "direct"
+        protocol, prefix = (POSITION_TRAIN_PROTOCOL, "position") if position_train else (PROTOCOL, "direct")
         weight = ROUTE_WEIGHT if objective == OBJECTIVES[1] else 0.
         heads = None
     assert torch.cuda.get_device_name() == GPU
@@ -98,12 +115,16 @@ def train(root, source, work, index, pilot=False, *, head_budget=False):
     assert saved_teacher["identity"] == original and teacher_receipt["sha256"] == tea_sha
     tape = saved_teacher["tape"].cuda()
     del saved_teacher
-    evidence, bridge, fixture, exposure, bridge_sha = choice_targets(work, seed)
+    placement_path = work / "route-position-training.json"
+    placement = read(placement_path) if position_train else None
+    evidence, bridge, fixture, exposure, bridge_sha = choice_targets(work, seed, placement)
     signature = original | {"protocol": protocol, "objective": objective, "route_weight": weight,
         "bridge_sha256": bridge_sha, "evidence_manifest_sha256": fixture, "evidence_exposure_sha256": exposure,
         "teacher_sha256": tea_sha, "peak_lr": PEAK_LR, "lm_kl": KL, "endpoint_weight": LOSS_WEIGHT}
     if head_budget:
         signature["auxiliary_query_head_budget"] = heads
+    if position_train:
+        signature["position_plan_sha256"] = digest(placement_path)
     name = f"{seed}-{objective}" + ("-pilot" if pilot else "")
     restart = work / f"{prefix}-restart-{name}.pt"
     params, outer = optimizer_state(model, stack)
@@ -183,17 +204,20 @@ def annotate(root, holdout):
     write_json(holdout / "bridge-targets.json", {"protocol": PROTOCOL, "manifest_sha256": digest(manifest), "targets": targets})
 
 
-def load_updated(root, source, work, index, attention_type=CoverageAttention, *, head_budget=False):
+def load_updated(root, source, work, index, attention_type=CoverageAttention, *, head_budget=False, position_train=False):
+    assert not (head_budget and position_train)
     seed, objective = (HEAD_BUDGET_RUNS if head_budget else RUNS)[index]
     name = f"{seed}-{objective}"
-    prefix = "head-budget" if head_budget else "direct"
+    prefix, protocol = ("head-budget", HEAD_BUDGET_PROTOCOL) if head_budget else ("direct", PROTOCOL)
+    if position_train:
+        prefix, protocol = "position", POSITION_TRAIN_PROTOCOL
     path = work / f"{prefix}-adapter-{name}.pt"
     saved = torch.load(path, map_location="cpu", weights_only=True)
     receipt = read(work / f"{prefix}-train-{name}.json")
     assert saved["step"] == STEPS and digest(path) == receipt["adapter_sha256"]
     keys = saved["identity"]
     assert keys["seed"] == seed and keys["objective"] == objective
-    assert keys["protocol"] == (HEAD_BUDGET_PROTOCOL if head_budget else PROTOCOL)
+    assert keys["protocol"] == protocol
     model, stack, projection, _, checkpoint, attention = load(root, source, work, seed, attention_type)
     assert checkpoint == keys["source_checkpoint_sha256"] and all(receipt[k] == v for k, v in keys.items())
     stack.modules.load_state_dict(saved["adapter"])
