@@ -509,3 +509,5 @@ Three-seed explicit paired answerability training reached **58.89%** rank on the
 The protected decode cache reproduced **67.1 million** layer output values with fixed BF16 projected inputs in the integrated diagnostic. Full incremental evaluation changed **7.04%** of protected head-by-tile route memberships. [Cache attribution](DECODE_LAYER_ATTRIBUTION.md#hpg-attribution)
 
 At 4×8K, supplying the full-reference routes reduced protected decode maximum absolute logit drift from **4.875 to 1.28125** and confident mismatches from **4 to 1**, with **940/952** exact token decisions. The controlled variant still missed the original fidelity gate. [Route replay](DECODE_ROUTE_REPLAY.md#hpg-result)
+
+Across 36,928 head-query rows with a changed protected cache route, fixed-input attention probability moved **0.61% at the median** and **5.61% at p95**, with a **92.62%** maximum. Every measured value shift lay within the machine-checked norm bound. [Support-change distribution](DECODE_SUPPORT_OVERLAP.md#hpg-fixed-projection-results)
