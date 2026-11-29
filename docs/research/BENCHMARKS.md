@@ -305,6 +305,8 @@ After evidence supervision, the protected reader reached 63.67% expected single-
 
 At 8K on HPG, the protected low-margin gate cut median reader latency from 819.54 to 413.12 ms and mean latency by 33.88%. P95 rose from 820.54 to 826.52 ms. Every timed gate decision matched the archived batched results. [Live reader timing](SINGLE_PRESENTATION_CALIBRATION.md#measured-8k-hpg-latency)
 
+With the same low-margin requests, switching the swapped second pass from protected to Flash raised mirrored replay accuracy from 66.67% to 69.08% on fresh 8K HotpotQA and from 53.39% to 56.77% on 8K MuSiQue. [Matched forward-count crossover](EVIDENCE_CROSS_RUNTIME_FALLBACK.md)
+
 The disjoint lexical control scored 75.78% on fresh HotpotQA using question and endpoint text, and 92.97% with the earlier text. It reached 58.59% with earlier text on MuSiQue, compared with 77.34% supervised Flash and 54.43% supervised protected at 8K. [Lexical controls and paired held-out comparisons](ENDPOINT_SHORTCUT_BASELINE.md)
 
 On the matched 48-question intervention, supervised protected HotpotQA retained a +36.81-point advantage after removing the earlier bridge at 8K. On MuSiQue the protected 8K interaction was −0.69 points [−8.33, +6.94], while Flash earlier-bridge margin sensitivity increased by 0.154 logits [0.075, 0.238]. [Length-matched evidence edits and drift analysis](EVIDENCE_LOSS_MECHANISM.md)

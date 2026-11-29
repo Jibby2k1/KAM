@@ -1,0 +1,17 @@
+# Should the low-margin fallback switch to Flash?
+
+Use the already frozen calibrated protected reader for the first presentation and the same 25th-percentile fallback rule. The underlying checkpoint is the same protected-trained evidence-supervised model in both inference runtimes. Compare a second protected forward on the swapped order with a second Flash forward. Test Flash on both the same order and the swapped order. The same-order control isolates replacing the first prediction with a dense inference result. The swapped-order combination adds a normalized signed margin from each runtime.
+
+Estimate each runtime's slot offset and median absolute centered score on the independent first HotpotQA calibration panel. Freeze both scalars by seed and width without labels. For the mixed-runtime swapped-order condition, divide each centered directional score by its own runtime scale and sum. Score the fresh 256-question 8K HotpotQA panel and the 128-question MuSiQue panel at 4K and 8K under uniformly randomized first order. All gated variants route exactly the same first-pass requests. Report the paired difference and the shared fallback count. Equal forward counts give a replay work comparison. A dense second pass has its own wall cost.
+
+## Held-out replay
+
+| Panel | Width | Flash second-pass rate | Protected swapped | Flash same order | Flash swapped |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Fresh HotpotQA | 8K | 29.88% | 66.67% | 68.29% | **69.08%** |
+| MuSiQue | 4K | 44.27% | 74.87% | **78.91%** | 78.65% |
+| MuSiQue | 8K | 30.08% | 53.39% | 56.64% | **56.77%** |
+
+Relative to the protected swapped second pass, the mixed Flash swapped score improved on all three panels and in all three measured seeds. Its mean paired gains were +2.41 points [0.65, 4.23] on fresh 8K HotpotQA, +3.78 [1.55, 6.17] on 4K MuSiQue, and +3.39 [1.03, 5.81] on 8K MuSiQue. The Flash same-order control also improved the two MuSiQue panels. Its fresh HotpotQA interval includes zero. The gain therefore does not depend entirely on mirroring, although the swapped condition is a useful fixed policy for timing.
+
+The gated variants use the same first-pass scores and second-pass counts. The replay estimates retrieval at those counts. The mixed-runtime wall cost and tail need a separate live measurement. [Frozen replay results](../../results/general_benchmarks_evidence_loss/cross-runtime-fallback.json) · [Replay code](../../scripts/analyze_kam_cross_runtime_fallback.py)
