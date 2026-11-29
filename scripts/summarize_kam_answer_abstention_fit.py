@@ -53,6 +53,36 @@ def receipts(work,manifest):
     return keys, records, hashes
 
 
+def fit_audit(work):
+    manifest=work/"answer-abstention-fit"/"manifest.json"
+    _,fit,hashes=receipts(work,manifest)
+    for arm in OBJECTIVES:
+        path=work/f"answer-abstention-train-{SEEDS[0]}-{arm}-pilot.json"
+        pilot=read(path)
+        reference=fit[SEEDS[0],arm]
+        hashes[path.stem]=digest(path)
+        assert all(pilot[k]==reference[k] for k in MATCHED)
+        assert pilot["coefficients"]==COEFFICIENTS[arm]
+        assert [r["step"] for r in pilot["history"]]==[1,2,3]
+        assert {r["width"] for r in pilot["history"]}=={4096,8192}
+    values={}
+    probe_steps=(32,64,96,128)
+    for arm in OBJECTIVES:
+        cells=[fit[seed,arm] for seed in SEEDS]
+        assert all(row["steps"]==128 and row["training_width"]==4096 for row in cells)
+        sec=[row["history"][-1]["seconds"] for row in cells]
+        # One 4K LM input and two supervised views, 64 steps at each view width.
+        tokens=128*4096+2*64*(4096+8192)
+        probes=[[p for p in r["history"] if p["step"] in probe_steps] for r in cells]
+        assert all(tuple(q["step"] for q in row)==probe_steps for row in probes)
+        values[arm]={"wall_seconds":sec,"input_tokens":tokens,"tokens_per_second":[tokens/s for s in sec],
+                     "peak_bytes":[r["peak_bytes"] for r in cells],
+                     "mean_probed_training_losses":{key:float(np.mean([[q[key] for q in p] for p in probes]))
+                                                     for key in ("answer_ce","abstain_ce","lm","kl")}}
+    return {"protocol":PROTOCOL,"fit_fixture_sha256":digest(manifest),"probe_steps":probe_steps,
+            "raw_sha256":hashes,"training":values}
+
+
 def split_policy_receipts(path, policies):
     if path.is_file():
         yield path, None
@@ -177,5 +207,10 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     parser.add_argument("--native",action="store_true")
     parser.add_argument("--protected-only",action="store_true")
+    parser.add_argument("--fit-audit",action="store_true")
     argv=parser.parse_args()
-    write_json(argv.output,summarize(argv.work,native=argv.native,protected_only=argv.protected_only))
+    if argv.fit_audit:
+        assert not argv.native and not argv.protected_only
+        write_json(argv.output,fit_audit(argv.work))
+    else:
+        write_json(argv.output,summarize(argv.work,native=argv.native,protected_only=argv.protected_only))
