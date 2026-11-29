@@ -345,6 +345,8 @@ At fixed 8K shortlist support, moving five points of probability mass to the kno
 
 At a **1,536-token bridge displacement** on 64 native MuSiQue questions, 8K protected hit rate was **3.72% → 63.04%** after varying training positions (+59.32 points [57.93, 60.70]). Against varied endpoint-only, adding route supervision reduced accuracy **55.21% → 43.23%** (−11.98 [−19.75, −3.45]). Flash inference on the same weights also declined. [Cross-corpus position transfer](MUSIQUE_ROUTE_POSITION_TRANSFER.md#matched-hpg-results)
 
+On the same far-position panel, combining varied placements with best-four supervision at weight 0.1 gave **32.73% bridge hits** versus 63.04% for varied all-head supervision and **54.17% protected endpoint accuracy** versus 55.21% for varied endpoint-only. Both noninferiority gates failed. Intact 2Wiki protected accuracy was 70.31% at 4K and 47.40% at 8K for the combined recipe. [Position-by-head-count factorial](POSITION_FOUR_HEAD_SUPERVISION.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

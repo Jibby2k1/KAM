@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Positivity
 
 /-!
@@ -10,6 +11,8 @@ bound treats the learned routes separately from any fixed positional pins.
 -/
 
 namespace KAM.PositionCoverage
+
+open scoped BigOperators
 
 def blockOf (width token : ℕ) : ℕ := token / width
 
@@ -48,5 +51,30 @@ theorem uniform_static_coverage_bound {I : Type*} (placements : Finset I)
       (b : ℝ) / placements.card := by
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast (static_hit_count_le_budget placements block pins distinct).trans budget
+
+noncomputable def hitScore (selected : Bool) : ℝ := if selected then 1 else 0
+
+noncomputable def contentContrast {I : Type*} (sites : Finset I) (gold foil : I → Bool) : ℝ :=
+  ∑ site ∈ sites, (hitScore (gold site) - hitScore (foil site))
+
+/-- Holding each site's selected status fixed cancels every term of the crossover. -/
+theorem static_route_has_zero_crossover {I : Type*} (sites : Finset I) (gold foil : I → Bool)
+    (fixed : ∀ i ∈ sites, gold i = foil i) : contentContrast sites gold foil = 0 := by
+  unfold contentContrast
+  exact Finset.sum_eq_zero fun i hi => by rw [fixed i hi, sub_self]
+
+/-- Positive contrast witnesses at least one selected site following the gold content. -/
+theorem positive_crossover_witnesses_content_switch {I : Type*} (sites : Finset I) (gold foil : I → Bool)
+    (positive : 0 < contentContrast sites gold foil) : ∃ i ∈ sites, gold i = true ∧ foil i = false := by
+  by_contra! absent
+  have below : contentContrast sites gold foil ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro i hi
+    cases hg : gold i <;> cases hf : foil i
+    · simp [hitScore]
+    · simp [hitScore]
+    · exact False.elim (absent i hi hg hf)
+    · simp [hitScore]
+  exact (not_lt_of_ge below) positive
 
 end KAM.PositionCoverage

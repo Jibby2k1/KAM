@@ -135,7 +135,7 @@ def freeze(archive_path, source_receipt, training_path, allowed_documents, trans
         write_json(out / "native-pairs.json", report | {"cases": cases})
 
 
-def pack(root, out):
+def pack(root, out, *, depths=DEPTHS, per_depth=PER_DEPTH):
     tokenizer, tokenizer_path = load_locked_tokenizer(root)
     source, audits = out / "native-pairs.json", out / "eligibility.json"
     data = read(source)
@@ -151,12 +151,12 @@ def pack(root, out):
                for test in row["support_checks"]):
             cases.append(row | {"excerpts": visible})
     eligible = Counter(r["depth"] for r in cases)
-    keep_per_depth = min(PER_DEPTH, *(eligible[d] for d in DEPTHS))
+    keep_per_depth = min(per_depth, *(eligible[d] for d in depths))
     write_json(out / "input-eligibility.json", {"protocol": PROTOCOL, "visible_support_by_depth": eligible,
         "eligible": keep_per_depth >= MINIMUM, "frozen_per_depth": keep_per_depth})
     if keep_per_depth < MINIMUM:
         return
-    cases = [r for depth in DEPTHS for r in [x for x in cases if x["depth"] == depth][:keep_per_depth]]
+    cases = [r for depth in depths for r in [x for x in cases if x["depth"] == depth][:keep_per_depth]]
     supports = {d for c in cases for d in c["support_ids"]}
     pool = {d["id"]: d for c in cases for field in CLASSES for d in c[field] if d["id"] not in supports}
     filler_ids = sorted(pool, key=lambda key: stable(PROTOCOL+key))
@@ -198,7 +198,8 @@ def pack(root, out):
                     assert len(tokens) == width
                     result[width].append({"id": row["id"]+"@"+status, "family": row["family"], "expected": expected, "ids": tokens})
         manifest.append({k: row[k] for k in ("id", "family", "depth", "removed_step", "shared_native_documents",
-                                              "support_ids", "support_titles")} | {"native_prefix_tokens": before,
+                         "support_ids", "support_titles", "missing_steps", "terminal_missing") if k in row}
+            | {"native_prefix_tokens": before,
             "native_document_ids": {name: [d["id"] for d in row[name]] for name in CLASSES}, "supplemental_ids": used})
     fixtures = {}
     for width, prompts in result.items():
