@@ -111,6 +111,8 @@ The corresponding finite device proof check matched **50.63 billion** BF16 hidde
 
 The first-query FP32 trace over all heads and layers showed that the dense reference on the protected execution's own projections allocated **11.36% → 6.73%** attention mass to support passages when the long prefix was added. The share of this mass kept by the actual shortlist fell **76.73% → 65.16%**. Flash went **10.50% → 8.58%** on its own projected states. The main absolute protected loss was already present in the dense reference probabilities. [Layer and head attribution](../../docs/research/COMPACT_PREFIX_MASS.md#precision-corrected-hpg-trace)
 
+The 256-query window reached **31.90%** padded 8K intact EM, up **8.33 points [2.63, 14.81]** from 32 queries. The median paired first-token overhead was **0.64%** relative to 32 queries and the latency was **7.67% lower** than Flash. On 23 independent PG-19 books, 8K perplexity was **11.924** protected, **11.879** for 32 queries, **11.588** for 256 and **10.526** for Flash. Both window sizes passed the perplexity guardrail. [Wider window and held-out book metrics](../../docs/research/RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-matched-hpg-results)
+
 ## Runtime
 
 The matched RTX PRO 6000 training loops processed 9,271 and 9,201 input tokens/s for Flash control and evidence supervision, and 7,923 and 7,847 for protected control and evidence supervision. Peak allocation was approximately 31.25 GiB. The protected training path was slower at matched exposure. [Training throughput receipts](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)

@@ -39,12 +39,16 @@ def book_check(work, keys, hashes):
         assert tuple(map(str, data["targets"])) == TARGETS and set(data["widths"]) == set(WIDTHS)
         for width, panel in data["widths"].items():
             assert set(panel) == set(WIDE_TAIL_READERS)
+            reference_windows = {len(r["nll"]) for r in prior["results"]["protected"][width]}
+            assert len(reference_windows) == 1
+            expected_windows = reference_windows.pop()
+            assert expected_windows > 0
             for mode, books in panel.items():
                 assert [r["id"] for r in books] == book_ids
                 assert all(set(r["nll"]) == set(TARGETS) for r in books)
                 for cut in TARGETS:
                     matched = np.asarray([r["nll"][cut] for r in books], dtype=float)
-                    assert matched.shape == (len(book_ids), 3) and np.isfinite(matched).all()
+                    assert matched.shape == (len(book_ids), expected_windows) and np.isfinite(matched).all()
                     cases[width][mode][cut].append(matched.mean(axis=1))
                     if cut == "1024" and mode in max_reference_delta[width]:
                         expected = prior["results"][mode][width]
