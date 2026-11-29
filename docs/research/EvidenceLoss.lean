@@ -167,6 +167,37 @@ theorem perfect_pair_rank_can_fail_common_threshold :
   rintro ⟨cutoff, _, missing, present, _⟩
   linarith
 
+/-- A nonempty group admits one strict cutoff precisely when the largest incomplete score
+    is below the smallest complete score. -/
+theorem common_strict_threshold_iff {Case : Type*} (panel : Finset Case) (nonempty : panel.Nonempty)
+    (present missing : Case → ℝ) :
+    (∃ t : ℝ, ∀ i ∈ panel, missing i < t ∧ t < present i) ↔
+      panel.sup' nonempty missing < panel.inf' nonempty present := by
+  constructor
+  · rintro ⟨t, separated⟩
+    have lower : panel.sup' nonempty missing < t :=
+      (Finset.sup'_lt_iff nonempty).mpr (fun i hi => (separated i hi).1)
+    have upper : t < panel.inf' nonempty present :=
+      (Finset.lt_inf'_iff nonempty).mpr (fun i hi => (separated i hi).2)
+    exact lower.trans upper
+  · intro gap
+    let mid := (panel.sup' nonempty missing + panel.inf' nonempty present) / 2
+    refine ⟨mid, fun i hi => ⟨?_, ?_⟩⟩
+    · have lower := Finset.le_sup' missing hi
+      dsimp [mid]
+      linarith
+    · have upper := Finset.inf'_le present hi
+      dsimp [mid]
+      linarith
+
+/-- Any cutoff that classifies both sides necessarily agrees with each pair's ranking. -/
+theorem strict_threshold_implies_pair_rank {Case : Type*} (panel : Finset Case)
+    (present missing : Case → ℝ) (threshold : ℝ)
+    (separated : ∀ i ∈ panel, missing i < threshold ∧ threshold < present i) :
+    ∀ i ∈ panel, missing i < present i := by
+  intro i hi
+  exact (separated i hi).1.trans (separated i hi).2
+
 /-- A scalar directional derivative of the paired loss is the sum of the
 per-input derivatives, with the same coefficient from the joint margin. -/
 theorem paired_logistic_replay_derivative {Case : Type*}
