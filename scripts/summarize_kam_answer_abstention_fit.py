@@ -91,7 +91,7 @@ def split_policy_receipts(path, policies):
             yield path.with_name(f"{path.stem}-{policy}.json"), policy
 
 
-def summarize_panels(work,manifest,keys,hashes,policies,*,native=False):
+def summarize_panels(work,manifest,keys,hashes,policies,*,native=False,cross_reader=None):
     spec=read(manifest)
     cases=spec["cases"]
     contexts={NATIVE_WIDTH:CHUNKS} if native else PORTIONS
@@ -150,6 +150,13 @@ def summarize_panels(work,manifest,keys,hashes,policies,*,native=False):
                                            for k,v in values[comparator].items()}
                                for comparator in COMPARATORS},
                 }
+        if cross_reader is not None:
+            assert {"flash", "protected"} <= set(policies)
+            cross_reader[str(width)] = {cohort: {arm: {
+                key: continuous_interval(np.stack([scored[s, arm, "flash"][key][mask] -
+                    scored[s, arm, "protected"][key][mask] for s in SEEDS]), family[mask])
+                for key in scored[SEEDS[0], arm, "flash"]}
+                for arm in OBJECTIVES} for cohort, mask in masks.items()}
     return results
 
 
@@ -184,7 +191,8 @@ def summarize(work,*,native=False,protected_only=False):
         assert read(target)["native_manifest_sha256"]==fit["reference_sha256"]["native"]
     else:
         assert fit["reference_sha256"]["exact"]==digest(target)
-    results=summarize_panels(work,target,keys,hashes,policies,native=native)
+    reader_effects={} if native and not protected_only else None
+    results=summarize_panels(work,target,keys,hashes,policies,native=native,cross_reader=reader_effects)
     primary=results["8192"]["protected"]["all" if native else "clean"]["effects"]
     accepted=all(
         row["pair_correct"]["mean_delta"]>=.05 and row["pair_correct"]["paired_family_bootstrap95_given_seeds"][0]>0.
@@ -194,6 +202,8 @@ def summarize(work,*,native=False,protected_only=False):
         accepted &= primary["answer_only"]["answer_em_present"]["paired_family_bootstrap95_given_seeds"][0]>-.05
     out={"protocol":NATIVE if native else PROTOCOL,"reference_sha256":digest(target),
          "primary_gate":bool(accepted),"results":results,"raw_sha256":hashes}
+    if reader_effects is not None:
+        out["flash_vs_protected"]=reader_effects
     if not native:
         out["pg19_perplexity"]=language_results(work,keys,hashes)
         out["training_systems"]={f"{s}-{a}":{"seconds":j["history"][-1]["seconds"],"peak_bytes":j["peak_bytes"]}

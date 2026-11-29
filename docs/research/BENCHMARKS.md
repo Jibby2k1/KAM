@@ -527,3 +527,5 @@ On the same native data, a linear classifier on frozen 8K response states gave *
 A fixed abstention cutoff calibrated on 48 separate pairs raised native intact EM from **6.32% to 12.64%** and reduced incomplete rejection from **83.62% to 0.57%**. Joint accuracy fell from **3.45% to 0.00%**. The exact retrospective common-cutoff ceiling was **4.89% joint**. [Frozen cutoff and formal ceiling](ABSTENTION_THRESHOLD_DECODING.md#held-out-hpg-results)
 
 Both annotated 1K and original 8K protected prompts retained every intact candidate witness on all 116 pairs. The 1K annotated version scored **27.30% vs 6.32%** intact EM and **17.53% vs 3.45%** joint exact. Context length, distractors and placement vary together. [Matched witness audit](NATIVE_DISPLAYED_WITNESSES.md#held-out-native-replay)
+
+On matched full 8K MuSiQue with balanced-supervision checkpoints, Flash reached **20.11%** intact EM and **6.90%** joint. Protected reached **6.32%** and **3.45%**. The intact EM advantage was **13.79 points [7.14, 21.02]** and the joint interval crossed zero. [Complete paired native readers](NATIVE_GENERATION_TRANSFER.md#completed-paired-flash-comparison)
