@@ -59,7 +59,8 @@ def select(row,displayed,status,fit):
     return {mode:sorted(selected[mode]) for mode in MODES}
 
 
-def prepare(root,work,gold):
+def prepare(root,work,gold,*,selector=select, modes=MODES, directory="compact-retrieve-read",
+            protocol=PROTOCOL, extra=None):
     base=work/"native-sufficiency-broad"
     train,heldout=base/"fit",base/"test"
     fit_path,eval_path,raw_path=train/"manifest.json",heldout/"manifest.json",heldout/"native-pairs.json"
@@ -93,7 +94,7 @@ def prepare(root,work,gold):
     supports={doc_id for row in rows for doc_id in row["support_ids"]}
     pool={doc["id"]:doc for row in rows for status in CLASSES for doc in row[status] if doc["id"] not in supports}
     cases,score_ms=[],[]
-    outputs={mode:[] for mode in MODES}
+    outputs={mode:[] for mode in modes}
     for row,meta in zip(rows,ref["cases"],strict=True):
         assert (row["id"],row["family"],row["depth"])==(meta["id"],meta["family"],meta["depth"])
         answer=target["answers"][row["id"]]
@@ -119,12 +120,14 @@ def prepare(root,work,gold):
             assert [doc["id"] for doc in docs]==meta["native_document_ids"][status]
             shown=[excerpt(d) for d in docs]
             stamp=perf_counter_ns()
-            choices=select(row,shown,status,fit_weights)
+            choices=selector(row,shown,status,fit_weights)
+            assert set(choices)==set(modes)
             score_ms.append((perf_counter_ns()-stamp)/1e6)
             available=wanted & {d["id"] for d in docs}
             assert (available==wanted)==(status=="present")
             coverage[status]={}
             for mode,ids in choices.items():
+                assert len(ids)==LIMIT and len(set(ids))==LIMIT
                 selected=wanted & {docs[i]["id"] for i in ids}
                 if mode=="annotated":
                     assert selected==available
@@ -138,18 +141,18 @@ def prepare(root,work,gold):
                 outputs[mode].append({"id":row["id"],"status":status,"ids":ids_full,"answers":answer["answers"]})
         cases.append({k:meta[k] for k in ("id","family","depth","terminal_missing")} | {"coverage":coverage})
     assert len(cases)==116 and all(len(rows)==232 for rows in outputs.values())
-    out=work/"compact-retrieve-read"
+    out=work/directory
     out.mkdir(exist_ok=True)
     hashes={}
     for mode,rows in outputs.items():
         path=out/f"tokens-{mode}.json"
         write_json(path,rows)
         hashes[mode]=digest(path)
-    write_json(out/"manifest.json",{"protocol":PROTOCOL,"width":WIDTH,"decode_cap":DECODE_CAP,
+    write_json(out/"manifest.json",{"protocol":protocol,"width":WIDTH,"decode_cap":DECODE_CAP,
         "chunks":CHUNKS,"candidate_limit":LIMIT,"idfs_from_training_native_documents":fit_weights[2],
         "cpu_selection_ms_p50_p95":np.quantile(score_ms,[.5,.95]).tolist(),"training_manifest_sha256":digest(fit_path),
         "original_native_fixture_sha256":digest(spec),"tokenizer_sha256":digest(lock),
-        "input_sha256":hashes,"cases":cases})
+        "input_sha256":hashes,"cases":cases} | (extra or {}))
     print(f"Verified equal four-passage selection and coverage labels across {len(cases)} native pairs.",flush=True)
 
 
