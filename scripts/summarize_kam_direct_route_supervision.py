@@ -46,7 +46,8 @@ def matched_receipts(work, fit, transfer, holdout, labels):
             assert all(r["grad_norm"] > 0 and r["route"] >= 0 for r in tr["history"])
             assert tr["parameter_sha256"] != tr["initial_adapter_sha256"] and tr["history"][-1]["seconds"] > 0
             training[f"{seed}-{arm}"] = {"seconds": tr["history"][-1]["seconds"], "peak_bytes": tr["peak_bytes"],
-                "route_loss_first_step": tr["history"][0]["route"], "route_loss_last_step": tr["history"][-1]["route"]}
+                "route_loss_first_step": tr["history"][0]["route"], "route_loss_last_step": tr["history"][-1]["route"],
+                "exact_parameter_match_to_original_endpoint": tr["parameter_sha256"] == reference["parameter_sha256"]}
             pairs.append(tr)
             results[seed, arm] = res["outcomes"]
             hashes.update({p.stem: digest(p) for p in (path, ev)})

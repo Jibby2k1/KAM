@@ -16,3 +16,22 @@ The primary endpoint is 8K protected mirrored accuracy with route loss minus the
 In the exact normalized proxy, the derivative of this grouped loss with respect to a common upward shift of the gold logits is minus the non-gold probability. That score-space result applies even when the gold blocks are absent from the hard read, provided other scores are held fixed. Shared adapter parameters may change both gold and non-gold scores. [Lean proof](RouteSupervision.lean)
 
 Lean also verifies convergence in the isolated common-offset model. With fixed positive gold and non-gold masses, ordinary constant-step descent on that scalar eventually ranks every gold logit above every non-gold logit in a finite candidate set. The model comparison trains shared parameters with AdamW, so the measured routes and accuracy supply the evidence for that setting. [Grouped descent in Lean](RouteSupervision.lean)
+
+## Matched HPG results
+
+**The direct loss met its route-selection target and failed its accuracy endpoint.** On the 128 held-out 2Wiki questions, 8K protected bridge hits rose from **30.96% to 99.65%** across the final query heads at the three supervised layers. In the same runs, mirrored accuracy fell from **56.25% to 44.53%**, a drop of **11.72 points [−19.01, −4.17]**. All three 8K protected seed differences were negative. Linked and unlinked cohorts lost 11.98 and 11.46 points respectively. The earlier-aware lexical reference scored 87.50% on these questions. [Frozen lexical and transfer controls](EVIDENCE_LOSS_TWOWIKI_TRANSFER.md)
+
+| Width | Inference | Endpoint-only mirrored | Add direct route loss | Paired change, pp [95% CI] | PG-19 perplexity, endpoint → route |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4K | Protected | 70.57% | 48.96% | −21.61 [−28.13, −15.10] | 11.8435 → 11.8497 |
+| 4K | Flash | 83.07% | 47.66% | −35.42 [−41.93, −28.65] | 10.7294 → 10.7232 |
+| 8K | Protected | 56.25% | 44.53% | −11.72 [−19.01, −4.17] | 11.9220 → 11.9509 |
+| 8K | Flash | 66.41% | 44.79% | −21.61 [−28.91, −14.32] | 10.4973 → 10.4957 |
+
+At 4K the route-hit average went from 16.28% to 99.94%. At 8K the hit gain was +68.69 points [67.08, 70.25]; layer gains were +65.55, +75.85 and +64.66 points. Actual Triton block selections were audited separately from the differentiable proxy. The measure gives credit for keeping at least one eligible block that overlaps an annotated bridge mention. It aggregates the two endpoint orders and the 32 query heads at layers 8, 16 and 24. It measures addressability of the bridge, while the endpoint decision also depends on the retained content, subsequent states and readout.
+
+The accuracy loss persisted under Flash, where the full prefix was available. This separates damage in the fitted model from the hard omission of evidence at inference. Held-out PG-19 perplexity changed by at most 0.25% in these cells, so perplexity alone would have missed the choice regression. A simple positional check also found that block one contains part of an eligible bridge mention on 112 of 128 questions. Compare a fixed-position pin at the same block budget and shift the bridge within the prompt before attributing the 99.65% hit rate to content-dependent selection.
+
+The two three-step pilots matched source, initialization, exposures and teacher hashes. All three endpoint-only controls reproduced the original protected-supervised adapter parameters bit for bit. Direct loss changed all three fitted states, and its last recorded route loss was 4.04–4.50 nats lower than the matched endpoint-only arm on the same training examples. Both arms peaked at 31.269 GiB. Intervals resample question families conditional on the three measured seeds.
+
+[Matched summary](../../results/general_benchmarks_evidence_loss/direct-route-summary.json) · [Original training and evaluation receipts](../../results/general_benchmarks_evidence_loss/direct-route-outcomes.json.gz) · [Second 2Wiki fixture](../../results/general_benchmarks_evidence_loss/direct-route-holdout-manifest.json) · [Verified bridge blocks](../../results/general_benchmarks_evidence_loss/direct-route-bridge-targets.json)

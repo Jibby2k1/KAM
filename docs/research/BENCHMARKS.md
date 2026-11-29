@@ -313,6 +313,8 @@ On the matched 48-question intervention, supervised protected HotpotQA retained 
 
 On 128 disjoint 2Wiki questions, evidence supervision changed protected mirrored accuracy from 52.08% to 63.54% at 4K and from 61.72% to 52.34% at 8K. The paired change in effect was −20.83 points [−31.25, −10.16]. The lexical reference with earlier text scored 85.16%. [2Wiki length interaction and controls](EVIDENCE_LOSS_TWOWIKI_TRANSFER.md)
 
+On the second independent 2Wiki panel, a direct route loss raised final-query protected bridge hits from 30.96% to 99.65% at 8K. Mirrored accuracy fell from 56.25% to 44.53% (−11.72 points [−19.01, −4.17]). Under Flash it fell from 66.41% to 44.79%. PG-19 perplexity shifted by at most 0.25% across 4K and 8K. [Direct supervision and actual routes](DIRECT_ROUTE_SUPERVISION.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)
