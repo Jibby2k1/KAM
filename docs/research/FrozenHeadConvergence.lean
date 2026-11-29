@@ -335,4 +335,138 @@ theorem separable_head_eventual_margins (panel : Finset Case) (feature : Case �
 
 end LinearHead
 
+
+section Regularized
+
+variable {Case E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+noncomputable def penalizedLoss (loss : E → ℝ) (ρ : ℝ) (x : E) : ℝ :=
+  loss x + ρ/2*‖x‖^2
+
+noncomputable def penalizedGrad (grad : E → E) (ρ : ℝ) (x : E) : E :=
+  grad x + ρ • x
+
+theorem quadratic_penalty_expansion (ρ : ℝ) (x d : E) :
+    ρ/2*‖x+d‖^2 = ρ/2*‖x‖^2+ρ*⟪x,d⟫_ℝ+ρ/2*‖d‖^2 := by
+  rw [norm_add_sq_real]
+  ring
+
+theorem ridge_preserves_support (loss : E → ℝ) (grad : E → E) (ρ : ℝ) (penalty : 0 ≤ ρ)
+    (lower : supportingModel loss grad) :
+    supportingModel (penalizedLoss loss ρ) (penalizedGrad grad ρ) := by
+  intro x y
+  have tangent := lower x y
+  have h := quadratic_penalty_expansion ρ x (y-x)
+  have result : x+(y-x)=y := by abel
+  rw [result] at h
+  unfold penalizedLoss penalizedGrad
+  rw [inner_add_left, real_inner_smul_left]
+  nlinarith [mul_nonneg penalty (sq_nonneg ‖y-x‖)]
+
+theorem ridge_adds_its_curvature (loss : E → ℝ) (grad : E → E) (L ρ : ℝ)
+    (upper : quadraticModel loss grad L) :
+    quadraticModel (penalizedLoss loss ρ) (penalizedGrad grad ρ) (L+ρ) := by
+  intro x d
+  have limit := upper x d
+  unfold penalizedLoss penalizedGrad
+  rw [quadratic_penalty_expansion, inner_add_left, real_inner_smul_left]
+  nlinarith only [limit]
+
+theorem ridge_head_comparator_rate (panel : Finset Case) (feature : Case → E) (ρ η : ℝ) (z : E)
+    (penalty : 0 ≤ ρ) (positive : 0 < η)
+    (small : (panelSmoothness panel feature+ρ)*η ≤ 1)
+    (w : ℕ → E) (step : ∀ n, w (n+1) = w n + (-η) • penalizedGrad (panelGrad panel feature) ρ (w n))
+    (n : ℕ) (later : 0 < n) :
+    penalizedLoss (panelLoss panel feature) ρ (w n) - penalizedLoss (panelLoss panel feature) ρ z
+      ≤ ‖w 0-z‖^2/(2*η*n) :=
+  last_iterate_rate (penalizedLoss (panelLoss panel feature) ρ) (penalizedGrad (panelGrad panel feature) ρ)
+    (panelSmoothness panel feature+ρ) η z positive small
+    (ridge_preserves_support _ _ ρ penalty (panel_supporting_model panel feature))
+    (ridge_adds_its_curvature _ _ _ ρ (panel_quadratic_model panel feature)) w step n later
+
+def reconstruct (panel : Finset Case) (feature : Case → E) (coefficient : Case → ℝ) : E :=
+  ∑ i ∈ panel, coefficient i • feature i
+
+/-- The Gram matrix computes all signed scores of a span-valued head. -/
+theorem gram_head_scores (panel : Finset Case) (feature : Case → E) (a : Case → ℝ) (i : Case) :
+    ⟪feature i,reconstruct panel feature a⟫_ℝ =
+      ∑ j ∈ panel, a j*⟪feature i,feature j⟫_ℝ := by
+  simp only [reconstruct, inner_sum, real_inner_smul_right]
+
+/-- A coefficient-space update equals the primal step in the finite feature span. -/
+theorem gram_ridge_step (panel : Finset Case) (feature : Case → E) (a g : Case → ℝ) (η ρ : ℝ) :
+    reconstruct panel feature (fun i => (1-η*ρ)*a i-η*g i) =
+      reconstruct panel feature a + (-η) • (reconstruct panel feature g + ρ • reconstruct panel feature a) := by
+  let u := reconstruct panel feature a
+  let v := reconstruct panel feature g
+  calc
+    _ = (1-η*ρ) • u - η • v := by
+      simp only [u, v, reconstruct, sub_smul, mul_smul, Finset.sum_sub_distrib, Finset.smul_sum]
+    _ = _ := by
+      change (1-η*ρ) • u - η • v = u + (-η) • (v + ρ • u)
+      have nested : (-η) • (ρ • u) = -((η*ρ) • u) := by rw [neg_smul, smul_smul]
+      rw [sub_smul, one_smul, smul_add, nested, neg_smul]
+      abel
+
+
+theorem scaled_support (loss : E → ℝ) (grad : E → E) (a : ℝ) (nonnegative : 0 ≤ a)
+    (lower : supportingModel loss grad) :
+    supportingModel (fun w => a*loss w) (fun w => a • grad w) := by
+  intro w z
+  rw [real_inner_smul_left, ← mul_add]
+  exact mul_le_mul_of_nonneg_left (lower w z) nonnegative
+
+theorem scaled_quadratic (loss : E → ℝ) (grad : E → E) (L a : ℝ) (nonnegative : 0 ≤ a)
+    (upper : quadraticModel loss grad L) :
+    quadraticModel (fun w => a*loss w) (fun w => a • grad w) (a*L) := by
+  intro w d
+  rw [real_inner_smul_left]
+  have h := mul_le_mul_of_nonneg_left (upper w d) nonnegative
+  nlinarith only [h]
+
+omit [InnerProductSpace ℝ E] in
+theorem mean_curvature_le_max_norm (panel : Finset Case) (feature : Case → E) (B : ℝ)
+    (nonempty : panel.Nonempty) (bounds : ∀ i ∈ panel, ‖feature i‖^2 ≤ B) :
+    (panel.card : ℝ)⁻¹ * panelSmoothness panel feature ≤ B/4 := by
+  have n : 0 < (panel.card : ℝ) := by exact_mod_cast nonempty.card_pos
+  have sum_bound : (∑ i ∈ panel, ‖feature i‖^2) ≤ (panel.card : ℝ)*B := by
+    calc
+      _ ≤ ∑ _i ∈ panel, B := Finset.sum_le_sum bounds
+      _ = _ := by simp
+  unfold panelSmoothness
+  calc
+    _ ≤ (panel.card : ℝ)⁻¹*((panel.card : ℝ)*B/4) :=
+      mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right sum_bound (by norm_num)) (inv_nonneg.mpr n.le)
+    _ = _ := by field_simp [n.ne']
+
+/-- The mean CE plus ridge uses the maximum feature norm to set a safe step. -/
+theorem mean_ridge_head_comparator_rate (panel : Finset Case) (feature : Case → E)
+    (nonempty : panel.Nonempty) (B ρ η : ℝ) (bounds : ∀ i ∈ panel, ‖feature i‖^2 ≤ B)
+    (penalty : 0 ≤ ρ) (positive : 0 < η) (small : (B/4+ρ)*η ≤ 1) (w : ℕ → E) (z : E)
+    (step : ∀ n, w (n+1) = w n+(-η) •
+      penalizedGrad (fun x => (panel.card : ℝ)⁻¹ • panelGrad panel feature x) ρ (w n))
+    (n : ℕ) (later : 0 < n) :
+    penalizedLoss (fun x => (panel.card : ℝ)⁻¹*panelLoss panel feature x) ρ (w n) -
+      penalizedLoss (fun x => (panel.card : ℝ)⁻¹*panelLoss panel feature x) ρ z
+        ≤ ‖w 0-z‖^2/(2*η*n) := by
+  let a := (panel.card : ℝ)⁻¹
+  let loss := fun x => a*panelLoss panel feature x
+  let grad := fun x => a • panelGrad panel feature x
+  have nonneg : 0 ≤ a := inv_nonneg.mpr (by positivity)
+  have lower : supportingModel loss grad :=
+    scaled_support _ _ _ nonneg (panel_supporting_model panel feature)
+  have d : a*panelSmoothness panel feature ≤ B/4 := mean_curvature_le_max_norm panel feature B nonempty bounds
+  have upper : quadraticModel loss grad (B/4) := by
+    intro x v
+    have original := scaled_quadratic _ _ _ _ nonneg (panel_quadratic_model panel feature) x v
+    have monotone := mul_le_mul_of_nonneg_right d (sq_nonneg ‖v‖)
+    change loss (x+v) ≤ loss x + ⟪grad x,v⟫_ℝ + (B/4)/2*‖v‖^2
+    change loss (x+v) ≤ loss x + ⟪grad x,v⟫_ℝ + (a*panelSmoothness panel feature)/2*‖v‖^2 at original
+    nlinarith only [original,monotone]
+  exact last_iterate_rate (penalizedLoss loss ρ) (penalizedGrad grad ρ) (B/4+ρ) η z
+    positive small (ridge_preserves_support loss grad ρ penalty lower)
+    (ridge_adds_its_curvature loss grad (B/4) ρ upper) w step n later
+
+end Regularized
+
 end KAM.FrozenHeadConvergence

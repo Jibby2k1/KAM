@@ -69,6 +69,8 @@ A second native-panel check compared equal four-passage budgets. BM25 raised fir
 
 At the same four-passage budget, conditioning a second retrieval step on the first result raised complete-support recovery from **7.76% to 24.14%** [9.65, 23.68-point paired gain]. The two-hop subset reached 43.10% and the three-hop subset only 5.17%. The two-stage scorer used 2.12 ms at the CPU median. [Matched sequential retrieval diagnostic](../../docs/research/CONDITIONED_NATIVE_RETRIEVAL.md#held-out-result)
 
+The extra evidence did not improve the fixed 1K model. Conditioned and blind retrieval both gave **7.76%** joint generation on the same 116 native pairs [−3.64, +3.60 points]. Intact EM went from 12.07% to 11.21% and rejection from 70.69% to 69.25%. [Matched conditioned generation](../../docs/research/CONDITIONED_COMPACT_READING.md#matched-hpg-generation-result)
+
 ## Does direct answerability training help?
 
 Dedicated native MuSiQue-Full supervision fit 128 pairs and evaluated 116 disjoint pairs. At 8K, protected correct rejection rose from 2.87% to 21.26% and strict balanced accuracy fell from 50.72% to 39.37%. Exact BF16 ties rose from 3 to 172 out of 696. Giving ties half credit yields 50.93% → 51.72%, and the within-question rank changed from 50.29% to 52.59%. Binary label NLL ended at 0.6938, close to the uniform-prediction value. PG-19 perplexity barely moved, from 11.8713 to 11.8648. [Dedicated native-label experiment](../../docs/research/NATIVE_SUFFICIENCY_TRAINING.md)
@@ -86,6 +88,8 @@ On 64 independent QuALITY articles, a fixed label-free position correction reduc
 In the nine-run matched follow-up on disjoint exact interventions, the late 8K protected rank was 53.33% with no auxiliary gradient, 62.22% with pointwise supervision and 58.89% with paired supervision. The paired objective missed its 60% and pointwise advantage gates. On 116 native pairs at 8K, its rank was 47.70%. [Paired training](../../docs/research/PAIRED_SUFFICIENCY_LOSS.md#matched-hpg-results)
 
 Changing the output from a choice to actual generation exposed a tradeoff. On the clean 36 MuSiQue pairs at 8K, protected intact EM climbed **4.63 → 15.74%** and word F1 climbed **7.49 → 23.18%**, while exact edited abstention fell **82.41 → 48.15%**. Joint correctness moved **0.93 → 2.78%**, +1.85 points [−1.85, +5.56]. At 1K on the same cases, protected intact EM was **30.56 → 33.33%** and joint accuracy **12.96 → 7.41%**. The same setup at 4K and both readers is in the full scorecard. [Generation transfer](../../docs/research/CANDIDATE_FREE_DELETION.md#matched-hpg-results) · [Compact control](../../docs/research/CANDIDATE_FREE_COMPACT.md#hpg-readout)
+
+Direct supervision on actual answers and abstentions raised clean 8K protected joint correctness from **1.85% to 7.41%** [0.98, 10.78-point gain]. Answer-only reached **0.00%** joint with zero rejection but **39.81%** intact EM. The balanced arm's **25.93%** intact EM missed the answer-only guardrail. Its overall 8K PG-19 perplexity was **11.9236** versus **11.8713** for the matched no-auxiliary model. All nine fits used 2.10 million matched input tokens, peaked at 53.40 GiB and ran at 7.13–7.25K input tokens per second. [Matched generation and training](../../docs/research/ANSWER_ABSTENTION_FIT.md#held-out-matched-hpg-results)
 
 ## Runtime
 
@@ -118,7 +122,7 @@ When a protected head changed its block set, the median fixed-input attention-ma
 
 ## What Lean guarantees
 
-The public index links all 377 audited statements to exact source and kernel assumptions. The compiler used Lean 4.23.0 and pinned Mathlib, with warnings treated as errors. The axiom audit found only standard Lean axioms. The audited results cover the affine binding ceiling and bias-free SiLU witness, normalized score geometry and rank, exact causal selection and accumulation, finite-budget approximation, conditional margin transfer, and isolated-objective convergence. New results show that a router-only direction has zero read derivative inside a strict selection gap, static pins have a coverage limit under translated placements, and signed downstream head contributions can reverse a correct answer when coverage increases. The one-step auxiliary-gradient theorem is conditional on a quadratic task-loss bound. Current natural-text transfer and the full shared-parameter AdamW trajectory remain empirical. [Lean proof index](../../docs/research/FORMAL_VERIFICATION.md) · [Worked Lean examples](../../docs/research/LEAN_READER_GUIDE.md)
+The public index links all 387 audited statements to exact source and kernel assumptions. The compiler used Lean 4.23.0 and pinned Mathlib, with warnings treated as errors. The axiom audit found only standard Lean axioms. The audited results cover the affine binding ceiling and bias-free SiLU witness, normalized score geometry and rank, exact causal selection and accumulation, finite-budget approximation, conditional margin transfer, and isolated-objective convergence. New results show that a router-only direction has zero read derivative inside a strict selection gap, static pins have a coverage limit under translated placements, and signed downstream head contributions can reverse a correct answer when coverage increases. The one-step auxiliary-gradient theorem is conditional on a quadratic task-loss bound. Current natural-text transfer and the full shared-parameter AdamW trajectory remain empirical. [Lean proof index](../../docs/research/FORMAL_VERIFICATION.md) · [Worked Lean examples](../../docs/research/LEAN_READER_GUIDE.md)
 
 Four concrete consequences connect the proofs and measurements.
 
@@ -140,6 +144,8 @@ The frozen-feature convergence result extends from a common scalar to an entire 
 The exact prompt-collision audit found distinct complete and incomplete token buffers on all 760 registered comparisons across the 1K, 4K and 8K fixtures. Lean proves that identical observed inputs would make successful answer-plus-abstention impossible under disjoint response sets. Exact token collisions therefore explain none of the measured misses. Learned hidden states may still fail to distinguish the contexts. [Collision proof and CPU audit](../../docs/research/EVIDENCE_COLLISIONS.md)
 
 With a frozen vocabulary projection, a certified hidden-state error controls the score difference by the distance between the two relevant output rows. Target-centered row distances bound token NLL and the perplexity ratio. Validation still needs the realized hidden tolerances to establish applicability to a full model. [Projection stability](../../docs/research/SoftmaxStability.lean)
+
+The frozen-head proof also covers positive ridge and an exact coefficient-space update. The Gram matrix used by the registered probe computes the same scores as the primal vector in the finite feature span. This certificate covers the exact numerical model of the probe, with result fidelity still checked by empirical evaluation. [Regularized gradient and Gram proofs](../../docs/research/FrozenHeadConvergence.lean)
 
 ## Audit trail
 
