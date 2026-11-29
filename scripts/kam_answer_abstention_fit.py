@@ -174,10 +174,10 @@ def train(root,source,work,index,*,pilot=False):
         "adapter_sha256":digest(artifact),"peak_bytes":torch.cuda.max_memory_allocated(),"history":history})
 
 
-def load_trained(root,source,work,index):
+def load_trained(root,source,work,index,attention_class=WindowAttention):
     seed,objective=RUNS[index]
     name=f"{seed}-{objective}"
-    model,stack,_,_,checkpoint,attention=load(root,source,work,seed,WindowAttention)
+    model,stack,_,_,checkpoint,attention=load(root,source,work,seed,attention_class)
     artifact=work/f"answer-abstention-adapter-{name}.pt"
     fit_path=work/f"answer-abstention-train-{name}.json"
     fit=read(fit_path)

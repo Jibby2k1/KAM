@@ -103,6 +103,8 @@ All 1,160 candidate sections in the five native policies matched the frozen toke
 
 With the same annotated 1K inputs, Flash reached **41.09%** intact EM and **20.98%** joint. In a separate token-identical three-hop comparison with terminal evidence fixed, chain order yielded **33.91%** protected intact EM versus **38.51%** with its two previous supports swapped. This missed the improvement gate. [Matched compact readers](../../docs/research/COMPACT_RETRIEVE_READ.md#completed-flash-comparison) · [Test of bridge order](../../docs/research/COMPACT_BRIDGE_ORDER.md#matched-hpg-results)
 
+Extending the original four-passage annotated input to 8K with only earlier reference tokens dropped protected intact EM from **27.30% to 11.78%** and Flash from **41.09% to 36.78%**. The excess protected drop was **11.21 points [4.68, 18.04]**. The exact original candidate and question tokens were preserved in all 232 inputs. Protected joint fell from **17.53% to 8.62%**. [Matched fixed-evidence length experiment](../../docs/research/COMPACT_WIDTH_PADDING.md#matched-hpg-results)
+
 ## Runtime
 
 The matched RTX PRO 6000 training loops processed 9,271 and 9,201 input tokens/s for Flash control and evidence supervision, and 7,923 and 7,847 for protected control and evidence supervision. Peak allocation was approximately 31.25 GiB. The protected training path was slower at matched exposure. [Training throughput receipts](../../docs/research/EVIDENCE_LOSS.md#hpg-result-and-decision)
