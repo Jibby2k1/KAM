@@ -164,6 +164,25 @@ theorem factorized_logits_rank {Q K : Type*} [Fintype Q] [Fintype K] {width : �
     (query * key).rank ≤ width :=
   (Matrix.rank_mul_le_left query key).trans ((Matrix.rank_le_card_width query).trans (Fintype.card_fin width).le)
 
+/-- The matrix rank is attainable as the feature width, using coordinates of its columns. -/
+theorem exact_rank_factorization {Q K : Type*} [Fintype Q] [Fintype K]
+    (scores : Matrix Q K ℝ) :
+    ∃ query : Matrix Q (Fin scores.rank) ℝ, ∃ key : Matrix (Fin scores.rank) K ℝ,
+      query * key = scores := by
+  classical
+  let image := LinearMap.range scores.mulVecLin
+  let basis : Module.Basis (Fin scores.rank) ℝ image := Module.finBasis ℝ image
+  let col (j : K) : image := ⟨scores.col j, by
+    use Pi.single j 1
+    simp only [Matrix.mulVecLin_apply, Matrix.mulVec_single_one]⟩
+  let query : Matrix Q (Fin scores.rank) ℝ := Matrix.of (fun i d => (basis d).val i)
+  let key : Matrix (Fin scores.rank) K ℝ := Matrix.of (fun d j => basis.repr (col j) d)
+  refine ⟨query, key, ?_⟩
+  ext i j
+  have h := congrArg (fun x : image => x.val i) (basis.sum_repr (col j))
+  simpa only [query, key, Matrix.mul_apply, Matrix.of_apply, Submodule.coe_sum, Finset.sum_apply,
+    Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, mul_comm, col, Matrix.col_apply] using h
+
 /-- Common-mask, bias-free softmax log odds retain the same factorization and rank ceiling. -/
 theorem factorized_log_odds_rank {Q K : Type*} [Fintype Q] [Fintype K] {width : ℕ}
     (query : Matrix Q (Fin width) ℝ) (key : Matrix (Fin width) K ℝ)
@@ -179,6 +198,58 @@ theorem factorized_log_odds_rank {Q K : Type*} [Fintype Q] [Fintype K] {width : 
     simp only [differences, Matrix.mul_apply, Matrix.of_apply, mul_sub, Finset.sum_sub_distrib]
   rw [h]
   exact factorized_logits_rank query differences
+
+noncomputable def logOdds {Q K : Type*} (probability : Matrix Q K ℝ) (reference : K) : Matrix Q K ℝ :=
+  Matrix.of fun i j => Real.log (probability i j / probability i reference)
+
+/-- Log odds of a strictly positive normalized row recover that row under softmax. -/
+theorem log_odds_recover_probability {Q K : Type*} [Fintype K] (probability : Matrix Q K ℝ)
+    (reference : K) (positive : ∀ i j, 0 < probability i j)
+    (normalized : ∀ i, ∑ j, probability i j = 1) (i : Q) (j : K) :
+    rowWeight Finset.univ (logOdds probability reference i) j = probability i j := by
+  have expRatio (k : K) : Real.exp (logOdds probability reference i k) =
+      probability i k / probability i reference := Real.exp_log (div_pos (positive i k) (positive i reference))
+  have denominator : (∑ k, probability i k / probability i reference) = 1 / probability i reference := by
+    simp only [div_eq_mul_inv, ← Finset.sum_mul, normalized]
+  simp only [rowWeight, expRatio, denominator]
+  field_simp [(positive i reference).ne']
+
+/-- Free query and key embeddings realize a positive distribution at its log-odds rank. -/
+theorem log_odds_rank_is_attainable {Q K : Type*} [Fintype Q] [Fintype K]
+    (probability : Matrix Q K ℝ) (reference : K)
+    (positive : ∀ i j, 0 < probability i j) (normalized : ∀ i, ∑ j, probability i j = 1) :
+    ∃ query : Matrix Q (Fin (logOdds probability reference).rank) ℝ,
+      ∃ key : Matrix (Fin (logOdds probability reference).rank) K ℝ,
+        ∀ i j, rowWeight Finset.univ ((query * key) i) j = probability i j := by
+  obtain ⟨query, key, h⟩ := exact_rank_factorization (logOdds probability reference)
+  refine ⟨query, key, ?_⟩
+  rw [h]
+  exact log_odds_recover_probability probability reference positive normalized
+
+/-- Every factorization producing these row probabilities has width at least the log-odds rank. -/
+theorem log_odds_rank_is_necessary {Q K : Type*} [Fintype Q] [Fintype K] {width : ℕ}
+    (probability : Matrix Q K ℝ) (reference : K)
+    (query : Matrix Q (Fin width) ℝ) (key : Matrix (Fin width) K ℝ)
+    (produces : ∀ i j, rowWeight Finset.univ ((query * key) i) j = probability i j) :
+    (logOdds probability reference).rank ≤ width := by
+  classical
+  let differences : Matrix (Fin width) K ℝ := Matrix.of fun d j => key d j - key d reference
+  have h : logOdds probability reference = query * differences := by
+    ext i j
+    simp only [logOdds, Matrix.of_apply, ← produces, row_log_odds Finset.univ ⟨reference, Finset.mem_univ _⟩,
+      differences, Matrix.mul_apply, Matrix.of_apply, mul_sub, Finset.sum_sub_distrib]
+  rw [h]
+  exact factorized_logits_rank query differences
+
+/-- The minimum feasible width is independent of which key centers the odds. -/
+theorem log_odds_rank_reference_invariant {Q K : Type*} [Fintype Q] [Fintype K]
+    (probability : Matrix Q K ℝ) (a b : K) (positive : ∀ i j, 0 < probability i j)
+    (normalized : ∀ i, ∑ j, probability i j = 1) :
+    (logOdds probability a).rank = (logOdds probability b).rank := by
+  obtain ⟨qa, ka, producedA⟩ := log_odds_rank_is_attainable probability a positive normalized
+  obtain ⟨qb, kb, producedB⟩ := log_odds_rank_is_attainable probability b positive normalized
+  exact le_antisymm (log_odds_rank_is_necessary probability a qb kb producedB)
+    (log_odds_rank_is_necessary probability b qa ka producedA)
 
 /-- Row softmax can turn a width-one factorization into a full-rank two-by-two matrix. -/
 theorem softmax_can_raise_rank :
