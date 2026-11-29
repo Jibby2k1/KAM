@@ -9,6 +9,7 @@ from time import perf_counter_ns
 import numpy as np
 
 from kam_adapter_preservation import digest
+from kam_lexical_ranking import rank
 from kam_math_kl_protocol import write_json
 from kam_paired_evidence_metrics import continuous_interval, family_components
 from audit_kam_natural_data import words
@@ -43,19 +44,6 @@ def fit_weights(tokenizer,training):
     doc_count=len(corpus)
     weights={w:math.log1p((doc_count-n+.5)/(n+.5)) for w,n in freqs.items()}
     return weights,mean_len,doc_count
-
-
-def rank(query,blocks,weights,length,n_docs):
-    # The key tokens and question are the only input to either score.
-    unk=math.log1p((n_docs+.5)/.5)
-    values=[]
-    for i,counts in enumerate(blocks,start=1):
-        terms_here=query & counts.keys()
-        norm=1.2*(.25+.75*sum(counts.values())/length)
-        bm25=sum(weights.get(w,unk)*2.2*counts[w]/(counts[w]+norm) for w in sorted(terms_here))
-        values.append((i,len(terms_here),bm25))
-    return {name:[x[0] for x in sorted(values,key=lambda a:(-a[j],a[0]))]
-            for name,j in (("word_overlap",1),("bm25",2))}
 
 
 def samples(tokenizer,pairs,panels,fit):
