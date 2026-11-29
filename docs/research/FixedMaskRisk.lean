@@ -117,4 +117,103 @@ theorem sequential_read_recovers_payload {I : Type*} [DecidableEq I] (next : I) 
     (fun i => if i = next then bit else false) next = bit := by
   simp
 
+section UniformPayload
+
+variable {Address Payload State : Type*} [DecidableEq Address] [DecidableEq Payload]
+
+/-- Correct replies among equally likely possible payloads at a single address. -/
+def payloadCount (labels : Finset Payload) (predict : Payload → Payload) : ℕ :=
+  (labels.filter fun y => predict y = y).card
+
+/-- If the observation is constant across all payloads, at most one label can be correct. -/
+theorem constant_payload_correct_at_most_one (labels : Finset Payload) (guess : Payload) :
+    payloadCount labels (fun _ => guess) ≤ 1 := by
+  unfold payloadCount
+  calc
+    _ ≤ ({guess} : Finset Payload).card := by
+      apply Finset.card_le_card
+      intro y hy
+      simpa [eq_comm] using (Finset.mem_filter.mp hy).2
+    _ = 1 := Finset.card_singleton guess
+
+/-- A guess from the set of possible payloads attains one correct answer. -/
+theorem constant_payload_correct_one_of_mem (labels : Finset Payload) (guess : Payload)
+    (allowed : guess ∈ labels) : payloadCount labels (fun _ => guess) = 1 := by
+  unfold payloadCount
+  have rest : labels.filter (fun y => guess = y) = {guess} := by
+    ext y
+    simp only [Finset.mem_filter, Finset.mem_singleton]
+    constructor
+    · exact fun h => h.2.symm
+    · rintro rfl
+      exact ⟨allowed, rfl⟩
+  rw [rest, Finset.card_singleton]
+
+noncomputable def uniformPayloadAccuracy (addresses : Finset Address) (p : Address → ℝ)
+    (labels : Finset Payload) (observe : Address → Payload → State) (decode : State → Payload) : ℝ :=
+  ∑ i ∈ addresses, p i * (payloadCount labels (fun y => decode (observe i y)) : ℝ) / labels.card
+
+theorem mixture_with_uniform_guess (addresses mask : Finset Address) (p : Address → ℝ)
+    (norm : (∑ i ∈ addresses, p i) = 1) (n : ℝ) :
+    (∑ i ∈ addresses, p i * (if i ∈ mask then 1 else n⁻¹)) =
+      visibleMass addresses mask p + (1 - visibleMass addresses mask p) / n := by
+  have combine : ∀ i, p i * (if i ∈ mask then 1 else n⁻¹) =
+      p i * n⁻¹ + (if i ∈ mask then p i else 0) * (1-n⁻¹) := by
+    intro i
+    by_cases kept : i ∈ mask
+    · simp only [if_pos kept, mul_one]
+      ring
+    · simp [kept]
+  simp_rw [combine, Finset.sum_add_distrib, ← Finset.sum_mul, norm, one_mul]
+  unfold visibleMass
+  ring
+
+/-- A fixed mask allows perfect reads at retained addresses and only chance guessing at a miss. -/
+theorem fixed_mask_uniform_payload_upper (addresses mask : Finset Address) (p : Address → ℝ)
+    (positive : ∀ i ∈ addresses, 0 ≤ p i) (norm : (∑ i ∈ addresses, p i) = 1)
+    (labels : Finset Payload) (known : labels.Nonempty) (observe : Address → Payload → State)
+    (decode : State → Payload) (common : Address → State)
+    (hidden : ∀ i ∈ addresses, i ∉ mask → ∀ y ∈ labels, observe i y = common i) :
+    uniformPayloadAccuracy addresses p labels observe decode ≤
+      visibleMass addresses mask p + (1 - visibleMass addresses mask p) / labels.card := by
+  rw [← mixture_with_uniform_guess addresses mask p norm]
+  have nPos : 0 < (labels.card : ℝ) := by exact_mod_cast known.card_pos
+  unfold uniformPayloadAccuracy
+  apply Finset.sum_le_sum
+  intro i hi
+  rw [mul_div_assoc]
+  apply mul_le_mul_of_nonneg_left _ (positive i hi)
+  by_cases kept : i ∈ mask
+  · rw [if_pos kept, div_le_iff₀ nPos, one_mul]
+    exact_mod_cast Finset.card_filter_le labels (fun y => decode (observe i y) = y)
+  · rw [if_neg kept, ← one_div]
+    apply div_le_div_of_nonneg_right _ nPos.le
+    have eq : payloadCount labels (fun y => decode (observe i y)) =
+        payloadCount labels (fun _ => decode (common i)) := by
+      unfold payloadCount
+      congr 1
+      apply Finset.filter_congr
+      intro y hy
+      change (decode (observe i y) = y) ↔ (decode (common i) = y)
+      rw [hidden i hi kept y hy]
+    rw [eq]
+    exact_mod_cast constant_payload_correct_at_most_one labels (decode (common i))
+
+/-- Revealing the payload exactly on hits and guessing a valid default on misses reaches the bound. -/
+theorem fixed_mask_uniform_payload_attains (addresses mask : Finset Address) (p : Address → ℝ)
+    (norm : (∑ i ∈ addresses, p i) = 1) (labels : Finset Payload) (guess : Payload) (allowed : guess ∈ labels) :
+    uniformPayloadAccuracy addresses p labels
+      (fun i y => if i ∈ mask then some y else none) (fun obs => obs.getD guess) =
+      visibleMass addresses mask p + (1 - visibleMass addresses mask p) / labels.card := by
+  rw [← mixture_with_uniform_guess addresses mask p norm]
+  unfold uniformPayloadAccuracy
+  apply Finset.sum_congr rfl
+  intro i _
+  have nPos : 0 < (labels.card : ℝ) := by exact_mod_cast (Finset.card_pos.mpr ⟨guess, allowed⟩)
+  by_cases kept : i ∈ mask
+  · simp [kept, payloadCount, nPos.ne']
+  · simp [kept, constant_payload_correct_one_of_mem labels guess allowed, div_eq_mul_inv]
+
+end UniformPayload
+
 end KAM.FixedMaskRisk

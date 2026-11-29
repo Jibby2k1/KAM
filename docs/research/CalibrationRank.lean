@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Real.Basic
@@ -150,5 +151,83 @@ theorem certified_panel_accuracy_lower {I : Type*} (sample : Finset I)
     obtain ⟨inPanel, positive⟩ := Finset.mem_filter.mp hi
     refine Finset.mem_filter.mpr ⟨inPanel, ?_⟩
     linarith [bounded i inPanel])
+
+section DistributionShift
+
+open scoped BigOperators
+
+variable {I : Type*}
+
+/-- Total variation on a finite common population, expressed as half of its L1 difference. -/
+noncomputable def finiteVariation (population : Finset I) (source target : I → ℝ) : ℝ :=
+  (∑ i ∈ population, |source i - target i|) / 2
+
+/-- The sum of the positive probability differences equals total variation after normalization. -/
+theorem positive_difference_mass (population : Finset I) (source target : I → ℝ)
+    (normalized : (∑ i ∈ population, source i) = ∑ i ∈ population, target i) :
+    (∑ i ∈ population, max (source i - target i) 0) = finiteVariation population source target := by
+  have split : ∀ i, max (source i - target i) 0 =
+      ((source i - target i) + |source i - target i|) / 2 := by
+    intro i
+    by_cases nonneg : 0 ≤ source i - target i
+    · rw [max_eq_left nonneg, abs_of_nonneg nonneg]
+      linarith
+    · have nonpos : source i - target i ≤ 0 := (lt_of_not_ge nonneg).le
+      rw [max_eq_right nonpos, abs_of_nonpos nonpos]
+      linarith
+  simp_rw [split, finiteVariation, div_eq_mul_inv, ← Finset.sum_mul, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib, normalized, sub_self, zero_add]
+
+/-- On the same finite inputs, changing their probabilities changes any event by at most TV. -/
+theorem event_mass_sub_le_variation (population : Finset I) (source target : I → ℝ)
+    (normalized : (∑ i ∈ population, source i) = ∑ i ∈ population, target i)
+    (event : I → Prop) [DecidablePred event] :
+    (∑ i ∈ population.filter event, source i) - (∑ i ∈ population.filter event, target i) ≤
+      finiteVariation population source target := by
+  rw [← positive_difference_mass population source target normalized, ← Finset.sum_sub_distrib]
+  rw [Finset.sum_filter]
+  apply Finset.sum_le_sum
+  intro i _
+  by_cases member : event i
+  · rw [if_pos member]
+    exact le_max_left _ _
+  · rw [if_neg member]
+    exact le_max_right _ _
+
+/-- The event of greater source probability achieves the transfer bound exactly. -/
+theorem event_mass_variation_attained (population : Finset I) (source target : I → ℝ)
+    (normalized : (∑ i ∈ population, source i) = ∑ i ∈ population, target i) :
+    ((∑ i ∈ population.filter (fun i => target i < source i), source i) -
+        (∑ i ∈ population.filter (fun i => target i < source i), target i)) =
+      finiteVariation population source target := by
+  rw [← positive_difference_mass population source target normalized, ← Finset.sum_sub_distrib, Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases high : target i < source i
+  · rw [if_pos high, max_eq_left (sub_nonneg.mpr high.le)]
+  · rw [if_neg high, max_eq_right (sub_nonpos.mpr (le_of_not_gt high))]
+
+/-- With a coupled per-item erosion bound, target success is at least source
+    certificate mass minus the known distribution shift. -/
+theorem weighted_target_accuracy_lower (population : Finset I) (source target : I → ℝ)
+    (normalized : (∑ i ∈ population, source i) = ∑ i ∈ population, target i)
+    (nonneg : ∀ i ∈ population, 0 ≤ target i)
+    (oldMargin newMargin erosion : I → ℝ)
+    (bounded : ∀ i ∈ population, oldMargin i - newMargin i ≤ erosion i) :
+    (∑ i ∈ population.filter (fun i => erosion i < oldMargin i), source i) -
+      finiteVariation population source target ≤
+    (∑ i ∈ population.filter (fun i => 0 < newMargin i), target i) := by
+  have subset : population.filter (fun i => erosion i < oldMargin i) ⊆
+      population.filter (fun i => 0 < newMargin i) := by
+    intro i hi
+    obtain ⟨inside, certified⟩ := Finset.mem_filter.mp hi
+    refine Finset.mem_filter.mpr ⟨inside, ?_⟩
+    linarith [bounded i inside]
+  have expand := Finset.sum_le_sum_of_subset_of_nonneg subset (fun i hi _ =>
+    nonneg i (Finset.mem_filter.mp hi).1)
+  have shift := event_mass_sub_le_variation population source target normalized (fun i => erosion i < oldMargin i)
+  linarith
+
+end DistributionShift
 
 end KAM.CalibrationRank

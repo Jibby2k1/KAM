@@ -187,6 +187,48 @@ theorem activeBlockList_no_duplicates {query budget : ℕ} (rankedOlder : List �
         exact fun h => (not_lt_of_ge (Nat.le_succ _)) (strictlyOlder h)
       · exact fun h => (lt_irrefl _) (strictlyOlder h)
 
+/-- Forcing block zero commutes with prepending a nonzero candidate to any nonempty prefix. -/
+theorem forceFirst_cons_nonzero {head : ℕ} {tail : List ℕ} (nonzero : head ≠ 0) (nonempty : tail ≠ []) :
+    forceFirst (head :: tail) = head :: forceFirst tail := by
+  by_cases contains : 0 ∈ tail
+  · simp [forceFirst, contains]
+  · have opposite : 0 ≠ head := nonzero.symm
+    simp [forceFirst, nonempty, contains, opposite, List.dropLast_cons_of_ne_nil nonempty]
+
+/-- Among a ranked distinct list containing zero, forcing zero in a prefix of
+    size k+1 leaves exactly the k highest ranked nonzero candidates. -/
+theorem forceFirst_keeps_ranked_nonzero (ranked : List ℕ) (distinct : ranked.Nodup)
+    (hasZero : 0 ∈ ranked) (k : ℕ) :
+    (forceFirst (ranked.take (k+1))).filter (· != 0) = (ranked.filter (· != 0)).take k := by
+  induction ranked generalizing k with
+  | nil => simp at hasZero
+  | cons head tail ih =>
+    by_cases zero : head = 0
+    · subst head
+      have notZero := (List.nodup_cons.mp distinct).1
+      have values : ∀ a ∈ tail, (a != 0) = true := by
+        intro a member
+        apply bne_iff_ne.mpr
+        exact fun same => notZero (same ▸ member)
+      have all := List.filter_eq_self.mpr values
+      have part : (tail.take k).filter (· != 0) = tail.take k :=
+        List.filter_eq_self.mpr (fun a ha => values a (List.mem_of_mem_take ha))
+      simp [forceFirst, all, part]
+    · have opposite : 0 ≠ head := fun same => zero same.symm
+      have inTail : 0 ∈ tail := by simpa [opposite] using hasZero
+      have hTail : tail.Nodup := (List.nodup_cons.mp distinct).2
+      cases k with
+      | zero => simp [forceFirst, zero, opposite]
+      | succ n =>
+        have nonempty : tail.take (n+1) ≠ [] := by
+          apply List.ne_nil_iff_length_pos.mpr
+          rw [List.length_take]
+          have positive := List.ne_nil_iff_length_pos.mp (List.ne_nil_of_mem inTail)
+          omega
+        simp only [List.take_succ_cons, forceFirst_cons_nonzero zero nonempty, List.filter_cons,
+          bne_iff_ne, zero, ne_eq, not_false_eq_true, if_true]
+        rw [ih hTail inTail n]
+
 end ActiveRoute
 
 section RealAttention

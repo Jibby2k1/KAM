@@ -61,7 +61,7 @@ RoutingDepth.lean c6db305f893a6f1f8fa021181d5d2ca9a57c4aeb55fac124cfd852dfd2cebc
 'KAM.RoutingDepth.fixed_observation_congr' depends on axioms: [propext, Quot.sound]
 'KAM.RoutingDepth.unseen_second_hop_obstructs_fixed_read' depends on axioms: [propext, Quot.sound]
 'KAM.RoutingDepth.fixed_partial_read_not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
-ProtectedShortlist.lean 93e3497c529a301d7fdf2d19ba652493411d706d3de52e38c3a95c5b39a7b88e
+ProtectedShortlist.lean aac1ba0770158fa5d6648081b06a4a0abe222dcf1322592e5a6c47a3f0942a20
 'KAM.ProtectedShortlist.protected_forced' depends on axioms: [propext, Quot.sound]
 'KAM.ProtectedShortlist.protected_budget' depends on axioms: [propext, Quot.sound]
 'KAM.ProtectedShortlist.causal_read' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -76,6 +76,8 @@ ProtectedShortlist.lean 93e3497c529a301d7fdf2d19ba652493411d706d3de52e38c3a95c5b
 'KAM.ProtectedShortlist.activeBlockList_length' depends on axioms: [propext, Quot.sound]
 'KAM.ProtectedShortlist.activeBlockList_contains_forced' depends on axioms: [propext, Quot.sound]
 'KAM.ProtectedShortlist.activeBlockList_no_duplicates' depends on axioms: [propext, Quot.sound]
+'KAM.ProtectedShortlist.forceFirst_cons_nonzero' depends on axioms: [propext, Quot.sound]
+'KAM.ProtectedShortlist.forceFirst_keeps_ranked_nonzero' depends on axioms: [propext, Quot.sound]
 'KAM.ProtectedShortlist.retained_mass_mul_read' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ProtectedShortlist.omitted_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ProtectedShortlist.omitted_error_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -241,7 +243,7 @@ InteractionOrder.lean fa8bde69cf7d775ab4eca9e7fea51f996cbd4704bf625c45936a278474
 'KAM.InteractionOrder.average_signed_margin_eq_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.InteractionOrder.logistic_affine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.InteractionOrder.lower_order_logloss_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
-CalibrationRank.lean a29086d8125a161e50aa22ae0c5461565f3736529fd23e9df479b1d94aff4a34
+CalibrationRank.lean 266509a2cecf1155fd90bdd758aadf593439c8a81cdfa19059b9cb34443f39d8
 'KAM.CalibrationRank.holdout_erasure_preserves_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.CalibrationRank.rank_strictly_decreases' depends on axioms: [propext, Quot.sound]
 'KAM.CalibrationRank.descending_rank_injective' depends on axioms: [propext, Quot.sound]
@@ -252,6 +254,10 @@ CalibrationRank.lean a29086d8125a161e50aa22ae0c5461565f3736529fd23e9df479b1d94af
 'KAM.CalibrationRank.weak_rank_extremes_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.CalibrationRank.weak_holdout_exceedance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.CalibrationRank.certified_panel_accuracy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CalibrationRank.positive_difference_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CalibrationRank.event_mass_sub_le_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CalibrationRank.event_mass_variation_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CalibrationRank.weighted_target_accuracy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 TokenRelocation.lean b645b7369e78967336a939dc8711a823dc97fa7309d3d0db75f80eb83752e8f6
 'KAM.TokenRelocation.relocation_perm' depends on axioms: [propext]
 'KAM.TokenRelocation.relocation_preserves_length' depends on axioms: [propext]
@@ -306,7 +312,7 @@ ChoiceRotation.lean 0fd9c6d94fde2a6a605334ac40a0765d8fecd28d741c642223dbd7056c4e
 'KAM.ChoiceRotation.pooled_strict_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ChoiceRotation.uniform_interaction_sum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ChoiceRotation.pooled_margin_survives_interactions' depends on axioms: [propext, Classical.choice, Quot.sound]
-FixedMaskRisk.lean e7133e05a13c8e1a889e5276328acc828206af08d9492e90d117eda863fa4b28
+FixedMaskRisk.lean c9794ce58fb2aff3eff2cf6a14572e5469b6474e8e256181c9c8b25156342094
 'KAM.FixedMaskRisk.correctCount_at_most_two' does not depend on any axioms
 'KAM.FixedMaskRisk.identical_read_exactly_one' does not depend on any axioms
 'KAM.FixedMaskRisk.fixed_mask_accuracy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -317,6 +323,11 @@ FixedMaskRisk.lean e7133e05a13c8e1a889e5276328acc828206af08d9492e90d117eda863fa4
 'KAM.FixedMaskRisk.independent_mixture_cannot_exceed_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FixedMaskRisk.uniform_fixed_budget_accuracy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FixedMaskRisk.sequential_read_recovers_payload' depends on axioms: [propext]
+'KAM.FixedMaskRisk.constant_payload_correct_at_most_one' depends on axioms: [propext, Quot.sound]
+'KAM.FixedMaskRisk.constant_payload_correct_one_of_mem' depends on axioms: [propext, Quot.sound]
+'KAM.FixedMaskRisk.mixture_with_uniform_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.fixed_mask_uniform_payload_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.FixedMaskRisk.fixed_mask_uniform_payload_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
 RoutePriority.lean 3f889000e4a87cd423a8d6b3b6a12e35345deff08aa7009445a749a38c10ff19
 'KAM.RoutePriority.low_digit_in_range' depends on axioms: [propext, Quot.sound]
 'KAM.RoutePriority.higher_score_wins' depends on axioms: [propext, Quot.sound]
