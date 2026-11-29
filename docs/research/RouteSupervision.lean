@@ -64,6 +64,54 @@ theorem groupLoss_shift_strict {gold other : ℝ} (hg : 0 < gold) (ho : 0 < othe
   rw [(groupLoss_shift_derivative hg ho.le u).deriv]
   exact div_neg_of_neg_of_pos (neg_neg_of_pos ho) (add_pos (mul_pos (Real.exp_pos u) hg) ho)
 
+/-- Constant-step descent on the isolated common gold offset increases at every update. -/
+theorem grouped_descent_step_increases {gold other η : ℝ} (hg : 0 < gold) (ho : 0 < other)
+    (hη : 0 < η) (u : ℝ) : u < u + η * other / (Real.exp u * gold + other) := by
+  exact lt_add_of_pos_right _ (div_pos (mul_pos hη ho) (add_pos (mul_pos (Real.exp_pos _) hg) ho))
+
+/-- With fixed gold and non-gold masses, isolated constant-step descent exceeds every finite offset. -/
+theorem grouped_descent_unbounded {gold other η : ℝ} (hg : 0 < gold) (ho : 0 < other)
+    (hη : 0 < η) (u : ℕ → ℝ)
+    (step : ∀ n, u (n+1) = u n + η * other / (Real.exp (u n) * gold + other)) :
+    ∀ bound : ℝ, ∃ n, bound < u n := by
+  intro bound
+  by_contra! bounded
+  let increment := η * other / (Real.exp bound * gold + other)
+  have hi : 0 < increment := by dsimp [increment]; positivity
+  have lower : ∀ n : ℕ, u 0 + (n : ℝ) * increment ≤ u n := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have add_lower : increment ≤ η * other / (Real.exp (u n) * gold + other) := by
+        unfold increment
+        apply div_le_div_of_nonneg_left (mul_pos hη ho).le (by positivity)
+        exact add_le_add_right (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (bounded n)) hg.le) other
+      rw [Nat.cast_succ, step n]
+      linarith
+  obtain ⟨n, hn⟩ := exists_nat_gt ((bound - u 0) / increment)
+  have cross := (div_lt_iff₀ hi).mp hn
+  linarith [lower n, bounded n]
+
+/-- For finite candidate groups, isolated descent eventually ranks every gold logit above every other logit. -/
+theorem grouped_descent_separates_candidates {I : Type*} (gold other : Finset I)
+    (score : I → ℝ) (u : ℕ → ℝ) {η : ℝ} (hη : 0 < η)
+    (hgold : gold.Nonempty) (hother : other.Nonempty)
+    (step : ∀ n, u (n+1) = u n + η * expMass other score /
+      (Real.exp (u n) * expMass gold score + expMass other score)) :
+    ∃ n, ∀ i ∈ gold, ∀ j ∈ other, score j < score i + u n := by
+  let bound := (∑ i ∈ gold, |score i|) + ∑ j ∈ other, |score j|
+  obtain ⟨n, hn⟩ := grouped_descent_unbounded (expMass_positive gold hgold score)
+    (expMass_positive other hother score) hη u step bound
+  refine ⟨n, ?_⟩
+  intro i hi j hj
+  have hg : |score i| ≤ ∑ k ∈ gold, |score k| :=
+    Finset.single_le_sum (fun k _ => abs_nonneg (score k)) hi
+  have ho : |score j| ≤ ∑ k ∈ other, |score k| :=
+    Finset.single_le_sum (fun k _ => abs_nonneg (score k)) hj
+  dsimp [bound] at hn
+  linarith [neg_abs_le (score i), le_abs_self (score j)]
+
 /-- The normalized read with a fixed shortlist is independent of scores at omitted keys. -/
 theorem retained_read_ignores_omitted {I V : Type*} (keep : Finset I)
     (read : (↑keep → ℝ) → V) {l r : I → ℝ} (same : ∀ i ∈ keep, l i = r i) :

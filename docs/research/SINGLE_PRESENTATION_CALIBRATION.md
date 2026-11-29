@@ -30,3 +30,20 @@ Lean verifies the exact reason a global offset only recovers some of the paired 
 ## Live timing protocol
 
 Time all three matched supervised seeds under their training runtimes on HPG RTX PRO 6000. Hash-select 16 linked and 16 unlinked questions from the fresh 8K panel and assign half of each stratum to each first order. Compare one calibrated prefill, always-mirror with batch two, always-mirror with two serial singleton prefills, and the locked sequential gate from the 25% calibration threshold. Warm each policy and collect three wall-clock samples per question in hash-interleaved policy order. The measured interval includes score readback, the routing decision and the requested model forwards. Prompt construction and device input transfer occur before timing. Report median and p95 over request medians and check live decisions against the archived batched logits.
+
+## Measured 8K HPG latency
+
+| Runtime | Policy | p50 ms | p95 ms | Mean ms | Prefill forwards per request |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Protected | Single calibrated | 412.82 | 413.37 | 412.41 | 1.00 |
+| Protected | Always mirror, batch two | 819.54 | 820.54 | 818.68 | 2.00 |
+| Protected | Always mirror, serial | 825.70 | 826.68 | 824.78 | 2.00 |
+| Protected | Low-margin second pass | **413.12** | **826.52** | **541.28** | 1.31 |
+| Flash | Single calibrated | 451.16 | 453.44 | 451.25 | 1.00 |
+| Flash | Always mirror, batch two | 892.40 | 897.01 | 892.34 | 2.00 |
+| Flash | Always mirror, serial | 902.19 | 906.61 | 902.49 | 2.00 |
+| Flash | Low-margin second pass | **451.21** | **902.44** | **507.70** | 1.13 |
+
+For protected inference the gate reduced mean latency by **33.88%** and median latency by **49.59%** relative to batched mirroring. The p95 increased by 0.73%, reflecting sequential work for routed requests. Flash showed reductions of 43.10% at the mean and 49.44% at the median, with p95 up 0.60%. Flash routed 12.50% of this fixed timing sample, compared with 27.99% across the full held-out replay. Compare latency policies within each runtime.
+
+Every live gate decision and fallback choice agreed with the archived batched scores for all 96 requests per runtime. The timed workload is uncached, with one request in flight and its input already on the GPU. The measurements exclude corpus search, tokenization, network time and queueing. GPU jobs 53259140, 53259141 and 53259142 covered the three eligible HPG allocations. [Live timing summary](../../results/general_benchmarks_evidence_loss/second-pass-timing-summary.json) · [Raw wall-clock samples](../../results/general_benchmarks_evidence_loss/second-pass-timing-outcomes.json.gz) · [Frozen calibration thresholds](../../results/general_benchmarks_evidence_loss/second-pass-calibration.json)
