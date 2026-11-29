@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+from dataclasses import dataclass
 from datetime import datetime
 import fcntl
 import json
@@ -14,11 +15,35 @@ import time
 
 
 SEEDS = (731201, 731211, 731221)
-SHARDS = 24
-CAMPAIGN = {"bala1s": "kam-qa-bala", "uf-dsi": "kam-qa-dsi", "uf-sps": "kam-qa-sps"}
 LIMITS = {"bala1s": 2, "uf-dsi": 8, "uf-sps": 8}
 LIVE = "RUNNING,CONFIGURING,COMPLETING"
 RETRY = {"NODE_FAIL", "PREEMPTED", "REQUEUED", "TIMEOUT", "BOOT_FAIL"}
+
+
+@dataclass(frozen=True)
+class Campaign:
+    phase: str
+    shards: int
+    prefix: str
+    script: str
+    gate: str
+    ledger: str
+    wall: str
+    minimum: str
+
+    @property
+    def names(self):
+        return {"bala1s": f"{self.prefix}-bala", "uf-dsi": f"{self.prefix}-dsi", "uf-sps": f"{self.prefix}-sps"}
+
+
+CAMPAIGNS = {
+    "open-answer": Campaign("test", 24, "kam-qa", "qasper_open_answer.sbatch", "dev-731201.json",
+                            "scheduler.json", "00:24:00", "00:12:00"),
+    "abstention-dev": Campaign("dev", 8, "kam-qc-dev", "qasper_abstention.sbatch", "manifest.json",
+                               "scheduler-dev.json", "00:13:00", "00:07:00"),
+    "abstention-test": Campaign("test", 8, "kam-qc-test", "qasper_abstention.sbatch", "choice.json",
+                                "scheduler-test.json", "00:24:00", "00:14:00"),
+}
 
 
 def slurm(*parts):
@@ -42,8 +67,8 @@ def queue_status():
     return totals, cpus
 
 
-def active_shards():
-    names = ",".join(CAMPAIGN.values())
+def active_shards(campaign):
+    names = ",".join(campaign.names.values())
     output = slurm("squeue", "-r", "-h", "-u", os.environ["USER"], "-n", names,
                    "-t", f"PENDING,{LIVE}", "-o", "%i|%a|%T")
     visible = {}
@@ -56,9 +81,9 @@ def active_shards():
     return visible
 
 
-def completed_shards(work):
-    return {i * SHARDS + j for i, seed in enumerate(SEEDS) for j in range(SHARDS)
-            if (work / f"test-{seed}-{j:02d}.json").is_file()}
+def completed_shards(work, campaign):
+    return {i * campaign.shards + j for i, seed in enumerate(SEEDS) for j in range(campaign.shards)
+            if (work / f"{campaign.phase}-{seed}-{j:02d}.json").is_file()}
 
 
 def states(job):
@@ -72,14 +97,14 @@ def save(path, scheduler):
     temp.replace(path)
 
 
-def admit(scheduler, done, active, now):
+def admit(campaign, scheduler, done, active, now):
     history = {}
     for record in scheduler["submissions"]:
         for index in record["indices"]:
             history.setdefault(index, []).append(record)
     sla = {}
     blocked, ready = {}, []
-    for index in range(len(SEEDS) * SHARDS):
+    for index in range(len(SEEDS) * campaign.shards):
         if index in done or index in active:
             continue
         attempts = history.get(index, [])
@@ -101,14 +126,15 @@ def admit(scheduler, done, active, now):
                 blocked[index] = (item, status)
         elif status is not None:
             blocked[index] = (item, status)
-    return sorted(ready, key=lambda index: (-(index % SHARDS), index)), blocked
+    return sorted(ready, key=lambda index: (-(index % campaign.shards), index)), blocked
 
 
 def main(args):
     work = Path.cwd()
-    path = work / "scheduler.json"
+    campaign = CAMPAIGNS[args.study]
+    path = work / campaign.ledger
     allocation, cpus = queue_status()
-    active = active_shards()
+    active = active_shards(campaign)
     pending = Counter(account for _, account, state in active.values() if state == "PENDING")
     occ = Counter(account for _, account, state in active.values() if state != "PENDING")
     scheduler = json.loads(path.read_bytes()) if path.exists() else {"submissions": [], "released": []}
@@ -133,14 +159,14 @@ def main(args):
             slurm("scancel", "--state=PENDING", job)
             scheduler["released"].append(job)
             save(path, scheduler)
-    done = completed_shards(work)
+    done = completed_shards(work, campaign)
     now = int(time.time())
-    ready, blocked = admit(scheduler, done, active, now)
+    ready, blocked = admit(campaign, scheduler, done, active, now)
     print(json.dumps({"time": datetime.now().astimezone().isoformat(timespec="seconds"),
                       "shared_allocated": {a: allocation[a] for a in LIMITS}, "active": dict(occ),
                       "pending": dict(pending), "done": len(done), "ready": len(ready),
                       "blocked": blocked, "released": scheduler["released"]}), flush=True)
-    if not args.submit or blocked or not (work / "dev-731201.json").is_file():
+    if not args.submit or blocked or not (work / campaign.gate).is_file():
         return
     for account in ("uf-dsi", "uf-sps", "bala1s"):
         slots = LIMITS[account] - max(allocation[account], occ[account])
@@ -151,10 +177,11 @@ def main(args):
             continue
         ready = ready[len(selected):]
         array = ",".join(map(str, sorted(selected))) + f"%{len(selected)}"
+        log_name = "score" if args.study == "open-answer" else campaign.phase
         job = slurm("sbatch", "--parsable", f"--account={account}", f"--qos={account}",
-                    f"--job-name={CAMPAIGN[account]}", f"--array={array}", "--time=00:24:00",
-                    "--time-min=00:12:00", "--output=score-%A_%a.out", "--error=score-%A_%a.err",
-                    "qasper_open_answer.sbatch", "test").strip().split(";", 1)[0]
+                    f"--job-name={campaign.names[account]}", f"--array={array}", f"--time={campaign.wall}",
+                    f"--time-min={campaign.minimum}", f"--output={log_name}-%A_%a.out",
+                    f"--error={log_name}-%A_%a.err", campaign.script, campaign.phase).strip().split(";", 1)[0]
         scheduler["submissions"].append({"at": now, "job": job, "account": account, "indices": selected})
         save(path, scheduler)
         print(json.dumps({"submitted": scheduler["submissions"][-1]}), flush=True)
@@ -163,6 +190,7 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submit", action="store_true")
+    parser.add_argument("--study", choices=tuple(CAMPAIGNS), default="open-answer")
     with Path(".scheduler.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         main(parser.parse_args())

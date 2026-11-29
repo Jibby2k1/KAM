@@ -161,12 +161,12 @@ def fit_exclusions(evidence_manifest, generation_manifest, musique):
     return titles, questions
 
 
-def freeze_sample(candidates):
+def freeze_sample(candidates, targets=TARGETS, protocol=PROTOCOL):
     result = {}
     used_papers, used_surfaces = set(), set()
-    for group, count in TARGETS.items():
-        ranked = sorted(candidates[group], key=lambda r: (stable(f"{PROTOCOL}:{group}:{r['paper_id']}"),
-                                                         stable(f"{PROTOCOL}:{group}:{r['question_id']}")))
+    for group, count in targets.items():
+        ranked = sorted(candidates[group], key=lambda r: (stable(f"{protocol}:{group}:{r['paper_id']}"),
+                                                         stable(f"{protocol}:{group}:{r['question_id']}")))
         selected = []
         for row in ranked:
             paper = row["paper_id"]
