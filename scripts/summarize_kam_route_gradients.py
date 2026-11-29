@@ -9,8 +9,8 @@ import numpy as np
 from audit_kam_natural_data import stable
 from kam_adapter_preservation import SEEDS, digest
 from kam_math_kl_protocol import write_json
-from prepare_kam_evidence_loss import read
-from kam_route_supervision_protocol import GRADIENT_PROTOCOL as PROTOCOL, LAYERS
+from prepare_kam_evidence_loss import LOSS_WEIGHT, read
+from kam_route_supervision_protocol import GRADIENT_PROTOCOL as PROTOCOL, HEAD_BUDGET_RECIPES, LAYERS, ROUTE_WEIGHT
 
 
 def geometry(rows):
@@ -23,9 +23,21 @@ def geometry(rows):
             assert abs(cosine) < 1.00001 and math.isclose(cosine, dot / (a*b), abs_tol=1e-8)
     dots = np.array([r["inner_product"] for r in rows])
     cosines = [r["cosine"] for r in rows if r["cosine"] is not None]
+    descent = {}
+    for route_weight in (HEAD_BUDGET_RECIPES["all-low"][0], ROUTE_WEIGHT):
+        scale = route_weight / LOSS_WEIGHT
+        finite = [r for r in rows if r["endpoint_norm"] > 0]
+        ratio = np.array([1 + scale * r["inner_product"] / r["endpoint_norm"]**2 for r in finite])
+        norm_ratio = [scale * r["route_norm"] / r["endpoint_norm"] for r in finite]
+        descent[f"{route_weight:g}"] = {"observations": len(finite), "nonpositive": int((ratio <= 0).sum()),
+                                       "endpoint_progress_ratio_min": float(min(ratio)) if finite else None,
+                                       "endpoint_progress_ratio_median": float(np.median(ratio)) if finite else None,
+                                       "endpoint_progress_ratio_max": float(max(ratio)) if finite else None,
+                                       "weighted_route_norm_ratio_median": float(np.median(norm_ratio)) if finite else None,
+                                       "weighted_route_norm_ratio_max": max(norm_ratio, default=None)}
     return {"observations": len(rows), "positive": int((dots > 0).sum()), "negative": int((dots < 0).sum()),
             "zero": int((dots == 0).sum()), "median_cosine_nonzero_norms": float(np.median(cosines)) if cosines else None,
-            "cosines_defined": len(cosines)}
+            "cosines_defined": len(cosines), "first_order_endpoint_progress_under_raw_descent": descent}
 
 
 def summarize(work):
@@ -63,7 +75,7 @@ def summarize(work):
                                                         for i in LAYERS}}
     return {"protocol": PROTOCOL, "bridge_audit_sha256": digest(labels), "training_manifest_sha256": digest(fit),
             "holdout": False, "distinct_training_questions": len(picked), "raw_sha256": hashes,
-            "by_seed": reports, "subsets": subsets}
+            "endpoint_weight_for_progress_replay": LOSS_WEIGHT, "by_seed": reports, "subsets": subsets}
 
 
 if __name__ == "__main__":
