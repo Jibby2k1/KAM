@@ -71,6 +71,8 @@ At the same four-passage budget, conditioning a second retrieval step on the fir
 
 The extra evidence did not improve the fixed 1K model. Conditioned and blind retrieval both gave **7.76%** joint generation on the same 116 native pairs [−3.64, +3.60 points]. Intact EM went from 12.07% to 11.21% and rejection from 70.69% to 69.25%. [Matched conditioned generation](../../docs/research/CONDITIONED_COMPACT_READING.md#matched-hpg-generation-result)
 
+Blind BM25 still cleared its first-four baseline, **1.44% → 7.76%** joint on the same native set, a gain of **6.32 points [2.34, 10.67]** across three seeds. With all annotated supports the 1K reader reached **17.53%** joint and **27.30%** intact EM. The annotated answer-only checkpoints reached **37.07%** intact EM with zero joint. The gap points to both the context selector and the reader's ability to answer and abstain. [Native compact controls](../../docs/research/COMPACT_RETRIEVE_READ.md#matched-protected-hpg-generation)
+
 ## Does direct answerability training help?
 
 Dedicated native MuSiQue-Full supervision fit 128 pairs and evaluated 116 disjoint pairs. At 8K, protected correct rejection rose from 2.87% to 21.26% and strict balanced accuracy fell from 50.72% to 39.37%. Exact BF16 ties rose from 3 to 172 out of 696. Giving ties half credit yields 50.93% → 51.72%, and the within-question rank changed from 50.29% to 52.59%. Binary label NLL ended at 0.6938, close to the uniform-prediction value. PG-19 perplexity barely moved, from 11.8713 to 11.8648. [Dedicated native-label experiment](../../docs/research/NATIVE_SUFFICIENCY_TRAINING.md)

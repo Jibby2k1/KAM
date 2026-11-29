@@ -11,3 +11,18 @@ HPG CPU job 53311689 certified equal four-passage budgets and the original 116 c
 On complete contexts, first-hop recall rose from 21.55% for the first four to 74.14% for BM25. The paired difference was +52.59 points [41.59, 63.33]. Full support retention moved from 1.72% to 7.76%, a +6.03-point difference [0.00, 12.50]. With missing contexts the selector retained 49.21% of all available supports, versus 25.40% for the first four. The annotated ceiling preserved all physically available supporting sources. [Frozen coverage and input manifest](../../results/general_benchmarks_evidence_loss/compact-retrieve-read-manifest.json) · [Coverage and outcome replay](../../scripts/summarize_kam_compact_retrieve_read.py)
 
 The compact native GPU evaluation was divided by reader policy before any run began, with the protected primary scheduled first. Every original batch, fit and candidate budget is preserved. The paired protected results can be analyzed as a complete panel independently of the Flash condition.
+
+## Matched protected HPG generation
+
+The numbers average three held-out seeds over the same 116 pairs and use the answer-and-abstention checkpoint of each seed.
+
+| Four-passage selector | All-support retention | Intact EM | Intact F1 | Incomplete rejection | Joint exact |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First four | 1.72% | 2.59% | 5.10% | 69.83% | 1.44% |
+| Blind BM25 | 7.76% | 12.07% | 17.05% | 70.69% | 7.76% |
+| Conditioned BM25 | 24.14% | 11.21% | 15.71% | 69.25% | 7.76% |
+| Annotated ceiling | 100.00% | 27.30% | 35.47% | 64.08% | 17.53% |
+
+Blind BM25 improved joint accuracy by **6.32 points [2.34, 10.67]** over first-four, with all three seeds positive. It cleared the prespecified +5-point test. The annotated arm improved joint accuracy over first-four by 16.09 points [9.94, 22.94]. Its joint rate was 22.99% at two hops, 12.07% at three hops and 7.78% when the incomplete context retained the terminal passage. The annotation selector supplies a ceiling on evidence availability. It changes selected content in both contexts and can also change answer hints. Answer-only training reached 37.07% intact EM on the annotated inputs with zero joint correctness. The tested reader leaves room for improving evidence use even with full annotated coverage.
+
+The p50 synchronized batch-of-four times were 0.762 s (first-four), 0.766 s (blind BM25), and 0.953 s (annotated). The separate conditioned result used the same model weights and batch shapes. Its additional coverage left joint accuracy unchanged, and it remained well below the annotated arm. [Protected metrics, depth cohorts and timing](../../results/general_benchmarks_evidence_loss/compact-retrieve-read-protected-summary.json) · [27 numeric training and evaluation receipts](../../results/general_benchmarks_evidence_loss/compact-retrieve-read-protected-outcomes.json.gz) · [Conditioned run](CONDITIONED_COMPACT_READING.md#matched-hpg-generation-result)
