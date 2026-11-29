@@ -12,14 +12,16 @@ from prepare_kam_evidence_loss import read
 
 PROTOCOL = "kam-evidence-batched-serving-v1"
 MIXED_PROTOCOL = "kam-mixed-evidence-batched-serving-v1"
+REUSE_PROTOCOL = "kam-mixed-evidence-batched-serving-gate-reuse-v1"
 BATCHES = (4, 8)
 MODES = ("single", "mirror-batched", "gated")
 MIXED_MODES = ("mirror-batched", "protected-swapped", "flash-swapped")
+ACTIVATIONS = ("separate", "reuse")
 
 
-def replay_group(group, archive, offset, threshold, policy, alternate=None):
+def replay_group(group, archive, offset, threshold, policy, alternate=None, *, activation=None):
     questions = group["questions"]
-    row = group["modes"][policy]
+    row = group["modes"][f"{policy}@{activation}" if activation else policy]
     wall = np.asarray(row["wall_ms"])
     request = np.asarray(row["request_ms"])
     peak = np.asarray(row["incremental_peak_bytes"])
@@ -49,13 +51,20 @@ def replay_group(group, archive, offset, threshold, policy, alternate=None):
             "second_passes": sum(flags)}
 
 
-def summarize(work, *, mixed=False):
+def summarize(work, *, mixed=False, reuse_gate=False):
+    mixed = mixed or reuse_gate
     fixture = work / "replication-manifest.json"
     calibration = work / "second-pass-calibration.json"
     spec, frozen = map(read, (fixture, calibration))
     sample = [[q, order] for q, order in choose(spec["questions"])]
     per_run, hashes = {}, {}
     protocol, modes, arms = (MIXED_PROTOCOL, MIXED_MODES, ("protected",)) if mixed else (PROTOCOL, MODES, ("flash", "protected"))
+    all_modes = {f"{mode}@{act}": (mode, act) for mode in modes for act in ACTIVATIONS} if reuse_gate else {
+        mode: (mode, None) for mode in modes}
+    if reuse_gate:
+        protocol = REUSE_PROTOCOL
+    batches = (8,) if reuse_gate else BATCHES
+    parity = dict.fromkeys(modes, 0)
     scales_path = work / "cross-runtime-scales.json"
     scales = read(scales_path) if mixed else None
     for seed, arm in (run for run in RUNS if run[1] in arms):
@@ -64,6 +73,8 @@ def summarize(work, *, mixed=False):
         scores = {(r["id"], r["expected"]): r["margin"]
                   for r in core["outcomes"][str(WIDTH)][arm]["fresh_hotpot"]}
         name = f"mixed-batched-serving-{seed}" if mixed else f"batched-serving-{seed}-{arm}"
+        if reuse_gate:
+            name = f"fused-serving-{seed}"
         path = work / f"{name}.json"
         raw = read(path)
         assert (raw["protocol"], raw["seed"], raw["arm"], raw["width"]) == (protocol, seed, arm, WIDTH)
@@ -83,22 +94,31 @@ def summarize(work, *, mixed=False):
                 alt_scores = {(r["id"], r["expected"]): r["margin"] for r in core["outcomes"][str(WIDTH)][runtime]["fresh_hotpot"]}
                 alternate[f"{runtime}-swapped"] = (alt_scores, offset, scale, scales["scales_by_seed"]["protected"][j])
         per_batch = {}
-        for size in BATCHES:
+        for size in batches:
             groups = raw["observations"][str(size)]
             assert [g["questions"] for g in groups] == [sample[i:i+size] for i in range(0, len(sample), size)]
-            assert all(set(group["modes"]) == set(modes) for group in groups)
-            if mixed:
+            assert all(set(group["modes"]) == set(all_modes) for group in groups)
+            if reuse_gate:
+                for group in groups:
+                    conditions = group["modes"]
+                    for mode in modes:
+                        a, b = (conditions[f"{mode}@{act}"] for act in ACTIVATIONS)
+                        parity[mode] += sum(x == y and s == t for x, y, s, t in zip(
+                            a["decision"], b["decision"], a["gate_taken"], b["gate_taken"], strict=True))
+                    for act in ACTIVATIONS:
+                        assert conditions[f"protected-swapped@{act}"]["gate_taken"] == conditions[f"flash-swapped@{act}"]["gate_taken"]
+            elif mixed:
                 assert all(g["modes"]["flash-swapped"]["gate_taken"] == g["modes"]["protected-swapped"]["gate_taken"] for g in groups)
-            per_batch[str(size)] = {m: [replay_group(g, scores, raw["offset"], raw["threshold"], m, alternate.get(m))
-                                       for g in groups] for m in modes}
+            per_batch[str(size)] = {tag: [replay_group(g, scores, raw["offset"], raw["threshold"], mode,
+                alternate.get(mode), activation=act) for g in groups] for tag, (mode, act) in all_modes.items()}
         per_run[f"{seed}-{arm}"] = per_batch
         hashes[path.stem] = digest(path)
     aggregate = {}
     for arm in arms:
         results = {}
-        for size in map(str, BATCHES):
+        for size in map(str, batches):
             rows = {}
-            for mode in modes:
+            for mode in all_modes:
                 groups = [r for seed in SEEDS for r in per_run[f"{seed}-{arm}"][size][mode]]
                 latencies = [ms for g in groups for ms in g["request_medians_ms"]]
                 total = sum(g["group_median_ms"] for g in groups)
@@ -115,6 +135,10 @@ def summarize(work, *, mixed=False):
               "calibration_sha256": digest(calibration), "aggregate": aggregate, "per_run": per_run}
     if mixed:
         result["scales_sha256"] = digest(scales_path)
+    if reuse_gate:
+        requests = aggregate["protected"]["8"]["mirror-batched@separate"]["requests"]
+        result["reuse_parity"] = {"score_and_gate_matches": parity, "requests_per_policy": requests,
+                                  "passed": all(n == requests for n in parity.values())}
     return result
 
 
@@ -122,6 +146,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--mixed", action="store_true")
+    options = p.add_mutually_exclusive_group()
+    options.add_argument("--mixed", action="store_true")
+    options.add_argument("--reuse-gate", action="store_true")
     a = p.parse_args()
-    write_json(a.output, summarize(a.work, mixed=a.mixed))
+    write_json(a.output, summarize(a.work, mixed=a.mixed, reuse_gate=a.reuse_gate))

@@ -327,6 +327,8 @@ On **66 native MuSiQue-Full answerability pairs** spanning two through four hops
 
 Reusing the BF16 SwiGLU gate passed the same device and sampled model parity checks. In the matched three-way retest, reuse lowered incremental peak allocation by **17.05–17.15%** and full-model median prefill by **1.92–2.55%** relative to the separate reference across the eight Flash/protected shape cells. [In-place timing and parity](EVIDENCE_SYSTEM_DIAGNOSTICS.md#reusing-the-gate-buffer)
 
+On **452 four-option QuALITY questions**, protected training and inference produced **52.36% → 54.28%** original-order accuracy and **59.22% → 59.14%** rotation-balanced accuracy after endpoint supervision (−0.07 points [−2.14, +1.99]). Flash training and inference produced **59.66% → 69.32%** original-order accuracy and **68.88% → 71.02%** rotation-balanced accuracy (+2.14 [+0.07, +4.28]). [Matched checkpoint and choice-format results](EVIDENCE_LOSS_QUALITY_TRANSFER.md#matched-hpg-results)
+
 ### Release-clock follow-up
 
 On 61 public release snapshots where GitHub and PyPI timestamps changed the correct version, neither fitted arm solved both clocks in all four answer placements. Clock eligibility constraints raised this rate to 59.02% KAM and 53.55% dot. [Release-clock evaluation](OVERNIGHT_ROUTING.md#public-release-clocks)

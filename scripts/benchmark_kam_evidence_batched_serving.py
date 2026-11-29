@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Time one arrival group of evidence requests under locked scoring policies."""
 import argparse
+from contextlib import nullcontext
+from itertools import product
 from pathlib import Path
 from time import perf_counter
 
@@ -17,9 +19,11 @@ from prepare_kam_evidence_loss import read
 
 PROTOCOL = "kam-evidence-batched-serving-v1"
 MIXED_PROTOCOL = "kam-mixed-evidence-batched-serving-v1"
+REUSE_PROTOCOL = "kam-mixed-evidence-batched-serving-gate-reuse-v1"
 BATCHES = (4, 8)
 MODES = ("single", "mirror-batched", "gated")
 MIXED_MODES = ("mirror-batched", "protected-swapped", "flash-swapped")
+ACTIVATIONS = ("separate", "reuse")
 
 
 def group_actions(score, inputs, first, offset, threshold, mode, start, alternate=None):
@@ -55,11 +59,18 @@ def group_actions(score, inputs, first, offset, threshold, mode, start, alternat
 
 
 @torch.inference_mode()
-def run(root, source, work, index, *, mixed=False):
+def run(root, source, work, index, *, mixed=False, reuse_gate=False):
+    assert not reuse_gate or mixed
     seed, arm = (SEEDS[index], "protected") if mixed else RUNS[index]
     protocol, modes = (MIXED_PROTOCOL, MIXED_MODES) if mixed else (PROTOCOL, MODES)
     assert torch.cuda.get_device_name() == GPU
     _, identity, model, stack, projection, attention = load_checkpoint(root, source, work, FITS.index((seed, "evidence")), arm=arm)
+    activation = None
+    if reuse_gate:
+        from benchmark_kam_fused_swiglu import LlamaSwiGLU
+        protocol = REUSE_PROTOCOL
+        activation = LlamaSwiGLU(model, preserve_tiny=True)
+    conditions = tuple(product(modes, ACTIVATIONS if reuse_gate else ("separate",)))
     config = work / "second-pass-calibration.json"
     frozen = read(config)
     setup = frozen["offsets"][str(WIDTH)][f"{arm}-evidence_{arm}"]
@@ -83,8 +94,8 @@ def run(root, source, work, index, *, mixed=False):
     assert len(pairs) == len(manifest["questions"]) == 256
     attention.mode = arm
     results = {}
-    with attention.installed():
-        for batch in BATCHES:
+    with attention.installed(), (activation.installed() if activation else nullcontext()):
+        for batch in ((8,) if reuse_gate else BATCHES):
             groups = [selected[i:i+batch] for i in range(0, len(selected), batch)]
             reports = []
             warm = groups if mixed else groups[:1]
@@ -102,8 +113,11 @@ def run(root, source, work, index, *, mixed=False):
 
                 measures = {}
                 for j in range(1 if mixed and i < len(warm) else 3):
-                    order = sorted(modes, key=lambda name: stable(f"{protocol}:{seed}:{batch}:{i}:{j}:{name}"))
-                    for policy in order:
+                    order = sorted(conditions, key=lambda row: stable(
+                        f"{protocol}:{seed}:{batch}:{i}:{j}:{'@'.join(row) if reuse_gate else row[0]}"))
+                    for policy, ffn_mode in order:
+                        if activation:
+                            activation.mode = ffn_mode
                         alternate = None
                         if mixed and policy != "mirror-batched":
                             runtime = policy.split("-", 1)[0]
@@ -117,7 +131,8 @@ def run(root, source, work, index, *, mixed=False):
                         torch.cuda.synchronize()
                         wall_ms = (perf_counter()-start)*1000
                         peak = torch.cuda.max_memory_allocated() - resident
-                        slot = measures.setdefault(policy, {"gate_taken": used, "decision": values,
+                        key = f"{policy}@{ffn_mode}" if reuse_gate else policy
+                        slot = measures.setdefault(key, {"gate_taken": used, "decision": values,
                                                             "wall_ms": [], "request_ms": [], "incremental_peak_bytes": []})
                         assert slot["gate_taken"] == used and slot["decision"] == values
                         slot["wall_ms"].append(wall_ms)
@@ -126,6 +141,8 @@ def run(root, source, work, index, *, mixed=False):
                 reports.append({"questions": [[q,o] for q,o in group], "modes": measures})
             results[str(batch)] = reports[len(warm):]
     name = f"mixed-batched-serving-{seed}" if mixed else f"batched-serving-{seed}-{arm}"
+    if reuse_gate:
+        name = f"fused-serving-{seed}"
     result = {"protocol": protocol, "arm": arm, "width": WIDTH, "fixture_sha256": digest(path),
               "calibration_sha256": digest(config), "offset": offset, "threshold": threshold, "observations": results}
     if mixed:
@@ -139,6 +156,7 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("index", type=int)
     p.add_argument("--mixed", action="store_true")
+    p.add_argument("--reuse-gate", action="store_true")
     a = p.parse_args()
     assert 0 <= a.index < len(SEEDS if a.mixed else RUNS)
-    run(a.root,a.source,a.work,a.index,mixed=a.mixed)
+    run(a.root, a.source, a.work, a.index, mixed=a.mixed, reuse_gate=a.reuse_gate)
