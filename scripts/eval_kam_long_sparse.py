@@ -54,14 +54,14 @@ class InferenceStack(LiveTokenStack):
             a.backend = name
 
 
-def prepare_run(root, source, work, seed, arm, stack_factory=InferenceStack):
+def prepare_run(root, source, work, seed, arm, stack_factory=InferenceStack, *, expected_device=GPU):
     manifest_path = work / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
     inputs = work / "inputs.json"
     model_id, revision, _ = model_identity(root)
     assert (manifest["model"], manifest["revision"]) == (model_id, revision)
     assert manifest["protocol"] == PROTOCOL and manifest["inputs_sha256"] == digest(inputs)
-    assert torch.cuda.get_device_name() == GPU
+    assert torch.cuda.get_device_name() == expected_device
     model, tokenizer = load_registered_model(root)
     stack = stack_factory(model, seed, arm)
     adapter_hash = None

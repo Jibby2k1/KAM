@@ -163,8 +163,8 @@ def model_check(model, stack, proj, attention, data):
             "max_abs_label_logit_delta": float((outputs[0][1]-outputs[32][1]).abs().max())}
 
 
-def load(root, source, work, seed, attention_type=BackboneAttention):
-    model, stack, proj, data, check = prepare_run(root, source, work, seed, ARM)
+def load(root, source, work, seed, attention_type=BackboneAttention, *, expected_device=GPU):
+    model, stack, proj, data, check = prepare_run(root, source, work, seed, ARM, expected_device=expected_device)
     stack.backend("sparse")
     return model, stack, proj, data, check, attention_type(model)
 

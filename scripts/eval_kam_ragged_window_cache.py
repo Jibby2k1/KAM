@@ -68,7 +68,7 @@ def run(work, qasper, root, source, checkpoints, seed, static_l4=False):
         selected.append(row)
     grade,grade_hash = publisher_grader(qasper/"qasper-test-and-evaluator-v0.3.tgz")
     assert grade_hash == read(original)["grader_sha256"]
-    _,model,stack,_,receipt = load_trained(root,source,checkpoints,RUNS.index((seed,"answer_and_abstention")))
+    _,model,stack,_,receipt = load_trained(root,source,checkpoints,RUNS.index((seed,"answer_and_abstention")),expected_device=device)
     assert receipt["adapter_sha256"] == read(qasper/"choice.json")["adapter_sha256"][str(seed)]
     tokenizer, token_file = load_locked_tokenizer(root)
     assert digest(token_file) == read(original)["source_inputs"]["tokenizer_sha256"]
@@ -147,7 +147,8 @@ def run(work, qasper, root, source, checkpoints, seed, static_l4=False):
     write_json(work/f"{stem}-{seed}.json",{"protocol":protocol,"gpu":device,"seed":seed,"manifest_sha256":digest(manifest),
         "adapter_sha256":receipt["adapter_sha256"],"batches":batches,"runtime_sha256":{
             name:digest(Path(__file__).with_name(name)) for name in (
-                Path(__file__).name,"kam_ragged_cached_window.py","kam_exact_sparse_readout.py")}})
+                Path(__file__).name,"kam_ragged_cached_window.py","kam_exact_sparse_readout.py",
+                "kam_answer_abstention_fit.py","eval_kam_backbone_shortlist.py","eval_kam_long_sparse.py")}})
 
 
 def summarize(work, static_l4=False):
