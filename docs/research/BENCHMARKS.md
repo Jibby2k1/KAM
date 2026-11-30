@@ -591,6 +591,10 @@ The joint probe selected no override on disjoint calibration. On fresh paired ed
 
 The development-selected paired-only follow-up reached **67.42% [56.82%, 77.27%]** evidence direction, **15.91 points [6.82, 25.76]** above the joint probe and within the paired uncertainty of the original margin. Its locked operating point was no override. [Paired-only study and test frontier](QASPER_EVIDENCE_SUFFICIENCY.md#paired-only-test-readout)
 
+On the same four-request batch layout, a native-only abstention oracle could save **4.23%** of synchronous decode rounds. The locked blend saves **3.51%** in replay, compared with **11.26%** of individual request steps. [Exact batch step analysis](QASPER_EVIDENCE_SUFFICIENCY.md#how-much-batch-work-can-early-abstention-save)
+
 ### SQuAD 2.0 exact-length transfer slice
 
 On 80 matched paragraphs across 34 articles, ordinary 32-query Flash reached **83.60 supported F1**, **70.42% supported EM**, and **49.58% native abstention**. The QASPER-locked shared margin reached **83.18 F1**, **70.00% EM**, and **53.33% native abstention**. It ranked answerability at **89.79% [84.23%, 94.77%]** by equal-weight article means. The paired-only score reached **75.65% [67.65%, 83.50%]**. [Controlled transfer, all policies, and GPU receipts](SQUAD_LENGTH_MATCHED_TRANSFER.md#hipergator-results)
+
+On 74 of those matched pairs with a fixed 8K prompt width, moving the same target toward the question improved original-margin ordering by **12.34 points [3.43, 21.57]** with the 32-query window and **10.87 [1.96, 19.85]** with full Flash. The 32-query reader reduced median first-decision time by **9.6–9.8%** across the two positions. [Matched relocation at 1K, 4K, and 8K](SQUAD_CONTEXT_DEPTH.md#hipergator-results)

@@ -127,12 +127,17 @@ def freeze(pairs, count):
     return same[:ties] + short[:per_side] + long[:per_side]
 
 
-def audit(paths, model, evidence, generation, musique, squad, output, raw_output):
+def audit(paths, model, evidence, generation, musique, squad, output, raw_output, reserved=None):
     tokenizer, lock = load_locked_tokenizer(model)
     excluded_titles, excluded_question = fit_exclusions(evidence, generation, musique)
     for row in read(squad)["pairs"]:
         excluded_titles.add(row["title_sha256"])
         excluded_question.update(row[label]["surface_sha256"] for label in ("supported","unanswerable"))
+    if reserved is not None:
+        for row in read(reserved)["pairs"]:
+            for variant in ("supported", "unanswerable"):
+                excluded_titles.add(row[variant]["title_sha256"])
+                excluded_question.add(row[variant]["question_sha256"])
     sources = {}
     rows = []
     for path in paths:
@@ -161,8 +166,9 @@ def audit(paths, model, evidence, generation, musique, squad, output, raw_output
                   "tokenizer":lock,"evidence_fit":evidence,"generation_fit":generation,"musique":musique,"squad":squad}.items()}}
     if raw_output is not None:
         bands = [match(*by_band(chosen,lower,upper).values(),32) for lower,upper in ((2048,4096),(4096,UPPER))]
-        assert all(balance_count(group)>=48 for group in bands), [balance_count(group) for group in bands]
-        pairs = [row for group in bands for row in freeze(group,48)]
+        per_band = 48 if reserved is None else 36
+        assert all(balance_count(group)>=per_band for group in bands), [balance_count(group) for group in bands]
+        pairs = [row for group in bands for row in freeze(group,per_band)]
         pairs.sort(key=lambda row: max(row[0]["input_tokens"],row[1]["input_tokens"]))
         def pair_record(pair):
             support, missing, distance = pair
@@ -172,6 +178,8 @@ def audit(paths, model, evidence, generation, musique, squad, output, raw_output
                   for a,b,d in pairs]
         write_json(raw_output,[pair_record(row) for row in pairs])
         result |= {"pairs":public,"reader_fixture_sha256":digest(raw_output),"max_matched_length_difference":32}
+    if reserved is not None:
+        result["reserved_test_manifest_sha256"] = digest(reserved)
     write_json(output,result)
     print(sources,panels,"frozen",len(result.get("pairs",[])),flush=True)
 
@@ -182,5 +190,6 @@ if __name__ == "__main__":
         parser.add_argument(name,type=Path)
     parser.add_argument("--additional-file",action="append",type=Path,default=[])
     parser.add_argument("--freeze-test",type=Path)
+    parser.add_argument("--reserve-test",type=Path)
     a=parser.parse_args()
-    audit([a.path,*a.additional_file],a.model,a.evidence,a.generation,a.musique,a.squad,a.output,a.freeze_test)
+    audit([a.path,*a.additional_file],a.model,a.evidence,a.generation,a.musique,a.squad,a.output,a.freeze_test,a.reserve_test)

@@ -134,10 +134,11 @@ def article_ci(values, titles):
             "article_bootstrap95_given_seeds": np.quantile(per_article[draws].mean(axis=1), (.025, .975)).tolist()}
 
 
-def summarize(work, study="squad"):
+def load_outcomes(work, study):
     path = work/f"{study}-transfer-manifest.json"
     manifest = read(path)
-    qasper, paired, blend = weights(work)
+    qasper, _, _ = weights(work)
+    locks = {k: digest(work/k) for k in ("qasper-choice.json", "objective-choice.json", "blend-choice.json")}
     expected = [r[key]["id"] for r in manifest["pairs"] for key in LABELS]
     hashes, data, timing = {}, [], []
     protocol = PROTOCOL if study == "squad" else NQ_PROTOCOL
@@ -150,14 +151,20 @@ def summarize(work, study="squad"):
             assert packet["manifest_sha256"] == digest(path)
             assert packet["adapter_sha256"] == qasper["adapter_sha256"][str(seed)]
             assert packet["seed"] == seed and packet["protocol"] == protocol
-            for name, value in packet["score_locks_sha256"].items():
-                assert digest(work/name) == value
+            assert packet["score_locks_sha256"] == locks
             assert packet["causal"] == {"hidden": BATCH*4096, "logits": BATCH*128256}
             sequence.extend(packet["records"])
             hashes[raw.stem] = digest(raw)
             timing.extend(packet.get("timing",[]))
         assert [r["id"] for r in sequence] == expected
         data.append(sequence)
+    return manifest, data, timing, hashes
+
+
+def summarize(work, study="squad"):
+    path = work/f"{study}-transfer-manifest.json"
+    manifest, data, timing, hashes = load_outcomes(work, study)
+    qasper, paired, blend = weights(work)
 
     def values(key):
         return np.array([[r[key] for r in rows] for rows in data])
@@ -193,13 +200,28 @@ def summarize(work, study="squad"):
     null_longer = sum(r.get("length_difference",0)>0 for r in manifest["pairs"])
     null_shorter = sum(r.get("length_difference",0)<0 for r in manifest["pairs"])
     assert null_shorter == null_longer
-    report = {"protocol": protocol, "manifest_sha256": digest(path), "raw_sha256": hashes,
+    report = {"protocol": manifest["protocol"], "manifest_sha256": digest(path), "raw_sha256": hashes,
             "pairs": len(titles), "articles": len(set(titles)), "geometry_paired_direction": .5,
             "readout_direction": directions, "direction_delta_vs_margin": ranking_delta,
             "quality_zero_shot": quality, "quality_delta_vs_ordinary": policy_deltas}
     if timing:
         report["batch_seconds"] = {key: dict(zip(("p50","p95"),np.quantile([r[key] for r in timing],(.5,.95)).tolist(),strict=True))
                                    for key in ("first_seconds","generation_seconds")}
+    if study == "nq":
+        article_ids = {r[label]["title_sha256"] for r in manifest["pairs"] for label in LABELS}
+        assert len(article_ids) == 2 * len(titles)
+        report["articles"] = len(article_ids)
+        report["matched_pair_bootstrap_units"] = len(titles)
+        long_band = np.array([r["supported"]["input_tokens"] > 4096 for r in manifest["pairs"]])
+        assert np.array_equal(long_band, [r["unanswerable"]["input_tokens"] > 4096 for r in manifest["pairs"]])
+        report["input_length_bands"] = {}
+        for label, keep in (("2049-4096", ~long_band), ("4097-8128", long_band)):
+            lengths = np.array([r["length_difference"] for r in manifest["pairs"]])[keep]
+            assert keep.sum() == len(titles)//2 and (lengths > 0).sum() == (lengths < 0).sum()
+            report["input_length_bands"][label] = {"pairs": int(keep.sum()),
+                "readout_direction": {head: article_ci(v[:, keep], titles[keep]) for head, v in pair_directions.items()},
+                "native_abstention": {policy: float(rejected[:, keep].mean()) for policy, (_, rejected) in outcomes.items()},
+                "supported_f1": {policy: float(f1[:, keep].mean()) for policy, (f1, _) in outcomes.items()}}
     return report
 
 

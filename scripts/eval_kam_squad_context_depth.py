@@ -121,7 +121,9 @@ def summary(work):
             directions[head] = article_ci(direction,titles)
         seconds = [value for seed in SEEDS for value in packets[width,seed]["telemetry"][position]["first_seconds"][mode]]
         assert len(seconds)*BATCH == len(SEEDS)*len(expected_ids) and min(seconds)>0
-        report[f"{width}-{position}-{mode}"] = {"directions":directions,"first_seconds_p50":float(np.median(seconds))}
+        p50, p95 = np.quantile(seconds, (.5, .95))
+        report[f"{width}-{position}-{mode}"] = {"directions": directions,
+            "first_seconds_p50": float(p50), "first_seconds_p95": float(p95)}
 
     comparisons = {}
     for mode, head in product(READERS, SCORES):
@@ -130,8 +132,12 @@ def summary(work):
     for position, head in product(POSITIONS, SCORES):
         comparisons[f"tail32_minus_flash_at_8k-{position}-{head}"] = article_ci(
             decisions[8192,position,"tail-32",head]-decisions[8192,position,"flash",head], titles)
+    diagnostics = {}
+    for head in SCORES:
+        shift_by_mode = {mode: decisions[8192,"last",mode,head] - decisions[8192,"first",mode,head] for mode in READERS}
+        diagnostics[head] = article_ci(shift_by_mode["tail-32"] - shift_by_mode["flash"], titles)
     return {"protocol": PROTOCOL,"raw_sha256":hashes,"pairs":len(titles),"articles":len(set(titles)),
-            "conditions":report,"paired_contrasts":comparisons}
+            "conditions":report,"paired_contrasts":comparisons,"exploratory_relocation_interaction_at_8k":diagnostics}
 
 
 if __name__ == "__main__":

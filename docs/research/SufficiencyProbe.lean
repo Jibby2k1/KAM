@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -167,5 +168,51 @@ theorem geometry_only_weighted_direction {I Context : Type*} (pairs : Finset I)
       (score (context i) (insufficientLength i)) (score (context i) (sufficientLength i))) = 1 / 2 := by
   simp only [sameLength, directionWithHalfTies, lt_irrefl, if_false]
   rw [← Finset.sum_mul, total, one_mul]
+
+/-- Once the nearest remaining length is too far ahead, every later length
+also exceeds the tolerance. -/
+theorem matching_gap_excludes_later_lengths (a b later tolerance : ℝ)
+    (gap : tolerance < b - a) (ordered : b ≤ later) :
+    ¬ |a - later| ≤ tolerance := by
+  intro admissible
+  linarith [(abs_le.mp admissible).1]
+
+/-- Admissible crossing pairs can be uncrossed within the same tolerance. -/
+theorem length_matching_uncrosses (a a' b b' tolerance : ℝ)
+    (ha : a ≤ a') (hb : b ≤ b')
+    (crossFirst : |a - b'| ≤ tolerance) (crossSecond : |a' - b| ≤ tolerance) :
+    |a - b| ≤ tolerance ∧ |a' - b'| ≤ tolerance := by
+  obtain ⟨lowFirst, highFirst⟩ := abs_le.mp crossFirst
+  obtain ⟨lowSecond, highSecond⟩ := abs_le.mp crossSecond
+  constructor <;> apply abs_le.mpr <;> constructor <;> linarith
+
+/-- A first-decision override shortens a synchronous batch exactly when all
+requests attaining its original maximum are overridden, if it ran beyond one step. -/
+theorem synchronous_batch_saves_iff {Request : Type*} (batch : Finset Request)
+    (steps : Request → ℕ) (override : Request → Bool) (long : 1 < batch.sup steps) :
+    batch.sup (fun i => if override i then 1 else steps i) < batch.sup steps ↔
+      ∀ i ∈ batch, steps i = batch.sup steps → override i = true := by
+  constructor
+  · intro shorter i hi longest
+    cases decision : override i with
+    | true => rfl
+    | false =>
+      have retained : steps i ≤ batch.sup (fun j => if override j then 1 else steps j) := by
+        simpa [decision] using (Finset.le_sup (f := fun j => if override j then 1 else steps j) hi)
+      exact (not_le_of_gt shorter (longest ▸ retained)).elim
+  · intro allLongest
+    apply Nat.lt_of_le_pred (by omega)
+    apply Finset.sup_le
+    intro i hi
+    have upper : steps i ≤ batch.sup steps := Finset.le_sup hi
+    cases choice : override i with
+    | true => simp; omega
+    | false =>
+      have different : steps i ≠ batch.sup steps := by
+        intro equal
+        have rejected := allLongest i hi equal
+        simp [choice] at rejected
+      simp
+      omega
 
 end KAM.SufficiencyProbe
