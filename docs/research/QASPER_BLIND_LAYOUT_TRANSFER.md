@@ -26,3 +26,18 @@ All **384** returned token sequences and first logits in the independently selec
 Select 96 papers from each of the three original cohorts by hash among those that fit the 514 extra tokens and the response allowance. Compare the original tail-32 reader with three inserts. Copy the selected 512-token span to the end of the article, copy the same span near the start, or copy a uniformly selected span to the end. Use two identical separator tokens on all inserts. Removing the insert must reproduce the exact original token sequence. This is an intervention on 288 reused articles with fixed annotations.
 
 The primary test requires a five-point gain over uniform copying with a positive paired lower bound. Guard both original supported F1 and original native abstention at two points of mean loss and five points at the lower confidence bound. Measure cache-inclusive time and peak memory for all arms, including selection and copy costs. Compare cached and uncached outputs independently on six frozen batches for each checkpoint and arm. [Committed cases](../../results/general_benchmarks_evidence_loss/qasper-copy-manifest.json) · [Order-preserving reader](../../scripts/eval_kam_qasper_order_preserving_copy.py)
+
+### Results with the original order preserved
+
+| Layout | Supported F1 | Supported exact match | Native abstention | First decision p50 | Batch completion p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original tail 32 | 27.50 | 3.82% | 62.50% | 0.967 s | 2.34 / 3.51 s |
+| BM25 copy at end | 25.97 | 3.99% | 59.03% | 1.115 s | 2.60 / 4.45 s |
+| Uniform copy at end | 25.23 | 3.65% | 61.81% | 1.102 s | 2.59 / 3.76 s |
+| Same BM25 copy near start | 26.16 | 3.30% | 61.46% | 1.112 s | 2.61 / 4.24 s |
+
+The matched tail copy gained **0.74 F1 points [−1.13, 2.60]** over a uniform copy, missing the five-point target. It lost **1.54 F1 points [−3.34, 0.25]** and **3.47 native points [−8.33, 1.04]** versus the original article. The native guardrail failed. Moving the copied span from the start to the end changed F1 by **−0.19 points [−2.04, 1.67]**. The audited cache reproduced all **288** visible outputs and first logits across the four policies. [Complete intervals and serving results](../../results/general_benchmarks_evidence_loss/qasper-copy-summary.json) · [GPU outcomes](../../results/general_benchmarks_evidence_loss/qasper-copy-outcomes.json.gz) · [Slurm records](../../results/general_benchmarks_evidence_loss/qasper-copy-scheduling.txt)
+
+![Paired changes in supported F1 and native abstention for moved and copied text on the same papers](../../results/general_benchmarks_evidence_loss/qasper-copy-move.png)
+
+The exploratory replay restricted the earlier move experiment to the same 288 papers. All original-layout F1, exact-match and abstention grades agreed between runs. The BM25 move lost **8.42 F1 points** on these papers. Copying had a **6.88-point [4.60, 9.28]** better F1 effect than moving, alongside **9.38 points [4.51, 14.58]** lower native abstention. Copying retains the original order and adds a duplicate span, while moving retains the original length. The comparison measures the combined effects of those choices. Keep the original layout as the reader reference. [Exact paper-pair replay](../../results/general_benchmarks_evidence_loss/qasper-copy-move-replay.json) · [Replay implementation](../../scripts/analyze_kam_qasper_copy_move.py)

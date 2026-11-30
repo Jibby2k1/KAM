@@ -190,6 +190,15 @@
       </figure>
       <p>On 64 QASPER papers, caching the corrected prefix cut p95 from 20.52 to 4.86 seconds and preserved all 192 outputs. When both attention policies used the same verifier on Natural Questions, the hybrid saved 2.82% paired median time and missed the 5% target. Conventional cached full Flash completed the median batch in 0.78 seconds and matched 286 of 288 outputs. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#exact-4k8k-generation-on-64-qasper-papers">QASPER cache results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NQ_CACHED_FLASH_COMPARISON.md#hipergator-results">Matched Flash comparison</a></p>
     </section>
+    <section id="document-layout">
+      <h2>Does moving evidence closer help?</h2>
+      <p>Pick a 512-token span from the paper using the question. Moving it to the end changes the order and keeps the length fixed. Copying it to the end keeps the original text in place and adds another occurrence of the span.</p>
+      <figure>
+        <a href="media/qasper-copy-move.png"><img src="media/qasper-copy-move.png" width="1547" height="561" loading="lazy" alt="On the same QASPER papers, moving the BM25 span lowered supported F1 by 8.42 points. Copying lowered it by 1.54 points. The two operations changed native abstention in opposite directions."></a>
+        <figcaption>Matched results on 288 QASPER papers across three checkpoints. Bars show paired 95% intervals for each change from the original layout.</figcaption>
+      </figure>
+      <p>Copying recovered much of the F1 lost by moving. The BM25 copy still missed the original reader’s native-abstention guardrail and led the uniform copy by only 0.74 F1 points. The original layout remains the reference. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QASPER_BLIND_LAYOUT_TRANSFER.md#results-with-the-original-order-preserved">Matched comparison and serving results</a></p>
+    </section>
     <section id="table-archive">
       <h2>Can a reader stay with the current table?</h2>
       <p>TabMWP asks questions about data in a table. Keep that current table and the question fixed, then add a different table with the same topic and shape. Label the second table archival and move it before or after the current table.</p>
@@ -227,6 +236,7 @@
       <a href="#cohort-lab">Compare by cohort</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
+      <a href="#document-layout">Compare document layouts</a>
       <a href="#research">Read the studies</a>
     </nav>
   </aside>
