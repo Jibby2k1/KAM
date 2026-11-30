@@ -45,3 +45,5 @@ The retrospective sweep over every possible shared cutoff recovered zero extra n
 ![Development and fresh-paper first-token threshold trade-offs, with the frozen operating point marked](../../results/general_benchmarks_evidence_loss/qasper-abstention-tradeoff.png)
 
 All 48 HPG jobs completed on RTX PRO 6000 GPUs. Across the first batch of every shard, future-token mutations preserved all **49,250,304** checked first-token logits. Historical Slurm records put peak shared Bala use at two during calibration. The fresh-paper jobs ran on UF-DSI after the pending queue transfers. [Allocation and queue receipts](../../results/general_benchmarks_evidence_loss/qasper-abstention-scheduling.json)
+
+A follow-up used these receipts to certify the exact deterministic cost at the five-point target, derive the expected trade-off for randomized thresholds, and replay separate thresholds fitted on development. [Mathematical follow-up and numerical certificate](QASPER_ABSTENTION_FRONTIER.md)

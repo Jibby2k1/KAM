@@ -573,3 +573,5 @@ An independently selected first-token cutoff was evaluated on 160 new papers wit
 | Full Flash | 30.92 | 50.00% | 18.52% |
 
 The cutoff recovered **1.96 points [0.00, 4.90]** of native abstention and lost **0.77 F1 points [0.28, 1.47]**. Native recovery missed the five-point target. Even the retrospective sweep recovered **zero** additional correct abstentions at zero supported F1 loss and at most **3.92 points** within a two-point F1 loss. [Frozen cutoff and complete HPG result](QASPER_ABSTENTION_CALIBRATION.md#fresh-paper-results)
+
+Exact replay of the same HPG outcomes gives a **3.03-point F1 minimum** for one shared deterministic cutoff to reach the five-point abstention target. A shared cutoff mixture costs **1.51 F1 points in hindsight and in expectation**. Separate cutoffs selected on disjoint development papers recovered **3.92 points [0.98, 7.84]** for **0.81 F1 points** in exploratory test replay. [Exact bounds, Lean proof, and trade-off figure](QASPER_ABSTENTION_FRONTIER.md)
