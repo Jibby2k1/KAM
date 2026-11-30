@@ -62,12 +62,14 @@ def freeze(depth_manifest, destination):
         "confidence_threshold": CONFIDENCE, "fidelity_minimum": .99})
 
 
-def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_history=True):
+def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_history=True, record_stop=False):
     work = data.clone()
     active = torch.ones(BATCH, device=data.device, dtype=torch.bool)
     history, masks = [], []
     output = torch.zeros((BATCH,DECODE_CAP),device=data.device,dtype=torch.long)
     counts = torch.zeros(BATCH,device=data.device,dtype=torch.long)
+    if record_stop:
+        stops = torch.zeros_like(counts)
     if data.is_cuda:
         torch.cuda.synchronize()
         baseline = torch.cuda.memory_allocated()
@@ -80,6 +82,8 @@ def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_histor
             masks.append(active.clone())
             history.append(logits)
         stop = (choice[:, None] == eos).any(dim=-1) & active
+        if record_stop:
+            stops = torch.where(stop,choice,stops)
         active &= ~stop
         counts += active
         output[:,offset] = torch.where(active,choice,0)
@@ -92,8 +96,11 @@ def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_histor
             break
     full = perf_counter()-start
     peak = torch.cuda.max_memory_allocated()-baseline if data.is_cuda else 0
-    return {"history":history,"masks":masks,"ids":output,"counts":counts,"first_logits":first_logits,"first_seconds":first,
-            "generation_seconds":full,"peak_bytes":peak}
+    result = {"history":history,"masks":masks,"ids":output,"counts":counts,"first_logits":first_logits,"first_seconds":first,
+              "generation_seconds":full,"peak_bytes":peak}
+    if record_stop:
+        result["stop_tokens"] = stops
+    return result
 
 
 def compare(expected, actual):
