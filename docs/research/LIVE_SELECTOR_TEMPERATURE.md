@@ -15,3 +15,14 @@ Advance only when the test gap between unit-temperature soft and explicit top-fo
 The first pilot on RTX PRO 6000 recorded mean absolute token NLL differences of **0.02049** at 4K and **0.02027** at 8K, above the 0.01 limit. The 4K maximum reached **0.21156** and the 8K signed mean was **−0.00150**. Sampled rows passed the separate odds check. No validation temperature or held-out outcome was computed. [Original BF16 receipt](../../results/general_benchmarks_evidence_loss/live-temperature-bf16-pilot.json)
 
 Try the same pilot in a new run with only the four adapters' fused attention operands cast from BF16 to FP16. Before the output projection, return the fused read to the original BF16 dtype. FP16 can represent BF16 values exactly in the overlapping normal range and has higher significand precision there. Its narrower exponent range can lose information. Check the actual Q/K/V cast against its original and require finite error at most \(2^{-25}\), the half-step in the FP16 subnormal range. Preserve all earlier numerical thresholds and the same validation rule. A passed test applies only to the exact measured execution and does not assert bitwise interchangeability. If the repaired pilot fails, leave the held-out test sealed.
+
+## The FP16 repair also missed the gate
+
+| Fused operands | Context | Mean absolute token NLL change | Signed mean change | Maximum absolute change |
+|---|---:|---:|---:|---:|
+| BF16 | 4,096 | 0.02049 | +0.00024 | 0.21156 |
+| BF16 | 8,192 | 0.02027 | −0.00150 | 0.14397 |
+| FP16 | 4,096 | 0.02121 | −0.00074 | 0.16812 |
+| FP16 | 8,192 | 0.02090 | −0.00005 | 0.16571 |
+
+FP16 moved both signed means inside the limit. Its largest measured input cast error was **\(2^{-25}\)** at both widths, and the sampled fixed-row odds checks held. Mean absolute token differences still exceeded **0.01**, and both FP16 maxima exceeded **0.15**. The two pilots stopped at the numerical gate. Temperature selection, held-out perplexity, and latency remain unmeasured for this approach. [Original FP16 receipt](../../results/general_benchmarks_evidence_loss/live-temperature-fp16-pilot.json) · [Complete HPG accounting](../../results/general_benchmarks_evidence_loss/live-temperature-pilot-scheduling.txt)
