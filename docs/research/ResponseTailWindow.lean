@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -106,5 +107,25 @@ theorem fixed_eight_k_dense_tail_count : densePairs 8160 32 = 261648 := by
 /-- The prefix and response ranges used by the 24-token cap are entirely inside the 32-query window. -/
 theorem response_queries_are_inside_window (i : ℕ) (starts : 8192 - 24 - 1 ≤ i) (ends : i < 8192) :
     8192 - 32 ≤ i ∧ i < 8192 := by omega
+
+/-- The absolute query for every generated token fits the dense suffix of
+each logical row, even when prompt lengths differ between rows. -/
+theorem greedy_query_inside_fixed_tail (prompt cap tail step : ℕ)
+    (nonemptyPrompt : 0 < prompt) (duringResponse : step < cap) (wideTail : cap + 1 ≤ tail) :
+    prompt + cap - tail ≤ prompt + step - 1 ∧ prompt + step - 1 < prompt + cap := by omega
+
+/-- A static cache whose padding is excluded by each row's logical length
+gives the same normalized weighted read as a physically cropped prefix. -/
+theorem masked_static_prefix_read (logicalLength capacity : ℕ) (fits : logicalLength ≤ capacity)
+    (weight value : ℕ → ℝ) :
+    (∑ i ∈ (Finset.range capacity).filter (fun i => i < logicalLength), weight i * value i) /
+        (∑ i ∈ (Finset.range capacity).filter (fun i => i < logicalLength), weight i) =
+      (∑ i ∈ Finset.range logicalLength, weight i * value i) /
+        (∑ i ∈ Finset.range logicalLength, weight i) := by
+  have valid : (Finset.range capacity).filter (fun i => i < logicalLength) = Finset.range logicalLength := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_range]
+    omega
+  rw [valid]
 
 end KAM.ResponseTailWindow
