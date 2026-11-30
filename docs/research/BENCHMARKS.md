@@ -248,6 +248,8 @@ Top-four selection reduced PG-19 NLL by 0.00262 nats/token [−0.00339, −0.001
 
 After **4.19M additional PG-19 training tokens per fit**, the 8K held-out perplexity was **9.561 top-four** and **9.573 soft** over **147,968 targets in 86 books**. The paired difference of **−0.127% [−0.157%, −0.098%]** missed the 1% gate. Both policies improved more than 4.5% from their initial checkpoints. [Matched continuation and validation lock](LIVE_SELECTOR_TRAINING_SCALE.md#corrected-validation-and-sealed-test)
 
+With fixed-memory KAM weights held constant, reassigning the values across fixed support keys raised 4K perplexity **10.95% on GovReport and 7.74% on WikiText**. Uniformly weighting the native four supports raised it **5.78% and 3.96%**. [Matched within-adapter ablation](FIXED_MEMORY_SUPPORT_ABLATION.md#matched-value-and-weight-interventions)
+
 ### Long-context top-four confirmation
 
 Reuse the three matched linear checkpoints at 4,096-token context on 48 new PG-19 books (147,456 scored targets) and a 320-question fixed-pool MuSiQue holdout.

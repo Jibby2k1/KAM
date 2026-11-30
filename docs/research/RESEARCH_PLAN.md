@@ -593,7 +593,11 @@ LongBench v2 also supplies 440 separate 8K source groups under the inherited fou
 
 On the reserved 28 Mathlib addresses, cross four new wording families with both relative-date anchors and canonicalize the resulting cutoff. Compare the full-ticket and isolated categorical prompt with two independently mirrored clock affirmations. [Reserved clock protocol and typed executor](MATHLIB_CLOCK_ISOLATION.md)
 
+Equivalent date anchors changed 77.78% of KAM clock predictions on the reserved addresses. Two independent binary affirmations rejected every ambiguous item and lost all edition pairs. Keep exact date normalization and a categorical route as the measured baseline. Test broader phrase-family coverage before tuning the rule. [Anchor outcomes](MATHLIB_CLOCK_ISOLATION.md#reserved-address-results)
+
 With full report perplexity reversing the WikiText ordering, run the matched 8K WikiText reset-by-stride factorial and measure reliance on individual value assignments on separately length-matched windows. Also trace same-past prefill computations with a fixed-shape altered-tail control. [Geometry](WIKITEXT_PERPLEXITY_GEOMETRY.md) · [Support-bank ablation](FIXED_MEMORY_SUPPORT_ABLATION.md) · [Numerical trace](GOVREPORT_PREFILL_NUMERICS.md)
+
+Learned slot assignments and nonuniform weights are both necessary for the fixed adapter’s current perplexity on the matched 4K panels. The support bank has only 12–23 effective actively used slots in the sample. Measure a fixed smaller candidate bank chosen on disjoint development books before changing the learned value assignment. [Mechanistic results](FIXED_MEMORY_SUPPORT_ABLATION.md#matched-value-and-weight-interventions)
 
 Selective prefill reuse now tests identical requests and a single aligned 4K-to-8K shape. The untouched-model trace supports that shape on eight new reports. Test exact per-token agreement and end-to-end timing on a separate 32-report cohort and keep the unrelated shapes separate. [Selective reuse protocol](GOVREPORT_ALIGNED_PREFILL.md)
 
