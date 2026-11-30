@@ -150,3 +150,17 @@ At fixed budgets of 24 and 48 signed training presentations, compare exposing ea
 | 48 | 72.34% on 16 papers | 75.94% on 48 papers | +3.59 points [0.63, 6.56] |
 
 Held-out energy inside the fit span also increased by 0.47 and 0.63 points at the two budgets. Among distinct checkpoint pairs, the median cosine between standardized edits was **0.670** for the same paper and **0.016** for different papers. Lean verifies that exact repeated features contribute only their total weight to the gradient. The observed representations vary across checkpoints and retain substantial same-paper alignment. For future supervision, use the saved capture budget to cover more evidence interventions, and continue evaluating on all three frozen checkpoints. [Matched allocation results](../../results/general_benchmarks_evidence_loss/qasper-probe-allocation-summary.json) · [Replay code](../../scripts/analyze_kam_qasper_probe_allocation.py) · [Repeated-feature theorem](SufficiencyProbe.lean)
+
+### Nonlinear kernels on the full hidden state
+
+Keep the same 62 paper interventions, three checkpoint states per paper, and ridge-logistic fitting rule. Compare the affine score with a Gaussian radial kernel at the median training distance and a degree-two kernel that adds squared inner products. Standardize on the intact training states, match the signed Gram trace across arms, and keep one coefficient per training presentation. Compare directions on the same 16 separate QASPER calibration papers before choosing whether to advance to a frozen test. [Kernel representer theorem](https://is.mpg.de/ei/publications/1838) · [Development fit](../../scripts/fit_kam_kernel_sufficiency_probe.py)
+
+| Score | Fit direction | Calibration direction | Correlation of calibration margins with affine |
+| --- | ---: | ---: | ---: |
+| Affine | 86.56% | 79.17% | 1.0000 |
+| Gaussian radial | 89.25% | 79.17% | 0.9967 |
+| Degree two | 90.86% | 79.17% | 0.9984 |
+
+The three arms gave the same direction on every one of the 48 calibration presentations. Neither nonlinear arm reached the predeclared five-point gain with a positive lower confidence bound and positive gain in two checkpoints. The fit stayed in the 186-dimensional span of its signed training features. This is a development comparison with 16 independent papers. The improved training score gives no basis here to export the more expensive nonlinear score. [Machine-readable fits, feature pins, and kernel scaling](../../results/general_benchmarks_evidence_loss/qasper-kernel-sufficiency-development.json)
+
+For a point kernel $k$, each feature difference contributes four entries to the Gram matrix. Lean verifies that expansion, its positive semidefiniteness, and prediction using the resulting signed training combinations. The squared-distance part of the radial kernel's linear expansion reduces to the inner product of the signed differences because the four point norms cancel. The measured alignment with the affine margins describes this development panel. [Signed kernel and distance proofs](SufficiencyProbe.lean)

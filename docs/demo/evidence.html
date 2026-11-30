@@ -181,6 +181,15 @@
       </figure>
       <p>In this 48-request panel on an HPG RTX PRO 6000, the repetition gate reduced elapsed generation time by 12.95% for KAM and 24.10% for dot. Every unaffected token trace matched. On the separate full-cohort replay, the gate preserved previously verified answers. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MATH_DECODING_DIAGNOSTICS.md#measured-latency-at-small-batch-widths">Timing protocol and results</a></p>
     </section>
+    <section id="verified-cache">
+      <h2>What does the cache speed up?</h2>
+      <p>At each step the decoder reads the tokens already accepted. If a cache proposes A, B, X and the verifier expects C after A, B, the decoder can keep A and B, write C, then check a new proposal from that corrected prefix. Causality makes each accepted decision independent of later proposed tokens.</p>
+      <figure>
+        <a href="media/verified-cache-serving.png"><img src="media/verified-cache-serving.png" width="3200" height="1275" loading="lazy" alt="QASPER cached retry cuts p95 to 4.86 seconds. On Natural Questions, verifying either attention policy restores all outputs and adds time compared with conventional caching."></a>
+        <figcaption>Four requests per batch on HiPerGator RTX PRO 6000. Exactness compares token sequences and lengths against each reader’s uncached reference.</figcaption>
+      </figure>
+      <p>On 64 QASPER papers, caching the corrected prefix cut p95 from 20.52 to 4.86 seconds and preserved all 192 outputs. When both attention policies used the same verifier on Natural Questions, the hybrid saved 2.82% paired median time and missed the 5% target. Conventional cached full Flash completed the median batch in 0.78 seconds and matched 286 of 288 outputs. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#exact-4k8k-generation-on-64-qasper-papers">QASPER cache results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NQ_CACHED_FLASH_COMPARISON.md#hipergator-results">Matched Flash comparison</a></p>
+    </section>
     <section id="table-archive">
       <h2>Can a reader stay with the current table?</h2>
       <p>TabMWP asks questions about data in a table. Keep that current table and the question fixed, then add a different table with the same topic and shape. Label the second table archival and move it before or after the current table.</p>

@@ -144,7 +144,45 @@ def profile(expected, observed, logits, actual, active):
         "reference_margin":(lead[:,0]-lead[:,1]).tolist(),"observed_margin":(trial[:,0]-trial[:,1]).tolist()}
 
 
-def run(work, qasper, root, source, checkpoints, index):
+def readout_precision(model, reference, cached, ordinary_logits, cached_logits, active):
+    import torch
+    from torch.nn.functional import linear
+
+    def lead(values):
+        top = values.topk(2,dim=-1).values
+        return top[:,0]-top[:,1]
+
+    old_precision = torch.backends.cuda.matmul.allow_tf32
+    try:
+        torch.backends.cuda.matmul.allow_tf32 = False
+        with torch.autocast("cuda",enabled=False):
+            weights = model.lm_head.weight.float()
+            bias = model.lm_head.bias
+            bias = None if bias is None else bias.float()
+            high = [linear(x.float(),weights,bias) for x in (reference,cached)]
+    finally:
+        torch.backends.cuda.matmul.allow_tf32 = old_precision
+    assert all(torch.isfinite(v).all() for v in high)
+    low = (ordinary_logits,cached_logits)
+    names = ("uncached", "cached")
+    both = zip(names,low,high,strict=True)
+    result, decisions = {}, {}
+    for name,base,precise in both:
+        top, exact = base.argmax(dim=-1),precise.argmax(dim=-1)
+        use_precise = lead(base)<=.25
+        rounded = torch.where(use_precise,exact,top)
+        decisions[name] = (top,exact,rounded)
+        result[name] = {"bf16_margin":lead(base).tolist(),"fp32_margin":lead(precise).tolist(),
+            "bf16_top1":top.tolist(),"fp32_top1":exact.tolist(),"conditional_top1":rounded.tolist(),
+            "conditional_uses_fp32":use_precise.tolist(),
+            "bf16_top8_contains_fp32":(base.topk(8,dim=-1).indices==exact[:,None]).any(dim=-1).tolist(),
+            "maximum_head_delta":(precise-base).abs().amax(dim=-1).tolist()}
+    return {"cutoff_on_bf16_margin":.25,"active":active.tolist(),"readers":result,
+        "paths_agree":{name:(u==c).tolist() for name,u,c in zip(
+            ("bf16","fp32","conditional"),decisions["uncached"],decisions["cached"],strict=True)}}
+
+
+def run(work, qasper, root, source, checkpoints, index, precision=False):
     import torch
 
     from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens, project
@@ -211,6 +249,11 @@ def run(work, qasper, root, source, checkpoints, index):
             with StageCapture(indices,at).installed(model) as observed:
                 actual = one_token(end)
             probes["ordinary_cached"] = profile(reference,observed,logits,actual,active)
+            if precision:
+                cache.cache.clear()
+                adapters.cache.clear()
+                precision_profile = readout_precision(
+                    model,reference["final_norm"],observed["final_norm"],logits,actual,active)
 
             for which in ("refreshed_cache","refreshed_and_true_layer_inputs"):
                 reset()
@@ -223,10 +266,11 @@ def run(work, qasper, root, source, checkpoints, index):
                 probes[which] = profile(reference,observed,logits,actual,active)
         reproduced = any(keep and not equal for keep,equal in zip(
             probes["ordinary_cached"]["active"],probes["ordinary_cached"]["argmax_equal"],strict=True))
-    write_json(work/f"qasper-cache-drift-{target['name']}.json", {
+    stem = "qasper-cache-precision" if precision else "qasper-cache-drift"
+    write_json(work/f"{stem}-{target['name']}.json", {
         "protocol":PROTOCOL,"manifest_sha256":digest(manifest),"source_sha256":digest(Path(__file__)),
         "adapter_sha256":receipt["adapter_sha256"],"target":target,"observed_argmax_disagreement":reproduced,
-        "probes":probes})
+        "probes":probes,**({"readout_precision":precision_profile} if precision else {})})
 
 
 if __name__ == "__main__":
@@ -239,8 +283,9 @@ if __name__ == "__main__":
             parser.add_argument(name,type=Path)
         if action=="run":
             parser.add_argument("index",type=int)
+            parser.add_argument("--readout-precision",action="store_true")
     args=cli.parse_args()
     if args.action=="freeze":
         freeze(args.wide,args.l4_trace,args.l4_manifest,args.output)
     else:
-        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.index)
+        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.index,args.readout_precision)

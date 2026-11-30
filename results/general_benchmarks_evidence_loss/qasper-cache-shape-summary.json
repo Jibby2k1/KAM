@@ -1,0 +1,199 @@
+{
+  "padded_cache_target_replays": {
+    "l4-reject": {
+      "padded-kv": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 6.651848988607526,
+        "peak_bytes": 4108354048,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 4
+      },
+      "padded-projections": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 6.703295248560607,
+        "peak_bytes": 4108399104,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 4
+      },
+      "padded-projections-and-attention": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 6.9831497222185135,
+        "peak_bytes": 4109402624,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 4
+      },
+      "static": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 6.620559694245458,
+        "peak_bytes": 4108399104,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 4
+      },
+      "uncached": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 103.70866692624986,
+        "peak_bytes": 1952482816,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      }
+    },
+    "rtx-accepted": {
+      "padded-kv": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.8159931153059006,
+        "peak_bytes": 7193289216,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      },
+      "padded-projections": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.8610770478844643,
+        "peak_bytes": 7193289216,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      },
+      "padded-projections-and-attention": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 2.092435548081994,
+        "peak_bytes": 7194337792,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      },
+      "static": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.8017331287264824,
+        "peak_bytes": 7193289216,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      },
+      "uncached": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 33.94287624023855,
+        "peak_bytes": 3414222336,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      }
+    },
+    "rtx-reject-0": {
+      "padded-kv": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.8255229704082012,
+        "peak_bytes": 7193289216,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 3
+      },
+      "padded-projections": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.8729212656617165,
+        "peak_bytes": 7193289216,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 3
+      },
+      "padded-projections-and-attention": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 2.109810423105955,
+        "peak_bytes": 7194337792,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 3
+      },
+      "static": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.806667733937502,
+        "peak_bytes": 7193289216,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 3
+      },
+      "uncached": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 28.327469866722822,
+        "peak_bytes": 3414222336,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      }
+    },
+    "rtx-reject-1": {
+      "padded-kv": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.3823901545256376,
+        "peak_bytes": 5135966720,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 3
+      },
+      "padded-projections": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.4316981248557568,
+        "peak_bytes": 5135966720,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 3
+      },
+      "padded-projections-and-attention": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.6015190966427326,
+        "peak_bytes": 5137015296,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      },
+      "static": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 1.3697196077555418,
+        "peak_bytes": 5135966720,
+        "same_returned_tokens_and_length": 3,
+        "same_stop": 3
+      },
+      "uncached": {
+        "first_logits_bitwise": true,
+        "generation_seconds": 24.200692063197494,
+        "peak_bytes": 2440078848,
+        "same_returned_tokens_and_length": 4,
+        "same_stop": 4
+      }
+    }
+  },
+  "projection_module_parity": {
+    "l4-reject": {
+      "device": "NVIDIA L4",
+      "matched_modules_by_rows": {
+        "1": 25,
+        "2": 25,
+        "4": 35,
+        "8": 25,
+        "16": 25,
+        "32": 30,
+        "64": 10,
+        "128": 10,
+        "256": 10,
+        "512": 20,
+        "1024": 25,
+        "4096": 35
+      },
+      "module_count": 35
+    },
+    "rtx-reject-0": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "matched_modules_by_rows": {
+        "1": 20,
+        "2": 25,
+        "4": 25,
+        "8": 10,
+        "16": 20,
+        "32": 10,
+        "64": 10,
+        "128": 20,
+        "256": 20,
+        "512": 30,
+        "1024": 35,
+        "7168": 35
+      },
+      "module_count": 35
+    }
+  },
+  "protocol": "kam-cache-shape-summary-v1",
+  "raw_sha256": {
+    "projection-shape-l4-reject": "7f4c55e6b24b00a9b4880e669bd1753348d7a4ebd6727835a45e76802bd9fe72",
+    "projection-shape-rtx-reject-0": "54b7206beb4ebe678450093f6228c1340961c160729c3aed86c64a633479e7a2",
+    "shape-matched-cache-l4-reject": "c75415e8d47206b473e4dc9bf5c510174fe59acae48bd72c1ff3eb3ddac844bf",
+    "shape-matched-cache-rtx-accepted": "9bbd18893793ccf3db4665691b8df97811bf1671f6d2b93d8abd0c0f62debf1e",
+    "shape-matched-cache-rtx-reject-0": "eebea186015e97e7ca56e73201fb7fcb4727f741698ed583426b7685993e6ed1",
+    "shape-matched-cache-rtx-reject-1": "e75670794950c96d0bce74f50e58d0c9422bb1b483ac1ac5ded9dcd5b4f078bc"
+  }
+}

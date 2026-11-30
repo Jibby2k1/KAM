@@ -1,8 +1,9 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 
-open scoped BigOperators
+open scoped BigOperators InnerProductSpace
 
 namespace KAM.BlockMassCertificate
 
@@ -33,6 +34,47 @@ theorem bounded_group_mass {Key : Type*} (keys : Finset Key) (logit : Key → �
   · calc
       _ ≤ ∑ _i ∈ keys, Real.exp high := Finset.sum_le_sum (fun i hi => Real.exp_le_exp.mpr (bounds i hi).2)
       _ = _ := by simp [Finset.sum_const, nsmul_eq_mul]
+
+/-- The query and key reconstruction residuals bound the exact dot-product error. -/
+theorem reconstructed_dot_error {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (query key approxQuery approxKey : E) :
+    |⟪query, key⟫_ℝ - ⟪approxQuery, approxKey⟫_ℝ| ≤
+      ‖query - approxQuery‖ * ‖key‖ + ‖approxQuery‖ * ‖key - approxKey‖ := by
+  have split :
+      ⟪query, key⟫_ℝ - ⟪approxQuery, approxKey⟫_ℝ =
+        ⟪query - approxQuery, key⟫_ℝ + ⟪approxQuery, key - approxKey⟫_ℝ := by
+    simp only [inner_sub_left, inner_sub_right]
+    ring
+  rw [split]
+  exact (abs_add_le _ _).trans
+    (add_le_add (abs_real_inner_le_norm _ _) (abs_real_inner_le_norm _ _))
+
+/-- Either expansion is valid, so their minimum is also an error bound. -/
+theorem reconstructed_dot_error_min {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (query key approxQuery approxKey : E) :
+    |⟪query, key⟫_ℝ - ⟪approxQuery, approxKey⟫_ℝ| ≤
+      min (‖query - approxQuery‖ * ‖key‖ + ‖approxQuery‖ * ‖key - approxKey‖)
+        (‖query - approxQuery‖ * ‖approxKey‖ + ‖query‖ * ‖key - approxKey‖) := by
+  apply le_min (reconstructed_dot_error query key approxQuery approxKey)
+  have swapped := reconstructed_dot_error key query approxKey approxQuery
+  rw [real_inner_comm query key, real_inner_comm approxQuery approxKey,
+    mul_comm ‖key - approxKey‖ ‖query‖, mul_comm ‖approxKey‖ ‖query - approxQuery‖,
+    add_comm] at swapped
+  exact swapped
+
+/-- Each key may have a separate logit estimate and a separate outward error bound. -/
+theorem estimated_group_mass {Key : Type*} (keys : Finset Key) (logit approx error : Key → ℝ)
+    (sound : ∀ i ∈ keys, |logit i - approx i| ≤ error i) :
+    (∑ i ∈ keys, Real.exp (approx i - error i)) ≤ exponentialMass keys logit ∧
+      exponentialMass keys logit ≤ ∑ i ∈ keys, Real.exp (approx i + error i) := by
+  unfold exponentialMass
+  constructor <;> apply Finset.sum_le_sum <;> intro i mem
+  · apply Real.exp_le_exp.mpr
+    have left := (abs_le.mp (sound i mem)).1
+    linarith
+  · apply Real.exp_le_exp.mpr
+    have right := (abs_le.mp (sound i mem)).2
+    linarith
 
 /-- A lower retained-mass bound and an upper omitted-mass bound certify the retained fraction. -/
 theorem retained_fraction_lower (retained omitted lower upper : ℝ)

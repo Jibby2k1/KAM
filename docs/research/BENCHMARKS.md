@@ -621,7 +621,11 @@ The locked blind move on **48 independent articles** raised supported F1 from **
 
 On **64 further matched supported/native pairs**, the same BM25 move changed supported F1 from **67.23 to 66.03** (**−1.20 points [−7.97, 5.90]**) and native abstention from **62.50% to 61.98%**. Both gates missed. After equal weighting of the two length bands, the effect versus the original layout declined by **8.85 points [1.12, 16.83]** between cohorts. [Native replication and cohort analysis](NQ_LEXICAL_LOCALIZATION.md#replication-with-native-unanswerable-questions)
 
+The unchanged 512-token rule on **384 QASPER papers** reduced supported F1 from **28.54 to 20.50**, **−8.03 points [−10.20, −5.96]**, and raised native abstention from **60.94% to 67.97%**. Supported false abstention rose from **24.22% to 40.23%**. A uniform same-size move also reduced supported F1 by **6.19 points**. All **384** audited outputs matched the respective uncached references. [Scientific cross-domain transfer](QASPER_BLIND_LAYOUT_TRANSFER.md#hipergator-results)
+
 In a separate 36-article mechanism test with original token order and exactly matched attention work, dense witness anchors scored **62.98 F1** versus **63.91** for answer-free anchors (**−0.93 points [−2.78, 0.00]**). Tail 96 reached **70.01 F1** versus **64.83** for tail 32, a paired **+5.18 points [−0.66, 12.71]**. [Controlled token positions and latency](NQ_POSITION_ANCHORS.md#hipergator-result)
+
+On **64 matched Natural Questions pairs**, adding the remaining question rows gained **1.81 F1 points [−2.64, 6.82]** over adding the same number of adjacent body rows. It scored **70.26 F1** and **65.63% native abstention** versus **67.23** and **62.50%** for tail 32. The primary F1 gate missed and the native guardrail passed. [Question coverage and matched work](NQ_QUESTION_WINDOW.md#hipergator-results)
 
 ### Full-width capture for cached decoding
 
@@ -642,3 +646,5 @@ On **64 additional QASPER papers at 4K–8K**, verified cached retry matched **1
 On **48 Natural Questions pairs**, both verified tail 32 and verified full Flash matched **288/288** responses, versus **286/288** for each conventional cache. The verified hybrid saved **2.82% [1.24%, 4.75%]** paired median time versus verified full Flash and was **80.86% slower** than ordinary cached full Flash. Supported F1 was **67.48** versus **68.20**, with a paired difference of **−0.71 points [−6.71, 4.35]**. The verified hybrid missed the speed and F1 noninferiority gates. [Matched serving baselines and quality](NQ_CACHED_FLASH_COMPARISON.md#hipergator-results)
 
 The first measured cache drift appeared at the layer-zero key projection in three reproduced rejections and one accepted batch. Refreshing the true prefix restored one L4 decision, while the two RTX differences remained even with forced true layer inputs. [Targeted layer replay](RESPONSE_WINDOW_CACHE_FIDELITY.md#where-the-numerical-paths-first-diverge)
+
+On real Llama states from QASPER and Natural Questions, the fully bounded INT8 retained-mass check certified **58.97%** and **64.11%** of rows that truly retained at least 95% of their mass. It strictly certified only **3.75%** and **3.89%** of exact top-four sets. These results use FP64 reconstruction and interval validation on sampled GPU states. [Two-corpus certificate audit](QUANTIZED_MASS_CERTIFICATE.md#real-state-audit-on-two-corpora)

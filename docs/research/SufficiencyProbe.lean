@@ -35,6 +35,48 @@ theorem affine_pair_invariant (w removed sham shift : E) (bias : ℝ) :
   simp only [inner_add_right, inner_sub_right]
   ring
 
+/-- A kernel between signed pairs needs only four evaluations of the point kernel. -/
+theorem signed_kernel_expansion (removed sham fitRemoved fitSham : E) :
+    ⟪removed - sham, fitRemoved - fitSham⟫_ℝ =
+      ⟪removed, fitRemoved⟫_ℝ - ⟪removed, fitSham⟫_ℝ -
+        ⟪sham, fitRemoved⟫_ℝ + ⟪sham, fitSham⟫_ℝ := by
+  simp only [inner_sub_left, inner_sub_right]
+  ring
+
+/-- The four squared distances cancel the point norms and recover the signed inner product. -/
+theorem signed_squared_distance_cancellation (removed sham fitRemoved fitSham : E) :
+    ‖removed - fitRemoved‖ ^ 2 - ‖removed - fitSham‖ ^ 2 -
+      ‖sham - fitRemoved‖ ^ 2 + ‖sham - fitSham‖ ^ 2 =
+        -2 * ⟪removed - sham, fitRemoved - fitSham⟫_ℝ := by
+  simp only [norm_sub_sq_real, signed_kernel_expansion]
+  ring
+
+/-- The Gram matrix of signed pairs is positive semidefinite for any inner product feature space. -/
+theorem signed_kernel_gram_nonneg {I : Type*} (samples : Finset I)
+    (removed sham : I → E) (weight : I → ℝ) :
+    0 ≤ ∑ i ∈ samples, ∑ j ∈ samples,
+      weight i * weight j * ⟪removed i - sham i, removed j - sham j⟫_ℝ := by
+  let v : E := ∑ i ∈ samples, weight i • (removed i - sham i)
+  calc
+    0 ≤ ⟪v, v⟫_ℝ := real_inner_self_nonneg
+    _ = _ := by
+      unfold v
+      rw [sum_inner]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [real_inner_smul_left, inner_sum, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [real_inner_smul_right, mul_assoc]
+
+/-- A fitted combination of signed pairs gives a point score difference by kernel evaluation. -/
+theorem signed_kernel_prediction {I : Type*} (samples : Finset I)
+    (removed sham : I → E) (coef : I → ℝ) (a b : E) :
+    ⟪∑ i ∈ samples, coef i • (removed i - sham i), a - b⟫_ℝ =
+      ∑ i ∈ samples, coef i * (⟪removed i, a⟫_ℝ - ⟪removed i, b⟫_ℝ -
+        ⟪sham i, a⟫_ℝ + ⟪sham i, b⟫_ℝ) := by
+  simp only [sum_inner, real_inner_smul_left, signed_kernel_expansion]
+
 noncomputable def gradient {ι : Type*} (examples : Finset ι)
     (signedFeature : ι → E) (weight : ι → ℝ) (ridge : ℝ) (θ : E) : E :=
   (∑ i ∈ examples, (weight i * logisticSlope ⟪θ, signedFeature i⟫_ℝ) • signedFeature i)
