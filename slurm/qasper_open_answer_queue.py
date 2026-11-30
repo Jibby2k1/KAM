@@ -43,6 +43,12 @@ CAMPAIGNS = {
                                "scheduler-dev.json", "00:13:00", "00:07:00"),
     "abstention-test": Campaign("test", 8, "kam-qc-test", "qasper_abstention.sbatch", "choice.json",
                                 "scheduler-test.json", "00:24:00", "00:14:00"),
+    "sufficiency-train": Campaign("train", 5, "kam-qs-train", "qasper_sufficiency.sbatch", "manifest.json",
+                                 "scheduler-train.json", "00:12:00", "00:05:00"),
+    "sufficiency-calibration": Campaign("calibration", 3, "kam-qs-cal", "qasper_sufficiency.sbatch", "manifest.json",
+                                       "scheduler-calibration.json", "00:16:00", "00:08:00"),
+    "sufficiency-test": Campaign("test", 6, "kam-qs-test", "qasper_sufficiency.sbatch", "choice.json",
+                                "scheduler-test.json", "00:30:00", "00:16:00"),
 }
 
 

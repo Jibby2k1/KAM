@@ -150,7 +150,7 @@ def causal_audit(model, data, indices, cursor, lengths):
     return original.numel()
 
 
-def generate(model, data, indices, cursor, eos_tokens, *, first_observer=None):
+def generate(model, data, indices, cursor, eos_tokens, *, first_observer=None, first_decision=None):
     work = data.clone()
     output = torch.zeros((BATCH, DECODE_CAP), device="cuda", dtype=torch.long)
     counts = torch.zeros(BATCH, device="cuda", dtype=torch.long)
@@ -160,7 +160,12 @@ def generate(model, data, indices, cursor, eos_tokens, *, first_observer=None):
     torch.cuda.reset_peak_memory_stats()
     start = perf_counter()
     for step in range(DECODE_CAP):
-        logits = project(model, work, indices, cursor + step - 1)
+        positions = cursor + step - 1
+        if step == 0 and first_decision is not None:
+            logits, force = first_decision(model, work, indices, positions)
+            done |= force
+        else:
+            logits = project(model, work, indices, positions)
         if step == 0 and first_observer is not None:
             first_observer(logits)
         choice = logits.argmax(-1)
