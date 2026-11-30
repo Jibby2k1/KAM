@@ -177,6 +177,8 @@ With up to 20 native first-hop candidates, BM25 top one scored 40.36% KAM and 47
 
 For these fixed A/B decisions, slicing the vocabulary projection preserved all 5,376 tested results across L4 and RTX PRO 6000 within device. The two-view median saving was 6.77–10.04 ms on L4 and 1.34–1.39 ms on RTX PRO 6000. [Hardware and parity comparison](OVERNIGHT_ROUTING.md#vocabulary-projection-for-fixed-choice-routing)
 
+On **400,000** requests across the Fed vintage archive and four synthetic history depths, an exact live two-clock tree and a sorted-list baseline both matched the independent oracle. On the Fed panel, the tree reduced retrospective lookup p95 from **18.50 to 4.03 µs** and increased paired maintenance-plus-read time by **19.94%**. On synthetic histories with 8,192 releases per address, it reduced the latter by **88.07%**. [Live revision clocks and exact update proof](../../reports/nonlinear_retrieval_natural/TEMPORAL_DATASETS.md#retrospective-lookups-during-live-updates)
+
 ### Cached retrieval on fresh native MuSiQue pools
 
 On 88 new questions from the publisher's training split, every first-hop pool contained 20 candidates. First-hop R@1 requires both pool orders. Joint recovery requires both verified passages across all four presentations within 60 ms each. Passage embeddings were cached, and query encoding was measured live on HPG.
@@ -648,3 +650,5 @@ On **48 Natural Questions pairs**, both verified tail 32 and verified full Flash
 The first measured cache drift appeared at the layer-zero key projection in three reproduced rejections and one accepted batch. Refreshing the true prefix restored one L4 decision, while the two RTX differences remained even with forced true layer inputs. [Targeted layer replay](RESPONSE_WINDOW_CACHE_FIDELITY.md#where-the-numerical-paths-first-diverge)
 
 On real Llama states from QASPER and Natural Questions, the fully bounded INT8 retained-mass check certified **58.97%** and **64.11%** of rows that truly retained at least 95% of their mass. It strictly certified only **3.75%** and **3.89%** of exact top-four sets. These results use FP64 reconstruction and interval validation on sampled GPU states. [Two-corpus certificate audit](QUANTIZED_MASS_CERTIFICATE.md#real-state-audit-on-two-corpora)
+
+On eight frozen QASPER papers, a fused INT8 certificate with quantization and route construction took **267–458 µs** on RTX PRO 6000 and **1,401–2,293 µs** on L4. Flash with packing took **165–375 µs** and **618–1,401 µs** on those devices. The certificate gave zero false acceptances on 49,152 audited rows and certified **6.88–16.89%** of all rows at 95% retained mass. The timing covers a certificate before value reads or fallback. [Matched hardware timings](QUANTIZED_MASS_CERTIFICATE.md#fused-int8-timing-on-hipergator)

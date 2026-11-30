@@ -100,6 +100,22 @@ Replayed the 190,764 archived cells while sampling a separate local arrival cloc
 
 Lean verifies the exact two-clock lookup for a static history ordered by publication. The publication cutoff defines a prefix. Within it, a block may be skipped exactly when its minimum arrival is after the knowledge cutoff. Searching the newest viable block first gives the same payload as a descending scan. The prefix decomposes into at most one complete block per tree level plus one. An exhaustive Python audit compared the implementation with an independent scan on **1,171,128** queries across histories of one to eight records, including tied arrival ticks, gaps in publications, incomplete prefixes, and padded trees. The theorem assumes the publication ordering and correct cached minima. The audit checks the separate Python array implementation on that finite grid. [Lean proof](../../docs/research/RevisionHistoryIndex.lean) · [Exhaustive audit](../../scripts/audit_kam_revision_history_index.py) · [Audit receipt](../../results/nonlinear_retrieval_natural/vintage_stream_v1/revision-history-index-audit.json)
 
+### Retrospective lookups during live updates
+
+Build a minimum-arrival tree from the ordered publication slots, then install each payload only when its arrival is replayed. The publication calendar is available at startup. The competing sorted list holds only arrived records and uses binary search to locate the publication cutoff before scanning back to find an eligible arrival. Half the queries use the current arrival clock. The other half request an older knowledge cutoff from the same continuously updated index. Publication dates and values are real in the Fed panel. Local arrivals and query clocks are simulated. Synthetic histories extend to 8,192 releases per address.
+
+Both implementations exactly matched a separate scan on all **400,000** seeded requests across the archive and four synthetic depths. A Lean point-write theorem identifies the resulting ordered list and lifts lookup correctness to the updated tree. A separate work theorem bounds the update path by the tree height plus one. The timing uses maintained array minima and one CPU per run on HiPerGator. [Point-write and lookup proofs](../../docs/research/RevisionHistoryIndex.lean) · [Benchmark and oracle](../../scripts/benchmark_kam_live_revision_index.py) · [HPG accounting](../../results/nonlinear_retrieval_natural/live_revision_index_v1/scheduling.txt)
+
+| Panel | Tree vs sorted-list write p50 | Retrospective lookup p95, tree vs list | Paired maintenance and read time change for tree |
+| --- | ---: | ---: | ---: |
+| Fed archive | 1.032 vs 0.556 µs | 4.03 vs 18.50 µs | 19.94% slower |
+| 32 releases per address | 0.837 vs 0.366 µs | 1.36 vs 1.91 µs | 9.57% faster |
+| 256 releases per address | 0.887 vs 0.425 µs | 2.13 vs 11.31 µs | 42.88% faster |
+| 2,048 releases per address | 0.932 vs 0.571 µs | 3.43 vs 102.99 µs | 79.08% faster |
+| 8,192 releases per address | 0.967 vs 0.646 µs | 4.81 vs 589.03 µs | 88.07% faster |
+
+The Fed run processed about 190,764 release events for 20,000 mixed queries per seed. The tree reduced lookup tail latency, while more expensive writes dominated the measured wall time. Median tree setup added 87 ms outside the timed update/read loop. The deepest synthetic panel has 131,072 releases and the same query count. Its older knowledge cutoffs make a scan cross more unavailable releases than on the Fed data. The heavier write cost and the mix of historical requests determine the useful operating range. This experiment measures the typed index after entity resolution. [Full timings and fixture hashes](../../results/nonlinear_retrieval_natural/live_revision_index_v1/summary.json) · [Original CPU receipts](../../results/nonlinear_retrieval_natural/live_revision_index_v1/outcomes.json.gz)
+
 ## Conversational memory and annotation clocks
 
 Audited all 500 published LongMemEval-S questions. A literal comparison of the released question and session timestamps found 76 questions with at least one session dated after the question and 44 for which a cutoff would hide some annotated evidence. Forty-one of those 44 questions were in the study’s 470 answerable items. The cutoff is an experimental assumption about the meaning of the timestamps. Their interpretation and annotation policy should be verified before using this file as an exact as-of retrieval test.

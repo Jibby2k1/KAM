@@ -99,14 +99,16 @@ ProtectedShortlist.lean 805864daa0ed79eecd4e4d3d59f70436e469e5dd9c0415dda0420b7c
 'KAM.ProtectedShortlist.normalized_weight_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ProtectedShortlist.layer_error_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ProtectedShortlist.layer_error_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
-BlockMassCertificate.lean 7ff034bdcd2ba19e8c136c8fd1b8bbd1e5afbb97003d29a69c6bfb159eca4015
+BlockMassCertificate.lean faf1c5a9222f928bb829d791b3e3b60d565e597a50c1d48c29aeec372fecb2a2
 'KAM.BlockMassCertificate.mean_key_proxy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.bounded_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.reconstructed_dot_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.reconstructed_dot_error_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.BlockMassCertificate.partial_group_dot_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.estimated_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.retained_fraction_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.target_mass_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.BlockMassCertificate.target_mass_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 PrefixRouting.lean ea4bc323da2d78e29fc65e3f78c1a90e0cc75a7d063818efeb7118a803bece5e
 'KAM.PrefixRouting.tile_stays_in_block' depends on axioms: [propext, Quot.sound]
 'KAM.PrefixRouting.tile_starts_in_prefix' depends on axioms: [propext, Quot.sound]
@@ -500,7 +502,7 @@ ResponseTailWindow.lean 04897ed95b5764a1ca96f9bff5896463a982bcb4209b1f1b8f956039
 'KAM.ResponseTailWindow.response_queries_are_inside_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.greedy_query_inside_fixed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.masked_static_prefix_read' depends on axioms: [propext, Classical.choice, Quot.sound]
-RevisionHistoryIndex.lean 778d1dcc5899b5509089d05b0d6675d88b59cb7c36c87a1824fd00b4e0706ac4
+RevisionHistoryIndex.lean 6cef239683acd558cce369341cd74263a9dc12b0151e719b22d8937734796c3c
 'KAM.RevisionHistoryIndex.slots_length' depends on axioms: [propext]
 'KAM.RevisionHistoryIndex.scan_append' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.earliest_prunes_iff' depends on axioms: [propext, Quot.sound]
@@ -509,6 +511,9 @@ RevisionHistoryIndex.lean 778d1dcc5899b5509089d05b0d6675d88b59cb7c36c87a1824fd00
 'KAM.RevisionHistoryIndex.searchBlock_eq_newest' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.prefixBlocks_lookup' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.prefixBlocks_count' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.slots_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionHistoryIndex.updated_prefix_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionHistoryIndex.writePathLength_bound' depends on axioms: [propext, Quot.sound]
 AbstentionFrontier.lean 83ca63e8749f166503d48b63894b6779f3511a994c4959be26e8e6c4eb50adc0
 'KAM.AbstentionFrontier.selected_subset_of_cutoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AbstentionFrontier.higher_cutoff_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -66,6 +66,18 @@ def prefixBlocks (cap : ℕ) : History Payload → List (History Payload)
 def searchBlock (known : ℤ) (tree : History Payload) : Option Payload :=
   if earliest tree ≤ (known : WithTop ℤ) then newest known tree else none
 
+def write (index : ℕ) (row : Option (ℤ × Payload)) : History Payload → History Payload
+  | .leaf old => if index = 0 then .leaf row else .leaf old
+  | .branch left right =>
+    if index < size left then .branch (write index row left) right
+    else .branch left (write (index - size left) row right)
+
+def writePathLength (index : ℕ) : History Payload → ℕ
+  | .leaf _ => 1
+  | .branch left right =>
+    1 + if index < size left then writePathLength index left
+        else writePathLength (index - size left) right
+
 theorem slots_length (tree : History Payload) : (slots tree).length = size tree := by
   induction tree with
   | leaf row => rfl
@@ -156,6 +168,41 @@ theorem prefixBlocks_count (tree : History Payload) (cap : ℕ) :
     · exact (hl cap).trans (by omega)
     · simp only [List.length_append, List.length_cons, List.length_nil]
       have h := hr (cap - size left)
+      omega
+
+/-- Writing one publication slot has the same effect as replacing that list element. -/
+theorem slots_write (tree : History Payload) (index : ℕ) (row : Option (ℤ × Payload)) :
+    slots (write index row tree) = (slots tree).set index row := by
+  induction tree generalizing index with
+  | leaf old =>
+    cases index <;> simp [write, slots]
+  | branch left right hl hr =>
+    by_cases goesLeft : index < size left
+    · rw [write, if_pos goesLeft, slots, hl, slots,
+        List.set_append_left index row (by simpa [slots_length] using goesLeft)]
+    · have bound : (slots left).length ≤ index := by
+        simpa [slots_length] using Nat.le_of_not_lt goesLeft
+      rw [write, if_neg goesLeft, slots, hr, slots, List.set_append_right index row bound, slots_length]
+
+/-- A refreshed index answers exactly like a newest-first scan after the write. -/
+theorem updated_prefix_lookup (known : ℤ) (tree : History Payload) (cap index : ℕ)
+    (row : Option (ℤ × Payload)) :
+    (prefixBlocks cap (write index row tree)).findSome? (searchBlock known) =
+      scan known (((slots tree).set index row).take cap) := by
+  rw [prefixBlocks_lookup, bounded_eq_prefix_scan, slots_write]
+
+/-- A point write can touch at most a leaf and one ancestor per level. -/
+theorem writePathLength_bound (tree : History Payload) (index : ℕ) :
+    writePathLength index tree ≤ height tree + 1 := by
+  induction tree generalizing index with
+  | leaf row => simp [writePathLength, height]
+  | branch left right hl hr =>
+    simp only [writePathLength, height]
+    split_ifs
+    · have h := (hl index).trans (Nat.add_le_add_right (le_max_left (height left) (height right)) 1)
+      omega
+    · have h := (hr (index - size left)).trans
+        (Nat.add_le_add_right (le_max_right (height left) (height right)) 1)
       omega
 
 end KAM.RevisionHistoryIndex

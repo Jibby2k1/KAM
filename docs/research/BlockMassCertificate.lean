@@ -62,6 +62,18 @@ theorem reconstructed_dot_error_min {E : Type*} [NormedAddCommGroup E] [InnerPro
     add_comm] at swapped
   exact swapped
 
+/-- Scored coordinate groups can be removed from the remaining error budget. -/
+theorem partial_group_dot_error {Group E : Type*} [DecidableEq Group]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (groups scored : Finset Group)
+    (query key : Group → E) (valid : scored ⊆ groups) :
+    |(∑ g ∈ groups, ⟪query g, key g⟫_ℝ) - ∑ g ∈ scored, ⟪query g, key g⟫_ℝ| ≤
+      ∑ g ∈ groups \ scored, ‖query g‖ * ‖key g‖ := by
+  classical
+  rw [← Finset.sum_sdiff valid]
+  ring_nf
+  exact (Finset.abs_sum_le_sum_abs _ _).trans
+    (Finset.sum_le_sum fun g _ => abs_real_inner_le_norm (query g) (key g))
+
 /-- Each key may have a separate logit estimate and a separate outward error bound. -/
 theorem estimated_group_mass {Key : Type*} (keys : Finset Key) (logit approx error : Key → ℝ)
     (sound : ∀ i ∈ keys, |logit i - approx i| ≤ error i) :
@@ -100,6 +112,20 @@ theorem target_mass_certified (retained omitted lower upper target : ℝ)
     _ ≤ (1 - target) * lower := test
     _ ≤ _ := mul_le_mul_of_nonneg_left retained_bound (by linarith)
   apply (le_div_iff₀ positive_total).mpr
+  nlinarith
+
+/-- The reverse mass bounds can safely send a row to dense fallback. -/
+theorem target_mass_impossible (retained omitted upper lower target : ℝ)
+    (target_nonneg : 0 ≤ target) (target_le_one : target ≤ 1)
+    (retained_bound : retained ≤ upper) (omitted_bound : lower ≤ omitted)
+    (positive_total : 0 < retained + omitted)
+    (test : (1 - target) * upper < target * lower) :
+    retained / (retained + omitted) < target := by
+  have cross : (1 - target) * retained < target * omitted := calc
+    _ ≤ (1 - target) * upper := mul_le_mul_of_nonneg_left retained_bound (by linarith)
+    _ < target * lower := test
+    _ ≤ target * omitted := mul_le_mul_of_nonneg_left omitted_bound target_nonneg
+  apply (div_lt_iff₀ positive_total).mpr
   nlinarith
 
 end KAM.BlockMassCertificate
