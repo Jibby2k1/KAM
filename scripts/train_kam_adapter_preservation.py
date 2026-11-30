@@ -89,7 +89,8 @@ def validation(model, stack, data, offsets):
             "forward_kl": float(kl / 4)}
 
 
-def train(root, seed, recipe, arm, teacher_cache=None, shared_teacher_prefix=False):
+def train(root, seed, recipe, arm, teacher_cache=None, shared_teacher_prefix=False, *,
+          adapter_factory=AdapterStack, intervention=None):
     peak, penalty = TRAINING_RECIPES[recipe]
     if teacher_cache is not None or shared_teacher_prefix:
         if not penalty:
@@ -98,7 +99,7 @@ def train(root, seed, recipe, arm, teacher_cache=None, shared_teacher_prefix=Fal
     model_id, revision, _ = model_identity(root)
     model, tokenizer = load_registered_model(root)
     layers = layers_for(model)
-    stack = AdapterStack(model, arm, seed=seed, layers=layers)
+    stack = adapter_factory(model, arm, seed=seed, layers=layers)
     ids = tokenizer("The residual output begins at zero.", return_tensors="pt").input_ids.cuda()
     with torch.no_grad(), mixed_precision():
         stack.active = False
@@ -121,6 +122,8 @@ def train(root, seed, recipe, arm, teacher_cache=None, shared_teacher_prefix=Fal
         "model_fingerprints": (root / "model-sha256.txt").read_text(),
         "new_trainable_parameters": sum(p.numel() for p in stack.modules.parameters()),
     }
+    if intervention is not None:
+        identity["intervention"] = intervention
     if shared_teacher_prefix:
         identity["shared_teacher_prefix_blocks"] = layers[0] + 1
     tape, cache_setup = None, None
