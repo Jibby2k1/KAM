@@ -24,3 +24,24 @@ Require at least five points of new native abstention versus uncalibrated 32 que
 ## Development-locked threshold
 
 The 24 disjoint development jobs produced 480 matched seed-paper outcomes. The sweep evaluated 215 choices and selected **−0.1875 logits**. It recovered two correct abstentions among 114 native seed-paper outcomes, taking exact abstention from **69.30% to 71.05%**. Supported answer F1 was **37.01 → 36.18**, a loss of 0.83 points. The policy added ten false abstentions among the 366 supported outcomes. This choice and the signed development receipts were published before releasing the test jobs. [Locked cutoff and development sweep](../../results/general_benchmarks_evidence_loss/qasper-abstention-choice.json) · [28 development and checkpoint receipts](../../results/general_benchmarks_evidence_loss/qasper-abstention-dev-outcomes.json.gz)
+
+## Fresh-paper results
+
+Each row uses the same 160 papers and three frozen seeds. Supported F1, EM and false abstention use 126 supported papers. Correct native abstention uses the other 34 papers. [Paired scores and decision](../../results/general_benchmarks_evidence_loss/qasper-abstention-summary.json) · [53 signed numeric receipts](../../results/general_benchmarks_evidence_loss/qasper-abstention-outcomes.json.gz)
+
+| Reader | Supported answer F1 | Supported exact match | Correct native abstention | Supported false abstention |
+| --- | ---: | ---: | ---: | ---: |
+| Protected | 18.14 | 5.82% | 63.73% | 41.53% |
+| 32-query Flash | 29.23 | 8.20% | 58.82% | 22.22% |
+| 32-query Flash with locked cutoff | 28.46 | 7.94% | 60.78% | 25.93% |
+| Full Flash | 30.92 | 8.47% | 50.00% | 18.52% |
+
+The locked cutoff recovered **two correct abstentions in 102 native seed-paper outcomes**, both in one seed. Correct abstention rose **1.96 points [0.00, 4.90]** and missed the prespecified recovery criteria. Supported F1 fell **0.77 points [−1.47, −0.28]**. It cleared the two-point noninferiority margin and incurred a measurable F1 loss. The cutoff also added **14 false abstentions in 378 supported seed-paper outcomes**. The paired intervals resample papers within the frozen strata conditional on the checkpoints.
+
+Calibrated 32-query Flash exceeded protected by **10.32 F1 points [7.19, 13.60]** with **2.94 points lower native abstention [−12.75, 6.86]** when expressed as calibrated minus protected. Compared with full Flash, calibrated 32 queries achieved **10.78 points more native abstention [2.94, 19.61]** and **2.46 points lower F1 [−5.19, 0.37]**. The calibrated reader's F1 loss versus uncalibrated 32 queries was **1.03 points [0.20, 2.33]** for single-paragraph questions and **0.51 [0.10, 1.06]** for multi-paragraph questions, expressed as loss magnitudes.
+
+The retrospective sweep over every possible shared cutoff recovered zero extra native abstentions at zero supported F1 loss, at most two within one point, and at most four within two points. Four recoveries equal **3.92 points**, below the five-point target even with test labels available for this diagnostic. These bounds apply to the recorded first-token margin and the add-only override. [Exact retrospective sweep](../../results/general_benchmarks_evidence_loss/qasper-abstention-summary.json)
+
+![Development and fresh-paper first-token threshold trade-offs, with the frozen operating point marked](../../results/general_benchmarks_evidence_loss/qasper-abstention-tradeoff.png)
+
+All 48 HPG jobs completed on RTX PRO 6000 GPUs. Across the first batch of every shard, future-token mutations preserved all **49,250,304** checked first-token logits. Historical Slurm records put peak shared Bala use at two during calibration. The fresh-paper jobs ran on UF-DSI after the pending queue transfers. [Allocation and queue receipts](../../results/general_benchmarks_evidence_loss/qasper-abstention-scheduling.json)

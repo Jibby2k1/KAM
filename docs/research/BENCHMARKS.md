@@ -560,3 +560,16 @@ All four readers scored **384 frozen papers** with three balanced-generation Lla
 | Full Flash | 29.47 | 61.46% | 20.96% | 1,082 / 1,679 ms |
 
 The 256-query window gained **15.05 F1 points [12.21, 18.07]** over protected and lost **12.50 points [7.29, 17.97]** of native abstention. It missed the abstention guardrail and its **4.83%** paired first-token savings versus full Flash fell just short of 5%. The 32-query window saved **5.12%** and its F1 interval versus full Flash spanned zero. [Full results, generation timing, and paired receipts](QASPER_OPEN_ANSWER_WINDOW.md#completed-matched-hpg-results)
+
+### QASPER abstention calibration on fresh papers
+
+An independently selected first-token cutoff was evaluated on 160 new papers with the same three checkpoints. Supported F1 uses 126 papers and exact native abstention uses 34.
+
+| Reader | Supported F1 | Correct native abstention | Supported false abstention |
+| --- | ---: | ---: | ---: |
+| Protected | 18.14 | 63.73% | 41.53% |
+| 32-query Flash | 29.23 | 58.82% | 22.22% |
+| 32-query Flash with locked cutoff | 28.46 | 60.78% | 25.93% |
+| Full Flash | 30.92 | 50.00% | 18.52% |
+
+The cutoff recovered **1.96 points [0.00, 4.90]** of native abstention and lost **0.77 F1 points [0.28, 1.47]**. Native recovery missed the five-point target. Even the retrospective sweep recovered **zero** additional correct abstentions at zero supported F1 loss and at most **3.92 points** within a two-point F1 loss. [Frozen cutoff and complete HPG result](QASPER_ABSTENTION_CALIBRATION.md#fresh-paper-results)

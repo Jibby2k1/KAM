@@ -26,10 +26,10 @@ def render(choice, outcome, destination):
         selected = next(r for r in rows if r["threshold"] == choice["threshold"])
         x, y = points(rows, split)
         x_sel, y_sel = points([selected], split)
-        ax.plot(x, y, color=color, linewidth=1.8)
+        ax.step(x, y, where="post", color=color, linewidth=1.8)
         ax.scatter(x_sel, y_sel, s=54, color=color, edgecolor="white", linewidth=.85, zorder=4,
                    label="Locked threshold", clip_on=False)
-        ax.set(xlim=(-.04, max_loss), title=title, xlabel="Supported answer F1 loss (points)")
+        ax.set(xlim=(-.04, max_loss), title=title, xlabel="Supported answer F1 loss budget (points)")
         ax.grid(color="#e0e6ed", linewidth=.7)
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
