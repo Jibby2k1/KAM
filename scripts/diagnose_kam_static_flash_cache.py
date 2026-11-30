@@ -32,8 +32,8 @@ def event_time(op):
 
 
 @torch.inference_mode()
-def audit(output):
-    assert torch.cuda.get_device_name() == GPU
+def audit(output, device=GPU):
+    assert torch.cuda.get_device_name() == device
     torch.manual_seed(731957)
     flash = torch.ops.aten._flash_attention_forward.default
     assert "seqused_k" in str(flash._schema)
@@ -74,7 +74,7 @@ def audit(output):
         bytes_materialized = sum(lengths) * k.size(-1) * k.size(-2) * k.element_size() * 2
         seed_results[str(width)] = {"checks":equality,"gathered_median_us":gathered_us,"static_median_us":direct_us,
             "pair_materialization_bytes_per_layer":bytes_materialized,"batch":b4}
-    write_json(output,{"protocol":PROTOCOL,"device":GPU,"torch":str(torch.__version__),
+    write_json(output,{"protocol":PROTOCOL,"device":device,"torch":str(torch.__version__),
         "source_sha256":digest(Path(__file__)),"measurements":seed_results,"passes":all(
             row["bitwise_equal"] for condition in seed_results.values() for row in condition["checks"])})
 
@@ -82,4 +82,6 @@ def audit(output):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output",type=Path)
-    audit(cli.parse_args().output)
+    cli.add_argument("--device",default=GPU)
+    args = cli.parse_args()
+    audit(args.output,args.device)

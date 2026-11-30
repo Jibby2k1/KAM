@@ -612,3 +612,5 @@ Question-only BM25 selected a 512-token window containing an accepted answer str
 ### Full-width capture for cached decoding
 
 The cached pilot reproduced every first-decision logit. Under teacher-forced SQuAD responses, the 32-query reader matched all **132 of 132** active top-one decisions across 4K and 8K. Full Flash matched **128 of 129**, with its sole disagreement at 8K below the reference confidence threshold. That 8K Flash cell missed the common fidelity gate. [Numerical pilot](RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)
+
+On an HPG L4, the static ragged KV buffer reproduced all 12 single-layer gathered Flash comparisons bitwise. Including both reference gathers, the one-layer read fell from **541.76 to 126.45 µs at 4K** and **1,243.78 to 426.62 µs at 8K**. These are component times. [Device protocol and receipts](RESPONSE_WINDOW_CACHE_FIDELITY.md#hpg-l4-device-results)

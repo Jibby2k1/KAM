@@ -143,6 +143,19 @@ theorem stationary_head_ignores_orthogonal_feature {I : Type*} (examples : Finse
   intro i hi
   rw [real_inner_smul_left, orthogonal i hi, mul_zero]
 
+/-- Exact repeated presentations with the same signed feature change only its
+total weight in the ridge-logistic gradient. -/
+theorem repeated_feature_gradient_collapse {I J : Type*} (examples : Finset I) (replicates : Finset J)
+    (feature : I → E) (weight : I → J → ℝ) (ridge : ℝ) (head : E) :
+    gradient (examples ×ˢ replicates) (fun i => feature i.1) (fun i => weight i.1 i.2) ridge head =
+      gradient examples feature (fun i => ∑ j ∈ replicates, weight i j) ridge head := by
+  unfold gradient
+  congr 1
+  rw [Finset.sum_product]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_mul, Finset.sum_smul]
+
 def mixWeights {I : Type*} (native paired : I → ℝ) (η : ℝ) (i : I) : ℝ :=
   (1 - η) * native i + η * paired i
 

@@ -143,3 +143,10 @@ Lean verifies the coefficient expression and that the head gives zero score to a
 ### Distinct training papers versus repeated checkpoint presentations
 
 At fixed budgets of 24 and 48 signed training presentations, compare exposing each chosen paper to all three checkpoints with exposing three times as many papers to one balanced checkpoint each. Use 40 paired permutations of the 62 fit papers. Fix coordinate scales, ridge, optimizer and the 16 calibration paper groups. Compare calibration edit direction and the fraction of standardized feature energy inside the selected training span. Bootstrap calibration papers after averaging the paired replay draws. This is a development allocation diagnostic conditional on one fit pool and three frozen checkpoints.
+
+| Training presentations | All three checkpoints per paper | One balanced checkpoint per paper | Paired direction gain |
+| ---: | ---: | ---: | ---: |
+| 24 | 68.33% on 8 papers | 73.23% on 24 papers | +4.90 points [2.19, 7.55] |
+| 48 | 72.34% on 16 papers | 75.94% on 48 papers | +3.59 points [0.63, 6.56] |
+
+Held-out energy inside the fit span also increased by 0.47 and 0.63 points at the two budgets. Among distinct checkpoint pairs, the median cosine between standardized edits was **0.670** for the same paper and **0.016** for different papers. Lean verifies that exact repeated features contribute only their total weight to the gradient. The observed representations vary across checkpoints and retain substantial same-paper alignment. For future supervision, use the saved capture budget to cover more evidence interventions, and continue evaluating on all three frozen checkpoints. [Matched allocation results](../../results/general_benchmarks_evidence_loss/qasper-probe-allocation-summary.json) · [Replay code](../../scripts/analyze_kam_qasper_probe_allocation.py) · [Repeated-feature theorem](SufficiencyProbe.lean)

@@ -2,6 +2,7 @@
 """Compare independent-paper and repeated-checkpoint budgets on fixed development data."""
 
 from argparse import ArgumentParser
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +27,16 @@ def panel_metrics(train, validation, norms):
     param, residual = projection_fit(train @ basis.T)
     score = held @ param
     return {"direction":(score>0)+.5*(score==0),"span_energy":np.sum(held**2,axis=-1)/norms}, residual
+
+
+def training_cosines(train):
+    # Both arms compare different checkpoints. Only the paper identity changes.
+    normalized = train / np.linalg.norm(train,axis=-1,keepdims=True)
+    cross_seed = np.stack([normalized[i] @ normalized[j].T for i,j in combinations(range(len(train)),2)])
+    same = np.diagonal(cross_seed,axis1=-2,axis2=-1).flatten()
+    different = cross_seed[:,~np.eye(train.shape[1],dtype=bool)].flatten()
+    return {key:{"median":float(np.median(values)),"p10_p90":np.quantile(values,(.1,.9)).tolist()}
+            for key,values in (("same_paper",same),("different_paper",different))}
 
 
 def compare(captures, lock, manifest):
@@ -64,7 +75,8 @@ def compare(captures, lock, manifest):
         results[budget]["max_gradient_residual"] = max(residuals)
         plan[budget] = {"repeated_papers":budget//seeds,"unique_papers":budget,"presentations":budget}
     return {"protocol":PROTOCOL,"manifest_sha256":digest(manifest),"probe_lock_sha256":digest(lock),
-        "capture_sha256":receipts,"replays":REPEATS,"development_articles":len(papers),"plan":plan,"results":results}
+        "capture_sha256":receipts,"replays":REPEATS,"development_articles":len(papers),"plan":plan,"results":results,
+        "training_cross_checkpoint_cosine":training_cosines(train)}
 
 
 if __name__ == "__main__":

@@ -21,6 +21,8 @@ A controlled readout-width ablation raised pair-only calibration evidence direct
 
 Lean verifies that the stationary ridge head is confined to the span of its training features. The measured span had rank **186** and contained **25.63%** of a median held-out difference's squared norm. A span-only refit reproduced all 48 calibration directions. [Readout geometry and exact proof](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#what-the-full-width-probe-can-learn)
 
+At fixed training-presentation count, using more papers improved direction by **4.90 points [2.19, 7.55]** at budget 24 and **3.59 [0.63, 6.56]** at budget 48. Checkpoint edits on the same paper had median cosine **0.670**. The median was **0.016** across different papers. [Matched training allocation](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#distinct-training-papers-versus-repeated-checkpoint-presentations)
+
 ## Position and efficiency
 
 The same-paragraph, exact-length SQuAD control gave 89.79% article-weighted answerability ordering for the original margin and 75.65% for the pair-only probe. In the 8K relocation experiment, moving the same evidence toward the question gained 12.34 points for the 32-query window and 10.87 for full Flash. The 32-query reader reduced median first-decision latency 9.6–9.8% across those positions. The placement effect was visible under both readers. [SQuAD score transfer](../../docs/research/SQUAD_LENGTH_MATCHED_TRANSFER.md#hipergator-results) · [Matched relocation](../../docs/research/SQUAD_CONTEXT_DEPTH.md#hipergator-results)
@@ -28,6 +30,8 @@ The same-paragraph, exact-length SQuAD control gave 89.79% article-weighted answ
 Folding the projection and probe into one affine readout cut isolated GPU scoring from 38.83 to 8.56 microseconds for four requests. Whole-reader probe overhead was 0.034% in the paired first-decision replay. An oracle that immediately abstained on all native-null rows could save only 4.23% of synchronous decode rounds at the existing batch layout. Repeated model work is a larger end-to-end cost than the score. [GPU readout timing and batch replay](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#projection-folding-microbenchmark)
 
 Keeping the initial full-width prefill preserved first-decision logits exactly in the cache pilot. The 32-query reader matched **132 of 132** active choices under teacher forcing at 4K and 8K. Full Flash missed one low-margin choice at 8K, leaving the common four-condition fidelity gate unmet. [Cache memory and fidelity](../../docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)
+
+On an HPG L4, supplying separate valid lengths to a persistent KV buffer eliminated the two prefix gathers and matched all 12 tested Flash outputs bitwise. The component took **126 rather than 542 µs at 4K** and **427 rather than 1,244 µs at 8K**. [GPU component timings and exact logical proof](../../docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#hpg-l4-device-results)
 
 ## Natural full-context answerability
 
@@ -39,8 +43,10 @@ In the matched witness-removal diagnostic, full Flash raised the paired-only pro
 
 The same Natural Questions prompts ranked at **68.75%** with an empty article. Fixed subtraction of that question-only margin lost **8.51 points [3.65, 13.72]** relative to the full-article margin, with an additional first-decision pass measuring **58.4 ms** p50 for four requests. [Question-only control](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md#do-the-questions-alone-reveal-answerability)
 
+The question-only BM25 locator's 512-token windows contained an accepted answer string on **33 of 48** development articles and the full annotated witness on **19**. Median workstation ranking took **1.5 ms**. A separate 48-article generation comparison evaluates the blind move against the original article and a uniform move. [Localization and locked generation protocol](../../docs/research/NQ_LEXICAL_LOCALIZATION.md)
+
 ## Formal verification and compute
 
-Lean 4.23 checked 484 theorems across 41 modules with the pinned Mathlib and an axiom audit. The new results cover the ridge optimizer residual, sensitivity to the objective mixture, exact affine folding, the length-matching exchange, when early exit reduces synchronous batch work, and equivalence of masked and cropped attention prefixes in exact arithmetic. The finite-sample risk-control rule needs at least 99 exchangeable supported calibration papers for a one-point mean F1 bound even at zero observed loss. [Proof index](../../docs/research/FORMAL_VERIFICATION.md) · [Calibration risk derivation](../../docs/research/ABSTENTION_CALIBRATION_RISK.md)
+Lean 4.23 checked 485 theorems across 41 modules with the pinned Mathlib and an axiom audit. The new results cover the ridge optimizer residual, sensitivity to the objective mixture, exact affine folding, the length-matching exchange, when early exit reduces synchronous batch work, and equivalence of masked and cropped attention prefixes in exact arithmetic. The finite-sample risk-control rule needs at least 99 exchangeable supported calibration papers for a one-point mean F1 bound even at zero observed loss. [Proof index](../../docs/research/FORMAL_VERIFICATION.md) · [Calibration risk derivation](../../docs/research/ABSTENTION_CALIBRATION_RISK.md)
 
 The campaign reserved at most two Bala GPUs. The Bala allocation briefly reached three shared GPUs for 42 seconds when an unrelated L4 job started. One campaign shard was released, and subsequent GPU work used other allocations. [QASPER scheduler record](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-scheduling.json)

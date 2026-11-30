@@ -32,3 +32,15 @@ For a prompt of length \(L\), use the same full-width prefill boundary \(L+C-W\)
 The gathered-prefix implementation creates a contiguous key and value buffer for each layer and decode step. For $L$ total valid tokens across the batch, 8 KV heads of dimension 128 and BF16 require $4,096L$ bytes of freshly materialized data per layer, plus the corresponding source reads. PyTorch 2.8's varlen Flash path accepts a physical sequence offset and a separate valid length for each row. If the mask is honored, the same persistent buffer can serve every step without gathering the prefixes. [Pinned PyTorch interface](https://github.com/pytorch/pytorch/blob/v2.8.0/aten/src/ATen/native/native_functions.yaml#L13450) · [CUDA dispatch](https://github.com/pytorch/pytorch/blob/v2.8.0/aten/src/ATen/native/transformers/cuda/attention.cu#L1056-L1081)
 
 The component comparison tests for bitwise output agreement with gathered prefixes on four unequal rows at widths 512, 4,096 and 8,192 over four decode positions. Deliberately changing every masked suffix checks row isolation on device. One-layer GPU event timing includes both explicit gathers in the reference. This component check does not include model projection, cache construction, or whole-generation latency. [GPU audit script](../../scripts/diagnose_kam_static_flash_cache.py)
+
+### HPG L4 device results
+
+On NVIDIA L4 with PyTorch 2.8.0+cu128, all twelve comparisons matched bitwise and every masked-suffix perturbation preserved the result. The separate hard top-four Triton kernel matched all 768 output values against independently cropped rows. The varlen Flash prefix read matched independent Torch FP32 arithmetic within 0.001954 absolute error after BF16 rounding. [Static Flash receipt](../../results/general_benchmarks_evidence_loss/static-flash-l4-result.json) · [Hard-read and dense reference receipt](../../results/general_benchmarks_evidence_loss/ragged-window-l4-result.json) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/ragged-cache-l4-sacct.txt)
+
+| Physical width | Gathered prefix | Static buffer | Materialized data avoided per layer |
+| ---: | ---: | ---: | ---: |
+| 512 | 42.18 µs | 30.91 µs | 6.29 MiB |
+| 4,096 | 541.76 µs | 126.45 µs | 48.29 MiB |
+| 8,192 | 1,243.78 µs | 426.62 µs | 96.29 MiB |
+
+The single-layer reduction was **76.7% at 4K** and **65.7% at 8K**. First-decision and full-generation comparisons must still account for full-width prefill, cache construction, adapter reads, and projection arithmetic. The RTX PRO 6000 component jobs were submitted separately.
