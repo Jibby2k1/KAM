@@ -59,4 +59,26 @@ theorem predecessor_in_history (start stop capacity target : ℕ)
     stop - 1 - capacity ≤ target - 1 ∧ target - 1 < stop - 1 := by
   omega
 
+/-- An extension with the same origin leaves the causal rows of a window unchanged. -/
+theorem same_origin_extension {A B : Type*} (stream : ℕ → A) (pad : A)
+    (reader : (ℕ → A) → ℕ → B)
+    (causal : ∀ (x y : ℕ → A) (i : ℕ), (∀ j ≤ i, x j = y j) → reader x i = reader y i)
+    (left width other row : ℕ) (inside : row < width) :
+    reader (fun j => if j < width then stream (left+j) else pad) row =
+      reader (fun j => if j < max width other then stream (left+j) else pad) row := by
+  apply causal
+  intro j before
+  have short : j < width := Nat.lt_of_le_of_lt before inside
+  have long : j < max width other := lt_of_lt_of_le short (le_max_left _ _)
+  simp only [short, long, if_true]
+
+/-- The longest of two same-origin prefixes costs at most two separate cold calls. -/
+theorem longest_prefix_work_le_separate (cost : ℕ → ℕ) (first second : ℕ) :
+    cost (max first second) ≤ cost first + cost second := by
+  rcases le_total first second with first_le | second_le
+  · rw [max_eq_right first_le]
+    omega
+  · rw [max_eq_left second_le]
+    omega
+
 end KAM.PerplexityWindows
