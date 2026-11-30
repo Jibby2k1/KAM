@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#SBATCH --partition=hpg-rtx6000
+#SBATCH --gres=gpu:rtx_pro_6000:1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+
+set -euo pipefail
+qasper="$KAM_HPG_ROOT/kam_qasper_sufficiency_nov29_v1"
+source <(head -n 9 "$qasper/control/qasper_sufficiency_cpu.sbatch")
+export PYTHONPATH="$work:$qasper:$qasper/control:$PYTHONPATH"
+exec python -B diagnose_kam_static_flash_cache.py static-flash-cache-result.json

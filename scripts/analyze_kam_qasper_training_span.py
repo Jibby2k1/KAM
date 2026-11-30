@@ -21,7 +21,7 @@ def span_basis(rows):
     return vectors[singular > tolerance], singular
 
 
-def run(path, lock_path):
+def load_panel(path, lock_path):
     lock = read(lock_path)
     assert lock["width"] == WIDTHS[-1] and lock["bias"] == 0.
     receipts, tensors = {}, []
@@ -40,10 +40,15 @@ def run(path, lock_path):
     width = lock["width"]
     scale = np.sqrt(32/width) / np.maximum(rows["train_intact"].reshape(-1,width).std(axis=0),.1)
     fit = (rows["train_removed"] - rows["train_sham"]) * scale
-    train = fit.reshape(-1, width)
     heldout = (rows["calibration_removed"] - rows["calibration_sham"]) * scale
+    return fit, heldout, np.array(lock["weights"],dtype=np.float64) / scale, receipts
+
+
+def run(path, lock_path):
+    fit, heldout, locked, receipts = load_panel(path,lock_path)
+    width = WIDTHS[-1]
+    train = fit.reshape(-1, width)
     val = heldout.reshape(-1, width)
-    locked = np.array(lock["weights"],dtype=np.float64) / scale
     basis, singular = span_basis(train)
     projected = (val @ basis.T) @ basis
     reconstructed = (expit(-(train @ locked)) @ train) / (len(train)*RIDGE)
