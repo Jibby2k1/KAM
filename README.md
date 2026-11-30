@@ -27,6 +27,8 @@ Move the query, narrow the bandwidth, or change the learned metric in the [atten
 
 The [dataset breadth and temporal memory report](reports/nonlinear_retrieval_natural/DATASET_BREADTH_2026-11-26.md) compares frozen transfer across domains, archived revisions, controlled noise, and the KAM decoder’s length generalization.
 
+The [November 30 evidence-sufficiency handoff](reports/evidence_sufficiency_nov30/HANDOFF.md) covers paper-disjoint QASPER, controlled SQuAD target placement, native answerability, and measured first-decision and generation costs.
+
 The [November 29 research handoff](reports/evidence_loss_nov29/HANDOFF.md) covers matched Flash and protected evidence supervision, natural transfer, GPU fidelity and latency, and machine-checked representation and routing results.
 
 The [matched response-window comparison](docs/research/RESPONSE_WINDOW_WIDTH_AND_LANGUAGE.md#completed-matched-hpg-results) plots native MuSiQue exact match, first-token latency, and held-out PG-19 perplexity for four readers. The [worked Lean examples](docs/research/LEAN_READER_GUIDE.md) explain which representation, routing and convergence properties are proved and what assumptions they use.

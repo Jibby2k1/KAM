@@ -1,0 +1,34 @@
+# Evidence sufficiency and long-context transfer
+
+The separate joint readout failed the fresh QASPER evidence-sensitivity check and selected no additional abstentions. Pair-only learning improved response to evidence removal. The reader's existing first-token margin remains the reference for testing answerability generalization. [Fresh QASPER results](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#fresh-test-results-on-hipergator)
+
+## Fresh QASPER papers
+
+Train, calibration, and test had 96, 56, and 112 papers, respectively. The test included 16 native-null papers and 44 same-length evidence-removal and sham pairs. All three frozen Llama checkpoints ran on the same RTX PRO 6000 setup with four requests per batch. The cutoff was locked on HiPerGator before the test input was staged. [Protocol and release](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#locked-calibration-result)
+
+| Reader | Supported F1 | Native abstention | First-decision p50 | Whole-generation p50 |
+| --- | ---: | ---: | ---: | ---: |
+| Protected | 13.73 | 56.25% | 1,175 ms | 24.04 s |
+| 32-query Flash | 28.86 | 68.75% | 1,184 ms | 22.99 s |
+| 32-query Flash with joint probe | 28.86 | 68.75% | 1,182 ms | 22.99 s |
+| Full Flash | 30.28 | 64.58% | 1,258 ms | 24.39 s |
+
+The joint score ranked removal above sham in 51.52% of paired outcomes, compared with 70.08% for the existing margin. Pair-only supervision reached 67.42%, a gain of 15.91 points [6.82, 25.76] over joint training. The locked margin–probe blend recovered 8.33 native abstention points at a 1.60-point supported F1 cost. The gains came from three independent papers, and the blend missed both confidence guardrails. Fifteen of the 16 native papers were clipped, leaving full-paper native recovery thinly measured. [Paired-only results and uncertainty](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#paired-only-test-readout)
+
+Development analysis found that the native-only head reached 0.989 training AUC on its six native papers and 0.369 on disjoint calibration. Pair-only fitting reached 0.736 on the same calibration. At equal weighting, native and pair gradient cosine was −0.497. The fitted objective was numerically well optimized, and the training labels pushed the shared score in competing directions. [Objective path and Lean perturbation bound](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#why-did-the-joint-objective-transfer-poorly)
+
+## Position and efficiency
+
+The same-paragraph, exact-length SQuAD control gave 89.79% article-weighted answerability ordering for the original margin and 75.65% for the pair-only probe. In the 8K relocation experiment, moving the same evidence toward the question gained 12.34 points for the 32-query window and 10.87 for full Flash. The 32-query reader reduced median first-decision latency 9.6–9.8% across those positions. The placement effect was visible under both readers. [SQuAD score transfer](../../docs/research/SQUAD_LENGTH_MATCHED_TRANSFER.md#hipergator-results) · [Matched relocation](../../docs/research/SQUAD_CONTEXT_DEPTH.md#hipergator-results)
+
+Folding the projection and probe into one affine readout cut isolated GPU scoring from 38.83 to 8.56 microseconds for four requests. Whole-reader probe overhead was 0.034% in the paired first-decision replay. An oracle that immediately abstained on all native-null rows could save only 4.23% of synchronous decode rounds at the existing batch layout. Repeated model work is a larger end-to-end cost than the score. [GPU readout timing and batch replay](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#projection-folding-microbenchmark)
+
+## Natural full-context answerability
+
+The new Natural Questions experiment uses 72 calibration and 96 test pairs with distinct articles, unanimous native-null labels, and full 2K–8K contexts matched within 32 tokens. The HPG cutoff lock exactly matched the independent workstation replay. The joint score selected two extra native outcomes on calibration with zero supported F1 loss. The original margin, paired-only score, and blend each chose no override under the same caps. On the held-out inputs a calibration-only lexical model ranked the native label at 61.46% [52.08%, 70.83%], compared with 50% from raw length. [Locked controls and experiment](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md)
+
+## Formal verification and compute
+
+Lean 4.23 checked 480 theorems across 41 modules with the pinned Mathlib and an axiom audit. The new results cover the ridge optimizer residual, sensitivity to the objective mixture, exact affine folding, the length-matching exchange, when early exit reduces synchronous batch work, and the finite-sample cost of conformal F1 calibration. With this risk-control rule, a one-point mean F1 bound needs at least 99 exchangeable supported calibration papers at zero observed loss. [Proof index](../../docs/research/FORMAL_VERIFICATION.md) · [Calibration risk derivation](../../docs/research/ABSTENTION_CALIBRATION_RISK.md)
+
+The campaign reserved at most two Bala GPUs. The Bala allocation briefly reached three shared GPUs for 42 seconds when an unrelated L4 job started. One campaign shard was released, and subsequent GPU work used other allocations. [QASPER scheduler record](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-scheduling.json)
