@@ -148,4 +148,23 @@ theorem bounded_readers_can_agree_on_wrong_sign (error : ℝ) (positive : 0 < er
   · rw [abs_le]
     constructor <;> linarith
 
+/-- A shared shift gives a strict wrong positive choice exactly between these breakpoints. -/
+theorem wrong_positive_prior_interval (reference shared copied shift : ℝ) :
+    (reference+shift < 0 ∧ 0 < shared+shift ∧ 0 < copied+shift) ↔
+      max (-shared) (-copied) < shift ∧ shift < -reference := by
+  simp only [max_lt_iff]
+  constructor
+  · rintro ⟨r,a,b⟩
+    exact ⟨⟨by linarith, by linarith⟩,by linarith⟩
+  · rintro ⟨⟨a,b⟩,r⟩
+    exact ⟨by linarith,by linarith,by linarith⟩
+
+/-- The strict wrong negative choice has the converse open interval. -/
+theorem wrong_negative_prior_interval (reference shared copied shift : ℝ) :
+    (0 < reference+shift ∧ shared+shift < 0 ∧ copied+shift < 0) ↔
+      -reference < shift ∧ shift < min (-shared) (-copied) := by
+  simp only [lt_min_iff]
+  constructor <;> rintro ⟨a,b,c⟩ <;>
+    exact ⟨by linarith, by linarith, by linarith⟩
+
 end KAM.AnswerOrder

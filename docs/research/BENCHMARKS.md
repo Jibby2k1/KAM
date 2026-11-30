@@ -484,6 +484,8 @@ On separate 64-question HotpotQA and MuSiQue groups, guarded shared KV matched *
 
 With four rotations on **146** native QuALITY questions, physical prefix sharing matched all pooled decisions on RTX and L4. Paired medians fell **71–74%**. On blind requests above 4K, p95 rose from **1,681 to 1,966 ms** on RTX and **10,662 to 12,429 ms** on L4 because close scores reran Flash. [Native decisions, time distribution, and allocation](QUALITY_FOUR_BRANCH.md#exact-decisions-and-measured-tail-costs-on-hipergator)
 
+On **63** new long blind QuALITY articles, the copied suffix recheck matched all **126** pooled decisions on each GPU across two repeats. It reduced p95 from **1,868 to 478 ms** on RTX and **11,848 to 2,939 ms** on L4 versus the full-replay guard. Four RTX and two L4 disagreements required full Flash, and each replay repaired a choice. Common shifts to saved candidate scores expose intervals where both approximate readers agree on the wrong answer. [Matched latency and parity](QUALITY_COPIED_CACHE_CHECK.md#independent-rtx-and-l4-results) · [Shift replay](QUALITY_COPIED_CACHE_CHECK.md#controlled-common-score-shifts)
+
 Fusing the two-Flash partition merge saved **10–29%** in its layer microbenchmark. In the full Llama continuation with resident prefix, savings fell to **1.01–2.45%**, below the 5% warm target. Keeping the native sigmoid preserved **5,120/5,120** A/B logits. The fused sigmoid changed one unique 8K L4 choice across its five repeats. [Full-model kernel attribution](FUSED_MERGE_FULL_MODEL.md#full-layer-hipergator-results)
 
 ## Natural QA and conversational memory
