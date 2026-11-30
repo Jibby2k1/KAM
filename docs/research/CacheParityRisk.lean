@@ -1,3 +1,4 @@
+import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -34,5 +35,39 @@ theorem one_percent_at_299 (risk : ℝ) (lower : 1 / 100 ≤ risk) (upper : risk
     (1 - risk)^299 ≤ 1 / 20 := by
   apply zero_event_null_bound (1 / 100) risk (1 / 20) 299 lower upper
   norm_num
+
+/-- When an exact policy only chooses between a proposal and full replay,
+every proposal mismatch has to incur the replay latency. -/
+theorem mismatches_need_replay {I Choice : Type*} [DecidableEq I] [DecidableEq Choice]
+    (requests : Finset I) (proposal reference : I → Choice) (replay : I → Bool)
+    (elapsed : I → ℝ) (cutoff : ℝ)
+    (exactChoice : ∀ i ∈ requests, (if replay i then reference i else proposal i) = reference i)
+    (slowReplay : ∀ i ∈ requests, replay i = true → cutoff < elapsed i) :
+    (requests.filter (fun i => proposal i ≠ reference i)).card ≤
+      (requests.filter (fun i => cutoff < elapsed i)).card := by
+  classical
+  apply Finset.card_le_card
+  intro i member
+  have hi := Finset.mem_filter.mp member
+  apply Finset.mem_filter.mpr
+  refine ⟨hi.1, slowReplay i hi.1 ?_⟩
+  by_contra noReplay
+  exact hi.2 (by simpa [noReplay] using exactChoice i hi.1)
+
+/-- More than five percent compulsory replays above a target leave strictly fewer
+than 95 percent of requests within that target. -/
+theorem five_percent_replay_budget {I : Type*} [DecidableEq I]
+    (requests : Finset I) (elapsed : I → ℝ) (cutoff : ℝ) (mismatches : ℕ)
+    (required : mismatches ≤ (requests.filter (fun i => cutoff < elapsed i)).card)
+    (tooMany : requests.card < 20 * mismatches) :
+    20 * (requests.filter (fun i => elapsed i ≤ cutoff)).card < 19 * requests.card := by
+  classical
+  have counts := Finset.filter_card_add_filter_neg_card_eq_card (s := requests)
+    (p := fun i => cutoff < elapsed i)
+  simp only [not_lt] at counts
+  omega
+
+/-- The LongBench timing panel exceeds the five-percent replay allowance. -/
+theorem longbench_mismatch_count : (880 : ℕ) < 20 * 52 := by decide
 
 end KAM.CacheParityRisk
