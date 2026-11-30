@@ -24,8 +24,25 @@ The 100-case calculation for pooled supported-risk calibration assumes an exchan
 
 ## Locked native abstention comparison
 
-Use the same three frozen answer-and-abstention checkpoints and 32-query Flash on HPG, with a batch of four and a 24-token greedy budget. Score native rejections by the exact `INSUFFICIENT` marker and supported answers using the pinned normalized text F1 and EM grader. Each ordinary response supplies one common outcome for replay of the original first-token margin, the 32-coordinate pair-only probe, and the exported 4,096-coordinate pair-only probe. Keep the QASPER fit weights fixed. A score above its cutoff forces abstention and suppresses that answer's F1 and EM. [Frozen full-width fit](NQ_WIDE_PROBE_CONFIRMATION.md) · [Runner and paired analysis](../../scripts/eval_kam_nq_native_wide.py)
+Use the same three frozen answer-and-abstention checkpoints and 32-query Flash on HPG, with a batch of four and a 24-token greedy budget. Score native rejections by the exact `INSUFFICIENT` marker and supported answers using the pinned normalized text F1 and EM grader. Each ordinary response supplies one common outcome for replay of the original first-token margin, the 32-coordinate pair-only probe, and the exported 4,096-coordinate pair-only probe. Keep the QASPER fit weights fixed. A score at or above its cutoff forces abstention and suppresses that answer's F1 and EM. [Frozen full-width fit](NQ_WIDE_PROBE_CONFIRMATION.md) · [Runner and paired analysis](../../scripts/eval_kam_nq_native_wide.py)
 
 Use the 100 calibration pairs to choose one shared cutoff per score across the frozen checkpoints. Maximize additional correct native rejections within one point of mean supported F1 loss and two points in any checkpoint. Break ties by lower mean F1 loss, fewer new supported abstentions, and the most conservative cutoff. Include the ordinary policy as a no-override option. Lock the choices before staging the 96-pair test token packet on HPG.
 
 On test, report native abstention, supported F1 and EM, false abstention, and paired ordering of native and supported scores. Report each depth band and paired 95% intervals resampling matched pairs within depth bands and keeping the checkpoints together. Use the earlier native experiment's improvement gates for the wider probe. Against ordinary decoding, require five native points, a lower bound above zero, improvement in at least two checkpoints, and a supported F1 lower bound of at least −2 points. Against the calibrated first-token margin, require a positive lower bound on native recovery. [Prior native gates](NQ_FULL_CONTEXT_ANSWERABILITY.md)
+
+### HiPerGator calibration lock
+
+The cutoff lock at 7:35:13 AM Eastern on November 30, 2026, matched the independent workstation replay exactly. The test token packet was released on HPG at 7:35:40 AM. All calibration shards used RTX PRO 6000. The original margin chose no override. The projected probe recovered two of 300 native checkpoint–article outcomes at a 1.00-point supported F1 cost. The full-width probe recovered four at a 0.33-point cost. [Cutoff receipt](../../results/general_benchmarks_evidence_loss/nq-native-wide-choice.json) · [Calibration outcomes](../../results/general_benchmarks_evidence_loss/nq-native-wide-calibration-outcomes.json.gz)
+
+### Frozen native test results
+
+All 96 test pairs ran on RTX PRO 6000 across the same three checkpoints. The full-width cutoff recovered **one of 288 native outcomes from one article and one checkpoint**. It added two false abstentions on supported presentations. Native abstention increased **0.35 points [0.00, 1.04]**, and supported F1 fell **0.69 points [−1.74, 0.00]**. The probe cleared the −2-point F1 guardrail and missed the native recovery gates. The calibrated original margin and 32-coordinate probe produced the same test decisions as ordinary generation. [Test summary and by-band metrics](../../results/general_benchmarks_evidence_loss/nq-native-wide-summary.json) · [Test receipts](../../results/general_benchmarks_evidence_loss/nq-native-wide-test-outcomes.json.gz) · [Release and Slurm accounting](../../results/general_benchmarks_evidence_loss/nq-native-wide-test-release.json) · [Job accounting](../../results/general_benchmarks_evidence_loss/native-wide-suffix-repair-sacct.txt)
+
+| Policy | Correct native abstention | Supported F1 | Supported EM | Supported false abstention |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary 32-query Flash | 63.89% | 68.55 | 60.42% | 11.81% |
+| Calibrated first-token margin | 63.89% | 68.55 | 60.42% | 11.81% |
+| Calibrated 32-coordinate probe | 63.89% | 68.55 | 60.42% | 11.81% |
+| Calibrated 4,096-coordinate probe | 64.24% | 67.85 | 59.72% | 12.50% |
+
+The full-width score ranked native-null articles above their matched supported articles **81.25% [75.00%, 87.15%]** of the time. The original margin reached **85.94% [80.03%, 91.32%]** and the 32-coordinate score reached **53.13% [44.79%, 61.46%]**. The one native recovery was in the shortest band. In the 4K–8K band, all four policies had **60.42%** native abstention and **62.56** supported F1. Pairwise ranking improved with the wider readout, while the locked shared cutoff rarely improved the operating point. [Controlled evidence-edit transfer](NQ_WIDE_PROBE_CONFIRMATION.md#hipergator-transfer-results)

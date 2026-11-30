@@ -20,3 +20,5 @@ The locked full-width probe passed the evidence-sensitivity, projected-control, 
 | L4, full Flash | 84.52% [76.19%, 91.67%] | 62.50% | 72.32% | +22.02 pp [9.52, 35.12] | +12.20 pp [2.98, 21.73] |
 
 Direction is the fraction of paired comparisons in which the removed view scored above its matched sham, with half credit for ties. The result establishes transfer of the response to controlled witness removal. Native abstention, calibrated cutoffs, and generated answer F1 were outside the protocol. [RTX PRO 6000 receipts](../../results/general_benchmarks_evidence_loss/nq-wide-probe-rtx-outcomes.json.gz) · [L4 receipts](../../results/general_benchmarks_evidence_loss/nq-wide-probe-l4-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/verified-cache-wide-probe-sacct.txt)
+
+A separate native test evaluated the locked score with a cutoff chosen on 100 disjoint pairs. Across 96 test pairs and three checkpoints it recovered one more native rejection and cost 0.69 supported F1 points, missing the native recovery gates. [Native abstention and supported F1](NQ_NATIVE_CAPACITY.md#frozen-native-test-results)

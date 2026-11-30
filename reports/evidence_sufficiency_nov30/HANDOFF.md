@@ -37,6 +37,8 @@ In whole-model QASPER generation, the static and gathered L4 caches matched **al
 
 On a separate 16-paper QASPER panel, one-pass verification matched **all 48** uncached responses and every first-decision logit. Batch generation p50 fell from **69.88 to 9.50 seconds**, with an **85.22% [75.67%, 88.50%]** paired median reduction. The cache proposals already matched on this panel, and the verifier accepted all 12 batches without repair. [Verified outputs, timing, and memory](../../docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#one-pass-verified-generation-on-hipergator)
 
+On the original divergent four-question batch, the verifier caught the fifth-token mismatch and restored exact agreement for **all four** final outputs. This repair-inclusive batch took **88.74 s** versus **102.87 s** uncached. [Exact targeted replay](../../docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#original-divergent-batch-and-suffix-repair)
+
 ## Natural full-context answerability
 
 The new Natural Questions experiment uses 72 calibration and 96 test pairs with distinct articles, unanimous native-null labels, and full 2K–8K contexts matched within 32 tokens. The HPG cutoff lock exactly matched the independent workstation replay. The joint score selected two extra native outcomes on calibration with zero supported F1 loss. The original margin, paired-only score, and blend each chose no override under the same caps. On the held-out inputs a calibration-only lexical model ranked the native label at 61.46% [52.08%, 70.83%], compared with 50% from raw length. [Locked controls and experiment](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md)
@@ -52,6 +54,8 @@ The same Natural Questions prompts ranked at **68.75%** with an empty article. F
 The question-only BM25 locator's 512-token windows contained an accepted answer string on **33 of 48** development articles and the full annotated witness on **19**. Median workstation ranking took **1.5 ms**. A separate 48-article generation comparison evaluates the blind move against the original article and a uniform move. [Localization and locked generation protocol](../../docs/research/NQ_LEXICAL_LOCALIZATION.md)
 
 After reserving all 488 earlier or frozen Natural Questions articles, exact matching found **162** sign-balanced pairs at 2K–8K within 32 tokens and **300** when including shorter full articles. The resulting disjoint 100/96 calibration/test panels have 392 distinct article identities and balanced signs within all bands. [Corpus capacity, matching proof, and committed panels](../../docs/research/NQ_NATIVE_CAPACITY.md)
+
+On those native test pairs, the locked full-width cutoff recovered one of 288 native outcomes. Correct native abstention moved from **63.89% to 64.24%**, and supported F1 moved from **68.55 to 67.85**. The cutoff met the supported F1 guardrail and missed the native recovery gates. [Frozen native test](../../docs/research/NQ_NATIVE_CAPACITY.md#frozen-native-test-results)
 
 ## Formal verification and compute
 
