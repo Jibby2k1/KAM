@@ -102,7 +102,7 @@ def summarize(work):
                 assert [r["id"] for r in packet["records"][mode][view]] == ids
         records.append(packet["records"])
 
-    report = {}
+    report, reader_directions = {}, {}
     for mode in READERS:
         score = {name:{view:np.array([[r[name] for r in seed[mode][view]] for seed in records]) for view in VIEWS}
                  for name in SCORES}
@@ -115,9 +115,12 @@ def summarize(work):
             report.setdefault(mode,{})[name] = {"removed_above_sham":article_ci(directions[name],docs),
                                                 "score_change_median":{key:float(np.median(v)) for key,v in differences.items()}}
         report[mode]["paired_only_minus_margin"] = article_ci(directions["paired_only"]-directions["original_margin"],docs)
+        reader_directions[mode] = directions
     shapes = [sum(r["removed"][1]-r["removed"][0] for r in row["edit_ranges"]) for row in cases]
     return {"protocol":PROTOCOL,"manifest_sha256":digest(manifest),"raw_sha256":{p.stem:digest(p) for p in files},
-            "documents":len(docs),"edited_tokens_median":float(np.median(shapes)),"readers":report}
+            "documents":len(docs),"edited_tokens_median":float(np.median(shapes)),"readers":report,
+            "exploratory_flash_minus_tail_direction":{name:article_ci(
+                reader_directions["flash"][name]-reader_directions["tail-32"][name],docs) for name in SCORES}}
 
 
 if __name__ == "__main__":

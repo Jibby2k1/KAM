@@ -29,6 +29,10 @@ The new Natural Questions experiment uses 72 calibration and 96 test pairs with 
 
 On the 96 held-out pairs, the original margin reached **85.24% [79.34%, 90.62%]** correct ordering, with **71.88%** for the joint probe, **67.71%** for paired-only, and **85.76%** for the blend. The ordinary reader reached **64.25 F1**, **49.65% EM**, and **68.40%** native abstention. In-domain calibration recovered one of 288 native outcomes at zero measured F1 loss. The unchanged QASPER blend cutoff gained 3.82 abstention points at a 1.74-point F1 cost. [HiPerGator test and paired intervals](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md#full-context-hipergator-test-results)
 
+In the matched witness-removal diagnostic, full Flash raised the paired-only probe's direction from **54.17%** to **69.44%** on the same 24 articles. The exploratory paired gain was **15.28 points [4.17, 27.78]**. This points to information lost earlier in the attention stack as a limit on some frozen scores. [Matched witness responses](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md#paired-removal-of-annotated-witnesses)
+
+The same Natural Questions prompts ranked at **68.75%** with an empty article. Fixed subtraction of that question-only margin lost **8.51 points [3.65, 13.72]** relative to the full-article margin, with an additional first-decision pass measuring **58.4 ms** p50 for four requests. [Question-only control](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md#do-the-questions-alone-reveal-answerability)
+
 ## Formal verification and compute
 
 Lean 4.23 checked 480 theorems across 41 modules with the pinned Mathlib and an axiom audit. The new results cover the ridge optimizer residual, sensitivity to the objective mixture, exact affine folding, the length-matching exchange, when early exit reduces synchronous batch work, and the finite-sample cost of conformal F1 calibration. With this risk-control rule, a one-point mean F1 bound needs at least 99 exchangeable supported calibration papers at zero observed loss. [Proof index](../../docs/research/FORMAL_VERIFICATION.md) · [Calibration risk derivation](../../docs/research/ABSTENTION_CALIBRATION_RISK.md)
