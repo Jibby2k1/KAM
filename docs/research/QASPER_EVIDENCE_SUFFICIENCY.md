@@ -58,6 +58,8 @@ The native-only, joint, and pair-only heads achieved calibration native AUC of 0
 
 With the locked joint weights and synthetic BF16 hidden states, the folded FP32 CPU readout took 3.06 µs per batch of four versus 39.11 µs for the two multiplies. It reduced readout weight storage from 524,416 to 16,384 bytes and the largest score difference across 4,096 states was 9.5e-07. This microbenchmark measures readout arithmetic. Full-reader timings are collected separately on HPG. [CPU timing receipt](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-fold-cpu.json) · [Reproduction code](../../scripts/benchmark_kam_qasper_probe_folding.py)
 
+On the RTX PRO 6000, the same fold reduced B4 scoring from **38.83 to 8.56 µs** on 72 calibration states across the three checkpoints. The largest FP32 score difference was **$7.15\times10^{-7}$**. These are synchronized readout measurements. [GPU timing receipt](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-fold-gpu.json)
+
 ## Fresh test results on HiPerGator
 
 All 18 test shards completed on RTX PRO 6000 GPUs. The test has 96 supported papers, 16 native unanswerable papers, and 44 edit pairs, each evaluated across the same three checkpoints. Timings are per four-paper batch with the same uncached decoder and a 24-token cap. Margin controls and the blend report quality from replay. [Scores, strata, and paired comparisons](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-outcomes.json.gz)
