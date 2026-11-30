@@ -101,12 +101,108 @@ def verifier(model, data, indices, cursor, proposal):
     return target, first_mismatch(proposal["ids"],proposal["counts"],proposal["stop_tokens"],target)
 
 
-def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_rejected=False, shard=None):
-    from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens, project
+def benchmark_batch(model, stack, reference, cache, data, indices, cursor, lengths, eos, order, warmed):
+    """Use the same exact reader and cache instrumentation for every serving arm."""
+    from eval_kam_qasper_open_answer import project
     from eval_kam_qasper_sufficiency import unembed
+    from kam_ragged_cached_window import RaggedCachedAdapters
+
+    assert reference.mode == cache.mode
+    width = data.size(1)
+    adapters = RaggedCachedAdapters(stack,width)
+
+    def full(work_ids, ix, positions, _step):
+        return project(model,work_ids,ix,positions)
+
+    def incremental(work_ids, ix, positions, step):
+        if step == 0:
+            cache.reset(reference.plan,data.device)
+            adapters.reset()
+            return full(work_ids,ix,positions,step)
+        cache.advance(positions,tuple(n+step for n in lengths))
+        adapters.advance(positions,ix)
+        hidden = model.model(input_ids=work_ids[ix,positions][:,None],position_ids=positions[:,None],
+                             use_cache=False).last_hidden_state[:,0]
+        return unembed(model,hidden)
+
+    def one_pass(retry=False):
+        torch.cuda.synchronize()
+        allocated = torch.cuda.memory_allocated()
+        start_at = perf_counter()
+        with cache.installed(),adapters.installed():
+            proposal = trace(incremental,data,indices,cursor,eos,record_history=False,record_stop=True)
+        cache.cache.clear()
+        adapters.cache.clear()
+        proposed_at = perf_counter()
+        if retry:
+            cache.reset(reference.plan,data.device)
+            adapters.reset()
+            with cache.installed(),adapters.installed():
+                tokens, miss = verifier(model,data,indices,cursor,proposal)
+        else:
+            with reference.installed():
+                tokens, miss = verifier(model,data,indices,cursor,proposal)
+        verified_at = perf_counter()
+        second_miss, retried_at, checked_at = None,verified_at,verified_at
+        revised = proposal
+        if retry and miss is not None:
+            with cache.installed(),adapters.installed():
+                revised = repair_suffix(incremental,data,indices,cursor,eos,proposal,tokens,miss,as_proposal=True)
+            retried_at = perf_counter()
+            cache.cache.clear()
+            adapters.cache.clear()
+            with reference.installed():
+                tokens, second_miss = verifier(model,data,indices,cursor,revised)
+            checked_at = perf_counter()
+        cache.cache.clear()
+        adapters.cache.clear()
+        residual = second_miss if retry else miss
+        if residual is None:
+            ids, counts = revised["ids"],revised["counts"]
+        else:
+            with reference.installed():
+                ids, counts = repair_suffix(full,data,indices,cursor,eos,revised,tokens,residual)
+        torch.cuda.synchronize()
+        end = perf_counter()
+        return {"ids":ids,"counts":counts,"first_logits":proposal["first_logits"],
+            "proposed_ids":proposal["ids"],"proposed_counts":proposal["counts"],"first_mismatch_step":miss,
+            "first_seconds":proposal["first_seconds"],"generation_seconds":end-start_at,
+            "parts_seconds":{"proposal":proposed_at-start_at,"verification":verified_at-proposed_at,"repair":end-checked_at},
+            "retry":{"second_mismatch_step":second_miss,
+                     "proposal_seconds":retried_at-verified_at,"verification_seconds":checked_at-retried_at},
+            "peak_bytes":torch.cuda.max_memory_allocated()-allocated}
+
+    shape = (reference.mode, width)
+    if shape not in warmed:
+        with reference.installed():
+            full(data,indices,cursor-1,0)
+        with cache.installed(),adapters.installed():
+            incremental(data,indices,cursor-1,0)
+            incremental(data,indices,cursor,1)
+        cache.cache.clear()
+        adapters.cache.clear()
+        warmed.add(shape)
+    outcome = {}
+    for arm in order:
+        if arm in ("verified", "retried"):
+            outcome[arm] = one_pass(retry=arm == "retried")
+        elif arm == "cached":
+            with cache.installed(),adapters.installed():
+                outcome[arm] = trace(incremental,data,indices,cursor,eos,record_history=False)
+            cache.cache.clear()
+            adapters.cache.clear()
+        else:
+            assert arm == "uncached"
+            with reference.installed():
+                outcome[arm] = trace(full,data,indices,cursor,eos,record_history=False)
+    return outcome
+
+
+def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_rejected=False, shard=None):
+    from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens
     from kam_answer_abstention_fit import RUNS, load_trained
     from kam_pretrained_adapters import mixed_precision
-    from kam_ragged_cached_window import RaggedCachedAdapters, StaticRaggedWindowCache
+    from kam_ragged_cached_window import StaticRaggedWindowCache
     from prepare_kam_long_sparse import load_locked_tokenizer
     from prepare_kam_qasper_open_answer import measure, publisher_grader
 
@@ -165,87 +261,9 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_
             if trace_lock is not None:
                 assert (width, list(lengths), receipt["adapter_sha256"]) == (
                     trace_lock["width"], trace_lock["lengths"], trace_lock["adapter_sha256"])
-            adapters = RaggedCachedAdapters(stack,width)
-
-            def full(work_ids, ix, positions, _step):
-                return project(model,work_ids,ix,positions)
-
-            def incremental(work_ids, ix, positions, step):
-                if step == 0:
-                    cache.reset(reference.plan,data.device)
-                    adapters.reset()
-                    return full(work_ids,ix,positions,step)
-                cache.advance(positions,tuple(n+step for n in lengths))
-                adapters.advance(positions,ix)
-                hidden = model.model(input_ids=work_ids[ix,positions][:,None],position_ids=positions[:,None],
-                                     use_cache=False).last_hidden_state[:,0]
-                return unembed(model,hidden)
-
-            def one_pass(retry=False):
-                torch.cuda.synchronize()
-                allocated = torch.cuda.memory_allocated()
-                start_at = perf_counter()
-                with cache.installed(),adapters.installed():
-                    proposal = trace(incremental,data,indices,cursor,eos,record_history=False,record_stop=True)
-                cache.cache.clear()
-                adapters.cache.clear()
-                proposed_at = perf_counter()
-                if retry:
-                    cache.reset(reference.plan,data.device)
-                    adapters.reset()
-                    with cache.installed(),adapters.installed():
-                        tokens, miss = verifier(model,data,indices,cursor,proposal)
-                else:
-                    with reference.installed():
-                        tokens, miss = verifier(model,data,indices,cursor,proposal)
-                verified_at = perf_counter()
-                second_miss, retried_at, checked_at = None,verified_at,verified_at
-                revised = proposal
-                if retry and miss is not None:
-                    with cache.installed(),adapters.installed():
-                        revised = repair_suffix(incremental,data,indices,cursor,eos,proposal,tokens,miss,as_proposal=True)
-                    retried_at = perf_counter()
-                    cache.cache.clear()
-                    adapters.cache.clear()
-                    with reference.installed():
-                        tokens, second_miss = verifier(model,data,indices,cursor,revised)
-                    checked_at = perf_counter()
-                cache.cache.clear()
-                adapters.cache.clear()
-                residual = second_miss if retry else miss
-                if residual is None:
-                    ids, counts = revised["ids"],revised["counts"]
-                else:
-                    with reference.installed():
-                        ids, counts = repair_suffix(full,data,indices,cursor,eos,revised,tokens,residual)
-                torch.cuda.synchronize()
-                end = perf_counter()
-                return {"ids":ids,"counts":counts,"first_logits":proposal["first_logits"],
-                    "proposed_ids":proposal["ids"],"proposed_counts":proposal["counts"],"first_mismatch_step":miss,
-                    "first_seconds":proposal["first_seconds"],"generation_seconds":end-start_at,
-                    "parts_seconds":{"proposal":proposed_at-start_at,"verification":verified_at-proposed_at,"repair":end-checked_at},
-                    "retry":{"second_mismatch_step":second_miss,
-                             "proposal_seconds":retried_at-verified_at,"verification_seconds":checked_at-retried_at},
-                    "peak_bytes":torch.cuda.max_memory_allocated()-allocated}
-
-            if width not in warmed:
-                with reference.installed():
-                    full(data,indices,cursor-1,0)
-                with cache.installed(),adapters.installed():
-                    incremental(data,indices,cursor-1,0)
-                    incremental(data,indices,cursor,1)
-                cache.cache.clear()
-                adapters.cache.clear()
-                warmed.add(width)
             rotation = (start//BATCH+SEEDS.index(seed)+(shard or 0)) % len(test_arms)
             order = test_arms[rotation:]+test_arms[:rotation]
-            outcome = {}
-            for arm in order:
-                if arm != "uncached":
-                    outcome[arm] = one_pass(retry=arm == "retried")
-                else:
-                    with reference.installed():
-                        outcome[arm] = trace(full,data,indices,cursor,eos,record_history=False)
+            outcome = benchmark_batch(model,stack,reference,cache,data,indices,cursor,lengths,eos,order,warmed)
             baseline, test = (outcome[name] for name in ARMS)
             exact = ((baseline["ids"] == test["ids"]).all(dim=-1) & (baseline["counts"] == test["counts"])).tolist()
             original = ((baseline["ids"] == test["proposed_ids"]).all(dim=-1)

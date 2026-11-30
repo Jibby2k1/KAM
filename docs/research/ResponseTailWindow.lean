@@ -123,6 +123,14 @@ theorem balanced_window_displacement (start width offset : ℕ) (within : offset
     (start - offset + width) + (start + width + offset + width) =
       (start + width) + (start + width + width) := by omega
 
+/-- Moving a dense segment later adds one allowed pair per row per index shifted. -/
+theorem window_shift_adds_causal_work (start width shift : ℕ) :
+    densePairs (start + shift) width = densePairs start width + width * shift := by
+  have h : 2 * densePairs (start + shift) width = 2 * (densePairs start width + width * shift) := by
+    rw [Nat.mul_add, twice_dense_tail_pairs, twice_dense_tail_pairs]
+    ring
+  omega
+
 /-- Switching between two causal implementations at fixed rows preserves causal dependence. -/
 theorem fixed_row_switch_causal (step : Layer State) (select : ℕ → Bool)
     (sparse : causal step.sparse) (dense : causal step.dense) :
