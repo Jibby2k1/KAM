@@ -18,7 +18,7 @@ VIEWS = ("ids", "removed", "sham")
 READERS = ("tail-32", "flash")
 
 
-def run(work, root, source, checkpoints, seed):
+def run(work, root, source, checkpoints, seed, expected_device=None):
     import torch
 
     from eval_kam_qasper_abstention import canonical_margin
@@ -29,13 +29,14 @@ def run(work, root, source, checkpoints, seed):
     from prepare_kam_long_sparse import load_locked_tokenizer
 
     manifest, fixture = (work/name for name in ("witness-edit-manifest.json","witness-edit-fixture.json"))
+    device = GPU if expected_device is None else expected_device
     spec = read(manifest)
     protocol = spec["protocol"]
     wide = protocol == WIDE_PROTOCOL
     head_names = (*SCORES,"full_width_probe") if wide else SCORES
     assert protocol in (PROTOCOL,WIDE_PROTOCOL) and spec["fixture_sha256"] == digest(fixture)
     cases = read(fixture)
-    assert len(cases) % BATCH == 0 and torch.cuda.get_device_name() == GPU
+    assert len(cases) % BATCH == 0 and torch.cuda.get_device_name() == device
     for expected, case in zip(spec["cases"],cases,strict=True):
         assert expected == {k:v for k,v in case.items() if k != "views"}
         assert case["input_sha256"] == case["views_sha256"]["ids"]
@@ -56,7 +57,8 @@ def run(work, root, source, checkpoints, seed):
     locks = {name:digest(work/name) for name in ("qasper-choice.json","objective-choice.json","blend-choice.json")}
     with torch.inference_mode():
         index = RUNS.index((seed,"answer_and_abstention"))
-        _, model, stack, _, receipt = load_trained(root,source,checkpoints,index)
+        loader = {} if expected_device is None else {"expected_device":device}
+        _, model, stack, _, receipt = load_trained(root,source,checkpoints,index,**loader)
         assert receipt["adapter_sha256"] == qasper["adapter_sha256"][str(seed)]
         tokenizer, token_file = load_locked_tokenizer(root)
         assert digest(token_file) == spec["tokenizer_sha256"]
@@ -94,7 +96,7 @@ def run(work, root, source, checkpoints, seed):
                         records[mode][view].extend({"id":r["id"], **dict(zip(head_names,s,strict=True))}
                                                    for r,s in zip(current,values.tolist(),strict=True))
     prefix = "nq-wide-edit" if wide else "nq-witness-edit"
-    write_json(work/f"{prefix}-{seed}.json",{"protocol":protocol,"seed":seed,"gpu":GPU,"records":records,"checks":checks,
+    write_json(work/f"{prefix}-{seed}.json",{"protocol":protocol,"seed":seed,"gpu":device,"records":records,"checks":checks,
         "adapter_sha256":receipt["adapter_sha256"],"manifest_sha256":digest(manifest),"source_sha256":digest(Path(__file__)),"locks":locks})
 
 
@@ -116,16 +118,18 @@ def summarize(work):
     if wide:
         locks["qasper-full-width-lock.json"] = digest(work/"qasper-full-width-lock.json")
         assert locks["qasper-full-width-lock.json"] == spec["qasper_full_width_lock_sha256"]
-    records = []
+    records, gpu = [], set()
     for path,seed in zip(files,SEEDS,strict=True):
         packet = read(path)
         assert (packet["protocol"],packet["seed"],packet["manifest_sha256"]) == (protocol,seed,digest(manifest))
         assert packet["adapter_sha256"] == qasper["adapter_sha256"][str(seed)] and packet["locks"] == locks
+        gpu.add(packet["gpu"])
         for mode in READERS:
             assert packet["checks"][mode] == {"hidden":BATCH*4096,"logits":BATCH*128256}
             for view in VIEWS:
                 assert [r["id"] for r in packet["records"][mode][view]] == ids
         records.append(packet["records"])
+    assert len(gpu) == 1
 
     report, reader_directions = {}, {}
     for mode in READERS:
@@ -146,7 +150,7 @@ def summarize(work):
                 report[mode][f"full_width_minus_{name}"] = article_ci(delta,docs) | {"gain_by_seed":delta.mean(axis=1).tolist()}
         reader_directions[mode] = directions
     shapes = [sum(r["removed"][1]-r["removed"][0] for r in row["edit_ranges"]) for row in cases]
-    summary = {"protocol":protocol,"manifest_sha256":digest(manifest),"raw_sha256":{p.stem:digest(p) for p in files},
+    summary = {"protocol":protocol,"gpu":next(iter(gpu)),"manifest_sha256":digest(manifest),"raw_sha256":{p.stem:digest(p) for p in files},
             "documents":len(docs),"edited_tokens_median":float(np.median(shapes)),"readers":report,
             "exploratory_flash_minus_tail_direction":{name:article_ci(
                 reader_directions["flash"][name]-reader_directions["tail-32"][name],docs) for name in head_names}}
@@ -169,11 +173,12 @@ if __name__ == "__main__":
     for name in ("work","root","source","checkpoints"):
         live.add_argument(name,type=Path)
     live.add_argument("seed",type=int,choices=SEEDS)
+    live.add_argument("--device")
     replay = commands.add_parser("summary")
     replay.add_argument("work",type=Path)
     replay.add_argument("output",type=Path)
     a = parser.parse_args()
     if a.action == "run":
-        run(a.work,a.root,a.source,a.checkpoints,a.seed)
+        run(a.work,a.root,a.source,a.checkpoints,a.seed,a.device)
     else:
         write_json(a.output,summarize(a.work))
