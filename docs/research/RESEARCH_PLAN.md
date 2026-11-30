@@ -521,3 +521,8 @@ Guarded physical KV matched 128 decisions in each of four independent device-wid
 
 
 The 256-query prefill window on 200 LongBench QMSum queries traded 1.00 ROUGE-L point [0.43, 1.58] for 8.14% first-token acceleration. The lower quality bound missed the 1.5-point margin and the complete-transcript subset has six meeting clusters. Use native publisher turn annotations on disjoint source meetings to compare fixed-budget lexical evidence, head-tail and a diagnostic oracle. [Long-generation results](LONGBENCH_QMSUM.md#native-query-summarization-results) · [Original annotated test](QMSUM_ANNOTATED_EVIDENCE_BUDGET.md)
+
+
+Complete WikiText-103 shows a 0.22% top-four advantage over the matched soft adapter and a 9.97% penalty from applying protected attention to the same backbone. The fixed-memory adapter remains above dot in perplexity. Cross the trained selector with the inference selector on the same frozen weights while holding the original full attention backbone and data constant. Use the interaction to decide whether hard selection matters during fitting, presentation, or both. [Full perplexity](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results)
+
+Equal-budget BM25 outperformed head-tail by 3.49 ROUGE-L points in original annotated QMSum, with a 2.11-point gain left to a same-budget annotated oracle. The full-transcript quality confidence margin missed. The measured reader speed advantage excludes selection and tokenization. Audit selection overhead, then consider a targeted retrieval follow-up in which two required spans are far apart. [Annotated evidence compression](QMSUM_ANNOTATED_EVIDENCE_BUDGET.md#held-out-evidence-and-summary-recovery)

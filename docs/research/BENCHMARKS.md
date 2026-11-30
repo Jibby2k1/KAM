@@ -301,6 +301,8 @@ On **92 untruncated MultiFieldQA-en questions**, protected prefill with eight de
 
 Across all **200** LongBench QMSum queries, **256 dense prompt queries** scored **22.40 ROUGE-L** with **8.14%** paired first-token savings at the 8K bucket. Adapted full Flash scored **23.39**, untouched Flash **22.82**, and protected prefill **20.06**. The 256-query window missed the 1.5-point quality guard. Only 28 prompts fit the full transcript plus the generation reserve. [Complete and truncated results](LONGBENCH_QMSUM.md#native-query-summarization-results)
 
+On **96** separate native QMSum queries from 31 annotated meetings, a 2,048-token BM25 budget recovered **63.13%** of annotated tokens and scored **25.95 ROUGE-L**, against **32.53% / 22.46** for the matched head-tail policy. Intact transcripts scored **25.97** and the same-budget annotated oracle **28.05**. BM25 saved **55.74%** first-token reader time and missed the intact noninferiority confidence bound. [Native evidence and summary recovery](QMSUM_ANNOTATED_EVIDENCE_BUDGET.md#held-out-evidence-and-summary-recovery)
+
 ### Frozen attention reconstruction and sparse training checks
 
 On 13 leave-one-book-out calibration folds, a four/eight/twelve layer allocation reduced relative squared output error from 4.755% to 4.444% at the same nominal block budget. Mass gain and output-error reduction had layerwise Pearson correlation −0.01. These are frozen-activation reconstruction metrics. [Derivation, counterexample and calibration replay](ATTENTION_MASS_AND_RECONSTRUCTION.md)
@@ -415,6 +417,8 @@ Each cell covers 32,768 held-out tokens from a fixed source stream. KAM and dot 
 | Llama 3, synthetic arithmetic | 6.00 | 2.26 | 2.20 |
 
 [All recipes, matched-drift controls, and efficiency measurements](GENERAL_BENCHMARKS_DIAGNOSTICS.md)
+
+On all **289,075** WikiText-103 target tokens, 8K fixed-memory KAM had perplexity **6.569** versus **6.491** for dot. Live top-four had **6.478** against **6.492** for its matched soft control, a **0.22%** reduction that passed noninferiority and missed the **1%** superiority margin. Replacing Flash with the protected backbone on the same top-four weights raised perplexity to **7.124**. [Full 4K and 8K comparison](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results)
 
 ### Preserving pretrained scores on HiPerGator
 

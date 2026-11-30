@@ -8,3 +8,24 @@ The main comparison is top-four linear versus soft linear at 8K. Mark noninferio
 
 
 The pilot's optimized sparse-attention kernel differed from the original explicit live-token read by as much as 0.0357 NLL on one synthetic target and missed its 0.03 tolerance. Before any benchmark scores, fix the quality run to use the same original explicit FP32 adapter reductions for both live-token arms. The updated synthetic pilot requires agreement between cross-entropy and an independently computed log-sum-exp-minus-target score to 0.00002 NLL. Its optimized-kernel comparison remains a separate diagnostic. Standalone live-token timings therefore describe the reference evaluation implementations.
+
+
+## Full publisher test results
+
+All seventeen HiPerGator runs scored exactly **289,075** targets at each context cap, in the same strided windows. The target accounting covers all 4,358 publisher rows and 62 article groups. The explicit GPU pilot matched the independent loss formula to **0.00000191** NLL on all 512 synthetic targets. [Numeric results](../../results/general_benchmarks_evidence_loss/wikitext103-full-summary.json) · [Verifiable run receipts](../../results/general_benchmarks_evidence_loss/wikitext103-full-outcomes.json.gz) · [Scheduler record](../../results/general_benchmarks_evidence_loss/wikitext103-full-scheduling.txt)
+
+| Model and prefill policy | 4K perplexity ↓ | 8K perplexity ↓ |
+|---|---:|---:|
+| Untouched Llama, Flash | 7.227 | 7.201 |
+| Untouched Llama, protected | 8.073 | 8.099 |
+| Fixed-memory residual KAM, Flash | 6.622 | 6.569 |
+| Parameter-matched dot residual, Flash | 6.529 | 6.491 |
+| Live soft linear, Flash | 6.529 | 6.492 |
+| Live top-four linear, Flash | **6.517** | **6.478** |
+| Same live top-four, protected | 7.087 | 7.124 |
+
+At 8K, fixed-memory KAM's perplexity was **1.19% higher [1.07, 1.31]** than dot. At the same context length, live top-four selection lowered perplexity against its own soft-linear control by **0.22% [0.14, 0.30]** and lowered it in all three seeds. It passed the noninferiority threshold and missed the preregistered 1% minimum for superiority. Changing only that top-four checkpoint's backbone from Flash to protected raised perplexity **9.97% [8.68, 11.31]**. With the same tokenizer and all continuations held fixed, the perplexity penalty from replacing the backbone is much larger than the small live adapter difference.
+
+![Relative perplexity effect by intervention and context length](../demo/media/wikitext-attention-ppl.png)
+
+Comparing 4K with 8K over identical target tokens, untouched Flash improved by **0.36%**. The top-four adapter with Flash improved **0.60%**, while the same adapter with protected attention deteriorated **0.52%**. These are two fixed context lengths on one publisher corpus. The result motivates crossing the frozen training selector with the actual run-time selector to isolate concentration during fitting from concentration at evaluation.

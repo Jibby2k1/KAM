@@ -8,3 +8,17 @@ Score maximum publisher ROUGE-L, annotated token coverage, coverage of the compl
 
 
 The frozen packet contains all **31** eligible original meetings and 96 queries. The pre-score coverage audit recovered **32.53%** of annotated tokens for head-tail, **63.13%** for BM25, and **98.72%** for the same-budget oracle. This measures source turn coverage, with generated summaries evaluated separately after the synthetic pilot. [Top-set additive optimum](HardRead.lean)
+
+
+## Held-out evidence and summary recovery
+
+| Input layout | Gold token coverage | Complete gold coverage | ROUGE-L ↑ | First-token p50 | Completion p50 |
+|---|---:|---:|---:|---:|---:|
+| Intact transcript | 100.00% | 100.00% | 25.97 | 1,383 ms | 3,065 ms |
+| Head-tail | 32.53% | 19.79% | 22.46 | 617 ms | 2,135 ms |
+| BM25 | 63.13% | 27.08% | 25.95 | 616 ms | 2,263 ms |
+| Annotated oracle | 98.72% | 90.62% | **28.05** | 613 ms | 2,313 ms |
+
+At the same token budget, BM25 gained **3.49 ROUGE-L points [1.61, 5.42]** over head-tail, passing the matched-budget gate. Compared with intact transcripts, the change was **−0.03 [−1.97, 1.88]** points. The confidence limit missed the **−1.5** point noninferiority threshold. The oracle gained **2.11 [0.50, 3.76]** points over BM25 while preserving the same number of original tokens. This supports a remaining evidence-selection opportunity under that input budget. [All outcomes and paired intervals](../../results/general_benchmarks_evidence_loss/qmsum-annotated-summary.json)
+
+The compressed reader saved **55.74% [45.22, 59.95]** on paired median first-token time and reduced median incremental peak allocation from **6.20 to 2.86 GiB**. Timed runs used already assembled prompts and include cache formation and the reader. The timing excludes CPU retrieval, template construction and tokenization. [Verified receipts](../../results/general_benchmarks_evidence_loss/qmsum-annotated-outcomes.json.gz) · [GPU schedule](../../results/general_benchmarks_evidence_loss/qmsum-annotated-scheduling.txt)
