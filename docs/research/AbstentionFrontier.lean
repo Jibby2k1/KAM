@@ -100,4 +100,26 @@ theorem two_points_attain_line (x₀ x₁ y₀ y₁ slope intercept p : ℝ)
   rw [left, right]
   ring
 
+def preserveRejection {Output : Type*} (rejects : Output → Bool) (baseline alternate : Output) :
+    Output :=
+  if rejects baseline then baseline else alternate
+
+/-- Keeping baseline rejections preserves each individual rejection. -/
+theorem preserve_rejection_keeps_baseline {Output : Type*} (rejects : Output → Bool)
+    (baseline alternate : Output) (h : rejects baseline = true) :
+    rejects (preserveRejection rejects baseline alternate) = true := by
+  simp [preserveRejection, h]
+
+/-- On any fixed set of native-null cases, guarding the baseline cannot reduce rejection count. -/
+theorem preserve_rejection_count {Input Output : Type*} (native : Finset Input)
+    (rejects : Output → Bool) (baseline alternate : Input → Output) :
+    (∑ i ∈ native, if rejects (baseline i) then (1 : ℕ) else 0) ≤
+      ∑ i ∈ native, if rejects (preserveRejection rejects (baseline i) (alternate i))
+        then (1 : ℕ) else 0 := by
+  apply Finset.sum_le_sum
+  intro i _
+  cases h : rejects (baseline i)
+  · simp
+  · simp [preserve_rejection_keeps_baseline rejects (baseline i) (alternate i) h]
+
 end KAM.AbstentionFrontier

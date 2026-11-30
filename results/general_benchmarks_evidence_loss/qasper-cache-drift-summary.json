@@ -1,0 +1,432 @@
+{
+  "manifest_sha256": "7e1ecbeb7b2790c1a5bcac6c800867a707d50cd38dc78eca800b2202a8caddbc",
+  "observations": {
+    "l4-reject": {
+      "device": "NVIDIA L4",
+      "observed_argmax_disagreement": true,
+      "offset": 4,
+      "prior_rejected": true,
+      "probes": {
+        "ordinary_cached": {
+          "active": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            3.875,
+            4.375,
+            0.125,
+            0.0
+          ],
+          "vocab_error_range": [
+            0.26171875,
+            0.234375,
+            0.25,
+            0.25
+          ]
+        },
+        "refreshed_and_true_layer_inputs": {
+          "active": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            3.875,
+            4.375,
+            0.125,
+            0.0
+          ],
+          "vocab_error_range": [
+            0.1875,
+            0.1875,
+            0.15625,
+            0.125
+          ]
+        },
+        "refreshed_cache": {
+          "active": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            3.875,
+            4.375,
+            0.125,
+            0.0
+          ],
+          "vocab_error_range": [
+            0.2373046875,
+            0.25,
+            0.28125,
+            0.234375
+          ]
+        }
+      },
+      "source_sha256": "b5de7f03c315a815e118a27f96e7545724082ab4cd868ea432b1fca1857f4f30"
+    },
+    "rtx-accepted": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "observed_argmax_disagreement": false,
+      "offset": 1,
+      "prior_rejected": false,
+      "probes": {
+        "ordinary_cached": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            3.75,
+            7.625,
+            3.125,
+            2.5625
+          ],
+          "vocab_error_range": [
+            0.3125,
+            0.2421875,
+            0.32421875,
+            0.28369140625
+          ]
+        },
+        "refreshed_and_true_layer_inputs": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            3.75,
+            7.625,
+            3.125,
+            2.5625
+          ],
+          "vocab_error_range": [
+            0.125,
+            0.1875,
+            0.125,
+            0.125
+          ]
+        },
+        "refreshed_cache": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            3.75,
+            7.625,
+            3.125,
+            2.5625
+          ],
+          "vocab_error_range": [
+            0.3125,
+            0.2421875,
+            0.32421875,
+            0.28369140625
+          ]
+        }
+      },
+      "source_sha256": "b5de7f03c315a815e118a27f96e7545724082ab4cd868ea432b1fca1857f4f30"
+    },
+    "rtx-reject-0": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "observed_argmax_disagreement": true,
+      "offset": 1,
+      "prior_rejected": true,
+      "probes": {
+        "ordinary_cached": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            7.0,
+            13.75,
+            0.0,
+            5.875
+          ],
+          "vocab_error_range": [
+            0.34375,
+            0.28125,
+            0.28125,
+            0.265625
+          ]
+        },
+        "refreshed_and_true_layer_inputs": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            7.0,
+            13.75,
+            0.0,
+            5.875
+          ],
+          "vocab_error_range": [
+            0.125,
+            0.1875,
+            0.234375,
+            0.125
+          ]
+        },
+        "refreshed_cache": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            7.0,
+            13.75,
+            0.0,
+            5.875
+          ],
+          "vocab_error_range": [
+            0.34375,
+            0.28125,
+            0.28125,
+            0.265625
+          ]
+        }
+      },
+      "source_sha256": "b5de7f03c315a815e118a27f96e7545724082ab4cd868ea432b1fca1857f4f30"
+    },
+    "rtx-reject-1": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "observed_argmax_disagreement": true,
+      "offset": 1,
+      "prior_rejected": true,
+      "probes": {
+        "ordinary_cached": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            8.125,
+            8.4375,
+            1.0,
+            0.125
+          ],
+          "vocab_error_range": [
+            0.33984375,
+            0.3515625,
+            0.234375,
+            0.22265625
+          ]
+        },
+        "refreshed_and_true_layer_inputs": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            8.125,
+            8.4375,
+            1.0,
+            0.125
+          ],
+          "vocab_error_range": [
+            0.1328125,
+            0.140625,
+            0.1875,
+            0.1875
+          ]
+        },
+        "refreshed_cache": {
+          "active": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "argmax_equal": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "first_stage_by_row": [
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj",
+            "00.k_proj"
+          ],
+          "reference_margin": [
+            8.125,
+            8.4375,
+            1.0,
+            0.125
+          ],
+          "vocab_error_range": [
+            0.33984375,
+            0.3515625,
+            0.234375,
+            0.22265625
+          ]
+        }
+      },
+      "source_sha256": "b5de7f03c315a815e118a27f96e7545724082ab4cd868ea432b1fca1857f4f30"
+    }
+  },
+  "protocol": "kam-qasper-cache-stage-drift-v1",
+  "raw_sha256": {
+    "qasper-cache-drift-l4-reject": "db767f046f24a263e5c909b0f49a42c36657da32b309e541c830c186a4054084",
+    "qasper-cache-drift-rtx-accepted": "b6f6f28a6bcf8b338f751167f7c4949617b41daa781f9812d3465c6a56aedde7",
+    "qasper-cache-drift-rtx-reject-0": "8503c17b23553708b513ef5eacc9bfe7036f2663a9b5569faf1a5938ce26fe5a",
+    "qasper-cache-drift-rtx-reject-1": "f68be65e9dcc1a4f423edc22f0e1c5da3f239e2c63e9237fb1b0ca24f828d542"
+  }
+}

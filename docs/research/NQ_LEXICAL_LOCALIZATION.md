@@ -36,3 +36,20 @@ The blind move met its primary gate. It improved F1 by **6.66 points [1.16, 12.6
 | Original, full Flash | 61.84 | 45.83% | 19.44% | 950.9 ms | 6.65 / 26.59 s |
 
 BM25 found an accepted answer string on **31/48** articles and the complete witness on **21/48**, versus **20/48** and **1/48** for the fixed uniform control. Its median timed CPU selection and relocation cost was **10.2 ms per four requests**, included in both BM25 timing columns. This test supports a benefit of the selected layout relative to the original layout. The comparison with uniform relocation still leaves uncertainty about how much of that gain comes from the lexical scoring itself. All articles had an annotated answer, so the experiment estimates false abstention on supported prompts.
+
+## Replication with native unanswerable questions
+
+Apply the same frozen 512-token selection and placement to 64 different supported articles and 64 native unanswerable articles. They come from the separate full-context test, with support and native-null lengths matched within 32 tokens. Reconstruct each original prompt and verify both its token and normalized question digests. The experiment keeps the same four reader controls. The primary supported F1 gate is the same as the initial test. The native guardrail requires a mean loss no greater than two points and a lower confidence bound no worse than a five-point loss. [Frozen inputs](../../results/general_benchmarks_evidence_loss/nq-native-layout-manifest.json)
+
+| Reader and layout | Supported F1 | Supported EM | Native abstention | Supported false abstention | Generation p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original tail 32 | 67.23 | 60.94% | 62.50% | 12.50% | 6.58 / 32.59 s |
+| Blind BM25 move, tail 32 | 66.03 | 59.90% | 61.98% | 11.98% | 6.45 / 34.45 s |
+| Uniform move, tail 32 | 65.97 | 58.85% | 66.67% | 13.02% | 6.42 / 34.43 s |
+| Original full Flash | 72.14 | 65.63% | 68.23% | 11.98% | 7.11 / 37.51 s |
+
+Blind relocation changed supported F1 by **−1.20 points [−7.97, 5.90]** and native abstention by **−0.52 points [−6.77, 5.73]** versus original tail 32. Both gates missed. The estimate versus the uniform move was **+0.07 F1 points [−7.46, 7.60]**. The route and move took **12.7 ms** median per four inputs, included in the BM25 timing. [Paired outcomes](../../results/general_benchmarks_evidence_loss/nq-native-layout-summary.json) · [Original receipts](../../results/general_benchmarks_evidence_loss/nq-native-layout-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/native-layout-drift-hpg-accounting.txt)
+
+With both cohorts weighted equally over the 2K–4K and 4K–8K bands, the BM25 effect versus the original layout changed from **+6.66 to −2.19** F1 points. The cohort contrast was **−8.85 points [−16.83, −1.12]** with independent article resampling and fixed paired checkpoints. Against uniform relocation the standardized difference was **−4.37 points [−13.98, 5.37]**. BM25 answer-string coverage within the depth bands fell from **75.0% and 54.2%** to **56.3% and 47.9%**. This observational breakdown makes a difference in length mixture alone an insufficient explanation of the estimated shift.
+
+A retrospective rule kept all original abstentions and otherwise used the relocated response. The rule preserves every correct original abstention by construction. It reduced the estimated supported-only F1 gain from +6.66 to **+0.78** points and yielded **−3.46** on the matched native cohort. Running the guarded policy live would need both original and relocated decisions for cases that proceed. [Exact rejection guard](AbstentionFrontier.lean) · [Depth standardization and guard replay](../../results/general_benchmarks_evidence_loss/nq-layout-cohort-shift.json) · [Reproduction](../../scripts/analyze_kam_nq_layout_cohort_shift.py)

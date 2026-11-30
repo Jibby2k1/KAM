@@ -8,6 +8,8 @@ A verified hybrid advantage requires exactness for both verified readers, at lea
 
 ## HiPerGator results
 
+![Batch completion p50 and p95 and exact output counts for QASPER verification and the matched Natural Questions serving comparison](../../results/general_benchmarks_evidence_loss/verified-cache-serving.png)
+
 Both verified readers matched **288/288** visible token sequences and lengths against their own uncached references. Both ordinary caches matched **286/288** and all first-decision logits. In each reader two of 72 batches needed a retry and both second proposals passed verification. The small token differences in the ordinary caches did not change the aggregate graded scores. [Matched summary and paired intervals](../../results/general_benchmarks_evidence_loss/nq-cached-readers-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/nq-cached-readers-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/nq-cached-readers-hpg-accounting.txt)
 
 | Reader | Serving method | Exact outputs | Supported F1 | Supported EM | Native abstention | First logits p50 | Completion p50 / p95 |
