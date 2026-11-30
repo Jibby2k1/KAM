@@ -2,16 +2,17 @@
 """Replay a development-selected pair-only score on the frozen QASPER test states."""
 
 import argparse
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
 from analyze_kam_qasper_sufficiency_controls import auc, fixed_panel_frontier
 from audit_kam_natural_data import digest
-from fit_kam_qasper_sufficiency import FIELDS, PROBE, WINDOW, collect, matrix
+from fit_kam_qasper_sufficiency import FIELDS, MAX_CAL_LOSS, PROBE, WINDOW, collect, matrix
 from kam_math_kl_protocol import write_json
 from prepare_kam_qasper_sufficiency import BATCH, NATIVE, PROTOCOL, SEEDS, keyed, read
-from summarize_kam_qasper_abstention import calibrated
+from summarize_kam_qasper_abstention import best, calibrated, sweep
 from summarize_kam_qasper_open_answer import contrasts
 
 
@@ -78,7 +79,7 @@ def score(work, root, source, checkpoints, objective, seed):
 
 
 def summary(work, manifest, choice, objective):
-    cases, records, _, _, _, adapters, hpg_hashes = collect(work, manifest, "test", choice)
+    cases, records, primary_edits, _, _, adapters, hpg_hashes = collect(work, manifest, "test", choice)
     arm = read(objective)["outcomes"]["paired-only"]
     native = np.array([r["cohort"] == NATIVE for r in cases])
     labels = np.array([r["support_depth"] for r in cases])
@@ -114,6 +115,25 @@ def summary(work, manifest, choice, objective):
     removed, sham = values(edit_rows, "removed"), values(edit_rows, "sham")
     direction = (removed > sham).astype(float) + .5*(removed == sham)
     pair_labels = np.array([r["support_depth"] for r in edited_cases])
+    comparisons = {}
+    for key, suffix in (("joint", ""), ("original_margin", "_margin")):
+        delta = np.array([[primary_edits[seed][r["question_id"]]["removed"+suffix] -
+                           primary_edits[seed][r["question_id"]]["sham"+suffix] for r in edited_cases] for seed in SEEDS])
+        comparator = (delta > 0).astype(float) + .5*(delta == 0)
+        comparisons[key] = contrasts(direction-comparator, pair_labels)
+    frontier = fixed_panel_frontier(score_values, native, baseline["abstained"], baseline["answer_f1"])
+    reference = frontier["cheapest_observed_cutoff_at_five_points"]
+    if reference is not None:
+        decision = score_values[:, native] >= reference["threshold"]
+        gains = decision & ~baseline["abstained"][:, native]
+        reference["additional_outcomes_by_seed"] = gains.sum(axis=1).tolist()
+        reference["additional_outcomes_per_paper_histogram"] = dict(Counter(map(int, gains.sum(axis=0))))
+    cal_cases, cal_records, _, _, _, _, _ = collect(work, manifest, "calibration")
+    cal_native = np.array([r["cohort"] == NATIVE for r in cal_cases])
+    cal_features = matrix(cal_cases, cal_records, WINDOW, "features")
+    cal_scores = cal_features @ np.array(arm["weights"]) + arm["bias"]
+    cal_base = {key: matrix(cal_cases, cal_records, WINDOW, key) for key in FIELDS}
+    mean_only = best(sweep(cal_base, cal_scores, cal_native), MAX_CAL_LOSS, float("inf"))
     return {"protocol": NAME, "primary_test_sha256": hpg_hashes, "raw_sha256": secondary_hashes,
             "objective_sha256": digest(objective), "threshold": threshold,
             "native_abstention": float(outputs["abstained"][:, native].mean()),
@@ -121,9 +141,10 @@ def summary(work, manifest, choice, objective):
             "native_delta": contrasts((outputs["abstained"].astype(float)-baseline["abstained"])[:, native], labels[native]),
             "f1_delta": contrasts((outputs["answer_f1"]-baseline["answer_f1"])[:, ~native], labels[~native]),
             "pair_direction": contrasts(direction, pair_labels),
+            "pair_direction_contrasts": comparisons,
             "pair_delta": contrasts(removed-sham, pair_labels),
             "auc_by_seed": auc(score_values, native), "cropped_auc_by_seed": auc(score_values[:, clipped], native[clipped]),
-            "frontier": fixed_panel_frontier(score_values, native, baseline["abstained"], baseline["answer_f1"]),
+            "frontier": frontier, "calibration_under_mean_only_budget": mean_only,
             "joint_score_repeat_max_abs_error": repeat_error, "fold_max_abs_error": float(np.abs(folded-score_values).max()),
             "fold_decision_disagreements": None if threshold is None else int(((folded >= threshold) != (score_values >= threshold)).sum())}
 

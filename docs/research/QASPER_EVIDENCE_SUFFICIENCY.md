@@ -83,3 +83,11 @@ The frozen blend recovered **four additional native seed-paper outcomes across t
 ![Fresh QASPER evidence sensitivity and measured first-decision latency](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-test.png)
 
 Slurm accounting found a peak of two GPUs for this campaign under Bala and a shared peak of three when an unrelated L4 job started. The controller released one of our shards and disabled new Bala submissions. The remaining test work used other eligible allocations. [Slurm accounting and release order](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-scheduling.json)
+
+## Paired-only test readout
+
+With native labels removed from the fitting objective, the prespecified secondary head ranked removal above sham **67.42% [56.82%, 77.27%]** on the same 44 held-out pairs. It gained **15.91 percentage points [6.82, 25.76]** against the joint probe. Its difference against the original marker was **−2.65 points [−14.39, +9.09]**. The selection was made on development before inspecting these test outcomes. The repeated joint score matched every original GPU test value exactly. [Paired-only results](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-paired-only-summary.json) · [Three GPU receipts](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-paired-only-outcomes.json.gz)
+
+The paired-only calibration also selected no override. A mean-only one-point budget recovered one development outcome at **0.80 F1 points** of mean cost, with a **2.08-point** cost in one checkpoint, just above the locked two-point limit. In hindsight, a test cutoff recovered **three of 48 native outcomes**, or **6.25 percentage points**, for **0.58 F1 points**. Those outcomes came from just two independent papers. The exact test-panel frontier quantifies the opportunity for better calibration and still leaves the recovery gain unresolved on independent papers.
+
+On 336 intact held-out states, folding the paired-only score into a single affine readout changed its output by at most **$7.15\times10^{-7}$** in FP32. This check used actual HPG hidden states. [Slurm submissions](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-paired-only-scheduling.json)

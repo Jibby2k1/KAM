@@ -588,3 +588,5 @@ The 112-paper test used three frozen checkpoints, 96 supported answers, 16 nativ
 | Full Flash | 30.28 | 64.58% | 1,258 / 1,824 ms |
 
 The joint probe selected no override on disjoint calibration. On fresh paired edits, it ranked removal above sham **51.52% [38.64%, 64.39%]** versus **70.08% [60.23%, 79.55%]** for the original margin. The independently calibrated blend gained **8.33 abstention points [0.00, 18.75]** over ordinary 32-query Flash and lost **1.60 supported F1 points [0.25, 3.52]**. It missed the two confidence guardrails. [Full results, timing, interventions, and receipts](QASPER_EVIDENCE_SUFFICIENCY.md#fresh-test-results-on-hipergator)
+
+The development-selected paired-only follow-up reached **67.42% [56.82%, 77.27%]** evidence direction, **15.91 points [6.82, 25.76]** above the joint probe and within the paired uncertainty of the original margin. Its locked operating point was no override. [Paired-only study and test frontier](QASPER_EVIDENCE_SUFFICIENCY.md#paired-only-test-readout)
