@@ -17,13 +17,14 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [GSM8K](#intermediate-kl-at-the-lower-learning-rate) | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 1,319 |
 | [MATH-500](FULL_MATH500.md#results) | Shared mathematical equivalence ↑ | 29.40% | 27.67% | 28.13% | 500 |
 | [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
+| [WikiText-103, article resets](WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results) | 8K token perplexity ↓ | 7.289 | 6.671 | 6.523 | 289,014 |
 | [GovReport](GOVREPORT_PERPLEXITY.md#complete-200-report-results) | 8K token perplexity ↓ | 6.859 | 6.101 | 6.140 | 2,047,873 |
 | [SciFact](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results) | Three-way macro F1 ↑ | 50.15 | 49.62 | 49.81 | 300 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#complete-matched-test-results) | Pooled accuracy ↑ | 46.67% | 46.81% | 46.53% | 1,200 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises) | Three-choice NLL, development-calibrated ↓ | 1.030 | 1.031 | 1.034 | 1,200 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
 
-The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Fixed-memory KAM has lower perplexity on GovReport, and dot has lower perplexity on WikiText-103. The two evaluations use different boundaries and strides. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
+The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Fixed-memory KAM has lower perplexity on GovReport, and dot has lower perplexity on WikiText-103. The opposite signs persisted after matching article boundaries and target stride on WikiText. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
 ## General model benchmarks
 
@@ -737,6 +738,8 @@ On **64 matched Natural Questions pairs**, adding the remaining question rows ga
 Dropping the direct dense attention edges to the annotated witness in all layers suppressed the original evidence response by **0.917 logits [0.554, 1.331]** on QASPER and **1.411 [0.831, 2.010]** on Natural Questions compared with deleting the same number of placebo edges. Early-layer removal had a larger effect in both. Both controlled gates passed. [Causal edge removal and parity](EVIDENCE_DIRECT_ACCESS.md#matched-edge-removal-results)
 
 At a fixed **2,048-key** budget, lexical selection beat the position control by **0.223 logits [−0.246, 0.740]** on QASPER and **0.456 [0.063, 0.865]** on Natural Questions. Complete witness coverage was **54.55%/62.50%** versus **31.82%/33.93%**. QASPER missed the shared gate and whole-reader prefill latency showed no clear saving. [Fixed-layout lexical and oracle controls](LEXICAL_DENSE_KEYS.md#fixed-budget-results)
+
+On **440 distinct LongBench v2 sources**, shared KV with near-tie full replay reproduced all observed Flash choices, at **508 / 2,253 ms** p50 / p95 versus **1,758 / 1,763 ms** for batched Flash. A copied suffix check changed choice sets on **9 sources** and raised p95 to **2,284 ms**. [Independent cache transfer and memory](LONGBENCH_V2_CACHE_PARITY.md#held-out-decision-parity-and-latency)
 
 ### Full-width capture for cached decoding
 

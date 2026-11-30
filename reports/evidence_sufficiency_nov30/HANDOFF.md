@@ -89,7 +89,7 @@ On all **200** LongBench QMSum queries, the 256-query reader scored **22.40 ROUG
 
 On all **289,075 WikiText-103 targets**, 8K perplexity was **6.569** for residual fixed-memory KAM versus **6.491** for dot. The live top-four adapter scored **6.478** versus **6.492** for its soft control. That **0.22%** reduction missed the 1% superiority target. Changing only the same top-four checkpoint's backbone to protected raised perplexity to **7.124**. [Full language-model comparison](../../docs/research/WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results)
 
-On all **2,047,873 GovReport targets**, 8K fixed-memory KAM scored **6.101** versus **6.140** for dot, a **0.638% [0.566%, 0.711%]** advantage. The same KAM checkpoint family had **1.19% higher** perplexity on WikiText. The datasets use different scoring boundaries and strides. Live top-four beat soft by **0.157%** on GovReport. Both comparisons missed the 1% practical gate. [Full reports and synchronized hardware profile](../../docs/research/GOVREPORT_PERPLEXITY.md#complete-200-report-results)
+On all **2,047,873 GovReport targets**, 8K fixed-memory KAM scored **6.101** versus **6.140** for dot, a **0.638% [0.566%, 0.711%]** advantage. The same KAM checkpoint family had **1.19% higher** perplexity on WikiText. Applying the same document resets and 2,048-token target stride on WikiText increased the KAM penalty to **2.26% [2.05%, 2.54%]** on 289,014 common targets. [WikiText geometry control](../../docs/research/WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results) Live top-four beat soft by **0.157%** on GovReport. Both comparisons missed the 1% practical gate. [Full reports and synchronized hardware profile](../../docs/research/GOVREPORT_PERPLEXITY.md#complete-200-report-results)
 
 In the matched 4K support-bank intervention, reassigning learned values to other fixed keys increased perplexity **10.95% on GovReport and 7.74% on WikiText**. Evenly averaging the same selected values increased it **5.78% and 3.96%**. The reader uses both the learned support assignments and their weights. [Paired three-seed ablation](../../docs/research/FIXED_MEMORY_SUPPORT_ABLATION.md#matched-value-and-weight-interventions)
 
@@ -124,6 +124,8 @@ A positive temperature fitted on disjoint R3 development premises lowered log lo
 Subtracting a development-selected hypothesis-only score changed KAM accuracy by **+0.11 [−0.88, 1.11] points** and dot by **+0.19 [−0.45, 0.83]**. Unit subtraction increased log loss for both. [Fixed-checkpoint context contrast](../../docs/research/ANLI_CONTEXT_CONTRAST.md#frozen-r3-contrast-results)
 
 On all **503 LongBench v2 questions** at a cap of 8K, rotation-pooled accuracy was **30.35% KAM, 30.75% dot and 32.21% untouched**. The paired KAM-minus-dot difference was **−0.40 [−2.26, 1.44] points**. Median source coverage was **8.12%** and the KAM change versus question-only was close to zero. [Six-domain scores and context control](../../docs/research/LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results)
+
+On **440 held-out LongBench v2 sources**, the copied suffix check changed Flash choice sets on **9** sources. Near-tie full replay matched **440/440**, with **508 / 2,253 ms** p50 / p95 versus **1,758 / 1,763 ms** for full Flash. Copied checking also missed its tail-speed gate. [Source parity, replay counts and memory](../../docs/research/LONGBENCH_V2_CACHE_PARITY.md#held-out-decision-parity-and-latency)
 
 ## Binding and time
 
