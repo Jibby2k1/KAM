@@ -188,6 +188,12 @@ theorem fold_projection_into_readout {I J : Type*} (inputs : Finset I) (coords :
 noncomputable def directionWithHalfTies (insufficient sufficient : ℝ) : ℝ :=
   if sufficient < insufficient then 1 else if insufficient < sufficient then 0 else 1 / 2
 
+/-- A question-only offset cancels under a counterfactual evidence edit when
+the question is identical in both views, including exact ties. -/
+theorem question_offset_preserves_paired_direction (removed sham prior : ℝ) :
+    directionWithHalfTies (removed - prior) (sham - prior) = directionWithHalfTies removed sham := by
+  simp [directionWithHalfTies]
+
 /-- Matching the context and token count makes any deterministic geometry-only
 score tie across the two labels in the pair. -/
 theorem geometry_only_pair_tie {Context : Type*} (score : Context → ℕ → ℝ)
