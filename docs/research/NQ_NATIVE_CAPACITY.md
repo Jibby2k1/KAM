@@ -1,0 +1,23 @@
+# Capacity for another independent Natural Questions abstention study
+
+Reserve 488 article identities from all earlier and already frozen Natural Questions comparisons. Also apply the known model-adaptation and SQuAD title and question exclusions. Scan all five official development shards. Retain only complete 257–8,128-token prompts with unanimously null labels or document-supported short answers with at least three agreeing annotations. Deduplicate identifiers, titles, normalized questions, and token digests. The audit leaves 989 independent article candidates. [Prior native comparison](NQ_FULL_CONTEXT_ANSWERABILITY.md) · [Capacity receipt](../../results/general_benchmarks_evidence_loss/nq-native-later-capacity.json) · [Builder and optimizer](../../scripts/count_kam_nq_native_capacity.py)
+
+## Exact sign balance changes the matching problem
+
+Each valid edge joins a supported and a native-null article within 32 tokens. A binary edge variable contributes one to each endpoint's usage, at most once. Its length-difference sign is −1, 0, or 1. Constrain the sum of these signs to zero and require an even count of zero edges. Maximize the number of edges. Read back the chosen endpoints and independently verify endpoint uniqueness, token distance, both sign counts, and parity. The MILP upper bound equals the feasible count at the 32-token tolerance in all three bands.
+
+| Full prompt length | Eligible supported | Eligible null | Greedy pairs after sign balancing | Optimized balanced pairs within 32 tokens |
+| ---: | ---: | ---: | ---: | ---: |
+| 257–2,048 | 139 | 216 | 58 | 138 |
+| 2,049–4,096 | 50 | 202 | 4 | 50 |
+| 4,097–8,128 | 127 | 255 | 46 | 112 |
+
+The combined 2K–8K sample admits **162** sign-balanced pairs at 32 tokens and **176** even at 128 tokens. The stricter 32-token design admits 300 across all three bands. Lean verifies that matching one positive length-difference pair with one negative pair gives a mean direction score of one half for any strictly monotone length-only score. Exact length ties each contribute one half. This controls a monotone length-ranking mechanism on the selected pairs. [Pair-direction proof](SufficiencyProbe.lean)
+
+## Implication for the next native threshold test
+
+The available long articles cannot support two cohorts with at least 96 native papers apiece. A mixed-depth design can allocate 32 short, 20 medium, and 48 long matched pairs to 100 calibration pairs, and 32 short, 16 medium, and 48 long matched pairs to 96 test pairs. Split the match into blocks of two by pairing opposite signs and grouping exact ties, so that every length band keeps zero net sign within each split. Report native abstention, supported F1, and ordering by band, with article-paired bootstrap comparisons. Retain the frozen first-token marker as the main comparator. Consider the full-width learned score after its independent evidence-edit result.
+
+The resulting manifests fix 392 distinct article identities across calibration and test. The same disjointness holds for normalized questions, publisher IDs, and raw token digests. Each split and length band meets the specified count and length sign balance. The test token packet is committed by hash for release after cutoff selection. [Calibration commitment](../../results/general_benchmarks_evidence_loss/nq-native-calibration-manifest.json) · [Test commitment](../../results/general_benchmarks_evidence_loss/nq-native-test-manifest.json)
+
+The 100-case calculation for pooled supported-risk calibration assumes an exchangeable population. Fixed allocation across these bands changes that assumption. Separately adding a worst-case loss in each of three equally weighted strata requires at least 297 calibration papers even when measured loss is zero. The current article supply supports a larger empirical test with subgroups. [Risk control and stratified sample floor](ABSTENTION_CALIBRATION_RISK.md#separate-augmentation-by-length)

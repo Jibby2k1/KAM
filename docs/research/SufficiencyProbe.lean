@@ -235,6 +235,21 @@ theorem question_offset_preserves_paired_direction (removed sham prior : ℝ) :
     directionWithHalfTies (removed - prior) (sham - prior) = directionWithHalfTies removed sham := by
   simp [directionWithHalfTies]
 
+/-- Opposite signs of the native-minus-supported length difference cancel
+for any strictly monotone length-only score. -/
+theorem balanced_length_signs_cancel (score : ℕ → ℝ) (monotone : StrictMono score ∨ StrictAnti score)
+    (longerNative shorterSupported shorterNative longerSupported : ℕ)
+    (up : shorterSupported < longerNative) (down : shorterNative < longerSupported) :
+    directionWithHalfTies (score longerNative) (score shorterSupported) +
+      directionWithHalfTies (score shorterNative) (score longerSupported) = 1 := by
+  rcases monotone with increasing | decreasing
+  · have hs := increasing up
+    have hl := increasing down
+    simp [directionWithHalfTies, hs, hl, hl.not_gt]
+  · have hs := decreasing up
+    have hl := decreasing down
+    simp [directionWithHalfTies, hs, hl, hs.not_gt]
+
 /-- Matching the context and token count makes any deterministic geometry-only
 score tie across the two labels in the pair. -/
 theorem geometry_only_pair_tie {Context : Type*} (score : Context → ℕ → ℝ)

@@ -173,6 +173,36 @@ theorem one_percent_augmented_loss_requires_99_papers (n : ℕ) (observed : ℝ)
   have supported : (99 : ℝ) ≤ n := by linarith
   exact_mod_cast supported
 
+/-- Separately adding one worst-case paper per equally weighted stratum has
+a reciprocal augmentation floor determined by the total augmented sample. -/
+theorem stratified_unit_augmentation_floor {Band : Type*} (bands : Finset Band) (observed : Band → ℕ) :
+    (bands.card : ℝ) ^ 2 ≤
+      (∑ i ∈ bands, ((observed i : ℝ) + 1)) * ∑ i ∈ bands, (((observed i : ℝ) + 1)⁻¹) := by
+  have pos (i : Band) : 0 < (observed i : ℝ) + 1 := by positivity
+  have h := Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul bands
+    (r := fun _ => (1 : ℝ)) (f := fun i => (observed i : ℝ) + 1) (g := fun i => ((observed i : ℝ) + 1)⁻¹)
+    (fun i _ => (pos i).le) (fun i _ => inv_nonneg.mpr (pos i).le)
+    (fun i _ => by rw [mul_inv_cancel₀ (pos i).ne', one_pow])
+  simpa using h
+
+/-- Even with zero measured loss, separate augmentation of three equally
+weighted bands cannot fit a one-percent mean budget below 297 papers. -/
+theorem three_strata_one_percent_requires_297_papers {Band : Type*}
+    (bands : Finset Band) (observed : Band → ℕ) (card : bands.card = 3)
+    (allowed : (∑ i ∈ bands, (((observed i : ℝ) + 1)⁻¹)) / 3 ≤ 1 / 100) :
+    297 ≤ ∑ i ∈ bands, observed i := by
+  have floor := stratified_unit_augmentation_floor bands observed
+  have sizes : (∑ i ∈ bands, ((observed i : ℝ) + 1)) = ((∑ i ∈ bands, observed i : ℕ) : ℝ) + 3 := by
+    simp [Finset.sum_add_distrib, Nat.cast_sum, card]
+  rw [card, sizes] at floor
+  have limit : (∑ i ∈ bands, (((observed i : ℝ) + 1)⁻¹)) ≤ 3 / 100 := by linarith
+  have positive : 0 ≤ ((∑ i ∈ bands, observed i : ℕ) : ℝ) + 3 := by positivity
+  have bounded := floor.trans (mul_le_mul_of_nonneg_left limit positive)
+  have result : (297 : ℝ) ≤ ((∑ i ∈ bands, observed i : ℕ) : ℝ) := by
+    norm_num [Nat.cast_sum] at bounded ⊢
+    linarith
+  exact_mod_cast result
+
 /-- The score cutoff incurs only the baseline F1 of the supported answers it suppresses. -/
 theorem abstention_f1_loss_antitone {Seed : Type*} (seeds : Finset Seed)
     (score f1 : Seed → ℝ) (scoreWeight : Seed → ℝ) (hF1 : ∀ i ∈ seeds, 0 ≤ f1 i)
