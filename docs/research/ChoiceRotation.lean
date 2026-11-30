@@ -58,4 +58,12 @@ theorem pooled_margin_survives_interactions {C : Type*} [Nonempty S]
   rw [mul_add, ← pooled_difference present content bias rowShift a b] at product
   linarith
 
+/-- Reversing the outer slots of three choices retains a middle-slot bias. -/
+theorem two_outer_orders_retain_middle_bias
+    (middle outer firstSlot middleSlot lastSlot shift₁ shift₂ : ℝ) :
+    ((middle+middleSlot+shift₁)+(middle+middleSlot+shift₂))/2 -
+      ((outer+firstSlot+shift₁)+(outer+lastSlot+shift₂))/2 =
+      middle-outer + (middleSlot-(firstSlot+lastSlot)/2) := by
+  ring
+
 end KAM.ChoiceRotation

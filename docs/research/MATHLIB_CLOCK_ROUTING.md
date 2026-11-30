@@ -11,3 +11,28 @@ The test compares identical checkpoints used directly as 17-way readers against 
 An answer is accepted for an ambiguous clock when all admissible interpretations produce the same eligible edition. When they produce different editions, the executor abstains. That disagreement holds for every ambiguous item in this panel. Equal logits count as an incorrect decision. The paired outcome requires both explicitly specified clocks to be correct at one address. A separate ambiguity score counts exact abstention on the third request.
 
 Use the same three paired KAM and dot seeds and the untouched Llama checkpoint on HiPerGator RTX PRO 6000. The primary gate requires at least a 20-point paired accuracy gain, a positive paired address bootstrap interval, and at least 60% correct abstention for every arm at both cutoff forms. Report exact and ambiguity scores, wording effects where informative, and steady-state GPU wall time per padded prompt. Timing covers the two inference presentations and is summarized per presentation. [Consensus rule in Lean](ClockRouting.lean)
+
+## Locked outcomes on the 84 archived addresses
+
+Paired accuracy requires both explicit clocks to yield the correct archived edition. The ambiguity task requires abstention when those two clock interpretations disagree. [All reader receipts and frozen archive lock](../../results/general_benchmarks_evidence_loss/mathlib-clock-routing-outcomes.json.gz) · [Paired summary](../../results/general_benchmarks_evidence_loss/mathlib-clock-routing-summary.json) · [HiPerGator accounting](../../results/general_benchmarks_evidence_loss/mathlib-clock-routing-scheduling.txt)
+
+| Reader | Absolute edition pair ↑ | Relative edition pair ↑ | Absolute ambiguity abstention ↑ | Relative ambiguity abstention ↑ |
+|---|---:|---:|---:|---:|
+| KAM direct | 0.40% | 0.00% | 45.63% | 56.75% |
+| KAM routed | 44.05% | 36.51% | 15.48% | 0.00% |
+| Dot direct | 0.40% | 0.00% | 40.48% | 53.97% |
+| Dot routed | 28.17% | 33.33% | 0.00% | 0.00% |
+| Untouched Llama direct | 0.00% | 0.00% | 65.48% | 70.24% |
+| Untouched Llama routed | 42.86% | 48.81% | 48.81% | 0.00% |
+| Literal cue and exact lookup | 25.00% | 25.00% | 75.00% | 75.00% |
+| Explicit typed oracle | 100.00% | 100.00% | 100.00% | 100.00% |
+
+KAM's routed pair gain was **43.65 [33.73, 53.57] points** on absolute cutoffs and **36.51 [26.98, 46.03]** on relative cutoffs. The dot and untouched paired gains also exceeded 20 points in both forms. Every routed arm missed the 60% ambiguity requirement, so the overall gate failed. For KAM, the absolute route classified publication on **100.00%** of true publication requests and classified source commit on **44.05%** of true source requests. The routed GPU time averaged **8.69 ms** per padded presentation versus **127.50 ms** for direct KAM. This timing measures the model call and excludes CPU archive execution.
+
+The reversal in the three-way clock prompt leaves the publication option in the middle position both times. It balances the other two options across the outer slots. The next test cycles every label through all three slots and measures whether this explains the change in abstention. [Balanced rotation proof](ChoiceRotation.lean)
+
+## Counterbalanced follow-up
+
+Run the same 84 addresses, two cutoff forms, three semantic interpretations, prompts and checkpoint identities through all six permutations of the three classification options. Re-align scores by clock before taking a unique argmax. Compare the original outer reversal, a three-presentation balanced cycle, the complementary three-presentation cycle, and all six. Each complete cycle presents each decision once in each answer slot. The model sees the same wording and exact typed executor. Recompute the two original orders to quantify numerical effects from grouped batching. Keep the direct reader's frozen logits as the edition comparison. [Counterbalancing evaluator](../../scripts/eval_kam_clock_slot_rotation.py) · [HiPerGator launcher](../../slurm/kam_mathlib_clock_rotation.sbatch) · [Slot-bias proof](ChoiceRotation.lean)
+
+The new comparison holds the original conditions. A policy must gain at least 20 points over direct pairing with a positive lower bound and achieve at least 60% ambiguity abstention in both cutoff forms. Report per-clock accuracy and the mean score for each answer position after subtracting the common row mean. Compare the two available three-presentation cycles without selecting a winner on these already opened cases.
