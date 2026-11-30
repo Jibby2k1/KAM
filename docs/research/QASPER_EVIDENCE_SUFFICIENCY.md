@@ -51,3 +51,9 @@ The HPG lock completed at 8:45:48 PM Eastern, with the test input still separate
 ## Secondary objective ablation
 
 On the projected training states, compare native-only supervision, an equal mixture, and pair-only supervision with the same ridge and matched paper splits. The pair-only arm uses no native labels to fit the score. Fit these variants on train and choose cutoffs on the same calibration budget. The development AUC identified pair-only as the stronger candidate, so freeze that arm alone for a secondary readout on the test states before inspecting test outcomes. Its quality is replayed against matched 32-query outputs. This ablation does not change the primary decisions. [Development scores and locked weights](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-objective-choice.json)
+
+The native-only, joint, and pair-only heads achieved calibration native AUC of 0.369, 0.549, and 0.736. The original first-token margin reached 0.774 on those eight native papers. Every standalone head selected no override under the joint mean and per-checkpoint F1 constraints. These calibration figures describe a small development cohort.
+
+## Projection folding microbenchmark
+
+With the locked joint weights and synthetic BF16 hidden states, the folded FP32 CPU readout took 3.06 µs per batch of four versus 39.11 µs for the two multiplies. It reduced readout weight storage from 524,416 to 16,384 bytes and the largest score difference across 4,096 states was 9.5e-07. This microbenchmark measures readout arithmetic. Full-reader timings are collected separately on HPG. [CPU timing receipt](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-fold-cpu.json) · [Reproduction code](../../scripts/benchmark_kam_qasper_probe_folding.py)
