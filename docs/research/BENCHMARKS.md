@@ -19,6 +19,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
 | [SciFact](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results) | Three-way macro F1 ↑ | 50.15 | 49.62 | 49.81 | 300 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#complete-matched-test-results) | Pooled accuracy ↑ | 46.67% | 46.81% | 46.53% | 1,200 |
+| [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises) | Three-choice NLL, development-calibrated ↓ | 1.030 | 1.031 | 1.034 | 1,200 |
 
 The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Full WikiText gives a consistent perplexity advantage to dot over fixed-memory KAM. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
