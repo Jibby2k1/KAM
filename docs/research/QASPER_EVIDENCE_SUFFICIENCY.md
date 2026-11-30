@@ -99,3 +99,25 @@ On 336 intact held-out states, folding the paired-only score into a single affin
 With the fixed four-request layout, synchronous decoding continues until every row has ended or hit the cap. A first-decision override replaces that row's original decode length with one step. For any batch that originally ran beyond one step, Lean verifies that the batch shortens exactly when the override covers every row tied for longest. Reconstruct each row's step count from the recorded output length and EOS status. The maxima agree with all 336 measured batch counts across the four timed arms. [Batch step theorem](SufficiencyProbe.lean) · [Replay code](../../scripts/analyze_kam_qasper_batch_exit.py)
 
 Across 84 ordinary 32-query batches, the locked blend would save **412 of 3,659 request steps** but only **54 of 1,537 batch rounds (3.51%)**, with eleven shortened batches. An oracle that immediately abstains on every native-null row and preserves every supported response saves **65 batch rounds (4.23%)** across five batches. This is an upper bound on round savings from native-only overrides on the fixed layout. Early exits can save much more per-request work than batch rounds. These are replayed counts. Measured wall-clock latency is reported above. [Hash-checked batch replay](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-batch-exit.json)
+
+## Why did the joint objective transfer poorly?
+
+Replay eight mixtures on the training and calibration papers. Keep all views and seeds of each training paper together in one of six folds. Each held-out fold contains exactly one native paper. Refit feature centering, scaling, and the probe on the other five folds. Use the separate calibration papers for a second native AUC estimate. The analysis leaves the already locked readers and cutoffs in place. [Development-only mixture analysis](../../scripts/analyze_kam_qasper_probe_path.py) · [Fold IDs and numeric results](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-objective-path.json)
+
+| Weight on paired evidence | Native AUC on training papers | Omitted-pair evidence direction | Native AUC on separate calibration papers |
+| ---: | ---: | ---: | ---: |
+| 0% | 0.989 | 59.14% | 0.369 |
+| 50% | 0.954 | 67.74% | 0.549 |
+| 75% | 0.861 | 75.81% | 0.646 |
+| 95% | 0.707 | 77.42% | 0.718 |
+| 100% | 0.650 | 74.19% | 0.736 |
+
+The native-only fit nearly separated its own six native papers and ranked the separate calibration panel below chance. Increasing the weight on evidence pairs improved native calibration ordering across this grid. At the equal mixture, the two unregularized component gradients had cosine **−0.497**. A pure step down either component's gradient would locally raise the other component's training loss. The training conflict and the independent AUC drop suggest that a few specific native examples pulled the shared readout away from a direction that transferred. The high-weight variants are development diagnostics, with no cutoff or test choice made from them.
+
+Let \(G_n\) and \(G_p\) be the native and pair gradients and let \(\theta_s\) be the stationary point at pair weight \(s\). Changing the pair weight from \(s\) to \(t\) at the same standardized feature representation changes the gradient exactly by \((t-s)(G_p-G_n)\). The ridge certificate gives
+
+\[
+\|\theta_t-\theta_s\| \le \frac{|t-s|}{\lambda}\,\|(G_p-G_n)(\theta_s)\|.
+\]
+
+Implicit differentiation gives the local tangent \(-H_s^{-1}(G_p-G_n)(\theta_s)\), where \(H_s\) is the regularized Hessian. At the equal mixture the measured tangent norm was **1.421** per unit of mixture weight, compared with the conservative **3.662** certificate. It agreed with a central finite difference to **$6.33\times10^{-6}$** relative error. These quantities describe the fitted probe in standardized coordinates. [Lean gradient difference and perturbation bound](SufficiencyProbe.lean)

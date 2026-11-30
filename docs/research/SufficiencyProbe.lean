@@ -115,6 +115,41 @@ theorem stationary_point_unique {ι : Type*} (examples : Finset ι)
   rw [ha, norm_zero, zero_div] at close
   exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm close (norm_nonneg _)))
 
+def mixWeights {I : Type*} (native paired : I → ℝ) (η : ℝ) (i : I) : ℝ :=
+  (1 - η) * native i + η * paired i
+
+/-- The gradient perturbation caused by replacing native mass with pair mass
+is exact, with the same ridge penalty in both objectives. -/
+theorem mixed_gradient_difference {I : Type*} (examples : Finset I) (feature : I → E)
+    (native paired : I → ℝ) (ridge s t : ℝ) (atParam : E) :
+    gradient examples feature (mixWeights native paired t) ridge atParam -
+      gradient examples feature (mixWeights native paired s) ridge atParam =
+      (t - s) • (gradient examples feature paired 0 atParam - gradient examples feature native 0 atParam) := by
+  unfold gradient mixWeights
+  simp only [zero_smul, add_zero, add_sub_add_right_eq_sub]
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← sub_smul, ← sub_smul, smul_smul]
+  congr 1
+  ring
+
+/-- Holding the standardized features fixed, the previous endpoint's gradient
+contrast bounds the stationary displacement for a different training mixture. -/
+theorem mixed_objective_stationary_drift {I : Type*} (examples : Finset I) (feature : I → E)
+    (native paired : I → ℝ) (ridge s t : ℝ) (previous current : E)
+    (positive : 0 < ridge) (nonnegative : ∀ i ∈ examples, 0 ≤ mixWeights native paired t i)
+    (oldStationary : gradient examples feature (mixWeights native paired s) ridge previous = 0)
+    (newStationary : gradient examples feature (mixWeights native paired t) ridge current = 0) :
+    ‖previous - current‖ ≤ |t - s| * ‖gradient examples feature paired 0 previous -
+      gradient examples feature native 0 previous‖ / ridge := by
+  have displacement := gradient_residual_bounds_parameter_error examples feature (mixWeights native paired t)
+    ridge previous current nonnegative positive newStationary
+  have contrast := mixed_gradient_difference examples feature native paired ridge s t previous
+  rw [oldStationary, sub_zero] at contrast
+  rw [contrast, norm_smul, Real.norm_eq_abs] at displacement
+  exact displacement
+
 /-- An inference decision whose score clears its parameter-induced error budget
 has the same threshold decision under both parameter vectors. -/
 theorem threshold_stable_under_parameter_error (candidate optimum feature : E) (τ radius : ℝ)
