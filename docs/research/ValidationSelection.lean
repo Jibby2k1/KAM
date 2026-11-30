@@ -127,4 +127,64 @@ theorem finite_grid_selection_with_shift {Policy : Type*} [Fintype Policy]
         (measurable p) (independent p) (bounded p) (means p) ε error)
     _ = _ := by simp [nsmul_eq_mul, mul_left_comm, mul_assoc]
 
+/-!
+### Add-only abstention risk control
+
+The order on policies is increasing conservativeness. Each paper contributes
+one nonnegative loss, which may already average the frozen checkpoint outcomes.
+The augmented observed total includes a worst-case loss for the held-out paper.
+-/
+
+theorem augmented_f1_upper_bounds_total {Paper Policy : Type*} [DecidableEq Paper]
+    (papers : Finset Paper) (held : Paper) (member : held ∈ papers)
+    (loss : Paper → Policy → ℝ) (chosen : Policy) (cap : ℝ)
+    (bounded : loss held chosen ≤ cap) :
+    (∑ i ∈ papers, loss i chosen) ≤ (∑ i ∈ papers.erase held, loss i chosen) + cap := by
+  rw [← Finset.sum_erase_add papers (fun i => loss i chosen) member]
+  exact add_le_add_left bounded _
+
+/-- Under a uniform held-out assignment, averaging leave-one-out loss controls
+marginal expected loss. Exchangeability justifies this assignment model. -/
+theorem monotone_leave_one_out_risk {Paper Policy : Type*} [DecidableEq Paper] [Preorder Policy]
+    (papers : Finset Paper) (nonempty : papers.Nonempty) (loss : Paper → Policy → ℝ) (risk cap : ℝ)
+    (selected : Paper → Policy) (fullChoice disabled : Policy)
+    (antitoneLoss : ∀ i, Antitone (loss i)) (capLoss : ∀ i ∈ papers, ∀ p, loss i p ≤ cap)
+    (fullSafe : (∑ i ∈ papers, loss i fullChoice) ≤ risk * papers.card)
+    (fullLeast : ∀ p, (∑ i ∈ papers, loss i p) ≤ risk * papers.card → fullChoice ≤ p)
+    (disabledLast : fullChoice ≤ disabled)
+    (chosenSafe : ∀ i ∈ papers, selected i = disabled ∨
+      (∑ j ∈ papers.erase i, loss j (selected i)) + cap ≤ risk * papers.card) :
+    (∑ i ∈ papers, loss i (selected i)) / papers.card ≤ risk := by
+  have pointwise (i : Paper) (hi : i ∈ papers) : loss i (selected i) ≤ loss i fullChoice := by
+    apply antitoneLoss i
+    rcases chosenSafe i hi with fallback | augmented
+    · rw [fallback]
+      exact disabledLast
+    · exact fullLeast _ ((augmented_f1_upper_bounds_total papers i hi loss (selected i) cap (capLoss i hi _)).trans augmented)
+  have positive : (0 : ℝ) < papers.card := by
+    exact_mod_cast (Finset.card_pos.mpr nonempty)
+  apply (div_le_iff₀ positive).mpr
+  exact (Finset.sum_le_sum pointwise).trans fullSafe
+
+/-- A worst-case pseudo-observation of one F1 point in normalized units only
+fits a one-percent absolute loss budget once at least 99 papers are observed. -/
+theorem one_percent_augmented_loss_requires_99_papers (n : ℕ) (observed : ℝ)
+    (nonnegative : 0 ≤ observed) (allowed : observed + 1 ≤ ((n : ℝ) + 1) / 100) : 99 ≤ n := by
+  have supported : (99 : ℝ) ≤ n := by linarith
+  exact_mod_cast supported
+
+/-- The score cutoff incurs only the baseline F1 of the supported answers it suppresses. -/
+theorem abstention_f1_loss_antitone {Seed : Type*} (seeds : Finset Seed)
+    (score f1 : Seed → ℝ) (scoreWeight : Seed → ℝ) (hF1 : ∀ i ∈ seeds, 0 ≤ f1 i)
+    (hWeight : ∀ i ∈ seeds, 0 ≤ scoreWeight i) :
+    Antitone (fun cutoff : ℝ => ∑ i ∈ seeds, if cutoff ≤ score i then scoreWeight i * f1 i else 0) := by
+  intro a b ordered
+  apply Finset.sum_le_sum
+  intro i hi
+  by_cases both : b ≤ score i
+  · simp [both, ordered.trans both]
+  · by_cases lower : a ≤ score i
+    · simpa [both, lower] using mul_nonneg (hWeight i hi) (hF1 i hi)
+    · simp [both, lower]
+
 end KAM.ValidationSelection
