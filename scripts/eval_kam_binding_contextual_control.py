@@ -76,8 +76,9 @@ def run(work, language, binding, assets, model_root, corpus):
     projection = model.lm_head.weight[[i[0] for i in letter_ids]]
 
     def llama(texts):
-        prompt = [tokenizer.apply_chat_template([{"role": "user", "content": text}], tokenize=True,
-                                                add_generation_prompt=True) for text in texts]
+        chats = [tokenizer.apply_chat_template([{"role": "user", "content": text}], tokenize=False,
+                                               add_generation_prompt=True) for text in texts]
+        prompt = tokenizer(chats, add_special_tokens=False).input_ids
         assert max(map(len, prompt)) <= LIMIT
         x, mask = pad(prompt, tokenizer.pad_token_id)
         positions = (mask.long().cumsum(-1) - 1).clamp_min(0)
