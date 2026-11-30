@@ -247,6 +247,16 @@
         <a href="media/paired-perplexity-two-corpora.png"><img src="media/paired-perplexity-two-corpora.png" width="1632" height="696" loading="lazy" alt="At 8K, fixed-memory KAM lowers perplexity 0.64 percent on GovReport and raises it 1.19 percent on WikiText. Live top-four lowers perplexity 0.16 and 0.22 percent against its soft control. Paired bootstrap intervals are shown."></a>
         <figcaption>Each row compares matched adapters on identical tokens. The datasets use different document boundaries and stride. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GOVREPORT_PERPLEXITY.md#complete-200-report-results">GovReport evaluation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results">WikiText evaluation</a></figcaption>
       </figure>
+      <h3>Change the mixture of scored tokens</h3>
+      <p>Write the difference in average log loss as Δ. For a fraction <em>p</em> of tokens from GovReport, the pooled difference is <code>p × Δ(GovReport) + (1 − p) × Δ(WikiText)</code>. Exponentiating gives the perplexity ratio.</p>
+      <div class="lab" id="perplexity-mixture-lab" data-gov-change="-0.00637856023288233" data-wiki-change="0.011904997617253471" hidden>
+        <label class="control" for="govreport-share">Share of scored tokens from GovReport <output for="govreport-share">50%</output>
+          <input id="govreport-share" type="range" min="0" max="100" step="1" value="50">
+        </label>
+        <div class="blend" aria-hidden="true"><span id="govreport-mixture-fill"></span><span></span></div>
+        <p id="perplexity-mixture-reading" role="status">KAM perplexity is 0.272% higher. The estimates tie near a 64.9% GovReport share.</p>
+      </div>
+      <p>This reweights the two reported evaluations, with their original document boundaries and strides. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GOVREPORT_PERPLEXITY.md#how-the-aggregate-changes-with-corpus-mixture">Worked mixture and checked crossover</a></p>
     </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>

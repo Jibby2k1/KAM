@@ -409,6 +409,30 @@ function initCacheShift(lab) {
   lab.hidden = false;
 }
 
+function initPerplexityMixture(lab) {
+  const slider = document.getElementById('govreport-share');
+  const value = lab.querySelector('output');
+  const fill = document.getElementById('govreport-mixture-fill');
+  const reading = document.getElementById('perplexity-mixture-reading');
+  const gov = Math.log1p(Number(lab.dataset.govChange));
+  const wiki = Math.log1p(Number(lab.dataset.wikiChange));
+  const equal = (100 * wiki / (wiki - gov)).toFixed(1);
+
+  function render() {
+    const percent = Number(slider.value);
+    const p = percent / 100;
+    const difference = 100 * Math.expm1(p * gov + (1 - p) * wiki);
+    const direction = difference > 0 ? 'higher' : 'lower';
+    value.value = `${percent}%`;
+    fill.style.width = value.value;
+    reading.textContent = `KAM perplexity is ${Math.abs(difference).toFixed(3)}% ${direction}. The estimates tie near a ${equal}% GovReport share.`;
+  }
+
+  slider.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
 const arrivalLab = document.getElementById('arrival-lab');
@@ -433,6 +457,8 @@ const sourceClockLab = document.getElementById('source-clock-lab');
 if (sourceClockLab) initSourceClock(sourceClockLab);
 const cacheShiftLab = document.getElementById('cache-shift-lab');
 if (cacheShiftLab) initCacheShift(cacheShiftLab);
+const perplexityMixtureLab = document.getElementById('perplexity-mixture-lab');
+if (perplexityMixtureLab) initPerplexityMixture(perplexityMixtureLab);
 
 if (document.getElementById('outline')) {
   const oldLinks = {
