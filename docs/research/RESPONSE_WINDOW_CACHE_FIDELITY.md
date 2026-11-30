@@ -72,3 +72,14 @@ Generate a greedy proposal through the static cache. Evaluate the identical unca
 The Lean theorem assumes that the verifier depends only on the prefix before each candidate. Under that condition, accepting a prefix gives exactly the ordinary greedy prefix, and the verifier's first corrected token also agrees with ordinary decoding. The exact proof leaves numerical prefix fidelity and actual latency to the hardware comparison. [Verified proposal and corrected token](PrefixRouting.lean)
 
 Use the 16 other frozen QASPER test papers with 1K–4K prompts that fit a complete 24-token response in 4K and were outside the prior cache cases. The selected records are all supported. Benchmark 48 paired responses over the same three checkpoints, with B4, on HPG L4. Require identical first-decision logits and all complete returned token sequences and lengths, with at least 25% faster median full generation. Count the proposal, full verification forward and any correction in latency, and separately report how many batches needed repair. Report the timing of the first internal logits and complete validated responses. [Frozen input commitment](../../results/general_benchmarks_evidence_loss/qasper-verified-cache-manifest.json)
+
+### One-pass verified generation on HiPerGator
+
+The verified cache passed the full-output and speed gates on the L4. All **48 of 48** returned token sequences and lengths matched the uncached reader, and the first-decision logits were bitwise identical in all 12 batches. All 48 cache proposals also matched, and the verifier accepted all 12 batches without repair. This panel establishes exact accepted outputs and leaves GPU suffix repair on the earlier divergent batch untested. [Verified generation summary](../../results/general_benchmarks_evidence_loss/qasper-verified-cache-summary.json) · [Three checkpoint receipts](../../results/general_benchmarks_evidence_loss/qasper-verified-cache-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/verified-cache-wide-probe-sacct.txt)
+
+| 32-query reader | First internal logits p50 / p95 | Complete generation p50 / p95 | Peak above loaded model p50 |
+| --- | ---: | ---: | ---: |
+| Uncached | 4.15 / 5.21 s | 69.88 / 109.40 s | 1.48 GiB |
+| One-pass verified cache | 4.18 / 5.23 s | 9.50 / 11.75 s | 3.11 GiB |
+
+The paired median generation reduction was **85.22% [75.67%, 88.50%]**, including the proposal and full verification forward. The median proposal took **5.26 s**, and the median verification took **4.25 s**. Both arms scored **48.62 F1** and **25.00% EM**. The selected papers were all supported, and each arm abstained on **18.75%** of presentations.

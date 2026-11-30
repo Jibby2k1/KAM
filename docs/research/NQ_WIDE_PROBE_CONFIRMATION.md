@@ -6,4 +6,17 @@ From the publisher's previously unused Natural Questions development shards 0, 1
 
 Run the locked full-width, 32-coordinate paired-only, joint, blend, and original-margin scores on the same three frozen checkpoints and both 32-query and full Flash. Bootstrap whole articles with all checkpoint outcomes together. The primary 32-query confirmation requires at least 60% evidence direction with a lower bound above half, and at least five points over the 32-coordinate paired-only control with a lower bound above zero and improvement in two or more checkpoints. Treat superiority over the original first-token margin as a separately reported paired lower-bound check. No confidence cutoff is optimized on this cohort. [GPU runner](../../scripts/eval_kam_nq_evidence_edits.py)
 
-With the RTX PRO 6000 comparison still queued, run all three frozen checkpoints independently on HPG L4. Use the same test hashes, readers, score vectors and decision rules. Each comparison uses only within-device pairs and reports its device. [L4 submission script](../../slurm/nq_wide_probe_l4.sbatch)
+Run all three frozen checkpoints on both HPG RTX PRO 6000 and L4, with the same test hashes, readers, score vectors and decision rules. Each comparison uses only within-device pairs. [L4 submission script](../../slurm/nq_wide_probe_l4.sbatch)
+
+## HiPerGator transfer results
+
+The locked full-width probe passed the evidence-sensitivity, projected-control, and original-margin gates on both devices. All three checkpoints improved over the 32-coordinate probe in both 32-query runs. Each device used the same 56 articles and checkpoint hashes. The 95% intervals resample articles and retain all three checkpoint outcomes for each article. [RTX PRO 6000 summary](../../results/general_benchmarks_evidence_loss/nq-wide-probe-rtx-summary.json) · [L4 summary](../../results/general_benchmarks_evidence_loss/nq-wide-probe-l4-summary.json)
+
+| Device and reader | 4,096-coordinate direction | 32-coordinate direction | Original margin direction | Paired gain over 32 coordinates | Paired gain over original margin |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RTX PRO 6000, 32-query Flash | 82.14% [74.40%, 88.69%] | 59.52% | 66.96% | +22.62 pp [10.71, 34.52] | +15.18 pp [7.44, 23.21] |
+| L4, 32-query Flash | 79.17% [71.43%, 86.90%] | 60.12% | 67.26% | +19.05 pp [7.74, 30.36] | +11.90 pp [4.46, 19.64] |
+| RTX PRO 6000, full Flash | 80.95% [72.02%, 89.29%] | 61.31% | 71.13% | +19.64 pp [6.55, 32.74] | +9.82 pp [1.49, 18.75] |
+| L4, full Flash | 84.52% [76.19%, 91.67%] | 62.50% | 72.32% | +22.02 pp [9.52, 35.12] | +12.20 pp [2.98, 21.73] |
+
+Direction is the fraction of paired comparisons in which the removed view scored above its matched sham, with half credit for ties. The result establishes transfer of the response to controlled witness removal. Native abstention, calibrated cutoffs, and generated answer F1 were outside the protocol. [RTX PRO 6000 receipts](../../results/general_benchmarks_evidence_loss/nq-wide-probe-rtx-outcomes.json.gz) · [L4 receipts](../../results/general_benchmarks_evidence_loss/nq-wide-probe-l4-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/verified-cache-wide-probe-sacct.txt)

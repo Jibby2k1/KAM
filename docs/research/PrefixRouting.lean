@@ -216,6 +216,37 @@ theorem greedy_replay_eos_agrees {A B : Type*} {reader : (ℕ → A) → ℕ →
     eos (greedyReplay reader pick steps q left t) ↔ eos (greedyReplay reader pick steps q right t) := by
   rw [greedy_replay_prefix_independent causal pick steps q same t generated]
 
+/-- Every accepted next token in a fixed proposal also occurs in ordinary replay
+when the verifier depends only on the prefix ending before that token. -/
+theorem verified_proposal_agrees_with_greedy_replay {A B : Type*} {reader : (ℕ → A) → ℕ → B}
+    (causal : PrefixCausal reader) (pick : B → A) (steps q : ℕ)
+    {initial proposal : ℕ → A} (same : AgreesThrough q initial proposal)
+    (verified : ∀ t, q ≤ t → t < q + steps → pick (reader proposal t) = proposal (t + 1)) :
+    AgreesThrough (q + steps) (greedyReplay reader pick steps q initial) proposal := by
+  induction steps generalizing q initial with
+  | zero => simpa [greedyReplay] using same
+  | succ n ih =>
+    have head : pick (reader initial q) = proposal (q + 1) := by
+      rw [causal same q le_rfl]
+      exact verified q le_rfl (by omega)
+    have next : AgreesThrough (q + 1) (writeNext q (pick (reader initial q)) initial) proposal := by
+      intro t ht
+      by_cases atNext : t = q + 1
+      · simp [writeNext, atNext, head]
+      · simp [writeNext, atNext, same t (by omega)]
+    have replay := ih (q + 1) next (fun t lower upper => verified t (by omega) (by omega))
+    rw [show q + (n + 1) = q + 1 + n by omega]
+    exact replay
+
+/-- If verification stops before a candidate token, the verifier's corrected
+next token depends only on the already verified prefix. -/
+theorem verified_prefix_corrects_next {A B : Type*} {reader : (ℕ → A) → ℕ → B}
+    (causal : PrefixCausal reader) (pick : B → A) (steps q : ℕ)
+    {initial proposal : ℕ → A} (same : AgreesThrough q initial proposal)
+    (verified : ∀ t, q ≤ t → t < q + steps → pick (reader proposal t) = proposal (t + 1)) :
+    pick (reader (greedyReplay reader pick steps q initial) (q + steps)) = pick (reader proposal (q + steps)) := by
+  rw [causal (verified_proposal_agrees_with_greedy_replay causal pick steps q same verified) _ le_rfl]
+
 end GreedyReplay
 
 end KAM.PrefixRouting
