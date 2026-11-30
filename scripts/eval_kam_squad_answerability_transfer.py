@@ -16,6 +16,8 @@ from prepare_kam_qasper_sufficiency import BATCH, SEEDS, keyed, read
 LABELS = ("supported", "unanswerable")
 SCORES = ("original_margin", "joint_probe", "paired_only", "margin_probe_blend")
 GRADER_SHA = "710840ce2c2c61716334c056777032f24660b83eb9869a451036e6a24d8103c4"
+NQ_PROTOCOL = "kam-natural-questions-full-context-feasibility-v1"
+NQ_SHARD_PAIRS = 24
 
 
 def weights(study):
@@ -35,7 +37,7 @@ def reader_metrics(official, text, answers):
             "em": max(official.compute_exact(a, text) for a in choices), "abstained": abstained}
 
 
-def run(work, root, source, checkpoints, seed):
+def run(work, root, source, checkpoints, seed, study="squad", shard=0):
     import torch
 
     from eval_kam_qasper_abstention import canonical_margin
@@ -45,13 +47,16 @@ def run(work, root, source, checkpoints, seed):
     from kam_live_token_factorial import GPU
     from prepare_kam_long_sparse import load_locked_tokenizer
 
-    config = work/"squad-transfer-manifest.json"
-    raw = work/"squad-pairs.json"
+    config = work/f"{study}-transfer-manifest.json"
+    raw = work/f"{study}-pairs.json"
     grader = work/"evaluate-v2.0.py"
     manifest = read(config)
     pairs = read(raw)
-    assert manifest["protocol"] == PROTOCOL and manifest["reader_fixture_sha256"] == digest(raw)
+    protocol = PROTOCOL if study == "squad" else NQ_PROTOCOL
+    assert manifest["protocol"] == protocol and manifest["reader_fixture_sha256"] == digest(raw)
     assert len(pairs) == len(manifest["pairs"]) and len(pairs)*2 % BATCH == 0
+    start = shard*NQ_SHARD_PAIRS if study == "nq" else 0
+    end = start+NQ_SHARD_PAIRS if study == "nq" else len(pairs)
     assert digest(grader) == GRADER_SHA
     official = ModuleType("publisher_squad_v2")
     exec(compile(grader.read_bytes(), "evaluate-v2.0.py", "exec"), official.__dict__)
@@ -66,7 +71,8 @@ def run(work, root, source, checkpoints, seed):
         attention.mode = "tail-32"
         stack.context(None, False)
         tokenizer, token_path = load_locked_tokenizer(root)
-        assert digest(token_path) == manifest["source_sha256"]["tokenizer"]
+        tokenizer_hash = manifest.get("source_sha256",manifest.get("sha256"))["tokenizer"]
+        assert digest(token_path) == tokenizer_hash
         marker = tokenizer.encode("INSUFFICIENT", add_special_tokens=False)[0]
         eos = torch.tensor(model.generation_config.eos_token_id, device="cuda").reshape(1, -1)
         transform = projection(model.config.hidden_size)
@@ -74,21 +80,27 @@ def run(work, root, source, checkpoints, seed):
         bias = torch.tensor([qasper["bias"], pairs_fit["bias"]], device="cuda", dtype=torch.float32)
         never = torch.zeros(BATCH, dtype=torch.bool, device="cuda")
         ordered = []
-        for r, verified in zip(pairs, manifest["pairs"], strict=True):
-            assert r["context_sha256"] == verified["context_sha256"]
+        for r, verified in zip(pairs[start:end], manifest["pairs"][start:end], strict=True):
+            if study == "squad":
+                assert r["context_sha256"] == verified["context_sha256"]
+            else:
+                assert abs(r["length_difference"]) <= manifest["max_matched_length_difference"]
+                assert r["length_difference"] == len(r["unanswerable"]["ids"])-len(r["supported"]["ids"])
             for label in LABELS:
                 case = r[label]
-                assert len(case["ids"]) == r["input_tokens"]
-                assert keyed(case["ids"]) == case["token_sha256"] == verified[label]["token_sha256"]
+                hash_key = "token_sha256" if study == "squad" else "input_sha256"
+                assert len(case["ids"]) == (r["input_tokens"] if study == "squad" else case["input_tokens"])
+                assert keyed(case["ids"]) == case[hash_key] == verified[label][hash_key]
                 assert bool(case["answers"]) == (label == "supported")
                 ordered.append(case)
 
-        records = []
+        records, timing = [], []
         with attention.installed():
             for i in range(0, len(ordered), BATCH):
                 current = ordered[i:i+BATCH]
                 data, indices, cursor, lengths = batch_tokens(attention, current)
-                assert all(lengths[j] == lengths[j+1] for j in range(0, len(lengths), 2))
+                tolerance = manifest.get("max_matched_length_difference",0)
+                assert all(abs(lengths[j]-lengths[j+1]) <= tolerance for j in range(0, len(lengths), 2))
                 if i == 0:
                     causal = audit_prompt(model, data, indices, cursor, lengths, transform)
                 captured = []
@@ -101,15 +113,17 @@ def run(work, root, source, checkpoints, seed):
                     captured.append(torch.stack((margin, scores[:, 0], scores[:, 1], margin + blend_weight*scores[:, 0]), dim=1))
                     return logits, never
 
-                seq, lens, _, _ = generate(model, data, indices, cursor, eos, first_decision=observe)
+                seq, lens, _, elapsed = generate(model, data, indices, cursor, eos, first_decision=observe)
+                timing.append(elapsed)
                 for case, ids, n, scores in zip(current, seq, lens, captured[0].tolist(), strict=True):
                     report = reader_metrics(official, tokenizer.decode(ids[:n], skip_special_tokens=True), case["answers"])
                     records.append({"id": case["id"], **report, **dict(zip(SCORES, scores, strict=True))})
-    write_json(work/f"transfer-{seed}.json", {"protocol": PROTOCOL, "manifest_sha256": digest(config),
+    filename = f"transfer-{seed}.json" if study == "squad" else f"transfer-{seed}-{shard}.json"
+    write_json(work/filename, {"protocol": protocol, "manifest_sha256": digest(config),
                "seed": seed, "gpu": GPU, "causal": causal, "decoder": "tail-32",
                "adapter_sha256": receipt["adapter_sha256"], "source_sha256": digest(Path(__file__)),
                "score_locks_sha256": {k: digest(work/k) for k in ("qasper-choice.json", "objective-choice.json", "blend-choice.json")},
-               "records": records})
+               "records": records, "timing":timing})
 
 
 def article_ci(values, titles):
@@ -120,29 +134,35 @@ def article_ci(values, titles):
             "article_bootstrap95_given_seeds": np.quantile(per_article[draws].mean(axis=1), (.025, .975)).tolist()}
 
 
-def summarize(work):
-    path = work/"squad-transfer-manifest.json"
+def summarize(work, study="squad"):
+    path = work/f"{study}-transfer-manifest.json"
     manifest = read(path)
     qasper, paired, blend = weights(work)
     expected = [r[key]["id"] for r in manifest["pairs"] for key in LABELS]
-    hashes, data = {}, []
+    hashes, data, timing = {}, [], []
+    protocol = PROTOCOL if study == "squad" else NQ_PROTOCOL
     for seed in SEEDS:
-        raw = work/f"transfer-{seed}.json"
-        packet = read(raw)
-        assert packet["manifest_sha256"] == digest(path)
-        assert packet["adapter_sha256"] == qasper["adapter_sha256"][str(seed)]
-        assert packet["seed"] == seed and packet["protocol"] == PROTOCOL
-        for name, value in packet["score_locks_sha256"].items():
-            assert digest(work/name) == value
-        assert packet["causal"] == {"hidden": BATCH*4096, "logits": BATCH*128256}
-        assert [r["id"] for r in packet["records"]] == expected
-        data.append(packet["records"])
-        hashes[raw.stem] = digest(raw)
+        suffixes = [""] if study == "squad" else [f"-{shard}" for shard in range(len(manifest["pairs"])//NQ_SHARD_PAIRS)]
+        sequence = []
+        for suffix in suffixes:
+            raw = work/f"transfer-{seed}{suffix}.json"
+            packet = read(raw)
+            assert packet["manifest_sha256"] == digest(path)
+            assert packet["adapter_sha256"] == qasper["adapter_sha256"][str(seed)]
+            assert packet["seed"] == seed and packet["protocol"] == protocol
+            for name, value in packet["score_locks_sha256"].items():
+                assert digest(work/name) == value
+            assert packet["causal"] == {"hidden": BATCH*4096, "logits": BATCH*128256}
+            sequence.extend(packet["records"])
+            hashes[raw.stem] = digest(raw)
+            timing.extend(packet.get("timing",[]))
+        assert [r["id"] for r in sequence] == expected
+        data.append(sequence)
 
     def values(key):
         return np.array([[r[key] for r in rows] for rows in data])
 
-    titles = np.array([r["title_sha256"] for r in manifest["pairs"]])
+    titles = np.array([r.get("title_sha256",r["supported"].get("title_sha256")) for r in manifest["pairs"]])
     directions, pair_directions = {}, {}
     for key in SCORES:
         score = values(key)
@@ -170,10 +190,17 @@ def summarize(work):
                      for policy, (f1, rejected) in outcomes.items() if policy != "ordinary"}
     ranking_delta = {k: article_ci(v-pair_directions["original_margin"], titles)
                      for k, v in pair_directions.items() if k != "original_margin"}
-    return {"protocol": PROTOCOL, "manifest_sha256": digest(path), "raw_sha256": hashes,
+    null_longer = sum(r.get("length_difference",0)>0 for r in manifest["pairs"])
+    null_shorter = sum(r.get("length_difference",0)<0 for r in manifest["pairs"])
+    assert null_shorter == null_longer
+    report = {"protocol": protocol, "manifest_sha256": digest(path), "raw_sha256": hashes,
             "pairs": len(titles), "articles": len(set(titles)), "geometry_paired_direction": .5,
             "readout_direction": directions, "direction_delta_vs_margin": ranking_delta,
             "quality_zero_shot": quality, "quality_delta_vs_ordinary": policy_deltas}
+    if timing:
+        report["batch_seconds"] = {key: dict(zip(("p50","p95"),np.quantile([r[key] for r in timing],(.5,.95)).tolist(),strict=True))
+                                   for key in ("first_seconds","generation_seconds")}
+    return report
 
 
 if __name__ == "__main__":
@@ -183,10 +210,12 @@ if __name__ == "__main__":
         command = commands.add_parser(name)
         for field in fields:
             command.add_argument(field, type=Path)
+        command.add_argument("--study", choices=("squad","nq"), default="squad")
         if name == "run":
             command.add_argument("seed", type=int, choices=SEEDS)
+            command.add_argument("--shard",type=int,default=0)
     a = parser.parse_args()
     if a.action == "run":
-        run(a.work, a.root, a.source, a.checkpoints, a.seed)
+        run(a.work, a.root, a.source, a.checkpoints, a.seed, a.study, a.shard)
     else:
-        write_json(a.output, summarize(a.work))
+        write_json(a.output, summarize(a.work, a.study))
