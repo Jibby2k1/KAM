@@ -97,4 +97,40 @@ theorem order_center_from_residual {E : Type*} [NormedAddCommGroup E] [InnerProd
     simp only [inner_sub_right, orthogonal, sub_zero]
   simpa only [same] using abs_real_inner_le_norm weight (center - captured)
 
+/-- Errors in the two slots add in the worst case and then halve under pooling. -/
+theorem mirrored_half_gap_error (a b estimateA estimateB errorA errorB : ℝ)
+    (boundA : |a - estimateA| ≤ errorA) (boundB : |b - estimateB| ≤ errorB) :
+    |(b - a) / 2 - (estimateB - estimateA) / 2| ≤ (errorA + errorB) / 2 := by
+  rw [abs_le] at boundA boundB ⊢
+  constructor <;> linarith [boundA.1, boundA.2, boundB.1, boundB.2]
+
+/-- A pooled estimate with absolute margin above a valid error bound has the
+    same strict sign as the reference. -/
+theorem mirrored_half_gap_sign (reference estimate error : ℝ)
+    (bound : |reference - estimate| ≤ error) (margin : error < |estimate|) :
+    (0 < reference ↔ 0 < estimate) ∧ (reference < 0 ↔ estimate < 0) := by
+  rw [abs_le] at bound
+  by_cases nonnegative : 0 ≤ estimate
+  · rw [abs_of_nonneg nonnegative] at margin
+    have positive : 0 < reference := by linarith [bound.1]
+    have epos : 0 < estimate := by linarith [bound.1, bound.2]
+    simpa only [positive, epos, not_lt_of_ge positive.le, not_lt_of_ge epos.le] using And.intro True.intro True.intro
+  · have eneg : estimate < 0 := lt_of_not_ge nonnegative
+    rw [abs_of_neg eneg] at margin
+    have negative : reference < 0 := by linarith [bound.2]
+    simpa only [negative, eneg, not_lt_of_ge negative.le, not_lt_of_ge eneg.le] using And.intro True.intro True.intro
+
+/-- The positive-decision guard is sharp given only a scalar error bound. -/
+theorem positive_decision_guard_sharp (estimate error : ℝ) (nonnegative : 0 ≤ error) :
+    (∀ reference : ℝ, |reference - estimate| ≤ error → 0 < reference) ↔ error < estimate := by
+  constructor
+  · intro all
+    have bound : |estimate - error - estimate| ≤ error := by
+      rw [abs_le]
+      constructor <;> linarith
+    exact sub_pos.mp (all (estimate - error) bound)
+  · intro below reference bound
+    rw [abs_le] at bound
+    linarith [bound.1]
+
 end KAM.AnswerOrder

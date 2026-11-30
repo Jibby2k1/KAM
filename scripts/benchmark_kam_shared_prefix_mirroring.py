@@ -15,10 +15,13 @@ PROTOCOL = "kam-shared-prefix-mirroring-v1"
 LENGTHS = (4096,8192)
 TARGET = 32
 POLICIES = ("batched", "serial", "forked-cache")
-LEGACY_SOURCE = "d9ac53ed149c8feb0c92f7ecef4210fa5fcdbc35ae0205a4d7cc1dc684ed1728"
+LEGACY_SOURCES = {
+    "d9ac53ed149c8feb0c92f7ecef4210fa5fcdbc35ae0205a4d7cc1dc684ed1728",
+    "6b01914a7c0a673fb2b67d2d63b65fb6af2ab92a6f7927415046d266e99f862e",
+}
 
 
-def freeze(source, root, work):
+def freeze(source, root, work, *, target=TARGET):
     from prepare_kam_long_sparse import display, load_locked_tokenizer
     from prepare_kam_natural_router import title_key
 
@@ -76,9 +79,9 @@ def freeze(source, root, work):
         found.append(entry)
         public.append({"id":row["id"],"family":row["family"],"order_gold_slots":labels,"suffix_tokens":len(suffix[0]),
                        "filler_ids":ids})
-        if len(found)==TARGET:
+        if len(found)==target:
             break
-    assert len(found)==TARGET and len({r["id"] for r in found})==TARGET
+    assert len(found)==target and len({r["id"] for r in found})==target
     work.mkdir(parents=True,exist_ok=True)
     data = work/"mirror-inputs.json"
     write_json(data,found)
@@ -182,7 +185,7 @@ def summary(work):
         for path in paths:
             raw=read(path)
             assert raw["manifest_sha256"]==digest(manifest)
-            assert raw["source_sha256"] in {digest(Path(__file__)),LEGACY_SOURCE}
+            assert raw["source_sha256"] in {digest(Path(__file__)), *LEGACY_SOURCES}
             assert raw["protocol"]==PROTOCOL
             if rows_by_width:
                 assert verified_model==raw["model"] and verified_gpu==raw["gpu"]

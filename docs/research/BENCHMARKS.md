@@ -297,6 +297,8 @@ On a five-fold article-held-out replay of the same questions, a learned final-wi
 
 On 48 questions from 24 independent QuALITY articles, untouched SmolLM2-1.7B-Instruct reached 50.00% order-balanced accuracy with native dense attention, 45.83% with protected shortlisting, 52.08% with final-256 and 50.00% with final-1024. The final-256 paired accuracy interval versus dense spans zero. At 8K, Apple M5 MLX prefill was 5.13 s for native dense and 8.81 s for the gather-based final-256 implementation. [Independent reader and matched hardware transfer](QUALITY_SMOLLM2_TRANSFER.md)
 
+On **92 untruncated MultiFieldQA-en questions**, protected prefill with eight dense prompt rows scored **34.73 F1 / 11.59 EM**, versus **42.24 / 16.30** for Flash and **31.02 / 8.33** for protected prefill. All three used the same cached decoder. The narrow window saved **7.49%** paired first-token time above 4K and missed the two-point F1 guard. [Native F1, EM and latency by length](LONGBENCH_MULTIFIELDQA.md#native-answer-results)
+
 ### Frozen attention reconstruction and sparse training checks
 
 On 13 leave-one-book-out calibration folds, a four/eight/twelve layer allocation reduced relative squared output error from 4.755% to 4.444% at the same nominal block budget. Mass gain and output-error reduction had layerwise Pearson correlation −0.01. These are frozen-activation reconstruction metrics. [Derivation, counterexample and calibration replay](ATTENTION_MASS_AND_RECONSTRUCTION.md)
@@ -441,6 +443,14 @@ Both adapters start from the same frozen Qwen2.5-1.5B-Instruct weights. Each add
 | GSM8K | Strict exact match | 21.99% (290/1,319) | 17.29% (228/1,319) | 16.45% (217/1,319) |
 
 [Pretrained adapter report and protocol](GENERAL_BENCHMARKS_PRETRAINED.md) · [Numeric summary](../../results/general_benchmarks_pretrained/summary.json)
+
+### Single-pass binding readout
+
+A center-penalized affine score on frozen contextual Llama states recovered **40.23%** and **42.58%** of complete title-binding quartets on two 512-group held-out sets. A validation-locked constant recovered **0.59%** and **1.56%**, and untouched two-pass vocabulary pooling recovered **73.44%** and **86.52%**. The new score trailed two-pass individual accuracy by **5.03** and **7.71** points, exceeding the five-point guard in both corpora. [Matched HotpotQA and 2Wiki results](ONE_PASS_BINDING_READOUT.md#locked-held-out-results)
+
+### Shared physical KV for mirrored scoring
+
+On the same 32 MuSiQue questions at 8K, physical prefix sharing matched **96/96** batched Flash pooled decisions including ties on both tested GPUs. On RTX PRO 6000 it cut median paired-request latency from **890 to 468 ms**, with **6.15%** faster and **15.37%** lower incremental peak allocation versus a copied cache. L4 ran **5,461 to 2,812 ms** versus batched Flash and missed the 5% copied-cache speed gate at **4.45%**. The same one question shifted between a tie and choice at 4K on both devices. [Matched device benchmark and scope](SHARED_KV_PARTITION.md#matched-hipergator-timings)
 
 ## Natural QA and conversational memory
 

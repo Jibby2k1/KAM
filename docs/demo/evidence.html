@@ -137,6 +137,22 @@
       </div>
       <p>The proof applies when the representation supplies separate additive coordinates for the two cues. On two 512-quartet holdouts made from HotpotQA and 2Wiki articles, all tested frozen-E5 Q/K heads solved fewer than 0.2% of complete quartets. An unrestricted bilinear score could fit all training quartets at low regularization and scored zero complete quartets on both holdouts. The representation and the learning problem matter alongside the score's capacity. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EvidenceBinding.lean">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results">Five-seed results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EVIDENCE_BINDING_BILINEAR_CAPACITY.md">Capacity comparison</a></p>
     </section>
+    <section id="order-center">
+      <h2>When can one presentation recover a mirrored choice?</h2>
+      <p>Let <var>a</var> and <var>b</var> be the B-minus-A margins when the correct passage appears in A and B, respectively. Their center is <var>c</var> = (<var>a</var> + <var>b</var>)/2. Their signed half-gap is <var>d</var> = (<var>b</var> − <var>a</var>)/2. The two margins are <var>c</var> − <var>d</var> and <var>c</var> + <var>d</var>.</p>
+      <div class="equation"><span>Both separate choices are correct exactly when |<var>c</var>| &lt; <var>d</var>.</span></div>
+      <p>If the margins are 1 and 3, the half-gap is 1 and the center is 2. Both orders favor slot B, so one order fails. Pooling compares the two margins and recovers the right passage. Subtracting 2 from each gives −1 and +1, which work separately. A different example can have a different center.</p>
+      <table class="score-table">
+        <caption>Complete held-out quartets from 512 article groups per corpus</caption>
+        <thead><tr><th scope="col">Readout</th><th scope="col">HotpotQA</th><th scope="col">2Wiki</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One presentation, constant correction</th><td>0.59%</td><td>1.56%</td></tr>
+          <tr><th scope="row">One presentation, learned readout</th><td>40.23%</td><td>42.58%</td></tr>
+          <tr><th scope="row">Two presentations, pooled margins</th><td>73.44%</td><td>86.52%</td></tr>
+        </tbody>
+      </table>
+      <p>A learned score reduced the slot effect in frozen Llama states. It still missed the two-pass quality margin on both corpora. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/AnswerOrder.lean">Lean statement</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ONE_PASS_BINDING_READOUT.md#locked-held-out-results">Locked held-out comparison</a></p>
+    </section>
     <section id="route-certificate">
       <h2>When is one route enough?</h2>
       <p>A first read assigns a weight <var>p</var> to one possible path. Following that path gives probability <var>r</var> to endpoint B. The other path has weight 1 − <var>p</var> and an unknown conditional probability <var>u</var>. The weighted score for B can move only within the unused weight.</p>
@@ -245,6 +261,11 @@
         <figcaption>Four requests per batch on HiPerGator RTX PRO 6000. Exactness compares token sequences and lengths against each reader’s uncached reference.</figcaption>
       </figure>
       <p>On 64 QASPER papers, caching the corrected prefix cut p95 from 20.52 to 4.86 seconds and preserved all 192 outputs. When both attention policies used the same verifier on Natural Questions, the hybrid saved 2.82% paired median time and missed the 5% target. Conventional cached full Flash completed the median batch in 0.78 seconds and matched 286 of 288 outputs. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#exact-4k8k-generation-on-64-qasper-papers">QASPER cache results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NQ_CACHED_FLASH_COMPARISON.md#hipergator-results">Matched Flash comparison</a></p>
+    </section>
+    <section id="mirrored-cache">
+      <h2>Can two answer orders reuse the same context?</h2>
+      <p>Number the original passages and keep them in place. End one prompt with “A means passage 1” and the other with “B means passage 1.” Both start with the same context, so causal attention can store one copy of its keys and values. Each suffix reads the shared context and its own causal suffix. Combining the two partition outputs in proportion to their attention normalizers recovers the attention over all permitted keys in exact arithmetic.</p>
+      <p>On 32 MuSiQue questions at 8K, the RTX PRO 6000 median for both orders fell from 890 to 468 ms. All 96 repeated pooled decisions matched at 8K, and one question changed between a tie and a choice at 4K. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SHARED_KV_PARTITION.md#matched-hipergator-timings">Device timings and numerical audit</a></p>
     </section>
     <section id="document-layout">
       <h2>Does moving evidence closer help?</h2>

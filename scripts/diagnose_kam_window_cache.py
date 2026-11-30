@@ -62,12 +62,14 @@ def freeze(depth_manifest, destination):
         "confidence_threshold": CONFIDENCE, "fidelity_minimum": .99})
 
 
-def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_history=True, record_stop=False):
+def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_history=True, record_stop=False,
+          decode_cap=DECODE_CAP):
     work = data.clone()
-    active = torch.ones(BATCH, device=data.device, dtype=torch.bool)
+    rows = len(indices)
+    active = torch.ones(rows, device=data.device, dtype=torch.bool)
     history, masks = [], []
-    output = torch.zeros((BATCH,DECODE_CAP),device=data.device,dtype=torch.long)
-    counts = torch.zeros(BATCH,device=data.device,dtype=torch.long)
+    output = torch.zeros((rows,decode_cap),device=data.device,dtype=torch.long)
+    counts = torch.zeros(rows,device=data.device,dtype=torch.long)
     if record_stop:
         stops = torch.zeros_like(counts)
     if data.is_cuda:
@@ -75,7 +77,7 @@ def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_histor
         baseline = torch.cuda.memory_allocated()
         torch.cuda.reset_peak_memory_stats()
     start = perf_counter()
-    for offset in range(DECODE_CAP):
+    for offset in range(decode_cap):
         logits = project_at(work, indices, cursor+offset-1, offset)
         choice = logits.argmax(dim=-1) if teacher is None else teacher[offset].argmax(dim=-1)
         if record_history:

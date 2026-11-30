@@ -89,7 +89,7 @@ def representation(root, binding, panel):
             comparisons[str(arity)]=times
     signs=np.asarray(target,dtype=np.int8)*2-1
     assert np.isfinite(h).all() and np.isfinite(raw).all()
-    return h,raw,signs,{"model":model_identity(root)[:2],"protocol":PROTOCOL,"panel":panel,"groups":len(cases),
+    return h,raw,signs,{"model":list(model_identity(root)[:2]),"protocol":PROTOCOL,"panel":panel,"groups":len(cases),
                         "binding_manifest_sha256":digest(mark),"source_sha256":digest(Path(__file__)),
                         "tokenizer_sha256":tokenizer_digest,"latency_16_requests_ms":comparisons}
 
