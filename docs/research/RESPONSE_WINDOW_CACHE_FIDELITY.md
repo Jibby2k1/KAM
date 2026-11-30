@@ -83,3 +83,7 @@ The verified cache passed the full-output and speed gates on the L4. All **48 of
 | One-pass verified cache | 4.18 / 5.23 s | 9.50 / 11.75 s | 3.11 GiB |
 
 The paired median generation reduction was **85.22% [75.67%, 88.50%]**, including the proposal and full verification forward. The median proposal took **5.26 s**, and the median verification took **4.25 s**. Both arms scored **48.62 F1** and **25.00% EM**. The selected papers were all supported, and each arm abstained on **18.75%** of presentations.
+
+### Original divergent batch and suffix repair
+
+Replay the four questions in the original order and at the recorded prompt lengths on L4, using the same 4,096-wide padded envelope and checkpoint 731211. Require the proposal to reproduce the tracked discrepancy at the fifth decision of the affected response, then require all four repaired sequences and lengths to equal uncached greedy generation and the first-decision logits to be bitwise identical. This is a targeted replay of the earlier failure. [Original divergence trace](../../results/general_benchmarks_evidence_loss/qasper-l4-cache-divergence-trace.json) · [Replay submission](../../slurm/qasper_suffix_repair_l4.sbatch)

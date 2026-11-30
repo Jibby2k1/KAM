@@ -75,7 +75,7 @@ def verifier(model, data, indices, cursor, proposal):
     return target, first_mismatch(proposal["ids"],proposal["counts"],proposal["stop_tokens"],target)
 
 
-def run(work, qasper, root, source, checkpoints, seed):
+def run(work, qasper, root, source, checkpoints, seed, repair_trace=None):
     from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens, project
     from eval_kam_qasper_sufficiency import unembed
     from kam_answer_abstention_fit import RUNS, load_trained
@@ -85,13 +85,27 @@ def run(work, qasper, root, source, checkpoints, seed):
     from prepare_kam_qasper_open_answer import measure, publisher_grader
 
     manifest, original, packet = work/"verified-cache-manifest.json", qasper/"manifest.json", qasper/"test.json"
+    trace_lock = None
+    if repair_trace is not None:
+        manifest = work/"ragged-cache-manifest.json"
+        trace_lock = read(repair_trace)
     spec, initial = read(manifest), read(original)
-    assert spec["protocol"] == PROTOCOL and torch.cuda.get_device_name() == DEVICE
-    assert (spec["original_manifest_sha256"],spec["original_packet_sha256"]) == (digest(original),digest(packet))
-    assert spec["prior_cache_sha256"] == digest(work/"ragged-cache-manifest.json")
+    assert torch.cuda.get_device_name() == DEVICE
+    if trace_lock is None:
+        assert spec["protocol"] == PROTOCOL
+        assert (spec["original_manifest_sha256"],spec["original_packet_sha256"]) == (digest(original),digest(packet))
+        assert spec["prior_cache_sha256"] == digest(work/"ragged-cache-manifest.json")
+        cases = spec["cases"]
+    else:
+        assert trace_lock["protocol"] == "kam-l4-retrospective-cache-trace-v1"
+        assert (trace_lock["seed"], trace_lock["device"], trace_lock["manifest_sha256"]) == (seed, DEVICE, digest(manifest))
+        assert (spec["qas_manifest_sha256"],spec["test_packet_sha256"]) == (digest(original),digest(packet))
+        by_id = {r["question_id"]:r for r in spec["cases"]}
+        cases = [by_id[qid] for qid in trace_lock["question_ids"]]
+        assert len(cases) == BATCH
     material = {r["question_id"]:r for r in read(packet)}
     selected = []
-    for case in spec["cases"]:
+    for case in cases:
         row = material[case["question_id"]]
         assert case == {k:row[k] for k in case} and keyed(row["ids"]) == case["input_sha256"]
         selected.append(row)
@@ -112,6 +126,9 @@ def run(work, qasper, root, source, checkpoints, seed):
             rows = selected[start:start+BATCH]
             data, indices, cursor, lengths = batch_tokens(reference,rows)
             width = data.size(1)
+            if trace_lock is not None:
+                assert (width, list(lengths), receipt["adapter_sha256"]) == (
+                    trace_lock["width"], trace_lock["lengths"], trace_lock["adapter_sha256"])
             adapters = RaggedCachedAdapters(stack,width)
 
             def full(work_ids, ix, positions, _step):
@@ -178,9 +195,23 @@ def run(work, qasper, root, source, checkpoints, seed):
                 "verified_exact":exact,"proposed_exact":original,"first_logits_exact":torch.equal(baseline["first_logits"],test["first_logits"]),
                 "first_mismatch_step":test["first_mismatch_step"],"parts_seconds":test["parts_seconds"],"answers":scores,
                 "telemetry":{arm:{k:outcome[arm][k] for k in ("first_seconds","generation_seconds","peak_bytes")} for arm in ARMS}})
-    write_json(work/f"verified-cache-{seed}.json",{"protocol":PROTOCOL,"device":DEVICE,"seed":seed,
+    name = f"verified-cache-{seed}.json"
+    context = {}
+    if trace_lock is not None:
+        name = "verified-cache-suffix-repair.json"
+        previous = [(s["offset"], i) for s in trace_lock["steps"]
+                    for i,(active, match) in enumerate(zip(s["active"],s["top_one_matches"],strict=True))
+                    if active and not match]
+        assert previous
+        first, row = previous[0]
+        batch, = batches
+        reproduced = batch["first_mismatch_step"] == first and not batch["proposed_exact"][row]
+        context = {"trace_sha256":digest(repair_trace),"prior_first_mismatch_step":first,
+                   "prior_first_mismatch_row":row,"reproduced":reproduced,
+                   "passes":reproduced and all(batch["verified_exact"]) and batch["first_logits_exact"]}
+    write_json(work/name,{"protocol":PROTOCOL,"device":DEVICE,"seed":seed,
         "manifest_sha256":digest(manifest),"adapter_sha256":receipt["adapter_sha256"],"batches":batches,
-        "source_sha256":digest(Path(__file__))})
+        "source_sha256":digest(Path(__file__)),**context})
 
 
 def summarize(work):
@@ -226,10 +257,11 @@ if __name__ == "__main__":
             sub.add_argument(name,type=Path)
         if mode == "run":
             sub.add_argument("seed",type=int,choices=SEEDS)
+            sub.add_argument("--repair-trace",type=Path)
     args = cli.parse_args()
     if args.action == "freeze":
         freeze(args.original,args.prior,args.output)
     elif args.action == "run":
-        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.seed)
+        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.seed,args.repair_trace)
     else:
         write_json(args.output,summarize(args.work))
