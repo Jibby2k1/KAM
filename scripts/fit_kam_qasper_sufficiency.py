@@ -143,7 +143,7 @@ def checkpoint_sweep(base, margin, native):
                              sum(row["new_supported_abstentions"] for row in values), values))
     gain, loss, false, choices = min(eligible, key=lambda x: x[:3])
     return {"thresholds": [row["threshold"] for row in choices], "new_native_abstentions": -gain,
-            "new_supported_abstentions": false, "supported_f1_loss": loss, "choice_by_seed": choices}
+            "new_supported_abstentions": false, "supported_f1_loss": loss, "choice_by_seed": list(choices)}
 
 
 def calibrate(work, manifest, fit_path):

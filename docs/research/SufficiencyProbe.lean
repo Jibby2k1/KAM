@@ -1,0 +1,152 @@
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-!
+### Ridge-logistic evidence scoring
+
+Each native label is folded into a signed feature vector. A paired example has
+feature vector (removed − sham, 0); the final coordinate is the intercept.
+The theorems refer to the real-valued fitted score, before floating-point export.
+-/
+
+namespace KAM.SufficiencyProbe
+
+open scoped BigOperators InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+noncomputable def logisticSlope (z : ℝ) : ℝ :=
+  -(1 / (1 + Real.exp z))
+
+theorem logistic_slope_monotone : Monotone logisticSlope := by
+  intro a b hab
+  have exp_order := Real.exp_le_exp.mpr hab
+  have positive : 0 < 1 + Real.exp a := by linarith [Real.exp_pos a]
+  have denom_order : 1 + Real.exp a ≤ 1 + Real.exp b := by linarith
+  exact neg_le_neg (one_div_le_one_div_of_le positive denom_order)
+
+/-- The intercept and any common additive feature shift cancel in a pair. -/
+theorem affine_pair_invariant (w removed sham shift : E) (bias : ℝ) :
+    (⟪w, removed + shift⟫_ℝ + bias) - (⟪w, sham + shift⟫_ℝ + bias) =
+      ⟪w, removed - sham⟫_ℝ := by
+  simp only [inner_add_right, inner_sub_right]
+  ring
+
+noncomputable def gradient {ι : Type*} (examples : Finset ι)
+    (signedFeature : ι → E) (weight : ι → ℝ) (ridge : ℝ) (θ : E) : E :=
+  (∑ i ∈ examples, (weight i * logisticSlope ⟪θ, signedFeature i⟫_ℝ) • signedFeature i)
+    + ridge • θ
+
+/-- Every nonnegative-weight logistic term contributes a nonnegative part to
+the gradient difference along the parameter displacement. -/
+theorem logistic_gradient_contribution_nonneg (a b v : E) (weight : ℝ)
+    (hweight : 0 ≤ weight) :
+    0 ≤ ⟪(weight * logisticSlope ⟪a, v⟫_ℝ) • v -
+          (weight * logisticSlope ⟪b, v⟫_ℝ) • v, a - b⟫_ℝ := by
+  simp only [inner_sub_left, real_inner_smul_left, inner_sub_right]
+  let x : ℝ := ⟪a, v⟫_ℝ
+  let y : ℝ := ⟪b, v⟫_ℝ
+  have xa : ⟪v, a⟫_ℝ = x := real_inner_comm a v
+  have yb : ⟪v, b⟫_ℝ = y := real_inner_comm b v
+  rw [xa, yb]
+  change 0 ≤ weight * logisticSlope x * x - weight * logisticSlope y * x -
+    (weight * logisticSlope x * y - weight * logisticSlope y * y)
+  have product : 0 ≤ (logisticSlope x - logisticSlope y) * (x - y) := by
+    rcases le_total x y with order | order
+    · exact mul_nonneg_of_nonpos_of_nonpos
+        (sub_nonpos.mpr (logistic_slope_monotone order)) (sub_nonpos.mpr order)
+    · exact mul_nonneg (sub_nonneg.mpr (logistic_slope_monotone order)) (sub_nonneg.mpr order)
+  calc
+    0 ≤ weight * ((logisticSlope x - logisticSlope y) * (x - y)) := mul_nonneg hweight product
+    _ = _ := by ring
+
+theorem ridge_logistic_gradient_strongly_monotone {ι : Type*} (examples : Finset ι)
+    (signedFeature : ι → E) (weight : ι → ℝ) (ridge : ℝ) (a b : E)
+    (hweight : ∀ i ∈ examples, 0 ≤ weight i) :
+    ridge * ‖a - b‖ ^ 2 ≤
+      ⟪gradient examples signedFeature weight ridge a -
+        gradient examples signedFeature weight ridge b, a - b⟫_ℝ := by
+  let f := fun t : E => fun i => (weight i * logisticSlope ⟪t, signedFeature i⟫_ℝ) • signedFeature i
+  have dataTerm : 0 ≤ ∑ i ∈ examples, ⟪f a i - f b i, a - b⟫_ℝ :=
+    Finset.sum_nonneg fun i hi => logistic_gradient_contribution_nonneg a b (signedFeature i) (weight i) (hweight i hi)
+  change _ ≤ ⟪((∑ i ∈ examples, f a i) + ridge • a) -
+    ((∑ i ∈ examples, f b i) + ridge • b), a - b⟫_ℝ
+  have arrange : ((∑ i ∈ examples, f a i) + ridge • a) -
+      ((∑ i ∈ examples, f b i) + ridge • b) =
+      (∑ i ∈ examples, (f a i - f b i)) + ridge • (a - b) := by
+    rw [Finset.sum_sub_distrib, smul_sub]
+    abel
+  rw [arrange, inner_add_left, sum_inner, real_inner_smul_left, real_inner_self_eq_norm_sq]
+  exact le_add_of_nonneg_left dataTerm
+
+/-- The optimizer's gradient residual gives a distance certificate against a
+stationary point of the real-valued ridge-logistic problem. -/
+theorem gradient_residual_bounds_parameter_error {ι : Type*} (examples : Finset ι)
+    (signedFeature : ι → E) (weight : ι → ℝ) (ridge : ℝ) (candidate optimum : E)
+    (hweight : ∀ i ∈ examples, 0 ≤ weight i) (positive : 0 < ridge)
+    (stationary : gradient examples signedFeature weight ridge optimum = 0) :
+    ‖candidate - optimum‖ ≤ ‖gradient examples signedFeature weight ridge candidate‖ / ridge := by
+  have bounded := ridge_logistic_gradient_strongly_monotone examples signedFeature weight ridge
+    candidate optimum hweight
+  rw [stationary, sub_zero] at bounded
+  have cs := real_inner_le_norm (gradient examples signedFeature weight ridge candidate) (candidate - optimum)
+  by_cases h : ‖candidate - optimum‖ = 0
+  · rw [h]
+    exact div_nonneg (norm_nonneg _) positive.le
+  have distance : 0 < ‖candidate - optimum‖ :=
+    lt_of_le_of_ne (norm_nonneg _) (Ne.symm h)
+  apply (le_div_iff₀ positive).mpr
+  have cancel : ‖candidate - optimum‖ * ridge * ‖candidate - optimum‖ ≤
+      ‖gradient examples signedFeature weight ridge candidate‖ * ‖candidate - optimum‖ := by
+    calc
+      _ = ridge * ‖candidate - optimum‖ ^ 2 := by ring
+      _ ≤ _ := bounded.trans cs
+  exact le_of_mul_le_mul_right cancel distance
+
+theorem stationary_point_unique {ι : Type*} (examples : Finset ι)
+    (signedFeature : ι → E) (weight : ι → ℝ) (ridge : ℝ) (a b : E)
+    (hweight : ∀ i ∈ examples, 0 ≤ weight i) (positive : 0 < ridge)
+    (ha : gradient examples signedFeature weight ridge a = 0)
+    (hb : gradient examples signedFeature weight ridge b = 0) : a = b := by
+  have close := gradient_residual_bounds_parameter_error examples signedFeature weight ridge a b hweight positive hb
+  rw [ha, norm_zero, zero_div] at close
+  exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm close (norm_nonneg _)))
+
+/-- An inference decision whose score clears its parameter-induced error budget
+has the same threshold decision under both parameter vectors. -/
+theorem threshold_stable_under_parameter_error (candidate optimum feature : E) (τ radius : ℝ)
+    (h : ‖candidate - optimum‖ ≤ radius)
+    (separated : radius * ‖feature‖ < |⟪candidate, feature⟫_ℝ - τ|) :
+    (τ ≤ ⟪candidate, feature⟫_ℝ) ↔ τ ≤ ⟪optimum, feature⟫_ℝ := by
+  have cs := abs_real_inner_le_norm (candidate - optimum) feature
+  rw [inner_sub_left] at cs
+  have control := cs.trans (mul_le_mul_of_nonneg_right h (norm_nonneg feature))
+  rcases le_total τ ⟪candidate, feature⟫_ℝ with yes | no
+  · rw [abs_of_nonneg (sub_nonneg.mpr yes)] at separated
+    have desired : τ ≤ ⟪optimum, feature⟫_ℝ := by linarith [(abs_le.mp control).2]
+    exact iff_of_true yes desired
+  · rw [abs_of_nonpos (sub_nonpos.mpr no)] at separated
+    have nonneg : 0 ≤ radius * ‖feature‖ := mul_nonneg ((norm_nonneg _).trans h) (norm_nonneg _)
+    have otherNo : ¬ τ ≤ ⟪optimum, feature⟫_ℝ := by
+      linarith [(abs_le.mp control).1]
+    have candidateNo : ¬ τ ≤ ⟪candidate, feature⟫_ℝ := by linarith
+    exact iff_of_false candidateNo otherNo
+
+/-- On sixteen papers, three independently improved papers leave more than
+2.5% of exact bootstrap resamples with zero recovery. Four leave fewer. -/
+theorem native_sixteen_paper_bootstrap_boundary :
+    16 ^ 16 < 40 * 13 ^ 16 ∧ 40 * 12 ^ 16 < (16 ^ 16 : Nat) := by decide
+
+/-- A fixed feature projection and a fitted affine readout can be folded into
+one affine readout on the original hidden state in exact arithmetic. -/
+theorem fold_projection_into_readout {I J : Type*} (inputs : Finset I) (coords : Finset J)
+    (hidden : I → ℝ) (projection : I → J → ℝ) (weight : J → ℝ) (bias : ℝ) :
+    (∑ j ∈ coords, (∑ i ∈ inputs, hidden i * projection i j) * weight j) + bias =
+    (∑ i ∈ inputs, hidden i * (∑ j ∈ coords, projection i j * weight j)) + bias := by
+  congr 1
+  simp_rw [Finset.sum_mul, Finset.mul_sum, mul_assoc]
+  exact Finset.sum_comm
+
+end KAM.SufficiencyProbe

@@ -16,6 +16,8 @@ import time
 
 SEEDS = (731201, 731211, 731221)
 LIMITS = {"bala1s": 2, "uf-dsi": 8, "uf-sps": 8}
+SUFFICIENCY_EXTRA = "joel.harley"
+CPU_LIMITS = {"uf-dsi": 128, "uf-sps": 128, SUFFICIENCY_EXTRA: 130}
 LIVE = "RUNNING,CONFIGURING,COMPLETING"
 RETRY = {"NODE_FAIL", "PREEMPTED", "REQUEUED", "TIMEOUT", "BOOT_FAIL"}
 
@@ -33,7 +35,10 @@ class Campaign:
 
     @property
     def names(self):
-        return {"bala1s": f"{self.prefix}-bala", "uf-dsi": f"{self.prefix}-dsi", "uf-sps": f"{self.prefix}-sps"}
+        names = {"bala1s": f"{self.prefix}-bala", "uf-dsi": f"{self.prefix}-dsi", "uf-sps": f"{self.prefix}-sps"}
+        if self.prefix.startswith("kam-qs-"):
+            names[SUFFICIENCY_EXTRA] = f"{self.prefix}-harley"
+        return names
 
 
 CAMPAIGNS = {
@@ -61,9 +66,10 @@ def gpu_count(tres):
     return int(counts["gres/gpu"]) if "gres/gpu" in counts else sum(map(int, counts.values()))
 
 
-def queue_status():
+def queue_status(include_extra=False):
     bala = json.loads(slurm("squeue", "--json", "-A", "bala1s", "-t", LIVE))["jobs"]
-    alternatives = json.loads(slurm("squeue", "--json", "--qos=uf-dsi,uf-sps", "-t", LIVE))["jobs"]
+    qos = "uf-dsi,uf-sps" + (f",{SUFFICIENCY_EXTRA}" if include_extra else "")
+    alternatives = json.loads(slurm("squeue", "--json", f"--qos={qos}", "-t", LIVE))["jobs"]
     totals, cpus = Counter(), Counter()
     for row, account in [(r, "bala1s") for r in bala] + [(r, r["qos"]) for r in alternatives]:
         tres = row["tres_alloc_str"] or ""
@@ -139,9 +145,17 @@ def main(args):
     work = Path.cwd()
     campaign = CAMPAIGNS[args.study]
     path = work / campaign.ledger
-    allocation, cpus = queue_status()
+    sufficiency = SUFFICIENCY_EXTRA in campaign.names
+    limits = LIMITS | ({SUFFICIENCY_EXTRA: 11} if sufficiency else {})
+    allocation, cpus = queue_status(sufficiency)
     active = active_shards(campaign)
     pending = Counter(account for _, account, state in active.values() if state == "PENDING")
+    sibling_pending = Counter()
+    if sufficiency:
+        for name, item in CAMPAIGNS.items():
+            if name != args.study and name.startswith("sufficiency-"):
+                sibling_pending.update(account for _, account, state in active_shards(item).values()
+                                       if state == "PENDING")
     occ = Counter(account for _, account, state in active.values() if state != "PENDING")
     scheduler = json.loads(path.read_bytes()) if path.exists() else {"submissions": [], "released": []}
     if allocation["bala1s"] > LIMITS["bala1s"]:
@@ -157,7 +171,7 @@ def main(args):
     # A shard can start between the shared and per-job queries. Including both snapshots
     # prevents that race from admitting a third Bala task while two are already allocated.
     bala_spare = max(0, LIMITS["bala1s"] - max(allocation["bala1s"], occ["bala1s"]))
-    pending_excess = max(0, pending["bala1s"] - bala_spare)
+    pending_excess = max(0, pending["bala1s"] + sibling_pending["bala1s"] - bala_spare)
     queued_bala = sorted((job for job, account, state in active.values()
                           if account == "bala1s" and state == "PENDING"), reverse=True)
     for job in queued_bala[:pending_excess]:
@@ -169,16 +183,18 @@ def main(args):
     now = int(time.time())
     ready, blocked = admit(campaign, scheduler, done, active, now)
     print(json.dumps({"time": datetime.now().astimezone().isoformat(timespec="seconds"),
-                      "shared_allocated": {a: allocation[a] for a in LIMITS}, "active": dict(occ),
-                      "pending": dict(pending), "done": len(done), "ready": len(ready),
+                      "shared_allocated": {a: allocation[a] for a in limits}, "active": dict(occ),
+                      "pending": dict(pending), "sibling_pending": dict(sibling_pending), "done": len(done), "ready": len(ready),
                       "blocked": blocked, "released": scheduler["released"]}), flush=True)
     if not args.submit or blocked or not (work / campaign.gate).is_file():
         return
-    for account in ("uf-dsi", "uf-sps", "bala1s"):
-        slots = LIMITS[account] - max(allocation[account], occ[account])
-        if account != "bala1s":
-            slots = min(slots, (128-cpus[account])//4)
-        selected = ready[:max(0, slots-pending[account])]
+    for account in ("uf-dsi", SUFFICIENCY_EXTRA, "uf-sps", "bala1s"):
+        if account not in limits:
+            continue
+        slots = limits[account] - max(allocation[account], occ[account])
+        if account in CPU_LIMITS:
+            slots = min(slots, (CPU_LIMITS[account]-cpus[account])//4)
+        selected = ready[:max(0, slots-pending[account]-sibling_pending[account])]
         if not selected:
             continue
         ready = ready[len(selected):]
