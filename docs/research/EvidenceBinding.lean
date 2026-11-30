@@ -155,4 +155,12 @@ theorem joint_preserving_repair_possible (a b c d : ℝ) :
   · intro h
     exact ⟨_,_,_,_,by ring,h,h,h,h⟩
 
+/-- Per-view squared error already gives unit weight to within-quartet nuisance. -/
+theorem quartet_squared_loss_decomposition (a b c d target : ℝ) :
+    let joint := (a+b+c+d)/4
+    ((a-target)^2+(b-target)^2+(c-target)^2+(d-target)^2)/4 =
+      (joint-target)^2+((a-joint)^2+(b-joint)^2+(c-joint)^2+(d-joint)^2)/4 := by
+  dsimp only
+  ring
+
 end KAM.EvidenceBinding
