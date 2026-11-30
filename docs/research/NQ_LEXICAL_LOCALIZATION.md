@@ -23,3 +23,16 @@ Freeze the 512-token rule with its calibration IDF. Sample up to 24 new articles
 The primary improvement requires at least five supported F1 points above original-layout 32-query Flash and a paired article-bootstrap lower bound above zero. Report the same comparison against uniform relocation and the false-abstention change separately. Use the same three frozen QASPER checkpoints and the 24-token cap. Report the publisher's normalized answer F1 and EM. Count the inference-visible route computation in end-to-end latency. Report whether the retrieval selected a complete witness and the corresponding generation effect descriptively after scoring. [Prior oracle layout protocol](NQ_WITNESS_RELOCATION.md)
 
 The confirmed input commitment contains 48 articles, 24 per length band, drawn independently from publisher development shards 0, 1 and 3. Preserve the rank, then the placement order, without updating lexical weights on these articles. The runner measures native model service time including lexical selection for the routed arm. [Input commitments](../../results/general_benchmarks_evidence_loss/nq-blind-manifest.json) · [Fixture and IDF builder](../../scripts/prepare_kam_nq_blind_relocation.py) · [Matched GPU runner](../../scripts/eval_kam_nq_blind_relocation.py)
+
+### HiPerGator blind relocation results
+
+The blind move met its primary gate. It improved F1 by **6.66 points [1.16, 12.66]** over the original-layout 32-query reader and by **5.86 points [0.72, 11.47]** over full Flash on the original article. The gain over the uniform move was **5.11 points [−0.53, 11.24]**. The article bootstrap pairs all three frozen checkpoints. [Paired results](../../results/general_benchmarks_evidence_loss/nq-blind-relocation-summary.json) · [Original GPU receipts](../../results/general_benchmarks_evidence_loss/nq-blind-relocation-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/blind-and-cache-hpg-accounting.txt)
+
+| Layout and reader | Supported F1 | Supported EM | False abstention | First decision p50 | Generation p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original, tail 32 | 61.04 | 44.44% | 18.75% | 907.6 ms | 6.40 / 26.97 s |
+| Blind BM25 move, tail 32 | **67.70** | **54.86%** | **15.28%** | 917.3 ms | 6.45 / 24.52 s |
+| Uniform move, tail 32 | 62.59 | 47.22% | 16.67% | 908.8 ms | 6.52 / 24.36 s |
+| Original, full Flash | 61.84 | 45.83% | 19.44% | 950.9 ms | 6.65 / 26.59 s |
+
+BM25 found an accepted answer string on **31/48** articles and the complete witness on **21/48**, versus **20/48** and **1/48** for the fixed uniform control. Its median timed CPU selection and relocation cost was **10.2 ms per four requests**, included in both BM25 timing columns. This test supports a benefit of the selected layout relative to the original layout. The comparison with uniform relocation still leaves uncertainty about how much of that gain comes from the lexical scoring itself. All articles had an annotated answer, so the experiment estimates false abstention on supported prompts.
