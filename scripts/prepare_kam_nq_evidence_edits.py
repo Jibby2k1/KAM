@@ -48,13 +48,9 @@ def candidates(gaps, width, target):
     return sorted(locations, key=lambda start: (abs(start-target), start))
 
 
-def represent(row, base, tokenizer):
+def token_geometry(row, tokenizer):
     doc = row["document"]
     tokens, html = doc["tokens"]["token"], doc["tokens"]["is_html"]
-    group, aliases = label(row,tokens,html)
-    assert group == "supported"
-    if not any(len(alias.split()) >= 2 for alias in aliases):
-        return "single_token_alias", None
     raw_starts, starts, ends, words = [], [], [], []
     prefix = doc["title"] + "\n\n"
     cursor = len(prefix)
@@ -72,7 +68,6 @@ def represent(row, base, tokenizer):
     origin = query.index(article)
     packed = tokenizer(query,add_special_tokens=False,return_offsets_mapping=True,verbose=False)
     intact = packed["input_ids"]
-    assert len(intact) == base["input_tokens"] and keyed(intact) == base["input_sha256"]
     witness = []
     for annotation in row["annotations"]["long_answer"]:
         i,j = annotation["start_token"], annotation["end_token"]
@@ -84,6 +79,17 @@ def represent(row, base, tokenizer):
     areas = union(intervals(offsets,origin,witness,len(article)).values())
     assert areas
     good = intervals(offsets,origin,[(len(prefix),len(article))],len(article))[0]
+    return intact,areas,good
+
+
+def represent(row, base, tokenizer):
+    tokens = row["document"]["tokens"]
+    group, aliases = label(row,tokens["token"],tokens["is_html"])
+    assert group == "supported"
+    if not any(len(alias.split()) >= 2 for alias in aliases):
+        return "single_token_alias", None
+    intact, areas, good = token_geometry(row,tokenizer)
+    assert len(intact) == base["input_tokens"] and keyed(intact) == base["input_sha256"]
     gaps = [good]
     for area in areas:
         gaps = exclude(gaps,area)
