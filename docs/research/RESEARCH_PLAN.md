@@ -565,6 +565,8 @@ The aligned SiLU Q/K interaction has the correct sign on 41.99% of HotpotQA and 
 
 The frozen GovReport scoring plan repeats 41.24% of prefill rows and 29.73% of logical causal pairs across shared input starts. Group same-origin windows and test observed perplexity, token-level fidelity, and throughput across the full reader and first matched live-selector pair on HPG. Keep the primary independent-corpus perplexity evaluator fixed. [Shared prefill comparison](SHARED_PERPLEXITY_PREFIX.md)
 
+Joint reuse lowered paired median scoring time by 36.62–37.72% on 24 reports. Differences reached 0.66 nats for an individual token while pooled perplexity changed by less than 0.004%. Keep the exact separate-scoring reference and trace short and long input shapes under identical-past and changed-tail controls. [Numerical and timing gates](SHARED_PERPLEXITY_PREFIX.md#measured-speed-and-token-level-differences)
+
 On three complete TEMPO domains, adding explicit year branches missed the History coverage gate. The History top-40 whole-query list contained gold for all annotated steps on 33.23% of audited queries. Pooling all deployable lexical views moved that to 36.34%. Add full-corpus dense retrieval and its fusion with the unchanged lexical baseline before fitting a reranker. [Independent temporal corpus results](TEMPO_TEMPORAL_RETRIEVAL.md#results-with-all-corpus-documents-eligible)
 
 ExplainMeetSum selected zero for all three diversification approaches. The learned pair score recognized shared underlying evidence among annotated chunks, but that conditional signal did not improve selection when combined with E5. Keep the retrieval baseline unchanged. A follow-up should score evidence nonredundancy and relevance together on candidate negatives before trying another add-on penalty. [Held-out readout and coverage](EXPLAIN_MEETSUM_DIVERSITY.md#locked-held-out-result)
@@ -575,4 +577,8 @@ Directly changing how the frozen E5 bilinear head weights the joint and nuisance
 
 The typed Mathlib router improved paired edition accuracy by more than 20 points in both cutoff forms across all checkpoint arms and missed ambiguity abstention. The two reversed layouts left publication at slot B. Rotate every clock choice across all three slots before changing the classifier or the exact lookup. Report remaining wrong-clock and abstention errors separately. [Routed reader outcomes](MATHLIB_CLOCK_ROUTING.md#locked-outcomes-on-the-84-archived-addresses)
 
+All-slot rotation substantially recovered absolute clock interpretation. Every all-six arm still selected a clock for every ambiguous relative request. Canonicalize cutoff fields before inference and compare two separate clock-authorization scores on unseen wording. [Counterbalanced results](MATHLIB_CLOCK_ROUTING.md#results-across-all-answer-positions)
+
 Run the fixed seven checkpoints on all 503 LongBench v2 questions with identical 8K head-and-tail windows and four balanced answer orders. Report six domain strata and compare each arm with question-only scoring. The dataset includes one question with repeated option text. Preserve it in the full-panel metric and report the distinct-option subset separately. [8K generalization protocol](LONGBENCH_V2_MATCHED.md)
+
+LongBench v2 also supplies 440 separate 8K source groups under the inherited four-branch prompt-shape contract. Reuse the fixed QuALITY guard and require fresh parity and p95 improvement on the larger cohort. Hold eight separately frozen long-suffix cases for the numeric pilot. [Cache transfer protocol](LONGBENCH_V2_CACHE_PARITY.md)
