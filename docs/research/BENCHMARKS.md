@@ -651,6 +651,8 @@ On **64 matched Natural Questions pairs**, adding the remaining question rows ga
 
 Dropping the direct dense attention edges to the annotated witness in all layers suppressed the original evidence response by **0.917 logits [0.554, 1.331]** on QASPER and **1.411 [0.831, 2.010]** on Natural Questions compared with deleting the same number of placebo edges. Early-layer removal had a larger effect in both. Both controlled gates passed. [Causal edge removal and parity](EVIDENCE_DIRECT_ACCESS.md#matched-edge-removal-results)
 
+At a fixed **2,048-key** budget, lexical selection beat the position control by **0.223 logits [−0.246, 0.740]** on QASPER and **0.456 [0.063, 0.865]** on Natural Questions. Complete witness coverage was **54.55%/62.50%** versus **31.82%/33.93%**. QASPER missed the shared gate and whole-reader prefill latency showed no clear saving. [Fixed-layout lexical and oracle controls](LEXICAL_DENSE_KEYS.md#fixed-budget-results)
+
 ### Full-width capture for cached decoding
 
 The cached pilot reproduced every first-decision logit. Under teacher-forced SQuAD responses, the 32-query reader matched all **132 of 132** active top-one decisions across 4K and 8K. Full Flash matched **128 of 129**, with its sole disagreement at 8K below the reference confidence threshold. That 8K Flash cell missed the common fidelity gate. [Numerical pilot](RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)

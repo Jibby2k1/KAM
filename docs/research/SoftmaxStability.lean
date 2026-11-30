@@ -46,6 +46,27 @@ theorem appended_partition {I : Type*} [DecidableEq I] (original added : Finset 
     partition (original ∪ added) score = partition original score + partition added score := by
   exact Finset.sum_union disjoint
 
+/-- The coefficient of an attention segment can be computed from log partition
+    values without exponentiating either absolute log partition. -/
+theorem merge_mass_from_log_gap (left right : ℝ) :
+    Real.exp left / (Real.exp left + Real.exp right) =
+      1 / (1 + Real.exp (right - left)) := by
+  rw [Real.exp_sub]
+  field_simp [ne_of_gt (Real.exp_pos left), (by positivity : 0 < Real.exp left + Real.exp right).ne']
+
+/-- Two separately normalized disjoint reads combine with their exact partition weights. -/
+theorem merge_disjoint_normalized_reads {I : Type*} [DecidableEq I] (left right : Finset I)
+    (score value : I → ℝ) (separate : Disjoint left right) (hl : left.Nonempty) (hr : right.Nonempty) :
+    ((∑ i ∈ left ∪ right, Real.exp (score i) * value i) / partition (left ∪ right) score) =
+      (partition left score / (partition left score + partition right score)) *
+        ((∑ i ∈ left, Real.exp (score i) * value i) / partition left score) +
+      (partition right score / (partition left score + partition right score)) *
+        ((∑ i ∈ right, Real.exp (score i) * value i) / partition right score) := by
+  rw [Finset.sum_union separate, appended_partition left right score separate]
+  have lp := partition_positive left score hl
+  have rp := partition_positive right score hr
+  field_simp [lp.ne', rp.ne', (add_pos lp rp).ne']
+
 theorem remaining_mass_ratio {I : Type*} [DecidableEq I] (original added : Finset I) (score : I → ℝ)
     (disjoint : Disjoint original added) (nonempty : original.Nonempty) :
     1 - groupMass (original ∪ added) added score =

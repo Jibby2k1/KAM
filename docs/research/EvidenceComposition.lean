@@ -1,6 +1,8 @@
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Union
 import Mathlib.Data.List.Forall2
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 ### Exact finite evidence composition and a selective response rule
@@ -169,5 +171,37 @@ theorem local_ambiguity_can_have_unique_terminal :
     decide
   · apply (resolve_none_iff_nonunique _).mpr
     decide
+
+/-- The omitted route can move a binary endpoint posterior only within its remaining mass. -/
+theorem binary_route_marginal_interval (kept endpoint other : ℝ)
+    (mass : kept ≤ 1) (probability : 0 ≤ other ∧ other ≤ 1) :
+    kept * endpoint ≤ kept * endpoint + (1 - kept) * other ∧
+      kept * endpoint + (1 - kept) * other ≤ kept * endpoint + (1 - kept) := by
+  have weight : 0 ≤ 1 - kept := sub_nonneg.mpr mass
+  have lower := mul_nonneg weight probability.1
+  have upper := mul_le_mul_of_nonneg_left probability.2 weight
+  rw [mul_one] at upper
+  exact ⟨by linarith, by linarith⟩
+
+/-- A strict B decision is already determined exactly when the lower endpoint beats one half. -/
+theorem binary_route_always_right_iff (kept endpoint : ℝ) (mass : kept ≤ 1) :
+    (∀ other : ℝ, 0 ≤ other ∧ other ≤ 1 →
+        1 / 2 < kept * endpoint + (1 - kept) * other) ↔ 1 / 2 < kept * endpoint := by
+  constructor
+  · intro every
+    simpa using every 0 ⟨by norm_num, by norm_num⟩
+  · intro lower other valid
+    exact lt_of_lt_of_le lower (binary_route_marginal_interval kept endpoint other mass valid).1
+
+/-- A strict A decision is already determined exactly when the upper endpoint is below one half. -/
+theorem binary_route_always_left_iff (kept endpoint : ℝ) (mass : kept ≤ 1) :
+    (∀ other : ℝ, 0 ≤ other ∧ other ≤ 1 →
+        kept * endpoint + (1 - kept) * other < 1 / 2) ↔
+      kept * endpoint + (1 - kept) < 1 / 2 := by
+  constructor
+  · intro every
+    simpa using every 1 ⟨by norm_num, by norm_num⟩
+  · intro upper other valid
+    exact lt_of_le_of_lt (binary_route_marginal_interval kept endpoint other mass valid).2 upper
 
 end KAM.EvidenceComposition
