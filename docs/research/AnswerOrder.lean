@@ -60,4 +60,29 @@ theorem positive_mirrors_can_conflict :
     simp only [if_true] at h₁
     linarith
 
+/-- A common positive affine calibration preserves the mirrored ordering. -/
+theorem positive_affine_preserves_mirror (a b scale offset : ℝ) (positive : 0 < scale) :
+    scale * a + offset < scale * b + offset ↔ a < b := by
+  constructor
+  · intro result
+    by_contra h
+    have agree : scale * b ≤ scale * a := mul_le_mul_of_nonneg_left (le_of_not_gt h) positive.le
+    linarith
+  · intro h
+    have agree : scale * a < scale * b := mul_lt_mul_of_pos_left h positive
+    linarith
+
+/-- Replacing each margin with its hard choice can merge two opposite mirrored rankings. -/
+theorem hard_choices_can_erase_mirror :
+    ∃ a b c d : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ a < b ∧ d < c := by
+  exact ⟨1, 2, 2, 1, by norm_num⟩
+
+/-- Comparing two independently scored candidates reverses the margin under a swap. -/
+theorem pointwise_swap_reverses_margin (left right : ℝ) :
+    right - left = -(left - right) := by linarith
+
+/-- A shared score offset does not affect the independent-candidate margin. -/
+theorem pointwise_shared_offset_cancels (left right offset : ℝ) :
+    (left + offset) - (right + offset) = left - right := by linarith
+
 end KAM.AnswerOrder

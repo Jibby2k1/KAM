@@ -28,3 +28,16 @@ Each cell is the percentage of complete quartets, requiring correctness in both 
 Full Llama missed the accessibility gate. The names-only contrast gained **22.46 points [19.34, 25.68]** in HotpotQA and **17.87 [14.94, 20.90]** in 2Wiki, averaged over surfaces. Unseen grammar caused a much larger drop than unseen role terms in the compact prompt. The E5 second stage preserved every live names-only classification and tie. It recovered every oracle selection when given the resolved name printed in the passage. This is a diagnostic of two-way name-to-passage matching and explicitly authored assignments.
 
 With warm checkpoints and resident E5 passage keys, the two-stage path had p50 **85.6 ms** versus **196.4 ms** on HotpotQA and **85.4** versus **187.8 ms** on 2Wiki for 16 presentations. The paired median savings were **57.28%** and **56.09%**. These timings include the Llama tokenizer and live E5 query encoding. The full-passage score floor limits the interpretation of that speed comparison. Tokenization failed before scoring in the first two shards. The registered chat tokenizer repaired both without changing prompts, data, or gates. [Frozen scores and paired timings](../../results/nonlinear_qk_evidence_binding/contextual-summary.json) · [Original receipts](../../results/nonlinear_qk_evidence_binding/contextual-outcomes.json.gz) · [Scheduler record](../../results/nonlinear_qk_evidence_binding/contextual-scheduling.txt)
+
+## What changes when the margins are combined first?
+
+The primary result required two correct decisions. As a separate exploratory replay, change the order of operations. Give the two observed A/B scores their candidate-relative signs and average before taking the winner. This cancels a common additive slot offset. The score remains sensitive to changes in content interpretation across the two presentations.
+
+| Construction | HotpotQA familiar / both unfamiliar | 2Wiki familiar / both unfamiliar |
+| --- | ---: | ---: |
+| Full Llama, pool continuous scores | 70.31% / 46.88% | 83.20% / 51.56% |
+| Llama titles only, pool continuous scores | 95.31% / 75.00% | 97.27% / 76.17% |
+| Route per order to E5 before pooling | 67.58% / 47.66% | 58.98% / 49.61% |
+| Full Llama, cross-corpus constant correction | 3.91% / 0.00% | 2.34% / 0.00% |
+
+On the four surfaces jointly, pooled full-context scores beat the strict comparison by **58.20 points [54.00, 62.30]** on HotpotQA and **68.55 [64.84, 72.27]** on 2Wiki. On familiar wording, even a separate optimal constant per article pair could restore all four choices in only **11.72%** and **10.55%** of full-passage quartets. The intersection of the four acceptable offsets often vanishes. Removing the note left zero complete quartets even when pooling. Early hard routing to E5 erased part of the continuous evidence. A two-stage implementation can pool the Llama scores first and select a title once. Replay of the oracle lookup and strict decisions establishes the possible quality of that order of operations. That implementation has not been timed here. [Exploratory replay and intervals](../../results/nonlinear_qk_evidence_binding/contextual-mirror-audit.json) · [Answer-order proofs](AnswerOrder.lean) · [Fresh layout comparison](EVIDENCE_BINDING_PROMPT_LAYOUT.md)

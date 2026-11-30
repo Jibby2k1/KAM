@@ -203,6 +203,8 @@ With familiar grammar and role names, the matched affine and SiLU Q/K heads stil
 
 Untouched Llama 3 8B Instruct with full passages solved fewer than **1%** of complete binding quartets in all language conditions. In familiar grammar with familiar roles, supplying only titles raised it to **39.45%** on HotpotQA and **27.34%** on 2Wiki. E5 recovered **100%** given the annotated resolved title. A two-stage Llama name choice then E5 matched all live name-only choices and used **57.28%** and **56.09%** less paired median time than full-passage Llama on the two corpora. The full-context baseline failed the quality gate. [Mirrored contextual controls and timings](EVIDENCE_BINDING_CONTEXTUAL_CONTROL.md#hipergator-results)
 
+Pooling continuous A/B margins before choosing increased familiar full-passage completion to **70.31%** on HotpotQA and **83.20%** on 2Wiki. Pooling titles-only margins reached **95.31%** and **97.27%**. A constant offset fitted on the other corpus recovered **3.91%** and **2.34%** with full passages. This is an exploratory replay that takes both model scores. [Separate scoring policies and exact offset windows](EVIDENCE_BINDING_CONTEXTUAL_CONTROL.md#what-changes-when-the-margins-are-combined-first)
+
 ### Matched live-token training
 
 At 1.05 million tokens per run, the four live-token Llama adapters were evaluated on 98,304 PG-19 target tokens and 192 fresh HotpotQA questions. Endpoint retrieval requires correctness in both A/B orders.
