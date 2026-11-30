@@ -57,3 +57,29 @@ The native-only, joint, and pair-only heads achieved calibration native AUC of 0
 ## Projection folding microbenchmark
 
 With the locked joint weights and synthetic BF16 hidden states, the folded FP32 CPU readout took 3.06 µs per batch of four versus 39.11 µs for the two multiplies. It reduced readout weight storage from 524,416 to 16,384 bytes and the largest score difference across 4,096 states was 9.5e-07. This microbenchmark measures readout arithmetic. Full-reader timings are collected separately on HPG. [CPU timing receipt](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-fold-cpu.json) · [Reproduction code](../../scripts/benchmark_kam_qasper_probe_folding.py)
+
+## Fresh test results on HiPerGator
+
+All 18 test shards completed on RTX PRO 6000 GPUs. The test has 96 supported papers, 16 native unanswerable papers, and 44 edit pairs, each evaluated across the same three checkpoints. Timings are per four-paper batch with the same uncached decoder and a 24-token cap. Margin controls and the blend report quality from replay. [Scores, strata, and paired comparisons](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-outcomes.json.gz)
+
+| Reader | Supported F1 | Native abstention | Supported false abstention | First decision p50 / p95 | Complete generation p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Protected | 13.73 | 56.25% | 45.49% | 1,175 / 1,635 ms | 24.04 / 39.12 s |
+| 32-query Flash | 28.86 | 68.75% | 27.78% | 1,184 / 1,647 ms | 22.99 / 39.37 s |
+| 32-query Flash + joint probe | 28.86 | 68.75% | 27.78% | 1,182 / 1,649 ms | 22.99 / 39.36 s |
+| Full Flash | 30.28 | 64.58% | 20.83% | 1,258 / 1,824 ms | 24.39 / 43.64 s |
+| 32-query + shared margin | 26.99 | 72.92% | 30.90% | — | — |
+| 32-query + per-checkpoint margin | 28.72 | 70.83% | 28.82% | — | — |
+| 32-query + margin–probe blend | 27.26 | 77.08% | 31.25% | — | — |
+
+The calibration-selected probe made zero overrides and missed the native recovery target. It met the F1 guardrail at the no-override operating point. Computing it added a median paired **0.034%** to first-decision latency with a 95% interval of **[−0.021%, +0.096%]**. The probe arm's first decision was **6.18% faster than full Flash [4.70%, 7.97%]**. Its supported F1 difference versus full Flash was **−1.41 [−4.99, +1.93]** points, and versus protected it was **+15.14 [9.72, 20.76]** points.
+
+The evidence intervention changed a median of 129 tokens in each pair, with the sham edit a median of 158 tokens from the annotated support edit. The joint score ranked the removed view above the sham **51.52% [38.64%, 64.39%]** of the time with half credit for ties. The original first-token margin reached **70.08% [60.23%, 79.55%]** on the same pairs. The paired difference was **−18.56 percentage points [−31.06, −6.44]**, and the joint probe missed its evidence-sensitivity criterion. The direction in training was 79.57%. The very small optimization residual and the weak held-out result distinguish successful fitting from transfer to new papers. [Paired directions and length controls](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-controls.json)
+
+The exact retrospective shared-cutoff sweep required **2.91 F1 points** for the standalone probe to reach the five-point recovery target, compared with **3.09** for the original margin. Both could recover at most two of 48 native paper-checkpoint outcomes, or **4.17 percentage points**, within two F1 points. Pooled test native AUC was **0.748 for the probe, 0.793 for the margin, and 0.897 for prompt length alone**. Fifteen of 16 native papers and 16 of 96 supported papers were clipped. Within that clipped stratum, AUC was **0.808, 0.785, and 0.652** respectively. Full-paper native inference rests on one paper. The geometry controls qualify the pooled native ranking, while the matched edit pairs hold token count fixed.
+
+The frozen blend recovered **four additional native seed-paper outcomes across three distinct papers**, or **+8.33 percentage points [0.00, 18.75]** versus ordinary 32-query Flash. Supported F1 changed by **−1.60 points [−3.52, −0.25]**. It passed the five-point point estimate and missed both confidence guardrails. Three improved native papers give **3.61%** zero-recovery mass in the exact paper bootstrap, which accounts for the zero lower endpoint. Blend evidence direction was **63.64% [53.03%, 73.48%]**. [Locked blend replay](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-blend-summary.json)
+
+![Fresh QASPER evidence sensitivity and measured first-decision latency](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-test.png)
+
+Slurm accounting found a peak of two GPUs for this campaign under Bala and a shared peak of three when an unrelated L4 job started. The controller released one of our shards and disabled new Bala submissions. The remaining test work used other eligible allocations. [Slurm accounting and release order](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-scheduling.json)

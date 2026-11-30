@@ -575,3 +575,16 @@ An independently selected first-token cutoff was evaluated on 160 new papers wit
 The cutoff recovered **1.96 points [0.00, 4.90]** of native abstention and lost **0.77 F1 points [0.28, 1.47]**. Native recovery missed the five-point target. Even the retrospective sweep recovered **zero** additional correct abstentions at zero supported F1 loss and at most **3.92 points** within a two-point F1 loss. [Frozen cutoff and complete HPG result](QASPER_ABSTENTION_CALIBRATION.md#fresh-paper-results)
 
 Exact replay of the same HPG outcomes gives a **3.03-point F1 minimum** for one shared deterministic cutoff to reach the five-point abstention target. A shared cutoff mixture costs **1.51 F1 points in hindsight and in expectation**. Separate cutoffs selected on disjoint development papers recovered **3.92 points [0.98, 7.84]** for **0.81 F1 points** in exploratory test replay. [Exact bounds, Lean proof, and trade-off figure](QASPER_ABSTENTION_FRONTIER.md)
+
+### QASPER evidence sufficiency on fresh papers
+
+The 112-paper test used three frozen checkpoints, 96 supported answers, 16 native unanswerable papers, and 44 matched evidence-edit pairs.
+
+| Reader | Supported F1 | Native abstention | First decision p50 / p95 |
+| --- | ---: | ---: | ---: |
+| Protected | 13.73 | 56.25% | 1,175 / 1,635 ms |
+| 32-query Flash | 28.86 | 68.75% | 1,184 / 1,647 ms |
+| 32-query + joint probe | 28.86 | 68.75% | 1,182 / 1,649 ms |
+| Full Flash | 30.28 | 64.58% | 1,258 / 1,824 ms |
+
+The joint probe selected no override on disjoint calibration. On fresh paired edits, it ranked removal above sham **51.52% [38.64%, 64.39%]** versus **70.08% [60.23%, 79.55%]** for the original margin. The independently calibrated blend gained **8.33 abstention points [0.00, 18.75]** over ordinary 32-query Flash and lost **1.60 supported F1 points [0.25, 3.52]**. It missed the two confidence guardrails. [Full results, timing, interventions, and receipts](QASPER_EVIDENCE_SUFFICIENCY.md#fresh-test-results-on-hipergator)

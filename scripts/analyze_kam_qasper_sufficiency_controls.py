@@ -12,6 +12,7 @@ from analyze_kam_abstention_frontier import direct, native_bootstrap, prefixes
 from fit_kam_qasper_sufficiency import PROBE, WINDOW, collect, matrix
 from kam_math_kl_protocol import write_json
 from prepare_kam_qasper_sufficiency import NATIVE, SEEDS
+from summarize_kam_qasper_open_answer import contrasts
 
 
 def auc(values, native):
@@ -49,7 +50,7 @@ def fixed_panel_frontier(values, native, ordinary, f1):
 
 
 def report(work, manifest, choice):
-    cases, records, _, _, _, _, hashes = collect(work, manifest, "test", choice)
+    cases, records, edits, _, _, _, hashes = collect(work, manifest, "test", choice)
     native = np.array([r["cohort"] == NATIVE for r in cases])
     clipped = np.array([r["cropped"] for r in cases])
     length = np.array([r["input_tokens"] for r in cases])
@@ -76,6 +77,13 @@ def report(work, manifest, choice):
     ways = native_bootstrap(hist, n)
     total = n**n
     assert ways.get(0, 0) == hist.get(0, 0)**n
+    paired = [r for r in cases if "views_sha256" in r]
+    paired_labels = np.array([r["support_depth"] for r in paired])
+
+    def direction(suffix):
+        delta = np.array([[edits[seed][r["question_id"]]["removed"+suffix] -
+                           edits[seed][r["question_id"]]["sham"+suffix] for r in paired] for seed in SEEDS])
+        return (delta > 0).astype(float) + .5*(delta == 0)
 
     def quantile(q):
         cumulative = 0
@@ -89,6 +97,7 @@ def report(work, manifest, choice):
             "native_exact_bootstrap95": [quantile(Fraction(1, 40)), quantile(Fraction(39, 40))],
             "native_zero_recovery_resample_probability": float(Fraction(ways.get(0, 0), total)),
             "auc_diagnostic_by_crop": ranking,
+            "paired_edit_direction_probe_minus_marker": contrasts(direction("")-direction("_margin"), paired_labels),
             "retrospective_fixed_panel_frontiers": {k: fixed_panel_frontier(v, native, ordinary, f1)
                                                     for k, v in values.items()}}
 

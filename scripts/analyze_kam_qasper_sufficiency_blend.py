@@ -2,6 +2,7 @@
 """Lock and replay a single margin-plus-evidence score as a secondary diagnostic."""
 
 import argparse
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -67,9 +68,15 @@ def replay(work, manifest, primary_choice_path, blend_path):
     pair_delta = np.array([[r["removed_margin"] - r["sham_margin"] + alpha * (r["removed"] - r["sham"])
                             for r in p] for p in pairs])
     direction = (pair_delta > 0).astype(float) + .5*(pair_delta == 0)
+    recovered = (applied["abstained"][:, native] & ~base["abstained"][:, native]).sum(axis=0)
+    histogram = dict(Counter(map(int, recovered)))
     return {"protocol": blend["protocol"], "choice_sha256": digest(blend_path), "raw_sha256": hashes, "mode": mode,
             "native_delta_vs_common": contrasts((applied["abstained"].astype(float) - common["abstained"])[:, native], labels[native]),
             "f1_delta_vs_common": contrasts((applied["answer_f1"] - common["answer_f1"])[:, ~native], labels[~native]),
+            "native_delta_vs_window": contrasts((applied["abstained"].astype(float) - base["abstained"])[:, native], labels[native]),
+            "f1_delta_vs_window": contrasts((applied["answer_f1"] - base["answer_f1"])[:, ~native], labels[~native]),
+            "native_additional_per_paper_histogram": histogram,
+            "native_zero_recovery_bootstrap_probability": float((histogram.get(0, 0)/len(recovered))**len(recovered)),
             "edit_direction": contrasts(direction, np.array([r["support_depth"] for r in cases if "views_sha256" in r]))}
 
 
