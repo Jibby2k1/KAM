@@ -527,7 +527,7 @@ ResponseTailWindow.lean 3f7b90940b1d9889868d7f0e2b10e99221edc93d9d2f36807e8df4a6
 'KAM.ResponseTailWindow.dense_pairs_after_old_key_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.dense_pairs_join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.paired_prefix_reuse_work' depends on axioms: [propext, Classical.choice, Quot.sound]
-RevisionHistoryIndex.lean 7de26f2d99a1c71325c3fd8841224a9143cece104285fde63a5a48a62d72a21e
+RevisionHistoryIndex.lean cda751e2f6a5a409166ab12c779cd58724dab00f0fc48cbb889f2cb8cf13a565
 'KAM.RevisionHistoryIndex.slots_length' depends on axioms: [propext]
 'KAM.RevisionHistoryIndex.scan_append' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.earliest_prunes_iff' depends on axioms: [propext, Quot.sound]
@@ -549,6 +549,7 @@ RevisionHistoryIndex.lean 7de26f2d99a1c71325c3fd8841224a9143cece104285fde63a5a48
 'KAM.RevisionHistoryIndex.online_insert_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionHistoryIndex.block_lookup_eq_scan' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.split_block_lookup' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.release_clock_gap_two_rows' depends on axioms: [propext]
 AbstentionFrontier.lean 83ca63e8749f166503d48b63894b6779f3511a994c4959be26e8e6c4eb50adc0
 'KAM.AbstentionFrontier.selected_subset_of_cutoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AbstentionFrontier.higher_cutoff_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -573,6 +574,13 @@ PerplexityWindows.lean 96501dadf8bfe66897c323a5a310953771313dbaf246fbe397d74a175
 'KAM.PerplexityWindows.scored_target_exists_once' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.PerplexityWindows.history_bounded' depends on axioms: [propext, Quot.sound]
 'KAM.PerplexityWindows.predecessor_in_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+AspectCoverage.lean 5f4acd4fead5b9d509eb7edd21424cc28ee8aa7730e42aff6079206eaed65ef3
+'KAM.AspectCoverage.individual_gain_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AspectCoverage.individual_gain_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AspectCoverage.aspect_marginal_diminishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AspectCoverage.aspect_plus_relevance_diminishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AspectCoverage.greedy_deficit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.AspectCoverage.greedy_deficit_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 SufficiencyProbe.lean cfda23ea759b4b01033ee336aedb9d3243a91753c05ab1b2c14bd5f2aa8b0b41
 'KAM.SufficiencyProbe.logistic_slope_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SufficiencyProbe.affine_pair_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

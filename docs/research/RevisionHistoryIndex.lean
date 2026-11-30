@@ -469,4 +469,15 @@ theorem split_block_lookup (publication known : ℤ)
   simp only [block_lookup_eq_scan, List.flatten_append, List.flatten_cons]
   rw [← List.append_assoc (rows.take i) (rows.drop i), List.take_append_drop]
 
+/-- A newer committed revision can exist before its public arrival.
+    The hindsight commit view sees it, while the public snapshot still sees the previous row. -/
+theorem release_clock_gap_two_rows (earlier later : PublishedRow Payload) (cutoff : ℤ)
+    (oldCommit : earlier.publication ≤ cutoff) (oldArrival : earlier.arrival ≤ cutoff)
+    (newCommit : later.publication ≤ cutoff) (newAfter : cutoff < later.arrival) :
+    [later, earlier].findSome? (eligible cutoff later.arrival) = some later.value ∧
+      [later, earlier].findSome? (eligible cutoff cutoff) = some earlier.value := by
+  constructor
+  · simp [eligible, newCommit]
+  · simp [eligible, oldCommit, oldArrival, not_le_of_gt newAfter]
+
 end KAM.RevisionHistoryIndex

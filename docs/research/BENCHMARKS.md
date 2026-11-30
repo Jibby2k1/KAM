@@ -464,6 +464,8 @@ On the same 32 MuSiQue questions at 8K, physical prefix sharing matched **96/96*
 
 On separate 64-question HotpotQA and MuSiQue groups, guarded shared KV matched **128/128** pooled choices at each length and device and saved **47.10–49.23%** paired median time. The largest L4 4K error exceeded the calibration envelope. A separate custom Triton prefix-and-suffix scan passed its numerical checks and lost to the two-Flash implementation. [Independent fallback validation](GUARDED_SHARED_KV.md#independent-hipergator-results) · [Fused scan timing](FUSED_FORK_ATTENTION.md#microbenchmark-result)
 
+Fusing the two-Flash partition merge saved **10–29%** in its layer microbenchmark. In the full Llama continuation with resident prefix, savings fell to **1.01–2.45%**, below the 5% warm target. Keeping the native sigmoid preserved **5,120/5,120** A/B logits. The fused sigmoid changed one unique 8K L4 choice across its five repeats. [Full-model kernel attribution](FUSED_MERGE_FULL_MODEL.md#full-layer-hipergator-results)
+
 ## Natural QA and conversational memory
 
 **Answer EM** is the fraction of normalized answers that exactly match a reference. **Token F1** measures partial overlap with a reference answer. **Complete evidence** requires every support unit at the study's documented granularity. **Joint EM** here requires both answer EM and complete evidence. Official benchmark joint scores can use different support units and formulas. Counts below are baseline → comparison on the same cohort. A dash marks a metric without a comparable value in the scorecard.
@@ -487,6 +489,10 @@ On separate 64-question HotpotQA and MuSiQue groups, guarded shared KV matched *
 | TIME-Lite, wiki, 66 | Same comparison | **23 → 26** (34.85% → 39.39%) | — | — | — |
 
 ¹ TempReason evidence means the selected facts contain an accepted answer string. HotpotQA answer EM was totaled from the exactness flags in the [archived replay](../../results/nonlinear_retrieval_natural/conditioned_union_v1/replay.json.gz). LongMemEval-M F1 comes from its [numerical summary](../../results/nonlinear_retrieval_natural/longmemeval_m_reader_budget_v1/summary.json). MuSiQue ranges are across seeds. Its four-hop joint score was **0/160** for each seed in this comparison. HotpotQA joint EM gained **2.44 percentage points** (95% paired interval **+1.17 to +3.81**) overall and fell **1.56 points** (**−2.66 to −0.63**) on complete pools. Filling the missing QA F1 and official support metrics requires a scorer replay with the corresponding answer text and support units.
+
+### Scientific claim verification
+
+On the **300** labeled SciFact development claims, reciprocal-rank fusion recovered **90.75%** of annotated abstracts at top four with **3.03 ms** serial retrieval p50. On the same fused pools, joint evidence plus stance on 188 evidence claims was **51.42%** KAM, **51.06%** dot and **48.40%** untouched Llama. Three-way macro F1 was **49.62 / 49.81 / 50.15**. KAM's paired joint gain missed the three-point superiority gate. [Recall, abstention, verification, and oracle abstract controls](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
 ## Retrieval and structured memory
 
