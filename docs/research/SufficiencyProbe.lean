@@ -149,4 +149,23 @@ theorem fold_projection_into_readout {I J : Type*} (inputs : Finset I) (coords :
   simp_rw [Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
+noncomputable def directionWithHalfTies (insufficient sufficient : ℝ) : ℝ :=
+  if sufficient < insufficient then 1 else if insufficient < sufficient then 0 else 1 / 2
+
+/-- Matching the context and token count makes any deterministic geometry-only
+score tie across the two labels in the pair. -/
+theorem geometry_only_pair_tie {Context : Type*} (score : Context → ℕ → ℝ)
+    (c : Context) (n m : ℕ) (sameLength : n = m) :
+    directionWithHalfTies (score c n) (score c m) = 1 / 2 := by
+  simp [directionWithHalfTies, sameLength]
+
+theorem geometry_only_weighted_direction {I Context : Type*} (pairs : Finset I)
+    (score : Context → ℕ → ℝ) (context : I → Context) (insufficientLength sufficientLength : I → ℕ)
+    (sameLength : ∀ i, insufficientLength i = sufficientLength i)
+    (weights : I → ℝ) (total : ∑ i ∈ pairs, weights i = 1) :
+    (∑ i ∈ pairs, weights i * directionWithHalfTies
+      (score (context i) (insufficientLength i)) (score (context i) (sufficientLength i))) = 1 / 2 := by
+  simp only [sameLength, directionWithHalfTies, lt_irrefl, if_false]
+  rw [← Finset.sum_mul, total, one_mul]
+
 end KAM.SufficiencyProbe

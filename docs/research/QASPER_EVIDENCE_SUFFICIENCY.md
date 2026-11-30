@@ -82,7 +82,7 @@ The frozen blend recovered **four additional native seed-paper outcomes across t
 
 ![Fresh QASPER evidence sensitivity and measured first-decision latency](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-test.png)
 
-Slurm accounting found a peak of two GPUs for this campaign under Bala and a shared peak of three when an unrelated L4 job started. The controller released one of our shards and disabled new Bala submissions. The remaining test work used other eligible allocations. [Slurm accounting and release order](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-scheduling.json)
+Slurm accounting found a peak of two GPUs for this campaign under Bala and a shared peak of three for 42 seconds after an unrelated L4 job started. The controller released one of our shards and disabled new Bala submissions. The remaining test work used other eligible allocations. [Slurm accounting and release order](../../results/general_benchmarks_evidence_loss/qasper-sufficiency-scheduling.json)
 
 ## Paired-only test readout
 
