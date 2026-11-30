@@ -590,3 +590,7 @@ The 112-paper test used three frozen checkpoints, 96 supported answers, 16 nativ
 The joint probe selected no override on disjoint calibration. On fresh paired edits, it ranked removal above sham **51.52% [38.64%, 64.39%]** versus **70.08% [60.23%, 79.55%]** for the original margin. The independently calibrated blend gained **8.33 abstention points [0.00, 18.75]** over ordinary 32-query Flash and lost **1.60 supported F1 points [0.25, 3.52]**. It missed the two confidence guardrails. [Full results, timing, interventions, and receipts](QASPER_EVIDENCE_SUFFICIENCY.md#fresh-test-results-on-hipergator)
 
 The development-selected paired-only follow-up reached **67.42% [56.82%, 77.27%]** evidence direction, **15.91 points [6.82, 25.76]** above the joint probe and within the paired uncertainty of the original margin. Its locked operating point was no override. [Paired-only study and test frontier](QASPER_EVIDENCE_SUFFICIENCY.md#paired-only-test-readout)
+
+### SQuAD 2.0 exact-length transfer slice
+
+On 80 matched paragraphs across 34 articles, ordinary 32-query Flash reached **83.60 supported F1**, **70.42% supported EM**, and **49.58% native abstention**. The QASPER-locked shared margin reached **83.18 F1**, **70.00% EM**, and **53.33% native abstention**. It ranked answerability at **89.79% [84.23%, 94.77%]** by equal-weight article means. The paired-only score reached **75.65% [67.65%, 83.50%]**. [Controlled transfer, all policies, and GPU receipts](SQUAD_LENGTH_MATCHED_TRANSFER.md#hipergator-results)

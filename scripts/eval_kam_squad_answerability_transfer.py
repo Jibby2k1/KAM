@@ -143,28 +143,37 @@ def summarize(work):
         return np.array([[r[key] for r in rows] for rows in data])
 
     titles = np.array([r["title_sha256"] for r in manifest["pairs"]])
-    directions = {}
+    directions, pair_directions = {}, {}
     for key in SCORES:
         score = values(key)
         delta = score[:, 1::2] - score[:, ::2]
         direction = (delta > 0).astype(float) + .5*(delta == 0)
+        pair_directions[key] = direction
         directions[key] = article_ci(direction, titles) | {"range_by_seed": direction.mean(axis=1).tolist()}
 
     baseline_f1, baseline_em, baseline_abstain = (values(key) for key in ("f1", "em", "abstained"))
     policies = {"ordinary": (None, None), "shared_margin": ("original_margin", qasper["cutoffs"]["tail-32-margin"]["threshold"]),
                 "blend": ("margin_probe_blend", blend["choice"]["threshold"]),
                 "paired_only": ("paired_only", paired["locked_calibration_choice"]["threshold"])}
-    quality = {}
+    quality, outcomes = {}, {}
     for policy, (score, cutoff) in policies.items():
         selected = (values(score) >= cutoff) if cutoff is not None else np.zeros_like(baseline_abstain)
         rejected = baseline_abstain | selected
-        quality[policy] = {"supported_f1": float(np.where(selected, 0., baseline_f1)[:, ::2].mean()),
+        supported_f1 = np.where(selected, 0., baseline_f1)[:, ::2]
+        outcomes[policy] = supported_f1, rejected[:, 1::2]
+        quality[policy] = {"supported_f1": float(supported_f1.mean()),
                            "supported_em": float(np.where(selected, 0., baseline_em)[:, ::2].mean()),
                            "native_abstention": float(rejected[:, 1::2].mean()),
                            "supported_false_abstention": float(rejected[:, ::2].mean())}
+    policy_deltas = {policy: {"supported_f1": article_ci(f1-baseline_f1[:, ::2], titles),
+                              "native_abstention": article_ci(rejected.astype(float)-baseline_abstain[:, 1::2], titles)}
+                     for policy, (f1, rejected) in outcomes.items() if policy != "ordinary"}
+    ranking_delta = {k: article_ci(v-pair_directions["original_margin"], titles)
+                     for k, v in pair_directions.items() if k != "original_margin"}
     return {"protocol": PROTOCOL, "manifest_sha256": digest(path), "raw_sha256": hashes,
             "pairs": len(titles), "articles": len(set(titles)), "geometry_paired_direction": .5,
-            "readout_direction": directions, "quality_zero_shot": quality}
+            "readout_direction": directions, "direction_delta_vs_margin": ranking_delta,
+            "quality_zero_shot": quality, "quality_delta_vs_ordinary": policy_deltas}
 
 
 if __name__ == "__main__":
