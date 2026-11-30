@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Data.Fintype.Card
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 ## Evidence loss across several positive spans
@@ -75,5 +78,48 @@ theorem balanced_loss_span_floor {I : Type*} (spans : Finset I) (weight mass : I
   calc
     _ ≤ Real.exp (Real.log (mass j)) := Real.exp_le_exp.mpr (by linarith)
     _ = _ := Real.exp_log (bounded j member).1
+
+noncomputable def twoSpanWeights (k : ℕ) : Sum (Fin k) (Fin (k+1)) → ℝ :=
+  Sum.elim (fun _ => 1 / (2 * (k : ℝ))) (fun _ => 1 / (2 * ((k : ℝ)+1)))
+
+/-- Two disjoint evidence spans can each have one half of the full soft mass. -/
+theorem equal_soft_mass_at_any_budget (k : ℕ) (positive : 0 < k) :
+    (∑ i : Fin k, twoSpanWeights k (Sum.inl i)) = 1/2 ∧
+    (∑ i : Fin (k+1), twoSpanWeights k (Sum.inr i)) = 1/2 := by
+  have kr : 0 < (k : ℝ) := by exact_mod_cast positive
+  have next : 0 < (k : ℝ) + 1 := by positivity
+  constructor
+  · simp only [twoSpanWeights, Sum.elim_inl, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  · simp only [twoSpanWeights, Sum.elim_inr, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+    field_simp
+
+/-- Even with equal full span mass, the strict top-k can omit the entire second span. -/
+theorem equal_soft_mass_can_miss_a_span_after_topk (k : ℕ) (positive : 0 < k) :
+    ∃ keep : Finset (Sum (Fin k) (Fin (k+1))), keep.card = k ∧
+      (∀ j : Fin (k+1), Sum.inr j ∉ keep) ∧
+      (∀ i ∈ keep, ∀ j ∉ keep, twoSpanWeights k j < twoSpanWeights k i) := by
+  classical
+  let left : Fin k ↪ Sum (Fin k) (Fin (k+1)) := ⟨Sum.inl, Sum.inl_injective⟩
+  let keep := Finset.univ.map left
+  use keep
+  constructor
+  · simp [keep]
+  constructor
+  · intro j h
+    obtain ⟨i, _, hi⟩ := Finset.mem_map.mp h
+    cases hi
+  · intro i hi j hj
+    obtain ⟨a, _, ha⟩ := Finset.mem_map.mp hi
+    subst i
+    rcases j with b | b
+    · exfalso
+      exact hj (Finset.mem_map.mpr ⟨b, Finset.mem_univ b, rfl⟩)
+    · have kr : 0 < (k : ℝ) := by exact_mod_cast positive
+      change 1 / (2 * ((k : ℝ)+1)) < 1 / (2 * (k : ℝ))
+      apply (div_lt_div_iff₀ (by positivity : 0 < 2 * ((k : ℝ)+1))
+        (by positivity : 0 < 2 * (k : ℝ))).mpr
+      linarith
 
 end KAM.SpanBalance

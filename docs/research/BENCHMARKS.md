@@ -1,8 +1,25 @@
 # KAM benchmark scorecard
 
-November 28, 2026 · [Long-context research handoff](../../reports/long_context_nov28/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+November 30, 2026 · [Current research handoff](../../reports/evidence_sufficiency_nov30/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
+
+## Matched Llama 3 benchmark results
+
+KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)
+
+| Benchmark | Metric | Untouched Llama | KAM | Dot | Items |
+|---|---|---:|---:|---:|---:|
+| [HumanEval](#intermediate-kl-at-the-lower-learning-rate) | Pass@1 ↑ | 47.56% | 52.03% | 50.00% | 164 |
+| [MBPP](#intermediate-kl-at-the-lower-learning-rate) | Pass@1 ↑ | 49.20% | 48.33% | 48.93% | 500 |
+| [GPQA Diamond](#intermediate-kl-at-the-lower-learning-rate) | Accuracy ↑ | 29.80% | 27.95% | 30.81% | 198 |
+| [MMLU](#intermediate-kl-at-the-lower-learning-rate) | Accuracy ↑ | 61.19% | 61.40% | 60.57% | 14,042 |
+| [GSM8K](#intermediate-kl-at-the-lower-learning-rate) | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 1,319 |
+| [MATH-500](FULL_MATH500.md#results) | Shared mathematical equivalence ↑ | 29.40% | 27.67% | 28.13% | 500 |
+| [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
+| [SciFact](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results) | Three-way macro F1 ↑ | 50.15 | 49.62 | 49.81 | 300 |
+
+The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Full WikiText gives a consistent perplexity advantage to dot over fixed-memory KAM. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
 ## General model benchmarks
 
@@ -464,6 +481,8 @@ On the same 32 MuSiQue questions at 8K, physical prefix sharing matched **96/96*
 
 On separate 64-question HotpotQA and MuSiQue groups, guarded shared KV matched **128/128** pooled choices at each length and device and saved **47.10–49.23%** paired median time. The largest L4 4K error exceeded the calibration envelope. A separate custom Triton prefix-and-suffix scan passed its numerical checks and lost to the two-Flash implementation. [Independent fallback validation](GUARDED_SHARED_KV.md#independent-hipergator-results) · [Fused scan timing](FUSED_FORK_ATTENTION.md#microbenchmark-result)
 
+With four rotations on **146** native QuALITY questions, physical prefix sharing matched all pooled decisions on RTX and L4. Paired medians fell **71–74%**. On blind requests above 4K, p95 rose from **1,681 to 1,966 ms** on RTX and **10,662 to 12,429 ms** on L4 because close scores reran Flash. [Native decisions, time distribution, and allocation](QUALITY_FOUR_BRANCH.md#exact-decisions-and-measured-tail-costs-on-hipergator)
+
 Fusing the two-Flash partition merge saved **10–29%** in its layer microbenchmark. In the full Llama continuation with resident prefix, savings fell to **1.01–2.45%**, below the 5% warm target. Keeping the native sigmoid preserved **5,120/5,120** A/B logits. The fused sigmoid changed one unique 8K L4 choice across its five repeats. [Full-model kernel attribution](FUSED_MERGE_FULL_MODEL.md#full-layer-hipergator-results)
 
 ## Natural QA and conversational memory
@@ -494,9 +513,15 @@ Fusing the two-Flash partition merge saved **10–29%** in its layer microbenchm
 
 On the **300** labeled SciFact development claims, reciprocal-rank fusion recovered **90.75%** of annotated abstracts at top four with **3.03 ms** serial retrieval p50. On the same fused pools, joint evidence plus stance on 188 evidence claims was **51.42%** KAM, **51.06%** dot and **48.40%** untouched Llama. Three-way macro F1 was **49.62 / 49.81 / 50.15**. KAM's paired joint gain missed the three-point superiority gate. [Recall, abstention, verification, and oracle abstract controls](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
+On **182** matched evidence-bearing SciFact claims, masking the annotated rationale instead of the same number of nearby nonrationale tokens reduced the correct stance log odds by **2.19** nats for KAM and **1.83** for dot. With the rationale supplied directly, contradiction accuracy was **19.13%** and **19.67%**. [Position and token-budget controlled comparison](SCIFACT_RATIONALE.md#matched-evidence-removal-results)
+
 On all **289,075** WikiText-103 targets, forcing top-four inference on soft-trained weights increased perplexity **0.64%**. Switching top-four-trained weights back to soft increased it **2.14%**. The usual train-and-serve comparison still favored top four by **0.22%**, and mirrored HotpotQA and MuSiQue had no positive diagonal effect. [Frozen train–inference crossover](LIVE_SELECTOR_TRAIN_INFERENCE.md#fixed-weight-crossover-results)
 
 On **59** original multi-span QMSum questions, additive and greedy dense selection recovered **17.10% and 16.92%** of the least-covered span at a fixed 2,048-token budget. They scored **24.92 and 25.14 ROUGE-L**. An annotated selector at the same budget reached **83.32%** and **27.44**, respectively. [Native multi-span retrieval, summary quality, and latency](QMSUM_ASPECT_COVERAGE.md#held-out-multiple-span-results)
+
+On **49** held-out multi-span QMSum queries, supervised span balancing reached **30.93%** minimum-span recovery versus **27.92%** from matched pooled training and **32.16%** from frozen full-query E5. The paired balanced–pooled gain missed the five-point gate. [Author-annotated publisher test](QMSUM_SUPERVISED_SPAN_BALANCE.md#locked-publisher-panel-outcomes)
+
+On **112** real Mathlib declaration addresses, KAM and dot scored **2.68% and 1.49%** on paired absolute commit/publication choices and **0%** under relative wording. Keeping only the two versions at the correct address moved either score by **0.30 points**. Typed eligibility reached **100%** with explicit query fields. [Publication timestamp and edition failure decomposition](MATHLIB_RELEASE_CLOCKS.md#matched-results-on-112-declaration-addresses)
 
 ## Retrieval and structured memory
 

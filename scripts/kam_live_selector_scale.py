@@ -170,7 +170,7 @@ def evaluate(work,root,old,index,split):
         selection=digest(stage)
     records={0:pin["adapter_sha256"],**{r["step"]:r["checkpoint_sha256"] for r in fit_info["history"]}}
     result={}
-    with torch.inference_mode(),sdpa_kernel(SDPBackend.FLASH_ATTENTION),mixed_precision():
+    with torch.inference_mode(),sdpa_kernel(SDPBackend.FLASH_ATTENTION):
         for step in options:
             artifact=checkpoint(work,old,name,step)
             assert digest(artifact)==records[step]
@@ -178,19 +178,27 @@ def evaluate(work,root,old,index,split):
             assert saved["step"]==(step or 64)
             stack.modules.load_state_dict(saved["adapter"])
             stack.modules.eval()
+            state_hash=fingerprint(stack.modules.state_dict())
+            assert state_hash==fingerprint(saved["adapter"])
             scores=[]
             torch.cuda.synchronize()
             began=perf_counter()
-            for at in range(0,len(data),BATCH):
-                packed=data[at:at+BATCH].long()
-                hidden=model.model(input_ids=packed[:,:-1],use_cache=False).last_hidden_state[:,-TARGETS:]
-                nll=F.cross_entropy(model.lm_head(hidden).float().transpose(1,2),packed[:,-TARGETS:],reduction="none")
-                scores.extend(nll.double().sum(dim=-1).tolist())
+            # Exit autocast before loading another checkpoint. Its cache stores
+            # reduced-precision copies keyed by the same parameter objects.
+            with mixed_precision():
+                for at in range(0,len(data),BATCH):
+                    packed=data[at:at+BATCH].long()
+                    hidden=model.model(input_ids=packed[:,:-1],use_cache=False).last_hidden_state[:,-TARGETS:]
+                    nll=F.cross_entropy(model.lm_head(hidden).float().transpose(1,2),packed[:,-TARGETS:],reduction="none")
+                    scores.extend(nll.double().sum(dim=-1).tolist())
             nll=np.asarray(scores)
             assert len(nll)==len(data) and np.isfinite(nll).all()
             result[str(step)]={"nll_by_book":np.bincount(groups,weights=nll,minlength=len(books)).tolist(),
-                "checkpoint_sha256":records[step],"seconds":perf_counter()-began}
+                "checkpoint_sha256":records[step],"state_sha256":state_hash,"seconds":perf_counter()-began}
             print(name,split,step,float(nll.sum()/(len(data)*TARGETS)),flush=True)
+    if split=="validation":
+        assert len({r["state_sha256"] for r in result.values()})==len(options)
+        assert len({tuple(r["nll_by_book"]) for r in result.values()})>1,"Validation readouts did not change between fits"
     write_json(work/f"scale-{split}-{name}.json",{"protocol":PROTOCOL,"gpu":GPU,"seed":seed,"arm":arm,
         "manifest_sha256":digest(lock),"source_sha256":digest(SOURCE),"fit_sha256":digest(fit_path),
         "selection_sha256":selection,"targets":len(data)*TARGETS,"results":result})
@@ -214,6 +222,10 @@ def collect(work,split):
         assert d["selection_sha256"]==(digest(work/"scale-validation-selection.json") if split=="test" else None)
         archive[path.stem]=digest(path)
         checked={step:np.asarray(r["nll_by_book"]) for step,r in d["results"].items()}
+        assert all("state_sha256" in r for r in d["results"].values())
+        if split=="validation":
+            assert len({r["state_sha256"] for r in d["results"].values()})==len(CHECKPOINTS)
+            assert any(not np.array_equal(v,checked["0"]) for v in checked.values())
         assert all(v.shape==counts.shape and np.isfinite(v).all() and np.all(v[counts==0]==0) for v in checked.values())
         all_scores[seed,arm]={step:v[counts>0] for step,v in checked.items()}
     for seed in SEEDS:
