@@ -94,4 +94,43 @@ theorem identical_relevance_can_miss_step :
   refine ⟨{0,1,2},[{0,1},{2}],[0,2],[0,1],?_⟩
   decide
 
+
+/-- If each step has a witness in the pool, one can cover all steps with at most
+one selected document per step. Several steps can use the same witness. -/
+theorem witness_subset_covers_steps {Step Doc : Type*} [DecidableEq Step] [DecidableEq Doc]
+    (steps : Finset Step) (pool : Finset Doc) (support : Step → Finset Doc)
+    (hit : ∀ i ∈ steps, ∃ d ∈ pool, d ∈ support i) :
+    ∃ selected : Finset Doc, selected ⊆ pool ∧ selected.card ≤ steps.card ∧
+      ∀ i ∈ steps, ∃ d ∈ selected, d ∈ support i := by
+  classical
+  let pick (i : {s // s ∈ steps}) := Classical.choose (hit i.1 i.2)
+  let selected := Finset.univ.image pick
+  refine ⟨selected, ?_, ?_, ?_⟩
+  · intro d hd
+    obtain ⟨i, _, equal⟩ := Finset.mem_image.mp hd
+    exact equal ▸ (Classical.choose_spec (hit i.1 i.2)).1
+  · calc
+      selected.card ≤ (Finset.univ : Finset {s // s ∈ steps}).card := Finset.card_image_le
+      _ = steps.card := by simp
+  · intro i hi
+    let x : {s // s ∈ steps} := ⟨i, hi⟩
+    exact ⟨pick x, Finset.mem_image.mpr ⟨x, Finset.mem_univ _, rfl⟩,
+      (Classical.choose_spec (hit i hi)).2⟩
+
+/-- For a budget no smaller than the number of steps, the presence of one
+witness per step in the pool is the exact limit of an oracle reranker. -/
+theorem oracle_cover_iff_pool_witnesses {Step Doc : Type*} [DecidableEq Step] [DecidableEq Doc]
+    (steps : Finset Step) (pool : Finset Doc) (support : Step → Finset Doc) (budget : ℕ)
+    (enough : steps.card ≤ budget) :
+    (∃ selected : Finset Doc, selected ⊆ pool ∧ selected.card ≤ budget ∧
+       ∀ i ∈ steps, ∃ d ∈ selected, d ∈ support i) ↔
+      ∀ i ∈ steps, ∃ d ∈ pool, d ∈ support i := by
+  constructor
+  · rintro ⟨selected, sub, _, hit⟩ i hi
+    obtain ⟨d, member, evidence⟩ := hit i hi
+    exact ⟨d, sub member, evidence⟩
+  · intro hit
+    obtain ⟨selected, sub, size, cover⟩ := witness_subset_covers_steps steps pool support hit
+    exact ⟨selected, sub, size.trans enough, cover⟩
+
 end KAM.AspectCoverage
