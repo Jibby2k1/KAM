@@ -25,14 +25,20 @@ class RaggedWindowCache(RaggedAttention):
         batch = len(plan.ends)
         self.rows = torch.arange(batch,device=device)
         self.query_cu = torch.arange(batch+1,device=device,dtype=torch.int32)
+        self.prepare_capacity(plan,device,batch)
+
+    def prepare_capacity(self, plan, device, batch):
         self.indices = torch.arange(batch*plan.physical_width,device=device).view(batch,plan.physical_width)
 
     def advance(self, positions, stops):
         assert len(stops) == len(self.plan.ends) and positions.shape == (len(stops),)
         assert all(0 < stop <= end for stop,end in zip(stops,self.plan.ends,strict=True))
         self.positions = positions
+        self.prepare_prefix(stops)
+
+    def prepare_prefix(self, stops):
         self.key_indices = torch.cat([self.indices[row,:end] for row,end in enumerate(stops)])
-        self.key_cu = torch.tensor([0,*accumulate(stops)],device=positions.device,dtype=torch.int32)
+        self.key_cu = torch.tensor([0,*accumulate(stops)],device=self.positions.device,dtype=torch.int32)
         self.key_max = max(stops)
 
     def forward(self, module, q, k, v, mask, dropout=0., scaling=None, **kwargs):
@@ -45,11 +51,29 @@ class RaggedWindowCache(RaggedAttention):
         keys, values = self.cache[layer]
         keys[self.rows,self.positions] = k[:,:,0]
         values[self.rows,self.positions] = v[:,:,0]
-        out = torch.ops.aten._flash_attention_forward.default(
-            q[:,:,0].contiguous(),keys.flatten(0,1).index_select(0,self.key_indices),
+        return self.read_prefix(q[:,:,0].contiguous(),keys,values,scaling)[:,None],None
+
+    def read_prefix(self, q, keys, values, scaling):
+        return torch.ops.aten._flash_attention_forward.default(
+            q,keys.flatten(0,1).index_select(0,self.key_indices),
             values.flatten(0,1).index_select(0,self.key_indices),self.query_cu,self.key_cu,1,self.key_max,
             0.,True,False,scale=scaling)[0]
-        return out[:,None],None
+
+
+class StaticRaggedWindowCache(RaggedWindowCache):
+    """Use the same physical batch layout with independent logical prefix lengths."""
+
+    def prepare_capacity(self, plan, device, batch):
+        self.key_cu = self.query_cu * plan.physical_width
+
+    def prepare_prefix(self, stops):
+        self.used_lengths = self.positions.to(torch.int32) + 1
+        self.key_max = max(stops)
+
+    def read_prefix(self, q, keys, values, scaling):
+        return torch.ops.aten._flash_attention_forward.default(
+            q,keys.flatten(0,1),values.flatten(0,1),self.query_cu,self.key_cu,1,self.key_max,
+            0.,True,False,scale=scaling,seqused_k=self.used_lengths)[0]
 
 
 class RaggedCachedAdapters(CachedAdapters):

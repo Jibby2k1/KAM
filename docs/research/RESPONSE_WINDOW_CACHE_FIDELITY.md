@@ -44,3 +44,7 @@ On NVIDIA L4 with PyTorch 2.8.0+cu128, all twelve comparisons matched bitwise an
 | 8,192 | 1,243.78 µs | 426.62 µs | 96.29 MiB |
 
 The single-layer reduction was **76.7% at 4K** and **65.7% at 8K**. First-decision and full-generation comparisons must still account for full-width prefill, cache construction, adapter reads, and projection arithmetic. The RTX PRO 6000 component jobs were submitted separately.
+
+### Closed-loop native QASPER on L4
+
+Use the 16 shorter cases in the frozen ragged QASPER check, with input prompts up to 4,096 tokens and batch size four. Compare uncached repeated prefill, gathered-prefix caching, and the static buffer on all three frozen checkpoints. Each reader generates from its own feedback to EOS or 24 tokens. Rotate the timing order and include cache capture in first-decision and total generation latencies. Report exact output agreement, publisher F1 and EM, native abstention, peak allocated bytes, and p50/p95 timings. The subset contains one native unanswerable paper, which makes fidelity its primary purpose. Require all 48 outputs and every first-decision logit to match, and a median generation reduction of at least 25% versus the uncached reference, before calling this a validated speedup. The wider RTX PRO 6000 check uses its own committed comparison. [Frozen ragged QASPER cases](../../results/general_benchmarks_evidence_loss/qasper-ragged-cache-manifest.json) · [Closed-loop runner](../../scripts/eval_kam_ragged_window_cache.py)
