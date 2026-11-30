@@ -102,6 +102,13 @@ output { font-weight: 650; }
 .number { text-align: right; }
 button { cursor: pointer; width: max-content; margin-top: .45rem; font-size: .9rem; }
 .binding-presets { display: flex; flex-wrap: wrap; gap: .5rem; }
+.route-spectrum { margin: 1rem .25rem .5rem; }
+.route-axis { position: relative; height: .8rem; background: var(--line); border-radius: 1rem; }
+#route-span, #route-probability, .route-threshold { position: absolute; display: block; }
+#route-span { height: 100%; background: var(--link); border-radius: 1rem; opacity: .6; }
+.route-threshold { left: 50%; top: -.28rem; bottom: -.28rem; border-left: 2px dashed var(--ink); }
+#route-probability { height: .85rem; width: .85rem; margin-top: -.025rem; border-radius: 50%; background: var(--ink); border: 2px solid var(--panel); transform: translateX(-50%); }
+.route-labels { display: flex; justify-content: space-between; width: 100%; margin-top: .45rem; font-size: .83rem; color: var(--muted); }
 .cutoff { max-width: 24rem; }
 .choice { color: var(--success); font-weight: 650; margin: .65rem 0; }
 .steps { padding-left: 1.4rem; }

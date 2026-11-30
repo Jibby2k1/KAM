@@ -298,6 +298,36 @@ function initBinding(lab) {
   lab.hidden = false;
 }
 
+function initRouteCertificate(lab) {
+  const sliders = Array.from(lab.querySelectorAll('input[type="range"]'));
+  const range = document.getElementById('route-span');
+  const probability = document.getElementById('route-probability');
+  const result = document.getElementById('route-reading');
+  const percent = value => `${Number((value / 100).toFixed(2))}%`;
+
+  function render() {
+    const [weight, first, other] = sliders.map(input => {
+      const value = Number(input.value);
+      lab.querySelector(`output[for="${input.id}"]`).value = `${value}%`;
+      return value;
+    });
+    // Products of integer percentages have denominator 10,000.
+    const low = weight * first;
+    const high = low + (100 - weight) * 100;
+    const chosen = low + (100 - weight) * other;
+    range.style.left = percent(low);
+    range.style.width = percent(high - low);
+    probability.style.left = percent(chosen);
+    const conclusion = low > 5000 ? 'Endpoint B is already determined.'
+      : high < 5000 ? 'Endpoint A is already determined.' : 'Read the other path to settle the choice.';
+    result.textContent = `Possible B score ${percent(low)}–${percent(high)}. ${conclusion} Revealed B score ${percent(chosen)}.`;
+  }
+
+  for (const input of sliders) input.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
 const arrivalLab = document.getElementById('arrival-lab');
@@ -314,6 +344,8 @@ const massLab = document.getElementById('mass-lab');
 if (massLab) initRetainedMass(massLab);
 const bindingLab = document.getElementById('binding-lab');
 if (bindingLab) initBinding(bindingLab);
+const routeLab = document.getElementById('route-lab');
+if (routeLab) initRouteCertificate(routeLab);
 
 if (document.getElementById('outline')) {
   const oldLinks = {

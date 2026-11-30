@@ -137,6 +137,26 @@
       </div>
       <p>The proof applies when the representation supplies separate additive coordinates for the two cues. On two 512-quartet holdouts made from HotpotQA and 2Wiki articles, all tested frozen-E5 Q/K heads solved fewer than 0.2% of complete quartets. An unrestricted bilinear score could fit all training quartets at low regularization and scored zero complete quartets on both holdouts. The representation and the learning problem matter alongside the score's capacity. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EvidenceBinding.lean">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results">Five-seed results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EVIDENCE_BINDING_BILINEAR_CAPACITY.md">Capacity comparison</a></p>
     </section>
+    <section id="route-certificate">
+      <h2>When is one route enough?</h2>
+      <p>A first read assigns a weight <var>p</var> to one possible path. Following that path gives probability <var>r</var> to endpoint B. The other path has weight 1 − <var>p</var> and an unknown conditional probability <var>u</var>. The weighted score for B can move only within the unused weight.</p>
+      <div class="equation"><span><var>P</var>(B) = <var>pr</var> + (1 − <var>p</var>)<var>u</var> ∈ [<var>pr</var>, <var>pr</var> + 1 − <var>p</var>]</span></div>
+      <p>With <var>p</var> = .75 and <var>r</var> = .80, the smallest possible score is .75 × .80 = .60. The largest is .60 + .25 = .85. Both are above .50, so every permitted second score still selects B. If the range touches .50, the other path can change the decision or create a tie.</p>
+      <div id="route-lab" class="lab" aria-labelledby="route-lab-title" hidden>
+        <h3 id="route-lab-title">Check the outcome before reading both paths</h3>
+        <div class="controls">
+          <label class="control">Weight of the first path <output for="route-weight">75%</output><input id="route-weight" type="range" min="0" max="100" value="75"></label>
+          <label class="control">First path's probability for B <output for="route-first">80%</output><input id="route-first" type="range" min="0" max="100" value="80"></label>
+          <label class="control">Reveal the other path's probability for B <output for="route-other">50%</output><input id="route-other" type="range" min="0" max="100" value="50"></label>
+        </div>
+        <div class="route-spectrum" aria-hidden="true">
+          <div class="route-axis"><span id="route-span"></span><span class="route-threshold"></span><span id="route-probability"></span></div>
+          <div class="route-labels"><span>0% · A</span><span>50% · Tie</span><span>B · 100%</span></div>
+        </div>
+        <p id="route-reading" role="status">Possible B score 60–85%. Endpoint B is already determined. Revealed score 72.5%.</p>
+      </div>
+      <p>The guarantee concerns the same weighted mixture. It depends on having all eligible paths in the mixture and both scores between zero and one. An endpoint can be fixed even while the best supporting path changes. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EvidenceComposition.lean">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NATIVE_LATENT_ROUTE_MIXTURE.md">Natural evidence comparison</a></p>
+    </section>
     <section id="sparse-prefill">
       <h2>What does reading four values save?</h2>
       <p>To select the four highest-scoring keys exactly, a query at position <var>t</var> scores all <var>t</var> eligible keys. At 4,096 tokens, causal prefill therefore computes 4,096 × 4,097 ÷ 2 = 8,390,656 eligible scores per head. Gathering four values per query brings the number of value slots read down to at most 16,384. The score scan remains quadratic in context length.</p>
@@ -271,6 +291,7 @@
       <a href="#derive">Derive the coverage bound</a>
       <a href="#cohort-lab">Compare by cohort</a>
       <a href="#binding">Bind a request to an assignment</a>
+      <a href="#route-certificate">Check one-route decisions</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
       <a href="#document-layout">Compare document layouts</a>
