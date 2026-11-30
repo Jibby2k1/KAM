@@ -20,6 +20,28 @@ The primary in-domain policy contrast is the paired-only score versus the equiva
 
 On the 72 calibration pairs, the ordinary reader scored **58.52 supported F1** and abstained on **72.22%** of native-null prompts. The joint score recovered **two of 216** native checkpoint–article outcomes at zero measured supported F1 loss. The original margin, paired-only head, and blend each selected no override under the fixed budgets. The HPG CPU lock completed at **10:54:57 PM Eastern**, before the controller opened the test input at **10:55:14 PM**. The calibrated policies and their nine input hashes exactly matched an independent workstation replay. [Locked cutoffs](../../results/general_benchmarks_evidence_loss/nq-full-context-calibration-choice.json) · [CPU lock receipt](../../results/general_benchmarks_evidence_loss/nq-full-context-calibration-release.json) · [GPU calibration outcomes](../../results/general_benchmarks_evidence_loss/nq-full-context-calibration-outcomes.json.gz)
 
+## Full-context HiPerGator test results
+
+All 12 RTX PRO 6000 test jobs completed on the 96 frozen pairs of distinct articles. These are normalized generative text F1 and EM using the pinned SQuAD text comparison functions. Intervals resample the full matched pair and keep all three checkpoint outcomes together. [Test summary and depth strata](../../results/general_benchmarks_evidence_loss/nq-full-context-test-summary.json) · [Verified GPU receipts](../../results/general_benchmarks_evidence_loss/nq-full-context-test-outcomes.json.gz) · [Holdout release receipt](../../results/general_benchmarks_evidence_loss/nq-full-context-test-release.json)
+
+| Frozen answerability score | Pair direction with half-credit ties | 2K–4K | 4K–8K |
+| --- | ---: | ---: | ---: |
+| First-token margin | 85.24% [79.34%, 90.62%] | 87.85% | 82.64% |
+| QASPER joint probe | 71.88% [64.24%, 79.17%] | 78.47% | 65.28% |
+| QASPER paired-only probe | 67.71% [59.03%, 76.04%] | 78.47% | 56.94% |
+| QASPER margin–probe blend | 85.76% [79.51%, 91.32%] | 88.19% | 83.33% |
+
+The existing margin exceeded the label-free lexical control by **23.78 points [12.67, 34.72]** on the same pairs. The joint and paired-only probes trailed the existing margin by **13.37 [4.51, 22.05]** and **17.53 [7.64, 27.43]** points. Their paired comparisons with BM25 included zero. The blend improved ordering by **0.52 points [−3.82, +5.03]**. The weaker standalone probe directions in the longer band are descriptive differences across disjoint article pairs.
+
+| 32-query Flash policy | Supported F1 | Supported EM | Native abstention | Supported false abstention |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary | 64.25 | 49.65% | 68.40% | 16.32% |
+| QASPER shared margin cutoff | 62.26 | 47.92% | 70.83% | 20.14% |
+| QASPER margin–probe blend cutoff | 62.51 | 47.92% | 72.22% | 18.75% |
+| Natural Questions joint-probe cutoff | 64.25 | 49.65% | 68.75% | 16.32% |
+
+The QASPER blend gained **3.82 native abstention points [1.74, 5.90]** on the new domain, with **1.74 supported F1 points lost [0.35, 3.47]**. It fell below the five-point recovery target and missed the F1 confidence guardrail. The independently selected Natural Questions joint cutoff recovered **one of 288** test checkpoint–article outcomes for **+0.35 points [0.00, 1.04]** at zero measured supported F1 loss. The Natural Questions paired-only endpoint was tied with the calibrated original margin, with both selecting no override. Ordinary B4 latency was **916 / 1,590 ms** at the first decision and **6.40 / 28.57 s** for complete uncached generation at p50/p95. All cutoff variants were replayed for quality. [In-domain operating point and gates](../../results/general_benchmarks_evidence_loss/nq-full-context-in-domain-summary.json) · [Slurm submissions](../../results/general_benchmarks_evidence_loss/nq-full-context-test-scheduling.json)
+
 ## Lexical control
 
 Use normalized lexical overlap as a separate answerability signal. Partition article bodies into 128-term windows at stride 64, adding a final full window when needed. Estimate inverse document frequencies from the 6,155 windows in the calibration articles without using answerability labels. Normalize query-term scores by the query's total IDF. Compare the strongest window's BM25 with weighted query coverage anywhere in the document. Raw token length alone gives 50% paired direction by construction. Best-window BM25 reaches **61.46% [52.08%, 70.83%]** on test. Whole-document coverage reaches **57.81% [49.48%, 66.15%]**. Length matching leaves measurable differences in lexical relevance between the naturally answerable and native-null articles. [BM25 derivation](https://doi.org/10.1561/1500000019) · [Label-free scorer](../../scripts/analyze_kam_nq_lexical_control.py) · [Frozen numeric control](../../results/general_benchmarks_evidence_loss/nq-lexical-control.json)
