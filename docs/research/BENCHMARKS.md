@@ -526,6 +526,10 @@ On those 49 QMSum queries, an exact eight-chunk selector with annotated spans co
 
 On **512 article pairs per corpus**, matched SiLU Q/K yielded a correctly signed joint interaction on **41.99%** of controlled HotpotQA quartets and **35.90%** of 2Wiki quartets. Removing all three nuisance components cannot recover more while preserving that interaction. A separate contextual layout replay found a correctly signed pooled interaction in all **192/192** cases for each corpus and condition. [Evidence binding mechanism and intervals](EVIDENCE_BINDING_INTERACTION.md#results-from-the-frozen-gpu-scores)
 
+On **1,051 TEMPO questions** across three complete domains, full-corpus whole-query nDCG@10 was **17.24 History, 17.03 History of Science and Mathematics, and 7.15 Travel**. On **68** History questions with multiple explicit years and audited steps, year branches improved all-step recovery **13.24% → 16.18%**, or **+2.94 [−4.41, 10.29] points**, and missed the gate. [Corpus, scope, and paired results](TEMPO_TEMPORAL_RETRIEVAL.md#results-with-all-corpus-documents-eligible)
+
+On **204** held-out ExplainMeetSum queries, the learned duplicate-evidence score reached **0.809 AUC** on labeled witness pairs versus **0.644** for cosine. Every validation-selected diversification penalty was zero. The chosen selectors matched frozen E5 at **39.76%** minimum central-evidence group coverage, compared with **30.22%** for BM25. [Locked selection and matched coverage](EXPLAIN_MEETSUM_DIVERSITY.md#locked-held-out-result)
+
 On **112** real Mathlib declaration addresses, KAM and dot scored **2.68% and 1.49%** on paired absolute commit/publication choices and **0%** under relative wording. Keeping only the two versions at the correct address moved either score by **0.30 points**. Typed eligibility reached **100%** with explicit query fields. [Publication timestamp and edition failure decomposition](MATHLIB_RELEASE_CLOCKS.md#matched-results-on-112-declaration-addresses)
 
 ## Retrieval and structured memory

@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -64,5 +65,33 @@ theorem greedy_deficit_iterate (deficit : ℕ → ℝ) (factor : ℝ) (nonnegati
         deficit (n + 1) ≤ factor * deficit n := contract n
         _ ≤ factor * (factor ^ n * deficit 0) := mul_le_mul_of_nonneg_left ih nonnegative
         _ = factor ^ (n + 1) * deficit 0 := by rw [pow_succ]; ring
+
+/-- Covering disjoint evidence groups requires at least one distinct document per group. -/
+theorem disjoint_step_budget {Step Doc : Type*} [DecidableEq Step] [DecidableEq Doc]
+    (steps : Finset Step) (retrieved : Finset Doc) (support : Step → Finset Doc)
+    (separate : ∀ i ∈ steps, ∀ j ∈ steps, i ≠ j → Disjoint (support i) (support j))
+    (hit : ∀ i ∈ steps, ∃ d ∈ retrieved, d ∈ support i) :
+    steps.card ≤ retrieved.card := by
+  classical
+  let pick (i : {s // s ∈ steps}) : {d // d ∈ retrieved} :=
+    ⟨Classical.choose (hit i.1 i.2), (Classical.choose_spec (hit i.1 i.2)).1⟩
+  have member (i : {s // s ∈ steps}) : (pick i).1 ∈ support i.1 :=
+    (Classical.choose_spec (hit i.1 i.2)).2
+  have distinct : Function.Injective pick := by
+    intro i j equal
+    apply Subtype.ext
+    by_contra h
+    exact (Finset.disjoint_left.mp (separate i.1 i.2 j.1 j.2 h))
+      (member i) (by rw [equal]; exact member j)
+  simpa using Fintype.card_le_of_injective pick distinct
+
+/-- Equal binary relevance at every rank leaves step completion undetermined. -/
+theorem identical_relevance_can_miss_step :
+    ∃ (gold : Finset (Fin 3)) (groups : List (Finset (Fin 3))) (a b : List (Fin 3)),
+      a.map (fun doc => decide (doc ∈ gold)) = b.map (fun doc => decide (doc ∈ gold)) ∧
+        (∀ group ∈ groups, ∃ doc ∈ a, doc ∈ group) ∧
+        ¬ (∀ group ∈ groups, ∃ doc ∈ b, doc ∈ group) := by
+  refine ⟨{0,1,2},[{0,1},{2}],[0,2],[0,1],?_⟩
+  decide
 
 end KAM.AspectCoverage

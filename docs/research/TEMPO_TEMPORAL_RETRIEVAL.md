@@ -1,0 +1,36 @@
+# Retrieve evidence across explicit years on three TEMPO domains
+
+TEMPO pairs lengthy Stack Exchange questions with a domain corpus and annotated evidence for individual reasoning steps. Test this source independently of the Mathlib release archive. Use the complete History, History of Science and Mathematics, and Travel corpora. The pinned release supplies **1,051 questions and 747,988 documents**, together with its published query-specific document exclusions. The main comparison keeps the listed exclusions in the search corpus. Report the publisher-filtered convention separately. [EMNLP paper](https://aclanthology.org/2026.emnlp-main.291/) · [Pinned dataset](https://huggingface.co/datasets/tempo26/Tempo/tree/1dba7027d0afa628993c6dd794e9b68c657a6fac)
+
+## Frozen lexical comparison
+
+Run SQLite FTS5 BM25 over each full domain corpus. Set the same 24-token cap for every query view, selecting tokens by corpus frequency and within-view repetition. Tokenize original prose after stripping markup and hyperlinks. Fuse each view's top 40 with reciprocal rank constant 60. Use four inputs.
+
+- **Whole query** searches the original post once.
+- **Year branches** add one query per explicit year-shaped token, up to the first three different values if there are at least two. Each combines shared topic words, the words around that year and an explicit vote for the year token.
+- **Matched text branches** add the same number of queries using equal-length post regions without explicit years. Compare them with the year branches on the same posts. The original full query remains common to both.
+- **Publisher plan** adds up to four author-supplied retrieval action strings. This is a diagnostic that receives extra information about the intended evidence. It measures what the lexical search can do with a decomposition selected by the dataset authors.
+
+Record binary nDCG and gold-document recall at 5, 10, and 20. For posts with at least two nonempty published step gold sets covering the full gold set, measure how many steps have at least one retrieved gold document and how often every step is covered. A document can satisfy more than one annotated step. The step metric uses the released gold labels and does not run the paper's LLM-judged temporal coverage metric. [Evaluator and input hashes](../../scripts/kam_tempo_temporal_retrieval.py)
+
+The primary contrast compares year branches against matched text branches on full-corpus queries with at least two years and audited gold steps. Require at least 40 such questions per domain, a gain of at least three points in all-step recovery with positive paired lower 95% confidence limit, and a paired nDCG lower limit above −1.5 points. Summarize per-domain query-bootstrap intervals and local indexing and ranking costs. The results apply to three complete domain corpora with this portable BM25 configuration.
+
+## Results with all corpus documents eligible
+
+Every published gold document was present in the three complete searched corpora. The examples and step files matched exactly on question and document IDs. Query-level averages below are scaled to 0–100. The last two columns apply to queries whose step groups cover the full gold set. [Verified ranks, step IDs and source hashes](../../results/general_benchmarks_evidence_loss/tempo-lexical-outcomes.json.gz) · [Paired results](../../results/general_benchmarks_evidence_loss/tempo-lexical-summary.json)
+
+| Domain | Questions | Documents | Whole-query nDCG@10 | Year-branch nDCG@10 | Whole-query all steps at 10 | Year-branch all steps at 10 |
+|---|---:|---:|---:|---:|---:|---:|
+| History | 801 | 356,493 | 17.24 | 17.56 | 18.94% | 19.57% |
+| History of Science and Mathematics | 150 | 213,818 | 17.03 | 18.53 | 16.87% | 16.87% |
+| Travel | 100 | 177,677 | 7.15 | 7.76 | 9.68% | 9.68% |
+
+History had **68** questions with at least two detected years and audited steps. Year branches moved full step coverage from **13.24% to 16.18%** versus matched text branches, a **+2.94 [−4.41, 10.29] point** change. nDCG increased **+2.60 [−1.53, 7.03] points**. Both missed the frozen gate. The added year branches took **152.67 ms** at the median on these local requests, versus **87.67 ms** for the same number of text searches and **13.57 ms** for a single whole query. The three-arm timing shares the one measured whole-query lookup and includes search and rank fusion. Science and Mathematics had nine eligible questions and Travel three.
+
+For the 322 audited History queries, the baseline top 40 contained at least one gold document for every step on **33.23%** of queries. Pooling the whole, paragraph and year ranks increased this ceiling to **36.34%**. Even adding the publisher plan ranks reached **42.86%**. Travel's whole-query nDCG rose from **7.15** to **9.30** when query-specific exclusion lists were applied. The stricter full-corpus results give a controlled starting point for a dense search comparison. [Coverage floor and relevance-only counterexample](AspectCoverage.lean)
+
+## Locked full-corpus dense comparison
+
+Keep the complete three corpora, the same untouched whole-query lexical baseline, and both exclusion conventions. Use the registered frozen E5-small-v2 encoder at a 512-token query and document cap. Embed every document, hold the normalized FP32 matrix on one RTX PRO 6000, and search the complete matrix by dot product for each original question. Break exact dense ties in source row order. Fuse the lexical and dense top 40 with RRF constant 60. Use no labeled decomposition, fine-tuning, or reasoner-generated query in these three deployable arms. [Dense evaluator](../../scripts/eval_kam_tempo_dense.py) · [HiPerGator launcher](../../slurm/kam_tempo_dense.sbatch)
+
+The primary candidate to improve must gain at least five points in full-corpus all-step recovery at 10, with a positive paired query-bootstrap lower bound, against the unchanged lexical baseline in an audited domain. Report nDCG, full and partial evidence recall, and all-step availability anywhere in the combined top-40 lists. Also log index construction, index storage, and the post-warmup dense query encoding time plus exhaustive ranking on HPG. The local lexical timings use different hardware. The resulting figures describe the two implementations as run.
