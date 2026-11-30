@@ -133,4 +133,19 @@ theorem positive_decision_guard_sharp (estimate error : ℝ) (nonnegative : 0 �
     rw [abs_le] at bound
     linarith [bound.1]
 
+/-- Two distinct approximate margins can agree in the wrong direction even
+    when both are within an arbitrarily small positive error bound. -/
+theorem bounded_readers_can_agree_on_wrong_sign (error : ℝ) (positive : 0 < error) :
+    ∃ reference first second : ℝ, 0 < reference ∧ first < 0 ∧ second < 0 ∧ first ≠ second ∧
+      |reference - first| ≤ error ∧ |reference - second| ≤ error := by
+  refine ⟨error/4, -error/4, -error/2, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linarith
+  · linarith
+  · linarith
+  · linarith
+  · rw [abs_le]
+    constructor <;> linarith
+  · rw [abs_le]
+    constructor <;> linarith
+
 end KAM.AnswerOrder

@@ -5,3 +5,18 @@ SciFact gave the residual KAM and dot adapters similar claim-verification accura
 Use the original premise and hypothesis and no demonstrations. Offer entailment, contradiction and neutral as three defined labels. Keep explanation and verifier metadata outside the prompt. Rotate the labels over A, B and C and average the aligned logits before prediction. Record first-order and all-orders-strict accuracy separately. Report multiclass accuracy, macro F1, per-label F1 and three-choice log loss, including the R3 agreement and genre strata. Count exact ties as misses for accuracy. On R3 also evaluate the unchanged hypothesis with its premise withheld, then measure the change in probability of the publisher’s original gold label. The control estimates use of the premise and carries no new gold label. [Balanced choice identity](ChoiceRotation.lean) · [Preparation and paired analysis](../../scripts/eval_kam_anli.py)
 
 The primary comparison is **R3 pooled KAM minus dot accuracy**. Require at least two points of improvement, positive lower 95% bound in a paired source-premise bootstrap, and a favorable effect in at least two seeds. Secondary rounds and strata remain descriptive. Fit nothing to ANLI. Use the fixed development-selected KL 0.5 adapters and no label calibration. Identical test materials produce 13,200 presentations per checkpoint with all prompts at or below 278 tokens. Run all matched readers on HPG L4s. Record length-bucketed throughput with a fixed padded token budget. The throughput excludes tokenization and model loading. [Matched checkpoint selection](MATH_KL_TRANSFER.md) · [Slurm runner](../../slurm/kam_anli.sbatch)
+
+## Complete matched test results
+
+| Test round | Metric | Untouched Llama | KAM | Dot |
+|---|---|---:|---:|---:|
+| R1 | Pooled accuracy | 50.70% | 50.87% | 49.90% |
+| R2 | Pooled accuracy | 48.10% | 48.53% | 48.10% |
+| R3 | Pooled accuracy | 46.67% | 46.81% | 46.53% |
+| R3 | Macro F1 | 44.31 | 44.29 | 43.96 |
+| R3 | Contradiction F1 | 39.27 | 38.16 | 39.25 |
+| R3 | Three-choice NLL | 1.994 | 1.822 | 1.531 |
+
+The primary KAM gain was **0.28 [−0.65, 1.22] points**, with seed effects **0.00, −0.17 and +1.00**. It missed the two-point threshold. The R1 effect was **+0.97 [0.13, 1.81]** as a secondary comparison. On R3 the primary ordering was similar between the 820 unanimous and 380 nonunanimous verifier cases, with the latter group harder for all models. [Full results, strata, and throughput](../../results/general_benchmarks_evidence_loss/anli-test-summary.json) · [Original numeric receipts](../../results/general_benchmarks_evidence_loss/anli-test-outcomes.json.gz) · [Completed L4 jobs](../../results/general_benchmarks_evidence_loss/anli-test-scheduling.txt)
+
+Providing the premise raised pooled R3 accuracy from **38.28% to 46.81%** for KAM and **37.92% to 46.53%** for dot. At the same time, gold log loss increased by **0.376** and **0.244** nats, respectively. Gold log loss mixes the ordering and confidence of the predicted probabilities. Use separate development premises for a temperature calibration before attributing the loss changes to miscalibration. The R3 hypothesis-only control retains the original gold label for measurement.
