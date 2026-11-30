@@ -84,11 +84,12 @@ class SparseSeparableMemory(MemoryLayer):
         self.global_value = nn.Parameter(torch.zeros(self.config.d_model)) if self.config.include_global else None
         self.gate = ZeroInitGate(self.config.gate_init)
 
-    def route(self, query: Tensor, *, return_diagnostics: bool = False) -> RouteResult:
-        del return_diagnostics
+    def route(self, query: Tensor, *, return_diagnostics: bool = True) -> RouteResult:
+        """Return the same route with optional host-side summary statistics."""
         flat = query.reshape(-1, query.shape[-1])
         route = self.router(flat, self.keys, self.support_ids) if self.config.router_tie_breaking == "support_id" else self.router(flat, self.keys)
-        route.diagnostics.update(routing_diagnostics(route, self.config.num_supports))
+        if return_diagnostics:
+            route.diagnostics.update(routing_diagnostics(route, self.config.num_supports))
         return route
 
     def retrieve(self, query: Tensor, route: RouteResult) -> Tensor:
@@ -103,7 +104,7 @@ class SparseSeparableMemory(MemoryLayer):
         if query.ndim < 2 or query.shape[-1] != self.config.d_model:
             raise ValueError("query must have shape [..., d_model]")
         flat = query.reshape(-1, query.shape[-1])
-        route = self.route(flat)
+        route = self.route(flat, return_diagnostics=return_diagnostics)
         update = self.gate(self.retrieve(flat, route)).reshape(shape)
         if return_diagnostics:
             diagnostics = dict(route.diagnostics)
