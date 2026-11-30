@@ -15,6 +15,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [GPQA Diamond](#intermediate-kl-at-the-lower-learning-rate) | Accuracy ↑ | 29.80% | 27.95% | 30.81% | 198 |
 | [MMLU](#intermediate-kl-at-the-lower-learning-rate) | Accuracy ↑ | 61.19% | 61.40% | 60.57% | 14,042 |
 | [GSM8K](#intermediate-kl-at-the-lower-learning-rate) | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 1,319 |
+| [MMLU, equal subject weighting](MMLU_DOMAIN_REGROUPING.md#paired-results-by-subject-weighting) | Accuracy ↑ | 61.71% | 62.22% | 61.52% | 14,042 |
 | [MATH-500](FULL_MATH500.md#results) | Shared mathematical equivalence ↑ | 29.40% | 27.67% | 28.13% | 500 |
 | [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
 | [WikiText-103, article resets](WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results) | 8K token perplexity ↓ | 7.289 | 6.671 | 6.523 | 289,014 |

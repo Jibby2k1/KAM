@@ -77,6 +77,14 @@
         <p>The keys are equally far away when <var>z</var> = 2, which requires a context update of +1. Their values cancel at equal weight, leaving the output at 2.</p>
       </details>
     </section>
+    <section id="measured-supports">
+      <h2>Do the learned supports matter after fitting?</h2>
+      <p>In the fitted Llama adapter, each token selects four of 256 fixed keys. Training learns the value at each address. Moving those values to different addresses raised perplexity on both sets of 4K windows. Giving the four selected values equal weight also hurt.</p>
+      <figure>
+        <img src="media/support-bank-ablation.png" width="1632" height="712" loading="lazy" alt="Across GovReport and WikiText, scrambling learned values raised perplexity by 10.9% and 7.7%. Equal weighting raised it by 5.8% and 4.0%.">
+        <figcaption>Each point compares an intervention with its own fitted KAM checkpoint. The result measures the contribution of the support bank within KAM. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FIXED_MEMORY_SUPPORT_ABLATION.md#matched-value-and-weight-interventions">Three-seed protocol and paired intervals</a>.</figcaption>
+      </figure>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="radial.html">← Learning a distance</a><a rel="next" href="revision.html">Looking up a revision →</a></nav>
     </footer>
@@ -86,6 +94,7 @@
       <strong>On this page</strong>
       <a href="#derive">Two residual reads</a>
       <a href="#support-lab">Support routing lab</a>
+      <a href="#measured-supports">Measured support ablations</a>
     </nav>
   </aside>
 </div>
