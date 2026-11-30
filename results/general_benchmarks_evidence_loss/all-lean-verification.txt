@@ -1,5 +1,5 @@
 Lean (version 4.23.0, arm64-apple-darwin23.6.0, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87, Release)
-EvidenceBinding.lean ba72cdc50efd19080b504d319f5dd91329ba229897279942099806bc65ab83d5
+EvidenceBinding.lean ec3e78016c64abe1f21e0473845fae1d2b79667bb7a0f9f6f442573ad462c344
 'KAM.EvidenceBinding.affine_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceBinding.no_affine_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceBinding.affine_three_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,6 +9,8 @@ EvidenceBinding.lean ba72cdc50efd19080b504d319f5dd91329ba229897279942099806bc65a
 'KAM.EvidenceBinding.product_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceBinding.segment_margin_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceBinding.supporting_midpoint_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.pairedFeature_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceBinding.pairedFeature_gram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 SiLUBinding.lean ea99e63fe11e047d8a97e0f61d4a832afc1c86641e3939c0346ac33482dc056d
 'KAM.SiLUBinding.interaction_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SiLUBinding.interaction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -489,13 +491,14 @@ LayerErrorCertificate.lean 817ccdf064dea7b34853adf9b618f684b9a2be99d7ca5ab8b5a2c
 'KAM.LayerErrorCertificate.checked_append' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.LayerErrorCertificate.residual_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.LayerErrorCertificate.stack_preserves_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
-ResponseTailWindow.lean 04897ed95b5764a1ca96f9bff5896463a982bcb4209b1f1b8f956039a8ceced1
+ResponseTailWindow.lean c8ba9d5cc200e940147efa54649f62b3d46515806789a21d2a894a0105ecb13f
 'KAM.ResponseTailWindow.mixed_layer_uses_sparse_prefix' depends on axioms: [propext]
 'KAM.ResponseTailWindow.mixed_layer_uses_dense_tail' depends on axioms: [propext]
 'KAM.ResponseTailWindow.mixed_layer_causal' does not depend on any axioms
 'KAM.ResponseTailWindow.mixed_stack_causal' does not depend on any axioms
 'KAM.ResponseTailWindow.mixed_stack_preserves_sparse_prefix' depends on axioms: [propext]
 'KAM.ResponseTailWindow.twice_dense_tail_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.ResponseTailWindow.last_eight_all_layers_vs_sixteen_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.fixed_eight_k_dense_tail_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.paired_windows_equal_causal_work' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.balanced_window_displacement' depends on axioms: [propext, Quot.sound]
@@ -504,7 +507,7 @@ ResponseTailWindow.lean 04897ed95b5764a1ca96f9bff5896463a982bcb4209b1f1b8f956039
 'KAM.ResponseTailWindow.response_queries_are_inside_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.greedy_query_inside_fixed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.masked_static_prefix_read' depends on axioms: [propext, Classical.choice, Quot.sound]
-RevisionHistoryIndex.lean 6cef239683acd558cce369341cd74263a9dc12b0151e719b22d8937734796c3c
+RevisionHistoryIndex.lean 7de26f2d99a1c71325c3fd8841224a9143cece104285fde63a5a48a62d72a21e
 'KAM.RevisionHistoryIndex.slots_length' depends on axioms: [propext]
 'KAM.RevisionHistoryIndex.scan_append' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.earliest_prunes_iff' depends on axioms: [propext, Quot.sound]
@@ -516,6 +519,16 @@ RevisionHistoryIndex.lean 6cef239683acd558cce369341cd74263a9dc12b0151e719b22d893
 'KAM.RevisionHistoryIndex.slots_write' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionHistoryIndex.updated_prefix_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionHistoryIndex.writePathLength_bound' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.online_lookup_eq_scan' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.chronological_rotate_left' depends on axioms: [propext]
+'KAM.RevisionHistoryIndex.chronological_rotate_right' depends on axioms: [propext]
+'KAM.RevisionHistoryIndex.ordered_iff_pairwise' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.ordered_rotate_left' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.ordered_rotate_right' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.online_insert_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionHistoryIndex.online_insert_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionHistoryIndex.block_lookup_eq_scan' depends on axioms: [propext, Quot.sound]
+'KAM.RevisionHistoryIndex.split_block_lookup' depends on axioms: [propext, Quot.sound]
 AbstentionFrontier.lean 83ca63e8749f166503d48b63894b6779f3511a994c4959be26e8e6c4eb50adc0
 'KAM.AbstentionFrontier.selected_subset_of_cutoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.AbstentionFrontier.higher_cutoff_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]

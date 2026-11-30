@@ -197,6 +197,10 @@ On controlled additive coordinates, the five seed-matched SiLU fits solved all 1
 
 With the verified first passage supplied on 96 new MuSiQue relation families, native KAM recovered the endpoint in both orders on 68.40%, and reading the full KAM bank also gave 68.40%. Explicit dense dot reached 74.31%, and limiting dot to four live keys gave 71.88%. Their paired difference was −2.43 points [−6.94, +2.08]. Untouched Llama reached 55.21%. In a separate fixed-E5 first-hop probe, frozen E5, an added linear query map and a matched SiLU map gave 76.04%, 70.49% and 70.83% R@1 on 96 unseen families at the largest fit budget. [Controlled probes and learning curves](ROUTING_BOTTLENECKS.md)
 
+The five-seed nonlinear Q/K reranker solved **0.08%** of 512 controlled HotpotQA quartets versus **0.04%** for matched affine Q/K and **0.20%** for frozen E5. On 512 controlled 2Wiki quartets the three results were **0.00%, 0.12%, and 0.00%**. Complete native 2Wiki pair recovery was **88.75%, 89.22%, and 98.44%**. The native panel had 19 relation families and remains descriptive. [Frozen feature geometry and paired decisions](NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results)
+
+With familiar grammar and role names, the matched affine and SiLU Q/K heads still solved at most **0.23%** of complete quartets on 256 additional article pairs per corpus. A convex unrestricted bilinear score fit **100%** of the training quartets at low ridge. Every tested rank and ridge solved **zero** validation quartets, and both locked scores solved **0/512** on each held-out corpus. [Language factorial](EVIDENCE_BINDING_LANGUAGE_SHIFT.md) · [Capacity and transfer](EVIDENCE_BINDING_BILINEAR_CAPACITY.md)
+
 ### Matched live-token training
 
 At 1.05 million tokens per run, the four live-token Llama adapters were evaluated on 98,304 PG-19 target tokens and 192 fresh HotpotQA questions. Endpoint retrieval requires correctness in both A/B orders.
@@ -612,6 +616,8 @@ The same test questions with empty articles gave **68.75%** answerability orderi
 On **56 independent Natural Questions articles**, the QASPER-trained 4,096-coordinate probe ranked evidence removal above sham on **82.14%** of 32-query outcomes on RTX PRO 6000 and **79.17%** on L4. The gains over the 32-coordinate probe were **22.62 points [10.71, 34.52]** and **19.05 points [7.74, 30.36]**, respectively. It also exceeded the original first-token margin on both devices. These are evidence-edit results on the same articles across devices. Native abstention and generated answer quality were outside this test. [Transfer gates, full-Flash results, and receipts](NQ_WIDE_PROBE_CONFIRMATION.md#hipergator-transfer-results)
 
 With both heads fixed at **512 features**, distributing them across four layer depths changed 32-query evidence-edit ordering by **+0.76 points [−4.55, 6.06]** on QASPER and **+5.36 [−1.19, 12.50]** on Natural Questions. Both missed the registered gate. Distributed scores were **81.82%** and **84.52%**. [Matched-width layer comparison](MULTILAYER_EVIDENCE_PROBE.md#held-out-hipergator-results)
+
+The final-eight-state swap after layer 16 transported **1.035 [0.622, 1.493]** of a **1.060-logit** Natural Questions edit effect, compared with **0.495 [0.231, 0.799]** of **0.802** for QASPER. This scope is a paired evidence-edit intervention. [State swap and exact controls](EVIDENCE_STATE_SWAPS.md#hipergator-results)
 
 With a cutoff locked on **100 disjoint calibration pairs**, the wider probe recovered **one of 288** native outcomes on the **96-pair test**. Correct native abstention reached **64.24%** versus **63.89%** for ordinary 32-query Flash, a **+0.35 point [0.00, 1.04]** change. Supported F1 was **67.85** versus **68.55**, a **−0.69 point [−1.74, 0.00]** change. The probe met the supported F1 guardrail and missed the native recovery gates. [Frozen cutoff, held-out metrics, and depth bands](NQ_NATIVE_CAPACITY.md#frozen-native-test-results)
 

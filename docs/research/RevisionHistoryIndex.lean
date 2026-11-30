@@ -205,4 +205,268 @@ theorem writePathLength_bound (tree : History Payload) (index : ℕ) :
         (Nat.add_le_add_right (le_max_right (height left) (height right)) 1)
       omega
 
+structure PublishedRow (Payload : Type*) where
+  publication : ℤ
+  arrival : ℤ
+  value : Payload
+
+inductive OnlineTree (Payload : Type*) where
+  | empty
+  | branch (row : PublishedRow Payload) (left right : OnlineTree Payload)
+
+def chronological : OnlineTree Payload → List (PublishedRow Payload)
+  | .empty => []
+  | .branch row left right => chronological left ++ row :: chronological right
+
+def liveEarliest : OnlineTree Payload → WithTop ℤ
+  | .empty => ⊤
+  | .branch row left right => min row.arrival (min (liveEarliest left) (liveEarliest right))
+
+def eligible (publication known : ℤ) (row : PublishedRow Payload) : Option Payload :=
+  if row.publication ≤ publication ∧ row.arrival ≤ known then some row.value else none
+
+inductive Ordered : OnlineTree Payload → Prop
+  | empty : Ordered .empty
+  | branch {row left right} :
+    Ordered left → Ordered right →
+    (∀ r ∈ chronological left, r.publication < row.publication) →
+    (∀ r ∈ chronological right, row.publication < r.publication) →
+    Ordered (.branch row left right)
+
+def liveScan (publication known : ℤ) (tree : OnlineTree Payload) : Option Payload :=
+  (chronological tree).reverse.findSome? (eligible publication known)
+
+def liveLookup (publication known : ℤ) : OnlineTree Payload → Option Payload
+  | .empty => none
+  | .branch row left right =>
+    if liveEarliest (.branch row left right) ≤ (known : WithTop ℤ) then
+      if publication < row.publication then liveLookup publication known left
+      else (liveLookup publication known right).orElse (fun _ =>
+        (eligible publication known row).orElse (fun _ => liveLookup publication known left))
+    else none
+
+private theorem member_arrival_bound (tree : OnlineTree Payload) (r : PublishedRow Payload)
+    (member : r ∈ chronological tree) : liveEarliest tree ≤ (r.arrival : WithTop ℤ) := by
+  induction tree with
+  | empty => simp [chronological] at member
+  | branch row left right hl hr =>
+    simp only [chronological, List.mem_append, List.mem_cons] at member
+    rcases member with leftMember | equal | rightMember
+    · exact (min_le_right _ _).trans ((min_le_left _ _).trans (hl leftMember))
+    · subst r
+      exact min_le_left _ _
+    · exact (min_le_right _ _).trans ((min_le_right _ _).trans (hr rightMember))
+
+private theorem liveScan_split (publication known : ℤ) (row : PublishedRow Payload)
+    (left right : OnlineTree Payload) :
+    liveScan publication known (.branch row left right) =
+      (liveScan publication known right).orElse (fun _ =>
+        (eligible publication known row).orElse (fun _ => liveScan publication known left)) := by
+  simp [liveScan, chronological, List.reverse_append, List.findSome?_append, List.findSome?_cons]
+  cases eligible publication known row <;> rfl
+
+/-- The online search uses only current records and agrees with a descending two-clock scan. -/
+theorem online_lookup_eq_scan (publication known : ℤ) {tree : OnlineTree Payload}
+    (ordered : Ordered tree) : liveLookup publication known tree = liveScan publication known tree := by
+  induction ordered with
+  | empty => rfl
+  | @branch row left right hl hr leftOrdered rightOrdered lproof rproof =>
+    rw [liveLookup]
+    split_ifs with arrivalBound publicationBound
+    · rw [lproof, liveScan_split]
+      have noRight : liveScan publication known right = none := by
+        apply List.findSome?_eq_none_iff.mpr
+        intro r member
+        have future : publication < r.publication :=
+          publicationBound.trans (rightOrdered r (List.mem_reverse.mp member))
+        simp [eligible, not_le.mpr future]
+      rw [noRight]
+      simp [eligible, not_le.mpr publicationBound]
+    · rw [liveScan_split, lproof, rproof]
+    · symm
+      apply List.findSome?_eq_none_iff.mpr
+      intro r member
+      have knownTooEarly : ¬ r.arrival ≤ known := by
+        intro received
+        apply arrivalBound
+        exact (member_arrival_bound _ r (List.mem_reverse.mp member)).trans
+          (WithTop.coe_le_coe.mpr received)
+      simp [eligible, knownTooEarly]
+
+def rotateLeft : OnlineTree Payload → OnlineTree Payload
+  | .branch row left (.branch later between right) => .branch later (.branch row left between) right
+  | tree => tree
+
+def rotateRight : OnlineTree Payload → OnlineTree Payload
+  | .branch row (.branch earlier left between) right => .branch earlier left (.branch row between right)
+  | tree => tree
+
+/-- A left rotation preserves every record and its chronological position. -/
+theorem chronological_rotate_left (tree : OnlineTree Payload) :
+    chronological (rotateLeft tree) = chronological tree := by
+  cases tree with
+  | empty => rfl
+  | branch row left right =>
+    cases right <;> simp [rotateLeft, chronological, List.append_assoc]
+
+/-- A right rotation preserves every record and its chronological position. -/
+theorem chronological_rotate_right (tree : OnlineTree Payload) :
+    chronological (rotateRight tree) = chronological tree := by
+  cases tree with
+  | empty => rfl
+  | branch row left right =>
+    cases left <;> simp [rotateRight, chronological, List.append_assoc]
+
+/-- The search-tree invariant is precisely strict chronological order of its records. -/
+theorem ordered_iff_pairwise (tree : OnlineTree Payload) :
+    Ordered tree ↔ (chronological tree).Pairwise
+      (fun a b => a.publication < b.publication) := by
+  induction tree with
+  | empty =>
+    constructor
+    · intro _
+      exact List.Pairwise.nil
+    · intro _
+      exact Ordered.empty
+  | branch row left right hl hr =>
+    simp only [chronological, List.pairwise_append, List.pairwise_cons]
+    constructor
+    · intro h
+      cases h with
+      | branch ol or before after =>
+        refine ⟨hl.mp ol, ⟨after, hr.mp or⟩, ?_⟩
+        intro a ha b hb
+        rcases List.mem_cons.mp hb with rfl | later
+        · exact before a ha
+        · exact (before a ha).trans (after b later)
+    · rintro ⟨ol, ⟨after, or⟩, before⟩
+      exact .branch (hl.mpr ol) (hr.mpr or) (fun a ha => before a ha row (List.mem_cons_self ..)) after
+
+theorem ordered_rotate_left {tree : OnlineTree Payload} (h : Ordered tree) :
+    Ordered (rotateLeft tree) := by
+  rw [ordered_iff_pairwise, chronological_rotate_left]
+  exact (ordered_iff_pairwise tree).mp h
+
+theorem ordered_rotate_right {tree : OnlineTree Payload} (h : Ordered tree) :
+    Ordered (rotateRight tree) := by
+  rw [ordered_iff_pairwise, chronological_rotate_right]
+  exact (ordered_iff_pairwise tree).mp h
+
+def rootRank (rankOf : ℤ → ℕ) : OnlineTree Payload → WithTop ℕ
+  | .empty => ⊤
+  | .branch row _ _ => rankOf row.publication
+
+def rebalance (rotation : OnlineTree Payload → OnlineTree Payload)
+    (needed : Prop) [Decidable needed] (tree : OnlineTree Payload) : OnlineTree Payload :=
+  if needed then rotation tree else tree
+
+def onlineInsert (rankOf : ℤ → ℕ) (record : PublishedRow Payload) :
+    OnlineTree Payload → OnlineTree Payload
+  | .empty => .branch record .empty .empty
+  | .branch row left right =>
+    if record.publication < row.publication then
+      let grown := onlineInsert rankOf record left
+      rebalance rotateRight (rootRank rankOf grown < rankOf row.publication)
+        (.branch row grown right)
+    else if row.publication < record.publication then
+      let grown := onlineInsert rankOf record right
+      rebalance rotateLeft (rootRank rankOf grown < rankOf row.publication)
+        (.branch row left grown)
+    else .branch row left right
+
+private theorem rebalance_ordered (rotation : OnlineTree Payload → OnlineTree Payload)
+    (needed : Prop) [Decidable needed] (tree : OnlineTree Payload)
+    (before : Ordered tree) (rotate : Ordered tree → Ordered (rotation tree)) :
+    Ordered (rebalance rotation needed tree) := by
+  unfold rebalance
+  split_ifs
+  · exact rotate before
+  · exact before
+
+private theorem rebalance_chronological (rotation : OnlineTree Payload → OnlineTree Payload)
+    (needed : Prop) [Decidable needed] (tree : OnlineTree Payload)
+    (same : chronological (rotation tree) = chronological tree) :
+    chronological (rebalance rotation needed tree) = chronological tree := by
+  unfold rebalance
+  split_ifs <;> simp [same]
+
+/-- Insertion with publication-key rotations keeps order and adds exactly the new record. -/
+theorem online_insert_invariant (rankOf : ℤ → ℕ) (record : PublishedRow Payload)
+    {tree : OnlineTree Payload} (ordered : Ordered tree)
+    (fresh : ∀ row ∈ chronological tree, row.publication ≠ record.publication) :
+    Ordered (onlineInsert rankOf record tree) ∧
+      ∀ row, row ∈ chronological (onlineInsert rankOf record tree) ↔
+        row = record ∨ row ∈ chronological tree := by
+  induction ordered with
+  | empty =>
+    constructor
+    · exact .branch .empty .empty
+        (by simp [chronological]) (by simp [chronological])
+    · simp [onlineInsert, chronological]
+  | @branch row left right hl hr before after leftInd rightInd =>
+    have inLeft : ∀ r ∈ chronological left, r ∈ chronological (.branch row left right) := by
+      intro r h
+      exact List.mem_append_left _ h
+    have inRight : ∀ r ∈ chronological right, r ∈ chronological (.branch row left right) := by
+      intro r h
+      exact List.mem_append_right _ (List.mem_cons_of_mem _ h)
+    rw [onlineInsert]
+    split_ifs with lt gt
+    · obtain ⟨grownOrder, grownRows⟩ := leftInd (fun r h => fresh r (inLeft r h))
+      constructor
+      · apply rebalance_ordered _ _ _ _ ordered_rotate_right
+        refine .branch grownOrder hr ?_ after
+        intro r h
+        rcases (grownRows r).mp h with rfl | old
+        · exact lt
+        · exact before r old
+      · intro r
+        rw [rebalance_chronological _ _ _ (chronological_rotate_right _)]
+        simp only [chronological, List.mem_append, List.mem_cons, grownRows]
+        tauto
+    · obtain ⟨grownOrder, grownRows⟩ := rightInd (fun r h => fresh r (inRight r h))
+      constructor
+      · apply rebalance_ordered _ _ _ _ ordered_rotate_left
+        refine .branch hl grownOrder before ?_
+        intro r h
+        rcases (grownRows r).mp h with rfl | old
+        · exact gt
+        · exact after r old
+      · intro r
+        rw [rebalance_chronological _ _ _ (chronological_rotate_left _)]
+        simp only [chronological, List.mem_append, List.mem_cons, grownRows]
+        tauto
+    · have same : row.publication = record.publication := by omega
+      exact False.elim (fresh row (List.mem_append_right _ (List.mem_cons_self ..)) same)
+
+/-- Every future two-clock query after a fresh insertion agrees with the updated reference scan. -/
+theorem online_insert_lookup (rankOf : ℤ → ℕ) (record : PublishedRow Payload)
+    (publication known : ℤ) {tree : OnlineTree Payload} (ordered : Ordered tree)
+    (fresh : ∀ row ∈ chronological tree, row.publication ≠ record.publication) :
+    liveLookup publication known (onlineInsert rankOf record tree) =
+      liveScan publication known (onlineInsert rankOf record tree) :=
+  online_lookup_eq_scan publication known (online_insert_invariant rankOf record ordered fresh).1
+
+def blockLookup (publication known : ℤ) (blocks : List (List (PublishedRow Payload))) :
+    Option Payload :=
+  blocks.reverse.findSome? (fun rows => rows.reverse.findSome? (eligible publication known))
+
+/-- Visiting publication blocks in reverse agrees with scanning the flattened history. -/
+theorem block_lookup_eq_scan (publication known : ℤ) (blocks : List (List (PublishedRow Payload))) :
+    blockLookup publication known blocks =
+      blocks.flatten.reverse.findSome? (eligible publication known) := by
+  induction blocks with
+  | nil => rfl
+  | cons first rest ih =>
+    simp [blockLookup, List.reverse_cons, List.reverse_append, List.findSome?_append] at ih ⊢
+    rw [ih]
+
+/-- Splitting a block at a boundary preserves the exact two-clock lookup. -/
+theorem split_block_lookup (publication known : ℤ)
+    (before after : List (List (PublishedRow Payload))) (rows : List (PublishedRow Payload)) (i : ℕ) :
+    blockLookup publication known (before ++ rows.take i :: rows.drop i :: after) =
+      blockLookup publication known (before ++ rows :: after) := by
+  simp only [block_lookup_eq_scan, List.flatten_append, List.flatten_cons]
+  rw [← List.append_assoc (rows.take i) (rows.drop i), List.take_append_drop]
+
 end KAM.RevisionHistoryIndex

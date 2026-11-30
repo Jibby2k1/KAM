@@ -116,6 +116,34 @@ Both implementations exactly matched a separate scan on all **400,000** seeded r
 
 The Fed run processed about 190,764 release events for 20,000 mixed queries per seed. The tree reduced lookup tail latency, while more expensive writes dominated the measured wall time. Median tree setup added 87 ms outside the timed update/read loop. The deepest synthetic panel has 131,072 releases and the same query count. Its older knowledge cutoffs make a scan cross more unavailable releases than on the Fed data. The heavier write cost and the mix of historical requests determine the useful operating range. This experiment measures the typed index after entity resolution. [Full timings and fixture hashes](../../results/nonlinear_retrieval_natural/live_revision_index_v1/summary.json) · [Original CPU receipts](../../results/nonlinear_retrieval_natural/live_revision_index_v1/outcomes.json.gz)
 
+### An exact index without a known publication calendar
+
+Compare the sorted array and the scheduled tree with an online search tree that inserts each newly arrived publication at its sorted position. Deterministic priorities guide rotations. Each node maintains the earliest arrival in its subtree. At query time, skip a subtree if that minimum exceeds the knowledge cutoff. Inspect the newest publication side first within the requested cutoff. Lean verifies that rotations preserve chronological order, a fresh insertion adds exactly the intended record, and the search agrees with the two-clock scan after any valid insertion. The proof addresses exactness. Tree height and performance are measured properties of the replay. [Online index theorems](../../docs/research/RevisionHistoryIndex.lean)
+
+Compare the full update-and-read loop on the **190,764-cell Fed archive**, **19,302-cell Eurostat unemployment archive**, and synthetic histories with up to 8,192 releases per address. All methods agreed with the independent scan on **800,000** seeded request instances per method across both query mixes. The archived publication coordinates are real. Local arrival delays and query clocks are simulated. Mixed workloads have half retrospective reads. Fresh-heavy workloads retain about one percent retrospective reads. [Exact evaluator](../../scripts/benchmark_kam_dynamic_revision_index.py) · [Matched CPU runs](../../results/nonlinear_retrieval_natural/dynamic_revision_index_v1/scheduling.txt)
+
+| Panel | Retrospective lookup p95, online tree / sorted array | Online tree paired total time change, mixed | Online tree paired total time change, fresh-heavy |
+| --- | ---: | ---: | ---: |
+| Fed | 5.38 / 22.16 µs | +173.29% | +226.77% |
+| Eurostat unemployment | 2.29 / 3.72 µs | +81.43% | +126.49% |
+| Synthetic, 2,048 releases | 4.34 / 112.00 µs | −58.71% | +163.29% |
+| Synthetic, 8,192 releases | 8.36 / 625.22 µs | −66.41% | +227.62% |
+
+The sorted array benefited from cheap writes on both archives and the long fresh-heavy workloads. The online tree helped when long histories and retrospective reads were both common. For the 8,192-release workloads its maximum measured height was 34. The scheduled tree reached retrospective p95 of **5.17 µs** on the same mixed workload with an available publication calendar. [Timing, index container memory and workload commitments](../../results/nonlinear_retrieval_natural/dynamic_revision_index_v1/summary.json) · [Original receipts](../../results/nonlinear_retrieval_natural/dynamic_revision_index_v1/outcomes.json.gz)
+
+### Blocking without a publication calendar
+
+A second online method stores records in short publication-ordered blocks with cached maximum publication and minimum arrival. It finds the first block by binary search and traverses viable blocks newest first. A block splits once it exceeds 128 records. The proof preserves newest-visible lookup across a split when the concatenated order and minimum invariants hold. All four methods agreed on the **800,000** seeded requests. The event sequences, queries and independent reference commitments match the first online replay exactly. The four methods were timed in balanced rotating order on the same four HPG CPU jobs. [Block-split proof](../../docs/research/RevisionHistoryIndex.lean) · [Implementation](../../scripts/benchmark_kam_blocked_revision_index.py)
+
+| Panel | Mixed retrospective p95, array / blocked / online tree / scheduled tree | Blocked paired total time change, mixed vs array | Blocked paired total time change, fresh-heavy vs array |
+| --- | ---: | ---: | ---: |
+| Fed | 19.53 / 11.88 / 4.84 / 4.05 µs | +38.76% | +58.43% |
+| Eurostat | 3.92 / 4.55 / 2.75 / 2.14 µs | +35.98% | +39.78% |
+| 2,048 releases per history | 115.70 / 9.29 / 5.09 / 3.61 µs | −75.59% | +16.73% |
+| 8,192 releases per history | 702.49 / 15.27 / 9.64 / 5.62 µs | −87.00% | +2.72% |
+
+Blocking reduced mixed-workload total time **52.96%** versus the unscheduled online tree on Fed, while retrospective lookup was slower. The sorted array remained fastest on both real archives when measured over the full update-and-read loop. For deep retrospective-heavy histories, both unscheduled index variants help. The choice among sorted array, blocked storage, and an online tree depends on update rate and the retrospective service target. [Exact results and fixture hashes](../../results/nonlinear_retrieval_natural/blocked_revision_index_v1/summary.json) · [Raw CPU receipts](../../results/nonlinear_retrieval_natural/blocked_revision_index_v1/outcomes.json.gz) · [Slurm records](../../results/nonlinear_retrieval_natural/blocked_revision_index_v1/scheduling.txt)
+
 ## Conversational memory and annotation clocks
 
 Audited all 500 published LongMemEval-S questions. A literal comparison of the released question and session timestamps found 76 questions with at least one session dated after the question and 44 for which a cutoff would hide some annotated evidence. Forty-one of those 44 questions were in the study’s 470 answerable items. The cutoff is an experimental assumption about the meaning of the timestamps. Their interpretation and annotation policy should be verified before using this file as an exact as-of retrieval test.

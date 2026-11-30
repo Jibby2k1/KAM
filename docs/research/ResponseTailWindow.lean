@@ -98,6 +98,14 @@ theorem twice_dense_tail_pairs (earlier rows : ℕ) :
       rw [ih]
       ring
 
+/-- The last eight rows in all layers and the last sixteen in half the layers
+    have the same query-layer count, with a fixed difference in causal pairs. -/
+theorem last_eight_all_layers_vs_sixteen_half (earlier : ℕ) :
+    32 * densePairs (earlier + 8) 8 = 16 * densePairs earlier 16 + 1024 := by
+  have narrow := twice_dense_tail_pairs (earlier + 8) 8
+  have wide := twice_dense_tail_pairs earlier 16
+  omega
+
 /-- A 32-query window at 8,192 tokens uses 261,648 dense causal token pairs per head. -/
 theorem fixed_eight_k_dense_tail_count : densePairs 8160 32 = 261648 := by
   have h := twice_dense_tail_pairs 8160 32

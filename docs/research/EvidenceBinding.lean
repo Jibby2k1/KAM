@@ -1,12 +1,14 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 namespace KAM.EvidenceBinding
 
-open scoped InnerProductSpace
+open scoped BigOperators InnerProductSpace
 
 /-- The interaction contrast cancels for every affine score on additive inputs. -/
 theorem affine_contrast (c a b : ℝ) :
@@ -85,5 +87,44 @@ theorem supporting_midpoint_margin (w p n x y : E)
   constructor <;> linarith
 
 end SegmentGeometry
+
+noncomputable def pairedFeature {Q K : Type*} [Fintype Q] [Fintype K]
+    (query : Q → ℝ) (keyDifference : K → ℝ) : EuclideanSpace ℝ (Q × K) :=
+  WithLp.toLp 2 fun pair => query pair.1 * keyDifference pair.2
+
+/-- The outer-product feature Gram entry is the product of two ordinary dot products. -/
+theorem pairedFeature_inner {Q K : Type*} [Fintype Q] [Fintype K]
+    (q₁ q₂ : Q → ℝ) (d₁ d₂ : K → ℝ) :
+    ⟪pairedFeature q₁ d₁, pairedFeature q₂ d₂⟫_ℝ =
+      (∑ i, q₁ i * q₂ i) * (∑ j, d₁ j * d₂ j) := by
+  rw [PiLp.inner_apply, Fintype.sum_prod_type, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  change ⟪q₁ i * d₁ j, q₂ i * d₂ j⟫_ℝ = (q₁ i * q₂ i) * (d₁ j * d₂ j)
+  rw [RCLike.inner_apply, RCLike.conj_to_real]
+  ring
+
+/-- The bilinear Gram matrix is positive semidefinite before adding a ridge penalty. -/
+theorem pairedFeature_gram_nonneg {I Q K : Type*} [Fintype Q] [Fintype K]
+    (samples : Finset I) (query : I → Q → ℝ) (keyDifference : I → K → ℝ) (a : I → ℝ) :
+    0 ≤ ∑ i ∈ samples, ∑ j ∈ samples, a i * a j *
+      ((∑ x, query i x * query j x) * (∑ y, keyDifference i y * keyDifference j y)) := by
+  let φ := fun i => pairedFeature (query i) (keyDifference i)
+  let w : EuclideanSpace ℝ (Q × K) := ∑ i ∈ samples, a i • φ i
+  calc
+    0 ≤ ⟪w, w⟫_ℝ := real_inner_self_nonneg
+    _ = _ := by
+      unfold w
+      rw [sum_inner]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [real_inner_smul_left, inner_sum, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [real_inner_smul_right, mul_assoc]
+      rw [← pairedFeature_inner]
 
 end KAM.EvidenceBinding

@@ -1,0 +1,442 @@
+{
+  "input_sha256": {
+    "eurostat": "a3e0e3f3a91435e457bdeb458f1b1b78695c4ca5ecf622e82f170e7db5cc7352",
+    "fed": "8ac56fc8de01306d8dea706c40d9f3edaaeab89f007e06e4ef6cdc975a8bf828"
+  },
+  "panels": {
+    "2048": {
+      "addresses": 16,
+      "matched_original_hashes": true,
+      "median_block_container_bytes": 2403584.0,
+      "median_block_count": 496.0,
+      "profiles": {
+        "fresh-heavy": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 536.0,
+              "fresh_p95_ns": 1207.0,
+              "retrospective_p95_ns": 154038.5,
+              "startup_ns": 12298.0,
+              "update_and_lookup_ns": 68417725.5
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 861.0,
+              "fresh_p95_ns": 1302.0,
+              "retrospective_p95_ns": 14807.5,
+              "startup_ns": 13435.5,
+              "update_and_lookup_ns": 80777397.0
+            },
+            "online-tree": {
+              "event_write_p50_ns": 3461.5,
+              "fresh_p95_ns": 1718.5,
+              "retrospective_p95_ns": 8316.0,
+              "startup_ns": 11636.5,
+              "update_and_lookup_ns": 170872722.0
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 982.0,
+              "fresh_p95_ns": 1493.0,
+              "retrospective_p95_ns": 5645.5,
+              "startup_ns": 14953828.0,
+              "update_and_lookup_ns": 72393441.0
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.16726839880654754,
+            "online-tree": -0.5271138556677697,
+            "scheduled-tree": 0.10750264930192344
+          },
+          "requests": 80000
+        },
+        "mixed": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 601.5,
+              "fresh_p95_ns": 1412.0,
+              "retrospective_p95_ns": 115701.5,
+              "startup_ns": 12273.0,
+              "update_and_lookup_ns": 467835206.0
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 881.5,
+              "fresh_p95_ns": 1397.5,
+              "retrospective_p95_ns": 9292.5,
+              "startup_ns": 13390.0,
+              "update_and_lookup_ns": 116201527.5
+            },
+            "online-tree": {
+              "event_write_p50_ns": 3511.5,
+              "fresh_p95_ns": 1743.0,
+              "retrospective_p95_ns": 5095.0,
+              "startup_ns": 12848.5,
+              "update_and_lookup_ns": 193594690.5
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 1012.0,
+              "fresh_p95_ns": 1518.0,
+              "retrospective_p95_ns": 3607.0,
+              "startup_ns": 15020972.0,
+              "update_and_lookup_ns": 93960193.5
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": -0.7559413021474783,
+            "online-tree": -0.3915037615634995,
+            "scheduled-tree": 0.22546270427880255
+          },
+          "requests": 80000
+        }
+      },
+      "publication_rows": 32768
+    },
+    "32": {
+      "addresses": 16,
+      "matched_original_hashes": true,
+      "median_block_container_bytes": 43008.0,
+      "median_block_count": 16.0,
+      "profiles": {
+        "fresh-heavy": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 380.5,
+              "fresh_p95_ns": 761.5,
+              "retrospective_p95_ns": 2114.0,
+              "startup_ns": 8515.5,
+              "update_and_lookup_ns": 20837151.0
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 852.0,
+              "fresh_p95_ns": 1132.0,
+              "retrospective_p95_ns": 2435.0,
+              "startup_ns": 11256.5,
+              "update_and_lookup_ns": 28695917.5
+            },
+            "online-tree": {
+              "event_write_p50_ns": 2189.0,
+              "fresh_p95_ns": 887.0,
+              "retrospective_p95_ns": 1453.0,
+              "startup_ns": 9352.5,
+              "update_and_lookup_ns": 20223112.0
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 852.0,
+              "fresh_p95_ns": 967.0,
+              "retrospective_p95_ns": 1593.0,
+              "startup_ns": 246833.0,
+              "update_and_lookup_ns": 17255060.5
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.37433644386936005,
+            "online-tree": 0.41086198021712206,
+            "scheduled-tree": 0.6269285044808212
+          },
+          "requests": 80000
+        },
+        "mixed": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 396.0,
+              "fresh_p95_ns": 796.5,
+              "retrospective_p95_ns": 2009.0,
+              "startup_ns": 10034.0,
+              "update_and_lookup_ns": 27056764.5
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 882.0,
+              "fresh_p95_ns": 1162.0,
+              "retrospective_p95_ns": 2349.5,
+              "startup_ns": 12178.0,
+              "update_and_lookup_ns": 34366376.5
+            },
+            "online-tree": {
+              "event_write_p50_ns": 2289.25,
+              "fresh_p95_ns": 916.5,
+              "retrospective_p95_ns": 1332.0,
+              "startup_ns": 10730.0,
+              "update_and_lookup_ns": 23871931.0
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 862.0,
+              "fresh_p95_ns": 987.0,
+              "retrospective_p95_ns": 1413.0,
+              "startup_ns": 246637.0,
+              "update_and_lookup_ns": 23877132.0
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.2880811685619272,
+            "online-tree": 0.4446663294962647,
+            "scheduled-tree": 0.4184974840219249
+          },
+          "requests": 80000
+        }
+      },
+      "publication_rows": 512
+    },
+    "8192": {
+      "addresses": 16,
+      "matched_original_hashes": true,
+      "median_block_container_bytes": 9604352.0,
+      "median_block_count": 2032.0,
+      "profiles": {
+        "fresh-heavy": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 631.5,
+              "fresh_p95_ns": 1598.0,
+              "retrospective_p95_ns": 771775.0,
+              "startup_ns": 18134.0,
+              "update_and_lookup_ns": 231156337.5
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 857.0,
+              "fresh_p95_ns": 1488.0,
+              "retrospective_p95_ns": 25152.5,
+              "startup_ns": 21761.0,
+              "update_and_lookup_ns": 235015110.5
+            },
+            "online-tree": {
+              "event_write_p50_ns": 3937.5,
+              "fresh_p95_ns": 2034.0,
+              "retrospective_p95_ns": 13300.0,
+              "startup_ns": 17232.5,
+              "update_and_lookup_ns": 668576573.0
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 987.0,
+              "fresh_p95_ns": 1557.5,
+              "retrospective_p95_ns": 7183.5,
+              "startup_ns": 71915917.5,
+              "update_and_lookup_ns": 214922132.5
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.027183839277912236,
+            "online-tree": -0.6481842799661685,
+            "scheduled-tree": 0.07033991208075263
+          },
+          "requests": 80000
+        },
+        "mixed": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 676.0,
+              "fresh_p95_ns": 2059.0,
+              "retrospective_p95_ns": 702491.5,
+              "startup_ns": 19081.0,
+              "update_and_lookup_ns": 2203485858.5
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 847.0,
+              "fresh_p95_ns": 1498.0,
+              "retrospective_p95_ns": 15269.0,
+              "startup_ns": 22552.5,
+              "update_and_lookup_ns": 288878778.0
+            },
+            "online-tree": {
+              "event_write_p50_ns": 3957.5,
+              "fresh_p95_ns": 2054.0,
+              "retrospective_p95_ns": 9643.0,
+              "startup_ns": 16932.0,
+              "update_and_lookup_ns": 707681161.5
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 987.0,
+              "fresh_p95_ns": 1638.0,
+              "retrospective_p95_ns": 5615.5,
+              "startup_ns": 68484979.0,
+              "update_and_lookup_ns": 250550373.5
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": -0.8700070643847317,
+            "online-tree": -0.5974271729776622,
+            "scheduled-tree": 0.12124580794770412
+          },
+          "requests": 80000
+        }
+      },
+      "publication_rows": 131072
+    },
+    "eurostat": {
+      "addresses": 432,
+      "matched_original_hashes": true,
+      "median_block_container_bytes": 1572288.0,
+      "median_block_count": 432.0,
+      "profiles": {
+        "fresh-heavy": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 415.5,
+              "fresh_p95_ns": 876.5,
+              "retrospective_p95_ns": 4889.0,
+              "startup_ns": 113508.0,
+              "update_and_lookup_ns": 39738838.0
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 876.5,
+              "fresh_p95_ns": 1307.5,
+              "retrospective_p95_ns": 5625.5,
+              "startup_ns": 134336.5,
+              "update_and_lookup_ns": 54663124.0
+            },
+            "online-tree": {
+              "event_write_p50_ns": 2619.5,
+              "fresh_p95_ns": 1423.0,
+              "retrospective_p95_ns": 3687.0,
+              "startup_ns": 100423.5,
+              "update_and_lookup_ns": 90327417.0
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 857.0,
+              "fresh_p95_ns": 581.0,
+              "retrospective_p95_ns": 2570.0,
+              "startup_ns": 9643207.5,
+              "update_and_lookup_ns": 42579212.5
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.39776044142260913,
+            "online-tree": -0.3619135611090054,
+            "scheduled-tree": 0.27417020756655597
+          },
+          "requests": 80000
+        },
+        "mixed": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 421.0,
+              "fresh_p95_ns": 896.5,
+              "retrospective_p95_ns": 3922.5,
+              "startup_ns": 110242.0,
+              "update_and_lookup_ns": 50959739.0
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 896.5,
+              "fresh_p95_ns": 1357.5,
+              "retrospective_p95_ns": 4549.0,
+              "startup_ns": 134747.5,
+              "update_and_lookup_ns": 68110622.5
+            },
+            "online-tree": {
+              "event_write_p50_ns": 2640.0,
+              "fresh_p95_ns": 1433.0,
+              "retrospective_p95_ns": 2750.5,
+              "startup_ns": 98229.0,
+              "update_and_lookup_ns": 95605263.0
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 876.0,
+              "fresh_p95_ns": 631.0,
+              "retrospective_p95_ns": 2144.0,
+              "startup_ns": 9618396.5,
+              "update_and_lookup_ns": 53026731.0
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.35982910206895613,
+            "online-tree": -0.29804272417580213,
+            "scheduled-tree": 0.2794502812217039
+          },
+          "requests": 80000
+        }
+      },
+      "publication_rows": 19302
+    },
+    "fed": {
+      "addresses": 1276,
+      "matched_original_hashes": true,
+      "median_block_container_bytes": 14372648.0,
+      "median_block_count": 2547.0,
+      "profiles": {
+        "fresh-heavy": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 571.0,
+              "fresh_p95_ns": 1517.5,
+              "retrospective_p95_ns": 22011.0,
+              "startup_ns": 412322.5,
+              "update_and_lookup_ns": 265421659.0
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 1097.0,
+              "fresh_p95_ns": 2108.5,
+              "retrospective_p95_ns": 13485.5,
+              "startup_ns": 567908.0,
+              "update_and_lookup_ns": 386882364.5
+            },
+            "online-tree": {
+              "event_write_p50_ns": 3035.5,
+              "fresh_p95_ns": 2219.0,
+              "retrospective_p95_ns": 5264.5,
+              "startup_ns": 288190.0,
+              "update_and_lookup_ns": 865389569.5
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 1057.0,
+              "fresh_p95_ns": 1838.0,
+              "retrospective_p95_ns": 4683.5,
+              "startup_ns": 87931072.5,
+              "update_and_lookup_ns": 353227682.5
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.584295084922127,
+            "online-tree": -0.5354923210143097,
+            "scheduled-tree": 0.15138521885364864
+          },
+          "requests": 80000
+        },
+        "mixed": {
+          "methods": {
+            "bisect-and-scan": {
+              "event_write_p50_ns": 551.0,
+              "fresh_p95_ns": 1493.0,
+              "retrospective_p95_ns": 19526.5,
+              "startup_ns": 397350.5,
+              "update_and_lookup_ns": 295902671.5
+            },
+            "blocked-64": {
+              "event_write_p50_ns": 1042.0,
+              "fresh_p95_ns": 2094.0,
+              "retrospective_p95_ns": 11877.5,
+              "startup_ns": 575277.5,
+              "update_and_lookup_ns": 407167201.0
+            },
+            "online-tree": {
+              "event_write_p50_ns": 3000.5,
+              "fresh_p95_ns": 2179.0,
+              "retrospective_p95_ns": 4844.0,
+              "startup_ns": 296406.0,
+              "update_and_lookup_ns": 884173959.5
+            },
+            "scheduled-tree": {
+              "event_write_p50_ns": 1001.5,
+              "fresh_p95_ns": 1688.0,
+              "retrospective_p95_ns": 4052.5,
+              "startup_ns": 88014174.5,
+              "update_and_lookup_ns": 339926239.0
+            }
+          },
+          "paired_relative_wall_change_blocked": {
+            "bisect-and-scan": 0.3875952060264608,
+            "online-tree": -0.529606988654159,
+            "scheduled-tree": 0.22160631101788797
+          },
+          "requests": 80000
+        }
+      },
+      "publication_rows": 190764
+    }
+  },
+  "protocol": "kam-blocked-revision-index-v1",
+  "raw_sha256": {
+    "blocked-revision-230619": "5cbf17c53a0e23bb131ae5157abac30b004ad31a98c21aa1f59d081c464db5fb",
+    "blocked-revision-741885": "5a74ca743a4a72f4b9b97aec8f79f726863c1a160666e9087ae5b959cdb44e2b",
+    "blocked-revision-795173": "9f69cc2df9eac7f33815b0e82727c4e8fa716041c6612f4323e4d0166ee1d6db",
+    "blocked-revision-923918": "aa82770bd9459ed5e03cf828b70e275615cf34e41ab5e048b85016b11eb8069c"
+  },
+  "requests_with_exact_oracle_agreement_per_method": 800000,
+  "source_sha256": "7718b8dd31121e2e7b78569f55de339f4543657e0c73eb49f8587d5acea5db89"
+}
