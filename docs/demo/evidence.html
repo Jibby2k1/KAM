@@ -297,6 +297,10 @@
         <figcaption>Matched results on 288 QASPER papers across three checkpoints. Bars show paired 95% intervals for each change from the original layout.</figcaption>
       </figure>
       <p>Copying recovered much of the F1 lost by moving. The BM25 copy still missed the original reader’s native-abstention guardrail and led the uniform copy by only 0.74 F1 points. The original layout remains the reference. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QASPER_BLIND_LAYOUT_TRANSFER.md#results-with-the-original-order-preserved">Matched comparison and serving results</a></p>
+      <figure>
+        <a href="media/qmsum-span-coverage.png"><img src="media/qmsum-span-coverage.png" width="1568" height="672" loading="lazy" alt="On 59 meeting questions at a fixed token budget, greedy dense selection keeps 16.9 percent of the least-covered evidence span and scores 25.1 ROUGE-L. An annotated selector reaches 83.3 percent coverage and 27.4 ROUGE-L."></a>
+        <figcaption>On meeting questions that need several distant spans, the annotated selection recovers much more source evidence. The same reader improves by 2.30 ROUGE-L points. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_ASPECT_COVERAGE.md#held-out-multiple-span-results">Matched evidence and summary comparison</a></figcaption>
+      </figure>
     </section>
     <section id="table-archive">
       <h2>Can a reader stay with the current table?</h2>

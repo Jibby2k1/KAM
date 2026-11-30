@@ -496,6 +496,8 @@ On the **300** labeled SciFact development claims, reciprocal-rank fusion recove
 
 On all **289,075** WikiText-103 targets, forcing top-four inference on soft-trained weights increased perplexity **0.64%**. Switching top-four-trained weights back to soft increased it **2.14%**. The usual train-and-serve comparison still favored top four by **0.22%**, and mirrored HotpotQA and MuSiQue had no positive diagonal effect. [Frozen train–inference crossover](LIVE_SELECTOR_TRAIN_INFERENCE.md#fixed-weight-crossover-results)
 
+On **59** original multi-span QMSum questions, additive and greedy dense selection recovered **17.10% and 16.92%** of the least-covered span at a fixed 2,048-token budget. They scored **24.92 and 25.14 ROUGE-L**. An annotated selector at the same budget reached **83.32%** and **27.44**, respectively. [Native multi-span retrieval, summary quality, and latency](QMSUM_ASPECT_COVERAGE.md#held-out-multiple-span-results)
+
 ## Retrieval and structured memory
 
 Hit@k asks whether a target appears in the first k results. Complete recall@k asks whether every required target is present. Recall@k measures the fraction of relevant targets recovered, and nDCG@k also rewards placing them near the top. Structured exact accuracy checks a discrete answer, such as a count or snapshot.
