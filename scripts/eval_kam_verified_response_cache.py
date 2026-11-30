@@ -43,22 +43,27 @@ def copy_generated(data, indices, cursor, tokens):
     data[indices[:,None],positions] = tokens
 
 
-def repair_suffix(full, data, indices, cursor, eos, proposal, verified, start):
+def repair_suffix(full, data, indices, cursor, eos, proposal, verified, start, *, as_proposal=False):
     output = proposal["ids"].clone()
     output[:,start:] = 0
     work = data.clone()
     copy_generated(work,indices,cursor,output[:,:start])
     active = proposal["counts"] >= start
     counts = proposal["counts"].clamp_max(start)
+    if as_proposal:
+        stops = torch.where(active,0,proposal["stop_tokens"])
     for step in range(start,DECODE_CAP):
         token = verified[:,start] if step == start else full(work,indices,cursor+step-1,step).argmax(dim=-1)
-        active &= ~(token[:,None] == eos).any(dim=-1)
+        stop = (token[:,None] == eos).any(dim=-1) & active
+        if as_proposal:
+            stops = torch.where(stop,token,stops)
+        active &= ~stop
         counts += active
         output[:,step] = torch.where(active,token,0)
         work[indices,cursor+step] = output[:,step]
         if not bool(active.any()):
             break
-    return output, counts
+    return {"ids":output,"counts":counts,"stop_tokens":stops} if as_proposal else (output,counts)
 
 
 def verifier(model, data, indices, cursor, proposal):
@@ -75,7 +80,7 @@ def verifier(model, data, indices, cursor, proposal):
     return target, first_mismatch(proposal["ids"],proposal["counts"],proposal["stop_tokens"],target)
 
 
-def run(work, qasper, root, source, checkpoints, seed, repair_trace=None):
+def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_rejected=False):
     from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens, project
     from eval_kam_qasper_sufficiency import unembed
     from kam_answer_abstention_fit import RUNS, load_trained
@@ -86,6 +91,7 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None):
 
     manifest, original, packet = work/"verified-cache-manifest.json", qasper/"manifest.json", qasper/"test.json"
     trace_lock = None
+    assert not retry_rejected or repair_trace is not None
     if repair_trace is not None:
         manifest = work/"ragged-cache-manifest.json"
         trace_lock = read(repair_trace)
@@ -145,7 +151,7 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None):
                                      use_cache=False).last_hidden_state[:,0]
                 return unembed(model,hidden)
 
-            def one_pass():
+            def one_pass(retry=False):
                 torch.cuda.synchronize()
                 allocated = torch.cuda.memory_allocated()
                 start_at = perf_counter()
@@ -154,17 +160,42 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None):
                 cache.cache.clear()
                 adapters.cache.clear()
                 proposed_at = perf_counter()
-                with reference.installed():
-                    tokens, miss = verifier(model,data,indices,cursor,proposal)
-                    verified_at = perf_counter()
-                    ids, counts = ((proposal["ids"],proposal["counts"]) if miss is None else
-                                   repair_suffix(full,data,indices,cursor,eos,proposal,tokens,miss))
+                if retry:
+                    cache.reset(reference.plan,data.device)
+                    adapters.reset()
+                    with cache.installed(),adapters.installed():
+                        tokens, miss = verifier(model,data,indices,cursor,proposal)
+                else:
+                    with reference.installed():
+                        tokens, miss = verifier(model,data,indices,cursor,proposal)
+                verified_at = perf_counter()
+                second_miss, retried_at, checked_at = None,verified_at,verified_at
+                revised = proposal
+                if retry and miss is not None:
+                    with cache.installed(),adapters.installed():
+                        revised = repair_suffix(incremental,data,indices,cursor,eos,proposal,tokens,miss,as_proposal=True)
+                    retried_at = perf_counter()
+                    cache.cache.clear()
+                    adapters.cache.clear()
+                    with reference.installed():
+                        tokens, second_miss = verifier(model,data,indices,cursor,revised)
+                    checked_at = perf_counter()
+                cache.cache.clear()
+                adapters.cache.clear()
+                residual = second_miss if retry else miss
+                if residual is None:
+                    ids, counts = revised["ids"],revised["counts"]
+                else:
+                    with reference.installed():
+                        ids, counts = repair_suffix(full,data,indices,cursor,eos,revised,tokens,residual)
                 torch.cuda.synchronize()
                 end = perf_counter()
                 return {"ids":ids,"counts":counts,"first_logits":proposal["first_logits"],
                     "proposed_ids":proposal["ids"],"proposed_counts":proposal["counts"],"first_mismatch_step":miss,
                     "first_seconds":proposal["first_seconds"],"generation_seconds":end-start_at,
-                    "parts_seconds":{"proposal":proposed_at-start_at,"verification":verified_at-proposed_at,"repair":end-verified_at},
+                    "parts_seconds":{"proposal":proposed_at-start_at,"verification":verified_at-proposed_at,"repair":end-checked_at},
+                    "retry":{"second_mismatch_step":second_miss,
+                             "proposal_seconds":retried_at-verified_at,"verification_seconds":checked_at-retried_at},
                     "peak_bytes":torch.cuda.max_memory_allocated()-allocated}
 
             if width not in warmed:
@@ -195,6 +226,14 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None):
                 "verified_exact":exact,"proposed_exact":original,"first_logits_exact":torch.equal(baseline["first_logits"],test["first_logits"]),
                 "first_mismatch_step":test["first_mismatch_step"],"parts_seconds":test["parts_seconds"],"answers":scores,
                 "telemetry":{arm:{k:outcome[arm][k] for k in ("first_seconds","generation_seconds","peak_bytes")} for arm in ARMS}})
+            if retry_rejected:
+                retried = one_pass(retry=True)
+                exact_retry = ((baseline["ids"] == retried["ids"]).all(dim=-1)
+                               & (baseline["counts"] == retried["counts"])).tolist()
+                batches[-1]["retried"] = {"exact":exact_retry,"first_mismatch_step":retried["first_mismatch_step"],
+                    "first_logits_exact":torch.equal(baseline["first_logits"],retried["first_logits"]),
+                    "parts_seconds":retried["parts_seconds"],"generation_seconds":retried["generation_seconds"],
+                    "peak_bytes":retried["peak_bytes"],**retried["retry"]}
     name = f"verified-cache-{seed}.json"
     context = {}
     if trace_lock is not None:
@@ -209,6 +248,11 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None):
         context = {"trace_sha256":digest(repair_trace),"prior_first_mismatch_step":first,
                    "prior_first_mismatch_row":row,"reproduced":reproduced,
                    "passes":reproduced and all(batch["verified_exact"]) and batch["first_logits_exact"]}
+        if retry_rejected:
+            name = "verified-cache-suffix-retry.json"
+            retry = batch["retried"]
+            context["retry_passes"] = (context["passes"] and retry["first_mismatch_step"] == first
+                and all(retry["exact"]) and retry["first_logits_exact"] and retry["second_mismatch_step"] is None)
     write_json(work/name,{"protocol":PROTOCOL,"device":DEVICE,"seed":seed,
         "manifest_sha256":digest(manifest),"adapter_sha256":receipt["adapter_sha256"],"batches":batches,
         "source_sha256":digest(Path(__file__)),**context})
@@ -258,10 +302,11 @@ if __name__ == "__main__":
         if mode == "run":
             sub.add_argument("seed",type=int,choices=SEEDS)
             sub.add_argument("--repair-trace",type=Path)
+            sub.add_argument("--retry-rejected",action="store_true")
     args = cli.parse_args()
     if args.action == "freeze":
         freeze(args.original,args.prior,args.output)
     elif args.action == "run":
-        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.seed,args.repair_trace)
+        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.seed,args.repair_trace,args.retry_rejected)
     else:
         write_json(args.output,summarize(args.work))
