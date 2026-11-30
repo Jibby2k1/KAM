@@ -85,6 +85,33 @@
         <p>No record qualifies. Selecting the day-5 version would use information from the future.</p>
       </details>
     </section>
+    <section id="two-clocks">
+      <h2>Separate publication from arrival</h2>
+      <p>A reader can ask for a version published by day <var>p</var> using records its system had received by day <var>k</var>. If release <var>i</var> was published on <var>d</var><sub>i</sub> and arrived on <var>a</var><sub>i</sub>, it must pass both cutoffs.</p>
+      <div class="equation"><span><var>E</var>(<var>p</var>, <var>k</var>) = {<var>i</var> : <var>d</var><sub>i</sub> ≤ <var>p</var> and <var>a</var><sub>i</sub> ≤ <var>k</var>}</span></div>
+      <p>Choose the eligible record with the largest publication day. With <var>p</var> = 30 and <var>k</var> = 25, days 23 and 30 were published by the cutoff, but their arrivals fall after day 25. Day 12 is the latest eligible publication.</p>
+      <div class="lab" id="arrival-lab">
+        <h3>Interactive lab · Set two cutoffs</h3>
+        <p>Keep publication at day 30 and advance the arrival cutoff to day 30. The day-30 version arrives before the day-23 version.</p>
+        <div class="controls">
+          <label class="control cutoff" for="publication-cutoff">Published by day <output id="publication-value" for="publication-cutoff">30</output><input id="publication-cutoff" type="range" min="0" max="35" step="1" value="30"></label>
+          <label class="control cutoff" for="arrival-cutoff">Received by day <output id="arrival-value" for="arrival-cutoff">25</output><input id="arrival-cutoff" type="range" min="0" max="35" step="1" value="25"></label>
+        </div>
+        <p class="choice" id="arrival-choice" aria-live="polite">Publication day 12 · selected value 100.9</p>
+        <table>
+          <thead><tr><th scope="col">Published</th><th scope="col">Arrived</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr data-published="5" data-arrived="6"><td>5</td><td>6</td><td>102.4</td><td>Superseded</td></tr>
+            <tr class="winner" data-published="12" data-arrived="17"><td>12</td><td>17</td><td>100.9</td><td>Selected</td></tr>
+            <tr data-published="23" data-arrived="32"><td>23</td><td>32</td><td>101.6</td><td>Arrival after cutoff</td></tr>
+            <tr data-published="30" data-arrived="30"><td>30</td><td>30</td><td>101.2</td><td>Arrival after cutoff</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Skip a group of releases</h3>
+      <p>Suppose you group publication days 23 and 30. Their earliest arrival is day 30. At <var>k</var> = 25, that single number proves the whole group is ineligible. At <var>k</var> = 30, check the group's most recent publication first. Its arrival passes, so return 101.2. A tree stores these earliest-arrival values for progressively smaller groups.</p>
+      <p>On the Fed archive, the live tree reduced retrospective lookup p95 from 18.50 to 4.03 microseconds with simulated arrivals. Its more expensive writes increased total processing time by 19.94%. <a href="https://github.com/Jibby2k1/KAM/blob/main/reports/nonlinear_retrieval_natural/TEMPORAL_DATASETS.md#retrospective-lookups-during-live-updates">See the benchmark and Lean proof</a>.</p>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="supports.html">← Reading a persistent memory</a><a rel="next" href="evidence.html">Reading the experiments →</a></nav>
     </footer>
@@ -94,6 +121,7 @@
       <strong>On this page</strong>
       <a href="#derive">Derive the as-of rule</a>
       <a href="#revision-lab">As-of lookup lab</a>
+      <a href="#two-clocks">Publication and arrival</a>
     </nav>
   </aside>
 </div>

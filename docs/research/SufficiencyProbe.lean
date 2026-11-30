@@ -35,6 +35,19 @@ theorem affine_pair_invariant (w removed sham shift : E) (bias : ℝ) :
   simp only [inner_add_right, inner_sub_right]
   ring
 
+/-- The two marginal effects of a symmetric state exchange sum to the original paired difference. -/
+theorem crossed_state_decomposition (rr rs sr ss : ℝ) :
+    ((rr - rs) + (sr - ss)) / 2 + ((rr - sr) + (rs - ss)) / 2 = rr - ss := by
+  ring
+
+/-- If each crossed read is close to its donor, the average residual host effect is small. -/
+theorem crossed_host_effect_bound (rr rs sr ss er es : ℝ)
+    (first : |rr - sr| ≤ er) (second : |rs - ss| ≤ es) :
+    |((rr - sr) + (rs - ss)) / 2| ≤ (er + es) / 2 := by
+  rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+  apply div_le_div_of_nonneg_right _ (by norm_num)
+  exact (abs_add_le _ _).trans (add_le_add first second)
+
 /-- A kernel between signed pairs needs only four evaluations of the point kernel. -/
 theorem signed_kernel_expansion (removed sham fitRemoved fitSham : E) :
     ⟪removed - sham, fitRemoved - fitSham⟫_ℝ =

@@ -85,6 +85,42 @@ function initRevision() {
   asOf();
 }
 
+function initArrivalLab(lab) {
+  const publication = document.getElementById('publication-cutoff');
+  const arrival = document.getElementById('arrival-cutoff');
+  const publicationValue = document.getElementById('publication-value');
+  const arrivalValue = document.getElementById('arrival-value');
+  const choice = document.getElementById('arrival-choice');
+  const rows = Array.from(lab.querySelectorAll('tbody tr'));
+
+  function render() {
+    const p = Number(publication.value);
+    const k = Number(arrival.value);
+    const winner = rows.filter(row => Number(row.dataset.published) <= p && Number(row.dataset.arrived) <= k).at(-1);
+    publicationValue.value = p;
+    arrivalValue.value = k;
+    choice.textContent = winner
+      ? `Publication day ${winner.dataset.published} · selected value ${winner.cells[2].textContent}`
+      : 'No record available by both cutoffs';
+    for (const row of rows) {
+      row.classList.toggle('winner', row === winner);
+      if (row === winner) {
+        row.cells[3].textContent = 'Selected';
+      } else if (Number(row.dataset.published) > p) {
+        row.cells[3].textContent = 'Publication after cutoff';
+      } else if (Number(row.dataset.arrived) > k) {
+        row.cells[3].textContent = 'Arrival after cutoff';
+      } else {
+        row.cells[3].textContent = 'Superseded';
+      }
+    }
+  }
+
+  publication.addEventListener('input', render);
+  arrival.addEventListener('input', render);
+  render();
+}
+
 const theme = document.getElementById('theme');
 const menu = document.getElementById('course-menu');
 menu.hidden = false;
@@ -225,6 +261,8 @@ function initRetainedMass(lab) {
 
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
+const arrivalLab = document.getElementById('arrival-lab');
+if (arrivalLab) initArrivalLab(arrivalLab);
 const gap = document.getElementById('score-gap');
 if (gap) initBlend(gap);
 const context = document.getElementById('context-delta');
