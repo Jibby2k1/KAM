@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -110,5 +111,30 @@ theorem nll_convex (labels : Finset I) (scores : I → ℝ) (target : I)
     change 0 ≤ deriv (deriv (nll labels scores target)) t
     rw [(nll_derivative_hasDerivAt labels scores target t nonempty).deriv]
     exact variance_nonneg labels scores t nonempty
+
+
+/-- Subtraction changes a pairwise decision exactly at its contrast threshold. -/
+theorem contrast_order_iff (fa fb ha hb scale weight : ℝ) (positive : 0 < scale) :
+    scale * (fb - weight * hb) < scale * (fa - weight * ha) ↔
+      weight * (ha - hb) < fa - fb := by
+  rw [mul_lt_mul_left positive]
+  constructor <;> intro h <;> nlinarith
+
+/-- Unit subtraction recovers a true pairwise context margin under additive nuisance. -/
+theorem unit_contrast_cancels_additive_nuisance (signalA signalB nuisanceA nuisanceB offset : ℝ) :
+    ((signalA + nuisanceA + offset) - nuisanceA) -
+      ((signalB + nuisanceB + offset) - nuisanceB) = signalA - signalB := by
+  ring
+
+/-- Approximate nuisance scores retain the signal winner when their maximum
+pairwise error is smaller than the true margin. -/
+theorem unit_contrast_keeps_margin (signalA signalB nuisanceA nuisanceB offset errorA errorB bound : ℝ)
+    (a : |errorA| ≤ bound) (b : |errorB| ≤ bound)
+    (margin : 2 * bound < signalA - signalB) :
+    (signalB + nuisanceB + offset) - (nuisanceB + errorB) <
+      (signalA + nuisanceA + offset) - (nuisanceA + errorA) := by
+  have upper := (abs_le.mp a).2
+  have lower := (abs_le.mp b).1
+  linarith
 
 end KAM.TemperatureCalibration

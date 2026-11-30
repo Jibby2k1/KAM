@@ -1,0 +1,19 @@
+# ANLI premise contrast at fixed checkpoints
+
+The full R3 premise raises accuracy in all matched readers. A positive inverse temperature fitted on disjoint development premises also restores the gold NLL benefit without changing the rankings. A separate question is whether hypothesis wording contributes a removable score bias. For each fixed checkpoint, use the original full, label-rotation-aligned logits \(f\) and the matching hypothesis-only logits \(h\). Score each label by \(s(f-\lambda h)\), with positive inverse temperature \(s\). The contrast can change the ordering when the full-context score margin and the removed hypothesis-only margin cross. A second reader evaluation is required at inference unless the withheld scores are already available. [Disjoint temperature control](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises)
+
+Use all fixed matched checkpoints and the same 1,051 R3 development examples with exact premise overlap removed. For each checkpoint fit a positive inverse temperature at each contrast coefficient in **0, 0.25, 0.5, 0.75, 1, 1.25**, minimizing pooled three-class NLL. Lock the grid winner by lowest development NLL, breaking exact ties toward smaller subtraction. Report the \(\lambda=0\) temperature control, the fitted winner and the fixed unit subtraction with its own fitted temperature. Summarize accuracy, macro and class F1, NLL, Brier and ten-bin ECE. Count exact ties as abstentions and misses. Use paired intervals over the 1,128 original test premises, aggregating the three paired fit seeds within each arm. Also count changed decisions and give gains and losses separately. The R3 test scores were already examined for the original benchmark. This fixed-grid diagnostic is a reuse of that panel.
+
+A practical probability win requires a **0.01 nat** NLL reduction with the paired 95% upper bound below zero and an accuracy lower bound of at least **−1.0 point** against temperature calibration. A practical classification win requires at least **+2 points** and a positive paired 95% lower bound. Apply the criteria separately to the KAM and dot arms, report untouched descriptively, and treat any observed differences as hypotheses for independent data.
+
+## Frozen R3 contrast results
+
+Development selected a subtraction coefficient of 0.25 in five fitted checkpoints and zero in one dot checkpoint and untouched Llama. The largest development NLL change was −0.00186. The matched test scores remained close.
+
+| Arm | Accuracy from temperature | Accuracy from selected contrast | Paired change in points [95%] | NLL from temperature | NLL from selected contrast | NLL from unit subtraction |
+|---|---:|---:|---:|---:|---:|---:|
+| KAM | 46.81% | 46.92% | +0.11 [−0.88, 1.11] | 1.03140 | 1.03289 | 1.05176 |
+| Dot | 46.53% | 46.72% | +0.19 [−0.45, 0.83] | 1.03360 | 1.03491 | 1.05571 |
+| Untouched Llama | 46.67% | 46.67% | 0.00 [0.00, 0.00] | 1.03026 | 1.03026 | 1.05682 |
+
+The fitted subtraction missed both promotion criteria. It changed 204 of 3,600 KAM decisions across the three matched seeds, gaining 83 gold predictions and losing 79. Dot changed 145, gaining 55 and losing 48. Fixed unit subtraction increased NLL by **0.02036 [0.00970, 0.03100]** for KAM and **0.02211 [0.01189, 0.03226]** for dot. Unit subtraction exactly removes a nuisance shared additively by the full and withheld logits. The observed deterioration gives no support to applying that exact cancellation as a scoring rule on these natural inputs. The much larger positive scalar temperature effect remains the measured calibration improvement. [All class and paired scores](../../results/general_benchmarks_evidence_loss/anli-contrast-summary.json) · [Development fit lock](../../results/general_benchmarks_evidence_loss/anli-contrast-lock.json.gz) · [Matched implementation](../../scripts/contrast_kam_anli_context.py) · [Cancellation and margin conditions in Lean](TemperatureCalibration.lean)
