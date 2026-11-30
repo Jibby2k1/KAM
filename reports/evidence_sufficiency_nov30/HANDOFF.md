@@ -23,6 +23,8 @@ The same-paragraph, exact-length SQuAD control gave 89.79% article-weighted answ
 
 Folding the projection and probe into one affine readout cut isolated GPU scoring from 38.83 to 8.56 microseconds for four requests. Whole-reader probe overhead was 0.034% in the paired first-decision replay. An oracle that immediately abstained on all native-null rows could save only 4.23% of synchronous decode rounds at the existing batch layout. Repeated model work is a larger end-to-end cost than the score. [GPU readout timing and batch replay](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#projection-folding-microbenchmark)
 
+Keeping the initial full-width prefill preserved first-decision logits exactly in the cache pilot. The 32-query reader matched **132 of 132** active choices under teacher forcing at 4K and 8K. Full Flash missed one low-margin choice at 8K, leaving the common four-condition fidelity gate unmet. [Cache memory and fidelity](../../docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)
+
 ## Natural full-context answerability
 
 The new Natural Questions experiment uses 72 calibration and 96 test pairs with distinct articles, unanimous native-null labels, and full 2K–8K contexts matched within 32 tokens. The HPG cutoff lock exactly matched the independent workstation replay. The joint score selected two extra native outcomes on calibration with zero supported F1 loss. The original margin, paired-only score, and blend each chose no override under the same caps. On the held-out inputs a calibration-only lexical model ranked the native label at 61.46% [52.08%, 70.83%], compared with 50% from raw length. [Locked controls and experiment](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md)

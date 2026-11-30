@@ -606,3 +606,7 @@ On 96 independently matched 2K–8K pairs, ordinary 32-query Flash scored **64.2
 On 24 audited witness-removal pairs, the learned paired-only direction was **54.17%** under the 32-query window and **69.44%** under full Flash. The exploratory matched difference was **+15.28 points [4.17, 27.78]** for full Flash. [Equal-length witness and sham comparisons](NQ_FULL_CONTEXT_ANSWERABILITY.md#paired-removal-of-annotated-witnesses)
 
 The same test questions with empty articles gave **68.75%** answerability ordering. Subtracting that question-only score from the full margin reduced ordering by **8.51 points [3.65, 13.72]**. The empty-article pass took **58.4 ms** median for four requests. [Fixed prior ablation](NQ_FULL_CONTEXT_ANSWERABILITY.md#do-the-questions-alone-reveal-answerability)
+
+### Full-width capture for cached decoding
+
+The cached pilot reproduced every first-decision logit. Under teacher-forced SQuAD responses, the 32-query reader matched all **132 of 132** active top-one decisions across 4K and 8K. Full Flash matched **128 of 129**, with its sole disagreement at 8K below the reference confidence threshold. That 8K Flash cell missed the common fidelity gate. [Numerical pilot](RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)

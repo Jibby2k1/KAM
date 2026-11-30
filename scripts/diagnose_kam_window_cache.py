@@ -3,6 +3,7 @@
 
 import argparse
 from pathlib import Path
+from time import perf_counter
 
 import torch
 
@@ -16,6 +17,30 @@ WIDTHS = (4096, 8192)
 POSITIONS = ("first", "last")
 READERS = ("tail-32", "flash")
 CONFIDENCE = .25
+
+
+def capture_attention(model):
+    from benchmark_kam_full_cached_decode import ExtendedFlash
+    from eval_kam_qasper_open_answer import RaggedAttention
+
+    class CaptureAttention(RaggedAttention):
+        def __init__(self):
+            super().__init__(model)
+            self.cache = {}
+            self.position = None
+
+        def forward(self, module, q, k, v, mask, dropout=0., scaling=None, **kwargs):
+            layer = module.layer_idx
+            if self.position is None:
+                assert layer not in self.cache
+                self.cache[layer] = ExtendedFlash(k, v, self.plan.physical_width)
+                return super().forward(module, q, k, v, mask, dropout, scaling, **kwargs)
+            assert mask is None and not dropout and module.is_causal and q.size(-2) == 1
+            assert scaling == q.size(-1)**-.5
+            out = self.cache[layer].step(q[:,:,0], k[:,:,0], v[:,:,0], self.position)
+            return out[:,None], None
+
+    return CaptureAttention()
 
 
 def freeze(depth_manifest, destination):
@@ -37,21 +62,38 @@ def freeze(depth_manifest, destination):
         "confidence_threshold": CONFIDENCE, "fidelity_minimum": .99})
 
 
-def trace(project_at, data, indices, cursor, eos, *, teacher=None):
+def trace(project_at, data, indices, cursor, eos, *, teacher=None, record_history=True):
     work = data.clone()
     active = torch.ones(BATCH, device=data.device, dtype=torch.bool)
     history, masks = [], []
+    output = torch.zeros((BATCH,DECODE_CAP),device=data.device,dtype=torch.long)
+    counts = torch.zeros(BATCH,device=data.device,dtype=torch.long)
+    if data.is_cuda:
+        torch.cuda.synchronize()
+        baseline = torch.cuda.memory_allocated()
+        torch.cuda.reset_peak_memory_stats()
+    start = perf_counter()
     for offset in range(DECODE_CAP):
         logits = project_at(work, indices, cursor+offset-1, offset)
         choice = logits.argmax(dim=-1) if teacher is None else teacher[offset].argmax(dim=-1)
-        masks.append(active.clone())
-        history.append(logits)
+        if record_history:
+            masks.append(active.clone())
+            history.append(logits)
         stop = (choice[:, None] == eos).any(dim=-1) & active
         active &= ~stop
-        work[indices, cursor+offset] = torch.where(active, choice, 0)
-        if not bool(active.any()):
+        counts += active
+        output[:,offset] = torch.where(active,choice,0)
+        work[indices, cursor+offset] = output[:,offset]
+        done = not bool(active.any())
+        if offset == 0:
+            first = perf_counter()-start
+            first_logits = logits
+        if done:
             break
-    return {"history": history, "masks": masks}
+    full = perf_counter()-start
+    peak = torch.cuda.max_memory_allocated()-baseline if data.is_cuda else 0
+    return {"history":history,"masks":masks,"ids":output,"counts":counts,"first_logits":first_logits,"first_seconds":first,
+            "generation_seconds":full,"peak_bytes":peak}
 
 
 def compare(expected, actual):
@@ -72,29 +114,12 @@ def compare(expected, actual):
 
 @torch.inference_mode()
 def run(work, depth, root, source, checkpoints, width):
-    from benchmark_kam_full_cached_decode import CachedAdapters, ExtendedFlash, memory
+    from benchmark_kam_full_cached_decode import CachedAdapters, memory
     from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens, project
     from eval_kam_qasper_sufficiency import unembed
     from kam_answer_abstention_fit import RUNS, load_trained
     from kam_live_token_factorial import GPU
     from kam_pretrained_adapters import mixed_precision
-
-    class CaptureAttention(RaggedAttention):
-        def __init__(self, model):
-            super().__init__(model)
-            self.cache = {}
-            self.position = None
-
-        def forward(self, module, q, k, v, mask, dropout=0., scaling=None, **kwargs):
-            layer = module.layer_idx
-            if self.position is None:
-                assert layer not in self.cache
-                self.cache[layer] = ExtendedFlash(k, v, self.plan.physical_width)
-                return super().forward(module, q, k, v, mask, dropout, scaling, **kwargs)
-            assert mask is None and not dropout and module.is_causal and q.size(-2) == 1
-            assert scaling == q.size(-1)**-.5
-            out = self.cache[layer].step(q[:,:,0], k[:,:,0], v[:,:,0], self.position)
-            return out[:,None], None
 
     audit_path = work/"window-cache-manifest.json"
     spec = read(audit_path)
@@ -106,7 +131,7 @@ def run(work, depth, root, source, checkpoints, width):
     _, model, stack, _, receipt = load_trained(root, source, checkpoints, checkpoint)
     weights = read(depth/"qasper-choice.json")
     assert receipt["adapter_sha256"] == weights["adapter_sha256"][str(seed)]
-    ref, cached = RaggedAttention(model), CaptureAttention(model)
+    ref, cached = RaggedAttention(model), capture_attention(model)
     adapters = CachedAdapters(stack, width)
     eos = torch.tensor(model.generation_config.eos_token_id, device="cuda").reshape(1,-1)
     stack.context(None, False)
