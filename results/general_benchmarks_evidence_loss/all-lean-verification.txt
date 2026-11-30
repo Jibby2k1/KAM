@@ -33,9 +33,12 @@ SiLUBinding.lean ea99e63fe11e047d8a97e0f61d4a832afc1c86641e3939c0346ac33482dc056
 'KAM.SiLUBinding.interaction_projection_removes_univariate_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SiLUBinding.interaction_projection_keeps_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SiLUBinding.project_sum_of_hidden_units' depends on axioms: [propext, Classical.choice, Quot.sound]
-EvidenceLoss.lean 050d7af91c1b15f7fe55a8f2328bff3bd05efc7d22abffe5517e04ef124b719c
+EvidenceLoss.lean 21415aeaeb230ad99aa3162487f9e668fa71a57b799e516855e355a588aef274
 'KAM.EvidenceLoss.choiceLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.mirrored_error_loss_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.pooled_loss_odds_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.pooled_choice_loss_le_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.EvidenceLoss.pooled_choice_loss_offset_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.loss_floor_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.mirrored_success_of_low_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceLoss.finite_panel_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -495,7 +498,7 @@ LayerErrorCertificate.lean 817ccdf064dea7b34853adf9b618f684b9a2be99d7ca5ab8b5a2c
 'KAM.LayerErrorCertificate.checked_append' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.LayerErrorCertificate.residual_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.LayerErrorCertificate.stack_preserves_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
-ResponseTailWindow.lean 4723066a7e193114230585c38eb48da5da3b15cc940fc1decfc222d964ff2058
+ResponseTailWindow.lean 3f7b90940b1d9889868d7f0e2b10e99221edc93d9d2f36807e8df4a686412e63
 'KAM.ResponseTailWindow.mixed_layer_uses_sparse_prefix' depends on axioms: [propext]
 'KAM.ResponseTailWindow.mixed_layer_uses_dense_tail' depends on axioms: [propext]
 'KAM.ResponseTailWindow.mixed_layer_causal' does not depend on any axioms
@@ -513,6 +516,8 @@ ResponseTailWindow.lean 4723066a7e193114230585c38eb48da5da3b15cc940fc1decfc222d9
 'KAM.ResponseTailWindow.masked_static_prefix_read' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.packed_old_key_removal_preserves_causal_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.dense_pairs_after_old_key_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.ResponseTailWindow.dense_pairs_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.ResponseTailWindow.paired_prefix_reuse_work' depends on axioms: [propext, Classical.choice, Quot.sound]
 RevisionHistoryIndex.lean 7de26f2d99a1c71325c3fd8841224a9143cece104285fde63a5a48a62d72a21e
 'KAM.RevisionHistoryIndex.slots_length' depends on axioms: [propext]
 'KAM.RevisionHistoryIndex.scan_append' depends on axioms: [propext, Quot.sound]

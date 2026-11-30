@@ -205,6 +205,10 @@ Untouched Llama 3 8B Instruct with full passages solved fewer than **1%** of com
 
 Pooling continuous A/B margins before choosing increased familiar full-passage completion to **70.31%** on HotpotQA and **83.20%** on 2Wiki. Pooling titles-only margins reached **95.31%** and **97.27%**. A constant offset fitted on the other corpus recovered **3.91%** and **2.34%** with full passages. This is an exploratory replay that takes both model scores. [Separate scoring policies and exact offset windows](EVIDENCE_BINDING_CONTEXTUAL_CONTROL.md#what-changes-when-the-margins-are-combined-first)
 
+On 192 fresh article pairs per corpus with explicit title rosters, pooled titles-only completed **100%** of familiar quartets in both corpora and **88.02%/95.83%** when both language cues changed. Moving the same body tokens first changed strict scores **+5.47 points [−1.17, 12.24]** on HotpotQA and **+22.14 [14.97, 29.43]** on 2Wiki, missing the cross-corpus gate. [Exact-token prompt controls](EVIDENCE_BINDING_PROMPT_LAYOUT.md#results-on-disjoint-articles)
+
+Independent title scores saved **10.71%** and **11.39%** paired batch time against pooled A/B, with complete-quartet losses of **6.64** and **2.21 points** on HotpotQA and 2Wiki. The quality gate missed on both. Independent full-passage scoring saved about 31% and lost more accuracy. [Swap-invariant scoring and matched runtime](EVIDENCE_BINDING_POINTWISE.md#batched-hipergator-comparison)
+
 ### Matched live-token training
 
 At 1.05 million tokens per run, the four live-token Llama adapters were evaluated on 98,304 PG-19 target tokens and 192 fresh HotpotQA questions. Endpoint retrieval requires correctness in both A/B orders.
@@ -644,6 +648,8 @@ The unchanged 512-token rule on **384 QASPER papers** reduced supported F1 from 
 In a separate 36-article mechanism test with original token order and exactly matched attention work, dense witness anchors scored **62.98 F1** versus **63.91** for answer-free anchors (**−0.93 points [−2.78, 0.00]**). Tail 96 reached **70.01 F1** versus **64.83** for tail 32, a paired **+5.18 points [−0.66, 12.71]**. [Controlled token positions and latency](NQ_POSITION_ANCHORS.md#hipergator-result)
 
 On **64 matched Natural Questions pairs**, adding the remaining question rows gained **1.81 F1 points [−2.64, 6.82]** over adding the same number of adjacent body rows. It scored **70.26 F1** and **65.63% native abstention** versus **67.23** and **62.50%** for tail 32. The primary F1 gate missed and the native guardrail passed. [Question coverage and matched work](NQ_QUESTION_WINDOW.md#hipergator-results)
+
+Dropping the direct dense attention edges to the annotated witness in all layers suppressed the original evidence response by **0.917 logits [0.554, 1.331]** on QASPER and **1.411 [0.831, 2.010]** on Natural Questions compared with deleting the same number of placebo edges. Early-layer removal had a larger effect in both. Both controlled gates passed. [Causal edge removal and parity](EVIDENCE_DIRECT_ACCESS.md#matched-edge-removal-results)
 
 ### Full-width capture for cached decoding
 

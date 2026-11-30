@@ -191,4 +191,20 @@ theorem dense_pairs_after_old_key_removal (start removed rows : ℕ) (fits : rem
   have partition : start - removed + removed = start := Nat.sub_add_cancel fits
   simpa only [partition] using window_shift_adds_causal_work (start - removed) rows removed
 
+/-- The dense work for a joined prefix and suffix is the sum of their query ranges. -/
+theorem dense_pairs_join (earlier suffix : ℕ) :
+    densePairs 0 (earlier + suffix) = densePairs 0 earlier + densePairs earlier suffix := by
+  have doubled : 2 * densePairs 0 (earlier + suffix) =
+      2 * (densePairs 0 earlier + densePairs earlier suffix) := by
+    rw [Nat.mul_add, twice_dense_tail_pairs, twice_dense_tail_pairs, twice_dense_tail_pairs]
+    ring
+  omega
+
+/-- Sharing the causal prefix between two continuations saves exactly one full prefix prefill. -/
+theorem paired_prefix_reuse_work (earlier first second : ℕ) :
+    densePairs 0 (earlier + first) + densePairs 0 (earlier + second) =
+      densePairs 0 earlier + densePairs earlier first + densePairs earlier second + densePairs 0 earlier := by
+  rw [dense_pairs_join earlier first, dense_pairs_join earlier second]
+  ring
+
 end KAM.ResponseTailWindow

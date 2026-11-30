@@ -46,6 +46,49 @@ theorem mirrored_error_loss_floor (left right : ℝ) (failure : left + right ≤
   unfold choiceLoss
   linarith
 
+/-- The exact multiplicative penalty for fitting two signed margins separately
+    instead of fitting their mean is a nonnegative square in half odds. -/
+theorem pooled_loss_odds_penalty (left right : ℝ) :
+    (1 + Real.exp (-left)) * (1 + Real.exp (-right)) -
+      (1 + Real.exp (-(left + right) / 2)) ^ 2 =
+        (Real.exp (-left / 2) - Real.exp (-right / 2)) ^ 2 := by
+  have first : Real.exp (-left) = Real.exp (-left / 2) * Real.exp (-left / 2) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have second : Real.exp (-right) = Real.exp (-right / 2) * Real.exp (-right / 2) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have paired : Real.exp (-(left + right) / 2) =
+      Real.exp (-left / 2) * Real.exp (-right / 2) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [first, second, paired]
+  ring
+
+/-- The pooled logistic loss is bounded by the mean of the two separate losses. -/
+theorem pooled_choice_loss_le_mean (left right : ℝ) :
+    choiceLoss ((left + right) / 2) ≤ (choiceLoss left + choiceLoss right) / 2 := by
+  have product : (1 + Real.exp (-(left + right) / 2)) ^ 2 ≤
+      (1 + Real.exp (-left)) * (1 + Real.exp (-right)) := by
+    linarith [pooled_loss_odds_penalty left right,
+      sq_nonneg (Real.exp (-left / 2) - Real.exp (-right / 2))]
+  have log_le := Real.log_le_log (by positivity) product
+  rw [pow_two, Real.log_mul (by positivity) (by positivity),
+    Real.log_mul (by positivity) (by positivity)] at log_le
+  unfold choiceLoss
+  rw [show -((left + right) / 2) = -(left + right) / 2 by ring]
+  linarith
+
+/-- Moving the individual signed margins in opposite directions leaves the pooled loss fixed. -/
+theorem pooled_choice_loss_offset_invariant (left right offset : ℝ) :
+    choiceLoss ((left + offset + (right - offset)) / 2) =
+      choiceLoss ((left + right) / 2) := by
+  congr 1
+  ring
+
 /-- The pointwise loss floor is sharp when the two logits are tied in both views. -/
 theorem loss_floor_sharp : (choiceLoss 0 + choiceLoss 0) / 2 = Real.log 2 := by
   simp [choiceLoss, show (1 + 1 : ℝ) = 2 by norm_num]
