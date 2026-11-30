@@ -357,6 +357,29 @@ function initTemperature(lab) {
   lab.hidden = false;
 }
 
+function initSourceClock(lab) {
+  const cutoff = document.getElementById('source-clock-cutoff');
+  const reading = document.getElementById('source-clock-reading');
+  const options = Array.from(lab.querySelectorAll('input[name="source-clock"]'));
+  const editions = [
+    {name:'v4.33.0', commit:'2026-08-10T09:12:31Z', published:'2026-08-10T10:28:19Z'},
+    {name:'v4.34.0', commit:'2026-09-15T00:29:41Z', published:'2026-09-15T09:06:46Z'},
+  ];
+
+  function render() {
+    const choice = options.find(option => option.checked).value;
+    const eligible = editions.filter(row => row[choice] <= cutoff.value);
+    const last = eligible.at(-1);
+    const clock = choice === 'commit' ? 'source commit' : 'public release';
+    reading.textContent = `Selected edition ${last.name}. Its ${clock} time is ${last[choice].slice(11,19)} UTC on ${last[choice].slice(0,10)}.`;
+  }
+
+  cutoff.addEventListener('change', render);
+  for (const input of options) input.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
 const arrivalLab = document.getElementById('arrival-lab');
@@ -377,6 +400,8 @@ const routeLab = document.getElementById('route-lab');
 if (routeLab) initRouteCertificate(routeLab);
 const temperatureLab = document.getElementById('temperature-lab');
 if (temperatureLab) initTemperature(temperatureLab);
+const sourceClockLab = document.getElementById('source-clock-lab');
+if (sourceClockLab) initSourceClock(sourceClockLab);
 
 if (document.getElementById('outline')) {
   const oldLinks = {

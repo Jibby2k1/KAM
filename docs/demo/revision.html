@@ -112,6 +112,35 @@
       <p>Suppose you group publication days 23 and 30. Their earliest arrival is day 30. At <var>k</var> = 25, that single number proves the whole group is ineligible. At <var>k</var> = 30, check the group's most recent publication first. Its arrival passes, so return 101.2. A tree stores these earliest-arrival values for progressively smaller groups.</p>
       <p>On the Fed archive, the live tree reduced retrospective lookup p95 from 18.50 to 4.03 microseconds with simulated arrivals. Its more expensive writes increased total processing time by 19.94%. <a href="https://github.com/Jibby2k1/KAM/blob/main/reports/nonlinear_retrieval_natural/TEMPORAL_DATASETS.md#retrospective-lookups-during-live-updates">See the benchmark and Lean proof</a>.</p>
     </section>
+    <section id="source-clock">
+      <h2>Choose the edition at a real cutoff</h2>
+      <p>Consider <code>coe_range</code> in <code>Mathlib.Algebra.Star.NonUnitalSubalgebra</code>. Both of these archived editions contain the address. The newer source snapshot was committed several hours before the corresponding Mathlib release appeared.</p>
+      <table>
+        <caption>Recorded UTC timestamps for two Mathlib editions</caption>
+        <thead><tr><th scope="col">Edition</th><th scope="col">Source commit</th><th scope="col">Publication</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">v4.33.0</th><td>10 Aug, 09:12:31</td><td>10 Aug, 10:28:19</td></tr>
+          <tr><th scope="row">v4.34.0</th><td>15 Sep, 00:29:41</td><td>15 Sep, 09:06:46</td></tr>
+        </tbody>
+      </table>
+      <p>At 04:47:41 UTC on 15 September, the new source commit qualifies. The publication clock still selects v4.33.0. The cutoff and declaration address are identical in both lookups. The eligibility field determines which edition can enter the comparison.</p>
+      <div class="lab" id="source-clock-lab" hidden aria-labelledby="source-clock-lab-title">
+        <h3 id="source-clock-lab-title">Switch clocks at the same cutoff</h3>
+        <label for="source-clock-cutoff">15 September 2026 cutoff</label>
+        <select id="source-clock-cutoff">
+          <option value="2026-09-15T00:00:00Z">00:00:00 UTC</option>
+          <option value="2026-09-15T04:47:41Z" selected>04:47:41 UTC</option>
+          <option value="2026-09-15T09:06:46Z">09:06:46 UTC</option>
+        </select>
+        <fieldset class="mass-options">
+          <legend>Eligibility clock</legend>
+          <label><input type="radio" name="source-clock" value="commit" checked> Source commit</label>
+          <label><input type="radio" name="source-clock" value="published"> Public release</label>
+        </fieldset>
+        <p id="source-clock-reading" role="status">Selected edition v4.34.0.</p>
+      </div>
+      <p>On 112 real address pairs, the fitted KAM reader solved both absolute questions on 2.68% of pairs. Providing just the two correct-address versions moved this to 2.98%. Once the time fields were supplied explicitly, the typed lookup chose both editions in every pair. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MATHLIB_RELEASE_CLOCKS.md#matched-results-on-112-declaration-addresses">Archive and experiment</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RevisionHistoryIndex.lean">Lean eligibility proof</a></p>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="supports.html">← Reading a persistent memory</a><a rel="next" href="evidence.html">Reading the experiments →</a></nav>
     </footer>
@@ -122,6 +151,7 @@
       <a href="#derive">Derive the as-of rule</a>
       <a href="#revision-lab">As-of lookup lab</a>
       <a href="#two-clocks">Publication and arrival</a>
+      <a href="#source-clock">Commit and publication</a>
     </nav>
   </aside>
 </div>
