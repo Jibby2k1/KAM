@@ -101,6 +101,42 @@
         <figcaption>Each curve counts questions answered correctly in all four placements, with each placement meeting the indicated deadline. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/OVERNIGHT_ROUTING.md#mirroring-with-a-shorter-context">Matched results and timing scope</a></figcaption>
       </figure>
     </section>
+    <section id="binding">
+      <h2>Can a score bind a request to an assignment?</h2>
+      <p>Two passages describe Ada and Ben. An assignment note makes one the guide and the other the reviewer. The request chooses a role. If we swap only the roles or only the request, the correct passage flips. If we swap both, the correct passage stays the same.</p>
+      <p>Let <var>x</var> = +1 request the guide and <var>x</var> = −1 request the reviewer. Let <var>y</var> = +1 mean Ada is the guide and <var>y</var> = −1 mean Ben is the guide. Using the score for Ada minus the score for Ben, the required sign is <var>xy</var>.</p>
+      <div class="equation"><span><var>s</var>(<var>x</var>, <var>y</var>) = <var>b</var> + <var>ux</var> + <var>vy</var> + <var>wxy</var></span></div>
+      <p>Set <var>w</var> = 0. Add the scores at (+1, +1) and (−1, −1) to get 2<var>b</var>. The other two scores also add to 2<var>b</var>. The first sum would have to be positive and the second negative to get all four choices right. At least one choice must miss. The product term gives the sums 2<var>b</var> + 2<var>w</var> and 2<var>b</var> − 2<var>w</var>.</p>
+      <div id="binding-lab" class="lab" aria-labelledby="binding-lab-title" hidden>
+        <h3 id="binding-lab-title">Explore the four choices</h3>
+        <p>Adjust each coefficient or choose a preset. A score of zero ties.</p>
+        <div class="geometry-layout">
+          <div class="controls">
+            <label class="control">Offset b <output for="binding-b">−1.00</output><input id="binding-b" type="range" min="-2" max="2" step=".25" value="-1"></label>
+            <label class="control">Request u <output for="binding-u">1.00</output><input id="binding-u" type="range" min="-2" max="2" step=".25" value="1"></label>
+            <label class="control">Assignment v <output for="binding-v">1.00</output><input id="binding-v" type="range" min="-2" max="2" step=".25" value="1"></label>
+            <label class="control">Interaction w <output for="binding-w">0.00</output><input id="binding-w" type="range" min="-2" max="2" step=".25" value="0"></label>
+            <div class="binding-presets">
+              <button type="button" data-binding-preset="affine">Affine preset</button>
+              <button type="button" data-binding-preset="interaction">Product preset</button>
+            </div>
+          </div>
+          <div>
+            <table class="score-table">
+              <thead><tr><th scope="col">Request</th><th scope="col">Guide</th><th scope="col">Target</th><th scope="col">Score</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+                <tr data-x="1" data-y="1"><th scope="row">Guide</th><td>Ada</td><td>Ada</td><td>1.00</td><td>Ada</td></tr>
+                <tr data-x="1" data-y="-1"><th scope="row">Guide</th><td>Ben</td><td>Ben</td><td>−1.00</td><td>Ben</td></tr>
+                <tr data-x="-1" data-y="1"><th scope="row">Reviewer</th><td>Ada</td><td>Ben</td><td>−1.00</td><td>Ben</td></tr>
+                <tr data-x="-1" data-y="-1"><th scope="row">Reviewer</th><td>Ben</td><td>Ada</td><td>−3.00</td><td>Ben</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p id="binding-reading" role="status">3 of 4 correct. The Ada-target and Ben-target sums are both −2.00.</p>
+      </div>
+      <p>The proof applies when the representation supplies separate additive coordinates for the two cues. On two 512-quartet holdouts made from HotpotQA and 2Wiki articles, all tested frozen-E5 Q/K heads solved fewer than 0.2% of complete quartets. An unrestricted bilinear score could fit all training quartets at low regularization and scored zero complete quartets on both holdouts. The representation and the learning problem matter alongside the score's capacity. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EvidenceBinding.lean">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results">Five-seed results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EVIDENCE_BINDING_BILINEAR_CAPACITY.md">Capacity comparison</a></p>
+    </section>
     <section id="sparse-prefill">
       <h2>What does reading four values save?</h2>
       <p>To select the four highest-scoring keys exactly, a query at position <var>t</var> scores all <var>t</var> eligible keys. At 4,096 tokens, causal prefill therefore computes 4,096 × 4,097 ÷ 2 = 8,390,656 eligible scores per head. Gathering four values per query brings the number of value slots read down to at most 16,384. The score scan remains quadratic in context length.</p>
@@ -234,6 +270,7 @@
       <strong>On this page</strong>
       <a href="#derive">Derive the coverage bound</a>
       <a href="#cohort-lab">Compare by cohort</a>
+      <a href="#binding">Bind a request to an assignment</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
       <a href="#document-layout">Compare document layouts</a>

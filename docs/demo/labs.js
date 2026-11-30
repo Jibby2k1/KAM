@@ -259,6 +259,45 @@ function initRetainedMass(lab) {
   lab.hidden = false;
 }
 
+function initBinding(lab) {
+  const controls = Array.from(lab.querySelectorAll('input[type="range"]'));
+  const rows = Array.from(lab.querySelectorAll('tbody tr'));
+  const reading = document.getElementById('binding-reading');
+  const presets = {affine: [-1, 1, 1, 0], interaction: [0, 0, 0, 1]};
+  const format = value => value.toFixed(2).replace('-', '−');
+
+  function render() {
+    const [offset, request, assignment, interaction] = controls.map(input => {
+      const value = Number(input.value);
+      lab.querySelector(`output[for="${input.id}"]`).value = format(value);
+      return value;
+    });
+    let correct = 0;
+    for (const row of rows) {
+      const x = Number(row.dataset.x), y = Number(row.dataset.y);
+      const score = offset + request * x + assignment * y + interaction * x * y;
+      const hit = score * x * y > 0;
+      row.classList.toggle('winner', hit);
+      row.cells[3].textContent = format(score);
+      row.cells[4].textContent = score === 0 ? 'Tie' : score > 0 ? 'Ada' : 'Ben';
+      correct += Number(hit);
+    }
+    const ada = format(2 * (offset + interaction));
+    const ben = format(2 * (offset - interaction));
+    reading.textContent = `${correct} of 4 correct. Ada-target sum ${ada}. Ben-target sum ${ben}.`;
+  }
+
+  for (const input of controls) input.addEventListener('input', render);
+  for (const button of lab.querySelectorAll('[data-binding-preset]')) {
+    button.addEventListener('click', () => {
+      controls.forEach((input, index) => { input.value = presets[button.dataset.bindingPreset][index]; });
+      render();
+    });
+  }
+  render();
+  lab.hidden = false;
+}
+
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
 const arrivalLab = document.getElementById('arrival-lab');
@@ -273,6 +312,8 @@ const mathGrader = document.getElementById('math-grader');
 if (mathGrader) initMathGrader(mathGrader);
 const massLab = document.getElementById('mass-lab');
 if (massLab) initRetainedMass(massLab);
+const bindingLab = document.getElementById('binding-lab');
+if (bindingLab) initBinding(bindingLab);
 
 if (document.getElementById('outline')) {
   const oldLinks = {
