@@ -161,7 +161,7 @@ def load_outcomes(work, study):
     return manifest, data, timing, hashes
 
 
-def summarize(work, study="squad"):
+def summarize(work, study="squad", lexical=None):
     path = work/f"{study}-transfer-manifest.json"
     manifest, data, timing, hashes = load_outcomes(work, study)
     qasper, paired, blend = weights(work)
@@ -222,6 +222,20 @@ def summarize(work, study="squad"):
                 "readout_direction": {head: article_ci(v[:, keep], titles[keep]) for head, v in pair_directions.items()},
                 "native_abstention": {policy: float(rejected[:, keep].mean()) for policy, (_, rejected) in outcomes.items()},
                 "supported_f1": {policy: float(f1[:, keep].mean()) for policy, (f1, _) in outcomes.items()}}
+    if lexical is not None:
+        assert study == "nq"
+        control = read(lexical)
+        test = control["test"]
+        assert control["test_sha256"] == digest(path) and test["pairs"] == len(titles)
+        lexical_scores = test["scores"]
+        assert lexical_scores.keys() == set(r[label]["id"] for r in manifest["pairs"] for label in LABELS)
+        gaps = np.array([lexical_scores[r["supported"]["id"]]["max_window_bm25"] - lexical_scores[r["unanswerable"]["id"]]["max_window_bm25"]
+                         for r in manifest["pairs"]])
+        direction = (gaps > 0) + .5*(gaps == 0)
+        assert float(direction.mean()) == test["ranking"]["max_window_bm25"]["pair_mean"]
+        report["direction_delta_vs_lexical_bm25"] = {name:article_ci(v-direction[None,:],titles)
+                                                     for name,v in pair_directions.items()}
+        report["lexical_control_sha256"] = digest(lexical)
     return report
 
 
@@ -236,8 +250,10 @@ if __name__ == "__main__":
         if name == "run":
             command.add_argument("seed", type=int, choices=SEEDS)
             command.add_argument("--shard",type=int,default=0)
+        else:
+            command.add_argument("--lexical",type=Path)
     a = parser.parse_args()
     if a.action == "run":
         run(a.work, a.root, a.source, a.checkpoints, a.seed, a.study, a.shard)
     else:
-        write_json(a.output, summarize(a.work, a.study))
+        write_json(a.output, summarize(a.work, a.study, a.lexical))
