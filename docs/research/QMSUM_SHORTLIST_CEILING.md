@@ -19,3 +19,5 @@ Each column holds eight reader chunks fixed. Adding more shortlist candidates in
 The exact full-transcript eight-chunk oracle reached **86.14% [79.76%, 92.29%]**, a gain of **2.73 [1.41, 3.98] points** over the earlier oracle that optimized mean span coverage. The E5 top-16 ceiling offers **22.54 [15.28, 31.06] points** over the deployed top eight and still lies **31.44 [20.25, 42.07] points** below the full-pool ceiling. Inspecting every top-16 candidate eliminates the eight-item budget entirely and reaches just **55.03%** minimum coverage. Four of the 49 top-16 lists omit all tokens from at least one required span.
 
 The E5 top 24 contains **64.99%** of the observed-to-full oracle headroom, and the top 32 contains **75.77%**. A fixed small reranker can exploit substantial headroom, but candidate recall also caps it. A later held-out experiment should separate candidate width from final selection while maintaining the same reader input budget. This diagnostic generated no new answers and measures no serving latency.
+
+[Candidate depth figure](../demo/media/qmsum-shortlist-ceiling.png) · [Figure source](../../scripts/plot_kam_qmsum_shortlist_ceiling.py)

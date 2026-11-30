@@ -524,6 +524,8 @@ On **49** held-out multi-span QMSum queries, supervised span balancing reached *
 
 On those 49 QMSum queries, an exact eight-chunk selector with annotated spans could reach **54.70%** minimum-span recovery inside the E5 top 16, **67.24%** inside the top 24, and **86.14%** across the full transcript. At top 16, even keeping every candidate increased the union minimum only to **55.03%**. [Candidate and selection ceilings](QMSUM_SHORTLIST_CEILING.md#where-coverage-becomes-available)
 
+On **512 article pairs per corpus**, matched SiLU Q/K yielded a correctly signed joint interaction on **41.99%** of controlled HotpotQA quartets and **35.90%** of 2Wiki quartets. Removing all three nuisance components cannot recover more while preserving that interaction. A separate contextual layout replay found a correctly signed pooled interaction in all **192/192** cases for each corpus and condition. [Evidence binding mechanism and intervals](EVIDENCE_BINDING_INTERACTION.md#results-from-the-frozen-gpu-scores)
+
 On **112** real Mathlib declaration addresses, KAM and dot scored **2.68% and 1.49%** on paired absolute commit/publication choices and **0%** under relative wording. Keeping only the two versions at the correct address moved either score by **0.30 points**. Typed eligibility reached **100%** with explicit query fields. [Publication timestamp and edition failure decomposition](MATHLIB_RELEASE_CLOCKS.md#matched-results-on-112-declaration-addresses)
 
 ## Retrieval and structured memory

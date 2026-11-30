@@ -127,4 +127,32 @@ theorem pairedFeature_gram_nonneg {I Q K : Type*} [Fintype Q] [Fintype K]
       rw [real_inner_smul_right, mul_assoc]
       rw [← pairedFeature_inner]
 
+/-- The joint mean and three orthogonal nuisance terms reconstruct aligned margins. -/
+theorem aligned_quartet_expansion (a b c d : ℝ) :
+    let j := (a+b+c+d)/4
+    let r := (a+b-c-d)/4
+    let s := (a-b+c-d)/4
+    let u := (a-b-c+d)/4
+    j+r+s+u = a ∧ j+r-s-u = b ∧ j-r+s-u = c ∧ j-r-s+u = d := by
+  dsimp only
+  exact ⟨by ring, by ring, by ring, by ring⟩
+
+/-- The joint interaction must exceed the largest adverse nuisance to solve every view. -/
+theorem complete_iff_joint_above_shortfall (j r s u : ℝ) :
+    (0 < j+r+s+u ∧ 0 < j+r-s-u ∧ 0 < j-r+s-u ∧ 0 < j-r-s+u) ↔
+      max (-r-s-u) (max (-r+s+u) (max (r-s+u) (r+s-u))) < j := by
+  simp only [max_lt_iff]
+  constructor <;> rintro ⟨h₁,h₂,h₃,h₄⟩ <;>
+    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+/-- A correction preserving the joint mean can solve every view exactly when the mean is positive. -/
+theorem joint_preserving_repair_possible (a b c d : ℝ) :
+    (∃ x y z w : ℝ, x+y+z+w = a+b+c+d ∧ 0 < x ∧ 0 < y ∧ 0 < z ∧ 0 < w) ↔
+      0 < (a+b+c+d)/4 := by
+  constructor
+  · rintro ⟨x,y,z,w, h, hx, hy, hz, hw⟩
+    linarith
+  · intro h
+    exact ⟨_,_,_,_,by ring,h,h,h,h⟩
+
 end KAM.EvidenceBinding

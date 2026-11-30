@@ -136,6 +136,9 @@
         <p id="binding-reading" role="status">3 of 4 correct. The Ada-target and Ben-target sums are both −2.00.</p>
       </div>
       <p>The proof applies when the representation supplies separate additive coordinates for the two cues. On two 512-quartet holdouts made from HotpotQA and 2Wiki articles, all tested frozen-E5 Q/K heads solved fewer than 0.2% of complete quartets. An unrestricted bilinear score could fit all training quartets at low regularization and scored zero complete quartets on both holdouts. The representation and the learning problem matter alongside the score's capacity. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EvidenceBinding.lean">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results">Five-seed results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EVIDENCE_BINDING_BILINEAR_CAPACITY.md">Capacity comparison</a></p>
+      <h3>Measure the interaction directly</h3>
+      <p>Multiply each score by its expected sign <var>xy</var>. The new average is <var>w</var> because the other three terms cancel. The affine preset gives +1, +1, +1 and −3 after this change, with an average of zero. Any correction that preserves that average must leave at least one score at zero or below.</p>
+      <p>When we applied this check to the continuous SiLU Q/K scores, the average was positive on 41.99% of HotpotQA quartets and 35.90% of 2Wiki quartets. That limits how much even a perfect correction of the other terms can recover. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EVIDENCE_BINDING_INTERACTION.md">Frozen-score replay and proof</a></p>
     </section>
     <section id="order-center">
       <h2>When can one presentation recover a mirrored choice?</h2>
@@ -300,6 +303,11 @@
       <figure>
         <a href="media/qmsum-span-coverage.png"><img src="media/qmsum-span-coverage.png" width="1568" height="672" loading="lazy" alt="On 59 meeting questions at a fixed token budget, greedy dense selection keeps 16.9 percent of the least-covered evidence span and scores 25.1 ROUGE-L. An annotated selector reaches 83.3 percent coverage and 27.4 ROUGE-L."></a>
         <figcaption>On meeting questions that need several distant spans, the annotated selection recovers much more source evidence. The same reader improves by 2.30 ROUGE-L points. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_ASPECT_COVERAGE.md#held-out-multiple-span-results">Matched evidence and summary comparison</a></figcaption>
+      </figure>
+      <p>Suppose the reader always gets eight chunks. Increasing the number of candidates gives the selector more ways to fill those eight places. If the candidates all omit a required span, rearranging their order cannot recover it.</p>
+      <figure>
+        <a href="media/qmsum-shortlist-ceiling.png"><img src="media/qmsum-shortlist-ceiling.png" width="1536" height="744" loading="lazy" alt="On 49 QMSum questions, the best eight chunks cover 54.7 percent of the least-covered span inside the E5 top 16 and 67.2 percent inside the top 24. The same-budget ceiling is 86.1 percent across the full transcript."></a>
+        <figcaption>The ceiling uses the annotated evidence to choose eight chunks within each candidate pool. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_SHORTLIST_CEILING.md">Full diagnostic and integer threshold proof</a></figcaption>
       </figure>
     </section>
     <section id="table-archive">
