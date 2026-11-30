@@ -240,6 +240,14 @@
       </div>
       <p>Keep A alone to get output 0 with 50% of the mass. Add B to keep 80% and get (0.30 × 2⁄3) ÷ 0.80 = 0.25. Key C supplied the negative contribution that balanced B. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ATTENTION_MASS_AND_RECONSTRUCTION.md">Derivation and measured reconstruction</a></p>
     </section>
+    <section id="language-modeling">
+      <h2>Compare next-token perplexity</h2>
+      <p>Perplexity is the exponential of average next-token log loss. Lower is better. The fixed-memory KAM and dot adapters share the same Llama backbone and training budget. On GovReport at 8K, KAM scored 6.101 and dot 6.140. On WikiText, KAM scored 6.569 and dot 6.491. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Matched language, coding, science, and math benchmarks</a></p>
+      <figure>
+        <a href="media/paired-perplexity-two-corpora.png"><img src="media/paired-perplexity-two-corpora.png" width="1632" height="696" loading="lazy" alt="At 8K, fixed-memory KAM lowers perplexity 0.64 percent on GovReport and raises it 1.19 percent on WikiText. Live top-four lowers perplexity 0.16 and 0.22 percent against its soft control. Paired bootstrap intervals are shown."></a>
+        <figcaption>Each row compares matched adapters on identical tokens. The datasets use different document boundaries and stride. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GOVREPORT_PERPLEXITY.md#complete-200-report-results">GovReport evaluation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results">WikiText evaluation</a></figcaption>
+      </figure>
+    </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>
       <p>Equivalent answers can look different. For example, squaring both nonnegative expressions shows that √8 and 2√2 represent the same number. A symbolic grader can accept either form without requiring the model to write a special marker.</p>
@@ -368,6 +376,7 @@
       <a href="#route-certificate">Check one-route decisions</a>
       <a href="#temperature">Sharpen soft attention</a>
       <a href="#retained-mass">Explore retained mass</a>
+      <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
       <a href="#document-layout">Compare document layouts</a>
       <a href="#research">Read the studies</a>
