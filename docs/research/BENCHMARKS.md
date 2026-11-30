@@ -494,6 +494,8 @@ Fusing the two-Flash partition merge saved **10–29%** in its layer microbenchm
 
 On the **300** labeled SciFact development claims, reciprocal-rank fusion recovered **90.75%** of annotated abstracts at top four with **3.03 ms** serial retrieval p50. On the same fused pools, joint evidence plus stance on 188 evidence claims was **51.42%** KAM, **51.06%** dot and **48.40%** untouched Llama. Three-way macro F1 was **49.62 / 49.81 / 50.15**. KAM's paired joint gain missed the three-point superiority gate. [Recall, abstention, verification, and oracle abstract controls](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
+On all **289,075** WikiText-103 targets, forcing top-four inference on soft-trained weights increased perplexity **0.64%**. Switching top-four-trained weights back to soft increased it **2.14%**. The usual train-and-serve comparison still favored top four by **0.22%**, and mirrored HotpotQA and MuSiQue had no positive diagonal effect. [Frozen train–inference crossover](LIVE_SELECTOR_TRAIN_INFERENCE.md#fixed-weight-crossover-results)
+
 ## Retrieval and structured memory
 
 Hit@k asks whether a target appears in the first k results. Complete recall@k asks whether every required target is present. Recall@k measures the fraction of relevant targets recovered, and nDCG@k also rewards placing them near the top. Structured exact accuracy checks a discrete answer, such as a count or snapshot.

@@ -328,6 +328,35 @@ function initRouteCertificate(lab) {
   lab.hidden = false;
 }
 
+function initTemperature(lab) {
+  const beta = document.getElementById('temperature-beta');
+  const gap = document.getElementById('temperature-gap');
+  const bar = document.getElementById('temperature-mass');
+  const reading = document.getElementById('temperature-reading');
+  const offsets = [0, .25, .5, .75];
+
+  function render() {
+    const inverse = Number(beta.value), boundary = Number(gap.value);
+    for (const control of [beta, gap]) {
+      lab.querySelector(`output[for="${control.id}"]`).value = Number(control.value).toFixed(2);
+    }
+    function odds(scale) {
+      const kept = offsets.reduce((sum, x) => sum + Math.exp(scale * (boundary + x)), 0);
+      const dropped = offsets.reduce((sum, x) => sum + Math.exp(-scale * x), 0);
+      return dropped / kept;
+    }
+    const current = odds(inverse);
+    const bound = odds(1) * Math.exp(-(inverse - 1) * boundary);
+    const share = percent(1 / (1 + current));
+    bar.style.width = share;
+    reading.textContent = `Retained mass ${share}. Discarded-to-retained odds ${current.toPrecision(3)}. Upper bound ${bound.toPrecision(3)}.`;
+  }
+
+  for (const control of [beta, gap]) control.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
 const arrivalLab = document.getElementById('arrival-lab');
@@ -346,6 +375,8 @@ const bindingLab = document.getElementById('binding-lab');
 if (bindingLab) initBinding(bindingLab);
 const routeLab = document.getElementById('route-lab');
 if (routeLab) initRouteCertificate(routeLab);
+const temperatureLab = document.getElementById('temperature-lab');
+if (temperatureLab) initTemperature(temperatureLab);
 
 if (document.getElementById('outline')) {
   const oldLinks = {

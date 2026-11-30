@@ -190,6 +190,7 @@
         <a href="media/wikitext-attention-ppl.png"><img src="media/wikitext-attention-ppl.png" width="1648" height="800" loading="lazy" alt="At 8K, live top four lowers perplexity 0.22 percent against soft selection. Fixed-memory KAM raises it 1.19 percent against dot. Protected attention raises it about ten percent on the same live top-four checkpoint."></a>
         <figcaption>Paired changes on all 289,075 WikiText-103 test targets. Lower perplexity is better. Each row changes one part of the model or reader. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results">Full evaluation and uncertainty</a></figcaption>
       </figure>
+      <p>At the same 8K width, changing soft-trained weights to top four raised perplexity by 0.64%. Changing top-four-trained weights back to soft raised it by 2.14%. The weights respond differently to the selector they were trained with. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_SELECTOR_TRAIN_INFERENCE.md">Frozen selector comparison</a></p>
       <p>We then ranked blocks using four representative means and scored the original keys in eight selected blocks. This recovered the exact set on 41% of audited head queries while keeping perplexity and mirrored retrieval close to exact top-four. At 8,192 tokens the adapter kernel ran 18% faster than Flash, including shortlist construction. Full-reader latency and peak memory showed no gain. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BLOCK_SHORTLIST.md">Block shortlist experiment</a></p>
       <p>Moving the shortlist into eight of Llama’s own layers cut 4,096-token prefill from 196.59 to 194.29 ms. With the same frozen weights and holdout, perplexity rose from 10.21 to 33.76 and mirrored retrieval fell from 68.44% to 48.23%. Replacing all 32 layers cut 8,192-token prefill by 9.2%, with the same peak allocation. This separates a kernel speedup from a useful model tradeoff. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BACKBONE_BLOCK_ATTENTION.md">Backbone attention experiment</a></p>
       <p>Reserving one of the eight slots for the first block raised retained dense attention mass from 53.19% to 93.92% at positions where pruning is possible. With eight layers replaced, perplexity recovered to 10.49 and mirrored retrieval to 65.31%. The matched Flash references were 10.21 and 68.44%. The protected shortlist kept the prefill speedup, and retrieval declined at greater replacement depths. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FIRST_BLOCK_ATTENTION.md">Layerwise attention-mass experiment</a></p>
@@ -200,6 +201,23 @@
       <p>At a fixed eight-block budget, pinning the marked earlier passage raised 4K mirrored accuracy by about eleven points on MuSiQue and ten on HotpotQA when the earlier passage named only the gold endpoint. The linked and 8K effects were less certain. These prompts supplied the earlier passage explicitly. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ANNOTATED_BLOCK_ROUTING.md">Evidence pinning with matched controls</a></p>
       <p>Giving twelve blocks to layers where they best reconstructed Flash outputs improved 8K HotpotQA from 42.71% to 59.64% at 9.21% lower prefill latency. The same allocation increased 8K PG-19 perplexity from 10.81 to 12.60 and lost accuracy on 4K MuSiQue. Measure both tasks and both lengths before interpreting the speedup. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LAYER_BLOCK_BUDGET.md">Matched layer-budget experiments</a></p>
       <p>On 452 QuALITY questions with intact articles, the final Flash window reached 66.59% after balancing four answer orders, versus 69.10% for full Flash and 58.04% for the protected shortlist. The reconstruction-selected allocation reached 58.78%. The final window saved 8.26% prefill time at 8,189 tokens. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NATIVE_LONG_DOCUMENT_QA.md">Native long-document comprehension</a></p>
+    </section>
+    <section id="temperature">
+      <h2>Sharpen a soft read without dropping keys</h2>
+      <p>Order the scores from highest to lowest and call the difference between the fourth and fifth scores <var>g</var>. When inverse temperature rises from 1 to <var>β</var>, every retained exponential grows at least e<sup>(β−1)g</sup> times as much as every discarded exponential, using the same score row. So the ratio of discarded to retained mass is at most its old value times e<sup>−(β−1)g</sup>.</p>
+      <p>For four scores of 0.5 and four scores of 0, the initial ratio is e<sup>−0.5</sup>. At <var>β</var> = 2, the ratio becomes e<sup>−1</sup>, exactly at the bound. The retained share grows from 62.2% to 73.1% because it equals one divided by one plus the ratio.</p>
+      <div id="temperature-lab" class="lab" aria-labelledby="temperature-lab-title" hidden>
+        <h3 id="temperature-lab-title">Compare mass with the bound</h3>
+        <p>The four retained scores run from <var>g</var> to <var>g</var> + 0.75 in steps of 0.25. The other four run from 0 to −0.75.</p>
+        <div class="controls">
+          <label class="control">Inverse temperature <output for="temperature-beta">2.00</output><input id="temperature-beta" type="range" min="1" max="8" step=".25" value="2"></label>
+          <label class="control">Fourth-to-fifth score gap <output for="temperature-gap">0.50</output><input id="temperature-gap" type="range" min="0" max="2" step=".05" value=".5"></label>
+        </div>
+        <div class="blend" aria-hidden="true"><span id="temperature-mass"></span><span></span></div>
+        <div class="axis-labels" aria-hidden="true"><span>Retained mass</span><span>Other mass</span></div>
+        <p id="temperature-reading" role="status"></p>
+      </div>
+      <p>Sharpening also changes the relative weights among the four leaders. This bound concerns one score row and leaves the model’s value outputs and later layers to measurement. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SoftmaxStability.lean">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_SELECTOR_TEMPERATURE.md">Fused comparison protocol</a></p>
     </section>
     <section id="retained-mass">
       <h2>Why keeping more mass can move the output</h2>
@@ -317,6 +335,7 @@
       <a href="#cohort-lab">Compare by cohort</a>
       <a href="#binding">Bind a request to an assignment</a>
       <a href="#route-certificate">Check one-route decisions</a>
+      <a href="#temperature">Sharpen soft attention</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
       <a href="#document-layout">Compare document layouts</a>

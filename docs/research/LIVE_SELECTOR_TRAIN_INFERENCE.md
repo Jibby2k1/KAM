@@ -5,3 +5,18 @@ At fixed 8K context and Flash backbone, the top-four linear checkpoint lowered f
 Cross soft and top-four training with soft and top-four inference over the same three seeds. First score all 289,075 WikiText-103 next tokens at 8K using the same windows. Then score both short label suffixes on the same 64 HotpotQA and 64 MuSiQue questions from the independent shared-prefix pools. Each test prompt includes the same frozen earlier passage and both numbered endpoint candidates. Use ordinary full Flash for both presentations to remove KV-cache differences. Treat mirrored accuracy as evidence selection on fixed candidates. [Frozen ordered candidate pools](GUARDED_SHARED_KV.md)
 
 Report paired main effects of the training selector and inference selector, their interaction, and each off-diagonal change from its own unchanged inference control. Average signed NLL effects before exponentiating to relative perplexity. Keep the three seeds paired and bootstrap documents or questions as appropriate. This mechanism study reuses independent prior evaluation panels with no test-dependent parameters. Treat on-diagonal estimates as a reproduction check. A small effect on a fixed panel does not establish a useful serving speed or broad nonlinear advantage.
+
+## Fixed-weight crossover results
+
+All 18 tasks completed on RTX PRO 6000 GPUs. The two unchanged WikiText paths reproduced the complete 8K comparison at the displayed precision. Retrieval uses the order-pooled signed margin between the fixed candidates, with ties scored as misses. Each retrieval panel contains 64 questions, paired across all four conditions and three seeds. [Numeric outcome and paired intervals](../../results/general_benchmarks_evidence_loss/live-selector-crossover-summary.json) · [Original receipts](../../results/general_benchmarks_evidence_loss/live-selector-crossover-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/live-selector-crossover-scheduling.txt)
+
+| Training selector | Inference selector | WikiText-103 perplexity ↓ | HotpotQA pooled accuracy ↑ | MuSiQue pooled accuracy ↑ |
+|---|---|---:|---:|---:|
+| Soft | Soft | 6.4924 | 38.54% | 52.60% |
+| Soft | Top four | 6.5338 | 39.58% | 52.60% |
+| Top four | Soft | 6.6169 | 39.06% | 53.13% |
+| Top four | Top four | **6.4781** | 38.54% | 52.08% |
+
+Switching soft-trained weights to top four increased perplexity **0.64% [0.43%, 0.85%]**. Applying top four to its own trained weights reduced perplexity **2.10% [1.93%, 2.27%]** from their soft reading. In the reverse direction, taking the top-four-trained weights back to soft increased perplexity **2.14% [1.96%, 2.33%]**. The difference of those log-loss effects corresponds to a **2.72% [2.60%, 2.84%]** reduction in the hard-versus-soft perplexity ratio after hard training. The matched diagonal gain remains **0.22% [0.14%, 0.30%]**. Using both frozen weight types gives a training main effect of **+0.52%** and an inference main effect of **−0.74%**, whose averages obscure the change in direction across trained weights. The bootstrap resamples documents with the three seeds paired.
+
+On the two fixed candidate panels, the matched diagonal gap was **0.00** and **−0.52 [−1.56, 0.00]** points. Some comparisons have zero-width intervals because all paired decisions agreed. The result localizes the detectable selector specialization to token prediction on this test and gives little signal of a retrieval improvement. Next, use more book exposure with both hard and soft fits, and test a calibrated fused soft read on the fixed hard-trained weights. [Paired training continuation](LIVE_SELECTOR_TRAINING_SCALE.md) · [Frozen sharpening comparison](LIVE_SELECTOR_TEMPERATURE.md)
