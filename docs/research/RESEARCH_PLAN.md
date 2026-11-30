@@ -606,3 +606,9 @@ Add a full held-out commonsense score using the pinned HellaSwag validation rele
 The aligned 4K-to-8K trace now reproduces exactly on untouched, soft and top-four checkpoints. Isolate the other shape pairs from earlier high-error cases and test whether padding a ragged shape changes the observed numerical error. [Layer controls](GOVREPORT_PREFILL_NUMERICS.md#aligned-shape-results-across-all-three-arms)
 
 Keep the frozen top-four addresses and calibrate one shared inverse temperature on disjoint publisher PG-19 validation books. Use the selected scalar on the two exact length-matched language panels. The local read derivative is a covariance, with no guaranteed common sign across value directions. [Support weighting and test protocol](FIXED_SUPPORT_TEMPERATURE.md)
+
+Hold the 503 LongBench v2 questions and 8K input lengths fixed while replacing head-and-tail with a question-conditioned BM25 passage budget. Check unchanged question-only predictions before interpreting the paired context difference. [Equal token budget](LONGBENCH_V2_PASSAGE_SELECTION.md)
+
+Revisit the largest unrestricted prefill failures at their original shape pairs. Retain a right-padding control and trace the earliest changed layer site at the worst replayed target. [Ragged-shape diagnostic](GOVREPORT_RAGGED_PREFILL.md)
+
+Physically shrink the fixed support bank using probability-mass ranks learned on 20 held-out PG-19 books. Lock the size and layer policy on 12 different books and require both fidelity and end-to-end prefill time before advancing it. [Static support-bank pruning](FIXED_SUPPORT_BANK_PRUNING.md)
