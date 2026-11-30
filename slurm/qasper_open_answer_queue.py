@@ -53,7 +53,7 @@ CAMPAIGNS = {
     "sufficiency-calibration": Campaign("calibration", 3, "kam-qs-cal", "qasper_sufficiency.sbatch", "manifest.json",
                                        "scheduler-calibration.json", "00:16:00", "00:08:00"),
     "sufficiency-test": Campaign("test", 6, "kam-qs-test", "qasper_sufficiency.sbatch", "choice.json",
-                                "scheduler-test.json", "00:30:00", "00:16:00"),
+                                "scheduler-test.json", "00:30:00", "00:14:00"),
 }
 
 
@@ -198,15 +198,24 @@ def main(args):
         if not selected:
             continue
         ready = ready[len(selected):]
-        array = ",".join(map(str, sorted(selected))) + f"%{len(selected)}"
         log_name = "score" if args.study == "open-answer" else campaign.phase
-        job = slurm("sbatch", "--parsable", f"--account={account}", f"--qos={account}",
-                    f"--job-name={campaign.names[account]}", f"--array={array}", f"--time={campaign.wall}",
-                    f"--time-min={campaign.minimum}", f"--output={log_name}-%A_%a.out",
-                    f"--error={log_name}-%A_%a.err", campaign.script, campaign.phase).strip().split(";", 1)[0]
-        scheduler["submissions"].append({"at": now, "job": job, "account": account, "indices": selected})
-        save(path, scheduler)
-        print(json.dumps({"submitted": scheduler["submissions"][-1]}), flush=True)
+        groups = {campaign.minimum: selected}
+        if args.study == "sufficiency-test":
+            previously_submitted = {i for r in scheduler["submissions"] for i in r["indices"]}
+            short = [i for i in selected if i % campaign.shards < campaign.shards//2 and i not in previously_submitted]
+            groups = {campaign.minimum: [i for i in selected if i not in short], "00:08:00": short}
+        for minimum, indices in groups.items():
+            if not indices:
+                continue
+            array = ",".join(map(str, sorted(indices))) + f"%{len(indices)}"
+            job = slurm("sbatch", "--parsable", f"--account={account}", f"--qos={account}",
+                        f"--job-name={campaign.names[account]}", f"--array={array}", f"--time={campaign.wall}",
+                        f"--time-min={minimum}", f"--output={log_name}-%A_%a.out",
+                        f"--error={log_name}-%A_%a.err", campaign.script, campaign.phase).strip().split(";", 1)[0]
+            scheduler["submissions"].append({"at": now, "job": job, "account": account, "indices": indices,
+                                             "time_minimum": minimum})
+            save(path, scheduler)
+            print(json.dumps({"submitted": scheduler["submissions"][-1]}), flush=True)
 
 
 if __name__ == "__main__":
