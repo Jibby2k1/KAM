@@ -201,6 +201,8 @@ The five-seed nonlinear Q/K reranker solved **0.08%** of 512 controlled HotpotQA
 
 With familiar grammar and role names, the matched affine and SiLU Q/K heads still solved at most **0.23%** of complete quartets on 256 additional article pairs per corpus. A convex unrestricted bilinear score fit **100%** of the training quartets at low ridge. Every tested rank and ridge solved **zero** validation quartets, and both locked scores solved **0/512** on each held-out corpus. [Language factorial](EVIDENCE_BINDING_LANGUAGE_SHIFT.md) · [Capacity and transfer](EVIDENCE_BINDING_BILINEAR_CAPACITY.md)
 
+Untouched Llama 3 8B Instruct with full passages solved fewer than **1%** of complete binding quartets in all language conditions. In familiar grammar with familiar roles, supplying only titles raised it to **39.45%** on HotpotQA and **27.34%** on 2Wiki. E5 recovered **100%** given the annotated resolved title. A two-stage Llama name choice then E5 matched all live name-only choices and used **57.28%** and **56.09%** less paired median time than full-passage Llama on the two corpora. The full-context baseline failed the quality gate. [Mirrored contextual controls and timings](EVIDENCE_BINDING_CONTEXTUAL_CONTROL.md#hipergator-results)
+
 ### Matched live-token training
 
 At 1.05 million tokens per run, the four live-token Llama adapters were evaluated on 98,304 PG-19 target tokens and 192 fresh HotpotQA questions. Endpoint retrieval requires correctness in both A/B orders.
@@ -618,6 +620,8 @@ On **56 independent Natural Questions articles**, the QASPER-trained 4,096-coord
 With both heads fixed at **512 features**, distributing them across four layer depths changed 32-query evidence-edit ordering by **+0.76 points [−4.55, 6.06]** on QASPER and **+5.36 [−1.19, 12.50]** on Natural Questions. Both missed the registered gate. Distributed scores were **81.82%** and **84.52%**. [Matched-width layer comparison](MULTILAYER_EVIDENCE_PROBE.md#held-out-hipergator-results)
 
 The final-eight-state swap after layer 16 transported **1.035 [0.622, 1.493]** of a **1.060-logit** Natural Questions edit effect, compared with **0.495 [0.231, 0.799]** of **0.802** for QASPER. This scope is a paired evidence-edit intervention. [State swap and exact controls](EVIDENCE_STATE_SWAPS.md#hipergator-results)
+
+At the same causal dot budget, moving dense queries from alternating layers to the middle band changed evidence-edit ordering by **+0.76 points [−9.85, 11.74]** on QASPER and **+4.17 [−7.74, 16.07]** on Natural Questions. Both primary gates missed. Middle-band prefill p50 was **1,114 ms** and **872 ms**, compared with **1,186 ms** and **915 ms** for full Flash. [All layer allocations and readouts](MATCHED_LAYER_WINDOWS.md#matched-hpg-results)
 
 With a cutoff locked on **100 disjoint calibration pairs**, the wider probe recovered **one of 288** native outcomes on the **96-pair test**. Correct native abstention reached **64.24%** versus **63.89%** for ordinary 32-query Flash, a **+0.35 point [0.00, 1.04]** change. Supported F1 was **67.85** versus **68.55**, a **−0.69 point [−1.74, 0.00]** change. The probe met the supported F1 guardrail and missed the native recovery gates. [Frozen cutoff, held-out metrics, and depth bands](NQ_NATIVE_CAPACITY.md#frozen-native-test-results)
 

@@ -172,4 +172,23 @@ theorem masked_static_prefix_read (logicalLength capacity : ℕ) (fits : logical
     omega
   rw [valid]
 
+/-- Compacting only old keys preserves the causal mask for every retained suffix key.
+    The packing premise states how an old key or a suffix key is addressed. -/
+theorem packed_old_key_removal_preserves_causal_mask
+    (start removed offset original packed : ℕ) (fits : removed ≤ start)
+    (position : if original < start then packed < start - removed else packed + removed = original) :
+    packed ≤ start - removed + offset ↔ original ≤ start + offset := by
+  by_cases old : original < start
+  · simp only [if_pos old] at position
+    omega
+  · simp only [if_neg old] at position
+    omega
+
+/-- Each dropped key precedes all the dense rows. Its removal saves one dot
+    product in each row while leaving the count of dense rows fixed. -/
+theorem dense_pairs_after_old_key_removal (start removed rows : ℕ) (fits : removed ≤ start) :
+    densePairs start rows = densePairs (start - removed) rows + rows * removed := by
+  have partition : start - removed + removed = start := Nat.sub_add_cancel fits
+  simpa only [partition] using window_shift_adds_causal_work (start - removed) rows removed
+
 end KAM.ResponseTailWindow
