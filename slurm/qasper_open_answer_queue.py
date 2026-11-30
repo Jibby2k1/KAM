@@ -158,6 +158,7 @@ def main(args):
                                        if state == "PENDING")
     occ = Counter(account for _, account, state in active.values() if state != "PENDING")
     scheduler = json.loads(path.read_bytes()) if path.exists() else {"submissions": [], "released": []}
+    bala_disabled = sufficiency and (work / "control/disable-bala").is_file()
     if allocation["bala1s"] > LIMITS["bala1s"]:
         affected = sorted((job for job, account, state in active.values() if account == "bala1s"
                            and state in {"RUNNING", "CONFIGURING"}), reverse=True)
@@ -170,7 +171,7 @@ def main(args):
             save(path, scheduler)
     # A shard can start between the shared and per-job queries. Including both snapshots
     # prevents that race from admitting a third Bala task while two are already allocated.
-    bala_spare = max(0, LIMITS["bala1s"] - max(allocation["bala1s"], occ["bala1s"]))
+    bala_spare = 0 if bala_disabled else max(0, LIMITS["bala1s"] - max(allocation["bala1s"], occ["bala1s"]))
     pending_excess = max(0, pending["bala1s"] + sibling_pending["bala1s"] - bala_spare)
     queued_bala = sorted((job for job, account, state in active.values()
                           if account == "bala1s" and state == "PENDING"), reverse=True)
@@ -189,7 +190,7 @@ def main(args):
     if not args.submit or blocked or not (work / campaign.gate).is_file():
         return
     for account in ("uf-dsi", SUFFICIENCY_EXTRA, "uf-sps", "bala1s"):
-        if account not in limits:
+        if account not in limits or (account == "bala1s" and bala_disabled):
             continue
         slots = limits[account] - max(allocation[account], occ[account])
         if account in CPU_LIMITS:
