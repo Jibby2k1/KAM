@@ -137,4 +137,41 @@ theorem unit_contrast_keeps_margin (signalA signalB nuisanceA nuisanceB offset e
   have lower := (abs_le.mp b).1
   linarith
 
+
+noncomputable def valueMoment (labels : Finset I) (scores values : I → ℝ)
+    (order : ℕ) (temperature : ℝ) : ℝ :=
+  ∑ i ∈ labels, values i * scores i ^ order * Real.exp (temperature * scores i)
+
+noncomputable def valueMean (labels : Finset I) (scores values : I → ℝ) (temperature : ℝ) : ℝ :=
+  valueMoment labels scores values 0 temperature / moment labels scores 0 temperature
+
+theorem value_moment_hasDerivAt (labels : Finset I) (scores values : I → ℝ) (order : ℕ) (t : ℝ) :
+    HasDerivAt (valueMoment labels scores values order)
+      (valueMoment labels scores values (order+1) t) t := by
+  apply HasDerivAt.fun_sum
+  intro i _
+  convert (((hasDerivAt_id t).mul_const (scores i)).exp.const_mul
+    (values i * scores i ^ order)) using 1
+  simp only [pow_succ, id_eq, one_mul]
+  ring
+
+/-- The derivative of a scalar value read is its softmax covariance with the scores. -/
+theorem value_mean_covariance_derivative (labels : Finset I) (scores values : I → ℝ) (t : ℝ)
+    (nonempty : labels.Nonempty) :
+    HasDerivAt (valueMean labels scores values)
+      (valueMoment labels scores values 1 t / moment labels scores 0 t -
+       valueMean labels scores values t * meanScore labels scores t) t := by
+  have positive := partition_pos labels scores t nonempty
+  convert (value_moment_hasDerivAt labels scores values 0 t).div
+    (moment_hasDerivAt labels scores 0 t) positive.ne' using 1
+  simp only [valueMean, meanScore, Nat.zero_add]
+  field_simp
+
+/-- With two slots, the covariance is the product of score and value differences
+times the product of the two normalized weights. -/
+theorem two_slot_covariance (a b s t u v : ℝ) (weights : a+b=1) :
+    a*s*u + b*t*v - (a*s+b*t)*(a*u+b*v) = a*b*(s-t)*(u-v) := by
+  rw [show b=1-a by linarith]
+  ring
+
 end KAM.TemperatureCalibration

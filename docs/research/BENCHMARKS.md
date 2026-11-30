@@ -21,6 +21,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [SciFact](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results) | Three-way macro F1 ↑ | 50.15 | 49.62 | 49.81 | 300 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#complete-matched-test-results) | Pooled accuracy ↑ | 46.67% | 46.81% | 46.53% | 1,200 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises) | Three-choice NLL, development-calibrated ↓ | 1.030 | 1.031 | 1.034 | 1,200 |
+| [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
 
 The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Fixed-memory KAM has lower perplexity on GovReport, and dot has lower perplexity on WikiText-103. The two evaluations use different boundaries and strides. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 

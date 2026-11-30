@@ -587,6 +587,8 @@ All-slot rotation substantially recovered absolute clock interpretation. Every a
 
 Run the fixed seven checkpoints on all 503 LongBench v2 questions with identical 8K head-and-tail windows and four balanced answer orders. Report six domain strata and compare each arm with question-only scoring. The dataset includes one question with repeated option text. Preserve it in the full-panel metric and report the distinct-option subset separately. [8K generalization protocol](LONGBENCH_V2_MATCHED.md)
 
+The full 503-question run found 30.35% KAM and 30.75% dot with intervals around zero. KAM gained no accuracy with the head-and-tail context, which retains 8.12% of source tokens at median. Test a question-conditioned lexical source selection at the same 8K budget and keep the previous question-only controls for numerical replay. [Completed LongBench comparison](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results)
+
 LongBench v2 also supplies 440 separate 8K source groups under the inherited four-branch prompt-shape contract. Reuse the fixed QuALITY guard and require fresh parity and p95 improvement on the larger cohort. Hold eight separately frozen long-suffix cases for the numeric pilot. [Cache transfer protocol](LONGBENCH_V2_CACHE_PARITY.md)
 
 On the reserved 28 Mathlib addresses, cross four new wording families with both relative-date anchors and canonicalize the resulting cutoff. Compare the full-ticket and isolated categorical prompt with two independently mirrored clock affirmations. [Reserved clock protocol and typed executor](MATHLIB_CLOCK_ISOLATION.md)
@@ -596,3 +598,7 @@ With full report perplexity reversing the WikiText ordering, run the matched 8K 
 Selective prefill reuse now tests identical requests and a single aligned 4K-to-8K shape. The untouched-model trace supports that shape on eight new reports. Test exact per-token agreement and end-to-end timing on a separate 32-report cohort and keep the unrelated shapes separate. [Selective reuse protocol](GOVREPORT_ALIGNED_PREFILL.md)
 
 Add a full held-out commonsense score using the pinned HellaSwag validation release, matched checkpoint weights and continuation likelihood. Report established character normalization alongside raw and token-normalized accuracy. Group bootstrap resampling by exact source and keep numerical case identifiers qualified by source. [HellaSwag protocol](HELLASWAG_MATCHED.md)
+
+The aligned 4K-to-8K trace now reproduces exactly on untouched, soft and top-four checkpoints. Isolate the other shape pairs from earlier high-error cases and test whether padding a ragged shape changes the observed numerical error. [Layer controls](GOVREPORT_PREFILL_NUMERICS.md#aligned-shape-results-across-all-three-arms)
+
+Keep the frozen top-four addresses and calibrate one shared inverse temperature on disjoint publisher PG-19 validation books. Use the selected scalar on the two exact length-matched language panels. The local read derivative is a covariance, with no guaranteed common sign across value directions. [Support weighting and test protocol](FIXED_SUPPORT_TEMPERATURE.md)
