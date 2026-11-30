@@ -13,3 +13,14 @@ Keep the fixed 1,024-step comparison primary. A practical win requires top-four 
 ## Validation replay correction
 
 The first six validation jobs loaded four checkpoints inside one persistent autocast context. In each job, the four serialized state hashes differed and the per-book loss arrays matched exactly. A local linear-layer fixture reproduced the stale cast and recovered the new output by leaving and reentering autocast. The affected validation receipts were set aside before evaluating any test books. The replacement evaluates each loaded checkpoint in a fresh autocast context, checks the loaded parameter hash and verifies that validation losses actually respond to different checkpoints. The six already-fitted checkpoints and original data remain the evaluation inputs. [Rejected replay audit](../../results/general_benchmarks_evidence_loss/live-scale-rejected-validation-summary.json) · [Original rejected receipts](../../results/general_benchmarks_evidence_loss/live-scale-rejected-validation-outcomes.json.gz)
+
+## Corrected validation and sealed test
+
+The corrected validation selected **1,024 updates**. Pooled validation NLL across both selectors and all three seeds was **2.32158, 2.29100, 2.27763 and 2.27438** at 0, 128, 512 and 1,024 updates. All six held-out jobs scored the same **147,968 targets from 86 eligible books** with 8,192 tokens of context. [Locked numerical receipts](../../results/general_benchmarks_evidence_loss/live-scale-final-outcomes.json.gz) · [Scheduler accounting](../../results/general_benchmarks_evidence_loss/live-scale-final-scheduling.txt)
+
+| Continuation step | Soft perplexity ↓ | Top-four perplexity ↓ | Top-four change relative to soft [paired 95%] |
+|---|---:|---:|---:|
+| 0 | 10.02895 | 10.03614 | +0.072% [+0.039%, +0.104%] |
+| 1,024 | 9.57334 | 9.56118 | −0.127% [−0.157%, −0.098%] |
+
+Both adapters improved with the additional book-text fitting. Soft perplexity fell **4.54%** and top-four fell **4.73%**. Top-four won in all three seeds after continuation, but the relative improvement missed the **1%** threshold. The hard-minus-soft gap moved **−0.199% [−0.237%, −0.161%]**, short of the **0.5%** widening criterion. The fixed final and validation-selected comparisons use the same lock. The six RTX fits processed **6,820–6,899 training tokens/s** with the same dense experimental geometry. The measured selection advantage on PG-19 was small. Test the same initial and final snapshots on a separate report domain to measure transfer of the added book training. [Per-seed results, confidence intervals and locked validation](../../results/general_benchmarks_evidence_loss/live-scale-final-summary.json)

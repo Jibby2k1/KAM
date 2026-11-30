@@ -244,6 +244,8 @@ At 1.05 million tokens per run, the four live-token Llama adapters were evaluate
 
 Top-four selection reduced PG-19 NLL by 0.00262 nats/token [−0.00339, −0.00187] and changed retrieval by +0.61 percentage points [−1.48, +2.86], averaging over activations. SiLU supplied no material gain at this budget. All arms used a dense equal-work diagnostic implementation. [Protocol, paired effects and ICML decision](LIVE_TOKEN_FACTORIAL.md)
 
+After **4.19M additional PG-19 training tokens per fit**, the 8K held-out perplexity was **9.561 top-four** and **9.573 soft** over **147,968 targets in 86 books**. The paired difference of **−0.127% [−0.157%, −0.098%]** missed the 1% gate. Both policies improved more than 4.5% from their initial checkpoints. [Matched continuation and validation lock](LIVE_SELECTOR_TRAINING_SCALE.md#corrected-validation-and-sealed-test)
+
 ### Long-context top-four confirmation
 
 Reuse the three matched linear checkpoints at 4,096-token context on 48 new PG-19 books (147,456 scored targets) and a 320-question fixed-pool MuSiQue holdout.
