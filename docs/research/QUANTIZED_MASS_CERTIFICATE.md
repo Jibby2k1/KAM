@@ -42,3 +42,14 @@ The scan falsely certified zero of 49,152 audited rows against the direct FP64 l
 Keep complete rotary dimension pairs and divide the 128 coordinates into four groups of 32. At a partial scan, the known dot product covers the scored groups. The remaining error is at most the sum of query norm times key norm over the unscored groups, divided by the usual attention scale denominator. Intersect intervals as each group is scored. Lower retained and upper omitted sums can certify at least 95% mass. The reverse bounds can certify below 95% and send the row straight to Flash. [Partial group and rejection proofs](BlockMassCertificate.lean)
 
 Use all 32 layers and three checkpoints on the first and last four frozen papers by length in each corpus. Audit the last 32 prompt queries. Compare high-frequency first, low-frequency first and the largest query-group norm first, with the latter order shared across the query rows of a head. Check each interval and accept/reject decision against the direct FP64 score. Track the earliest sufficient group count per row, then account for physical tiles using the slowest query in each tile. Consider implementing a kernel only if the half-width scan certifies at least half the true 95%-mass rows and the tile estimate saves at least 30% of coordinate-by-key work. This model counts score work and leaves dispatch, memory and the subsequent value read for a later benchmark. [Frozen paper panel](../../results/general_benchmarks_evidence_loss/quantized-mass-manifest.json) · [Progressive audit](../../scripts/audit_kam_progressive_mass.py)
+
+### Partial-score results on real Llama states
+
+Low rotary frequencies first gave the largest estimated work reduction in both corpora. The half-width stages could already reject some rows. Nearly every physical head tile still had a query that needed more work.
+
+| Corpus | Query-head rows | True 95%-mass rows | True rows certified by 64 coordinates | Estimated score work saved per row | Estimated score work saved by physical tile |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| QASPER | 786,432 | 271,660 | 653 (0.24%) | 8.61% | 1.48% |
+| Natural Questions | 786,432 | 360,692 | 1,519 (0.42%) | 6.67% | 1.16% |
+
+Every accept and reject matched the FP64 check on all audited stages. Both hardware-development gates missed. The gap between row and tile work shows how heterogeneous completion erodes the benefit of early stopping even before dispatch and value reads. Use these bounds as diagnostics for route geometry. [Stage counts and work model](../../results/general_benchmarks_evidence_loss/progressive-mass-summary.json) · [Original GPU receipts](../../results/general_benchmarks_evidence_loss/progressive-mass-outcomes.json.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/progressive-mass-scheduling.txt)
