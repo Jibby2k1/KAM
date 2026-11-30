@@ -13,7 +13,6 @@ from torch.nn.functional import cross_entropy
 
 from audit_kam_natural_data import digest
 from eval_kam_govreport_perplexity import MEMBER_SHA, STRIDE, target_windows
-from eval_kam_live_policy_swap import estimate
 from kam_live_selector_scale import RUNS, STEPS, checkpoint, fingerprint, load_initial
 from kam_math_kl_protocol import write_json
 from kam_pretrained_adapters import mixed_precision
@@ -137,6 +136,8 @@ def run(work, data, training, model_root, original_live, index, pilot):
 
 
 def summary(work, output):
+    from eval_kam_live_policy_swap import estimate
+
     manifest = work / "govreport-transfer-manifest.json"
     plan = read(manifest)
     pilot = work / "govreport-transfer-pilot.json"

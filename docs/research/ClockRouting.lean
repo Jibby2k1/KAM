@@ -86,4 +86,30 @@ theorem abstention_iff_no_universal_edition (lookup : Clock → Option Edition) 
     | some edition =>
       exact (impossible ⟨edition, (answer_iff_every_permitted lookup query edition).mp h⟩).elim
 
+
+/-- Affirmation of exactly one clock specifies it. The other outcomes leave both clocks open. -/
+def fromAffirmations : Bool → Bool → Query
+  | true, false => .specified .source
+  | false, true => .specified .publication
+  | _, _ => .ambiguous
+
+theorem affirmations_ambiguous_iff_equal (source publication : Bool) :
+    fromAffirmations source publication = .ambiguous ↔ source = publication := by
+  cases source <;> cases publication <;> simp [fromAffirmations]
+
+theorem agreeing_affirmations_abstain_on_different_editions (lookup : Clock → Option Edition)
+    (source publication : Bool) (equal : source = publication)
+    (disagree : lookup .source ≠ lookup .publication) :
+    answer lookup (fromAffirmations source publication) = none := by
+  rw [(affirmations_ambiguous_iff_equal source publication).2 equal]
+  exact ambiguous_disagreement lookup disagree
+
+/-- Replacing an anchor with its parsed cutoff preserves the result
+whenever the router sees that parsed cutoff and the same operative wording. -/
+theorem equal_parsed_cutoffs_preserve_route_and_answer {Surface Wording Time : Type*}
+    (parse : Surface → Time) (router : Wording → Time → Query) (lookup : Time → Clock → Option Edition)
+    (wording : Wording) (left right : Surface) (equal : parse left = parse right) :
+    answer (lookup (parse left)) (router wording (parse left)) =
+      answer (lookup (parse right)) (router wording (parse right)) := by rw [equal]
+
 end KAM.ClockRouting

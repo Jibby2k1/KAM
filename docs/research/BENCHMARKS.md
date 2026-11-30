@@ -17,11 +17,12 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [GSM8K](#intermediate-kl-at-the-lower-learning-rate) | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 1,319 |
 | [MATH-500](FULL_MATH500.md#results) | Shared mathematical equivalence ↑ | 29.40% | 27.67% | 28.13% | 500 |
 | [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
+| [GovReport](GOVREPORT_PERPLEXITY.md#complete-200-report-results) | 8K token perplexity ↓ | 6.859 | 6.101 | 6.140 | 2,047,873 |
 | [SciFact](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results) | Three-way macro F1 ↑ | 50.15 | 49.62 | 49.81 | 300 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#complete-matched-test-results) | Pooled accuracy ↑ | 46.67% | 46.81% | 46.53% | 1,200 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises) | Three-choice NLL, development-calibrated ↓ | 1.030 | 1.031 | 1.034 | 1,200 |
 
-The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Full WikiText gives a consistent perplexity advantage to dot over fixed-memory KAM. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
+The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Fixed-memory KAM has lower perplexity on GovReport, and dot has lower perplexity on WikiText-103. The two evaluations use different boundaries and strides. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
 ## General model benchmarks
 
@@ -534,6 +535,8 @@ On **512 article pairs per corpus**, matched SiLU Q/K yielded a correctly signed
 Training the bilinear score directly on its interaction component reached **49.80%** right-sign HotpotQA and **42.19%** 2Wiki. Changes versus the matched ordinary per-view objective were **+0.78 [−0.98, 2.54]** and **0.00 [−1.17, 1.17] points**. Both fits solved zero complete quartets on the two 512-case panels. [Matched joint loss](EVIDENCE_BINDING_JOINT_LOSS.md#matched-objective-result)
 
 On **1,051 TEMPO questions** across three complete domains, full-corpus whole-query nDCG@10 was **17.24 History, 17.03 History of Science and Mathematics, and 7.15 Travel**. On **68** History questions with multiple explicit years and audited steps, year branches improved all-step recovery **13.24% → 16.18%**, or **+2.94 [−4.41, 10.29] points**, and missed the gate. [Corpus, scope, and paired results](TEMPO_TEMPORAL_RETRIEVAL.md#results-with-all-corpus-documents-eligible)
+
+On the full temporal corpora, hybrid TEMPO History reaches **30.43%** all-step@10 versus **18.94%** lexical and **28.26%** dense across 322 audited questions. The **+11.49 [7.76, 15.53] point** hybrid gain passed. HSM and Travel missed the corresponding all-step gates. [NDCG, per-domain coverage and separate GPU timing](TEMPO_TEMPORAL_RETRIEVAL.md#complete-dense-and-hybrid-results)
 
 On **84** archived Mathlib addresses, KAM's short clock router and exact lookup improved paired edition accuracy from **0.40% to 44.05%** on absolute dates, and from **0.00% to 36.51%** on relative dates. Ambiguity abstention was **15.48%/0.00%**, so the overall gate failed. The direct and routed GPU times averaged **127.50 and 8.69 ms** per presentation. [Clock-routing and abstention breakdown](MATHLIB_CLOCK_ROUTING.md#locked-outcomes-on-the-84-archived-addresses)
 
