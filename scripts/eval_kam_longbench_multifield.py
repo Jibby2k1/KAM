@@ -7,6 +7,8 @@ import json
 import re
 import string
 from collections import Counter
+from contextlib import nullcontext
+from dataclasses import dataclass
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -32,6 +34,30 @@ BATCH = 4
 BATCHES_PER_SHARD = 6
 PILOT_ID = "synthetic-runtime-pilot"
 DEVICE = "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+
+
+@dataclass(frozen=True)
+class ReaderWorkload:
+    prefix: str
+    protocol: str
+    assets: dict
+    cap: int
+    policies: tuple
+    batches_per_shard: int
+    grade_factory: object
+
+
+def multifield_grade(work):
+    score_f1, normalize = publisher_metrics(work/"metrics.py")
+
+    def measure(answer, answers):
+        return {"f1":max(score_f1(answer, gold) for gold in answers),
+                "em":int(any(normalize(answer) == normalize(gold) for gold in answers))}
+
+    return measure
+
+
+MULTIFIELD = ReaderWorkload("longbench",PROTOCOL,FILES,CAP,POLICIES,BATCHES_PER_SHARD,multifield_grade)
 
 
 def publisher_metrics(source):
@@ -121,35 +147,38 @@ def canonical_question(text):
     return stable(" ".join(text.casefold().split()))
 
 
-def run(work, root, source, checkpoints, seed, shard, pilot=False):
+def run(work, root, source, checkpoints, seed, shard, pilot=False, *, config=MULTIFIELD):
     import torch
 
     from diagnose_kam_window_cache import trace
     from eval_kam_qasper_open_answer import BatchAttention, packing, project, width_at
     from eval_kam_qasper_sufficiency import unembed
+    from kam_adapter_preservation import load_registered_model
     from kam_answer_abstention_fit import RUNS, load_trained
     from kam_pretrained_adapters import mixed_precision
     from kam_ragged_cached_window import RaggedCachedAdapters, StaticRaggedWindowCache
     from prepare_kam_long_sparse import load_locked_tokenizer
 
-    manifest = work/"longbench-manifest.json"
+    manifest = work/f"{config.prefix}-manifest.json"
     spec = read(manifest)
-    assert spec["protocol"] == PROTOCOL and torch.cuda.get_device_name() == DEVICE
-    assert spec["assets"] == FILES and tuple(spec["policies"]) == POLICIES
+    assert spec["protocol"] == config.protocol and torch.cuda.get_device_name() == DEVICE
+    assert spec["assets"] == config.assets and tuple(spec["policies"]) == config.policies
+    assert spec["reserve_tokens"] == config.cap and spec["batches_per_shard"] == config.batches_per_shard
+    policies = ("flash",) if seed is None else config.policies
     runtime = {Path(name).name: digest(Path(name)) for name in (
         __file__, trace.__code__.co_filename, BatchAttention.build.__func__.__code__.co_filename,
         load_trained.__code__.co_filename, StaticRaggedWindowCache.prepare_capacity.__code__.co_filename)}
     if not pilot:
-        gate = read(work/"longbench-pilot.json")
+        gate = read(work/f"{config.prefix}-pilot.json")
         assert gate["manifest_sha256"] == digest(manifest) and gate["runtime"] == runtime
         assert gate["audit"] == {"flash_reference_exact": True, "aligned_positions": True}
-    packet = work/"longbench-inputs.json"
+    packet = work/f"{config.prefix}-inputs.json"
     assert spec["inputs_sha256"] == digest(packet)
     rows = {r["id"]: r for r in read(packet)}
     public = {r["id"]: r for r in spec["cases"]}
     assert rows.keys() == public.keys()
-    first = shard*BATCHES_PER_SHARD
-    batches = spec["batches"][first:first+BATCHES_PER_SHARD]
+    first = shard*config.batches_per_shard
+    batches = spec["batches"][first:first+config.batches_per_shard]
     if pilot:
         ids = [17, 1425, 198, 35755]*120
         rows = {PILOT_ID+str(i): {"id": PILOT_ID+str(i), "ids": ids[:350+i*17], "answers": ["reference"]}
@@ -158,15 +187,20 @@ def run(work, root, source, checkpoints, seed, shard, pilot=False):
     assert batches
     tokenizer, tokenizer_path = load_locked_tokenizer(root)
     assert digest(tokenizer_path) == spec["tokenizer_sha256"]
-    score_f1, normalize = publisher_metrics(work/"metrics.py")
+    measure = config.grade_factory(work)
     results, warmed = [], set()
     audit = None
 
     with torch.inference_mode(), mixed_precision():
-        _, model, stack, _, fit = load_trained(root, source, checkpoints,
-                                              RUNS.index((seed, "answer_and_abstention")))
-        assert fit["adapter_sha256"] == spec["adapter_sha256"][str(seed)]
-        stack.context(None, False)
+        if seed is None:
+            model, _ = load_registered_model(root)
+            stack, adapter_sha = None, None
+        else:
+            _, model, stack, _, fit = load_trained(root, source, checkpoints,
+                                                  RUNS.index((seed, "answer_and_abstention")))
+            adapter_sha = fit["adapter_sha256"]
+            assert adapter_sha == spec["adapter_sha256"][str(seed)]
+            stack.context(None, False)
         cache = StaticRaggedWindowCache(model)
         eos = torch.tensor(model.generation_config.eos_token_id, device="cuda").reshape(1, -1)
 
@@ -177,7 +211,7 @@ def run(work, root, source, checkpoints, seed, shard, pilot=False):
                     assert public[key]["input_sha256"] == keyed(row["ids"]) and len(row["ids"]) == public[key]["input_tokens"]
                     assert public[key]["answer_sha256"] == keyed(row["answers"])
             lengths = tuple(len(r["ids"]) for r in cases)
-            ends = tuple(n+CAP for n in lengths)
+            ends = tuple(n+config.cap for n in lengths)
             width = width_at(max(ends))
             size = len(lengths)
             data = torch.tensor([r["ids"]+[0]*(width-n) for r,n in zip(cases,lengths,strict=True)],
@@ -185,40 +219,45 @@ def run(work, root, source, checkpoints, seed, shard, pilot=False):
             positions = torch.tensor(lengths,device="cuda",dtype=torch.long)
             indices = torch.arange(size,device="cuda")
             keys = packing(width,(0,)*size,lengths)
-            starts = tuple(n-8 for n in lengths)
-            plan = BatchAttention(ends, width, keys, {"tail-8": packing(width, starts, lengths)}, {
-                "tail-8": torch.tensor(list(zip(starts,lengths,strict=True)), device="cuda", dtype=torch.int32),
-                "protected": torch.tensor(list(zip(lengths,lengths,strict=True)), device="cuda", dtype=torch.int32),
-            })
-            adapters = RaggedCachedAdapters(stack, width)
+            sizes = {"protected":0,"tail-8":8,"tail-256":256}
+            begins = {mode:tuple(n-sizes[mode] for n in lengths) for mode in policies if mode!="flash"}
+            queries = {key:packing(width,starts,lengths) for key, starts in begins.items() if key!="protected"}
+            bounds = {key:torch.tensor(list(zip(starts,lengths,strict=True)),device="cuda",dtype=torch.int32)
+                      for key, starts in begins.items()}
+            plan = BatchAttention(ends,width,keys,queries,bounds)
+            adapters = RaggedCachedAdapters(stack,width) if stack is not None else None
 
             def clear():
                 cache.cache.clear()
-                adapters.cache.clear()
+                if adapters is not None:
+                    adapters.cache.clear()
 
             def step(tokens, ix, position, offset):
                 if offset == 0:
                     cache.reset(plan, data.device)
-                    adapters.reset()
+                    if adapters is not None:
+                        adapters.reset()
                     return project(model, tokens, ix, position)
                 cache.advance(position, tuple(n+offset for n in lengths))
-                adapters.advance(position, ix)
+                if adapters is not None:
+                    adapters.advance(position, ix)
                 hidden = model.model(input_ids=tokens[ix,position][:,None], position_ids=position[:,None],
                                      use_cache=False).last_hidden_state[:,0]
                 return unembed(model, hidden)
 
-            order_offset = (first+at+SEEDS.index(seed)) % len(POLICIES)
-            order = POLICIES[order_offset:]+POLICIES[:order_offset]
+            seed_offset = SEEDS.index(seed) if seed is not None else 0
+            order_offset = (first+at+seed_offset) % len(policies)
+            order = policies[order_offset:]+policies[:order_offset]
             payload = {"ids":case_ids,"lengths":lengths,"width":width,"order":order,"modes":{}}
             for mode in order:
                 cache.mode = mode
-                with cache.installed(), adapters.installed():
+                with cache.installed(), (adapters.installed() if adapters is not None else nullcontext()):
                     if (mode,width,size) not in warmed:
                         logits = step(data, indices, positions-1, 0)
                         assert torch.isfinite(logits).all()
                         clear()
                         warmed.add((mode,width,size))
-                    result = trace(step,data,indices,positions,eos,record_history=False,decode_cap=CAP)
+                    result = trace(step,data,indices,positions,eos,record_history=False,decode_cap=config.cap)
                 clear()
                 if pilot and mode == "flash":
                     from eval_kam_qasper_open_answer import RaggedAttention
@@ -229,22 +268,22 @@ def run(work, root, source, checkpoints, seed, shard, pilot=False):
                     with ref.installed():
                         expected = project(model,data,indices,positions-1)
                     assert torch.equal(result["first_logits"], expected)
-                    for begin, stop in zip(starts,lengths,strict=True):
-                        assert stop-begin == 8 and stop+CAP <= width
+                    for policy, starts in begins.items():
+                        for begin, stop in zip(starts,lengths,strict=True):
+                            assert stop-begin == sizes[policy] and stop+config.cap <= width
                     audit = {"flash_reference_exact":True,"aligned_positions":True}
                 out = []
                 for row, ids, count in zip(cases,result["ids"].tolist(),result["counts"].tolist(),strict=True):
                     answer = tokenizer.decode(ids[:count],skip_special_tokens=True)
-                    out.append({"f1":max(score_f1(answer, gold) for gold in row["answers"]),
-                                "em":int(any(normalize(answer) == normalize(gold) for gold in row["answers"])),
-                                "count":count,"empty":not answer.strip(),"output_sha256":keyed(ids[:count])})
+                    out.append({**measure(answer,row["answers"]),"count":count,
+                                "empty":not answer.strip(),"output_sha256":keyed(ids[:count])})
                 payload["modes"][mode] = {"outcomes":out,**{key:result[key] for key in
                     ("first_seconds","generation_seconds","peak_bytes")}}
             results.append(payload)
-    name = "longbench-pilot.json" if pilot else f"longbench-{seed}-{shard}.json"
-    write_json(work/name,{"protocol":PROTOCOL,"seed":seed,"shard":shard,"gpu":DEVICE,"runtime":runtime,
+    name = f"{config.prefix}-pilot.json" if pilot else f"{config.prefix}-{seed}-{shard}.json"
+    write_json(work/name,{"protocol":config.protocol,"seed":seed,"shard":shard,"gpu":DEVICE,"runtime":runtime,
         "versions":{"torch":str(torch.__version__),"cuda":torch.version.cuda},"manifest_sha256":digest(manifest),
-        "adapter_sha256":fit["adapter_sha256"],"audit":audit,"batches":results})
+        "adapter_sha256":adapter_sha,"audit":audit,"batches":results})
 
 
 def document_ci(values, documents, rng_seed=733071):

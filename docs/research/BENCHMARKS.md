@@ -17,7 +17,7 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 | Code generation | [MBPP](https://arxiv.org/abs/2108.07732) | Unit-test pass@1 | 0.00% (0/500) | 0.00% (0/500) | 432 |
 | Repository software engineering | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) | Issues resolved with a specified agent harness | Unscored | Unscored | — |
 
-The five general benchmarks use the first preregistered pair of TinyStories V2 checkpoints, with about 10M parameters and 50M training bytes each. Both models used the same zero-shot prompts on HPG L4 GPUs. Each forward keeps the most recent 128 UTF-8 bytes. The last column counts initial prompts that fit in full. Read these as scores for the specified checkpoint pair and prompt protocol. [Evaluation protocol and results](GENERAL_BENCHMARKS_PROTOCOL.md) · [Numerical summary](../../results/general_benchmarks/summary.json)
+The five general benchmarks use the first preregistered pair of TinyStories V2 checkpoints, with about 10M parameters and 50M training bytes each. Both models used the same zero-shot prompts on HPG L4 GPUs. Each forward keeps the most recent 128 UTF-8 bytes. The last column counts initial prompts that fit in full. Read these as scores for the specified checkpoint pair and prompt protocol. The pretrained WikiText-103 comparisons appear under [held-out next-token perplexity](#held-out-next-token-perplexity). [Evaluation protocol and results](GENERAL_BENCHMARKS_PROTOCOL.md) · [Numerical summary](../../results/general_benchmarks/summary.json)
 
 QASPER measures answers grounded in scientific papers. BRIGHT includes earth science document retrieval. Both are scored below.
 
@@ -443,6 +443,10 @@ Both adapters start from the same frozen Qwen2.5-1.5B-Instruct weights. Each add
 | GSM8K | Strict exact match | 21.99% (290/1,319) | 17.29% (228/1,319) | 16.45% (217/1,319) |
 
 [Pretrained adapter report and protocol](GENERAL_BENCHMARKS_PRETRAINED.md) · [Numeric summary](../../results/general_benchmarks_pretrained/summary.json)
+
+### Pooled versus individual evidence training
+
+At matched 4K training exposure, pooling the two continuous margins during continuation improved frozen 8K protected HotpotQA endpoint recall from **68.23% to 71.22%** (+2.99 points [−0.26, 6.12]) and missed the five-point primary gate. Individual both-order accuracy fell **37.11% → 8.72%**. Protected PG-19 perplexity was **11.9170 → 11.9102**, and 2Wiki mirrored endpoint recovery was **52.60% → 54.43%**. [Three-seed matched study](POOLED_EVIDENCE_OBJECTIVE.md#matched-training-and-held-out-retrieval)
 
 ### Single-pass binding readout
 

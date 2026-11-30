@@ -11,7 +11,7 @@ from audit_kam_natural_data import digest
 from benchmark_kam_shared_kv_partition import PROTOCOL as CALIBRATION, SharedReader, kernel_check
 from benchmark_kam_shared_prefix_mirroring import LENGTHS, freeze as freeze_prompts
 from kam_math_kl_protocol import write_json
-from prepare_kam_qasper_sufficiency import read
+from run_kam_evidence_binding import read
 
 PROTOCOL = "kam-shared-kv-near-tie-v1"
 DEVICES = {"l4":"NVIDIA L4", "rtx6000":"NVIDIA RTX PRO 6000 Blackwell Server Edition"}

@@ -510,3 +510,8 @@ The native MultiFieldQA-en pilot has passed first-token parity against uncached 
 
 
 The 92-question untruncated MultiFieldQA-en transfer gives eight-query prefill a 7.51-point F1 deficit and a 7.49% first-token speed advantage over long batches. Keep Flash as the native quality reference. Use the same shared decoder and include an untouched full-Flash comparator in a separately frozen generation task with longer outputs. Separate possible adaptation effects from the cost of changing attention. [Native answer results](LONGBENCH_MULTIFIELDQA.md#native-answer-results)
+
+
+Direct pooled evidence training missed the protected five-point gate. Recall changed +2.99 points [−0.26, 6.12] with only one positive seed. The same checkpoints' strict both-order accuracy fell sharply while the slot preference grew. Keep the separate objective as the primary protected comparison. Any further center-constrained objective needs enough paired runs to assess the spread seen here. [Matched objective results](POOLED_EVIDENCE_OBJECTIVE.md#matched-training-and-held-out-retrieval)
+
+The complete 289,075-target WikiText-103 test now provides a larger language-modeling comparison without choosing a model from the expanded stream. Use the same three matched soft and top-four linear checkpoints with unchanged Flash. Test protected inference as a separate intervention, along with the frozen residual KAM and dot pair at shared KL 0.5. [Full test context protocol](WIKITEXT_FULL_PERPLEXITY.md)
