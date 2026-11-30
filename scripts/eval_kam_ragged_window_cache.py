@@ -39,7 +39,34 @@ def freeze(manifest, output):
         "cases":[{k:r[k] for k in ("paper_id","question_id","cohort","input_tokens","input_sha256")} for r in selected]})
 
 
-def run(work, qasper, root, source, checkpoints, seed, static_l4=False):
+def replay_fidelity(full, incremental, reference, caches, adapters, data, indices, cursor, eos):
+    import torch
+
+    with reference.installed():
+        base = trace(full,data,indices,cursor,eos)
+    tests = {}
+    for arm,cache in caches.items():
+        with cache.installed(),adapters.installed():
+            tests[arm] = trace(partial(incremental,cache),data,indices,cursor,eos,teacher=base["history"])
+        cache.cache.clear()
+        adapters.cache.clear()
+    steps = []
+    for offset,(reference,mask) in enumerate(zip(base["history"],base["masks"],strict=True)):
+        gathered, static = (tests[name]["history"][offset] for name in ("cached","static"))
+        lead = reference.topk(2,dim=-1).values.diff(dim=-1).abs()[:,0]
+        predicted = static.topk(2,dim=-1).values.diff(dim=-1).abs()[:,0]
+        df = static-reference
+        error_range = df.amax(dim=-1)-df.amin(dim=-1)
+        match = static.argmax(dim=-1) == reference.argmax(dim=-1)
+        assert not ((lead > error_range) & ~match & mask).any()
+        steps.append({"offset":offset,"active":mask.tolist(),"top_one_matches":match.tolist(),
+            "uncached_margin":lead.tolist(),"static_margin":predicted.tolist(),"error_range":error_range.tolist(),
+            "exact_static_gathered_logits":torch.eq(gathered,static).all(dim=-1).tolist(),
+            "static_gathered_max_abs_delta":(gathered-static).abs().amax(dim=-1).tolist()})
+    return steps
+
+
+def run(work, qasper, root, source, checkpoints, seed, static_l4=False, audit_batch=None):
     import torch
 
     from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens, project
@@ -81,6 +108,9 @@ def run(work, qasper, root, source, checkpoints, seed, static_l4=False):
         assert all(row["input_tokens"] <= 4096 for row in selected)
         caches["static"] = StaticRaggedWindowCache(model)
         arms = PORTABLE_ARMS
+    if audit_batch is not None:
+        assert static_l4 and 0 <= audit_batch < len(selected)//BATCH
+        selected = selected[audit_batch*BATCH:(audit_batch+1)*BATCH]
     reference.mode = "tail-32"
     batches, warmed = [], set()
     with torch.inference_mode(),mixed_precision():
@@ -103,6 +133,14 @@ def run(work, qasper, root, source, checkpoints, seed, static_l4=False):
                 hidden = model.model(input_ids=tokens[ix,positions][:,None],position_ids=positions[:,None],
                                      use_cache=False).last_hidden_state[:,0]
                 return unembed(model,hidden)
+
+            if audit_batch is not None:
+                steps = replay_fidelity(full,incremental,reference,caches,adapters,data,indices,cursor,eos)
+                write_json(work/"ragged-cache-fidelity-trace.json", {"protocol":"kam-l4-retrospective-cache-trace-v1",
+                    "device":device,"seed":seed,"audit_batch":audit_batch,"width":width,"lengths":lengths,
+                    "question_ids":[r["question_id"] for r in rows],"steps":steps,"manifest_sha256":digest(manifest),
+                    "adapter_sha256":receipt["adapter_sha256"],"source_sha256":digest(Path(__file__))})
+                return
 
             if width not in warmed:
                 with reference.installed():
@@ -215,12 +253,13 @@ if __name__ == "__main__":
             c.add_argument(name,type=Path)
         if action == "run":
             c.add_argument("seed",type=int,choices=SEEDS)
+            c.add_argument("--audit-batch",type=int)
         if action != "freeze":
             c.add_argument("--static-l4",action="store_true")
     a = p.parse_args()
     if a.action == "freeze":
         freeze(a.manifest,a.output)
     elif a.action == "run":
-        run(a.work,a.qasper,a.root,a.source,a.checkpoints,a.seed,a.static_l4)
+        run(a.work,a.qasper,a.root,a.source,a.checkpoints,a.seed,a.static_l4,a.audit_batch)
     else:
         write_json(a.output,summarize(a.work,a.static_l4))

@@ -50,3 +50,15 @@ At 8K, removing the two gathers avoids explicitly materializing 3.01 GiB across 
 ### Closed-loop native QASPER on L4
 
 Use the 16 shorter cases in the frozen ragged QASPER check, with input prompts up to 4,096 tokens and batch size four. Compare uncached repeated prefill, gathered-prefix caching, and the static buffer on all three frozen checkpoints. Each reader generates from its own feedback to EOS or 24 tokens. Rotate the timing order and include cache capture in first-decision and total generation latencies. Report exact output agreement, publisher F1 and EM, native abstention, peak allocated bytes, and p50/p95 timings. The subset contains one native unanswerable paper, which makes fidelity its primary purpose. Require all 48 outputs and every first-decision logit to match, and a median generation reduction of at least 25% versus the uncached reference, before calling this a validated speedup. The wider RTX PRO 6000 check uses its own committed comparison. [Frozen ragged QASPER cases](../../results/general_benchmarks_evidence_loss/qasper-ragged-cache-manifest.json) · [Closed-loop runner](../../scripts/eval_kam_ragged_window_cache.py)
+
+### L4 generation result
+
+The static and gathered caches matched **48 of 48** complete outputs. Both reproduced the uncached first-decision logits bitwise, and both diverged from one uncached response in the same 4,096-wide batch. The static buffer saved **3.25% [1.40%, 4.13%]** paired median generation time versus the gathered cache. It saved **93.73% [78.96%, 94.58%]** versus uncached generation, with the exact-output gate unmet. [Three checkpoint receipts](../../results/general_benchmarks_evidence_loss/qasper-static-cache-l4-outcomes.json.gz) · [Paired summary](../../results/general_benchmarks_evidence_loss/qasper-static-cache-l4-summary.json) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/qasper-static-cache-l4-sacct.txt)
+
+| 32-query implementation | Supported F1 | First decision p50 | Generation p50 | Peak above loaded model p50 |
+| --- | ---: | ---: | ---: | ---: |
+| Uncached | 12.21 | 4.77 s | 101.61 s | 1.71 GiB |
+| Gathered-prefix cache | 12.46 | 4.77 s | 6.49 s | 3.59 GiB |
+| Static ragged cache | 12.46 | 4.78 s | 6.26 s | 3.59 GiB |
+
+Supported EM and native abstention were zero in this 16-paper fidelity panel. The performance comparison isolates a cache implementation on the same reader. Replay the divergent batch with the uncached token history supplied to both caches. Measure per-token vocabulary margins, error range, and whether the two cached logits agree. Use this retrospective batch only to localize the numerical failure and quantify potential low-margin fallback work.

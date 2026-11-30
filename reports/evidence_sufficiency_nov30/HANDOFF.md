@@ -33,6 +33,8 @@ Keeping the initial full-width prefill preserved first-decision logits exactly i
 
 On an HPG L4, supplying separate valid lengths to a persistent KV buffer eliminated the two prefix gathers and matched all 12 tested Flash outputs bitwise. The component took **126 rather than 542 µs at 4K** and **427 rather than 1,244 µs at 8K**. [GPU component timings and exact logical proof](../../docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#hpg-l4-device-results)
 
+In whole-model QASPER generation, the static and gathered L4 caches matched **all 48** outputs, with **3.25% [1.40%, 4.13%]** less paired generation time for the static cache. Both cached paths matched **47 of 48** uncached outputs and every first-decision logit. The static reader cut median generation from **101.61 to 6.26 seconds** compared with uncached execution, and missed the prespecified exact-output gate. [Whole-model quality, memory, and timing](../../docs/research/RESPONSE_WINDOW_CACHE_FIDELITY.md#l4-generation-result)
+
 ## Natural full-context answerability
 
 The new Natural Questions experiment uses 72 calibration and 96 test pairs with distinct articles, unanimous native-null labels, and full 2K–8K contexts matched within 32 tokens. The HPG cutoff lock exactly matched the independent workstation replay. The joint score selected two extra native outcomes on calibration with zero supported F1 loss. The original margin, paired-only score, and blend each chose no override under the same caps. On the held-out inputs a calibration-only lexical model ranked the native label at 61.46% [52.08%, 70.83%], compared with 50% from raw length. [Locked controls and experiment](../../docs/research/NQ_FULL_CONTEXT_ANSWERABILITY.md)
