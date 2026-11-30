@@ -299,6 +299,8 @@ On 48 questions from 24 independent QuALITY articles, untouched SmolLM2-1.7B-Ins
 
 On **92 untruncated MultiFieldQA-en questions**, protected prefill with eight dense prompt rows scored **34.73 F1 / 11.59 EM**, versus **42.24 / 16.30** for Flash and **31.02 / 8.33** for protected prefill. All three used the same cached decoder. The narrow window saved **7.49%** paired first-token time above 4K and missed the two-point F1 guard. [Native F1, EM and latency by length](LONGBENCH_MULTIFIELDQA.md#native-answer-results)
 
+Across all **200** LongBench QMSum queries, **256 dense prompt queries** scored **22.40 ROUGE-L** with **8.14%** paired first-token savings at the 8K bucket. Adapted full Flash scored **23.39**, untouched Flash **22.82**, and protected prefill **20.06**. The 256-query window missed the 1.5-point quality guard. Only 28 prompts fit the full transcript plus the generation reserve. [Complete and truncated results](LONGBENCH_QMSUM.md#native-query-summarization-results)
+
 ### Frozen attention reconstruction and sparse training checks
 
 On 13 leave-one-book-out calibration folds, a four/eight/twelve layer allocation reduced relative squared output error from 4.755% to 4.444% at the same nominal block budget. Mass gain and output-error reduction had layerwise Pearson correlation −0.01. These are frozen-activation reconstruction metrics. [Derivation, counterexample and calibration replay](ATTENTION_MASS_AND_RECONSTRUCTION.md)
@@ -455,6 +457,8 @@ A center-penalized affine score on frozen contextual Llama states recovered **40
 ### Shared physical KV for mirrored scoring
 
 On the same 32 MuSiQue questions at 8K, physical prefix sharing matched **96/96** batched Flash pooled decisions including ties on both tested GPUs. On RTX PRO 6000 it cut median paired-request latency from **890 to 468 ms**, with **6.15%** faster and **15.37%** lower incremental peak allocation versus a copied cache. L4 ran **5,461 to 2,812 ms** versus batched Flash and missed the 5% copied-cache speed gate at **4.45%**. The same one question shifted between a tie and choice at 4K on both devices. [Matched device benchmark and scope](SHARED_KV_PARTITION.md#matched-hipergator-timings)
+
+On separate 64-question HotpotQA and MuSiQue groups, guarded shared KV matched **128/128** pooled choices at each length and device and saved **47.10–49.23%** paired median time. The largest L4 4K error exceeded the calibration envelope. A separate custom Triton prefix-and-suffix scan passed its numerical checks and lost to the two-Flash implementation. [Independent fallback validation](GUARDED_SHARED_KV.md#independent-hipergator-results) · [Fused scan timing](FUSED_FORK_ATTENTION.md#microbenchmark-result)
 
 ## Natural QA and conversational memory
 
