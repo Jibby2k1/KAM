@@ -41,6 +41,61 @@ theorem group_mass_partition_ratio {I : Type*} (keys group : Finset I) (score : 
     groupMass keys group score = partition group score / partition keys score := by
   simp only [groupMass, probability, partition, div_eq_mul_inv, ← Finset.sum_mul]
 
+/-- Increasing inverse temperature multiplies a low-score partition by at most the
+    exponential of its score threshold times the temperature change. -/
+theorem scaled_partition_upper {I : Type*} (keys : Finset I) (score : I → ℝ)
+    (β δ threshold : ℝ) (step : 0 ≤ δ) (below : ∀ i ∈ keys, score i ≤ threshold) :
+    partition keys (fun i => (β + δ) * score i) ≤
+      Real.exp (δ * threshold) * partition keys (fun i => β * score i) := by
+  unfold partition
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  change Real.exp ((β + δ) * score i) ≤ Real.exp (δ * threshold) * Real.exp (β * score i)
+  rw [← Real.exp_add, add_mul]
+  apply Real.exp_le_exp.mpr
+  nlinarith [mul_le_mul_of_nonneg_left (below i hi) step]
+
+/-- Increasing inverse temperature multiplies a high-score partition by at least the
+    exponential of its score threshold times the temperature change. -/
+theorem scaled_partition_lower {I : Type*} (keys : Finset I) (score : I → ℝ)
+    (β δ threshold : ℝ) (step : 0 ≤ δ) (above : ∀ i ∈ keys, threshold ≤ score i) :
+    Real.exp (δ * threshold) * partition keys (fun i => β * score i) ≤
+      partition keys (fun i => (β + δ) * score i) := by
+  unfold partition
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  change Real.exp (δ * threshold) * Real.exp (β * score i) ≤ Real.exp ((β + δ) * score i)
+  rw [← Real.exp_add, add_mul]
+  apply Real.exp_le_exp.mpr
+  nlinarith [mul_le_mul_of_nonneg_left (above i hi) step]
+
+/-- With a score gap g at the selection boundary, raising inverse temperature by δ
+    reduces discarded-to-retained odds by a factor of at most exp(-δg). -/
+theorem inverse_temperature_tail_odds {I : Type*} (keep drop : Finset I) (score : I → ℝ)
+    (β δ threshold gap : ℝ) (step : 0 ≤ δ) (nonempty : keep.Nonempty)
+    (above : ∀ i ∈ keep, threshold + gap ≤ score i) (below : ∀ i ∈ drop, score i ≤ threshold) :
+    partition drop (fun i => (β + δ) * score i) / partition keep (fun i => (β + δ) * score i) ≤
+      Real.exp (-(δ * gap)) * (partition drop (fun i => β * score i) / partition keep (fun i => β * score i)) := by
+  let a := partition drop (fun i => β * score i)
+  let b := partition keep (fun i => β * score i)
+  let B := partition keep (fun i => (β + δ) * score i)
+  have ha : 0 ≤ a := Finset.sum_nonneg (fun i _ => (Real.exp_pos (β * score i)).le)
+  have hb : 0 < b := partition_positive _ _ nonempty
+  have hB : 0 < B := partition_positive _ _ nonempty
+  have down : Real.exp (δ * (threshold + gap)) * b ≤ B :=
+    scaled_partition_lower keep score β δ (threshold + gap) step above
+  calc
+    _ ≤ (Real.exp (δ * threshold) * a) / B :=
+      div_le_div_of_nonneg_right (scaled_partition_upper drop score β δ threshold step below) hB.le
+    _ ≤ (Real.exp (δ * threshold) * a) / (Real.exp (δ * (threshold + gap)) * b) :=
+      div_le_div_of_nonneg_left (mul_nonneg (Real.exp_pos _).le ha) (mul_pos (Real.exp_pos _) hb) down
+    _ = _ := by
+      rw [← div_mul_div_comm, ← Real.exp_sub]
+      congr 2
+      ring
+
 theorem appended_partition {I : Type*} [DecidableEq I] (original added : Finset I) (score : I → ℝ)
     (disjoint : Disjoint original added) :
     partition (original ∪ added) score = partition original score + partition added score := by
