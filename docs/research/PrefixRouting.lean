@@ -247,6 +247,21 @@ theorem verified_prefix_corrects_next {A B : Type*} {reader : (ℕ → A) → �
     pick (reader (greedyReplay reader pick steps q initial) (q + steps)) = pick (reader proposal (q + steps)) := by
   rw [causal (verified_proposal_agrees_with_greedy_replay causal pick steps q same verified) _ le_rfl]
 
+/-- Correcting the first unverified token establishes the prefix needed for
+another independent proposal, even if the cached continuation itself is approximate. -/
+theorem corrected_verified_prefix_agrees {A B : Type*} {reader : (ℕ → A) → ℕ → B}
+    (causal : PrefixCausal reader) (pick : B → A) (steps q : ℕ)
+    {initial proposal : ℕ → A} (same : AgreesThrough q initial proposal)
+    (verified : ∀ t, q ≤ t → t < q + steps → pick (reader proposal t) = proposal (t + 1)) :
+    let target := greedyReplay reader pick steps q initial
+    AgreesThrough (q + steps + 1)
+      (writeNext (q + steps) (pick (reader target (q + steps))) target)
+      (writeNext (q + steps) (pick (reader proposal (q + steps))) proposal) := by
+  dsimp only
+  rw [verified_prefix_corrects_next causal pick steps q same verified]
+  exact equal_next_write
+    (verified_proposal_agrees_with_greedy_replay causal pick steps q same verified) _
+
 end GreedyReplay
 
 end KAM.PrefixRouting

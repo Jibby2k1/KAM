@@ -15,8 +15,11 @@ from prepare_kam_qasper_sufficiency import BATCH, DECODE_CAP, SEEDS, keyed, read
 
 
 PROTOCOL = "kam-qasper-verified-response-cache-l4-v1"
+WIDE_PROTOCOL = "kam-qasper-verified-response-cache-rtx-long-v1"
 DEVICE = "NVIDIA L4"
+WIDE_DEVICE = "NVIDIA RTX PRO 6000 Blackwell Server Edition"
 ARMS = ("uncached", "verified")
+WIDE_SHARD_SIZE = 16
 
 
 def freeze(original, cache, output):
@@ -29,6 +32,24 @@ def freeze(original, cache, output):
     public = [{k:r[k] for k in ("paper_id","question_id","cohort","input_sha256","input_tokens")} for r in ordered]
     write_json(output,{"protocol":PROTOCOL,"original_manifest_sha256":digest(original),"prior_cache_sha256":digest(cache),
         "original_packet_sha256":spec["files_sha256"]["test"],"device":DEVICE,"seeds":SEEDS,"cases":public})
+
+
+def freeze_wide(original, cache, earlier, output):
+    spec = read(original)
+    first, second = read(cache), read(earlier)
+    assert first["qas_manifest_sha256"] == second["original_manifest_sha256"] == digest(original)
+    assert first["test_packet_sha256"] == second["original_packet_sha256"] == spec["files_sha256"]["test"]
+    assert second["prior_cache_sha256"] == digest(cache)
+    reserved = {r["paper_id"] for panel in (first,second) for r in panel["cases"]}
+    cases = [r for r in spec["cases"]["test"] if r["paper_id"] not in reserved]
+    assert len(cases) == len({r["paper_id"] for r in cases}) == 64
+    assert all(4096 < r["input_tokens"] <= 8192-DECODE_CAP for r in cases)
+    cases.sort(key=lambda r:(r["input_tokens"],r["question_id"]))
+    fields = ("paper_id","question_id","cohort","input_sha256","input_tokens")
+    write_json(output,{"protocol":WIDE_PROTOCOL,"original_manifest_sha256":digest(original),
+        "original_packet_sha256":spec["files_sha256"]["test"],"prior_cache_sha256":digest(cache),
+        "earlier_verified_cache_sha256":digest(earlier),"device":WIDE_DEVICE,"seeds":SEEDS,
+        "shard_size":WIDE_SHARD_SIZE,"cases":[{k:r[k] for k in fields} for r in cases]})
 
 
 def first_mismatch(proposal, counts, stop_tokens, verified):
@@ -80,7 +101,7 @@ def verifier(model, data, indices, cursor, proposal):
     return target, first_mismatch(proposal["ids"],proposal["counts"],proposal["stop_tokens"],target)
 
 
-def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_rejected=False):
+def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_rejected=False, shard=None):
     from eval_kam_qasper_open_answer import RaggedAttention, batch_tokens, project
     from eval_kam_qasper_sufficiency import unembed
     from kam_answer_abstention_fit import RUNS, load_trained
@@ -91,17 +112,26 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_
 
     manifest, original, packet = work/"verified-cache-manifest.json", qasper/"manifest.json", qasper/"test.json"
     trace_lock = None
-    assert not retry_rejected or repair_trace is not None
     if repair_trace is not None:
         manifest = work/"ragged-cache-manifest.json"
         trace_lock = read(repair_trace)
     spec, initial = read(manifest), read(original)
-    assert torch.cuda.get_device_name() == DEVICE
+    wide = spec["protocol"] == WIDE_PROTOCOL
+    device = WIDE_DEVICE if wide else DEVICE
+    assert torch.cuda.get_device_name() == device
+    assert not retry_rejected or repair_trace is not None or wide
+    assert (shard is not None) == wide
+    test_arms = (*ARMS,"retried") if retry_rejected else ARMS
     if trace_lock is None:
-        assert spec["protocol"] == PROTOCOL
+        assert spec["protocol"] in (PROTOCOL,WIDE_PROTOCOL) and spec["device"] == device
         assert (spec["original_manifest_sha256"],spec["original_packet_sha256"]) == (digest(original),digest(packet))
         assert spec["prior_cache_sha256"] == digest(work/"ragged-cache-manifest.json")
         cases = spec["cases"]
+        if wide:
+            assert spec["earlier_verified_cache_sha256"] == digest(work/"earlier-verified-cache-manifest.json")
+            assert retry_rejected and spec["shard_size"] == WIDE_SHARD_SIZE
+            assert 0 <= shard < len(cases)//WIDE_SHARD_SIZE
+            cases = cases[shard*WIDE_SHARD_SIZE:(shard+1)*WIDE_SHARD_SIZE]
     else:
         assert trace_lock["protocol"] == "kam-l4-retrospective-cache-trace-v1"
         assert (trace_lock["seed"], trace_lock["device"], trace_lock["manifest_sha256"]) == (seed, DEVICE, digest(manifest))
@@ -116,7 +146,7 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_
         assert case == {k:row[k] for k in case} and keyed(row["ids"]) == case["input_sha256"]
         selected.append(row)
     _, model, stack, _, receipt = load_trained(root,source,checkpoints,RUNS.index((seed,"answer_and_abstention")),
-                                              expected_device=DEVICE)
+                                              expected_device=device)
     grade, grader_sha = publisher_grader(qasper/"qasper-test-and-evaluator-v0.3.tgz")
     assert grader_sha == initial["grader_sha256"]
     assert receipt["adapter_sha256"] == read(qasper/"choice.json")["adapter_sha256"][str(seed)]
@@ -207,11 +237,12 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_
                 cache.cache.clear()
                 adapters.cache.clear()
                 warmed.add(width)
-            order = ARMS if (start//BATCH+SEEDS.index(seed))%2 == 0 else ARMS[::-1]
+            rotation = (start//BATCH+SEEDS.index(seed)+(shard or 0)) % len(test_arms)
+            order = test_arms[rotation:]+test_arms[:rotation]
             outcome = {}
             for arm in order:
-                if arm == "verified":
-                    outcome[arm] = one_pass()
+                if arm != "uncached":
+                    outcome[arm] = one_pass(retry=arm == "retried")
                 else:
                     with reference.installed():
                         outcome[arm] = trace(full,data,indices,cursor,eos,record_history=False)
@@ -227,7 +258,7 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_
                 "first_mismatch_step":test["first_mismatch_step"],"parts_seconds":test["parts_seconds"],"answers":scores,
                 "telemetry":{arm:{k:outcome[arm][k] for k in ("first_seconds","generation_seconds","peak_bytes")} for arm in ARMS}})
             if retry_rejected:
-                retried = one_pass(retry=True)
+                retried = outcome["retried"]
                 exact_retry = ((baseline["ids"] == retried["ids"]).all(dim=-1)
                                & (baseline["counts"] == retried["counts"])).tolist()
                 batches[-1]["retried"] = {"exact":exact_retry,"first_mismatch_step":retried["first_mismatch_step"],
@@ -236,6 +267,9 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_
                     "peak_bytes":retried["peak_bytes"],**retried["retry"]}
     name = f"verified-cache-{seed}.json"
     context = {}
+    if wide:
+        name = f"verified-cache-rtx-{seed}-{shard}.json"
+        context["shard"] = shard
     if trace_lock is not None:
         name = "verified-cache-suffix-repair.json"
         previous = [(s["offset"], i) for s in trace_lock["steps"]
@@ -253,7 +287,7 @@ def run(work, qasper, root, source, checkpoints, seed, repair_trace=None, retry_
             retry = batch["retried"]
             context["retry_passes"] = (context["passes"] and retry["first_mismatch_step"] == first
                 and all(retry["exact"]) and retry["first_logits_exact"] and retry["second_mismatch_step"] is None)
-    write_json(work/name,{"protocol":PROTOCOL,"device":DEVICE,"seed":seed,
+    write_json(work/name,{"protocol":WIDE_PROTOCOL if wide else PROTOCOL,"device":device,"seed":seed,
         "manifest_sha256":digest(manifest),"adapter_sha256":receipt["adapter_sha256"],"batches":batches,
         "source_sha256":digest(Path(__file__)),**context})
 
@@ -291,11 +325,62 @@ def summarize(work):
         "passes":matched["verified_exact"] == total and first and saving >= .25}
 
 
+def summarize_wide(work):
+    manifest = work/"verified-cache-manifest.json"
+    spec, choice = read(manifest), read(work/"qasper-choice.json")
+    cases = spec["cases"]
+    assert spec["protocol"] == WIDE_PROTOCOL and spec["device"] == WIDE_DEVICE
+    assert spec["shard_size"] == WIDE_SHARD_SIZE
+    hashes, seed_batches = {}, []
+    for seed in SEEDS:
+        group = []
+        for shard, start in enumerate(range(0,len(cases),WIDE_SHARD_SIZE)):
+            path = work/f"verified-cache-rtx-{seed}-{shard}.json"
+            packet = read(path)
+            assert (packet["protocol"],packet["device"],packet["seed"],packet["shard"]) == (WIDE_PROTOCOL,WIDE_DEVICE,seed,shard)
+            assert packet["manifest_sha256"] == digest(manifest)
+            assert packet["adapter_sha256"] == choice["adapter_sha256"][str(seed)]
+            assert [qid for b in packet["batches"] for qid in b["ids"]] == [
+                c["question_id"] for c in cases[start:start+WIDE_SHARD_SIZE]]
+            group.extend(packet["batches"])
+            hashes[path.stem] = digest(path)
+        seed_batches.append(group)
+    batches = [b for group in seed_batches for b in group]
+    total = len(cases)*len(SEEDS)
+    base = np.array([[b["telemetry"]["uncached"]["generation_seconds"] for b in g] for g in seed_batches])
+    sampled = np.random.default_rng(731837).integers(base.shape[1],size=(10000,base.shape[1]))
+    arms = {}
+    for arm in (*ARMS,"retried"):
+        if arm == "retried":
+            matrix = np.array([[b["retried"]["generation_seconds"] for b in g] for g in seed_batches])
+            exact = sum(sum(b["retried"]["exact"]) for b in batches)
+            first = all(b["retried"]["first_logits_exact"] for b in batches)
+            peak = [b["retried"]["peak_bytes"] for b in batches]
+        else:
+            matrix = np.array([[b["telemetry"][arm]["generation_seconds"] for b in g] for g in seed_batches])
+            exact = total if arm == "uncached" else sum(sum(b["verified_exact"]) for b in batches)
+            first = arm == "uncached" or all(b["first_logits_exact"] for b in batches)
+            peak = [b["telemetry"][arm]["peak_bytes"] for b in batches]
+        saved = 1-matrix/base
+        median = float(np.median(saved))
+        arms[arm] = {"exact_outputs":exact,"bitwise_first_logits":first,"median_paired_time_saved":median,
+            "paired_batch_bootstrap95":np.quantile(np.median(saved[:,sampled],axis=(0,2)),(.025,.975)).tolist(),
+            "generation_p50_p95":np.quantile(matrix,(.5,.95)).tolist(),"peak_bytes_p50_p95":np.quantile(peak,(.5,.95)).tolist(),
+            "passes":exact == total and first and median >= .25}
+    return {"protocol":WIDE_PROTOCOL,"device":WIDE_DEVICE,"test_papers":len(cases),"presentations":total,
+            "batches":len(batches),"manifest_sha256":digest(manifest),"raw_sha256":hashes,"arms":arms,
+            "first_proposals_exact":sum(sum(b["proposed_exact"]) for b in batches),
+            "rejected_batches":sum(b["first_mismatch_step"] is not None for b in batches),
+            "retry_rejected_batches":sum(b["retried"]["first_mismatch_step"] is not None for b in batches),
+            "retry_uncached_fallback_batches":sum(b["retried"]["second_mismatch_step"] is not None for b in batches)}
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action",required=True)
-    for mode,names in (("freeze",("original","prior","output")),("run",("work","qasper","root","source","checkpoints")),
-                       ("summary",("work","output"))):
+    for mode,names in (("freeze",("original","prior","output")),("freeze-wide",("original","prior","earlier","output")),
+                       ("run",("work","qasper","root","source","checkpoints")),("summary",("work","output")),
+                       ("summary-wide",("work","output"))):
         sub = commands.add_parser(mode)
         for name in names:
             sub.add_argument(name,type=Path)
@@ -303,10 +388,15 @@ if __name__ == "__main__":
             sub.add_argument("seed",type=int,choices=SEEDS)
             sub.add_argument("--repair-trace",type=Path)
             sub.add_argument("--retry-rejected",action="store_true")
+            sub.add_argument("--shard",type=int)
     args = cli.parse_args()
     if args.action == "freeze":
         freeze(args.original,args.prior,args.output)
+    elif args.action == "freeze-wide":
+        freeze_wide(args.original,args.prior,args.earlier,args.output)
     elif args.action == "run":
-        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.seed,args.repair_trace,args.retry_rejected)
-    else:
+        run(args.work,args.qasper,args.root,args.source,args.checkpoints,args.seed,args.repair_trace,args.retry_rejected,args.shard)
+    elif args.action == "summary":
         write_json(args.output,summarize(args.work))
+    else:
+        write_json(args.output,summarize_wide(args.work))

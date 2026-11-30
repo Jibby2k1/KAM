@@ -46,3 +46,19 @@ All 96 test pairs ran on RTX PRO 6000 across the same three checkpoints. The ful
 | Calibrated 4,096-coordinate probe | 64.24% | 67.85 | 59.72% | 12.50% |
 
 The full-width score ranked native-null articles above their matched supported articles **81.25% [75.00%, 87.15%]** of the time. The original margin reached **85.94% [80.03%, 91.32%]** and the 32-coordinate score reached **53.13% [44.79%, 61.46%]**. The one native recovery was in the shortest band. In the 4K–8K band, all four policies had **60.42%** native abstention and **62.56** supported F1. Pairwise ranking improved with the wider readout, while the locked shared cutoff rarely improved the operating point. [Controlled evidence-edit transfer](NQ_WIDE_PROBE_CONFIRMATION.md#hipergator-transfer-results)
+
+### Why native ordering gave little safe recovery
+
+Sweep all score breakpoints on the recorded test responses, including score ties. Each suppressed supported answer loses its ordinary F1. Each newly rejected native-null response counts once. The exact arithmetic uses integer units for recorded binary64 F1 values and checks the sorted sweep against direct enumeration. The hindsight results quantify what these scores could do on this panel. [Exact frontier and analysis](../../results/general_benchmarks_evidence_loss/nq-native-wide-frontier.json) · [Reproduction script](../../scripts/analyze_kam_nq_native_frontier.py) · [Lean cutoff and mixture proofs](AbstentionFrontier.lean)
+
+![Hindsight shared cutoffs for the original margin and evidence probes, showing additional correct native abstention as the supported F1 budget grows](../../results/general_benchmarks_evidence_loss/nq-native-wide-frontier.png)
+
+| Score | Best shared gain within 1 F1 point | Best shared gain within 2 F1 points | Minimum shared F1 cost for at least 5 native points | Minimum per-checkpoint F1 cost with gains in at least two checkpoints |
+| --- | ---: | ---: | ---: | ---: |
+| Original margin | 3.13 pp | 3.13 pp | 5.57 | 0.69 |
+| 32-coordinate probe | 1.39 pp | 1.39 pp | 6.46 | 3.34 |
+| 4,096-coordinate probe | 0.35 pp | 2.78 pp | 4.17 | 1.04 |
+
+The per-checkpoint minima use hindsight and require at least fifteen additional native outcomes. Separate cutoffs chosen on the existing calibration split, using the original mean and checkpoint F1 budgets, gained **6.60 native points** with the wider probe on test. Every gain came from one checkpoint and supported F1 fell **2.66 points**. The original margin gained **4.86 points**, also in one checkpoint, at a **1.04-point** F1 cost. These secondary replays identify limited transfer of the seed-specific operating point.
+
+Among the **84** matched presentations where a native-null response was missed and its supported counterpart had positive F1, the wide probe ranked the native question higher **65.48%** of the time. The original margin reached **70.83%**, and the 32-coordinate probe reached **41.67%**. Existing correct abstentions contribute to the overall ranking metric and offer no extra rejection under an add-only policy.
