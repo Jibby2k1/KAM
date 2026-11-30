@@ -209,6 +209,8 @@ On 192 fresh article pairs per corpus with explicit title rosters, pooled titles
 
 Independent title scores saved **10.71%** and **11.39%** paired batch time against pooled A/B, with complete-quartet losses of **6.64** and **2.21 points** on HotpotQA and 2Wiki. The quality gate missed on both. Independent full-passage scoring saved about 31% and lost more accuracy. [Swap-invariant scoring and matched runtime](EVIDENCE_BINDING_POINTWISE.md#batched-hipergator-comparison)
 
+On **100** fresh native HotpotQA questions, hard routing and full mixture both recovered **84%** of endpoints. Synthesizing the two routes added **0.00 points [−4.00, 4.00]**. The exact stopping rule reproduced every mixture choice while skipping **81%** of alternative reads. Direct selection recovered **78%** at p50 **59.5 ms**, versus **97.6 ms** for hard routing. [Natural routing and certificate](NATIVE_LATENT_ROUTE_MIXTURE.md#native-outcomes)
+
 ### Matched live-token training
 
 At 1.05 million tokens per run, the four live-token Llama adapters were evaluated on 98,304 PG-19 target tokens and 192 fresh HotpotQA questions. Endpoint retrieval requires correctness in both A/B orders.

@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -11,6 +12,8 @@ presentations are correct.
 -/
 
 namespace KAM.AnswerOrder
+
+open scoped InnerProductSpace
 
 theorem centered_pair_scores (a b offset : ℝ) :
     a - offset = ((a + b) / 2 - offset) - (b - a) / 2 ∧
@@ -84,5 +87,14 @@ theorem pointwise_swap_reverses_margin (left right : ℝ) :
 /-- A shared score offset does not affect the independent-candidate margin. -/
 theorem pointwise_shared_offset_cancels (left right offset : ℝ) :
     (left + offset) - (right + offset) = left - right := by linarith
+
+/-- If the readout is orthogonal to a captured nuisance component, only its
+    unseen residual can shift the order center. -/
+theorem order_center_from_residual {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (weight center captured : E) (orthogonal : ⟪weight, captured⟫_ℝ = 0) :
+    |⟪weight, center⟫_ℝ| ≤ ‖weight‖ * ‖center - captured‖ := by
+  have same : ⟪weight, center - captured⟫_ℝ = ⟪weight, center⟫_ℝ := by
+    simp only [inner_sub_right, orthogonal, sub_zero]
+  simpa only [same] using abs_real_inner_le_norm weight (center - captured)
 
 end KAM.AnswerOrder

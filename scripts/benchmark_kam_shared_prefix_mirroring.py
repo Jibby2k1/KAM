@@ -15,6 +15,7 @@ PROTOCOL = "kam-shared-prefix-mirroring-v1"
 LENGTHS = (4096,8192)
 TARGET = 32
 POLICIES = ("batched", "serial", "forked-cache")
+LEGACY_SOURCE = "d9ac53ed149c8feb0c92f7ecef4210fa5fcdbc35ae0205a4d7cc1dc684ed1728"
 
 
 def freeze(source, root, work):
@@ -86,7 +87,7 @@ def freeze(source, root, work):
                 "inputs_sha256":digest(data),"lengths":LENGTHS,"panels":public})
 
 
-def run(work, root, expected):
+def run(work, root, expected, length_filter):
     import torch
     from torch.profiler import profile, ProfilerActivity
 
@@ -123,8 +124,9 @@ def run(work, root, expected):
         return score(state(suffixes,past_key_values=kv,use_cache=True).last_hidden_state)
 
     output, dispatch = {}, {}
+    lengths = (length_filter,) if length_filter is not None else LENGTHS
     with torch.inference_mode():
-        for length in LENGTHS:
+        for length in lengths:
             records = []
             for index,row in enumerate(cases):
                 prefix = torch.tensor([row["prefixes"][str(length)]],device="cuda")
@@ -160,7 +162,8 @@ def run(work, root, expected):
                 records.append({"id":row["id"],"labels":row["labels"],"arms":arms})
             output[str(length)]=records
     stage = "l4" if "L4" in gpu else "rtx6000"
-    write_json(work/f"mirror-{stage}.json",
+    suffix = f"-{length_filter}" if length_filter is not None else ""
+    write_json(work/f"mirror-{stage}{suffix}.json",
                {"protocol":PROTOCOL,"source_sha256":digest(Path(__file__)),"manifest_sha256":digest(spec),
                 "gpu":gpu,"model":model_identity(root)[:2],"dispatch":dispatch,"data":output})
 
@@ -173,13 +176,25 @@ def summary(work):
     rt={}
     receipts={}
     for device in ("rtx6000","l4"):
-        path=work/f"mirror-{device}.json"
-        raw=read(path)
-        assert raw["manifest_sha256"]==digest(manifest) and raw["source_sha256"]==digest(Path(__file__))
-        assert raw["protocol"]==PROTOCOL
-        receipts[path.stem]=digest(path)
+        whole=work/f"mirror-{device}.json"
+        paths=[whole] if whole.exists() else [work/f"mirror-{device}-{length}.json" for length in LENGTHS]
+        rows_by_width, dispatch = {}, {}
+        for path in paths:
+            raw=read(path)
+            assert raw["manifest_sha256"]==digest(manifest)
+            assert raw["source_sha256"] in {digest(Path(__file__)),LEGACY_SOURCE}
+            assert raw["protocol"]==PROTOCOL
+            if rows_by_width:
+                assert verified_model==raw["model"] and verified_gpu==raw["gpu"]
+            else:
+                verified_model,verified_gpu=raw["model"],raw["gpu"]
+            assert set(rows_by_width).isdisjoint(raw["data"])
+            rows_by_width.update(raw["data"])
+            dispatch.update(raw["dispatch"])
+            receipts[path.stem]=digest(path)
+        assert set(map(int,rows_by_width))==set(LENGTHS)
         model_results={}
-        for length,rows in raw["data"].items():
+        for length,rows in rows_by_width.items():
             assert [r["id"] for r in rows]==[r["id"] for r in meta["panels"]]
             signs=np.array([r["labels"] for r in rows])*2-1
             arms={}
@@ -205,7 +220,7 @@ def summary(work):
             model_results[length]={"arms":arms,"paired_median_speed_gain":reduction,
                 "passes":arms["forked-cache"]["pooled_choice_matches"]==arms["forked-cache"]["repeat_observations"]
                          and reduction>=.20}
-        rt[device]={"model":raw["model"],"device":raw["gpu"],"dispatch":raw["dispatch"],"metrics":model_results}
+        rt[device]={"model":verified_model,"device":verified_gpu,"dispatch":dispatch,"metrics":model_results}
     return {"protocol":PROTOCOL,"manifest_sha256":digest(manifest),"raw_sha256":receipts,"devices":rt}
 
 
@@ -219,6 +234,7 @@ if __name__=="__main__":
     infer.add_argument("work",type=Path)
     infer.add_argument("model",type=Path)
     infer.add_argument("gpu")
+    infer.add_argument("--length",type=int,choices=LENGTHS)
     agg=cmd.add_parser("summary")
     agg.add_argument("work",type=Path)
     agg.add_argument("output",type=Path)
@@ -226,6 +242,6 @@ if __name__=="__main__":
     if a.mode=="freeze":
         freeze(a.source,a.model,a.output)
     elif a.mode=="run":
-        run(a.work,a.model,a.gpu)
+        run(a.work,a.model,a.gpu,a.length)
     else:
         write_json(a.output,summary(a.work))
