@@ -10,8 +10,8 @@ trap 'rm -rf -- "$verification_dir"' EXIT
 cd "$mathlib_dir"
 lake env lean --version
 
-for name in EvidenceBinding SiLUBinding EvidenceLoss HardRead RoutingDepth ProtectedShortlist BlockMassCertificate PrefixRouting RouteSupervision AttentionGeometry AnswerOrder RoutingWork AdapterInitialization NormalizationStability HeadRoles PositionCoverage HardRouterStability AuxiliaryGradient InteractionOrder CalibrationRank TokenRelocation TinyRounding SoftmaxStability PointwiseReuse PositionalLoss ServingGate ChoiceRotation FixedMaskRisk RoutePriority CachedRouting SelectionOverlap FrozenHeadConvergence EvidenceCollision AbstentionThreshold EvidenceComposition ValidationSelection LayerErrorCertificate ResponseTailWindow RevisionHistoryIndex AbstentionFrontier QASPERFrontierCertificate PerplexityWindows AspectCoverage SufficiencyProbe; do
-    source="$repo_dir/docs/research/$name.lean"
+for source in "$repo_dir"/docs/research/*.lean; do
+    name=$(basename "$source" .lean)
     audit="$verification_dir/$name.lean"
     cp "$source" "$audit"
     printf '\n' >> "$audit"
