@@ -129,3 +129,13 @@ The joint objective and the 32-dimensional projection can each limit transfer. H
 This is a development-only ablation. A wider probe advances only if it improves calibration evidence direction over 32 dimensions by at least five points, with a paired lower bound above zero and positive effects in at least two frozen checkpoints. Each candidate uses the same paper groups and optimizer tolerance. A passing calibration width motivates a separate held-out evidence test before a claim of generalization.
 
 The archived 32-dimensional training features reproduced within **$4.77\times10^{-7}$**. On the 16 calibration edit pairs, the 32-, 128-, 512-, and 4,096-coordinate fits reached **62.50%, 70.83%, 68.75%, and 79.17%** evidence direction. Only the full-width probe passed the advancement rule, with **+16.67 points [4.17, 31.25]** over 32 dimensions and positive gains in all three checkpoints. Rounding the exported weights to FP32 preserved all 48 directions in calibration replay. The result identifies a projection-width effect on development. [Metrics and training norms](../../results/general_benchmarks_evidence_loss/qasper-projection-width-summary.json) · [Three capture receipts](../../results/general_benchmarks_evidence_loss/qasper-projection-width-receipts.json.gz) · [Locked candidate](../../results/general_benchmarks_evidence_loss/qasper-full-width-lock.json) · [Independent confirmation protocol](NQ_WIDE_PROBE_CONFIRMATION.md)
+
+### What the full-width probe can learn
+
+Let $x_i$ be a signed, standardized train difference and $a_i$ its loss weight. At stationarity, the ridge head satisfies
+
+\[
+w = \frac{1}{\lambda}\sum_i \frac{a_i}{1+\exp(\langle w,x_i\rangle)}x_i.
+\]
+
+Lean verifies the coefficient expression and that the head gives zero score to any difference orthogonal to all training features. Across 62 pairs and three checkpoints, the observed standardized training span had rank **186**. The median held-out difference had **25.63%** of its squared norm inside that span, with p10–p90 **19.43%–38.76%**. This measures observable geometry without assigning label relevance to the unused directions. The published FP32 weights changed any held-out score by at most **$3.51\times10^{-9}$** when input differences were projected onto the training span. Refitting only its orthonormal coordinates reproduced all 48 held-out directions. The result motivates adding distinct evidence interventions and measuring span overlap on fresh data. [Exact stationary representation](SufficiencyProbe.lean) · [Development replay](../../results/general_benchmarks_evidence_loss/qasper-training-span-summary.json) · [Replay script](../../scripts/analyze_kam_qasper_training_span.py)

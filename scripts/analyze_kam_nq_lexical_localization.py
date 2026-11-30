@@ -9,7 +9,6 @@ from statistics import median
 from time import perf_counter
 
 import numpy as np
-import pyarrow.parquet as pq
 
 from analyze_kam_nq_lexical_control import STOP, windows
 from audit_kam_natural_data import digest, stable, words
@@ -27,6 +26,8 @@ METRICS = ("accepted_alias", "complete_witness", "half_witness")
 
 
 def read_articles(paths, expected, source_hashes):
+    import pyarrow.parquet as pq
+
     rows = {}
     columns = ["id", "document.title", "document.tokens.token", "document.tokens.is_html", "question.text"]
     for path in paths:

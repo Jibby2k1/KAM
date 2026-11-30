@@ -607,6 +607,8 @@ On 24 audited witness-removal pairs, the learned paired-only direction was **54.
 
 The same test questions with empty articles gave **68.75%** answerability ordering. Subtracting that question-only score from the full margin reduced ordering by **8.51 points [3.65, 13.72]**. The empty-article pass took **58.4 ms** median for four requests. [Fixed prior ablation](NQ_FULL_CONTEXT_ANSWERABILITY.md#do-the-questions-alone-reveal-answerability)
 
+Question-only BM25 selected a 512-token window containing an accepted answer string on **68.75%** of the 48 development articles, versus **35.21%** expected under uniform selection. It covered the full annotated witness on **39.58%**, with a **1.5 ms** median CPU ranking time. This is a localization result. The fresh blind relocation comparison measures generated answer F1 and EM separately. [Development localization and independent protocol](NQ_LEXICAL_LOCALIZATION.md)
+
 ### Full-width capture for cached decoding
 
 The cached pilot reproduced every first-decision logit. Under teacher-forced SQuAD responses, the 32-query reader matched all **132 of 132** active top-one decisions across 4K and 8K. Full Flash matched **128 of 129**, with its sole disagreement at 8K below the reference confidence threshold. That 8K Flash cell missed the common fidelity gate. [Numerical pilot](RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)

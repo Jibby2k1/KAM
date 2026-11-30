@@ -7,7 +7,6 @@ from math import fsum, log1p
 from pathlib import Path
 
 import numpy as np
-import pyarrow.parquet as pq
 
 from audit_kam_natural_data import digest, stable, words
 from eval_kam_squad_answerability_transfer import LABELS, article_ci
@@ -41,6 +40,8 @@ def score(blocks, question, frequency, total):
 
 
 def run(paths, calibration, test, output):
+    import pyarrow.parquet as pq
+
     cal, holdout = (read(p) for p in (calibration,test))
     assert cal["reserved_test_manifest_sha256"] == digest(test)
     joined = {item[label]["id"]:item[label] for panel in (cal,holdout) for item in panel["pairs"] for label in LABELS}

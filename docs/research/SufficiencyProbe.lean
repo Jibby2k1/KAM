@@ -115,6 +115,34 @@ theorem stationary_point_unique {ι : Type*} (examples : Finset ι)
   rw [ha, norm_zero, zero_div] at close
   exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm close (norm_nonneg _)))
 
+/-- An unrestricted stationary ridge head is already a linear combination
+of the signed training features. This holds before any feature projection. -/
+theorem stationary_head_as_training_combination {I : Type*} (examples : Finset I)
+    (feature : I → E) (weight : I → ℝ) (ridge : ℝ) (head : E) (nonzero : ridge ≠ 0)
+    (stationary : gradient examples feature weight ridge head = 0) :
+    head = ∑ i ∈ examples, (-(ridge⁻¹ * (weight i * logisticSlope ⟪head, feature i⟫_ℝ))) • feature i := by
+  let term := fun i => (weight i * logisticSlope ⟪head, feature i⟫_ℝ) • feature i
+  change (∑ i ∈ examples, term i) + ridge • head = 0 at stationary
+  have isolate : ridge • head = -(∑ i ∈ examples, term i) := by
+    simpa only [neg_add_cancel_left, add_zero] using congrArg ((-(∑ i ∈ examples, term i)) + ·) stationary
+  calc
+    head = ridge⁻¹ • (ridge • head) := by rw [smul_smul, inv_mul_cancel₀ nonzero, one_smul]
+    _ = ∑ i ∈ examples, (-(ridge⁻¹ * (weight i * logisticSlope ⟪head, feature i⟫_ℝ))) • feature i := by
+      rw [isolate, smul_neg, Finset.smul_sum, ← Finset.sum_neg_distrib]
+      simp only [term, smul_smul, neg_smul]
+
+/-- A held-out difference orthogonal to all signed training features has
+exactly zero score under the unrestricted stationary ridge head. -/
+theorem stationary_head_ignores_orthogonal_feature {I : Type*} (examples : Finset I)
+    (feature : I → E) (weight : I → ℝ) (ridge : ℝ) (head diff : E) (nonzero : ridge ≠ 0)
+    (stationary : gradient examples feature weight ridge head = 0)
+    (orthogonal : ∀ i ∈ examples, ⟪feature i, diff⟫_ℝ = 0) : ⟪head, diff⟫_ℝ = 0 := by
+  conv_lhs => congr; rw [stationary_head_as_training_combination examples feature weight ridge head nonzero stationary]
+  rw [sum_inner]
+  apply Finset.sum_eq_zero
+  intro i hi
+  rw [real_inner_smul_left, orthogonal i hi, mul_zero]
+
 def mixWeights {I : Type*} (native paired : I → ℝ) (η : ℝ) (i : I) : ℝ :=
   (1 - η) * native i + η * paired i
 
