@@ -380,6 +380,35 @@ function initSourceClock(lab) {
   lab.hidden = false;
 }
 
+function initCacheShift(lab) {
+  const slider = document.getElementById('cache-shift');
+  const amount = lab.querySelector('output[for="cache-shift"]');
+  const reading = document.getElementById('cache-shift-reading');
+  const rows = Array.from(lab.querySelectorAll('tr[data-margin]'));
+  const choice = value => value > 0 ? 'A' : value < 0 ? 'D' : 'Tie';
+
+  function render() {
+    const shift = Number(slider.value);
+    amount.value = shift.toFixed(6);
+    const choices = rows.map(row => {
+      const margin = Number(row.dataset.margin) + shift;
+      const winner = choice(margin);
+      row.cells[1].textContent = margin.toFixed(6).replace('-', '−');
+      row.cells[2].textContent = winner;
+      return winner;
+    });
+    const [reference, shared, copied] = choices;
+    const name = value => value === 'Tie' ? 'a tie' : value;
+    reading.textContent = shared === copied
+      ? `The two cache readers report ${name(shared)}. Full Flash reports ${name(reference)}.`
+      : `The cache readers disagree. The guard uses the full Flash result, ${name(reference)}.`;
+  }
+
+  slider.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
 const arrivalLab = document.getElementById('arrival-lab');
@@ -402,6 +431,8 @@ const temperatureLab = document.getElementById('temperature-lab');
 if (temperatureLab) initTemperature(temperatureLab);
 const sourceClockLab = document.getElementById('source-clock-lab');
 if (sourceClockLab) initSourceClock(sourceClockLab);
+const cacheShiftLab = document.getElementById('cache-shift-lab');
+if (cacheShiftLab) initCacheShift(cacheShiftLab);
 
 if (document.getElementById('outline')) {
   const oldLinks = {

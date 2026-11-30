@@ -291,6 +291,25 @@
       <h2>Can two answer orders reuse the same context?</h2>
       <p>Number the original passages and keep them in place. End one prompt with “A means passage 1” and the other with “B means passage 1.” Both start with the same context, so causal attention can store one copy of its keys and values. Each suffix reads the shared context and its own causal suffix. Combining the two partition outputs in proportion to their attention normalizers recovers the attention over all permitted keys in exact arithmetic.</p>
       <p>On 32 MuSiQue questions at 8K, the RTX PRO 6000 median for both orders fell from 890 to 468 ms. All 96 repeated pooled decisions matched at 8K, and one question changed between a tie and a choice at 4K. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SHARED_KV_PARTITION.md#matched-hipergator-timings">Device timings and numerical audit</a></p>
+      <h3>Check a close choice with a cheaper second read</h3>
+      <p>A second suffix read can reuse the saved prefix. When its choice disagrees with the first read, the guard reruns full Flash. On 63 new QuALITY articles, both GPU classes matched all 126 repeated full-Flash decisions. The check cut RTX p95 from 1,868 to 478 ms and L4 p95 from 11,848 to 2,939 ms compared with full replay on every close score. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QUALITY_COPIED_CACHE_CHECK.md#independent-rtx-and-l4-results">Paired decisions and timings</a></p>
+      <p>In one recorded RTX request, the three A-minus-D margins were −0.34375 for full Flash, −0.31250 for shared prefix, and −0.28125 for the copied check. Raising A by 0.328125 makes both cache choices positive and leaves the Flash margin negative. Because D also leads the two unchanged choices, these margins determine the winner in all three readers.</p>
+      <div class="lab" id="cache-shift-lab" hidden aria-labelledby="cache-shift-title">
+        <h3 id="cache-shift-title">Raise one candidate's score</h3>
+        <label class="control">Score added to A <output for="cache-shift">0.328125</output>
+          <input id="cache-shift" type="range" min="0" max="0.5" step="0.0078125" value="0.328125">
+        </label>
+        <table class="score-table">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Shifted A − D margin</th><th scope="col">Choice</th></tr></thead>
+          <tbody>
+            <tr data-margin="-0.34375"><th scope="row">Full Flash</th><td>−0.015625</td><td>D</td></tr>
+            <tr data-margin="-0.31250"><th scope="row">Shared prefix</th><td>0.015625</td><td>A</td></tr>
+            <tr data-margin="-0.28125"><th scope="row">Copied check</th><td>0.046875</td><td>A</td></tr>
+          </tbody>
+        </table>
+        <p id="cache-shift-reading" role="status">The two cache readers agree on A. Full Flash picks D.</p>
+      </div>
+      <p>The added score is a controlled intervention on recorded logits. The common-failure interval in this example is 0.31250 &lt; shift &lt; 0.34375. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QUALITY_COPIED_CACHE_CHECK.md#controlled-common-score-shifts">Interval derivation and audit</a></p>
     </section>
     <section id="document-layout">
       <h2>Does moving evidence closer help?</h2>
