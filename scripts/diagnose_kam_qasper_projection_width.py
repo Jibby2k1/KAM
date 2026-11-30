@@ -2,6 +2,7 @@
 """Audit the width of a folded pair-only evidence probe on development data."""
 
 import argparse
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -102,7 +103,7 @@ def projection_fit(matrix):
     return result.x,residual
 
 
-def summarize(work, qasper):
+def summarize(work, qasper, export=None):
     manifest = qasper/"manifest.json"
     spec = read(manifest)
     keys = read(qasper/"choice.json")
@@ -129,7 +130,7 @@ def summarize(work, qasper):
     signs = np.random.default_rng(EXTENSION_SEED).integers(0,2,(hidden,WIDTHS[-2]-32),dtype=np.int8)
     extension = (2*signs.astype(np.float64)-1)/np.sqrt(hidden)
     titles = np.array([r["title_sha256"] for r in spec["cases"]["calibration"] if "views_sha256" in r])
-    correct, rows = {}, {}
+    correct, rows, full_weight = {}, {}, None
     for size in WIDTHS:
         projected = {}
         for k, original in joint.items():
@@ -142,6 +143,10 @@ def summarize(work, qasper):
         val = (projected["calibration_removed"]-projected["calibration_sham"])*norm
         w, res = projection_fit(dev)
         target = val @ w
+        if size == hidden:
+            full_weight = (norm*w).astype(np.float32)
+            difference = joint["calibration_removed"]-joint["calibration_sham"]
+            assert np.array_equal(np.sign(target),np.sign(difference @ full_weight))
         assert len(titles) == target.shape[1]
         correct[size] = (target>0)+.5*(target==0)
         rows[size] = {"calibration_direction":article_ci(correct[size],titles),
@@ -154,6 +159,12 @@ def summarize(work, qasper):
     candidates = [d for d in WIDTHS[1:] if comparisons[d]["pair_mean"] >= .05
                   and comparisons[d]["article_bootstrap95_given_seeds"][0] > 0
                   and sum(x > 0 for x in comparisons[d]["gain_by_seed"]) >= 2]
+    if export is not None:
+        assert candidates == [hidden] and full_weight is not None
+        write_json(export,{"protocol":PROTOCOL,"locked_at":datetime.now().astimezone().isoformat(timespec="seconds"),
+            "fitted_on":"QASPER train paired edits", "selected_on":"QASPER calibration paired edits", "width":hidden,
+            "weights":full_weight.tolist(),"bias":0.,"source_capture_receipt_sha256":receipts,"qasper_manifest_sha256":digest(manifest),
+            "checkpoint_sha256":keys["adapter_sha256"],"calibration_delta_vs_32":comparisons[hidden]})
     return {"protocol":PROTOCOL,"manifest_sha256":digest(manifest),"raw_sha256":receipts,
             "fit_pairs":joint["train_removed"].shape[1],"calibration_pairs":len(titles),
             "objectives":rows,"candidate_deltas_vs_32":comparisons,"passed_widths":candidates,
@@ -169,8 +180,10 @@ if __name__ == "__main__":
             c.add_argument(field,type=Path)
         if method == "run":
             c.add_argument("seed",type=int,choices=SEEDS)
+        else:
+            c.add_argument("--export",type=Path)
     a = p.parse_args()
     if a.action == "run":
         run(a.work,a.qasper,a.root,a.source,a.checkpoints,a.seed)
     else:
-        write_json(a.output,summarize(a.work,a.qasper))
+        write_json(a.output,summarize(a.work,a.qasper,a.export))

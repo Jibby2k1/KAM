@@ -82,14 +82,7 @@ def token_geometry(row, tokenizer):
     return intact,areas,good
 
 
-def represent(row, base, tokenizer):
-    tokens = row["document"]["tokens"]
-    group, aliases = label(row,tokens["token"],tokens["is_html"])
-    assert group == "supported"
-    if not any(len(alias.split()) >= 2 for alias in aliases):
-        return "single_token_alias", None
-    intact, areas, good = token_geometry(row,tokenizer)
-    assert len(intact) == base["input_tokens"] and keyed(intact) == base["input_sha256"]
+def matched_edit(tokenizer, intact, areas, good, aliases):
     gaps = [good]
     for area in areas:
         gaps = exclude(gaps,area)
@@ -119,7 +112,19 @@ def represent(row, base, tokenizer):
         return "literal_alias_check_failed", None
     views = {"ids":intact,"removed":edited,"sham":sham}
     assert len({len(x) for x in views.values()}) == 1
-    return "eligible", base | {"edit_ranges":ranges,"views":views,"views_sha256":{k:keyed(v) for k,v in views.items()}}
+    return "eligible", {"edit_ranges":ranges,"views":views,"views_sha256":{k:keyed(v) for k,v in views.items()}}
+
+
+def represent(row, base, tokenizer):
+    tokens = row["document"]["tokens"]
+    group, aliases = label(row,tokens["token"],tokens["is_html"])
+    assert group == "supported"
+    if not any(len(alias.split()) >= 2 for alias in aliases):
+        return "single_token_alias", None
+    intact, areas, good = token_geometry(row,tokenizer)
+    assert len(intact) == base["input_tokens"] and keyed(intact) == base["input_sha256"]
+    reason, edit = matched_edit(tokenizer,intact,areas,good,aliases)
+    return reason, base | edit if edit is not None else None
 
 
 def freeze(paths, model, manifest, destination, raw):
