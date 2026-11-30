@@ -21,6 +21,7 @@ from prepare_kam_live_scale import SCORE_WIDTH, TARGETS
 from prepare_kam_qasper_sufficiency import read
 
 PROTOCOL="kam-frozen-live-temperature-v1"
+FP16_PROTOCOL="kam-frozen-live-temperature-fp16-qkv-v1"
 BETAS=(1,2,4,8,16)
 CALIBRATION=("hard", *BETAS)
 SOURCE=Path(__file__)
@@ -48,6 +49,7 @@ class FusedTemperatureAdapter(LiveTokenAdapter):
         super().__init__(hidden,"top4-linear",seed)
         self.temperature=None
         self.diagnostic=None
+        self.fp16_read=False
 
     def forward(self,x):
         if self.temperature is None:
@@ -57,20 +59,26 @@ class FusedTemperatureAdapter(LiveTokenAdapter):
         query,key,value=self.qkv(z).chunk(3,-1)
         query=query+self.query_out(self.query_in(z))
         query,key,value=(v.unflatten(-1,(HEADS,WIDTH//HEADS)).transpose(1,2) for v in (query,key,value))
-        if self.diagnostic is not None:
-            with torch.autocast(x.device.type,enabled=False):
-                self.diagnostic.append(row_audit(query,key,self.temperature))
-        readout=F.scaled_dot_product_attention(query,key,value,is_causal=True,
-                        scale=self.temperature*(query.size(-1)**-.5))
+        scale=self.temperature*(query.size(-1)**-.5)
+        with torch.autocast(x.device.type,enabled=False):
+            projected=(query,key,value)
+            packed=tuple(r.half() for r in projected) if self.fp16_read else projected
+            if self.diagnostic is not None:
+                stats=row_audit(query,key,self.temperature)
+                stats["qkv_max_abs_cast_error"]=max(float((a.float()-b.float()).abs().max())
+                    for a,b in zip(projected,packed,strict=True))
+                self.diagnostic.append(stats)
+            readout=F.scaled_dot_product_attention(*packed,is_causal=True,scale=scale).to(query.dtype)
         return x+self.up(self.out(readout.transpose(1,2).reshape_as(z))).to(x.dtype)
 
 
 class TemperatureStack(AdapterStack):
-    def __init__(self,model,seed):
+    def __init__(self,model,seed,fp16_read):
         super().__init__(model,"pretrained")
         self.active=True
         for index in layers_for(model):
             adapter=FusedTemperatureAdapter(model.config.hidden_size,seed+index)
+            adapter.fp16_read=fp16_read
             self.modules.append(adapter)
             self.handles.append(model.model.layers[index].register_forward_hook(self.hook(adapter)))
         self.modules.cuda()
@@ -83,7 +91,7 @@ class TemperatureStack(AdapterStack):
             mod.diagnostic=diagnostics
 
 
-def load(work,data,root,live,wiki,seed):
+def load(data,root,live,wiki,seed,fp16_read):
     lock,spec=checked_inputs(data,root)
     source=wiki/"wikitext-manifest.json"
     chosen=read(source)
@@ -96,9 +104,9 @@ def load(work,data,root,live,wiki,seed):
     torch_record=torch.load(artifact,weights_only=True,map_location="cpu")
     assert (torch_record["identity"]["seed"],torch_record["identity"]["arm"],torch_record["step"])==(seed,"top4-linear",STEP)
     model,_=load_registered_model(root)
-    stack=TemperatureStack(model,seed)
+    stack=TemperatureStack(model,seed,fp16_read)
     stack.modules.load_state_dict(torch_record["adapter"])
-    return model,stack,spec,{"protocol":PROTOCOL,"gpu":GPU,"seed":seed,"checkpoint":pin,"torch":str(torch.__version__),
+    return model,stack,spec,{"protocol":FP16_PROTOCOL if fp16_read else PROTOCOL,"gpu":GPU,"seed":seed,"checkpoint":pin,"torch":str(torch.__version__),
                               "input_sha256":digest(lock),"wiki_sha256":digest(source),"source_sha256":digest(SOURCE)}
 
 
@@ -118,8 +126,8 @@ def prefill(model,packed):
     return model.model(input_ids=packed[:,:-1],use_cache=False).last_hidden_state
 
 
-def pilot(work,data,root,live,wiki,seed):
-    model,stack,spec,identity=load(work,data,root,live,wiki,seed)
+def pilot(work,data,root,live,wiki,seed,fp16_read):
+    model,stack,spec,identity=load(data,root,live,wiki,seed,fp16_read)
     packed=tokens(data,spec,"validation")[:BATCH].long()
     result={}
     with torch.inference_mode(),sdpa_kernel(SDPBackend.FLASH_ATTENTION),mixed_precision():
@@ -139,13 +147,14 @@ def pilot(work,data,root,live,wiki,seed):
             assert len(stats)==len(stack.modules)==4
     gate=all(q["max_abs_token_delta"]<=.15 and q["mean_abs_token_delta"]<=.01 and
              abs(q["mean_signed_token_delta"])<=.001 and
-             max(r["max_log_odds_bound_excess"] for r in q["row_odds"])<=.0001 for q in result.values())
+             max(r["max_log_odds_bound_excess"] for r in q["row_odds"])<=.0001 and
+             max(r["qkv_max_abs_cast_error"] for r in q["row_odds"])<=2**-25 for q in result.values())
     write_json(work/"temperature-pilot.json",{"identity":identity,"metrics":result,"gate":gate})
     assert gate,"Fused soft reference or fixed-row odds check failed"
 
 
-def evaluate(work,data,root,live,wiki,seed,split):
-    model,stack,spec,identity=load(work,data,root,live,wiki,seed)
+def evaluate(work,data,root,live,wiki,seed,split,fp16_read):
+    model,stack,spec,identity=load(data,root,live,wiki,seed,fp16_read)
     audit=read(work/"temperature-pilot.json")
     assert audit["gate"] and same_identity(audit["identity"],identity,seed=False)
     tensor=tokens(data,spec,split)
@@ -205,7 +214,7 @@ def gather(work,split):
         path=work/f"temperature-{split}-{seed}.json"
         row=read(path)
         assert row["split"]==split and row["identity"]["seed"]==seed
-        assert row["identity"]["protocol"]==PROTOCOL and row["identity"]["source_sha256"]==digest(SOURCE)
+        assert row["identity"]["protocol"] in (PROTOCOL,FP16_PROTOCOL) and row["identity"]["source_sha256"]==digest(SOURCE)
         assert row["targets"]==sum(row["targets_by_book"])
         if receipts:
             assert same_identity(receipts[0]["identity"],row["identity"],seed=False)
@@ -246,7 +255,7 @@ def summarize(work):
     stages=(config,work/"temperature-pilot.json")
     raw.update(chosen["validation_sha256"])
     raw.update({p.stem:digest(p) for p in stages})
-    return {"protocol":PROTOCOL,"books":len(counts),"scored_tokens":int(counts.sum()),"selected_beta":chosen["beta"],
+    return {"protocol":chosen["identity"]["protocol"],"books":len(counts),"scored_tokens":int(counts.sum()),"selected_beta":chosen["beta"],
         "ppl":ppl,"soft_reference_gain":soft,"against_hard":hard,"nll_gap_recovered_fraction":recovered,
         "prefill_median_ms":{k:float(np.median(v)) for k,v in by.items()},"paired_median_prefill_saving":speed,
         "prefill_p95_ms":{k:float(np.quantile(v,.95)) for k,v in by.items()},"highest_incremental_allocated_bytes":memory,
@@ -264,13 +273,14 @@ if __name__=="__main__":
             for field in ("data","root","live","wiki"):
                 c.add_argument(field,type=Path)
             c.add_argument("seed",type=int,choices=SEEDS)
+            c.add_argument("--fp16-qkv",action="store_true")
         if phase=="summary":
             c.add_argument("output",type=Path)
     a=p.parse_args()
     if a.phase=="pilot":
-        pilot(a.work,a.data,a.root,a.live,a.wiki,a.seed)
+        pilot(a.work,a.data,a.root,a.live,a.wiki,a.seed,a.fp16_qkv)
     elif a.phase in ("validation","test"):
-        evaluate(a.work,a.data,a.root,a.live,a.wiki,a.seed,a.phase)
+        evaluate(a.work,a.data,a.root,a.live,a.wiki,a.seed,a.phase,a.fp16_qkv)
     elif a.phase=="selection":
         selection(a.work)
     else:
