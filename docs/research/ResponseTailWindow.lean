@@ -104,6 +104,34 @@ theorem fixed_eight_k_dense_tail_count : densePairs 8160 32 = 261648 := by
   norm_num at h
   omega
 
+/-- The two windows have equal causal dot work when their start positions have the same sum. -/
+theorem paired_windows_equal_causal_work (left right controlLeft controlRight width : ℕ)
+    (balanced : left + right = controlLeft + controlRight) :
+    densePairs left width + densePairs right width =
+      densePairs controlLeft width + densePairs controlRight width := by
+  have combined (a b : ℕ) :
+      2 * (densePairs a width + densePairs b width) =
+        width * (2 * (a + b) + 2 * width + 2) := by
+    rw [Nat.mul_add, twice_dense_tail_pairs, twice_dense_tail_pairs]
+    ring
+  have h := (combined left right).trans
+    (by rw [balanced, ← combined controlLeft controlRight])
+  omega
+
+/-- Symmetric outward displacements preserve the total valid key length of both packed segments. -/
+theorem balanced_window_displacement (start width offset : ℕ) (within : offset ≤ start) :
+    (start - offset + width) + (start + width + offset + width) =
+      (start + width) + (start + width + width) := by omega
+
+/-- Switching between two causal implementations at fixed rows preserves causal dependence. -/
+theorem fixed_row_switch_causal (step : Layer State) (select : ℕ → Bool)
+    (sparse : causal step.sparse) (dense : causal step.dense) :
+    causal (fun input i => if select i then step.dense input i else step.sparse input i) := by
+  intro cutoff a b common i hi
+  cases selected : select i
+  · simpa [selected] using sparse cutoff a b common i hi
+  · simpa [selected] using dense cutoff a b common i hi
+
 /-- The prefix and response ranges used by the 24-token cap are entirely inside the 32-query window. -/
 theorem response_queries_are_inside_window (i : ℕ) (starts : 8192 - 24 - 1 ≤ i) (ends : i < 8192) :
     8192 - 32 ≤ i ∧ i < 8192 := by omega
