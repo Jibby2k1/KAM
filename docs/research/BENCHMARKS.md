@@ -743,6 +743,8 @@ At a fixed **2,048-key** budget, lexical selection beat the position control by 
 
 On **440 distinct LongBench v2 sources**, shared KV with near-tie full replay reproduced all observed Flash choices, at **508 / 2,253 ms** p50 / p95 versus **1,758 / 1,763 ms** for batched Flash. A copied suffix check changed choice sets on **9 sources** and raised p95 to **2,284 ms**. [Independent cache transfer and memory](LONGBENCH_V2_CACHE_PARITY.md#held-out-decision-parity-and-latency)
 
+On **32 reserved GovReport reports**, 4K-to-8K aligned prefill reuse matched **2,220,040 token losses per checkpoint** and reduced paired median scoring time by **22.24–23.29%** across untouched Flash and two live adapters. Peak allocation stayed essentially unchanged. [Aligned reuse on HPG](GOVREPORT_ALIGNED_PREFILL.md#exact-scoring-on-the-32-reserved-reports)
+
 ### Full-width capture for cached decoding
 
 The cached pilot reproduced every first-decision logit. Under teacher-forced SQuAD responses, the 32-query reader matched all **132 of 132** active top-one decisions across 4K and 8K. Full Flash matched **128 of 129**, with its sole disagreement at 8K below the reference confidence threshold. That 8K Flash cell missed the common fidelity gate. [Numerical pilot](RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)
