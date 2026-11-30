@@ -30,3 +30,16 @@ For equal-width segments, the sum depends on the sum of their start positions. T
 ## Decision rule
 
 The primary comparison is witness anchors minus placebo anchors on generated answer F1, with a paired article bootstrap conditional on the three evaluated checkpoints. Advance to a blind anchor selection method only if the estimated gain reaches five points and the 95% lower bound exceeds zero. Report F1, exact match and false abstention for all four readers. Tail 96 checks whether those extra rows belong near the response. Its causal dot-product cost varies with the prompt geometry and is measured separately.
+
+## HiPerGator result
+
+Dense witness anchors missed the primary gate. They scored **62.98 F1** versus **63.91** for the matched placebo, a paired effect of **−0.93 points [−2.78, 0.00]**. The 96-query tail gained **5.18 F1 points [−0.66, 12.71]** over tail 32. This estimate motivates a direct test of how much of the question prefix receives dense attention. The interval includes zero. [Paired summary](../../results/general_benchmarks_evidence_loss/nq-position-anchor-summary.json) · [Original GPU receipts](../../results/general_benchmarks_evidence_loss/nq-position-anchor-outcomes.json.gz) · [Locked manifest](../../results/general_benchmarks_evidence_loss/nq-position-anchor-manifest.json) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/nq-position-anchor-hpg-accounting.txt)
+
+| Reader | Supported F1 | Supported EM | False abstention | First decision p50 | Generation p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tail 32 | 64.83 | 50.00% | 12.04% | 1.022 s | 8.55 / 18.42 s |
+| Tail 96 | 70.01 | 55.56% | 13.89% | 1.014 s | 8.45 / 22.61 s |
+| Witness anchors | 62.98 | 48.15% | 13.89% | 1.026 s | 8.48 / 18.46 s |
+| Placebo anchors | 63.91 | 49.07% | 13.89% | 1.027 s | 8.52 / 18.47 s |
+
+The two anchor arms each used **1,909,440** allowed causal dot products per head and layer across the 36 articles for the extra windows. The off-window rows matched bitwise in every kernel audit, and the largest absolute difference from independently cropped dense SDPA was **0.00390625**. The synthetic audit and full-model padding invariance checks passed on all shards. The supported-only cohort and fixed gold anchors make this a test of the proposed mechanism. The independently selected blind relocation result measures a different intervention on a disjoint cohort. [Blind relocation](NQ_LEXICAL_LOCALIZATION.md#hipergator-blind-relocation-results)

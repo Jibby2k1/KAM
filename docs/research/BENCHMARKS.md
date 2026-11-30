@@ -619,6 +619,8 @@ Question-only BM25 selected a 512-token window containing an accepted answer str
 
 The locked blind move on **48 independent articles** raised supported F1 from **61.04 to 67.70** versus original-layout tail 32 (**+6.66 points [1.16, 12.66]**). Supported EM rose from **44.44% to 54.86%** and false abstention fell from **18.75% to 15.28%**. The gain over the uniform move was **+5.11 points [−0.53, 11.24]**. B4 generation p50 was **6.45 s** including retrieval and relocation, versus **6.40 s** for the original tail-32 layout and **6.65 s** for original-layout full Flash. [Independent answer quality, latency and GPU receipts](NQ_LEXICAL_LOCALIZATION.md#hipergator-blind-relocation-results)
 
+In a separate 36-article mechanism test with original token order and exactly matched attention work, dense witness anchors scored **62.98 F1** versus **63.91** for answer-free anchors (**−0.93 points [−2.78, 0.00]**). Tail 96 reached **70.01 F1** versus **64.83** for tail 32, a paired **+5.18 points [−0.66, 12.71]**. [Controlled token positions and latency](NQ_POSITION_ANCHORS.md#hipergator-result)
+
 ### Full-width capture for cached decoding
 
 The cached pilot reproduced every first-decision logit. Under teacher-forced SQuAD responses, the 32-query reader matched all **132 of 132** active top-one decisions across 4K and 8K. Full Flash matched **128 of 129**, with its sole disagreement at 8K below the reference confidence threshold. That 8K Flash cell missed the common fidelity gate. [Numerical pilot](RESPONSE_WINDOW_CACHE_FIDELITY.md#hipergator-pilot)
