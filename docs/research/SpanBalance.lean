@@ -122,4 +122,19 @@ theorem equal_soft_mass_can_miss_a_span_after_topk (k : ℕ) (positive : 0 < k) 
         (by positivity : 0 < 2 * (k : ℝ))).mpr
       linarith
 
+/-- Exceeding a rational coverage score is an integer lower bound on tokens. -/
+theorem token_fraction_threshold (numerator denominator total covered : ℕ)
+    (positive : 0 < denominator) :
+    numerator * total < covered * denominator ↔
+      numerator * total / denominator + 1 ≤ covered := by
+  rw [Nat.succ_le_iff, Nat.div_lt_iff_lt_mul positive]
+
+/-- Checking one integer cutoff per span is enough to exclude a better minimum. -/
+theorem strict_minimum_threshold {I : Type*} (spans : Finset I)
+    (numerator denominator : ℕ) (total covered : I → ℕ)
+    (positive : 0 < denominator) :
+    (∀ i ∈ spans, numerator * total i < covered i * denominator) ↔
+      ∀ i ∈ spans, numerator * total i / denominator + 1 ≤ covered i := by
+  simp only [token_fraction_threshold _ _ _ _ positive]
+
 end KAM.SpanBalance

@@ -522,6 +522,8 @@ On **59** original multi-span QMSum questions, additive and greedy dense selecti
 
 On **49** held-out multi-span QMSum queries, supervised span balancing reached **30.93%** minimum-span recovery versus **27.92%** from matched pooled training and **32.16%** from frozen full-query E5. The paired balanced–pooled gain missed the five-point gate. [Author-annotated publisher test](QMSUM_SUPERVISED_SPAN_BALANCE.md#locked-publisher-panel-outcomes)
 
+On those 49 QMSum queries, an exact eight-chunk selector with annotated spans could reach **54.70%** minimum-span recovery inside the E5 top 16, **67.24%** inside the top 24, and **86.14%** across the full transcript. At top 16, even keeping every candidate increased the union minimum only to **55.03%**. [Candidate and selection ceilings](QMSUM_SHORTLIST_CEILING.md#where-coverage-becomes-available)
+
 On **112** real Mathlib declaration addresses, KAM and dot scored **2.68% and 1.49%** on paired absolute commit/publication choices and **0%** under relative wording. Keeping only the two versions at the correct address moved either score by **0.30 points**. Typed eligibility reached **100%** with explicit query fields. [Publication timestamp and edition failure decomposition](MATHLIB_RELEASE_CLOCKS.md#matched-results-on-112-declaration-addresses)
 
 ## Retrieval and structured memory
