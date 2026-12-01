@@ -44,9 +44,9 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD01 | Four-skill acquisition test complete | Learned-bank association missed the transfer gate. All four decoders learned short delayed copy and lost it under a longer context. |
 | LD02 | Stationary and four-skill causal replays complete | Predictive directions affected delayed copy in both architectures. Matching perturbation size across models preserved the effect and reversed the relative ordering at aligned width 80. |
 | LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
-| LD04 | Matched rotary refits passed the copy-transfer gate | Both architectures restored copy at 80 tokens. The learned bank led this rotary panel at 112 tokens. A fresh replication tests that gap and the bank's causal contribution. |
+| LD04 | Rotary transfer, fresh replication and distance intervention complete | Copy was near ceiling at 80 tokens for both matched models. The exploratory 112-token KAM advantage failed to replicate, and the more distant association test missed its advantage gate. |
 | LD05 | Span audit and Q/K factorial complete | The active value span retained 15–23% of a linear reference's energy. Matched Q/K nonlinearity missed the association gate and the local tangent substitution had little effect. |
-| LD06 | Rank and four-skill causal checks complete | Task routing differentiated, while preferred-support deletion and bank disabling changed association loss little. |
+| LD06 | Rank and causal replay checks complete | Task routing differentiated. Preferred-support deletion and bank disabling had small effects, including on the independent rotary copy and distant association panels. |
 | LD07 | Gate and warm-up interventions complete | Dense warm-up opened gradient access to more support rows. The causal bank-utility gate missed. |
 | LD08 | Exact stationary and mixed-skill probes complete | Predictive-Fisher directions were more sensitive than equal-size random directions in both readers. The task loss changes were small. |
 | LD09 | One-step and sequential comparisons complete | Learned-bank old-skill loss increased slightly more under blocked training. The proposed forgetting advantage missed. |
@@ -68,8 +68,8 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD01-E003 | HPG 53614341 | All 12 fits complete. Learned-bank association missed the 80-token transfer gate. |
 | LD04/LD11-E002 | HPG 53616088 | Aligning absolute phase restored delayed copy without changing the 80-token history. |
 | LD04/LD11-E003 | HPG 53616463 and 53617312 | All 18 score receipts collected. Both rotary arms passed at 80 tokens. The replay isolated a reduced-precision invariance check. |
-| LD04/LD06-E004 | HPG 53632703 and 53632704 | Five fresh paired seeds, four rotary readers and frozen bank disabling submitted. |
-| LD04/LD06-E005 | Pinned LD04/LD06-E004 checkpoint replay | Distance-only association holdout locked. Each mirrored pair differs in one answer-bearing token. |
+| LD04/LD06-E004 | HPG 53632703 and 53632704 | All 20 fits complete. Rotary copy improved in all architectures at width 80. The 112-token KAM advantage and causal utility gates missed. |
+| LD04/LD06-E005 | Twenty pinned LD04/LD06-E004 checkpoint replays on CPU | Both readers solved some of the farther mirrored cases. The 112-token KAM advantage missed and gate disabling barely moved it. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
@@ -759,6 +759,17 @@ The original jobs saved all six rotary weights before a common-shift assertion f
 
 Refit the base decoder, widened decoder, fixed bank and learned bank with the same rotary position rule and 262,144 labels per fit. Use five fresh paired seeds and 1,024 independent test episodes per task at widths 48, 80, 112 and 160. The primary comparison requires the learned bank to lead the widened decoder by **10 points** on width-112 copy, with a positive paired interval and gains in at least four seeds. Directly clamp both fitted K1 memory gates at inference on the same episodes. The causal criterion requires at least a **five-point** native accuracy benefit with the same sign safeguards. Fixed-bank and shared-backbone outcomes separate training-path and learned-key effects. Report post-fit paired-seed as well as paired-episode uncertainty. The protocol holds the relative delay range fixed. [Frozen replication](../../results/general_benchmarks_evidence_loss/ld-mixed-rotary-replication-manifest.json) · [Fit and ablation](../../scripts/kam_mixed_rotary_replication.py) · [Paired analysis](../../scripts/summarize_kam_mixed_rotary_replication.py) · HPG jobs 53632703 and 53632704.
 
+### The exploratory KAM copy lead fails to replicate
+
+| Input width | Learned bank | Widened decoder | Fixed bank | Shared decoder |
+|---:|---:|---:|---:|---:|
+| 48 | 99.98% | 99.90% | 99.86% | 99.98% |
+| 80 | 97.79% | 96.86% | 95.20% | 98.55% |
+| 112 | 55.14% | 66.11% | 56.46% | 60.18% |
+| 160 | 28.93% | 31.15% | 25.14% | 28.75% |
+
+At width 112, the learned bank averaged **−10.98 points** relative to the widened decoder. The paired interval resampling both fit seeds and episodes was **−37.60 to +11.21**. Two of five seed pairs favored the bank, and the primary gate missed. Holding K1's weights fixed and clamping both bank residuals changed width-112 copy by **−0.020 points** for native minus clamped, interval **−0.273 to +0.195**. The causal improvement gate also missed. This resolves the earlier three-seed lead as seed-sensitive on these fixtures. The training loops ranged **13.44–16.70 seconds** for the learned bank versus **8.56–11.91 seconds** for the widened decoder on L4. [Replicated outcomes and timing](../../results/general_benchmarks_evidence_loss/ld-mixed-rotary-replication-summary.json) · [Twenty episode receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-rotary-replication-outcomes.json.gz) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-mixed-rotary-replication-scheduling.txt)
+
 ## Remaining evidence by work package
 
 | ID | Evidence still needed for the broader claim |
@@ -767,7 +778,7 @@ Refit the base decoder, widened decoder, fixed bank and learned bank with the sa
 | LD01 | Extend the transition, copy, association and composition battery with a hidden-regime and a regression task. Confirm acquisition against a separate compute budget. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Resolve the effect of additional scale or optimization at fixed modular pair coverage. Existing coverage results apply to the tested modular task. |
-| LD04 | Replicate the 112-token rotary copy gap with fresh seeds and prompts, then extend the test to out-of-range relative copy delays and natural spans. |
+| LD04 | Explain the nonmonotonic evidence-position response through a shared-prompt distance sweep and tokenwise attention diagnostics. Replicate on natural spans. |
 | LD05 | Revisit nonlinear Q/K only on a panel with demonstrated causal bank use or a prespecified binding constraint. The four-skill factorial did not establish a useful nonlinear read. |
 | LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
 | LD07 | Separate warm-up effects on the trained backbone from causal use of the bank. Confirm the exploratory larger-LR result on fresh seeds before adopting it. |
@@ -778,7 +789,7 @@ Refit the base decoder, widened decoder, fixed bank and learned bank with the sa
 | LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
 | LD13 | Assemble a claim table with decision thresholds, seed sensitivity, raw reproductions and independent confirmations. Keep explanatory diagnoses separate from standard benchmark claims. |
 
-The next architecture check is the fresh rotary replication with bank ablation. Compare optimizers on an independently fixed development grid. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
+The next position check is a shared-prompt distance sweep at fixed width. Compare optimizers on the independently fixed development grid and isolate the training throughput cost of routing checks. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
 
 ## LD09/LD11-E004 · Separate curriculum order from the batch collection
 
@@ -842,6 +853,12 @@ The common-gradient shift preserved centered AGOP and Fisher in every calculatio
 ## LD04/LD06-E005 · Move the necessary value outside the trained delay range
 
 Use the separately fitted rotary checkpoints. Build a block of twelve unique key–value pairs and query one key. Keep the assignments, question, and background tokens fixed while putting the block near, at the middle, or far from the query. For each placement, form a second prompt by changing only the queried key's value, with the replacement always different. Both prompts must select their own correct answer to count as a success. At width 112, the far condition puts the answer token **85–107 positions** before the final query, beyond the maximum **45-position** delay at train width 48. The near condition uses delays **3–25**. The independently generated holdout has 512 pairs per width and placement. Also compare gate-clamped versions of the two fitted bank readers. [Data hashes and registered primary](../../results/general_benchmarks_evidence_loss/ld-rotary-evidence-distance-manifest.json) · [Pair construction and scorer](../../scripts/audit_kam_rotary_evidence_distance.py)
+
+### Distant mirrored recall survives unevenly in both readers
+
+At width 112, the learned and widened readers answered both edits correctly on **95.27% / 93.91%** of near pairs, **89.57% / 89.41%** of middle pairs, and **53.44% / 55.00%** of far pairs. The primary far difference was **−1.56 points**, with joint paired interval **−9.80 to +6.76**, and missed the threshold. K1's far accuracy difference after clamping the bank averaged **0.00 points** for native minus clamped. At width 160, the same pairs scored **58.16% / 58.63%** in the middle placement and **80.27% / 80.20%** in the far placement. That descriptive recovery motivates a fixed-width sweep of block positions using a shared set of prompts and direct inspection of attention to the needed value. [All distances, metrics and ablations](../../results/general_benchmarks_evidence_loss/ld-rotary-evidence-distance-summary.json) · [Raw replay receipts](../../results/general_benchmarks_evidence_loss/ld-rotary-evidence-distance-outcomes.json.gz)
+
+![Two charts. Exact delayed-copy accuracy falls for all four models at 112 and 160 tokens, with wide seed variation. Both matched readers lose mirrored association accuracy as evidence moves farther back at width 112.](figures/rotary-transfer.svg)
 
 ## LD00-E003 · Isolate validation checks and accelerator launch overhead
 
