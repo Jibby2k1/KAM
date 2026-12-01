@@ -520,6 +520,19 @@
         <p id="cache-shift-reading" role="status">The two cache readers agree on A. Full Flash picks D.</p>
       </div>
       <p>The added score is a controlled intervention on recorded logits. The common-failure interval in this example is 0.31250 &lt; shift &lt; 0.34375. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QUALITY_COPIED_CACHE_CHECK.md#controlled-common-score-shifts">Interval derivation and audit</a></p>
+      <h3>Reuse a table across many claims</h3>
+      <p>Suppose 400 tokens describe a table and three batches ask different claims about it. Recomputing that prefix visits 1,200 prefix token positions. One shared prefix visits 400. The suffixes still look up the table for every claim. For a fixed causal transition, exact reuse counts each distinct prefix state once. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/prefix_trie_work_lean">Lean derivation</a></p>
+      <table>
+        <caption>Untouched Llama 3 8B on HiPerGator, median over 48 held TabFact tables</caption>
+        <thead><tr><th scope="col">Prefill path</th><th scope="col">Time per table</th><th scope="col">Extra peak allocation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ordinary full prefill</th><td>408.72 ms</td><td>213.38 MiB</td></tr>
+          <tr><th scope="row">Longest prefix per batch</th><td>246.60 ms</td><td>334.61 MiB</td></tr>
+          <tr><th scope="row">Same table cut recomputed</th><td>245.19 ms</td><td>334.26 MiB</td></tr>
+          <tr><th scope="row">Prefix reused across the table</th><td>141.72 ms</td><td>334.26 MiB</td></tr>
+        </tbody>
+      </table>
+      <p>Reusing the same cut reduced paired median time by 42.30% and matched all 6,096 measured A/B logit values bit for bit. Ordinary full prefill uses a different floating-point execution shape and differed on 92 of 1,524 repeated pooled decisions or ties. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/tabfact_shared_table_prefix">HPG timing and fidelity</a></p>
     </section>
     <section id="document-layout">
       <h2>Does moving evidence closer help?</h2>

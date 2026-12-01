@@ -2660,3 +2660,21 @@ The ordered-step implementation matches an independent grid oracle and exhaustiv
 ## LD10-E037 · Verify minimal exact retention across issue and arrival clocks
 
 A row is necessary when its addition changes the full previous issue prefix's payload at any knowledge cutoff after its arrival. Lean proves that the union of these changing rows is sufficient and uniquely minimal. Checking the distinct recorded arrival times captures every possible witness. With monotone arrivals the condition reduces to the one-clock run starts. With reversed arrivals two consecutive identical values may need both original records. The exhaustive fixture checks **271,453** subsets. [Twenty-one warnings-as-errors Lean statements](../../scripts/replay_inputs/bitemporal_payload_capacity_lean/README.md)
+
+## LD00/LD13-E155 · Reuse one exact table prefix across batches
+
+On 48 held TabFact tables, a prefix computed once per table reduces paired median prefill time by **42.30% [36.80%, 44.00%]** versus recomputing at the identical cut. The shared and recomputed paths match all **6,096** measured logit values bit for bit and use the same incremental peak allocation. Reusing the table cut reduces time by **65.80%** versus ordinary full prefill, with **53.17%** higher incremental peak and **92/1,524** paired pooled sign-or-tie changes. Against longest per-batch cache reuse, sharing per table reduces time by **42.29%** and differs on **16/1,524** pooled outcomes. Four observations per claim are repeated, with intervals resampling source tables.
+
+The restarted HPG job **53727553** completes in **5:20** after a commissioning-key repair. Only the same-cut comparison passes the exact output gate. Measure the full-path numerical guard on a fresh held table panel before claiming parity with ordinary prefill. [Runtime, shape and independent fidelity audit](../../scripts/replay_inputs/tabfact_shared_table_prefix/README.md)
+
+## LD05/LD13-E159 · Calibrate when one answer order can suffice
+
+Fit a label-free slot offset and a grouped residual cutoff on separate sets of 64 table components each. On 1,167 claims from 164 untouched components, the selective single view saves **0.34%, 1.61%, 4.54%** of all views for untouched Llama, KAM and dot. Accuracy changes by **−0.09, −0.03, +0.03** points and disagreement is at most 0.09 points. Each checkpoint misses the preregistered 20% view-saving threshold. Keep two orders in the benchmark and pursue the exact shape-matched reuse path. [Sealed inputs, aggregate and recurrence](../../scripts/replay_inputs/tabfact_order_calibration/README.md)
+
+## LD00/LD13-E161 · Count remaining exact prefix reuse work
+
+With identical held inputs, an ideal table-prefix trie needs **43,689** logical token transitions and **17,000,342** logical causal pairs. Those are **17.97%** and **21.02%** below unpadded once-per-table reuse. The tested shape-preserving sibling schedule increases dispatches from **243 to 925**. A trie confined to each existing batch captures most of the available work savings, leaving only **2.46%** additional token transitions under the global ideal. The studied straightforward schedule misses the dispatch gate. [Pinned count profile and independent token replay](../../scripts/replay_inputs/tabfact_prefix_trie_profile/README.md)
+
+## LD10-E038 · Verify the least exact deterministic prefix-state work
+
+For a fixed causal transition, the union of nonempty requested prefixes is the unique least ancestor-closed evaluation plan. With positive work per state it uniquely minimizes work defined on evaluation sets. Increasing-depth execution realizes the ideal count, and a two-batch independent computation repeats exactly the shared prefix-state work. Split and unsplit evaluation agree for the same deterministic step. [Fourteen Lean statements and finite audit](../../scripts/replay_inputs/prefix_trie_work_lean/README.md)

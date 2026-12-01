@@ -1,0 +1,272 @@
+{
+  "checkpoint": {
+    "actual_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "bf16": true,
+    "dtype_profile": "registered autocast next_logits/SDPA",
+    "model_id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "registered_trainable_parameters": 0,
+    "revision": "uf-hpg-2024-04-19",
+    "runtime_versions": {
+      "torch": "2.8.0+cu128",
+      "transformers": "5.14.0"
+    },
+    "torch_cache_source_sha256": "3ba378c4049a2ad7fff8f27c9061ecada433b9a286cbc7d654afbd79fd6a99f5"
+  },
+  "commissioning_admission_sha256": "ca81af041571dafc87dca34b8e3c0c511917f308647b9084a3d58cf346fb62ec",
+  "data_protocol_sha256": "2315ccba4a7eae0bb299e0a8bd27027af445529bc27919c0aa067d221dca1d35",
+  "held_raw_bits_commitment": "d4006d510c7ccbbbf34761d5f681d2d1fc3302e3fb79a65604330dcd5912c433",
+  "held_route_positions": {
+    "batch:0": 48,
+    "batch:1": 48,
+    "batch:2": 48,
+    "batch:3": 48,
+    "full:0": 48,
+    "full:1": 48,
+    "full:2": 48,
+    "full:3": 48,
+    "recompute:0": 48,
+    "recompute:1": 48,
+    "recompute:2": 48,
+    "recompute:3": 48,
+    "shared:0": 48,
+    "shared:1": 48,
+    "shared:2": 48,
+    "shared:3": 48
+  },
+  "held_tables": 48,
+  "no_accuracy_metric_or_labels": true,
+  "numerical_measured": {
+    "batch_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.3125,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 1524,
+      "pooled_sign_or_tie_changes": 84,
+      "pooled_tie_status_changes": 64,
+      "raw_different": 3476,
+      "raw_values": 6096,
+      "view_sign_or_tie_changes": 144,
+      "view_tie_status_changes": 116,
+      "views": 3048
+    },
+    "recompute_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.25,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 1524,
+      "pooled_sign_or_tie_changes": 92,
+      "pooled_tie_status_changes": 72,
+      "raw_different": 3468,
+      "raw_values": 6096,
+      "view_sign_or_tie_changes": 128,
+      "view_tie_status_changes": 100,
+      "views": 3048
+    },
+    "shared_vs_batch": {
+      "max_abs_aligned_pooled_margin_difference": 0.3125,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 1524,
+      "pooled_sign_or_tie_changes": 16,
+      "pooled_tie_status_changes": 8,
+      "raw_different": 1176,
+      "raw_values": 6096,
+      "view_sign_or_tie_changes": 76,
+      "view_tie_status_changes": 72,
+      "views": 3048
+    },
+    "shared_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.25,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 1524,
+      "pooled_sign_or_tie_changes": 92,
+      "pooled_tie_status_changes": 72,
+      "raw_different": 3468,
+      "raw_values": 6096,
+      "view_sign_or_tie_changes": 128,
+      "view_tie_status_changes": 100,
+      "views": 3048
+    },
+    "shared_vs_recompute": {
+      "max_abs_aligned_pooled_margin_difference": 0.0,
+      "max_abs_logit_difference": 0.0,
+      "paired_claims": 1524,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 0,
+      "raw_values": 6096,
+      "view_sign_or_tie_changes": 0,
+      "view_tie_status_changes": 0,
+      "views": 3048
+    }
+  },
+  "numerical_warm": {
+    "batch_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.3125,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 381,
+      "pooled_sign_or_tie_changes": 21,
+      "pooled_tie_status_changes": 16,
+      "raw_different": 869,
+      "raw_values": 1524,
+      "view_sign_or_tie_changes": 36,
+      "view_tie_status_changes": 29,
+      "views": 762
+    },
+    "recompute_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.25,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 381,
+      "pooled_sign_or_tie_changes": 23,
+      "pooled_tie_status_changes": 18,
+      "raw_different": 867,
+      "raw_values": 1524,
+      "view_sign_or_tie_changes": 32,
+      "view_tie_status_changes": 25,
+      "views": 762
+    },
+    "shared_vs_batch": {
+      "max_abs_aligned_pooled_margin_difference": 0.3125,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 381,
+      "pooled_sign_or_tie_changes": 4,
+      "pooled_tie_status_changes": 2,
+      "raw_different": 294,
+      "raw_values": 1524,
+      "view_sign_or_tie_changes": 19,
+      "view_tie_status_changes": 18,
+      "views": 762
+    },
+    "shared_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.25,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 381,
+      "pooled_sign_or_tie_changes": 23,
+      "pooled_tie_status_changes": 18,
+      "raw_different": 867,
+      "raw_values": 1524,
+      "view_sign_or_tie_changes": 32,
+      "view_tie_status_changes": 25,
+      "views": 762
+    },
+    "shared_vs_recompute": {
+      "max_abs_aligned_pooled_margin_difference": 0.0,
+      "max_abs_logit_difference": 0.0,
+      "paired_claims": 381,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 0,
+      "raw_values": 1524,
+      "view_sign_or_tie_changes": 0,
+      "view_tie_status_changes": 0,
+      "views": 762
+    }
+  },
+  "primary_speed_fidelity_gate_passed": true,
+  "quality_same_cut_raw_passed": true,
+  "time_and_memory": {
+    "absolute": {
+      "median_per_table_incremental_peak_bytes": {
+        "batch": 350861312.0,
+        "full": 223749888.0,
+        "recompute": 350492160.0,
+        "shared": 350492160.0
+      },
+      "median_per_table_ns": {
+        "batch": 246597169.0,
+        "full": 408724366.0,
+        "recompute": 245189537.5,
+        "shared": 141722826.5
+      }
+    },
+    "contrasts": {
+      "batch_vs_full": {
+        "incremental_peak": {
+          "median_ratio": 1.5376512884063112,
+          "median_speed_or_memory_gain": -0.5376512884063112,
+          "paired_95pct_reduction": [
+            -0.5477961705133714,
+            -0.527751596283724
+          ]
+        },
+        "synced_time": {
+          "median_ratio": 0.571291693361403,
+          "median_speed_or_memory_gain": 0.42870830663859705,
+          "paired_95pct_reduction": [
+            0.3847697059459505,
+            0.4736025903851039
+          ]
+        }
+      },
+      "recompute_vs_full": {
+        "incremental_peak": {
+          "median_ratio": 1.5317473070665315,
+          "median_speed_or_memory_gain": -0.5317473070665315,
+          "paired_95pct_reduction": [
+            -0.543054350072329,
+            -0.5243941950829263
+          ]
+        },
+        "synced_time": {
+          "median_ratio": 0.5702612349654046,
+          "median_speed_or_memory_gain": 0.4297387650345954,
+          "paired_95pct_reduction": [
+            0.3849247886029967,
+            0.47723061703539493
+          ]
+        }
+      },
+      "shared_vs_batch": {
+        "incremental_peak": {
+          "median_ratio": 1.0,
+          "median_speed_or_memory_gain": 0.0,
+          "paired_95pct_reduction": [
+            0.0,
+            0.00023902553634747026
+          ]
+        },
+        "synced_time": {
+          "median_ratio": 0.5770742963564113,
+          "median_speed_or_memory_gain": 0.4229257036435887,
+          "paired_95pct_reduction": [
+            0.37260781985575875,
+            0.44608934817845425
+          ]
+        }
+      },
+      "shared_vs_full": {
+        "incremental_peak": {
+          "median_ratio": 1.5317473070665315,
+          "median_speed_or_memory_gain": -0.5317473070665315,
+          "paired_95pct_reduction": [
+            -0.543054350072329,
+            -0.5243941950829263
+          ]
+        },
+        "synced_time": {
+          "median_ratio": 0.3419816665411052,
+          "median_speed_or_memory_gain": 0.6580183334588948,
+          "paired_95pct_reduction": [
+            0.6343121826557138,
+            0.7021855099835539
+          ]
+        }
+      },
+      "shared_vs_recompute": {
+        "incremental_peak": {
+          "median_ratio": 1.0,
+          "median_speed_or_memory_gain": 0.0,
+          "paired_95pct_reduction": [
+            0.0,
+            0.0
+          ]
+        },
+        "synced_time": {
+          "median_ratio": 0.5769503934149967,
+          "median_speed_or_memory_gain": 0.42304960658500335,
+          "paired_95pct_reduction": [
+            0.3679996863743221,
+            0.43999135581464666
+          ]
+        }
+      }
+    }
+  }
+}

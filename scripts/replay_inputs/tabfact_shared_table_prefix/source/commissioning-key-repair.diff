@@ -1,0 +1,11 @@
+--- stage-v1/runner.py	2026-12-01 17:17:51
++++ key-repair-v2/runner.py	2026-12-01 17:22:44
+@@ -227,7 +227,7 @@
+     warm={k:{} for k in fidelity}
+     order_counts=Counter()
+     raw={}
+-    for q in range(args["warmup_repeats"]+args[phase+"_repeats"]):
++    for q in range(args["warmup_repeats"]+args["commission_repeats" if phase == "commissioning" else "held_repeats"]):
+         for i in map(int,rng.permutation(len(panel))):
+             if monotonic()>deadline:
+                 raise Deadline("E155 application deadline before held completion")
