@@ -89,6 +89,9 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD06-E007 | HPG 53596028 and 53596029 | Rank eight passed. Rank three missed the 512-token quality margin. |
 | LD12-E005 | HPG 53596480 and 53596481 | The aligned 256-token result replicated. The native-coordinate comparison reversed. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
+| LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
+| LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
+| LD13-E007 | HPG 53599761–53599763 | Original five-task scoring with the tokenwise linear adapter. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -448,9 +451,17 @@ On all 8K targets, rank eight scored **6.449** perplexity on WikiText-103 and **
 
 Reuse the 24 fixed report windows from the hardware comparison and one previously locked fit seed, 731221. Run three paired passes with randomized mode order on each window at both widths. Use the same RTX and L4 device classes and ordinary Flash backbone forward. Require a median paired wall-time saving of **5%** with lower interval above zero to claim a practical gain. Report peak added allocations relative to resident state, with both variants present for interleaving. Treat the compact checkpoint weight count as a separate calculation. [Paired prefill harness](../../scripts/benchmark_kam_rank8_prefill.py)
 
+### Rank-eight weight savings leave full-model prefill nearly unchanged
+
+The largest paired median wall-time gain was **0.072% [0.037%, 0.099%]** at 4K on RTX PRO 6000. At 8K RTX p50/p95 went from **446.70/447.29 ms** to **446.49/447.07 ms**. L4 p50/p95 went from **2,825.33/2,827.97 ms** to **2,825.61/2,828.15 ms**. The median added peak remained roughly **977 MB** at 8K for both arms. On each device the two adapters were resident during paired timing, and the peak measurement subtracts the resident allocation. These are prefill times conditional on the same one checkpoint and 24 fixed source windows. [Timing and allocations](../../results/general_benchmarks_evidence_loss/ld-rank8-prefill-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-rank8-prefill-scheduling.txt)
+
 ## LD06-E008 · Choose the rank-three span on separate activations
 
 Choose the best three-dimensional span for the fitted linear correction's output on **32 WikiText and 32 Python validation windows**, with no task labels used. Compute the correction-output covariance in its existing 64-dimensional orthonormal coordinates, then project onto its three leading eigenvectors. This keeps the original map's action within that fitted span. Compare with isotropic weight-space rank three and the uncompressed fit on the unchanged 512-token and 4K test panels. Require an upper paired regression bound below **0.01 nats** against the uncompressed control and an improvement of at least **0.005 nats** over isotropic rank three with paired upper bound below zero on both 512-token natural domains. Test the spectrum calculation against direct SVD on CPU. [Activation-weighted rank test](../../scripts/audit_kam_activation_weighted_rank.py)
+
+### Activation weighting improves text and leaves the Python failure
+
+The three-dimensional span retained **93.17–99.50%** of the fitted correction energy on the calibration windows. At 512 tokens on WikiText, it reduced loss by **0.01024 [0.00792, 0.01259] nats** versus isotropic rank three. Its regression from uncompressed linear was **0.00703 [0.00464, 0.00954]**. On Python the corresponding uncompressed regression was **0.02051 [0.01170, 0.02985]**, and the weighted-versus-isotropic interval spanned zero. The joint gate failed. At 4K, the weighted span reduced the isotropic regression by about **0.009 nats** on each of WikiText and GovReport. Synthetic arithmetic worsened. Matching correction energy therefore gives one way to improve a rank-limited text reader. Prediction loss varies by domain even when calibration energy is high. [Domain outcomes and calibration spans](../../results/general_benchmarks_evidence_loss/ld-weighted-rank-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-weighted-rank-scheduling.txt)
 
 ## LD13-E007 · Extend the linear reader to the original five-task suite
 

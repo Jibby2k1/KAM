@@ -128,6 +128,37 @@ theorem retained_pair_collision {Input State : Type*} (retain : Input → State)
   rintro ⟨left, right⟩
   linarith
 
+/-- Any normalized answer rule seeing the same retained input for two distinct gold
+answers has at most one expected success across the two presentations. -/
+theorem retained_collision_expected_success {Input State Answer : Type*} [Fintype Answer]
+    [DecidableEq Answer] (retain : Input → State) (probability : State → Answer → ℝ)
+    {x y : Input} {a b : Answer} (collision : retain x = retain y) (different : a ≠ b)
+    (nonnegative : ∀ state answer, 0 ≤ probability state answer)
+    (normalized : ∀ state, ∑ answer, probability state answer = 1) :
+    probability (retain x) a + probability (retain y) b ≤ 1 := by
+  rw [← collision, ← normalized (retain x)]
+  rw [← Finset.sum_pair different]
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun answer _ _ =>
+    nonnegative (retain x) answer
+
+/-- With independent answer draws on such a pair, the probability of two successes
+is the product below. The bound assumes no additional varying input. -/
+theorem retained_collision_independent_joint_bound {Input State Answer : Type*} [Fintype Answer]
+    [DecidableEq Answer] (retain : Input → State) (probability : State → Answer → ℝ)
+    {x y : Input} {a b : Answer} (collision : retain x = retain y) (different : a ≠ b)
+    (nonnegative : ∀ state answer, 0 ≤ probability state answer)
+    (normalized : ∀ state, ∑ answer, probability state answer = 1) :
+    probability (retain x) a * probability (retain y) b ≤ 1 / 4 := by
+  let u := probability (retain x) a
+  let v := probability (retain y) b
+  change u * v ≤ _
+  have sumLe : u + v ≤ 1 :=
+    retained_collision_expected_success retain probability collision different nonnegative normalized
+  have sumNonneg : 0 ≤ u + v := add_nonneg (nonnegative _ _) (nonnegative _ _)
+  have squareLe : (u + v) * (u + v) ≤ 1 * 1 :=
+    mul_le_mul sumLe sumLe sumNonneg zero_le_one
+  nlinarith [sq_nonneg (u - v)]
+
 /-- The gradient of the single-presentation logistic loss in a free scalar margin. -/
 theorem choiceLoss_hasDerivAt (margin : ℝ) :
     HasDerivAt choiceLoss (-1 / (1 + Real.exp margin)) margin := by
