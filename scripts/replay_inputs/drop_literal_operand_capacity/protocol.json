@@ -1,0 +1,35 @@
+{
+  "id": "drop-explicit-yardage-subtraction-source-capacity-v1",
+  "authorization_scope": "Source structure only. Use the official labelled developer file. Exclude publisher hidden test data, models, model prompts, blind review packets and experiment inference.",
+  "official_archive": {
+    "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+    "sha256": "39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6",
+    "bytes": 8308692,
+    "member": "drop_dataset/drop_dataset_dev.json",
+    "member_uncompressed_cap": 30000000
+  },
+  "question_unit": "yards",
+  "operation": "One explicitly worded greater-minus-lesser yardage difference, requiring two positive integer literal yard quantities in distinct original source clauses.",
+  "patterns": "How many (more|fewer|less) yards ... than ...? or How many yards (more|fewer|longer|shorter) ... than ...?. Direction follows the explicit connective. Exact unique question role anchors precede gold agreement.",
+  "normalization": "NFKC and HTML unescape. Casefold and ASCII token sequence for component and anchor tests. Numeric units permit a space or single hyphen/dash. Candidate clauses use sentence or semicolon boundary. Gold must agree across all released numeric answers and equal the single anchored difference.",
+  "components": {
+    "internal": "Join on shared publisher title/page identifier if supplied, exact normalized text, or word-five-shingle containment at least 0.8 over the smaller distinct set with at least 12 shared shingles. Take connected components before ordering. A component is the statistical/source reservation unit.",
+    "hash_salt": "kam-drop-source-capacity-v1",
+    "roster_component_max": 256,
+    "audit_development_reserve": 64,
+    "candidate_holdout_reserve": 192,
+    "choice": "Sort source components by domain-separated hash before question inspection. Fix the first 64 for parser-development reserve and next 192 for putative confirmation reserve. Maximum one qualified question per component, with lowest domain-separated original QA hash at ties."
+  },
+  "structural_floor": {
+    "audit_development": 24,
+    "candidate_holdout": 128,
+    "required": "Exact two distinct, individually single-quantity clauses. For each question half an exact unique, at least two-token nonnumeric substantive cue occurs in only one source clause. Both clauses differ. The resulting pair is unique before gold agreement. Require at least two same-unit decoy clauses independent of the lexical role cues and with the combined ASCII token length within two of the selected true clauses. Confirmation later would additionally require equal actual model-token counts and independent semantics."
+  },
+  "external_overlap": {
+    "inventory": ["HotpotQA", "2WikiMultiHopQA", "MuSiQue", "Natural Questions", "SQuAD 2.0"],
+    "rule": "Before any future promotion, compare exact normalized title when available and canonical source paragraph hashes and five-shingle containment with archived eligible fit/development and test source reservations, excluding every overlapping component. Opaque or missing source titles keep article-level independence unresolved absent mapped title metadata. Do not apply empty-reference or silent skipped checks as passes.",
+    "scope_order": "Evaluate the frozen structural floor first. If it misses, terminate without opening prior task source rows, full external overlaps or human review. If it passes, do the minimal source reservation coverage audit and await separate authorization for blind human review and sealed prompt materialization."
+  },
+  "review_budget": "If a follow-up is justified, two independent reviewers per selected proposal (24 + 128 groups × 2 = 304 reviews minimum). Each reviewer checks both exact quantity witnesses, alternate/false matches, counting directions and same-unit shams, blinded to model scores and author answer until reconciliation.",
+  "public_boundary": "Aggregate source counts, archive digests, code and fixture only. No titles, underlying questions, passages, IDs, private rows, candidate order, native evaluation panel, inference or scoring."
+}

@@ -534,6 +534,27 @@ function initSourceClock(lab) {
   lab.hidden = false;
 }
 
+function initIssueSupport(lab) {
+  const cutoff = lab.querySelector('#issue-support-cutoff');
+  const reading = lab.querySelector('#issue-support-reading');
+  const forecasts = [...lab.querySelectorAll('input[name="updated-wind"]')];
+  const revisedIssueMinute = 12 * 60;
+  const originalWind = 35;
+
+  function render() {
+    const revised = Number(cutoff.value) >= revisedIssueMinute;
+    const advisory = revised ? 2 : 1;
+    const wind = revised ? Number(forecasts.find(option => option.checked).value) : originalWind;
+    const baseline = !revised ? 'gets both right' : wind === originalWind ? 'gets only the wind right' : 'gets both wrong';
+    reading.textContent = `Correct result: Advisory ${advisory}, ${wind} knots. Citing Advisory 1 and answering ${originalWind} knots ${baseline}.`;
+  }
+
+  cutoff.addEventListener('change', render);
+  for (const input of forecasts) input.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
 function initCacheShift(lab) {
   const slider = document.getElementById('cache-shift');
   const amount = lab.querySelector('output[for="cache-shift"]');
@@ -701,6 +722,8 @@ const mirroredViewLab = document.getElementById('mirrored-view-lab');
 if (mirroredViewLab) initMirroredViews(mirroredViewLab);
 const sourceClockLab = document.getElementById('source-clock-lab');
 if (sourceClockLab) initSourceClock(sourceClockLab);
+const issueSupportLab = document.getElementById('issue-support-lab');
+if (issueSupportLab) initIssueSupport(issueSupportLab);
 const cacheShiftLab = document.getElementById('cache-shift-lab');
 if (cacheShiftLab) initCacheShift(cacheShiftLab);
 const perplexityMixtureLab = document.getElementById('perplexity-mixture-lab');

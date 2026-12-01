@@ -1,0 +1,9 @@
+import IssuedSupport
+#print axioms KAM.IssuedSupport.later_issue_selects_later
+#print axioms KAM.IssuedSupport.before_issue_selects_earlier
+#print axioms KAM.IssuedSupport.latest_eligible_and_maximal
+#print axioms KAM.IssuedSupport.observed_cutoffs_have_different_support
+#print axioms KAM.IssuedSupport.stable_value_is_independent_of_cutoff
+#print axioms KAM.IssuedSupport.changed_value_blocks_a_constant_answer
+#print axioms KAM.IssuedSupport.stable_constant_value_can_match_both_and_miss_support
+#print axioms KAM.IssuedSupport.forecast_with_future_valid_time_is_admissible

@@ -227,3 +227,4 @@ These modules have their own source hashes and compiler receipts. The main audit
 | [Typed rotary addressing](../../scripts/replay_inputs/rotary_typed_address/README.md) | 10 | Shift-invariant integer address score, sharp adjacent-key margin, a full-turn collision, and two-sided softmax concentration bounds. |
 | [Additive delay completion](../../scripts/replay_inputs/delay_completion_lean/README.md) | 7 | Exact three-corner recovery, finite held-code coverage, sharp error propagation and an unrestricted table counterexample. |
 | [Noisy address mass](../../scripts/replay_inputs/noisy_address_mass_lean/README.md) | 10 | Exact normalized noise threshold and strict centered softmax optimum under a symmetric candidate set. |
+| [Issued support and stable value](../../scripts/replay_inputs/issued_support_lean/README.md) | 8 | Exact two-edition cutoff selection and evidence/answer separation, with distinct issuer and forecast-valid times. |

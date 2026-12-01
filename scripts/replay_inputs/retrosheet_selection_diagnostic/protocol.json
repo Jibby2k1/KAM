@@ -1,0 +1,14 @@
+{
+  "study": "Separate exact record selection from winner/loser comparison",
+  "prerequisite": "Original frozen SmolLM3 strict held-out reversal result is 0/12, already scored. This is a paired input intervention on that fixed panel. The result is conditional on the same cases and model and supplies no new independent dataset claim.",
+  "parent_panel_receipt": "dd3cb98b5e185f4f0aa69b2cd44a1ba311fc22e4a25fd14d900cd94274a9a17e",
+  "source": "Frozen 1980 and held 1983 valid A/B panels only, 16 intertwined physical slot, role, record-order and answer-layout views per source. Reuse prior untouched literal scores by digest rather than repeat inference.",
+  "treatments": {
+    "full": "Original same-bank A/B scores sealed before the intervention.",
+    "selected_line": "Use only exact visible query fields (date, away, home, slot) to select one original record line. Keep the query, presentation framing, A/B strings and observed run tokens. No calculation of which team won.",
+    "runs_only": "From that same selected line, present only the two named teams and original integer runs plus the original role and A/B options. Numeric comparison remains a model operation. This changes presentation and removes routing fields."
+  },
+  "scoring": "Use the unchanged frozen original SmolLM3 BF16 loader, same B4 and aligned original order. Score both new branches blindly, then seal before opening any direction labels. When selection removes the other row, record order is a repeated presentation rather than a new independent example.",
+  "primary": "On 12 held 1983 reversal units, strict per-unit correctness across all eight role×slot×original-record-order contrasts after pooling both answer mirrors. Require selected_line minus full >=25 points and a paired 8192-resample 95% lower above zero, seed 882191. Report stable units, all-16 raw and runs-only separately. The protocol covers template-dependent response to the intervention.",
+  "guard": "An inference-visible typed lookup is defined only for the two original exact valid lines. It rejects absent or duplicate query-key matches in a generated prefixture. The experiment omits a secondary ABC retest and keeps original abstention results separate."
+}

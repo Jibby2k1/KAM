@@ -1,0 +1,66 @@
+{
+  "bounded_roster_components": 256,
+  "component_metadata": {
+    "exact_text_joins": 3
+  },
+  "execution_sha256": "24dc8a6852bbf9855799d7b16042fae82f8c0571bd623fee7b15f6303c0de83a",
+  "external_cross_benchmark_overlap": {
+    "inventoried_datasets": [
+      "HotpotQA",
+      "2WikiMultiHopQA",
+      "MuSiQue",
+      "Natural Questions",
+      "SQuAD 2.0"
+    ],
+    "status": "not reached after structural stop"
+  },
+  "fixture": {
+    "checks": {
+      "accepted": "qualified",
+      "accepted_reversed_comparison": "qualified",
+      "reject_duplicate_role": "no_unique_literal_role_anchors",
+      "reject_gold_mismatch": "literal_difference_disagrees",
+      "reject_missing_sham": "no_distinct_same_unit_sham_pair",
+      "reject_multi_quantity_clause": "no_unique_literal_role_anchors",
+      "reject_nonconsensus_number": "numeric_answers_disagree_or_nonpositive",
+      "reject_operation": "question_pattern"
+    },
+    "component_containment_fixture": true
+  },
+  "generated_evaluation_prompts": 0,
+  "human_review_packets_written": 0,
+  "joined_components": 579,
+  "maximum_reviewable_components_if_distinct": 0,
+  "member_size_bytes": 13741143,
+  "model_outputs": 0,
+  "official_archive_sha256": "39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6",
+  "phase_counts": {
+    "audit_development": {
+      "components_in_roster": 64,
+      "qa_dispositions": {
+        "no_unique_literal_role_anchors": 7,
+        "question_pattern": 1121,
+        "too_few_single_quantity_clauses": 1
+      },
+      "required_components": 24,
+      "structurally_qualified_components": 0
+    },
+    "candidate_holdout": {
+      "components_in_roster": 192,
+      "qa_dispositions": {
+        "literal_difference_disagrees": 1,
+        "no_unique_literal_role_anchors": 20,
+        "numeric_answers_disagree_or_nonpositive": 1,
+        "question_pattern": 3133,
+        "too_few_single_quantity_clauses": 1
+      },
+      "required_components": 128,
+      "structurally_qualified_components": 0
+    }
+  },
+  "publisher_dev_passages": 582,
+  "publisher_hidden_test_members_opened": 0,
+  "registered_future_review_count_if_full_floor_met": 304,
+  "selected_passages": 257,
+  "structural_capacity_pass": false
+}

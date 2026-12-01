@@ -1,0 +1,79 @@
+{
+  "omitted_private_fields": [
+    "data_seeds"
+  ],
+  "protocol": {
+    "conditions": {
+      "held_copy_probability": {
+        "iid": 0.0,
+        "markov": 0.6
+      },
+      "normalizers": [
+        "native",
+        "virtual"
+      ],
+      "training_copy_probability": {
+        "iid": 0.0,
+        "markov": 0.6
+      }
+    },
+    "decisions": {
+      "bootstrap": "Pair all arms, regimes and mapping roles by stream. Resample the 12 streams within each of the four fixed map groups. Use two-sided percentile paired95 bounds. Per-code rates include simultaneous max-deviation intervals over all 16 codes.",
+      "boundary_mechanism": "Separately require the edge-minus-interior treatment interaction's lower95 >0 conditional on fixed position map. Report left/right effects, code-vs-position controls, and the Markov-minus-IID difference in that interaction. Markov comparison is a dependence contrast across fitted arms, not a test-time score switch.",
+      "direction": "Outward real-valued center error is sign(t-31.5)*(mu-t). Report native and virtual edge means and paired virtual-minus-native. Direction gate requires native lower95 >0 and virtual-minus-native upper95 <0. Separately flag residual virtual inward error if its upper95 <0. Gates concern fitted center positions, not the population fixture.",
+      "draws": 8192,
+      "edge_rescue": "Per train regime require virtual-minus-native unclipped edge exact point >=.10 and paired95 lower >0, with interior noninferiority paired95 lower >=-.03.",
+      "other": "Keep original E136 absolute all16 >=.50, known >=.75, held macro >=.90, worst held >=.75 checks for each fitted arm as separate transfer evidence. Pair both normalizers against direct, using E136 equivalence margins. Report end-address and edge-band clipping and signed lag errors. Calculate hard answer, per-arm native conditional NLL/PPL and common truncated final-width NLL/PPL on both clean held emission regimes."
+    },
+    "design_sha256": "579b9d9f614fcaeaa95dcdf246e7aa6889c023b18e13df759bb44b631ad05c50",
+    "fidelity": {
+      "exhaustive_support": [
+        -640,
+        704
+      ],
+      "fixture_centers": [
+        -63.75,
+        -1.3,
+        0,
+        0.25,
+        4,
+        31.5,
+        62.75,
+        63,
+        65.9,
+        128.25
+      ],
+      "max_exhaustive_loss_error": 1e-12,
+      "max_gradient_finite_difference_error": 1e-08,
+      "partition_derivative_absolute_tolerance": 1e-12,
+      "partition_relative_tolerance": 1e-13,
+      "population_check": "At t=0,4,59,63 and each tau, verify native expected mass points outward for rho=0 and .60 and virtual IID slope is zero. Verify virtual Markov slopes point inward. Check clean and 15% uniform-wrong populations and compare each analytic derivative to centered differences separately from the sample NLL. Use the uncorrelated footprint for the exact symmetry fixture."
+    },
+    "generation": "Use independent train vs held seeds. IID and Markov use identical base symbol innovations and copy uniforms per split. IID returns innovations unmodified, Markov copies its previous observed symbol when the uniform is less than .60. Both training conditions also reuse one corruption mask and one distinct-symbol increment draw. Check complete non-overlap of train and test contexts across both regimes. Preflight both loss gradients; run and seal all four fits plus both direct estimates before generating either held panel.",
+    "inherited": "E136 48 streams, 48 known and 16 held combinations, codes with l=h or l=h+4 held, width 64, eight symbols, 15% independently replaced training labels, 16 fit examples and 128 clean held examples per code. Same 15 offsets, initial scale, 2% uniform floor, 1024 full-batch Adam steps, ridge and frozen E136 warm path in all four fits. Direct three-corner comparator on the same observed data within each dependence condition.",
+    "maps": {
+      "held_crossing_codes": "All eight held (h,l) with h in {0,3,4,7}. Edge true index <=4 or >=59; interior is the remaining four crossing codes in each map. Each crosses between positions under the same fixed code map.",
+      "ordering": [
+        "identity",
+        "high_shift_4",
+        "reflect_identity",
+        "reflect_high_shift_4"
+      ],
+      "physical_address": "t=8*((h+high_shift) mod 8)+l, then optionally 63-t. Use map blocks in listed order. Each high and low code remains independently representable.",
+      "semantics": "Numeric addresses and maps belong to data generator and analysis. Losses see only the same code features, observed answers and 64 real context symbols. Virtual emissions are uniform outside the same contiguous real geometry on every row and position.",
+      "streams_per_map": 12
+    },
+    "normalization": "The native support is the original width. The virtual support comprises all integer positions with one uniform answer emission at each absent site, evaluated as u + (1-eps)*sum_real(weight_i*(hit_i-u)). Use the first two harmonics for Z and its analytic derivative. Do not form dense virtual masks or change discrete hard read. Accuracy is evaluated before clipping for the primary boundary contrast.",
+    "parent_protocol_sha256": "561f0f00c81cc454be019424c9b362d321452d68ba2a49fc5da5f6d353233a4f",
+    "parent_runner_sha256": "83fb373592da3ce48b88bfa96a5533502231a9274bdb621051ade982c1f0c8ee",
+    "runtime": {
+      "cpu_workers": 1,
+      "fit_process_budget_seconds": 300,
+      "gpu": false,
+      "numpy": "2.4.6"
+    },
+    "study": "Prospective E136 virtual Gaussian support by distractor-dependence factorial",
+    "version": 1
+  },
+  "registered_protocol_sha256": "94249fdc4d93a9ab3a1aa7a890e7344dca0d86d3538854f546da6dc76592eb9f"
+}

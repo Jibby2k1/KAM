@@ -278,6 +278,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06/LD12-E135 | Expand held-out issued forecast chronology | The fixed 2009–2020 source audit qualifies all eight held-out blocks and 27 matched pairs. Its independent fit reserve misses, so qualify frozen inference only. |
 | LD01/LD07-E136 | Scale the factored schedule to 64 correlated candidates | Scheduled loss improves and all16 exact rises to 13/48, but all three absolute quality floors and both direct-comparison gates miss. |
 | LD04/LD05-E137 | Try matched extra training for neutral layout competence | Both direct conditions pass after 2,048 steps. Neither neutral condition improves beyond the frozen competence envelope. Stop before held-code scoring. |
+| LD06/LD12-E138 | Separate selection from score comparison on Retrosheet | Exact one-line selection remains 0/12. A secondary runs-only presentation reaches 6/12 with the same frozen SmolLM3. |
+| LD05/LD13-E139 | Qualify native DROP literal yardage for operand masking | Zero of 64 development and zero of 192 confirmation components qualify. No model or operand masking run. |
+| LD06/LD12-E140 | Qualify typed changes in GovInfo bill editions | All 96 editions verify. The fixed USD leaf rule gives seven stable pairs and zero changed. Stop before reader inputs. |
+| LD01/LD07-E141 | Separate finite normalization and correlated neighbors | Virtual support passes 64 population checks and misses all empirical boundary-rescue and direction gates. Direct completion remains exact. |
+| LD06/LD12-E142 | Build a frozen issuer-cutoff comparison for wind and support | The exact oracle reproduces all 928 views, including 864 held-out views across eight blocks. |
+| LD06/LD12/LD13-E143 | Score frozen readers on issuance changes | All eight frozen readers get 0/27 changed strict joint. The typed reference gets 27/27 changed and 27/27 stable; stable values alone can remain correct. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -326,6 +332,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E030 | Bound exact rotary addressing and softmax concentration | A supplied integer offset has unique maximum in the registered non-aliased range. A neighboring key gives the sharp margin and an upper cap on softmax weight. |
 | LD10-E031 | Prove which delay combinations are identified by observed cells | Every held two-digit delay has a complete three-corner rectangle under an additive code. The sharp error factor is three. Unrestricted tables can vary unseen values. |
 | LD10-E032 | Verify noisy answer mass and a symmetric softmax optimum | Expected answer mass varies with target weight according to the match-rate gap. A symmetric candidate denominator has its unique minimum at the target center under the named strength conditions. |
+| LD10-E033 | Verify issuer cutoffs and stable answer/support separation | The newest eligible of two ordered displayed editions is exact. A stable payload may remain right after the selected support must switch. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2542,3 +2549,31 @@ The scheduled arm gets all held addresses in **13/48** versus **0/48**, **+27.08
 ## LD04/LD05-E137 · Continue neutral-query fits without changing the operator
 
 Continue eight fixed models for **1,024** original AdamW steps with both optimizer and model resume audited. On prospective known-only development, the two direct layouts reach **85.35%** and **96.15%** exact. The neutral layouts reach **23.93%** and **24.57%**, near the measured cue-blind modal reference of **23.76%**. Their target-versus-rival margins remain nonpositive. The continuation fails to qualify a neutral comparison. The separate held-code data and architecture mechanism decision stay unopened. [Matched continuation, registered stop and replay](../../scripts/replay_inputs/contextual_copy_neutral_competence/README.md)
+
+## LD06/LD12-E138 · Separate exact record selection from score comparison
+
+Re-run frozen SmolLM3 on the same **12** Retrosheet winner changes and **8** stable controls. A typed selector returns the exact original line for date, home, away and slot. Strict changed accuracy remains **0/12** and the stable count remains **1/8**. The simpler runs-only presentation reaches **6/12** changed and **2/8** stable. The simpler arm changes several presentation details together and reuses the original held cases. [Three matched presentations and original source credit](../../scripts/replay_inputs/retrosheet_selection_diagnostic/README.md)
+
+## LD05/LD13-E139 · Qualify DROP literal yardage operands
+
+Freeze a narrow rule that requires distinct role-anchored yardage clauses, two plausible shams and exactly one auditable subtraction target. Of **31** comparative matches on the labeled development source, **27** have ambiguous anchors and two lack the required one-quantity clauses. The remaining two fail gold or agreement checks. No case qualifies in **64** development or **192** confirmation components. The broader benchmark remains a distinct question. [Frozen source rule and independent replay](../../scripts/replay_inputs/drop_literal_operand_capacity/README.md)
+
+## LD06/LD12-E140 · Check explicit numeric edits in GovInfo bill editions
+
+An independent DOM and integer-cents audit verifies **96/96** texts against the official recorded digests and all **48** introduced–reported dates in order. The fixed identical-heading and one-dollar-literal rule supplies **seven stable** and **zero changed** pairs from four Congresses. The negative capacity result applies to this anchor and version rule, before any prompt or inference. [Scope, both extractors and qualification](../../scripts/replay_inputs/govinfo_bill_revision_source/README.md)
+
+## LD01/LD07-E141 · Test a virtual boundary normalizer
+
+Give missing positions a uniform emission under a virtual Gaussian lattice. Keep the same width, optimizer exposures and matched data for each of the IID and Markov regimes. All **64** population sign checks pass. Empirical unclipped edge recovery changes by **−1.04 points [−2.60, 0.00]** under IID and **+2.08 [−1.04, 5.73]** under Markov. Neither meets the rescue, interaction, or direction gates. Both trained normalizers put edge estimates toward the interior. A direct additive reference gives complete address recovery in **48/48** for each regime. Stop this normalization follow-up. [Controlled factorial and verification](../../scripts/replay_inputs/factored_address_boundary_factorial/README.md)
+
+## LD06/LD12-E142 · Lock the wind and support reader panel
+
+Hold the same four displayed documents, target valid time and storm identifiers fixed across the paired cutoff. Cross two document orders and mirrored options with questions for either the wind or its supporting advisory. Exact visible lookup and independently qualified sources agree on **928/928** inputs, including **864** for **27** held matched change–stable pairs in eight basin-years. [Panel integrity and clock definitions](../../scripts/replay_inputs/nhc_issued_cutoff_reader_panel/README.md)
+
+## LD10-E033 · Verify support selection separately from stable payloads
+
+Lean proves the ordered two-edition cutoff rule and eligibility, the support switch across the later issuance, and the separation between answering a stable value and citing the eligible version. The forecast's valid time may be later than the query cutoff while its already issued record is visible. [Eight declarations and compiler audit](../../scripts/replay_inputs/issued_support_lean/README.md)
+
+## LD06/LD12/LD13-E143 · Compare frozen readers on NOAA evidence changes
+
+All **seven** frozen Llama configurations and SmolLM3 get **0/27** strict joint changed, **0/27** strict changed support, and **0/27** strict stable support. Stable numerical response gets **27/27** for untouched Llama and each dot seed, **26–27/27** across KAM seeds, and **22/27** for SmolLM3. Exact typed lookup recovers **27/27** jointly in each cohort. Each of earliest, latest, first displayed, and last displayed reaches **27/27** stable values and **0/27** stable support. Both registered model gates miss. Never infer evidence recovery from wind correctness alone. Joel Harley job **53709625** completed in **3:29**. [Frozen outputs, reference and scheduler receipt](../../scripts/replay_inputs/nhc_frozen_reader_comparison/README.md)

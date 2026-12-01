@@ -141,6 +141,26 @@
       </div>
       <p>On 112 real address pairs, the fitted KAM reader solved both absolute questions on 2.68% of pairs. Providing just the two correct-address versions moved this to 2.98%. Once the time fields were supplied explicitly, the typed lookup chose both editions in every pair. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MATHLIB_RELEASE_CLOCKS.md#matched-results-on-112-declaration-addresses">Archive and experiment</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RevisionHistoryIndex.lean">Lean eligibility proof</a></p>
     </section>
+    <section id="stable-value">
+      <h2>Track support when the value stays fixed</h2>
+      <p>Suppose two advisories predict wind for the same valid time, 18:00 UTC. The first was issued at 00:00 and the second at 12:00. At 11:59, only Advisory 1 qualifies. At 12:00, both qualify and Advisory 2 is the latest. If both give 35 knots, the numeric answer stays correct even if you continue to cite Advisory 1.</p>
+      <div class="lab" id="issue-support-lab" hidden aria-labelledby="issue-support-title">
+        <h3 id="issue-support-title">Check the wind and supporting advisory</h3>
+        <p>Try citing Advisory 1 at both cutoffs. Change the second forecast from 35 to 45 knots to see which errors the numeric score detects.</p>
+        <label for="issue-support-cutoff">Issue cutoff</label>
+        <select id="issue-support-cutoff">
+          <option value="719" selected>11:59 UTC</option>
+          <option value="720">12:00 UTC</option>
+        </select>
+        <fieldset class="mass-options">
+          <legend>Advisory 2 wind</legend>
+          <label><input type="radio" name="updated-wind" value="35" checked> 35 knots</label>
+          <label><input type="radio" name="updated-wind" value="45"> 45 knots</label>
+        </fieldset>
+        <p id="issue-support-reading" role="status">Correct result: Advisory 1, 35 knots. Citing Advisory 1 and answering 35 knots gets both right.</p>
+      </div>
+      <p>Across 27 stable-wind pairs from the NOAA archive, untouched Llama got all 27 wind values right across both tested cutoffs and orders. It got zero complete support choices. The typed lookup got both right in all 27 cases. Each number tests one part of the same retrieval task. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/nhc_frozen_reader_comparison">NOAA benchmark</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/issued_support_lean">Lean derivation</a></p>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="supports.html">← Reading a persistent memory</a><a rel="next" href="evidence.html">Reading the experiments →</a></nav>
     </footer>
@@ -152,6 +172,7 @@
       <a href="#revision-lab">As-of lookup lab</a>
       <a href="#two-clocks">Publication and arrival</a>
       <a href="#source-clock">Commit and publication</a>
+      <a href="#stable-value">Stable values and support</a>
     </nav>
   </aside>
 </div>

@@ -1,0 +1,223 @@
+{
+  "backend": "metal",
+  "comparisons": {
+    "conditional_draws": 8192,
+    "decisions": {
+      "untouched_floor": false
+    },
+    "fixed_block_count": 8,
+    "groups": {
+      "changed": {
+        "strict_joint_both_cutoffs": {
+          "untouched": {
+            "conditional_interval": [
+              0.0,
+              0.0
+            ],
+            "point": 0.0
+          }
+        },
+        "strict_support_both_cutoffs": {
+          "untouched": {
+            "conditional_interval": [
+              0.0,
+              0.0
+            ],
+            "point": 0.0
+          }
+        },
+        "strict_value_both_cutoffs": {
+          "untouched": {
+            "conditional_interval": [
+              0.0,
+              0.0
+            ],
+            "point": 0.0
+          }
+        }
+      },
+      "stable": {
+        "strict_joint_both_cutoffs": {
+          "untouched": {
+            "conditional_interval": [
+              0.0,
+              0.0
+            ],
+            "point": 0.0
+          }
+        },
+        "strict_support_both_cutoffs": {
+          "untouched": {
+            "conditional_interval": [
+              0.0,
+              0.0
+            ],
+            "point": 0.0
+          }
+        },
+        "strict_value_both_cutoffs": {
+          "untouched": {
+            "conditional_interval": [
+              0.7037037037037037,
+              0.9259259259259259
+            ],
+            "point": 0.8148148148148148
+          }
+        }
+      }
+    },
+    "source_units": 27
+  },
+  "model": {
+    "untouched": {
+      "arm": "untouched"
+    }
+  },
+  "runtime": {
+    "untouched": {
+      "chat_enable_thinking": false,
+      "device": "Apple Metal",
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "model_revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "verified_assets_sha256": "523ff7c18ff662cb59d64ab7cc651802afc8d870bcf0f6cfff4f98cb1536a3db"
+    }
+  },
+  "score_seal_sha256": "5d868480ffe91c0e37544d126c725b89d80a5bbc4fa87ba9a1bc13adbef5aa6a",
+  "tables": {
+    "untouched": {
+      "development": {
+        "changed": {
+          "pooled_support_nll": 0.7363858440531039,
+          "pooled_support_point_accuracy": 0.5,
+          "pooled_ties": 0,
+          "pooled_value_nll": 1.0278415751189485,
+          "pooled_value_point_accuracy": 0.5,
+          "raw_choice_accuracy": 0.46875,
+          "raw_ties": 0,
+          "strict_joint_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2
+          },
+          "strict_support_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2
+          },
+          "strict_value_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2
+          },
+          "support_after_order_accuracy": 0.5,
+          "support_before_order_accuracy": 0.5,
+          "wind_value_after_order_accuracy": 0.5,
+          "wind_value_before_order_accuracy": 0.5
+        },
+        "stable": {
+          "pooled_support_nll": 0.8133530294490711,
+          "pooled_support_point_accuracy": 0.375,
+          "pooled_ties": 1,
+          "pooled_value_nll": 0.11301578660783979,
+          "pooled_value_point_accuracy": 1.0,
+          "raw_choice_accuracy": 0.625,
+          "raw_ties": 5,
+          "strict_joint_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2
+          },
+          "strict_support_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2
+          },
+          "strict_value_both_cutoffs": {
+            "accuracy": 1.0,
+            "correct": 2,
+            "n": 2
+          },
+          "support_after_order_accuracy": 0.75,
+          "support_before_order_accuracy": 0.0,
+          "wind_value_after_order_accuracy": 1.0,
+          "wind_value_before_order_accuracy": 1.0
+        }
+      },
+      "test": {
+        "changed": {
+          "pooled_support_nll": 0.7772627132686664,
+          "pooled_support_point_accuracy": 0.5092592592592593,
+          "pooled_ties": 2,
+          "pooled_value_nll": 1.0899607598835606,
+          "pooled_value_point_accuracy": 0.49074074074074076,
+          "raw_choice_accuracy": 0.4861111111111111,
+          "raw_ties": 14,
+          "strict_joint_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 27
+          },
+          "strict_support_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 27
+          },
+          "strict_value_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 27
+          },
+          "support_after_order_accuracy": 0.7222222222222222,
+          "support_before_order_accuracy": 0.2962962962962963,
+          "wind_value_after_order_accuracy": 0.6111111111111112,
+          "wind_value_before_order_accuracy": 0.37037037037037035
+        },
+        "stable": {
+          "pooled_support_nll": 0.8062301888377742,
+          "pooled_support_point_accuracy": 0.48148148148148145,
+          "pooled_ties": 4,
+          "pooled_value_nll": 0.18268134869265326,
+          "pooled_value_point_accuracy": 0.9259259259259259,
+          "raw_choice_accuracy": 0.6805555555555556,
+          "raw_ties": 19,
+          "strict_joint_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 27
+          },
+          "strict_support_both_cutoffs": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 27
+          },
+          "strict_value_both_cutoffs": {
+            "accuracy": 0.8148148148148148,
+            "correct": 22,
+            "n": 27
+          },
+          "support_after_order_accuracy": 0.7222222222222222,
+          "support_before_order_accuracy": 0.24074074074074073,
+          "wind_value_after_order_accuracy": 0.9444444444444444,
+          "wind_value_before_order_accuracy": 0.9074074074074074
+        }
+      }
+    }
+  },
+  "timing": {
+    "untouched": {
+      "development": {
+        "elapsed_seconds": 45.257656291127205,
+        "max_tokens": 568,
+        "min_tokens": 553,
+        "tokens": 35816
+      },
+      "test": {
+        "elapsed_seconds": 470.3795193331316,
+        "max_tokens": 586,
+        "min_tokens": 554,
+        "tokens": 487408
+      }
+    }
+  }
+}
