@@ -1,0 +1,17 @@
+{
+  "protocol": "kam-contractnli-original-pilot-matched-context-feasibility-v1",
+  "scope": "Reconstruct exactly the existing eight publisher-train-only families from pinned prior preparer without opening packets, reviews, or truth. This is a repeated source mechanism check. Hold existing witness and two donor roles fixed. Do not open publisher development or test data, score models, or create review packets.",
+  "original_geometry_preparer_sha256": "aa2f8d91c1f55f4ad425d1b37cdc843dbd0f84f92b11d8ba44239fb40c97ef74",
+  "original_geometry_plan_sha256": "e8f44ad3c73e611c76238fb9550065231c4c5a379635488bb152c4a5ef8d0abb",
+  "train_member_sha256": "dbceb356cd6203b35b27be94a5fa85e499a81c34c42c89ad53060b39f0257ba5",
+  "tokenizer_sha256": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+  "expected_original_publisher_class_counts": {"Entailment": 4, "Contradiction": 4},
+  "expected_original_distinct_hypothesis_pairs": 4,
+  "primary_added_source_tokens": 16,
+  "conditional_sensitivity_added_source_tokens": 8,
+  "fallback_order": "Try the symmetric split first. Then visit each total-preserving nonnegative left and right split by increasing absolute distance from symmetry, trying the smaller left count first on a tie. Use exactly the same coordinate split for all three original roles within each family. A family has different coordinate preferences only as gated by this order. Run +8 independently on all eight original units only if +16 lacks total coverage.",
+  "source_projection": "Extend using the original whole-document tokenizer offsets. A positive left or right addition uses the outer position of the new token interval. A zero addition preserves that endpoint of the original exact substring. The expanded source substring must contain the original exactly, map back to the intended full-document token interval, and re-encode in isolation to original width plus the declared total.",
+  "word_boundary": "Reject endpoints between two Unicode word characters. Alphanumeric characters, Unicode combining marks, and underscore count as word characters. Treat common apostrophes and hyphens as word-internal when they have word characters on both sides.",
+  "physical_constraints": "All three exact expanded intervals must be pairwise disjoint in characters and source tokens, and their exact text hashes must differ. Either donor intersecting the official evidence character or token interval of any publisher annotation in the original document invalidates that split. Keep original witness, donors, hypotheses, and family identities fixed.",
+  "diagnostics": "Report feasibility by class without case IDs, shared hypothesis-pair count, symmetric and deterministic fallback, global-identical-split availability, failure categories across probes and blocked units, and post-expansion retention of the original 32-token witness-to-donor gap as a diagnostic only. Count neighboring official annotation spans reached by the witness separately. Use aggregate counts and pins. Exact width and geometric availability do not establish contextual necessity, sufficiency, or irrelevance."
+}

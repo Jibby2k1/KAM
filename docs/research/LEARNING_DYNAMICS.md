@@ -45,17 +45,17 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00 | Instrumentation, estimated arithmetic and CUDA launch audit complete | CUDA graphs sped up both readers. The learned bank still took 2.12× the widened decoder time under graph replay. |
 | LD01 | Four-skill acquisition complete, six-skill replication submitted | The original learned-bank association missed the transfer gate. The new battery adds hidden-regime inference and unseen-function regression. |
 | LD02 | Stationary and four-skill causal replays complete | Predictive directions affected delayed copy in both architectures. Matching perturbation size across models preserved the effect and reversed the relative ordering at aligned width 80. |
-| LD03 | Coverage and reversal complete, fixed-coverage exposure extension underway | Broader unordered-pair coverage restored delayed generalization. The new fits test whether wider exposure in updates changes that conclusion. |
+| LD03 | Coverage and reversal complete, exposure extension receipts verified | Broader unordered-pair coverage restored delayed generalization. All 24 fixed-coverage 120K-update fits passed integrity verification. Numeric outcomes are held on HiPerGator. |
 | LD04 | Rotary transfer, fresh replication and placement mechanism complete | Both readers show a middle-distance retrieval trough. The phase effect localizes to final-query attention in the second layer on these prompts. |
 | LD05 | Span audit and Q/K factorial complete | The active value span retained 15–23% of a linear reference's energy. Matched Q/K nonlinearity missed the association gate and the local tangent substitution had little effect. |
 | LD06 | Rank and causal replay checks complete | Task routing differentiated. Preferred-support deletion and bank disabling had small effects, including on the independent rotary copy and distant association panels. |
 | LD07 | Gate and warm-up interventions complete | Dense warm-up opened gradient access to more support rows. The causal bank-utility gate missed. |
 | LD08 | Exact stationary and mixed-skill probes complete | Predictive-Fisher directions were more sensitive than equal-size random directions in both readers. The task loss changes were small. |
-| LD09 | One-step and sequential comparisons complete | Learned-bank old-skill loss increased slightly more under blocked training. The proposed forgetting advantage missed. |
-| LD10 | Local geometry and matched optimizer comparison complete | The RAdam interaction missed the crossed seed-and-episode interval and seed-direction criteria. |
+| LD09 | Interference and fixed-capacity isolation tested | The learned bank missed its original forgetting advantage. Exact value and optimizer-state freezing preserved a fixed generated read. Natural ownership is still in source qualification. |
+| LD10 | Matched optimizer comparisons and fixed-read convergence completed | The RAdam interaction missed its criteria. Scoped Lean certificates explain route stability for monotone and oscillating fixed-read trajectories. |
 | LD11 | Ordering and positional comparisons complete | Replay reduced in-width loss for both readers. Rotary training restored width transfer on delayed copy. |
-| LD12 | Natural execution, qualifier stress and online backoff assessed | Exact typed lookup recovered qualified known addresses. On synthetic regimes, a causal backoff meets both adaptation and retention thresholds. |
-| LD13 | Two full corpora and standard suites complete, claim ledger verified | Linear and eight-position dot passed on both corpora. The ledger separates measured claims and outstanding tests across LD00–LD13. |
+| LD12 | Natural typed execution, source capacity and online backoff assessed | Exact typed lookup recovered qualified known addresses. Six signed source blocks qualify for paired revision construction. Temporal alias ambiguity and native end-to-end efficacy remain open. |
+| LD13 | Standard scores and independent systems checks recorded | Linear and eight-position dot passed on both corpora. Scoped exact retrieval optimizations reduce Metal cache-build and CPU ranking costs. The claim ledger tracks broader tests still needed. |
 
 | Experiment | Run identity | Decision |
 |---|---|---|
@@ -191,9 +191,14 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06/LD12-E058 | Independent registry source options for typed aliases | MDN development releases yield zero changing multi-owner typed aliases. GLEIF dated metadata qualifies archive discovery and leaves issuer provenance and bytes unresolved. |
 | LD05/LD12-E059 | Frozen GTR on shared-store opposing cues | Dense recovered 58/81 and 51/80 strict pairs, versus lexical 21/81 and 35/80. Transfer gain shrank on the later development block. |
 | LD05/LD13-E060 | Preserve ordered ties with partial corpus ranking | Zero mismatches on 1,494 generated comparisons and 652 signed-development requests. Complete CPU ranking after query encoding saved 18.5–20.1%. |
+| LD05/LD13-E061 | Discovery-selected lexical-to-dense cascade | The later call rate fell to 31.9% and strict success to 45/80, below the locked five-point retention margin. |
+| LD06/LD12-E062 | Wikimedia revision metadata feasibility | Ten of twelve pages supplied complete date pairs, with seven source-byte changes. The later block missed its completeness floor. |
+| LD05/LD13-E063 | Generated ranking crossover and constant-score guard | Size-aware dispatch matched 2,292 ordered outputs. The revised constant-score guard removed the observed all-tie slowdown under the fixed grid. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
+| LD09-E007 | ContractNLI donor qualifier exclusion | Matching exact donor padding retains 413 of 667 rows and supplies only three contradiction replacements. |
+| LD09-E008 | ContractNLI matched context geometry | Both added-context doses retained seven of eight families, leaving three complete entailment–contradiction strata. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -206,6 +211,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E004 | Eighteen pinned CPU checkpoint replays | Fresh paired batches measured gradient noise and same-input route turnover. |
 | LD10-E005 | Fixed-read least-squares convergence and affine route certificate | Eleven Lean theorems verify exact contraction and the finite-horizon support certificate under a nonoscillating gradient step. |
 | LD10-E006 | Independent generated trajectory checks | Exact endpoint tests classified all 288 nonoscillating cases. An unchecked endpoint rule falsely certified 75 oscillating cells. |
+| LD10-E007 | Lean signed-step extension | Steps zero and one exactly certify strict all-time affine separation under the specified nonpositive residual shrink factor. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -1708,7 +1714,7 @@ The local GPU encoded **4,405** unique candidate texts in **25.04 s**. Across cu
 
 ## LD05/LD13-E060 · Use a partial rank that preserves exact cutoff ties
 
-Partition once to get the kth score, take every higher row, fill any remaining capacity with the earliest tied rows, and stably order only the result. Exact ordered outputs matched stable full sorting on all **1,494** generated checks. Naive partition followed by sorting only its selected rows disagreed on **373**. The checks span empty and full requests, concentrated ties, standard dense scores and populations up to 100,000. [Generated tie and timing fixture](../../results/general_benchmarks_evidence_loss/ld-exact-partial-corpus-rank-generated.json)
+Partition once to get the kth score, take every higher row, fill any remaining capacity with the earliest tied rows, and stably order only the result. Exact ordered outputs matched stable full sorting on all **1,494** generated checks. Naive partition followed by sorting only its selected rows disagreed on **373**. The checks span empty and full requests, concentrated ties, standard dense scores and populations up to 100,000. [Generated tie and timing fixture](../../results/general_benchmarks_evidence_loss/ld-exact-partial-corpus-rank-generated.json) Lean proves that a valid cutoff and ordinal tie fill construct the unique stable top set, whose stable order equals the full-sort prefix. [Stable cutoff construction and compiler audit](../../scripts/replay_inputs/stable_cutoff_selection/README.md)
 
 With actual signed development candidate inventories and the same CPU dot scores and base rankings, both dense and hybrid returned exactly the same ordered top 128 on all **652** requests. Final dense selection saved **88.6–89.1%**, and final hybrid given both base ranks saved **84.7–86.4%**. The complete hybrid ranking after query encoding saved **20.1%** and **18.5%** across the two cutoffs, including lexical scoring, dot products and base sorting. Query encoding and serving overhead are distinct. [Frozen parity and paired timings](../../scripts/replay_inputs/debian_exact_partial_rank/README.md)
 
@@ -1717,3 +1723,41 @@ With actual signed development candidate inventories and the same CPU dot scores
 On the publisher training member, select **eight** disjoint families with entailment and contradiction matched on four hypotheses and fixed token-width bands. Give two separately tasked assistant reviewers the same 24 excerpts in independent blinded orders. Each family has one source witness and two equal-length donors. Use a fixed relevance rubric and match the votes only after both are sealed. [Frozen local screen](../../scripts/replay_inputs/contractnli_blind_local_pilot/README.md)
 
 Both reviewers recovered the publisher direction for **3/8** witnesses and deemed **7/16** donors irrelevant. One family passed both donor checks, and **0/8** passed all three checks together. Tag agreement was **19/24**. This small isolated-excerpt study shows that source geometry alone leaves witness sufficiency and donor irrelevance unresolved. The reviewers share an assistant model family, and neither human experts nor contextual review entered these results. The publisher development and test members remain unopened. [Count-only outcome](../../results/general_benchmarks_evidence_loss/ld-contractnli-blind-semantic-local-pilot.json)
+
+
+## LD10-E007 · Certify all affine margins from the first oscillating step
+
+For the fixed least-squares read with residual factor \(q=1-\eta\lVert a
+Vert^2\) in \([-1,0]\), all powers \(q^t\) lie between \(q\) and one. Both ends occur at steps one and zero, respectively. The fixed path therefore stays within the segment reached by its first step. Lean proves that every affine selected-versus-omitted margin is strict at all times exactly when the initial and first-step margins are strict. When the selected branch implements the fixed update, the realized routed trajectory follows that certificate at every step. [Six warning-as-error Lean theorems and audit](../../scripts/replay_inputs/fixed_read_signed_step/README.md)
+
+The certificate includes \(q=-1\), which can keep the selected set fixed under a noncontracting residual. Strict convergence holds only in the open contraction interval. The result covers one scalar objective repeated with fixed read weights, affine scores and plain gradient descent.
+
+## LD09-E007 · Check how many ContractNLI donors survive a conservative qualifier screen
+
+Exclude all eight previous pilot families. Veto literal markers for source definitions, scope, qualifications, exceptions and cross-references. The rule flagged **329/1,334** donor excerpts in **269/667** otherwise eligible rows. Matching both original donor padding counts retains **413** rows, including **398** unchanged and **15** replacements. Only **three** replacement rows carry contradiction, below the planned four before family deduplication. [Count-only qualification and exact replay](../../scripts/replay_inputs/contractnli_donor_screen_census/README.md)
+
+Allowing any original borrowed context up to eight tokens retains **555** rows in a separate sensitivity. The different padding can affect the comparison. The literal screen provides an exclusion rule. Detecting semantic irrelevance and qualifying witnesses still require independent review of the actual assembled inputs.
+
+
+## LD05/LD13-E061 · Rerank only when lexical matchers disagree
+
+Select a cheap inference rule using the discovery block alone. At the 50% budget, the selected rule calls GTR only when the BM25 and trigram winners disagree. It used **140/324** dense calls and solved **48/81** strict pairs early. On the later block, the lock used **102/320** dense calls, or **31.9%**, and solved **45/80**, versus lexical **35/80** and all-GTR **51/80**. The **−7.5-point** dense comparison missed the five-point retention margin. The conditional paired interval was **[−11.1, 0.0]**. [Locked criteria, exact replay and full budget frontier](../../scripts/replay_inputs/debian_balanced_lexical_gtr_cascade/README.md)
+
+One of the 21 reference dependence groups contained **46** of the 80 pairs. Leaving it out reduced the GTR deficit to **5.9 points** and the gain over lexical to **2.9 points**. Median component timings from the earlier device run give a **6.31 vs 18.30 ms** cascade versus dense proxy. No fresh end-to-end serving latency entered that estimate. A label-aware oracle could solve **58/80** using the two archived prediction streams at the call cap. Its labels are unavailable at inference. [Sensitivity and resource calculation](../../results/general_benchmarks_evidence_loss/ld-debian-balanced-lexical-gtr-cascade-component-sensitivity.json)
+
+## LD06/LD12-E062 · Qualify dated Wikipedia disambiguation revisions by metadata
+
+Freeze 12 unique main-namespace disambiguation pages and alternate six into each of two disjoint date ranges. Request only the last source revision ID, timestamp, size and hash at each cutoff. All **24** small requests completed. The 2020–2022 range produced **6/6** complete pairs and **five** byte changes. The 2023–2025 range produced **4/6** complete pairs and **two** byte changes. The latter missed the required **five** complete pairs. Source changes do not establish link-membership changes. No article content was requested. [Registered limit, verified metadata and follow-up design](../../scripts/replay_inputs/wikimedia_disambiguation_metadata/README.md)
+
+## LD09-E008 · Check context expansion on the original blinded pilot families
+
+Try equal exact additions of 16 and eight original neighboring tokens within each witness and both donors in the eight original training families. The source screen preserves character boundaries, independent tokenized widths and donor separation from every annotated witness. Each dose passed **7/8** families and **three** complete entailment–contradiction hypothesis pairs. An expanded donor from the excluded contradiction family overlapped at least one publisher evidence span under every allowed split. [Frozen geometry screen and aggregate](../../scripts/replay_inputs/contractnli_matched_context_census/README.md)
+
+At each dose, **three of seven** eligible witnesses also touch a second annotated span. That can change what evidence the witness supplies. The follow-up stopped at geometry. A fresh roster that jointly qualifies all roles before blind review can test whether common context improves witness sufficiency. The original blinded estimates remain tied to the isolated excerpt format.
+
+
+## LD05/LD13-E063 · Choose full or partial ranking by workload size
+
+In generated timing calibration, select partial ranking at candidate counts of at least **512** and selected fractions of at most **one half**. A fresh data seed matched all **2,292** ordered outputs. The geometric mean wall ratio on fine and quantized scores was **0.437** against full sorting, and the worst narrow-store 127-entry ratio was **1.013**. A separate all-equal stress case reached **3.746×** the full-sort time. [Frozen dispatch replay](../../scripts/replay_inputs/rank_dispatch_crossover/README.md)
+
+Checking three score positions followed by an exact all-equal reduction preserved ordering, but the first reduction missed the stress timing limit. A new independent run used an exact zero count of unequal scores before returning the earliest ordinal prefix. It matched all **1,026** ordered checks including adversarial probe coincidences, reduced the observed worst all-tie time to **0.771×** the full-sort reference, and cost **1.6%** on the typical partial-path geometric mean. This is CPU operator timing on a fixed generated size and score grid. [Confirmed all-tie repair](../../results/general_benchmarks_evidence_loss/ld-stable-rank-all-tie-guard.json)

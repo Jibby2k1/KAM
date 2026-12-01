@@ -1,0 +1,17 @@
+{
+  "protocol": "kam-wikimedia-disambiguation-metadata-feasibility-v1",
+  "input": "Existing bounded official Category:Disambiguation pages categorymembers output in category.json, 25 main-namespace rows in returned alphabetical order beginning at M. No new category enumeration.",
+  "input_sha256": "7640e1a95202968a0a71162946ec82c4a70ebb749f9e565ab7b911623f3a0cb5",
+  "sample": "Use exactly the first 12 returned rows without screening or replacement. Require distinct stable page IDs and main namespace. Assign odd one-based ordinals to the early dates and even positions to the late dates, for six in each. Request each page's old then new endpoint before the next page. The category order and cutoff dates fix the entire request plan.",
+  "cohorts": {"early":["2020-01-01T00:00:00Z","2022-01-01T00:00:00Z"],"late":["2023-01-01T00:00:00Z","2025-01-01T00:00:00Z"]},
+  "api": "https://en.wikipedia.org/w/api.php",
+  "fixed_params": {"action":"query","prop":"revisions","rvlimit":"1","rvdir":"older","rvprop":"ids|timestamp|size|sha1","format":"json","formatversion":"2","maxlag":"5"},
+  "per_request_params": "Single numeric pageids value and UTC rvstart cutoff only. Exact last-at-or-before per the official API. Ignore any continuation. No redirects or external endpoint changes.",
+  "user_agent": "KAMTemporalAliasResearchBot/0.1 (https://github.com/Jibby2k1/KAM)",
+  "pacing": {"sequential":true,"min_seconds_from_previous_request_end":2.05,"maximum_attempts":24,"timeout_seconds":10,"wire_and_decoded_response_caps_bytes":8192,"combined_wire_cap_bytes":131072,"combined_decoded_cap_bytes":131072},
+  "stop": "Stop on any HTTP refusal, rate limit, retry or lag instruction, redirect, unrecognized API warning/error, unexpected scope/schema, cap breach, or transport failure. No retry or fallback endpoint. Missing, no in-window revision, or hidden informative fields are explicit incomplete rows, not substituted pages.",
+  "emit": "Count-only aggregates and scope/commitment metadata. Never persist or print response bodies, page titles/IDs, revision IDs/hashes/timestamps or per-page data. No requested or parsed content, user, editor, revision comments or model output.",
+  "checks": "Exact stable page identity when returned, namespace 0, at most one revision, UTC timestamp at or before cutoff, valid ID/parent ID/size/hash, and date-pair ordering. Count complete pairs, observed revision change, changed visible SHA1, changed revision sizes, and same-revision invariant. An API hash change is only a source-byte-change proxy.",
+  "advance_gate": "For source review only, require at least five complete metadata pairs and two pairs with differing visible SHA1 in each six-page cohort, full 24-attempt completion, and no scope/cap failures. This does not show that direct disambiguation link membership changed or label any aliases. Content requests require a distinct reviewed scope.",
+  "guidance": ["https://www.mediawiki.org/wiki/API:Revisions","https://www.mediawiki.org/wiki/API:Etiquette","https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy","https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits","https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_API_Usage_Guidelines/en"]
+}

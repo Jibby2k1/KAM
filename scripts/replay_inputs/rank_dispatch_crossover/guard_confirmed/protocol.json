@@ -1,0 +1,7 @@
+{
+  "criteria": "Geometric mean all-equal time \u2264 full sort and \u22641.1x its worst tested cell. Geometric mean fine and discrete time \u2264 original partial dispatch \u00d71.05. No gate built from data-bearing scores, trained models or user input.",
+  "method": "Check three probe positions, then require zero mismatching scores using count_nonzero before returning the ordinal prefix. Preserve all previous routing thresholds and comparators.",
+  "protocol": "rank-dispatch-constant-key-guard-count-v2",
+  "reason": "The original NumPy all reduction missed the worst all-equal timing bound on the 512-wide cells. Test the cheaper exact nonzero count with an independently seeded generated input under the same criteria.",
+  "verification": "Fixed fresh seeds, fine, discrete, all-equal, and poisoned probe positions whose three probe values match but fourth differs. Match full stable sort on all generated outputs. Require handling signed zero and empty probes without misordering."
+}

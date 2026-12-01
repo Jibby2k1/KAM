@@ -1,0 +1,7 @@
+{
+  "protocol": "stable-rank-workload-crossover-v1",
+  "reason": "The exact partial selector was fast for about 37,400 rows. Determine where it is preferable to full sorting on the rank-one and wide-cutoff workloads used by KAM source experiments.",
+  "design": "One CPU thread. Measure fine score, discrete near ties, and all-equal cases for explicit size/depth grid. Use separate fixed generation seed for calibration and confirmation. Every planned candidate must match ordered full sort exactly.",
+  "policy_selection": "Compare native full sorting with a dispatch using only minimum candidate count and maximum selected fraction from the fixed grid. Select by mean elapsed ratio across calibration fine and discrete workloads, with all-equal as separate stress. Seal the selected rule before generating confirmation rows.",
+  "confirmation": "Report held-out timing by width, depth and score distribution, matched accuracy, geometric mean relative wall and worst observed regression. Adoption requires mean at least 10% savings on fine/discrete and no >10% slowdown at n=127 (writer stores). All-equal costs are reported separately. CPU rank-only, no labels or device/model launch time."
+}

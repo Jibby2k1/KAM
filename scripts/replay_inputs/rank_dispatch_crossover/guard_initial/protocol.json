@@ -1,0 +1,7 @@
+{
+  "protocol": "rank-dispatch-constant-key-guard-v1",
+  "reason": "The held-out adaptive rank policy improved normal rows but was up to 3.75x slower for the distinct all-equal stress scope. Retain the frozen n>=512 and k/n<=0.5 dispatch, and test whether a fast exact constant-score check eliminates the stress regression.",
+  "method": "At qualifying dimensions compare first, middle and last scores. If all three match, explicitly confirm every score equals the first before returning original-order prefix. Otherwise use the existing exact partial-selection function. The reference remains full stable sort.",
+  "verification": "Fixed fresh seeds, fine, discrete, all-equal, and poisoned probe positions whose three probe values match but fourth differs. Match full stable sort on all generated outputs. Require handling signed zero and empty probes without misordering.",
+  "criteria": "Geometric mean all-equal time ≤ full sort and ≤1.1x its worst tested cell. Geometric mean fine and discrete time ≤ original partial dispatch ×1.05. No gate built from data-bearing scores, trained models or user input."
+}
