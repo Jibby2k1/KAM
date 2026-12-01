@@ -1,0 +1,26 @@
+{
+  "protocol": "kam-erst-source-locked-reader-fixture-v1",
+  "purpose": "Private inference-format and exact source mask feasibility. The fixture has no fitted model, model scores, or blind answers.",
+  "source_audit": {
+    "protocol_sha256": "538c87218e61327547a9d02793bde0988f94a3771ee604c0c53f50697908a515",
+    "aggregate_sha256": "b81268a0e4c87f443d4c6cfd7d7e0fc6d1e59296463ae88d7d56c9ea4355b790",
+    "matching_witness_sha256": "7ff8280a5c03296e1bad3a6b6dfcd4d7b3c9fcda83a8ff2b6b010a8333411944",
+    "expected_natural_pairs": 12,
+    "expected_sources": 24,
+    "official_fold": "train"
+  },
+  "author_coordinate_source": {
+    "rstweb_commit": "a0b3b8686516b720fe652fd8f1650802ac7d9cfa",
+    "rstweb_structure_code": "https://github.com/amir-zeldes/rstweb/blob/a0b3b8686516b720fe652fd8f1650802ac7d9cfa/structure.py#L234-L269",
+    "rstweb_structure_git_blob": "6ed61af67d8996485723a1012bf11107059a9bfe",
+    "token_rule": "Numeric EDU order, edge-preserving released text, each stripped native EDU split on ASCII space, 1-based document-global token coordinates. Require flattened tokens and EDU-native tokens to be exactly equal after source-coordinate slicing. Reject ambiguous whitespace, malformed positive coordinates, and any marker set that crosses outside the two exact candidate EDUs. Fold roster and protocol require no additional data requests."
+  },
+  "questions_in_semantic_order": {
+    "cause": ["Which span gives the cause?", "Which span gives the result?"],
+    "condition": ["Which span states the condition?", "Which span states what depends on that condition?"],
+    "evidence": ["Which span provides supporting evidence?", "Which span expresses the claim being supported?"]
+  },
+  "visible_tile": "For each selected source item, present each complementary role query in exactly two exchanged candidate layouts. Choose base layout with a fixed hash of anonymous item key. All 12 registered natural-order pairs and 24 source units stay intact. Query text and literal original two EDU strings are the only semantic reader fields; use an opaque row join ID.",
+  "mask_tile": "Mask every token of all attached genuine type=dm annotation records on the selected primary satellite edge when all coordinates are unique within each marker, in strictly increasing order, positive document-global, lie in the two displayed native EDUs, and recover the publisher lexical subtype. The subtype comparison uses NFKC/casefold/delimiters and does not configure lexeme lists. An explicit non-gold machine status disqualifies a marker; historical signals without status retain distinct status. Exclude the entire masked view for the item if any selected attached marker cannot be verified. Use [MASK] per source token with no guarantee about model tokenizer lengths. Keep the visible tile unchanged for every item, and report both per-item mask availability and complete opposite-native-order mask pair counts. Do not choose new source items based on markers.",
+  "private_roles": "Native label, article and geometry IDs, target slot, native order, absolute token coordinates and mask disposition live in a physically separate private labels file. The reader IDs do not contain raw source identifiers. No text, row IDs, labels, or source coordinates may appear in published receipts."
+}

@@ -1,0 +1,36 @@
+{
+  "protocol": "kam-erst-blind-lexical-marker-diagnostic-v1",
+  "source_reader_receipt_sha256": "b4b4b7fcced26ffc3431334563a04a1d3b1dd0d1fd3b08c2357ef5b8802e75c6",
+  "source_lexical_subtype_miss_sha256": "86b0e9d267d2de36de50663b97414036595baf638e14eba3c8212c142c8a3ae0",
+  "input_digests": {
+    "visible": "3e35a66181d8c475a603c89352cf335bae30f2939cde9679d801a2bc2047a60e",
+    "masked": "f8253c87a45be1bdfe98d6ca2ef08fe1de520c0c3ea8595cf9fc4d81f0ad7270",
+    "identity": "8a9264c816c8bcf71d727b4dd8c6354b289a72fa8c6be4e1c851eff224b60954"
+  },
+  "held_scorer_labels_digest": "f3ba38f2587530c96c91d69bc426f434881153f1dd0148ca750a626829a3c84b",
+  "phase_rule": "Freeze this protocol, both scripts, and generated fixtures before any production reader row is accessed by scoring code. Produce predictions from only the three reader input files, with no labels, archive paths, folds, source coordinates, or native ordering. Seal all prediction files and expected counts before any scorekeeper label file read. Author original development and test partitions remain untouched. All three reader files are reuse of the locked source-qualified publisher-training sample.",
+  "questions_and_canonical_roles": {
+    "cause": ["Which span gives the cause?", "Which span gives the result?"],
+    "condition": ["Which span states the condition?", "Which span states what depends on that condition?"],
+    "evidence": ["Which span provides supporting evidence?", "Which span expresses the claim being supported?"]
+  },
+  "candidate_pool_bm25": {"k1": 1.2, "b": 0.75, "idf": "log1p((2 - df + 0.5)/(df + 0.5)), calculated from the two presented spans only", "tokenization": "NFKC casefold, unicode word runs; remove exact [MASK] placeholders before tokenization", "stop_words": ["which", "span", "the", "a", "an", "what", "that", "on", "of", "is", "being"], "ties": "abstain when absolute score difference <= 1e-12"},
+  "frozen_marker_rule": {
+    "definition": "Match frozen cue token sequences beginning at the first five words of either displayed span. [MASK] occupies a position but is opaque and cannot join tokens across its original location. Ignore strict contained phrase hits when a longer frozen cue overlaps at the same word interval. A positive-role cue designates its span as the canonical role; a complement cue designates the other span as the canonical role. Choose only if all nonempty cue votes agree; conflicting or absent votes abstain. For the complement query invert the designated slot. Native labels and source markers are hidden from the rule.",
+    "cause": {
+      "canonical": ["because", "since", "given that", "seeing that", "due to"],
+      "complement": ["as a result", "therefore", "consequently", "so", "thus", "hence"]
+    },
+    "condition": {
+      "canonical": ["if", "unless", "provided that", "assuming that", "as long as", "on condition that", "only if"],
+      "complement": ["then", "otherwise", "in that case"]
+    },
+    "evidence": {
+      "canonical": ["for example", "for instance", "according to", "as evidenced by", "because"],
+      "complement": ["therefore", "hence", "we conclude", "this suggests", "these results suggest"]
+    }
+  },
+  "fixed_native_order_controls": "Since original document offsets are not inference-visible, evaluate native-earlier and native-later as scorer-side oracle controls only. Each names the earlier or later exact native EDU as the canonical role and inverts the policy for the complement. Do not confuse those controls with candidate-slot positions or apply them to blind input text.",
+  "metrics": "Exact presentation accuracy and coverage, exact single-source tile accuracy and coverage (both roles and both display orders), and exact complete same-relation natural-order pair accuracy and coverage (both sources and both roles and both orders). Inclusion in the pair denominator requires both complete four-row source tiles. Any abstain fails strict accuracy. Also report accuracy on answered or fully covered units, with null for empty denominator. Report all and by relation. Report marker-mask minus visible paired changes for the same 17 maskable sources and separately the five complete opposite-order pairs; exact identity control requires same blind predictions as visible for all seven unchanged sources. Use descriptive paired counts with no new fitted or generalization inference.",
+  "public_output_scope": "Scope and metrics only. Never expose texts, row IDs, source IDs, label rows, coordinates, or raw score files. No model API, new acquisition or GPU."
+}

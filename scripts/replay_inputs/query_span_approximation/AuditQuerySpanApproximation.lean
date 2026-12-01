@@ -1,0 +1,15 @@
+import QuerySpanApproximation
+
+#print axioms KAM.QuerySpanApproximation.projected_decomposition
+#print axioms KAM.QuerySpanApproximation.projected_rowwise_bound
+#print axioms KAM.QuerySpanApproximation.projected_l1_bound
+#print axioms KAM.QuerySpanApproximation.projected_l2_bound
+#print axioms KAM.QuerySpanApproximation.operator_controls_residual
+#print axioms KAM.QuerySpanApproximation.projected_l2_operator_bound
+#print axioms KAM.QuerySpanApproximation.orthonormal_synthesis_leverage
+#print axioms KAM.QuerySpanApproximation.near_collinear_synthesis
+#print axioms KAM.QuerySpanApproximation.near_collinear_coefficients_unique
+#print axioms KAM.QuerySpanApproximation.near_collinear_norm_one_witness
+#print axioms KAM.QuerySpanApproximation.near_collinear_l1_leverage
+#print axioms KAM.QuerySpanApproximation.near_collinear_l2_leverage_squared
+#print axioms KAM.QuerySpanApproximation.independent_residual_budget_attains

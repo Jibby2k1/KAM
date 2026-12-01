@@ -229,6 +229,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD06-E093 | Query-span intervention on frozen natural fits | Held-out relation features put 43–63% of energy outside the fit span. Removing the descriptor raises strict EM to 43.15% affine and 43.62% both-SiLU on the reused panel. |
 | LD05/LD13-E094 | Explicit semantic role prompts on generated canaries | Pooled pair scores are 0/10 generic, 2/10 explicit role and 1/10 complete assignment. All fixed prompts miss the generated gate. |
 | LD05/LD13-E095 | Human eRST source with article-disjoint opposite roles | Twelve pairs across cause, condition and evidence qualify. Marker-free condition cannot reach the four-pair family floor. |
+| LD05/LD06-E096 | Matched semantic query, shuffled descriptor and constant refits | Semantic affine gains 0.50 points with an interval spanning zero. Refitted constant query reaches 45.64% on the reused panel. |
+| LD05/LD13-E097 | Blinded human eRST marker diagnostic | Fixed marker rules solve 3/12 literal pairs and 0/5 fully masked pairs. All seven unchanged source controls preserve scores. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -258,6 +260,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E016 | Orientation recovery from fixed known-sign controls | Arbitrarily many unanchored repeats leave sign ambiguous. A strict majority bounded by its pointwise margins identifies the orientation with arbitrary dependence. |
 | LD10-E017 | Positive scaling and logistic loss | Lean verifies exact rank invariance and loss convexity. A two-observation counterexample gives strictly lower NLL at lower accuracy. |
 | LD10-E018 | Training-query span identifiability | Lean proves exactly where the unrestricted first-layer output is determined, sharp off-span nonuniqueness, a norm bound, and a diagonal-preconditioner example. |
+| LD10-E019 | Approximate training-span transfer | Lean isolates coefficient leverage from uncovered query error. Exact near-collinear fit changes can be arbitrarily small while an in-span test changes by one. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -2161,3 +2164,19 @@ On ten generated opposite-order pairs, the generic prompt scores **0/10** comple
 ## LD05/LD13-E095 · Qualify span-role pairs with human eRST annotations
 
 Inspect the pinned, license-qualified author training documents across four genres. From **47** article-disjoint texts and **694** primary annotations in four fixed edge labels, **329** exact two-EDU cases survive. Require each comparison to share its native grouped relation and genre, use opposite role order and use distinct articles throughout. The frozen panel has **12** pairs across **24** distinct articles. The larger joint exact capacity is **21** pairs. Condition's no-marker portion allows at most **three** pairs, below the four-per-family gate. This qualifies natural discourse partners and leaves a broad marker-independent panel open. [Licensing, source-only exact packing and dependence](../../scripts/replay_inputs/erst_discourse_role_source/erst/README.md)
+
+## LD05/LD06-E096 · Compare semantic, permuted, and constant query features
+
+Keep all candidate features, supervision, model shapes and seeds fixed. Refit the same four activation arms with a frozen GTR relation vector projected to the original signed-hashing size, a permutation of those vectors, and a constant. The primary affine semantic change is **+0.50 points [−0.73, +1.75]**, with three of five seed gains. Uncovered descriptor energy drops **4.58 points**, below the ten-point threshold. The affine comparison misses the accuracy and geometry gates. Semantic query and key SiLU reach **42.41%**, against **42.09%** for semantic affine. These are repeated-panel results. [Fixed input checks, paired refits, and development selections](../../scripts/replay_inputs/fewrel_role_transfer/semantic_query/README.md)
+
+The permuted affine control reaches **44.07%** and the refitted constant **45.64%**, compared with **41.59%** for the original hashing. Development-scaled NLL is **0.62778** for the constant and **0.64963** for hashing. A constant leaves all local sentence context unchanged and has one-dimensional query support. The interpretation to test on another qualified source is whether the evidence-side features carry the transferable role information in this setting.
+
+## LD10-E019 · Bound in-span error by the fit-query coefficients
+
+For a projected test query represented as a combination of fit queries, use each coefficient to weight its measured fit-output perturbation. The sum plus the operator bound times the uncovered query norm bounds total first-layer change. The coefficient norm gives a common Cauchy bound. With orthonormal fit queries, coefficient norm equals projected query norm. In the checked example, the nearly collinear fit vectors $(1,\varepsilon)$ and $(1,-\varepsilon)$ change by magnitude $\varepsilon$ while the in-span test $(0,1)$ changes by one under a norm-one map. This distinguishes query coverage from conditioning. [Thirteen exact finite-dimensional Lean statements](../../scripts/replay_inputs/query_span_approximation/README.md)
+
+## LD05/LD13-E097 · Remove only publisher gold evidence markers
+
+Materialize 24 distinct eRST source items into **96** literal presentations and separate target slots. The source annotation provides generic discourse-marker categories with exact word coordinates. The earlier lexical-subtype gate returns zero. A separately locked gold-coordinate edit replaces only marked tokens in 17 source items, yielding **68** masked presentations and seven unchanged identity controls. Only five opposite-order pairs are maskable on both original sources, and none of those are evidence pairs. [Source and edit alignment](../../scripts/replay_inputs/erst_role_reader_source/README.md)
+
+Seal marker-rule and lexical scores before using target slots. Fixed marker rules recover **3/12** literal pairs, all from condition. They recover **9/17** matched source items before masking and **0/17** after. Complete matched pair recovery changes **3/5 → 0/5**. Query-to-span BM25 abstains on all presentations. Oracle native-position rules recover half the individual items and zero strict pairs. All 28 presentations of the seven no-marker cases reproduce their scores. This test attributes the fixed rule's performance to the removed gold-marked words in the selected corpus. [Blind model-free diagnostic](../../scripts/replay_inputs/erst_blind_diagnostic/README.md)
