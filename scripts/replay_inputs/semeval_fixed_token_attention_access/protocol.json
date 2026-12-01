@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "study": "Matched explicit causal Boolean key masks for fixed-token SemEval attention access",
+  "prior_v1_protocol_sha256": "9899ac7c7679b848f7c678823ab11a39744b55eafcb6ff0b2671c091fa1a4650",
+  "prior_v1_runner_sha256": "983802236f7a58c101fdba098629a37a51d280016c231df09662d6c9b85ec764",
+  "reader_input_sha256": "19f938ecf67e910ce4d21940e8b0bd29d03627afcf469faa0df5294c7c277719",
+  "labels_sha256": "274362d47db946bbf8373dd4e49dfbf94787cdada178b7e7888a382975a7e11e",
+  "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "model_revision": "uf-hpg-2024-04-19",
+  "registered_model_pin_sha256": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+  "stock_reader_sha256": "e3a4650dd67082b73b7e1672d4e0b64ad1afcb6bfe6780a1ac7fc497c767b1b6",
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0",
+    "tokenizers": "0.22.2"
+  },
+  "transformers_source_sha256": {
+    "masking_utils.py": "5f48e428ea02d1b6008acb45c147fcdb4eba89deea69627744662aa05da1b9f2",
+    "integrations/sdpa_attention.py": "4480b6e7ca0ba8ff2bbbb09ee7d49cd9a9f7323b7d0387e8ec1cdc16697a5044"
+  },
+  "device": "One HiPerGator RTX PRO 6000 on Joel Harley",
+  "source": "All 48 pairs from the frozen SemEval-2010 training-subset reader trial. Four fixed families, 12 pairs each. Both sources per pair, two role views and two option orders per source.",
+  "treatments": {
+    "stock_ordinary": "Run the inherited unmodified stock Reader.forward for every quartet, retaining the original 2D mask and default uncompressed absolute positions.",
+    "explicit_ordinary": "Use an explicit contiguous Bx1xTxT Boolean mask. Entry [b,0,q,k] is True exactly when k <= q and k < the real row length. All rows retain original tokens and physical positions.",
+    "explicit_hidden": "Same exact input IDs, positions, dtype, batch, mask shape and strides as explicit_ordinary. Intersect the Boolean mask with key visibility for tokens whose positive-width reported tokenizer offsets lie wholly within an unmarked sentence gap.",
+    "explicit_hidden_mutated": "Same explicit_hidden mask and positions. Change every blocked token ID to the exact single-token A ID or to B when it already equals A. Use only for isolation."
+  },
+  "mask_admission": "Fast tokenizer offset IDs must exactly equal the original reader IDs. Each source must contain at least one hidden token in each of its four views. No hidden token may overlap either marked span, sentence header, relation, question, option, or control framing. Publish only aggregate coverage. Masking acts on marked locations and can leave repeated identity mentions in blocked context or visible boundary tokens.",
+  "numerical_admission": "CPU independently checks padded mask entries, explicit positions, identity passthrough by pinned Transformers, and synthetic SDPA isolation. A GPU-generated B4 admission fixture precedes natural scoring. Each explicit primary mask is prebuilt contiguous, bool, same shape and stride, and sent through the same BF16 eval SDPA model with use_cache=False. Require exact raw A/B equality between explicit_hidden and explicit_hidden_mutated for all 768 natural values. Compare stock_ordinary signed margins against the prior stock-trial seal before reading gold.",
+  "stock_bridge": "Report stock-versus-explicit ordinary bit matches, max absolute raw logit and margin error, view sign and tie changes, pooled source sign and tie changes, exact pair outcome changes, and pair-any-tie changes. The bridge describes continuity of explicit and stock scoring. The primary comparison is conditional on the matched explicit mask path.",
+  "primary": "Aggregate strictly positive pooled gold-aligned source margins for both sources to count a complete opposite-direction pair. Report explicit_ordinary minus explicit_hidden and a paired within-family 95% interval from 8192 resamples, seed 911461. The registered gate requires explicit_ordinary pair EM >=0.40, delta >=0.10 and lower bound >0.",
+  "limits": "Mask metadata matches across the primary arms. This holds the Transformers 4D mask and grouped KV path fixed. No claim is made about a profiled CUDA kernel. Positions, name distances, prompt framing, boundary-crossing tokens and any zero-width offsets stay as provided. This is dependency on access to selected contextual keys under fixed prompt geometry. It cannot allocate the effect between lexical and syntactic information or infer generalization.",
+  "publication": "Code, registered inputs' digests, aggregate measurements and verified official scheduler receipt. Natural text, labels, per-case scores and weights stay private."
+}

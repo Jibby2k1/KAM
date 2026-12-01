@@ -1,0 +1,32 @@
+{
+  "first_attempt": {
+    "aggregate_written": false,
+    "exception": "numpy boolean subtract, the `-` operator, is not supported, use the bitwise_xor, the `^` operator, or the logical_xor function instead.",
+    "exception_type": "TypeError",
+    "public_seals": {
+      "confirm-seal.json": "d4adbedaf78e9fce4ab194b4e1f5bafbe07cc5ea3dc12bae639734e4e61e8121",
+      "preflight.json": "bf2a24fc88b3db0a1a105c49c665ae30729bbb160f2e7fd260edad768b797722",
+      "probe-seal.json": "2e66c14e06a9466991339a25631df6b797fa7c678960dded6d10a495e88db162"
+    },
+    "runner_sha256": "e3cea719d71b4b449ecb14ad3678fda6fc0f320eda3ec4ed6ad82cb9351c7ada",
+    "stage": "summaries",
+    "status": "exit 1 after all six confirmation forwards and before aggregate output"
+  },
+  "protocol_sha256": "641f2c1c2ca98a3770b3050d7ebfc6d12e53aaacd33702d003d42c489221e3ad",
+  "receipt_type": "hash-bound execution history",
+  "retry": {
+    "public_seals": {
+      "aggregate.json": "56a7aeaa10c3e06ba4e319cabcb81ae3c8d7c82064f06d5dfbe3fde5c0bc5865",
+      "confirm-seal.json": "eb140b93d82c4d7c6d50c7aea5f1b854beab3cbc143bf7c8cd9f1792862bb4a7",
+      "preflight.json": "c2eb7ff85e5cef0a6c11f98c90bddedfcd20862c8accb763b4139149b37d6276",
+      "probe-seal.json": "313a6375e3e3c4b5d4af10176567a24605ee731266ed9f7e634b3485d39749f7"
+    },
+    "runner_sha256": "d7e9ae1ec84843c88a914913653a661588d01099ba33bb1ff949443adacfdf80",
+    "single_reducer_change": {
+      "after": "return np.asarray([row[n_probe] for row in rows], dtype=np.float64)",
+      "before": "return np.asarray([row[n_probe] for row in rows])"
+    },
+    "status": "exit 0"
+  },
+  "same_probe_confirmation_and_direction_commitments": true
+}

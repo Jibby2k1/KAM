@@ -1,0 +1,52 @@
+{
+  "protocol":"kam-delayed-copy-fixed-weight-lag-profile-v1",
+  "design_sha256":"fe5d9c6e1509760c2e904fdeffb482f410512cc2b8506c4672987bb5042e3035",
+  "parent_sha256":{
+    "rotary_copy.py":"d88ac55bf95f05877079be770c8ad16fcd0216f5ecc64cc0a6c6683dd55b8057",
+    "execution-lock.json":"121a6e388c0b4044cb4cc7275659a31cc35ce3b94258a6424f310b46169577fe",
+    "protocol.json":"676fc56b1f1ab2294d2ae1e7041b0f490874bea8b403177671aa7a3dc882a3b3",
+    "locked-v1/manifest.json":"4c63ae377bf77760932069a1df210158a3f749e25b9e973433989579f5e1766f",
+    "locked-v1/test/fit-admission.json":"a72d3569ca6d64b2d4e51545fdcccf2c64939f00c4911abf5c95febb55b99022",
+    "locked-v1/test/aggregate.json":"5ba6b52e7385ade1b52789757e7d530c7832262edd3febee8addb7cd35fa4372"
+  },
+  "arm_scope":{"primary":"rotary","descriptive":"additive","seeds":[1846511,1846517,1846531],"snapshot":1024},
+  "data":{
+    "bodies_per_bank":512,
+    "native_width":48,
+    "content_width":46,
+    "marker":65,
+    "components":"40+h,48+l",
+    "lags":[4,35],
+    "calibration":{"seed":1851001,"stream":216311},
+    "confirmation":{"seed":1851017,"stream":216367},
+    "rng_domain":337231,
+    "geometry":"Freeze independent uniform 0-7 bodies with a fixed marker. For every body, append all 32 codes in ascending true-delay order. No earlier token or position changes with the code. Audit exact body overlap with all prior training, development and test arrays after dropping code tokens. For width-80 arrays additionally check their width-48 tail with marker restored.",
+    "familiar_delays":24,
+    "novel_delays":[4,5,14,15,24,25,34,35]
+  },
+  "selection":{
+    "phase_boundary":"Only the calibration body archive is opened during selection. Seal the full calibration mean lag profiles and the per-model/code rival choices before any confirmation inference.",
+    "coupling":"Model final distribution softmax over symbols 0..7, evaluated at each lag's literal body symbol minus 1/8. Same 32 candidate lags across models.",
+    "novel_rivals":"Strongest fitted lag and strongest unrestricted wrong lag, each from its own eligible set using calibration mean coupling. Stable smallest lag at ties.",
+    "known_rivals":"Strongest wrong lag over all 31 alternatives, calibration only."
+  },
+  "confirmation":{
+    "minimum_coupling":0.03,
+    "minimum_gap":0.03,
+    "minimum_known_accuracy":0.30,
+    "minimum_positive_seeds":2,
+    "draws":8192,
+    "bootstrap_seed":6173629,
+    "paired":"Average all codes of a class per body before resampling three seed indices and independently shared body indices as crossed axes. Preserve per-seed results, and use pointwise percentile 95% intervals.",
+    "gate":"Known accuracy at least 30% and mean requested-minus-wrong coupling gap >=3 points with lower bound >0. Novel known fallback or composition require the corresponding coupling >=3 points above uniform, mean advantage over the selected comparison >=3 points, lower bound >0 and >=2 positive seeds. Conflicting or failed gates leave the primary status unresolved."
+  },
+  "execution":{
+    "training":false,
+    "device":"cpu",
+    "workers":1,
+    "batch":64,
+    "expected_scoring_calls_per_bank":1536,
+    "expected_token_visits_per_bank":4718592,
+    "timing_scope":"Descriptive CPU wall and process clocks, with host load."
+  }
+}

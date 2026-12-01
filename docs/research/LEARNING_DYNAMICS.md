@@ -108,6 +108,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD08-E005 | Adaptive Fisher generated confirmation | The solver accepted all six wide-gap cases at high overlap. Exact fallback covered all 18 other cases with separate cost accounting. |
 | LD08-E006 | Frozen matched generated checkpoint pair | KAM passed both approximate predictive-KL checks. Dot used exact fallback on both tasks and the two-arm transfer gate missed. |
 | LD08-E007 | Early exact fallback on fresh generated operators | The precheck reduced fallback work and preserved all fresh wide-gap approvals. Its width-384 mixed timing missed the full adoption gate. |
+| LD08-E008 | Measure transfer through the query and preceding block states | Rotary copy gap and target edit selectivity replicate. The matched equal-norm query localization gate misses. Exact block-state patches implicate both query and prefix paths. |
 | LD09/LD11-E006 | Local CPU, six pinned HPG fits | Update-aware ranking often changed the recommended minibatch. Its independent one-step improvement remained uncertain. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
 | LD06-E010 | Local CPU, five paired TinyShakespeare fits | The matched MLP had lower byte NLL in all five seeds. The support-swap effects missed both registered specificity thresholds. |
@@ -265,6 +266,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD04/LD05-E123 | Train additive versus post-SiLU rotary positions on fixed copy delays | Rotary is invariant at both held-out offsets and leads width-80 known codes by 25–26 points. It misses novel-code transfer and short-known noninferiority. |
 | LD05/LD13-E124 | Replicate explicit context use on SemEval-2010 | Llama intact 28/48 versus 21/48 mentions only, passing the context-use gate. SmolLM3 intact 16/48 versus 10/48 misses. |
 | LD05/LD13-E125 | Replicate the four-view cache test on NVIDIA | Expand reduces paired time 10.3% and raises paired incremental peak 47.4% versus full. It preserves all pooled decisions but only 336/864 raw logits. |
+| LD04/LD05-E126 | Look for consistent lag fallback on fixed inputs | A known-coupling qualification misses in both arms. Descriptively, the dominant wrong known lag shares the low digit in 48/48 selections. |
+| LD04/LD05-E127 | Learn copy addresses from noisy answer tokens under an additive code | An explicit median of observed rectangles recovers all eight held addresses in all 256 streams at the registered dose. The common categorical fallback recovers none jointly. |
+| LD05/LD13-E128 | Verify native context dependence with tokens and positions fixed | Hiding unmarked SemEval sentence keys lowers Llama strict pair exactness from 28/48 to 14/48. Stock bridge and hidden-ID mutation both match 768/768 logits. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -311,6 +315,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E028 | Verify all-layer key-mask noninterference | Visible states remain equal if their predecessors stay visible at every layer. A two-layer relay defeats a mask used only at the readout. |
 | LD10-E029 | Verify the order of SiLU and rotary positions | SiLU before the rotation preserves common-shift invariance. Coordinate SiLU after rotation can break it. A radial scalar gate commutes with rotation. |
 | LD10-E030 | Bound exact rotary addressing and softmax concentration | A supplied integer offset has unique maximum in the registered non-aliased range. A neighboring key gives the sharp margin and an upper cap on softmax weight. |
+| LD10-E031 | Prove which delay combinations are identified by observed cells | Every held two-digit delay has a complete three-corner rectangle under an additive code. The sharp error factor is three. Unrestricted tables can vary unseen values. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2447,3 +2452,31 @@ The Llama comparison ran on one Joel Harley RTX PRO 6000. Job **53701513** compl
 On **36** independent natural FewRel quartets, compare full padding, standard repeated prefix, and expanded prefix with a single append. Include prompt construction, tokenization, cache work, and synchronized score timing. Longest prompts contain **114–163** tokens. Expand versus full takes **0.897× [0.894, 0.952]** paired elapsed time and **1.474× [1.365, 1.514]** paired incremental peak. Absolute medians are **43.77 → 39.22 ms** and **61.32 → 100.66 MiB**.
 
 Both cached arms match **336/864** full A/B bits and preserve the pooled decision or tie on all 108 timed quartets. Eighteen view-level decisions or ties change. Expand versus repeat matches all **864/864** timed bits, takes **0.994×** paired time and has the same median peak ratio. Four generated shapes verify **244,842,496** exact cache elements between the two cached arms. Full bit parity fails. The Apple and NVIDIA trials differ in model, runtime, range, and device. Joel Harley job **53701523** completed on one RTX PRO 6000 in **1:10**. [Per-route metrics, generated fidelity and scheduler receipt](../../scripts/replay_inputs/fewrel_llama_shared_prefix_hpg/README.md)
+
+## LD04/LD05-E126 · Look for repeatable wrong-lag reads on unseen codes
+
+Cross all 32 delay codes on each of two disjoint pools of **512** generated width-48 token bodies with six fixed additive and rotary checkpoints. Calibration freezes lag rivals for confirmation. The rotary known-lag validation contrast is **+6.03 points [−0.05, +16.18]**, which misses the required lower bound. The additive arm also misses its known qualification. Neither registered novel-lag diagnosis is admitted.
+
+Descriptively, the rotary wrong known lag has **+21.67 points [16.98, 30.09]** of token probability over the true novel lag, while the novel lag itself is **+0.16 [−0.24, +0.54]** above the uniform reference. Every one of **48/48** per-seed/code rival choices across both arms shares the low digit. This pattern motivates a prospective terminal-position-by-digit-order test. [Registered gates, descriptives and independent replay](../../scripts/replay_inputs/contextual_copy_delay_address/README.md)
+
+## LD04/LD05-E127 · Infer a compositional address from copy answers under controlled noise
+
+Supply only known code identities, context symbols, and possibly corrupted answer symbols. Estimate the lag of an observed code by the candidate position that most often matches its answer. For a held code, take the median over its 12 complete three-corner rectangles. At the registered **16** observations per known code and **15%** independent wrong-label probability, the structured estimator identifies all eight unseen addresses in **256/256** streams. The fixed common categorical fallback succeeds in **0/256**, consistent with its shared address. Exact binomial lower bound on the structured success rate is **98.57%**. At four observations, the median succeeds in **135/256** and the additive least-squares comparison in **18/256**.
+
+All arms use the same training answers and fresh held-out contexts. The structured estimator uses the problem's additive address form. It receives no numerical delay labels during fitting. Shifting absolute coordinates by +193 and −241 preserves every derived read. [Replay, full noise and exposure grid](../../scripts/replay_inputs/generated_delay_completion/README.md)
+
+## LD10-E031 · Verify when delay supervision determines missing digit pairs
+
+On any additive table, three corners fix the fourth. Lean verifies a complete observed rectangle for each held pair in the four-by-eight code. An unrestricted table can change a held cell without changing any observed value. When each observed corner has error at most $\epsilon$, the absolute bound is $3\epsilon$ and is attained. The result assumes observed numerical values and the additive model class. [Seven declarations and axiom audit](../../scripts/replay_inputs/delay_completion_lean/README.md)
+
+## LD05/LD13-E128 · Hide unmarked sentence keys at fixed token positions
+
+On the frozen SemEval panel, preserve every token ID and position and both span identities. Give both Llama arms the same explicit causal mask format, then block keys whose tokenizer positions lie wholly within unmarked sentence regions. Complete direction-pair exactness falls from **28/48** to **14/48**. The drop is **29.17 points [16.67, 41.67]** and passes the registered gate. Pooled source exactness changes from **79.17% to 64.58%** and binary NLL from **0.70367 to 0.90547**.
+
+The ordinary explicit path matches stock logits **768/768**. Changing every hidden input ID under the fixed hidden mask leaves all **768/768** masked logits unchanged. Boundary-crossing tokens remain visible. On one RTX PRO 6000, Joel Harley job **53705373** completed in **54 seconds**. [Scope, model audit and replay](../../scripts/replay_inputs/semeval_fixed_token_attention_access/README.md)
+
+## LD08-E008 · Compare local query direction with exact edited-state paths
+
+On **384** fresh confirmatory canvases, the rotary decoder reads known delays at **42.88%** and novel delays at **12.67%**, difference **+30.21 points [20.83, 40.71]**. Cross a native target edit and matched adjacent sham in both query contexts. The known-minus-novel difference in target selectivity is **+1.9686 logits [1.4001, 2.9247]**.
+
+An equal-norm, signed query-only intervention after the first block gives a structured-minus-random result of **−0.003249 logits [−0.005891, −0.001133]**. The registered gate misses. Neither the fixed-recipient donor contrast nor fixed-donor recipient contrast clears its directional criterion. On the exact replay subset, a full edited-state patch gives **+2.089** logits for known codes, with positive effects from both query-only and prefix-only patches. The full-state novel effect is **+0.0415**. The actual known edit has larger query-state displacement. These outcomes support a gap in realized paths and leave local normalized attribution unresolved. [Fixed probe, confirmed edits and retry audit](../../scripts/replay_inputs/rotary_copy_geometry/README.md)

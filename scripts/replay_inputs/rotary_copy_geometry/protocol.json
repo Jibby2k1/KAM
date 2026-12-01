@@ -1,0 +1,115 @@
+{
+  "cost": {
+    "cpu_workers": 1,
+    "gpu": false,
+    "max_process_seconds": 180,
+    "model_refits": 0
+  },
+  "fidelity": {
+    "active_query_edit_norm_floor": 1e-07,
+    "derivative_direction_radius": 0.001,
+    "factor_relative_error": 1e-11,
+    "fisher_rank4_gap_fraction_of_top": 0.02,
+    "frozen_small_direction_max_abs_error": 0.004,
+    "min_active_fraction_per_family": 0.95,
+    "norm_radius_absolute_tolerance": 2e-06,
+    "whole_model_and_patch_max_error": 1e-06
+  },
+  "fits": {
+    "age": 1024,
+    "arm_order": [
+      "additive",
+      "rotary"
+    ],
+    "fit_admission_sha256": "a72d3569ca6d64b2d4e51545fdcccf2c64939f00c4911abf5c95febb55b99022",
+    "fit_receipts": {
+      "additive-1846511": "39434e2b5aee1c424106194d27d648e837e2af8fe90f6d446aa91be312ca1102",
+      "additive-1846517": "014b0e32254db13f38f02511a2775b6110f9964a7359de3dcad3ca10e293cc6e",
+      "additive-1846531": "8d289991237b37ba5c1743a0568638d8b55f36654c957fa75b8c06b2185ba33d",
+      "rotary-1846511": "47d692907f4d93010c9cec4ba771ee381fb2d749a7daab4c895597fa4b7df903",
+      "rotary-1846517": "04ef1d0450918090b44de4ac550e9b1ac2e9155a66a31149ee41f46ebe0d8980",
+      "rotary-1846531": "a312b53fe7e75492b98fdc3a909f02f6ca548010511522eb869b76bce108652a"
+    },
+    "parent_execution_sha256": "121a6e388c0b4044cb4cc7275659a31cc35ce3b94258a6424f310b46169577fe",
+    "parent_manifest_sha256": "4c63ae377bf77760932069a1df210158a3f749e25b9e973433989579f5e1766f",
+    "runtime": {
+      "numpy": "2.4.6",
+      "torch": "2.10.0"
+    },
+    "seeds": [
+      1846511,
+      1846517,
+      1846531
+    ]
+  },
+  "interventions": {
+    "diagnostic_radius": 0.0625,
+    "direction_seed": 819337,
+    "patch": "On first eight confirm canvases per lag, use exact true-site block-1 edits on all states, on only the final query, and on only preceding states. Report each actual activation patch's oriented output response and interaction with fixed state. Require full-patch equality to the same-edited sample, recipient no-op equality and inherited end-to-end baselines. Use half radius on that subset for the normalized cross.",
+    "patch_subset_per_delay": 8,
+    "primary_measure": "For each recipient code, donor code and edited site, add or subtract the same r times the donor's unit final-query edit direction. The response is half the plus-minus change in the edited site's logit(b)-logit(a). Subtract donor sham-site response from donor true-site response. Report the resulting 2x2 cell means, the known-minus-novel donor contrast at the same recipients, the known-minus-novel recipient contrast at the same donors, and the interaction. Report raw edit norms separately. Below the registered norm floor, define a zero response and report availability rather than selecting by apparent effect.",
+    "radius": 0.125,
+    "random": "Episode-wise Gaussian unit direction shared across known and novel recipients and both sites, same signed radius. Report diagonal structured-minus-random target selectivity. On first eight confirm canvases per lag additionally compare signed predictive KL under probe Fisher versus probe Haar-random rank-four basis at the same radius and evaluate raw gold NLL. Rank-four interpretation requires fixed probe eigengap."
+  },
+  "panels": {
+    "confirm_per_delay": 48,
+    "confirm_seed": 819317,
+    "construction": "Same iid 0..7 filler, marker and high digit within each canvas. Changes are the low digit and two alternative single-site a->b edits, with a fresh distinct b per site and same edit for both code contexts. Original label is the unedited token at the queried code's event site. A true edit changes the label, a sham leaves it unchanged. Probe seeds and confirmation seeds are disjoint. Verify uniqueness, matched raw edit geometry, and exact non-overlap against retrospectively regenerated prior fit/development/evaluation rows. Retain all eight mapped delays with equal weight. Query is always the last position.",
+    "entropy_prefix": 187221553,
+    "novel_to_known_lag": [
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        24,
+        23
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        34,
+        32
+      ],
+      [
+        35,
+        33
+      ]
+    ],
+    "offset": 0,
+    "phase_order": "Synthetic CPU preflight before checkpoint bytes. Generate only probe rows, use exactly six pinned final checkpoints, pass every family integrity cell, seal model-specific Fisher and random probe directions and all probe hashes before the confirmation canvas is instantiated. Do not open the prior evaluation arrays. Only regenerate original generated input IDs for overlap checks after the probe seal.",
+    "probe_per_delay": 16,
+    "probe_seed": 819313,
+    "width": 80
+  },
+  "statistics": {
+    "bootstrap": "Independently draw paired checkpoint seeds and synchronized canvas rows within each of eight fixed lag mappings. Report two-sided 95% intervals and all three fixed seed estimates. Report 97.5% pointwise intervals on the two primary localization contrasts for conservative two-axis inference.",
+    "bootstrap_seed": 820001,
+    "decision": "No localization claim unless rotary native known >=25%, known-minus-novel accuracy >=10 points (lower 95%>0), natural edit target selectivity known-minus-novel >=0.10 logits (lower 95%>0), and diagonal structured-minus-random target selectivity is >0 (lower 95%>0). Qualify donor/readout effects with >=0.05 logits, positive lower 97.5% bound and >=2 favorable seeds. Call donor or recipient selective only if the other axis meets +/-0.05 equivalence and the interaction point magnitude is <=0.05. Both pass means mixed; dominant non-additive interaction or indeterminate axes are separately reported. Additive is paired architecture reference only unless it clears the same native capability floor. Scope remains the tap even when the exact prefix-only edit is weak.",
+    "draws": 8192,
+    "equivalence_halfwidth_logits": 0.05,
+    "interaction_max_logits": 0.05,
+    "known_minus_novel_native_min": 0.1,
+    "known_minus_novel_natural_target_selectivity_min_logits": 0.1,
+    "localization_min_logits": 0.05,
+    "minimum_positive_fit_seeds": 2,
+    "rotary_native_min": 0.25
+  },
+  "study": "LD08 prospective block-one final-query copy edit representation/readout cross",
+  "tap": "Final-query residual at ModernDecoder.blocks[0] output. Bank-free frozen two-block model. Same checkpoint for donor and recipient; consumer is block 2, final norm and eight content logits. No attention weight interpretation. Keep all other recipient states fixed.",
+  "version": 1
+}

@@ -1,0 +1,8 @@
+import DelayCompletion
+#print axioms KAM.DelayCompletion.additive_rectangle
+#print axioms KAM.DelayCompletion.same_three_corners_same_fourth
+#print axioms KAM.DelayCompletion.approximation_bound
+#print axioms KAM.DelayCompletion.approximation_bound_attained
+#print axioms KAM.DelayCompletion.every_held_code_has_seen_rectangle
+#print axioms KAM.DelayCompletion.all_codes_identified
+#print axioms KAM.DelayCompletion.unrestricted_table_can_change_held

@@ -328,6 +328,7 @@
       </table>
       <p>Llama gains 19.44 points from the intact sentence over the names and question, with a paired interval of 9.72 to 29.17. The corresponding interval for SmolLM3 includes zero. The comparison measures two frozen readers on the same cases. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_llama_context_hpg">Matched reader outcomes</a></p>
       <p>On an independent 48-pair SemEval panel, Llama solves 28 with the sentence and 21 with mentions alone. SmolLM3 solves 16 and 10. On NVIDIA Llama, sharing the FewRel prefix preserves all pooled choices but changes raw logits and raises peak memory. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/semeval_frozen_reader_comparison">Independent corpus</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_llama_shared_prefix_hpg">NVIDIA measurements</a>.</p>
+      <p>Keep the SemEval tokens and their positions fixed, then use an attention mask to hide the unmarked sentence words. Llama drops from 28 to 14 correct pairs. Replacing the hidden token IDs leaves all 768 measured answer logits identical. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/semeval_fixed_token_attention_access">Causal evidence test and numerical checks</a>.</p>
     </section>
     <section id="retained-mass">
       <h2>Why keeping more mass can move the output</h2>
