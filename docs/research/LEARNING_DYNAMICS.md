@@ -40,13 +40,13 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 
 | ID | Status | Current evidence or decision |
 |---|---|---|
-| LD00 | Running | Repository mapping and CPU checks complete. Require GPU checkpoint and observation parity. |
+| LD00 | Passed | Repository inventory, CPU fixtures, RTX model/optimizer reload and observation parity passed for LD04. |
 | LD01 | Ready | Reuse the Markov snapshots for acquisition curves and extend to independent diagnostic tasks. |
-| LD02 | Ready | Reuse saved states in consistent activation coordinates. Prior key spectra use a different definition from centered covariance. |
+| LD02 | Running | Reuse saved states in consistent activation coordinates. Prior key spectra use a different definition from centered covariance. |
 | LD03 | Pending | Reproduce the modular-addition reference before comparing memory. |
-| LD04 | Running | Reproducible posterior and leakage fixtures pass. GPU screen follows the observability gate. |
+| LD04 | Screen complete | Paired K1 versus T1 missed the practical gate. Compare direct gate and memory interventions. |
 | LD05 | Reviewed | Existing [geometry checks](AttentionGeometry.lean) and [frozen Q/K comparison](NONLINEAR_QK_EVIDENCE_BINDING.md) leave the query-geometry learning trajectory open. |
-| LD06 | Ready | Native [support interventions](FIXED_MEMORY_SUPPORT_ABLATION.md) establish within-bank utility after training. The shared checkpoints let us ask when specialization appears. |
+| LD06 | Running | Native [support interventions](FIXED_MEMORY_SUPPORT_ABLATION.md) establish within-bank utility after training. The shared checkpoints let us ask when specialization appears. |
 | LD07 | Running | CPU fixtures confirm the direct zero-gate gradient path. The screen records actual gradient and parameter updates. |
 | LD08 | Pending | Validate small Jacobian and Fisher examples before large estimators. |
 | LD09 | Pending | Measure shared-support overlap, gradient cosine and realized optimizer interactions separately. |
@@ -57,5 +57,32 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 
 | Experiment | Run identity | Decision |
 |---|---|---|
-| LD00-E001 | Local CPU route, gate and posterior fixtures | Six passed. GPU checkpoint smoke runs separately. |
-| LD04-E001 | HPG three-seed T0/T1/K0/K1 with fixed 1,024-step schedule | Await the LD00 GPU gate. |
+| LD00-E001 | Local CPU and HPG 53579047 | Six unit fixtures and GPU exact training/checkpoint controls passed. |
+| LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
+| LD02/LD06-E001 | HPG 53580807 and 53580808 | Fresh checkpoint diagnostics and inference interventions queued. |
+
+## LD02/LD06-E001 · Shared geometric and causal diagnostics
+
+Reuse exact snapshots from steps 0, 4, 16, 64, 256 and 1,024. A new fixed draw supplies 256 validation matrices for the constant-value comparator and 512 test matrices independent of the fitted and previously evaluated matrices. Record centered covariance spectra, effective rank, participation ratio and linear CKA to initialization before and after each implemented memory read. Use the same episodes and observed positions 8, 16, 32 and 64 in every arm. Distinguish this centered covariance measure from the earlier key singular-value metrics.
+
+At the final context position, measure the strongest route's conditional mutual information with the unique oracle-leading successor given current symbol. Use within-symbol permutations to estimate the finite-panel baseline. This is a descriptive association with a candidate learned feature. Functional tests turn off each residual gate separately and together, rotate learned value addresses by a fixed permutation, or replace all values with the development-set mean weighted read. The global vector remains in place for value controls. Disable contextual attention independently in each architecture to check dependence on earlier tokens. The interventions leave fitted parameters and test identities fixed. The primary causal readout requires **at least 0.01 nats higher** predictive KL with both K1 gates off at step 1,024, lower paired interval above zero and positive direction in at least two seeds. [Diagnostic evaluator](../../scripts/audit_kam_markov_support_dynamics.py)
+
+## Observability passed and first acquisition curves
+
+The RTX PRO 6000 smoke on PyTorch 2.8 verified bitwise initial logits for T0, K0 and K1. Enabling summaries left the logits, gradients and update unchanged. Reloading model, optimizer and random state reproduced the next loss and parameter update in all four arms. Both memory gates had nonzero first gradients while expert gradients were exactly zero. Experts in both layers received nonzero gradients on the second step. The two KAM variants used 63,538 stored parameters versus 63,428 in T1 and 57,296 in T0. [Smoke and training records](../../results/general_benchmarks_evidence_loss/ld-markov-trajectory-summary.json) · [Checkpoint jobs](../../results/general_benchmarks_evidence_loss/ld-markov-trajectory-scheduling.txt)
+
+| Primary prior | Unchanged T0 KL | Wider T1 KL | Fixed keys K0 KL | Learned keys K1 KL | Laplace bigram KL |
+|---|---:|---:|---:|---:|---:|
+| 8 tokens | 0.02106 | 0.02099 | 0.02106 | 0.02104 | 0.01310 |
+| 16 tokens | 0.03322 | 0.03323 | 0.03322 | 0.03320 | 0.01969 |
+| 32 tokens | 0.05116 | 0.05383 | 0.05116 | 0.05117 | 0.02511 |
+| 64 tokens | 0.12873 | 0.13293 | 0.12872 | 0.12867 | 0.02153 |
+| 128 tokens | 0.26579 | 0.27969 | 0.26579 | 0.26574 | 0.01677 |
+
+All figures are nats from the finite posterior oracle. At the locked 64-token endpoint K1's paired change against T1 was **−0.00426 [−0.00753, −0.00106] nats**, below the 0.01 advancement threshold. K1's change against the identical T0 backbone was **−0.000059 [−0.000099, −0.000019] nats**. The 128-token T1 contrast was larger, and T0 remained within 0.00006 nats of K1 there as well. On the 64-token held-out panel T0, K0 and K1 each reached **32.03%** sampled next-token accuracy and T1 reached **33.33%**. The KL and sampled accuracy evaluate different outcomes.
+
+All 12 validation curves first beat uniform in a sustained way at update **20**, and none reached the Laplace bigram criterion by update 1,024. Measured synchronized training-step totals were **2.79–3.06 s for the decoders** and **4.63–5.18 s for the bank variants** across seeds, excluding evaluation and tracing. A logical multiply-add proxy under a common 3× backward convention was **0.779, 0.855 and 0.823 TFLOPs** for T0, T1 and either KAM arm. This proxy excludes optimizer, normalization, gathers and implementation costs. Peak allocations were 154–157 MiB. The current result points to learned contextual attention as the dominant contributor in the symmetric-prior screen. Direct causal tests are pending before making a mechanism claim. [Paired episode intervals, acquisition and resources](../../results/general_benchmarks_evidence_loss/ld-markov-trajectory-summary.json) · [Reproducible analysis](../../scripts/summarize_kam_markov_learning.py)
+
+### Exact local results
+
+Lean checks predictive normalization and the direction of a one-count update to a positive posterior row. It also checks that at zero gate the direct expert-coordinate derivative vanishes while the independent gate derivative can be nonzero. The proofs use the posterior weights as inputs and do not establish the correctness of a sampled kernel, a learned Markov circuit or empirical convergence. [Verified statements](LearningDynamics.lean)

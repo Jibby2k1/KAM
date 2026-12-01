@@ -6,7 +6,7 @@
 
 set -euo pipefail
 root="${KAM_HPG_ROOT:?}"
-stage="$root/kam_static_router_factorial_nov30_v1"
+stage="${KAM_STATIC_STAGE:-$root/kam_static_router_factorial_nov30_v1}"
 qasper="$root/kam_qasper_sufficiency_nov29_v1"
 cd "$stage"
 source <(head -n 9 "$qasper/control/qasper_sufficiency_cpu.sbatch")

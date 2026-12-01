@@ -19,6 +19,7 @@ from prepare_kam_qasper_sufficiency import keyed, read
 
 PROTOCOL = "kam-static-router-fit-and-read-factorial-v1"
 MODES = ("hard", "dense")
+FIT_SOURCE = "879b9e4e1a82b768e1105904fa44409211a6ef39772f9d17b38e9273c9363241"
 EXPOSURE_FIELDS = ("layers", "model", "revision", "peak_lr", "kl_weight", "train_tokens",
                    "exposure_sha256", "token_manifest_sha256", "new_trainable_parameters")
 
@@ -49,11 +50,12 @@ def dense_stack(model, arm, **kwargs):
     return stack
 
 
-def freeze(work, holdout):
+def freeze(work, holdout, reuse_fit_source=None):
     source = holdout / "support-ablation-manifest.json"
     files = holdout / "support-ablation-inputs.json"
+    source_sha = digest(Path(__file__))
     write_json(work / "static-router-manifest.json",
-               {"protocol": PROTOCOL, "source_sha256": digest(Path(__file__)), "data_sha256": digest(source),
+               {"protocol": PROTOCOL, "source_sha256": source_sha, "fit_source_sha256": reuse_fit_source or source_sha, "data_sha256": digest(source),
                 "inputs_sha256": digest(files), "pairs": list(SEEDS), "fit_modes": MODES,
                 "read_modes": MODES, "recipe": LOW_RATE_KL_RECIPE})
 
@@ -90,15 +92,17 @@ def run(work, original, holdout, index):
             if not link.is_symlink():
                 link.symlink_to(refs)
             assert link.resolve() == refs.resolve()
-        factory = dense_stack if fit == "dense" else AdapterStack
         raw = target / f"train-{label}.json"
+        expected_fit_source = spec["fit_source_sha256"]
         if not raw.exists():
+            assert expected_fit_source == spec["source_sha256"], f"Missing locked fit: {raw}"
+            factory = dense_stack if fit == "dense" else AdapterStack
             train(target, seed, LOW_RATE_KL_RECIPE, "kam", adapter_factory=factory,
-                  intervention={"protocol": PROTOCOL, "source_sha256": spec["source_sha256"], "fit": fit})
+                  intervention={"protocol": PROTOCOL, "source_sha256": expected_fit_source, "fit": fit})
         fit_info[fit] = read(raw)
         for field in EXPOSURE_FIELDS:
             assert fit_info[fit][field] == originals["kam"][field] == originals["dot"][field], field
-        assert fit_info[fit]["intervention"] == {"protocol": PROTOCOL, "source_sha256": spec["source_sha256"], "fit": fit}
+        assert fit_info[fit]["intervention"] == {"protocol": PROTOCOL, "source_sha256": expected_fit_source, "fit": fit}
         copyfile(raw, work / f"static-router-fit-{index}-{fit}.json")
         location[fit] = target
         torch.cuda.empty_cache()
@@ -109,7 +113,7 @@ def run(work, original, holdout, index):
     material = {k: torch.tensor([r["tokens"] for r in cases[k]], device="cuda") for k in DOMAINS}
     for k in DOMAINS:
         assert [(r["id"], keyed(r["tokens"])) for r in cases[k]] == [
-            (r["id"], r["digest"]) for r in holdout_info["reports"][k]
+            (r["id"], r["digest"]) for r in holdout_info["checks"][k]
         ]
 
     def score(ids):
@@ -159,7 +163,7 @@ def report(work, holdout, output):
     original = read(parent)
     source = holdout / "support-ablation-manifest.json"
     assert spec["data_sha256"] == digest(source)
-    order = read(source)["reports"]
+    order = read(source)["checks"]
     signed = {path.stem: digest(path)}
     packets = []
     fits = []
@@ -172,7 +176,7 @@ def report(work, holdout, output):
             p = work / f"static-router-fit-{i}-{mode}.json"
             fit = read(p)
             assert fit["seed"] == SEEDS[i] and fit["adapter_sha256"] == r["fit_pins"][mode]
-            assert fit["intervention"]["fit"] == mode and fit["intervention"]["source_sha256"] == spec["source_sha256"]
+            assert fit["intervention"]["fit"] == mode and fit["intervention"]["source_sha256"] == spec["fit_source_sha256"]
             signed[p.stem] = digest(p)
         signed[raw.stem] = digest(raw)
         packets.append(r["results"])
@@ -210,11 +214,13 @@ if __name__ == "__main__":
         cmd = actions.add_parser(mode)
         for field in columns:
             cmd.add_argument(field, type=Path)
+        if mode == "freeze":
+            cmd.add_argument("--reuse-fit-source", choices=[FIT_SOURCE])
         if mode == "run":
             cmd.add_argument("index", type=int, choices=range(len(SEEDS)))
     args = parser.parse_args()
     if args.action == "freeze":
-        freeze(args.work, args.holdout)
+        freeze(args.work, args.holdout, args.reuse_fit_source)
     elif args.action == "run":
         run(args.work, args.original, args.holdout, args.index)
     else:
