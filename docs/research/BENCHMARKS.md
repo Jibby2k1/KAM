@@ -70,7 +70,7 @@ The same three pairs of record heads were fit on earlier Eurostat releases. The 
 | Exact record after sham update ↑ | 60.90% | 75.37% |
 | Unknown-address abstention ↑ | 100.00% | 99.18% |
 
-The **+14.46-point** joint record gain passed the average gate, with a **+9.51 to +19.36-point** crossed 95% interval conditional on these fits. Radial trailed in two of the three seeds. Exact typed lookup is the reference when the parsed address and publication fields are available. [Matched transfer metrics](../../results/general_benchmarks_evidence_loss/ld-revision-fed-transfer-summary.json)
+The **+14.46-point** joint record gain passed the average gate, with a **+9.51 to +19.36-point** crossed 95% interval conditional on these fits. Radial trailed in two of the three seeds. All before-view errors were false abstentions. Exact typed address and latest publication selected every record and abstained on all constructed unknowns across all three renderings. [Matched transfer metrics](../../results/general_benchmarks_evidence_loss/ld-revision-fed-transfer-summary.json) · [Exact comparison and score interventions](LEARNING_DYNAMICS.md#ld12-e011--locate-the-transfer-errors-in-the-abstention-decision)
 
 ## General model benchmarks
 

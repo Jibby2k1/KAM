@@ -52,7 +52,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD09 | One-step comparison complete | The estimated late KAM protection was below threshold, with an interval spanning zero. |
 | LD10 | Local diagnostic complete | Validated Hessian and generalized Gauss–Newton actions at initialization and after fitting. |
 | LD11 | First intervention complete | Preserving inputs and labeled absolute phases isolated the length of supervised history. The 256-token gate missed. |
-| LD12 | Independent natural-update comparison complete | Radial cleared the average transfer gate, with gains concentrated in one fit seed. Full-history and score-decomposition controls are open. |
+| LD12 | Independent natural-update comparison complete | Radial cleared the average transfer gate, with gains concentrated in one seed. Score decomposition localized the errors to abstention. Full-history and prequential controls continue. |
 | LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
 
 | Experiment | Run identity | Decision |
@@ -91,6 +91,9 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD12-E007 | HPG 53608891 and 53609551 | Frozen encoding and six matched fits completed. Both heads recovered all 67 calibration pairs in every seed. |
 | LD12-E008 | HPG 53609789 and 53610881 | Key caching passed the practical CPU gate. With the same unmasked scorer, norm caching added a smaller gain. |
 | LD12-E009 | HPG 53610713 | Radial cleared the average Fed gate and trailed dot in two seeds. Full-history evaluation uses the identical candidate pool. |
+| LD12-E010 | HPG 53611652 | Full-history Llama on fixed chronological and permuted tables. |
+| LD12-E011 | HPG 53611621 | Complete. All canonical before-view failures were false abstentions. |
+| LD12-E012 | HPG 53612061 | Complete. Diagonal least squares reproduced dense and counted predictions. Fixed forgetting missed retention. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -583,3 +586,23 @@ With exactly the same typed relations and visibility bits, renaming the series c
 ## LD12-E010 · Compare full-history reading on the identical archive views
 
 Show the same visible records and their numeric payloads to untouched Llama. Compare fixed chronological and permuted tables. Reverse the record ID assignments independently of the table ordering. For each of the 613 addresses, test before, after, sham and unknown using the same question and nominal cutoff. Score exact selection, copied value and the distinction between a stale correctly addressed record and a wrong address. Keep the numeric oracle and record-ID mapping outside the GPU stage. The full-history result uses constrained IDs and supplies an evidence-complete comparison for this interface. [Chronological manifest](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-chronological-manifest.json) · [Permuted manifest](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-permuted-manifest.json) · [Reader and scorer](../../scripts/eval_kam_revision_fed_history.py)
+
+## LD12-E011 · Locate the transfer errors in the abstention decision
+
+Re-encode the locked holdout and reproduce every original decision across both fit families, all three seeds and all three renderings. For diagnostics on this opened panel, score affinity, learned typed relations, and key energy separately, and impose an exact typed-address filter. A second control selects the newest visible record by publication. The same control also uses only the clipped age coordinate seen by both fitted heads. The rank has no top-age ties anywhere in this panel.
+
+All **719 dot** and **453 radial** canonical before-view errors across the three seeds chose the null prototype. The typed-address constraint restored **613 of 613** joint pairs and all unknown abstentions in every fit and rendering. The learned typed-score term alone also restored every known pair and falsely accepted every unknown. Exact address followed by publication or clipped age recovered all four views for every case. These post-hoc controls distinguish evidence sufficiency from chronology once the correct typed address is available.
+
+Turning off the radial key penalty at inference restored all **613** joint pairs in each radial-trained checkpoint in all three renderings and caused it to falsely accept every unknown. Adding the same penalty to dot-trained weights dropped joint pair recovery to zero on the canonical panel. The penalty's effect depends on the fitted representation and its scale relative to the null prototype. For clean typed archive queries, retain deterministic address and publication resolution. The learned test should now center on whether unreliable or ambiguous text supplies the right structured address and appropriate abstention. [Exact replay and component scores](../../results/general_benchmarks_evidence_loss/ld-revision-fed-component-diagnostic.json) · [GPU accounting](../../results/general_benchmarks_evidence_loss/ld-revision-fed-component-scheduling.txt)
+
+## LD12-E012 · Compare prequential readouts with a verified least-squares control
+
+Use fresh eight-state Markov episodes with an initially hidden regime switch or no switch. Give every estimator the same visible source state and observe the next symbol after prediction. Compare dense recursive least squares with its diagonal update, a constant-step squared-loss gradient update, and prior-centered discounted ridge. Unit one-hot features make constant-step gradient descent and normalized LMS the same update. Select only the step and discount on a disjoint 512-episode development panel. Lock separate 1,024-episode test panels at matched and shifted concentrations and switch ranges. Use expected NLL in the 16 transitions beginning at the switch, sampled NLL, and late expected NLL on retained episodes. Require an improvement of 0.01 nats with paired evidence and a retained-loss upper bound at most 0.01 nats.
+
+In one row, prior-centered ridge has an exact squared-deviation gap around its unique minimum at positive regularized mass. Inserting a unit-weight observation updates that minimum by one over the new mass times the prediction residual. Setting prior mass and mean to the equivalent pseudo-counts produces the stationary posterior predictive. The proof covers exact arithmetic for this one-hot control. Benchmarks separately check floating-point parity and unchanged predictions after future-token perturbations. [Lean source](PrequentialRidge.lean) · [Prequential runner](../../scripts/kam_markov_prequential_readouts.py)
+
+### Diagonal least squares preserves probabilities and fixed forgetting misses retention
+
+On both 1,024-episode panels, all suffix counterfactuals passed. Dense and diagonal RLS agreed with the stationary count predictor to **6.7 × 10⁻¹⁶** or better. Diagonal RLS used **576 versus 1,024 bytes** of persistent FP64 state per episode and reduced median batched CPU replay time from **79.6–80.8 ms** to **34.2–34.9 ms**. The profiled interval includes output allocation and updates. Discounted ridge matched the independent discounted count implementation exactly.
+
+The selected constant step of **0.06** and discount of **0.97** improved the early post-switch NLL by **0.179** and **0.220 nats** on the matched panel, and by **0.113** and **0.368 nats** on the shifted panel. Both missed the retained-episode guardrail. Late retained NLL worsened by **0.027–0.060 nats** for constant step and **0.116–0.212 nats** for discounted ridge. On the shifted panel both also increased overall expected NLL. The next matched adaptation comparison should isolate change detection and conditional state reset, using these compact stationary and fixed-forgetting controls. [Frozen cohorts and development selection](../../results/general_benchmarks_evidence_loss/ld-prequential-readouts-manifest.json) · [Risk intervals and replay times](../../results/general_benchmarks_evidence_loss/ld-prequential-readouts-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-prequential-readouts-scheduling.txt)
