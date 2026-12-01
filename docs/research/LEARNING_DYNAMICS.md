@@ -262,6 +262,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD04/LD05-E120 | Localize the position shift to four token groups | A fresh 16-condition test recovers 11.56 points for the full shift. Event-only recovers 6.97. Event and other prior positions pass the omission gates. |
 | LD05/LD13-E121 | Test remaining SemEval fit and development capacity | The balanced caps after excluding the frozen test components are 36/0/44/11 per direction against a floor of 28. Stop before fitting. |
 | LD05/LD12-E122 | Qualify Retrosheet same-team changes across game slots | Across four fixed years, 48 official same-team doubleheaders change winner and 32 matched controls retain it. Independent inning sums confirm all 938 eligible game signs. |
+| LD04/LD05-E123 | Train additive versus post-SiLU rotary positions on fixed copy delays | Rotary is invariant at both held-out offsets and leads width-80 known codes by 25–26 points. It misses novel-code transfer and short-known noninferiority. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -307,6 +308,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E027 | Check absolute-phase invariance for additive positions | Lean identifies the content–position terms left by a common shift, with a sine/cosine counterexample and a coordinate-SiLU obstruction. |
 | LD10-E028 | Verify all-layer key-mask noninterference | Visible states remain equal if their predecessors stay visible at every layer. A two-layer relay defeats a mask used only at the readout. |
 | LD10-E029 | Verify the order of SiLU and rotary positions | SiLU before the rotation preserves common-shift invariance. Coordinate SiLU after rotation can break it. A radial scalar gate commutes with rotation. |
+| LD10-E030 | Bound exact rotary addressing and softmax concentration | A supplied integer offset has unique maximum in the registered non-aliased range. A neighboring key gives the sharp margin and an upper cap on softmax weight. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2420,4 +2422,14 @@ Apply coordinate SiLU to fixed projected content and then rotate each two-dimens
 
 Freeze **48** winner-changing doubleheaders and **32** matched stable controls across four fixed Retrosheet seasons. Each pair of games uses the same home and away team, venue and date. Slot one versus two identifies the game. Each year supplies 12 reversals with at least four per league and eight stable controls. All **80** unordered team-pair and date/venue groups are distinct. Two independent inning-sum parsers reproduce the original final-score signs of all **938** eligible games. Compact and explicit graph solvers verify source capacity before reader scoring.
 
-Natural game records supply outcomes and an exact typed key. They do not establish the historical publication clock. The next experiment holds the text and named teams fixed while varying only the typed game query. [Pinned source, exact Retrosheet credit and count-only replay](../../scripts/replay_inputs/retrosheet_same_identity_reversal/README.md)
+Natural game records supply outcomes and an exact typed key. They do not establish the historical publication clock. The next experiment holds the text and named teams fixed while varying only the typed game query. [Pinned source, exact Retrosheet credit and count-only replay](../../scripts/replay_inputs/retrosheet_same_identity_reversal/README.md) · [Three-way guard and valid A/B panel](../../scripts/replay_inputs/retrosheet_same_identity_reader/README.md)
+
+## LD04/LD05-E123 · Separate shift invariance from unseen delay composition
+
+Fit six matched **63,248**-parameter bank-free models with identical tensors at initialization, examples, and update schedules. Both treatments apply the same coordinate SiLU to Q and K. Move position from the input sinusoid to a rotary transform after SiLU. Train at width 48 and offset zero on 24 of 32 two-token codes. All component token identities occur in training. Seal **30** checkpoints before opening the test.
+
+At width 80 on eight novel combinations and the two unseen offsets, rotary reaches **12.60%** versus additive **14.29%**, a difference of **−1.69 points [−3.73, +0.34]**, with zero favorable seeds. Short-known noninferiority also misses. At width 80 on known combinations, rotary gets **38.98%** at all three offsets versus **12.85–13.57%** additive. Across **913,920** FP32 logit comparisons, rotary shift differences are at most **4.32 × 10⁻⁵** and no answer flips. The positive numerical result and known-code length gain leave the novel-code claim unsupported. Per-fit median process time is **14.34 → 20.85 s** with the extra rotation operations under the recorded CPU load. [Matched fits, gates and replay](../../scripts/replay_inputs/contextual_qk_rotary_copy_transfer/README.md)
+
+## LD10-E030 · Verify exact typed addressing and softmax limits
+
+With target address $t$, integer key $k$, and one rotary pair, score $\cos(\omega(k-t))$. A common position shift cancels. In the interval where all absolute phases stay at most $\pi$, the correct key scores 1 and every different key scores at most $\cos(\omega)$. An adjacent key attains the gap $1-\cos(\omega)$. The target softmax weight at inverse temperature $\beta$ lies between $1/(1+m e^{-\beta(1-\cos\omega)})$ and $1/(1+e^{-\beta(1-\cos\omega)})$ when $m$ distractors include a neighbor. The unique top-one read can therefore coexist with a diffuse soft read at ordinary temperature. A full-turn phase example ties adjacent keys. [Ten Lean declarations and working numerical examples](../../scripts/replay_inputs/rotary_typed_address/README.md)

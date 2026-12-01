@@ -1,0 +1,11 @@
+import RotaryTypedAddress
+#print axioms KAM.RotaryTypedAddress.score_as_rotary_dot
+#print axioms KAM.RotaryTypedAddress.target_score
+#print axioms KAM.RotaryTypedAddress.common_integer_shift
+#print axioms KAM.RotaryTypedAddress.off_target_le_neighbor
+#print axioms KAM.RotaryTypedAddress.unique_target_with_margin
+#print axioms KAM.RotaryTypedAddress.adjacent_attains_margin
+#print axioms KAM.RotaryTypedAddress.delay_offset_decodes
+#print axioms KAM.RotaryTypedAddress.full_turn_collision
+#print axioms KAM.RotaryTypedAddress.target_weight_at_least
+#print axioms KAM.RotaryTypedAddress.target_weight_at_most_if_adjacent

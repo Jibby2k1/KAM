@@ -1,0 +1,29 @@
+# Minimal post-SiLU rotary comparison on unseen copy regimes
+
+## Architecture
+
+Fit two bank-free, two-layer ModernDecoders at 63,248 parameters each. Both use the same T4 packed Q/K/V matrices, 2·SiLU on both projected Q and K, unchanged V, output projection, scale of 1/√12, softmax, and inherited triangular mask. Pair initial tensor values, seeds, exact update arrays and order. In the additive arm, use the stock sinusoid on the input embedding. In the rotary arm, remove that addition and rotate Q and K after 2·SiLU, immediately before the same SDPA call. Keep the same frequency base and head width. Both train at offset zero. Neither arm has a learned relative-position parameter or bank.
+
+Putting the rotation after SiLU matters. For a shared global shift, each rotated query and key acquire the same orthogonal rotation after the nonlinear maps, so their exact real dot product is unchanged. The unchanged mask and values propagate that invariance through the residual stack. Rotating before SiLU would require commutation with the coordinatewise nonlinearity. Check runtime score and choice stability separately. This comparison isolates the positional design within T4. A rotary dot control would be needed for a claim about the relative value of the nonlinear map under rotary position.
+
+## Previously unseen delays and offsets
+
+The original one-token delay code uses a distinct embedding for each of the 4–19 delays. A newly held delay would withhold its entire query-token embedding. Use a shared two-token high/low delay code to keep all query components in training while withholding actual delay combinations.
+
+Keep the task marker 65 at position zero and the 0–7 content symbols. Use two final code tokens 40+h and 48+l with h=0,…,3 and l=0,…,7. The requested event is d=4+8h+l tokens before the final token. The known set contains the 24 combinations with l outside {2h,2h+1}. Withhold the eight delays {4,5,14,15,24,25,34,35} across fit and development. Every high token occurs with six known low tokens and every low token occurs with three known highs. Every trial's event lies strictly before both code tokens and after the marker at width 48 or 80.
+
+Train only at width 48 and offset zero. Test separately on 1,152 known and 1,024 novel delays with equal representation per delay in each panel. Generate the two panels independently and keep them disjoint from development. Draw each panel at width 80 and use the corresponding width-48 tail with marker restored for the shorter native control. The target event and both code tokens remain identical inside each paired episode. Score the wide rows at offset 0, +193, and −241 without changing tokens, attention masks, or targets across offsets. The two nonzero offsets are beyond the earlier mixed randomized-offset fit range of −48 to +48 and the earlier Markov fitting offsets of −128 to +128.
+
+## Decisions
+
+Use three fresh paired initializations and shared data seeds. Use 1,024 AdamW updates at B32, fixed learning rate 0.001 and weight decay 0.01, with development checkpoints at 0, 64, 256, 512, and 1,024. Open the test only after all paired final checkpoints seal. The known-delay width-48 native anchor provides a capability check. If either arm scores below 30%, retain the readouts and leave the transfer decision unresolved.
+
+Primary readout is the rotary-minus-additive accuracy difference on width-80 novel delays, pooled equally over the two held-out offsets on the same episodes. Require at least +5 points, lower paired crossed-seed/episode 95% bound above zero, improvement in at least two seeds, and rotary accuracy of at least 25% there. Require the known-delay short-native paired lower bound to exceed −3 points. Hold the native long width, known delay, and short novel cells as descriptive contrasts for delay, context width, and offset. Report per-delay accuracy, mean NLL, and the worst offset. Test rotary-native versus either rotary-offset model with the same input rows and weights, predeclaring no answer flips and maximum absolute FP32 logit drift 1e−4 as separate numerical gates.
+
+Before training, check the shared wrapper in identity mode against stock MHA and the zero-offset additive T4 forward and gradients against the original contextual-Q/K runner. Check the two fitted arms' exact initial parameter identity and causal masks. For rotary, use a same-input translation fixture with nonzero activations and record both scalar-score and whole-model absolute errors under fixed precision. Freeze all code, data, split, and generator hashes.
+
+## Prior work and cost
+
+The earlier mixed positional refit already compared additive, randomized sinusoidal offsets, and plain Q/K rotary at delays 4–19. At width 80 the rotary arm gained roughly 86–88 points over the additive arm and the randomized absolute arm remained weak. That comparison supports a new test only where the causal contrast differs. Here the changed Q/K order is post-SiLU rotation, both arms are parameter-matched T4, and novel delay codes have only previously seen components. Earlier five-seed rotary replication likewise kept delays at 4–19 and addressed a bank-versus-widened-decoder contrast. An offset-invariance check alone would repeat structural evidence. The genuinely new endpoint is answer transfer on unseen delay combinations and positions.
+
+Six single-thread fits use 6,144 updates, 196,608 supervised targets and 9,437,184 training token visits. The four inference conditions for each of the known/novel panels add 816 B64 calls and 3,760,128 token visits over the six checkpoints. Using the prior local geometry clocks, allow roughly 5–8 CPU worker-minutes for fitting and development and 20–50 seconds for final evaluation under ordinary host load. Costs describe the tested runtime and the rotary arm adds arithmetic. No fit has been started for this design.

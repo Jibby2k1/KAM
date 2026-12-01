@@ -420,6 +420,7 @@
         </table>
       </div>
       <p>On generated delayed copy, shifting all positions while keeping all 80 tokens fixed restored 9.18 points of the two-sided SiLU head’s advantage over dot. On a fresh test, shifting only the requested token restored 6.97 points. Shifting only the query restored zero. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/additive_position_phase">Lean score identity</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_qk_delayed_copy_localization">Fixed-token localization</a>.</p>
+      <p>In a new fit, rotating Q and K after SiLU preserved every answer under both unseen offsets. At width 80, the rotary reader improved known delay codes by 25–26 points. With unseen combinations of the same digit tokens, rotary scored 12.60% and additive positions 14.29%. A shift-invariant score can still learn a rule tied to familiar codes. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_qk_rotary_copy_transfer">Matched delay-code results</a>.</p>
     </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>

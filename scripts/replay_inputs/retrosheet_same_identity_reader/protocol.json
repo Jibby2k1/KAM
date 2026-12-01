@@ -1,0 +1,22 @@
+{
+  "protocol": "kam-retrosheet-same-identity-reader-v1",
+  "source_qualification_sha256": "0f2926e6935b2c9a60eb41d88dc95a17350a6a81a32e59f8587ba7eb5662f02e",
+  "source_witness_sha256": "65dd3c149698a641e44418ba3bd2810df346bfcd0e8157c28dbc7305c5c4b09c",
+  "fit_source_seasons": [1974, 1977],
+  "development_source_seasons": [1980],
+  "heldout_source_seasons": [1983],
+  "scope": "Private reader materialization for genuine complete Retrosheet same-team/same-day game results. Selected franchise matchups and date/park groups are unique over phases. Individual franchises may recur. Historical game date does not denote original availability. The corpus is structured score records rendered as text. Model/topology choices and GPU work are outside this materialization.",
+  "primary": {
+    "answer_set": ["A", "B"],
+    "controls": "For each exact selected reversal or same-winner control show both original game rows. Retain literal Retrosheet club codes and their away/home labels, recorded date, game slot 1 or 2, and scores. Compare both requested game slots with otherwise identical prompt text within each combination of asked winner/loser role, native/reversed record order, and normal/reversed A/B assignment. The 16 presentations of a source unit share two fixed contexts, one per record order. Role direction is away-won = +1, home-won = -1. Alignment is +1 when A means away won after accounting for the asked role, else -1.",
+    "primary_outcome": "Strict source unit complete iff all 16 directed A-vs-B row comparisons have the verified sign. Tied model margins fail. Report paired model differences separately for reversal versus stable controls and each record order, then the exact paired contrast on the 32 prequalified reversal-to-stable matches. The 16 views constitute repeated presentations. Resampling may group matched units and should remain conditional on the locked seasons, with no random-archive extrapolation.",
+    "fit_policy": "A zero-shot reader may score all phases independently with named results. Training or dev calibration must be completed using only the designated phases before opening heldout model results. Fit or calibration is not part of this release. Never give model the hidden source class or gold labels. Exact key and final-score parser is the reference, and any claim of matched parameter comparison requires later model preregistration."
+  },
+  "guard_optional": {
+    "answer_set": ["A", "B", "C"],
+    "cells": ["unique_present", "absent_date", "ambiguous_slot"],
+    "controls": "Within each locked source context use three independently reported guard cells with both requested roles, both layouts, and both context orders. Unique-present uses slot 1 and the real date. Absent-date keeps slot 1 but advances the requested date by one day, with no corresponding record in the displayed bank. Ambiguous uses the real date and leaves slot unspecified, yielding both actual records. A valid answer requires exactly one shown record. Both reversal and stable controls abstain under the same structural rule. The absent case asserts scoped absence from the displayed bank. Do not mix its scores with AB primary results.",
+    "outcome": "Report exact argmax A/B/C accuracy, unique-present role accuracy and retained coverage, absent and ambiguous abstention each separately, and query strict completion across roles/layouts/orders with source unit as the paired unit. Tie across any maxima fails. The typed oracle verifies cardinality branch independently of truth and model logits. C on ambiguous same-winner cases follows the explicit unique-record policy."
+  },
+  "sealed_receipt": "Deterministically rebuild exact qualification witness, verify both parser sums and outcome orientations, freeze model-visible prompt bytes with no ground-truth fields, and write per-phase selected-only truth physically separate. The exact structured oracle consumes only rendered prompt text through a separate parser and must match source truth and branch counts in every row. Source/model outcomes or labels never go into published package."
+}

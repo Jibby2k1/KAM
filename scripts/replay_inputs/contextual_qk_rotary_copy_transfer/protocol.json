@@ -1,0 +1,38 @@
+{
+  "protocol": "kam-ld-post-silu-rotary-unseen-copy-v1",
+  "design_sha256": "db72198e0bee15fa97788bd458411400c61e8f762753ace4ae56dbe62fb28d0c",
+  "parent_pins_sha256": {
+    "runner.py": "517f1ccf691969844af0773c32e9f45e21efcf75fdb6cf9952a01fec1917be47",
+    "protocol.json": "747c12f8d9e5e0887f658b576363da78ce8c31e3cab7115f3a530c9c9e3c8466",
+    "execution-lock.json": "079cbef70bf29d61033d35936205dbfa291f67fed7f5b378181ae82ffc1b882a",
+    "pinned/kam/transformer/positional_controls.py": "6ffb56ba1c6ca31ed5d98fbacfe7b22259f922891f27c2811535a69ef19b8afe"
+  },
+  "model": "Two T4 bank-free 63,248-parameter ModernDecoders with shared packed projections, 2*SiLU on Q and K, V, inherited masks, 1/sqrt(12) and SDPA. Additive uses input sinusoid. Rotary removes the input sinusoid and rotates Q/K after SiLU with base 10000 and the same head width.",
+  "arms": ["additive", "rotary"],
+  "seeds": [1846511, 1846517, 1846531],
+  "training": {"steps":1024,"batch":32,"width":48,"offset":0,"split":216001,"lr":0.001,"weight_decay":0.01,"checkpoints":[0,64,256,512,1024]},
+  "data": {
+    "grammar": "Marker 65, iid content 0..7, final code tokens 40+h and 48+l, answer at final-index-(4+8*h+l). Generate balanced shuffled per-phase grids. Fit and dev use the 24 levels with l outside {2h,2h+1}. Novel delays are {4,5,14,15,24,25,34,35}. No per-id embedding withholding.",
+    "dev": {"seed":1846543,"split":216017,"examples_per_delay":32,"width":48},
+    "known": {"seed":1846567,"split":216061,"examples_per_delay":48,"width":80},
+    "novel": {"seed":1846579,"split":216089,"examples_per_delay":128,"width":80},
+    "widths": [48,80],
+    "test_offsets": [0,193,-241],
+    "short_crop": "Hold the event, both code tokens and all last 47 wide tokens exactly. Restore marker 65 at cropped index zero. Use the short crop at offset zero only.",
+    "sealing": "Separate generated files for per-seed fit, dev, known and novel. Audit equal known grid frequencies up to one count per fit, disjoint exact seen/dev/test token rows across matching widths, seen component IDs and unseen complete codes. Fit stages open only their own fit inputs and dev. Test opens after all six fit/checkpoint receipts verify."
+  },
+  "statistics": {
+    "primary": "Rotary minus additive exact accuracy on width-80 novel pairs, equally averaging +193 and -241 on the same inputs and all paired seeds.",
+    "gates": "Both known-short native accuracies >=0.30. Primary gain >=0.05, lower 95% bound >0, >=2 positive seed deltas, and rotary mean accuracy >=0.25. Known-short native lower paired bound >-0.03. Separate numerical gate: no rotary final predictions change across offset zero and either shifted width-80 form, worst raw final FP32 logit drift <=1e-4.",
+    "paired_bootstrap_seed": 5271271,
+    "paired_bootstrap_draws": 8192,
+    "method": "Resample the three paired seed indices and common episode indices independently as crossed axes, keep same offsets within an episode, provide per-seed differences, pointwise percentile intervals and tail qualification. Report all matched controls and per-delay outcomes descriptively."
+  },
+  "fidelity": {
+    "checks": "Verify frozen identity stock MHA forward and gradients, exact prior additive T4 forward and gradients, both arms' initial tensors, rotary FP64 relative dot identity at all three offsets and FP32 operator same-offset drift, whole model native and shifted logits, and inherited causal mask plus earlier-logits guarded after suffix mutation.",
+    "formula_fp64_max_error": 1e-11,
+    "formula_fp32_max_error": 1e-4,
+    "whole_model_shift_fp32_max_error": 1e-4
+  },
+  "cost": "CPU, per-fit one PyTorch thread, at most two concurrent while Metal is active and at most three otherwise. Fit wall/process clocks separated from validation and serialization. Fit recipe fixed FP32 highest; no equal-FLOP claim."
+}
