@@ -22,9 +22,15 @@ The earlier 10-row TinyStories pilot passed its checkpoint instrumentation and f
 | T1 | Same decoder with a wider SwiGLU feed-forward and no bank | Stored-parameter control, with a 0.5% tolerance |
 | K0 | ModernDecoder with fixed random keys, four selected vector experts, scalar zero gate | Isolate value learning and learned block representations |
 | K1 | K0 with the same initial keys trainable | Isolate geometry learning with matching dictionary size and initialization |
-| T2–T4, K2–K3 | Existing radial and nonlinear research components need mapping to the selected shell | Prior geometry results remain distinct from this setup |
-| T5 | T1 serves as the initial widened-MLP control | A matched extra residual MLP and compute-targeted controls remain open |
-| K4 | Prior online systems and typed memory experiments | Require an episode reset and update contract for comparison |
+| T2 | Legacy contextual [cosine scorer](../../kam/attention.py) with normalized projected queries and keys and no persistent bank | This operator exists in the legacy shell. The matched ModernDecoder projection replacement is a separate control. |
+| T3 | Contextual activation after the query projection in a bank-free ModernDecoder | The geometry study's fitted query-only SiLU activation is on the bank router. Add the matched causal context control with unchanged K and V projections. |
+| T4 | Contextual activations after both Q and K projections in a bank-free ModernDecoder | Existing frozen-encoder and bank Q/K factorials cover different read paths. Add the causal context control with unchanged values. |
+| T5 | Capacity-matched widened SwiGLU in ModernDecoder, plus a fitted four-site [tokenwise SiLU residual](../../scripts/audit_kam_llama_local_mixers.py) on Llama | Widened T1 provides the small-shell capacity comparison. The Llama residual is an exact-parameter comparison at those adapter sites. |
+| K2 | Learned supports plus the T3 contextual activation | The crossed intervention remains open on the shared ModernDecoder; K3 applies nonlinearities at a different injection site. |
+| K3 | [GeometryRouter](../../scripts/kam_mixed_query_geometry.py) on K1 bank routing, query SiLU and key affine | Twelve geometry cells cross both activation locations and three metrics, with a larger matched widened control. Record raw-dot, normalized-dot and radial variants separately. |
+| K4 | Learned supports and an explicitly episode-updated readout | [EpisodicMemory](../../kam/memory/episodic.py) exposes observed bounded writes. Existing typed and regression adaptation studies have separate contracts. The jointly fitted K1-plus-adaptive-readout comparison remains open. |
+
+The matched ModernDecoder comparison also implements [product-key and selected-expert MoE residuals](../../scripts/kam_mixed_routed_baselines.py) alongside K1 and T1. Both route and selected-expert controls pass the CPU fixtures. All 20 paired HiPerGator fits completed and independent on-cluster receipt verification passed.
 
 The first smoke tests compare forward logits, all gradients and the first optimizer update with routing summaries enabled and disabled. Save and reload the checkpoint, then check the next loss and update against an uninterrupted run. At a zero gate, the trainable support rows have zero direct gradient. Measure gate gradients and next-step expert gradients separately. Host-side summaries run only when requested by model forward. Direct calls to the route method retain summaries by default. [Route implementation](../../kam/memory/sparse_kam.py) · [Unit fixtures](../../tests/test_learning_dynamics_instrumentation.py) · [Checkpoint smoke runner](../../scripts/kam_learning_dynamics_markov.py)
 
@@ -51,10 +57,10 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06 | Rank and causal replay checks complete | Task routing differentiated. Preferred-support deletion and bank disabling had small effects, including on the independent rotary copy and distant association panels. |
 | LD07 | Gate and warm-up interventions complete | Dense warm-up opened gradient access to more support rows. The causal bank-utility gate missed. |
 | LD08 | Exact stationary and mixed-skill probes complete | Predictive-Fisher directions were more sensitive than equal-size random directions in both readers. The task loss changes were small. |
-| LD09 | Interference and fixed-capacity isolation tested | The learned bank missed its original forgetting advantage. Exact value and optimizer-state freezing preserved a fixed generated read. A film title history audit qualifies a small recorded-ownership pilot. |
+| LD09 | Interference and fixed-capacity isolation tested | The learned bank missed its original forgetting advantage. Exact value and optimizer-state freezing preserved a fixed generated read. A small film title pilot reproduces the exact qualified recorded owner states. |
 | LD10 | Matched optimizer comparisons and fixed-read convergence completed | The RAdam interaction missed its criteria. Scoped Lean certificates explain route stability for monotone and oscillating fixed-read trajectories. |
 | LD11 | Ordering and positional comparisons complete | Replay reduced in-width loss for both readers. Rotary training restored width transfer on delayed copy. |
-| LD12 | Natural typed execution, source capacity and online backoff assessed | Exact typed lookup recovered qualified known addresses. Six signed source blocks qualify for paired revision construction. Four film title groups qualify for a typed temporal ambiguity pilot. Native end-to-end efficacy remains open. |
+| LD12 | Natural typed execution, source capacity and online backoff assessed | Exact typed lookup recovered qualified known addresses. Six signed source blocks qualify for paired revision construction. Typed replay matches both dated snapshots for all four independent film changes. Native end-to-end efficacy remains open. |
 | LD13 | Standard scores and independent systems checks recorded | Linear and eight-position dot passed on both corpora. Scoped exact retrieval optimizations reduce Metal cache-build and CPU ranking costs. The claim ledger tracks broader tests still needed. |
 
 | Experiment | Run identity | Decision |
@@ -239,6 +245,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09/LD12-E103 | Independent film title sources at two fixed dates | Four of five frozen groups qualify for typed recorded ownership. One remains unresolved. |
 | LD05/LD13-E104 | Scope bitwise and decision-level prefix parity separately | Generated batch-shape crossover fails raw-output admission. A fresh choice-only experiment preserves all logged decisions and clears three of six practical cells. |
 | LD05/LD13-E105 | Matched generated voice and event-role binding | Both-SiLU completes 48/48 long conflicting units per seed, affine 0/48. With the target record externally marked, key-SiLU alone suffices. |
+| LD09/LD12-E106 | Execute typed film-title transitions chronologically | Exact owner set matches 18/18 reads. Each stale and last-writer control misses all four paired changes. |
+| LD05/LD13-E107 | Swap the valid event key with the context held fixed | Frozen both-SiLU predicts the same answer after all 192 required flips per seed. The exact key mask restores 192/192 with the same weights. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -274,6 +282,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 
 | LD10-E021 | Partial temporal ownership across two cutoffs | Lean characterizes absence, singleton, ambiguity and exact membership change under admissible completions. |
 | LD10-E022 | Aligned two-by-two role and layout pooling | Lean verifies the interaction gate for two diagonals and constructs indistinguishable two-view inputs with opposite full means. |
+
+| LD10-E023 | Adaptive two-view decision certificate | A strict initial margin above a valid paired error bound preserves its decision. A staged fallback needs its own numeric checks. |
+| LD10-E024 | Supplied key and voice binding | Lean verifies cue cancellation, exact feature products, and a sharp condition for both correct addresses with shared distractor contributions. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -942,7 +953,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 
 | ID | Evidence still needed for the broader claim |
 |---|---|
-| LD00 | Evaluate a follow-up that preserves top-four membership through training while retaining the measured indexed-read speedup. Collect the queued product-key and sparse MoE baselines. |
+| LD00 | Evaluate a follow-up that preserves top-four membership through training while retaining the measured indexed-read speedup. All 20 product-key and sparse MoE baseline fits have verified on-cluster receipts. Analyze the matched causal-context controls. |
 | LD01 | Read the six-skill acquisition results under both equal exposure and the predeclared arithmetic budget. Confirm useful differences under a second learning objective. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Collect the fixed-coverage 120k-update trajectories and causal spectral controls. Scope the coverage effect to the tested task and optimizer. |
@@ -1142,7 +1153,7 @@ Stationary counts still have substantially lower immediate return loss, by **0.1
 
 ## LD00/LD06-E004 · Add product-key and conventional routed comparators
 
-Train K1, product-key memory, selected-expert GELU MoE and a widened decoder on the same balanced task streams and five paired seeds. Stored parameters range from **69,380 to 69,554**. Per layer, candidate and active counts are **32/4** for K1, **56/4** for product-key and **4/2** for MoE. Match labels at the main endpoint and score an additional checkpoint at the preregistered arithmetic estimates. The selected-expert implementation executes the selected projections. CPU fixtures compare product-key choices with materialized concatenated keys and compare selected-only expert values and gradients with the eager all-expert reference. Both passed in the local and HPG environments. Arithmetic estimates omit route search overhead and other listed costs. The GPU comparisons are queued. [Frozen accounting and gates](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-manifest.json) · [CPU smoke](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-cpu-smoke.json) · [Runner](../../scripts/kam_mixed_routed_baselines.py)
+Train K1, product-key memory, selected-expert GELU MoE and a widened decoder on the same balanced task streams and five paired seeds. Stored parameters range from **69,380 to 69,554**. Per layer, candidate and active counts are **32/4** for K1, **56/4** for product-key and **4/2** for MoE. Match labels at the main endpoint and score an additional checkpoint at the preregistered arithmetic estimates. The selected-expert implementation executes the selected projections. CPU fixtures compare product-key choices with materialized concatenated keys and compare selected-only expert values and gradients with the eager all-expert reference. Both passed in the local and HPG environments. Arithmetic estimates omit route search overhead and other listed costs. The 20 GPU fits completed, with independent on-cluster verification. [Frozen accounting and gates](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-manifest.json) · [CPU smoke](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-cpu-smoke.json) · [Runner](../../scripts/kam_mixed_routed_baselines.py)
 
 The process-isolated profile repeats the launch workload in fresh processes. The first job stopped during a staged import before training. The corrected retry completed, with bitwise-equal held-out probabilities in all six eager-to-graph comparisons. All 12 profiler workers reproduce their separate timing workers' evaluation records.
 
@@ -2149,11 +2160,11 @@ The bounded SciER and SciERC metadata checks leave their corpus provenance outsi
 
 ## Priorities after the FewRel and ranking results
 
-The matched FewRel comparison shifts LD05 toward the information in the relation and evidence representation. Preserving role and slot symmetry is an exact implementation property. Learning the correct orientation on a fresh relation family is the empirical bottleneck. Explicit role descriptions and four-view pooling recover substantial natural accuracy with frozen SmolLM3. An independent reader panel now tests how many views are needed. A different natural corpus still needs both provenance and type-control checks before supporting a broad replication.
+The matched FewRel comparison shifts LD05 toward the information in the relation and evidence representation. Preserving role and slot symmetry is an exact implementation property. Learning the correct orientation on a fresh relation family is the empirical bottleneck. Explicit role descriptions and four-view pooling recover substantial natural accuracy with frozen SmolLM3. An independent reader panel now tests how many views are needed. A different natural corpus still needs both provenance and type-control checks before supporting a broad replication. The generated voice transfer gate is insufficient for address following. Prioritize paired changes of the requested key with all candidate-bearing text fixed, then compare balanced supervision and exact masking at matched compute.
 
 For LD13 systems work, keep singleton arithmetic where exact score order matters and parallelize complete requests before spending budget on standalone selectors. Batched arithmetic and cache reuse need separate numerical checks. The measured ranking improvement currently starts after query encoding and ends at ordered candidate IDs.
 
-For LD09–LD10 and LD12, prioritize inference-visible evidence ownership and verified changing source states. Generated control and convergence results specify conditions to measure. Recorded film title changes supply a small typed replay. Shared wrong anchors and real optimizer trajectories remain separate empirical questions. [Current decisions and unresolved conditions](LEARNING_DYNAMICS_CLAIMS.md)
+For LD09–LD10 and LD12, prioritize inference-visible evidence ownership and verified changing source states. Generated control and convergence results specify conditions to measure. The film pilot reproduces four independent recorded changes at the two captured dates. Position-only and near-match native retrieval need separate controls. Shared wrong anchors and real optimizer trajectories remain separate empirical questions. [Current decisions and unresolved conditions](LEARNING_DYNAMICS_CLAIMS.md)
 
 ## LD05/LD13-E092 · Separate frozen role accuracy from prefix reuse
 
@@ -2250,3 +2261,27 @@ A generated fixture crosses active and explicit by-passive forms, complementary 
 Fit a matched Q/K activation factorial with **384** parameters, **32,768** row exposures and five paired seeds for each of the full and externally marked views. The full both-SiLU arm solves **48/48** complete long conflicting units per seed versus **0/48** affine, **+100 points [100, 100]** in conditional unit and verb-cluster resampling. Key-only SiLU solves the neutral panels and misses all strict conflicting units. On the externally marked record it solves all four conditions. Query-only SiLU and the fixed-order baseline miss every strict panel. The order baseline has 50% individual row accuracy. [Matched fits and raw metric definitions](../../scripts/replay_inputs/generated_voice_matched_pilot/README.md)
 
 The representation supplies printed event-key equality and shares the voice cues between two candidate records. An affine key projection cancels those shared cues when subtracting candidates. An affine query also lacks a key-dependent role slope in the additive full-view score. This is a controlled feature integration result. Transfer of the frozen operators to other noise structures and recovery of the supplied features from native text need separate experiments.
+
+## LD09/LD12-E106 · Execute exact typed film-title changes at two dates
+
+Compare a chronological typed alias index with a separate direct scan of the two verified captures. It matches **18/18** owner sets. All **four** changing aliases and **four** stable controls agree on both dates. Action accuracy is **12/12** known, **4/4** ambiguous and **2/2** on the two reads of a separate foreign-title control. Its stable owner is verified in its own group and is outside the destination scope. All **12/12** true singleton identities agree. The chronological index accepts only the recorded state available at each replay tick. Evaluator construction uses both captures to identify changes and stable controls.
+
+Freezing the early or late snapshot and retaining only the last writer each solves **4/8** endpoints and **0/4** paired changes. The early and last-writer controls miss all four ambiguous outcomes. The late comparator deliberately uses future data and misses all four earlier unique owners. Within-tick update order preserves the typed outputs in all **18** reads. The test measures exact replay on two observed captures with supplied scoped addresses. It supplies neither intermediate dates nor untyped route accuracy. [Frozen typed replay and verifier](../../scripts/replay_inputs/wikidata_typed_film_replay/README.md)
+
+## LD10-E023 · Certify conditional acceptance from two views
+
+Let the reference aligned margin be $s$, the initial margin $m$, and a valid bound on their difference $q$. Lean verifies that $|m|>q$ ensures the same strict sign whenever $|s-m|≤q$. At equality an admissible reference can tie. For each source pair, the maximum discrepancy covers both decisions. An independently correct fallback also preserves both labels and paired exact match. Two separately evaluated BF16 batches can have different scores from the four-view batch, so a staged fallback requires an independent numerical check.
+
+For $n+1$ pairs, taking the maximum over the other $n$ bounds all but at most one held-out discrepancy. With a safe fallback the deterministic count yields a marginal disagreement bound of $1/(n+1)$ under uniform holdout assignment or exchangeability within a family. [Seventeen Lean statements and scope](../../scripts/replay_inputs/adaptive_two_view_certificate/README.md)
+
+## LD10-E024 · Separate address contrast from shared filler
+
+In the generated voice feature map, subtracting affine candidate scores cancels their shared voice indicators. With a fixed affine role slope, a coordinatewise zero sum of target and reversed-filler differences forces zero role contrast, at any projection width. Explicit multiplication combines signed voice with candidate order and zeros out nonmatching keys.
+
+When two valid keys point to opposite candidate differences, Lean proves that changing the requested key changes the score by the address contrast alone. For opposite outcomes to both be correct, half that contrast must exceed the absolute score from unchanged fillers. This describes the measured signed contributions in the generated scaffold. With exact masking the signs can remain correct at any length even while mean normalization shrinks their margins. [Sixteen Lean statements and compiler audit](../../scripts/replay_inputs/supplied_event_voice_binding/README.md)
+
+## LD05/LD13-E107 · Verify that predictions follow a changed valid event key
+
+Hold the generated evidence text, role request and candidate order fixed. Change only the visible query key to another valid record that reverses the two named participants' roles. The five frozen full-view both-SiLU seeds go from **192/192** correct to **0/192** per seed, with **zero** decisions flipping. Restrict the same frozen head to its uniquely addressed record and all **192/192** decisions flip correctly. The original reference condition still solves all tested positions and up to 32 reversed-role fillers across the full range of voice mixtures. This isolates a failure of address following that the previous noise test allowed. [Sealed generated address-swap replay](../../scripts/replay_inputs/generated_voice_frozen_stress/README.md)
+
+Separately override the original reader's rejection of unsupported records to test its permissive pooled score. The permissive head answers all **960** invalid views per seed at a margin of at least $\log(9)$. A visible uniqueness and candidate-membership guard abstains on all 960. Atomic candidate scores range from **+13.381 to +28.651** against a record's own opposite at a match, and **−38.463 to −11.577** at a nonmatch. Reversed-role fillers therefore reinforce the canonical answer. Summing these votes reconstructs the observed pooled score to within **3.82 × 10⁻⁶**. Candidate-swap antisymmetry holds throughout and provides no protection against this shortcut. [Signed contribution check and aggregate](../../scripts/replay_inputs/generated_voice_frozen_stress/aggregate.json) · [Plot of paired accuracy and atomic scores](../demo/media/binding-valid-key-swap.png)

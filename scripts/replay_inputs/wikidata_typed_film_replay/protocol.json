@@ -1,0 +1,25 @@
+{
+  "study": "verified-two-capture-english-film-title-typed-replay-v1",
+  "inputs": {
+    "protocol.json": "fde940f4bf0594009c558f3bdd8cac1881843593f97ff28b725d6918b4d00d8e",
+    "fixed-v1/aggregate.json": "678a6c410611031a64546a85cce4f58bbbca33abade9cc837328031582379710",
+    "fixed-v1/resolve-receipt.json": "8b39e13b892de9c72cbbf4a55fb2e4b837537a29abc38c1f1d032e4117deb1fb",
+    "fixed-v1/history-receipt.json": "16f51d858680770e374668f1fcc7a4d3f11d3d0afa6b43dc394d41df84eee62b",
+    "fixed-v1/lineage-receipt.json": "12305a6a63c2a5b5a325329b58dc0c6e3b07f60726850c71166a777ca0019488",
+    "fixed-v1/projection-schema-receipt.json": "36e827e3ef4e315373c016b56cc9a5a36c858005d6d428578fb4741901fc1db9"
+  },
+  "cohort": "Keep the original roster and all available strict 1→2 cases with the source-registered disjoint stable-owner control. Only score families with both complete frozen source projections. Canonical labels and English aliases are jointly visible. Dedupe completed-case alias by typed scope and normalized UTF-8. Select every eligible disjoint stable alias once per group, irrespective of how many transitions reference it. Family and alias denominators remain distinct. Unresolved families remain outside scoring.",
+  "scope": "Exact aliases only, using the prior normalization of NFKC, casefold, and whitespace collapse. Type comprises the existing fixed film family scope, English, and film title namespace. Owner IDs are stored internally only. Normalize all retained entities on write. A result gives the exact sorted owner set; return an identity only for singleton, otherwise return the distinct ambiguous or unknown action.",
+  "admission": "Pin both cached publisher API byte streams and their previously verified English projection digest. Writer reads the immutable Action API English view. Independent direct-scan oracle reads the separately pinned exact-revision EntityData English view. Match publisher cutoff and lineage with the prior exact metadata; require all observed body timestamps at or before their registered cutoff and all matched recorded-before timestamps strictly after that cutoff. No live retrieval or verification of a first-ever public clock.",
+  "intervention": "Apply the available entity-row replacement records from each observation in increasing cutoff order. Run initial reads after the early updates and before feeding late updates. Unobserved aliases arise from visible scoped ownership; no explicit entity-deletion exercise. Verify a reversed within-cutoff entity-write order gives the same set queries. Before and after the later replay ingest the old and new states are expected at adjacent synthetic program ticks; these are program ticks, not historical discovery times.",
+  "comparators": [
+    "direct-scan independent snapshot",
+    "chronological exact typed owner multimap",
+    "early frozen snapshot at both clocks",
+    "late frozen snapshot at both clocks, an explicit forbidden future-information control",
+    "one owner only last-writer-wins, choose greatest observed publisher revision timestamp then numeric revision ID then UTF-8 owner ID"
+  ],
+  "unknown": "In original protocol order of qualifying families, lock first as the target scope and second as the physically distinct donor scope. Within donor stable controls, use the first normalized UTF-8 alias owned by the same one donor entity at both cutoffs, with disjoint entity rosters and no exact normalized match at either target cutoff. If this exact pair of scopes yields no qualified string, mark the separate unknown probe unavailable and do not search other scopes. Score the one chosen alias at both cutoffs in target scope. Unknown means no owner in that three-entity scope only. Confirmation in the donor scope is an independent provenance check, not a scored duplicate.",
+  "metrics": "Per feature stratum and all views report exact owner-set counts; exact known/ambiguous/unknown action counts by true class; and exact emitted identity conditional on a source singleton at that clock. Report strict and stable paired success by unique alias and by groups independently. Unknown only two views from one probe. Deterministic endpoints and selected families admit descriptive counts only.",
+  "primary_gate": "Within the bounded scope, online owner-set, action, and emitted singleton identity must match the independent direct-scan oracle at every endpoint and ingest-fence view, with identical endpoint output under permuted same-cutoff writes. Any mismatch fails the implementation gate. No trained model, backbone, fuzzy alias, tombstone or efficiency claim."
+}

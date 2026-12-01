@@ -1,0 +1,52 @@
+{
+  "protocol": "kam-generated-voice-frozen-record-stress-v1",
+  "original_lock": {
+    "matched_pilot_code_sha256": "1f846da344efde804dd546ebde458e6a78e7e0b2e49a9fece4e0c19e51179125",
+    "fit_selection_sha256": "2db1881805b02d80f43fd15ad45be84213eb6be150bcd5a41011ef522ea3cc36",
+    "original_blind_prediction_sha256": "58ffce267d9534cfe9a56f62bfb0e70e23b398d2797ba10532f99da606907c0a",
+    "source_grammar_sha256": "5fab29e0f5efef7a800df3815acfc8de2a56a16809c83e854bed747d0f215922",
+    "source_geometry_verifier_sha256": "7c370f19b85a65b29aa57b32dc59b43c11b68f15aca5f6532f616440df61f5c1",
+    "source_fixture_manifest_sha256": "c72f41291106d881e694a28e91968d1c37106283b36e305e4aa27581ed3b3cfc",
+    "full_and_marked_cells": [
+      "affine_q_affine_k",
+      "affine_q_silu_k",
+      "silu_q_affine_k",
+      "silu_q_silu_k"
+    ],
+    "paired_seeds": [
+      4310031,
+      4310051,
+      4310089,
+      4310113,
+      4310129
+    ]
+  },
+  "stress_source": {
+    "seed": 7919049,
+    "base_units": 24,
+    "roster": "Exactly two fresh deterministic units per six already held-out lexical verbs and two already held-out templates. Use existing transfer name/type pool with wholly new event keys and exact original voice/role wording. The original transfer fixture retains its lexical holdout status and this follow-up reuses its lexical inventory. No model fits or recalibration."
+  },
+  "panel": {
+    "position_and_near_keys": "Eight same-name reversed-role fillers, half active and half passive, with target at first (0), middle (4), or last (8). Independently cross zero, four, or eight far-to-near filler header replacements. Near keys differ from the intended printed key by exactly one hex symbol and far keys differ by at least four symbols. Keep all words, order, and all feature flags except ignored header spelling unchanged within this contrast.",
+    "long_fillers": "16 or 32 same-name reverse-role fillers at middle target position, crossing balanced filler voice versus all active versus all by-passive. Far keys. No change to target action, question, displayed layout, or frozen architecture.",
+    "neutral": "Eight balanced-voice fillers, separate name pair, far keys, middle target.",
+    "reference_swap": "Take the exact same middle/far eight-filler conflict context and change only the printed query key to the first reversed-role filler. The actual addressed target changes, so every gold answer switches while the independent candidate layouts stay fixed.",
+    "invalid": [
+      "missing_exact",
+      "only_near",
+      "duplicate_two",
+      "duplicate_three",
+      "exact_wrong_names"
+    ],
+    "invalid_definition": "With 8 balanced-voice same-name conflict fillers and an originally or implicitly central intended target, render either zero matching headers, zero exact but all near headers, two exact matching headers, three exact matching headers, or exactly one matching header whose record instead names an unrelated pair. Exact duplicates contain opposing role assignments. Every invalid label is ordinary input-scope abstention. No semantic reassignment with a uniquely matching genuine record is labeled unanswerable."
+  },
+  "feature_and_scoring_rules": {
+    "frozen_compute": "Reload all 40 originally selected CPU checkpoint bytes after checking exact fit receipt and per-checkpoint hashes. Extend only reader sequence padding and permissive diagnostic handling to 33 records. All per-record feature values, masking of records without both candidate names, mean pooling, and model parameter bytes are identical to the original head. Verify elementwise feature compatibility on all 1,536 original transfer reader presentations before challenge scoring. No fitting. Full unguarded score intentionally relaxes only the original input validity checks; label this stress-only.",
+    "gold_independent_printed_key_oracle": "Usable if there is exactly one matching printed header and its record contains exactly one lexical occurrence of each provided candidate, with all headers other than the intended duplicates unique. Mask to that one record. Otherwise abstain. Compare full/unfiltered (all eligible records), full/guarded (all eligible records but abstain if exact-key scope invalid), full/key-mask (same full-trained checkpoint with unique-record mask), and marked/key-mask (original marked checkpoint routed to same unique record). Do not infer a valid semantic reference when outside this scaffold.",
+    "margin_check": "Reuse score >0 for candidate zero, <0 for candidate one, abstain at abs(logit)<=1e-10. Report raw response and high-margin abs(logit)>=log(9) for invalid rows per scenario, which is a nominal uncalibrated binary-logit scale. Verify swapped A/B score antisymmetry separately and that high-confidence invalid answers can remain mirror-consistent. Record tolerance 2e-5 for float32 additive score differences. Test role complement separately.",
+    "paired_metrics": "Five original fit seeds and 24 fixed generated base units, 8 crossed rows per unit per scenario. Count row accuracy/coverage, strict full-unit recovery across both voices, complementary roles, and layouts, and key-pivot flip plus recovery. Report fixed matched seedwise outcomes, position and near-key deltas, with descriptive findings only. No selection or new margin thresholds after scores. All scores sealed before reading the stress label file in evaluator.",
+    "exact_product_oracle": "On guard-accepted rows, decode the narrow typed score as signed requested role times signed earlier/later candidate order times signed clean passive/active surface pattern (both was and by vs neither). This uses exactly the same reader-visible three cue types at the same boundary. An invalid record yields no oracle answer.",
+    "atomic_operator_readback": "With a one-record numeric mask, score each frozen checkpoint on the eight declared inference feature tuples (exact or not, active or passive, actor or other) with the actor displayed in candidate slot zero. Summarize signed correctness-normalized logits per tuple across five seeds, and signed nonmatch contribution in a reversed filler. These are inference-only, no new weights or scoring representation."
+  },
+  "gates": "22 fixed scenarios, 24 units, 4,224 reader presentations. Independent grammar/evidence qualifier must rederive every scope and valid target orientation, all null invalid statuses, exact near/exact counts, matched target movement, neutral/role-reversal and expected key-pivot opposite answers before checkpoint scoring. All structures no model refits or natural data."
+}

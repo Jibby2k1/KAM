@@ -1,0 +1,19 @@
+import AdaptiveTwoViewCertificate
+
+#print axioms KAM.AdaptiveTwoViewCertificate.same_decision_preserves_tie
+#print axioms KAM.AdaptiveTwoViewCertificate.accepted_sign_agrees
+#print axioms KAM.AdaptiveTwoViewCertificate.equality_allows_reference_tie
+#print axioms KAM.AdaptiveTwoViewCertificate.strict_guard_sharp
+#print axioms KAM.AdaptiveTwoViewCertificate.same_decision_preserves_oriented_success
+#print axioms KAM.AdaptiveTwoViewCertificate.oriented_guard_sharp
+#print axioms KAM.AdaptiveTwoViewCertificate.adaptive_safe
+#print axioms KAM.AdaptiveTwoViewCertificate.adaptive_exact_fallback
+#print axioms KAM.AdaptiveTwoViewCertificate.adaptive_with_bounded_fallback
+#print axioms KAM.AdaptiveTwoViewCertificate.fitting_initial_budget_does_not_certify_fallback
+#print axioms KAM.AdaptiveTwoViewCertificate.equal_size_staged_pool
+#print axioms KAM.AdaptiveTwoViewCertificate.staged_pool_error
+#print axioms KAM.AdaptiveTwoViewCertificate.pair_bound_iff
+#print axioms KAM.AdaptiveTwoViewCertificate.pair_safe
+#print axioms KAM.AdaptiveTwoViewCertificate.pair_agreement_preserves_strict_em
+#print axioms KAM.AdaptiveTwoViewCertificate.pair_failure_requires_exceedance
+#print axioms KAM.AdaptiveTwoViewCertificate.max_calibrated_pair_failure_count
