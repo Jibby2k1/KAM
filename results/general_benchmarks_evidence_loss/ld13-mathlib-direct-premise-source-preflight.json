@@ -1,0 +1,138 @@
+{
+  "all_three_families_passed_source_floor": false,
+  "cache_license": "Apache-2.0",
+  "counting_program_sha256": "bc6933eeebdc7618cd7e84d0dcd922b9c3c8a08f24b4db766938241ffb01734b",
+  "cross_family_dependency_audit": {
+    "binomial-coefficients/finite-set-powersets": {
+      "first_family_proof_names_referencing_second_family": 0,
+      "second_family_proof_names_referencing_first_family": 1,
+      "shared_exact_direct_theorem_references_from_proof_terms": 12,
+      "shared_home_declaration_ids": 0
+    },
+    "list-rotations/binomial-coefficients": {
+      "first_family_proof_names_referencing_second_family": 0,
+      "second_family_proof_names_referencing_first_family": 0,
+      "shared_exact_direct_theorem_references_from_proof_terms": 24,
+      "shared_home_declaration_ids": 0
+    },
+    "list-rotations/finite-set-powersets": {
+      "first_family_proof_names_referencing_second_family": 0,
+      "second_family_proof_names_referencing_first_family": 0,
+      "shared_exact_direct_theorem_references_from_proof_terms": 22,
+      "shared_home_declaration_ids": 0
+    }
+  },
+  "generated_canary_checks_passed": 3,
+  "kam_own_proofs_used": 0,
+  "lean_commit": "50aaf682e9b74ab92880292a25c68baa1cc81c87",
+  "mathlib_commit": "37df177aaa770670452312393d4e84aaad56e7b6",
+  "model_or_dev_test_scores_produced": 0,
+  "private_exact_reference_projection_sha256": "a7aa1c4dcaa2d3258d722ab51963b9c7bd32cb8021e307aee6657bf0ddb709fc",
+  "projection_extractor_sha256": "e26dbde116ee9623f5ecdd712af475bbea1951b0e802fd38237aa2c2574128a1",
+  "protocol": "kam-ld13-mathlib-direct-premise-source-preflight-v1",
+  "protocol_sha256": "e785710da3b807a1fd39a1f2f808af6ea0445c91c9ba0c3b8929a5c72f2fc90e",
+  "source_families": {
+    "binomial-coefficients": {
+      "all_eligible_theorem_level_counts": {
+        "all_same_module_namespace_earlier_candidates": 1431,
+        "candidate_target_witness_edges_with_three_structural_controls": 44,
+        "matched_control_count_per_eligible_witness_max": 14,
+        "matched_control_count_per_eligible_witness_median": 6.0,
+        "matched_control_count_per_eligible_witness_min": 3,
+        "maximum_disjoint_bank_count_simple_declaration_upper_bound": 10,
+        "positive_only_exact_direct_reference_occurrences": 363,
+        "proof_references_excluded_for_target_type_occurrence": 0,
+        "realized_no_declaration_reuse_disjoint_banks": 7,
+        "same_module_namespace_earlier_direct_witness_edges": 65,
+        "targets_that_have_at_least_one_exact_direct_proof_theorem": 51,
+        "targets_with_earlier_direct_witness": 42,
+        "targets_with_witness_and_three_structural_controls": 30,
+        "unique_earlier_positive_theorems_with_qualified_controls": 19
+      },
+      "compiler_and_source_verified_named_declarations": 54,
+      "distinct_proof_only_direct_dependencies": 147,
+      "exact_exported_public_theorem_count": 61,
+      "excluded_for_absence_of_supported_source_range": 7,
+      "excluded_for_sorry_ax": 0,
+      "module": "Mathlib.Data.Nat.Choose.Basic",
+      "observed_transitive_axiom_categories": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selected_banks_private_commitment": "82471ba462cecfcfb4d7b39aeb1b49e4a00625d8b857e0af5c46b29c116ffe72",
+      "source_floor_passed": true,
+      "source_namespace": "Nat",
+      "source_qualification_role": "source-qualification-only"
+    },
+    "finite-set-powersets": {
+      "all_eligible_theorem_level_counts": {
+        "all_same_module_namespace_earlier_candidates": 595,
+        "candidate_target_witness_edges_with_three_structural_controls": 12,
+        "matched_control_count_per_eligible_witness_max": 6,
+        "matched_control_count_per_eligible_witness_median": 3.0,
+        "matched_control_count_per_eligible_witness_min": 3,
+        "maximum_disjoint_bank_count_simple_declaration_upper_bound": 7,
+        "positive_only_exact_direct_reference_occurrences": 322,
+        "proof_references_excluded_for_target_type_occurrence": 3,
+        "realized_no_declaration_reuse_disjoint_banks": 2,
+        "same_module_namespace_earlier_direct_witness_edges": 23,
+        "targets_that_have_at_least_one_exact_direct_proof_theorem": 34,
+        "targets_with_earlier_direct_witness": 17,
+        "targets_with_witness_and_three_structural_controls": 11,
+        "unique_earlier_positive_theorems_with_qualified_controls": 6
+      },
+      "compiler_and_source_verified_named_declarations": 35,
+      "distinct_proof_only_direct_dependencies": 162,
+      "exact_exported_public_theorem_count": 39,
+      "excluded_for_absence_of_supported_source_range": 4,
+      "excluded_for_sorry_ax": 0,
+      "module": "Mathlib.Data.Finset.Powerset",
+      "observed_transitive_axiom_categories": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selected_banks_private_commitment": "1d59e84eb0c26e757ae5b21bd7e9b60f46e7cb153fe930217ededa4caad1caa9",
+      "source_floor_passed": false,
+      "source_namespace": "Finset",
+      "source_qualification_role": "source-qualification-only"
+    },
+    "list-rotations": {
+      "all_eligible_theorem_level_counts": {
+        "all_same_module_namespace_earlier_candidates": 4371,
+        "candidate_target_witness_edges_with_three_structural_controls": 116,
+        "matched_control_count_per_eligible_witness_max": 19,
+        "matched_control_count_per_eligible_witness_median": 8.5,
+        "matched_control_count_per_eligible_witness_min": 3,
+        "maximum_disjoint_bank_count_simple_declaration_upper_bound": 18,
+        "positive_only_exact_direct_reference_occurrences": 734,
+        "proof_references_excluded_for_target_type_occurrence": 21,
+        "realized_no_declaration_reuse_disjoint_banks": 9,
+        "same_module_namespace_earlier_direct_witness_edges": 158,
+        "targets_that_have_at_least_one_exact_direct_proof_theorem": 92,
+        "targets_with_earlier_direct_witness": 80,
+        "targets_with_witness_and_three_structural_controls": 56,
+        "unique_earlier_positive_theorems_with_qualified_controls": 40
+      },
+      "compiler_and_source_verified_named_declarations": 94,
+      "distinct_proof_only_direct_dependencies": 249,
+      "exact_exported_public_theorem_count": 96,
+      "excluded_for_absence_of_supported_source_range": 2,
+      "excluded_for_sorry_ax": 0,
+      "module": "Mathlib.Data.List.Rotate",
+      "observed_transitive_axiom_categories": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selected_banks_private_commitment": "0df2cfb761aa0acd718132a72090562f6853181589ef59122ac9e66a003b2320",
+      "source_floor_passed": true,
+      "source_namespace": "List",
+      "source_qualification_role": "source-qualification-only"
+    }
+  },
+  "standalone_full_lean_extractor_wall_seconds": 6.63,
+  "statement_or_proof_text_exported": 0,
+  "total_public_theorem_rows_checked_by_independent_expr_traversal": 196
+}

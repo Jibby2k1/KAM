@@ -206,4 +206,6 @@ These modules have their own source hashes and compiler receipts. The main audit
 | [Angular dot sign certificate](../../scripts/replay_inputs/angular_dot_certificate/README.md) | 9 | Angular triangle, perturbation half-angles, strict sign guard and tangent equality witness. |
 | [Algebraic angular guard](../../scripts/replay_inputs/algebraic_angular_guard/README.md) | 8 | Square-root formulas, exact strict arithmetic decision equivalence, and missing-guard counterexample. |
 | [Two-step projection energy](../../scripts/replay_inputs/two_step_projection_energy/README.md) | 16 | Determinant-preserving row update, exact Gram energy inequality, and protected-direction slope invariant. |
+| [Finite projected tail floor](../../scripts/replay_inputs/projected_tail_floor/README.md) | 8 | A telescoping positive residual floor under a monotone slope, and a one-sided energy convergence comparison. |
+| [Grouped calibration rank](../../scripts/replay_inputs/grouped_calibration_order_statistic/README.md) | 10 | Exact order-statistic ranks with ties, uniform held-out exceedance counting, and the family-maximum bridge. |
 | [Balanced binding stationary initialization](../../scripts/replay_inputs/balanced_binding_initialization_lean/README.md) | 6 | Directional stationarity of SiLU logistic and target-driven losses at zero inward weights for complete sign quartets. |

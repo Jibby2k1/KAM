@@ -1,0 +1,10 @@
+import ProjectedTailFloor
+
+#print axioms KAM.ProjectedTailFloor.floor_potential_step
+#print axioms KAM.ProjectedTailFloor.floor_potential_tail_telescope
+#print axioms KAM.ProjectedTailFloor.finite_tail_floor
+#print axioms KAM.ProjectedTailFloor.finite_tail_floor_with_finish_bound
+#print axioms KAM.ProjectedTailFloor.finite_tail_strictly_positive
+#print axioms KAM.ProjectedTailFloor.finite_tail_floor_prevents_zero_limit
+#print axioms KAM.ProjectedTailFloor.one_sided_energy_exp_envelope
+#print axioms KAM.ProjectedTailFloor.one_sided_energy_converges

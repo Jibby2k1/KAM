@@ -1,0 +1,66 @@
+{
+  "data": {
+    "boundary_pairs_per_width": 2048,
+    "generated_panels": [
+      [
+        788601,
+        0.4,
+        "isotropic"
+      ],
+      [
+        788623,
+        0.8,
+        "axis_adverse"
+      ],
+      [
+        788639,
+        0.4,
+        "shared_key_noise"
+      ]
+    ],
+    "paired_batch_sizes": [
+      16384,
+      65536
+    ],
+    "raw_boundary_seed": 788671,
+    "widths": [
+      16,
+      64
+    ]
+  },
+  "decision": {
+    "accelerator": "One 32-lane Metal SIMD group per factor, FP32 inputs and arithmetic, 256 threads per group. Compile locally via offline torch.mps.compile_shader. Return one reject/accept/ambiguous byte per factor.",
+    "fallback": "Read all factor states to host. On an ambiguous byte, recompute only that factor on original raw host FP64 values using frozen joint C++ stats and the arcsin reference. Combined exact pair output is delivered on host. Device-resident arm assumes the original host FP64 vectors remain available.",
+    "numerics": "The screen is deliberately wider than scalar FP32 roundoff under ordinary finite widths and norms. Metal SIMD and compiler reduction error has no verified end-to-end bound here; exactness is empirical for the registered finite generated domain. Boundary tests include tied norms, near-unit ratios, 1e-11 decision margins and nextafter levels.",
+    "parity_gate": "Zero differing bits to the frozen CPU output for every registered ordinary and raw boundary factor. Check synchronous Metal and host resolution. Every unsafe state forces the original precision reference; record separate decisive and repaired mismatches.",
+    "reference": "Frozen C++ joint dot/norm float64 preprocessing plus guarded algebra and arcsin fallback, with exact packed per-factor bits.",
+    "screen": {
+      "comparison_guard": 0.002,
+      "cosine_near_unit_threshold": 0.995,
+      "maximum_squared_norm": 1e+20,
+      "minimum_squared_norm": 1e-20,
+      "ratio_near_unit_threshold": 0.975,
+      "relative_norm_boundary_guard": 0.0001
+    }
+  },
+  "environment": "Only local offline Python/PyTorch, confirmed Metal hardware. No GPU fallback through PyTorch, networks, Slurm, models, private data or central docs.",
+  "materials": {
+    "frozen_cpu_library_sha256": "eafa8f967c5e13f2812bdfb390840568962676cbbc1723f956f796d0940c0509",
+    "parent_raw_cpu_lock_sha256": "99f9e93ca3eff1edbad408d4828b1611e4eac9a43113713efdc1f4234e8bfda2",
+    "torch_version": "2.10.0"
+  },
+  "study": "anchor-angle-metal-ready-embeddings-v1",
+  "timing": {
+    "arms": [
+      "cpp_host_ready_to_host_bits",
+      "metal_fp32_resident_kernel_and_sync",
+      "metal_fp32_device_ready_to_host_bits",
+      "metal_raw_fp64_host_ready_to_host_bits"
+    ],
+    "blocks": 7,
+    "order_seed": 788689,
+    "primary_high_batch_gate": "Each 65536-pair width needs exact parity and a paired median end-to-end elapsed reduction of at least 10% versus CPU for the resident and host-ready paths considered independently. Report all sizes and blocks. No claim of a model or HPG speedup.",
+    "repeat_panel": 2,
+    "scope": "All arms run on one local Apple M5. CPU baseline includes C++ preprocessing/decision. Resident-to-host includes synchronization, D2H output and exact repair. Host-ready adds per-call float64-to-float32 casting, device allocation and H2D input copy. Kernel-only excludes return/repair and is not an equivalent endpoint. Frozen fixture, compilation, preallocation and warmup occur outside timings."
+  }
+}

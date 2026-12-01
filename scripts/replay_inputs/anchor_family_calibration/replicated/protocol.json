@@ -1,0 +1,14 @@
+{
+  "protocol": "kam-replicate-adaptive-anchor-calibration-v1",
+  "question": "Can inference-visible disagreement between independently perturbed views recover the useful coverage lost to a single family-wise uncertainty radius?",
+  "seeds": [944003,944017,944021,944033,944039,944071],
+  "dimensions": 16,
+  "families_calibration": 192,
+  "families_heldout": 1536,
+  "views_per_family": 8,
+  "replicates": 4,
+  "alpha_percent": 5,
+  "design": "Fit no scorer. Generate the same signed anchor binding geometry with a shared family severity and view-level jitter. For each actual presentation simulate four independently perturbed observations of the same underlying factors. The scored vectors are the first observation. Estimate an observed per-view scale from mean between-replicate variance of the four query/anchor/difference/anchor vectors, with fixed role weights. Split-conformal calibrate the standardized maximum error across a whole eight-view family. Match the exact heldout families for three conditions: nominal; multiply all noise independent of the anchor identity by 1.8; silently change the query anchor sign in all repeats in 20% of families. Threshold choices are frozen from nominal calibration before any heldout fixture is built.",
+  "comparisons": ["global radius","radius scaled by two observations","radius scaled by four observations"],
+  "primary": "Require >=92% nominal full-family containment and >=25 percentage points higher accepted-view rate for the four-observation scaled method relative to the global radius. Zero certificate errors may occur in rows that satisfy all underlying vector bounds. Report coverage and rates conditional on acceptance as separate quantities. Stress modes violate some calibration assumptions and provide separate mechanisms. This is a generated ready-vector cap experiment, not measured end-to-end encoder performance; report the additional observations as a resource cost."
+}

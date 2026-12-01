@@ -1,0 +1,12 @@
+import GroupedCalibrationOrderStatistic
+
+#print axioms KAM.GroupedCalibrationOrderStatistic.sorted_get_lt_iff_strict_count
+#print axioms KAM.GroupedCalibrationOrderStatistic.sorted_other_scores_length
+#print axioms KAM.GroupedCalibrationOrderStatistic.strict_lower_erasure
+#print axioms KAM.GroupedCalibrationOrderStatistic.sorted_others_count_strict
+#print axioms KAM.GroupedCalibrationOrderStatistic.exceeds_kth_iff_lower_rank
+#print axioms KAM.GroupedCalibrationOrderStatistic.lower_plus_weak_rank
+#print axioms KAM.GroupedCalibrationOrderStatistic.exceeding_holdouts_card_bound
+#print axioms KAM.GroupedCalibrationOrderStatistic.all_tied_has_no_exceedance
+#print axioms KAM.GroupedCalibrationOrderStatistic.uniform_holdout_exceedance_fraction
+#print axioms KAM.GroupedCalibrationOrderStatistic.family_max_exceeds_iff_some_view

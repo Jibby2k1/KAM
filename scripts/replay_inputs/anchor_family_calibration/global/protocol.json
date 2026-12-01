@@ -1,0 +1,13 @@
+{
+  "protocol": "kam-grouped-anchor-noise-calibration-v1",
+  "question": "Can calibrated input-vector uncertainty certify whole evidence families and reveal when an unobserved change in anchor identity breaks the calibration?",
+  "width": 16,
+  "seeds": [938107,938111,938123,938129,938147,938153,938167,938191],
+  "calibration_families": 192,
+  "heldout_families": 1536,
+  "views_per_family": 8,
+  "error_rates_percent": [5,10],
+  "mechanism": "Generate exact signed q·A and key-difference·B targets with orthogonal nuisance. A shared lognormal severity per family creates within-family dependence. Independently vary view-level radii around that family scale. For each radius rule compute standardized max q/A/D/B error on clean/noisy calibration counterparts, then seal thresholds before generating heldouts. Compare pooled calibration rows, first calibration row per independent family, and maximum over all eight views per independent family. The prediction interface receives only perturbed vectors and the calibrated threshold; labels and clean vectors are offline controls.",
+  "panels": ["exchangeable", "severity_times_1_8", "unobserved_query_anchor_sign_change_20_percent_of_families"],
+  "decision": "At 5% target, nominal exchangeable family-max calibration must attain ≥92% simultaneous vector containment in the across-seed aggregate and exceed pooled calibration family containment by ≥8 points. All certified mistakes must occur in a row with at least one missing vector bound. Report family mistake, false-certified-row rate, selective error among accepted rows, coverage, and exact finite ceiling on independent-family quantile rank. The shifted panels are stress tests without a validity claim. Distinguish theorem under exchangeability from the measured simulation."
+}
