@@ -91,7 +91,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
-| LD13-E007 | HPG 53599761–53599763 | Original five-task scoring with the tokenwise linear adapter. |
+| LD13-E007 | HPG 53599761–53599763 | All five complete. Linear passed four individual dot margins and missed the joint margin at HumanEval. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -453,7 +453,7 @@ Reuse the 24 fixed report windows from the hardware comparison and one previousl
 
 ### Rank-eight weight savings leave full-model prefill nearly unchanged
 
-The largest paired median wall-time gain was **0.072% [0.037%, 0.099%]** at 4K on RTX PRO 6000. At 8K RTX p50/p95 went from **446.70/447.29 ms** to **446.49/447.07 ms**. L4 p50/p95 went from **2,825.33/2,827.97 ms** to **2,825.61/2,828.15 ms**. The median added peak remained roughly **977 MB** at 8K for both arms. On each device the two adapters were resident during paired timing, and the peak measurement subtracts the resident allocation. These are prefill times conditional on the same one checkpoint and 24 fixed source windows. [Timing and allocations](../../results/general_benchmarks_evidence_loss/ld-rank8-prefill-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-rank8-prefill-scheduling.txt)
+The largest paired median wall-time gain was **0.072% [0.037%, 0.099%]** at 4K on RTX PRO 6000. At 8K RTX p50/p95 went from **446.70/447.29 ms** to **446.49/447.07 ms**. L4 p50/p95 went from **2,825.33/2,827.97 ms** to **2,825.61/2,828.15 ms**. The median added peak remained roughly **977 MB** at 8K for both arms. On each device the two adapters were resident during paired timing, and the peak measurement subtracts the resident allocation. These are prefill times conditional on the same one checkpoint and 24 fixed source windows. The frozen backbone has 32 layers, model width 4,096, FFN width 14,336 and 32 query heads grouped over eight key/value heads. Its attention and FFN projections account for **6.979 billion** weight applications per token before attention products. Removing **1.901 million** projection weights from the four adapter sites saves just **0.027%** of that dense projection count. Including causal attention lowers the fraction further. The count provides a model-level explanation for the small measured effect. [Timing and allocations](../../results/general_benchmarks_evidence_loss/ld-rank8-prefill-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-rank8-prefill-scheduling.txt)
 
 ## LD06-E008 · Choose the rank-three span on separate activations
 
@@ -466,3 +466,15 @@ The three-dimensional span retained **93.17–99.50%** of the fitted correction 
 ## LD13-E007 · Extend the linear reader to the original five-task suite
 
 Use the same three linear fits and all original HumanEval, MBPP, GPQA Diamond, MMLU and GSM8K items. Score the same prompts, answer markers, decoding budget, RTX device family and isolated executable grader used for the SiLU comparison. Require every paired lower confidence bound against dot to stay within two percentage points for a joint noninferiority claim. Publish task-wise results and comparisons against fixed KAM separately. [Frozen five-task linear scorer](../../scripts/eval_kam_linear_standard.py)
+
+### HumanEval limits the joint benchmark claim
+
+| Full benchmark | Untouched | Fixed KAM | Full dot | Tokenwise linear | Linear minus dot, paired 95% interval |
+|---|---:|---:|---:|---:|---:|
+| HumanEval, 164 | 47.56% | 52.03% | 50.00% | 49.80% | −0.20 pts [−3.25, 3.05] |
+| MBPP, 500 | 49.20% | 48.33% | 48.93% | 49.07% | +0.13 pts [−1.47, 1.73] |
+| GPQA Diamond, 198 | 29.80% | 27.95% | 30.81% | 30.81% | 0.00 pts [−1.85, 1.85] |
+| MMLU, 14,042 | 61.19% | 61.40% | 60.57% | 60.73% | +0.16 pts [−0.06, 0.38] |
+| GSM8K, 1,319 | 62.55% | 73.36% | 71.49% | 74.20% | +2.70 pts [1.26, 4.14] |
+
+HumanEval's lower interval crossed the two-point loss margin. The same margin passed for the other four tasks. Linear led fixed KAM on GPQA by **2.86 [0.34, 5.72] points** and trailed it on MMLU by **0.67 [0.37, 0.97] points**. The paired item intervals hold the three fit seeds fixed. GSM8K uses the original marked-answer rule. The results support reporting the full-corpus loss reduction and individual task effects. [Decisions and complete numeric score receipt](../../results/general_benchmarks_evidence_loss/ld-linear-standard-summary.json) · [HPG generation and isolated grading](../../results/general_benchmarks_evidence_loss/ld-linear-standard-scheduling.txt)

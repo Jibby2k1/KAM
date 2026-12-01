@@ -43,20 +43,20 @@ On the separate 24-window-per-domain test, a matched tokenwise SiLU residual sco
 
 ### Local controls on full benchmarks
 
-The matched local adapters share a frozen Llama, fit targets, trainable count and three seeds. The full five-task comparison used the original prompts and grading. The HumanEval interval missed the two-point noninferiority margin. HellaSwag passed its separate paired margin at 10,042 items. [Five-task paired outcomes](LEARNING_DYNAMICS.md#independent-wikitext-and-standard-benchmark-results) · [Continuation ranking](LEARNING_DYNAMICS.md#full-continuation-ranking-matches-the-dot-reference)
+The matched local adapters share a frozen Llama, fit targets, trainable count and three seeds. The full five-task comparison used the original prompts and grading. Both the linear and SiLU HumanEval intervals crossed the two-point noninferiority margin. HellaSwag passed its separate paired margin at 10,042 items. [Five-task paired outcomes](LEARNING_DYNAMICS.md#independent-wikitext-and-standard-benchmark-results) · [Continuation ranking](LEARNING_DYNAMICS.md#full-continuation-ranking-matches-the-dot-reference) · [Linear paired outcomes](LEARNING_DYNAMICS.md#humaneval-limits-the-joint-benchmark-claim)
 
 | Benchmark | Metric | Untouched | Fixed KAM | Full dot | Tokenwise SiLU | Eight-position dot | Tokenwise linear |
 |---|---|---:|---:|---:|---:|---:|---:|
-| HumanEval | Pass@1 ↑ | 47.56% | 52.03% | 50.00% | 50.20% | — | — |
-| MBPP | Pass@1 ↑ | 49.20% | 48.33% | 48.93% | 48.93% | — | — |
-| GPQA Diamond | Accuracy ↑ | 29.80% | 27.95% | 30.81% | 30.81% | — | — |
-| MMLU | Accuracy ↑ | 61.19% | 61.40% | 60.57% | 60.79% | — | — |
-| GSM8K | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 75.01% | — | — |
+| HumanEval | Pass@1 ↑ | 47.56% | 52.03% | 50.00% | 50.20% | — | 49.80% |
+| MBPP | Pass@1 ↑ | 49.20% | 48.33% | 48.93% | 48.93% | — | 49.07% |
+| GPQA Diamond | Accuracy ↑ | 29.80% | 27.95% | 30.81% | 30.81% | — | 30.81% |
+| MMLU | Accuracy ↑ | 61.19% | 61.40% | 60.57% | 60.79% | — | 60.73% |
+| GSM8K | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 75.01% | — | 74.20% |
 | HellaSwag | Character-normalized accuracy ↑ | 75.81% | 77.00% | 77.83% | 77.76% | — | — |
 | WikiText-103 | 8K perplexity ↓ | 7.201 | 6.569 | 6.491 | 6.452 | 6.452 | **6.430** |
 | GovReport | 8K perplexity ↓ | 6.859 | 6.101 | 6.140 | 6.112 | 6.103 | **6.097** |
 
-The tokenwise linear and eight-position dot pathways passed the registered **0.5%** improvement threshold against full dot on both corpora. The linear reader was evaluated on the two corpora. Its rank-eight SVD retained 12.1% of the adapter weights and scored **6.449** on WikiText-103 and **6.116** on GovReport, passing the paired 0.01-nat guardrail against the uncompressed linear reader on both. Matched 4K and 8K prefill changed under **0.1%** on both HPG GPU families. [Full-corpus compression results](LEARNING_DYNAMICS.md#rank-eight-preserves-full-corpus-quality-within-the-registered-margin) · [Matched timing](LEARNING_DYNAMICS.md#rank-eight-weight-savings-leave-full-model-prefill-nearly-unchanged) [Per-corpus estimates and paired intervals](LEARNING_DYNAMICS.md#linear-and-eight-position-controls-transfer-to-both-complete-corpora)
+The tokenwise linear and eight-position dot pathways passed the registered **0.5%** improvement threshold against full dot on both corpora. The linear reader's rank-eight SVD retained 12.1% of the adapter weights and scored **6.449** on WikiText-103 and **6.116** on GovReport, passing the paired 0.01-nat guardrail against the uncompressed linear reader on both. Matched 4K and 8K prefill changed under **0.1%** on both HPG GPU families. [Full-corpus compression results](LEARNING_DYNAMICS.md#rank-eight-preserves-full-corpus-quality-within-the-registered-margin) · [Matched timing](LEARNING_DYNAMICS.md#rank-eight-weight-savings-leave-full-model-prefill-nearly-unchanged) [Per-corpus estimates and paired intervals](LEARNING_DYNAMICS.md#linear-and-eight-position-controls-transfer-to-both-complete-corpora)
 
 ## General model benchmarks
 
