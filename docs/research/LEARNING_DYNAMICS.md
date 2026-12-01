@@ -187,8 +187,13 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD12-E054 | Balanced opposing cues on identical stores | Metadata lexical scored exact joint rank-one 21/81 and 35/80. Every cue-invariant control scored zero. |
 | LD12/LD13-E055 | Six-block design sensitivity | Model-based power for a ten-point effect was 44.55% under correlation 0.01 at 128 pairs per block. |
 | LD06/LD12-E056 | Recoalesced signed development ambiguity controls | Temporal duplicate wording tops out at one case and temporal alias ambiguity at zero. Exact typed absence has adequate source support. |
+| LD05/LD13-E057 | Exact shape-matched Metal candidate-cache update | Candidate rebuild saved 29.9% and 44.7%, preserving all later candidate vectors and all ordered top-128 queries in both pairs. |
+| LD06/LD12-E058 | Independent registry source options for typed aliases | MDN development releases yield zero changing multi-owner typed aliases. GLEIF dated metadata qualifies archive discovery and leaves issuer provenance and bytes unresolved. |
+| LD05/LD12-E059 | Frozen GTR on shared-store opposing cues | Dense recovered 58/81 and 51/80 strict pairs, versus lexical 21/81 and 35/80. Transfer gain shrank on the later development block. |
+| LD05/LD13-E060 | Preserve ordered ties with partial corpus ranking | Zero mismatches on 1,494 generated comparisons and 652 signed-development requests. Complete CPU ranking after query encoding saved 18.5–20.1%. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
+| LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -200,6 +205,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E003 | Ten pinned CPU fit replays, seven Lean theorems | Behavior-preserving parameter changes preserved outputs and changed directional curvature. |
 | LD10-E004 | Eighteen pinned CPU checkpoint replays | Fresh paired batches measured gradient noise and same-input route turnover. |
 | LD10-E005 | Fixed-read least-squares convergence and affine route certificate | Eleven Lean theorems verify exact contraction and the finite-horizon support certificate under a nonoscillating gradient step. |
+| LD10-E006 | Independent generated trajectory checks | Exact endpoint tests classified all 288 nonoscillating cases. An unchecked endpoint rule falsely certified 75 oscillating cells. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -1646,6 +1652,8 @@ Simulate paired readings at 43 and 128 cases per block under independent source 
 
 With six blocks, a two-sided 5% exact sign flip requires all six to be favorable. In the stated model with correlation 0.01, its directional limit is **71.25%** even with arbitrarily many cases per block. Additional independent sources and measured development discordance matter more than a nominal count of 768 individual records. The simulation leaves fit-seed variation and common archive shocks outside its scope.
 
+![Two simulated six-block sample sizes and the analytic limit for a sign check alone as within-block dependence rises.](figures/debian-six-block-power.png)
+
 ## LD06/LD12-E056 · Qualify ambiguity and absence under observable membership changes
 
 Screen the four historical development capture pairs after excluding all **4,526** expanded known fit observation families. Under time-varying membership, singleton-to-two duplicate wording has an exact source-family ceiling of **one**, or **zero** if the role-address inventory stays fixed. Literal alternate names from Provides yield **zero**. Exact typed natural presence-to-absence qualifies **116** independent families across four blocks, up to **68** across a disjoint pair, and passes the **12+12** per-pair control requirement. [Separate counts and exact verification](../../scripts/replay_inputs/debian_development_observed_controls/README.md)
@@ -1668,3 +1676,44 @@ A locked follow-up lets each full donor span include up to eight of its original
 For a scalar expert read with fixed coefficient vector \(a\), target \(y\) and plain constant-step gradient descent on squared error, the residual advances as \(r_{t+1}=(1-\eta\|a\|^2)r_t\). Lean derives the exact path and proves convergence for \(0<\eta\|a\|^2<2\). In the nonoscillating range \(0\leq\eta\|a\|^2\leq1\), the path coordinate is monotone and the total travelled length is explicit. For affine scores, positive selected-versus-omitted gaps at steps zero and \(N\) then certify the selected set at every intermediate step, provided the routed branch implements the stipulated update. [Eleven scoped Lean theorems and compiler audit](../../scripts/replay_inputs/fixed_read_least_squares/README.md)
 
 The checked oscillating example has positive endpoint gaps at steps zero and two and crosses the route boundary at step one despite strict residual contraction. The result concerns one repeated target and fixed read weights in real arithmetic. Changing examples, AdamW, and changing normalized scores need new arguments.
+
+
+## LD05/LD13-E057 · Reuse embeddings with the original Metal batch shapes
+
+Use the signed earlier candidate bank as a prior cache. Reuse a row only when its complete input text digest, reference padded width, batch size and pinned numeric environment match. Repack missing rows with the same reference shape and restore the exact row order. The timed reuse path verifies and reads the prior cache, tokenizes the current input, runs new encodings and assembles the current cache. [Frozen protocol and generated same-shape fixture](../../scripts/replay_inputs/debian_gtr_exact_incremental_cache/README.md)
+
+Two paired orders reduced build time from **205.17 to 143.80 s** and **292.15 to 161.43 s**, saving **29.91%** and **44.74%**. Both preserved all **37,443** FP32 vectors bitwise and every ordered top-128 row on all **760** dense and hybrid requests. Reuse substituted **22,329** vectors and still encoded **15,114**. The cache occupied **114.45 MB** and seeded once in **193.16 s** plus **1.72 s** for verification and writing. This passes the candidate-update gate on one Metal device. Query latency and fresh cache construction have separate cost scopes. [Two paired timing and fidelity receipts](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-exact-incremental-metal.json)
+
+## LD06/LD12-E058 · Check independent registry sources for temporal alias collisions
+
+Across 32 pinned MDN BCD development releases, **189** explicitly named alias scopes changed. Applying publisher-declared prefixes raised the count to **209**. Zero changed scopes had multiple independent owners, before applying browser-version and source-history restrictions. The observed author-maintained alias lane therefore lacks the required natural ambiguity cases. [Exact MDN source-only receipt](../../results/general_benchmarks_evidence_loss/ld-bcd-development-alias-source.json)
+
+GLEIF declares typed trading names under stable entity IDs and offers dated Golden Copy documents. Four fixed publisher metadata responses confirm archive identities and advertise **4.019 GB** for four full XML inventories, or **2.077 GB** for an anchored full-plus-delta replay. These estimates omit relationship records and issuer corroboration. Record bytes, candidate yield and independent source provenance remain unverified. [Prospective alias design and metadata preflight](../../scripts/replay_inputs/gleif_typed_alias_prospective/README.md)
+
+
+## LD10-E006 · Check the affine route certificate against direct routed updates
+
+On **504** generated cells, compare the closed form with explicit fixed-branch and routed updates. Check the residual, parameters, affine gap, path length, and first support change. All **288** nonoscillating cells agreed with the strict two-endpoint test. In **106** the support stayed fixed and in **182** it changed. Among **216** oscillating cells, **70** actually retained the initial support while the nonoscillating certificate's assumptions excluded them. A direct two-endpoint rule would falsely certify **75**. The largest scaled discrepancy between the analytic and iterative paths was **8.11 × 10⁻¹⁵**. [Frozen generated cases and exact replay](../../scripts/replay_inputs/fixed_read_route_numeric/README.md)
+
+The generated controls distinguish residual convergence from support stability. One chosen alternate branch crosses and returns before converging to the original target. The tie control retains one selection under its exact index priority even when strict separation fails. These are checks of scoped mathematical predictions. They do not estimate how often trained KAM layers remain in one route cell. [Aggregate and independent verification](../../results/general_benchmarks_evidence_loss/ld-fixed-read-route-numeric-summary.json.gz)
+
+
+## LD05/LD12-E059 · Compare frozen dense and lexical scoring on identical opposing stores
+
+Use the same frozen 81 and 80 paired development stores, lexical and cue-invariant controls, and 40 unchanged direct cases. Embed only the signed candidate profiles and the opaque authored queries with the pinned GTR-Base. The primary outcome requires both opposing addresses at rank one at both dates. Seal the ranks before scoring. [Exact replay and scoring scopes](../../scripts/replay_inputs/debian_balanced_store_dense_scout/README.md)
+
+In the discovery block, lexical scored **21/81**, dense **58/81**, and hybrid **42/81**. In the distinct later block they scored **35/80**, **51/80**, and **39/80**. The dense gain over lexical dropped from **45.68** to **20.00 points**, with **38** rescues and **one** loss early, and **22** rescues and **six** losses later. Both panels kept cue-invariant baselines at zero on the strict metric and passed all exact typed controls. Dense unchanged direct controls reached **17/20** and **14/20**. [Paired outcomes, readback and timing](../../results/general_benchmarks_evidence_loss/ld-debian-balanced-store-dense-scout.json)
+
+The local GPU encoded **4,405** unique candidate texts in **25.04 s**. Across cutoff bands, warm p50 ranged **0.25–0.50 ms** for lexical, **15.5–35.9 ms** for dense, and **14.1–17.3 ms** for hybrid. This development result concerns source-associated identities. The next comparison tests whether inexpensive inference-visible confidence can reduce dense calls while preserving the stricter paired outcome.
+
+## LD05/LD13-E060 · Use a partial rank that preserves exact cutoff ties
+
+Partition once to get the kth score, take every higher row, fill any remaining capacity with the earliest tied rows, and stably order only the result. Exact ordered outputs matched stable full sorting on all **1,494** generated checks. Naive partition followed by sorting only its selected rows disagreed on **373**. The checks span empty and full requests, concentrated ties, standard dense scores and populations up to 100,000. [Generated tie and timing fixture](../../results/general_benchmarks_evidence_loss/ld-exact-partial-corpus-rank-generated.json)
+
+With actual signed development candidate inventories and the same CPU dot scores and base rankings, both dense and hybrid returned exactly the same ordered top 128 on all **652** requests. Final dense selection saved **88.6–89.1%**, and final hybrid given both base ranks saved **84.7–86.4%**. The complete hybrid ranking after query encoding saved **20.1%** and **18.5%** across the two cutoffs, including lexical scoring, dot products and base sorting. Query encoding and serving overhead are distinct. [Frozen parity and paired timings](../../scripts/replay_inputs/debian_exact_partial_rank/README.md)
+
+## LD09-E006 · Check isolated legal evidence and donors under blinded review
+
+On the publisher training member, select **eight** disjoint families with entailment and contradiction matched on four hypotheses and fixed token-width bands. Give two separately tasked assistant reviewers the same 24 excerpts in independent blinded orders. Each family has one source witness and two equal-length donors. Use a fixed relevance rubric and match the votes only after both are sealed. [Frozen local screen](../../scripts/replay_inputs/contractnli_blind_local_pilot/README.md)
+
+Both reviewers recovered the publisher direction for **3/8** witnesses and deemed **7/16** donors irrelevant. One family passed both donor checks, and **0/8** passed all three checks together. Tag agreement was **19/24**. This small isolated-excerpt study shows that source geometry alone leaves witness sufficiency and donor irrelevance unresolved. The reviewers share an assistant model family, and neither human experts nor contextual review entered these results. The publisher development and test members remain unopened. [Count-only outcome](../../results/general_benchmarks_evidence_loss/ld-contractnli-blind-semantic-local-pilot.json)

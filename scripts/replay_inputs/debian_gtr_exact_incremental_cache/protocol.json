@@ -1,0 +1,8 @@
+{
+  "protocol": "kam-gtr-fp32-exact-shaped-incremental-build-v1",
+  "treatment": "Recover candidates from a candidate cache produced on the earlier complete development capture pair, keyed by exact text digest and identical baseline dense batch shape. Repack only unmatched rows into full calls of the target shape, using masked generated filler rows. Preserve the original baseline word-count schedule and output order as the numeric target.",
+  "scope": "The discovery and chronologically later signed augmented development candidate banks. Use later frozen opaque queries for checks. No target labels, scoring of target recall, or final test data.",
+  "fidelity": "Bitwise equality of all 768 float32 coordinates of every later candidate and identical all-request ordered top-128 for both dense and hybrid. Stop on any failure. The cache and execution surface must use the same model, tokenizer and Torch/Metal platform.",
+  "runtime": "One MPS process, original batch 128, fallback disabled. Reference includes sorted baseline candidate build. Reuse includes reading and verifying the prior disk cache, tokenization, sort, layout recovery, packing and MPS encoding, output assembly and finite checks. Prior seed build and write measured separately. First reference then reuse, then reverse if fidelity passes. The acceptance threshold is at least 20% lower wall time in both pairs, with two approaches meeting exact fidelity.",
+  "limits": "This is a measured later-capture incremental baseline replay. It does not certify newly encountered hardware or arbitrary input shapes, a cold first cache, or target accuracy beyond the original retrieval path."
+}

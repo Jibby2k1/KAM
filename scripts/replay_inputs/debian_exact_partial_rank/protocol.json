@@ -1,0 +1,6 @@
+{
+  "purpose": "Replace a full final score sort with exact stable top-k selection for dense-ranked and reciprocal-rank-fused candidates. Preserve the existing descending score and original-position tie rules.",
+  "fixture": "Generated-only finite FP32 dense and FP64 rank-fusion rows, one live width centered on signed development lists, a wider 100k shape, duplicates, signed zero, all ties and deliberate cutoff ties. Exact equality with stable full sort on every row and supported k tested, including empty and full selection. Use a naive argpartition top-k as a negative reference for equal scores.",
+  "timing": "One CPU thread. Include selection, original-position tie resolution and final ordering. For fused rankings time final ordering and independently complete fuse-and-return. Randomized method order in 12 blocks with same input rows. A candidate must save ≥15% median on the selector on both 37k and 100k widths and ≥3% in complete fusion on both widths. No raw documents, labels or model workloads.",
+  "scope": "Generated helper feasibility. Integrating into retrieval requires exact re-verification on frozen real scoring rows and a whole-search benchmark. GPU scoring is outside this measurement."
+}

@@ -1,0 +1,72 @@
+{
+  "human_experts_or_context_review_used": false,
+  "inter_review_votes": {
+    "exact_agreement": 19,
+    "items": 24
+  },
+  "native_notmentioned_or_model_performance_scored": false,
+  "per_reviewer_tag_histograms": {
+    "one": {
+      "contradicts": 2,
+      "entails": 3,
+      "irrelevant": 10,
+      "relevant-nondecisive": 8,
+      "unclear": 1
+    },
+    "two": {
+      "contradicts": 2,
+      "entails": 2,
+      "irrelevant": 7,
+      "relevant-nondecisive": 12,
+      "unclear": 1
+    }
+  },
+  "plan_sha256": "e8f44ad3c73e611c76238fb9550065231c4c5a379635488bb152c4a5ef8d0abb",
+  "pooled_vote_usage_by_excerpt_role": {
+    "donor": {
+      "irrelevant": 17,
+      "relevant-nondecisive": 14,
+      "unclear": 1
+    },
+    "witness": {
+      "contradicts": 4,
+      "entails": 5,
+      "relevant-nondecisive": 6,
+      "unclear": 1
+    }
+  },
+  "preparation_sha256": "f28fa7b1d83398a3dd513a24069bf3c0f955a6141893872472c8a6c27de54e7e",
+  "protocol": "kam-contractnli-training-semantic-blind-pilot-v1-blinded-local-screen",
+  "reader_provenance": "Two separately tasked blinded assessments by the same underlying assistant family.",
+  "reviewer_file_sha256": {
+    "one": "0a4b85c0fb20eb0927f800cf5854dd3ce9d3265f388bd54488556e9fbcc4c18a",
+    "two": "b2f2a8f5c872e9c1a579ad6b6a39dfd1d1a950c0d6bce22e4d27d007bd3effc5"
+  },
+  "semantic_families": {
+    "Contradiction": {
+      "all_conditions_for_local_family": 0,
+      "both_reviewers_both_donors_irrelevant": 1,
+      "both_reviewers_witness_expected": 1,
+      "donors": 8,
+      "donors_both_irrelevant": 4,
+      "families": 4
+    },
+    "Entailment": {
+      "all_conditions_for_local_family": 0,
+      "both_reviewers_both_donors_irrelevant": 0,
+      "both_reviewers_witness_expected": 2,
+      "donors": 8,
+      "donors_both_irrelevant": 3,
+      "families": 4
+    },
+    "overall": {
+      "all_conditions_for_local_family": 0,
+      "both_reviewers_both_donors_irrelevant": 1,
+      "both_reviewers_witness_expected": 3,
+      "donors": 16,
+      "donors_both_irrelevant": 7,
+      "families": 8
+    }
+  },
+  "source_only_publisher_train": true
+}

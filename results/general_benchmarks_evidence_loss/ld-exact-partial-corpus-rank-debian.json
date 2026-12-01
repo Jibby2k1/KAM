@@ -1,0 +1,208 @@
+{
+  "actual_blind_input_data_used": true,
+  "cached_device": "mps",
+  "fidelity_gate_passed": true,
+  "latency": {
+    "0": {
+      "dense_top_128": {
+        "median_paired_fractional_savings": 0.8863730698400402,
+        "median_wall_microseconds": {
+          "partial": 8335.729,
+          "reference": 73415.08350000001
+        },
+        "wall_microseconds": {
+          "partial": [
+            9384.291,
+            10095.958,
+            9104.167,
+            8621.917,
+            8049.541,
+            7732.917,
+            7815.917,
+            7825.292
+          ],
+          "reference": [
+            83776.833,
+            88602.333,
+            82412.417,
+            75470.917,
+            71359.25,
+            68232.208,
+            68607.917,
+            68341.041
+          ]
+        }
+      },
+      "hybrid_post_base_rank": {
+        "median_paired_fractional_savings": 0.8471323233447607,
+        "median_wall_microseconds": {
+          "partial": 13962.1665,
+          "reference": 93664.20850000001
+        },
+        "wall_microseconds": {
+          "partial": [
+            11406.625,
+            11889.625,
+            14133.542,
+            19601.209,
+            15271.5,
+            13634.75,
+            13980.958,
+            13943.375
+          ],
+          "reference": [
+            73677.291,
+            76642.584,
+            87792.917,
+            103205.375,
+            105881.875,
+            94937.167,
+            95377.584,
+            92391.25
+          ]
+        }
+      },
+      "hybrid_post_query_encoding": {
+        "median_paired_fractional_savings": 0.20107441910133278,
+        "median_wall_microseconds": {
+          "partial": 335484.875,
+          "reference": 405366.375
+        },
+        "wall_microseconds": {
+          "partial": [
+            339958.75,
+            312031.291,
+            327263.791,
+            342041.334,
+            338406.25,
+            304617.208,
+            381540.792,
+            332563.5
+          ],
+          "reference": [
+            451078.041,
+            405109.292,
+            405623.458,
+            396848.75,
+            381892.583,
+            412278.333,
+            482331.458,
+            385482.917
+          ]
+        }
+      }
+    },
+    "1": {
+      "dense_top_128": {
+        "median_paired_fractional_savings": 0.8906509459119222,
+        "median_wall_microseconds": {
+          "partial": 8013.978999999999,
+          "reference": 73814.8545
+        },
+        "wall_microseconds": {
+          "partial": [
+            7921.458,
+            8335.375,
+            8174.125,
+            7886.208,
+            7999.75,
+            8028.208,
+            8290.792,
+            7912.542
+          ],
+          "reference": [
+            72537.833,
+            74305.958,
+            75386.583,
+            73726.25,
+            71971.083,
+            73321.25,
+            74911.208,
+            73903.459
+          ]
+        }
+      },
+      "hybrid_post_base_rank": {
+        "median_paired_fractional_savings": 0.8642956150358851,
+        "median_wall_microseconds": {
+          "partial": 10186.771,
+          "reference": 75160.75
+        },
+        "wall_microseconds": {
+          "partial": [
+            10073.333,
+            10355.583,
+            10104.709,
+            9736.083,
+            10401.542,
+            10194.5,
+            10289.042,
+            10179.042
+          ],
+          "reference": [
+            80195.166,
+            76554.167,
+            74015.042,
+            73317.041,
+            73603.333,
+            74883.875,
+            75437.625,
+            75843.791
+          ]
+        }
+      },
+      "hybrid_post_query_encoding": {
+        "median_paired_fractional_savings": 0.18452681032330795,
+        "median_wall_microseconds": {
+          "partial": 315293.04150000005,
+          "reference": 405033.3335
+        },
+        "wall_microseconds": {
+          "partial": [
+            502619.917,
+            283266.917,
+            347319.166,
+            465545.833,
+            476461.875,
+            274244.75,
+            249470.042,
+            247027.875
+          ],
+          "reference": [
+            390814.25,
+            344921.25,
+            591836.916,
+            565764.833,
+            546759.292,
+            419252.417,
+            316597.834,
+            305087.416
+          ]
+        }
+      }
+    }
+  },
+  "model_fit_or_labels_read": false,
+  "parity": {
+    "0": {
+      "candidate_width": 37375,
+      "comparisons": 326,
+      "ordered_row_mismatches": {
+        "dense": 0,
+        "hybrid": 0
+      }
+    },
+    "1": {
+      "candidate_width": 37378,
+      "comparisons": 326,
+      "ordered_row_mismatches": {
+        "dense": 0,
+        "hybrid": 0
+      }
+    }
+  },
+  "post_encoding_full_ranking_timing_gate_passed": true,
+  "protocol": "kam-tie-safe-partial-rank-on-frozen-signed-development-v1",
+  "query_scoring_device": "cpu",
+  "source_lock_sha256": "4210b1de620a6df2c1732d04cf4c9de362769031fe7c6af05e996317218e4bf7"
+}

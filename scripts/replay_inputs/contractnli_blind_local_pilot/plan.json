@@ -1,0 +1,20 @@
+{
+  "protocol": "kam-contractnli-training-semantic-blind-pilot-v1",
+  "source_scope": "One existing publisher training member. Local role-blind semantic feasibility only, independent of model scoring. Publisher development and test members stay closed. No download or external sharing.",
+  "semantic_design_sha256": "a2407cba62e4368fced87e5c7133707227d22eb09831b193e4a3d66acffedb37",
+  "prior_source_geometry_lock_sha256": "ddddf228cf61cc21418f8a54741a269960d5373d0ed8e7a9378b3120846dbb5a",
+  "prior_bounded_geometry_lock_sha256": "cc8fe05d3c52a6a1f25050cb7f673cffc5b5b0d1730fc99d7f9aa79ad73ad237",
+  "train_member_sha256": "dbceb356cd6203b35b27be94a5fa85e499a81c34c42c89ad53060b39f0257ba5",
+  "tokenizer_sha256": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+  "fixed_candidate_order_domain": "contractnli-local-blinded-pilot-v1/12158807",
+  "families_per_decisive_class": 4,
+  "hypothesis_matching": "Four different publisher hypotheses. One entailment and one contradiction family per hypothesis, within the same fixed width band. No reuse of a grouped family across all eight units. Whole exact source text, canonical URL, and prior five-word-shingle template connectivity define groups. If the exact fixed pilot cannot be matched, emit a count-only shortfall and keep packets unopened.",
+  "width_bands_inclusive": [[24,47],[48,79],[80,127],[128,192]],
+  "witness": "One uniquely occurring whole official evidence span for the decisive training row. Document length 512–4096 tokens and span width 24–192 using the pinned prior tokenizer. Exact isolated display re-encoding must have the same width as the prior full-source span projection.",
+  "donors": "Choose two original contiguous equal-width exact display strings, disjoint from each other and all publisher evidence character and token ranges. At least 32 source tokens from the witness. Each includes one full original publisher span with 0–8 added neighboring source tokens. Display re-encoding retains exact token width. Endpoints must not cut a Unicode alphanumeric word. Prefer low expansion before the fixed keyed tie-breaker. No claims about donor semantics until review.",
+  "draw": "One deterministic fixed-key priority over shared hypotheses and jointly eligible family/hypothesis/width-band combinations. Within a candidate unit donor order prioritizes smaller expansion and deterministic hash. Distinct excerpt hashes across all displayed items. Within each hypothesis prefer small width difference, then the fixed keyed pair order. Draw stops as soon as four hypothesis-disjoint pairs fill.",
+  "review_boundary": "Two independently shuffled reviewer packets with independent audit-random opaque codes. Each item exposes exactly `code`, `hypothesis`, `excerpt`. Only exact publisher hypothesis and source substring in neutral fields. No role, labels, offsets, counterpart IDs, document provenance, timings, selection stats, or token counts. Review independent reviewers receive only their assigned one packet. Scorekeeper-only file stores blinded-code map, sealed provenance, and publisher reference roles. Do not compare reviews before both are recorded.",
+  "tags": ["entails","contradicts","irrelevant","relevant-nondecisive","unclear"],
+  "semantic_gate": "For each family, both reviewers must independently classify the witness in the publisher direction and both donors as irrelevant. Any relevant exception, condition, definition, qualifier or cross-reference excludes an irrelevance endorsement. Every non-unanimous family fails this local pilot. The mounted store/union context review and native NotMentioned stay separate. This pilot does not approve model scoring or generalization.",
+  "export": "Only aggregate counts and SHA-256 may be shared beyond the private packet custody. Never print training text or return it in a tool result. No source examples written to the repository. Save private packet files and scorekeeper truth with 0600 permissions under a 0700 scope."
+}

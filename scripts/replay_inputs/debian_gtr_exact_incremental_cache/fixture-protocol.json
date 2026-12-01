@@ -1,0 +1,5 @@
+{
+  "purpose": "Test bitwise shape-matched peer and row-position independence on generated masked T5 inputs before a real label-free development bank optimization.",
+  "fixture": "128 rows, fixed NumPy seed 2370664, widths 8, 16, 24, 32, 48, 64, 96, 128. Preserve first 32 token rows and masks. Change peers only, then change peers and positions together. Exact repetition is a device check. Add eight padded positions as a separate numerical sensitivity.",
+  "acceptance": "Every tested embedding element must match bitwise when input example and numeric batch shape are unchanged. A passing generated fixture permits a full-profile and rank test, not a claim about unseen examples."
+}

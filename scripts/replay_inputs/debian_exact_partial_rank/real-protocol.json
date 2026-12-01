@@ -1,0 +1,7 @@
+{
+  "protocol": "kam-tie-safe-partial-rank-on-frozen-signed-development-v1",
+  "fidelity": "Top-128 ordered outputs from full stable sort and exact partial must agree on all 652 label-free development requests for FP32 cosine only and FP64 reciprocal rank fusion. Same frozen queries, candidate features, weights, base rank order and tie rules. No model fitting or relevance labels.",
+  "numerical_environment": "Use exact discovery candidate embeddings from the Metal prior seed cache, verified by manifest. Encode queries and score both pipelines on a single CPU thread with the same pinned GTR. Results compare two CPU rankers on the same input rather than establish CPU/Metal score parity.",
+  "timing": "Eight paired randomized repeats of 32 frozen sampled queries at each cutoff. Measure dense final selection, hybrid stage from precomputed base ranks, and complete hybrid after query encoding including dense matrix multiplication, lexical scoring, both base orderings and final ordering. Expect at least 3 percent improvement in both post-encoding end-to-end ranking shapes before adoption. Shared encoder graph, asset load and corpus builds excluded.",
+  "scope": "No data leakage from target/relevance labels or private holdouts. No warm system-level p95 or end-to-end request claim. Frozen one-source discovery banks only."
+}
