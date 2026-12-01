@@ -1,0 +1,19 @@
+import TemporalPayloadRuns
+
+#print axioms KAM.TemporalPayloadRuns.latest_eq_some_iff
+#print axioms KAM.TemporalPayloadRuns.latest_eq_none_iff
+#print axioms KAM.TemporalPayloadRuns.asOf_zero
+#print axioms KAM.TemporalPayloadRuns.asOf_succ
+#print axioms KAM.TemporalPayloadRuns.asOf_eq_none_iff_no_eligible
+#print axioms KAM.TemporalPayloadRuns.empty_history_has_no_answer
+#print axioms KAM.TemporalPayloadRuns.mem_starts
+#print axioms KAM.TemporalPayloadRuns.starts_subset_original
+#print axioms KAM.TemporalPayloadRuns.empty_starts
+#print axioms KAM.TemporalPayloadRuns.contains_starts_of_preserves
+#print axioms KAM.TemporalPayloadRuns.preserves_of_contains_starts
+#print axioms KAM.TemporalPayloadRuns.preserves_iff_contains_starts
+#print axioms KAM.TemporalPayloadRuns.full_cutoffs_iff_contains_starts
+#print axioms KAM.TemporalPayloadRuns.starts_is_unique_minimum
+#print axioms KAM.TemporalPayloadRuns.budget_feasible_iff
+#print axioms KAM.TemporalPayloadRuns.recurring_payload_starts
+#print axioms KAM.TemporalPayloadRuns.recurring_payload_requires_three

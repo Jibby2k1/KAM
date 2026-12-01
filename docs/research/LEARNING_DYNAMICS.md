@@ -285,6 +285,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06/LD12-E142 | Build a frozen issuer-cutoff comparison for wind and support | The exact oracle reproduces all 928 views, including 864 held-out views across eight blocks. |
 | LD06/LD12/LD13-E143 | Score frozen readers on issuance changes | All eight frozen readers get 0/27 changed strict joint. The typed reference gets 27/27 changed and 27/27 stable; stable values alone can remain correct. |
 | LD13-E145 | Check article disjointness of the official TabFact Test-small split | The 298 tables are table-ID disjoint. Metadata shows 143 shared article keys with publisher train or validation and 17 missing article bindings. The page-disjoint experiment stops at metadata. |
+| LD06/LD12-E147 | Cross exact storm filtering and visible timestamp normalization | Four renderings pass source and oracle checks. Untouched Llama misses the generated preregistered competence floor and batch margin criterion. Natural outcomes remain unopened. |
+| LD06/LD12/LD13-E148 | Measure numeric and support capacity under a shared row cap | On 192 archived 40-record histories, optimal numeric recovery at cap eight is 100% and citations for that selector are 7.79%. CPU optimizer matches all checked values and selected rows. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -335,6 +337,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E032 | Verify noisy answer mass and a symmetric softmax optimum | Expected answer mass varies with target weight according to the match-rate gap. A symmetric candidate denominator has its unique minimum at the target center under the named strength conditions. |
 | LD10-E033 | Verify issuer cutoffs and stable answer/support separation | The newest eligible of two ordered displayed editions is exact. A stable payload may remain right after the selected support must switch. |
 | LD10-E034 | Verify the sharp size of a shared historical shortlist | The union of the distinct support winners is both necessary and sufficient under immutable typed metadata and priorities. |
+| LD10-E035 | Verify the sharp original-row budget for exact payloads | On one dense cutoff history, every equal-payload run start is necessary and sufficient. Repeated values after intervening changes require a fresh row. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2587,3 +2590,17 @@ Fix a finite panel of typed key/cutoff queries and a total record priority. With
 ## LD13-E145 · Check article independence in TabFact Test-small
 
 The fixed publisher Test-small panel contains **298** author-test tables with disjoint table IDs from their train and validation sets. Those other splits share **143** known article keys with the panel, representing **149** tables. Seventeen panel tables lack a mapped article. The page-disjoint full-panel gate fails before opening table text or labels. If standard accuracy is measured later, preserve the author roster, then report article-disjoint transfer as a separate comparison. [Publisher metadata and independent count](../../scripts/replay_inputs/tabfact_testsmall_article_audit/README.md)
+
+## LD06/LD12-E147 · Isolate clock representation and irrelevant storm records
+
+Cross the full versus exact target-storm bank with raw versus redundant normalized issue and valid clocks. Verbatim source excerpts, real cutoffs, questions, mirror choices and the relative document order are verified across all **928** native views per arm. The generated target-only ISO fixture misses the required changed joint and stable support in untouched Llama. Batch-one and batch-four agree on all generated individual signs and ties, but the worst aligned margin difference is **0.375** versus **0.125** allowed. Stop before the natural development and held phases. Joel Harley job **53712953** completes in **1:04**. [Custody, renderings and generated stop](../../scripts/replay_inputs/nhc_clock_factorial/README.md)
+
+## LD06/LD12/LD13-E148 · Measure how many archived rows a value actually needs
+
+Two independent readers agree on **81,022** finite cells across six captured Philadelphia Fed series. A 64-record eligibility floor yields zero histories because each candidate has 47 records. Freeze a separate 40-record scope before any shortlist comparison. The fixed admitted dataset comprises **192** histories and **7,680** recorded cutoffs. An offline value-optimal selector with an eight-row cap recovers **100%** of numeric values in every series, using **598** original rows overall. Its exact support recovery is **7.79%**. The best possible exact support at this cap is **20%** on these equally weighted cutoffs.
+
+The weighted interval optimizer matches exhaustive search on **14,214** generated sequence, weight and cap combinations. Its per-payload prefix-reward maximum tree and quadratic reference match all selected rows on timed inputs. The streaming solver takes **0.028–0.040×** reference time at width 2,048 under one local CPU worker. Both the capacity and performance comparisons apply to typed immutable original rows and the registered offline objective. [Source stops, archive counts and paired timing](../../scripts/replay_inputs/temporal_payload_capacity/README.md)
+
+## LD10-E035 · Verify exactly which original rows preserve all payloads
+
+For one ordered typed key, query at every recorded cutoff and select the last eligible retained index. Lean verifies that the starts of equal-value runs are necessary and sufficient for exact payload answers, and form the unique minimum shared subset. A return to the first of two distinct values, as in $a,b,a$, requires all three rows. An independent exhaustive audit checks **335,923** subsets across **3,280** histories. A chronological check on the same Philadelphia Fed data reproduces the **598** required rows and finds at most **five** runs per history. [Seventeen Lean declarations](../../scripts/replay_inputs/temporal_payload_runs_lean/README.md) · [Native run count](../../scripts/replay_inputs/temporal_payload_capacity/receipts/run-starts.json)

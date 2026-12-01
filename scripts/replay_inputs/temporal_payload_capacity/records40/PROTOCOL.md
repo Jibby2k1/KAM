@@ -1,0 +1,5 @@
+# Forty-record follow-up after the publisher-capacity stop
+
+The first registered six-series study required at least 64 finite archived vintages, and all six series have zero eligible observed addresses. An independent count shows the 76 candidate observations in each series have 47 finite vintages apiece. The first fit stopped before comparing any shortlist payload outcomes. Its exact generated optimizer fixture and timings are a separate completed evaluation.
+
+Retain every rule in the parent protocol except use the first 40 finite chronological records and caps 4, 8, 16, 32 and 40. Use the same six byte-pinned workbooks and the same fixed observation selector. This is a source-capacity-driven follow-up on the same observed source, rather than an independent archive. The eight-row claim is unchanged: each series requires at least 90 percent numeric exactness and at most 20 percent support exactness. Generated performance diagnostics are unchanged and were measured once under the parent protocol. Freeze this amendment before computing any native outcomes.

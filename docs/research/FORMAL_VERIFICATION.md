@@ -229,3 +229,4 @@ These modules have their own source hashes and compiler receipts. The main audit
 | [Noisy address mass](../../scripts/replay_inputs/noisy_address_mass_lean/README.md) | 10 | Exact normalized noise threshold and strict centered softmax optimum under a symmetric candidate set. |
 | [Issued support and stable value](../../scripts/replay_inputs/issued_support_lean/README.md) | 8 | Exact two-edition cutoff selection and evidence/answer separation, with distinct issuer and forecast-valid times. |
 | [Minimum cutoff-blind shortlist](../../scripts/replay_inputs/temporal_cutoff_shortlist_lean/README.md) | 12 | Exact finite budget for one shared subset of original rows, with absence preservation and deterministic ties. |
+| [Minimum payload runs](../../scripts/replay_inputs/temporal_payload_runs_lean/README.md) | 17 | The first row of each equal-payload run is necessary and sufficient for exact values at every recorded cutoff, with an explicit recurrence witness. |

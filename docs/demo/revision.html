@@ -161,6 +161,14 @@
       </div>
       <p>Across 27 stable-wind pairs from the NOAA archive, untouched Llama got all 27 wind values right across both tested cutoffs and orders. It got zero complete support choices. The typed lookup got both right in all 27 cases. Each number tests one part of the same retrieval task. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/nhc_frozen_reader_comparison">NOAA benchmark</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/issued_support_lean">Lean derivation</a></p>
     </section>
+    <section id="shortlist-capacity">
+      <h2>Count the records a shortlist needs</h2>
+      <p>Fix the queries before choosing one shared subset. To reproduce all exact citations, keep every record that is the latest eligible result for at least one query. With a cutoff at each record, every record is its own winner. A numeric answer can instead survive a run where the value stays fixed. A run from 35 to 45 to 35 still needs its third record. Otherwise the last retained value is 45.</p>
+      <figure>
+        <a href="media/temporal-shortlist-capacity.png"><img src="media/temporal-shortlist-capacity.png" width="1943" height="731" loading="lazy" alt="The value-optimal shortlist reaches 100 percent numeric accuracy with eight rows, while the best possible support accuracy at that budget is 20 percent. On generated histories, the optimized solver takes 2.8 to 4.0 percent as long as the quadratic solver at 2,048 rows."></a>
+        <figcaption>Across 192 Philadelphia Fed histories with 40 editions each, a value-optimized subset got 7,680 out of 7,680 numeric readings right under an eight-record budget. It used at most five per history and identified the exact edition in 7.79% of readings. The separate runtime panel compares two implementations of the same offline optimizer. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/temporal_payload_capacity">Archive counts and runtime</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/temporal_payload_runs_lean">Lean payload-capacity proof</a></figcaption>
+      </figure>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="supports.html">← Reading a persistent memory</a><a rel="next" href="evidence.html">Reading the experiments →</a></nav>
     </footer>
@@ -173,6 +181,7 @@
       <a href="#two-clocks">Publication and arrival</a>
       <a href="#source-clock">Commit and publication</a>
       <a href="#stable-value">Stable values and support</a>
+      <a href="#shortlist-capacity">Shared shortlist capacity</a>
     </nav>
   </aside>
 </div>
