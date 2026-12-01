@@ -1,0 +1,69 @@
+{
+  "arm_gates": {
+    "assignment": false,
+    "role_phrase": false
+  },
+  "compound_gate_passes": false,
+  "fixture_pairs": 10,
+  "input_seal_sha256": "82351b5fbd3978c4689de6dd0f9693eb4387ab37145b0bafd023c5b935ca6cd9",
+  "model": {
+    "device": "Apple Metal",
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "model_revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "weights_sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8"
+  },
+  "outcomes": {
+    "assignment": {
+      "pooled_complete_pair_em": 0.1,
+      "pooled_head_order": {
+        "earlier": 8,
+        "later": 7,
+        "tie": 5
+      },
+      "pooled_source_em": 0.4,
+      "raw_all_four_view_source_em": 0,
+      "raw_complete_pair_em": 0,
+      "raw_point_accuracy": 0.4,
+      "raw_slots": {
+        "A": 36,
+        "B": 32,
+        "tie": 12
+      },
+      "raw_view_nll": 0.6988583503031291,
+      "sources": 20
+    },
+    "generic": {
+      "pooled_complete_pair_em": 0,
+      "pooled_head_order": {
+        "earlier": 20
+      },
+      "pooled_source_em": 0.5,
+      "raw_all_four_view_source_em": 0,
+      "raw_complete_pair_em": 0,
+      "raw_point_accuracy": 0.5,
+      "raw_slots": {
+        "B": 80
+      },
+      "raw_view_nll": 0.8898351089893483,
+      "sources": 20
+    },
+    "role_phrase": {
+      "pooled_complete_pair_em": 0.2,
+      "pooled_head_order": {
+        "earlier": 13,
+        "later": 3,
+        "tie": 4
+      },
+      "pooled_source_em": 0.55,
+      "raw_all_four_view_source_em": 0,
+      "raw_complete_pair_em": 0,
+      "raw_point_accuracy": 0.5,
+      "raw_slots": {
+        "B": 80
+      },
+      "raw_view_nll": 0.818431558798396,
+      "sources": 20
+    }
+  }
+}

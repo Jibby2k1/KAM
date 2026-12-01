@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "status": "Retrospective mechanism diagnostic on the previously scored FewRel splits. Checkpoints stay frozen.",
+  "seal_sha256": "3c357bc85815944da719711c59c4c0c84a8c0a973c5427db52d27e805b3ae5d9",
+  "question": "What portion of a novel relation descriptor lies outside the fit-family feature span, and how much do first-layer values in that complement affect exact transfer?",
+  "projector": "Use a rank-revealing CPU float64 SVD of unique labeled-fit query feature vectors, retaining singular values above 1e-12 times the maximum. Features include the shared constant. Verify projector idempotence, symmetric matrices and fit reconstruction.",
+  "conditions": ["unaltered original", "discard the exact uncovered descriptor before the query layers", "discard uncovered descriptor and restore the query feature norm", "restore only the first-layer complement weights to their AdamW-decayed initialization", "shared constant only"],
+  "controls": "Reuse all selected weights and key features. The restored first-layer query map must agree on fit queries to 1e-6 first-layer output difference. Record development and test changes separately. A normalized affine query must preserve projection scores under a positive input norm change up to the numerical tolerance.",
+  "record": ["rank and mean test outside-span energy by family", "weight update energy in unconstrained complement relative to decayed initialization", "strict pair EM, view accuracy and NLL by intervention/family/arm/seed", "mean directional first-layer complement influence"],
+  "interpretation": "Training-span equality is an exact linear identifiability property. The weight drift and intervention are measured observations in frozen fits, with no assumption that the optimizer follows a minimum-norm rule. Differences are descriptive on this reused panel."
+}

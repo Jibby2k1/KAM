@@ -225,6 +225,10 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E089 | Exact batched Metal rank versus persistent CPU workers | Eight-query Metal beats the serial CPU at two corpus widths. Four workers beat Metal there, including with device-resident scores. |
 | LD05/LD13-E090 | Exact parallel ranking with fresh signed requests | Full request parallelism saves 50.8% and 49.4% after query encoding, with exact order. Selector-only parallelism saves at most 1.9% on the same full stage. |
 | LD05/LD13-E091 | Scientific relation source qualification | MuLMS supplies 12 article-disjoint mixed-type pairs. All same-type pairs belong to one family, so the three-family type-controlled gate fails. |
+| LD05/LD13-E092 | Frozen FewRel reader and matched prefix reuse | SmolLM2 solves 0/96 exact pairs. Prefix reuse matches all 3,072 A/B logits. The independent warmed panel saves 45.2% wall time and uses 45.0% more incremental peak. |
+| LD05/LD06-E093 | Query-span intervention on frozen natural fits | Held-out relation features put 43–63% of energy outside the fit span. Removing the descriptor raises strict EM to 43.15% affine and 43.62% both-SiLU on the reused panel. |
+| LD05/LD13-E094 | Explicit semantic role prompts on generated canaries | Pooled pair scores are 0/10 generic, 2/10 explicit role and 1/10 complete assignment. All fixed prompts miss the generated gate. |
+| LD05/LD13-E095 | Human eRST source with article-disjoint opposite roles | Twelve pairs across cause, condition and evidence qualify. Marker-free condition cannot reach the four-pair family floor. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -253,6 +257,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E015 | Finite residual floor for a monotone projected tail | Lean proves a positive bound from a finite restart under fixed-slope conservation, bounded values and a slope below the specified threshold. |
 | LD10-E016 | Orientation recovery from fixed known-sign controls | Arbitrarily many unanchored repeats leave sign ambiguous. A strict majority bounded by its pointwise margins identifies the orientation with arbitrary dependence. |
 | LD10-E017 | Positive scaling and logistic loss | Lean verifies exact rank invariance and loss convexity. A two-observation counterexample gives strictly lower NLL at lower accuracy. |
+| LD10-E018 | Training-query span identifiability | Lean proves exactly where the unrestricted first-layer output is determined, sharp off-span nonuniqueness, a norm bound, and a diagonal-preconditioner example. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -2134,3 +2139,25 @@ The matched FewRel comparison shifts LD05 toward the information in the relation
 For LD13 systems work, keep singleton arithmetic where exact score order matters and parallelize complete requests before spending budget on standalone selectors. Batched arithmetic and cache reuse need separate numerical checks. The measured ranking improvement currently starts after query encoding and ends at ordered candidate IDs.
 
 For LD09–LD10 and LD12, prioritize inference-visible evidence ownership and verified changing source states. Generated control and convergence results specify conditions to measure. They leave uncontrolled ownership, shared wrong anchors, and real optimizer trajectories to independent experiments. [Current decisions and unresolved conditions](LEARNING_DYNAMICS_CLAIMS.md)
+
+## LD05/LD13-E092 · Separate frozen role accuracy from prefix reuse
+
+The untouched BF16 SmolLM2 reader scores **0/96** complete opposite-order pairs in both the literal and marker-only variants. It chooses physical slot B in **1,470/1,536** views. Aligning all four scores always assigns the subject to the earlier mention, for exactly **50%** accuracy at the source level. The result covers one fixed prompt family and an authored relation glossary. [Native accuracy and position audit](../../scripts/replay_inputs/fewrel_native_prefix/README.md)
+
+Reuse the longest common token prefix for the four presentations, then score one full batch of suffixes with each layer's original positions. The padded full-batch comparison with the same final-token projection matches all **3,072** A/B logits bit for bit. One warmed natural quartet saves **42.37%** of prefill time, and a generated input with 512 more shared tokens saves **64.30%**. In a distinct clean timing on 12 blinded natural quartets, the paired median reduction is **45.2%** and all **96** timing pairs clear 15%. The median incremental MLX peak rises from **308.60 to 447.53 MiB**. The path copies the prefix keys and values into the suffix batch. These timings begin with the tokenized prompts. [Independent time, memory and exact decisions](../../scripts/replay_inputs/fewrel_native_prefix_warm_panel/README.md)
+
+## LD05/LD06-E093 · Measure the uncovered part of new query descriptors
+
+The fit-family descriptor spans have ranks **2, 2, and 5** in 97 features. Held-out descriptor energy outside the fit span averages **43.38–63.31%** by family. Out-of-span first-layer update energy relative to decayed initialization averages **31.5–31.8%** across heads. Restore only the complement weights to their decayed initialization. The archived training features preserve first-layer activations to the declared tolerance, while held-out strict EM moves from **41.59% to 40.17%** for affine and **40.15% to 40.32%** for both-SiLU. Keeping only the shared constant gives **43.15%** and **43.62%**. These are retrospective same-panel interventions. [Paired mechanism diagnostic](../../scripts/replay_inputs/fewrel_role_transfer/README.md#where-the-held-out-relation-features-lie)
+
+## LD10-E018 · Locate the first-layer identifiability boundary
+
+For an unrestricted linear layer and a nontrivial output space in finite dimensions, first-layer equality on all observed queries determines equality on their span. For a query outside it, take its orthogonal residual and form a rank-one linear perturbation. It changes the query activation by any prescribed vector and leaves every observed activation unchanged. A separate norm bound controls the change by the perturbation budget times the uncovered query norm. Unequal positive diagonal scaling can send a gradient outside its one-dimensional span, while scalar scaling preserves it. The empirical optimizer trajectory is a separate measurement. [Twelve Lean statements and audit](../../scripts/replay_inputs/query_span_identifiability/README.md)
+
+## LD05/LD13-E094 · Test explicit semantic role wording before fresh natural scoring
+
+On ten generated opposite-order pairs, the generic prompt scores **0/10** complete pooled pairs, explicit role names **2/10**, and complete candidate role assignments **1/10**. All three remain at zero in the strict unpooled test. Neither explicit variant reaches the six-pair criterion, so the **64** disjoint natural pairs stay sealed. The failure concerns the fixed SmolLM2 checkpoint and next-token A/B scorer. [Generated wording comparison](../../scripts/replay_inputs/fewrel_native_prefix/prompt_role_repair/README.md)
+
+## LD05/LD13-E095 · Qualify span-role pairs with human eRST annotations
+
+Inspect the pinned, license-qualified author training documents across four genres. From **47** article-disjoint texts and **694** primary annotations in four fixed edge labels, **329** exact two-EDU cases survive. Require each comparison to share its native grouped relation and genre, use opposite role order and use distinct articles throughout. The frozen panel has **12** pairs across **24** distinct articles. The larger joint exact capacity is **21** pairs. Condition's no-marker portion allows at most **three** pairs, below the four-per-family gate. This qualifies natural discourse partners and leaves a broad marker-independent panel open. [Licensing, source-only exact packing and dependence](../../scripts/replay_inputs/erst_discourse_role_source/erst/README.md)

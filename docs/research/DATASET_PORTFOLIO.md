@@ -37,6 +37,8 @@ Use three complementary evaluation regimes. Frozen natural evidence tests measur
 
 ## Additional datasets to screen
 
+- **GUM native human eRST** supplies semantic roles of two discourse spans across article genres. The source audit obtains 12 opposite-order pairs from 24 independent articles in cause, condition and evidence. A strict marker-free condition panel can provide at most three pairs under the frozen filters. Keep this discourse task distinct from entity relations. [Author exact splits and source feasibility](../../scripts/replay_inputs/erst_discourse_role_source/README.md)
+
 - **MuLMS scientific-paper relations** provide directed annotations and verified spans across publisher training articles. A source-only audit finds 12 mixed-type opposite-order pairs across 24 disjoint articles. Equal endpoint types qualify in material use and form only. Address type recognition before interpreting the panel as a binding test. [Scientific sources screened and source replay](../../scripts/replay_inputs/scientific_relation_source/README.md)
 
 - **FewRel directed relation roles** provide human-reviewed relation labels and exact endpoint span annotations on natural sentences. Three publisher-training families furnish **1,142** opposite-order pairs with no entity-ID or exact-sentence reuse, plus a separate single-property kinship panel. Use the same candidate endpoints for complementary roles and report matched pair exactness. Keep pretraining exposure and unverified article independence explicit. [Source qualification](../../scripts/replay_inputs/fewrel_role_source/README.md)

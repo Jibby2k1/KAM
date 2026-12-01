@@ -1,0 +1,39 @@
+{
+  "execution": {
+    "arms": [
+      "full-batch",
+      "prefix-batch"
+    ],
+    "blocks": 8,
+    "closure": "Synchronize through returned CPU A/B values. Include device input arrays, full/prefix/suffix model calls, cache branches and explicit KV repeat, and final projection as the original Runner.timed does. Inputs tokenized once outside timing. Warm both routes on every quartet and verify independent full-vocab head projection before timing. Release each call\u2019s cache state.",
+    "control": "The original ancestor already includes a separate 512-additional-token generated control. This run uses the natural-only panel without filler, with no change to any previous gate.",
+    "memory": "Per matched call read MLX peak active bytes less its immediately pre-call active bytes, following the original runner. Record median peak increment by arm per quartet, maxima, and synchronized parity. This excludes externally reported process RSS and does not change implementation.",
+    "model": "The exact frozen BF16 SmolLM2 1.7B checkpoint, same prompt and exact runner. One shared resident model on local Apple Metal, no quantization.",
+    "numerical_fidelity": "For all 48 unique natural presentations and every timing repeat, compare exact A/B margin signs with zero as a separate tie outcome using the exact baseline. Independently compare the last-hidden projection to the unoptimized full vocabulary head on each natural presentation. Report changed decisions and last-hidden bit equality counts only, no logits or margins.",
+    "order_seed": 934211,
+    "ordering": "One block sweeps each selected quartet exactly once in a fixed random order. For each quartet in an order sweep, randomize the two arms and time them adjacent. Use the frozen seed for all permutations.",
+    "primary_gate": "Require zero decision/tie mismatches for prefix and the full-vocabulary projection check on all natural views. A quartet passes if its paired median prefix/full elapsed ratio is at most 0.85 and six of eight blocks reach that ratio. Pass the natural panel if at least nine of 12 quartets pass and the equal-quartet-weight median ratio is at most 0.85. Report family and variant only descriptively."
+  },
+  "sample": {
+    "disjointness": "Verify unique pair identifiers and all 48 row identifiers across selected quartets. Store only private panel coordinates with the single commitment; emit no prompts, role targets, identifiers, logits or predictions.",
+    "families": [
+      "creation",
+      "institution",
+      "place"
+    ],
+    "hash_salt": "kam/fewrel/native-prefix/warm-12/934183/v1",
+    "natural_quartets": 12,
+    "per_family": 4,
+    "per_variant_in_each_family": 2,
+    "selection_rule": "In each primary family, exclude the entire original prototype pair across its source and prompt variants. Rank the remaining blind pair identifiers by the fixed family-scoped SHA-256. Take four distinct pairs per family. Assign two anonymized and two literal views by a separate hash domain on the selected identifiers. Choose one of each pair\u2019s two source quartets by another hash domain. Membership uses only opaque pair ID, family and choice position.",
+    "source_file": "native-v1/blind-case-pairs.json"
+  },
+  "scope": "Private prompt execution with no gold labels, case-level predictions, outcome-based selection, GPU concurrency, HPG jobs, or source edits. Gate describes natural ready-token reader optimization in this frozen panel, independent of natural model accuracy.",
+  "source": {
+    "blind_pairs_sha256": "d23d4804f1aecebb058ff6782d3fb21bf89623b08a92784144f021fa0c54f9d1",
+    "pair_input_lock_sha256": "69fcc5a58c241d6164b1a162b5acc672f15c99e7ba445b894022ae96ad6a82a1",
+    "reader_code_sha256": "e8eaf5afeb3be2fe2913ad7fea9b2d33e538e926caf587ef1165d9584f45c445",
+    "reader_protocol_sha256": "f975ff84116aaa0aed9d96d927d58f09a49e76cb20eefe995d999ff1da31ea56"
+  },
+  "study": "fewrel-frozen-bf16-native-mlx-prefix-warm-independent-v1"
+}

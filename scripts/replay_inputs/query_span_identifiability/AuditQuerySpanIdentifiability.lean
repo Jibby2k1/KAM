@@ -1,0 +1,14 @@
+import QuerySpanIdentifiability
+
+#print axioms KAM.QuerySpanIdentifiability.rank_one_apply
+#print axioms KAM.QuerySpanIdentifiability.preserves_span
+#print axioms KAM.QuerySpanIdentifiability.preserves_downstream
+#print axioms KAM.QuerySpanIdentifiability.agrees_on_span
+#print axioms KAM.QuerySpanIdentifiability.preserves_span_and_realizes
+#print axioms KAM.QuerySpanIdentifiability.off_span_realizes
+#print axioms KAM.QuerySpanIdentifiability.identified_iff_in_span
+#print axioms KAM.QuerySpanIdentifiability.finite_dimensional_identified_iff_in_span
+#print axioms KAM.QuerySpanIdentifiability.operator_budget_bound
+#print axioms KAM.QuerySpanIdentifiability.normalized_ranking_flip
+#print axioms KAM.QuerySpanIdentifiability.scalar_step_stays_in_span
+#print axioms KAM.QuerySpanIdentifiability.diagonal_step_in_span_iff

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "Frozen natural role-binding reader and exact-prefix feasibility, separate from trained shallow-head selectivity",
+  "source_split_sha256": "336b5a9c81e21d47dd402732e9a6cafe4f00453a3e04f1ea99768c4e06d793bf",
+  "model": {
+    "publisher": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "weights_sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8",
+    "config_sha256": "994f50b16abb4ae00880baefe03c10260b5bd608d2bf586f7056ca05a534feea",
+    "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config_sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+    "devices": "Use the pinned local Apple MLX checkpoint if no timely non-Bala HPG device is available. Keep all timing contrasts within one device and framework. Run BF16 weights and no quantization."
+  },
+  "selection": {
+    "pairs_per_family": 24,
+    "families": ["creation", "institution", "place", "kinship"],
+    "membership": "Ascending SHA-256 of frozen salt plus an opaque pair ID, within each family; same pairs and row IDs in both text views. Do not consult per-case outcomes from the shallow head or publisher gold slots for membership. No official FewRel development or test.",
+    "salt": "kam-natural-role-native-v1|frozen-ninety-six|124817",
+    "statistics_scope": "Fixed-family descriptive results, with primary means only across the first three families and paired source intervals where appropriate. Kinship remains separate."
+  },
+  "semantics": "The frozen chat prompt includes the publisher's relation label and gloss, one sentence with supplied spans and two naturally named display markers. Ask head or tail in original and reversed candidate layouts, with exact one-token A/B readout. No training, examples or prompt selection. Score literal and anonymous presentations separately. Report raw strict 8-view exact pair and four-presentation orientation-aligned pooled exact pair, view accuracy and binary NLL.",
+  "prefix_test": {
+    "comparators": ["four synchronized consecutive full forwards", "one padded batched full forward", "exact shared token-prefix then one batched suffix forward"],
+    "exact_common_prefix": "Use the longest common prefix of the four individually full-tokenized chat prompts. Branch with exact position offsets and preserve every suffix token. Measure both full policies with last-hidden-only LM-head evaluation as for cached inference. Padding comes only after each last real token.",
+    "output_gate": "Require zero choice-sign or tie changes between full batch and prefix work on every evaluated natural view before calling the reuse path decision-exact. Report continuous token-logit, gap and vocabulary-readout differences independently.",
+    "speed_gate": "Require at least 15% paired median lower wall time vs full four-prompt batching on both short natural and 512-additional-token generated screens, with at least six of eight timing blocks meeting the floor in both. Include device input construction, prefix model time, KV branch construction, suffixes, synchronization and returned A/B scores. Compare incremental MLX allocation. The long generated width inserts exactly 512 fixed filler tokens into a shared token prefix. The generated length cells measure systems behavior.",
+    "controls": "Use warmed in-process randomized order within each timing block. Keep both model placements resident. Score one route at a time and record output differences rather than imposing an absolute byte equality requirement."
+  },
+  "publication": "Only model/source hashes, code, aggregate metrics, and generated feasibility. No sentences, role labels, publisher case IDs or case-level predictions."
+}

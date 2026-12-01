@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "scope": "A separate natural prompt diagnostic after fixed abstract subject/object wording revealed an earlier-span default on all sources. Use generated capability canaries before new natural scoring.",
+  "original_reader_seal_sha256": "f4760d661c978a38e4fdb7897b5ea85b615da847c09824ed46ea7a82e5b2d9b6",
+  "backend": "Same verified BF16 SmolLM2-1.7B-Instruct weights, tokenizer, no-adapter configuration and two single-token A/B readout as the earlier local study. Score all arms using the strong full-batched reference. No serving comparison.",
+  "arms": {
+    "generic": "Prior unchanged directed subject/object chat prompt and marker options.",
+    "role_phrase": "Change only the final role question to the explicit per-property semantic phrasing. Keep the source text, definitions, option markers and model unchanged.",
+    "assignment": "Use the same source sentence and relation definitions. Each option assigns both named semantic roles in the same format. The mirrored inventory has two distinct full-assignment prompts per source, with each duplicated across equivalent role views."
+  },
+  "generated_gate": {
+    "size": 10,
+    "source": "Two synthetic sentence orders per relation with exactly one correct supplied orientation. Four role/layout renderings per source; no examples appear in the model prompt.",
+    "advance": "At least one explicit arm reaches at least six of ten complete pairs after fixed identity-and-role pooling and gains at least two pairs over the unchanged generic arm. Before natural scoring, record the generated scoring provenance. If gate passes, compare all three untouched arms on the same natural source pairs."
+  },
+  "natural": {
+    "source": "Known endpoint roles from the sealed author FewRel training split. Original literal text; no hidden official dev or test. Select 16 source pairs per family by a fixed unused salt and exclude every source pair previously evaluated by the frozen reader.",
+    "salt": "kam|explicit-role-native|fresh|186067",
+    "families": ["creation", "institution", "place", "kinship"],
+    "primary": "Report macro pair exact match for three primary held-out families before and after four-view orientation-aligned pooling. Report kinship separately. No case selection uses any held-out performance.",
+    "diagnostics": "Record raw physical slot concentration and pooled earlier/later sign counts, binary NLL, all-views per-source accuracy, and same-sentence presence for all qualified samples. Pair-level conditional bootstrap within fixed families for differences."
+  },
+  "publication": "Only generated canaries, executable procedure, counts and digests. Natural text, entities, labels, per-case outputs and model weights stay private."
+}

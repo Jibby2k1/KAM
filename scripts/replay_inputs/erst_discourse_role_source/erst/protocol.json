@@ -1,0 +1,41 @@
+{
+  "protocol": "kam-erst-discourse-role-source-v1",
+  "scope": "Source-only feasibility for directed semantic roles of elementary discourse spans. This is a discourse transfer geometry, separate from the FewRel and MuLMS entity-role studies.",
+  "source": {
+    "repository": "amir-zeldes/gum",
+    "revision": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+    "release": "V12.2.0",
+    "split_manifest": "splits.md",
+    "split_manifest_bytes": 7378,
+    "split_manifest_git_blob": "6273af04cc384c1de4173cc41bff6cd251ee4161",
+    "annotation_license_git_blob": "4def56afef1961442cdbbac3f6581ab1b21abf4f",
+    "annotation_license": "CC BY 4.0",
+    "author_text_license_by_genre": "CC BY for four selected genres as documented at https://gucorpling.org/gum/citations.html",
+    "documentation": "https://aclanthology.org/2025.cl-1.3/",
+    "source_orientation_guidelines": "https://wiki.gucorpling.org/en/gum/rst",
+    "fold": "train",
+    "allowed_genres": {"academic": 14, "conversation": 11, "textbook": 11, "vlog": 11},
+    "roster_documents": 47,
+    "rs4_total_bytes": 2095038,
+    "rs4_payload_read_cap_bytes": 2105000,
+    "only_data_objects": "rst/rstweb/{official_train_document}.rs4"
+  },
+  "human_source_boundary": "Only primary mono-nuclear arrows in the native human-annotated eRST tree. Exclude secondary edges, GDTB/PDTB, inferred labels, and chain dependency conversions. Published discourse-marker signals are only an ancillary tag. Raw eRST sense/nuclearity annotations determine roles.",
+  "semantic_relations": {
+    "cause": {"causal-cause": "satellite", "causal-result": "nucleus"},
+    "condition": {"contingency-condition": "satellite"},
+    "evidence": {"explanation-evidence": "satellite"}
+  },
+  "semantic_role": "The mapping selects the argument with the queried role: cause, enabling condition, or supporting evidence. Canonical cause combines native causal-cause and causal-result using their documented direction. Query identity would not contain native label variants, nuclearity, or direction.",
+  "both_roles_same_endpoint_kind": "Each argument is one directly native elementary discourse unit. Satellite must be a segment. Nucleus is either a direct segment parent or resolves via a unique chain of relation span children of span groups, ending in one segment. At each group the remaining children must be declared mono-nuclear satellite relations. Exclude unknown group types, unresolvable/ambiguous nuclei, multi-nuclear chains, secondary edges and source/target duplicates. Store native order by segment order and validate it against increasing segment IDs. No union of disjoint EDUs or estimated group heads.",
+  "independence": "At most one selected role example per article across all three relations and both orders. Group entire articles by exact ordered normalized EDU fingerprint, and treat duplicate normalized unordered two-EDU text and any reused normalized endpoint EDU wording as dependent across the witness. Normalize with NFKC, Unicode casefold and whitespace collapse. Article duplication is tested by strings, with no inference about shared authorship.",
+  "gates": {
+    "primary_match": "Same collapsed semantic relation and same source genre, opposite natural order of the canonical queried role.",
+    "per_family_pairs": 4,
+    "joint_primary": "One globally article- and text-disjoint witness with at least four pairs in each of cause, condition and evidence.",
+    "pooled_genre_sensitivity": "Same joint four-pair/family gate and disjointness, relaxing only same genre within each pair.",
+    "marker_sensitivity": "Count capacities by presence or absence of an attached published primary signal with type dm and at least one positive token coordinate. No-attached-marker is a metadata status and does not certify human-judged implicitness. Refit no score and combine neither sensitivity with the registered primary result."
+  },
+  "selection_solver": "Binary exact row selection with document/surface collision constraints and balanced counts by relation and genre. Validate every selected witness independently. Each feasibility or relaxed-maximization solver gets 15 seconds and one thread. Ordered canonical geometry hashes break ties. Report all outcomes including proof of infeasibility or a lower bound if capacity is not certified.",
+  "outputs": "Count-only role orientation, provenance and matching receipts. No raw document names, text, edge rows, prompts, predictions or models in release. Publisher development, test and test2 document bodies and all other splits/configurations stay unopened. No human or fitted-model performance inferred."
+}
