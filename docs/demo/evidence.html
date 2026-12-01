@@ -352,9 +352,21 @@
       <h2>Compare coding, knowledge and reading scores</h2>
       <p>The same three fitted KAM and dot pairs were evaluated on familiar benchmarks. Positive differences favor KAM on the shown metric. KAM leads on HumanEval and the marked GSM8K prompt, while dot leads on GPQA Diamond and HellaSwag. The prompt and grader define each result. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Full scorecard and uncertainty</a></p>
       <figure>
-        <a href="media/standard-benchmark-comparison.png"><img src="media/standard-benchmark-comparison.png" width="1836" height="1096" loading="lazy" alt="Eleven matched Llama benchmarks show mixed results. KAM gains 2.03 points on HumanEval and 1.87 on marked GSM8K. Dot leads by 2.86 on GPQA Diamond and by smaller amounts on most other rows."></a>
-        <figcaption>The difference uses the displayed rounded scores. In the DROP scalar subset, both fitted readers are near zero on official exact match, and strict reading depends on output format. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/drop_format_diagnostic">Independent answer-format diagnostic on the sealed completions</a></figcaption>
+        <a href="media/standard-benchmark-comparison.png"><img src="media/standard-benchmark-comparison.png" width="1836" height="1156" loading="lazy" alt="Twelve matched Llama benchmarks show mixed results. KAM gains 2.03 points on HumanEval and 1.87 on marked GSM8K. Dot leads by 2.86 on GPQA Diamond and 0.66 on pooled TabFact accuracy."></a>
+        <figcaption>The difference uses the displayed rounded scores. Each score has its own source, prompt and grader. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Matched scores and evaluation scopes</a></figcaption>
       </figure>
+      <h3 id="drop-answer-wording">Change the requested answer on the same passage</h3>
+      <p>On 128 fresh scalar DROP questions, an instruction to give a short answer yielded zero exact matches for untouched Llama. Asking for a number only yielded 63 of 128. The two cutoffs read the same greedy generation from each prompt, so the longer limit has the same first 32 tokens.</p>
+      <table>
+        <caption>Official exact match on the same 128 passages</caption>
+        <thead><tr><th scope="col">Reader</th><th scope="col">Short answer</th><th scope="col">Number only</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Untouched Llama</th><td>0.00%</td><td>49.22%</td></tr>
+          <tr><th scope="row">KAM, mean of three fits</th><td>0.00%</td><td>48.70%</td></tr>
+          <tr><th scope="row">Dot, mean of three fits</th><td>0.26%</td><td>47.92%</td></tr>
+        </tbody>
+      </table>
+      <p>Extending the budget from 32 to 96 tokens changes zero exact matches in either instruction. With number-only wording the paired KAM-minus-dot interval ranges from −3.13 to +4.95 points. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/drop_format_prompt_budget">Paired results, strict signed scoring and trace checks</a></p>
     </section>
     <section id="language-modeling">
       <h2>Compare next-token perplexity</h2>

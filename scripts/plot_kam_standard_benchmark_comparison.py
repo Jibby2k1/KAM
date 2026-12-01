@@ -11,7 +11,8 @@ ENDPOINTS = (
     ("HumanEval", "Pass@1", 0), ("MBPP", "Pass@1", 0),
     ("GPQA Diamond", "Accuracy", 0), ("MMLU", "Accuracy", 0),
     ("GSM8K", "Marked exact match", 0), ("MATH-500", "Math equivalence", 0),
-    ("DROP scalar subset", "Raw answer F1", 1), ("SciFact", "Macro F1", 0),
+    ("DROP number-only fresh", "Number-only exact match", 0), ("SciFact", "Macro F1", 0),
+    ("TabFact Test-small", "Pooled accuracy", 0),
     ("ANLI R3", "Pooled accuracy", 0), ("HellaSwag", "Normalized accuracy", 0),
     ("LongBench v2", "8K-capped accuracy", 0),
 )
@@ -33,7 +34,7 @@ def render(source, output):
     paper = "#fffdfa"
     fg, muted = "#20293c", "#526276"
     positive, negative = "#00685b", "#a34524"
-    fig = plt.figure(figsize=(10.8, 6.45), facecolor=paper)
+    fig = plt.figure(figsize=(10.8, 6.45 + .35 * (len(rows) - 11)), facecolor=paper)
     grid = fig.add_gridspec(1, 2, width_ratios=(1.30, 1), left=.072, right=.952,
                             bottom=.16, top=.778, wspace=.06)
     table, graph = (fig.add_subplot(grid[0, col]) for col in (0, 1))

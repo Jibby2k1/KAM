@@ -1,0 +1,23 @@
+import BitemporalPayloadCapacity
+
+#print axioms KAM.BitemporalPayloadCapacity.observed_eq_some_iff
+#print axioms KAM.BitemporalPayloadCapacity.read_eq_of_latest
+#print axioms KAM.BitemporalPayloadCapacity.read_eq_none_iff
+#print axioms KAM.BitemporalPayloadCapacity.full_succ
+#print axioms KAM.BitemporalPayloadCapacity.mem_required
+#print axioms KAM.BitemporalPayloadCapacity.required_subset_original
+#print axioms KAM.BitemporalPayloadCapacity.required_empty
+#print axioms KAM.BitemporalPayloadCapacity.required_iff_full_differs
+#print axioms KAM.BitemporalPayloadCapacity.required_subset_of_preserves
+#print axioms KAM.BitemporalPayloadCapacity.preserves_of_contains_required
+#print axioms KAM.BitemporalPayloadCapacity.preserves_iff_contains_required
+#print axioms KAM.BitemporalPayloadCapacity.required_is_unique_minimum
+#print axioms KAM.BitemporalPayloadCapacity.budget_feasible_iff
+#print axioms KAM.BitemporalPayloadCapacity.first_row_required
+#print axioms KAM.BitemporalPayloadCapacity.monotone_successor_iff_change
+#print axioms KAM.BitemporalPayloadCapacity.monotone_required_iff_first_or_adjacent_change
+#print axioms KAM.BitemporalPayloadCapacity.reversed_equal_payload_requires_both
+#print axioms KAM.BitemporalPayloadCapacity.arrival_mem_of_index
+#print axioms KAM.BitemporalPayloadCapacity.observed_eq_of_agreeing_arrivals
+#print axioms KAM.BitemporalPayloadCapacity.read_eq_of_agreeing_arrivals
+#print axioms KAM.BitemporalPayloadCapacity.required_iff_at_critical_arrival

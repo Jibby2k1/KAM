@@ -44,7 +44,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 
 ## Research tracker
 
-The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions and open limits for all 14 work packages.
+The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions and open limits for all 14 work packages. The [current research decisions](LD_RESEARCH_DECISIONS.md) connect the next tests to the observed acquisition, evidence, output and throughput bottlenecks.
 
 | ID | Status | Current evidence or decision |
 |---|---|---|
@@ -289,8 +289,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E146 | Qualify authored VitaminC-revision evidence flips | Both evidence sides are witnessed for 576 selected pairs. Public page metadata shows five prior-reservation collisions and incomplete resolution. Stop before prompts. |
 | LD06/LD12-E147 | Cross exact storm filtering and visible timestamp normalization | Four renderings pass source and oracle checks. Untouched Llama misses the generated preregistered competence floor and batch margin criterion. Natural outcomes remain unopened. |
 | LD06/LD12/LD13-E148 | Measure numeric and support capacity under a shared row cap | On 192 archived 40-record histories, optimal numeric recovery at cap eight is 100% and citations for that selector are 7.79%. CPU optimizer matches all checked values and selected rows. |
+| LD05/LD13-E149 | Score the author’s complete TabFact Test-small table roster | Historical pooled accuracy 58.54% untouched, 62.63% KAM, 63.29% dot. Width-stratified timing admission ran the same held comparison after an initial budget stop. |
 | LD06/LD12/LD13-E150 | Replicate the retention comparison on Eurostat vintages | Eight rows recover 99.26% of values and 11.97% of original editions. Exact all-cutoff retention succeeds for 157/192 histories at that budget. |
+| LD05/LD13-E151 | Resolve canonical Wikipedia identities before VitaminC pairing | Official metadata transport completes, but 22,589 folded prior reservation titles remain unresolved. Stop before any new prompt. Local replay recovers the original spellings for a separate metadata-first pass. |
 | LD05/LD13-E152 | Audit signed numerical answers in sealed DROP continuations | Unique-number extraction recovers 10.16% untouched, 11.33% KAM, 15.49% dot. Most recovered correct outputs end at EOS. A fresh matched prompt test remains separate. |
+| LD05/LD13-E153 | Cross answer wording and effective decode cap on fresh DROP | Number-only exact match is 49.22% untouched, 48.70% KAM, and 47.92% dot. Wording clears its gate and cap extension changes no exact matches. |
+| LD06/LD12/LD13-E156 | Measure retention under independent simulated arrival lags | At lag eight, one-clock compression loses 6.85 and 7.55 supported accuracy points. Exact two-clock retention restores all outcomes and misses the three-row amplitude criterion. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -343,6 +347,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E034 | Verify the sharp size of a shared historical shortlist | The union of the distinct support winners is both necessary and sufficient under immutable typed metadata and priorities. |
 | LD10-E035 | Verify the sharp original-row budget for exact payloads | On one dense cutoff history, every equal-payload run start is necessary and sufficient. Repeated values after intervening changes require a fresh row. |
 | LD10-E036 | Verify cutoff score continuity and finite-grid margins | Continuous strict switching requires a boundary tie. A discrete hinge gives a uniform positive margin when its guard clears the clock width. |
+| LD10-E037 | Verify the sharp shared subset when publication and arrival differ | The required rows are those that change the full previous issue-prefix payload for some eligible arrival cutoff. Monotone arrival recovers the one-clock result. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2614,6 +2619,12 @@ Two independent readers agree on **81,022** finite cells across six captured Phi
 
 The weighted interval optimizer matches exhaustive search on **14,214** generated sequence, weight and cap combinations. Its per-payload prefix-reward maximum tree and quadratic reference match all selected rows on timed inputs. The streaming solver takes **0.028–0.040×** reference time at width 2,048 under one local CPU worker. Both the capacity and performance comparisons apply to typed immutable original rows and the registered offline objective. [Source stops, archive counts and paired timing](../../scripts/replay_inputs/temporal_payload_capacity/README.md)
 
+## LD05/LD13-E149 · Score native TabFact Test-small on the registered Llama readers
+
+The official **298** tables yield **1,998** released statements after exact author filtering, with **1,997** under the historical evaluator's first-row handling. Untouched Llama, KAM and dot reach **58.54%, 62.63%, 63.29%** on the historical table denominator. KAM minus dot is **−0.67 [−1.94, +0.62]** points, with negative point effects in all three fits. Correctness in both individual answer orders is **11.82%, 1.30%, 0.98%**, respectively. The primary two-order pooled scores and strict both-order sensitivity describe different behavior. The official table-level split and the earlier failed article-level audit have distinct scopes.
+
+The uniform worst-width GPU forecast stops before any scoring in **53722023**. The label-free padded-width profile halves the projected runtime and preserves the original batches and scoring. Joel Harley RTX job **53724679** completes in **15:23**. [Source, two denominators, option order and resource receipts](../../scripts/replay_inputs/tabfact_standard_benchmark/README.md)
+
 ## LD10-E035 · Verify exactly which original rows preserve all payloads
 
 For one ordered typed key, query at every recorded cutoff and select the last eligible retained index. Lean verifies that the starts of equal-value runs are necessary and sufficient for exact payload answers, and form the unique minimum shared subset. A return to the first of two distinct values, as in $a,b,a$, requires all three rows. An independent exhaustive audit checks **335,923** subsets across **3,280** histories. A chronological check on the same Philadelphia Fed data reproduces the **598** required rows and finds at most **five** runs per history. [Seventeen Lean declarations](../../scripts/replay_inputs/temporal_payload_runs_lean/README.md) · [Native run count](../../scripts/replay_inputs/temporal_payload_capacity/receipts/run-starts.json)
@@ -2622,6 +2633,10 @@ For one ordered typed key, query at every recorded cutoff and select the last el
 
 The same cap and objective apply to **192** 40-record day-stamped Eurostat histories. Cap eight gives **99.26%** numeric exactness, **11.97%** original-edition recovery, and a separate **20%** maximum exact support under equal recorded-cutoff weighting. The numeric threshold clears in every country. All cutoffs remain exact on **157/192** histories, with a maximum of **14** run starts. Calendar-day weighting gives **99.31%** numeric and **12.22%** exact support for the numeric optimizer. Both source access and independently executed selections preserve the exact native fields. [Cross-source replication and readback](../../scripts/replay_inputs/eurostat_payload_capacity/README.md)
 
+## LD05/LD13-E151 · Resolve official article identities before allocating VitaminC
+
+All **790** official metadata requests succeed and resolve **7,703/7,708** candidate revisions and **2,326/2,681** candidate aliases. Only **6,388/28,977** previously reserved folded titles resolve. The gate stops on **22,589** unresolved prior aliases before a new prompt or score. An independent local audit reconstructs the original displayed spellings of all **28,977** reservation keys from the pinned source projections. The original projections contain titles. Start the next official mapping check with those recovered original title spellings. [Archived transport and semantic source stop](../../scripts/replay_inputs/vitaminc_canonical_source_audit/README.md)
+
 ## LD10-E036 · Check margin limits at an inclusive issue cutoff
 
 A continuous score margin that has strict opposing signs on the open sides of the issue boundary must tie at the boundary. Its nonzero margins can be arbitrarily small on both sides. On a bounded discrete grid of step at least $\delta$, using $t-\lambda\max(0,t-q)$ with $\lambda\delta>T$ orders eligible records by their issue times and keeps future scores below zero. The pairwise error allowance follows from the positive gap $\min(\delta,\lambda\delta-T)$. These statements assume typed numeric clocks and a fixed finite range. [Nineteen Lean declarations and exact-rational fixture](../../scripts/replay_inputs/temporal_clock_rank_lean/README.md)
@@ -2629,3 +2644,19 @@ A continuous score margin that has strict opposing signs on the open sides of th
 ## LD05/LD13-E152 · Extract an unambiguous signed value from sealed DROP outputs
 
 Keep the original DROP scores. A separate parser frozen before its individual response review credits one distinct signed value and abstains on ambiguous multiple values. It gets **26/256 (10.16%)** for untouched Llama, **87/768 (11.33%)** for KAM, and **119/768 (15.49%)** for dot. Of these correct responses, **24/26**, **87/87**, and **115/119** already ended at EOS. Hindsight credit for any matching number gives a different architecture order and serves only as an upper diagnostic. Recheck wording and token budget under a prospective paired protocol on fresh source components. [Frozen parser, output custody and full count table](../../scripts/replay_inputs/drop_format_diagnostic/README.md)
+
+## LD05/LD13-E153 · Separate numeric answer wording from decode budget
+
+On **128 fresh** scalar DROP components, cross the original short-answer wording and a number-only instruction. Use each greedy 96-token trace and its exact 32-token prefix. The short instruction gives **0.00%, 0.00%, 0.26%** official EM for untouched Llama, KAM and dot. The number-only instruction gives **49.22%, 48.70%, 47.92%** and passes the untouched competence floor. Untouched's wording effect is **+49.22 [40.63, 57.81]** points. No arm changes official EM when extending either wording from 32 to 96 tokens. The separate signed exact scores for number-only are **40.63%, 40.36%, 38.28%**.
+
+The fixed KAM-minus-dot number-only difference is **+0.78 [−3.13, +4.95]** points in official EM and **+2.08 [−2.34, +6.77]** in strict signed exactness. The architecture decision remains inconclusive. The runner verifies effective end-of-text and end-of-turn IDs. HPG Joel Harley job **53725583** completes in **6:25**. [Paired prompt, trace and grade](../../scripts/replay_inputs/drop_format_prompt_budget/README.md)
+
+## LD06/LD12/LD13-E156 · Test payload retention under paired arrival delays
+
+Reuse **384** pinned archive histories and independently simulate late receipt by issue rank. At a maximum delay of eight slots, the Fed and Eurostat minimum exact subsets require **1.91** and **2.06** additional rows on average. One-clock compression loses **6.85** and **7.55** supported-accuracy points. Both added-row estimates miss the three-row floor. At the maximum delay of 32 the additional capacity rises to **3.77** and **3.71** rows. The exact two-clock selector preserves every tested output, including absence. The arrival lags are simulated, and the archived payloads are original.
+
+The ordered-step implementation matches an independent grid oracle and exhaustive subset checks. On generated 4,096-row cells it matches every selected row and takes **0.017–0.021×** as long as the grid reference on one local CPU worker. [Full lag table, paired intervals and timing](../../scripts/replay_inputs/bitemporal_payload_replay/README.md)
+
+## LD10-E037 · Verify minimal exact retention across issue and arrival clocks
+
+A row is necessary when its addition changes the full previous issue prefix's payload at any knowledge cutoff after its arrival. Lean proves that the union of these changing rows is sufficient and uniquely minimal. Checking the distinct recorded arrival times captures every possible witness. With monotone arrivals the condition reduces to the one-clock run starts. With reversed arrivals two consecutive identical values may need both original records. The exhaustive fixture checks **271,453** subsets. [Twenty-one warnings-as-errors Lean statements](../../scripts/replay_inputs/bitemporal_payload_capacity_lean/README.md)

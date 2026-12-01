@@ -1,0 +1,28 @@
+{
+  "experiment": "E153",
+  "archive_sha256":"39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6",
+  "prior_source_membership_sha256":"1a08b0870426f1da37cf0a9894b4956a9705c585274222d87fbf20d301a483b7",
+  "prior_component_domain":"kam-drop-256-scalar-source-2026-12-01-v1",
+  "component_domain":"kam-drop-format-prompt-budget-2026-12-01-v1",
+  "question_domain":"kam-drop-format-one-scalar-per-component-2026-12-01-v1",
+  "prior_scout_execution_sha256":"24dc8a6852bbf9855799d7b16042fae82f8c0571bd623fee7b15f6303c0de83a",
+  "old_components_to_remove":280,
+  "source_layout":{"timing":{"history":16,"nfl":8},"benchmark":{"history":86,"nfl":42}},
+  "wording":{
+    "short":"Read the passage and answer the question. Use a short answer.",
+    "numeric":"Read the passage and answer the question. Return only the numeric value. Use a minus sign for a negative value. Do not include units, reasoning, or other text."
+  },
+  "context":4096,"prefix":32,"decode":96,"batch":8,
+  "selection_sha256":"2ab8ce7a572ec41318c86072425c1f2230e7dce19ac799641036eb4f727633d2",
+  "official_scorer_sha256":"589abfbb8a85760cdb3d30381068acb4545c82076311c2da5a112e283193e0a2",
+  "signed_parser_sha256":"77b25c14ead425c631c53a47b99d3e9257a1cba354b7432ab1db8c1f840c3180",
+  "model":{"id":"meta-llama/Meta-Llama-3-8B-Instruct","revision":"uf-hpg-2024-04-19",
+     "seeds":[731201,731211,731221],"recipe":"lower_lr_kl05","arms":["kam","dot"],"kl":0.5,"lr":0.00008},
+  "runtime":{"transformers":"5.14.0","tokenizers":"0.22.2","torch":"2.8.0+cu128",
+     "expected_gpu":"NVIDIA RTX PRO 6000 Blackwell Server Edition"},
+  "timing":{"warmups":1,"repeats":3,"slack":1.2,"allow_max_s":3000,"reservation_s":3600,
+      "leave_s":120,"max_peak_mib":81920,"compare_original_32_for_first_paired_timing_batch_per_wording":true},
+  "gates":{"base_numeric96_official_floor":0.25,"base_numeric96_signed_floor":0.20,
+      "base_wording_effect_minimum":0.10,"base_extension_effect_minimum":0.05,
+      "fixed_architecture_effect_margin":0.03,"bootstrap_draws":8192,"bootstrap_seed":702179}
+}
