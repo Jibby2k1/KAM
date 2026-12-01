@@ -1,5 +1,7 @@
 # Evidence sufficiency and long-context transfer
 
+[Read the subsequent learning-dynamics handoff](../learning_dynamics_nov30/HANDOFF.md) for the matched rank, full benchmark and generalization results.
+
 The separate joint readout failed the fresh QASPER evidence-sensitivity check and selected no additional abstentions. Pair-only learning improved response to evidence removal. The reader's existing first-token margin remains the reference for testing answerability generalization. [Fresh QASPER results](../../docs/research/QASPER_EVIDENCE_SUFFICIENCY.md#fresh-test-results-on-hipergator)
 
 ## Fresh QASPER papers

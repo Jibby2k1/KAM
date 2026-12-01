@@ -43,17 +43,17 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD00 | Passed | Repository inventory, CPU fixtures, RTX model/optimizer reload and observation parity passed for LD04. |
 | LD01 | Native fit complete | The frozen Llama adapters both reduced held-out loss. Dot reduced it more on all three archived streams. |
 | LD02 | First panel complete | Representation spectral expansion was shared by KAM and the identical decoder. |
-| LD03 | Reference passed | All three seeds showed delayed generalization. The swap-grouped architecture comparison is running. |
+| LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
 | LD04 | Conditional length transfer passed | Randomized training origins improved transfer. Moving only the position origin recovered exact-count behavior at 256 for both readers. |
-| LD05 | Reviewed | Existing [geometry checks](AttentionGeometry.lean) and [frozen Q/K comparison](NONLINEAR_QK_EVIDENCE_BINDING.md) leave the query-geometry learning trajectory open. |
-| LD06 | Rank and causal checks complete | A matched linear correction recovered the natural-panel gap. Both hybrid gains depended primarily on the local map. |
+| LD05 | Span audit complete | The optimal rank-three reference retains 74–94% of linear-map energy. The active KAM value span retains 15–23%. The learning trajectory remains open. |
+| LD06 | Rank and causal checks complete | A matched local linear map recovered the diagnostic gap. Rank eight passed the 512-token loss guardrail. |
 | LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
 | LD08 | Exact small probe complete | Held-out perturbations along predictive-Fisher directions exceeded those along covariance directions in both readers. |
 | LD09 | One-step comparison complete | The estimated late KAM protection was below threshold, with an interval spanning zero. |
 | LD10 | Pending | Reuse parameter traces before curvature estimation. |
 | LD11 | First intervention complete | Preserving inputs and labeled absolute phases isolated the length of supervised history. The 256-token gate missed. |
-| LD12 | First online reference passed | Explicit sufficient statistics handled a hidden switch with low loss on episodes that remained stationary. |
-| LD13 | Full WikiText and standard suites complete | Local adapters lowered WikiText perplexity. The SiLU adapter missed the joint five-benchmark gate. |
+| LD12 | Online and offline controls complete | Explicit state passed the switch and retention decision. Bank-only adaptation helped versus its frozen start and missed the equal-budget gate at 128 tokens. |
+| LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
 
 | Experiment | Run identity | Decision |
 |---|---|---|
@@ -76,14 +76,19 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD04-E006 | HPG 53588333 | Complete. The position-only rescue passed in both readers. |
 | LD12-E001 | HPG 53589223 and 53589295 | Complete. Prefix-only mixture met its change and retention gates. |
 | LD03-E002 | HPG 53589254–53589256 and 53590268–53590269 | Complete. All nine fits memorized the training set, and all missed the held-out threshold. |
-| LD13-E001 | HPG 53590342, 53590344, 53590346–53590349 and 53593591 | Five standard scores and WikiText complete. GovReport running. |
+| LD13-E001 | HPG 53590342, 53590344, 53590346–53590349 and 53593591 | Five standard scores and both corpora complete. Eight-position dot passed both perplexity gates. |
 | LD05/LD06-E006 | HPG 53590966–53590968 | All linear and hybrid fits passed gap recovery. Both banks missed the causal utility threshold. |
-| LD13-E002 | HPG 53591500 and 53591501 | L4 and RTX prefill timing running. |
-| LD03-E003 | HPG 53592464–53592466 | Matched coverage and reversal fits running. |
-| LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | CPU labels complete after a buffered-write retry. Paired L4 fits scheduled. |
+| LD13-E002 | HPG 53591500, 53591501 and 53593592 | Exact generated-index path passed on both devices. No practical prefill speedup. |
+| LD03-E003 | HPG 53592464–53592466 | All 18 complete. Increasing coverage passed the strict held-out criterion. |
+| LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | All fits complete after CPU write retry. Bank versus frozen 128-token gate passed. |
 | LD12-E003 | HPG 53593590 | Complete. The compact CPU state passed numerical and timing criteria. |
-| LD13-E003 | HPG 53593991–53593993 | Full HellaSwag scheduled on matching L4. |
-| LD13-E004 | HPG 53594472 and 53594473 | Full-corpus linear replication scheduled. |
+| LD13-E003 | HPG 53593991–53593993 | Full HellaSwag complete. SiLU passed the paired two-point guardrail. |
+| LD13-E004 | HPG 53594472 and 53594473 | Linear passed the complete 8K perplexity gate on both corpora. |
+| LD05-E007 | HPG 53595191 and 53595192 | Optimal-rank threshold failed. Fitted value spans retained only 15–23% of linear-map energy. |
+| LD12-E004 | HPG 53595500 and 53595501 | Equal-budget bank missed at 128. The secondary result motivates a fresh longer-context score. |
+| LD06-E007 | HPG 53596028 and 53596029 | Rank eight passed. Rank three missed the 512-token quality margin. |
+| LD12-E005 | HPG 53596480 and 53596481 | The aligned 256-token result replicated. The native-coordinate comparison reversed. |
+| LD13-E005 | HPG 53596807 and 53596808 | Rank-eight evaluation across both full 8K corpora. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -349,17 +354,29 @@ Time the frozen backbone, full dot, tokenwise SiLU, and fixed bank on the same 2
 
 Within fixed-bank KAM, compare the ordinary generated-index validation with the existing shape-only path. PyTorch top-k generates indices bounded by the scored width. The requested optimization removes the redundant host synchronization solely for those generated indices. Require bitwise agreement of every scored token loss and a **5%** median paired wall-time gain with a positive paired interval to claim practical savings. Compare the other policies on measured prefill cost independently of full-corpus quality. [End-to-end latency and exactness harness](../../scripts/benchmark_kam_adapter_portable_latency.py)
 
+### Exact generated indices have negligible full-model cost
+
+Both the checked and generated-index paths gave **18,432 bitwise-identical token losses per device and width**, for 73,728 total. Removing the host check changed paired median prefill time by at most 0.04% on RTX PRO 6000 and L4. The original KAM median/p95 at 8K was **454/457 ms** on RTX and **2,807/2,887 ms** on L4. At 4K it was **198/200 ms** and **1,322/1,354 ms**, respectively. The measured peak added allocation was identical across policies within each width, about 489 MB at 4K and 977 MB at 8K. The generated-index path enabled graph capture in the separate small-model training study. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-portable-adapter-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-portable-adapter-scheduling.txt)
+
 ## LD12-E002 · Match adaptation data and isolate trainable paths
 
 Start from each of the three paired stationary, mixed-history checkpoints. Give both architectures the same fresh switching trajectories and the same exact prefix-only predictive targets. Compute this teacher once per seed in a CPU job and reuse it across GPU arms. Train the untied readout alone and the full model in both architectures. For learned-bank KAM also train only the bank's keys, values, global vector and gates. Use the same optimizer, 2,048 updates, randomized starting phases and **4,194,304 supervised targets** in each fit. Check that all frozen tensors remain unchanged. Keep episode-predictive inference separate from these offline updates.
 
 Use three distinct out-of-fit panels. The late-switch panel has newly drawn matrices and a switch-time range partly outside the fit range. Test the bank-only arm at width 128 against its frozen starting checkpoint. Require a reduction of at least **0.02 nats** in expected held-out token loss, a positive paired interval and signs in two seeds, and recovery of at least half the full K1 update's gain. Report trainable parameters and KL to the fixed mixture teacher alongside this decision. [Offline adaptation and CPU teacher pipeline](../../scripts/kam_markov_switch_adaptation.py)
 
+### Bank-only fitting helps relative to its stationary start
+
+At 128 tokens, bank-only fitting reduced expected loss by **0.05302 [0.04450, 0.06185] nats**, recovering **65.31%** of the full K1 improvement while updating **6,242 of 63,538** weights. The two full fits each gained about 0.081 nats and the readout alone gained about 0.0013. Bank fitting raised loss on the late-switch 64-token cohort. This experiment uses offline supervision from the same prefix-only teacher. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-switch-adaptation-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-switch-adaptation-scheduling.txt)
+
 ## LD03-E003 · Vary pair coverage and order independently
 
 The swap-grouped trial failed to generalize in all arms. At a 30% ordered-row budget, random ordered sampling touches more distinct unordered pairs than sampling 30% of complete unordered groups. Test that difference explicitly. Keep 3,830 input rows and 40,000 full-batch updates per fit. Use either 30% of unordered groups or the number touched by an independent 30% ordered-row split. Select one random order per included group. Spend the remaining rows either repeating selected orders or presenting the reversal of the same selected group. Within each coverage level, the two variants have the same unordered examples, labels and minibatch positions. Compare both coverage levels on the same held-out groups, strictly disjoint from the larger training set up to operand order.
 
 Across three new seeds, require increasing coverage in the reversal condition to improve final held-out accuracy by at least **20 percentage points** and reach stable 95% accuracy in at least two seeds. Also compare the pure and wider decoders with learned-bank KAM in the high-coverage reversal condition. Train all arms on L4 with the same graph capture settings and verify the generated-index check on each KAM seed. [Grouped coverage and reversal harness](../../scripts/kam_modular_addition_coverage.py)
+
+### Coverage is necessary in this factorial and reversal exposure improves consistency
+
+At an identical budget of 3,830 rows, raising fit coverage from 1,932 to 3,265–3,281 unordered groups raised final strict holdout accuracy from **0.06–0.19% to 100%** across all three baseline seeds in the reversal condition. The high-coverage baseline with repeated orders reached 100% in two seeds and 0.46% in the third. Reversal exposure at high coverage brought sustained 95% accuracy forward from 24K to 6K–8K updates in the two successful repetition seeds. At low coverage both order conditions stayed under 0.2%. In the high-coverage reversal condition, the KAM model reached sustained 95% at 32K, 8K and 8K updates. The widened decoder reached it at 24K, 8K and 10K, and the small decoder at 28K, 6K and 8K. This supports a role for coverage and supervision symmetry in this task. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-modular-coverage-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-modular-coverage-scheduling.txt)
 
 ## LD12-E003 · Share filter state for future switch hypotheses
 
@@ -373,6 +390,52 @@ On the registered 384-by-64 workload, elapsed time fell from **0.216 to 0.034 se
 
 Score the already fitted tokenwise SiLU adapter on all 10,042 original HellaSwag contexts and four continuations per context. Reuse the original L4 padding, tokenization, source clusters and log-likelihood scoring. Character-normalized accuracy is primary. Require the paired lower interval versus full dot to stay within two percentage points. Report summed and token-normalized accuracy as sensitivity checks. [Existing full benchmark](HELLASWAG_MATCHED.md) · [Matched local adapter scoring](../../scripts/eval_kam_mlp_hellaswag.py)
 
+### Full continuation ranking matches the dot reference
+
+On 10,042 questions, SiLU scored **77.76%** by character-normalized likelihood, compared with **77.83%** for dot, **77.00%** for fixed KAM and **75.81%** for untouched Llama. The paired SiLU–dot difference was **−0.07 points [−0.24, 0.10]**, within the registered two-point guardrail. The SiLU–KAM difference was **+0.76 points [0.52, 1.02]**. Token-normalized and summed scores are included in the receipt. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-mlp-hellaswag-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-mlp-hellaswag-scheduling.txt)
+
 ## LD13-E004 · Test the factorized linear path on both complete corpora
 
 The matched linear refit recovered the local gain on the 512-token natural panels. Freeze these three trained checkpoints and score all original WikiText-103 and GovReport targets in the same 4K and 8K windows, with the previously frozen KAM, dot and SiLU results as controls. The primary threshold is at least **0.5% lower perplexity** than dot at 8K and a paired upper interval below zero on each corpus. Report the paired SiLU comparison regardless of this decision. The only adapter activation removed relative to SiLU was the internal nonlinearity. Shared backbone and RMS normalization remain. [Frozen corpus scorer](../../scripts/eval_kam_linear_full_corpora.py)
+
+### Linear and eight-position controls transfer to both complete corpora
+
+On **289,075 WikiText targets** and **2,047,873 GovReport targets**, the tokenwise linear adapter reached **6.430** and **6.097** perplexity at 8K. Relative to full dot, the paired reductions were **0.941% [0.835%, 1.047%]** and **0.706% [0.666%, 0.745%]**, clearing both gates. Eight-position dot cleared both as well, with 8K perplexity **6.452** and **6.103**. On GovReport, the eight-position comparison with fixed KAM remained within 0.10% on both sides. The linear and fixed-bank point estimates on GovReport were 6.097 and 6.101. Tokenwise SiLU scored **6.452** and **6.112** and missed the practical size gate on GovReport. Relative intervals condition on the three fitted seeds. Coordinate, token and article/report identities are shared. [WikiText linear results](../../results/general_benchmarks_evidence_loss/ld-linear-wiki-summary.json) · [GovReport linear results](../../results/general_benchmarks_evidence_loss/ld-linear-govreport-summary.json) · [GovReport local-control results](../../results/general_benchmarks_evidence_loss/ld-mixer-govreport-summary.json)
+
+## LD05-E007 · How much of the linear correction fits the active support span?
+
+At each adapter site, use the normalized token representation supplied by the untouched backbone. Treat the matched linear adapter's correction map as a reference. Compute its best possible rank-three squared singular-value share using thin QR factors of its input and output projections. Then measure how much of the same map's squared Frobenius norm survives projection into the three-dimensional span of the fitted KAM values selected for that token. Bootstrap over 24 fixed windows per corpus. The primary descriptive threshold is that even the optimal rank-three map retains less than half the squared norm in every fitted site and seed. Validate the factored computation against direct matrices and include degenerate support spans. This compares local corrections conditional on the live inputs and applies the isotropic Frobenius measure. [Paired span projection](../../scripts/audit_kam_fixed_local_span.py)
+
+### KAM's selected value spans capture little of the fitted correction
+
+The ideal rank-three map retained **74.39–94.49%** of squared linear-map norm across the 12 fitted sites, so the below-half gate failed. The actual selected value spans retained **14.54–22.53%** on the fixed WikiText and GovReport windows. The four selected values can change across tokens. Within each active cell their difference span is small and empirically poorly aligned with the reference map. These are Frobenius measurements of representation geometry conditional on the frozen backbone activations. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-fixed-local-span-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-fixed-local-span-scheduling.txt)
+
+## LD12-E004 · Match the bank-only parameter budget
+
+Refit the learned KAM bank and two bank-free local controls on the same already-frozen switching supervision. The bank-free controls insert 32-unit two-matrix residuals into the stationary decoder, with identity or SiLU between matrices. Each has the same 6,242 trainable weights and total parameter count as the learned-bank model. The new residuals start at zero output. Validate this identity and freeze every parameter outside the selected pathway. All arms share 2,048 updates and the same paired data. The learned bank starts from the corresponding stationary KAM fit, so its prior parameterization already differs from the bank-free decoder.
+
+Freeze new test and late-switch panels, each with 512 episode identities absent from the earlier evaluation. At 128 tokens require bank-only adaptation to lower expected loss by at least **0.02 nats** versus the tokenwise SiLU control, with a paired interval below zero and favorable directions in at least two seeds. Treat the identity control and other lengths as secondary. [Equal-budget adaptation and scoring](../../scripts/audit_kam_matched_switch_adapters.py)
+
+### Equal-budget local fitting wins at 128 tokens
+
+The primary bank-minus-SiLU difference was **+0.02433 [0.01784, 0.03071] nats** on 512 new registered-schedule episodes. The local controls each update 6,242 parameters. The secondary 256-token effect was **−0.03048 [−0.03615, −0.02472]** under registered switch timing and **+0.00071 [−0.00669, 0.00823]** under the later timing. L4 fit times were 7.24–7.75 seconds for the bank and 3.89–4.61 seconds for the tokenwise controls. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-matched-switch-adapters-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-matched-switch-adapters-scheduling.txt)
+
+## LD06-E007 · Test quality after projecting the reference to rank three
+
+Compress the fitted linear correction using the singular vectors of its composed map from normalized backbone hidden states. Select ranks 3, 8 and 64 directly from the trained weights. The rank-64 recomposition is a floating-point control for the change in factorization. Hold the trained backbone, source windows, output labels and adapter sites fixed. At rank three, require upper paired loss regression bounds within **0.01 nats** on both primary 512-token natural panels. Report 4K and synthetic arithmetic too. Count the compact stored matrices separately from the frozen backbone. [Low-rank reconstruction and holdout runner](../../scripts/audit_kam_linear_rank_truncation.py)
+
+### Rank eight passes the short natural-panel quality gate
+
+The rank-eight adapter uses **262,144 weights**, **87.9% fewer** than the original factorization. Its loss increased by **0.00308 [0.00197, 0.00424] nats** on WikiText and **0.00330 [0.00204, 0.00454]** on Python at 512 tokens. Rank three, at 98,304 weights, raised loss by **0.01727** and **0.01819** and missed the margin. At 4K, the rank-eight increases were **0.00315** on WikiText and **0.00300** on GovReport. Rank-64 recomposition intervals included zero for every panel. The full-corpus rank-eight replay uses the same rank and factors. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-linear-rank-truncation-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-linear-rank-truncation-scheduling.txt)
+
+## LD12-E005 · Confirm the long-context adaptation lead
+
+The equal-budget switching comparison missed its 128-token gate and showed a secondary bank advantage at 256 tokens under the registered switch timing. Reproduce the same three fits and lock 640 new episode identities per condition across the original switch schedule, the later switch schedule and a sharper prior. Use the previously registered phase-128 alignment as the primary 256-token coordinate convention. Require bank-only adaptation to beat the matched SiLU control by at least **0.02 nats**, with a paired interval below zero and favorable signs in at least two fit seeds. Compare native coordinates and test 128, 384 and 512 tokens as secondary endpoints. All comparison arms have the same trainable and stored counts. These are new evaluation cases under the same fitted seeds and data exposure. [Independent horizon and phase evaluation](../../scripts/audit_kam_switch_long_context.py)
+
+### The 256-token advantage replicates only under the position convention
+
+On **640 fresh episodes** from the registered switch distribution, the aligned bank-minus-SiLU difference was **−0.03378 [−0.03839, −0.02900] nats** at 256 tokens and passed the primary gate. Native positions reversed the result to **+0.05512 [0.05090, 0.05925]**. At the aligned endpoint, the late-switch comparison gave **+0.00338 [−0.00346, 0.01023]** and the sharper-prior comparison **−0.04577 [−0.05150, −0.03962]**. At 384 and 512 tokens, all three cohorts favored the bank under phase alignment and favored SiLU in native coordinates. The arms reuse the same three already-fitted checkpoints, each beginning from its architecture's own stationary fit. The new episodes establish fixture replication under those fits. [Cohort, width and phase results](../../results/general_benchmarks_evidence_loss/ld-switch-long-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-switch-long-scheduling.txt)
+
+## LD13-E005 · Measure rank-eight compression on the full 8K corpora
+
+Freeze the same three fitted linear readers and evaluate the rank-eight SVD factors on all WikiText-103 and GovReport targets with the established 8K context and windowing. Match original and compact loss within each source. Require the upper paired loss bound versus the uncompressed linear control to stay within **0.01 nats** on both corpora. Report full dot and the compact parameter count as reference. Run on matching RTX hardware and use the held-out panel rank unchanged. [Complete-corpus compression scorer](../../scripts/eval_kam_rank8_full_corpora.py)

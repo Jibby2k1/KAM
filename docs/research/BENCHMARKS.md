@@ -43,16 +43,20 @@ On the separate 24-window-per-domain test, a matched tokenwise SiLU residual sco
 
 ### Local controls on full benchmarks
 
-The tokenwise SiLU and eight-position dot adapters use the same frozen Llama, fit targets, trainable count and three seeds. The full five-task comparison used the original prompts and grading. The HumanEval interval missed the two-point noninferiority margin even though its point estimate was close to dot. [Paired evaluation and complete counts](LEARNING_DYNAMICS.md#independent-wikitext-and-standard-benchmark-results)
+The matched local adapters share a frozen Llama, fit targets, trainable count and three seeds. The full five-task comparison used the original prompts and grading. The HumanEval interval missed the two-point noninferiority margin. HellaSwag passed its separate paired margin at 10,042 items. [Five-task paired outcomes](LEARNING_DYNAMICS.md#independent-wikitext-and-standard-benchmark-results) · [Continuation ranking](LEARNING_DYNAMICS.md#full-continuation-ranking-matches-the-dot-reference)
 
-| Benchmark | Metric | Untouched | Fixed KAM | Full dot | Tokenwise SiLU | Eight-position dot |
-|---|---|---:|---:|---:|---:|---:|
-| HumanEval | Pass@1 ↑ | 47.56% | 52.03% | 50.00% | 50.20% | — |
-| MBPP | Pass@1 ↑ | 49.20% | 48.33% | 48.93% | 48.93% | — |
-| GPQA Diamond | Accuracy ↑ | 29.80% | 27.95% | 30.81% | 30.81% | — |
-| MMLU | Accuracy ↑ | 61.19% | 61.40% | 60.57% | 60.79% | — |
-| GSM8K | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 75.01% | — |
-| WikiText-103 | 8K perplexity ↓ | 7.201 | 6.569 | 6.491 | 6.452 | 6.452 |
+| Benchmark | Metric | Untouched | Fixed KAM | Full dot | Tokenwise SiLU | Eight-position dot | Tokenwise linear |
+|---|---|---:|---:|---:|---:|---:|---:|
+| HumanEval | Pass@1 ↑ | 47.56% | 52.03% | 50.00% | 50.20% | — | — |
+| MBPP | Pass@1 ↑ | 49.20% | 48.33% | 48.93% | 48.93% | — | — |
+| GPQA Diamond | Accuracy ↑ | 29.80% | 27.95% | 30.81% | 30.81% | — | — |
+| MMLU | Accuracy ↑ | 61.19% | 61.40% | 60.57% | 60.79% | — | — |
+| GSM8K | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 75.01% | — | — |
+| HellaSwag | Character-normalized accuracy ↑ | 75.81% | 77.00% | 77.83% | 77.76% | — | — |
+| WikiText-103 | 8K perplexity ↓ | 7.201 | 6.569 | 6.491 | 6.452 | 6.452 | **6.430** |
+| GovReport | 8K perplexity ↓ | 6.859 | 6.101 | 6.140 | 6.112 | 6.103 | **6.097** |
+
+The tokenwise linear and eight-position dot pathways passed the registered **0.5%** improvement threshold against full dot on both corpora. The linear reader was evaluated on the two corpora. [Per-corpus estimates and paired intervals](LEARNING_DYNAMICS.md#linear-and-eight-position-controls-transfer-to-both-complete-corpora)
 
 ## General model benchmarks
 
