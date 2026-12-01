@@ -96,6 +96,32 @@ theorem strict_boundary_preserved {I : Type*} (reference changed : I → ℝ)
   have h₃ := hhi j hj
   linarith
 
+/-- Strict ordering against every independently bounded pair of additive errors
+holds exactly below half of the raw boundary gap. Equality admits a tie. -/
+theorem strict_pair_order_iff_twice_budget_lt_gap
+    (inside outside budget : ℝ) (hb : 0 ≤ budget) :
+    (∀ dx dy : ℝ, |dx| ≤ budget → |dy| ≤ budget → outside + dy < inside + dx) ↔
+      2 * budget < inside - outside := by
+  constructor
+  · intro h
+    have extreme := h (-budget) budget (by simp [abs_of_nonneg hb])
+      (by simp [abs_of_nonneg hb])
+    linarith
+  · intro h dx dy hx hy
+    have low := (abs_le.mp hx).1
+    have high := (abs_le.mp hy).2
+    linarith
+
+/-- Valid score ranges can have a larger normalized margin and still reverse
+under a fixed additive budget that preserves the pair with smaller margin. -/
+theorem higher_normalized_gap_does_not_certify_absolute_pair_order :
+    normalizedGap 0 20 3 1 (1/10) < normalizedGap 0 1 (3/4) (1/4) (1/10) ∧
+    (∀ dx dy : ℝ, |dx| ≤ 3/10 → |dy| ≤ 3/10 → (1 : ℝ) + dy < 3 + dx) ∧
+    (3/4 : ℝ) - 3/10 < 1/4 + 3/10 := by
+  refine ⟨?_, ?_, by norm_num⟩
+  · norm_num [normalizedGap, max_def]
+  · exact (strict_pair_order_iff_twice_budget_lt_gap 3 1 (3/10) (by norm_num)).2 (by norm_num)
+
 /-- A row short of the margin target by at least r incurs squared penalty at least r². -/
 theorem squared_deficit_of_shortfall
     {target margin r : ℝ} (hr : 0 ≤ r) (bad : margin ≤ target-r) :
