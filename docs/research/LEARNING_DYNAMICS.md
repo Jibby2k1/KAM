@@ -257,6 +257,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00/LD01/LD05-E115 | Cross contextual Q/K geometry in the small decoder | 21 matched fits. Q-only changes width-80 association by +0.07 points in both strata, with one favorable seed and intervals spanning zero. |
 | LD05/LD13-E116 | Replicate sentence-context control on frozen HPG Llama | Intact 58/72, masked 45/72, names only 44/72. Paired positive context effect, substantially larger than SmolLM3 on these same cases. |
 | LD05/LD13-E117 | Share the common prompt across four natural views | Apple M5 one-shot prefix reuse saves 54.5% elapsed and 58.0% incremental peak versus full batching with 864/864 exact timed logits. |
+| LD04/LD05-E118 | Separate absolute position from width on fresh copy episodes | With width-80 tokens held fixed, shifting all positions by −32 restores 9.18 points of the two-sided SiLU advantage [4.66, 14.19], positive in all three seeds. |
+| LD05/LD13-E119 | Qualify a second native directional relation corpus | SemEval-2010 supplies 48 matched opposite-direction pairs across four fixed relations and 96 distinct observable source components. Model transfer is a separate test. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -299,6 +301,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E025 | Logistic loss on balanced valid-address swaps | At fixed address contrast, the unique optimal shared score is zero. At fixed shared score, increasing address contrast lowers loss. |
 
 | LD10-E026 | Repeated distractor sign and confidence cutoffs | Lean verifies the exact count crossing and earlier nominal confidence threshold under a fixed per-record contribution. |
+| LD10-E027 | Check absolute-phase invariance for additive positions | Lean identifies the content–position terms left by a common shift, with a sine/cosine counterexample and a coordinate-SiLU obstruction. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2375,3 +2378,17 @@ With matched contribution $A$, fixed unmatched contribution $B<0$, and $n$ ident
 On **36** independent natural SmolLM3 quartets, retain all four views and compare full padded scoring, repeated prefix storage, and a one-shot active-length append. The prompts are **163–229** tokens, with median shared fraction **83.4%**. Include prompt building, tokenization, cache construction and synchronized scoring. All **864/864** timed A/B logits per comparator match, as do all warmup logits.
 
 Against full batching, the one-shot route takes **0.455×** paired median elapsed time and **0.420×** median incremental peak. Absolute medians are **1,064.70 → 466.93 ms** and **444.39 → 186.56 MiB**. Compared with repeated prefix storage, the paired elapsed ratio is **1.004×** and peak **0.731×**. The generated shape audit matches all **2,344,960** logical K/V elements and stock-to-one-shot A/B logits. Full padding versus cached reuse matches **51/64** generated A/B logits and every decision or tie. Keep the exact natural result scoped to the tested prompt sizes, device and checkpoint. [Measured table, input reconstruction and verification](../../scripts/replay_inputs/fewrel_smollm3_shared_prefix/README.md)
+
+## LD04/LD05-E118 · Separate absolute position from width at fixed weights
+
+On **1,024** fresh generated delayed-copy episodes, use the same final parameter states and learned bank paths. Compare full width 80 and a matched width-48 tail at native or shifted positions. The exact same width-80 tokens, delay, masks and answer event yield a T4-minus-dot effect of **−0.78 points** at native positions and **+8.40** after shifting every position by −32. The restoration is **+9.18 points [4.66, 14.19]** and positive across all three seeds. Narrowing the native context to 48 with the matched event gives **+8.07**. The aligned-wide versus native-short effect gap is **−0.33 [−2.61, +1.89]** points.
+
+All **168,000** phase-zero logits in an independent generated fixture match bit for bit. The shifted-wide marker moves as well and early positions can become negative. The result identifies a global input-phase effect on fixed generated copy episodes. The query, target event and remaining context effects require separate interventions. [Frozen protocol, numerical replay and exact test](../../scripts/replay_inputs/contextual_qk_delayed_copy_phase/README.md)
+
+## LD10-E027 · Verify when additive positional shifts preserve scores
+
+For any bilinear score on additive content and position, Lean expands the change under a common position transformation. When the pure-position term stays fixed, the score change is exactly the sum of two content–position terms. A common sine/cosine shift preserves the pure positional dot product, but the checked example moves the total score from 2 to 1. Coordinate SiLU fails to commute with sign inversion at any nonzero input. These six declarations concern the named exact-real operations. [Proof and compiler audit](../../scripts/replay_inputs/additive_position_phase/README.md)
+
+## LD05/LD13-E119 · Qualify SemEval-2010 for a native directional transfer check
+
+Freeze **48** opposite-direction pairs, 12 each from Cause–Effect, Instrument–Agency, Component–Whole and Message–Topic, within the original SemEval training release. Each source uses its own observable lexical or near-duplicate component. The exact pair capacities are **45/12/52/22**, independently verified by exhaustive duplicate checking and a matching optimization. Exclude the 891 reused examples and 33 mixed-relation components containing 2,221 candidates. The release lacks original document IDs. The frozen decoder comparison measures strict role accuracy with the relation supplied. Official test examples and keys remain unopened. [Source qualification and replay](../../scripts/replay_inputs/semeval_native_role_capacity/README.md)

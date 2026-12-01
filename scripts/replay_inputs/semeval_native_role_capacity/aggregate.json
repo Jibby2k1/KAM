@@ -1,0 +1,140 @@
+{
+  "all_families_qualified": true,
+  "candidate_original_source_rows": 2765,
+  "coalesced_components": 439,
+  "families": {
+    "Cause-Effect": {
+      "A_only_components": 43,
+      "B_only_components": 71,
+      "admitted_original_rows_by_direction": {
+        "e1,e2": 303,
+        "e2,e1": 544
+      },
+      "both_directions_components": 5,
+      "component_matching_edges": 1287,
+      "components_in_a_matchable_edge": 117,
+      "excluded_cross_family_rows": 693,
+      "frozen_pairs": 12,
+      "maximum_disjoint_matched_pairs": 45,
+      "pure_components": 119,
+      "pure_rows_by_direction": {
+        "e1,e2": 53,
+        "e2,e1": 101
+      }
+    },
+    "Component-Whole": {
+      "A_only_components": 45,
+      "B_only_components": 52,
+      "admitted_original_rows_by_direction": {
+        "e1,e2": 436,
+        "e2,e1": 434
+      },
+      "both_directions_components": 15,
+      "component_matching_edges": 1709,
+      "components_in_a_matchable_edge": 109,
+      "excluded_cross_family_rows": 699,
+      "frozen_pairs": 12,
+      "maximum_disjoint_matched_pairs": 52,
+      "pure_components": 112,
+      "pure_rows_by_direction": {
+        "e1,e2": 85,
+        "e2,e1": 86
+      }
+    },
+    "Instrument-Agency": {
+      "A_only_components": 11,
+      "B_only_components": 74,
+      "admitted_original_rows_by_direction": {
+        "e1,e2": 76,
+        "e2,e1": 343
+      },
+      "both_directions_components": 1,
+      "component_matching_edges": 262,
+      "components_in_a_matchable_edge": 71,
+      "excluded_cross_family_rows": 307,
+      "frozen_pairs": 12,
+      "maximum_disjoint_matched_pairs": 12,
+      "pure_components": 86,
+      "pure_rows_by_direction": {
+        "e1,e2": 13,
+        "e2,e1": 99
+      }
+    },
+    "Message-Topic": {
+      "A_only_components": 66,
+      "B_only_components": 18,
+      "admitted_original_rows_by_direction": {
+        "e1,e2": 486,
+        "e2,e1": 143
+      },
+      "both_directions_components": 5,
+      "component_matching_edges": 464,
+      "components_in_a_matchable_edge": 84,
+      "excluded_cross_family_rows": 522,
+      "frozen_pairs": 12,
+      "maximum_disjoint_matched_pairs": 22,
+      "pure_components": 89,
+      "pure_rows_by_direction": {
+        "e1,e2": 82,
+        "e2,e1": 25
+      }
+    }
+  },
+  "families_meeting_12_pairs": [
+    "Cause-Effect",
+    "Instrument-Agency",
+    "Component-Whole",
+    "Message-Topic"
+  ],
+  "fixed_gate_families": [
+    "Cause-Effect",
+    "Instrument-Agency",
+    "Component-Whole",
+    "Message-Topic"
+  ],
+  "group_join_counts": {
+    "endpoint": 2681,
+    "full": 8,
+    "masked": 1,
+    "masked_near": 1
+  },
+  "largest_component_rows": 2114,
+  "mixed_family_components_excluded": 33,
+  "networkx": "3.6.1",
+  "one_thread_source_only": true,
+  "private_selection_commitment_sha256": "491ccf8b23f28f6f687e86c349294888b440274ab51265d32ed570181d2e38f3",
+  "rows_excluded_for_mixed_families": 2221,
+  "scanner_sha256": "83b26956f0cfea880b2866378fc53059c112452b54b3fc88c238b52595cd71b5",
+  "scored_any_model": false,
+  "scout_sha256": "7073647e39c7c223f4ec5421466fa64f74ac5c1cadb11009d32df1492ac42ed7",
+  "source": {
+    "all_train_label_counts": {
+      "Cause-Effect": 1003,
+      "Component-Whole": 941,
+      "Content-Container": 540,
+      "Entity-Destination": 845,
+      "Entity-Origin": 716,
+      "Instrument-Agency": 504,
+      "Member-Collection": 690,
+      "Message-Topic": 634,
+      "Other": 1410,
+      "Product-Producer": 717
+    },
+    "archive_bytes": 1964087,
+    "archive_revision": "3ed01ed5cec6731f631b83f3ab5cd3c8532f7e68",
+    "archive_sha256": "3bfd3ed634d844c9f95d1e4a1bb042b1c6d498ed7b4182dcadecde9bb95a8e71",
+    "document_ids_in_train_schema": false,
+    "editorial_historical_tail_excluded": 891,
+    "license": "CC-BY-3.0",
+    "notice_member": "SemEval2010_task8_all_data/SemEval2010_task8_training/README.txt",
+    "notice_sha256": "798748490bb179184dc652c185364cc767cc9ad6ccc692a4df4885e46b77ae80",
+    "notice_version": "1.0 2010-03-05",
+    "official_test_member_opened": false,
+    "original_train_id_ceiling": 7109,
+    "train_bytes": 1397759,
+    "train_ids_verified": 8000,
+    "train_member": "SemEval2010_task8_all_data/SemEval2010_task8_training/TRAIN_FILE.TXT",
+    "train_sha256": "c22fee88957d245a4b1650c6743eb8c594dcdeffc6a2aa1fa6cced059eebf0e3",
+    "verified_two_ordered_character_spans": 8000
+  }
+}

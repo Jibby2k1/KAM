@@ -1,0 +1,8 @@
+import AdditivePhase
+
+#print axioms KAM.AdditivePhase.additive_score_shift_decomposition
+#print axioms KAM.AdditivePhase.additive_score_shift_cross_terms
+#print axioms KAM.AdditivePhase.invariance_iff_cross_terms_cancel
+#print axioms KAM.AdditivePhase.position_only_common_shift
+#print axioms KAM.AdditivePhase.common_phase_can_change_the_context_score
+#print axioms KAM.AdditivePhase.silu_is_not_sign_equivariant

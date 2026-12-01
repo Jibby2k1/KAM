@@ -1,0 +1,48 @@
+{
+  "protocol": "kam-ld-contextual-qk-delayed-copy-phase-crop-v1",
+  "scope": "Prospective fixed-weight diagnostic on generated delayed-copy episodes. It tests whether changing absolute sinusoidal phases at a fixed wide context can contribute to the previously observed width-dependent copy effect. No new model fits.",
+  "parent_files_sha256": {
+    "runner.py": "517f1ccf691969844af0773c32e9f45e21efcf75fdb6cf9952a01fec1917be47",
+    "protocol.json": "747c12f8d9e5e0887f658b576363da78ce8c31e3cab7115f3a530c9c9e3c8466",
+    "execution-lock.json": "079cbef70bf29d61033d35936205dbfa291f67fed7f5b378181ae82ffc1b882a",
+    "locked-v1/manifest.json": "5843fde5ec415a727b8f9b5b20c7d90060333c97a43c2058f68d17f39f2f8ce1",
+    "locked-v1/aggregate.json": "cc5a16751a5c1e6b5abc02e313270ef3302e049d994706042711d1958f65113f",
+    "locked-v1/final-test/fit-admission.json": "1cc764024c3c0ed5006caf43b4bfd4bef2e7d9d6002384043e62d9aa0b6188a8"
+  },
+  "arms": ["T0", "T3", "T4", "K1", "K2"],
+  "seeds": [405311, 405337, 405349],
+  "checkpoint_step": 1024,
+  "new_data": {
+    "seed": 726011,
+    "split": 192183,
+    "episodes": 1024,
+    "width_wide": 80,
+    "width_short": 48,
+    "task": "delayed-copy",
+    "condition_pairing": "Each variant uses the same original generated width-80 episode, target token and delay token. Require both wide and cropped token rows to be disjoint exactly from the parent fitted/development/test rows at matching widths. Require all 16 declared delays. Verify staged generator identity to the frozen delayed-copy implementation before scoring.",
+    "short_rule": "Copy original wide indices 32 through 79 and replace the first local token with the registered delayed-copy task marker 65. The next 47 tokens are verbatim. Candidate answer event lies at local index 47-d for d=4..19, and is never replaced. The final token keeps the original coded delay 40+d-4."
+  },
+  "conditions": {
+    "wide_native": {"width": 80, "offset": 0, "marker_phase": 0, "query_phase": 79},
+    "wide_aligned": {"width": 80, "offset": -32, "marker_phase": -32, "query_phase": 47},
+    "short_native": {"width": 48, "offset": 0, "marker_phase": 0, "query_phase": 47},
+    "short_shifted": {"width": 48, "offset": 32, "marker_phase": 32, "query_phase": 79}
+  },
+  "position": "Offset adds to all positions before sinusoidal encoding. Keep the exact parent table for nonnegative positions and construct negative rows via odd sine and even cosine from exact positive row magnitudes. Reuse the pinned TranslatedSinusoid indexing path. Wide native and wide aligned use identical rows, causal masks, weights and shapes. Under alignment the wide negative-phase prefix contains its marker; short native instead has a marker at phase zero. The crop comparison jointly removes prefix context and reinstates the marker. Offset -32 is an extrapolating phase intervention over the full input, so a positive result makes no unique attribution to only the query or event.",
+  "analysis": {
+    "outcome": "Strict exact answer token accuracy among 8 possible symbols at the final real position, plus classification NLL. Define g(c)=accuracy(T4,c)-accuracy(T0,c) as the primary width-dependent both-side SiLU effect, since it had the original gain-to-loss reversal. Report all absolute accuracies and phase changes including T0 and T4.",
+    "pattern": "Reproduction requires g(short_native)>=0.03, g(wide_native)<=0, and g(short_native)-g(wide_native)>=0.03 with paired 95% lower bound>0. Both rows are matched nested views in this screen.",
+    "phase": "Conditional on reproduction, support phase contribution if g(wide_aligned)-g(wide_native)>=0.03 with paired 95% lower bound>0, direction positive in at least two of three seeds, and T4 absolute accuracy improves strictly from wide_native to wide_aligned.",
+    "secondary": "All other contrasts are descriptive. Report the matched-phase residual g(short_native)-g(wide_aligned), wide phase recovery fraction when the patterned denominator is positive, positive short shift, and Q-only width/phase interactions for T3-T0 and K2-K1. Compare paired intervals, seed signs, accuracy and NLL without refits.",
+    "method": "Use 8192 paired crossed bootstrap replicates for pointwise 95% intervals, resampling the three seeds and the shared episodes independently and preserving all within-seed/episode contrasts, seed 2839477."
+  },
+  "cost": {
+    "device": "local CPU only, one worker and one thread, FP32 highest, no training or remote jobs",
+    "batch": 64,
+    "arm_seed_checkpoints": 15,
+    "planned_scoring_calls_excluding_fidelity": 960,
+    "planned_token_visits_excluding_fidelity": 3932160,
+    "estimated_seconds": [30, 90],
+    "timing_scope": "Record per-condition and total wall and process CPU time with host load. Descriptive only. Await the clean M5 timing window before any model forward."
+  }
+}
