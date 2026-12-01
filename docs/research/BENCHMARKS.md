@@ -41,6 +41,19 @@ These later-stream diagnostics use 12 disjoint 512-token evaluation windows per 
 
 On the separate 24-window-per-domain test, a matched tokenwise SiLU residual scored **1.73367** nats per target on WikiText and **1.09041** on Python, versus **1.74192** and **1.09689** for full dot. The eight-position adapter also recovered the full dot gain over the fixed support bank. The full benchmark replication uses the original prompts and targets. [24-window refits and paired diagnostics](LEARNING_DYNAMICS.md#tokenwise-silu-and-eight-token-dot-recover-the-gap)
 
+### Local controls on full benchmarks
+
+The tokenwise SiLU and eight-position dot adapters use the same frozen Llama, fit targets, trainable count and three seeds. The full five-task comparison used the original prompts and grading. The HumanEval interval missed the two-point noninferiority margin even though its point estimate was close to dot. [Paired evaluation and complete counts](LEARNING_DYNAMICS.md#independent-wikitext-and-standard-benchmark-results)
+
+| Benchmark | Metric | Untouched | Fixed KAM | Full dot | Tokenwise SiLU | Eight-position dot |
+|---|---|---:|---:|---:|---:|---:|
+| HumanEval | Pass@1 ↑ | 47.56% | 52.03% | 50.00% | 50.20% | — |
+| MBPP | Pass@1 ↑ | 49.20% | 48.33% | 48.93% | 48.93% | — |
+| GPQA Diamond | Accuracy ↑ | 29.80% | 27.95% | 30.81% | 30.81% | — |
+| MMLU | Accuracy ↑ | 61.19% | 61.40% | 60.57% | 60.79% | — |
+| GSM8K | Marked exact match ↑ | 62.55% | 73.36% | 71.49% | 75.01% | — |
+| WikiText-103 | 8K perplexity ↓ | 7.201 | 6.569 | 6.491 | 6.452 | 6.452 |
+
 ## General model benchmarks
 
 | Capability | Benchmark | Metric | KAM (T-KAM-F) | Dot (T-WIDE) | Full prompt, n |

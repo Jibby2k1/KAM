@@ -46,14 +46,14 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD03 | Reference passed | All three seeds showed delayed generalization. The swap-grouped architecture comparison is running. |
 | LD04 | Conditional length transfer passed | Randomized training origins improved transfer. Moving only the position origin recovered exact-count behavior at 256 for both readers. |
 | LD05 | Reviewed | Existing [geometry checks](AttentionGeometry.lean) and [frozen Q/K comparison](NONLINEAR_QK_EVIDENCE_BINDING.md) leave the query-geometry learning trajectory open. |
-| LD06 | Local controls passed | The matched tokenwise SiLU and eight-position control recovered the full dot gain on both primary natural panels. |
+| LD06 | Rank and causal checks complete | A matched linear correction recovered the natural-panel gap. Both hybrid gains depended primarily on the local map. |
 | LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
 | LD08 | Exact small probe complete | Held-out perturbations along predictive-Fisher directions exceeded those along covariance directions in both readers. |
 | LD09 | One-step comparison complete | The estimated late KAM protection was below threshold, with an interval spanning zero. |
 | LD10 | Pending | Reuse parameter traces before curvature estimation. |
 | LD11 | First intervention complete | Preserving inputs and labeled absolute phases isolated the length of supervised history. The 256-token gate missed. |
 | LD12 | First online reference passed | Explicit sufficient statistics handled a hidden switch with low loss on episodes that remained stationary. |
-| LD13 | Full benchmark replication in progress | Reevaluate the already-fitted local adapters on fixed full-corpus and standard splits. |
+| LD13 | Full WikiText and standard suites complete | Local adapters lowered WikiText perplexity. The SiLU adapter missed the joint five-benchmark gate. |
 
 | Experiment | Run identity | Decision |
 |---|---|---|
@@ -76,10 +76,14 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD04-E006 | HPG 53588333 | Complete. The position-only rescue passed in both readers. |
 | LD12-E001 | HPG 53589223 and 53589295 | Complete. Prefix-only mixture met its change and retention gates. |
 | LD03-E002 | HPG 53589254–53589256 and 53590268–53590269 | Complete. All nine fits memorized the training set, and all missed the held-out threshold. |
-| LD13-E001 | HPG 53590342, 53590344, 53590346–53590349 | Full benchmark and perplexity replication running. |
-| LD05/LD06-E006 | HPG 53590966–53590968 | Matched hybrid and local rank runs scheduled. |
+| LD13-E001 | HPG 53590342, 53590344, 53590346–53590349 and 53593591 | Five standard scores and WikiText complete. GovReport running. |
+| LD05/LD06-E006 | HPG 53590966–53590968 | All linear and hybrid fits passed gap recovery. Both banks missed the causal utility threshold. |
 | LD13-E002 | HPG 53591500 and 53591501 | L4 and RTX prefill timing running. |
 | LD03-E003 | HPG 53592464–53592466 | Matched coverage and reversal fits running. |
+| LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | CPU labels complete after a buffered-write retry. Paired L4 fits scheduled. |
+| LD12-E003 | HPG 53593590 | Complete. The compact CPU state passed numerical and timing criteria. |
+| LD13-E003 | HPG 53593991–53593993 | Full HellaSwag scheduled on matching L4. |
+| LD13-E004 | HPG 53594472 and 53594473 | Full-corpus linear replication scheduled. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -319,6 +323,12 @@ For the already fitted tokenwise SiLU and eight-position adapters, score complet
 
 The tokenwise SiLU adapter also runs on the original five fixed benchmark splits, including isolated Python grading for HumanEval and MBPP and the same marked GSM8K metric. Use the original prompts and matched cache budget. The tokenwise adapter needs no persistent adapter cache. Run the original cached-versus-uncached numerical check before evaluation. The general transfer gate requires every paired 95% lower bound for SiLU minus full dot to stay above **−2 percentage points**. Report each full score regardless of this decision. [Published benchmark protocols](BENCHMARKS.md#matched-llama-3-benchmark-results) · [Frozen matched evaluation](../../scripts/eval_kam_local_mixer_transfer.py)
 
+### Independent WikiText and standard benchmark results
+
+On the complete **289,075-token** WikiText test, KAM scored **6.569** perplexity at 8K, dot **6.491**, eight-position dot **6.452**, and SiLU **6.452**. The local controls' relative changes versus dot were **−0.609% [−0.697%, −0.531%]** and **−0.605% [−0.717%, −0.499%]**. Both passed the declared WikiText comparison. Every seed favored both local controls. At 4K their perplexities were 6.495 and 6.499, against 6.529 for dot. [Full strided target records](../../results/general_benchmarks_evidence_loss/ld-mixer-wiki-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-mixer-wiki-scheduling.txt)
+
+The SiLU adapter scored **50.20% HumanEval**, **48.93% MBPP**, **30.81% GPQA Diamond**, **60.79% MMLU**, and **75.01% marked GSM8K**. Its clearest improvement over dot was marked GSM8K at **+3.51 [2.05, 5.00] points**. It exceeded KAM on GPQA by **2.86 [0.34, 5.56] points**, while KAM led SiLU on MMLU by **0.60 [0.31, 0.90] points**. HumanEval's **−2.44-point** lower interval versus dot missed the two-point guardrail. The combined five-task criterion therefore failed. The coding outputs were generated before grading, and the rerun extended the existing grader's protocol label to recognize this adapter while preserving the original isolation and full-program mode. [Benchmark scorecard](BENCHMARKS.md#local-controls-on-full-benchmarks) · [Paired outcomes](../../results/general_benchmarks_evidence_loss/ld-mixer-classic-summary.json) · [GPU and isolated-grade accounting](../../results/general_benchmarks_evidence_loss/ld-mixer-classic-scheduling.txt)
+
 ## LD05/LD06-E006 · Restore local rank at matched capacity
 
 In a fixed top-four region, a normalized weighted sum of constant support values can change only in the span of three value differences. If the weights are differentiable there, the Jacobian of that correction factors into matrices with an intermediate dimension of three. A linear output projection can only preserve or reduce this rank. The full residual includes the identity path, and crossing a routing boundary can change the active span. [Lean factorization and rank bounds](LearningDynamics.lean)
@@ -326,6 +336,12 @@ In a fixed top-four region, a normalized weighted sum of constant support values
 Compare four trained mechanisms under the same parameter count, input exposure, backbone and optimizer. The full-width SiLU control is already fitted. Fit its identity-activation counterpart from the same initialization, and two hybrids that allocate half of the original 256-value storage to an additional rank-capable width-64 local map. The hybrids share 128 fixed keys and learned values and differ only in identity versus SiLU in the two-matrix map. Estimate the analytic intermediate Jacobian on 32 sampled token positions per domain and layer. Verify the formula against automatic differentiation in double precision.
 
 Require a new arm to recover half the existing full-dot gain on the natural 512-token panels, with positive paired intervals and favorable directions in at least two seeds. For a hybrid support-specific claim, additionally require at least **0.005 nats** more loss when removing only its bank on both natural panels, with positive paired intervals. Removing only the local map is a separate diagnostic. Repeat checks on synthetic arithmetic and the predeclared 4K panels without fitting on those inputs. [Fixtures, matched fits and intervention runner](../../scripts/audit_kam_llama_local_rank.py)
+
+### A linear map restores rank and recovers the natural-panel loss
+
+Across both primary natural panels, every site had a median numerical correction rank of **3** in fixed-bank KAM and **64** in the matched linear and SiLU paths. Within the 64-dimensional pre-output correction, the median number of directions accounting for 90% of squared singular-value energy rose from one to three in KAM to 27–28 in the linear control. The double-precision analytic and automatic differentiation checks passed. At 512, the tokenwise linear adapter scored **1.73093 nats on WikiText** and **1.08932 on Python**, ahead of the re-read fixed bank at **1.78342** and **1.16340**. The original trained dot scored 1.74192 and 1.09689 on the same records. The source content was projected by the unchanged frozen backbone before all these local adapters.
+
+Removing the local map from either hybrid raised WikiText loss by **0.163–0.165 nats** and Python loss by **0.213–0.214 nats**. Removing the bank gave changes between **−0.00057 and +0.00090 nats** across the primary panels. Both bank comparisons missed the registered 0.005 gate. These interventions identify the working branch of the hybrid and locate a rank limit of this constant-value parameterization. [Analytic ranks, fixed branch removals, and source intervals](../../results/general_benchmarks_evidence_loss/ld-local-rank-summary.json) · [GPU accounting](../../results/general_benchmarks_evidence_loss/ld-local-rank-scheduling.txt) · [Interactive rank derivation](https://www.raulv.dev/KAM/supports.html#support-rank)
 
 ## LD13-E002 · Check prefill latency on two GPU types
 
@@ -348,3 +364,15 @@ Across three new seeds, require increasing coverage in the reversal condition to
 ## LD12-E003 · Share filter state for future switch hypotheses
 
 A candidate switch that has yet to occur has the same visible-data likelihood and next-state prediction as the no-switch model. Add its prior mass to the other pending candidates while maintaining one stationary state. When its possible switch arrives, instantiate its own count state and start its weight from the stationary prefix likelihood. Run identical CPU inputs through the original enumerated and compact filters, with paired execution order. Require probabilities and switched-state posteriors to agree within **10⁻¹²**, at least **20%** median elapsed-time savings on 384 histories of length 64, and a positive paired interval on the preregistered timing difference. Report logical peak storage in the count tables separately. [Exact compaction](../../kam/data/markov_switching_compact.py) · [Independent CPU timing](../../scripts/benchmark_kam_switch_compaction.py)
+
+### Compact CPU filtering preserves the full predictive law
+
+On the registered 384-by-64 workload, elapsed time fell from **0.216 to 0.034 seconds** on an AMD EPYC 7702, with a median paired reduction of **84.10% [82.81%, 87.01%]**. Count-table peak storage dropped from **12,976,128 to 6,488,064 bytes** on that short workload. At length 192, all candidate switches have become plausible active states and the count storage matches while paired wall time still fell **32.13% [30.64%, 32.55%]** at batch 384. The maximum probability discrepancy across all five shapes was **2.15 × 10⁻¹⁴**, below the registered tolerance. This comparison covers the synthetic transition filter on CPU. [Exactness and paired timing](../../results/general_benchmarks_evidence_loss/ld-switch-compaction-summary.json) · [CPU accounting](../../results/general_benchmarks_evidence_loss/ld-switch-compaction-scheduling.txt)
+
+## LD13-E003 · Test continuation choice on the full HellaSwag validation set
+
+Score the already fitted tokenwise SiLU adapter on all 10,042 original HellaSwag contexts and four continuations per context. Reuse the original L4 padding, tokenization, source clusters and log-likelihood scoring. Character-normalized accuracy is primary. Require the paired lower interval versus full dot to stay within two percentage points. Report summed and token-normalized accuracy as sensitivity checks. [Existing full benchmark](HELLASWAG_MATCHED.md) · [Matched local adapter scoring](../../scripts/eval_kam_mlp_hellaswag.py)
+
+## LD13-E004 · Test the factorized linear path on both complete corpora
+
+The matched linear refit recovered the local gain on the 512-token natural panels. Freeze these three trained checkpoints and score all original WikiText-103 and GovReport targets in the same 4K and 8K windows, with the previously frozen KAM, dot and SiLU results as controls. The primary threshold is at least **0.5% lower perplexity** than dot at 8K and a paired upper interval below zero on each corpus. Report the paired SiLU comparison regardless of this decision. The only adapter activation removed relative to SiLU was the internal nonlinearity. Shared backbone and RMS normalization remain. [Frozen corpus scorer](../../scripts/eval_kam_linear_full_corpora.py)

@@ -248,4 +248,32 @@ theorem fixed_read_cannot_match_identity {m n : Type*} [Fintype m] [Fintype n] [
   rw [equal, Matrix.rank_one] at bound
   exact (not_le_of_gt wide) bound
 
+/-- Equal predictive laws can share one state. Adding their unnormalized
+weights leaves the full mixture numerator and denominator unchanged. -/
+theorem combine_equal_hypothesis_mass (a b probability accumulated total : ℝ) :
+    (accumulated + a * probability + b * probability) / (total + a + b) =
+      (accumulated + (a + b) * probability) / (total + (a + b)) := by
+  congr 1 <;> ring
+
+/-- Algebra for the coverage of an unordered pair with two ordered rows.
+The supplied sampling probabilities use a fixed-size uniform draw. -/
+theorem two_orientation_coverage_gain (rows selected : ℝ) (nonzero : rows ≠ 0)
+    (support : rows - 1 ≠ 0) :
+    1 - (rows - selected) * (rows - selected - 1) / (rows * (rows - 1)) -
+        selected / rows =
+      selected * (rows - selected) / (rows * (rows - 1)) := by
+  field_simp
+  ring
+
+theorem two_orientation_coverage_exceeds_one (rows selected : ℝ) (support : 1 < rows)
+    (positive : 0 < selected) (proper : selected < rows) :
+    selected / rows <
+      1 - (rows - selected) * (rows - selected - 1) / (rows * (rows - 1)) := by
+  have hrows : 0 < rows := lt_trans zero_lt_one support
+  have hdenom : 0 < rows - 1 := sub_pos.mpr support
+  have gain := two_orientation_coverage_gain rows selected hrows.ne' hdenom.ne'
+  have value : 0 < selected * (rows - selected) / (rows * (rows - 1)) :=
+    div_pos (mul_pos positive (sub_pos.mpr proper)) (mul_pos hrows hdenom)
+  linarith
+
 end KAM.LearningDynamics
