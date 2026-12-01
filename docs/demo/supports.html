@@ -105,6 +105,11 @@
       </div>
       <p>With four selected values, subtract one reference value and work with three differences. The correction can vary in at most three directions while that set stays fixed. The original token still takes the residual identity path. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#ld05ld06-e006--restore-local-rank-at-matched-capacity">Matched Llama test and Lean rank proof</a>.</p>
     </section>
+    <section id="span-alignment">
+      <h2>Which directions does the bank choose?</h2>
+      <p>Imagine approximating a desired correction with a point on the highlighted line above. Drop a perpendicular from the desired point to the line. The distance to that foot is the part of the error every point on the line must keep.</p>
+      <p>Across 12 fitted Llama adapter sites, the best three-dimensional approximations retained 74–94% of a learned linear map’s squared norm. The spans selected by the learned bank on WikiText and GovReport retained 15–23%. A separate intervention found that keeping eight singular directions preserved the 512-token natural-panel loss within 0.01 nats. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#kams-selected-value-spans-capture-little-of-the-fitted-correction">Matched span experiment</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LearningDynamics.lean">Lean projection bound</a>.</p>
+    </section>
     <section id="measured-supports">
       <h2>Do the learned supports matter after fitting?</h2>
       <p>In the fitted Llama adapter, each token selects four of 256 fixed keys. Training learns the value at each address. Moving those values to different addresses raised perplexity on both sets of 4K windows. Giving the four selected values equal weight also hurt.</p>
@@ -123,6 +128,7 @@
       <a href="#derive">Two residual reads</a>
       <a href="#support-lab">Support routing lab</a>
       <a href="#support-rank">Directions of the support read</a>
+      <a href="#span-alignment">Alignment with the correction</a>
       <a href="#measured-supports">Measured support ablations</a>
     </nav>
   </aside>

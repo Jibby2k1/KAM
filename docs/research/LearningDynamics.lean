@@ -276,4 +276,56 @@ theorem two_orientation_coverage_exceeds_one (rows selected : ℝ) (support : 1 
     div_pos (mul_pos positive (sub_pos.mpr proper)) (mul_pos hrows hdenom)
   linarith
 
+/-- If the reference-to-projection residual is orthogonal to each allowed
+direction, it is orthogonal to every finite combination of those directions. -/
+theorem orthogonal_to_support_combination {D K : Type*} [Fintype D] [Fintype K]
+    (residual : D → ℝ) (directions : D → K → ℝ) (coefficients : K → ℝ)
+    (orthogonal : ∀ k, ∑ d, residual d * directions d k = 0) :
+    ∑ d, residual d * (∑ k, coefficients k * directions d k) = 0 := by
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_eq_zero
+  intro k _
+  calc
+    _ = ∑ d, coefficients k * (residual d * directions d k) := by
+      apply Finset.sum_congr rfl
+      intro d _
+      ring
+    _ = 0 := by rw [← Finset.mul_sum, orthogonal, mul_zero]
+
+/-- The squared mismatch separates into the unavoidable orthogonal component
+and the error of approximating the projection within the allowed span. -/
+theorem support_span_squared_error_split {D : Type*} [Fintype D]
+    (reference projection candidate : D → ℝ)
+    (orthogonal : ∑ d, (reference d - projection d) * (projection d - candidate d) = 0) :
+    (∑ d, (reference d - candidate d) ^ 2) =
+      (∑ d, (reference d - projection d) ^ 2) + (∑ d, (projection d - candidate d) ^ 2) := by
+  calc
+    _ = ∑ d, ((reference d - projection d) ^ 2 + (projection d - candidate d) ^ 2 +
+        2 * ((reference d - projection d) * (projection d - candidate d))) := by
+      apply Finset.sum_congr rfl
+      intro d _
+      ring
+    _ = _ := by
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, orthogonal, mul_zero, add_zero]
+
+/-- For any fixed value-difference span, the reference residual outside the
+span gives a columnwise squared-error lower bound for every candidate there. -/
+theorem support_span_frobenius_error_bound {D K C : Type*} [Fintype D] [Fintype K] [Fintype C]
+    (reference projection candidate : D → C → ℝ) (directions : D → K → ℝ)
+    (coefficients : K → C → ℝ)
+    (inSpan : ∀ d c, projection d c - candidate d c = ∑ k, coefficients k c * directions d k)
+    (orthogonal : ∀ c k, ∑ d, (reference d c - projection d c) * directions d k = 0) :
+    (∑ c, ∑ d, (reference d c - projection d c) ^ 2) ≤
+      ∑ c, ∑ d, (reference d c - candidate d c) ^ 2 := by
+  apply Finset.sum_le_sum
+  intro c _
+  have ho : ∑ d, (reference d c - projection d c) * (projection d c - candidate d c) = 0 := by
+    simp only [inSpan]
+    exact orthogonal_to_support_combination
+      (fun d => reference d c - projection d c) directions (fun k => coefficients k c) (orthogonal c)
+  rw [support_span_squared_error_split (fun d => reference d c) (fun d => projection d c)
+    (fun d => candidate d c) ho]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg (fun d _ => sq_nonneg (projection d c - candidate d c)))
+
 end KAM.LearningDynamics

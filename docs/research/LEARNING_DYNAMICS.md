@@ -88,7 +88,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD12-E004 | HPG 53595500 and 53595501 | Equal-budget bank missed at 128. The secondary result motivates a fresh longer-context score. |
 | LD06-E007 | HPG 53596028 and 53596029 | Rank eight passed. Rank three missed the 512-token quality margin. |
 | LD12-E005 | HPG 53596480 and 53596481 | The aligned 256-token result replicated. The native-coordinate comparison reversed. |
-| LD13-E005 | HPG 53596807 and 53596808 | Rank-eight evaluation across both full 8K corpora. |
+| LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -408,7 +408,7 @@ At each adapter site, use the normalized token representation supplied by the un
 
 ### KAM's selected value spans capture little of the fitted correction
 
-The ideal rank-three map retained **74.39–94.49%** of squared linear-map norm across the 12 fitted sites, so the below-half gate failed. The actual selected value spans retained **14.54–22.53%** on the fixed WikiText and GovReport windows. The four selected values can change across tokens. Within each active cell their difference span is small and empirically poorly aligned with the reference map. These are Frobenius measurements of representation geometry conditional on the frozen backbone activations. [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-fixed-local-span-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-fixed-local-span-scheduling.txt)
+The ideal rank-three map retained **74.39–94.49%** of squared linear-map norm across the 12 fitted sites, so the below-half gate failed. The actual selected value spans retained **14.54–22.53%** on the fixed WikiText and GovReport windows. The four selected values can change across tokens. Within each active cell their difference span is small and empirically poorly aligned with the reference map. These are Frobenius measurements of representation geometry conditional on the frozen backbone activations. Lean proves that the orthogonal component of the reference is the unavoidable squared mismatch for any candidate in the same span, regardless of how the coefficients are chosen. [Projection error bound](LearningDynamics.lean) [Numeric results and source hashes](../../results/general_benchmarks_evidence_loss/ld-fixed-local-span-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-fixed-local-span-scheduling.txt)
 
 ## LD12-E004 · Match the bank-only parameter budget
 
@@ -439,3 +439,19 @@ On **640 fresh episodes** from the registered switch distribution, the aligned b
 ## LD13-E005 · Measure rank-eight compression on the full 8K corpora
 
 Freeze the same three fitted linear readers and evaluate the rank-eight SVD factors on all WikiText-103 and GovReport targets with the established 8K context and windowing. Match original and compact loss within each source. Require the upper paired loss bound versus the uncompressed linear control to stay within **0.01 nats** on both corpora. Report full dot and the compact parameter count as reference. Run on matching RTX hardware and use the held-out panel rank unchanged. [Complete-corpus compression scorer](../../scripts/eval_kam_rank8_full_corpora.py)
+
+### Rank eight preserves full-corpus quality within the registered margin
+
+On all 8K targets, rank eight scored **6.449** perplexity on WikiText-103 and **6.116** on GovReport. Its paired loss increases versus the uncompressed fitted linear adapters were **0.00294 [0.00281, 0.00308]** and **0.00310 [0.00302, 0.00319] nats**, respectively. Both upper bounds cleared the **0.01-nat** limit with **87.9% fewer stored adapter weights**. On these corpora the rank-eight point estimates remained below full dot. The GovReport estimate exceeded fixed KAM's 6.101. The small adapter shares the 8K causal Llama computation used in the other arms. [Complete results and source hashes](../../results/general_benchmarks_evidence_loss/ld-rank8-full-corpora-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-rank8-full-corpora-scheduling.txt)
+
+## LD13-E006 · Measure model-level prefill after rank-eight compression
+
+Reuse the 24 fixed report windows from the hardware comparison and one previously locked fit seed, 731221. Run three paired passes with randomized mode order on each window at both widths. Use the same RTX and L4 device classes and ordinary Flash backbone forward. Require a median paired wall-time saving of **5%** with lower interval above zero to claim a practical gain. Report peak added allocations relative to resident state, with both variants present for interleaving. Treat the compact checkpoint weight count as a separate calculation. [Paired prefill harness](../../scripts/benchmark_kam_rank8_prefill.py)
+
+## LD06-E008 · Choose the rank-three span on separate activations
+
+Choose the best three-dimensional span for the fitted linear correction's output on **32 WikiText and 32 Python validation windows**, with no task labels used. Compute the correction-output covariance in its existing 64-dimensional orthonormal coordinates, then project onto its three leading eigenvectors. This keeps the original map's action within that fitted span. Compare with isotropic weight-space rank three and the uncompressed fit on the unchanged 512-token and 4K test panels. Require an upper paired regression bound below **0.01 nats** against the uncompressed control and an improvement of at least **0.005 nats** over isotropic rank three with paired upper bound below zero on both 512-token natural domains. Test the spectrum calculation against direct SVD on CPU. [Activation-weighted rank test](../../scripts/audit_kam_activation_weighted_rank.py)
+
+## LD13-E007 · Extend the linear reader to the original five-task suite
+
+Use the same three linear fits and all original HumanEval, MBPP, GPQA Diamond, MMLU and GSM8K items. Score the same prompts, answer markers, decoding budget, RTX device family and isolated executable grader used for the SiLU comparison. Require every paired lower confidence bound against dot to stay within two percentage points for a joint noninferiority claim. Publish task-wise results and comparisons against fixed KAM separately. [Frozen five-task linear scorer](../../scripts/eval_kam_linear_standard.py)

@@ -288,6 +288,10 @@
       </figure>
       <h3>Match the phase of the supervised token</h3>
       <p>Give the short path positions 0 through 63. Give the long path positions −64 through 63. Supervise the last 64 tokens of each. The final label sees phase 63 in both paths. The long path has 64 extra earlier symbols from which to estimate transitions. The same argument works after adding an arbitrary shared offset.</p>
+      <figure>
+        <a href="media/switch-position-dependence.png"><img src="media/switch-position-dependence.png" width="2100" height="831" loading="lazy" alt="At 256 tokens under the original switch timing, bank loss minus SiLU loss is plus 0.055 nats at native positions and minus 0.034 nats when the final phase is set to 128. The later-switch aligned interval spans zero."></a>
+        <figcaption>The two evaluations of each episode keep the history and predictive target fixed. Moving its final phase back into the training range reverses the 256-token ordering on the original switch schedule. The later-switch interval at the same aligned length includes zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#the-256-token-advantage-replicates-only-under-the-position-convention">Three-cohort experiment and paired estimates</a>.</figcaption>
+      </figure>
     </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>
