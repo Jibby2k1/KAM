@@ -74,6 +74,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD04/LD06-E004 | HPG 53632703 and 53632704 | All 20 fits complete. Rotary copy improved in all architectures at width 80. The 112-token KAM advantage and causal utility gates missed. |
 | LD04/LD06-E005 | Twenty pinned LD04/LD06-E004 checkpoint replays on CPU | Both readers solved some of the farther mirrored cases. The 112-token KAM advantage missed and gate disabling barely moved it. |
 | LD04/LD06-E006 | Ten pinned CPU checkpoint replays | Both readers passed the far-minus-middle rebound and shared a positional trough. Layer-two evidence interventions isolated a mechanism. |
+| LD04-E007 | Development and held-out CPU replays of ten pinned models | A shared inference-visible correction restored the 160-token middle band in both architectures and missed the near-band preservation gate. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
@@ -124,6 +125,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E001 | Local CPU, HPG-trained snapshots | All 18 finite-difference checks passed. Late leading Hessian values are close for K1 and the shared-backbone control. |
 | LD10-E002 | HPG 53632946, 53632947, 53632952–53632954 | Matched rate selection and fresh held-out runs submitted with dependencies. |
 | LD10-E003 | Ten pinned CPU fit replays, seven Lean theorems | Behavior-preserving parameter changes preserved outputs and changed directional curvature. |
+| LD10-E004 | Eighteen pinned CPU checkpoint replays | Fresh paired batches measured gradient noise and same-input route turnover. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -784,7 +786,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD01 | Read the six-skill acquisition results under both equal exposure and the predeclared arithmetic budget. Confirm useful differences under a second learning objective. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Collect the fixed-coverage 120k-update trajectories and causal spectral controls. Scope the coverage effect to the tested task and optimizer. |
-| LD04 | Compare position corrections selected on disjoint development prompts without evidence labels at inference. Replicate the placement effect on natural spans. |
+| LD04 | Confirm a near-preserving policy on independent widths and episodes, then test whether the positional effect appears in natural evidence spans. |
 | LD05 | Revisit nonlinear Q/K only on a panel with demonstrated causal bank use or a prespecified binding constraint. The four-skill factorial did not establish a useful nonlinear read. |
 | LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
 | LD07 | Separate warm-up effects on the trained backbone from causal use of the bank. Confirm the exploratory larger-LR result on fresh seeds before adopting it. |
@@ -795,7 +797,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
 | LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
 
-The next position check tests an inference-visible rotation policy on a separate development and test panel. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
+The next position check tests edge-preserving interpolation on fresh widths and episodes. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
 
 ## LD09/LD11-E004 · Separate curriculum order from the batch collection
 
@@ -909,3 +911,23 @@ Use excess log loss against the prefix filter, and regression squared error divi
 Apply function-preserving changes to the fitted bank and attention parameters. A common key translation shifts every score in a query row equally. Reciprocal scaling of query and key preserves their score. With normalized routed weights, a shared value offset can be canceled by a global value offset. Reciprocal gate/value scaling preserves that residual output. These identities apply under the matching score, routing and downstream assumptions in the Lean statements.
 
 In an FP64 replay of ten pinned rotary fits, all **25** parameter transformations retained predicted labels and route sets across **409,600** routed rows. The largest final-logit difference was **3.55 × 10⁻¹⁵**. Scaling the query by four and the key by one quarter preserved the score while multiplying the corresponding directional squared-loss curvature magnitudes by **1/16** and **16**. Thus a curvature number needs a declared parameter coordinate system. [Exact gauge proofs](LearnedBankGauges.lean) · [Replay and parameter sensitivity](../../results/general_benchmarks_evidence_loss/ld-mixed-parameter-symmetries-summary.json) · [Audit code](../../scripts/audit_kam_mixed_parameter_symmetries.py)
+
+## LD10-E004 · Measure gradient noise and route turnover on frozen fits
+
+Evaluate 32 fresh balanced batches of 64 examples on the same checkpoint ages in both architectures. Record the batch-gradient covariance trace and the unbiased squared-mean gradient signal by module. The off-diagonal Gram estimate independently reproduces the bias correction. A nonpositive finite-sample signal estimate leaves the noise-to-signal ratio unreported. Compare disjoint halves to expose sampling variability.
+
+The median attention noise-to-signal ratio across the three seeds grew from **1.73 to 11.67 to 49.63** in KAM and **1.67 to 13.49 to 40.62** in the widened decoder at updates 0, 1,024 and 4,096. The late gate's signal estimate was nonpositive in all three bank fits. On the same diagnostic inputs, **90.5–99.8%** of its top-four support sets changed between updates 1,024 and 4,096 despite wider median absolute routing score gaps later. A margin describes a local route neighborhood at one checkpoint. The measured turnover describes learning across checkpoints. [Gradient and routing receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-gradient-noise-summary.json) · [Estimator and replay](../../scripts/audit_kam_mixed_gradient_noise.py)
+
+## LD04-E007 · Test a position-only correction without evidence labels
+
+Compare 17 fixed policies on 128 new development pairs per width and placement. The choices include native rotary, linear compression of position, and compression that preserves the last 24 relative positions. The two layer scopes are the final layer and both layers. Select one policy shared by both architectures that maximizes 160-token middle recall while staying within two points of each native near placement on development. Freeze its identity before scoring the independent 512-pair test cohorts. The policy uses only input length and layer. All 48-token calls keep their native tables. The fit seeds are reused, and the prompt pairs are independently generated.
+
+Development selected **0.375× linear positions in the final layer**, with **97.97%** pooled middle recall versus **58.52%** for native at 160 tokens. On the independent test, near recall moved **88.01 → 86.84%** for KAM and **87.03 → 84.80%** for the widened decoder at this width. The lower paired bounds for the differences were **−2.58** and **−3.56 points**. Both missed the two-point near guardrail, so the joint deployment gate missed.
+
+| Held-out placement | Learned bank, native → corrected | Widened decoder, native → corrected |
+|---|---:|---:|
+| 112 tokens, far | 52.19 → 98.09% | 54.57 → 98.75% |
+| 160 tokens, middle | 60.27 → 97.66% | 60.47 → 97.58% |
+| 160 tokens, near | 88.01 → 86.84% | 87.03 → 84.80% |
+
+The 160-token middle gains met the registered rescue threshold in both readers, with paired intervals **+30.43 to +44.77 points** for KAM and **+32.77 to +41.45** for the widened decoder. The same inference-visible change produced a large shared rescue and a smaller shared near-position cost. A new independent panel is required to assess a near-preserving follow-up. [Frozen candidate grid](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-manifest.json) · [Development-only selection](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-selection.json) · [Held-out estimates](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-summary.json) · [Signed development and test outputs](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-outcomes.json.gz)
