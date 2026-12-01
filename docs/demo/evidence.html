@@ -279,6 +279,16 @@
         <p id="markov-history-result" class="choice" aria-live="polite">A → A occurred 2 times and A → B occurred 3 times. The probability of B is (3 + 1) / (2 + 3 + 2) = 57.1%.</p>
       </div>
     </section>
+    <section id="length-transfer">
+      <h2>When does a learned counting rule transfer?</h2>
+      <p>If two paths have the same final state and outgoing transition counts, the exact next-state probabilities agree. Those probabilities also stay fixed when every symbol moves by the same number of position units. A learned decoder can use the token count or the absolute positions as shortcuts to those probabilities.</p>
+      <figure>
+        <a href="media/markov-length-transfer.png"><img src="media/markov-length-transfer.png" width="1740" height="848" loading="lazy" alt="At 128 tokens randomized position offsets lower predictive KL from 0.128 to 0.0069. Adding supervision through 128 lowers error at 128 and raises it for widths 256 to 512 under matched labeled positions."></a>
+        <figcaption>Randomizing the position origin during training reduced 128-token error by about 95%. Matching the labeled positions in a separate experiment isolated supervision with more visible history. It improved predictions at 128 tokens and increased the 256-token error. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#randomized-absolute-positions-pass-the-transfer-gate">Matched tests and confidence intervals</a>.</figcaption>
+      </figure>
+      <h3>Match the phase of the supervised token</h3>
+      <p>Give the short path positions 0 through 63. Give the long path positions −64 through 63. Supervise the last 64 tokens of each. The final label sees phase 63 in both paths. The long path has 64 extra earlier symbols from which to estimate transitions. The same argument works after adding an arbitrary shared offset.</p>
+    </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>
       <p>Equivalent answers can look different. For example, squaring both nonnegative expressions shows that √8 and 2√2 represent the same number. A symbolic grader can accept either form without requiring the model to write a special marker.</p>

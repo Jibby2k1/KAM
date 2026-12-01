@@ -127,4 +127,38 @@ theorem sinusoidal_pair_common_phase (t u delta : ℝ) :
   congr 1
   ring
 
+/-- A longer prefix can be supervised at the identical absolute phase. -/
+theorem delayed_label_same_phase (start target delay : ℤ) :
+    (start - delay) + (target + delay) = start + target := by ring
+
+/-- A coordinate-wise preconditioner keeps disjoint gradient supports orthogonal. -/
+theorem disjoint_gradient_preconditioned_dot {Parameter : Type*} [Fintype Parameter]
+    (p g h : Parameter → ℝ) (disjoint : ∀ i, g i = 0 ∨ h i = 0) :
+    ∑ i, h i * (p i * g i) = 0 := by
+  apply Finset.sum_eq_zero
+  intro i _
+  rcases disjoint i with hg | hh
+  · simp [hg]
+  · simp [hh]
+
+/-- The sign of a current-gradient update and that of a momentum update can differ
+when the same task gradient is applied, even under positive scalar preconditioning. -/
+theorem momentum_can_reverse_alignment (rate scale : ℝ)
+    (positiveRate : 0 < rate) (positiveScale : 0 < scale) :
+    -rate * scale * 1 < 0 ∧ 0 < -rate * scale * ((9 / 10 : ℝ) * (-1) + (1 / 10 : ℝ) * 1) := by
+  constructor
+  · have h := mul_pos positiveRate positiveScale
+    nlinarith
+  · have h := mul_pos positiveRate positiveScale
+    nlinarith
+
+/-- Rotating two arbitrary feature pairs through the same angle preserves their
+inner product. The identity can be applied after the separate Q and K rotations. -/
+theorem rotary_pair_common_phase (a b c d t : ℝ) :
+    (a * Real.cos t - b * Real.sin t) * (c * Real.cos t - d * Real.sin t) +
+      (a * Real.sin t + b * Real.cos t) * (c * Real.sin t + d * Real.cos t) = a * c + b * d := by
+  calc
+    _ = (a * c + b * d) * (Real.sin t ^ 2 + Real.cos t ^ 2) := by ring
+    _ = _ := by rw [Real.sin_sq_add_cos_sq, mul_one]
+
 end KAM.LearningDynamics

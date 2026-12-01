@@ -29,6 +29,16 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 
 The GSM8K marked score is sensitive to the answer format. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Fixed-memory KAM has lower perplexity on GovReport, and dot has lower perplexity on WikiText-103. The opposite signs persisted after matching article boundaries and target stride on WikiText. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
 
+### Held-out token loss during native adapter refits
+
+These later-stream diagnostics use 12 disjoint 512-token evaluation windows per domain and 128 suffix labels per window. The published full-test metrics above use their own document boundaries and scoring rules. Both fitted readers improved at identical exposure on the diagnostic streams. Perplexity below is the exponential of mean target loss. [Three seeds, natural adapter trajectories, and paired token loss](LEARNING_DYNAMICS.md#held-out-llama-acquisition)
+
+| Domain | Untouched Llama PPL | KAM PPL | Dot PPL | Targets |
+|---|---:|---:|---:|---:|
+| WikiText | 8.618 | 7.649 | 7.222 | 1,536 |
+| CodeSearchNet Python | 4.071 | 3.399 | 3.098 | 1,536 |
+| Synthetic arithmetic stream | 3.366 | 1.767 | 1.498 | 1,536 |
+
 ## General model benchmarks
 
 | Capability | Benchmark | Metric | KAM (T-KAM-F) | Dot (T-WIDE) | Full prompt, n |
