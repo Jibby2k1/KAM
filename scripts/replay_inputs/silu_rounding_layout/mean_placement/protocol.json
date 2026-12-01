@@ -1,0 +1,5 @@
+{
+  "name": "Exact-zero gradient under deferred normalizer",
+  "criterion": "On the same complete sign quartets, no parameter update, compare native PyTorch backward using mean context reduction versus a mathematically identical loss with denominator applied to the fully accumulated gradient. Independently include FP32 and FP64 and several widths. The named numerical hypothesis is that earlier normalization seeds observed stock curvature directions at widths with non-dyadic average factors.",
+  "scope": "Pure software numeric witness on CPU. Initial balanced gradient is analytically zero, any native-rounding number is standalone. No claims about full architectures or normalizers on accelerators."
+}

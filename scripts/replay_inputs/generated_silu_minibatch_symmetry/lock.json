@@ -1,0 +1,38 @@
+{
+  "epochs": 24,
+  "generated_only": true,
+  "modes": [
+    "whole_quartets",
+    "equal_class_shuffle",
+    "unrestricted_shuffle"
+  ],
+  "numeric_dtype": "float64",
+  "numpy": "2.4.6",
+  "optimizer_learning_rates": {
+    "AdamW": 0.03,
+    "SGD": 0.12
+  },
+  "optional_perturbation": {
+    "scale": 1e-16,
+    "shape": "whole_quartets_only"
+  },
+  "protocol": "kam-generated-silu-exact-zero-minibatch-composition-v1",
+  "protocol_sha256": "3d7972bd79f894882bed8e4917b1d51c6d26e08583d02c40f155ba0f6cd23412",
+  "runner_sha256": "90cabc3f271cf9fa2f7f57eed48bb6be198b03679de2a6768d1ce5e0b130f1a1",
+  "seeds": [
+    77203,
+    77207,
+    77213,
+    77221,
+    77223,
+    77237
+  ],
+  "source_deps_sha256": {
+    "binding": "ecf82af568caeb1c628604ed4b8ae5528f2fff7e7e5b09919fa20a3ea5226fc6",
+    "zero": "40aa65108c7d985e69df9f3b125bdbf5797c8355a7d5d04d89082a0667a3d9cf"
+  },
+  "steps": 96,
+  "torch": "2.10.0",
+  "views_per_epoch": 192,
+  "views_per_update": 48
+}

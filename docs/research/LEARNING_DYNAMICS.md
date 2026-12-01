@@ -197,11 +197,16 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD10-E064 | Generated SiLU binding scale and zero-start intervention | Target gradient scales differed by parameter path. Explicit quartet summation removed AdamW learning from a nominally stationary start. |
 | LD05/LD13-E065 | Exact batch-one query embedding cache on Metal | 509 of 724 repeated requests hit. Time fell 70.5% across three exact replays. |
 | LD06/LD12-E066 | Wikimedia age-prefiltered dated source | Both disjoint blocks reached 6/6 complete metadata pairs. Source byte changes were qualified; link membership was unscored. |
+| LD05/LD10-E067 | Generated SiLU numerical accumulation audit | Delaying loss normalization restored exact zero on all 96 matched FP32 and FP64 cases. |
+| LD05/LD11-E068 | Reorder the same generated binding views | Complete quartets stay at zero. Label-balanced individual shuffling provides a nonzero gradient and restores strict AdamW binding. |
+| LD06/LD12-E069 | Wikimedia named-group literal source audit | All 20 pinned bodies verified. Only one panel pair had complete qualifying sections, with zero strict membership transitions. |
+| LD05/LD12-E070 | GTR source-family influence | Removing the largest component left positive gains on small remaining samples. Both full-panel conditional intervals included zero. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
 | LD09-E007 | ContractNLI donor qualifier exclusion | Matching exact donor padding retains 413 of 667 rows and supplies only three contradiction replacements. |
 | LD09-E008 | ContractNLI matched context geometry | Both added-context doses retained seven of eight families, leaving three complete entailment–contradiction strata. |
+| LD09-E009 | Fresh joint ContractNLI geometry | Exact symmetric +8 qualified 127 fixed-pair rows and four disjoint matched hypotheses for a fresh blind sample. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -1768,7 +1773,7 @@ Checking three score positions followed by an exact all-equal reduction preserve
 
 ## LD05/LD10-E064 · Identify the early learning signal on a known binding task
 
-Use generated quartets containing all four combinations of two sign factors plus ten shared nuisance coordinates. The label is their product. Hold out independent nuisance groups and match 104 trainable coordinates, minibatches and 96 updates across the SiLU head initializations. In a target-minus-neutral BCE comparison at the same outputs, the initial input-weight gradient scaled with exponent **1.000** and the initial readout gradient with exponent **2.000** at small hidden initialization scales. Both prespecified ranges passed in all six seeds. [Frozen gradient probes and matched learning curves](../../scripts/replay_inputs/generated_silu_binding_signal/README.md)
+Use generated quartets containing all four combinations of two sign factors plus ten shared nuisance coordinates. The label is their product. Hold out independent nuisance groups and match 104 trainable coordinates, minibatches and 96 updates across the SiLU head initializations. In a target-minus-neutral BCE comparison at the same outputs, the initial input-weight gradient scaled with exponent **1.000** and the initial readout gradient with exponent **2.000** at small hidden initialization scales. Both prespecified ranges passed in all six seeds. [Frozen gradient probes and matched learning curves](../../scripts/replay_inputs/generated_silu_binding_signal/README.md) Lean proves exact directional stationarity at zero inward weights for the complete sign quartets and arbitrary starting readout. [SiLU and logistic loss proof](../../scripts/replay_inputs/balanced_binding_initialization_lean/README.md)
 
 The stock AdamW zero-start runs generated first-step gradients of **4.35 × 10⁻¹⁹ to 1.47 × 10⁻¹⁸** under floating-point reduction and ultimately recovered **383/384** shifted quartets. A matched implementation that sums each full quartet first canceled the gradient exactly. All six of those starts remained at zero and recovered **0/384**. The same implementation resumed learning after a deliberate nonzero perturbation, and matched stock nonzero-case gradients within **1.13 × 10⁻¹⁷**. [Matched accumulation replay](../../results/general_benchmarks_evidence_loss/ld-generated-silu-zero-symmetry.json.gz)
 
@@ -1785,3 +1790,35 @@ Hits took **0.395–0.418 ms** median, and misses **14.57–15.50 ms**. Repeated
 ## LD06/LD12-E066 · Verify source age before freezing the next Wikipedia slice
 
 Use a new disjoint category slice and check existence before 2020 before freezing the 12 stable page groups. The first **17** age checks yielded those 12 groups. Both chronological ranges supplied **6/6** complete metadata pairs, with **three** early and **five** later visible source-byte changes. **42** official calls used metadata only. The earlier unscreened negative retains its original scope. Source age qualification permits a small archived-content audit of literal membership. [Freeze and source-only verification](../../scripts/replay_inputs/wikimedia_disambiguation_age_prefilter/README.md)
+
+
+## LD05/LD10-E067 · Separate real gradients from mean-reduction roundoff
+
+Check the same analytically stationary starting state over seven batch widths, both FP32 and FP64, and two permutations of complete quartets. A separate fresh sample expands the non-power-of-two widths. Explicitly accumulating the four contributions first kept exact zero on all **432** cases. Stock gradient left residuals on **288** non-power-of-two cases, while all **144** tested power-of-two cases stayed at zero. The largest observed residual was **1.59 × 10⁻⁹** in FP32 and **3.42 × 10⁻¹⁸** in FP64. [Locked width, precision and order studies](../../scripts/replay_inputs/silu_rounding_layout/README.md)
+
+In a separate **96**-case comparison, normalize the loss before backward or divide the fully summed gradient by the same number afterward. Both have the same real derivative. Normalization inside stock backward left nonzero residuals in **48** cases. Dividing after summation preserved exact zero in all **96**. This scope identifies an accumulation effect on the tested CPU implementation and fixture. [Matched normalization timing](../../results/general_benchmarks_evidence_loss/ld-generated-silu-mean-placement.json)
+
+## LD05/LD11-E068 · Break the batch symmetry while keeping the epoch fixed
+
+At exactly zero inward weights with the same nonzero readout, compare batches of complete quartets with individually shuffled views. Match all **192** views per epoch, **48** views per step, the optimizer's fixed rate and **96** updates. Two shuffle rules either preserve exactly 24 positive and 24 negative views at every step or leave the within-batch class count unrestricted. Every arm uses the same deterministic accumulation over consecutive sets of four. [Frozen schedules and paired verification](../../scripts/replay_inputs/generated_silu_minibatch_symmetry/README.md)
+
+Complete quartets gave zero gradient. Label-balanced shuffled batches had nonzero input-weight gradient norms **0.0690–0.0887**, verified against the exact signed first moment. The two AdamW shuffles solved **360/384** and **349/384** strict shifted quartets, versus **0/384** for complete groups. With the same exposures, SGD solved **0/384** under either shuffle. Its four-view projection showed partial correct signs even when the raw scores missed. This establishes a causal batch-composition effect on the generated fixture independently of class imbalance and floating-point drift. [Full matched outcomes](../../results/general_benchmarks_evidence_loss/ld-generated-silu-minibatch-symmetry.json.gz)
+
+## LD06/LD12-E069 · Verify archived Wikipedia revisions and literal named sections
+
+Replay the committed page group and aggregate endpoint counts, then fix a new exact endpoint commitment before retrieving any bodies. All **20** unique main-slot revisions passed the publisher size and SHA-1 checks, totaling **20,550** bytes. Independent strict literal parsers agreed and found just **one** eligible dated pair, with **two** unchanged named sections and **seven** retained entries. No qualifying addition, removal or one-to-two owner transition occurred on those sections. The other **11** pairs lacked enough qualifying evidence to measure the strict endpoint. [Bounded source check and exact lock](../../scripts/replay_inputs/wikimedia_literal_membership_development/README.md)
+
+A distinct generated fixture checks whether whole-page alias lists in the unheaded lead qualify without relying on transcluded markup. It recovered four of nine groups skipped by the named-section rule in that fixture. The prospective lead rule defines a separate source membership scope. [Generated lead-list check](../../scripts/replay_inputs/wikimedia_literal_membership_lead_prospective/README.md)
+
+## LD09-E009 · Qualify a fresh symmetric-context candidate roster
+
+Exclude every original blinded family. From **555** fixed donor pairs, require each role to expand by exactly four original tokens on either side, remain equal after isolated tokenization and preserve the 32-token witness-to-donor gap. Keep donors outside every annotated span and the literal qualifier veto. Keep witnesses from touching newly reached evidence annotations. This retained **127** rows across **88** distinct families, including **21** with contradiction examples. Four distinct hypotheses each admit a width-matched entailment and contradiction without reusing source families. [Training source geometry and receipt](../../scripts/replay_inputs/contractnli_fresh_joint_geometry/README.md)
+
+The separate eight-tokens-per-side sensitivity retained **104** rows and **14** contradiction families. The primary fixed-pair capacity supports a small new blinded review and falls below the larger 28-contradiction goal. Contextual witness sufficiency, true donor irrelevance and natural model quality remain to be measured. The official development and test archive members are still unopened.
+
+
+## LD05/LD12-E070 · Check how much of the dense gain comes from large families
+
+Keep the original dense and lexical predictions fixed and regroup paired cases by source and role-family dependence. One group contained **72/81** cases in discovery and one contained **46/80** later. At the original sample sizes, GTR gained **45.68 points [0.00, 49.38]** and **20.00 points [−3.03, 27.89]** under the conditional paired cluster bootstrap. Removing the largest group left gains of **22.22 points** on nine cases early and **8.82 points** on 34 cases later. Adding exact normalized cue edges did not change the grouping. [Frozen sensitivity and paired arithmetic](../../scripts/replay_inputs/debian_balanced_gtr_family_influence/README.md)
+
+The later gain is descriptively **25.68 points** smaller. There is one calendar block at each date scope and a heavily connected case graph. Learned transfer or general performance cannot be estimated precisely from these two source blocks. The replay selected no new thresholds.

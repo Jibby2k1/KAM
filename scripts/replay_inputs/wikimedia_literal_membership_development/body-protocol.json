@@ -1,0 +1,27 @@
+{
+  "study": "kam-wikimedia-literal-membership-development-v1",
+  "prebody_replay_sha256": "d6c2014d31124a79da36886f3ddcab9c4c98f6503cce4faed0ba6c1b09962d3b",
+  "scope": "Development source fixture only for authored named-section literal titles on 12 already-selected page IDs. No semantic alias, entity availability, historical title assignment, evaluation participants or model scores.",
+  "acquisition": {
+    "exact_api": "https://en.wikipedia.org/w/api.php",
+    "reuse_frozen_metadata_transport": true,
+    "ordered_unique_revision_limit": 24,
+    "single_slot": "main",
+    "query": {"prop":"revisions","rvslots":"main","rvcontentformat-main":"text/x-wiki","rvprop":"ids|timestamp|size|sha1|roles|slotsize|slotsha1|contentmodel|content"},
+    "maxlag": 5,
+    "serial_min_seconds_after_previous_end": 2.05,
+    "wire_and_decoded_json_total_each_cap_bytes": 256000,
+    "per_response_wire_and_decoded_json_each_cap_bytes": 65536,
+    "decoded_utf8_wikitext_total_cap_bytes": 256000,
+    "stop": "Use only exact ordered revids from the sealed manifest. Deduplicate repeated revision IDs only if all immutable identity fields agree. Require the expected main-namespace page ID, roles=main only, exact revision ID/parent/timestamp/size/SHA1, exact slot size/SHA1 and wikitext content format, then independently compute UTF-8 length/SHA1 before parsing. Suppression, mismatch, malformed scope, rejection, backpressure, transport failure or cap stops the whole pass without retries or alternate sources."
+  },
+  "source_parse": {
+    "two_independent_narrow_parsers": "Whole-line regular-expression parser and state/cursor parser must agree on normalized target and exact source-character span within each named section. Shared lexical safety precheck rejects unsupported transclusion/HTML boundaries and redirect sources.",
+    "section": "Within the same stable numeric page ID, compare only exactly matching NFC whitespace-folded explicitly named top-level heading keys (case preserved). Ignore unheaded source and fixed metadata headings. Nested sections within a compared region, indented or multiple links, comments, tags, unsupported templates, duplicate headings and ambiguous name syntax lead to exclusion of the affected region or source.",
+    "membership": "Identify top-level bullets with one first authored [[Target]] or [[Target|plain display]] followed by optional plain description. NFC-normalize and whitespace/underscore-fold target keys without changing case. Require no namespace, anchors, subpage markers, syntactic entity escapes, or unsupported link target characters.",
+    "counts": "Count same membership, retained literals, additions and removals anchored to the counterpart qualified region, exact subset one-to-two and exact superset two-to-one changes, other changes and exclusions. Unmatched headings never support absence. Two parsers agreeing on an empty qualified section can support absence only if the same named section has a target in the paired revision. Report count-only by frozen early/late cohorts.",
+    "decision": "Track automated candidate feasibility separately for any roster change and exact one↔two. Require at least two distinct stable page groups per cohort with the corresponding qualified change, after all 12 verified pairs, with zero parser disagreement. Independent human semantic review is outside this development pass."
+  },
+  "publication": "Count-only receipts and executable source can be published. Do not write content, rows, excerpts, titles, named sections, targets, page/revision IDs or per-page publisher hashes into public artifacts. Exact pair metadata remains private; retrieved content lives only in runner memory.",
+  "guidance": ["https://www.mediawiki.org/wiki/API:Revisions","https://www.mediawiki.org/wiki/Help:Links","https://www.mediawiki.org/wiki/API:Etiquette","https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy"]
+}
