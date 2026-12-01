@@ -131,6 +131,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD12-E020 | CPU, four unused industrial-release series | Typed qualifier matcher recovered 22 of 24 authored aliases and abstained on all 12 controlled negatives. |
 | LD12-E021 | Local arm64 and HiPerGator 53638286 and 53638382 | Fused replay matches decisions across nine cases on both CPUs. The HPG retry used hash-verified exact input tokens. |
 | LD12-E022 | Two exact local CPU replays, 3,072 held-out Gaussian episodes | The blend passed over stationary regression. The archive alone increased loss on drifting returns. |
+| LD12-E023 | Independent matched Gaussian and Student-t replay | Stored snapshots helped exact returns under both noise models and increased early error under drift. The joint gate missed. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -1063,3 +1064,16 @@ Use four visible features, a known Gaussian observation variance and three indep
 The blend changed conditional-mean MSE in the first 32 steps after the second and third changes by **−0.12230 [−0.13403, −0.11064]** for exact returns and **−0.12274 [−0.13664, −0.10896]** for drifting returns, relative to stationary ridge. On novel episodes the overall change was **−0.39085 [−0.41031, −0.37175]**. The largest upper bound on late MSE in unchanged episodes was **0.000056**, within the **0.015** tolerance. All registered gates passed. Intervals pair independent episodes within each cohort. [Held-out results and exact means](../../results/general_benchmarks_evidence_loss/ld-gaussian-archive-backoff-summary.json)
 
 Using the same alarms, the archive alone changed early exact-return MSE by **−0.00226 [−0.00730, +0.00339]** versus reset-only and raised early drifting-return MSE by **+0.02119 [+0.01625, +0.02658]**. The blend's overall MSE was **0.01080** higher than reset-only on novel episodes. Persistent predictor state occupied **160 / 1,066 / 2,143 / 2,311 bytes per episode** for stationary, reset-only, archive and blend. The measured mixture weighting time of **13.4–13.7 ms** for 1,024 × 288 observations starts with precomputed component forecasts. A matched stationary–reset blend will test the incremental contribution of the stored snapshots under Gaussian and heavy-tailed noise.
+
+
+## LD12-E023 · Compare archive and reset at the same mixture weight rule
+
+Use fresh cohorts with exact returns, drifting returns and novel coefficient regimes. For each regime, pair 1,024 test feature and coefficient paths with Gaussian and Student-t(3) observation noise of the same population variance. Training here is predict-before-update online ridge. All arms use the same Gaussian predictive model, including under heavy-tailed noise. Two stationary–adaptive blends differ only in whether the adaptive predictor can restore one of four stored snapshots. They share alarms, windows and the weight-update rule. Disjoint development data selected hazard **0.04** for both blends from the same six choices. [Locked design](../../results/general_benchmarks_evidence_loss/ld-gaussian-matched-blend-manifest.json) · [Frozen hazard selection](../../results/general_benchmarks_evidence_loss/ld-gaussian-matched-blend-selection.json) · [Matched runner](../../scripts/kam_gaussian_archive_matched_blends.py)
+
+| Contrast, archived minus reset blend | Gaussian | Student-t(3) |
+|---|---:|---:|
+| Exact return, first 32 steps after later changes | −0.01034 [−0.01269, −0.00786] | −0.00867 [−0.01106, −0.00625] |
+| Drifting return, first 32 steps after later changes | +0.01390 [+0.01046, +0.01770] | +0.01423 [+0.01090, +0.01777] |
+| Novel regime, overall | +0.00600 [+0.00454, +0.00765] | +0.00726 [+0.00566, +0.00895] |
+
+The effect is in conditional-mean MSE, with paired episode intervals within each panel. The exact-return gate of **0.01** passed under Gaussian noise. Both drift upper bounds exceeded the **0.015** allowance. All unchanged-episode retention checks passed. In both noise conditions, the reset blend retained a large advantage over stationary on novel regimes, reducing overall MSE by about **0.375**. The incremental value of the snapshots depended on the form of the return. The next mechanism to test is whether a causal check can distinguish an exact return from a shifted return before accepting a snapshot. [Held-out results](../../results/general_benchmarks_evidence_loss/ld-gaussian-matched-blend-summary.json) · [Six signed paired outcome panels](../../results/general_benchmarks_evidence_loss/ld-gaussian-matched-blend-outcomes.json.gz)
