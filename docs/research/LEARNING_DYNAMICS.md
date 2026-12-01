@@ -44,14 +44,14 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD01 | Four-skill acquisition test complete | Learned-bank association missed the transfer gate. All four decoders learned short delayed copy and lost it under a longer context. |
 | LD02 | Stationary and four-skill causal replays complete | Predictive directions affected delayed copy in both architectures. Matching perturbation size across models preserved the effect and reversed the relative ordering at aligned width 80. |
 | LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
-| LD04 | Two position-only transfer rescues passed | Aligning phase restored Markov count behavior and delayed copy. A matched mixed-skill positional refit tests prospective transfer. |
-| LD05 | Span audit complete, Q/K factorial submitted | The active value span retained 15–23% of a linear reference's energy. The new factorial crosses projected Q/K activation and score normalization. |
+| LD04 | Matched rotary refits passed the copy-transfer gate | Both architectures restored copy at 80 tokens. The learned bank led this rotary panel at 112 tokens. A fresh replication tests that gap and the bank's causal contribution. |
+| LD05 | Span audit and Q/K factorial complete | The active value span retained 15–23% of a linear reference's energy. Matched Q/K nonlinearity missed the association gate and the local tangent substitution had little effect. |
 | LD06 | Rank and four-skill causal checks complete | Task routing differentiated, while preferred-support deletion and bank disabling changed association loss little. |
-| LD07 | Gate intervention complete, routing warm-up submitted | Earlier gates restored first-step learning and missed the proficiency threshold. The next trial separates route width from bank learning rate. |
+| LD07 | Gate and warm-up interventions complete | Dense warm-up opened gradient access to more support rows. The causal bank-utility gate missed. |
 | LD08 | Exact small probe complete | Held-out perturbations along predictive-Fisher directions exceeded those along covariance directions in both readers. |
 | LD09 | One-step and sequential comparisons complete | Learned-bank old-skill loss increased slightly more under blocked training. The proposed forgetting advantage missed. |
 | LD10 | Local diagnostic complete | Validated Hessian and generalized Gauss–Newton actions at initialization and after fitting. |
-| LD11 | Ordering comparison complete, positional refits ongoing | Replay reduced in-width loss for both readers and increased the average longer-context loss. |
+| LD11 | Ordering and positional comparisons complete | Replay reduced in-width loss for both readers. Rotary training restored width transfer on delayed copy. |
 | LD12 | Natural transfer, full-history and prequential controls complete | Learned record heads miss on some known-address queries. Exact typed lookup recovered every tested case. A separate panel is reserved for unresolved addresses. |
 | LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
 
@@ -66,13 +66,14 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Complete. Both readers gained proficiency. Dot improved more on each of the three held-out streams. |
 | LD01-E003 | HPG 53614341 | All 12 fits complete. Learned-bank association missed the 80-token transfer gate. |
 | LD04/LD11-E002 | HPG 53616088 | Aligning absolute phase restored delayed copy without changing the 80-token history. |
-| LD04/LD11-E003 | HPG 53616463 | Fresh positional refit and reference evaluation queued. |
+| LD04/LD11-E003 | HPG 53616463 and 53617312 | All 18 score receipts collected. Both rotary arms passed at 80 tokens. The replay isolated a reduced-precision invariance check. |
+| LD04/LD06-E004 | HPG 53632703 and 53632704 | Five fresh paired seeds, four rotary readers and frozen bank disabling submitted. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
-| LD07-E003 | HPG 53618197 | Route-width and bank-learning-rate factorial submitted. |
-| LD05-E008 | HPG 53617166 and 53617167 | Matched Q/K activation, normalization and kernel factorial submitted. |
+| LD07-E003 | HPG 53618197 | All 12 fits complete. Greater key-gradient coverage and an exploratory accuracy benefit appeared. Causal utility missed. |
+| LD05-E008 | HPG 53617166 and 53617167 | All 39 fits complete. Both-SiLU normalized dot missed the registered association threshold. |
 | LD04-E003 | HPG 53583373 and 53583374 | Complete. Both readers improved from exact posterior training and missed the 128-token advancement gate. |
 | LD08-E001 | HPG 53583941 and 53583942 | Complete. The held-out Fisher sensitivity comparison passed. |
 | LD06-E003 | HPG 53584418 and 53584419 | Complete. Last-layer reassignment missed the practical gate. Early layers were more sensitive. |
@@ -735,6 +736,25 @@ Use six pinned checkpoints with fresh development and test inputs at width 48 an
 
 Refit the widened control and learned bank with random absolute translations per training batch or with rotary query and key phases. Reuse the pinned original absolute checkpoints because they received the identical example order, labels and update count. Evaluate all three modes on a newly generated 512-episode panel per skill at **48, 80 and 112 tokens**. Require at least **20 points** of improved exact delayed copy at width 80 with a positive paired lower bound, and a paired lower bound of at least **−2 points** at width 48. Measure association, composition and Markov prediction as secondary outcomes. Check logits under a common translation in each fitted rotary model. The exact rotary identity holds for the real-arithmetic Q/K score. Measure finite-precision error independently in the fitted network. [Fresh experiment manifest](../../results/general_benchmarks_evidence_loss/ld-mixed-position-training-manifest.json) · [Matched training](../../scripts/kam_mixed_position_training.py) · [Paired scorer](../../scripts/summarize_kam_mixed_position_training.py) · [Rotation identity](LearningDynamics.lean)
 
+### Rotary transfer is strong in both readers
+
+| Trained position | Reader | Width 48 exact copy | Width 80 exact copy | Width 112 exact copy |
+|---|---|---:|---:|---:|
+| Absolute | Learned bank | 100.00% | 10.87% | 14.19% |
+| Absolute | Widened decoder | 99.87% | 10.29% | 13.15% |
+| Translated absolute | Learned bank | 20.77% | 17.06% | 15.89% |
+| Translated absolute | Widened decoder | 23.44% | 18.29% | 15.95% |
+| Rotary | Learned bank | 100.00% | 98.44% | 73.44% |
+| Rotary | Widened decoder | 99.35% | 96.48% | 51.24% |
+
+Rotary training passed both registered 80-token gates. The paired copy gains were **+87.57 points [84.96, 90.04]** for the bank and **+86.20 [83.59, 88.67]** for the decoder. At 112 tokens the bank led the rotary decoder in all three pairs by **8.01–29.69 points**, averaging **22.20 points** higher. This architecture contrast is exploratory. The copy target lies **4–19 tokens** before the final query at every width. At width 112, association accuracy under rotary was **85.48%** for the bank and **87.76%** for the decoder. Composition stayed near one-eighth. The 4,096-step rotary loops took **15.44–15.67 seconds** for the bank and **9.69–11.35 seconds** for the decoder. [Per-task position results](../../results/general_benchmarks_evidence_loss/ld-mixed-position-training-summary.json) · [Raw episode receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-position-training-outcomes.json.gz)
+
+The original jobs saved all six rotary weights before a common-shift assertion failed under the default high matmul setting. Replaying those weights under the same setting found a maximum logit deviation of **0.00118**, zero final predictions changed in the eight-row check per fit, and one top-four support-set change in one layer. With highest matmul precision, maximum deviation was **6.68 × 10⁻⁶**, all original tolerances passed, and no support or final prediction changed in that check. The task outcomes use the original high setting at zero shift. The rotary runs lack the original peak memory observation because the first evaluator exited before logging it. [Same-weight precision replay](../../results/general_benchmarks_evidence_loss/ld-mixed-rotary-precision-summary.json) · [HPG fit and replay receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-position-training-scheduling.txt)
+
+## LD04/LD06-E004 · Confirm the rotary bank comparison and its mechanism
+
+Refit the base decoder, widened decoder, fixed bank and learned bank with the same rotary position rule and 262,144 labels per fit. Use five fresh paired seeds and 1,024 independent test episodes per task at widths 48, 80, 112 and 160. The primary comparison requires the learned bank to lead the widened decoder by **10 points** on width-112 copy, with a positive paired interval and gains in at least four seeds. Directly clamp both fitted K1 memory gates at inference on the same episodes. The causal criterion requires at least a **five-point** native accuracy benefit with the same sign safeguards. Fixed-bank and shared-backbone outcomes separate training-path and learned-key effects. Report post-fit paired-seed as well as paired-episode uncertainty. The protocol holds the relative delay range fixed. [Frozen replication](../../results/general_benchmarks_evidence_loss/ld-mixed-rotary-replication-manifest.json) · [Fit and ablation](../../scripts/kam_mixed_rotary_replication.py) · HPG jobs 53632703 and 53632704.
+
 ## Remaining evidence by work package
 
 | ID | Evidence still needed for the broader claim |
@@ -743,10 +763,10 @@ Refit the widened control and learned bank with random absolute translations per
 | LD01 | Extend the transition, copy, association and composition battery with a hidden-regime and a regression task. Confirm acquisition against a separate compute budget. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Resolve the effect of additional scale or optimization at fixed modular pair coverage. Existing coverage results apply to the tested modular task. |
-| LD04 | Read the prospective positional refits at 48, 80 and 112. Check whether any improvement is shared across readers and survives fresh data. |
-| LD05 | Cross Q/K normalization, nonlinear maps and kernel temperature in a matched memory head. Measure Jacobian spectra and intervene on the learned nonlinear directions. |
+| LD04 | Replicate the 112-token rotary copy gap with fresh seeds and prompts, then extend the test to out-of-range relative copy delays and natural spans. |
+| LD05 | Revisit nonlinear Q/K only on a panel with demonstrated causal bank use or a prespecified binding constraint. The four-skill factorial did not establish a useful nonlinear read. |
 | LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
-| LD07 | Read the dense-to-sparse and bank-step-size factorial. Compare with controlled gate initializations if either treatment improves utility. |
+| LD07 | Separate warm-up effects on the trained backbone from causal use of the bank. Confirm the exploratory larger-LR result on fresh seeds before adopting it. |
 | LD08 | Extend the validated local Fisher experiment to query geometry and the new skill bank. Relate directional changes to independently measured behavior. |
 | LD09 | Extend the completed sequential replay to an independent task family. Separate optimizer-state changes from persistent routing. |
 | LD10 | Compare optimizers at fixed tuning effort and validate routing-sensitive curvature across the new checkpoints. |
@@ -754,7 +774,7 @@ Refit the widened control and learned bank with random absolute translations per
 | LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
 | LD13 | Assemble a claim table with decision thresholds, seed sensitivity, raw reproductions and independent confirmations. Keep explanatory diagnoses separate from standard benchmark claims. |
 
-The next experiments with already saved checkpoints are the mixed-skill causal audit and the positional refit comparison. Then reuse the four-skill streams for matched query geometry and task-order studies. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
+The next architecture check is the fresh rotary replication with bank ablation. Compare optimizers on an independently fixed development grid. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
 
 ## LD09/LD11-E004 · Separate curriculum order from the batch collection
 
@@ -779,6 +799,8 @@ Insert two learned 48-by-48 affine maps in each bank, initializing them identica
 
 The primary comparison is both nonlinear maps versus both affine maps under normalized dot at width 48. Require a **three-point** association improvement, a positive lower paired bound and positive direction in at least two seeds. As post-fit interventions, change only the routing temperature to one half or twice its training value, and replace each trained SiLU with the tangent at its development mean preactivation. For a nonzero normalized vector, compute the directional derivative by removing its component along the unit vector and dividing by the original norm. Verify the implemented Jacobian against automatic differentiation in a CPU fixture. Report the Jacobian spectra before and after fitting. [Locked design](../../results/general_benchmarks_evidence_loss/ld-mixed-query-geometry-manifest.json) · [Run and derivatives](../../scripts/kam_mixed_query_geometry.py) · [Tangent projection properties](NormalizedQueryTangent.lean)
 
+The registered both-SiLU normalized-dot difference was **−0.33 points [−1.69, +1.11]**, with one of three seeds positive. Association reached **49.28%** for both SiLU and **49.61%** for both affine at width 48. The unnormalized-dot both-SiLU change was **−4.04 points** and the raw radial change was **+0.26 points**, both secondary comparisons. Under normalized dot, the final mean query-Jacobian effective rank was **20.50** with both SiLU and **37.01** with both affine. Replacing SiLU with the development tangent changed the native association NLL by at most **0.000062** nats across the three normalized nonlinear fits. Halving or doubling the frozen routing scale changed it by at most **0.000049** nats. Changed geometry alone produced little causal movement on these held-out outcomes. [All contrasts and derivatives](../../results/general_benchmarks_evidence_loss/ld-mixed-query-geometry-summary.json) · [Fit receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-query-geometry-outcomes.json.gz) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-mixed-query-geometry-scheduling.txt)
+
 ## LD00-E002 · Match estimated arithmetic separately from token exposure
 
 Count matrix multiply-adds for QKV and output projections, causal score/value products, the three feed-forward projections, vocabulary projection, all-support bank scoring, and top-four value contraction. Use two FLOPs per multiply-add and the corresponding forward plus two backward contractions. Under triangular causal pair counting, the learned bank uses **1.232 billion** estimated FLOPs per step and the widened decoder **1.279 billion**. Matching the bank's 4,096 updates takes **3,943** updates of the widened decoder. Replay exactly the first 3,943 original batches in a new widened fit and evaluate both full checkpoints and the arithmetic-matched control on fresh rows. Also report full-pair sensitivity and measured L4 time. The arithmetic model excludes optimizer, normalization, activation, weight movement, and routing comparison and gather work. [Arithmetic ledger and heldout hash](../../results/general_benchmarks_evidence_loss/ld-mixed-arithmetic-manifest.json) · [Matched fitting and replay](../../scripts/kam_mixed_arithmetic_match.py)
@@ -794,3 +816,5 @@ In the second layer, mean between-skill routing-weight Jensen–Shannon divergen
 ## LD07-E003 · Test route warm-up and bank-specific learning rate
 
 Cross a constant top-four bank with a staged route width of 32, 16, eight and four at updates 0, 384, 768 and 1,024. Independently compare the base learning rate with a threefold multiplier for bank values and keys. Keep the backbone and gate learning rates fixed. Use the same batch order, initialization and supervised exposure in every cell. Test every fit at top four and measure loss again with both bank gates disabled. Require a **0.005-nat** increase in the association NLL effect of disabling the annealed bank, a positive lower paired bound and positive direction in at least two seeds, while retaining native accuracy within the one-point noninferiority margin. Record key and value gradient support and the extra training cost. [Frozen design](../../results/general_benchmarks_evidence_loss/ld-mixed-sparse-warmup-manifest.json) · [Implementation](../../scripts/kam_mixed_sparse_warmup.py)
+
+At update two, annealing gave all **32** support rows gradients in both layers and all seeds. Top-four routing reached **24–29** key rows in the second layer. On width-48 association, annealing at base LR improved exact accuracy by **1.56 points [0.20, 2.93]** while the incremental NLL cost of disabling the bank was **−0.00046 [−0.00193, +0.00094]**, missing the causal utility criterion. The exploratory annealed 3× arm reached **94.08%**, compared with **88.997%** for static base LR. Its native-to-disabled loss change was **+0.00027** nats. Route and LR changes may affect how the backbone learns during training even when the fitted bank contributes little at inference. Matched L4 loops took **15.76–16.59 seconds** for the base-LR annealing and **14.73–14.84** for static base LR. [Four-cell results and gradient coverage](../../results/general_benchmarks_evidence_loss/ld-mixed-sparse-warmup-summary.json) · [Episode and timing receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-sparse-warmup-outcomes.json.gz) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-mixed-sparse-warmup-scheduling.txt)
