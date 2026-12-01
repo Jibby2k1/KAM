@@ -1,0 +1,793 @@
+{
+  "actual_full_schedule_index_cost_available": false,
+  "conservative_remaining_index_cap_bytes": 266450000,
+  "fixed_candidate_pair_disposition": {
+    "P1": "passes_individual_authenticated_checks",
+    "P2": "passes_individual_authenticated_checks",
+    "P3": "trixie_evidence_changes_within_pair",
+    "P4": "passes_individual_authenticated_checks",
+    "R1": "passes_individual_authenticated_checks",
+    "R2": "passes_individual_authenticated_checks"
+  },
+  "official_authority_keys_sha256_and_fingerprints": {
+    "archive-key-11.asc": {
+      "fingerprint": "1f89983e0081fde018f3cc9673a4f27b8dd47936",
+      "sha256": "0b7dc94b880f0b63e2093394b113cafd870badb86e020a35614f49b9d83beb1e"
+    },
+    "archive-key-12.asc": {
+      "fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+      "sha256": "c2a9a16fde95e037bafd0fa6b7e31f41b4ff1e85851de5558f19a2a2f0e955e2"
+    },
+    "archive-key-13.asc": {
+      "fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+      "sha256": "6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7"
+    },
+    "release-13.asc": {
+      "fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+      "sha256": "4d097bb93f83d731f475c5b92a0c2fcf108cfce1d4932792fca72d00b48d198b"
+    }
+  },
+  "original_remaining_index_cap_bytes": 281373100,
+  "plan_sha256": "1542d79d8092e4b028668ffca7e3b0f70f608863fddf1f1f7943765011996a0e",
+  "protocol": "kam-ld06-debian-later-release-only-unconditional-v1-receipt",
+  "requested_effective_imports": {
+    "20260606T000000Z": "20260605T202006Z",
+    "20260613T000000Z": "20260612T203416Z",
+    "20260718T000000Z": "20260717T202512Z",
+    "20260725T000000Z": "20260724T203136Z",
+    "20260815T000000Z": "20260814T202212Z",
+    "20260822T000000Z": "20260821T205528Z",
+    "20260912T000000Z": "20260911T202741Z",
+    "20260919T000000Z": "20260918T202459Z",
+    "20261017T000000Z": "20261016T202809Z",
+    "20261024T000000Z": "20261023T202718Z",
+    "20261114T000000Z": "20261113T203523Z",
+    "20261121T000000Z": "20261120T203430Z"
+  },
+  "retained_old_edges_one_based": [
+    1,
+    7
+  ],
+  "schedule_budget_results": {
+    "description_charged_choice": {
+      "full_four_pair_schedule_new_signed_bytes": null,
+      "full_four_pair_schedule_passed": false,
+      "index_identities_reused_from_verified_inventory": 2,
+      "later_pairs": 3,
+      "new_signed_index_bytes": 175486920,
+      "new_signed_indexes": 16,
+      "planned_ids": [
+        "P1",
+        "P2",
+        "P4"
+      ]
+    },
+    "exact_identity_compatible_maximum": {
+      "full_four_pair_schedule_new_signed_bytes": null,
+      "full_four_pair_schedule_passed": false,
+      "index_identities_reused_from_verified_inventory": 2,
+      "later_pairs": 3,
+      "new_signed_index_bytes": 175486920,
+      "new_signed_indexes": 16,
+      "planned_ids": [
+        "P1",
+        "P2",
+        "P4"
+      ]
+    },
+    "original_budget_choice": {
+      "full_four_pair_schedule_new_signed_bytes": null,
+      "full_four_pair_schedule_passed": false,
+      "index_identities_reused_from_verified_inventory": 2,
+      "later_pairs": 3,
+      "new_signed_index_bytes": 175486920,
+      "new_signed_indexes": 16,
+      "planned_ids": [
+        "P1",
+        "P2",
+        "P4"
+      ]
+    },
+    "within_pair_authenticated_eligible_count": 5
+  },
+  "signed_metadata_transfer": {
+    "actual_body_bytes": 2204746,
+    "hard_cap_bytes": 4000000,
+    "index_catalog_download_bytes": 0,
+    "request_count": 48,
+    "requests_by_kind": {
+      "release_discovery": 24,
+      "signed_release_envelope": 12,
+      "timestamp": 12
+    },
+    "total_response_header_and_body_bytes": 2241308
+  },
+  "signed_release_pins": [
+    {
+      "codename": "sid",
+      "effective_import": "20260605T202006Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10502080,
+          "sha256": "488ec2ea78260def50b6c37db69ce16df72a7888fc35c9e546e7a6f6d1d6a185"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 11520444,
+          "sha256": "57c831b56bdaf4709d842f9f75a7f5be1422b1491424b13ed8c6cc3e98d0d12a"
+        }
+      },
+      "inrelease_sha256": "344d8a8310d9265c2bd9019036972d369eae9eb8e83b6a30db39ce9dc23a9834",
+      "requested_import": "20260606T000000Z",
+      "signed_release_date": "2026-06-05T20:06:02+00:00",
+      "signed_valid_until": "Fri, 12 Jun 2026 20:06:02 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "bc33d7e7e983762bcfc179e467da59b1b0344f9c8c21db5bd6d8427142a92bef"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260605T202006Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9671288,
+          "sha256": "3a66223535ccb4af69b6bd323a8d8cd46a665a00622ef1a63321ca71ddb2b092"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10527524,
+          "sha256": "ab691f6be2356675ced376cd0d5087485ab71572504e6dde5c77ef8fc49c2ce2"
+        }
+      },
+      "inrelease_sha256": "71f2c66148e9e10b4a0c100985b28734704f61efca350519b09bb3a0aad4c771",
+      "requested_import": "20260606T000000Z",
+      "signed_release_date": "2026-05-16T09:42:04+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "b7d5793db2fe98d55086f10ccfb17ab7d880049e96b69fa968eb39acff3acc17"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20260612T203416Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10515456,
+          "sha256": "329c15ccb500be73641ddadeebe58bfc02e7833050a5d7c5e3620bf54a3a5207"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 11546132,
+          "sha256": "41904ca2d0d0d426505c646adc18a8c9f7e8b062be90001312d48cbe7cd114cb"
+        }
+      },
+      "inrelease_sha256": "9eecf8a5ef997f05345d47a0986bf26d8b3c69239bb755667e9521a7841935f5",
+      "requested_import": "20260613T000000Z",
+      "signed_release_date": "2026-06-12T20:08:33+00:00",
+      "signed_valid_until": "Fri, 19 Jun 2026 20:08:33 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "c994b341cda6007818b67bf2ac41b308767ed2c0d6000cd2ea6d980ea35eea20"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260612T203416Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9671288,
+          "sha256": "3a66223535ccb4af69b6bd323a8d8cd46a665a00622ef1a63321ca71ddb2b092"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10527524,
+          "sha256": "ab691f6be2356675ced376cd0d5087485ab71572504e6dde5c77ef8fc49c2ce2"
+        }
+      },
+      "inrelease_sha256": "71f2c66148e9e10b4a0c100985b28734704f61efca350519b09bb3a0aad4c771",
+      "requested_import": "20260613T000000Z",
+      "signed_release_date": "2026-05-16T09:42:04+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "b7d5793db2fe98d55086f10ccfb17ab7d880049e96b69fa968eb39acff3acc17"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20260717T202512Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10628168,
+          "sha256": "2390e3d518b1f1c95ea02b67854f0d299c64ab98b3e32db10971ce6a164ad446"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 11755772,
+          "sha256": "fd3f0fb4542ff2e419fb65d94a388abd207de753f41447fa13dbd83f3e3479df"
+        }
+      },
+      "inrelease_sha256": "062c01851cf08e6cacab7f2a546afe039460d9af2f495fd122cc7acd571b997a",
+      "requested_import": "20260718T000000Z",
+      "signed_release_date": "2026-07-17T20:08:15+00:00",
+      "signed_valid_until": "Fri, 24 Jul 2026 20:08:15 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "0f323439ea8a3c97d8d0c39b22b388e625e52502ee7b75470e5cb2ffbe912127"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260717T202512Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9672648,
+          "sha256": "3ab4e811cf4f3e5a335d382c58cc19d85f1abe7a4ef4689160ca1f637fa0e9b3"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10527804,
+          "sha256": "e8bbadd8389119e841494630998187f961d7de4d5b1dcbeed4f792a1d423299f"
+        }
+      },
+      "inrelease_sha256": "98b25b5cd185c59d34aa6e4c3e9b5b8f01bbe9d104fe2dcfbcd30dc0a14a59ed",
+      "requested_import": "20260718T000000Z",
+      "signed_release_date": "2026-07-11T09:02:23+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8e1e675c6d7f8cc714323d4fe31604d1245bcbc57074f882541bf3aee2696d95"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20260724T203136Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10642056,
+          "sha256": "6b7b2c3461d2c485bb380fbd8c37d2005dced90a63c3ef677bee107a9c5a1dc8"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 11783624,
+          "sha256": "07d7144d8fc27daaec225d2891a8ce9525a8d82654d639daac1e4271c98befa8"
+        }
+      },
+      "inrelease_sha256": "0f89f307ea01ec6c12c42a6a5d16bc1cf0ba43e896b5dd54e0d7efc669357659",
+      "requested_import": "20260725T000000Z",
+      "signed_release_date": "2026-07-24T20:09:49+00:00",
+      "signed_valid_until": "Fri, 31 Jul 2026 20:09:49 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "f0fed756492fdc55430c4f9e70e253c1b3b70b7a6874366febb01ec9a948af73"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260724T203136Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9672648,
+          "sha256": "3ab4e811cf4f3e5a335d382c58cc19d85f1abe7a4ef4689160ca1f637fa0e9b3"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10527804,
+          "sha256": "e8bbadd8389119e841494630998187f961d7de4d5b1dcbeed4f792a1d423299f"
+        }
+      },
+      "inrelease_sha256": "98b25b5cd185c59d34aa6e4c3e9b5b8f01bbe9d104fe2dcfbcd30dc0a14a59ed",
+      "requested_import": "20260725T000000Z",
+      "signed_release_date": "2026-07-11T09:02:23+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8e1e675c6d7f8cc714323d4fe31604d1245bcbc57074f882541bf3aee2696d95"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20260814T202212Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10709776,
+          "sha256": "c7afc15103e9f227f18f97d55a94277ae1a63363015b8ce0142b4c44ebd92c61"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 11894976,
+          "sha256": "5addb8f12d8151187ab9651bc02227c640cb4c907bce1e5375ebff496181122f"
+        }
+      },
+      "inrelease_sha256": "165b963ab1757ebd92c97cfaa8c4b2b44894f4b7ae4b825ad04d4b14e2f83c41",
+      "requested_import": "20260815T000000Z",
+      "signed_release_date": "2026-08-14T20:08:08+00:00",
+      "signed_valid_until": "Fri, 21 Aug 2026 20:08:08 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "1fac9263d2566f7524069e9065386506751711f90ab7647b553d445134e1e5ee"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260814T202212Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9672648,
+          "sha256": "3ab4e811cf4f3e5a335d382c58cc19d85f1abe7a4ef4689160ca1f637fa0e9b3"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10527804,
+          "sha256": "e8bbadd8389119e841494630998187f961d7de4d5b1dcbeed4f792a1d423299f"
+        }
+      },
+      "inrelease_sha256": "98b25b5cd185c59d34aa6e4c3e9b5b8f01bbe9d104fe2dcfbcd30dc0a14a59ed",
+      "requested_import": "20260815T000000Z",
+      "signed_release_date": "2026-07-11T09:02:23+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8e1e675c6d7f8cc714323d4fe31604d1245bcbc57074f882541bf3aee2696d95"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20260821T205528Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10718044,
+          "sha256": "421191b9ba60dcc9598f28ef42ccfc0d46c449c80b8def318b8898be9592925f"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 11884048,
+          "sha256": "2155e1846782170077274b5801029e17bb1f106d71b414adf355947db55d2776"
+        }
+      },
+      "inrelease_sha256": "9582382f00c3e4e2e581cba19e80ba408c8a53ce7ecff7ca2e2a58cb4ce8c90f",
+      "requested_import": "20260822T000000Z",
+      "signed_release_date": "2026-08-21T20:31:26+00:00",
+      "signed_valid_until": "Fri, 28 Aug 2026 20:31:26 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "89d9f430beef0e04c23f27d5bd70bd1ef363bdeb868d9bb744c8f8b5b74e3184"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260821T205528Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9672648,
+          "sha256": "3ab4e811cf4f3e5a335d382c58cc19d85f1abe7a4ef4689160ca1f637fa0e9b3"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10527804,
+          "sha256": "e8bbadd8389119e841494630998187f961d7de4d5b1dcbeed4f792a1d423299f"
+        }
+      },
+      "inrelease_sha256": "98b25b5cd185c59d34aa6e4c3e9b5b8f01bbe9d104fe2dcfbcd30dc0a14a59ed",
+      "requested_import": "20260822T000000Z",
+      "signed_release_date": "2026-07-11T09:02:23+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8e1e675c6d7f8cc714323d4fe31604d1245bcbc57074f882541bf3aee2696d95"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260911T202741Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9672648,
+          "sha256": "3ab4e811cf4f3e5a335d382c58cc19d85f1abe7a4ef4689160ca1f637fa0e9b3"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10527804,
+          "sha256": "e8bbadd8389119e841494630998187f961d7de4d5b1dcbeed4f792a1d423299f"
+        }
+      },
+      "inrelease_sha256": "98b25b5cd185c59d34aa6e4c3e9b5b8f01bbe9d104fe2dcfbcd30dc0a14a59ed",
+      "requested_import": "20260912T000000Z",
+      "signed_release_date": "2026-07-11T09:02:23+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8e1e675c6d7f8cc714323d4fe31604d1245bcbc57074f882541bf3aee2696d95"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20260918T202459Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9678380,
+          "sha256": "7778d3e3f303b7ddb8ce0fe7c8d57473a076c6bf2e8f241f75421d2396352498"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10540436,
+          "sha256": "6002f81f463a2d976d84b34170367cc16da2d60bd0ba9ab9d868d6e1c1a935d9"
+        }
+      },
+      "inrelease_sha256": "0584fba32e13e0ab8285fb16c27adea1ec03a73669c18702821094fd6ca86675",
+      "requested_import": "20260919T000000Z",
+      "signed_release_date": "2026-09-12T07:55:41+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8604eb6fba4e103b48f029f4d945e8c96d07a418b663de8386617d0b78bd3bcf"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20261016T202809Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10789424,
+          "sha256": "5afb9e3df2ec3407bd254cec6bf970decc793f065bf0b0056d61e71a477a77f9"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 12028604,
+          "sha256": "781f5a9546d0b41aaa5b4abcf61ba3168fc5dc8c0e74f17d68a2a24670035583"
+        }
+      },
+      "inrelease_sha256": "7adfcfd12245e14a1198f6340dfb60b19a61d73531ef6cce925a68deb4e06f98",
+      "requested_import": "20261017T000000Z",
+      "signed_release_date": "2026-10-16T20:10:58+00:00",
+      "signed_valid_until": "Fri, 23 Oct 2026 20:10:58 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "4b5daf1fc2090f1dc49be99b0aabb4f56c396d934525b1e6964ab4ec852cd22e"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20261016T202809Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9678380,
+          "sha256": "7778d3e3f303b7ddb8ce0fe7c8d57473a076c6bf2e8f241f75421d2396352498"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10540436,
+          "sha256": "6002f81f463a2d976d84b34170367cc16da2d60bd0ba9ab9d868d6e1c1a935d9"
+        }
+      },
+      "inrelease_sha256": "0584fba32e13e0ab8285fb16c27adea1ec03a73669c18702821094fd6ca86675",
+      "requested_import": "20261017T000000Z",
+      "signed_release_date": "2026-09-12T07:55:41+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8604eb6fba4e103b48f029f4d945e8c96d07a418b663de8386617d0b78bd3bcf"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20261023T202718Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10803964,
+          "sha256": "80aaf1ef62ca42aa967cade27632860fc258f744b5b7106e78bd0bf1fab0a152"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 12044848,
+          "sha256": "bfba6fd64c37bd40e7de0709911b6b7c7e8ee4d8e69e69ae1c47d1b7e1d244b4"
+        }
+      },
+      "inrelease_sha256": "4da8d5c29c27fc2bac36ed560882b3a7579c28032bcfc070ec4ca009120e492c",
+      "requested_import": "20261024T000000Z",
+      "signed_release_date": "2026-10-23T20:09:57+00:00",
+      "signed_valid_until": "Fri, 30 Oct 2026 20:09:57 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "7dc916b4cf88ce75c43eece28121669a4cb45e30ee798219b8fec0419e50d83f"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20261023T202718Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9678380,
+          "sha256": "7778d3e3f303b7ddb8ce0fe7c8d57473a076c6bf2e8f241f75421d2396352498"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10540436,
+          "sha256": "6002f81f463a2d976d84b34170367cc16da2d60bd0ba9ab9d868d6e1c1a935d9"
+        }
+      },
+      "inrelease_sha256": "0584fba32e13e0ab8285fb16c27adea1ec03a73669c18702821094fd6ca86675",
+      "requested_import": "20261024T000000Z",
+      "signed_release_date": "2026-09-12T07:55:41+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8604eb6fba4e103b48f029f4d945e8c96d07a418b663de8386617d0b78bd3bcf"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20261113T203523Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10864448,
+          "sha256": "71b95f54ad9fcc9837298700a23284c7543f98ca01b83979ef1003e7f3adf4df"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 12184812,
+          "sha256": "595f39ac8e9e46873967cfbef2ae50182a3d4f40fa180f2dc4566cddc9a0a914"
+        }
+      },
+      "inrelease_sha256": "2c8c8a695056b90b89479acee99e8db8f5a7aedb097b895e86b3cac26220ae05",
+      "requested_import": "20261114T000000Z",
+      "signed_release_date": "2026-11-13T20:13:56+00:00",
+      "signed_valid_until": "Fri, 20 Nov 2026 20:13:56 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "062842e08fd2df271e69bcc9e488f6ffa25f6874782b5683426a986941909f47"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20261113T203523Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9678380,
+          "sha256": "7778d3e3f303b7ddb8ce0fe7c8d57473a076c6bf2e8f241f75421d2396352498"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10540436,
+          "sha256": "6002f81f463a2d976d84b34170367cc16da2d60bd0ba9ab9d868d6e1c1a935d9"
+        }
+      },
+      "inrelease_sha256": "0584fba32e13e0ab8285fb16c27adea1ec03a73669c18702821094fd6ca86675",
+      "requested_import": "20261114T000000Z",
+      "signed_release_date": "2026-09-12T07:55:41+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8604eb6fba4e103b48f029f4d945e8c96d07a418b663de8386617d0b78bd3bcf"
+    },
+    {
+      "codename": "sid",
+      "effective_import": "20261120T203430Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 10883728,
+          "sha256": "5fbf6c2463072d01ea1f26b346aca503bfc0e4a5ec8ff7c6bfd6d6000d9d7b15"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 12240932,
+          "sha256": "60be411120c6a63a4b86e85f5bf838ac00d6a40f2370e2b1a9a387373cb1997e"
+        }
+      },
+      "inrelease_sha256": "6e8a85389997ac42de32f929b69157a53bb230f183ff0ddbf645ec70010374e4",
+      "requested_import": "20261121T000000Z",
+      "signed_release_date": "2026-11-20T20:13:47+00:00",
+      "signed_valid_until": "Fri, 27 Nov 2026 20:13:47 UTC",
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        }
+      ],
+      "verified_content_sha256": "38f0b5c96d012b13e7e5902ad2591d54d3e9bfe7f16112d18404e4dc3d02caac"
+    },
+    {
+      "codename": "trixie",
+      "effective_import": "20261120T203430Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 9678380,
+          "sha256": "7778d3e3f303b7ddb8ce0fe7c8d57473a076c6bf2e8f241f75421d2396352498"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 10540436,
+          "sha256": "6002f81f463a2d976d84b34170367cc16da2d60bd0ba9ab9d868d6e1c1a935d9"
+        }
+      },
+      "inrelease_sha256": "0584fba32e13e0ab8285fb16c27adea1ec03a73669c18702821094fd6ca86675",
+      "requested_import": "20261121T000000Z",
+      "signed_release_date": "2026-09-12T07:55:41+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "41587f7db8c774bccf131416762f67a0b2c39de4",
+          "verified_signer_key_id": "762f67a0b2c39de4"
+        }
+      ],
+      "verified_content_sha256": "8604eb6fba4e103b48f029f4d945e8c96d07a418b663de8386617d0b78bd3bcf"
+    }
+  ]
+}

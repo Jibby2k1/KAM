@@ -101,6 +101,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD08-E004 | Generated matrix-free Fisher fidelity check | Matrix-free products matched the dense operator. The fixed work budget missed all clear-gap subspace fidelity gates. |
 | LD08-E005 | Adaptive Fisher generated confirmation | The solver accepted all six wide-gap cases at high overlap. Exact fallback covered all 18 other cases with separate cost accounting. |
 | LD08-E006 | Frozen matched generated checkpoint pair | KAM passed both approximate predictive-KL checks. Dot used exact fallback on both tasks and the two-arm transfer gate missed. |
+| LD08-E007 | Early exact fallback on fresh generated operators | The precheck reduced fallback work and preserved all fresh wide-gap approvals. Its width-384 mixed timing missed the full adoption gate. |
 | LD09/LD11-E006 | Local CPU, six pinned HPG fits | Update-aware ranking often changed the recommended minibatch. Its independent one-step improvement remained uncertain. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
 | LD06-E010 | Local CPU, five paired TinyShakespeare fits | The matched MLP had lower byte NLL in all five seeds. The support-swap effects missed both registered specificity thresholds. |
@@ -170,6 +171,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD12-E040 | Local development lexical shortlist | Both exact controls recovered all 749 cases. BM25 and trigram fusion recovered 747 of 749 synthetic reformulations at depth 64 across both dates. |
 | LD05/LD12-E041 | Signed English-description body feasibility | The first development pair provided a distinct authored body cue for 163 of 168 joined synopsis cases. |
 | LD05/LD12-E042 | Paired authored-body lexical shortlist | BM25 and trigram fusion recovered 83 of 163 authored queries at depth 64, compared with 163 of 163 matched synthetic queries. |
+| LD05/LD12-E043 | Frozen Google GTR on the same development shortlist | Hybrid recovered 117/163 at depth 64 and 126/163 at 128. An unbudgeted union still missed 34 cases. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -1463,6 +1465,9 @@ A separate source-only protocol fixed six alternating publication blocks and req
 
 The six target-codename pairs use twelve distinct effective captures and release dates. Sharing three alternate-codename signed envelopes connects five blocks together when dependence through that stable control is included. A result conditioned on those control archives has a different scope from transfer across independent alternate archives. This source check used existing authenticated metadata. The audit ended at source constraints before constructing evaluation episodes or scoring a model.
 
+A separate background design allowed up to two records per family. Its total upper bound was **504** records over six disjoint banks, equivalent to at most **84** uniform records per bank. It still missed the **128-record** target. A frozen later-capture audit authenticated additional Release envelopes for **2.24 MB** without downloading package indexes. The retained and later sources together supported **five** unconditional blocks. The three compatible new pairs would require **175.49 MB** in signed deduplicated indexes. Further source qualification needs a genuinely new alternate-catalog identity and enough independent background families. [Two-record family bound](../../results/general_benchmarks_evidence_loss/ld-debian-auxiliary-alternatives.json) · [Later Release-only receipt](../../results/general_benchmarks_evidence_loss/ld-debian-later-release-only-unconditional.json)
+
+
 ## LD05/LD12-E040 · Test the lexical shortlist on signed development cases
 
 Verify exact typed address and verbatim synopsis lookup before ranking. Both resolved all **749** eligible cases at both dates. For the synthetic diagnostic, omit and reorder words from each natural synopsis, with no exact phrase matches. Rank signed profiles with BM25 and character-trigram reciprocal-rank fusion. Seal ranked candidate IDs before the restricted target join. [Aggregate and provenance](../../results/general_benchmarks_evidence_loss/ld-debian-development-lexical-scout.json)
@@ -1493,3 +1498,28 @@ Use the **163** eligible body cues and the same signed synopsis-only candidate p
 | 128 | 111/163 | 71/163 | 163/163 |
 
 Depth 64 loses **49.08 points** for fusion on authored alternatives in the same cases. A reranker limited to these candidates cannot recover the **80** omitted targets. The warmed two-ranker body pipeline through depth 128 measured **11.10 ms** p50 and **16.07 ms** p95 for one query on the local CPU. This is descriptive associated-target recall in one development block. The source establishes the association to the package through the signed description join. Semantic uniqueness and unknown handling remain open. Compare frozen dense and hybrid shortlists before training a learned ranking head.
+
+
+## LD08-E007 · Measure early exact fallback on a mixed workload
+
+Use the earlier generated traces to choose an inexpensive decision after the first Rayleigh–Ritz calculation. If the fifth Ritz value is at least half the fourth, send the case to the same exact factor solver. Freeze the rule before generating **24** new cases at widths **128**, **256** and **384**. Keep the full certificate for cases that remain on the approximate branch. [Registered test and reproduction](../../scripts/replay_inputs/generated_fisher_failfast/README.md)
+
+The precheck preserved all **six** wide-gap approvals and moved **16 of 17** exact fallbacks earlier. Across all **eight** width-384 cases it lowered paired wall time by **4.03%** and process CPU time by **4.01%** against the exact factor solver. Both estimates missed the registered **5%** adoption floor. The unchanged adaptive route was **5.11%** slower in wall time on the same mix. The separate width-256 result was **11.94%** faster in wall time, and width 128 was **7.56%** slower. All recorded approved and exact-fallback outputs matched their respective references bitwise. [Fresh timing and fidelity](../../results/general_benchmarks_evidence_loss/ld-generated-fisher-failfast-summary.json.gz) · [Independent verification](../../results/general_benchmarks_evidence_loss/ld-generated-fisher-failfast-verification.json)
+
+On the earlier frozen generated model pair, the same rule would send one of KAM's two valid approximate solves to exact fallback. It would send both earlier dot fallbacks to the exact solver earlier. This retrospective decision check uses recorded Ritz values and makes no timing claim. [Frozen-model diagnostic](../../results/general_benchmarks_evidence_loss/ld-generated-fisher-failfast-model-retrospective.json)
+
+
+## LD05/LD12-E043 · Compare frozen dense and hybrid retrieval on authored queries
+
+Keep the **163** authored body cues, the two signed candidate banks, and their synopsis-only profiles fixed. Compare the earlier lexical fusion with normalized frozen Google GTR-Base cosine and fixed reciprocal-rank fusion of lexical and dense ranks. Verify the rank receipt before scoring. The local Metal run used FP32 and the pinned safetensors conversion. All three arms recovered **163/163** intact synopsis controls. [Google Research GTR](https://research.google/pubs/large-dual-encoders-are-generalizable-retrievers/) · [Frozen execution and score replay](../../scripts/replay_inputs/debian_gtr_dense_scout/README.md)
+
+| Both-date depth | Lexical | Dense | Hybrid |
+| ---: | ---: | ---: | ---: |
+| 16 | 36/163 | 55/163 | 55/163 |
+| 32 | 56/163 | 80/163 | 85/163 |
+| 64 | 83/163 | 106/163 | 117/163 |
+| 128 | 111/163 | 116/163 | 126/163 |
+
+At depth 64, hybrid rescued **34** cases and preserved every lexical success. Dense rescued **33** and lost **10**. An unbudgeted union of the three top-128 sets recovered **129/163**, with a median **225** candidates per capture. A scorer restricted to that union still misses **34** associated targets. Deduplicating by candidate text reduced **74,753** instances to **33,968** encodings, which took **51.07 s** on the local GPU. These are descriptive results on one development block. The next comparison checks whether other signed, as-of candidate fields can improve recovery without copying the query body into the index. [Paired recall and resource measurements](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-dense-scout.json) · [Unbudgeted candidate ceiling](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-candidate-union.json)
+
+![Both-date candidate recall at depths 16 through 128 for lexical, dense, and hybrid retrieval from synopsis-only profiles](figures/debian-authored-recall.png)

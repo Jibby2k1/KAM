@@ -1,0 +1,23 @@
+{
+  "protocol": "kam-ld06-debian-later-release-only-unconditional-v1",
+  "registered_negative_scope_sha256": "5a99f1684eeb6701001a5c47d460a8080c94cc27f152feaa4a85f7c3f67eabc5",
+  "registered_cap_two_scope_sha256": "46d406e4abf0d52b089dc06ee5610c5a62e834c76c4568ced683119e2fa6ae14",
+  "retained_old_edges_one_based": [1, 7],
+  "primary_candidate_utc_cutoff_pairs": {
+    "P1": ["20260606T000000Z", "20260613T000000Z"],
+    "P2": ["20260718T000000Z", "20260725T000000Z"],
+    "P3": ["20260912T000000Z", "20260919T000000Z"],
+    "P4": ["20261114T000000Z", "20261121T000000Z"]
+  },
+  "reserve_candidate_utc_cutoff_pairs": {
+    "R1": ["20260815T000000Z", "20260822T000000Z"],
+    "R2": ["20261017T000000Z", "20261024T000000Z"]
+  },
+  "authorizer_instructions": "Release envelopes and exact effective-import metadata only. Primary plus frozen reserve dates only. Budget counts HTTP response header and body bytes and reserves at most 4,000,000 decimal bytes. Catalog/index bytes and package installs are outside the scope.",
+  "transport_preflight": "Resolve exact effective latest import at or before each requested UTC cutoff from official Snapshot timestamp metadata. Reuse content-addressed identical Release envelopes by digest. If one capture is unavailable, preserve the request as unavailable instead of adding dates.",
+  "auth": "Check exact Debian authority key fingerprints and the established OpenPGP module digest with the archived cleartext verifier at each effective capture. Audit signed Release Dates and Valid-Until at archive capture. Charge actual transfer for all responses.",
+  "unconditional_identity_gate": "Retain old edges 1 and 7. Require four compatible later blocks. Every selected sid effective capture and signed Release Date must be distinct and ordered. Require the same exact trixie envelope plus both signed main index SHA-256 identities within each pair. Across blocks require no repeated trixie envelope or signed Packages/Sources content identities. Treat Trixie provenance as a dependence link when a control identity repeats.",
+  "original_remaining_index_cap_bytes": 281373100,
+  "description_pilot_charged_conservative_index_cap_bytes": 266450000,
+  "combination_rule": "Among frozen candidates choose the greatest feasible number of disjoint later pairs; then minimize use of reserve slots; then prefer fewer signed new bytes; then break ties by the candidate IDs. Report budget decisions on each cap separately. Four later pairs are required. Where unavailable, report verified partial maxima and no full-schedule byte cost."
+}

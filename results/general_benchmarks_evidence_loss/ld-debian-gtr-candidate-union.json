@@ -1,0 +1,73 @@
+{
+  "analysis_source_sha256": "bc55da64c8c2e00a3ff48fed2a5ec81daf6429521323defa7b68b547608a2800",
+  "body_cases": 163,
+  "depth_per_method": {
+    "128": {
+      "per_request_candidate_count": {
+        "max": 255,
+        "max_possible": 384,
+        "median": 225.0,
+        "min": 183
+      },
+      "union_recall_counts": {
+        "any_single_method_joint": 129,
+        "early": 129,
+        "joint": 129,
+        "late": 129,
+        "requires_mixing_methods_across_dates": 0
+      },
+      "vs_each_method": {
+        "dense": {
+          "both": 116,
+          "neither": 34,
+          "union_only": 13
+        },
+        "hybrid": {
+          "both": 126,
+          "neither": 34,
+          "union_only": 3
+        },
+        "lexical": {
+          "both": 111,
+          "neither": 34,
+          "union_only": 18
+        }
+      }
+    },
+    "64": {
+      "per_request_candidate_count": {
+        "max": 129,
+        "max_possible": 192,
+        "median": 113.0,
+        "min": 86
+      },
+      "union_recall_counts": {
+        "any_single_method_joint": 119,
+        "early": 119,
+        "joint": 119,
+        "late": 120,
+        "requires_mixing_methods_across_dates": 0
+      },
+      "vs_each_method": {
+        "dense": {
+          "both": 106,
+          "neither": 44,
+          "union_only": 13
+        },
+        "hybrid": {
+          "both": 117,
+          "neither": 44,
+          "union_only": 2
+        },
+        "lexical": {
+          "both": 83,
+          "neither": 44,
+          "union_only": 36
+        }
+      }
+    }
+  },
+  "protocol": "kam-ld06-debian-retrospective-gtr-shortlist-union-v1",
+  "rank_sha256": "483baf80411d2c33d5d71c978dd8aab14e5e11a616f1571dc9a3cae06efcaec0",
+  "scope": "Per-cutoff union of sealed source-body lexical, dense and hybrid lists; descriptive candidate ceiling at an expanded budget, no fixed-width ranking."
+}
