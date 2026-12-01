@@ -181,6 +181,9 @@ ClockRouting.lean d8025eb51b268c18ead4d44160a73d95ee658eeeda028acfaaec50eae4d57e
 'KAM.ClockRouting.affirmations_ambiguous_iff_equal' depends on axioms: [propext]
 'KAM.ClockRouting.agreeing_affirmations_abstain_on_different_editions' depends on axioms: [propext]
 'KAM.ClockRouting.equal_parsed_cutoffs_preserve_route_and_answer' does not depend on any axioms
+ConditionalRouteFisher.lean 7e098b916eadb52caf4bccad2a3fc7187a75607389a6e74bd6ca5a2634dcaa14
+'KAM.ConditionalRouteFisher.pairwise_score_difference_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.ConditionalRouteFisher.null_iff_common_selected_change' depends on axioms: [propext, Classical.choice, Quot.sound]
 EvidenceBinding.lean 77c9203ef401b02fc30d883d6cd35fc449282453320a8e63c8e59479ee3071a0
 'KAM.EvidenceBinding.affine_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.EvidenceBinding.no_affine_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -300,6 +303,16 @@ FrozenHeadConvergence.lean 1b2d8bc7adf5d37c661f928fd6e1ebc4f01f4e938151960a3447c
 'KAM.FrozenHeadConvergence.scaled_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FrozenHeadConvergence.mean_curvature_le_max_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.FrozenHeadConvergence.mean_ridge_head_comparator_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianRidgeUpdate.lean 1b0475c1f48e54177632e40740cf68751867a739a9d40ff964e49055d5897db9
+'KAM.GaussianRidgeUpdate.ridge_precision_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.leverage_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.nonnegative_weight_denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.denominator_pos_of_updated_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.ridge_row_removal_denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.rank_one_inverse_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.ridge_mean_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.predictive_mean_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.GaussianRidgeUpdate.predictive_leverage_update' depends on axioms: [propext, Classical.choice, Quot.sound]
 HardRead.lean 4960803b87743c3bd11cc1a583a185a464bcf4e7fae4397f3b813a798c829dbb
 'KAM.HardRead.threshold_maximizes_retained_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.HardRead.topk_pair_order_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
