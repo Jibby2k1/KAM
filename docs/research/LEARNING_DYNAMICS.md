@@ -62,7 +62,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00-E001 | Local CPU and HPG 53579047 | Six unit fixtures and GPU exact training/checkpoint controls passed. |
 | LD00-E002 | HPG 53617329 | Complete. Matched arithmetic leaves an inconclusive association gap and a measured training-time disadvantage. |
 | LD00-E003 | HPG 53636454 | All three paired profiles complete with bitwise held-out log probabilities. Graph replay reduced both times and left a 2.12× bank-to-decoder time ratio. |
-| LD00/LD06-E004 | HPG 53638121 | CPU fixtures passed for product-key and selected-expert comparators. Twenty GPU fits queued at reduced priority. |
+| LD00/LD06-E004 | HPG 53638121 and 53645869 | All twenty GPU fits completed. The independent CPU receipt check passed, and the aggregate is retained on HiPerGator. |
 | LD00-E005 | HPG 53637335 and 53638134 | Isolated allocator and operator audit completed on the retry. K1-only indexed backward is the largest displayed kernel difference. |
 | LD00-E006 | HPG 53638376, 53638505 and 53638651 | Both replacement reads cut full training time, and both exceeded the prespecified maximum held-out log-probability change. |
 | LD00-E007 | HPG 53639537 | Completed. The flattened adjoint caused tiny early state changes. Later support membership explained much of the measured held-out difference at replayed weights. |
@@ -125,7 +125,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD06-E006 | HPG 53590966–53590968 | All linear and hybrid fits passed gap recovery. Both banks missed the causal utility threshold. |
 | LD13-E002 | HPG 53591500, 53591501 and 53593592 | Exact generated-index path passed on both devices. No practical prefill speedup. |
 | LD03-E003 | HPG 53592464–53592466 | All 18 complete. Increasing coverage passed the strict held-out criterion. |
-| LD03-E004 | HPG 53636793 and 53636794 | Twenty-four fixed-coverage fits through 120k updates underway. |
+| LD03-E004 | HPG 53636793, 53636794, and 53644890 | All twenty-four fixed-coverage fits through 120k updates completed. The independent CPU receipt check passed, and the aggregate is retained on HiPerGator. |
 | LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | All fits complete after CPU write retry. Bank versus frozen 128-token gate passed. |
 | LD12-E003 | HPG 53593590 | Complete. The compact CPU state passed numerical and timing criteria. |
 | LD13-E003 | HPG 53593991–53593993 | Full HellaSwag complete. SiLU passed the paired two-point guardrail. |
@@ -166,6 +166,11 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06/LD12-E036 | Fresh generated latest-write and absence comparison | All learned arms recovered the repeated latest writes. All missed exact null routing with unseen near-decoy keys. |
 | LD06/LD12-E037 | Fresh generated exact typed address verification | Identity checks removed false presence on unseen near-decoy keys. Exact latest read was faster and recovered more known writes. |
 | LD05/LD12-E038 | Signed synopsis source qualification | Literal leakage checks retained 366 fit and 749 development cases. Dependence reduced the capture-disjoint witness counts to 40 and 73. |
+| LD06/LD12-E039 | Capture-disjoint source feasibility | The existing registered witness supports five disjoint target-codename blocks. A fixed six-block alternative met the role-set gate and failed the auxiliary-family gate. |
+| LD05/LD12-E040 | Local development lexical shortlist | Both exact controls recovered all 749 cases. BM25 and trigram fusion recovered 747 of 749 synthetic reformulations at depth 64 across both dates. |
+| LD05/LD12-E041 | Signed English-description body feasibility | The first development pair provided a distinct authored body cue for 163 of 168 joined synopsis cases. |
+| LD05/LD12-E042 | Paired authored-body lexical shortlist | BM25 and trigram fusion recovered 83 of 163 authored queries at depth 64, compared with 163 of 163 matched synthetic queries. |
+
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -1448,3 +1453,43 @@ KAM accepted the approximate solve for both task families and met the independen
 Use the existing Debian fit and development roster. Require the same short synopsis on both sides of the signed update, normalized synopsis uniqueness in the scoped catalog on both dates, a minimum of four words, and no complete literal package or source name or Version string in the query. The source-level filters retained **366/558 fit** and **749/928 development** cases. **333** fit and **550** development rows also passed the digit-free check. Unique normalized wording identifies a literal registry match. Further work must check what can be inferred from ambiguous or changed wording. [Debian description field](https://www.debian.org/doc/debian-policy/ch-controlfields.html#description) · [Source qualification and restrictions](../../results/general_benchmarks_evidence_loss/ld-debian-synopsis-roster-summary.json)
 
 Among the earlier source-family-disjoint witnesses, **58** fit and **119** development cases remained eligible. Requiring publication blocks with distinct captures reduced the best source-only subsets to **40** fit cases across **three** blocks and **73** development cases across **two** blocks. In each full phase, the dependency graph connecting cases through target family, sham family or publication block had one component. The fit and development phases share zero target or sham groups. Continue with a development-only retrieval check while qualifying independent final blocks, unknowns and ambiguities. [Aggregate replay instructions](../../scripts/replay_inputs/debian_synopsis_roster/README.md)
+
+
+## LD06/LD12-E039 · Check source and background independence across historical blocks
+
+Treat two target-codename publication blocks as capture-disjoint when the effective archive captures used by their two endpoints are distinct. Exhaustive selection from the registered evaluation witness gives at most **five** such blocks. The full fit and development phases have **11** and **33** components using only shared target or sham families. Their largest components contain **548/558** and **883/928** cases. The shared prefill groups alone or the shared suffix groups alone connect each full phase. Both background links also connect all role-disjoint witnesses within their own phase. [Capture-dependence audit](../../results/general_benchmarks_evidence_loss/ld-debian-capture-independence.json)
+
+A separate source-only protocol fixed six alternating publication blocks and required a role-family matching above **256** and at least **128** disjoint stable auxiliary families per block. The exact role matching reached **293** cases before synopsis qualification, with block counts **94, 13, 46, 137, 1, and 2**. Its integer dual matched the constructed witness. The eligible stable union had **408** auxiliary families. Checking every nonempty subset of the six blocks and constructing a uniform bank certified a maximum of **68** families per block. That failed the registered background gate. In the attained role witness, the largest block supplied **46.8%** of cases. Under equal independent block variances, case weighting on that witness yields an effective block count of **2.87**. [Six-block source receipt](../../results/general_benchmarks_evidence_loss/ld-debian-six-block-source-feasibility.json) · [Exact verification](../../scripts/audit_kam_debian_six_block_source.py)
+
+The six target-codename pairs use twelve distinct effective captures and release dates. Sharing three alternate-codename signed envelopes connects five blocks together when dependence through that stable control is included. A result conditioned on those control archives has a different scope from transfer across independent alternate archives. This source check used existing authenticated metadata. The audit ended at source constraints before constructing evaluation episodes or scoring a model.
+
+## LD05/LD12-E040 · Test the lexical shortlist on signed development cases
+
+Verify exact typed address and verbatim synopsis lookup before ranking. Both resolved all **749** eligible cases at both dates. For the synthetic diagnostic, omit and reorder words from each natural synopsis, with no exact phrase matches. Rank signed profiles with BM25 and character-trigram reciprocal-rank fusion. Seal ranked candidate IDs before the restricted target join. [Aggregate and provenance](../../results/general_benchmarks_evidence_loss/ld-debian-development-lexical-scout.json)
+
+Joint recall across the two dates at depths **16, 32, 64, and 128** was **743, 747, 747, and 749** of 749. At depth 64, token and trigram Dice recovered **748/749**. Fusion's **99.73%** passed the **95%** synthetic readiness floor. It recovered every row in both witness slices (**119/119** and **73/73**). The development graph has one component, so these figures are descriptive.
+
+The one-thread local profile used **37,375–37,456** candidates per cutoff. For the warmed two-ranker pipeline through depth 128, single-query p50 and p95 were **8.90 ms** and **11.95 ms**. Cold index build p50 and p95 were **660 ms** and **725 ms**. Authored alternatives, unknown queries, and semantic collisions require their own qualified source panels before scaling learned heads. [Replay protocol](../../scripts/replay_inputs/debian_development_lexical_scout/README.md)
+
+The earlier Philadelphia Fed alias panel also separated ranking from acceptance. Lexical ranking placed the correct series first for **29/30** supported alias forms, while the frozen acceptance rules produced **zero** paired dated recovery across the evaluated archive addresses. Keep candidate recall and knownness endpoints separate in the next natural study. [Prior alias readout](BENCHMARKS.md#natural-revision-memory-on-an-independent-archive)
+
+
+## LD05/LD12-E041 · Qualify authored alternate wording from signed descriptions
+
+Authenticate only the first pair of Debian sid development `Translation-en` snapshots. The two objects totaled **14,919,426** compressed bytes under a **16,000,000-byte** cap. Both compressed streams and both decoded indexes matched the signed sizes and SHA-256 values. Match `Package` and `Description-md5` across the binary and translation indexes. The latter field provides the metadata join. [Debian translation index format](https://wiki.debian.org/DebianRepository/Format) · [Acquisition and selection replay](../../scripts/replay_inputs/debian_translation_en_source_feasibility/README.md)
+
+The first development block had **193** cases, including **168** that passed synopsis qualification. All 168 joined to a single description with stable wording at both dates. **163** yielded an alternate authored sentence or paragraph after excluding the repeated synopsis, literal identifiers and near-duplicate wording. The retained cues had **6–96** normalized tokens, with median **16**. These are signed package descriptions from the same editorial workflow. The next check pairs these cues with synopsis-only candidate profiles and measures how strongly the lexical shortlist transfers. [Source-only receipt](../../results/general_benchmarks_evidence_loss/ld-debian-translation-en-source-feasibility.json)
+
+
+## LD05/LD12-E042 · Measure candidate recall with authored alternate wording
+
+Use the **163** eligible body cues and the same signed synopsis-only candidate profiles at both existing development cutoffs. Freeze ranking before joining the associated package IDs. The typed and verbatim controls recovered every case. All **326** reranked verbatim records matched the previous scout's ranks. [Paired body and synthetic scout](../../results/general_benchmarks_evidence_loss/ld-debian-development-body-lexical-scout.json) · [Sealed replay](../../scripts/replay_inputs/debian_development_body_lexical_scout/README.md)
+
+| Both-date depth | Authored body, BM25 and trigram fusion | Authored body, Dice | Matched synthetic, both methods |
+| ---: | ---: | ---: | ---: |
+| 16 | 36/163 | 32/163 | 163/163 |
+| 32 | 56/163 | 49/163 | 163/163 |
+| 64 | 83/163 | 69/163 | 163/163 |
+| 128 | 111/163 | 71/163 | 163/163 |
+
+Depth 64 loses **49.08 points** for fusion on authored alternatives in the same cases. A reranker limited to these candidates cannot recover the **80** omitted targets. The warmed two-ranker body pipeline through depth 128 measured **11.10 ms** p50 and **16.07 ms** p95 for one query on the local CPU. This is descriptive associated-target recall in one development block. The source establishes the association to the package through the signed description join. Semantic uniqueness and unknown handling remain open. Compare frozen dense and hybrid shortlists before training a learned ranking head.
