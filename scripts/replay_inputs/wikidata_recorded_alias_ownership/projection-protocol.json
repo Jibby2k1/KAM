@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "prior_snapshot_proof": "Raw Action API serialization returned a size and byte SHA1 different from the publisher's nominal content metadata. The same raw revision returned HTTP 415 through generic index.php?action=raw. Neither serves as a stored-byte verification.",
+  "publisher_contract": "MediaWiki documents the content hash as nominal and not necessarily a serialized-blob hash. Wikidata separately documents revision-keyed JSON in its Linked Data interface.",
+  "logical_scope": "For the same frozen QIDs and revision IDs, verify the Action API nominal SHA1 and timestamp against the metadata record, and verify the entity export lastrevid and modified against those same fields. Require the two published English label/alias projections to agree exactly. Record independent raw response SHA256 values. No stored-byte or first-public assertion.",
+  "format_probe": "The first duplicated source matches QID, timestamp, revision, English label and aliases. No ownership analysis was run before freezing this complete procedure.",
+  "requests": "No extra source identities or snapshots. Reuse the verified probe responses, with at most 54 fresh serial read-only requests and four-megabyte maximum individual response. Stop on HTTP, transport, API, exact identity or projection mismatch.",
+  "decision": "Keep all existing ownership, stable control, primary group and advancement rules from body-protocol.json.",
+  "license": "Wikidata CC0 structured data",
+  "references": [
+    "https://www.wikidata.org/wiki/Wikidata:Data_access#Linked_Data_Interface",
+    "https://www.mediawiki.org/wiki/Manual:Content_table"
+  ]
+}

@@ -1,0 +1,13 @@
+import RoleLayoutPooling
+
+#print axioms KAM.RoleLayoutPooling.reconstruct
+#print axioms KAM.RoleLayoutPooling.same_diagonal
+#print axioms KAM.RoleLayoutPooling.opposite_diagonal
+#print axioms KAM.RoleLayoutPooling.role_mirror_retains_layout
+#print axioms KAM.RoleLayoutPooling.layout_mirror_retains_role
+#print axioms KAM.RoleLayoutPooling.extrema_of_diagonals
+#print axioms KAM.RoleLayoutPooling.both_diagonals_positive_iff
+#print axioms KAM.RoleLayoutPooling.diagonal_boundary_ties
+#print axioms KAM.RoleLayoutPooling.oversized_interaction_reverses_one_diagonal
+#print axioms KAM.RoleLayoutPooling.two_views_do_not_identify_full_sign
+#print axioms KAM.RoleLayoutPooling.no_two_view_strict_detector

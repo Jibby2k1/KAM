@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "Separate chronology-only follow-up after the dual-projection source panel. Preserve all originally unresolved strata and gate decisions.",
+  "targets": "Every fixed QID with missing revision metadata at one or both cutoffs in history-receipt.json, at most two identities.",
+  "requests": "One earliest publicly recorded revision lookup and one bounded log-events lookup per unresolved QID. No user names, messages, comments, or editor facts; no archive payload.",
+  "condition": "A prior recorded-snapshot absence is eligible only if the earliest listed revision has parentid zero, occurs strictly after the cutoff, and any returned public history logs are complete and show no deletion/restoration, move, import, or merge around its identity. Other missing versions remain unresolved.",
+  "interpretation": "This tests public recorded page-history state. It does not infer that a named real-world concept did not exist or that the timestamp records the historical first public network view. Logs cannot certify hidden revisions.",
+  "readout": "Count eligible earlier stored-snapshot absence separately. If capacity at a qualified group changes, use the same pinned entity whitelist and dual English label/alias projection rules for any additional later body. The first body gate stays unchanged."
+}

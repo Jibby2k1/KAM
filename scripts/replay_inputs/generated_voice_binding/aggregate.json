@@ -1,0 +1,80 @@
+{
+  "data_manifest_sha256": "c72f41291106d881e694a28e91968d1c37106283b36e305e4aa27581ed3b3cfc",
+  "exact_generated_negative_controls_rejected": 4,
+  "independent_verifier_sha256": "7c370f19b85a65b29aa57b32dc59b43c11b68f15aca5f6532f616440df61f5c1",
+  "model_fit_or_scoring_performed": false,
+  "protocol": "kam-generated-voice-binding-v1",
+  "protocol_sha256": "5fab29e0f5efef7a800df3815acfc8de2a56a16809c83e854bed747d0f215922",
+  "qualification_gate_passed": true,
+  "roster_disjoint_counts": {
+    "development": {
+      "frame_parts": 4,
+      "names": 12,
+      "templates": 2,
+      "verbs": 8
+    },
+    "train": {
+      "frame_parts": 6,
+      "names": 16,
+      "templates": 3,
+      "verbs": 16
+    },
+    "transfer": {
+      "frame_parts": 4,
+      "names": 12,
+      "templates": 2,
+      "verbs": 13
+    }
+  },
+  "split_geometry": {
+    "development": {
+      "crossed_unit_tiles": 32,
+      "exact_role_disagreements": 0,
+      "independently_parsed_rows": 1024,
+      "mean_context_whitespace_words": {
+        "long": 108.0,
+        "short": 36.0
+      },
+      "number_of_role_conflict_rows": 512,
+      "row_counts_by_gold_slot": {
+        "slot-0": 512,
+        "slot-1": 512
+      },
+      "unique_entry_ids": 288,
+      "units": 32
+    },
+    "train": {
+      "crossed_unit_tiles": 96,
+      "exact_role_disagreements": 0,
+      "independently_parsed_rows": 3072,
+      "mean_context_whitespace_words": {
+        "long": 108.0,
+        "short": 36.0
+      },
+      "number_of_role_conflict_rows": 1536,
+      "row_counts_by_gold_slot": {
+        "slot-0": 1536,
+        "slot-1": 1536
+      },
+      "unique_entry_ids": 864,
+      "units": 96
+    },
+    "transfer": {
+      "crossed_unit_tiles": 48,
+      "exact_role_disagreements": 0,
+      "independently_parsed_rows": 1536,
+      "mean_context_whitespace_words": {
+        "long": 112.5,
+        "short": 37.5
+      },
+      "number_of_role_conflict_rows": 768,
+      "row_counts_by_gold_slot": {
+        "slot-0": 768,
+        "slot-1": 768
+      },
+      "unique_entry_ids": 432,
+      "units": 48
+    }
+  },
+  "total_generated_rows": 5632
+}

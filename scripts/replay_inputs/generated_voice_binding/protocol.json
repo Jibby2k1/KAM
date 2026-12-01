@@ -1,0 +1,45 @@
+{
+  "protocol": "kam-generated-voice-binding-v1",
+  "kind": "Original constructed English scenarios and exact labels. Separate from native eRST and GUM, with no claim about natural annotation or semantic transfer.",
+  "splits": {
+    "train": {
+      "seed": 3711563,
+      "repetitions_per_verb_template": 4,
+      "names": ["Brevon", "Caldin", "Darven", "Elvora", "Fenril", "Graven", "Havren", "Ismora", "Javrel", "Kelvra", "Lavren", "Merova", "Neldin", "Osmira", "Pavril", "Quenra"],
+      "verbs": [["greet", "greeted", "greeted"], ["thank", "thanked", "thanked"], ["photograph", "photographed", "photographed"], ["invite", "invited", "invited"], ["question", "questioned", "questioned"], ["welcome", "welcomed", "welcomed"], ["help", "helped", "helped"], ["teach", "taught", "taught"]],
+      "templates": [["dawn-courtyard", "At dawn,", "in the courtyard."], ["lunch-lobby", "After lunch,", "in the lobby."], ["rehearsal-stage", "During rehearsal,", "near the stage."]]
+    },
+    "development": {
+      "seed": 3711573,
+      "repetitions_per_verb_template": 4,
+      "names": ["Advela", "Bemril", "Corvyn", "Delmora", "Etvil", "Felmara", "Gorvia", "Hedral", "Irvella", "Jormin", "Kavira", "Lorvyn"],
+      "verbs": [["praise", "praised", "praised"], ["follow", "followed", "followed"], ["visit", "visited", "visited"], ["encourage", "encouraged", "encouraged"]],
+      "templates": [["monday-walkway", "On Monday,", "along the walkway."], ["sunset-gate", "At sunset,", "beside the gate."]]
+    },
+    "transfer": {
+      "seed": 3711599,
+      "repetitions_per_verb_template": 4,
+      "names": ["Arvella", "Belsin", "Cevora", "Durnil", "Esvara", "Fovrin", "Galmera", "Hemvira", "Ildren", "Jevora", "Kolvyn", "Lasmere"],
+      "verbs": [["escort", "escorted", "escorted"], ["notice", "noticed", "noticed"], ["call", "called", "called"], ["recognize", "recognized", "recognized"], ["applaud", "applauded", "applauded"], ["see", "saw", "seen"]],
+      "templates": [["closing-workshop", "Before closing,", "outside the workshop."], ["break-hall", "During the break,", "inside the hall."]]
+    }
+  },
+  "grammar": {
+    "record": "Entry {event} | {frame} followed by newline boundary between records.",
+    "active_frame": "{prefix} {actor} {past} {other} {suffix}",
+    "by_passive_frame": "{prefix} {other} was {past_participle} by {actor} {suffix}",
+    "queries": {"actor": "Which person performed the action in entry {event}?", "other": "Which person was the action directed toward in entry {event}?"},
+    "choices": "Two distinct invented person names of the same kind. Both forward and exchanged candidate slot layouts for both complementary wording variants. The zero-based target slot is separate from the reader. Scope of intended action direction is fixed by simple transitive grammar and the event key."
+  },
+  "factorial": {
+    "target_voices": ["active", "by_passive"],
+    "roles": ["actor", "other"],
+    "layouts": ["actor_first", "other_first"],
+    "lengths": {"short": 2, "long": 8},
+    "noise": ["neutral_other_names", "same_names_reversed_roles"],
+    "target_insertion_from_unit_ordinal_mod_3": {"short": [0, 1, 2], "long": [1, 4, 7]},
+    "filler_definition": "All fillers use the same split-local verb and template and separate keys. Their voices alternate active/passive. Neutral fillers use a separate sampled pair of same-kind names. Conflict fillers use target names with exactly reversed canonical action roles. Within each matched length and target voice, neutral and conflict have identical whitespace-token counts, layouts and punctuation. Long extends the two short filler identities with six new entries. The target's literal words, query and correct slot do not depend on length or noise."
+  },
+  "isolation": "Publisher-human, natural and corpus source data are unused. All names, verb lemmas/forms, template IDs and full frame prefixes/suffixes are disjoint between train, development and transfer. Shared grammar and function words are intended. Rows within a unit share the event and treatment sources, so unit-level balance is distinct from row independence. Verbs and templates repeat within each split by design.",
+  "gates": "Exactly 96, 32 and 48 units in train/development/transfer respectively, 32 rows per unit. Independent reader-only parse without generator imports must recover every answer. All conditions form the exact crossed tiles with paired voice role-order reversal, slot exchange and complement. Verify all name/lemma/form/template disjointness, header uniqueness, event identities, filler isolation, matched token counts, and one-unit reference scope. Generated negative controls change a label, swap roles without labels, and use an ambiguous or missing event key and must be rejected. Data qualification only. No model scoring, fitting, or GPU."
+}

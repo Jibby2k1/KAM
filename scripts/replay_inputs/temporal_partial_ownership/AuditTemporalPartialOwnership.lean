@@ -1,0 +1,22 @@
+import TemporalPartialOwnership
+
+#print axioms KAM.TemporalPartialOwnership.lower_completion
+#print axioms KAM.TemporalPartialOwnership.upper_completion
+#print axioms KAM.TemporalPartialOwnership.completion_iff_chosen_subset
+#print axioms KAM.TemporalPartialOwnership.guaranteed_member_iff
+#print axioms KAM.TemporalPartialOwnership.guaranteed_not_member_iff
+#print axioms KAM.TemporalPartialOwnership.guaranteed_absent_iff
+#print axioms KAM.TemporalPartialOwnership.possible_absent_iff
+#print axioms KAM.TemporalPartialOwnership.guaranteed_exact_iff
+#print axioms KAM.TemporalPartialOwnership.guaranteed_singleton_iff
+#print axioms KAM.TemporalPartialOwnership.possible_singleton_iff
+#print axioms KAM.TemporalPartialOwnership.guaranteed_ambiguous_iff
+#print axioms KAM.TemporalPartialOwnership.possible_ambiguous_iff
+#print axioms KAM.TemporalPartialOwnership.ambiguity_unresolved_iff
+#print axioms KAM.TemporalPartialOwnership.unresolved_owner_toggle
+#print axioms KAM.TemporalPartialOwnership.owner_set_unresolved_iff
+#print axioms KAM.TemporalPartialOwnership.absent_or_singleton_witness
+#print axioms KAM.TemporalPartialOwnership.one_to_two_relative_addition
+#print axioms KAM.TemporalPartialOwnership.guaranteed_relative_addition_iff
+#print axioms KAM.TemporalPartialOwnership.guaranteed_one_to_two_iff
+#print axioms KAM.TemporalPartialOwnership.unresolved_earlier_addition_counterexample

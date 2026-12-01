@@ -1,0 +1,87 @@
+{
+  "admission": {
+    "raw_cache": "Generated BF16 active key and value bit checks for batch 2,4,8 at prefix/suffix (63,31) and (257,257) against the original KVCache with repeated prefix. Exact offset and no branch spare buffer. For B=4 also compare to the ancestor one-shot cache directly.",
+    "reader": "The generated model warm outputs from both routes must agree bit for bit on every registered cell. Each timed paired and same-arm repeat must preserve raw A/B bits and choice/tie signs. Full scope remains generated if any cell is blocked."
+  },
+  "ancestor": {
+    "lowcopy_execution_lock_sha256": "ea6419b12a8299a0509cb17ae3a54c44b413d61c6ea71bbca32bd32b9da86abe",
+    "lowcopy_generated_fixture_sha256": "976be9a28709f52579c2443184d0bc7da66934f0640439584d93648fa3c3d26a",
+    "lowcopy_protocol_sha256": "6f19b638f52523addd8fa0a53f7df8c24e3ab73264d1a387f78ef8f65d8fe17a",
+    "lowcopy_source_sha256": "2511a89a218efe7671a3545dda034359c110f6b0f9f5187becd2a61ea8cead5b",
+    "lowcopy_timing_aggregate_sha256": "c4f7628d438089fcaa3c567f2e5b82dfa81636ca7e87f2cc2a3deefdf8a85d09"
+  },
+  "cells": [
+    {
+      "batch": 2,
+      "shared_tokens": 32,
+      "total_tokens": 128
+    },
+    {
+      "batch": 2,
+      "shared_tokens": 96,
+      "total_tokens": 128
+    },
+    {
+      "batch": 4,
+      "shared_tokens": 64,
+      "total_tokens": 128
+    },
+    {
+      "batch": 4,
+      "shared_tokens": 128,
+      "total_tokens": 512
+    },
+    {
+      "batch": 4,
+      "shared_tokens": 384,
+      "total_tokens": 512
+    },
+    {
+      "batch": 4,
+      "shared_tokens": 768,
+      "total_tokens": 1024
+    },
+    {
+      "batch": 8,
+      "shared_tokens": 256,
+      "total_tokens": 512
+    },
+    {
+      "batch": 8,
+      "shared_tokens": 384,
+      "total_tokens": 512
+    }
+  ],
+  "coordination": "Do not dispatch until parent confirms a clean window after its resumed transfer and SHA verification. Generated run only. No remote or protected data. Estimated below three minutes with the bounded eight cells.",
+  "input_recipe": {
+    "branch_lexical_seeds": [
+      " stone",
+      " cup",
+      " apple",
+      " bench",
+      " tree",
+      " mail",
+      " gold",
+      " rain"
+    ],
+    "construction": "Use the frozen tokenizer and fixed generated strings. Keep the original generated chat head and tail token slices. Fill each shared span to its exact stated length. The immediate branch token differs. Fill each generated suffix with a deterministic rotation of the fixed suffix token sequence. Both arms receive identical full token arrays. No padding in this uniform-length sweep; the full path still uses its unchanged batch API.",
+    "prompt_start_tokens_from_original_generated_chat": 16,
+    "shared_text": "A red lantern glowed above the silent courtyard. Another light flickered near the open gate. ",
+    "suffix_text": " The bells stopped before the morning train arrived. A clock on the wall marked the hour. ",
+    "tail_tokens_from_original_generated_chat": 12
+  },
+  "scope": "Generated ready-token inputs only, unquantized BF16 SmolLM2-1.7B-Instruct on the same local Apple GPU runtime. The inherited original one-shot code remains unchanged. A separate generalized cache extends its one-shot broadcast/concat construction to B=2,4,8.",
+  "study": "frozen-smollm2-generated-prefix-overlap-crossover-v1",
+  "timing": {
+    "arms": [
+      "full-batch",
+      "generic-one-shot"
+    ],
+    "deployment_observation": "Descriptive high-overlap consistency asks whether all cells with B>=4 and shared fraction at least 0.75 pass; additions selected before any result. No extrapolation to other devices, ragged lengths or training.",
+    "memory": "Use per-call MLX peak active increment relative to immediately pre-call active bytes. Record both peak and elapsed by block, one private model/runtime. No claim about process RSS or model inference outside this scope.",
+    "order_seed": 951031,
+    "paired_blocks": 6,
+    "practical_cell_gate": "Exact A/B bits in warm and all timed pairs, paired median elapsed <=0.90 of padded/full and at least five of six blocks under that bound, and paired median incremental peak <=1.25 of full. Also record cells that pass elapsed but miss memory.",
+    "preparation": "Warm all cells and validate raw cache/model parity before any timing. One randomized sweep of the eight cells in each block; randomize matched arm order per cell. The original timed closure includes input array construction, exact fresh prefix/suffix and cache append work, same A/B projection and synchronization/host return."
+  }
+}

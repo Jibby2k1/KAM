@@ -51,10 +51,10 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06 | Rank and causal replay checks complete | Task routing differentiated. Preferred-support deletion and bank disabling had small effects, including on the independent rotary copy and distant association panels. |
 | LD07 | Gate and warm-up interventions complete | Dense warm-up opened gradient access to more support rows. The causal bank-utility gate missed. |
 | LD08 | Exact stationary and mixed-skill probes complete | Predictive-Fisher directions were more sensitive than equal-size random directions in both readers. The task loss changes were small. |
-| LD09 | Interference and fixed-capacity isolation tested | The learned bank missed its original forgetting advantage. Exact value and optimizer-state freezing preserved a fixed generated read. Natural ownership is still in source qualification. |
+| LD09 | Interference and fixed-capacity isolation tested | The learned bank missed its original forgetting advantage. Exact value and optimizer-state freezing preserved a fixed generated read. A film title history audit qualifies a small recorded-ownership pilot. |
 | LD10 | Matched optimizer comparisons and fixed-read convergence completed | The RAdam interaction missed its criteria. Scoped Lean certificates explain route stability for monotone and oscillating fixed-read trajectories. |
 | LD11 | Ordering and positional comparisons complete | Replay reduced in-width loss for both readers. Rotary training restored width transfer on delayed copy. |
-| LD12 | Natural typed execution, source capacity and online backoff assessed | Exact typed lookup recovered qualified known addresses. Six signed source blocks qualify for paired revision construction. Temporal alias ambiguity and native end-to-end efficacy remain open. |
+| LD12 | Natural typed execution, source capacity and online backoff assessed | Exact typed lookup recovered qualified known addresses. Six signed source blocks qualify for paired revision construction. Four film title groups qualify for a typed temporal ambiguity pilot. Native end-to-end efficacy remains open. |
 | LD13 | Standard scores and independent systems checks recorded | Linear and eight-position dot passed on both corpora. Scoped exact retrieval optimizations reduce Metal cache-build and CPU ranking costs. The claim ledger tracks broader tests still needed. |
 
 | Experiment | Run identity | Decision |
@@ -233,6 +233,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E097 | Blinded human eRST marker diagnostic | Fixed marker rules solve 3/12 literal pairs and 0/5 fully masked pairs. All seven unchanged source controls preserve scores. |
 | LD05/LD13-E098 | Allocate only the appended MLX cache span | Fresh warmed quartets match every answer logit. Repetition-free append cuts incremental peak 40.6% and time 4.8% versus the previous prefix branch. |
 | LD05/LD13-E099 | Native and controlled English voice-source capacity | Natural GUM capacity is eight same-genre pairs versus twelve required. A separate witnessed controlled clause scan admits no transforms. |
+| LD05/LD13-E100 | Frozen SmolLM3 with explicit natural roles | Primary complete pooled accuracy rises from 0/48 generic to 31/48 explicit and 21/48 assignment. The explicit arm solves zero strict unpooled primary pairs. |
+| LD05/LD13-E101 | Retrospective test of fewer mirrored views | Best explicit two-view result is 30/48 versus 31/48 with four. The paired interval misses the five-point preservation rule. |
+| LD09/LD12-E102 | Recorded Wikidata history and partially observed ownership | Verify 28 dual projections. All three original complete groups miss strict one-to-two. Separate lineage evidence changes the apparent X one-to-two to one-to-three. |
+| LD09/LD12-E103 | Independent film title sources at two fixed dates | Four of five frozen groups qualify for typed recorded ownership. One remains unresolved. |
+| LD05/LD13-E104 | Scope bitwise and decision-level prefix parity separately | Generated batch-shape crossover fails raw-output admission. A fresh choice-only experiment preserves all logged decisions and clears three of six practical cells. |
+| LD05/LD13-E105 | Matched generated voice and event-role binding | Both-SiLU completes 48/48 long conflicting units per seed, affine 0/48. With the target record externally marked, key-SiLU alone suffices. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -265,6 +271,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E019 | Approximate training-span transfer | Lean isolates coefficient leverage from uncovered query error. Exact near-collinear fit changes can be arbitrarily small while an in-span test changes by one. |
 | LD10-E020 | Exact shared-prefix work and break-even | Lean computes causal and tokenwise work savings for ragged suffixes and proves least prefix threshold under fixed weighted costs and overhead. |
 
+
+| LD10-E021 | Partial temporal ownership across two cutoffs | Lean characterizes absence, singleton, ambiguity and exact membership change under admissible completions. |
+| LD10-E022 | Aligned two-by-two role and layout pooling | Lean verifies the interaction gate for two diagonals and constructs indistinguishable two-view inputs with opposite full means. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2140,11 +2149,11 @@ The bounded SciER and SciERC metadata checks leave their corpus provenance outsi
 
 ## Priorities after the FewRel and ranking results
 
-The matched FewRel comparison shifts LD05 toward the information in the relation and evidence representation. Preserving role and slot symmetry is an exact implementation property. Learning the correct orientation on a fresh relation family is the empirical bottleneck. The next frozen reader comparison measures how much a capable pretrained model can recover on the same selected source geometry. A different natural corpus must pass both provenance and type-control checks before it supports a broad replication.
+The matched FewRel comparison shifts LD05 toward the information in the relation and evidence representation. Preserving role and slot symmetry is an exact implementation property. Learning the correct orientation on a fresh relation family is the empirical bottleneck. Explicit role descriptions and four-view pooling recover substantial natural accuracy with frozen SmolLM3. An independent reader panel now tests how many views are needed. A different natural corpus still needs both provenance and type-control checks before supporting a broad replication.
 
 For LD13 systems work, keep singleton arithmetic where exact score order matters and parallelize complete requests before spending budget on standalone selectors. Batched arithmetic and cache reuse need separate numerical checks. The measured ranking improvement currently starts after query encoding and ends at ordered candidate IDs.
 
-For LD09–LD10 and LD12, prioritize inference-visible evidence ownership and verified changing source states. Generated control and convergence results specify conditions to measure. They leave uncontrolled ownership, shared wrong anchors, and real optimizer trajectories to independent experiments. [Current decisions and unresolved conditions](LEARNING_DYNAMICS_CLAIMS.md)
+For LD09–LD10 and LD12, prioritize inference-visible evidence ownership and verified changing source states. Generated control and convergence results specify conditions to measure. Recorded film title changes supply a small typed replay. Shared wrong anchors and real optimizer trajectories remain separate empirical questions. [Current decisions and unresolved conditions](LEARNING_DYNAMICS_CLAIMS.md)
 
 ## LD05/LD13-E092 · Separate frozen role accuracy from prefix reuse
 
@@ -2199,3 +2208,45 @@ For $B$ requests that share a $P$-token prefix, reusing it removes $(B-1)P(P+1)/
 The EWT release exposes annotated basic dependencies and labels the underlying text rights as mixed. The audit stops before opening its training body. The exact GUM source uses **59** separately licensed author training documents, disjoint from all 47 considered for eRST. In 2,881 sentences it finds **935** candidate active constructions and **47** explicit by-passives. Maximum disjoint capacity is **eight** same-genre pairs, **eleven** pooled, and **one** after requiring equal coarse noun types and excluding pronouns. The natural gate requires 12 same-genre pairs. [Official source and exact capacity](../../scripts/replay_inputs/english_voice_source/README.md)
 
 A separate controlled experiment excludes the 26-document union of the archived native witnesses. The remaining 33 articles supply **14** witnessed passives, yet none supplies the complete finite past active grammar with the required exact argument pattern. Of the six late exclusions, two lack a contiguous subject–verb–object core. Four have outside material attached to an admitted argument, so dropping it would change that argument. Generated positive and negative fixtures verify the exact transformation when its source hypotheses hold. No natural clause was transformed. [Controlled grammar and empty source receipt](../../scripts/replay_inputs/english_voice_controlled_source/README.md)
+
+## LD05/LD13-E100 · Use explicit role phrasing with a frozen larger reader
+
+Pin original BF16 SmolLM3-3B, then use its official chat template with thinking disabled and score the same literal one-token A/B choices. No fitting occurs. On the fixed ten generated pairs, generic, explicit role and complete assignment give **0/10**, **10/10** and **6/10**, clearing the registered capability gate. This gate qualifies the frozen reader. Model scale, architecture, pretraining and template differ from the SmolLM2 check. [Model pins, protocol and fixed outputs](../../scripts/replay_inputs/fewrel_smollm3_role_replication/README.md)
+
+Open 64 new natural opposite-order pairs, 16 per family, after the generated gate. In the primary creation, institution and place families, generic gives **0/48**, explicit role **31/48** and complete assignment **21/48**, using four aligned views per source. The explicit-vs-generic paired gap is **+64.58 points [52.08, 77.08]** conditional on the three fixed families. Explicit gives **15/16**, **8/16** and **8/16** by family and **12/16** in secondary kinship. Requiring each individual view correct leaves **0/48** generic and explicit, and **5/48** assignment. The within-reader intervention improves pooled decisions. Single-view generalization and any architectural advantage remain open. [Sealed natural aggregate](../../results/general_benchmarks_evidence_loss/ld-fewrel-smollm3-role-natural.json)
+
+## LD05/LD13-E101 · Check two-view reductions on sealed reader outputs
+
+Compare all six two-view averages with the adjacent four-view reference on the same larger-reader scores. For explicit role phrasing, opposing roles with the earlier physical span listed second give **30/48** against **31/48** with four. The paired gap is **−2.08 points [−16.67, +12.50]**. No explicit two-view option clears the registered five-point lower bound. The retrospective subset uses logits from the existing four-view forward, and an independent real batch-size test has separate eligibility. [View protocol and aggregate](../../results/general_benchmarks_evidence_loss/ld-fewrel-smollm3-role-views.json)
+
+## LD09/LD12-E102 · Verify recorded alias ownership from pinned Wikidata revisions
+
+Resolve **16** exact titles in five fixed rosters, with **29/32** cutoff slots containing publisher metadata. One Action API serialization differs from the nominal content digest. Switch to agreement between the exact revision in the Action API and revision-keyed EntityData, preserving the SHA1 metadata, timestamps, and separate response digests. The English label and alias projections agree on all **28** selected snapshots. None of the **three** complete primary rosters meets the strict one-to-two change and disjoint stable-control gate. [Source records and offline count verification](../../scripts/replay_inputs/wikidata_recorded_alias_ownership/README.md#five-original-identity-groups)
+
+A separate chronology check uses the public parent-zero revision and bounded public history logs to qualify three earlier slots as before first recorded revision. In the X roster the apparent one-to-two change on an incomplete roster becomes **one-to-three** when the additional pinned late entity is included. A disjoint stable singleton is present. This sensitivity leaves the original decision intact and measures recorded source states at the chosen cutoffs. [Exact count transitions](../../scripts/replay_inputs/wikidata_recorded_alias_ownership/audited-v1/owner-growth-counts.json)
+
+## LD09/LD12-E103 · Qualify an independent film title history pilot
+
+Freeze five film groups and 15 exact title mappings disjoint from the first roster, with fixed cutoffs in 2014 and 2024. Compare **20** verified dual snapshots across four complete groups. In each of the four, one shared English title goes from one to two recorded owners, retains the old owner and has a disjoint stable singleton control. Canonical English labels alone give the same qualifying count. The fifth group stays unresolved and has no opened historical body in this experiment. Four groups clear the two-group floor for a small typed chronological replay. The measured scope is English Wikidata membership inside each roster. Natural untyped requests and global alias completeness are still open. [Frozen protocol and qualification](../../scripts/replay_inputs/wikidata_recorded_alias_ownership/README.md#independent-film-title-groups)
+
+## LD05/LD13-E104 · Separate bitwise from decision-level prefill crossover
+
+In the frozen eight-cell generated prefix study, **1,089,536** audited BF16 cache values are exact while only **40/72** answer logits match full padded prefill. All A/B decisions and ties agree. The raw-logit admission gate stops timing. A three-way check confirms **72/72** matching logits between stock prefix reuse and one-shot append in both runs. Full padded prefill again matches **40/72** in each run. This localizes the observed differences to the full-versus-prefix comparison. [Bitwise admission](../../scripts/replay_inputs/fewrel_native_prefix_crossover/README.md) · [Three-way replay](../../scripts/replay_inputs/fewrel_native_prefix_localize/README.md)
+
+A separate fresh six-cell generated comparison registers decision parity, wall time and peak memory. The one-shot route preserves all **168** timed choices and ties while **126/336** individual answer logits change. Three of six cells pass both timing and peak rules. At batch four and width 384, a 75% prefix uses **0.517×** elapsed and **1.078×** peak versus padded prefill. At batch eight and width 640, the 75% prefix uses **0.344×** elapsed and **2.311×** peak, which misses the memory gate. This is a shape-specific comparison for generated prompts on one M5. The broad crossover gate misses. [Synchronized wall time and peak by cell](../../scripts/replay_inputs/fewrel_native_prefix_choice_timing/README.md)
+
+## LD10-E021 · Verify what unresolved ownership allows
+
+Lean treats every completion between the definite owner set and the union with admissible unresolved owners as feasible. A guaranteed absence needs an empty upper set, a guaranteed specific singleton needs that owner definite and no unknowns, and a guaranteed collision needs at least two definite owners. If a later owner was an admissible unresolved member earlier, the same observations can support an actual addition and an already-present alternative. This is exact finite reasoning relative to the declared source roster. [Twenty Lean statements and compiler audit](../../scripts/replay_inputs/temporal_partial_ownership/README.md)
+
+## LD10-E022 · Verify the effect of dropping two role and layout views
+
+Split four orientation-aligned margins into the mean, two main effects, and their interaction. Lean verifies that the two diagonal averages remove both main effects and retain the interaction with opposite signs. Both diagonals preserve a strictly positive full mean exactly when the interaction magnitude is smaller than that mean. A one-axis mirror retains its other main effect. An unrestricted quartet has indistinguishable observations with opposite full means for any fixed pair, even if the second cell is picked deterministically from the first margin alone. [Eleven Lean statements and compiler audit](../../scripts/replay_inputs/role_layout_pooling/README.md)
+
+## LD05/LD13-E105 · Separate voice conditioning from key-conditioned noise rejection
+
+A generated fixture crosses active and explicit by-passive forms, complementary roles, candidate layouts, two lengths and neutral versus reversed-role filler. Across **176** base events, a separate text parser recovers **5,632/5,632** labels and rejects four malformed controls. Train, development and transfer hold different names, verb forms and outer templates. The grammar and coarse operator features are fixed across splits. [Generated source and independent oracle](../../scripts/replay_inputs/generated_voice_binding/README.md)
+
+Fit a matched Q/K activation factorial with **384** parameters, **32,768** row exposures and five paired seeds for each of the full and externally marked views. The full both-SiLU arm solves **48/48** complete long conflicting units per seed versus **0/48** affine, **+100 points [100, 100]** in conditional unit and verb-cluster resampling. Key-only SiLU solves the neutral panels and misses all strict conflicting units. On the externally marked record it solves all four conditions. Query-only SiLU and the fixed-order baseline miss every strict panel. The order baseline has 50% individual row accuracy. [Matched fits and raw metric definitions](../../scripts/replay_inputs/generated_voice_matched_pilot/README.md)
+
+The representation supplies printed event-key equality and shares the voice cues between two candidate records. An affine key projection cancels those shared cues when subtracting candidates. An affine query also lacks a key-dependent role slope in the additive full-view score. This is a controlled feature integration result. Transfer of the frozen operators to other noise structures and recovery of the supplied features from native text need separate experiments.

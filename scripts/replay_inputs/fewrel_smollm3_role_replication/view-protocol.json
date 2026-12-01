@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "Retrospective breakdown of the already scored SmolLM3 natural role-phrase comparison. Only subsets of previously measured views are used, with no refits or backbones added.",
+  "primary": "Within each natural sentence orient each A/B logit gap toward earlier-span-as-subject. Assess all 4 single views, each of the 6 equal two-view averages and the existing four-view average. Correct means a strictly positive gold-aligned gap. Strict paired exact match requires both opposite-order source sentences correct.",
+  "views": "The requested semantic role and whether the earlier span appears first in the choices are inference-visible. The primary three relation families have equal weight and independent source pairs are resampled within family. Report all two-view contrasts, nominal individual intervals, and exact assignments duplicated across equivalent role combinations separately.",
+  "timing_boundary": "Report actual number of scored prompt presentations and maximum retained token lengths from the prior scorer, without inferring a physical latency advantage. Changed batch shape needs new score parity and timing.",
+  "retention_diagnostic": "A two-view alternative qualifies for independent replication if its reused-panel strict pair point gap versus four views is at least -5 points and the lower paired interval is at least -5 points. Never treat a chosen arm here as independent confirmation.",
+  "mechanism": "Compute exact four-point average plus absolute role, layout and interaction magnitudes after identity alignment. Compare one-axis and diagonal pair geometry."
+}

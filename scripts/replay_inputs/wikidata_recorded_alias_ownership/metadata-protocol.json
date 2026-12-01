@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source": "Wikidata structured main-namespace entity histories, CC0",
+  "licensing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "api_docs": "https://www.mediawiki.org/wiki/API:Revisions",
+  "api": "https://www.wikidata.org/w/api.php",
+  "question": "Do predefined historical identity groups admit authentic changes in shared English label or alias ownership across fixed Wikidata snapshot cutoffs?",
+  "groups": [
+    {"id":"macedonia","titles":["North Macedonia","Macedonia (region)","Macedonia (Greece)"],"cutoffs":["2018-01-01T00:00:00Z","2020-07-01T00:00:00Z"]},
+    {"id":"meta","titles":["Meta Platforms","Facebook","Meta Quest"],"cutoffs":["2020-01-01T00:00:00Z","2023-01-01T00:00:00Z"]},
+    {"id":"x","titles":["X (social network)","Twitter, Inc.","X Corp.","X"],"cutoffs":["2022-01-01T00:00:00Z","2025-01-01T00:00:00Z"]},
+    {"id":"turkey","titles":["Turkey","Turkey (bird)","Wild turkey"],"cutoffs":["2020-01-01T00:00:00Z","2024-01-01T00:00:00Z"]},
+    {"id":"charlotte","titles":["Charlotte Hornets","New Orleans Pelicans","New Orleans Saints"],"cutoffs":["2013-07-01T00:00:00Z","2016-01-01T00:00:00Z"]}
+  ],
+  "requests": {
+    "user_agent":"KAMResearch/1.0 (+https://github.com/Jibby2k1/KAM)",
+    "fixed_redirect_policy":"Accept only exact canonical enwiki sitelink spelling with underscore/space normalization, a stable main-namespace QID, and no duplicated mapped QID across the roster.",
+    "metadata_only": "One batched title mapping. Then one latest on-or-before revision metadata query per fixed cutoff and admitted QID. Request IDs, timestamp, size and SHA1, with no user, comment, or text.",
+    "max_requests":33,
+    "source_size_ceiling_bytes":1500000,
+    "request_timeout_seconds":12,
+    "maxlag":5,
+    "network":"Serial native Wikidata API requests. Stop on auth/access rejection, rate-limit, maxlag, or transport rather than change routing. Keep unavailable identities and revisions unresolved."
+  },
+  "publication_clock": "Use exact timestamps as recorded revision order and snapshot metadata. Do not equate them to independently observed historical first-public network availability.",
+  "body_rule": "No entity content in this step. If a subsequent bounded body scope is qualified, check exact QID and revision digest and inspect only English label/aliases. Unresolved versions never stand for absence.",
+  "next_gate": "Require at least three independently titled groups with all admitted snapshot revisions available before a larger body study. Report separately complete originally scoped groups and groups after any unavailable entries; narrower scopes cannot silently replace the primary.",
+  "intended_lexical_scope": "Match ownership only within frozen entity candidate groups. Main-to-alias change, unambiguous-to-ambiguous association and stable controls need separate explicit signals. No global title-uniqueness or earliest-public claims."
+}

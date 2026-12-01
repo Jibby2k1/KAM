@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "purpose": "Independent groups with a familiar title reused by different film records, and stable disjoint film controls. Scope English recorded Wikidata ownership, not global lookup or real release visibility.",
+  "source": "Public Wikidata exact entity revisions in the CC0 structured main namespace",
+  "api": "https://www.wikidata.org/w/api.php",
+  "groups": [
+    {"id":"dune","titles":["Dune (1984 film)","Dune (2021 film)","The Fly (1986 film)"],"cutoffs":["2014-01-01T00:00:00Z","2024-01-01T00:00:00Z"]},
+    {"id":"mulan","titles":["Mulan (1998 film)","Mulan (2020 film)","Pocahontas (1995 film)"],"cutoffs":["2014-01-01T00:00:00Z","2024-01-01T00:00:00Z"]},
+    {"id":"west_side_story","titles":["West Side Story (1961 film)","West Side Story (2021 film)","Fiddler on the Roof (film)"],"cutoffs":["2014-01-01T00:00:00Z","2024-01-01T00:00:00Z"]},
+    {"id":"it","titles":["It (miniseries)","It (2017 film)","Misery (film)"],"cutoffs":["2014-01-01T00:00:00Z","2024-01-01T00:00:00Z"]},
+    {"id":"aladdin","titles":["Aladdin (1992 Disney film)","Aladdin (2019 film)","Hercules (1997 film)"],"cutoffs":["2014-01-01T00:00:00Z","2024-01-01T00:00:00Z"]}
+  ],
+  "requests": {"user_agent":"KAMResearch/1.0 (+https://github.com/Jibby2k1/KAM)","request_timeout_seconds":12,
+               "maxlag":5,"source_size_ceiling_bytes":1500000,"mapping_and_cutoff_request_cap":31,
+               "lineage_request_cap":10,"historical_projection_request_cap":60},
+  "accepted_versions": "Exact current canonical title and unique mainland QID. Each cutoff has a verified available revision or dates strictly before the first available parent-zero revision with complete visible nonconflicting lineage. Verify available revisions' English label and aliases through both of the original study's official interfaces. An unresolved entry stays unresolved.",
+  "reference_types": "Treat exact normalized English ownership as label-inclusive dictionary inside each fixed group. Require one retained old owner and exactly one new owner, and a stable single owner disjoint from both. Compare separately labels-only and all observed cardinality changes.",
+  "gate": "Require at least two independent qualifying three-entity groups to begin a typed executable revision retrieval pilot. A matched qualifying temporal transition says nothing about global English alias uniqueness or human timeline availability.",
+  "source_independence": "No QIDs from the original five corporate/geographic title groups are admitted. No scoring or language-model test. Release only source pins, verification code, and counts."
+}

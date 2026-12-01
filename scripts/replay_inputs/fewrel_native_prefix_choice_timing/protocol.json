@@ -1,0 +1,40 @@
+{
+  "study": "frozen-smollm2-generated-choice-exact-prefix-timing-v1",
+  "scope": "Ready-token generated A/B choice with an explicitly separate tie result. Compare warm full-batch and general one-shot prefix on the same pinned offline BF16 SmolLM2 and Apple MLX runtime. No natural prompts, identities, labels, outcomes, training, transfer or remote job.",
+  "dependencies": {
+    "aggregate.json": "f888fe62751835656397dc9744a482ec11107eddb41b40a3bedfcdba025d11e2",
+    "execution-lock.json": "58ee5513c5fa4d9ffb54035816ca12131c9d191bb12925412b833d77c7114fc2",
+    "localize.py": "378e1f3d60952d58625dde71e273806857035a149a9eae9ea75f18e8b64befe9"
+  },
+  "cells": [
+    {"batch": 2, "shared_tokens": 48, "total_tokens": 192},
+    {"batch": 2, "shared_tokens": 144, "total_tokens": 192},
+    {"batch": 4, "shared_tokens": 192, "total_tokens": 384},
+    {"batch": 4, "shared_tokens": 288, "total_tokens": 384},
+    {"batch": 8, "shared_tokens": 320, "total_tokens": 640},
+    {"batch": 8, "shared_tokens": 480, "total_tokens": 640}
+  ],
+  "input_recipe": {
+    "branch_lexical_seeds": [" blue", " white", " yellow", " black", " green", " purple", " orange", " pink"],
+    "prompt_start_tokens_from_original_generated_chat": 16,
+    "tail_tokens_from_original_generated_chat": 12,
+    "shared_text": "A cart rolled quietly past the orchard. The road curved down toward a wide wooden bridge. ",
+    "suffix_text": " The caretaker wrote the date on a clean page. A folded map lay beside a half-empty jar. ",
+    "construction": "Use the immutable token-panel function on these new generated strings with each registered exact geometry. Both arms get the same ready-token arrays. Source and older shapes remain unchanged."
+  },
+  "admission": {
+    "same_input": "Verify two independent warm calls per route on every case, and repeat the inherited raw BF16 key/value, position, and active capacity fixture before timing. A changed choice or tie anywhere stops all six timing cells. Raw A/B bits are an independent diagnostic and do not enter this decision-only scope.",
+    "timed_output": "Every paired timed wrap and each route versus its own warm result must preserve all float32 A/B margin signs including exact zero. Record raw uint32 bit changes, max A/B logit and margin deltas, minimum reference margin and tie/choice counts outside timed scopes. Keep the earlier raw-bit admission failure intact.",
+    "limits": "No application-level claim about probability, likelihood, calibration, returned logits as exact floats, generation, or contexts outside these shapes."
+  },
+  "timing": {
+    "arms": ["full-batch", "generic-one-shot"],
+    "order_seed": 741926,
+    "paired_blocks": 6,
+    "memory_ratio_ceiling": 1.25,
+    "time_ratio_ceiling": 0.90,
+    "minimum_blocks_with_required_saving": 5,
+    "scope": "Single offline process and warmed model, randomly permuted cells and arm order by block. Same inherited timed closure includes host ready-token to device array construction, fresh attention and cache allocation, prefix/suffix and storage work, readout and synchronized host return. Model load, tokenization, warm calls and fidelity auditing excluded. Memory is each call's MLX active peak minus pre-call active bytes.",
+    "decision": "A cell passes only if the warm and all timed versus warm/paired A/B signs tie exactly, median paired wall ratio is at most 0.90 with at least five of six blocks at or below 0.90, and median paired incremental MLX peak ratio is at most 1.25. Report all shapes and high-overlap subset (shared fraction exactly 75%) separately. Any violation of decision exactness disqualifies a global decision-only recommendation even if other cells pass."
+  }
+}

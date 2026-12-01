@@ -1,0 +1,24 @@
+{
+  "ancestor_files": {
+    "aggregate.json": "7d1775b3c09492afb8bf931a3297dbf7428517bed200d0c816c56a14815e8d19",
+    "crossover.py": "5a9cb622515ec4b6c7b3186d87d0bcef661625ae2030780af788290f6699334e",
+    "execution-lock.json": "ae357f4b56ef422238958ef7670c90717398769a10309f5302fa3d12acc8b57c",
+    "protocol.json": "31a298777bc115f43f2a5c89f9b5ba21441e12af27b043d55889d89dfdca7a5e"
+  },
+  "arms": {
+    "batch4_native_reference": "Independently run the unchanged B=4 ancestor repeated-prefix and one-shot entry points. Compare their raw A/B outputs against their generalized counterparts.",
+    "full": "Unchanged native reader padded full batch and last-hidden A/B projection.",
+    "oneshot": "Unchanged generalized one-shot broadcast and active concat from the stopped crossover program.",
+    "repeat": "Exactly the single-row shared prefill algorithm with original per-layer positions, generalized mx.repeat using batch 2/4/8, and stock stepped MLX KVCache suffix updates."
+  },
+  "input": "Use the eight exact registered generated ready-token cells and original tokenizer recipe. Require that full-vs-one-shot readout bit counts reproduce the stopped ancestor admission. Zero natural sources, labels, predictions, timing or training calls.",
+  "measure": {
+    "decision_gate": "Zero choice or tie changes across all route comparisons, repetition checks and independent B=4 ancestor branches. Propose a separate prospectively frozen generated timing panel only if decision exactness passes; raw logit equality remains an explicit numerical diagnostic, and the prior strict bit-admission failure remains in force.",
+    "per_cell": "Report matching raw FP32 A/B element counts, maximum absolute A/B-logit difference, maximum absolute margin difference, minimum absolute reference margin, ties in both arms, tie status changes, incompatible non-tied choices and all choice-or-tie changes. Logits and margins are never exported individually.",
+    "primary_attribution": "If full-vs-repeat differs while repeat-vs-one-shot is bit-identical, the observed logit changes are already present in the shared prefill and suffix execution with stock storage. If repeat-vs-one-shot differs, report a storage-associated numerical effect in that cell. This compares whole paths and does not claim a specific arithmetic suboperation.",
+    "repetitions": 2,
+    "validation": "Reconfirm the original generated BF16 logical cache boundary fixtures. Measure no wall time or memory. Repeated same-arm outputs checked for stability. Decision signs use the original float32 difference; distance diagnostics use float64 on those same two float32 values."
+  },
+  "resource": "Only local offline pinned BF16 SmolLM2 and exact MLX implementation. Dispatch only upon explicit parent clearance after the separate model scores.",
+  "study": "frozen-mlx-prefix-storage-versus-shared-prefill-localization-v1"
+}
