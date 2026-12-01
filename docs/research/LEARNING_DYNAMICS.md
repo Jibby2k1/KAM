@@ -284,6 +284,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD01/LD07-E141 | Separate finite normalization and correlated neighbors | Virtual support passes 64 population checks and misses all empirical boundary-rescue and direction gates. Direct completion remains exact. |
 | LD06/LD12-E142 | Build a frozen issuer-cutoff comparison for wind and support | The exact oracle reproduces all 928 views, including 864 held-out views across eight blocks. |
 | LD06/LD12/LD13-E143 | Score frozen readers on issuance changes | All eight frozen readers get 0/27 changed strict joint. The typed reference gets 27/27 changed and 27/27 stable; stable values alone can remain correct. |
+| LD13-E145 | Check article disjointness of the official TabFact Test-small split | The 298 tables are table-ID disjoint. Metadata shows 143 shared article keys with publisher train or validation and 17 missing article bindings. The page-disjoint experiment stops at metadata. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -2582,3 +2583,7 @@ All **seven** frozen Llama configurations and SmolLM3 get **0/27** strict joint 
 ## LD10-E034 · Find the minimum shared exact-support shortlist
 
 Fix a finite panel of typed key/cutoff queries and a total record priority. With unchanged row identities and metadata, one subset of original rows preserves all exact as-of winners if and only if it contains the union of the distinct reference winners. That union is the unique minimum. Absence is preserved under any subset. For chronological priority, use recorded issuer time and a deterministic tie key. This cardinality bound concerns a shortlist shared before the query is known. A generated finite check covers **31,104** cases and exhibits a panel requiring **four** support rows and only **three** rows to preserve numeric values. [Twelve Lean declarations and finite check](../../scripts/replay_inputs/temporal_cutoff_shortlist_lean/README.md)
+
+## LD13-E145 · Check article independence in TabFact Test-small
+
+The fixed publisher Test-small panel contains **298** author-test tables with disjoint table IDs from their train and validation sets. Those other splits share **143** known article keys with the panel, representing **149** tables. Seventeen panel tables lack a mapped article. The page-disjoint full-panel gate fails before opening table text or labels. If standard accuracy is measured later, preserve the author roster, then report article-disjoint transfer as a separate comparison. [Publisher metadata and independent count](../../scripts/replay_inputs/tabfact_testsmall_article_audit/README.md)
