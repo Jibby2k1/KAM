@@ -1,0 +1,40 @@
+{
+  "study": "E184 BLS CES national early-revision source metadata",
+  "type": "National Current Employment Statistics, all employees, not seasonally adjusted, monthly level, exact three-digit NAICS 2022 industry ID, no parent/child/alias/public-private mixtures",
+  "zone": "America/New_York",
+  "clock_wall": "08:30",
+  "target_month_birth_chains": {
+    "development": {
+      "predecessor": ["2023-03", "2023-04-07"],
+      "publication_chain": [["2023-04","2023-05-05"],["2023-05","2023-06-02"],["2023-06","2023-07-07"],["2023-07","2023-08-04"],["2023-08","2023-09-01"]]
+    },
+    "held": {
+      "predecessor": ["2025-03", "2025-04-04"],
+      "publication_chain": [["2025-04","2025-05-02"],["2025-05","2025-06-06"],["2025-06","2025-07-03"],["2025-07","2025-08-01"],["2025-08","2025-09-05"]]
+    }
+  },
+  "target_reference_months_per_panel": 3,
+  "following_releases_per_case": 2,
+  "exact_disjoint_groups_per_phase": 16,
+  "stable_and_first_revised_case_floor_per_class_per_phase": 16,
+  "eligible_industries_per_class_floor": 4,
+  "eligible_distinct_boundaries_per_class_floor": 2,
+  "group_order_domain": "kam-e184-bls-ces-naics2022-nsa-all-employees-v1",
+  "licensed_routes": {
+    "revision_policy": "https://www.bls.gov/web/empsit/cesfaq.htm",
+    "vintage_landing": "https://www.bls.gov/web/empsit/cesvininfo.htm",
+    "published_notice_index": "https://www.bls.gov/bls/news-release/empsit.htm",
+    "publication_schedule_index": "https://www.bls.gov/ces/publications/news-release-schedule.htm",
+    "historical_release_calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+    "industry_mapping": "https://www.bls.gov/ces/naics/naics-2022.htm",
+    "flat_file_metadata_docs": "https://download.bls.gov/pub/time.series/ce/ce.txt",
+    "flat_file_industry_metadata": "https://download.bls.gov/pub/time.series/ce/ce.industry",
+    "flat_file_series_metadata": "https://download.bls.gov/pub/time.series/ce/ce.series",
+    "restricted_native_archive_href_already_403": "https://www.bls.gov/web/empsit/cesvinall.zip"
+  },
+  "allowed_follow_links": "Only publisher-linked official schedule, documentation, plain classification dictionaries, and a genuinely distinct officially advertised archive metadata descriptor. Do not fetch individual linked releases' tables or numeric observations. One vendor-metadata attempt per new route and no archive-zip fetch, query change, mirror, authentication, CDN variant, protocol variant, or another tool to obtain the denied object.",
+  "exact_historical_clock_rule": "Require matching publisher-scheduled date/time and independently dated archived publication identity for each boundary. Mark unresolved when these are only expected. Do not infer first causality through archive bypass or numeric observation metadata.",
+  "caps": {"official_metadata_requests": 28, "total_raw_metadata_bytes": 5500000, "per_metadata_response_max_bytes": 1750000, "minimum_request_spacing_seconds": 1, "timeout_seconds": 20},
+  "numeric_vintage_observation_requests": 0,
+  "hpg_jobs": 0
+}

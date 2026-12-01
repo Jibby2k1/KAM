@@ -2786,3 +2786,15 @@ The eight-dimensional conditioning trial stops when fresh native route features 
 ## LD00/LD10-E044 · Verify a position-preserving compact causal carrier
 
 The exact ordered list of admissible predecessor states matches each full masked query after removing invisible rows. Keeping absolute position IDs and the same pointwise row kernel yields visible layer equality at every finite depth. An explicit example with a removed middle row changes the relative lag when the retained rows are renumbered. Ten Lean statements and **10,480** ordered generated predecessor checks verify the stated model. GPU accumulation and execution shape require measurements. [Fixed-mask compaction proof](../../scripts/replay_inputs/causal_visible_compaction_lean/README.md)
+
+## LD00/LD10-E182 · Admit physical compaction on the actual BF16 model
+
+A tiny Llama fixture with the KAM and dot operators passes the generated layout checks on CPU. On HPG, the first untouched Llama checkpoint stops on the compound fixed word-NLL and greedy admission check for physical compaction. Job **53740482** ends at **0:23** before native scoring. The receipt does not distinguish the two checks. Keep the exact Lean guarantee scoped to a shared layer function and trace actual GPU stages before evaluating end-to-end speed. [Locked layout, eligibility test and scheduler receipt](../../scripts/replay_inputs/lambada_compaction_admission/README.md)
+
+## LD02/LD09/LD12-E183 · Solve the matched global readouts to certified precision
+
+Each 32-weight readout keeps stock logits and learns a global correction from independent generated episodes on four-dimensional routed or dense features. All six fits reach a maximum gradient norm of **3.63 × 10⁻¹⁰** and an objective gap bound of **6.61 × 10⁻¹⁶** under the registered strong convexity. Over **128** fresh paired episodes, route minus dense expected NLL is **+0.00544 [−0.01788, +0.03273]** in the early window and **+0.01609 [−0.00246, +0.03415]** for retention. Both readouts improve on stock. The dense lead and two-window equivalence both miss their gates. These supervised global fits and earlier online estimates answer different optimization questions. Test whether a frozen learned initialization helps the same causal episode-local rule on fresh histories. [Independent certificates, uncertainty and exact-count reference](../../scripts/replay_inputs/decoder_global_readout/README.md)
+
+## LD06/LD12-E184 · Check official BLS vintage metadata access
+
+The publisher describes three-digit non-seasonally adjusted histories in one vintage archive. The locked access check returns HTTP 403 from all eight metadata routes, and previously available public material binds only part of the history. Source qualification stops before accessing native values. An independent Federal Reserve release archive supplies a candidate with separately attested calendars for all ten intended release dates. The detailed series and revision opportunity framework still require verification. [BLS source check and separate Federal Reserve proposal](../../scripts/replay_inputs/ces_bls_revision_source/README.md)
