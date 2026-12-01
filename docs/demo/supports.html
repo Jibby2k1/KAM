@@ -110,6 +110,19 @@
       <p>Imagine approximating a desired correction with a point on the highlighted line above. Drop a perpendicular from the desired point to the line. The distance to that foot is the part of the error every point on the line must keep.</p>
       <p>Across 12 fitted Llama adapter sites, the best three-dimensional approximations retained 74–94% of a learned linear map’s squared norm. The spans selected by the learned bank on WikiText and GovReport retained 15–23%. A separate intervention found that keeping eight singular directions preserved the 512-token natural-panel loss within 0.01 nats. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#kams-selected-value-spans-capture-little-of-the-fitted-correction">Matched span experiment</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LearningDynamics.lean">Lean projection bound</a>.</p>
     </section>
+    <section id="corpus-perplexity">
+      <h2>How much quality survives compression?</h2>
+      <p>Perplexity is the exponential of average next-token loss. Lower values assign more probability to the recorded next tokens. Each reader below uses the same 8K windows and causal Llama backbone.</p>
+      <table class="score-table">
+        <caption>Full 8K benchmark perplexity</caption>
+        <thead><tr><th scope="col">Corpus</th><th scope="col">Fixed KAM</th><th scope="col">Full dot</th><th scope="col">Linear</th><th scope="col">Rank eight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">WikiText-103</th><td>6.569</td><td>6.491</td><td>6.430</td><td>6.449</td></tr>
+          <tr><th scope="row">GovReport</th><td>6.101</td><td>6.140</td><td>6.097</td><td>6.116</td></tr>
+        </tbody>
+      </table>
+      <p>Rank eight keeps 12.1% of the adapter weights. The paired loss rises by about 0.003 nats per token on each corpus. Because Llama still runs the full backbone, the measured wall-time change stays below 0.1% on both GPU families. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#local-controls-on-full-benchmarks">Full benchmark scorecard</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#rank-eight-weight-savings-leave-full-model-prefill-nearly-unchanged">Paired timing</a>.</p>
+    </section>
     <section id="measured-supports">
       <h2>Do the learned supports matter after fitting?</h2>
       <p>In the fitted Llama adapter, each token selects four of 256 fixed keys. Training learns the value at each address. Moving those values to different addresses raised perplexity on both sets of 4K windows. Giving the four selected values equal weight also hurt.</p>
@@ -129,6 +142,7 @@
       <a href="#support-lab">Support routing lab</a>
       <a href="#support-rank">Directions of the support read</a>
       <a href="#span-alignment">Alignment with the correction</a>
+      <a href="#corpus-perplexity">Quality after compression</a>
       <a href="#measured-supports">Measured support ablations</a>
     </nav>
   </aside>
