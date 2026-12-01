@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "frozen_utc": "2026-12-01T17:30:00Z",
+  "source": {
+    "repository": "thunlp/FewRel",
+    "publisher_licence": "CC-BY-SA-4.0",
+    "license_url": "https://thunlp.github.io/1/fewrel1.html",
+    "paper": "https://aclanthology.org/D18-1514/",
+    "split": "data/train_wiki.json",
+    "metadata": "data/pid2name.json",
+    "maximum_training_bytes": 16000000,
+    "maximum_metadata_bytes": 80000
+  },
+  "fixed_roles": {
+    "birth_death": {"P19": ["person born", "birth place"], "P20": ["person deceased", "death place"], "P119": ["person buried", "burial place"]},
+    "kinship": {"P22": ["child", "father"], "P25": ["child", "mother"], "P40": ["parent", "child"]},
+    "creation": {"P50": ["written work", "author"], "P57": ["film", "director"], "P86": ["music or composition", "composer"], "P170": ["creative work", "creator"], "P112": ["founded organization", "founder"]},
+    "place": {"P17": ["entity located", "country"], "P131": ["entity located", "containing administrative territory"], "P150": ["containing administrative territory", "contained administrative territory"], "P276": ["entity or event", "location"], "P495": ["work or product", "country of origin"]},
+    "institution": {"P108": ["employee", "employer"], "P69": ["alumnus", "institution attended"], "P463": ["member", "organization"], "P159": ["organization", "headquarters location"], "P127": ["owned entity", "owner"]}
+  },
+  "admission": {
+    "published_positive_label": "Keep only a publisher training sentence with a relation on the fixed allowlist. Its label defines the intended annotation orientation; it need not prove the negation of the reversed world claim.",
+    "span": "Both explicitly annotated entity spans must be single contiguous nonintersecting mentions. Rejoined span tokens and annotation text must match after Unicode NFKC, case folding and removing nonalphanumerics. Neither endpoint code may occur again as an exact normalized contiguous token phrase in the visible sentence.",
+    "candidate_store": "Both spans; anonymized endpoint symbols assigned independent of relation labels. Preserve the original sentence and separately count order and equally sized mention cells. One question requests the subject role and one requests the object role, with duplicated candidate layout reversal.",
+    "family_disjoint": "At most one accepted source row per two entity IDs and exact normalized sentence fingerprint within the joint selection. No article provenance exists in this file; grammatical and near-duplicate dependence remain.",
+    "balance": "Per relation, greedily accept opposite-order pairs, using a fixed hash order before viewing aggregated counts. Require a pair's endpoints and sentence fingerprints to be disjoint from each other and every accepted row. Report cap before this rule separately.",
+    "minimum": "At least three independent relation families with at least two present properties and 12 accepted opposite-order pairs each. Report family rows, pool and rejection counts, and width-equated counts independently. No relation held-out scoring in this preflight."
+  },
+  "outputs": "Public aggregate counts, source hashes, and replay code only; no quotations, row IDs, names, annotation payload, official validation or test examples, or reader outcomes."
+}

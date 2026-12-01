@@ -216,6 +216,10 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD10-E080 | Grouped and repeated anchor calibration | Four observations give 96.51% complete family containment and 84.19% nominal acceptance. A shared wrong anchor gives 20.61% errors among acceptances. |
 | LD13-E081 | Exact Mathlib proof-premise source assembly | The follow-up supplies 23 role-disjoint eight-candidate banks across three files. One file has only two and misses the three-per-family gate. |
 | LD05/LD13-E082 | Metal anchor certificate with returned decisions | The largest device-ready 64-dimensional cell is 29.9% faster. Host-ready Metal loses at every tested shape. Both complete paths miss the gate. |
+| LD05/LD13-E083 | Exact ordered partial ranking on HiPerGator AMD | All 1,494 generated results match. The fused ranking stage saves 90.14–90.95% against full sorting on the two generated batches. |
+| LD13-E084 | Blinded Mathlib statement retrieval pilot | Both lexical baselines give 10/19 at rank one and 15/19 at rank three. Scores are descriptive across two source files. A new three-file geometry check again misses the per-file floor. |
+| LD12-E085 | Older Mathlib tag-order alias source | The three fixed blocks supply zero, zero and one valid change/control pair at most. The source floor misses in all three. |
+| LD05/LD13-E086 | Natural FewRel role-binding source | Three relation families furnish 1,142 opposite-order pairs. A separate single-property kinship source has 311. No reader score is included. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -242,6 +246,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E013 | Convergent scalar with divergent values | A two-coordinate harmonic schedule gives vanishing new residual and growing orthogonal values under exact current-read protection. |
 | LD10-E014 | Penalty and rotating update direction | The same effective step strengths produce a positive error floor with a monotone rotation and full convergence with alternating transverse signs in the constructed quadratic. |
 | LD10-E015 | Finite residual floor for a monotone projected tail | Lean proves a positive bound from a finite restart under fixed-slope conservation, bounded values and a slope below the specified threshold. |
+| LD10-E016 | Orientation recovery from fixed known-sign controls | Arbitrarily many unanchored repeats leave sign ambiguous. A strict majority bounded by its pointwise margins identifies the orientation with arbitrary dependence. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -2063,3 +2068,27 @@ A clean seven-block replay includes synchronization, return, and repair. At **64
 ## LD10-E015 · Prove a finite floor for a monotone projection tail
 
 If the active slope $r_t$ stays nonnegative and nonincreasing, the value $y_t$ stays below $B$, and the step preserves $e_{t+1}+r_t y_{t+1}=e_t+r_t y_t$, then $e_t-r_t(B-y_t)$ is nondecreasing. Lean proves the finite lower bound $e_{T+n}\ge e_T-r_T(B-y_T)$. Under the additional finish bound $B-y_T\le e_T/\sqrt{\lambda}$ and the stated strict signs, the positive lower bound at a finite restart rules out convergence of the residual to zero. A second result verifies decay under a one-sided nonnegative energy recurrence with divergent accumulated contraction. An optimizer application must verify its path hypotheses. [Eight Lean tail-floor and energy statements](../../scripts/replay_inputs/projected_tail_floor/README.md)
+
+## LD05/LD13-E083 · Replay the exact corpus selector on an AMD core
+
+HiPerGator job **53676600** reran the frozen generated rank generator on one EPYC 75F3 core using NumPy 2.3.2. All **1,494** partial outputs match the stable full sort exactly. The naive partition control changes **282** ordered results. Complete fusion and ranking at 37,197 and 100,000 candidates uses **90.14% and 90.95% less** paired median elapsed time after both base rankings already exist. The timed batches contain 32 requests at each width. Both pass all fixed timing floors. The signed development comparison remains the measured result with actual corpus ranks, saving 18.5–20.1% after query encoding. [Generated replay, schedule, and portable verifier](../../scripts/replay_inputs/debian_exact_partial_rank/README.md#independent-hipergator-cpu-replay)
+
+## LD10-E016 · Identify local orientation with a strict majority of known-sign controls
+
+Lean shows that changing both the latent orientation and unknown reference signs leaves any number of raw observations identical. Even fixed positive controls can share an unbounded systematic error that hides a reversal. If each member of a strict majority has absolute error smaller than its fixed true margin, their signed votes identify the orientation with arbitrary statistical dependence. An exact-half example admits both orientations. A corrected target coordinate inherits sign fidelity when its own margin condition holds. The result is conditional on the known reference signs and on targets sharing the control orientation. [Eleven Lean statements and compiler audit](../../scripts/replay_inputs/known_sign_controls/README.md)
+
+## LD13-E084 · Score two lexical methods on a blinded theorem-bank pilot
+
+Render statement types with the pinned Lean kernel. Keep one target type, eight candidate types and opaque slots in the reader view. Hold theorem roles and source provenance separately. Two renderer processes reproduce the same types. In the 19 eligible banks from order filters and matrix determinants, one bank has two identical control types. The witness and target are distinct from each control in every bank. [Statement transport audit](../../scripts/replay_inputs/mathlib_premise_statement_transport/README.md)
+
+Seal BM25 and character 3–5-gram scores before joining the checked direct references. Both give **10/19** at rank 1 and **15/19** at rank 3, versus exact slot-rotation controls **12.5%** and **37.5%**. MRR is **0.7000** and **0.6575**. On the 18 banks with distinct candidate types, the values are **0.6834** and **0.6829**. One witness shares a BM25 score with another candidate. Exact fractional averaging over its tied slots keeps the metrics invariant to candidate ordering. The panel has two files and supports a descriptive lexical baseline. A separate source-only screen across measure spaces, polynomial roots and complex algebra returns **12/4/0** exact banks at eight candidates, missing the three-bank floor for complex algebra. [Sealed ranking and exact tie scoring](../../scripts/replay_inputs/mathlib_premise_lexical_diagnostic/README.md) · [Separate source screen](../../scripts/replay_inputs/mathlib_fresh_three_qualification/README.md)
+
+## LD12-E085 · Check older Mathlib tags for explicit alias revisions
+
+Six immutable tags and twelve source files verify. The historical calendar-clock probe records HTTP 404 for its first older release object. The separate tag-order audit sees **0/2/7** explicit entering or leaving aliases and **0/0/1** stable controls across its three fixed path blocks. Even a cross-path upper bound misses two disjoint change/control pairs in every block. This measures explicit source spellings. It leaves source moves, compiled availability and first-public dates unresolved. [Exact source paths, digests and fixture replay](../../scripts/replay_inputs/mathlib_old_tag_alias_source/README.md)
+
+## LD05/LD13-E086 · Qualify natural text with directed endpoint roles
+
+The pinned FewRel training source has **44,800** human-reviewed author instances across 64 relations. Ten of the 21 preregistered properties are available. Reconstruct two disjoint source spans and require their normalized mentions to be unique in the sentence. Then pair contexts of the same property that place the directed source endpoint in opposite surface order, while forbidding any exact sentence or entity-ID reuse across the selected rows.
+
+Creation, institution and place qualify with **472**, **352** and **318** pairs. Kinship contributes **311** secondary pairs from one property. The independent equal-length selection retains **404** pairs in the three qualifying families and **171** in kinship. The experiment reserves all official FewRel validation and test records and uses no article-level independence claim. Freeze disjoint family roles and inference-visible input transforms before training the matched orientation heads. [Publisher training source, span fixtures and capacities](../../scripts/replay_inputs/fewrel_role_source/README.md)

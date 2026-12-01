@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "frozen_at_utc": "2026-12-01T17:25:00Z",
+  "question": "Can upstream-tag order alone supply independently scoped fixed-name declaration availability transitions and always-present controls?",
+  "publisher_repository": "leanprover-community/mathlib4",
+  "source_license": "Apache-2.0",
+  "references_file": "refs.jsonl",
+  "calendar_clock": "Outside this version-only study; v4.22.0 returns no such GitHub release object in the first scoped API request and commit timestamps are not taken as first-public time.",
+  "source_plan": [
+    {"from_tag": "v4.22.0", "to_tag": "v4.23.0", "files": ["Mathlib/Algebra/Order/Floor/Defs.lean", "Mathlib/Topology/MetricSpace/Pseudo/Defs.lean"]},
+    {"from_tag": "v4.24.0", "to_tag": "v4.25.0", "files": ["Mathlib/Analysis/Normed/Group/Basic.lean", "Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean"]},
+    {"from_tag": "v4.26.0", "to_tag": "v4.27.0", "files": ["Mathlib/Data/Set/Finite/Basic.lean", "Mathlib/Data/Finset/Card.lean"]}
+  ],
+  "requests": {"maximum": 12, "maximum_bytes_per_file": 100000, "missing_path": "Retain unavailable; do not replace it or treat missing module as deletion.", "fixed_commit": true},
+  "candidate_witness": "Same unchanged source path and an explicitly marked deprecation alias introduced or removed between the two pinned texts; explicit one-line attributes and alias statements only. Report exact source spelling under lexical namespace context. A control is an always-present explicit deprecated alias from the same path, disjoint in endpoints from the changing aliases.",
+  "scope": "Source syntax and tag order only. A missing line in the fixed path does not establish repository-wide name absence or timestamp. A rename witness does not establish expression equality.",
+  "gate": {"independent_blocks": 3, "minimum_paired_change_controls_per_block": 2},
+  "outputs": "Aggregate counts, raw digests and detector code; no raw source bodies or scores."
+}

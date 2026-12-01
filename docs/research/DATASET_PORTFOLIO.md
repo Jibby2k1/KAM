@@ -37,6 +37,8 @@ Use three complementary evaluation regimes. Frozen natural evidence tests measur
 
 ## Additional datasets to screen
 
+- **FewRel directed relation roles** provide human-reviewed relation labels and exact endpoint span annotations on natural sentences. Three publisher-training families furnish **1,142** opposite-order pairs with no entity-ID or exact-sentence reuse, plus a separate single-property kinship panel. Use the same candidate endpoints for complementary roles and report matched pair exactness. Keep pretraining exposure and unverified article independence explicit. [Source qualification](../../scripts/replay_inputs/fewrel_role_source/README.md)
+
 - **Mathlib checked theorem references** provide witnessed direct premise use from frozen compiler proof terms. Three fresh home files yield **23** exactly role-disjoint eight-candidate banks, with one home failing the registered three-bank floor. An extra direct-dependency constraint leaves **21**. Keep statement visibility, checked proof occurrence, and executable one-step applicability separate. [Local source qualification](../../scripts/replay_inputs/mathlib_premise_exact_assembly/README.md) · [LeanDojo dataset and benchmark](https://papers.neurips.cc/paper_files/paper/2023/hash/4441469427094f8873d0fecb0c4e1cee-Abstract-Datasets_and_Benchmarks.html)
 
 - **TimelineQA aggregation** extends the atomic probe to exact monthly counts. The fixture independently verifies event IDs in generated tables and measures false-date interference at matched evidence budgets. [Executable count study](../../reports/nonlinear_retrieval_natural/TIMELINEQA_COUNTS.md) · [Author benchmark repository](https://github.com/facebookresearch/TimelineQA)

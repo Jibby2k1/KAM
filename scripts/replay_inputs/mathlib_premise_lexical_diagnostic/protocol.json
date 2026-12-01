@@ -1,0 +1,23 @@
+{
+ "protocol":"kam-ld13-mathlib-unfitted-two-file-lexical-diagnostic-v1",
+ "scope":"A post-source-selection, state-free diagnostic on the sealed two-file qualification rehearsal. Pair labels stay unopened by the evaluator until hash-committed blind scoring. No fitting, model evaluation split, semantic applicability, corpus-level inference or promotion of the original source gate.",
+ "statement_transport_aggregate_sha256":"d2e91ea21b1dcc0e2dee52de41d9dc641312c56585938191561264b6ad2d4037",
+ "source_rows_sha256":"18861a5b78849e8d30186fbdffc5ea047a01c2570875346678f7c4d4986455ec",
+ "private_label_sidecar_sha256":"67041e3b6ad59fcce380919737720afc3f665c3e2a75f71258d81802d131bf94",
+ "shapes":{"banks":19,"unique_candidate_bank_sensitivity":18,"candidate_count":8,"all_layout_rotations":8,"per_file_bank_counts":{"Filter":14,"Matrix":5}},
+ "bm25":{
+   "token_regex":"[\\w]+(?:[.'’][\\w]+)*|[^\\w\\s]",
+   "preserve_case":true,"distinct_query_tokens":true,"pool_local_idf":true,"k1":1.2,"b":0.75,
+   "idf":"natural log of 1 + (N-df+0.5)/(df+0.5), N=8"
+ },
+ "character_baseline":{"method":"frequency cosine","n_values":[3,4,5],"preserve_unicode_case":true,"whitespace_normalization":"single spaces","learned_weights":false},
+ "score_rounding_decimal_places":12,
+ "slot_controls":{
+   "fixed_slot":"rank from physical slot 0 through 7",
+   "hash_rotation":"rank physical slots by SHA256 of a fixed salt, opaque row ID and physical slot, reusing the same physical permutation across all rotations",
+   "salt":"kam-mathlib-lexical-control-v1"
+ },
+ "mirroring":"Exhaust all eight cyclic permutations within bank. Verify string-reader score vectors are permutation-equivariant after projection to original candidate identities. Exact uniform-chance values follow from all eight positions, independent of proof labels.",
+ "metric_policy":"Use exact fractional expectation over all uniform orderings within equal-score blocks. For a label after L strictly greater scores and equal to G candidates including itself, expected top-k is min(G,max(0,k-L))/G and MRR is the mean of reciprocals L+1 through L+G. Aggregate mirrors inside each bank and report separate file rows for full and 18-bank unique-candidate sensitivity. Report rational values and decimals, with no significance intervals, and all metrics at top1,top3,MRR.",
+ "label_boundary":"Score producer can take only protocol, visible rows and output paths. It must write a hash seal over the full score grid, scoring source and evaluator source before the evaluator receives label sidecar paths. Generated exhaustive permutation fixtures validate ties, MRR and exact rotational chance. No raw rows, ranks, scores or labels enter the repository."
+}

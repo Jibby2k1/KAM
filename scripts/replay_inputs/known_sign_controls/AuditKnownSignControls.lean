@@ -1,0 +1,13 @@
+import KnownSignControls
+
+#print axioms KAM.KnownSignControls.sign_flip_leaves_raw_repeats_equal
+#print axioms KAM.KnownSignControls.raw_estimator_cannot_recover_both
+#print axioms KAM.KnownSignControls.coherent_bias_ambiguity
+#print axioms KAM.KnownSignControls.certified_control_vote
+#print axioms KAM.KnownSignControls.agreement_count_partition
+#print axioms KAM.KnownSignControls.strict_majority_decodes
+#print axioms KAM.KnownSignControls.strict_majority_identifies_unique
+#print axioms KAM.KnownSignControls.known_sign_controls_recover
+#print axioms KAM.KnownSignControls.exact_half_is_ambiguous
+#print axioms KAM.KnownSignControls.recovered_orientation_aligns_exact_coordinate
+#print axioms KAM.KnownSignControls.recovered_orientation_preserves_noisy_coordinate_sign

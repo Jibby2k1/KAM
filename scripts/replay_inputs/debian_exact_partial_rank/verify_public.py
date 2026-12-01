@@ -40,6 +40,20 @@ def main():
     assert generated['partial_order_mismatches'] == 0
     for row in generated['timings'].values():
         verify_timing(row, 12)
+    x86_path = out_dir / 'ld-exact-partial-corpus-rank-x86.json'
+    x86, schedule = read(x86_path), read(package / 'x86-schedule.json')
+    assert digest(x86_path) == schedule['remote_result_sha256']
+    assert schedule['job_id'] == 53676600 and schedule['state'] == 'COMPLETED'
+    assert schedule['allocated_cpus'] == schedule['affinity_count'] == 1 and schedule['gpu_devices'] == 0
+    assert x86['source_lock_sha256'] == digest(generated_lock)
+    assert x86['source_is_generated_only'] and x86['test_rank_rows'] == 1494
+    assert x86['partial_order_mismatches'] == 0 and x86['unstable_naive_reference_mismatches'] == 282
+    assert set(x86['timings']) == {'37197', '100000'}
+    for row in x86['timings'].values():
+        verify_timing(row, 12)
+        for name, minimum in (('dense_select', .15), ('fused_select', .15), ('fused_complete', .03)):
+            assert row[name]['median_paired_fractional_savings'] >= minimum
+    assert x86['timing_gate']
     actual = read(out_dir / 'ld-exact-partial-corpus-rank-debian.json')
     assert actual['source_lock_sha256'] == digest(actual_lock)
     assert actual['actual_blind_input_data_used'] and not actual['model_fit_or_labels_read']

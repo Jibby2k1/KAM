@@ -1,0 +1,9 @@
+{
+  "protocol": "kam-mathlib-official-release-clock-preflight-v1",
+  "purpose": "Distinguish declared official-version availability from global first publication. Check whether six pinned Mathlib releases can support three adjacent paired revision blocks with exact compiler-verifiable declarations, deprecated aliases or name changes and stable theorem controls.",
+  "publisher": "leanprover-community/mathlib4",
+  "tags": ["v4.22.0","v4.23.0","v4.24.0","v4.25.0","v4.26.0","v4.27.0"],
+  "pairs": [["v4.22.0","v4.23.0"],["v4.24.0","v4.25.0"],["v4.26.0","v4.27.0"]],
+  "request_scope": "Fetch GitHub official release metadata and exact tag refs only, maximum 12 explicit requests before scanning files. Reject prereleases, drafts, missing official publication UTC clocks, or paired order failure. Distinguish a tag object from its commit; annotate unresolved targets and stop any exact content stage without verified commits. No code bodies, model evaluation, protected rows or training.",
+  "advancement": "At least three disjoint paired public release intervals with independent version commitments. Further source feasibility needs content-source hashes and independence by module/rename genealogy. No claim that a theorem first appeared on the web on its GitHub release date."
+}
