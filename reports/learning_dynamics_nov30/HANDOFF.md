@@ -21,6 +21,8 @@ The fitted bank contributed most in early adapter layers. Limiting full dot to t
 
 The best rank-three approximation preserved **74–94%** of squared linear-map norm. KAM's selected spans captured **15–23%**. Rank three also raised held-out WikiText/Python loss by **0.017/0.018 nats**, beyond the registered **0.01** margin. Rank eight used **87.9% fewer adapter weights** and raised loss by **0.0031/0.0033 nats**, within the margin. Both representational rank and the direction of the selected correction mattered. Lean also verifies the lower bound from the part of the correction outside an active span. [Span alignment](../../docs/research/LEARNING_DYNAMICS.md#kams-selected-value-spans-capture-little-of-the-fitted-correction) · [Rank intervention](../../docs/research/LEARNING_DYNAMICS.md#rank-eight-passes-the-short-natural-panel-quality-gate)
 
+A best-case repair confined to observed BF16 routing ties would retain at most **30.16%** of the reference operator's squared norm in any measured cell. [Tie-repair upper bound](../../docs/research/LEARNING_DYNAMICS.md#repairing-observed-routing-ties-leaves-most-of-the-alignment-gap)
+
 Fitting the three directions to model activations recovered **0.010 nats** on WikiText versus the isotropic span. It passed the 512-token WikiText quality margin and missed it on Python. High calibration energy alone gave an unreliable guide to cross-domain loss. [Activation-weighted control](../../docs/research/LEARNING_DYNAMICS.md#activation-weighting-improves-text-and-leaves-the-python-failure)
 
 ## Where the effect transferred

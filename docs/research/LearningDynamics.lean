@@ -328,4 +328,24 @@ theorem support_span_frobenius_error_bound {D K C : Type*} [Fintype D] [Fintype 
     (fun d => candidate d c) ho]
   exact le_add_of_nonneg_right (Finset.sum_nonneg (fun d _ => sq_nonneg (projection d c - candidate d c)))
 
+/-- Changing only a named subset of cases can increase the total retained
+energy by at most the size of that subset times a per-case upper bound. -/
+theorem support_repair_total_bound {Case : Type*} [Fintype Case] [DecidableEq Case]
+    (changed : Finset Case) (before after : Case → ℝ) (cap : ℝ)
+    (nonnegative : ∀ i, 0 ≤ before i) (limited : ∀ i ∈ changed, after i ≤ cap)
+    (unchanged : ∀ i ∉ changed, after i = before i) :
+    (∑ i, after i) ≤ (∑ i, before i) + (changed.card : ℝ) * cap := by
+  have h : (∑ i, (after i - before i)) ≤ (∑ i, if i ∈ changed then cap else 0) := by
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases inside : i ∈ changed
+    · simpa [inside] using (sub_le_self (after i) (nonnegative i)).trans (limited i inside)
+    · simp [inside, unchanged i inside]
+  have count : (∑ i, if i ∈ changed then cap else 0) = (changed.card : ℝ) * cap := by
+    rw [← Finset.sum_filter]
+    have equal : Finset.univ.filter (fun i => i ∈ changed) = changed := by ext i; simp
+    simp [equal, nsmul_eq_mul]
+  rw [Finset.sum_sub_distrib, count] at h
+  linarith
+
 end KAM.LearningDynamics
