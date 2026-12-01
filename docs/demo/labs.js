@@ -729,6 +729,26 @@ if (cacheShiftLab) initCacheShift(cacheShiftLab);
 const perplexityMixtureLab = document.getElementById('perplexity-mixture-lab');
 if (perplexityMixtureLab) initPerplexityMixture(perplexityMixtureLab);
 
+function initAdamwGauge(lab) {
+  const scale = lab.querySelector('#adamw-scale');
+  const displayed = lab.querySelector('#adamw-scale-value');
+  const result = lab.querySelector('#adamw-gauge-result');
+  const rate = 1 / 8;
+  const canonical = (1 - rate) ** 2;
+  function render() {
+    const factor = Number(scale.value);
+    const native = (factor - rate) * (1 / factor - rate);
+    displayed.textContent = factor.toFixed(2);
+    result.textContent = `Initial product 1.000000. Native update ${native.toFixed(6)}. Rescaled update ${canonical.toFixed(6)}.`;
+  }
+  scale.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
+const adamwGaugeLab = document.getElementById('adamw-gauge-lab');
+if (adamwGaugeLab) initAdamwGauge(adamwGaugeLab);
+
 if (document.getElementById('outline')) {
   const oldLinks = {
     '#attention': 'attention.html',

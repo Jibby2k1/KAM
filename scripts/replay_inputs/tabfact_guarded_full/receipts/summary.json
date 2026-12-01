@@ -1,0 +1,257 @@
+{
+  "absolute_medians": {
+    "full": {
+      "per_table_incremental_peak_bytes": 193464064.0,
+      "per_table_ns": 411688541.5
+    },
+    "guarded": {
+      "per_table_incremental_peak_bytes": 321253120.0,
+      "per_table_ns": 368299865.0
+    },
+    "shared": {
+      "per_table_incremental_peak_bytes": 321253120.0,
+      "per_table_ns": 139585354.5
+    }
+  },
+  "application_elapsed_s": 227.10731284692883,
+  "checks": {
+    "minimum_median_gain": false,
+    "minimum_skip": true,
+    "positive_gain_lower_bound": false,
+    "zero_pooled_decision_or_tie_mismatches": true
+  },
+  "conditional_scope": "fixed fresh exact-grid-distinct source tables and verified RTX runtime",
+  "conditional_skip_fraction_95": [
+    0.2318840579710145,
+    0.4104108738828202
+  ],
+  "contains_no_raw_model_values_or_labels": true,
+  "cpu_commissioning_sha256": "0af57fdb1a6d839794f17dbe19383d9e76a49d24ecfd1905929b992a579e6137",
+  "engineering_gate_passed": false,
+  "experiment": "E162",
+  "fixed_radius": 0.375,
+  "full_group_skip_fraction": 0.32019704433497537,
+  "generated_canary_sha256": "02436e514a7e19746f01374765be9ef001b9fa86819f69619a6ad2f2aadd4fbd",
+  "gpu_plan_sha256": "2f36e075e60f5ee19d3b01241f9c2ef0dbd5733fe056a388d1ebc162d1921cea",
+  "measured_full_replays_skipped": 195,
+  "measured_group_decisions": 609,
+  "measured_position_balance": {
+    "full:0": 48,
+    "full:1": 48,
+    "full:2": 48,
+    "guarded:0": 48,
+    "guarded:1": 48,
+    "guarded:2": 48,
+    "shared:0": 48,
+    "shared:1": 48,
+    "shared:2": 48
+  },
+  "measured_unpooled_and_pooled_fidelity": {
+    "guard_fallback_vs_independent_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.0,
+      "max_abs_logit_difference": 0.0,
+      "paired_claims": 810,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 0,
+      "raw_values": 3240,
+      "view_sign_or_tie_changes": 0,
+      "view_tie_status_changes": 0,
+      "views": 1620
+    },
+    "guard_inline_probe_vs_shared": {
+      "max_abs_aligned_pooled_margin_difference": 0.0,
+      "max_abs_logit_difference": 0.0,
+      "paired_claims": 1185,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 0,
+      "raw_values": 4740,
+      "view_sign_or_tie_changes": 0,
+      "view_tie_status_changes": 0,
+      "views": 2370
+    },
+    "guarded_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.25,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 1185,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 849,
+      "raw_values": 4740,
+      "view_sign_or_tie_changes": 36,
+      "view_tie_status_changes": 30,
+      "views": 2370
+    },
+    "shared_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.375,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 1185,
+      "pooled_sign_or_tie_changes": 120,
+      "pooled_tie_status_changes": 90,
+      "raw_different": 2676,
+      "raw_values": 4740,
+      "view_sign_or_tie_changes": 114,
+      "view_tie_status_changes": 99,
+      "views": 2370
+    }
+  },
+  "mismatch_counts": {
+    "different": {
+      "conditional_distinct_claim_fraction_95": [
+        0.0,
+        0.0
+      ],
+      "conditional_table_fraction_95": [
+        0.0,
+        0.0
+      ],
+      "distinct_claims": 395,
+      "distinct_claims_with_mismatch": 0,
+      "distinct_tables_with_mismatch": 0,
+      "measured_claim_decisions": 1185,
+      "measured_pooled_mismatches": 0,
+      "zero_event_table_upper_if_iid_95": 0.06050340934889431
+    },
+    "shared_different": {
+      "conditional_distinct_claim_fraction_95": [
+        0.06994411029385122,
+        0.13523041097172808
+      ],
+      "conditional_table_fraction_95": [
+        0.3958333333333333,
+        0.6875
+      ],
+      "distinct_claims": 395,
+      "distinct_claims_with_mismatch": 40,
+      "distinct_tables_with_mismatch": 26,
+      "measured_claim_decisions": 1185,
+      "measured_pooled_mismatches": 120,
+      "zero_event_table_upper_if_iid_95": null
+    }
+  },
+  "model": {
+    "actual_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "bf16": true,
+    "dtype_profile": "registered autocast next_logits/SDPA",
+    "model_id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "registered_trainable_parameters": 0,
+    "revision": "uf-hpg-2024-04-19",
+    "runtime_versions": {
+      "torch": "2.8.0+cu128",
+      "transformers": "5.14.0"
+    },
+    "torch_cache_source_sha256": "3ba378c4049a2ad7fff8f27c9061ecada433b9a286cbc7d654afbd79fd6a99f5"
+  },
+  "native_held_wire_sha256": "f53b006bdc947e83736046bd27bfc1e81ef0e27c3cfe1ffd17cbd6f9224fdc9c",
+  "no_labels_or_inference_accuracy": true,
+  "paired_bootstrap_draws": 8192,
+  "paired_tables": 48,
+  "study": "kam-e162-tabfact-guarded-full-v1",
+  "time_and_peak": {
+    "guarded_vs_full": {
+      "incremental_peak": {
+        "conditional_reduction_95": [
+          -0.5632885652188864,
+          -0.5280130198341824
+        ],
+        "paired_median_ratio": 1.5397890222067672,
+        "paired_median_reduction": -0.5397890222067672
+      },
+      "synced_time": {
+        "conditional_reduction_95": [
+          -0.21233521311063486,
+          0.045882234162478386
+        ],
+        "paired_median_ratio": 1.0998534836706133,
+        "paired_median_reduction": -0.09985348367061331
+      }
+    },
+    "guarded_vs_shared": {
+      "incremental_peak": {
+        "conditional_reduction_95": [
+          0.0,
+          0.0
+        ],
+        "paired_median_ratio": 1.0,
+        "paired_median_reduction": 0.0
+      },
+      "synced_time": {
+        "conditional_reduction_95": [
+          -2.2646174789096545,
+          -1.7298616172446644
+        ],
+        "paired_median_ratio": 3.0474375679583448,
+        "paired_median_reduction": -2.0474375679583448
+      }
+    },
+    "shared_vs_full": {
+      "incremental_peak": {
+        "conditional_reduction_95": [
+          -0.5632885652188864,
+          -0.5280130198341824
+        ],
+        "paired_median_ratio": 1.5397890222067672,
+        "paired_median_reduction": -0.5397890222067672
+      },
+      "synced_time": {
+        "conditional_reduction_95": [
+          0.5807110895045481,
+          0.7086915294457908
+        ],
+        "paired_median_ratio": 0.3248586655695712,
+        "paired_median_reduction": 0.6751413344304288
+      }
+    }
+  },
+  "warm_unpooled_and_pooled_fidelity": {
+    "guard_fallback_vs_independent_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.0,
+      "max_abs_logit_difference": 0.0,
+      "paired_claims": 270,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 0,
+      "raw_values": 1080,
+      "view_sign_or_tie_changes": 0,
+      "view_tie_status_changes": 0,
+      "views": 540
+    },
+    "guard_inline_probe_vs_shared": {
+      "max_abs_aligned_pooled_margin_difference": 0.0,
+      "max_abs_logit_difference": 0.0,
+      "paired_claims": 395,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 0,
+      "raw_values": 1580,
+      "view_sign_or_tie_changes": 0,
+      "view_tie_status_changes": 0,
+      "views": 790
+    },
+    "guarded_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.25,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 395,
+      "pooled_sign_or_tie_changes": 0,
+      "pooled_tie_status_changes": 0,
+      "raw_different": 283,
+      "raw_values": 1580,
+      "view_sign_or_tie_changes": 12,
+      "view_tie_status_changes": 10,
+      "views": 790
+    },
+    "shared_vs_full": {
+      "max_abs_aligned_pooled_margin_difference": 0.375,
+      "max_abs_logit_difference": 0.5,
+      "paired_claims": 395,
+      "pooled_sign_or_tie_changes": 40,
+      "pooled_tie_status_changes": 30,
+      "raw_different": 892,
+      "raw_values": 1580,
+      "view_sign_or_tie_changes": 38,
+      "view_tie_status_changes": 33,
+      "views": 790
+    }
+  }
+}

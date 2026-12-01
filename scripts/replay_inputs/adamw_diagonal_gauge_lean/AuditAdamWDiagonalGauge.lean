@@ -1,0 +1,17 @@
+import AdamWDiagonalGauge
+
+#print axioms KAM.AdamWDiagonalGauge.first_moment_transport
+#print axioms KAM.AdamWDiagonalGauge.second_moment_transport
+#print axioms KAM.AdamWDiagonalGauge.bias_correction_transport
+#print axioms KAM.AdamWDiagonalGauge.sqrt_second_transport
+#print axioms KAM.AdamWDiagonalGauge.shared_clipping_transport
+#print axioms KAM.AdamWDiagonalGauge.reciprocal_feature_product
+#print axioms KAM.AdamWDiagonalGauge.reciprocal_gradient_transport
+#print axioms KAM.AdamWDiagonalGauge.mapped_step_preserves_weight
+#print axioms KAM.AdamWDiagonalGauge.native_same_hyperparameters_formula
+#print axioms KAM.AdamWDiagonalGauge.native_zero_epsilon_mismatch
+#print axioms KAM.AdamWDiagonalGauge.native_positive_epsilon_mismatch
+#print axioms KAM.AdamWDiagonalGauge.mapped_full_step
+#print axioms KAM.AdamWDiagonalGauge.mapped_constant_hyperparameter_trajectory
+#print axioms KAM.AdamWDiagonalGauge.mapped_trajectory_with_rate_and_bias_schedule
+#print axioms KAM.AdamWDiagonalGauge.bilinear_native_counterexample

@@ -1,0 +1,1921 @@
+{
+  "decision": {
+    "frozen_reference_guard": {
+      "early_paired_interval": false,
+      "early_point_gain": true,
+      "early_seed_signs": true,
+      "retained_noninferiority": true
+    },
+    "passed": false,
+    "primary_feature_contrast": {
+      "early_paired_interval": false,
+      "early_point_gain": false,
+      "early_seed_signs": false,
+      "retained_noninferiority": false
+    }
+  },
+  "development_selection_sha256": "1a032f86186208e74d107fcf104924eba8132faa662b20cda81583dadcfee380",
+  "frozen_weights_preserved": true,
+  "held_episodes": {
+    "late": {
+      "bayes_and_uniform_seconds": 0.24643058399669826,
+      "cohort": {
+        "coincident_redraws": 0,
+        "distinct_source_symbols_per_episode_mean": 7.4921875,
+        "distinct_source_symbols_per_episode_min": 3,
+        "episodes": 128,
+        "first_source_occurrences_total": 959,
+        "noise_probability": 0.1,
+        "repeated_source_occurrences_total": 9153,
+        "retained": 64,
+        "scheduled_switches": 64,
+        "switch_counts": {
+          "38": 31,
+          "46": 16,
+          "54": 17
+        },
+        "tied_uniform_expected_accuracy": 0.125,
+        "true_permutation_successor_observed_rate": 0.9168314873417721,
+        "uniform_expected_nll": 2.0794415416798357
+      },
+      "contrasts": {
+        "K1-dense-online minus K1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.15553765978471615,
+              -0.03236755098186692
+            ],
+            "delta": -0.09499410007724396,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.0998094222918501,
+              -0.03164824508001679,
+              -0.153524632859865
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.05359993077531644,
+              0.009375000000000008
+            ],
+            "delta": -0.017622626582278467,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              0.0002670094936708836,
+              -0.055359968354430356,
+              0.002225079113924069
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.15777338635743288,
+              -0.035831149642540604
+            ],
+            "delta": -0.0965265558052173,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.10258769985840602,
+              -0.03304432050012775,
+              -0.15394764705711816
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.2400211417870345,
+              -0.044004662046121246
+            ],
+            "delta": -0.13732929825024368,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.1441130462688598,
+              -0.07055609802185603,
+              -0.19731875046001524
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.23952925980885395,
+              -0.044556977402424536
+            ],
+            "delta": -0.1414385779616613,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.20070710223027421,
+              -0.052389334230322986,
+              -0.17121929742438663
+            ]
+          }
+        },
+        "K1-dense-online minus exact-Bayes": {
+          "all_expected_nll": {
+            "ci95": [
+              1.0827364306283402,
+              1.4525063395150346
+            ],
+            "delta": 1.2856640959992838,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.0729642144036045,
+              1.3296348590138942,
+              1.4543932145803526
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.6912380711036391,
+              -0.45243164592280727
+            ],
+            "delta": -0.5875904159132005,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.4450963494575043,
+              -0.692080131103074,
+              -0.6255947671790233
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              1.0920945134380524,
+              1.457760287454659
+            ],
+            "delta": 1.2951516908793437,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.0831344718655707,
+              1.3410312913472382,
+              1.4612893094252217
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.9510383737585006,
+              1.101914877105864
+            ],
+            "delta": 1.0267079993721822,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.0136567948904545,
+              1.0283605549410089,
+              1.038106648285083
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              1.1103725087666372,
+              1.5534854953250687
+            ],
+            "delta": 1.3583523570052651,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1020485772693656,
+              1.4712682061297824,
+              1.5017402876166472
+            ]
+          }
+        },
+        "K1-route-online minus K1-dense-online": {
+          "all_expected_nll": {
+            "ci95": [
+              0.016191233602132447,
+              0.07110233718984017
+            ],
+            "delta": 0.04909631419426639,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.06891582746412894,
+              0.015887989333089114,
+              0.06248512578558111
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.048816752373417746,
+              -0.006675237341772153
+            ],
+            "delta": -0.02824367088607596,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.049129746835443064,
+              -0.006230221518987341,
+              -0.029371044303797472
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              0.016132423379052,
+              0.07083517574940239
+            ],
+            "delta": 0.04875999064219059,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.06855995751209795,
+              0.015776609536455447,
+              0.06194340487801839
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.01770171932430848,
+              0.06934661389763208
+            ],
+            "delta": 0.04584357127519854,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.06086393386699043,
+              0.016134071417352683,
+              0.06053270854125249
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              0.025467002271996,
+              0.10979658934362697
+            ],
+            "delta": 0.07310880220589284,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.09077458484726389,
+              0.024568430166666842,
+              0.10398339160374781
+            ]
+          }
+        },
+        "K1-route-online minus K1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.09533296427031983,
+              -0.006317425911077286
+            ],
+            "delta": -0.04589778588297757,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.030893594827721152,
+              -0.015760255746927673,
+              -0.09103950707428388
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.06497898536392405,
+              -0.026338261471518982
+            ],
+            "delta": -0.04586629746835443,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.04886273734177218,
+              -0.061590189873417696,
+              -0.027145965189873396
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.09771634310488503,
+              -0.0073194617454259
+            ],
+            "delta": -0.047766565163026714,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.03402774234630806,
+              -0.017267710963672304,
+              -0.09200424217909978
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.18544099189065455,
+              -0.009924433631103149
+            ],
+            "delta": -0.09148572697504515,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.08324911240186936,
+              -0.05442202660450334,
+              -0.13678604191876273
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.1540193560476087,
+              0.005343923098469417
+            ],
+            "delta": -0.06832977575576844,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.10993251738301038,
+              -0.027820904063656143,
+              -0.06723590582063882
+            ]
+          }
+        },
+        "K1-route-online minus T1-dense-online": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.01455277881551678,
+              0.08606105074884197
+            ],
+            "delta": 0.03233344493151547,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.02404535719581149,
+              -0.017210777935809583,
+              0.09016575553454453
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.06499901107594941,
+              -0.004057802610759511
+            ],
+            "delta": -0.03037974683544305,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.06924446202531649,
+              -0.01637658227848101,
+              -0.005518196202531648
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.012146975151220514,
+              0.0816979789977432
+            ],
+            "delta": 0.031787342890072574,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.023867919404097482,
+              -0.015064901982896086,
+              0.08655901124901634
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.059850886846577515,
+              0.07740004268100692
+            ],
+            "delta": 0.0024852656215369313,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.04431270194787865,
+              -0.03226290273257545,
+              0.08403140154506489
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.012092652733608258,
+              0.14906841788794395
+            ],
+            "delta": 0.07823036665124423,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.11693286182321441,
+              -0.016133819004479796,
+              0.13389205713499808
+            ]
+          }
+        },
+        "K1-route-online minus exact-Bayes": {
+          "all_expected_nll": {
+            "ci95": [
+              1.1491467858710067,
+              1.5111379327990386
+            ],
+            "delta": 1.3347604101935502,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1418800418677333,
+              1.3455228483469834,
+              1.5168783403659338
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.7008344505820524,
+              -0.4998586827531645
+            ],
+            "delta": -0.6158340867992765,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.49422609629294734,
+              -0.6983103526220613,
+              -0.6549658114828208
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              1.157871824010551,
+              1.5147274065916039
+            ],
+            "delta": 1.343911681521534,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1516944293776685,
+              1.3568079008836935,
+              1.5232327143032403
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.9915331276182567,
+              1.152862053451843
+            ],
+            "delta": 1.0725515706473807,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.074520728757445,
+              1.0444946263583617,
+              1.0986393568263355
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              1.2005191557385615,
+              1.635946214621355
+            ],
+            "delta": 1.431461159211158,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1928231621166292,
+              1.4958366362964495,
+              1.6057236792203953
+            ]
+          }
+        },
+        "T1-dense-online minus T1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.14339297029510364,
+              -0.054009613655579956
+            ],
+            "delta": -0.1016940668962492,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.12619080199282762,
+              -0.05675962942494525,
+              -0.12213176927097466
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.04556962025316454,
+              0.017800632911392424
+            ],
+            "delta": -0.015367879746835423,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.018423655063291158,
+              -0.04592563291139239,
+              -0.018601661392405044
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.14505469966767387,
+              -0.05280384427374721
+            ],
+            "delta": -0.10236643077263767,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.12708870981773582,
+              -0.05755514778270704,
+              -0.12245543471747013
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.28322979257176756,
+              -0.07733697559850104
+            ],
+            "delta": -0.1742461964119402,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.22595961290534666,
+              -0.13509067377575645,
+              -0.16168830255471747
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.26433851047817997,
+              -0.06646589872389767
+            ],
+            "delta": -0.15922268124525615,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.24279250943469977,
+              -0.09603792095477418,
+              -0.13883761334629452
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 1.008270125137642,
+      "episode_identity_sha256": "cbf323371340711282d964aa11552cba41af9f06cef16d4151f60a6562b97b69",
+      "feature_receipt": {
+        "K1-658621": {
+          "cpu_model_load_and_encoding_seconds": 0.05793400015681982,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 10.672542214508598,
+              "min_projected_norm": 5.549617786681181
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.1265969528665196,
+              "min_projected_norm": 0.09544067946689005
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "K1-658639": {
+          "cpu_model_load_and_encoding_seconds": 0.056380333146080375,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.938092030939459,
+              "min_projected_norm": 2.347357612099242
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.4038367243555618,
+              "min_projected_norm": 0.2955680190259036
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "K1-658663": {
+          "cpu_model_load_and_encoding_seconds": 0.05717020807787776,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.65692033856953,
+              "min_projected_norm": 1.5487255755777856
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.15879313962343808,
+              "min_projected_norm": 0.07053113831865776
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "T1-658621": {
+          "cpu_model_load_and_encoding_seconds": 0.049591041170060635,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 9.1832491179083,
+              "min_projected_norm": 3.713222126481256
+            }
+          },
+          "stored_parameters": 69380
+        },
+        "T1-658639": {
+          "cpu_model_load_and_encoding_seconds": 0.048359124921262264,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.811304791120762,
+              "min_projected_norm": 2.690251573259573
+            }
+          },
+          "stored_parameters": 69380
+        },
+        "T1-658663": {
+          "cpu_model_load_and_encoding_seconds": 0.06297991587780416,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 6.741279515153562,
+              "min_projected_norm": 2.480115314807907
+            }
+          },
+          "stored_parameters": 69380
+        }
+      },
+      "means": {
+        "K1-dense-online": {
+          "all_expected_nll": 1.954124327955623,
+          "all_expected_tie_averaged_accuracy": 0.22984572784810128,
+          "all_sampled_nll": 1.9453260394516014,
+          "early_post_switch_expected_nll": 2.1251942168035973,
+          "late_retained_expected_nll": 1.832625598315241
+        },
+        "K1-frozen": {
+          "all_expected_nll": 2.0491184280328674,
+          "all_expected_tie_averaged_accuracy": 0.24746835443037973,
+          "all_sampled_nll": 2.0418525952568185,
+          "early_post_switch_expected_nll": 2.2625235150538408,
+          "late_retained_expected_nll": 1.9740641762769027
+        },
+        "K1-route-online": {
+          "all_expected_nll": 2.00322064214989,
+          "all_expected_tie_averaged_accuracy": 0.2016020569620253,
+          "all_sampled_nll": 1.994086030093792,
+          "early_post_switch_expected_nll": 2.1710377880787957,
+          "late_retained_expected_nll": 1.9057344005211343
+        },
+        "T1-dense-online": {
+          "all_expected_nll": 1.9708871972183744,
+          "all_expected_tie_averaged_accuracy": 0.23198180379746836,
+          "all_sampled_nll": 1.9622986872037191,
+          "early_post_switch_expected_nll": 2.1685525224572584,
+          "late_retained_expected_nll": 1.82750403386989
+        },
+        "T1-frozen": {
+          "all_expected_nll": 2.0725812641146235,
+          "all_expected_tie_averaged_accuracy": 0.24734968354430378,
+          "all_sampled_nll": 2.064665117976357,
+          "early_post_switch_expected_nll": 2.342798718869199,
+          "late_retained_expected_nll": 1.986726715115146
+        },
+        "exact-Bayes": {
+          "all_expected_nll": 0.6684602319563395,
+          "all_expected_tie_averaged_accuracy": 0.8174361437613019,
+          "all_sampled_nll": 0.6501743485722576,
+          "early_post_switch_expected_nll": 1.098486217431415,
+          "late_retained_expected_nll": 0.47427324130997633
+        },
+        "uniform": {
+          "all_expected_nll": 2.079441541679835,
+          "all_expected_tie_averaged_accuracy": 0.125,
+          "all_sampled_nll": 2.0794415416798357,
+          "early_post_switch_expected_nll": 2.079441541679835,
+          "late_retained_expected_nll": 2.079441541679835
+        }
+      }
+    },
+    "main": {
+      "bayes_and_uniform_seconds": 0.41260054195299745,
+      "cohort": {
+        "coincident_redraws": 0,
+        "distinct_source_symbols_per_episode_mean": 7.703125,
+        "distinct_source_symbols_per_episode_min": 5,
+        "episodes": 192,
+        "first_source_occurrences_total": 1479,
+        "noise_probability": 0.1,
+        "repeated_source_occurrences_total": 13689,
+        "retained": 96,
+        "scheduled_switches": 96,
+        "switch_counts": {
+          "28": 36,
+          "36": 32,
+          "44": 28
+        },
+        "tied_uniform_expected_accuracy": 0.125,
+        "true_permutation_successor_observed_rate": 0.9116561181434599,
+        "uniform_expected_nll": 2.0794415416798357
+      },
+      "contrasts": {
+        "K1-dense-online minus K1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.1554003175464678,
+              -0.039689517360656734
+            ],
+            "delta": -0.10039286638012547,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.10980905202974234,
+              -0.0349371890994099,
+              -0.15643235801122415
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.04037480221518985,
+              0.01833465189873421
+            ],
+            "delta": -0.007199367088607568,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              0.012163765822784832,
+              -0.04325553797468352,
+              0.009493670886075977
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.15472753847018988,
+              -0.03672930166188135
+            ],
+            "delta": -0.0988517485303386,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.10817652674172866,
+              -0.03374518753758319,
+              -0.154633531311704
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.17740620912789914,
+              0.006426117372485205
+            ],
+            "delta": -0.083522229298356,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.08277204865135786,
+              -0.0025350970792897137,
+              -0.16525954216442038
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.3204847233215235,
+              -0.13223267192077254
+            ],
+            "delta": -0.22883492389401894,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.27912193927623236,
+              -0.1509685534815718,
+              -0.25641427892425267
+            ]
+          }
+        },
+        "K1-dense-online minus exact-Bayes": {
+          "all_expected_nll": {
+            "ci95": [
+              1.1126618373745127,
+              1.485964791417554
+            ],
+            "delta": 1.3202271633981193,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1072440436580406,
+              1.363367808324495,
+              1.4900696382118224
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.6921759825666817,
+              -0.45398211813404143
+            ],
+            "delta": -0.5913050971971066,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.45087788200723306,
+              -0.6948058883363472,
+              -0.6282315212477395
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              1.116315711574116,
+              1.489720458331175
+            ],
+            "delta": 1.325307360631806,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1117827523089694,
+              1.3685139181016162,
+              1.4956254114848324
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.9250741928145702,
+              1.2200994740208844
+            ],
+            "delta": 1.0547707809931341,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.965423288693517,
+              0.9780345305801554,
+              1.2208545237057302
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              1.1288163270143825,
+              1.5198447310507346
+            ],
+            "delta": 1.3520072987640086,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1149726807386762,
+              1.4759046026766143,
+              1.465144612876735
+            ]
+          }
+        },
+        "K1-route-online minus K1-dense-online": {
+          "all_expected_nll": {
+            "ci95": [
+              0.015880985294561598,
+              0.08454093564814791
+            ],
+            "delta": 0.05830205258846859,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.083748429443527,
+              0.0156302221847924,
+              0.0755275061370864
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.057628065664557,
+              -0.004687500000000001
+            ],
+            "delta": -0.032575158227848115,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.058979430379746865,
+              -0.0043908227848101266,
+              -0.034355221518987344
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              0.01604611929086578,
+              0.08401350881995381
+            ],
+            "delta": 0.058263414423826494,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.0831413604256012,
+              0.015772580503786254,
+              0.07587630234209201
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.009911531211860202,
+              0.07100301277741577
+            ],
+            "delta": 0.04450968541892529,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.06653343477130035,
+              0.00949166566606594,
+              0.05750395581940959
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              0.025203202330427662,
+              0.1165079400694968
+            ],
+            "delta": 0.08007042716132551,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.10923589471663225,
+              0.02450576446810232,
+              0.10646962229924195
+            ]
+          }
+        },
+        "K1-route-online minus K1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.08146822250816925,
+              -0.007486081377044149
+            ],
+            "delta": -0.04209081379165687,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.026060622586215342,
+              -0.019306966914617498,
+              -0.08090485187413776
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.055107298259493676,
+              -0.0234528283227848
+            ],
+            "delta": -0.03977452531645568,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.04681566455696203,
+              -0.04764636075949364,
+              -0.024861550632911362
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.08165734888254499,
+              -0.005837483591570317
+            ],
+            "delta": -0.04058833410651213,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.025035166316127455,
+              -0.017972607033796942,
+              -0.07875722896961199
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.12001800494676501,
+              0.03196951291841477
+            ],
+            "delta": -0.0390125438794307,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.0162386138800575,
+              0.006956568586776227,
+              -0.10775558634501081
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.22962686049850836,
+              -0.0749250506879242
+            ],
+            "delta": -0.14876449673269343,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.1698860445596001,
+              -0.1264627890134695,
+              -0.14994465662501072
+            ]
+          }
+        },
+        "K1-route-online minus T1-dense-online": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.018981997428448836,
+              0.1088389589913762
+            ],
+            "delta": 0.035358200431792754,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.013137904726499032,
+              -0.01980336150597074,
+              0.11274005807484999
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.05165051424050635,
+              -0.010403481012658231
+            ],
+            "delta": -0.02691851265822786,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.0537579113924051,
+              -0.01305379746835443,
+              -0.013943829113924057
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.01915717588267598,
+              0.11172402474589742
+            ],
+            "delta": 0.034778932050951394,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.009996193587736757,
+              -0.02034032149635723,
+              0.11468092406147466
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.13248313223064762,
+              0.12100411872937189
+            ],
+            "delta": -0.014988040366952893,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.13781688618195012,
+              -0.039567723886326185,
+              0.13242048896741762
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.003493285784908035,
+              0.14181946617206218
+            ],
+            "delta": 0.07812538379582379,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.11466460484078884,
+              -0.009083828622739529,
+              0.12879537516942205
+            ]
+          }
+        },
+        "K1-route-online minus exact-Bayes": {
+          "all_expected_nll": {
+            "ci95": [
+              1.1960524954233809,
+              1.5557213569802681
+            ],
+            "delta": 1.378529215986588,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1909924731015678,
+              1.3789980305092868,
+              1.565597144348909
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.699853858216546,
+              -0.5135702559900541
+            ],
+            "delta": -0.6238802554249546,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.50985731238698,
+              -0.6991967111211571,
+              -0.6625867427667268
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              1.2001851180500784,
+              1.5644471636215782
+            ],
+            "delta": 1.3835707750556325,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.1949241127345707,
+              1.3842864986054026,
+              1.5715017138269245
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.9595230524842503,
+              1.2738682789866786
+            ],
+            "delta": 1.0992804664120595,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.0319567234648173,
+              0.9875261962462213,
+              1.2783584795251397
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              1.235995051550248,
+              1.5941197895771915
+            ],
+            "delta": 1.432077725925334,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              1.2242085754553087,
+              1.5004103671447162,
+              1.571614235175977
+            ]
+          }
+        },
+        "T1-dense-online minus T1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.13253389612779648,
+              -0.059198130257349046
+            ],
+            "delta": -0.09886160320683443,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.12441683026075549,
+              -0.0609724889230735,
+              -0.11119549043667432
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.03868670886075946,
+              0.018868670886075977
+            ],
+            "delta": -0.008999208860759465,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.0197587025316456,
+              -0.03886471518987339,
+              -0.0078916139240506
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.1314378539976741,
+              -0.05800395511971485
+            ],
+            "delta": -0.09778719431273267,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.1233055145152397,
+              -0.05994181130130941,
+              -0.11011425712164885
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.1410168937089907,
+              -0.029044590718068895
+            ],
+            "delta": -0.08474043487947758,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.10292389209546027,
+              -0.05254224221508699,
+              -0.09875517032788544
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.3471079149272957,
+              -0.1455723442716172
+            ],
+            "delta": -0.2399178551344972,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.32258935005415124,
+              -0.1994052397249139,
+              -0.1977589756244265
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 1.5075732502155006,
+      "episode_identity_sha256": "f07155ae8be3454964a14d5528199b76c3748d9c0257d85c73bf229942f149d3",
+      "feature_receipt": {
+        "K1-658621": {
+          "cpu_model_load_and_encoding_seconds": 0.08768612518906593,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 10.411971034310803,
+              "min_projected_norm": 5.754089660072191
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.12690922625268938,
+              "min_projected_norm": 0.09901305344617684
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "K1-658639": {
+          "cpu_model_load_and_encoding_seconds": 0.08006891584955156,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.821487037065096,
+              "min_projected_norm": 2.5506177632646407
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.4023948293418066,
+              "min_projected_norm": 0.2955680190259036
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "K1-658663": {
+          "cpu_model_load_and_encoding_seconds": 0.08104024990461767,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.343056349330452,
+              "min_projected_norm": 1.3056520434433163
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.156927404226732,
+              "min_projected_norm": 0.07401249394062769
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "T1-658621": {
+          "cpu_model_load_and_encoding_seconds": 0.06951374979689717,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 8.940802532380378,
+              "min_projected_norm": 3.9355100081320833
+            }
+          },
+          "stored_parameters": 69380
+        },
+        "T1-658639": {
+          "cpu_model_load_and_encoding_seconds": 0.06944962497800589,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.6323477697579545,
+              "min_projected_norm": 2.3257361620829333
+            }
+          },
+          "stored_parameters": 69380
+        },
+        "T1-658663": {
+          "cpu_model_load_and_encoding_seconds": 0.06980320811271667,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 6.375115634090762,
+              "min_projected_norm": 2.0223271136785104
+            }
+          },
+          "stored_parameters": 69380
+        }
+      },
+      "means": {
+        "K1-dense-online": {
+          "all_expected_nll": 1.9974117448201758,
+          "all_expected_tie_averaged_accuracy": 0.2217365506329114,
+          "all_sampled_nll": 2.0043495963202647,
+          "early_post_switch_expected_nll": 2.2040971452075686,
+          "late_retained_expected_nll": 1.8222346928918864
+        },
+        "K1-frozen": {
+          "all_expected_nll": 2.097804611200301,
+          "all_expected_tie_averaged_accuracy": 0.228935917721519,
+          "all_sampled_nll": 2.103201344850603,
+          "early_post_switch_expected_nll": 2.2876193745059243,
+          "late_retained_expected_nll": 2.0510696167859055
+        },
+        "K1-route-online": {
+          "all_expected_nll": 2.055713797408645,
+          "all_expected_tie_averaged_accuracy": 0.18916139240506333,
+          "all_sampled_nll": 2.062613010744091,
+          "early_post_switch_expected_nll": 2.248606830626494,
+          "late_retained_expected_nll": 1.9023051200532122
+        },
+        "T1-dense-online": {
+          "all_expected_nll": 2.020355596976852,
+          "all_expected_tie_averaged_accuracy": 0.21607990506329117,
+          "all_sampled_nll": 2.0278340786931395,
+          "early_post_switch_expected_nll": 2.263594870993447,
+          "late_retained_expected_nll": 1.824179736257388
+        },
+        "T1-frozen": {
+          "all_expected_nll": 2.119217200183686,
+          "all_expected_tie_averaged_accuracy": 0.2250791139240506,
+          "all_sampled_nll": 2.1256212730058723,
+          "early_post_switch_expected_nll": 2.3483353058729244,
+          "late_retained_expected_nll": 2.064097591391885
+        },
+        "exact-Bayes": {
+          "all_expected_nll": 0.6771845814220568,
+          "all_expected_tie_averaged_accuracy": 0.8130416478300179,
+          "all_sampled_nll": 0.6790422356884585,
+          "early_post_switch_expected_nll": 1.1493263642144345,
+          "late_retained_expected_nll": 0.4702273941278779
+        },
+        "uniform": {
+          "all_expected_nll": 2.079441541679835,
+          "all_expected_tie_averaged_accuracy": 0.125,
+          "all_sampled_nll": 2.079441541679836,
+          "early_post_switch_expected_nll": 2.079441541679835,
+          "late_retained_expected_nll": 2.079441541679835
+        }
+      }
+    },
+    "noise": {
+      "bayes_and_uniform_seconds": 0.2537630421575159,
+      "cohort": {
+        "coincident_redraws": 0,
+        "distinct_source_symbols_per_episode_mean": 7.953125,
+        "distinct_source_symbols_per_episode_min": 7,
+        "episodes": 128,
+        "first_source_occurrences_total": 1018,
+        "noise_probability": 0.25,
+        "repeated_source_occurrences_total": 9094,
+        "retained": 64,
+        "scheduled_switches": 64,
+        "switch_counts": {
+          "28": 14,
+          "36": 27,
+          "44": 23
+        },
+        "tied_uniform_expected_accuracy": 0.125,
+        "true_permutation_successor_observed_rate": 0.7893591772151899,
+        "uniform_expected_nll": 2.0794415416798357
+      },
+      "contrasts": {
+        "K1-dense-online minus K1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.12245261973439273,
+              0.009054413411485515
+            ],
+            "delta": -0.05394666851343277,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.0479966528487694,
+              0.012524698427309095,
+              -0.12636805111883798
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.015828347507911397,
+              0.018097310126582274
+            ],
+            "delta": 0.0013103243670886061,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              0.000815862341772151,
+              -0.014166337025316457,
+              0.017281447784810125
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.12152300636883033,
+              0.01074899118383676
+            ],
+            "delta": -0.05313860271327644,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.04681765578015097,
+              0.013624345411559817,
+              -0.12622249777123817
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.13579015989609858,
+              0.026669880775531583
+            ],
+            "delta": -0.048869089150970026,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.04580887005714026,
+              0.023257663389240266,
+              -0.12405606078501011
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.1940325477594939,
+              -0.05859918364200841
+            ],
+            "delta": -0.12832214702358336,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.1579211612481998,
+              -0.06660048003370758,
+              -0.1604447997888427
+            ]
+          }
+        },
+        "K1-dense-online minus exact-Bayes": {
+          "all_expected_nll": {
+            "ci95": [
+              0.8305823169415335,
+              1.1543812622498708
+            ],
+            "delta": 0.9868080513554967,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.8259313097451413,
+              0.9722258911308106,
+              1.162266953190538
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.5393701392616976,
+              -0.39857278392715867
+            ],
+            "delta": -0.4794137799502713,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.39584969767179023,
+              -0.5395156391274863,
+              -0.502876003051537
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              0.8367869327548599,
+              1.1642781594210234
+            ],
+            "delta": 0.9951848056969476,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.8306335004288934,
+              0.9817630535378223,
+              1.1731578631241266
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.4885897360121996,
+              0.7245273292860351
+            ],
+            "delta": 0.594356996324288,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.5555328892088369,
+              0.5101503185193961,
+              0.717387781244631
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              0.8529334175034837,
+              1.1360041430715853
+            ],
+            "delta": 1.0129189740886586,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.841952245278755,
+              1.082021082258236,
+              1.1147835947289844
+            ]
+          }
+        },
+        "K1-route-online minus K1-dense-online": {
+          "all_expected_nll": {
+            "ci95": [
+              0.012217974100078709,
+              0.06747830307955671
+            ],
+            "delta": 0.046736499895962756,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.06418816498419516,
+              0.011937946157259753,
+              0.06408338854643335
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.03790051424050633,
+              -0.004672666139240506
+            ],
+            "delta": -0.020915743670886073,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.03893888449367088,
+              -0.004227650316455696,
+              -0.01958069620253164
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              0.012493907347692125,
+              0.06900754199120898
+            ],
+            "delta": 0.04776240322502854,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.06513670243759945,
+              0.012028237963879492,
+              0.06612226927360669
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.008681419279199593,
+              0.06192364662367643
+            ],
+            "delta": 0.038512869478646274,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.05098561758580547,
+              0.008180501064570918,
+              0.05637248978556242
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              0.019046114682073473,
+              0.08547107768354784
+            ],
+            "delta": 0.056783275742074736,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.07197581108230418,
+              0.018209754512989475,
+              0.08016426163093057
+            ]
+          }
+        },
+        "K1-route-online minus K1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.060855347548182614,
+              0.031427952068610064
+            ],
+            "delta": -0.007210168617470018,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.016191512135425752,
+              0.02446264458456885,
+              -0.062284662572404656
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.03936473991297469,
+              -0.0014092167721518997
+            ],
+            "delta": -0.01960541930379747,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.038123022151898736,
+              -0.018393987341772153,
+              -0.0022992484177215182
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.057574280791373396,
+              0.03412719547128616
+            ],
+            "delta": -0.005376199488247899,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.01831904665744847,
+              0.02565258337543931,
+              -0.06010022849763147
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.08237871152279314,
+              0.046468826223042596
+            ],
+            "delta": -0.01035621967232376,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.005176747528665208,
+              0.03143816445381119,
+              -0.06768357099944769
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.13083963349868222,
+              -0.017616025774417916
+            ],
+            "delta": -0.07153887128150861,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.0859453501658956,
+              -0.04839072552071811,
+              -0.08028053815791214
+            ]
+          }
+        },
+        "K1-route-online minus T1-dense-online": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.026373394024200646,
+              0.11835341177773404
+            ],
+            "delta": 0.027621171565247793,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.015775570009242273,
+              -0.02386389150338755,
+              0.1225029762083732
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.040216450751582276,
+              -0.003164556962025316
+            ],
+            "delta": -0.017850079113924052,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.042276503164556965,
+              -0.005117681962025316,
+              -0.006156052215189872
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.02977988809003756,
+              0.12261076625571875
+            ],
+            "delta": 0.026079746792485346,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.022130903385469584,
+              -0.02534774870939399,
+              0.12571789247231963
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.08885991911201618,
+              0.08999448357794639
+            ],
+            "delta": -0.0029252705556551315,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.08218196361860175,
+              -0.025348821022370516,
+              0.09875497297400689
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.007566707775027003,
+              0.13047392059258325
+            ],
+            "delta": 0.058073336506144,
+            "favorable_seeds": 1,
+            "seed_deltas": [
+              0.04852477823802217,
+              -0.01018277491391914,
+              0.135878006194329
+            ]
+          }
+        },
+        "K1-route-online minus exact-Bayes": {
+          "all_expected_nll": {
+            "ci95": [
+              0.8945756294753097,
+              1.218049885381159
+            ],
+            "delta": 1.0335445512514594,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.8901194747293365,
+              0.9841638372880703,
+              1.2263503417369717
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.5477567670660036,
+              -0.43913710195806965
+            ],
+            "delta": -0.5003295236211573,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              -0.4347885821654611,
+              -0.5437432894439421,
+              -0.5224566992540687
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              0.8981255011928552,
+              1.232036300157142
+            ],
+            "delta": 1.0429472089219762,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.8957702028664929,
+              0.9937912915017019,
+              1.2392801323977334
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              0.5094064191603532,
+              0.7767645015919641
+            ],
+            "delta": 0.6328698658029343,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.6065185067946424,
+              0.518330819583967,
+              0.7737602710301934
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              0.9248056185579572,
+              1.199711815886775
+            ],
+            "delta": 1.0697022498307331,
+            "favorable_seeds": 0,
+            "seed_deltas": [
+              0.9139280563610592,
+              1.1002308367712255,
+              1.194947856359915
+            ]
+          }
+        },
+        "T1-dense-online minus T1-frozen": {
+          "all_expected_nll": {
+            "ci95": [
+              -0.08526499679008977,
+              -0.011041969385248164
+            ],
+            "delta": -0.05079830580534437,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.06178732318839114,
+              -0.009162421168727024,
+              -0.08144517305891494
+            ]
+          },
+          "all_expected_tie_averaged_accuracy": {
+            "ci95": [
+              -0.015735017800632915,
+              0.01565528579905062
+            ],
+            "delta": 0.0014833860759493674,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              0.011570411392405064,
+              -0.015501384493670885,
+              0.008381131329113922
+            ]
+          },
+          "all_sampled_nll": {
+            "ci95": [
+              -0.08721280977618309,
+              -0.008345976456202367
+            ],
+            "delta": -0.050639552923368525,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.06208385418086348,
+              -0.007446138180245152,
+              -0.08238866640899695
+            ]
+          },
+          "early_post_switch_expected_nll": {
+            "ci95": [
+              -0.08975090508288204,
+              0.010780200726066768
+            ],
+            "delta": -0.03935815720130618,
+            "favorable_seeds": 2,
+            "seed_deltas": [
+              -0.058078728596181954,
+              0.004094001602113116,
+              -0.0640897446098497
+            ]
+          },
+          "late_retained_expected_nll": {
+            "ci95": [
+              -0.1990994538989895,
+              -0.0796718497874466
+            ],
+            "delta": -0.13672887983894647,
+            "favorable_seeds": 3,
+            "seed_deltas": [
+              -0.17453974835653263,
+              -0.11192985230790092,
+              -0.12371703885240591
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 1.0050022499635816,
+      "episode_identity_sha256": "0f227ac747f4bd63d91cf59e6ad416b7e2cab21748ad9f9f98ada0ed6733536a",
+      "feature_receipt": {
+        "K1-658621": {
+          "cpu_model_load_and_encoding_seconds": 0.0568488328717649,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 9.963956020165789,
+              "min_projected_norm": 4.9626066867099405
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.1266624091479354,
+              "min_projected_norm": 0.09774621252433671
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "K1-658639": {
+          "cpu_model_load_and_encoding_seconds": 0.05661249998956919,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.942629950813099,
+              "min_projected_norm": 2.7526048642975853
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.4014598792403328,
+              "min_projected_norm": 0.2955680190259036
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "K1-658663": {
+          "cpu_model_load_and_encoding_seconds": 0.05502129206433892,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 4.895630230969033,
+              "min_projected_norm": 1.4650494685737878
+            },
+            "route": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 0.15864040200940902,
+              "min_projected_norm": 0.07552245619274268
+            }
+          },
+          "stored_parameters": 69490
+        },
+        "T1-658621": {
+          "cpu_model_load_and_encoding_seconds": 0.04788733320310712,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 8.445553602591984,
+              "min_projected_norm": 3.271191445886735
+            }
+          },
+          "stored_parameters": 69380
+        },
+        "T1-658639": {
+          "cpu_model_load_and_encoding_seconds": 0.047832584008574486,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.553951896897691,
+              "min_projected_norm": 2.3517419523631666
+            }
+          },
+          "stored_parameters": 69380
+        },
+        "T1-658663": {
+          "cpu_model_load_and_encoding_seconds": 0.047598584089428186,
+          "feature_norms": {
+            "dense": {
+              "low_norm_rows": 0,
+              "mean_projected_norm": 5.932194615809731,
+              "min_projected_norm": 2.381223401007492
+            }
+          },
+          "stored_parameters": 69380
+        }
+      },
+      "means": {
+        "K1-dense-online": {
+          "all_expected_nll": 2.142969422565432,
+          "all_expected_tie_averaged_accuracy": 0.1928154667721519,
+          "all_sampled_nll": 2.133483674708043,
+          "early_post_switch_expected_nll": 2.198804260543931,
+          "late_retained_expected_nll": 1.9657826227206836
+        },
+        "K1-frozen": {
+          "all_expected_nll": 2.1969160910788648,
+          "all_expected_tie_averaged_accuracy": 0.1915051424050633,
+          "all_sampled_nll": 2.186622277421319,
+          "early_post_switch_expected_nll": 2.247673349694901,
+          "late_retained_expected_nll": 2.0941047697442667
+        },
+        "K1-route-online": {
+          "all_expected_nll": 2.189705922461395,
+          "all_expected_tie_averaged_accuracy": 0.17189972310126578,
+          "all_sampled_nll": 2.1812460779330713,
+          "early_post_switch_expected_nll": 2.237317130022577,
+          "late_retained_expected_nll": 2.022565898462758
+        },
+        "T1-dense-online": {
+          "all_expected_nll": 2.1620847508961467,
+          "all_expected_tie_averaged_accuracy": 0.1897498022151899,
+          "all_sampled_nll": 2.155166331140586,
+          "early_post_switch_expected_nll": 2.2402424005782327,
+          "late_retained_expected_nll": 1.9644925619566143
+        },
+        "T1-frozen": {
+          "all_expected_nll": 2.212883056701491,
+          "all_expected_tie_averaged_accuracy": 0.18826641613924053,
+          "all_sampled_nll": 2.2058058840639547,
+          "early_post_switch_expected_nll": 2.279600557779539,
+          "late_retained_expected_nll": 2.1012214417955604
+        },
+        "exact-Bayes": {
+          "all_expected_nll": 1.1561613712099355,
+          "all_expected_tie_averaged_accuracy": 0.6722292467224231,
+          "all_sampled_nll": 1.1382988690110953,
+          "early_post_switch_expected_nll": 1.6044472642196432,
+          "late_retained_expected_nll": 0.9528636486320249
+        },
+        "uniform": {
+          "all_expected_nll": 2.0794415416798357,
+          "all_expected_tie_averaged_accuracy": 0.125,
+          "all_sampled_nll": 2.0794415416798357,
+          "early_post_switch_expected_nll": 2.0794415416798353,
+          "late_retained_expected_nll": 2.0794415416798353
+        }
+      }
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "torch": "2.10.0",
+    "torch_cpu_threads": 1
+  },
+  "shared_update": {
+    "decay": 0.96,
+    "loss": 1.9913260285081986,
+    "rate": 0.5
+  },
+  "total_dev_plus_held_wall_seconds": 4.161002167034894
+}

@@ -110,6 +110,18 @@
       <p>Imagine approximating a desired correction with a point on the highlighted line above. Drop a perpendicular from the desired point to the line. The distance to that foot is the part of the error every point on the line must keep.</p>
       <p>Across 12 fitted Llama adapter sites, the best three-dimensional approximations retained 74–94% of a learned linear map’s squared norm. The spans selected by the learned bank on WikiText and GovReport retained 15–23%. A separate intervention found that keeping eight singular directions preserved the 512-token natural-panel loss within 0.01 nats. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#kams-selected-value-spans-capture-little-of-the-fitted-correction">Matched span experiment</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LearningDynamics.lean">Lean projection bound</a>.</p>
     </section>
+    <section id="adamw-coordinates">
+      <h2>Do equivalent parameters train the same way?</h2>
+      <p>Take a scalar read <var>x</var><var>y</var> with both parameters initially 1. Replace them by <var>a</var> and 1/<var>a</var> for positive <var>a</var>. The starting read stays 1. In a first AdamW update with positive gradients, zero stabilizer, and no weight decay, normalization gives the same native displacement η in both coordinates. At η = ⅛ the original read becomes (1 − ⅛)² = 49/64. With <var>a</var> = 4 the native update gives (4 − ⅛)(¼ − ⅛) = 31/64.</p>
+      <div class="lab" id="adamw-gauge-lab" hidden aria-labelledby="adamw-gauge-title">
+        <h3 id="adamw-gauge-title">Change the starting scale</h3>
+        <label class="control">Scale <var>a</var> <output id="adamw-scale-value" for="adamw-scale">4.00</output>
+          <input id="adamw-scale" type="range" min="0.25" max="4" step="0.25" value="4">
+        </label>
+        <p class="choice" id="adamw-gauge-result" role="status">Initial product 1.000000. Native update 0.484375. Rescaled update 0.765625.</p>
+      </div>
+      <p>To preserve the original update, give the first parameter a learning rate <var>a</var>η and the second η/<var>a</var>. Then their new product is (1 − η)² at every scale in this example. For a positive coordinate scale, the full rule also transforms the stabilizer and weight decay by the reciprocal scale. The Lean proof works in real arithmetic with appropriately transported gradients and optimizer state. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/adamw_diagonal_gauge_lean">Checked derivation</a></p>
+    </section>
     <section id="corpus-perplexity">
       <h2>How much quality survives compression?</h2>
       <p>Perplexity is the exponential of average next-token loss. Lower values assign more probability to the recorded next tokens. Each reader below uses the same 8K windows and causal Llama backbone.</p>

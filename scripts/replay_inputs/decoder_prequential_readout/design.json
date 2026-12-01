@@ -1,0 +1,33 @@
+{
+  "experiment": "E163",
+  "transitions": 79,
+  "seed_pairs": [658621, 658639, 658663],
+  "projection_seed": 2863727,
+  "cohorts": {
+    "dev": {"seed": 2863101, "episodes": 96, "noise": 0.10, "switches": [28, 36, 44]},
+    "main": {"seed": 2863109, "episodes": 192, "noise": 0.10, "switches": [28, 36, 44]},
+    "noise": {"seed": 2863123, "episodes": 128, "noise": 0.25, "switches": [28, 36, 44]},
+    "late": {"seed": 2863139, "episodes": 128, "noise": 0.10, "switches": [38, 46, 54]}
+  },
+  "learning_rates": [0.10, 0.25, 0.50, 1.00],
+  "decays": [0.96, 1.00],
+  "exact_layout_fixture_seed": 2863183,
+  "paired_interval_seed": 2863191,
+  "bootstrap_draws": 8192,
+  "feature_width": 32,
+  "choices": 8,
+  "normalization_floor": 0.000001,
+  "switch_window": 16,
+  "retained_window": 16,
+  "max_seconds": 480,
+  "target_seconds": 300,
+  "batch_size": 16,
+  "checkpoint_sha256": {
+    "K1-658621": "00f645a605687d869145a3cc1c3835f751f255b05ebccba3d0668dc58a8e3a42",
+    "K1-658639": "182a1e75a944547de4cb0d80118de41b193f8d0163f4c10e45c9e7e1f25e9927",
+    "K1-658663": "daa2cc58a58f1c874772d8912ce5f7d2d5a97810c45d64baafad50b87d98cbda",
+    "T1-658621": "b89617fab05f48320210dd95906adf7c193a41b8c0f9303c825a337caa1ca716",
+    "T1-658639": "03c670ea601896de9ce0707764c0a7f6c85dbfa51865056f754ba3d07ade6f80",
+    "T1-658663": "7b52e3aaf35127f601b7cfc319c0511c25a20957aed2f67c0973d710e596bd91"
+  }
+}
