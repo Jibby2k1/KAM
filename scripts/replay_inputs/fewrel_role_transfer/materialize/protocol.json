@@ -1,0 +1,22 @@
+{
+ "protocol":"kam-fewrel-role-reader-materializer-v1",
+ "publisher_commit":"278a2315d2138810a379cd8d5718914dc56e2582",
+ "review_boundary":"Read distributor train_wiki only, regenerate the source auditor's full frozen accepted pair commitment before selecting primary family roles. Never open publisher validation or test. No claim about entity relation outside the fixed author annotation.",
+ "source_protocol_sha256":"d665b8721874222a3734f3b4f51ff31810f6c7a0699ba14d703bc61a0f0db0f1",
+ "source_auditor_sha256":"455e98f86ca7fe9f9f811c5678555faebf02dde16bfc644ad431f83a78e63569",
+ "source_aggregate_sha256":"7d41c4ddbdf8176744dbfc933c81e0664bd1d340cff657e32d6a204810d9bc99",
+ "source_training_sha256":"8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+ "source_metadata_sha256":"eeedd25512a8e4c2bc06b78009836d27de81807bcba6ed929debd5cd713c07ea",
+ "full_source_primary_selection_commitment":"1976b1cda9fed0cdb2e5ac3df95926d2e1caea2f778e0578bc2615c8236f70b9",
+ "primary_family_ring":["creation","institution","place"],
+ "sensitivity":{"family":"kinship","single_property":"P22","independent_hpg_run":false},
+ "presentation_order":"Per source in exact audit acceptance order, generate subject/natural layout, subject/reversed layout, object/natural layout, object/reversed layout. Natural candidate layout is document mention order, independent of author head/tail. Candidate layout changes neither entry tokens nor marker assignment. Half-open zero-based token indices.",
+ "balance_and_features":"Exactly four presentations per source, with both semantic roles crossed against both layouts. Public relation label and gloss may enter inference; candidate author role, property ID, source pair, family, source identity, and answer belong in withheld metadata. Visible opaque IDs are join keys only.",
+ "literal":"Use author-supplied token list verbatim in its original order. No author head or tail text copied into a separate reader field.",
+ "anonymized":"Replace each full annotated endpoint span with a single marked token. Marker A/B order is chosen via the low bit of a SHA256 over a fixed salt plus the normalized source fingerprint, independent of publisher orientation and relation. All other tokens are copied verbatim. The marker assignment and positions are stable across mirrored layouts and both requested roles.",
+ "reader_fields":["id","asked_role","relation_label","relation_gloss","tokens","candidate_spans"],
+ "label_fields":["id","source_id","pair_id","family","property_id","head_first","layout_reversed","asked_role","subject_slot","object_slot","gold_slot"],
+ "three_cycles":"For each ring index i, use family i to fit, i+1 modulo three for development, i+2 modulo three for nominal test. All accepted primary sources from the declared family; no post hoc case exclusions. P22 is emitted separately and remains outside every primary cycle. Do not regard the same record occupying different roles across cyclic runs as independent repeated data.",
+ "disjointness":"Rejoin accepted raw rows via the frozen source checker and audit hash order, then verify globally unique entity IDs and normalized fingerprints across all production sources, roles and P22. Relation property sets are disjoint across the split family ring. No statement about article independence or semantic duplicates.",
+ "output_scope":"Reader views, publisher role labels and identity commitments remain in private local scratch. No scorer runs in this materializer. Publisher positive orientation labels support endpoint role recovery; they do not assert a fact about all reversed relations."
+}

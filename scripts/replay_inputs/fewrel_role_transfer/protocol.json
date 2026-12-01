@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "purpose": "Test whether parameter-matched query/key nonlinearity generalizes directed role binding across naturally authored relation groups.",
+  "source": "FewRel author training member only, with its preregistered exact phrase and opposite-order source eligibility and entity/sentence disjointness",
+  "primary": "Anonymized literal sentence context, exact role accuracy jointly on both source sentences in each opposite-order pair, including both endpoint roles and both layouts. Whole-pair exact ranking with strict greater-than margins; ties are misses. Average each held-out family equally and then each paired initialization seed equally.",
+  "split": [
+    {"fit": "creation", "development": "institution", "test": "place"},
+    {"fit": "institution", "development": "place", "test": "creation"},
+    {"fit": "place", "development": "creation", "test": "institution"}
+  ],
+  "secondary_scope": "P22 is single-property kinship sent only through sealed heads. Original endpoint names are a fixed-input sensitivity using the same anonymized-fit weights. An additional no-relation feature knockout and fixed-position controls diagnose shortcuts. All kept distinct from the registered primary.",
+  "visible_features": {
+    "query": "Publisher relation descriptor and glossary, encoded from text with deterministic sample-independent signed count hashing. Append a constant.",
+    "keys": "Original words with both endpoint spans replaced by a common placeholder for primary scoring. Use signed hashed relative unigram and nearby direction-tagged bigram features in a fixed 12-token radius; keep equal normalization and four fixed positional summaries. For literal sensitivity include own annotated display words as optional context, without changing weights.",
+    "exclusions": "Never use published head/tail codes, label glossary order other than natural relation description, hidden writer or URL, property ID, pair family ID as model input, or source labels except for fitting and designated dev/test join."
+  },
+  "arcs": {
+    "identical_io": "Bias-free normalized dot of query and key embeddings; two linear layers of hidden width 48 and output 32 on each side, with both, one, or neither hidden activation set to SiLU. Shared inputs, coefficient counts, normalization and inverse temperature initialization. The exact same query-conditioned orientation scorer serves both equation directions.",
+    "complement": "The subject logits come from the shared head. The object request uses their exact negative for candidates in the same order, since exactly two distinct endpoints are given. This executor is shared by all factorial arms. Measure role and layout parity explicitly.",
+    "comparison": ["affine", "silu_query", "silu_key", "silu_both"],
+    "baseline": "Fixed earlier/later mention subject, balanced typed random orientation, and identical affine head as learnable primary."
+  },
+  "training": {
+    "paired_seeds": [624227, 624241, 624269, 624277, 624289],
+    "learning_rates": [0.001, 0.004],
+    "epochs": [4, 8, 12],
+    "batch": "32 complete opposite-order sentence pairs, same ordered within-pair exposures",
+    "optimization": "AdamW, weight decay 0.01, clip total gradient norm 1.0, torch determinism where supported, no mixed precision",
+    "device": "Run a generated CPU fixture first; select common device from paired throughput measurements. Time preprocessing, fit and inference separately.",
+    "selection": "For each held-out fold/arm select one epoch and learning rate across five seeds using highest mean development pair EM, then lowest mean development NLL, then lower rate, then shorter epoch. Write feature hashes and selected checkpoint digests before opening any held-out predictions or scores."
+  },
+  "decision": {
+    "required_mean_gain_both_silu_minus_affine_pp": 5,
+    "conditional_interval": "95% paired bootstrap by source pair, stratified by fixed family and paired fit seed, lower bound strictly above zero. Three fixed families cannot support a broad between-family inference.",
+    "required_positive_seeds": 4,
+    "required_positive_families": 2,
+    "nll_guardrail": "Mean source-view NLL may regress by at most 0.03 nats."
+  },
+  "publication": "Source aggregate commitments, code, checkpoint digests and score summaries; do not publish publisher text, entity IDs, labels, individual predictions, or checkpoints."
+}

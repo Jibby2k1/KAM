@@ -1,0 +1,56 @@
+{
+  "study": "kam-generated-orientation-known-control-majority-v1",
+  "question": "Can separately referenced known-sign controls correct the previous common four-repeat target-anchor identity error under perfectly dependent stochastic control errors, and does strict certification abstain when there are too few trustworthy controls?",
+  "scope": "Generated ready-vector CPU NumPy experiment. No model fitting, real data, encoders, HPG, GPU, or MPS. Fixed family control basis is separate from target features and outcome labels. No claim of semantic pair independence or empirical statistical independence.",
+  "seeds": [953113, 953119, 953129, 953137],
+  "dimensions_target": 16,
+  "families_calibration_per_seed": 192,
+  "families_holdout_per_seed": 384,
+  "views_per_family": 8,
+  "target_repeats_per_view": 4,
+  "split_generator_blocks": {"nominal_calibration":1,"heldout":2},
+  "target_alpha_percent": 5,
+  "target_source": {
+    "repeated_source_path":"scripts/replay_inputs/anchor_family_calibration/replicated/run.py",
+    "repeated_source_sha256":"e4112401c4a2dae4db44b5af81b2adfa6e95848e53f6e5c7b6aaadc347f88375",
+    "angular_source_path":"scripts/replay_inputs/anchor_uncertainty_angles/run.py",
+    "angular_source_sha256":"b821d769f74f9c5dcac4fee86a385a8af8470729f50ba1849dad262e8d5c6c78",
+    "geometry":"Use exact earlier repeated generator, four-observation disagreement scale, role weights, family-max conformal rank 184/192 and first-observation angular gate. Fresh disjoint per-seed calibration is sealed before generating heldout. Holdout shared identity error flips the query anchor in all four observations of the original approximately 20% family mask. Compute each mode's target angular factors and eligibility once, identically for all methods. Orientation decoding can only change the query factor sign and whether a method abstains."
+  },
+  "controls": {
+    "count":4,
+    "query_relative_reference_signs":[1,-1,1,-1],
+    "signal_amplitudes":[0.9,1.0,1.1,1.2],
+    "noise_gains":[0.9,1.1,1.0,1.2],
+    "coordinate_reference":"Four separate unit-coordinate references in their own 4D control-reading space. Independent-in-information means their known signs and observation channels are fixed and available separate from the target labels or target repeats. Measurements use the same hidden family orientation as the target's corrupted identity, with a separate sensor RNG.",
+    "common_noise_absolute_bound":0.26,
+    "control_rng_tag":815029,
+    "control_manifest":"Use one shared Uniform[-0.26,0.26] draw per family. Add signed(given control polarity)*gain*shared_draw to each scalar. Errors normalized by the fixed polarity and gain are identical across all four controls. Nested contamination flags select the first K positions in a fresh per-family permutation. In flagged modes, a bad control reverses its hidden ideal sign and exports a declared enlarged error radius equal to its nominal bound plus twice its amplitude. In the silent common-reference mode, all four affected controls reverse the hidden orientation with nominal telemetry, violating their reference bounds. Controls receive only sensor challenge state, never class/candidate labels or scorer truth.",
+    "cert_input":"Only fixed known reference sign, observed signed dot on the separate axis and declared radius for that control. A vote is sign(observed)*known_sign. A vote is certified if abs(observed)>declared_radius+1e-11. Strict majority means at least 3 matching certified votes out of all 4 fixed controls, with no acceptance on ties or on majority among a smaller selected subset."
+  },
+  "methods": ["four_repeats","plain_control_majority","strict_certified_majority"],
+  "modes": [
+    {"name":"clean","target_shared_flip":false,"faults_in_affected_families":0,"honest_radius":true},
+    {"name":"target_flip_trusted_controls","target_shared_flip":true,"faults_in_affected_families":0,"honest_radius":true},
+    {"name":"target_flip_one_flagged_control","target_shared_flip":true,"faults_in_affected_families":1,"honest_radius":true},
+    {"name":"target_flip_two_flagged_controls","target_shared_flip":true,"faults_in_affected_families":2,"honest_radius":true},
+    {"name":"target_flip_three_flagged_controls","target_shared_flip":true,"faults_in_affected_families":3,"honest_radius":true},
+    {"name":"target_and_controls_shared_wrong_reference","target_shared_flip":true,"faults_in_affected_families":4,"honest_radius":false}
+  ],
+  "paired_resource_counts": {
+    "all_methods":"Same 4 target observations per view, each containing 4 role vectors, and the same target angular certifier. Four repeats uses no controls.",
+    "control_methods":"Four extra fixed control scalar products per family, amortized across its eight views. No extra target observations. Plain and certified control methods have identical sensor cost.",
+    "time":"Record resource counts and exact receipts. No timing superiority claim."
+  },
+  "registered_tests": {
+    "required_runtime_fixtures":"Check 4-0/3-1/tie/1-3 voting, exact observed-radius boundary abstention, separate deterministic control feature input with no target truth in policy interfaces, exact common normalized additive error to 1e-12, all legacy shared-error target margins preserving angular decisions under orientation undo, and independent replay.",
+    "minimum_eligible_affected_fraction":0.65,
+    "minimum_wrong_share_for_corrupted_accepted":0.95,
+    "positive":"On trusted and one-flagged modes, target four-repeat baseline accepts >=65% of affected views and >=95% of them are wrong. Strict-certified and plain control majority have exactly the same affected acceptance count as baseline and zero wrong accepted affected views. Every affected orientation is decoded correctly and honest declared control bounds hold.",
+    "two_flagged":"Plain and strict control policies abstain on every affected family with two wrong and two correct votes.",
+    "three_flagged":"Strict control policy abstains on every affected family. Plain majority accepts exactly as many affected views as four repeats and is wrong on >=95% of accepted affected views.",
+    "silent_common_reference":"Strict-certified and plain policies retain exactly the baseline affected acceptance count, wrong on >=95% of accepted affected views. Every affected family violates at least one declared control radius and no affected family qualifies for the true control premise.",
+    "unaffected":"Controls preserve all baseline acceptance decisions and wrong counts on every unaffected family in all modes.",
+    "pointwise_joint_guarantee":"In the strict-certified arm, zero wrong accepted views inside simultaneously valid true oriented target radii and at least three pointwise-certified votes with actual control radii valid. Honest modes have zero actual control-bound misses."
+  }
+}

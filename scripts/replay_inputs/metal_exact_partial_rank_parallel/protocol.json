@@ -1,0 +1,42 @@
+{
+  "ancestor": {
+    "lock_sha256": "46954564af63f25c6f2d1cf862dbc7770cb53db536bc3256c49d745917997245",
+    "registered_clean_result_sha256": "9606363ff1ec03bd63c84057ee22b7388cb9830b463e5b31b05dbeb4572c65c2"
+  },
+  "design_steering": "Clean B=8 Metal wins versus both serial controls, so freeze an equal exact return contract against two and four persistent C++ workers. Fresh score draws use the same four qualitative regimes and canonical bank order.",
+  "gates": {
+    "cpu_parallel": "At least 25% paired median elapsed-time reduction for four workers versus native serial at both 37,197 and 100,000; exact fidelity all shapes.",
+    "fidelity": "Exact row-ID sequence versus stable full CPU sorting and identical paired panel across arms. No output selected by timing. Repeated scheduler test for each native worker count.",
+    "gpu": "At least 15% paired median advantage and at least 6/7 blocks versus published/native serial and both persistent worker controls, for each separately observed shape. Corpus-supported gate requires both 37,197 and 100,000. N=524,288 remains exploratory."
+  },
+  "replay_data": {
+    "blocks": 7,
+    "candidate_widths": [
+      37197,
+      100000,
+      524288
+    ],
+    "order_seed": 893111,
+    "panel_repeats": 2,
+    "queries_per_batch": 8,
+    "registry_seed": 893099,
+    "seeds": [
+      893027,
+      893041,
+      893063,
+      893089
+    ],
+    "top_k": 128
+  },
+  "sameness": "Unchanged finite binary32 ready scores, same static ASCII identifier then row-id order, same complete returns. Worker-local scratch remains reusable and result writes are disjoint. Include worker dispatch/join, packing, and on the GPU all required sync and return, plus H2D only for host ready.",
+  "scope": "Local generated study comparing at most four host worker threads with one M5 GPU. All code offline and generated. No signed Debian cache, GPU or CPU score production, reinforcement policy, new APIs or remote jobs.",
+  "study": "exact-top128-metal-versus-persistent-core-parallel-cpu-v1",
+  "timed_routes": [
+    "published_single_cpu",
+    "native_single_cpu",
+    "native_2_workers",
+    "native_4_workers",
+    "metal_tree_device_ready",
+    "metal_tree_host_ready"
+  ]
+}

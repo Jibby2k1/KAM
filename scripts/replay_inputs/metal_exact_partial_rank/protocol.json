@@ -1,0 +1,67 @@
+{
+  "admission": "Finite IEEE-754 float32 scores already computed in canonical bank order. Native composite score codes collapse both signs of zero and order all other raw finite bits by their binary32 value. Descending score, then ascending ASCII identifier bytes, then unique original row ID. Canonical static corpus registry is preindexed identically for CPU and device; timed return maps winning ordinals to actual row IDs. FP64 RRF, matrix scoring, encoding and billing lie outside this test.",
+  "algorithms": {
+    "cpu_native": "Batched host binary32 integer conversion, nth-element cutoff, single-pass strict/equal compaction, final exact sorted top-k. All ties get exact canonical prefix.",
+    "cpu_published": "Unchanged size-aware published partial rank with exact all-tie guard.",
+    "host_transfers": "Host-ready variants include per-call float32 H2D without downcast, exact selection, explicit synchronization, full necessary D2H, canonical CPU merge when used and final identifier lookup. Device-ready variants start with identical already-uploaded rows and include D2H and full remaining host work. CPU comparator starts with the same raw host rows, returns the same host IDs.",
+    "metal": "1024-wide bitonic tile order by integer score then canonical original row ordinal, 256 threads per tile. Tiles retain at least k. Device tree merge uses exact binary partition ranks for each pair of sorted lists; host path uses exact ordered k-way heap merge. Non-power-of-two tiles handled by pad sentinels and odd-list propagation.",
+    "tie_fidelity_gate": "Exact ordered row-ID equality against full stable CPU order on every timed panel and extra boundary fixture, with zero scores reused from natural data. All rank arms include full exact tie resolution. No post-hoc tolerance or fallback omitted."
+  },
+  "data": {
+    "candidate_widths": [
+      37197,
+      100000,
+      524288
+    ],
+    "fixture_seed": 892413,
+    "fixtures": [
+      129,
+      257,
+      1023,
+      1024,
+      1025,
+      2049,
+      8193,
+      37197
+    ],
+    "primary_supported_widths": [
+      37197,
+      100000
+    ],
+    "queries_per_batch": [
+      1,
+      8
+    ],
+    "regimes": [
+      "continuous",
+      "cutoff_tie_with_float32_neighbors",
+      "signed_zero_and_subnormal_ties",
+      "all_equal"
+    ],
+    "seeds": [
+      892319,
+      892337,
+      892351,
+      892391
+    ],
+    "top_k": 128
+  },
+  "hardware_limits": "offline local toolchain and torch MPS custom shader, dependence checks before dispatch; no remote sessions, online packages or jobs",
+  "source": {
+    "published_guard_sha256": "8283eb114bbada08e97e6cc6862bfcc2dc9f96b362b5c86e568600dbf655cc72",
+    "published_partial_sha256": "abc6f39d3a8c9e4c08b1a6470db1b3e919b7d8f68861fec44ee68092520535be",
+    "pytorch": "2.10.0"
+  },
+  "study": "generated-fp32-exact-partial-rank-on-metal-v1",
+  "timing": {
+    "blocks": 7,
+    "blocks_during_other_agent_gpu_compute": "Excluded. Launch short assigned run only after clear coordination.",
+    "cpu_alternative_gate": "At least 10% median native improvement vs published CPU at both supported single-query widths, exact fidelity everywhere.",
+    "general_deployment_gate": "An individual GPU algorithm/start location must pass both supported single-query widths and both supported batched widths. The largest candidate width is extrapolation and only qualifies for a scoped crossover.",
+    "panel_repeats": 2,
+    "randomize_arm_order": true,
+    "scope": "Generated-only active local Apple M5 CPU/Metal with both hardware and implicit fallback status recorded. No corpus/model loading or training.",
+    "scoped_crossover_gate": "Exact fidelity and paired median at most 0.85 times BOTH CPU controls, with at least six of seven blocks at or below this threshold versus each CPU control. Apply per shape for each day-zero implementation and start location; no arm selected by measured outcome for adoption.",
+    "seed": 892447
+  }
+}
