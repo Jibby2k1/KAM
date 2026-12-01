@@ -1,0 +1,126 @@
+{
+  "code_sha256": "e8d52d03d1fd09afa3fdedf9424a56d1c5236fc9c5b5efb5a9a32374e4324c30",
+  "decision": {
+    "adjusted_peak_ratios": {
+      "median": 1.0002548135879346,
+      "p95": 1.000215495180989
+    },
+    "descriptive_only_for_fidelity": true,
+    "elapsed_p95_ratio": 0.984309118884155,
+    "practical_subgates": {
+      "adjusted_median_peak_at_most_1p01": true,
+      "adjusted_p95_peak_at_most_1p01": true,
+      "p95_elapsed_at_most_1p02": true,
+      "paired_elapsed_upper95_under_1": true,
+      "paired_median_elapsed_at_most_0p98": false
+    },
+    "registration_gate_passes": false,
+    "strict_fidelity_by_stage": {
+      "generated": false,
+      "natural_timed": false,
+      "natural_warmup": false
+    },
+    "strict_fidelity_gate": false
+  },
+  "fidelity_sha256": "32cc7b2701d252e50bfc2f2e2c23df26b11752aaba13866ce1386f23b3aa1cd6",
+  "input_seal_sha256": "c971889b40c84933b64d92c2ff0dc95452768624a9a1cb435de2b568ff959769",
+  "natural": {
+    "paired_ratios": {
+      "adjusted_peak_incremental_bytes": {
+        "conditional_95pct": [
+          1.000241020117648,
+          1.0002679782458015
+        ],
+        "median": 1.0002548696181939
+      },
+      "elapsed_ns": {
+        "conditional_95pct": [
+          0.9805694110702063,
+          0.9827518759796182
+        ],
+        "median": 0.9821084051595588
+      },
+      "peak_incremental_bytes": {
+        "conditional_95pct": [
+          1.0,
+          1.0
+        ],
+        "median": 1.0
+      }
+    },
+    "quartets": 36,
+    "routes": {
+      "full": {
+        "adjusted_peak_incremental_bytes": {
+          "median": 64297984.0,
+          "p95": 76029542.39999999
+        },
+        "elapsed_ns": {
+          "median": 43270458.5,
+          "p95": 45514560.0
+        },
+        "observations": 108,
+        "peak_incremental_bytes": {
+          "median": 64297984.0,
+          "p95": 76029542.39999999
+        }
+      },
+      "restricted": {
+        "adjusted_peak_incremental_bytes": {
+          "median": 64314368.0,
+          "p95": 76045926.39999999
+        },
+        "elapsed_ns": {
+          "median": 42635190.0,
+          "p95": 44800396.45
+        },
+        "observations": 108,
+        "peak_incremental_bytes": {
+          "median": 64297984.0,
+          "p95": 76029542.39999999
+        }
+      }
+    },
+    "timed": {
+      "bf16_bit_matches": 783,
+      "bf16_logit_values": 864,
+      "max_absolute_logit_delta": 0.125,
+      "max_absolute_margin_delta": 0.25,
+      "pooled_decision_or_tie_changed": 0,
+      "quartets": 108,
+      "quartets_with_any_view_decision_or_tie_change": 0,
+      "view_decision_or_tie_changes": 0,
+      "view_tie_status_changes": 0
+    },
+    "warmup": {
+      "bf16_bit_matches": 261,
+      "bf16_hidden_bit_matches": 589824,
+      "bf16_hidden_values": 589824,
+      "bf16_logit_values": 288,
+      "max_absolute_logit_delta": 0.125,
+      "max_absolute_margin_delta": 0.25,
+      "pooled_decision_or_tie_changed": 0,
+      "quartets": 36,
+      "quartets_with_any_view_decision_or_tie_change": 0,
+      "view_decision_or_tie_changes": 0,
+      "view_tie_status_changes": 0
+    }
+  },
+  "natural_gold_or_prior_scores_opened": false,
+  "projection_setup": {
+    "logical_weight_bytes": 16384,
+    "resident_incremental_bytes": 16384,
+    "setup_elapsed_ns_including_slice_check": 28049636,
+    "setup_peak_incremental_bytes": 41984
+  },
+  "protocol_sha256": "48e07a4c93084936d62e40ee807d52272a13adb48d2f4f130f77cd6a70e6cad4",
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "registered_model_pin": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+    "revision": "uf-hpg-2024-04-19",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0"
+  }
+}

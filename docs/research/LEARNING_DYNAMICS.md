@@ -272,6 +272,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD01/LD07-E129 | Match retrieval width schedules for factored copy addresses | Starting broad and sharpening reaches all eight new addresses in 37/96 streams versus 0/96 at fixed narrow or wide. Direct completion reaches 96/96. |
 | LD01/LD07-E130 | Cross the same schedule with answer log loss | On fresh streams, broad-to-narrow log loss recovers all new addresses in 95/96 versus 0/96 fixed, and improves conditional answer PPL from 24.869 to 2.042. |
 | LD06/LD12-E131 | Qualify issued NHC forecasts at a fixed valid time | The corrected-format source check passes 3/4 blocks and yields five independent changed–stable matches. Issuer times are directly checked. |
+| LD04/LD05-E132 | Cross digit order with direct or neutral final query | Descriptive digit preference follows the terminal position in direct arms. Only one of four layouts qualifies for the registered mechanism decision. |
+| LD00/LD13-E133 | Compute only A/B scores after unchanged NVIDIA full prefill | Paired elapsed 0.982× and all decisions stable. Raw 783/864 and the 2% timing floor miss strict adoption. |
+| LD06/LD12/LD13-E134 | Switch the exact slot on held real Retrosheet records | Untouched Llama, matched KAM/dot, and SmolLM3 each get 0/12 complete reversals. CUDA rejects zero absent/ambiguous cases and SmolLM3 rejects all valid cases. |
+| LD06/LD12-E135 | Expand held-out issued forecast chronology | The fixed 2009–2020 source audit qualifies all eight held-out blocks and 27 matched pairs. Its independent fit reserve misses, so qualify frozen inference only. |
+| LD01/LD07-E136 | Scale the factored schedule to 64 correlated candidates | Scheduled loss improves and all16 exact rises to 13/48, but all three absolute quality floors and both direct-comparison gates miss. |
+| LD04/LD05-E137 | Try matched extra training for neutral layout competence | Both direct conditions pass after 2,048 steps. Neither neutral condition improves beyond the frozen competence envelope. Stop before held-code scoring. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -2504,3 +2510,35 @@ Under log loss, the scheduled arm finds all eight held addresses in **95/96** an
 Freeze the publisher's first six storm listings per selected basin–season across four blocks. Compare an older routine 24-hour forecast and a newer 12-hour forecast for exactly the same valid UTC instant, using issued times 12 hours apart. The original parser qualifies **2/4** blocks. Both independently updated parsers recognize a documented status token adjacent to UTC without changing the source boxes or chronology. On the same **46** downloaded bodies and **2,068,998** response bytes, the corrected qualification passes **3/4** blocks. All **21** typed storm pairs comprise **10** changed and **11** stable rows. Exact grouping and matching retain **five** independent changed–stable pairs.
 
 The fixed number field is forecast maximum sustained wind, and the stable controls compare newer evidence even when the numeric value stays fixed. Duplicate or overlapping storm groups and date reuse are excluded. The published products supply a verified advisory issuer clock. Historical first web delivery is unobserved. The result qualifies source geometry only. [Issuer clocks, both parser receipts and replay](../../scripts/replay_inputs/nhc_issued_revision_source/README.md)
+
+## LD04/LD05-E132 · Test terminal position and digit identity separately
+
+Train **20** paired post-SiLU rotary fits across high-first or low-first order and either a terminal digit or a neutral terminal query. Keep the same three token identities, read position, requested event, held codes, and budgets. The known competence gate passes only for the high-then-low direct layout. The registered mechanism decision remains unresolved.
+
+Descriptively, switching the final digit changes the familiar rival preference by **18.15 points [14.89, 21.37]** across direct layouts and **0.11 [−0.05, +0.37]** across neutral layouts. The alternative mean-rival readout retains the directions. Same-high rivals have displacement 1–7 and same-low rivals 8–31. Their distance support is disjoint, and the effect concerns layout changes over the same candidates. Low neutral competence limits mechanistic attribution. [Twenty fits, locked calibration and full gate](../../scripts/replay_inputs/contextual_copy_digit_factorial/README.md)
+
+## LD00/LD13-E133 · Test a two-label projection at full decoder parity
+
+On the same **36** FewRel quartets and full uncached BF16 Llama, reuse the exact prompt preparation and compare all-vocabulary projection against the two frozen A/B rows. All **589,824** checked warmup hidden values are bit equal. The restricted projection matches **783/864** timed A/B bits and every individual and pooled decision or tie. The paired elapsed ratio is **0.98211 [0.98057, 0.98275]** and peak is essentially unchanged. This misses the registered 2% speed target and raw-fidelity gate. Joel Harley job **53707804** completed in **1:09** on one RTX PRO 6000. [End-to-end timing, numerical fidelity and replay](../../scripts/replay_inputs/fewrel_llama_restricted_head_hpg/README.md)
+
+## LD06/LD12/LD13-E134 · Switch a real record key with named teams held fixed
+
+On the **12** held-out Retrosheet winner-changing doubleheaders, all eight frozen readers score **0/12** strict complete units. This includes untouched Llama, KAM and dot adapters at each of three matched seeds, and SmolLM3. In eight stable controls, untouched Llama gets **2/8** and SmolLM3 **1/8**. The exact displayed-record lookup and run-total comparison is complete on all **20** units. The matched KAM–dot reversal gate misses. Stable-control pooled NLL is **0.02678** nats lower for KAM [0.00852, 0.04385], a separate secondary metric.
+
+For the independent guard, each of valid, absent date and ambiguous slot contributes **40** logical questions. The CUDA readers reject zero in either invalid cell. SmolLM3 rejects both invalid cells and all valid questions. No model meets the development threshold criterion. The GPU attempt restores the registered autocast and adapter Boolean mask contracts through two audited retries. Final Joel job **53707823** completes in **2:56** on one RTX. [Matched seeds, guard and retry provenance](../../scripts/replay_inputs/retrosheet_frozen_reader_comparison/README.md)
+
+## LD06/LD12-E135 · Expand historical issuer-time forecast revisions
+
+Use disjoint **2009–2020** basin-year blocks and freeze the storm roster before accessing the exact forecast lines. Both separate development blocks qualify. All **eight** held blocks pass and support **27** independent matched changed–stable comparisons, exceeding the floors of six blocks and 24 matches. The final parser retains **135** storm pairs from **276** pinned advisory bodies. The total acquisition is **11,750,244** bytes. Temporal component coalescing changes the held maximum from 28 to 27.
+
+The reserved fit gate misses because Eastern North Pacific 2010 has seven changed and zero stable eligible rows. Frozen inference remains admitted as a separate comparative experiment. The source clocks are the stated issuer and valid times. [Independent expansion, capacity checks and exact replay](../../scripts/replay_inputs/nhc_issued_revision_expansion/README.md)
+
+## LD01/LD07-E136 · Stress the address schedule with width and correlated distractors
+
+Move to **64** candidate lags, **48** known digit combinations and **16** held combinations. Generate neighboring symbols from a repeat-or-redraw Markov process with repeat probability **0.60**, and keep 15% training answer corruption. Compare the fixed narrow and scaled broad-to-narrow schedules with identical 15-parameter models, 1,024 updates, and **48** paired streams.
+
+The scheduled arm gets all held addresses in **13/48** versus **0/48**, **+27.08 points [14.58, 39.58]**. Conditional answer perplexity improves **24.334 → 1.972**. The schedule still misses complete accuracy, held macro and worst-code floors. Held address accuracy is **89.71%** and hard answer accuracy **92.01%**, with incorrect addresses sometimes carrying the right symbol. The weakest codes score **31.25%**. Direct completion solves **48/48**. Clipping rescues one edge address and changes no complete-stream results. [Fresh matched data, edge audit and scoring fidelity](../../scripts/replay_inputs/factored_address_markov_scale/README.md)
+
+## LD04/LD05-E137 · Continue neutral-query fits without changing the operator
+
+Continue eight fixed models for **1,024** original AdamW steps with both optimizer and model resume audited. On prospective known-only development, the two direct layouts reach **85.35%** and **96.15%** exact. The neutral layouts reach **23.93%** and **24.57%**, near the measured cue-blind modal reference of **23.76%**. Their target-versus-rival margins remain nonpositive. The continuation fails to qualify a neutral comparison. The separate held-code data and architecture mechanism decision stay unopened. [Matched continuation, registered stop and replay](../../scripts/replay_inputs/contextual_copy_neutral_competence/README.md)

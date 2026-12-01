@@ -1,0 +1,53 @@
+{
+  "protocol": "kam-delayed-copy-two-digit-order-and-readout-v1-prospective",
+  "scope": "Generated only, same bank-free post-SiLU rotary T4 wrapper in all four arms. No fit or model forward authorized by this design.",
+  "arms": {
+    "direct_high_low": ["N", "H", "L"],
+    "direct_low_high": ["N", "L", "H"],
+    "neutral_high_low": ["H", "L", "N"],
+    "neutral_low_high": ["L", "H", "N"]
+  },
+  "tokens": {
+    "width": 48,
+    "body_width": 45,
+    "marker": 65,
+    "neutral": 64,
+    "high_base": 40,
+    "low_base": 48,
+    "read_position": 47,
+    "symbol_classes": 8,
+    "minimum_lag": 4,
+    "maximum_lag": 35,
+    "withheld": [4, 5, 14, 15, 24, 25, 34, 35]
+  },
+  "training": {
+    "seeds": [1861001, 1861009, 1861021, 1861037, 1861049],
+    "rng_domain": 8731601,
+    "fit_stream": 216512,
+    "steps": 1024,
+    "batch": 32,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "checkpoints": [0, 64, 256, 512, 1024],
+    "offset": 0
+  },
+  "panels": {
+    "dev": {"seed": 1861073, "stream": 216527, "examples_per_known_code": 24},
+    "calibration": {"seed": 1861087, "stream": 216553, "bodies": 512},
+    "confirmation": {"seed": 1861099, "stream": 216563, "bodies": 512},
+    "batch": 64
+  },
+  "rivals": {
+    "class_size": 3,
+    "same_high_subset_salt": "kam-digit-order-prospective-v1",
+    "tie": "Maximum calibration mean coupling, smallest lag at equality."
+  },
+  "decision": {
+    "minimum_known_accuracy": 0.30,
+    "minimum_gap": 0.03,
+    "minimum_positive_seeds": 4,
+    "equivalence_radius": 0.03,
+    "paired_draws": 8192,
+    "paired_seed": 8731669
+  }
+}

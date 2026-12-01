@@ -1,0 +1,32 @@
+{
+  "admission": {
+    "generated_shape_policy": "Reuse E125's four synthetic shared-prefix shapes solely as identical complete B4 token inputs, with no prefix execution. Use E125's authored explicit-role sample solely to validate the original tokenizer/head route.",
+    "on_candidate_miss": "A candidate logit/hidden/tie/decision mismatch fails strict promotion. Always finish the same prospectively fixed small timing panel and report results as descriptive when strict fidelity fails. A full route mismatch against the inherited Reader, broken seal, or invalid/nonfinite output stops the run.",
+    "strict_fidelity": "Verify full route raw BF16 bits against inherited Reader on one generated authored quartet. For four paired synthetic equal and unequal-width B4 inputs, run both full and restricted and compare the gathered hidden bit arrays and both BF16 logits for every row. Also compare both heads on exactly the same generated gathered hidden for attribution. Capture bit agreement on the gathered hidden and both A/B logits on all 36 natural warm pairs. Compare exact raw A/B bits, including signed zero, exact view decisions and ties, and aligned pooled decisions and ties on all 108 natural timed pairs. Require all exact for strict promotion."
+  },
+  "pins": {
+    "natural-selection-seal.json": "c971889b40c84933b64d92c2ff0dc95452768624a9a1cb435de2b568ff959769",
+    "prefix.py": "a4e353a7c605bb2cefe90813d5c94ae623001581fda8278030527a4b294ba68e",
+    "protocol.json": "52f86067e392518c85ff795aae16ad6d94ec6a187278f7c65b0c405ab1cc5c23"
+  },
+  "predecessor": "LD05/LD13-E125",
+  "privacy": "Read previous generated and natural blind input and exact seal only. Never read gold, private predictions or cached scores. No row text, IDs, weights, activations or logits appear in aggregate files.",
+  "resource": "One Joel Harley RTX PRO 6000, four CPU, 40G, five-minute cap. Estimate ~14\u201318 seconds synchronized forward workload plus model initialization, approximately 1\u20132 minutes allocated.",
+  "routes": {
+    "full": "Original frozen Reader prompt chat rendering, three full tokenizer encodes per view including A/B append proof, right padded B4 and ordinary long validity mask; decoder once with default absolute positions and use_cache=False, full LM head at each last real hidden row, gather the BF16 A/B logits.",
+    "restricted": "Same exact B4 tokens, padding, masks, decoder code, tensor shapes and layout through the last real hidden gather. Only replace full-head-plus-gather by torch.nn.functional.linear on a contiguous resident exact two-row BF16 weight slice in A,B order, requiring a bias-free unmodified Linear head."
+  },
+  "scope": "One frozen registered Meta-Llama-3-8B-Instruct BF16 Reader on the same exact Transformers/tokenizers/Torch/PyTorch SDPA stack and linked RTX model as E125. Use the exact E125 36 natural intact quartets. No new source selection, modeling, output labels, or cache.",
+  "study": "Frozen FewRel Llama B4 native restricted output head timing",
+  "timing": {
+    "bootstrap_draws": 8192,
+    "bootstrap_seed": 794197,
+    "memory": "CUDA active allocated incremental peak from synchronized pre-call baseline. Report candidate persistent projection setup time and allocation separately. Add the persistent candidate bytes to each restricted observed incremental peak for matched allocation comparison. Include median and p95, no allocator emptying.",
+    "method": "Time synced raw-prompt preparation through A/B host readback and CUDA synchronization. Use one shared resident model and persistent two-row slice. Each sweep uses a fixed seeded quartet order. Counterbalance full-first/restricted-first within family and invert order each sweep. Warmup audits are untimed. Save only aggregate results.",
+    "route_order_seed": 9307149,
+    "strict_practical": "Only eligible after strict fidelity. Require family-stratified paired median elapsed ratio <=0.98, upper percentile-bootstrap 95% <1, overall restricted/full p95 elapsed ratio <=1.02, and both median and p95 adjusted incremental peak ratios <=1.01. Aggregate route median and p95 use all 108 timed observations, paired median ratios use one per-quartet median for each path.",
+    "timed_pairs_per_quartet": 3,
+    "warmup_pairs_per_quartet": 1
+  },
+  "version": 1
+}

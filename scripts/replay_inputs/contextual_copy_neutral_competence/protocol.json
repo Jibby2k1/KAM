@@ -1,0 +1,26 @@
+{
+  "id": "kam-neutral-known-competence-v1",
+  "proposal_sha256": "3c098d1fd5e258fbb337d3b4a57d841628ddf7a16dea4fbb8e20cceab30dcd39",
+  "seed_indices": [0, 4],
+  "seeds": [1861001, 1861049],
+  "base_age": 1024,
+  "final_age": 2048,
+  "additional_updates": 1024,
+  "batch": 32,
+  "evaluation_batch": 64,
+  "bodies_per_panel": 256,
+  "streams": {
+    "fit": 216601,
+    "calibration": [1861201, 216613],
+    "assessment": [1861213, 216629]
+  },
+  "bootstrap": {"draws": 8192, "seed": 8731801},
+  "gates": {
+    "minimum_exact_each_seed": 0.30,
+    "minimum_known_margin_each_seed": 0.03,
+    "minimum_aggregate_lower_margin": 0,
+    "required_arms": ["direct_low_high", "neutral_high_low", "neutral_low_high"]
+  },
+  "analysis": "Select strongest unrestricted wrong lag by mean coupling on known-only calibration separately by model and age, breaking ties by smaller lag. Apply on independent known-only assessment. Keep common seed/body indices across ages/layouts for bootstrap and changes. No held-code query is rendered or scored. This pilot makes only a development go decision.",
+  "bound": "Two one-thread continuation workers, one one-thread scoring worker, exactly eight one-batch throwaway resume parity probes (two clones per fit), 8,192 additional fitted updates and 3,072 B64 evaluation calls."
+}

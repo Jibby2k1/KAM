@@ -1,0 +1,172 @@
+{
+  "acquisition": {
+    "advisory_bodies": 288,
+    "maximum_all_response_bytes": 16000000,
+    "maximum_response_bytes": 262144,
+    "redirects": false,
+    "request_timeout_seconds": 8,
+    "retries": 0,
+    "season_pages": 12,
+    "storm_pages": 144,
+    "workers": 3
+  },
+  "gates": {
+    "development_min_each": 1,
+    "fit_reserve_min_each_if_training": 2,
+    "test_max_credit_per_block": 5,
+    "test_min_per_counted_block": 2,
+    "test_required_qualified_blocks": 6,
+    "test_required_total_pairs": 24
+  },
+  "index_roster": [
+    {
+      "accepted_column_labels": [
+        "Atlantic"
+      ],
+      "atcf_prefix": "AL",
+      "basin": "Atlantic",
+      "max_storms": 8,
+      "phase": "fit",
+      "url": "https://www.nhc.noaa.gov/archive/2009/index.shtml",
+      "year": 2009
+    },
+    {
+      "accepted_column_labels": [
+        "Pacific",
+        "E. Pacific"
+      ],
+      "atcf_prefix": "EP",
+      "basin": "E. Pacific",
+      "max_storms": 8,
+      "phase": "fit",
+      "url": "https://www.nhc.noaa.gov/archive/2010/index.shtml",
+      "year": 2010
+    },
+    {
+      "accepted_column_labels": [
+        "Atlantic"
+      ],
+      "atcf_prefix": "AL",
+      "basin": "Atlantic",
+      "max_storms": 8,
+      "phase": "development",
+      "url": "https://www.nhc.noaa.gov/archive/2011/index.shtml",
+      "year": 2011
+    },
+    {
+      "accepted_column_labels": [
+        "Pacific",
+        "E. Pacific"
+      ],
+      "atcf_prefix": "EP",
+      "basin": "E. Pacific",
+      "max_storms": 8,
+      "phase": "development",
+      "url": "https://www.nhc.noaa.gov/archive/2012/index.shtml",
+      "year": 2012
+    },
+    {
+      "accepted_column_labels": [
+        "Atlantic"
+      ],
+      "atcf_prefix": "AL",
+      "basin": "Atlantic",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2013/index.shtml",
+      "year": 2013
+    },
+    {
+      "accepted_column_labels": [
+        "Pacific",
+        "E. Pacific"
+      ],
+      "atcf_prefix": "EP",
+      "basin": "E. Pacific",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2014/index.shtml",
+      "year": 2014
+    },
+    {
+      "accepted_column_labels": [
+        "Atlantic"
+      ],
+      "atcf_prefix": "AL",
+      "basin": "Atlantic",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2015/index.shtml",
+      "year": 2015
+    },
+    {
+      "accepted_column_labels": [
+        "Pacific",
+        "E. Pacific"
+      ],
+      "atcf_prefix": "EP",
+      "basin": "E. Pacific",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2016/index.shtml",
+      "year": 2016
+    },
+    {
+      "accepted_column_labels": [
+        "Atlantic"
+      ],
+      "atcf_prefix": "AL",
+      "basin": "Atlantic",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2017/index.shtml",
+      "year": 2017
+    },
+    {
+      "accepted_column_labels": [
+        "Pacific",
+        "E. Pacific"
+      ],
+      "atcf_prefix": "EP",
+      "basin": "E. Pacific",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2018/index.shtml",
+      "year": 2018
+    },
+    {
+      "accepted_column_labels": [
+        "Atlantic"
+      ],
+      "atcf_prefix": "AL",
+      "basin": "Atlantic",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2019/index.shtml",
+      "year": 2019
+    },
+    {
+      "accepted_column_labels": [
+        "Pacific",
+        "E. Pacific"
+      ],
+      "atcf_prefix": "EP",
+      "basin": "E. Pacific",
+      "max_storms": 14,
+      "phase": "test",
+      "url": "https://www.nhc.noaa.gov/archive/2020/index.shtml",
+      "year": 2020
+    }
+  ],
+  "oracle": "Two independent parsers from documented repaired representation. Freeze both before bulletin fetch. Match older 24h and newer 12h into the same UTC valid instant. Independence by storm alias or identical source bytes, transitive 48h/overlap clustering, and no repeated UTC issue-day across selected roles. No user-data products, model or inference.",
+  "prior_parser_sha256": "868baf3534f03a9b332ae6213d8d99e779855119839d80550e2b62b346b47019",
+  "prior_pilot_years_excluded": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "proposal_sha256": "406081bac9dd75170af989ef649cb446d48ff7075d36cc576448e7a82df1c075",
+  "protocol": "kam-ld12-nhc-issued-revision-expansion-v1",
+  "selection": "First N distinct publisher storm links in fixed basin column and undisturbed source order. First exact regular forecast pair with a 12-hour issue-time gap and +2 advisory number gap per storm. Strict typed lineage and scope. No replacement."
+}

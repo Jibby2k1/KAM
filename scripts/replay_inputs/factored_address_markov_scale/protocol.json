@@ -1,0 +1,43 @@
+{
+  "study": "Width-64 factored answer-log-loss address schedule under correlated distractors",
+  "version": 1,
+  "parent_e130": {
+    "protocol_sha256": "083de7475681c021a0c36b235cc0d7f5b8f1a7e1f4d38652458e5725b46bfe65",
+    "runner_sha256": "f2c7b6c8a93e2866750da3b3a70271f23554a16f65605540292f86c600b14304",
+    "aggregate_sha256": "6feeccb22fea5e1bfbab33e43ee7f0d8519672af90227849bd476b98ebc9b833"
+  },
+  "scope": "Joint width and distractor-dependence stress of the factored address-only reader. The test does not separate these two design changes.",
+  "data": {
+    "width": 64, "high_values": 8, "low_values": 8, "symbols": 8, "physical_lag_start": 4,
+    "known": 48, "held": 16, "streams": 48, "train_examples_per_code": 16, "test_examples_per_code": 128,
+    "held_rule": "For each h, hold l=h and l=(h+4) mod 8. Every high and low symbol has six known and two held combinations. Numeric candidate index is 8*h+l.",
+    "dependence": "In each independent row, X_0 is uniform over 0..7. Each subsequent X is the preceding symbol with probability 0.60 and an independent uniform redraw otherwise. Redraw may equal the preceding symbol. The context distribution is independent of code.",
+    "copy_probability": 0.60,
+    "training_label_noise": 0.15,
+    "noise": "With probability .15 replace the true indexed symbol by a uniform different symbol, independently across rows. Fit views contain only code, context and observed label. Held rows are fresh clean Markov draws with the same dependence.",
+    "analytic_match_rate": "For distance d from the true address, observed-label match is 1/8+(7/8-eta)*.60^d. At train eta=.15 the true and adjacent match rates are .85 and .56. Clean adjacent equals .65. The true location remains uniquely maximized even with dependent distractors.",
+    "seed": {"train": 9001379, "init": 9001403, "test": 9001421, "bootstrap": 9001459, "fixture": 9001493},
+    "phase_boundary": "Synthetic fixtures before matched fit. Fit both gradient schedules and hold predictions of the direct estimator using only shared training inputs. Seal their exact arrays and safe fit commitments before generating any held context. The held code geometry is fixed in protocol before fit. No tuning, no replacement streams."
+  },
+  "reader": {
+    "parameters": 15, "center_candidate_index": 31.5, "uniform_label_floor_mass": 0.02,
+    "features": "Seven high offsets with high zero as gauge and eight low offsets. No learned weights outside these address offsets.",
+    "weights": "softmax over -tau*(candidate_index-mu)^2. Train from per-row answer negative log likelihood after mixing .02 uniform output probability.",
+    "adam": {"learning_rate": 0.12, "beta1": 0.9, "beta2": 0.999, "epsilon": 1e-8, "ridge": 0.00001, "initial_sigma": 0.01, "steps": 1024},
+    "checkpoint_steps": [0,64,384,640,896,1024],
+    "fixed_tau": 0.5, "warm_tau": [0.0009685059208868732,0.007769472279256802,0.054385386478526795,0.5],
+    "warm_lengths": [384,256,256,128],
+    "warm_scaling": "Take the E130 widths tau_old=(.004,.02,.09,.5). Set tau_start=.004*(31/63)^2 to preserve untruncated Gaussian sigma divided by candidate span, sigma=(2*tau)^(-1/2). For middle phase j, use tau_start*(.5/tau_start)^s_j, s_j=log(tau_old_j/.004)/log(.5/.004). Final tau=.5 uses the same absolute one-bin nominal sigma. This fixes annealing before outcomes. Actual softmax width can truncate at candidate edges.",
+    "hard_read": "Round with the same nearest/even tie convention as E130, then clip to the candidate interval [0,63]. Report preclip nearest addresses and out-of-support centers separately."
+  },
+  "direct": "Use only the same noisy observed labels and contexts. Per known code, count observed-answer matches at every candidate lag; take the lowest-index maximizer. Per held code, form all 24 valid three-known-corner additive completions, floor their median and clip to [0,63]. Freeze these predictions with the gradient fits.",
+  "decisions": {
+    "bootstrap_draws": 8192,
+    "bootstrap": "Whole stream paired percentile bootstrap, retain codes and held rows within a stream. Use the same resamples for all arm contrasts. For per-code rates and schedule effects, use the 95% quantile of the bootstrap maximum absolute centered deviation across the 16 fixed held codes for simultaneous intervals.",
+    "schedule_gate": {"all16_delta_min": 0.20, "all16_lower95_strictly_above":0.0, "warm_all16_floor":0.50, "warm_known_macro_floor":0.75, "warm_held_macro_floor":0.90, "warm_worst_held_code_floor":0.75},
+    "direct_comparison": {"warm_minus_direct_all16_lower95_floor":-0.10, "warm_minus_direct_held_macro_lower95_floor":-0.03},
+    "separate_endpoints": "Report all16 exact, held per-code and macro hard address exactness, known exactness, clean hard answer exactness, conditional answer NLL and PPL at common tau=.5. Direct NLL uses hard expected answer with the same .02 uniform mixture. Report edge versus interior, before-clip centers, recovered-by-clipping correctness, and signed lag-error bins. Address effect is primary because correlated symbols can make wrong addresses answer correctly."
+  },
+  "fidelity": {"max_gradient_error":1e-8, "max_tiny_scalar_objective_error":1e-12, "max_markov_fixture_match_error":0.015, "runtime":{"numpy":"2.4.6","blas_threads":1}},
+  "budget": {"cpu_workers":1,"no_gpu":true,"maximum_fit_process_seconds":300,"arms_at_matched_steps":2}
+}
