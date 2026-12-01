@@ -1,0 +1,102 @@
+{
+  "catalog_distinct_package_count_range": [
+    37204,
+    37456
+  ],
+  "catalog_normalized_cue_count_range": [
+    33835,
+    33954
+  ],
+  "eligible_phases": {
+    "development": {
+      "counts": {
+        "binary_version_literal_leak": 0,
+        "byte_identical_synopsis": 926,
+        "eligible_under_registered_lexical_gate": 749,
+        "exact_signed_version_join": 928,
+        "meets_four_word_minimum": 841,
+        "nonempty_synopsis_both_days": 928,
+        "package_name_token_leak": 6,
+        "source_name_token_leak": 92,
+        "source_version_literal_leak": 0,
+        "stable_raw_source_of_joined_rows": 928,
+        "unique_normalized_synopsis_both_catalogs": 868
+      },
+      "digit_free_count": 550,
+      "distinct_raw_source_names": 352,
+      "eligible_publication_blocks": 4,
+      "registered_component_minimum": 24,
+      "stronger_no_name_substring_count": 740,
+      "verified_components": {
+        "coalesced_target_and_sham_minima_pass": true,
+        "conservative_cluster_minimum_pass": false,
+        "eligible_distinct_coalesced_sham_groups": 202,
+        "eligible_distinct_coalesced_target_groups": 350,
+        "eligible_role_disjoint_witness_publication_blocks": 4,
+        "induced_target_sham_or_block_components": 1,
+        "inherited_conservative_components_covering_eligible_rows": 1,
+        "nonoverlapping_capture_witness_minimum_pass": true,
+        "nonoverlapping_effective_capture_check": {
+          "maximum_blocks_with_no_common_effective_capture": 2,
+          "maximum_registered_role_disjoint_cases_without_shared_capture": 73,
+          "publication_blocks_in_max_weight_solution": 2
+        },
+        "registered_role_disjoint_witness_minimum_pass": true,
+        "registered_role_disjoint_witnesses_eligible": 119,
+        "target_sham_role_group_overlap_within_phase": 100
+      }
+    },
+    "fit": {
+      "counts": {
+        "binary_version_literal_leak": 0,
+        "byte_identical_synopsis": 556,
+        "eligible_under_registered_lexical_gate": 366,
+        "exact_signed_version_join": 558,
+        "meets_four_word_minimum": 479,
+        "nonempty_synopsis_both_days": 558,
+        "package_name_token_leak": 6,
+        "source_name_token_leak": 113,
+        "source_version_literal_leak": 0,
+        "stable_raw_source_of_joined_rows": 558,
+        "unique_normalized_synopsis_both_catalogs": 531
+      },
+      "digit_free_count": 333,
+      "distinct_raw_source_names": 199,
+      "eligible_publication_blocks": 5,
+      "registered_component_minimum": 40,
+      "stronger_no_name_substring_count": 362,
+      "verified_components": {
+        "coalesced_target_and_sham_minima_pass": true,
+        "conservative_cluster_minimum_pass": false,
+        "eligible_distinct_coalesced_sham_groups": 109,
+        "eligible_distinct_coalesced_target_groups": 199,
+        "eligible_role_disjoint_witness_publication_blocks": 5,
+        "induced_target_sham_or_block_components": 1,
+        "inherited_conservative_components_covering_eligible_rows": 1,
+        "nonoverlapping_capture_witness_minimum_pass": true,
+        "nonoverlapping_effective_capture_check": {
+          "maximum_blocks_with_no_common_effective_capture": 3,
+          "maximum_registered_role_disjoint_cases_without_shared_capture": 40,
+          "publication_blocks_in_max_weight_solution": 3
+        },
+        "registered_role_disjoint_witness_minimum_pass": true,
+        "registered_role_disjoint_witnesses_eligible": 58,
+        "target_sham_role_group_overlap_within_phase": 50
+      }
+    }
+  },
+  "holdout_catalogs_opened": 0,
+  "protocol": "kam-debian-frozen-roster-signed-synopsis-v1",
+  "registered_materialization_sha256": "6fbe7545a1c9eaf2863a1f78e989f04e0bf09850e54af5b06e90d7799af5bf9e",
+  "scope": "Only frozen fit/development targets. Counts show normalized literal surface uniqueness within each signed amd64 catalog and the stated leakage filters.",
+  "scorer_aggregate_and_overlap": {
+    "canonical_fit_development_input_commitments_rechecked": true,
+    "cross_phase_any_target_or_sham_groups_shared": 0,
+    "cross_phase_target_groups_shared": 0,
+    "scorer_aggregate_sha256": "dd6c6a4c905b72dab14489b315871c7492b7f19b84dc5e642ab60fcb9d08be16"
+  },
+  "scorer_sidecar_used": true,
+  "selected_signed_catalogs_verified": 11,
+  "signed_budget_sha256": "71501e7556ea7880bb360bfe1636b365bdead25cce5bcdc5565633c5e85f30cb",
+  "source_sha256": "914d1ec6a08f97a5f4d5e6808593db42f9c34d5b51266be30bee617b52653b44"
+}
