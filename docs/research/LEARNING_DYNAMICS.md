@@ -2678,3 +2678,11 @@ With identical held inputs, an ideal table-prefix trie needs **43,689** logical 
 ## LD10-E038 · Verify the least exact deterministic prefix-state work
 
 For a fixed causal transition, the union of nonempty requested prefixes is the unique least ancestor-closed evaluation plan. With positive work per state it uniquely minimizes work defined on evaluation sets. Increasing-depth execution realizes the ideal count, and a two-batch independent computation repeats exactly the shared prefix-state work. Split and unsplit evaluation agree for the same deterministic step. [Fourteen Lean statements and finite audit](../../scripts/replay_inputs/prefix_trie_work_lean/README.md)
+
+## LD05/LD13-E154 · Score a standard synthetic UUID retrieval task
+
+In the pinned NVIDIA RULER MultiKey-3 task, all seven checkpoints score **128/128** at 4K. On an independent 8K roster, untouched Llama scores **122/128**, KAM **364/384** and dot **361/384**. The paired architecture difference is **+0.78 [−0.78, +2.60]** points. Every response includes a single distinct UUID with surrounding characters. The parser reproduces every NVIDIA hit count and the separate whole-response exact-match score is zero. HPG job **53726163** completes in **23:37**. Shift follow-up to natural final-word context use rather than treating this single synthetic task as a long-context generalization result. [NVIDIA protocol, full metrics, and independent two-width grade](../../scripts/replay_inputs/ruler_multikey3/README.md)
+
+## LD05/LD13-E158 · Resolve restored names and exact earlier source revisions
+
+The authenticated follow-up resolves **28,473/28,977** exact prior titles and verifies **7,701/7,708** exact earlier same-article parent revisions. All **718** fresh requests complete. The remaining **504** prior aliases include 503 official missing-title responses and one outside the article namespace. They do not equal the known candidate titles under the earlier folded key. Historical redirect membership is unresolved. The registration stops before making prompts or scoring. Resume this design when authoritative historical identities cover the residual set. [Offline replay and stopping receipt](../../scripts/replay_inputs/vitaminc_historical_identity/README.md)

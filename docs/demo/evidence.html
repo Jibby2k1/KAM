@@ -352,7 +352,7 @@
       <h2>Compare coding, knowledge and reading scores</h2>
       <p>The same three fitted KAM and dot pairs were evaluated on familiar benchmarks. Positive differences favor KAM on the shown metric. KAM leads on HumanEval and the marked GSM8K prompt, while dot leads on GPQA Diamond and HellaSwag. The prompt and grader define each result. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Full scorecard and uncertainty</a></p>
       <figure>
-        <a href="media/standard-benchmark-comparison.png"><img src="media/standard-benchmark-comparison.png" width="1836" height="1156" loading="lazy" alt="Twelve matched Llama benchmarks show mixed results. KAM gains 2.03 points on HumanEval and 1.87 on marked GSM8K. Dot leads by 2.86 on GPQA Diamond and 0.66 on pooled TabFact accuracy."></a>
+        <a href="media/standard-benchmark-comparison.png"><img src="media/standard-benchmark-comparison.png" width="1836" height="1215" loading="lazy" alt="Thirteen benchmark rows show mixed results across the matched Llama readers. KAM gains 2.03 points on HumanEval and 0.78 on the RULER 8K task. Dot leads by 2.86 on GPQA Diamond and 0.66 on pooled TabFact accuracy."></a>
         <figcaption>The difference uses the displayed rounded scores. Each score has its own source, prompt and grader. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Matched scores and evaluation scopes</a></figcaption>
       </figure>
       <h3 id="drop-answer-wording">Change the requested answer on the same passage</h3>
@@ -367,6 +367,8 @@
         </tbody>
       </table>
       <p>Extending the budget from 32 to 96 tokens changes zero exact matches in either instruction. With number-only wording the paired KAM-minus-dot interval ranges from −3.13 to +4.95 points. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/drop_format_prompt_budget">Paired results, strict signed scoring and trace checks</a></p>
+      <h3>Read the value inside the response</h3>
+      <p>In NVIDIA RULER MultiKey-3, the reader uses a key to retrieve a UUID. The official scorer accepts the requested UUID anywhere in the response. All seven readers scored 100% at 4K. At 8K, untouched Llama scored 95.31%, KAM 94.79%, and dot 94.01%. Every response contained one distinct UUID and surrounding text, so requiring the whole response to equal the UUID gave zero exact matches. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/ruler_multikey3">Registered retrieval metrics and score intervals</a></p>
     </section>
     <section id="language-modeling">
       <h2>Compare next-token perplexity</h2>

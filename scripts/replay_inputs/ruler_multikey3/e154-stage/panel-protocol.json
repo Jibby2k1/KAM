@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/NVIDIA/RULER",
+  "upstream_commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+  "task": "niah_multikey_3",
+  "model_template": "meta-llama3",
+  "generation_tokens": 128,
+  "model_native_context_tokens": 8192,
+  "paired_fit_seeds": [731201, 731211, 731221],
+  "assignment_arms": ["untouched", "kam", "dot"],
+  "bootstrap_seed": 305197,
+  "panels": {
+    "test-4096":   {"max_seq_length": 4096, "num_samples": 128, "seed": 305137},
+    "test-8192":   {"max_seq_length": 8192, "num_samples": 128, "seed": 305149},
+    "timing-4096": {"max_seq_length": 4096, "num_samples": 8,   "seed": 305161},
+    "timing-8192": {"max_seq_length": 8192, "num_samples": 8,   "seed": 305179}
+  },
+  "strict": "exact case-sensitive entire officially postprocessed continuation",
+  "official": "postprocess_pred followed by string_match_all, 0-100 rounded to 2 decimals",
+  "maximum_projected_wall_minutes": 50,
+  "maximum_sampled_reserved_gib": 80,
+  "wall_headroom": 0.20
+}

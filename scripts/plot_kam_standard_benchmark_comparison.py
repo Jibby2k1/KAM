@@ -14,7 +14,7 @@ ENDPOINTS = (
     ("DROP number-only fresh", "Number-only exact match", 0), ("SciFact", "Macro F1", 0),
     ("TabFact Test-small", "Pooled accuracy", 0),
     ("ANLI R3", "Pooled accuracy", 0), ("HellaSwag", "Normalized accuracy", 0),
-    ("LongBench v2", "8K-capped accuracy", 0),
+    ("LongBench v2", "8K-capped accuracy", 0), ("RULER MultiKey-3, 8K", "Official UUID recall", 0),
 )
 
 
