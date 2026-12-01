@@ -1,0 +1,14 @@
+import TemporalCutoffShortlist
+
+#print axioms KAM.TemporalCutoffShortlist.mem_visible
+#print axioms KAM.TemporalCutoffShortlist.winner_eq_none_iff
+#print axioms KAM.TemporalCutoffShortlist.winner_eq_some_iff
+#print axioms KAM.TemporalCutoffShortlist.winner_lex_priority
+#print axioms KAM.TemporalCutoffShortlist.absence_preserved
+#print axioms KAM.TemporalCutoffShortlist.winner_preserved_if_retained
+#print axioms KAM.TemporalCutoffShortlist.mem_required
+#print axioms KAM.TemporalCutoffShortlist.required_subset_bank
+#print axioms KAM.TemporalCutoffShortlist.preserves_iff_contains_required
+#print axioms KAM.TemporalCutoffShortlist.required_preserves
+#print axioms KAM.TemporalCutoffShortlist.required_is_unique_minimum
+#print axioms KAM.TemporalCutoffShortlist.budget_feasible_iff

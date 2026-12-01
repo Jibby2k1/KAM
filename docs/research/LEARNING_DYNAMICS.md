@@ -333,6 +333,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E031 | Prove which delay combinations are identified by observed cells | Every held two-digit delay has a complete three-corner rectangle under an additive code. The sharp error factor is three. Unrestricted tables can vary unseen values. |
 | LD10-E032 | Verify noisy answer mass and a symmetric softmax optimum | Expected answer mass varies with target weight according to the match-rate gap. A symmetric candidate denominator has its unique minimum at the target center under the named strength conditions. |
 | LD10-E033 | Verify issuer cutoffs and stable answer/support separation | The newest eligible of two ordered displayed editions is exact. A stable payload may remain right after the selected support must switch. |
+| LD10-E034 | Verify the sharp size of a shared historical shortlist | The union of the distinct support winners is both necessary and sufficient under immutable typed metadata and priorities. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2577,3 +2578,7 @@ Lean proves the ordered two-edition cutoff rule and eligibility, the support swi
 ## LD06/LD12/LD13-E143 · Compare frozen readers on NOAA evidence changes
 
 All **seven** frozen Llama configurations and SmolLM3 get **0/27** strict joint changed, **0/27** strict changed support, and **0/27** strict stable support. Stable numerical response gets **27/27** for untouched Llama and each dot seed, **26–27/27** across KAM seeds, and **22/27** for SmolLM3. Exact typed lookup recovers **27/27** jointly in each cohort. Each of earliest, latest, first displayed, and last displayed reaches **27/27** stable values and **0/27** stable support. Both registered model gates miss. Never infer evidence recovery from wind correctness alone. Joel Harley job **53709625** completed in **3:29**. [Frozen outputs, reference and scheduler receipt](../../scripts/replay_inputs/nhc_frozen_reader_comparison/README.md)
+
+## LD10-E034 · Find the minimum shared exact-support shortlist
+
+Fix a finite panel of typed key/cutoff queries and a total record priority. With unchanged row identities and metadata, one subset of original rows preserves all exact as-of winners if and only if it contains the union of the distinct reference winners. That union is the unique minimum. Absence is preserved under any subset. For chronological priority, use recorded issuer time and a deterministic tie key. This cardinality bound concerns a shortlist shared before the query is known. A generated finite check covers **31,104** cases and exhibits a panel requiring **four** support rows and only **three** rows to preserve numeric values. [Twelve Lean declarations and finite check](../../scripts/replay_inputs/temporal_cutoff_shortlist_lean/README.md)
