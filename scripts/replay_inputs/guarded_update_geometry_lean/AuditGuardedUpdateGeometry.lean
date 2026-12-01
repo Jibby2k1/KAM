@@ -1,0 +1,15 @@
+import GuardedUpdateGeometry
+
+#print axioms KAM.GuardedUpdateGeometry.tangent_decomposition
+#print axioms KAM.GuardedUpdateGeometry.positive_constraint_coefficient
+#print axioms KAM.GuardedUpdateGeometry.tangent_orthogonal
+#print axioms KAM.GuardedUpdateGeometry.dot_tangent
+#print axioms KAM.GuardedUpdateGeometry.tangent_preserves_norm_of_replacement
+#print axioms KAM.GuardedUpdateGeometry.normed_tangent_orthogonal
+#print axioms KAM.GuardedUpdateGeometry.dot_equal_norm_tangent
+#print axioms KAM.GuardedUpdateGeometry.equal_norm_tangent_best_inner
+#print axioms KAM.GuardedUpdateGeometry.equal_norm_tangent_nearest
+#print axioms KAM.GuardedUpdateGeometry.equal_norm_tangent_unique
+#print axioms KAM.GuardedUpdateGeometry.cosine_to_native
+#print axioms KAM.GuardedUpdateGeometry.matched_norm_and_dot_equal_perturbation
+#print axioms KAM.GuardedUpdateGeometry.linearization_still_allows_finite_damage

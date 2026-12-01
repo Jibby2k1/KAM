@@ -1,0 +1,1067 @@
+{
+  "experiment": "E167",
+  "fixture_code_sha256": "248a43b2a7b6b1220315fec83917a7d7005cdeb1e6e7f2ade523712ca0f23831",
+  "generated_branches": 36,
+  "generated_only": true,
+  "geometry_fixtures": {
+    "finite_guard_increase_with_zero_linearized_change": 1.0000000000000002,
+    "least_aligned_axis_fallback_checked": true,
+    "nonfinite_abort": true,
+    "specific_cases": 10,
+    "zero_and_collinear_steps_replay_native_exactly": true
+  },
+  "held_outcomes_opened": 0,
+  "hpg_gpu_calls": 0,
+  "learned_parameters_matched_in_every_paired_fixture": true,
+  "native_language_samples_opened": 0,
+  "protocol_sha256": "4e14425c8c3e372f63728c899cce1acb4311f33eb4142d51ff008a4e5fcff59c",
+  "rotation_source_sha256": "1078044f2357b49ebeddb505dd392253ac10a0ac9fdbdcc95e91cb31d5cd2835",
+  "torch": "2.10.0",
+  "torch_threads": 1,
+  "trials": [
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "kam",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float64",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.02324481731255814,
+          "guard_mse": 0.013325007762206577
+        },
+        "native": {
+          "fit_mse": 0.023228587593874847,
+          "guard_mse": 0.013335753439689978
+        },
+        "target": {
+          "fit_mse": 0.023373989330072998,
+          "guard_mse": 0.01321329362173456
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 4.65259661155959e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02406323854417884,
+          "geometry": {
+            "angle_cosine": 0.9996050617134143,
+            "committed_l2": 0.1705531593470891,
+            "normalized_guard_dot": 0.028135959247446763,
+            "plain_guard_dot": 5.355612183268423e-06,
+            "proposal_l2": 0.1705531593470887,
+            "relative_norm_error": 2.2783398449278724e-15
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0015874866926957516
+        },
+        "native": {
+          "actual_guard_loss_change": 4.070735081754262e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02406323854417884,
+          "geometry": {
+            "angle_cosine": 1.000000000000003,
+            "committed_l2": 0.1705531593470887,
+            "normalized_guard_dot": 0.028101967847975574,
+            "plain_guard_dot": 5.349142002119326e-06,
+            "proposal_l2": 0.1705531593470887,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0015874866926957516
+        },
+        "target": {
+          "actual_guard_loss_change": -1.3026145627252628e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02406323854417884,
+          "geometry": {
+            "angle_cosine": 0.9996050617134108,
+            "committed_l2": 0.17055315934708917,
+            "normalized_guard_dot": -5.228664494711558e-17,
+            "plain_guard_dot": -9.952637130238029e-21,
+            "proposal_l2": 0.1705531593470887,
+            "relative_norm_error": 2.766555525983845e-15
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0015874866926957516
+        }
+      },
+      "seed": 933211,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 3.0300610213707137e-15,
+      "worst_target_normalized_guard_linear_change": 9.39532416253007e-16
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "dot",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float64",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.022836052656579425,
+          "guard_mse": 0.014999231694825484
+        },
+        "native": {
+          "fit_mse": 0.022817209904223385,
+          "guard_mse": 0.015043644590171516
+        },
+        "target": {
+          "fit_mse": 0.023025927040867183,
+          "guard_mse": 0.014431424719727757
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 7.644388292220652e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.025487066219324162,
+          "geometry": {
+            "angle_cosine": 0.9988123291709058,
+            "committed_l2": 0.18306568076745555,
+            "normalized_guard_dot": 0.048445044755123144,
+            "plain_guard_dot": 7.143570541595933e-05,
+            "proposal_l2": 0.1830656807674554,
+            "relative_norm_error": 7.580769781444249e-16
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.011543596856153042
+        },
+        "native": {
+          "actual_guard_loss_change": 7.684260125251884e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.025487066219324162,
+          "geometry": {
+            "angle_cosine": 1.0000000000000002,
+            "committed_l2": 0.1830656807674554,
+            "normalized_guard_dot": 0.048723003768121054,
+            "plain_guard_dot": 7.1845575987255e-05,
+            "proposal_l2": 0.1830656807674554,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.011543596856153042
+        },
+        "target": {
+          "actual_guard_loss_change": 6.069865176755798e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.025487066219324162,
+          "geometry": {
+            "angle_cosine": 0.9988123291709085,
+            "committed_l2": 0.18306568076745505,
+            "normalized_guard_dot": 1.3671346302758288e-16,
+            "plain_guard_dot": 2.0159384144652348e-19,
+            "proposal_l2": 0.1830656807674554,
+            "relative_norm_error": 1.971000143175505e-15
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.011543596856153042
+        }
+      },
+      "seed": 933211,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 3.780056025866472e-15,
+      "worst_target_normalized_guard_linear_change": 8.729907255787538e-16
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "kam",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float32",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.023050928488373756,
+          "guard_mse": 0.013858892023563385
+        },
+        "native": {
+          "fit_mse": 0.023042693734169006,
+          "guard_mse": 0.01387026160955429
+        },
+        "target": {
+          "fit_mse": 0.023150913417339325,
+          "guard_mse": 0.01376050803810358
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 6.893649697303772e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023588139563798904,
+          "geometry": {
+            "angle_cosine": 0.9994498900752303,
+            "committed_l2": 0.17388414488878473,
+            "normalized_guard_dot": 0.03294565947680662,
+            "plain_guard_dot": 6.779183852145008e-06,
+            "proposal_l2": 0.1738841429686508,
+            "relative_norm_error": 1.1042605196508095e-08
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016957748448476195
+        },
+        "native": {
+          "actual_guard_loss_change": 6.940215826034546e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023588139563798904,
+          "geometry": {
+            "angle_cosine": 1.0000000000000695,
+            "committed_l2": 0.1738841429686508,
+            "normalized_guard_dot": 0.03316500365544399,
+            "plain_guard_dot": 6.824317932165477e-06,
+            "proposal_l2": 0.1738841429686508,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016957748448476195
+        },
+        "target": {
+          "actual_guard_loss_change": 9.872019290924072e-08,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023588139563798904,
+          "geometry": {
+            "angle_cosine": 0.9994498899233253,
+            "committed_l2": 0.17388414247241943,
+            "normalized_guard_dot": -9.603948230985698e-10,
+            "plain_guard_dot": -1.9761914283554358e-13,
+            "proposal_l2": 0.1738841429686508,
+            "relative_norm_error": 2.8538045682922584e-09
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016957748448476195
+        }
+      },
+      "seed": 933211,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 1.1042605196508095e-08,
+      "worst_target_normalized_guard_linear_change": 3.066330351185723e-09
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "dot",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float32",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.02265312150120735,
+          "guard_mse": 0.015016799792647362
+        },
+        "native": {
+          "fit_mse": 0.02263144962489605,
+          "guard_mse": 0.01505065057426691
+        },
+        "target": {
+          "fit_mse": 0.022845543920993805,
+          "guard_mse": 0.014746843837201595
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 1.3227574527263641e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.025028251111507416,
+          "geometry": {
+            "angle_cosine": 0.9999999081373536,
+            "committed_l2": 0.18636950375916694,
+            "normalized_guard_dot": 0.00042440236451518,
+            "plain_guard_dot": 6.56531088473724e-07,
+            "proposal_l2": 0.18636950374097935,
+            "relative_norm_error": 9.758887563471758e-11
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013340299017727375
+        },
+        "native": {
+          "actual_guard_loss_change": 1.323595643043518e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.025028251111507416,
+          "geometry": {
+            "angle_cosine": 1.0000000000000213,
+            "committed_l2": 0.18636950374097935,
+            "normalized_guard_dot": 0.00042862434630862854,
+            "plain_guard_dot": 6.630623015551437e-07,
+            "proposal_l2": 0.18636950374097935,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013340299017727375
+        },
+        "target": {
+          "actual_guard_loss_change": 1.2594275176525116e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.025028251111507416,
+          "geometry": {
+            "angle_cosine": 0.9999999081415937,
+            "committed_l2": 0.18636950199959718,
+            "normalized_guard_dot": 6.488014674874527e-09,
+            "plain_guard_dot": 1.0036662498755992e-11,
+            "proposal_l2": 0.18636950374097935,
+            "relative_norm_error": 9.343707754703729e-09
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013340299017727375
+        }
+      },
+      "seed": 933211,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 1.6707938799041533e-08,
+      "worst_target_normalized_guard_linear_change": 8.748769069975395e-09
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "kam",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float64",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.022738978212077352,
+          "guard_mse": 0.014161492899954118
+        },
+        "native": {
+          "fit_mse": 0.022708925179463532,
+          "guard_mse": 0.014187832895990427
+        },
+        "target": {
+          "fit_mse": 0.022938735270318426,
+          "guard_mse": 0.013996577688858277
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 1.5184963262672435e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02399796778968726,
+          "geometry": {
+            "angle_cosine": 0.9999239008362407,
+            "committed_l2": 0.17601549599497085,
+            "normalized_guard_dot": 0.012391131247879354,
+            "plain_guard_dot": 2.680347471551456e-06,
+            "proposal_l2": 0.17601549599497093,
+            "relative_norm_error": 4.730647513515845e-16
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.001835572382751786
+        },
+        "native": {
+          "actual_guard_loss_change": 1.505176374113834e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02399796778968726,
+          "geometry": {
+            "angle_cosine": 0.9999999999999952,
+            "committed_l2": 0.17601549599497093,
+            "normalized_guard_dot": 0.012336633917782334,
+            "plain_guard_dot": 2.668559057886091e-06,
+            "proposal_l2": 0.17601549599497093,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.001835572382751786
+        },
+        "target": {
+          "actual_guard_loss_change": -1.1709538769930083e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02399796778968726,
+          "geometry": {
+            "angle_cosine": 0.9999239008362436,
+            "committed_l2": 0.17601549599497127,
+            "normalized_guard_dot": 4.42974528561821e-17,
+            "plain_guard_dot": 9.582060215814273e-21,
+            "proposal_l2": 0.17601549599497093,
+            "relative_norm_error": 1.892259005406338e-15
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.001835572382751786
+        }
+      },
+      "seed": 933217,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 4.773289932202747e-15,
+      "worst_target_normalized_guard_linear_change": 1.535855793546275e-15
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "dot",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float64",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.022259565596804136,
+          "guard_mse": 0.015473333593159314
+        },
+        "native": {
+          "fit_mse": 0.02224906345021763,
+          "guard_mse": 0.015501782560132989
+        },
+        "target": {
+          "fit_mse": 0.022476307863130443,
+          "guard_mse": 0.015089069948420391
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 7.060005700028522e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02581035892968961,
+          "geometry": {
+            "angle_cosine": 0.9991942461030578,
+            "committed_l2": 0.1855485452026532,
+            "normalized_guard_dot": 0.03988009055116419,
+            "plain_guard_dot": 6.690438501503906e-05,
+            "proposal_l2": 0.1855485452026525,
+            "relative_norm_error": 3.88925154448495e-15
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.014644654240013651
+        },
+        "native": {
+          "actual_guard_loss_change": 7.103523144165631e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02581035892968961,
+          "geometry": {
+            "angle_cosine": 1.0000000000000062,
+            "committed_l2": 0.1855485452026525,
+            "normalized_guard_dot": 0.040135502420544734,
+            "plain_guard_dot": 6.733287386273898e-05,
+            "proposal_l2": 0.1855485452026525,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.014644654240013651
+        },
+        "target": {
+          "actual_guard_loss_change": 4.960353923376751e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02581035892968961,
+          "geometry": {
+            "angle_cosine": 0.9991942461030567,
+            "committed_l2": 0.18554854520265238,
+            "normalized_guard_dot": -3.8372089479386526e-16,
+            "plain_guard_dot": -6.437450399132683e-19,
+            "proposal_l2": 0.1855485452026525,
+            "relative_norm_error": 5.983463914592231e-16
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.014644654240013651
+        }
+      },
+      "seed": 933217,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 3.88925154448495e-15,
+      "worst_target_normalized_guard_linear_change": 5.415062885721143e-16
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "kam",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float32",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.025081370025873184,
+          "guard_mse": 0.014890243299305439
+        },
+        "native": {
+          "fit_mse": 0.025054018944501877,
+          "guard_mse": 0.014912115409970284
+        },
+        "target": {
+          "fit_mse": 0.025248108431696892,
+          "guard_mse": 0.014752373099327087
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 1.1152587831020355e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023251621052622795,
+          "geometry": {
+            "angle_cosine": 0.9982261710767865,
+            "committed_l2": 0.17299211759473712,
+            "normalized_guard_dot": 0.0592356810745472,
+            "plain_guard_dot": 1.3826104394030786e-05,
+            "proposal_l2": 0.17299211748423404,
+            "relative_norm_error": 6.387752258107656e-10
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0017901414539664984
+        },
+        "native": {
+          "actual_guard_loss_change": 1.1228024959564209e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023251621052622795,
+          "geometry": {
+            "angle_cosine": 1.0000000000000688,
+            "committed_l2": 0.17299211748423404,
+            "normalized_guard_dot": 0.059535796720452,
+            "plain_guard_dot": 1.3896153892061089e-05,
+            "proposal_l2": 0.17299211748423404,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0017901414539664984
+        },
+        "target": {
+          "actual_guard_loss_change": -2.662651240825653e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023251621052622795,
+          "geometry": {
+            "angle_cosine": 0.9982261711852122,
+            "committed_l2": 0.17299211726417763,
+            "normalized_guard_dot": -5.773699148591175e-10,
+            "plain_guard_dot": -1.3476297658357046e-13,
+            "proposal_l2": 0.17299211748423404,
+            "relative_norm_error": 1.272060373228207e-09
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0017901414539664984
+        }
+      },
+      "seed": 933217,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 1.5346064822024006e-08,
+      "worst_target_normalized_guard_linear_change": 2.8258513214510557e-09
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "dot",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float32",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.02457226626574993,
+          "guard_mse": 0.015904488041996956
+        },
+        "native": {
+          "fit_mse": 0.024568818509578705,
+          "guard_mse": 0.01592715084552765
+        },
+        "target": {
+          "fit_mse": 0.024693623185157776,
+          "guard_mse": 0.015595171600580215
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 1.980457454919815e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.024594569578766823,
+          "geometry": {
+            "angle_cosine": 0.9999710004411251,
+            "committed_l2": 0.18300211149508394,
+            "normalized_guard_dot": 0.007606344635918605,
+            "plain_guard_dot": 1.238255826235404e-05,
+            "proposal_l2": 0.18300211215769982,
+            "relative_norm_error": 3.6208100060699775e-09
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013946461491286755
+        },
+        "native": {
+          "actual_guard_loss_change": 1.9819475710391998e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.024594569578766823,
+          "geometry": {
+            "angle_cosine": 1.0000000000000222,
+            "committed_l2": 0.18300211215769982,
+            "normalized_guard_dot": 0.0076156422560650795,
+            "plain_guard_dot": 1.239769413511844e-05,
+            "proposal_l2": 0.18300211215769982,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013946461491286755
+        },
+        "target": {
+          "actual_guard_loss_change": 7.57165253162384e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.024594569578766823,
+          "geometry": {
+            "angle_cosine": 0.9999710005920478,
+            "committed_l2": 0.18300211007133177,
+            "normalized_guard_dot": 2.3382653824944447e-09,
+            "plain_guard_dot": 3.8065205420221085e-12,
+            "proposal_l2": 0.18300211215769982,
+            "relative_norm_error": 1.14007867228813e-08
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013946461491286755
+        }
+      },
+      "seed": 933217,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 1.625549652527838e-08,
+      "worst_target_normalized_guard_linear_change": 7.626982167035501e-09
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "kam",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float64",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.02338470410340099,
+          "guard_mse": 0.01523427476147961
+        },
+        "native": {
+          "fit_mse": 0.023359929730130107,
+          "guard_mse": 0.015248482540348676
+        },
+        "target": {
+          "fit_mse": 0.023553499055014245,
+          "guard_mse": 0.015125671462306445
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 4.28608754388278e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023955346881277647,
+          "geometry": {
+            "angle_cosine": 0.9998235449677558,
+            "committed_l2": 0.17253076329140432,
+            "normalized_guard_dot": 0.018726060268167918,
+            "plain_guard_dot": 3.991261385411192e-06,
+            "proposal_l2": 0.1725307632914042,
+            "relative_norm_error": 6.434927913406326e-16
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016977388314947856
+        },
+        "native": {
+          "actual_guard_loss_change": 4.3013169015154035e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023955346881277647,
+          "geometry": {
+            "angle_cosine": 1.0000000000000022,
+            "committed_l2": 0.1725307632914042,
+            "normalized_guard_dot": 0.01878507194856193,
+            "plain_guard_dot": 4.003839099990333e-06,
+            "proposal_l2": 0.1725307632914042,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016977388314947856
+        },
+        "target": {
+          "actual_guard_loss_change": 2.9434599792786675e-07,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.023955346881277647,
+          "geometry": {
+            "angle_cosine": 0.9998235449677566,
+            "committed_l2": 0.17253076329140382,
+            "normalized_guard_dot": 1.2667378381096475e-17,
+            "plain_guard_dot": 2.6999175193730823e-21,
+            "proposal_l2": 0.1725307632914042,
+            "relative_norm_error": 2.252224769692214e-15
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016977388314947856
+        }
+      },
+      "seed": 933227,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 3.1275577354243704e-15,
+      "worst_target_normalized_guard_linear_change": 2.342506953174597e-15
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "dot",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float64",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.022464940082389466,
+          "guard_mse": 0.016160844022673117
+        },
+        "native": {
+          "fit_mse": 0.02244767441056259,
+          "guard_mse": 0.016172346859902265
+        },
+        "target": {
+          "fit_mse": 0.022765864392646627,
+          "guard_mse": 0.015784116246749098
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 6.575227717080245e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.026417323693973583,
+          "geometry": {
+            "angle_cosine": 0.9993594643973234,
+            "committed_l2": 0.18410214733051425,
+            "normalized_guard_dot": 0.03582785004645022,
+            "plain_guard_dot": 5.8692137313947274e-05,
+            "proposal_l2": 0.1841021473305143,
+            "relative_norm_error": 3.0152364888824437e-16
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.015697337096025922
+        },
+        "native": {
+          "actual_guard_loss_change": 6.566440051912828e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.026417323693973583,
+          "geometry": {
+            "angle_cosine": 0.9999999999999988,
+            "committed_l2": 0.1841021473305143,
+            "normalized_guard_dot": 0.035786323078656465,
+            "plain_guard_dot": 5.862410904842696e-05,
+            "proposal_l2": 0.1841021473305143,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.015697337096025922
+        },
+        "target": {
+          "actual_guard_loss_change": 8.3330622206515e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.026417323693973583,
+          "geometry": {
+            "angle_cosine": 0.999359464397326,
+            "committed_l2": 0.1841021473305143,
+            "normalized_guard_dot": 1.3314300659213174e-16,
+            "plain_guard_dot": 2.1811098391798234e-19,
+            "proposal_l2": 0.1841021473305143,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.015697337096025922
+        }
+      },
+      "seed": 933227,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 4.2769236154989484e-15,
+      "worst_target_normalized_guard_linear_change": 5.977366257463692e-16
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "kam",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float32",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.023229433223605156,
+          "guard_mse": 0.014309236779808998
+        },
+        "native": {
+          "fit_mse": 0.023217326030135155,
+          "guard_mse": 0.014318609610199928
+        },
+        "target": {
+          "fit_mse": 0.02332848124206066,
+          "guard_mse": 0.014239434152841568
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 9.28342342376709e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02411709539592266,
+          "geometry": {
+            "angle_cosine": 0.9994722741167646,
+            "committed_l2": 0.17187559178038744,
+            "normalized_guard_dot": 0.032689201870687946,
+            "plain_guard_dot": 6.755803911804275e-06,
+            "proposal_l2": 0.17187559275872463,
+            "relative_norm_error": 5.692124014447178e-09
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016864227363839746
+        },
+        "native": {
+          "actual_guard_loss_change": 9.237788617610931e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02411709539592266,
+          "geometry": {
+            "angle_cosine": 1.0000000000000662,
+            "committed_l2": 0.17187559275872463,
+            "normalized_guard_dot": 0.03248342777825257,
+            "plain_guard_dot": 6.713277080620816e-06,
+            "proposal_l2": 0.17187559275872463,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016864227363839746
+        },
+        "target": {
+          "actual_guard_loss_change": 2.559274435043335e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02411709539592266,
+          "geometry": {
+            "angle_cosine": 0.9994722742364465,
+            "committed_l2": 0.1718755924721025,
+            "normalized_guard_dot": 7.514952824437117e-10,
+            "plain_guard_dot": 1.5530984235563095e-13,
+            "proposal_l2": 0.17187559275872463,
+            "relative_norm_error": 1.667613988037639e-09
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.0016864227363839746
+        }
+      },
+      "seed": 933227,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 1.02461843730426e-08,
+      "worst_target_normalized_guard_linear_change": 2.4190980378223664e-09
+    },
+    {
+      "all_post_commit_adam_state_bits_match_pre_commit": true,
+      "all_same_origin_moment_bits_match": true,
+      "all_step_counters_match_observation_count": true,
+      "architecture": "dot",
+      "counts_by_arm": {
+        "angle-placebo": {
+          "edited": 12
+        },
+        "native": {
+          "edited": 12
+        },
+        "target": {
+          "edited": 12
+        }
+      },
+      "dtype": "torch.float32",
+      "finite_mse_descriptive_only": {
+        "angle-placebo": {
+          "fit_mse": 0.021796388551592827,
+          "guard_mse": 0.014964370988309383
+        },
+        "native": {
+          "fit_mse": 0.02177225984632969,
+          "guard_mse": 0.014989085495471954
+        },
+        "target": {
+          "fit_mse": 0.02216683328151703,
+          "guard_mse": 0.01459027174860239
+        }
+      },
+      "first_projected_and_placebo_effects": {
+        "angle-placebo": {
+          "actual_guard_loss_change": 7.554050534963608e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02556779980659485,
+          "geometry": {
+            "angle_cosine": 0.9990268711466556,
+            "committed_l2": 0.1841381317950764,
+            "normalized_guard_dot": 0.043984975427451875,
+            "plain_guard_dot": 6.858527572842593e-05,
+            "proposal_l2": 0.18413812809200836,
+            "relative_norm_error": 2.0110273114078404e-08
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013127236627042294
+        },
+        "native": {
+          "actual_guard_loss_change": 7.572583854198456e-05,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02556779980659485,
+          "geometry": {
+            "angle_cosine": 1.0000000000000207,
+            "committed_l2": 0.18413812809200836,
+            "normalized_guard_dot": 0.04410567223693954,
+            "plain_guard_dot": 6.877347551810951e-05,
+            "proposal_l2": 0.18413812809200836,
+            "relative_norm_error": 0.0
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013127236627042294
+        },
+        "target": {
+          "actual_guard_loss_change": 8.093193173408508e-06,
+          "adamw_step": 9,
+          "decision": "edited",
+          "fit_loss_before": 0.02556779980659485,
+          "geometry": {
+            "angle_cosine": 0.9990268712552671,
+            "committed_l2": 0.18413812799685386,
+            "normalized_guard_dot": -2.074372488024486e-09,
+            "plain_guard_dot": -3.2345455405481368e-12,
+            "proposal_l2": 0.18413812809200836,
+            "relative_norm_error": 5.167560699143523e-10
+          },
+          "moments_bitwise_preserved": true,
+          "unclipped_fit_grad_norm": 0.013127236627042294
+        }
+      },
+      "seed": 933227,
+      "shared_start_edit": true,
+      "trainable_parameters": 45056,
+      "worst_postcast_relative_norm_error": 2.0110273114078404e-08,
+      "worst_target_normalized_guard_linear_change": 5.047237387178475e-09
+    }
+  ]
+}

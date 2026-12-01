@@ -170,6 +170,7 @@
       </figure>
       <h3>Keep both records when arrival reverses their order</h3>
       <p>Let two editions report the same value. Edition A was published on day 5 and received on day 20. Edition B was published and received on day 12. A query published by day 5 and known by day 20 needs A. A query published by day 12 and known by day 12 needs B. Both records are necessary because each is the only eligible one for a different query. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/bitemporal_payload_capacity_lean">Lean proof with both clocks</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/bitemporal_payload_replay">Archive replay with simulated arrivals</a></p>
+      <p>In 12 UK Office for National Statistics vintages, the two dates are the economic reference month and the publisher's actual release time. From 216 records, one-clock compression kept 116 and recovered 439 of 448 month-level answers. A two-clock subset kept 117 and recovered all 448. Allowing a query after every original row raises the exact requirement to 119. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/ons_observed_vintages/REPLAY.md">Observed vintages and exact retained counts</a></p>
     </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="supports.html">← Reading a persistent memory</a><a rel="next" href="evidence.html">Reading the experiments →</a></nav>

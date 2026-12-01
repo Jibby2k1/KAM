@@ -2698,3 +2698,21 @@ With shared K1 starting logits and 256 online weights, the learned route feature
 ## LD10-E039 · Verify AdamW trajectory transport for equivalent parameter scales
 
 For a coordinate scaled by a positive factor $a$, the gradient and first moment divide by $a$, and the second moment divides by $a^2$. Scaling the learning rate by $a$ and dividing both stabilizer and decay by $a$ preserves the corresponding update. Lean covers varying rates and bias corrections, and proves an update mismatch for native hyperparameters with a positive stabilizer, nonzero first moment and nonzero rate. The exact-real result informs the paired GPU training check, which measures the actual numerical kernel and learned transfer. [Fifteen verified statements and rational fixtures](../../scripts/replay_inputs/adamw_diagonal_gauge_lean/README.md)
+
+## LD10-E040 · Verify the closest guarded displacement at equal norm
+
+When a realized optimizer displacement increases the linearized retention loss, subtract its guard component and normalize the nonzero remainder to the original length. Lean proves this is the unique closest equal-length displacement with nonpositive linearized loss change. The cosine to the native update is the fraction of its norm left after subtracting the normal component. Matching that cosine and the norm matches the Euclidean edit size. Finite loss can still rise along a direction with zero linearized effect. [Thirteen Lean statements and 4,000 rational comparisons](../../scripts/replay_inputs/guarded_update_geometry_lean/README.md)
+
+## LD09/LD12-E167 · Qualify equal-size edits to the realized AdamW step
+
+Generated CPU trials across both residual adapters check **432** optimizer advances and **288** target or placebo edits. All edits preserve the original post-AdamW counters and moments bit for bit. The maximum relative norm error is about **2.02 × 10⁻⁸** across FP32 and FP64. A native continuation test would require verified new-domain acquisition, a separate old-domain interference pilot, fresh held source and matched wall constraints. Native outcome and restoration remain open. [Prospective protocol and replay](../../scripts/replay_inputs/realized_adamw_retention_design/README.md)
+
+## LD06/LD12/LD13-E165 · Revisit exact retention at observed publication times
+
+The UK Office for National Statistics calendar and dated file headers establish the release clock for **12** closed monthly GDP vintages. CSV and XLSX independently match every one of **16,200** parsed monthly cells. In two limited blocks across four series, one-clock compression retains **116/216** rows and matches **439/448** whole-month requests. The exact month-cutoff optimum retains **117** and matches all **448**. The all-original-row-prefix problem requires **119** rows and has 29 errors under one-clock compression. A 2026 subcohort has the same retained count in one-clock and exact month policies and different row identities. All counts describe this complete observed panel and share publisher release blocks. [Observed clock, exact capacity and independent solver](../../scripts/replay_inputs/ons_observed_vintages/REPLAY.md)
+
+## LD04/LD05/LD13-E164 · Measure native final-word context use
+
+Untouched Llama, fixed-memory KAM and dot score **71.86%, 71.93%, 71.94%** on all **5,153** LAMBADA OpenAI final words. Holding tokens and positions fixed while masking earlier keys reduces the three scores to **31.36%, 31.55%, 31.25%**. Full word perplexity is **3.105, 3.274, 3.302**. The KAM-minus-dot full accuracy difference is **−0.01 [−0.48, +0.45]** points, and the context-use difference is **−0.31 [−0.94, +0.31]** points. Both miss their registered gates.
+
+All 5,153 source rows match the original OpenAI JSON in order. The adapter-fit scan detects no exact complete passages. Generated GPU interventions validate fixed positions and isolation from masked or future IDs. Job **53731697** completes in **8:16**. Follow up with a blinded earlier exact-word occurrence audit and a separately identified live-token top-four versus soft comparison. [Official full score, fixed-position ablation, and custody](../../scripts/replay_inputs/lambada_context/README.md)
