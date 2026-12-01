@@ -1,0 +1,58 @@
+{
+  "provenance": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-full-time-series-history",
+  "interpretation": "Series descriptions are based on the publisher catalog. Alias probes are authored from those definitions. The candidate inventory is closed within each split.",
+  "fit": {
+    "series": {
+      "RG": ["Real government consumption expenditures and gross investment, total", "aggregate real government purchases and investment", "government consumption plus capital spending at constant prices", "overall inflation-adjusted public purchases and investment"],
+      "RINVBF": ["Real nonresidential fixed investment", "inflation-adjusted business fixed investment outside housing", "constant-price nonhousing fixed investment", "real fixed investment in nonresidential assets"],
+      "RINVRESID": ["Real residential fixed investment", "inflation-adjusted fixed investment in housing", "constant-price residential investment", "real investment in residential structures"],
+      "RCONS": ["Real personal consumption expenditures for services", "inflation-adjusted consumer outlays on services", "real service-sector household spending", "personal consumption of services at constant prices"],
+      "RCONG": ["Real personal consumption expenditures for goods", "real consumer spending on goods", "household outlays for goods adjusted for inflation", "personal consumption of goods at constant prices"],
+      "REX": ["Real exports of goods and services", "inflation-adjusted exports", "constant-price sales of goods and services abroad", "real overseas sales of domestic goods and services"],
+      "RIMP": ["Real imports of goods and services", "inflation-adjusted imports", "purchases of foreign goods and services in real terms", "constant-price purchases from abroad"]
+    },
+    "ambiguous": {
+      "real fixed investment with the property sector unspecified": ["RINVBF", "RINVRESID"],
+      "constant-price purchases or sales across the national border with no direction given": ["REX", "RIMP"],
+      "real personal consumption without a choice between goods and services": ["RCONG", "RCONS"]
+    },
+    "unknown": ["nominal exports of goods and services", "business fixed investment deflator", "government investment in current dollars", "inventory valuation adjustment", "real consumption of nondurable goods"]
+  },
+  "calibration": {
+    "series": {
+      "YNGDI": ["Nominal gross domestic income", "gross domestic income at current prices", "GDI in current dollars", "current-dollar economy-wide income on the income side of national accounts"],
+      "OPH": ["Business sector output per hour", "business labor productivity per hour worked", "business sector hourly output", "output divided by labor hours in the business sector"],
+      "ULC": ["Business sector unit labor costs", "labor costs per unit of business output", "unit labor cost measure for businesses", "business labor compensation required per unit of output"],
+      "PTAX": ["Personal tax and nontax payments", "payments for personal taxes and other government assessments", "personal tax plus nontax payments", "tax and nontax amounts paid by persons"],
+      "NPI": ["Nominal personal income", "personal income at current prices", "personal income in current dollars", "income received by persons measured before inflation adjustment"]
+    },
+    "ambiguous": {
+      "nominal income with the domestic-versus-personal scope omitted": ["NPI", "YNGDI"],
+      "the business sector productivity or labor-cost indicator with no choice stated": ["OPH", "ULC"],
+      "one of the personal income or personal tax measures, unspecified": ["NPI", "PTAX"],
+      "a business-sector measure with hourly output versus cost per unit unresolved": ["OPH", "ULC"]
+    },
+    "unknown": ["real gross domestic income", "manufacturing sector output per hour", "nonfarm business hourly compensation", "corporate tax payments", "government transfers to individuals", "personal saving as a share of income", "employer payroll taxes", "gross national income in real terms"]
+  },
+  "test": {
+    "series": {
+      "NDPI": ["Nominal disposable personal income", "after-tax personal income in current dollars", "disposable income of persons at current prices", "current-dollar income available to people after personal taxes"],
+      "NPSAV": ["Nominal personal saving", "personal saving in current dollars", "the current-dollar amount saved by persons", "personal savings in nominal terms"],
+      "RCOND": ["Real personal consumption expenditures for durable goods", "inflation-adjusted consumer spending on durables", "real PCE on durable goods", "real outlays by consumers for long-lived goods"],
+      "RCONND": ["Real personal consumption expenditures for nondurable goods", "inflation-adjusted consumer spending on nondurables", "real PCE on nondurable goods", "price-adjusted spending by consumers on short-lived goods"],
+      "RCONSHH": ["Real household consumption expenditures for services", "inflation-adjusted household consumption of services", "constant-price household service consumption", "real spending on services by households"],
+      "RCONSNP": ["Real final consumption expenditures of nonprofit institutions serving households", "real final consumption by NPISH", "inflation-adjusted final consumption of nonprofits serving households", "final consumption by household-serving nonprofit institutions in real terms"],
+      "RGF": ["Real federal government consumption expenditures and gross investment", "federal government purchases and gross investment in real terms", "constant-price federal government consumption plus investment", "inflation-adjusted federal consumption and capital spending combined"],
+      "RGSL": ["Real state and local government consumption expenditures and gross investment", "state and local government purchases and investment in real terms", "real consumption plus gross investment of state and local governments", "inflation-adjusted state and local public consumption and capital spending combined"],
+      "RINVCHI": ["Real change in private inventories", "change in private inventories at constant prices", "real private inventory investment", "inflation-adjusted inventory accumulation by private businesses"],
+      "RNX": ["Real net exports of goods and services", "real exports minus real imports of goods and services", "inflation-adjusted net exports", "real goods-and-services trade balance"]
+    },
+    "ambiguous": {
+      "real spending on consumer goods without stating whether they are durable": ["RCOND", "RCONND"],
+      "government consumption and gross investment in real terms with federal versus state and local left open": ["RGF", "RGSL"],
+      "inflation-adjusted durables or nondurables spending, category unspecified": ["RCOND", "RCONND"],
+      "real public purchases and investment without naming federal or subnational government": ["RGF", "RGSL"]
+    },
+    "unknown": ["real disposable personal income", "personal saving rate", "nominal consumer spending on durable goods", "real total consumption expenditures on goods", "real household consumption expenditures for goods", "nominal government consumption and investment", "real private inventory stock", "nominal net exports of goods and services", "federal government consumption without gross investment", "real state tax revenue"]
+  }
+}
