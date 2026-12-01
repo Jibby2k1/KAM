@@ -1,0 +1,235 @@
+{
+  "commands": [
+    "python3 -B scripts/replay_kam_generated_revision_typed_top1.py",
+    "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "python3 -B scripts/replay_inputs/generated_revision_typed_top1/study.py freeze /tmp/kam-typed-top1-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_typed_top1/study.py fixture /tmp/kam-typed-top1-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_typed_top1/study.py fit /tmp/kam-typed-top1-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_typed_top1/study.py calibrate /tmp/kam-typed-top1-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_typed_top1/study.py score /tmp/kam-typed-top1-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_typed_top1/verify_endpoint.py /tmp/kam-typed-top1-new --source scripts/replay_inputs/generated_revision_typed_top1/study.py",
+    "python3 -B scripts/replay_inputs/generated_revision_typed_top1/verify_calibration.py /tmp/kam-typed-top1-new --code-root \"$PWD\""
+  ],
+  "decision": "For these canonical typed keys and 36-record blocks, exhaustive exact latest retrieval gave full fidelity with the lowest end-to-end CPU time. Exact top-one identity reduces false presence when a learned proposal is already in use. Whether learned or fuzzy addressing helps resolve noncanonical queries remains open.",
+  "guard_to_exhaustive_cpu_median_ratio_range": [
+    3.8862626930639785,
+    4.724404498843524
+  ],
+  "prior_study": {
+    "exact_generator_source_path": "scripts/replay_inputs/generated_revision_latest_event/study.py",
+    "exact_generator_source_sha256": "7fac4ba9e5876300295e8282860efd6589b421451fb0cfd1d985e915782673ad",
+    "manifest_path": "results/general_benchmarks_evidence_loss/ld-generated-revision-latest-event-manifest.json",
+    "manifest_sha256": "d184b8d695feb48955fe4a8794d55837be4b96dca5181b6df1f5cc035678eaba"
+  },
+  "protocol": "kam-generated-typed-top1-validation-public-provenance-v1",
+  "record_and_selection_policy": {
+    "cost": "For 40 rows and 36 occupied slots the identity guard compares 40 record identities after learned proposal. Exhaustive exact tests 1,440 records. The full-fidelity fallback adds the 40 proposal-identity checks and a vectorized mask over 1,440 records. That eager implementation compares every record even when logical suffix eligibility is shorter.",
+    "latest": "After a verified index i, consider exact matches at eligible indices greater than i, and return their latest index if any. Otherwise return i. On a mismatched or null proposal, use a full latest exact-key scan. This policy returns the same authorized event slot as exhaustive exact-key latest routing.",
+    "null_and_tombstone": "Never-observed queries have a null route. An observed key with a latest tombstone has a real exact route, and its decoder emits absence.",
+    "staleness": "An old record for the query passes byte identity. The two forced stale fixtures give distinct old-active/latest-tombstone and old-tombstone/latest-active mistakes.",
+    "state_budget": "All arms keep 320 retained bytes including the cursor and limit attempted writes to eight bytes per event. Peak process allocations were outside measurement scope.",
+    "top1": "Verify only the proposal selected by the learned scorer. Exact identity admits that event; mismatch emits null without a recovery scan.",
+    "typed_scope": "Canonical query bytes exactly match the identity written in the counted persistent store."
+  },
+  "replay_audit": {
+    "byte_exact_fit_archives_replayed": 3,
+    "scientific_endpoint_reproduced": true,
+    "stable_frozen_json_artifacts_reproduced": [
+      "manifest",
+      "prefit-stale-fixture",
+      "fit-seal",
+      "calibration-seal",
+      "independent-calibration-verification"
+    ],
+    "timing_scope": "Both runs collected complete balanced CPU timing blocks; wall time is environment-dependent."
+  },
+  "result_summary": {
+    "calibrated_margin": {
+      "cpu_40row_batch_median_us_range": [
+        795.874671875,
+        921.6233671875
+      ],
+      "known_rewrite_slot_counts": {
+        "repeat": 144,
+        "restore": 144,
+        "tombstone": 144
+      },
+      "test_id": {
+        "known_episode_rows": 384,
+        "known_exact_latest": 379,
+        "never_observed": 96,
+        "never_observed_exact_null": 96,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 5,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 96,
+        "target_tombstone_rows": 96
+      },
+      "test_near": {
+        "known_episode_rows": 576,
+        "known_exact_latest": 560,
+        "never_observed": 144,
+        "never_observed_exact_null": 114,
+        "never_observed_false_presence": 29,
+        "observed_live_abstentions": 5,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 144,
+        "target_tombstone_rows": 144
+      }
+    },
+    "exact_exhaustive": {
+      "cpu_40row_batch_median_us_range": [
+        196.751953125,
+        215.4973984375
+      ],
+      "known_rewrite_slot_counts": {
+        "repeat": 144,
+        "restore": 144,
+        "tombstone": 144
+      },
+      "test_id": {
+        "known_episode_rows": 384,
+        "known_exact_latest": 384,
+        "never_observed": 96,
+        "never_observed_exact_null": 96,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 0,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 96,
+        "target_tombstone_rows": 96
+      },
+      "test_near": {
+        "known_episode_rows": 576,
+        "known_exact_latest": 576,
+        "never_observed": 144,
+        "never_observed_exact_null": 144,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 0,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 144,
+        "target_tombstone_rows": 144
+      }
+    },
+    "unconstrained": {
+      "cpu_40row_batch_median_us_range": [
+        665.6295546875,
+        908.629546875
+      ],
+      "known_rewrite_slot_counts": {
+        "repeat": 144,
+        "restore": 144,
+        "tombstone": 144
+      },
+      "test_id": {
+        "known_episode_rows": 384,
+        "known_exact_latest": 384,
+        "never_observed": 96,
+        "never_observed_exact_null": 96,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 0,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 96,
+        "target_tombstone_rows": 96
+      },
+      "test_near": {
+        "known_episode_rows": 576,
+        "known_exact_latest": 563,
+        "never_observed": 144,
+        "never_observed_exact_null": 0,
+        "never_observed_false_presence": 132,
+        "observed_live_abstentions": 1,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 144,
+        "target_tombstone_rows": 144
+      }
+    },
+    "verified_latest_scan": {
+      "cpu_40row_batch_median_us_range": [
+        1033.737625,
+        1138.6233750000001
+      ],
+      "known_rewrite_slot_counts": {
+        "repeat": 144,
+        "restore": 144,
+        "tombstone": 144
+      },
+      "test_id": {
+        "known_episode_rows": 384,
+        "known_exact_latest": 384,
+        "never_observed": 96,
+        "never_observed_exact_null": 96,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 0,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 96,
+        "target_tombstone_rows": 96
+      },
+      "test_near": {
+        "known_episode_rows": 576,
+        "known_exact_latest": 576,
+        "never_observed": 144,
+        "never_observed_exact_null": 144,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 0,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 144,
+        "target_tombstone_rows": 144
+      }
+    },
+    "verified_top1": {
+      "cpu_40row_batch_median_us_range": [
+        837.4795,
+        931.4693984375
+      ],
+      "known_rewrite_slot_counts": {
+        "repeat": 144,
+        "restore": 144,
+        "tombstone": 144
+      },
+      "test_id": {
+        "known_episode_rows": 384,
+        "known_exact_latest": 384,
+        "never_observed": 96,
+        "never_observed_exact_null": 96,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 0,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 96,
+        "target_tombstone_rows": 96
+      },
+      "test_near": {
+        "known_episode_rows": 576,
+        "known_exact_latest": 563,
+        "never_observed": 144,
+        "never_observed_exact_null": 144,
+        "never_observed_false_presence": 0,
+        "observed_live_abstentions": 13,
+        "stale_matching_routes": 0,
+        "target_tombstone_exact_slot": 144,
+        "target_tombstone_rows": 144
+      }
+    }
+  },
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "system": "Darwin",
+    "threads": 1,
+    "torch": "2.10.0"
+  },
+  "source_sha256": {
+    "scripts/replay_inputs/generated_revision_typed_top1/study.py": "7bb565ad85d87a48f8a08e04022a941ef326489d0c614de3599bbc06b9a7c67f",
+    "scripts/replay_inputs/generated_revision_typed_top1/verify_calibration.py": "b0d5f283dfe840eebde9cb8ab88d337bca1ec0bc11ca1cd0708534c68f383ba6",
+    "scripts/replay_inputs/generated_revision_typed_top1/verify_endpoint.py": "f9267cf6384f33ca3c90da069a8e00f8146a23038826914f46b20c75618fdc53"
+  },
+  "stage_receipt_sha256": {
+    "calibration-seal": "036b43e691610825d5f766127c0808249cc940cb26da4e09a31b12ce1fea89d3",
+    "endpoint": "41109cad6cf1190a1cb68b74c939c814c35a69ef5f02cec1f10fcbb4d898d734",
+    "fit-seal": "db0c92ecbb13e74569381be407d25443f437fe37f9575ae466e17f9cd3809fb1",
+    "independent-calibration-verification": "a423c34fc3f09cf18a22b9323090e0690c3020098486e832a6d8a97f1e30ea27",
+    "manifest": "75dc209f529ead431cb729a291b6f29ba4fce420d7110d26ac1c98c3795db2df",
+    "prefit-stale-fixture": "201cf5dad75d142772304d5d73e39fc4a6c8affebbf2cf86d7ee5afd8e1a8868",
+    "verification": "4908f5e9cd851794830b1d3a45b5cc8b171361f5caa565f484b1952c68a66162"
+  }
+}

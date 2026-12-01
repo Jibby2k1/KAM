@@ -13,7 +13,7 @@ Use Python 3 with `lzma` and SQLite support, Node.js with WebCrypto, and `curl`.
 
 Give each invocation a new scratch directory outside the repository. The replay makes that directory private and writes program logs there. The terminal reports stage progress and the final verification status.
 
-| Stage | Coverage | Unique compressed index bytes |
+| Stage | Coverage | Compressed index bytes |
 | --- | --- | ---: |
 | `pilot` | Authenticate and reproduce the nine-import `contrib` feasibility pilot | 3,087,300 declared bytes across 54 files |
 | `authentication` | Authenticate 46 `main` release envelopes and reproduce all index pins and the byte budget | 0 |

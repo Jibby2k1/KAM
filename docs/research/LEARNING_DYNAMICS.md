@@ -98,6 +98,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
 | LD11-E005 | HPG 53638384 | All ten guided-order tasks passed on-cluster verification, including matched schedule replay. The final numerical report is stored on HPG. |
 | LD08-E003 | Six fixed-key and learned-key fits on CPU | Router perturbations changed selected supports. The output KL effect missed the registered threshold. |
+| LD08-E004 | Generated matrix-free Fisher fidelity check | Matrix-free products matched the dense operator. The fixed work budget missed all clear-gap subspace fidelity gates. |
+| LD08-E005 | Adaptive Fisher generated confirmation | The solver accepted all six wide-gap cases at high overlap. Exact fallback covered all 18 other cases with separate cost accounting. |
+| LD08-E006 | Frozen matched generated checkpoint pair | KAM passed both approximate predictive-KL checks. Dot used exact fallback on both tasks and the two-arm transfer gate missed. |
 | LD09/LD11-E006 | Local CPU, six pinned HPG fits | Update-aware ranking often changed the recommended minibatch. Its independent one-step improvement remained uncertain. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
 | LD06-E010 | Local CPU, five paired TinyShakespeare fits | The matched MLP had lower byte NLL in all five seeds. The support-swap effects missed both registered specificity thresholds. |
@@ -161,6 +164,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD12-E034 | Signed Debian virtual-package source probe | Provider and source grouping sharply reduced the nominal count of version-change cues. Cues that switched unique providers were rare. |
 | LD06/LD12-E035 | Generated revision slot and payload factorization | With an exact slot, isolating payload copy improved generated exact payload recovery. The learned router missed every updated target slot. |
 | LD06/LD12-E036 | Fresh generated latest-write and absence comparison | All learned arms recovered the repeated latest writes. All missed exact null routing with unseen near-decoy keys. |
+| LD06/LD12-E037 | Fresh generated exact typed address verification | Identity checks removed false presence on unseen near-decoy keys. Exact latest read was faster and recovered more known writes. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -1289,6 +1293,8 @@ Independent HiPerGator CPU job **53645852** ran four new seeds on one AMD EPYC 9
 
 A local timing check on **48** authenticated fit and development cases matched **31,680** event receipts and exact state images. The short-key search cut paired median wall time by **39.97–47.97%** across both phases and both input modes. These are bounded-store timings against the existing row scan. The source replay used only writer inputs. [Timing and verification](../../results/general_benchmarks_evidence_loss/ld-bounded-key-lookup-summary.json) · [Exact event benchmark](../../scripts/replay_kam_bounded_key_lookup.py) · [Slurm receipt](../../results/general_benchmarks_evidence_loss/ld-bounded-key-lookup-epyc-scheduling.txt)
 
+![Paired EPYC event times for row scan, padded-key search and short-key search, alongside ARM64 savings in authenticated revision histories](figures/bounded-lookup.png)
+
 ## LD06-E010 · Test whether native text benefits from learned support assignment
 
 Train one common byte decoder per seed on a public TinyShakespeare snapshot and freeze it. Fit top-four KAM and a two-matrix SiLU MLP at the same residual site, with **6,145** learned parameters and **524,288** training-byte labels per branch. The split uses separate speaker groups and speech documents, with exact duplicate window exclusion. Five paired fits used the fixed final checkpoint. The development seal verified the intervention before opening the **20,480** test labels from **160** speeches and **28** speaker groups.
@@ -1405,3 +1411,30 @@ Fix the append state and direct byte copy. Compare an unrestricted positional co
 All three learned routers found **144/144** latest slots per seed across repetition, tombstone and restoration in the shifted split. The registered tie-break advantage over the unrestricted scorer was **0 pp**, with paired interval **[0, 0]**. It missed the gain gate. The unrestricted coefficient was positive in every seed on this panel, compared with the negative coefficients in the earlier development diagnosis.
 
 For never-observed keys, all learned routers found exact null on **48/48** in-distribution cases per seed and **0/48** shifted cases. Pooled shifted false-presence counts were **118/144** for tie-breaking, **120/144** for the positive coefficient, and **123/144** for unrestricted recency. A wrong tombstone can suppress an answer without selecting exact null. Exact typed lookup found all expected null routes in both splits. The immediate question is whether identity verification can reject a near-decoy answer while preserving valid latest writes and preventing stale matching records. [Sealed paired endpoint](../../results/general_benchmarks_evidence_loss/ld-generated-revision-latest-event-endpoint.json) · [Verification and timing](../../scripts/replay_kam_generated_revision_latest_event.py)
+
+
+## LD06/LD12-E037 · Check whether identity verification avoids false presence
+
+Train the learned router on disjoint generated keys and calibrate its score threshold on a separate panel. Evaluate hard identity verification, calibrated abstention, their relevant exact controls and the unrestricted route on fresh keys. Keep the direct payload copy fixed. [Frozen protocol](../../results/general_benchmarks_evidence_loss/ld-generated-revision-typed-top1-manifest.json) · [Calibration seal](../../results/general_benchmarks_evidence_loss/ld-generated-revision-typed-top1-calibration-seal.json) · [Independent replay](../../scripts/replay_kam_generated_revision_typed_top1.py)
+
+Across three seeds on **48** shifted never-observed cases, the unrestricted router returned **132** false presences in 144 decisions, the development-calibrated variant returned **29**, and verifying the proposed typed key returned **zero**. The guard's paired reduction against unrestricted was **91.67 percentage points [84.03, 97.92]**. The guard retained the unrestricted router's **563/576** exact known latest slots. Exact latest lookup recovered **576/576**.
+
+The typed check guarantees key identity. The forced stale-record fixtures show that it can still accept an earlier matching record when a later write changes its presence. An exact latest scan restored parity against exhaustive lookup. The exhaustive reference ran **3.89–4.72×** faster than learned top-one verification in 40-query CPU batches. Canonical addresses therefore use exact latest lookup as the engineering reference. The unresolved learning question concerns partial or noncanonical cues. [Sealed endpoint](../../results/general_benchmarks_evidence_loss/ld-generated-revision-typed-top1-endpoint.json) · [Stale-record fixtures](../../results/general_benchmarks_evidence_loss/ld-generated-revision-typed-top1-prefit-stale-fixture.json) · [Typed identity and latest-write proof](RevisionExactGuard.lean)
+
+
+## LD08-E004 · Test fixed-work matrix-free Fisher estimation
+
+Construct a centered predictive-Fisher factor without forming a wide dense Jacobian covariance. On **27** generated float64 cases the matrix-free products matched the dense operator, with maximum relative error **1.69 × 10⁻¹⁵**. The fixed two-pass solver missed every clear-gap subspace fidelity gate. Top-rank overlap was **98.81–99.82%** and operator-relative Ritz residual was **2.74–7.34%**. At width 256 the run saved **73–84%** paired wall time against the exact solvers. The accuracy gate prevents adopting that fixed schedule. Near or repeated boundary eigenvalues did not identify a stable top-four subspace. [Frozen fixed-run inputs and replay](../../scripts/replay_inputs/generated_fisher/README.md) · [Fixed-run verification](../../scripts/replay_kam_generated_fisher.py)
+
+## LD08-E005 · Confirm an adaptive residual and separation gate
+
+Use the original generated fixtures to select a maximum of six range steps and a **0.25%** residual cutoff. Freeze this selection before generating **24** confirmation cases with a separate seed set. Accept only after a residual and probabilistic complement check. Otherwise finish with the exact factor solver, including earlier work in timing. Lean proves the coordinate residual-to-complement bound given explicit spectral separation. The numerical replay audits the realized bounds against the exact generated operator. [Calibration and confirmation replay](../../scripts/replay_inputs/generated_fisher/README.md) · [Spectral-separation proof](SpectralGapResidual.lean)
+
+The adaptive solver accepted all **six** wide-gap cases with overlap **99.9979–99.9999%** and used exact fallback on all **18** medium, small or tied cases. Its maximum relative operator error was **1.90 × 10⁻¹⁵**. At width 384 the accepted wide-gap path reduced paired wall time by **61.9–66.0%** and tracked peak allocations by **26.9–53.2%** versus the two exact solvers. Width-384 fallback ranged from **3.1%** to **53.8%** extra wall time. Timings used one BLAS thread on a shared CPU. Allocation tracking covers Python and NumPy allocations. [Independent confirmation audit](../../results/general_benchmarks_evidence_loss/ld-generated-fisher-adaptive-verification.json) · [Full timing receipt](../../results/general_benchmarks_evidence_loss/ld-generated-fisher-adaptive-summary.json.gz)
+
+
+## LD08-E006 · Test the adaptive solver on a frozen matched decoder pair
+
+Use one generated-only KAM and widened dot pair at 4,096 updates and freeze the existing solver settings. Estimate the leading Fisher subspace from fresh probes at the final query position after the first decoder block. Measure paired predictive KL under signed norm-0.25 displacements on independent transition and association episodes. The equivalence band is **±5%**. The transfer rule requires approximate acceptance and equivalent effects for both architectures on both tasks. [Frozen setup and replay](../../scripts/replay_inputs/generated_fisher_actual_model/README.md)
+
+KAM accepted the approximate solve for both task families and met the independent predictive-KL equivalence criterion. The relative interval was **−0.1582% to +0.0622%** for association and **−0.0000873% to +0.0000558%** for transition. Widened dot used exact fallback for both tasks because the exterior bound remained inconclusive even though the exact subspaces were identifiable. The registered two-arm transfer gate failed. This single-pair check measures diagnostic fidelity and acceptance coverage. [Verified endpoint](../../results/general_benchmarks_evidence_loss/ld-generated-fisher-actual-model-summary.json)

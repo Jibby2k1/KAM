@@ -1,0 +1,32 @@
+{
+  "protocol": "kam-ld08-generated-matrix-free-fisher-v1",
+  "scope": "Float64 generated Jacobians and absolute model probability vectors only. Timings include construction and eigenspace extraction on one shared CPU host.",
+  "widths": [64, 128, 256],
+  "classes": 9,
+  "samples_at_width": {"64": 12, "128": 24, "256": 48},
+  "fixture_seeds": [205301, 205303, 205307],
+  "range_rng_entropy_prefix": 205319,
+  "probe_rng_entropy_prefix": 205337,
+  "spectra": {
+    "clear": {"leading": [7, 6, 5, 4], "rest_start": 1, "rest_end": 0.05, "comparison_cluster_rank": 4},
+    "near": {"leading": [7, 5, 1.000003, 1.000002, 1.000001, 1], "rest_start": 0.20, "rest_end": 0.05, "comparison_cluster_rank": 6},
+    "tie": {"leading": [7, 5, 1, 1, 1, 1], "rest_start": 0.20, "rest_end": 0.05, "comparison_cluster_rank": 6}
+  },
+  "generation": "Generate positive absolute p from iid Uniform[0.3,2] then normalize once by row. Construct a QR orthonormal latent frame in the per-sample nullspace of sqrt(p), draw an independent input-space orthonormal basis, impose the registered positive eigenvalues, reconstruct J from the factor, and add an independent common-row gradient. Supply J and p unchanged to all arms. Use equally spaced eigenvalues within each registered tail.",
+  "arms": ["dense_covariance_exact", "dense_factor_exact", "matrix_free_range"],
+  "subspace_rank": 4,
+  "oversampling": 8,
+  "orthonormalized_operator_steps": 2,
+  "projected_solver": "Symmetric projected eigenproblem after exactly the two QR-normalized Fisher products. The projected solve performs a third operator product. Return a six-vector basis to allow the complete plateau comparison.",
+  "primary_operator_tests": "Compare dense covariance, dense centered-factor Gram, pinned existing LD08 centered-Fisher contraction and 8 independent product probes against the exact constructed operator. Relative Frobenius errors at most 1e-12 on every cell. Add a shared per-row logit gradient for a predictive Fisher invariance check.",
+  "accuracy": {"overlap_min_clear": 0.999, "invariance_residual_max_clear": 0.01, "operator_rel_error_max": 1e-12, "perturbation_relative_budget": 1e-5},
+  "accuracy_metrics": "Report prior LD08 overlap ||U^T V||_F^2/r, normalized projector distance ||(I-UU^T)V||_F/sqrt(r), and normalized subspace residual ||FV-V(V^T F V)||_F/||FV||_F, at rank four and at the full registered cluster endpoint where present. Also report top-r Ritz value errors.",
+  "nonidentification": "Mark a boundary as uncertified at the registered perturbation resolution when lambda_r-lambda_(r+1) <= 2*1e-5*lambda_1. Near and exact tie fixtures also swap spectral coordinates 3 with 5 and 4 with 6 without changing the spectrum. Report the normalized operator perturbation and overlap between these valid alternative boundary subspaces. Compare the orthogonally complete rank-six cluster separately.",
+  "timing": {"balanced_blocks": 12, "untimed_warmups_per_arm": 2, "blas_threads": 1, "time_source": "monotonic wall and process CPU", "start": "J and p resident, no factor or random sketch resident", "end": "eigenvalues and selected vectors returned", "paired_speed_min_clear_w256": 0.1, "positive_blocks_min": 9, "paired_MAD_multiplier": 2},
+  "memory": {"untimed_trace_repetitions": 3, "method": "Peak tracemalloc above resident inputs for a fresh full construction-and-solve call with the same return contract. Includes Python and NumPy tracked allocations. Excludes BLAS/LAPACK allocations invisible to the allocator hook. Confirm tracked NumPy ndarray allocation against its known nbytes before measuring."},
+  "practical_gate": "At width 256 clear cells, the randomized path must pass numeric fidelity and each data seed must save at least 10% of the exact comparator's median wall time, clear twice the paired-saving MAD, and save in at least 9/12 blocks against both exact arms. Its median tracked peak must be no larger than either comparator on the same fixture. Otherwise report accuracy, directional practical statistics and the observed limit separately.",
+  "prior_audit_revision": "f24dafefa230531a93338b90806c5bf70f1b4abd",
+  "prior_audit_path": "scripts/audit_kam_markov_fisher.py",
+  "prior_audit_sha256": "48e05cd11676fcaab7b21d74a2352c1bccda0d834740199f223c647167def1c5",
+  "range_reference": "https://authors.library.caltech.edu/records/hy0mc-xmn26"
+}

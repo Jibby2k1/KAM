@@ -1,0 +1,388 @@
+{
+  "accepted_cases": [
+    [
+      "K1",
+      "transition"
+    ],
+    [
+      "K1",
+      "association"
+    ]
+  ],
+  "cases": {
+    "K1": {
+      "association": {
+        "absolute_probability_max": 0.9986581058316963,
+        "absolute_probability_min": 4.612734987229282e-05,
+        "accepted_case_pass": true,
+        "adaptive": {
+          "decision": "accepted",
+          "operator_columns": 176,
+          "trial_history": [
+            {
+              "complement_upper_bound": 0.0004106881672509655,
+              "conditional_projector_error_upper": 0.08546808071567383,
+              "conditional_separation": 0.00016804186935748304,
+              "decision": "conditional_projector_error",
+              "min_returned_ritz": 0.0005787300366084485,
+              "range_steps": 2,
+              "rank_boundary_ritz_gap": 0.00031447158671387803,
+              "relative_residual": 0.0008761061411372707,
+              "residual_frobenius": 2.8724432107716153e-05
+            },
+            {
+              "complement_upper_bound": 0.0004525016994022264,
+              "conditional_projector_error_upper": 0.020084920252849206,
+              "conditional_separation": 0.00012763379607744516,
+              "decision": "accepted",
+              "min_returned_ritz": 0.0005801354954796716,
+              "range_steps": 3,
+              "rank_boundary_ritz_gap": 0.0003153124315266947,
+              "relative_residual": 0.0001563762609758084,
+              "residual_frobenius": 5.127029231567808e-06
+            }
+          ]
+        },
+        "certificate": {
+          "exact_complement_lambda_max": 0.00026490894658772574,
+          "realized_certificate_valid": true
+        },
+        "first_six_reference_eigenvalues": [
+          0.030797060877832544,
+          0.011204799336138297,
+          0.0007817152847023397,
+          0.000580184498663634,
+          0.0002649089155705872,
+          0.00019603516439607466
+        ],
+        "operator_relative_errors": {
+          "centered_gram": 7.11557747959852e-16,
+          "eight_matrix_free_products": 9.142984294613269e-16,
+          "pinned_audit": 7.12690243225177e-16
+        },
+        "paired_heldout_response": {
+          "adaptive_gold_nll_delta_nats": 3.064426007791345e-05,
+          "adaptive_mean_predictive_kl_nats": 1.1385610198288489e-05,
+          "exact_gold_nll_delta_nats": 3.0657320884820364e-05,
+          "exact_mean_predictive_kl_nats": 1.1387645237969384e-05,
+          "heldout_episodes": 96,
+          "kl_equivalence": true,
+          "paired_relative_kl95": [
+            -0.001582240943440128,
+            0.0006216578736321799
+          ],
+          "paired_relative_kl_delta": -0.0001787059254456016,
+          "unperturbed_accuracy": 1.0
+        },
+        "rank_four_gap": 0.00031527558309304683,
+        "rank_four_identified_at_registered_scale": true,
+        "top_four_subspace": {
+          "ld08_overlap": 0.9999726178915929,
+          "normalized_invariance_residual": 0.00015637626097580716,
+          "normalized_projector_distance": 0.0052327916456653785,
+          "orthogonality_residual": 9.341269487115872e-16,
+          "relative_ritz_eigenvalue_error": 1.500373631476274e-06
+        }
+      },
+      "transition": {
+        "absolute_probability_max": 0.5322379443794679,
+        "absolute_probability_min": 0.02535351107475455,
+        "accepted_case_pass": true,
+        "adaptive": {
+          "decision": "accepted",
+          "operator_columns": 340,
+          "trial_history": [
+            {
+              "decision": "relative_residual",
+              "min_returned_ritz": 0.007356235291051463,
+              "range_steps": 2,
+              "rank_boundary_ritz_gap": 0.0026859108348924613,
+              "relative_residual": 0.00856278231648354,
+              "residual_frobenius": 0.00017072826079602248
+            },
+            {
+              "complement_upper_bound": 0.007544177206232368,
+              "conditional_separation": -0.00018644364721630367,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.007357733559016064,
+              "range_steps": 3,
+              "rank_boundary_ritz_gap": 0.002685680564259025,
+              "relative_residual": 0.0010197107451888636,
+              "residual_frobenius": 2.033234831133288e-05
+            },
+            {
+              "complement_upper_bound": 0.007945630039286097,
+              "conditional_separation": -0.0005878682636726515,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.007357761775613446,
+              "range_steps": 4,
+              "rank_boundary_ritz_gap": 0.0026856201099687265,
+              "relative_residual": 0.00013665601889640237,
+              "residual_frobenius": 2.724831183950874e-06
+            },
+            {
+              "complement_upper_bound": 0.00844191424633526,
+              "conditional_separation": -0.001084151968929718,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.007357762277405542,
+              "range_steps": 5,
+              "rank_boundary_ritz_gap": 0.0026856151191748875,
+              "relative_residual": 1.905495129004225e-05,
+              "residual_frobenius": 3.799432072785547e-07
+            },
+            {
+              "complement_upper_bound": 0.00712291138487927,
+              "conditional_projector_error_upper": 0.00011549503351062085,
+              "conditional_separation": 0.00023485090147497278,
+              "decision": "accepted",
+              "min_returned_ritz": 0.007357762286354243,
+              "range_steps": 6,
+              "rank_boundary_ritz_gap": 0.0026856147799934477,
+              "relative_residual": 2.720662651383339e-06,
+              "residual_frobenius": 5.424822547170299e-08
+            }
+          ]
+        },
+        "certificate": {
+          "exact_complement_lambda_max": 0.004672147529932312,
+          "realized_certificate_valid": true
+        },
+        "first_six_reference_eigenvalues": [
+          0.012462685185792657,
+          0.011186510804268723,
+          0.00793625747337232,
+          0.00735776228652478,
+          0.00467214752993231,
+          0.004002135935325774
+        ],
+        "operator_relative_errors": {
+          "centered_gram": 9.875488808940268e-16,
+          "eight_matrix_free_products": 1.0778260643928886e-15,
+          "pinned_audit": 9.798527973650598e-16
+        },
+        "paired_heldout_response": {
+          "adaptive_gold_nll_delta_nats": 0.00053423173122085,
+          "adaptive_mean_predictive_kl_nats": 0.00029437307451912596,
+          "exact_gold_nll_delta_nats": 0.0005342265180417081,
+          "exact_mean_predictive_kl_nats": 0.0002943731292592253,
+          "heldout_episodes": 96,
+          "kl_equivalence": true,
+          "paired_relative_kl95": [
+            -8.730996895731886e-07,
+            5.584036694858911e-07
+          ],
+          "paired_relative_kl_delta": -1.8595481000567803e-07,
+          "unperturbed_accuracy": 0.2916666666666667
+        },
+        "rank_four_gap": 0.0026856147565924703,
+        "rank_four_identified_at_registered_scale": true,
+        "top_four_subspace": {
+          "ld08_overlap": 0.9999999999830951,
+          "normalized_invariance_residual": 2.7206626514316245e-06,
+          "normalized_projector_distance": 4.111589209161605e-06,
+          "orthogonality_residual": 2.6345094599204205e-15,
+          "relative_ritz_eigenvalue_error": 1.6187506704507688e-11
+        }
+      }
+    },
+    "T1": {
+      "association": {
+        "absolute_probability_max": 0.9981574600863765,
+        "absolute_probability_min": 8.104447656250158e-05,
+        "accepted_case_pass": null,
+        "adaptive": {
+          "decision": "exact_fallback",
+          "fallback_reason": "exterior_bound_unresolved",
+          "operator_columns": 340,
+          "trial_history": [
+            {
+              "decision": "relative_residual",
+              "min_returned_ritz": 0.00024414371417080577,
+              "range_steps": 2,
+              "rank_boundary_ritz_gap": 5.817795732032118e-05,
+              "relative_residual": 0.008816439282089835,
+              "residual_frobenius": 1.7752231466418886e-05
+            },
+            {
+              "complement_upper_bound": 0.0003246359147911552,
+              "conditional_separation": -7.89913236623835e-05,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.0002456445911287717,
+              "range_steps": 3,
+              "rank_boundary_ritz_gap": 5.946858781989407e-05,
+              "relative_residual": 0.0012100339292432463,
+              "residual_frobenius": 2.4365928051784933e-06
+            },
+            {
+              "complement_upper_bound": 0.00033131031546931053,
+              "conditional_separation": -8.56397870727152e-05,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.00024567052839659533,
+              "range_steps": 4,
+              "rank_boundary_ritz_gap": 5.948695756786252e-05,
+              "relative_residual": 0.00014030190034390713,
+              "residual_frobenius": 2.825201105400648e-07
+            },
+            {
+              "complement_upper_bound": 0.00031562446789661314,
+              "conditional_separation": -6.995359261746274e-05,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.0002456708752791504,
+              "range_steps": 5,
+              "rank_boundary_ritz_gap": 5.948700261936899e-05,
+              "relative_residual": 1.6460835287529687e-05,
+              "residual_frobenius": 3.3146500873013974e-08
+            },
+            {
+              "complement_upper_bound": 0.0003282401923778582,
+              "conditional_separation": -8.256931229109885e-05,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.00024567088008675935,
+              "range_steps": 6,
+              "rank_boundary_ritz_gap": 5.9486995126485534e-05,
+              "relative_residual": 1.999163227987588e-06,
+              "residual_frobenius": 4.0256320250810775e-09
+            }
+          ]
+        },
+        "certificate": null,
+        "first_six_reference_eigenvalues": [
+          0.0018708740535909136,
+          0.0006210254080157035,
+          0.0003295816860357221,
+          0.0002456708801594368,
+          0.00018618388550646378,
+          0.00017728808001985072
+        ],
+        "operator_relative_errors": {
+          "centered_gram": 1.782419537267126e-15,
+          "eight_matrix_free_products": 1.7321845614482721e-15,
+          "pinned_audit": 1.7957320892039625e-15
+        },
+        "paired_heldout_response": {
+          "adaptive_gold_nll_delta_nats": 5.4821293902005044e-05,
+          "adaptive_mean_predictive_kl_nats": 2.8797418098366518e-05,
+          "exact_gold_nll_delta_nats": 5.4821293902005044e-05,
+          "exact_mean_predictive_kl_nats": 2.8797418098366518e-05,
+          "heldout_episodes": 96,
+          "kl_equivalence": true,
+          "paired_relative_kl95": [
+            0.0,
+            0.0
+          ],
+          "paired_relative_kl_delta": 0.0,
+          "unperturbed_accuracy": 1.0
+        },
+        "rank_four_gap": 5.9486994652973e-05,
+        "rank_four_identified_at_registered_scale": true,
+        "top_four_subspace": {
+          "ld08_overlap": 0.9999999999999993,
+          "normalized_invariance_residual": 1.0250698813859493e-15,
+          "normalized_projector_distance": 3.26731998664725e-15,
+          "orthogonality_residual": 1.7462716000821924e-15,
+          "relative_ritz_eigenvalue_error": 9.294640265222268e-16
+        }
+      },
+      "transition": {
+        "absolute_probability_max": 0.5418073432674055,
+        "absolute_probability_min": 0.030062805479150315,
+        "accepted_case_pass": null,
+        "adaptive": {
+          "decision": "exact_fallback",
+          "fallback_reason": "exterior_bound_unresolved",
+          "operator_columns": 340,
+          "trial_history": [
+            {
+              "decision": "relative_residual",
+              "min_returned_ritz": 0.01013506706383931,
+              "range_steps": 2,
+              "rank_boundary_ritz_gap": 0.0008505709541988642,
+              "relative_residual": 0.011354051592929881,
+              "residual_frobenius": 0.0003440267044529441
+            },
+            {
+              "complement_upper_bound": 0.01534346953565685,
+              "conditional_separation": -0.005205739436099524,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.010137730099557327,
+              "range_steps": 3,
+              "rank_boundary_ritz_gap": 0.0008503318698508001,
+              "relative_residual": 0.0013291908726227914,
+              "residual_frobenius": 4.027762889541273e-05
+            },
+            {
+              "complement_upper_bound": 0.015039934389626215,
+              "conditional_separation": -0.004902134929032213,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.010137799460594002,
+              "range_steps": 4,
+              "rank_boundary_ritz_gap": 0.0008503283583798787,
+              "relative_residual": 0.00016813399271544449,
+              "residual_frobenius": 5.094863585999083e-06
+            },
+            {
+              "complement_upper_bound": 0.0157469728024615,
+              "conditional_separation": -0.005609171547944021,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.01013780125451748,
+              "range_steps": 5,
+              "rank_boundary_ritz_gap": 0.0008503280873784994,
+              "relative_residual": 2.30325782682184e-05,
+              "residual_frobenius": 6.979424241415517e-07
+            },
+            {
+              "complement_upper_bound": 0.013450635099105752,
+              "conditional_separation": -0.003312833800365336,
+              "decision": "exterior_bound_unresolved",
+              "min_returned_ritz": 0.010137801298740416,
+              "range_steps": 6,
+              "rank_boundary_ritz_gap": 0.0008503280731760807,
+              "relative_residual": 3.3308460791029123e-06,
+              "residual_frobenius": 1.0093263379496573e-07
+            }
+          ]
+        },
+        "certificate": null,
+        "first_six_reference_eigenvalues": [
+          0.019349117218601684,
+          0.016567958502754585,
+          0.01290639025455146,
+          0.010137801299816082,
+          0.009287473227217662,
+          0.004987500891187098
+        ],
+        "operator_relative_errors": {
+          "centered_gram": 9.608486445135145e-16,
+          "eight_matrix_free_products": 9.409641210707573e-16,
+          "pinned_audit": 9.595730871645678e-16
+        },
+        "paired_heldout_response": {
+          "adaptive_gold_nll_delta_nats": 0.0006126836896292119,
+          "adaptive_mean_predictive_kl_nats": 0.00042208289810063564,
+          "exact_gold_nll_delta_nats": 0.0006126836896292119,
+          "exact_mean_predictive_kl_nats": 0.00042208289810063564,
+          "heldout_episodes": 96,
+          "kl_equivalence": true,
+          "paired_relative_kl95": [
+            0.0,
+            0.0
+          ],
+          "paired_relative_kl_delta": 0.0,
+          "unperturbed_accuracy": 0.23958333333333334
+        },
+        "rank_four_gap": 0.0008503280725984195,
+        "rank_four_identified_at_registered_scale": true,
+        "top_four_subspace": {
+          "ld08_overlap": 1.0000000000000018,
+          "normalized_invariance_residual": 1.3447918466562343e-15,
+          "normalized_projector_distance": 2.2451042936082247e-15,
+          "orthogonality_residual": 2.3337153537400917e-15,
+          "relative_ritz_eigenvalue_error": 3.5289459938938213e-16
+        }
+      }
+    }
+  },
+  "manifest_sha256": "738f94b7d30337505394e9aa83247db0438b3bc1f2565a6e10670a49f485ecb7",
+  "nonvacuous_solver_transfer_gate": false,
+  "protocol": "kam-ld08-frozen-mixed-checkpoint-adaptive-fisher-v1"
+}

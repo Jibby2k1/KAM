@@ -1,0 +1,33 @@
+{
+  "protocol": "kam-ld08-generated-adaptive-fisher-v1",
+  "parent_protocol_sha256": "477c86d5c080c984a4fb3c5af89e9d36fcc2c99f19f554029b54cd52081fbc39",
+  "parent_runner_sha256": "a9dc829492383f30bc4d07a70530a03174ffee3b0bbfb0d56c03c82464664c26",
+  "parent_manifest_sha256": "11055eac63353a97cd464728cc37cda9d1c948da0d788a10a05831a39a420fad",
+  "parent_negative_result_sha256": "3ec4c8c56251cc49c64b0905e77b8c4cf1753b7feed680bea8965d2aeecb37f9",
+  "scope": "Float64 generated Jacobians with absolute positive probability vectors. Same centered factor and pinned LD08 overlap as the parent experiment. Calibration sees only the 27 parent fixtures. Confirmation uses separately generated seeds and spectra.",
+  "widths": [128, 256, 384],
+  "classes": 9,
+  "samples_at_width": {"128": 24, "256": 48, "384": 72},
+  "fixture_seeds": [206401, 206411],
+  "range_rng_entropy_prefix": 206419,
+  "probe_rng_entropy_prefix": 206437,
+  "certificate_rng_entropy_prefix": 206443,
+  "spectra": {
+    "wide_gap": {"leading": [8, 6.2, 4.8, 3.5], "rest_start": 0.9, "rest_end": 0.04, "comparison_cluster_rank": 4},
+    "mid_gap": {"leading": [8, 5, 3.1, 1.65, 1.4, 1.32], "rest_start": 0.74, "rest_end": 0.05, "comparison_cluster_rank": 6},
+    "small_gap": {"leading": [8, 5, 1.400008, 1.400004, 1.400002, 1.4], "rest_start": 0.27, "rest_end": 0.04, "comparison_cluster_rank": 6},
+    "exact_tie": {"leading": [8, 5, 1.25, 1.25, 1.25, 1.25], "rest_start": 0.25, "rest_end": 0.04, "comparison_cluster_rank": 6}
+  },
+  "arms": ["dense_covariance_exact", "dense_factor_exact", "adaptive_matrix_free"],
+  "subspace_rank": 4,
+  "oversampling": 8,
+  "common_return_rank": 6,
+  "accuracy": {"overlap_min_clear": 0.999, "invariance_residual_max_clear": 0.01, "operator_rel_error_max": 1e-12, "perturbation_relative_budget": 1e-5},
+  "calibration_grid": {"max_range_steps": [4, 6, 8, 10], "residual_cutoffs": [0.0025, 0.005, 0.01]},
+  "calibration_selection": "A configuration must accept all nine parent clear cases and pass the original overlap/residual thresholds on each, and must fall back on all 18 near/tie cases. Choose minimum total operator-column products over the 27 cells, then smaller maximum range steps, then smaller residual cutoff. If no configuration qualifies, lock the strictest residual cutoff and ten steps and report failed calibration. Calibration uses the precomputed exact parent solve for fallback and never measures comparative latency.",
+  "adaptive": "Start from the parent two QR-normalized Fisher products on rank+8 fixed Gaussian columns. At each Rayleigh-Ritz solve reuse FQ as the next QR input so each added iteration costs one product. Offer a candidate only if its relative Ritz residual is at most the selected cutoff. A small estimated fourth/fifth gap triggers exact fallback; otherwise use an independent Gaussian complement upper bound plus the explicit gap and angle gates. At the maximum step take an exact dense-factor eigensolve on the already-built factor. No input spectrum or exact result is visible to the adaptive selection rule.",
+  "certificate": {"gaussian_columns": 32, "complement_powers": 2, "gaussian_coordinate_floor": 1, "description": "For C=P_perp F P_perp, use beta=(max_j ||C^2 g_j||_2)^(1/2). Under independent Gaussian columns, failure probability per fixed candidate is at most erf(1/sqrt(2))^32. Use an independent draw on every attempted candidate. By min-max lambda_5(F)<=lambda_max(C). Require sep=Ritz_4-beta > 2 epsilon*(Ritz_1+||R||F), and ||R||F/(sqrt(4)*sep) <= sqrt(1-0.999), with R=FU-U Ritz. Conditional on beta being an upper bound, the latter bounds normalized projector error. Verify each accepted beta against the actual complement on the generated confirmation cases outside timing."},
+  "timing": {"balanced_blocks": 12, "untimed_warmups_per_arm": 2, "blas_threads": 1, "time_source": "monotonic wall and process CPU", "paired_speed_min_clear_w256": 0.1, "positive_blocks_min": 9, "paired_MAD_multiplier": 2},
+  "memory": {"untimed_trace_repetitions": 3, "method": "Peak tracemalloc over resident inputs for full construction, all operator/chosen certificate attempts, and selected or fallback solve. Includes tracked NumPy and Python allocations. Excludes untracked native workspaces. No tracing during timings."},
+  "confirmation_decision": "Numerical gate requires every identified rank-four output to pass old overlap and residual checks, every accepted bound to cover its exact complement, and every unresolved boundary to use exact fallback. Register wide-gap acceleration only if every wide-gap cell accepts and both width-384 wide-gap seeds save at least 10% wall versus both dense references, clear twice paired MAD with at least 9/12 positive blocks, and have no larger median tracked peak. Report all failure and fallback reasons and wall/CPU overhead in medium, small and tied cells separately. A fallback at an exact tie returns an arbitrary top-four representative; interpret the full plateau projector."
+}

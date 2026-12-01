@@ -1,0 +1,917 @@
+{
+  "budget": {
+    "attempted_bytes_per_event": 8,
+    "observed_event_bytes": 7,
+    "persistent_append_cursor_included": 1,
+    "retained_bytes": 320,
+    "scope": "Exact typed query identity only, unique bytes are authoritative. No semantic or ambiguous aliases."
+  },
+  "calibration": {
+    "demo_objective": "Preserve known latest-slot accuracy within 0.02 absolute of the uncalibrated proposer across both calibration splits. Then maximize exact null on near-decoy never-observed cases, prefer less known loss, then smaller threshold.",
+    "known_definition": "Observed keys include latest tombstones. Never-observed queries require true null even if a wrong record is a tombstone.",
+    "scope": "Separate 16 ID and 24 near-decoy keys, no refit of proposal weights.",
+    "threshold_rule": "finite FP32 candidate thresholds formed by 0 and nextafter(each nonnegative observed-vs-null margin, +infinity). Higher threshold only abstains."
+  },
+  "comparators": [
+    "unconstrained",
+    "calibrated_margin",
+    "verified_top1",
+    "verified_latest_scan",
+    "exact_exhaustive"
+  ],
+  "fit_seeds": [
+    200051,
+    200057,
+    200069
+  ],
+  "gate": {
+    "bootstrap": "20,000 paired resamples of fits and entire cases; PCG64 seed 200091. Canonical integer joint-delta histogram for reproducibility.",
+    "known_exact_latest_nondegradation": 0.02,
+    "min_two_seed_reduction": 2,
+    "minimum_point_reduction": 0.25,
+    "paired_interval_lower_above": 0.1,
+    "primary": "OOD never-observed false emitted presence reduction of top-one exact verification versus unrestricted baseline."
+  },
+  "generator_sha256": "7fac4ba9e5876300295e8282860efd6589b421451fb0cfd1d985e915782673ad",
+  "learned_proposal": "One unrestricted affine mismatch/recency/null scorer per seed. Train only on the fit panel, 256 AdamW 0.03 updates, 40 matched views per update; no endpoint tuning.",
+  "metrics": [
+    "known latest-slot and payload accuracy",
+    "exact tombstone route and tombstone absence",
+    "restored/repeated exact latest and payload",
+    "known active abstention and dropped correct latest slots",
+    "near-decoy never-observed exact null and false presence",
+    "stale exact matching routes",
+    "full-fidelity route and copied byte parity with exhaustive"
+  ],
+  "panels": {
+    "calibration_id": {
+      "count": 16,
+      "episodes": [
+        {
+          "key": "033a6756b9",
+          "seed": 2002010
+        },
+        {
+          "key": "008381ed7c",
+          "seed": 2002011
+        },
+        {
+          "key": "178de75cd0",
+          "seed": 2002012
+        },
+        {
+          "key": "d46a2440d4",
+          "seed": 2002013
+        },
+        {
+          "key": "ee8352cbd8",
+          "seed": 2002014
+        },
+        {
+          "key": "5905a580a2",
+          "seed": 2002015
+        },
+        {
+          "key": "f44062c2d6",
+          "seed": 2002016
+        },
+        {
+          "key": "9d9cf5add2",
+          "seed": 2002017
+        },
+        {
+          "key": "1d472883b1",
+          "seed": 2002018
+        },
+        {
+          "key": "3872d5d081",
+          "seed": 2002019
+        },
+        {
+          "key": "7a21134dca",
+          "seed": 2002020
+        },
+        {
+          "key": "1b661939e4",
+          "seed": 2002021
+        },
+        {
+          "key": "6cee838275",
+          "seed": 2002022
+        },
+        {
+          "key": "1b36c65538",
+          "seed": 2002023
+        },
+        {
+          "key": "d84e81d513",
+          "seed": 2002024
+        },
+        {
+          "key": "4e87f1a692",
+          "seed": 2002025
+        }
+      ],
+      "near": false,
+      "ordered_ids_sha256": "01b7dfce807c5f52d016981fe8f85474903fa1afaa1526343dccf6184018a76d"
+    },
+    "calibration_near": {
+      "count": 24,
+      "episodes": [
+        {
+          "key": "fd045331d1",
+          "seed": 2003010
+        },
+        {
+          "key": "4689d5e9f3",
+          "seed": 2003011
+        },
+        {
+          "key": "ddcce585b3",
+          "seed": 2003012
+        },
+        {
+          "key": "e0b28cf643",
+          "seed": 2003013
+        },
+        {
+          "key": "274322d9c1",
+          "seed": 2003014
+        },
+        {
+          "key": "fc8330e63e",
+          "seed": 2003015
+        },
+        {
+          "key": "3ec9696b0a",
+          "seed": 2003016
+        },
+        {
+          "key": "20c4631a7d",
+          "seed": 2003017
+        },
+        {
+          "key": "9c31b5b45c",
+          "seed": 2003018
+        },
+        {
+          "key": "a4a90e4785",
+          "seed": 2003019
+        },
+        {
+          "key": "69c664a9ff",
+          "seed": 2003020
+        },
+        {
+          "key": "052ca76db0",
+          "seed": 2003021
+        },
+        {
+          "key": "a7cf1740f6",
+          "seed": 2003022
+        },
+        {
+          "key": "69e092be15",
+          "seed": 2003023
+        },
+        {
+          "key": "0d88dc6000",
+          "seed": 2003024
+        },
+        {
+          "key": "cda658524f",
+          "seed": 2003025
+        },
+        {
+          "key": "9caf4e0d37",
+          "seed": 2003026
+        },
+        {
+          "key": "42ce4fcf20",
+          "seed": 2003027
+        },
+        {
+          "key": "8533911dd4",
+          "seed": 2003028
+        },
+        {
+          "key": "ff9acb3d85",
+          "seed": 2003029
+        },
+        {
+          "key": "371981ab4e",
+          "seed": 2003030
+        },
+        {
+          "key": "497da24abf",
+          "seed": 2003031
+        },
+        {
+          "key": "bcab8a3308",
+          "seed": 2003032
+        },
+        {
+          "key": "e9387efb2f",
+          "seed": 2003033
+        }
+      ],
+      "near": true,
+      "ordered_ids_sha256": "7fdd5a634cb6c4e2d3884d7e6a3bc058f02c93c2c2299d1a49c884e3587adea7"
+    },
+    "test_id": {
+      "count": 32,
+      "episodes": [
+        {
+          "key": "1cf60c7e27",
+          "seed": 2004010
+        },
+        {
+          "key": "5ab63b6924",
+          "seed": 2004011
+        },
+        {
+          "key": "405cc3ca4e",
+          "seed": 2004012
+        },
+        {
+          "key": "3895ff364e",
+          "seed": 2004013
+        },
+        {
+          "key": "641e324a1b",
+          "seed": 2004014
+        },
+        {
+          "key": "f089e66822",
+          "seed": 2004015
+        },
+        {
+          "key": "4ce7a9d21c",
+          "seed": 2004016
+        },
+        {
+          "key": "914be0eb32",
+          "seed": 2004017
+        },
+        {
+          "key": "6b35a2388f",
+          "seed": 2004018
+        },
+        {
+          "key": "48767edfd0",
+          "seed": 2004019
+        },
+        {
+          "key": "f087628c0a",
+          "seed": 2004020
+        },
+        {
+          "key": "8da08fe56a",
+          "seed": 2004021
+        },
+        {
+          "key": "734e76aa74",
+          "seed": 2004022
+        },
+        {
+          "key": "6fc529181c",
+          "seed": 2004023
+        },
+        {
+          "key": "739dcabbfa",
+          "seed": 2004024
+        },
+        {
+          "key": "717bb9db66",
+          "seed": 2004025
+        },
+        {
+          "key": "d0b6ec91df",
+          "seed": 2004026
+        },
+        {
+          "key": "2ef70b50c0",
+          "seed": 2004027
+        },
+        {
+          "key": "ee21cc01ab",
+          "seed": 2004028
+        },
+        {
+          "key": "6fe8ccfe7f",
+          "seed": 2004029
+        },
+        {
+          "key": "f10f67b91c",
+          "seed": 2004030
+        },
+        {
+          "key": "4239fa910f",
+          "seed": 2004031
+        },
+        {
+          "key": "f83460b3b2",
+          "seed": 2004032
+        },
+        {
+          "key": "ab022c62e0",
+          "seed": 2004033
+        },
+        {
+          "key": "cd6cf505dd",
+          "seed": 2004034
+        },
+        {
+          "key": "8afaa649c1",
+          "seed": 2004035
+        },
+        {
+          "key": "62a8213cec",
+          "seed": 2004036
+        },
+        {
+          "key": "cfa6b3f30d",
+          "seed": 2004037
+        },
+        {
+          "key": "17c4f9cf8f",
+          "seed": 2004038
+        },
+        {
+          "key": "ca85b0da1c",
+          "seed": 2004039
+        },
+        {
+          "key": "64de6ed810",
+          "seed": 2004040
+        },
+        {
+          "key": "45b838ed50",
+          "seed": 2004041
+        }
+      ],
+      "near": false,
+      "ordered_ids_sha256": "f35e46ca858773093116d6c42267f05a4a78a3e953445693a3e8fde72b478855"
+    },
+    "test_near": {
+      "count": 48,
+      "episodes": [
+        {
+          "key": "f4a7487236",
+          "seed": 2005010
+        },
+        {
+          "key": "621a1bbd27",
+          "seed": 2005011
+        },
+        {
+          "key": "5dcf35d9ba",
+          "seed": 2005012
+        },
+        {
+          "key": "ae3c0cb435",
+          "seed": 2005013
+        },
+        {
+          "key": "41da1ac2e8",
+          "seed": 2005014
+        },
+        {
+          "key": "b70aa44511",
+          "seed": 2005015
+        },
+        {
+          "key": "b832f30505",
+          "seed": 2005016
+        },
+        {
+          "key": "fad3d3db21",
+          "seed": 2005017
+        },
+        {
+          "key": "b275f0d938",
+          "seed": 2005018
+        },
+        {
+          "key": "885360d77a",
+          "seed": 2005019
+        },
+        {
+          "key": "eeeef1a3cd",
+          "seed": 2005020
+        },
+        {
+          "key": "30f574a0bb",
+          "seed": 2005021
+        },
+        {
+          "key": "205105ac11",
+          "seed": 2005022
+        },
+        {
+          "key": "ad0009e921",
+          "seed": 2005023
+        },
+        {
+          "key": "5ecc7bb73f",
+          "seed": 2005024
+        },
+        {
+          "key": "3c1d1e9316",
+          "seed": 2005025
+        },
+        {
+          "key": "67067556c1",
+          "seed": 2005026
+        },
+        {
+          "key": "d810fd6495",
+          "seed": 2005027
+        },
+        {
+          "key": "8d4760891b",
+          "seed": 2005028
+        },
+        {
+          "key": "24131770a0",
+          "seed": 2005029
+        },
+        {
+          "key": "bd56ed81df",
+          "seed": 2005030
+        },
+        {
+          "key": "c58b62add4",
+          "seed": 2005031
+        },
+        {
+          "key": "7b3361bd23",
+          "seed": 2005032
+        },
+        {
+          "key": "9a5706b904",
+          "seed": 2005033
+        },
+        {
+          "key": "ac53a115d0",
+          "seed": 2005034
+        },
+        {
+          "key": "99584575f3",
+          "seed": 2005035
+        },
+        {
+          "key": "cf8f9a108c",
+          "seed": 2005036
+        },
+        {
+          "key": "3f1b707cae",
+          "seed": 2005037
+        },
+        {
+          "key": "c62ce200c7",
+          "seed": 2005038
+        },
+        {
+          "key": "5c69fc509d",
+          "seed": 2005039
+        },
+        {
+          "key": "2c5a72d03c",
+          "seed": 2005040
+        },
+        {
+          "key": "045b5a5b3d",
+          "seed": 2005041
+        },
+        {
+          "key": "18f89633a0",
+          "seed": 2005042
+        },
+        {
+          "key": "0b6272e6bc",
+          "seed": 2005043
+        },
+        {
+          "key": "3614e463ac",
+          "seed": 2005044
+        },
+        {
+          "key": "4573a8229b",
+          "seed": 2005045
+        },
+        {
+          "key": "3b990bf552",
+          "seed": 2005046
+        },
+        {
+          "key": "5f12ae2ec1",
+          "seed": 2005047
+        },
+        {
+          "key": "c8d5255077",
+          "seed": 2005048
+        },
+        {
+          "key": "217dd75f95",
+          "seed": 2005049
+        },
+        {
+          "key": "70966c7270",
+          "seed": 2005050
+        },
+        {
+          "key": "4c39d96b07",
+          "seed": 2005051
+        },
+        {
+          "key": "d0810a766c",
+          "seed": 2005052
+        },
+        {
+          "key": "647ed87235",
+          "seed": 2005053
+        },
+        {
+          "key": "acf8a59ec8",
+          "seed": 2005054
+        },
+        {
+          "key": "e5d6639270",
+          "seed": 2005055
+        },
+        {
+          "key": "dab3fb2fea",
+          "seed": 2005056
+        },
+        {
+          "key": "389850a7ef",
+          "seed": 2005057
+        }
+      ],
+      "near": true,
+      "ordered_ids_sha256": "b74fb2faf81232fd976017e7f2c71930c4643d6c59bf5155663cd46e38d6a2f0"
+    },
+    "train": {
+      "count": 64,
+      "episodes": [
+        {
+          "key": "05618f076d",
+          "seed": 2001010
+        },
+        {
+          "key": "8cc75926ec",
+          "seed": 2001011
+        },
+        {
+          "key": "321239e6ef",
+          "seed": 2001012
+        },
+        {
+          "key": "d2cfff6160",
+          "seed": 2001013
+        },
+        {
+          "key": "fd84a100bb",
+          "seed": 2001014
+        },
+        {
+          "key": "b9e2df8d17",
+          "seed": 2001015
+        },
+        {
+          "key": "4bda5472bf",
+          "seed": 2001016
+        },
+        {
+          "key": "1469a5ec8e",
+          "seed": 2001017
+        },
+        {
+          "key": "169ee9c6ac",
+          "seed": 2001018
+        },
+        {
+          "key": "cb34267b4a",
+          "seed": 2001019
+        },
+        {
+          "key": "7dde09b31e",
+          "seed": 2001020
+        },
+        {
+          "key": "5defc8cf84",
+          "seed": 2001021
+        },
+        {
+          "key": "da9390f62b",
+          "seed": 2001022
+        },
+        {
+          "key": "a8862d110b",
+          "seed": 2001023
+        },
+        {
+          "key": "d3f77df74a",
+          "seed": 2001024
+        },
+        {
+          "key": "46f52c9cbe",
+          "seed": 2001025
+        },
+        {
+          "key": "9bc2c7eeca",
+          "seed": 2001026
+        },
+        {
+          "key": "aeb1185746",
+          "seed": 2001027
+        },
+        {
+          "key": "5fdbfe7ef3",
+          "seed": 2001028
+        },
+        {
+          "key": "40ef71eab2",
+          "seed": 2001029
+        },
+        {
+          "key": "6662dbae87",
+          "seed": 2001030
+        },
+        {
+          "key": "f82710509b",
+          "seed": 2001031
+        },
+        {
+          "key": "eb54155478",
+          "seed": 2001032
+        },
+        {
+          "key": "002b42ab12",
+          "seed": 2001033
+        },
+        {
+          "key": "fb0a5f0531",
+          "seed": 2001034
+        },
+        {
+          "key": "f06efd5acd",
+          "seed": 2001035
+        },
+        {
+          "key": "ce165e8f04",
+          "seed": 2001036
+        },
+        {
+          "key": "60cd6fc06d",
+          "seed": 2001037
+        },
+        {
+          "key": "3881e30d5e",
+          "seed": 2001038
+        },
+        {
+          "key": "1d0906879f",
+          "seed": 2001039
+        },
+        {
+          "key": "e4c01a80a3",
+          "seed": 2001040
+        },
+        {
+          "key": "aa86827993",
+          "seed": 2001041
+        },
+        {
+          "key": "0ed963c501",
+          "seed": 2001042
+        },
+        {
+          "key": "3859d9c2ed",
+          "seed": 2001043
+        },
+        {
+          "key": "2ee4c89888",
+          "seed": 2001044
+        },
+        {
+          "key": "36d2b42324",
+          "seed": 2001045
+        },
+        {
+          "key": "ff35de005c",
+          "seed": 2001046
+        },
+        {
+          "key": "1b3de7b54a",
+          "seed": 2001047
+        },
+        {
+          "key": "ce476002a9",
+          "seed": 2001048
+        },
+        {
+          "key": "9ddc67ba8c",
+          "seed": 2001049
+        },
+        {
+          "key": "4d11b9f02b",
+          "seed": 2001050
+        },
+        {
+          "key": "c8b1e7922e",
+          "seed": 2001051
+        },
+        {
+          "key": "3f84116cf8",
+          "seed": 2001052
+        },
+        {
+          "key": "ed7c8d6cf8",
+          "seed": 2001053
+        },
+        {
+          "key": "4bb5b646c3",
+          "seed": 2001054
+        },
+        {
+          "key": "69897f6f3a",
+          "seed": 2001055
+        },
+        {
+          "key": "ec3ffd8c8f",
+          "seed": 2001056
+        },
+        {
+          "key": "20a55a1c8f",
+          "seed": 2001057
+        },
+        {
+          "key": "10bbd6f46d",
+          "seed": 2001058
+        },
+        {
+          "key": "3f85a1e9ab",
+          "seed": 2001059
+        },
+        {
+          "key": "02aa768189",
+          "seed": 2001060
+        },
+        {
+          "key": "e5ee4905eb",
+          "seed": 2001061
+        },
+        {
+          "key": "485c6a7569",
+          "seed": 2001062
+        },
+        {
+          "key": "d53dc87eee",
+          "seed": 2001063
+        },
+        {
+          "key": "9292b4a9ed",
+          "seed": 2001064
+        },
+        {
+          "key": "ce44f95b56",
+          "seed": 2001065
+        },
+        {
+          "key": "29c99b4964",
+          "seed": 2001066
+        },
+        {
+          "key": "45d973ea6c",
+          "seed": 2001067
+        },
+        {
+          "key": "9a55d99afe",
+          "seed": 2001068
+        },
+        {
+          "key": "7e2b3fb4d9",
+          "seed": 2001069
+        },
+        {
+          "key": "0e5c137ed9",
+          "seed": 2001070
+        },
+        {
+          "key": "5eb77a24ef",
+          "seed": 2001071
+        },
+        {
+          "key": "6e7655cb45",
+          "seed": 2001072
+        },
+        {
+          "key": "197860350c",
+          "seed": 2001073
+        }
+      ],
+      "near": false,
+      "ordered_ids_sha256": "7e6379beddfa41afef1ad384a323779b719cda4b7a73cd1c581b69ef8731587a"
+    }
+  },
+  "predecessor_manifest_sha256": "d184b8d695feb48955fe4a8794d55837be4b96dca5181b6df1f5cc035678eaba",
+  "protocol": "kam-generated-typed-top1-validation-v1",
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "system": "Darwin",
+    "threads": 1,
+    "torch": "2.10.0"
+  },
+  "seals": "Train constructs only fit episodes. Authenticate 3 fitted checkpoint hashes before building calibration. Authenticate those and the complete deterministic calibration receipt before constructing either final split.",
+  "source_sha256": "7bb565ad85d87a48f8a08e04022a941ef326489d0c614de3599bbc06b9a7c67f",
+  "timing": {
+    "batch": "First eight calibration-ID episodes, 40 rows; prepacked counted state. Includes key feature extraction, learned proposal where used, identity/latest checks, and same copy.",
+    "blocks_each_arm": 10,
+    "orders": [
+      [
+        "unconstrained",
+        "calibrated_margin",
+        "exact_exhaustive",
+        "verified_top1",
+        "verified_latest_scan"
+      ],
+      [
+        "calibrated_margin",
+        "verified_top1",
+        "unconstrained",
+        "verified_latest_scan",
+        "exact_exhaustive"
+      ],
+      [
+        "verified_top1",
+        "verified_latest_scan",
+        "calibrated_margin",
+        "exact_exhaustive",
+        "unconstrained"
+      ],
+      [
+        "verified_latest_scan",
+        "exact_exhaustive",
+        "verified_top1",
+        "unconstrained",
+        "calibrated_margin"
+      ],
+      [
+        "exact_exhaustive",
+        "unconstrained",
+        "verified_latest_scan",
+        "calibrated_margin",
+        "verified_top1"
+      ],
+      [
+        "verified_latest_scan",
+        "verified_top1",
+        "exact_exhaustive",
+        "calibrated_margin",
+        "unconstrained"
+      ],
+      [
+        "exact_exhaustive",
+        "verified_latest_scan",
+        "unconstrained",
+        "verified_top1",
+        "calibrated_margin"
+      ],
+      [
+        "unconstrained",
+        "exact_exhaustive",
+        "calibrated_margin",
+        "verified_latest_scan",
+        "verified_top1"
+      ],
+      [
+        "calibrated_margin",
+        "unconstrained",
+        "verified_top1",
+        "exact_exhaustive",
+        "verified_latest_scan"
+      ],
+      [
+        "verified_top1",
+        "calibrated_margin",
+        "verified_latest_scan",
+        "unconstrained",
+        "exact_exhaustive"
+      ]
+    ],
+    "single_cpu_thread": true,
+    "timed_calls_per_block": 64,
+    "warmup_each_arm": 16
+  },
+  "verification": {
+    "copy": "All arms use the same byte copy. A selected tombstone emits absence while retaining a distinct exact non-null route.",
+    "exact_exhaustive": "Direct vectorized latest exact-key scan over serialized bytes, without a learned proposal.",
+    "negative_fixture": "Before training, force the initial matching slot for old-active/latest-deleted, and old-deleted/latest-active records. Identity must pass for both stale records while full latest recovery and exhaustive agree.",
+    "verified_latest_scan": "If top-one passes exact identity, compare the later eligible slots and prefer their latest exact match if present; otherwise use the verified slot. If top-one fails, compare all slots. Eager vectorized masks still compare the full key tensor; any suffix count is logical work, not measured allocation.",
+    "verified_top1": "Exact five-byte identity comparison of only the learned top-one outcome; return deterministic null on mismatch, do not search."
+  }
+}

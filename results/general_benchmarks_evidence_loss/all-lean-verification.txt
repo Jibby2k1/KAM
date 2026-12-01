@@ -136,9 +136,20 @@ BlockMassCertificate.lean faf1c5a9222f928bb829d791b3e3b60d565e597a50c1d48c29aeec
 'KAM.BlockMassCertificate.retained_fraction_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.target_mass_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.target_mass_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundedLookupPrefilter.lean 87b8e6a2157915f376e1fd9035ce38c26a263879d2a7b6c86fa27c2523d1c40d
+'KAM.BoundedLookupPrefilter.complete_match_contains_prefix' depends on axioms: [propext]
+'KAM.BoundedLookupPrefilter.prefilter_predicates_equal' depends on axioms: [propext, Quot.sound]
+'KAM.BoundedLookupPrefilter.first_aligned_match_unchanged' depends on axioms: [propext, Quot.sound]
 BoundedRevisionCodec.lean 3aca9aedf40f080de3dac0ff0d7c0b284226ff78dfddd7980d5a147925a80833
+'KAM.BoundedRevisionCodec.padded_length' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.padded_roundtrip' depends on axioms: [propext]
 'KAM.BoundedRevisionCodec.padded_injective' depends on axioms: [propext]
 'KAM.BoundedRevisionCodec.decoded_padded_is_canonical' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.wire_length' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.wire_roundtrip_consumes_one' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.tag_roundtrip' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.key_length' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.key_roundtrip' depends on axioms: [propext, Quot.sound]
 'KAM.BoundedRevisionCodec.key_frame_injective' depends on axioms: [propext, Quot.sound]
 'KAM.BoundedRevisionCodec.vacant_tag_invalid' depends on axioms: [propext]
 'KAM.BoundedRevisionCodec.absence_roundtrip' depends on axioms: [propext]
@@ -504,6 +515,7 @@ PerplexityWindows.lean e2d83900ba2989ee74d4a8daf74c28b0eb918dc08c0aeeb292928ca1a
 'KAM.PerplexityWindows.same_origin_extension' depends on axioms: [propext]
 'KAM.PerplexityWindows.longest_prefix_work_le_separate' depends on axioms: [propext, Quot.sound]
 PersistentRevisionDelete.lean 81d9fa653ebc6b41904490864c7028fe9a980c735e17037600b75a603b806b47
+'KAM.PersistentRevisionDelete.write_target' depends on axioms: [propext]
 'KAM.PersistentRevisionDelete.write_other' depends on axioms: [propext]
 'KAM.PersistentRevisionDelete.delete_noop_iff_absent' depends on axioms: [propext, Quot.sound]
 'KAM.PersistentRevisionDelete.delete_idempotent' depends on axioms: [propext, Quot.sound]
@@ -642,6 +654,12 @@ ResponseTailWindow.lean 3f7b90940b1d9889868d7f0e2b10e99221edc93d9d2f36807e8df4a6
 'KAM.ResponseTailWindow.dense_pairs_after_old_key_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.dense_pairs_join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.ResponseTailWindow.paired_prefix_reuse_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+RevisionExactGuard.lean cba83a7ebb65063b11893e6310ba493ebc7696dd253c143eac88100d56d77102
+'KAM.RevisionExactGuard.never_observed_query_rejects_every_proposal' depends on axioms: [propext]
+'KAM.RevisionExactGuard.returned_value_has_matching_key' depends on axioms: [propext]
+'KAM.RevisionExactGuard.latest_matching_slot_is_unique' does not depend on any axioms
+'KAM.RevisionExactGuard.verified_latest_slot_has_reference_answer' depends on axioms: [propext]
+'KAM.RevisionExactGuard.identity_only_can_return_payload_before_tombstone' depends on axioms: [propext]
 RevisionFiveView.lean e1efd54010b683229a9838a099eb7b8ef74d1a4e88f0471a9fd1779ed61d6966
 'KAM.RevisionFiveView.repeated_old_marginal_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionFiveView.independent_five_view_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -677,6 +695,12 @@ RevisionReadoutScaling.lean a3ad40758050b3462f33d1996ac835726b3b282f4089eac73f94
 'KAM.RevisionReadoutScaling.standardized_score_as_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionReadoutScaling.raw_score_as_standardized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionReadoutScaling.strict_sign_margin_iff_standardized' depends on axioms: [propext, Classical.choice, Quot.sound]
+RevisionRecencyMargin.lean 093a8339bb5696cf9788d3b36b050b2d7bbac80227c31358596a34f62100cd98
+'KAM.RevisionRecencyMargin.positive_recency_resolves_equal_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionRecencyMargin.negative_recency_prefers_the_older_equal_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionRecencyMargin.recency_preserves_margin_for_bounded_late_distractor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionRecencyMargin.lexicographic_recency_uses_time_at_equal_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionRecencyMargin.lexicographic_recency_preserves_all_strict_key_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
 RevisionStateCapacity.lean 9e69ecc044cf7eaf5d558ec3e85fe96805ae94d2921cead2ac06bf3243d00b34
 'KAM.RevisionStateCapacity.exact_snapshots_le_states' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionStateCapacity.exact_independent_assignments_require_product_state' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -823,6 +847,10 @@ SpanBalance.lean 130ac88f6ae5ef0a10fbc302de30e4d1337eb01b0bd2e48fc11b507718b0b87
 'KAM.SpanBalance.equal_soft_mass_can_miss_a_span_after_topk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.SpanBalance.token_fraction_threshold' depends on axioms: [propext]
 'KAM.SpanBalance.strict_minimum_threshold' depends on axioms: [propext, Quot.sound]
+SpectralGapResidual.lean 6033cdd731f097d537d6c24e56ae7f47cc5e40a71e8628460aa7710c2142d560
+'KAM.SpectralGapResidual.coordinate_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.SpectralGapResidual.separated_tail_squares_le_residual_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.SpectralGapResidual.complement_frobenius_sq_le_total_residual_sq_over_gap_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 StrictTopKCertificate.lean bf26eb646599a916754d27f73207ca9c3e8595e4aff3ac2a6913c68a3f63b855
 'KAM.StrictTopKCertificate.separated_selection_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.StrictTopKCertificate.separated_strict_ranking_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
