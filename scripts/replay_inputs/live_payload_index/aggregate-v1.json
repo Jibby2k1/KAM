@@ -1,0 +1,235 @@
+{
+  "finite_first_witness_histories_per_run": 1555,
+  "high_release_gate": {
+    "arm64": true,
+    "epyc": true
+  },
+  "measure": "exact first-witness vector, complete prebucketed batch-processing call",
+  "metrics": {
+    "arm64": {
+      "262144:512": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 74239,
+        "median_ms": {
+          "fenwick": 17.910833,
+          "ordered": 36.56625,
+          "scan": 264.75025
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.9323515886488631,
+          "ordered": 0.8620875329068209
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.9323481923057674,
+          "ordered": 0.8618839831123861
+        },
+        "repeats": 9
+      },
+      "4096:128": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 1107,
+        "median_ms": {
+          "fenwick": 0.290375,
+          "ordered": 0.528958,
+          "scan": 0.637292
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.5440026090661974,
+          "ordered": 0.1699911500536645
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.5443611405760624,
+          "ordered": 0.1699911500536645
+        },
+        "repeats": 9
+      },
+      "4096:32": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 1038,
+        "median_ms": {
+          "fenwick": 0.331,
+          "ordered": 0.576125,
+          "scan": 0.232458
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": -0.41307993292342093,
+          "ordered": -1.4032062604807156
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": -0.423913136996791,
+          "ordered": -1.4784047010642785
+        },
+        "repeats": 9
+      },
+      "65536:1024": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 18306,
+        "median_ms": {
+          "fenwick": 3.589292,
+          "ordered": 7.035375,
+          "scan": 53.859958
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.9330943678708495,
+          "ordered": 0.8693765227221306
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.9333588043273261,
+          "ordered": 0.8693765227221306
+        },
+        "repeats": 9
+      },
+      "65536:32": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 17390,
+        "median_ms": {
+          "fenwick": 3.666167,
+          "ordered": 7.031209,
+          "scan": 4.334458
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.15335083210783396,
+          "ordered": -0.6221366085448286
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.15418098410458692,
+          "ordered": -0.6221656779232836
+        },
+        "repeats": 9
+      },
+      "65536:4096": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 18838,
+        "median_ms": {
+          "fenwick": 3.588958,
+          "ordered": 7.046125,
+          "scan": 180.253417
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.9802500276596698,
+          "ordered": 0.9611047595286363
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.9800893760588183,
+          "ordered": 0.9609098949841267
+        },
+        "repeats": 9
+      }
+    },
+    "epyc": {
+      "262144:512": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 74239,
+        "median_ms": {
+          "fenwick": 58.953954,
+          "ordered": 79.993797,
+          "scan": 473.962
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.8759988471016978,
+          "ordered": 0.8339621766688561
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.8756145977947599,
+          "ordered": 0.8312231845590996
+        },
+        "repeats": 9
+      },
+      "4096:128": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 1107,
+        "median_ms": {
+          "fenwick": 0.54586,
+          "ordered": 0.435344,
+          "scan": 0.925689
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.4146095383419841,
+          "ordered": 0.5310031640650901
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.4103203127616294,
+          "ordered": 0.5297081417193031
+        },
+        "repeats": 9
+      },
+      "4096:32": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 1038,
+        "median_ms": {
+          "fenwick": 0.552122,
+          "ordered": 0.433821,
+          "scan": 0.399026
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": -0.34644009352019944,
+          "ordered": -0.08310069074044657
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": -0.383674246790936,
+          "ordered": -0.08719983158992162
+        },
+        "repeats": 9
+      },
+      "65536:1024": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 18306,
+        "median_ms": {
+          "fenwick": 11.934299,
+          "ordered": 14.305299,
+          "scan": 225.12389
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.9469289224278733,
+          "ordered": 0.9365794163237287
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.946987860773017,
+          "ordered": 0.9364558821367204
+        },
+        "repeats": 9
+      },
+      "65536:32": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 17390,
+        "median_ms": {
+          "fenwick": 12.008718,
+          "ordered": 12.538438,
+          "scan": 7.53591
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": -0.5945654440759887,
+          "ordered": -0.6693790519514162
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": -0.5935325660736392,
+          "ordered": -0.6638253376168237
+        },
+        "repeats": 9
+      },
+      "65536:4096": {
+        "balanced_each_route_each_position": true,
+        "exact_eventually_required_count": 18838,
+        "median_ms": {
+          "fenwick": 11.955519,
+          "ordered": 13.96342,
+          "scan": 900.5004
+        },
+        "median_paired_reduction_vs_scan": {
+          "fenwick": 0.986731349292748,
+          "ordered": 0.9845207718120974
+        },
+        "reduction_of_medians_vs_scan": {
+          "fenwick": 0.9867234717497072,
+          "ordered": 0.9844937103859144
+        },
+        "repeats": 9
+      }
+    }
+  },
+  "no_native_values_used": true,
+  "source_csv_sha256": {
+    "arm64": "b5524875c3174a4f270d0bb412ed7c00c85c58ceed0474d8157741cf253d3c12",
+    "epyc": "90b9c1d0f031eb7b2fdebbe2a533cd01ca09732e7cd3e4ee27135917e1a9c808"
+  }
+}

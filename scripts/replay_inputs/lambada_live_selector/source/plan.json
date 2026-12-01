@@ -1,0 +1,94 @@
+{
+  "batch": 8,
+  "bucket_ceilings": [
+    32,
+    64,
+    96,
+    128,
+    192,
+    256,
+    384,
+    512,
+    768,
+    1024,
+    1536,
+    2048,
+    3072,
+    4096,
+    8192
+  ],
+  "canary": {
+    "actual_result_mutation_must_be_bit_exact": true,
+    "dense_outcome_exact": true,
+    "dense_projection_token_nll_error_max": 0.125,
+    "same_logits_fp32_token_nll_error_max": 2e-05,
+    "seed": 640169
+  },
+  "checkpoints": [
+    {
+      "arm": "soft-linear",
+      "seed": 731201
+    },
+    {
+      "arm": "top4-linear",
+      "seed": 731201
+    },
+    {
+      "arm": "top4-linear",
+      "seed": 731211
+    },
+    {
+      "arm": "soft-linear",
+      "seed": 731211
+    },
+    {
+      "arm": "soft-linear",
+      "seed": 731221
+    },
+    {
+      "arm": "top4-linear",
+      "seed": 731221
+    }
+  ],
+  "context_native_limit": 8192,
+  "cpu_generated_fixture_sha256": "a672ffbd333ab1c4b34b1d1c57c6cd897e512b1f053911e0a52da791222f1171",
+  "historical_selector_pins_sha256": "e74aa6d59105d0b8a66414d493a29e3036edc1b0d3d40ecf3a01434cb044b7ff",
+  "inherited_source_protocol_sha256": "93b8dcfa04b4c7a3ebaf037007ebbb4e94b252b4db88791c93ca27b20eaff44d",
+  "local_context": 32,
+  "model": {
+    "historical_model_sha256": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "revision": "uf-hpg-2024-04-19"
+  },
+  "modes": [
+    "full",
+    "local"
+  ],
+  "optional_last32": true,
+  "primary_min_word_accuracy_effect": 0.02,
+  "protocol_sha256": "fae2fd180938306951065e730af19fafb7f033f383da2daa72ead54984e17160",
+  "required_favorable_seeds": 2,
+  "rows": 5153,
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0"
+  },
+  "secondary_min_relative_token_perplexity_effect": 0.01,
+  "source_receipt_sha256": "577d5efd478a6aac3d0502121fc5f2b6003e7fea098a96eb06abac29bc97f282",
+  "stats": {
+    "bootstrap_draws": 8192,
+    "bootstrap_seed": 640173
+  },
+  "study": "kam-e170-lambada-live-selector-v1",
+  "timing": {
+    "allocator_cap_bytes": 85899345920,
+    "application_s": 3480,
+    "closure_s": 120,
+    "headroom": 1.2,
+    "max_projected_s": 3000,
+    "physical_s": 3600,
+    "repeated_shapes": 2
+  }
+}

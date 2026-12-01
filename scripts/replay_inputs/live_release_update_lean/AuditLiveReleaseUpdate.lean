@@ -1,0 +1,14 @@
+import LiveReleaseUpdate
+
+#print axioms KAM.LiveReleaseUpdate.previous_unique
+#print axioms KAM.LiveReleaseUpdate.previous_exists_of_earlier
+#print axioms KAM.LiveReleaseUpdate.previous_eq_some_iff
+#print axioms KAM.LiveReleaseUpdate.previous_eq_none_iff
+#print axioms KAM.LiveReleaseUpdate.new_predecessor_already_visible_if_unaffected
+#print axioms KAM.LiveReleaseUpdate.previous_eq_unaffected
+#print axioms KAM.LiveReleaseUpdate.at_most_one_visible_successor
+#print axioms KAM.LiveReleaseUpdate.current_witness_unchanged_if_unaffected
+#print axioms KAM.LiveReleaseUpdate.exact_atomic_update
+#print axioms KAM.LiveReleaseUpdate.scan_step_records_current
+#print axioms KAM.LiveReleaseUpdate.local_step_matches_scan
+#print axioms KAM.LiveReleaseUpdate.release_prefix_growth_exact

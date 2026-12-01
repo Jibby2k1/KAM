@@ -1,0 +1,276 @@
+{
+  "device": "cpu",
+  "gauge_source_sha256": "00954c03b57d1692d8bb30750f662ef3ca7aecd79b66982770e3ca237dacdeec",
+  "generated_only": true,
+  "generator_seed": 195123,
+  "gpu_forwards": 0,
+  "holdout_opened": false,
+  "real_checkpoint_opened": false,
+  "runtime_arms": [
+    {
+      "balanced_scales": {
+        "0.down.weight": 1.0,
+        "0.experts.values": 0.5,
+        "0.up.weight": 2.0,
+        "1.down.weight": 1.0,
+        "1.experts.values": 0.5,
+        "1.up.weight": 2.0
+      },
+      "cpu_autocast_bf16": false,
+      "final_max_abs_residual_diff": {
+        "balanced-native": 0.0008902133821194758,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.00391986078456219
+      },
+      "first_step_canonical_clipping_and_geometry": {
+        "canonical_update_max_abs_difference": 0.0,
+        "clipping": {
+          "balanced-native": [
+            0.007263434717765495,
+            0.013765696008726682
+          ],
+          "reference": [
+            0.007263434717765495,
+            0.013765696008726682
+          ],
+          "reference-canonical": [
+            0.007263434717765495,
+            0.013765696008726682
+          ],
+          "shifted-canonical": [
+            0.007263434717765495,
+            0.013765696008726682
+          ],
+          "shifted-native": [
+            0.007263434717765495,
+            0.013765696008726682
+          ]
+        },
+        "matched_step_l2": 0.08984565983593067,
+        "reference_step_l2": 0.08984565983593067,
+        "treatment_step_cosine": 0.6408217123630381,
+        "treatment_step_l2": 0.1731682513162919
+      },
+      "initial_max_abs_residual_diff": {
+        "balanced-native": 0.0,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.0
+      },
+      "initial_route_sets_match": true,
+      "native_and_gauge_canonical_bitwise_residual": true,
+      "native_and_gauge_canonical_bitwise_state": true,
+      "native_arm": "kam",
+      "native_optimizer_state_warm_steps_and_continuation": [
+        6,
+        12
+      ],
+      "same_nonzero_adamw_moments_and_steps_at_origin": true,
+      "unscaled_canonical_adam_moment_max_abs_error": 0.0,
+      "unscaled_canonical_state_max_abs_error": 0.0
+    },
+    {
+      "balanced_scales": {
+        "0.down.weight": 1.0,
+        "0.experts.values": 0.5,
+        "0.up.weight": 2.0,
+        "1.down.weight": 1.0,
+        "1.experts.values": 0.5,
+        "1.up.weight": 2.0
+      },
+      "cpu_autocast_bf16": true,
+      "final_max_abs_residual_diff": {
+        "balanced-native": 0.00390625,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.0078125
+      },
+      "first_step_canonical_clipping_and_geometry": {
+        "canonical_update_max_abs_difference": 0.0,
+        "clipping": {
+          "balanced-native": [
+            0.0074113477021455765,
+            0.013491002842783928
+          ],
+          "reference": [
+            0.0074113477021455765,
+            0.013491002842783928
+          ],
+          "reference-canonical": [
+            0.0074113477021455765,
+            0.013491002842783928
+          ],
+          "shifted-canonical": [
+            0.0074113477021455765,
+            0.013491002842783928
+          ],
+          "shifted-native": [
+            0.0074113477021455765,
+            0.013491002842783928
+          ]
+        },
+        "matched_step_l2": 0.08994660218813648,
+        "reference_step_l2": 0.08994659951027215,
+        "treatment_step_cosine": 0.6365381045546968,
+        "treatment_step_l2": 0.170894338393236
+      },
+      "initial_max_abs_residual_diff": {
+        "balanced-native": 0.0,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.0
+      },
+      "initial_route_sets_match": true,
+      "native_and_gauge_canonical_bitwise_residual": true,
+      "native_and_gauge_canonical_bitwise_state": true,
+      "native_arm": "kam",
+      "native_optimizer_state_warm_steps_and_continuation": [
+        6,
+        12
+      ],
+      "same_nonzero_adamw_moments_and_steps_at_origin": true,
+      "unscaled_canonical_adam_moment_max_abs_error": 0.0,
+      "unscaled_canonical_state_max_abs_error": 0.0
+    },
+    {
+      "balanced_scales": {
+        "0.down.weight": 1.0,
+        "0.out.weight": 0.25,
+        "0.qkv.weight": 1.0,
+        "0.up.weight": 4.0,
+        "1.down.weight": 1.0,
+        "1.out.weight": 0.25,
+        "1.qkv.weight": 1.0,
+        "1.up.weight": 4.0
+      },
+      "cpu_autocast_bf16": false,
+      "final_max_abs_residual_diff": {
+        "balanced-native": 0.03208784403983023,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.10740227983617989
+      },
+      "first_step_canonical_clipping_and_geometry": {
+        "canonical_update_max_abs_difference": 0.0,
+        "clipping": {
+          "balanced-native": [
+            0.06380134069116533,
+            0.0015673406166091793
+          ],
+          "reference": [
+            0.06380134069116533,
+            0.0015673406166091793
+          ],
+          "reference-canonical": [
+            0.06380134069116533,
+            0.0015673406166091793
+          ],
+          "shifted-canonical": [
+            0.06380134069116533,
+            0.0015673406166091793
+          ],
+          "shifted-native": [
+            0.06380134069116533,
+            0.0015673406166091793
+          ]
+        },
+        "matched_step_l2": 0.09775427883619778,
+        "reference_step_l2": 0.09775427883619778,
+        "treatment_step_cosine": 0.7584063247976052,
+        "treatment_step_l2": 0.1877561374904542
+      },
+      "initial_max_abs_residual_diff": {
+        "balanced-native": 0.0,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.0
+      },
+      "initial_route_sets_match": true,
+      "native_and_gauge_canonical_bitwise_residual": true,
+      "native_and_gauge_canonical_bitwise_state": true,
+      "native_arm": "dot",
+      "native_optimizer_state_warm_steps_and_continuation": [
+        6,
+        12
+      ],
+      "same_nonzero_adamw_moments_and_steps_at_origin": true,
+      "unscaled_canonical_adam_moment_max_abs_error": 0.0,
+      "unscaled_canonical_state_max_abs_error": 0.0
+    },
+    {
+      "balanced_scales": {
+        "0.down.weight": 1.0,
+        "0.out.weight": 0.25,
+        "0.qkv.weight": 1.0,
+        "0.up.weight": 4.0,
+        "1.down.weight": 1.0,
+        "1.out.weight": 0.25,
+        "1.qkv.weight": 1.0,
+        "1.up.weight": 4.0
+      },
+      "cpu_autocast_bf16": true,
+      "final_max_abs_residual_diff": {
+        "balanced-native": 0.03125,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.1171875
+      },
+      "first_step_canonical_clipping_and_geometry": {
+        "canonical_update_max_abs_difference": 0.0,
+        "clipping": {
+          "balanced-native": [
+            0.07555551826953888,
+            0.0013235125225037336
+          ],
+          "reference": [
+            0.07555551826953888,
+            0.0013235125225037336
+          ],
+          "reference-canonical": [
+            0.07555551826953888,
+            0.0013235125225037336
+          ],
+          "shifted-canonical": [
+            0.07555551826953888,
+            0.0013235125225037336
+          ],
+          "shifted-native": [
+            0.07555551826953888,
+            0.0013235125225037336
+          ]
+        },
+        "matched_step_l2": 0.09681126523370681,
+        "reference_step_l2": 0.09681126944992316,
+        "treatment_step_cosine": 0.7584423196957499,
+        "treatment_step_l2": 0.18687065766368158
+      },
+      "initial_max_abs_residual_diff": {
+        "balanced-native": 0.0,
+        "reference": 0.0,
+        "reference-canonical": 0.0,
+        "shifted-canonical": 0.0,
+        "shifted-native": 0.0
+      },
+      "initial_route_sets_match": true,
+      "native_and_gauge_canonical_bitwise_residual": true,
+      "native_and_gauge_canonical_bitwise_state": true,
+      "native_arm": "dot",
+      "native_optimizer_state_warm_steps_and_continuation": [
+        6,
+        12
+      ],
+      "same_nonzero_adamw_moments_and_steps_at_origin": true,
+      "unscaled_canonical_adam_moment_max_abs_error": 0.0,
+      "unscaled_canonical_state_max_abs_error": 0.0
+    }
+  ],
+  "torch": "2.10.0"
+}

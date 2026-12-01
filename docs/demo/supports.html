@@ -121,6 +121,7 @@
         <p class="choice" id="adamw-gauge-result" role="status">Initial product 1.000000. Native update 0.484375. Rescaled update 0.765625.</p>
       </div>
       <p>To preserve the original update, give the first parameter a learning rate <var>a</var>η and the second η/<var>a</var>. Then their new product is (1 − η)² at every scale in this example. For a positive coordinate scale, the full rule also transforms the stabilizer and weight decay by the reciprocal scale. The Lean proof works in real arithmetic with appropriately transported gradients and optimizer state. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/adamw_diagonal_gauge_lean">Checked derivation</a></p>
+      <p>On 96 held PG-19 book windows, an equivalent reciprocal rescaling before 64 native AdamW steps lowered loss by 0.0174 nats per token for KAM and 0.0110 for dot. Dot still achieved lower final perplexity in all three paired seeds. The coordinate-corrected controls reproduced their own recorded logits and routes exactly. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/llama_adamw_gauge_continuation">GPU measurements and paired intervals</a></p>
     </section>
     <section id="corpus-perplexity">
       <h2>How much quality survives compression?</h2>

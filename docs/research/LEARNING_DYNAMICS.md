@@ -2736,3 +2736,29 @@ The unique minimum original-row subset through a fixed knowledge horizon is form
 ## LD02/LD09/LD12-E169 · Qualify one common whitening rule for routed and dense features
 
 On unlabeled development inputs, routed raw sampled ranks are **11, 10, and 30** of 32, while all three dense ranks are 32. All six settings also exceed the frozen limit on directions at or below the tied ridge floor. The equal-treatment whitening protocol stops before generating held episodes. Independent SVD reproduces all counts. Use these development spectra to frame a separate, fixed-rank question. No whitening outcome is available. [Frozen gate and SVD readback](../../scripts/replay_inputs/decoder_whitening_gate/README.md)
+
+## LD04/LD05/LD13-E170 · Compare trained live hard and soft token selection on native text
+
+With the same original six continued checkpoints and **5,153** LAMBADA cases, exact word accuracy is **71.95%** for top-four linear and **71.83%** for soft linear. Their difference is **+0.12 [−0.17, +0.39]** points. Token perplexity increases by **0.068% [−0.238%, +0.521%]** under hard selection. Every checkpoint passes the actual last-32 isolation gates. The context-change interaction is **−0.05 [−0.39, +0.28]** points, and neither direction clears the registered primary or secondary cutoff. Use this as native quality evidence for the tested live-token implementations. Sparse serving latency requires another operator. HPG job **53734821** completes in **6:43**. [Exact checkpoint and paired benchmark results](../../scripts/replay_inputs/lambada_live_selector/README.md)
+
+## LD02/LD09/LD12-E173 · Match eight-dimensional online features
+
+With the same fixed K1 decoder per seed, dense has lower early expected loss in all three seeds at full rank and under both rank-eight projections. Route-minus-dense loss is **+0.04187 [0.03142, 0.05258]** nats at full 32D, **+0.04081 [0.03044, 0.05146]** under PCA8 and **+0.04209 [0.03047, 0.05388]** under fixed random8. The PCA result misses both the closure and absolute route improvement goals. The same tested rank leaves room for different information or concentration across the two feature taps. [Fixed seeds, fresh cohort and exact replay](../../scripts/replay_inputs/decoder_matched_rank/README.md)
+
+## LD00/LD12-E174 · Index exact release-time witness updates
+
+At **65,536** records, Fenwick indexing reduces exact processing time **93.3–98.0%** on ARM64 and **94.7–98.7%** on AMD EPYC at 1,024 and 4,096 releases. The scan wins at 4,096 records and 32 releases on both devices. The ordered tree and index agree with the full first-witness vector at all six shapes and repeats. Time includes allocations and processing from the same generated prebucketed records. HPG CPU job **53735976** uses one core and completes in **23 seconds**. [Independent CPU replication and route timings](../../scripts/replay_inputs/live_payload_index/README.md)
+
+## LD10-E042 · Verify exact incremental historical membership
+
+With immutable payloads and atomic additions, an existing row’s immediate predecessor can change only when its new predecessor arrives in the batch. Check new rows and their visible successors. The union with earlier witnesses reproduces the full scan at every release prefix. This also fixes the first witness time for each position, independent of the lookup data structure. [Twelve checked statements](../../scripts/replay_inputs/live_release_update_lean/README.md)
+
+## LD04/LD05/LD13-E171 · Mask a distant exact word against a matched old span
+
+On **384** independently reserved components in the original LAMBADA development release, hide the one- or two-key exact occurrence, or hide a same-distance same-width non-target span. All original tokens, positions and recent keys are unchanged. Target-versus-sham accuracy drops **63.28 / 61.11 / 60.07** points in untouched/KAM/dot. The KAM-minus-dot word-loss sensitivity is **+0.13223 [0.08572, 0.17727]** nats, positive in all three pairs. This passes the frozen interaction gate. The accuracy interaction is **−1.04 [−3.73, +1.65]** points. Conditioning on a distant exact mention and a geometrically matched sham defines this intervention. Test whether restoring only these keys can recover the broader-context gains on different components. Job **53736419** completes in **2:32**. [Blinded causal comparison](../../scripts/replay_inputs/lambada_distal_key_mask/README.md)
+
+## LD09/LD10-E160 · Rescale equivalent fitted adapters before native continuation
+
+After **64** matched AdamW updates on PG-19, reciprocal rescaling changes held loss by **−0.017397 [−0.018911, −0.015901]** nats per target for KAM and **−0.011009 [−0.012672, −0.009325]** for dot. The interaction is **−0.006388 [−0.008642, −0.003922]** and all three seed pairs favor the larger KAM response. The primary and secondary magnitude gates pass. Continued dot has lower absolute loss in every seed. KAM and dot both reproduce their own logits and routes under coordinate-corrected transport. The result applies to this finite-training trajectory, with a native first displacement that changes in norm and direction.
+
+Old Wiki/code loss has different descriptive changes across architectures while dot acquires more new-domain skill. Match realized new-domain improvement before attributing a retention advantage. The original held receipt stopped at Boolean serialization after computing the scores. Repaired job **53735273** reproduces all **31** numeric summaries and complete paired contrasts in **2:18**, with no repeated fitting. [Registered gate, 96 held windows, recovery audit and absolute score table](../../scripts/replay_inputs/llama_adamw_gauge_continuation/README.md)
