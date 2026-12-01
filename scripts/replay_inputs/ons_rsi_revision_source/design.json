@@ -1,0 +1,39 @@
+{
+  "experiment": "E175",
+  "archive": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/datasets/retailsales/current",
+  "timezone": "Europe/London",
+  "publisher_time_local": "07:00",
+  "release_root": "https://www.ons.gov.uk/releases/retailsalesgreatbritain",
+  "bulletin_path": "/businessindustryandtrade/retailindustry/bulletins/retailsales/",
+  "blocked_paths": ["mutable current downloads", "structured text", "marked correction snapshots", "unlocked network redirects"],
+  "licence_terms": "https://www.ons.gov.uk/help/terms-conditions",
+  "publisher_bot_rules": "https://developer.ons.gov.uk/bots/",
+  "user_agent": "KAM-E175/1.0 (bounded archive research +https://github.com/Jibby2k1/KAM/issues)",
+  "transfer_hard_cap_bytes": 35000000,
+  "metadata_object_cap_bytes": 350000,
+  "native_object_cap_bytes": 3000000,
+  "minimum_interval_seconds": 3,
+  "request_timeout_seconds": 20,
+  "types": ["csv", "xlsx"],
+  "minimum_distinct_series_per_class": 4,
+  "minimum_post_release_transitions_per_class": 2,
+  "panel_hash_salt": "KAM-E175-paired-source-roster-v1",
+  "blocks": [
+    {
+      "name": "dev_2023_volume_sa",
+      "frozen_type": "seasonally adjusted retail-sales volume index, all-business scope",
+      "reference_range": ["2022-10", "2023-07"],
+      "floor_per_label": 16,
+      "series": ["J5EK", "J467", "EAPT", "EAPV", "EAPX", "EAPY", "EAPW", "J5DZ"],
+      "editions": [["2023-06-23", "2023-05", "2023-07-21"], ["2023-07-21", "2023-06", "2023-08-18"], ["2023-08-18", "2023-07", "2023-09-22"], ["2023-09-22", "2023-08", "2023-10-20"]]
+    },
+    {
+      "name": "held_2025_value_sa",
+      "frozen_type": "seasonally adjusted retail-sales current-price value index, all-business scope",
+      "reference_range": ["2024-08", "2025-05"],
+      "floor_per_label": 24,
+      "series": ["J5C4", "J468", "EAQW", "EAQY", "EARA", "EARB", "EAQZ", "J5BI"],
+      "editions": [["2025-04-25", "2025-03", "2025-05-23"], ["2025-05-23", "2025-04", "2025-06-20"], ["2025-06-20", "2025-05", "2025-07-25"], ["2025-07-25", "2025-06", "2025-08-15"]]
+    }
+  ]
+}

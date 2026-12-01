@@ -1,0 +1,131 @@
+{
+  "generated_arithmetic": {
+    "all_blinds_recovered": true,
+    "exact_own_scalar_resampling": true,
+    "grade_cases": {
+      "above_one_unclipped": {
+        "independent_positive_point_ratio": 2.0,
+        "independent_sham_fraction_reference": {
+          "conditional_95": [
+            0.0,
+            0.25
+          ],
+          "descriptive_ratio_when_point_denominator_positive": 0.2,
+          "effect": 0.2,
+          "nonpositive_bootstrap_denominators": 0
+        },
+        "verified_registered_fraction": {
+          "conditional_95": [
+            2.0,
+            2.0
+          ],
+          "effect": 2.0,
+          "nonpositive_bootstrap_denominators": 0
+        }
+      },
+      "crossed_heterogeneous": {
+        "independent_positive_point_ratio": 0.4444444444444444,
+        "independent_sham_fraction_reference": {
+          "conditional_95": [
+            0.0,
+            0.2
+          ],
+          "descriptive_ratio_when_point_denominator_positive": 0.1111111111111111,
+          "effect": 0.1111111111111111,
+          "nonpositive_bootstrap_denominators": 0
+        },
+        "verified_registered_fraction": {
+          "conditional_95": [
+            0.2698412698412698,
+            1.0
+          ],
+          "effect": 0.4444444444444444,
+          "nonpositive_bootstrap_denominators": 0
+        }
+      },
+      "negative_point_all_divisions_invalid": {
+        "independent_positive_point_ratio": null,
+        "independent_sham_fraction_reference": {
+          "conditional_95": null,
+          "descriptive_ratio_when_point_denominator_positive": null,
+          "effect": null,
+          "nonpositive_bootstrap_denominators": 8192
+        },
+        "verified_registered_fraction": {
+          "conditional_95": null,
+          "effect": null,
+          "nonpositive_bootstrap_denominators": 8192
+        }
+      },
+      "negative_unclipped": {
+        "independent_positive_point_ratio": -0.8,
+        "independent_sham_fraction_reference": {
+          "conditional_95": [
+            0.0,
+            0.0
+          ],
+          "descriptive_ratio_when_point_denominator_positive": 0.0,
+          "effect": 0.0,
+          "nonpositive_bootstrap_denominators": 0
+        },
+        "verified_registered_fraction": {
+          "conditional_95": [
+            -1.0,
+            -0.5
+          ],
+          "effect": -0.8,
+          "nonpositive_bootstrap_denominators": 0
+        }
+      },
+      "positive_point_with_nonpositive_draws": {
+        "independent_positive_point_ratio": 1.3333333333333333,
+        "independent_sham_fraction_reference": {
+          "conditional_95": null,
+          "descriptive_ratio_when_point_denominator_positive": 0.0,
+          "effect": null,
+          "nonpositive_bootstrap_denominators": 309
+        },
+        "verified_registered_fraction": {
+          "conditional_95": null,
+          "effect": null,
+          "nonpositive_bootstrap_denominators": 309
+        }
+      },
+      "zero_point_all_divisions_invalid": {
+        "independent_positive_point_ratio": null,
+        "independent_sham_fraction_reference": {
+          "conditional_95": null,
+          "descriptive_ratio_when_point_denominator_positive": null,
+          "effect": null,
+          "nonpositive_bootstrap_denominators": 8192
+        },
+        "verified_registered_fraction": {
+          "conditional_95": null,
+          "effect": null,
+          "nonpositive_bootstrap_denominators": 8192
+        }
+      }
+    },
+    "mean_of_individual_ratios": 0.6304563492063492,
+    "ordinary_contrast_metrics_verified_per_case": 15,
+    "ratio_of_paired_means": 0.4444444444444444
+  },
+  "gpu_calls": 0,
+  "measured_generated_key_support": {
+    "both_backbone_and_adapter_mask_observed": true,
+    "different_original_left_padding_and_target_widths_verified": 3,
+    "inputs_and_positions_exact_all_views": true,
+    "literal_causal_mask_bits_checked": 49152,
+    "restored_key_edges_at_scored_queries": 22,
+    "scored_key_sets": 24,
+    "unscored_carrier_rows_without_any_key": 100
+  },
+  "native_model_likelihood_files_opened": 0,
+  "private_source_or_roles_files_opened": 0,
+  "source_sha256": {
+    "distal_geometry.py": "69224d0d540e1b7c613c91bd2e88c95d49e8103adb771a5f38b118195b611c2c",
+    "geometry.py": "c61e7fdf4238ec6c520c8398c0c1fc4e6dfb4208aee17e44eed3c4300ee7094c",
+    "grade.py": "a73af58bdb442eda19ecf59f7fa7b8c6511f9dcd0c4aaa3de735f654f871471a",
+    "plan.json": "d2dab1ff80b5a665752820d2658916c722e51aa2bb20cd94239810d765872180"
+  }
+}

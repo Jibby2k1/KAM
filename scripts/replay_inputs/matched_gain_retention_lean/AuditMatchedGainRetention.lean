@@ -1,0 +1,12 @@
+import MatchedGainRetention
+
+#print axioms KAM.MatchedGainRetention.affine_adjust_exact
+#print axioms KAM.MatchedGainRetention.affine_adjusted_gap_exact
+#print axioms KAM.MatchedGainRetention.adjusted_arm_error_bound
+#print axioms KAM.MatchedGainRetention.adjusted_gap_error_bound
+#print axioms KAM.MatchedGainRetention.same_strict_sign_of_error_lt_abs_gap
+#print axioms KAM.MatchedGainRetention.uniform_strict_sign_iff
+#print axioms KAM.MatchedGainRetention.adjusted_gap_sign_of_separation
+#print axioms KAM.MatchedGainRetention.monotone_fixed_time_reversal
+#print axioms KAM.MatchedGainRetention.equal_pair_gain_arbitrarily_far
+#print axioms KAM.MatchedGainRetention.equal_gain_inside_support_misses_target
