@@ -59,6 +59,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 |---|---|---|
 | LD00-E001 | Local CPU and HPG 53579047 | Six unit fixtures and GPU exact training/checkpoint controls passed. |
 | LD00-E002 | HPG 53617329 | Complete. Matched arithmetic leaves an inconclusive association gap and a measured training-time disadvantage. |
+| LD00-E003 | HPG 53636454 | Exact-route validation and CUDA launch costs profiled in a paired training run. Submitted. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -841,3 +842,7 @@ The common-gradient shift preserved centered AGOP and Fisher in every calculatio
 ## LD04/LD06-E005 · Move the necessary value outside the trained delay range
 
 Use the separately fitted rotary checkpoints. Build a block of twelve unique key–value pairs and query one key. Keep the assignments, question, and background tokens fixed while putting the block near, at the middle, or far from the query. For each placement, form a second prompt by changing only the queried key's value, with the replacement always different. Both prompts must select their own correct answer to count as a success. At width 112, the far condition puts the answer token **85–107 positions** before the final query, beyond the maximum **45-position** delay at train width 48. The near condition uses delays **3–25**. The independently generated holdout has 512 pairs per width and placement. Also compare gate-clamped versions of the two fitted bank readers. [Data hashes and registered primary](../../results/general_benchmarks_evidence_loss/ld-rotary-evidence-distance-manifest.json) · [Pair construction and scorer](../../scripts/audit_kam_rotary_evidence_distance.py)
+
+## LD00-E003 · Isolate validation checks and accelerator launch overhead
+
+The eager learned bank checks that its internally generated top-four indices are in range. The actual top-four operation already generates indices in the scored width. Compare the existing checked path with the path that retains layout checks and relies on that bound for generated indices. Then compare the same generated-index path against CUDA graph replay. External index checks are outside the tested path. Use identical changing minibatches, weight initialization, optimizer settings, three paired seeds and 1,024 updates. Record separately the graph setup time and the stream elapsed time during the timed loop, including staging copies. Check all optimizer step counters and predeclare validation log-probability and predicted-label tolerances. [Frozen timing and fidelity protocol](../../results/general_benchmarks_evidence_loss/ld-mixed-train-launch-manifest.json) · [Runner](../../scripts/profile_kam_mixed_train_launch.py) · [Paired report](../../scripts/summarize_kam_mixed_train_launch.py)
