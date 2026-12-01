@@ -65,7 +65,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00/LD06-E004 | HPG 53638121 | CPU fixtures passed for product-key and selected-expert comparators. Twenty GPU fits queued at reduced priority. |
 | LD00-E005 | HPG 53637335 and 53638134 | Isolated allocator and operator audit completed on the retry. K1-only indexed backward is the largest displayed kernel difference. |
 | LD00-E006 | HPG 53638376, 53638505 and 53638651 | Both replacement reads cut full training time, and both exceeded the prespecified maximum held-out log-probability change. |
-| LD00-E007 | HPG 53639537 | Forward-versus-adjoint and fixed-route path localization passed CPU fixtures and was submitted. |
+| LD00-E007 | HPG 53639537 | Completed. The flattened adjoint caused tiny early state changes. Later support membership explained much of the measured held-out difference at replayed weights. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -90,6 +90,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09/LD11-E006 | Local CPU, six pinned HPG fits | Update-aware ranking often changed the recommended minibatch. Its independent one-step improvement remained uncertain. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
 | LD07-E003 | HPG 53618197 | All 12 fits complete. Greater key-gradient coverage and an exploratory accuracy benefit appeared. Causal utility missed. |
+| LD07-E004 | HPG 53639683 | Five arms across five independent seeds. Both CPU environments verified the matched backward-path intervention. |
 | LD05-E008 | HPG 53617166 and 53617167 | All 39 fits complete. Both-SiLU normalized dot missed the registered association threshold. |
 | LD04-E003 | HPG 53583373 and 53583374 | Complete. Both readers improved from exact posterior training and missed the 128-token advancement gate. |
 | LD08-E001 | HPG 53583941 and 53583942 | Complete. The held-out Fisher sensitivity comparison passed. |
@@ -800,17 +801,17 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 
 | ID | Evidence still needed for the broader claim |
 |---|---|
-| LD00 | Compare exact indexed-read gradients with alternative kernels. Collect product-key and sparse MoE baselines. The isolated profiler verifies a remaining training-time gap. |
+| LD00 | Evaluate a follow-up that preserves top-four membership through training while retaining the measured indexed-read speedup. Collect the queued product-key and sparse MoE baselines. |
 | LD01 | Read the six-skill acquisition results under both equal exposure and the predeclared arithmetic budget. Confirm useful differences under a second learning objective. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Collect the fixed-coverage 120k-update trajectories and causal spectral controls. Scope the coverage effect to the tested task and optimizer. |
-| LD04 | Test the phase mechanism on natural evidence spans. For fixed-length inference, measure the far-position costs and total efficiency of the tail-preserving rule. |
+| LD04 | Establish causal bridge use on disjoint natural development examples to avoid the observed label-slot floor. Measure far-position costs and total efficiency of the tail-preserving rule on a separate held-out panel. |
 | LD05 | Revisit nonlinear Q/K only on a panel with demonstrated causal bank use or a prespecified binding constraint. The four-skill factorial did not establish a useful nonlinear read. |
 | LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
-| LD07 | Separate warm-up effects on the trained backbone from causal use of the bank. Confirm the exploratory larger-LR result on fresh seeds before adopting it. |
+| LD07 | Collect the registered learning-rate replication, clamped-bank evaluations and detached-query ablation. The first factorial opened gradient access while missing causal utility. |
 | LD08 | Test whether geometry predicts a useful intervention on a fresh architecture or natural objective. The measured association sensitivity appears in both readers. |
 | LD09 | Extend the completed sequential replay to an independent task family. Separate optimizer-state changes from persistent routing. |
-| LD10 | Read the matched optimizer results and compare actual update scales at corresponding checkpoints. Validate routing-sensitive curvature across the new checkpoints. |
+| LD10 | The crossed optimizer test missed its interaction gate. Assess route-conditioned curvature and cross-check update differences with matched causal parameter interventions. |
 | LD11 | Collect guided, permuted and uniform results on six tasks under a common rotary schedule. Assess the architecture-by-order interaction and paired probe cost. |
 | LD12 | Confirm qualifier matching with independently authored language. Replicate the stationary/archive blend on a different transition family and parallel CPU runtime. |
 | LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
@@ -1141,3 +1142,21 @@ Widened dot had lower loss in every seed pair at every recorded age and on final
 ## LD00-E007 · Localize when exact value reads diverge during training
 
 Replay the registered full-FP32 seed **917611** that had the largest held-out probability difference. Retain eight ages from updates 3 through 1,024 under advanced indexing, its process-isolated repeat, flattened indexing and scatter–matmul. Swap only the value-read forward or adjoint at fixed weights, compare free versus reference-pinned routes in short restored branches, and measure log-probability, route and parameter differences. The diagnostic revisits the original seed and panel to locate divergence. CPU fixtures recover exact dyadic values and adjoints with repeated IDs and bitwise-equal flat forward values. The locked replay is queued on one non-Bala NVIDIA L4. [Protocol and original result pins](../../results/general_benchmarks_evidence_loss/ld-expert-path-localization-manifest.json) · [CPU fixture](../../results/general_benchmarks_evidence_loss/ld-expert-path-localization-fixture-cpu.json) · [Replay runner](../../scripts/audit_kam_expert_path_localization.py)
+
+
+The four restored model histories reproduced the native repeat bitwise. The new flat-index run differed from its archived counterpart by at most **2.34 × 10⁻⁵** with identical choices, and the scatter–matmul run reproduced its earlier array bitwise. At fixed reference weights, changing the flattened read alone gave exact logits at all eight sampled ages. Changing its adjoint alone produced value-parameter update differences of **3.73–7.45 × 10⁻⁹** across the tested checkpoints, while the flattened forward with the native adjoint was exact in the four one-step checks. Short restored forks from updates 3 and 896 showed no membership changes at the sampled endpoints and a maximum log-probability difference of **1.08 × 10⁻⁶** after 32 steps. [Four verified histories and controlled replay](../../results/general_benchmarks_evidence_loss/ld-expert-path-localization-outcomes.json.gz)
+
+| Width-80 association, at 1,024 updates | Flattened | Scatter–matmul |
+|---|---:|---:|
+| Changed top-four membership out of 81,920 token–layer calls | 15,964 (19.49%) | 18,037 (22.02%) |
+| Maximum log-probability change, common advanced-index evaluator | 0.003092 | 0.002267 |
+| Maximum change after forcing reference membership and order | 0.000950 | 0.000720 |
+| Maximum effect of reordering unchanged sets | 0.000000477 | 0.000000477 |
+
+No membership changes were observed on the same association panel through update 512. At update 896 the alternatives changed **10.23%** and **8.02%**. The route-forcing intervention accounts for much of the late output difference on this panel at fixed weights. The result comes from the seed selected for localization and leaves a residual under common routes. Lean gives a conditional finite trajectory bound that accumulates each step's implementation defect after multiplication by subsequent local amplification factors. Routing membership is certified when the allowed margin loss stays strictly below the reference margin. The replay measured outcomes of the interventions. A numerical certificate would require bounds on updater variation and route margins. [Computed paired summary](../../results/general_benchmarks_evidence_loss/ld-expert-path-localization-summary.json) · [Four probability arrays](../../results/general_benchmarks_evidence_loss/ld-expert-path-localization-logprobs.tar.gz) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/ld-expert-path-localization-scheduling.txt) · [Training stability proof](RoutedTrainingStability.lean)
+
+## LD07-E004 · Test whether learning-rate gains need the bank's backward path
+
+Repeat static top-four versus dense-to-sparse routing crossed with base and threefold bank learning rates. Use five fresh paired seeds, the same labeled minibatches within each seed and an independent 1,024-episode panel per skill and width. All fits execute 4,096 updates and use full FP32 matmul precision. Evaluate at top four before and after disabling both bank residuals. In a fifth arm, use the threefold annealed configuration and detach only the input to each bank during training. The backbone's ordinary residual remains connected and the bank's forward computation is unchanged at the same weights. With a nonzero fixture gate, the transformation preserved every bank gradient bitwise while removing its direct query gradient.
+
+The registered width-48 association accuracy improvement for threefold versus base bank learning rate within the annealed schedule must clear **2 points**, a positive crossed lower bound and **four of five** favorable seeds. Separately require an incremental bank-clamp loss penalty of **0.005 nats** under the same seed and interval rules. Report the detached arm, performance under both bank clamps, parameter-update norms and selected key/value gradient coverage. The former factorial used a separate high-matmul setting and different data. [Frozen replication](../../results/general_benchmarks_evidence_loss/ld-warmup-replication-manifest.json) · [Experiment runner](../../scripts/kam_mixed_warmup_replication.py)
