@@ -72,6 +72,8 @@ The same three pairs of record heads were fit on earlier Eurostat releases. The 
 
 The **+14.46-point** joint record gain passed the average gate, with a **+9.51 to +19.36-point** crossed 95% interval conditional on these fits. Radial trailed in two of the three seeds. All before-view errors were false abstentions. Exact typed address and latest publication selected every record and abstained on all constructed unknowns across all three renderings. [Matched transfer metrics](../../results/general_benchmarks_evidence_loss/ld-revision-fed-transfer-summary.json) · [Exact comparison and score interventions](LEARNING_DYNAMICS.md#ld12-e011--locate-the-transfer-errors-in-the-abstention-decision)
 
+Untouched Llama saw the same visible records as a table. Its joint dated-record accuracy was **47.47–50.57%** in chronological order and **36.22–37.52%** under permutation. Unknown abstention was **15.17–18.27%** across the four presentations. The two fitted heads received typed equality and age features alongside frozen Llama encodings. The full-history comparison measures an evidence-complete text interface. [Presentation-specific counts and errors](LEARNING_DYNAMICS.md#table-order-affects-full-history-recovery)
+
 ## General model benchmarks
 
 | Capability | Benchmark | Metric | KAM (T-KAM-F) | Dot (T-WIDE) | Full prompt, n |

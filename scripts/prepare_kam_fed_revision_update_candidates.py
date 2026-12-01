@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from audit_kam_fed_revision_transfer import FIRST_YEAR, LAST_YEAR, MAX_LAG
+from audit_kam_fed_revision_transfer import MAX_LAG, PROTOCOL as ELIGIBILITY_PROTOCOL
 from audit_kam_natural_data import digest
 from kam_math_kl_protocol import write_json
 from prepare_kam_qasper_sufficiency import read
@@ -33,7 +33,9 @@ def materialize(address, view):
 
 def build(work, eligibility):
     pin = read(eligibility)
-    assert pin["year_range_inclusive"] == [FIRST_YEAR,LAST_YEAR]
+    assert pin["protocol"] == ELIGIBILITY_PROTOCOL
+    first_year,last_year = pin["year_range_inclusive"]
+    assert first_year <= last_year
     assert pin["latest_eligible_release_after_observation_quarters"] == MAX_LAG
     assert pin["workbook_reader_sha256"] == digest(Path(__file__).with_name("prepare_kam_vintage_revisions.py"))
     stocks = {}
@@ -51,7 +53,7 @@ def build(work, eligibility):
             latest = pin["series"][code]["latest_vintage_quarter_index"]
             for obs, history in sorted(observations.items()):
                 year, q = divmod(obs,4)
-                if not FIRST_YEAR <= year <= LAST_YEAR or obs + MAX_LAG > latest:
+                if not first_year <= year <= last_year or obs + MAX_LAG > latest:
                     continue
                 ordered = sorted(history.items())
                 eligible = [(v, value) for v, value in ordered if obs < v <= obs + MAX_LAG]

@@ -52,7 +52,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD09 | One-step comparison complete | The estimated late KAM protection was below threshold, with an interval spanning zero. |
 | LD10 | Local diagnostic complete | Validated Hessian and generalized Gauss–Newton actions at initialization and after fitting. |
 | LD11 | First intervention complete | Preserving inputs and labeled absolute phases isolated the length of supervised history. The 256-token gate missed. |
-| LD12 | Independent natural-update comparison complete | Radial cleared the average transfer gate, with gains concentrated in one seed. Score decomposition localized the errors to abstention. Full-history and prequential controls continue. |
+| LD12 | Natural transfer, full-history and prequential controls complete | Learned record heads miss on some known-address queries. Exact typed lookup recovered every tested case. A separate panel is reserved for unresolved addresses. |
 | LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
 
 | Experiment | Run identity | Decision |
@@ -91,7 +91,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD12-E007 | HPG 53608891 and 53609551 | Frozen encoding and six matched fits completed. Both heads recovered all 67 calibration pairs in every seed. |
 | LD12-E008 | HPG 53609789 and 53610881 | Key caching passed the practical CPU gate. With the same unmasked scorer, norm caching added a smaller gain. |
 | LD12-E009 | HPG 53610713 | Radial cleared the average Fed gate and trailed dot in two seeds. Full-history evaluation uses the identical candidate pool. |
-| LD12-E010 | HPG 53611652 | Full-history Llama on fixed chronological and permuted tables. |
+| LD12-E010 | HPG 53611652 | Complete. Joint exact record rates ranged from 36.22% to 50.57% across the four Llama presentations. |
 | LD12-E011 | HPG 53611621 | Complete. All canonical before-view failures were false abstentions. |
 | LD12-E012 | HPG 53612061 | Complete. Diagonal least squares reproduced dense and counted predictions. Fixed forgetting missed retention. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -593,6 +593,17 @@ With exactly the same typed relations and visibility bits, renaming the series c
 
 Show the same visible records and their numeric payloads to untouched Llama. Compare fixed chronological and permuted tables. Reverse the record ID assignments independently of the table ordering. For each of the 613 addresses, test before, after, sham and unknown using the same question and nominal cutoff. Score exact selection, copied value and the distinction between a stale correctly addressed record and a wrong address. Keep the numeric oracle and record-ID mapping outside the GPU stage. The full-history result uses constrained IDs and supplies an evidence-complete comparison for this interface. [Chronological manifest](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-chronological-manifest.json) · [Permuted manifest](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-permuted-manifest.json) · [Reader and scorer](../../scripts/eval_kam_revision_fed_history.py)
 
+### Table order affects full-history recovery
+
+| Full-history Llama presentation | Joint dated record | Joint copied value | Unknown abstention |
+|---|---:|---:|---:|
+| Chronological, hashed labels | 291 / 613 | 308 / 613 | 112 / 613 |
+| Chronological, reversed labels | 310 / 613 | 326 / 613 | 104 / 613 |
+| Permuted, hashed labels | 230 / 613 | 238 / 613 | 96 / 613 |
+| Permuted, reversed labels | 222 / 613 | 233 / 613 | 93 / 613 |
+
+Chronological order improved the exact paired score under both label assignments. On before views, Llama selected the wrong address in **131–132** chronological presentations and **264–270** permuted presentations, out of 613 for each assignment. In the after view, the chronological condition had **118–124** stale selections at the right address, compared with **58–60** under permutation. Full-history Llama saw the same visible rows as the fitted heads and handled address equality and chronology from the table text. The fitted heads received parsed equality and age features. The comparison measures the two complete interfaces. [Paired-view counts and error categories](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-summary.json) · [Two L4 allocations](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-scheduling.txt)
+
 ## LD12-E011 · Locate the transfer errors in the abstention decision
 
 Re-encode the locked holdout and reproduce every original decision across both fit families, all three seeds and all three renderings. For diagnostics on this opened panel, score affinity, learned typed relations, and key energy separately, and impose an exact typed-address filter. A second control selects the newest visible record by publication. The same control also uses only the clipped age coordinate seen by both fitted heads. The rank has no top-age ties anywhere in this panel.
@@ -615,6 +626,6 @@ The selected constant step of **0.06** and discount of **0.97** improved the ear
 
 ## Next comparisons after the revision and acquisition audits
 
-1. **Uncertain archive addresses.** Freeze naturally used series aliases and relative cutoff phrases, with independent fit, calibration and test series and time blocks. Reserve ambiguous aliases whose candidate interpretations have agreement and disagreement on the requested value. Compare lexical, frozen embedding and learned address resolution ahead of the same exact two-clock executor. Measure entity, observation and cutoff resolution separately from value accuracy and unknown rejection. Use paired evidence updates and per-variant abstention metrics. Reuse the exact agreement-across-interpretations check for ambiguous clocks. [Verified clock consensus](ClockRouting.lean)
+1. **Uncertain archive addresses.** Freeze naturally used series aliases and authored relative cutoff phrases, with independent fit, calibration and test series and time blocks. Reserve ambiguous aliases whose candidate interpretations have agreement and disagreement on the requested value. Compare lexical, frozen embedding and learned address resolution ahead of the same exact two-clock executor. Measure entity, observation and cutoff resolution separately from value accuracy and unknown rejection. A new source audit found **341** eligible addresses across ten unseen series and 40 observation quarters from **2002–2011**. Direct and SQL replay agreed on all **1,023** before, after and sham views. This reserves archive inputs and their oracle ahead of query construction and fitting. [Official vintage catalog](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-full-time-series-history) · [Sealed archive cohort](../../results/general_benchmarks_evidence_loss/ld-fed-query-resolution-candidate-manifest.json) · [Verified clock consensus](ClockRouting.lean)
 2. **Skill acquisition at matched exposure.** Train the shared shallow decoder, widened feed-forward control and fixed- and learned-bank variants on a single task mixture with equivalent supervised target counts. Give each skill an independent holdout and a deterministic or posterior reference. Start with transition prediction, delayed copy, key–value recall and a composition task with unseen combinations. Freeze onset thresholds per skill, retain censored runs and compare integrated performance by updates, tokens and measured training time. Record routing use, effective rank and gate gradients on the same checkpoints, then intervene on a fixed subspace only where a measured difference warrants it. [Existing matched training and checkpoint runner](../../scripts/kam_learning_dynamics_markov.py)
 3. **Adaptive reset.** Use independently generated repeated or gradual regime shifts to compare prior-centered ridge, the fitted fixed-forgetting controls and a change detector driving conditional resets. Match updates and available observations. Measure recovery and retention before expanding the estimator or model scale. Keep the earlier single-change Bayesian mixture as a separate reference with its stated prior. [Matched prequential controls](#ld12-e012--compare-prequential-readouts-with-a-verified-least-squares-control)
