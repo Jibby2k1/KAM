@@ -1,0 +1,8 @@
+{
+  "protocol": "kam-gtr-exact-token-bucket-fidelity-and-cold-time-v1",
+  "primary_fidelity": "All ordered top-128 candidate IDs identical for dense and hybrid on every one of the frozen 652 label-free requests, relative to its paired reference.",
+  "timing_order": [["reference", "token_bucket"], ["token_bucket", "reference"]],
+  "timing_gate": "Both full paired cold encoder cache builds save at least 20 percent wall time; no alternate ranking settings selected after outcomes.",
+  "execution": "One FP32 Metal encoder with documented pinned weights, fallback disabled. Cache construction includes tokenization, sort, padding, network forward and finite checks. Use the same 128 candidate batch. Verify first pair ranks before retiming; stop on a fidelity mismatch.",
+  "inputs": "The two previously sealed augmented candidate banks and all opaque rank inputs. No scorer or ground-truth rows. Retrieval models and rank settings are unchanged."
+}

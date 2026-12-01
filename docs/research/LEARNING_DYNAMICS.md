@@ -117,6 +117,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06-E004 | HPG 53586243 | Complete. A 32-position limit did not erase half the gap on the natural domains. |
 | LD04/LD11-E001 | HPG 53587045 and 53587046 | Complete. Longer supervision improved 128 tokens; both 256-token gates missed. |
 | LD09-E001 | HPG 53587105, 53587106 and 53587107 | Complete. One-step interference advantage missed the practical and interval gates. |
+| LD09-E002 | Six paired generated expert-retention fits | Fixed isolated writes preserved old logits. Native forgetting showed a large route-by-value interaction and neither attribution dominated. |
+| LD09-E003 | Six paired fixed-capacity generated expert fits | Exact value and optimizer-state freezing preserved old behavior with matched new learning. The loss change under a zero-gradient mask reversed when old-state decay was removed. |
 | LD06-E005 | HPG 53587569, 53587570 and 53587571 | Complete. Both local controls passed. |
 | LD03-E001 | HPG 53587987, 53587988 and 53587989 | All three reference runs passed. |
 | LD04-E006 | HPG 53588333 | Complete. The position-only rescue passed in both readers. |
@@ -175,6 +177,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD12-E044 | Signed as-of candidate metadata | Hybrid gained nine both-date recoveries at depth 64. Cold encoding rose from 51 to 155 seconds. |
 | LD05/LD12-E045 | Development ambiguity and associated address absence | Source-defined ambiguity missed its independent family-count gate. Exact alternate-address absence had enough witnesses. |
 | LD06/LD12-E046 | Bookworm control-envelope and codec preflight | The cached Sid pair has an authenticated, disjoint Bookworm control. The extended tag preserved old bytes and reads. |
+| LD06/LD12-E047 | Cached Sid and signed Bookworm source qualification | The O05 block cleared both early thresholds with 232 role-disjoint cases and 878 allowable background families. |
+| LD05/LD12-E048 | Capture-disjoint metadata replication | Hybrid recall at depth 64 recovered nine additional cases on 190 new authored cues, with the same fixed methods. |
+| LD06/LD12-E049 | Joint signed source qualification across six blocks | Exactly 128 role pairs and 128 distinct stable background families per block. The audit used source metadata and left the evaluation sealed. |
+| LD05/LD13-E050 | Label-free tokenizer-length Metal cache build | Cold encoding fell 48.0% in the first pair. Two ordered rows changed in each ranker, so the exact-order adoption gate failed. |
+| LD05/LD12-E051 | Sealed cross-block candidate ceiling | Even the six-list union missed 25/163 and 39/190 cases. A separate proof bounds any deterministic singleton reader that sees the same normalized cue. |
+| LD05/LD12-E052 | Frozen store-local address scout | At depth 64, lexical metadata recovered 158/163 and 181/190. At depth one it recovered 83/163 and 109/190. The store is part of the observation. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -850,10 +858,10 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
 | LD07 | Collect the registered learning-rate replication, clamped-bank evaluations and detached-query ablation. The first factorial opened gradient access while missing causal utility. |
 | LD08 | Test whether geometry predicts a useful intervention on a fresh architecture or natural objective. The measured association sensitivity appears in both readers. |
-| LD09 | Extend the completed sequential replay to an independent task family. Separate optimizer-state changes from persistent routing. |
+| LD09 | Check selection with inference-visible ownership on an independent natural task family. Generated fixed-capacity isolation separates actual optimizer-state changes from read drift. |
 | LD10 | The crossed optimizer test missed its interaction gate. Assess route-conditioned curvature and cross-check update differences with matched causal parameter interventions. |
 | LD11 | Collect guided, permuted and uniform results on six tasks under a common rotary schedule. Assess the architecture-by-order interaction and paired probe cost. |
-| LD12 | Confirm qualifier matching with independently authored language. Replicate the stationary/archive blend on a different transition family and parallel CPU runtime. |
+| LD12 | Qualify author-written queries, inference-visible addresses and ambiguity controls on disjoint development input. The six-block signed source passes capacity. Keep the test sealed until the input and class gates pass. |
 | LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
 
 The next position check targets natural evidence spans with a fixed-length protocol and predeclared placement contrasts. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
@@ -1548,3 +1556,68 @@ Across any two capture-disjoint development blocks, the family-count ceilings ar
 At the cached April 3 and April 10, 2026 Sid endpoints, both Bookworm Release envelopes authenticated to the same signed contents dated January 10, 2026. The two signed index identities were unchanged within the pair and shared no digest with the five retained Trixie controls. The incremental signed index size is **18,287,080 bytes**, with the Sid endpoints already cached. This was a Release-metadata preflight. Stable exact control Versions, independent role families and auxiliary-bank size require the separate source check. [Signed preflight receipt](../../results/general_benchmarks_evidence_loss/ld-debian-bookworm-release-preflight.json) · [Signature verification](../../scripts/replay_inputs/debian_bookworm_release/README.md)
 
 One existing tag byte can represent Bookworm while preserving the Sid and Trixie tags. Lean checks round-trip, injectivity, vacancy separation and old frame preservation. The generated storage replay matched **516** original byte encodings, restored **126** values from an original snapshot and isolated a Bookworm Put and Delete from both legacy codenames. Retained storage stays at **29,737 bytes** for 131 slots. The fixed shared schema grows from **30 to 39 bytes**. [Tag extension proof](BookwormTagExtension.lean) · [Generated codec check](../../results/general_benchmarks_evidence_loss/ld-debian-bookworm-codec-smoke.json)
+
+
+## LD06/LD12-E047 · Check the Bookworm block before the full source expansion
+
+Stream the two authenticated Bookworm indexes and independently verify the four cached Sid projections. The new payloads used **18,290,453** bytes including HTTP metadata, below the **19 MB** cap. Reserve all fit and development families and the existing O01/O07 roles. For the new O05 block, require a literally unchanged alternate control Version, at least **43** distinct role pairs and **128** stable background families. [Frozen plan and replay](../../scripts/replay_inputs/debian_bookworm_o05_source/README.md)
+
+The exact role-disjoint capacity was **232** cases across **464** families. The allowable stable background inventory contained **878** families after exclusions. Both early source gates passed. Adding Bookworm metadata coalesced the previously retained O01/O07 role families from **462** to **460**. The six-block qualification must therefore reselect the older roles under the new common coalescer and verify the joint background allocation. The early audit used source metadata only. [Source-only receipt](../../results/general_benchmarks_evidence_loss/ld-debian-bookworm-o05-source.json)
+
+## LD09-E002 · Separate forgetting from read routes and stored values
+
+Use six fresh paired generated codebook tasks with the repository's ExactTopKRouter and VectorExperts. Match old and new exposure, and retain the same old optimizer state before the new task. Cross the old and final router with the old and final values to separate the effect of the two changes at the old-task endpoint. [Frozen protocol and independent replay](../../scripts/replay_inputs/generated_expert_retention/README.md)
+
+Old-task NLL rose by **7.237 nats** with native top-four routing. The symmetric route attribution was **3.628 nats** and the value attribution was **3.610 nats**. Their difference **−0.018 nats [−0.078, +0.045]** missed the registered dominance gate. The two-factor interaction was **+6.180 nats**. Restoring the old support IDs while retaining the final score weights and values removed **5.674 nats** of excess along that specified replacement path. The separately fitted all-experts soft read forgot **5.597 nats**, or **1.640 nats** less than native with paired interval **[−1.890, −1.405]** for full minus native. [Paired outcomes](../../results/general_benchmarks_evidence_loss/ld-generated-expert-retention-summary.json.gz) · [Exact replay check](../../results/general_benchmarks_evidence_loss/ld-generated-expert-retention-replay-verification.json)
+
+The fixed-support positive control cloned the old rows to isolate writes. Its old logits stayed bitwise identical over **576** new-task updates, with the same new logits, gradients, active values and optimizer moments as the shared-row comparison. Reusing the old rows raised old loss by **1.988 nats**. The protection relies on unchanged realized values and fixed read IDs and weights. Zero current gradient alone allows AdamW's prior state to move a row. The clone establishes locality and motivates a matched-capacity comparison. [Read-locality and endpoint decomposition proof](../../scripts/replay_inputs/generated_expert_retention/ExpertReadLocality.lean) · [Compiler and axiom audit](../../results/general_benchmarks_evidence_loss/ld-generated-expert-retention-lean-audit.txt)
+
+
+## LD05/LD12-E048 · Replicate metadata fields on a separate development pair
+
+Use the signed November 29 and December 6, 2025 captures, with endpoints distinct from the first scout. Apply the same published-description selection and the same candidate profiles, GTR revision, lexical scoring and ranking budgets. Exclude every target or sham family from the **193** cases registered for the first block. The resulting **190** authored cases include **36** strict role witnesses. [Sealed replication and replay](../../scripts/replay_inputs/debian_metadata_late_replication/README.md)
+
+The initial preparation stopped before ranking on a duplicate-stanza check. Independent source parsing found **13** and **17** repeats in the two catalogs. All repeated rows had identical normalized synopses and identical allowed metadata fields. First and last selection produced the same frozen projections. A new source lock merged those identical entries while preserving the opaque IDs and the original failure receipt.
+
+At depth 64, hybrid both-date recall rose from **127/190** to **136/190**, with **14** rescues and **five** losses. The strict witness subset improved from **25/36** to **28/36**. Dense rose from **126/190** to **137/190**, and lexical from **101/190** to **106/190**. All verbatim cases passed. At depth 128, augmented hybrid recovered **143/190** (**75.3%**), below the **95%** candidate target.
+
+Cold encoding increased from **52.19 s** to **206.49 s**. Warm batch-64 hybrid median time changed by about **0.2–1.3%** across captures. The gain repeated on a separate development block with the same signed wording source, and the cold cost repeated as well. The study estimates associated-target recall in one additional block. [Replication measurements](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-late-metadata-replication.json)
+
+
+## LD06/LD12-E049 · Qualify six independent source blocks jointly
+
+Lock O01, O05 with Bookworm, O07, P1, P2 and R2 before acquiring 16 additional signed indexes. The blocks use 12 distinct Sid captures and publication dates plus disjoint alternate control envelopes and indexes. Hold each alternate control's selected exact Version constant. Count each coalesced source family once across target, sham and background roles in all blocks. The 16 new objects and their response headers used **175.01 MB** within the **178 MB** cap. All 36 cached or new signed index objects were rehashed before qualification. [Frozen source plan and aggregate verification](../../scripts/replay_inputs/debian_six_joint_source/README.md)
+
+The gate of **43 role pairs and 128 stable background families per block** passed. An independent allocation also achieved the exact balanced maximum of **128 role pairs and 128 background families per block**, or **768 role pairs** across the six blocks, with **2,304 globally distinct** families supporting the witness. Among **262,143** Hall subsets, the two P1 role slots bound the common maximum at half of 256 available families. At fixed background size the uneven aggregate has upper bound **1,028** role pairs. The audit did not optimize the uneven allocation. [Source qualification, Hall certificate and assignment commitments](../../results/general_benchmarks_evidence_loss/ld-debian-six-joint-source-qualification.json)
+
+The wider family join protected **9,266** known fit and development groups from evaluation assignment. It also identified **five** fit–development overlaps across complete observation families. None was a direct role in both phases. If the old fit roster is retained for new tuning, drop all **150** touched development episodes and reseal the remaining **778** across four blocks. The earlier fixed-scope results retain their original estimands. [Family rejoin and count-only impact](../../scripts/replay_inputs/debian_six_joint_source/README.md)
+
+A generated wire-format check reproduced **160** full five-view replays with both same-name alternate codenames represented at fixed input and store sizes. The natural qualification used signed source metadata only. Query wording, candidate coverage, class eligibility and learned outcomes require separate gates. The six blocks are the units of source replication. [Generated typed-wire check](../../results/general_benchmarks_evidence_loss/ld-debian-bookworm-five-view-wire-smoke.json)
+
+## LD09-E003 · Freeze optimizer state at matched expert capacity
+
+Compare five generated arms, each with 32 key rows, 32 value rows and the same two-coordinate cue. Fit a shared cue-only assignment on separate calibration data. The two reserved halves start with their own random rows and each uses 16 of the 32 rows during its phase. Compare exact freeze and masking on old values after the task switch, with an additional no-old-decay sensitivity. The old keys and their state remain fixed in the reserved arms. Include reserved full-width and open full-width reads. [Frozen protocol, outcomes, and exact replay](../../scripts/replay_inputs/generated_reserved_expert_capacity/README.md)
+
+Across six seeds, exact protection preserved old values and saved AdamW state bitwise and reproduced the mask arms' **768** new-task updates. The old parameter steps stayed at **192** under exact freeze and advanced to **320** under a zero-gradient mask. With old weight decay, the mask increased old NLL by **0.02423 nats [0.02274, 0.02594]**. Without old decay, old values still moved about **2.1%** in relative L2 and the NLL effect reversed to **−0.00150 [−0.00164, −0.00137]**. The reserved full-width read also preserved old NLL exactly. The open full-width reader increased old NLL by **0.02479 [0.02217, 0.02756]** with the same exposure and number of stored parameters.
+
+The selector recovered all owners on the held-out opposite-sign layout and **98.14% [94.43, 100.00]** on near-cancellation cues. Under the latter stress, the exact reserved arms retained **97.97%** old answer accuracy and the open full arm **2.88%**. This generated comparison identifies the effect of update isolation under a supplied ownership cue. A separate natural experiment must establish whether suitable ownership information is visible at inference. [Paired outcomes and state checks](../../results/general_benchmarks_evidence_loss/ld-generated-reserved-expert-capacity-summary.json.gz)
+
+
+## LD05/LD13-E050 · Check whether less GPU padding preserves exact rankings
+
+The frozen FP32 GTR pipeline sorts profiles by word count before building candidate embeddings. Tokenizer-length sorting keeps **1,106,545** useful positions and reduces allocated positions from **1,879,576** to **1,113,480** across **37,256** profiles. Candidate build time on Apple Metal dropped from **236.84 to 123.15 seconds** in the first cold pair. The timed region includes tokenization, sort, padding and network execution. [CPU allocation audit and Metal timing protocol](../../scripts/replay_inputs/debian_gtr_token_bucketing/README.md)
+
+Every one of the **652** frozen development requests preserved its top-128 membership under each scorer. The dense and hybrid scorers each changed ordering on **two** requests. The largest embedding-element difference was **2.42 × 10⁻⁷**. The exact-order gate therefore stopped the run before reversed-order timing and rejected adoption. This is cache-build timing on one GPU. It leaves exact incremental reuse under the original numeric shapes as an independent test. [Opaque-input rank comparison](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-token-bucketing-metal.json)
+
+
+## LD05/LD12-E051 · Bound what the shared cue and candidate union can recover
+
+Retain all six archived corpus rankings, crossing synopsis and metadata profiles with lexical, dense and hybrid scores. The top-64-per-list union recovered **131/163** and **143/190** across both dates, at median widths **147** and **155**. At top 128 per list, the union recovered **138/163** and **151/190**, at median widths **293** and **300**. No reranker of those unions can recover the remaining **25** and **39** associated targets. The six-list union at 128 adds just **one** discovery and **three** later cases to the metadata-only union. [Exact archived-rank retrospective](../../scripts/replay_inputs/debian_metadata_cross_block_retrospective/README.md)
+
+Within each panel every target identity is distinct, but the normalized cue has only **70** distinct values among **163** discovery cases and **144** among **190** later cases. A deterministic singleton reader with that cue and a fixed shared candidate bank at each cutoff can correctly assign at most **70/163** and **144/190** associated identities. Lean proves the bounds, their unrestricted panel-oracle sharpness and the exact finite-list generalization. This concerns the observation provided to a reader. Additional episode state or candidate membership can distinguish cases that share the normalized cue. [Six Lean theorems and scope](../../scripts/replay_inputs/normalized_cue_collision_ceiling/README.md)
+
+## LD05/LD12-E052 · Restrict addressing to the entries visible in the writer store
+
+Freeze each episode's signed Sid addresses from its common writer prefill and suffix. Use the same candidate membership in the paired views, with median store widths of **127** and **124**. At depth one, metadata raised BM25 and trigram fusion from **78 to 83 of 163** discovery pairs and **102 to 109 of 190** late pairs. At depth 64, augmented recall reached **158/163** and **181/190**, covering about half of the typical store. Exact typed and verbatim recovered every pair. [Frozen lexical protocol, paired metrics and timings](../../scripts/replay_inputs/debian_store_local_address_scout/README.md)
+
+The writer fixture includes designated role records. The result estimates lexical associated-address recall given that candidate set. Candidate construction can itself expose information about the target, and the score does not measure revision handling or value accuracy. The next check evaluates what membership reveals on cue-matched and symmetrized development episodes. [Independent aggregate verification](../../results/general_benchmarks_evidence_loss/ld-debian-store-local-address-scout.json)

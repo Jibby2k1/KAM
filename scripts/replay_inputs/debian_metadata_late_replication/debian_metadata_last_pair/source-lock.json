@@ -1,0 +1,53 @@
+{
+  "approach": "Secondary naturally authored body wording, with authorship shared with signed package metadata and no independent reviewer claim.",
+  "assets": [
+    {
+      "compressed": {
+        "bytes": 7453928,
+        "sha256": "0874028eed88ab193d563acce1f78080edd7535ce01b424c047ea14f67bde405"
+      },
+      "development_capture": "20251129T000000Z",
+      "effective_capture": "20251128T203152Z",
+      "existing_binary_package_index": {
+        "bytes": 10240276,
+        "sha256": "884101732ae49a79d666d0b2fe316d42e5b8f7e8e0e729fca79802615b8f6759"
+      },
+      "plain": {
+        "bytes": 36913415,
+        "sha256": "bec73d12b34144262d8a5052502849526b24d380b593021c9515b58f5df3d026"
+      },
+      "translation_url": "https://snapshot.debian.org/archive/debian/20251128T203152Z/dists/sid/main/i18n/Translation-en.bz2",
+      "verified_release_sha256": "d91514f2ec30c2379c779558eba6a29622a8e5fcab3f9d18e1777b3974c27328"
+    },
+    {
+      "compressed": {
+        "bytes": 7459476,
+        "sha256": "cac5d604a2b355fbdbdb6760bdf0ac234ca2b2fcd6f749c27b1500e4dea799d9"
+      },
+      "development_capture": "20251206T000000Z",
+      "effective_capture": "20251205T204457Z",
+      "existing_binary_package_index": {
+        "bytes": 10237580,
+        "sha256": "a65b213d92cd4a872d42e774072be1d940ccbf2b773143f5f00fe5d0e049627a"
+      },
+      "plain": {
+        "bytes": 36941032,
+        "sha256": "25f519b6d9a3f0e73aa67711c6b808fd94a8ac22ffa1f2436547b080a91b114d"
+      },
+      "translation_url": "https://snapshot.debian.org/archive/debian/20251205T204457Z/dists/sid/main/i18n/Translation-en.bz2",
+      "verified_release_sha256": "927d21fd59e797d221790509ee879b1c2afb836de447f809bb104c7fec75f105"
+    }
+  ],
+  "compressed_transfer_cap_bytes": 16000000,
+  "network_contract": "Only one HTTPS attempt per exact dated Debian snapshot URL, redirects capped four and restricted to HTTPS ending at snapshot.debian.org, timeout 45 seconds, curl maxfilesize per object's signed size plus terminal exact length and digest check. Failure ends the run. No decoding before both verified.",
+  "plan_sha256": "7c7cc9ba1efa5fcefebeefcec64a17080c76ede594dcc4b4f7bc091420e2a325",
+  "protocol": "kam-ld06-debian-translation-en-source-feasibility-v1",
+  "public_source_release_sha256": "16cea9afecc1c16f0c93b9acaf209192405fb53dca2cd3d0290c6e7a38b0cba9",
+  "reserved_compressed_bytes": 14913404,
+  "roster_source_sha256": "914d1ec6a08f97a5f4d5e6808593db42f9c34d5b51266be30bee617b52653b44",
+  "scope": "last two registered development sid effective captures, main Translation-en plus existing amd64 Packages. No ranking/model or evaluation rows.",
+  "script_sha256": "bbfb90bc0556933042fec005e1b52b76b7f9a14498ef0363168f7dda7d651262",
+  "selector": "source-only first development transition; existing qualified synopsis gate; unique amd64 binary (Package, Description-md5) matched in both translations with identical md5 and signed synopsis first lines. Traverse unchanged body paragraphs in source order; sentence candidate first then complete paragraph fallback. 5\u2013128 normalized tokens; filter literal exact raw/normalized package/source names, binary/source Versions, URLs or email, contains/is contained in the synopsis, token-set Dice >=0.80, trigram Jaccard >=0.90, exact normalized match to any signed synopsis at either endpoint. Use the first qualifying candidate as one alternate. No ranking or manual target review.",
+  "signature_receipt_sha256": "7468cbe4ccc9f142c2a6b1216bef40eaa84820ce2465bb9733a96b6034b69baa",
+  "signed_budget_sha256": "71501e7556ea7880bb360bfe1636b365bdead25cce5bcdc5565633c5e85f30cb"
+}

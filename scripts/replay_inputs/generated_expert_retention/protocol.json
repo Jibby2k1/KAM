@@ -1,0 +1,32 @@
+{
+  "protocol": "kam-ld09-generated-expert-value-versus-route-retention-v1",
+  "status": "Independent generated causal diagnostic with fixed-support positive control. Complete native bank may yield no decisive dominance. No claims about previously fitted transformer checkpoints.",
+  "source_sha256": {"kam/memory/experts.py": "ff5a7c44f84aa18e86caf429431353f4af83dcc0666f62739b15a52be249cef5", "kam/memory/routers.py": "0310d5c59f79f23b1a33c71d2fcbe28d6eb887627d775c44dd750e05a2c92d9b", "kam/memory/interface.py": "f2481d3c121049013aaaba66e3f7af1e8479c7db91d3775392b51c798a382bd3"},
+  "seed": [219901, 219923, 219941, 219971, 219983, 220009],
+  "bootstrap_seed": 220019,
+  "bootstrap_draws": 12000,
+  "generator": {
+    "entropy_prefix": 220037,
+    "stream_ids": {"world": 11, "initial_parameters": 13, "old_train": 19, "new_train": 23, "old_test": 31, "new_test": 37},
+    "topics": 4, "classes": 4, "query_width": 12, "supports": 32, "top_k": 4,
+    "data": "Query consists of an exact one-hot topic in the first four features, a visible regime scalar +1 for old or +0.25 for new, and seven independent zero-mean Gaussian nuisance features with standard deviation 0.25. Each batch has exactly the same topic counts. The old label by topic is an independent random class permutation for each seed. The new label is the same list rotated by a generated nonzero cyclic offset, with all four topics changing correct class. Matched panels differ only in generator stream and declared phase.",
+    "key_init": "Generated centered Gaussian scale 0.16 plus 1.4 on the matched topic feature for all eight candidates per topic and task scalar key coordinate +0.35 for the first 16, -0.35 for the second 16. Initialization is identical across controls. Values use generated centered Gaussian scale 0.03. Float64 CPU with one thread.",
+    "batch_size": 48, "old_updates": 192, "new_updates": 96, "test_rows_per_regime": 1024
+  },
+  "optimizer": {"name": "AdamW", "key_lr": 0.015, "value_lr": 0.05, "betas": [0.9, 0.999], "eps": 1e-8, "weight_decay": 0.0, "foreach": false},
+  "routing_temperature": 0.5,
+  "new_measure_steps": [0, 4, 16, 32, 64, 96],
+  "arms": {
+    "native": "Use the repository ExactTopKRouter and VectorExperts throughout both phases. Copy the same old weights and both AdamW states to four independent continuations: all-learn, values-only (keys fixed), routes-only (values fixed), and zero-current-gradient (both groups receive zero gradients, with old moments retained). Exposure is identical to each new-phase optimization arm. Old and new targets from matched held-out generated rows.",
+    "dense": "Same initial parameter table, stream, exposure, temperature and optimizer, using all 32 exact normalized weights and VectorExperts in training and evaluation. Each continuation measures forgetting from its own old-phase endpoint.",
+    "fixed_support": "Old-fit reads exactly the prespecified first four candidates for each visible topic, with respective fixed weights [0.4,0.3,0.2,0.1]. At boundary clone those 16 trained value rows into the other 16 reserved rows in both arms and start a fresh equal value optimizer. New labels, ordering, weights and initial row contents are identical. One arm reads the first 16 rows for the new task, the other reads the corresponding clone IDs. Old evaluations always read the original rows. Require exact new logits at every step, equal new-facing learned value tensors and updates under the row swap, and zero drift of old logits in the disjoint arm. Fixed router keys are identical and unused by this control. All reads use the same VectorExperts contraction. Weight decay is zero so rows never selected by either phase's optimizer and with zero saved moments cannot drift. This is a positive-control manipulation, distinct from natural native overlap."
+  },
+  "analysis": {
+    "primary_endpoint": "Native top-four old held-out mean cross entropy at new update 96, nats. With the two router maps and value banks at the old/start and final states swapped independently, compute F=L11-L00, value=(L01-L00+L11-L10)/2, routing=(L10-L00+L11-L01)/2. The sum must recover F to 1e-12. Report two-factor interaction L11-L10-L01+L00. Retain paired absolute endpoint, per-seed contrasts and deterministic paired-seed 95% percentile interval. Report dense own-boundary retention, new scores and compute counts as secondary.",
+    "fixed_endpoint_controls": "R0 uses the entire old map and weights. Fixed IDs with final routing scores recompute normalized weights only over the exact old IDs from these same inputs, with final values. Compare R1 to fixed old-ID reweighting for the support membership effect along that stated path, and compare fixed-ID reweighting to R0 for the within-ID score effect with final values. Report membership and ordering changes, row-mass overlap and support update magnitudes. Train-time frozen modules and zero-current-gradient outcomes are separate causal trajectories and need not equal endpoint swap effects.",
+    "calculation": "Two-sided 95% percentile interval resampling six independent paired model/generator seeds, 12,000 draws shared across contrasts. No query-level pseudo-replication. Publish all six estimates, artifact commitments, counts and checks. Test outcomes examined only after freezing sources, all panels, metric and analysis rules; no learning-rate or other lookahead tuning.",
+    "acquisition_gate": "All six native and dense matched phase-A old fits must reach at least 95% held-out accuracy and <=0.25 nats. New all-learn native and dense endpoint should reach >=95% and <=0.50 nats on their new test, and the fixed-support shared/disjoint arms must have old start <=0.25 and terminal new <=0.50 nats. Report a blocker for the affected inference if acquisition fails.",
+    "positive_control_gate": "Exact new and disjoint old trajectory parity as above, identity controls match exact forward, all six paired shared-minus-disjoint old NLL increases are positive, mean >=0.20 nats and paired 95% lower >0.",
+    "native_dominance_gate": "Only declare generated native value or routing dominance if native mean forgetting is positive with lower 95% interval >0, mean value-minus-route magnitude >=0.10 nats with paired interval strictly on that sign and at least five of six paired seeds agree, and the acquisition plus positive-control gates pass. Report otherwise as no decisive decomposition dominance. Report full-read trajectory as an exposure-matched read control only."
+  }
+}

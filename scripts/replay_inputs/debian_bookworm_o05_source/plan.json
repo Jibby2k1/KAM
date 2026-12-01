@@ -1,0 +1,82 @@
+{
+  "authority_control_inrelease_sha256": "b5c149281c1fe8ff18b1385d9fcbc3bc6663f33f0baa027de49c48da73b5ea7f",
+  "authority_receipt_sha256": "c47b8166a3a2747e35b8f175a112a3ef6e7d060ccd9b82fc4efb7daf05b0d173",
+  "auxiliary": {
+    "exclusions": "All registered fit/development observation families, all old registered evaluation role families, actual O01/O07 retained witness groups, and all primary O05 witness roles, mapped under updated coalescing.",
+    "requirement": "One O05 block only. Count distinct allowable stable coalesced families, before any description or query construction.",
+    "stable_candidates": "Source families with at least one exact identical admitted Sid typed key+Version+Source at both dates, or with at least one exact admitted stable Bookworm typed key in the unchanged signed alternate indexes."
+  },
+  "board_scope": "Source-only O05 early stop. No outcome/synopsis/model rows, training, additional captures, or later catalog acquisition.",
+  "fixed_effective_archive_endpoints": [
+    "20260403T203237Z",
+    "20260410T202910Z"
+  ],
+  "index_content_pins": {
+    "main/binary-amd64/Packages.xz": {
+      "bytes": 8791704,
+      "sha256": "74ba52142a25572b51596f22e6652dbcdd59ce29477e91f0bfdd491e1ecd046f"
+    },
+    "main/source/Sources.xz": {
+      "bytes": 9495376,
+      "sha256": "239b89174b520803ca0ad432d1aff05748f7728eb0a35c1c2f22c32171c31bd6"
+    }
+  },
+  "matching": {
+    "alternate_control": "Admitted unique actual-amd64 tuple keys with independently reproduced exact Version and an exact (Source, Source Version) row in both unchanged signed Bookworm index identities. For an eligible target, same binary package and coalesced source group; exact Bookworm Version differs from both Sid versions.",
+    "exact_witness": "Let T be eligible target families and D all allowable genuine Sid changed families (T subset of D). Walk sorted T against sorted D minus T, then pair remaining T consecutively. The count must equal min(|T|, floor(|D|/2)).",
+    "exclusions": "Reconstruct and protect both registered observed fit/development family sets. Also preserve all actual endpoints of the previously committed O01/O07 role witness, then recoalesce all exclusions after processing Bookworm Sources. No old role relabeling.",
+    "future_later_blocks": "No claims about role nonreuse in the three unopened later blocks.",
+    "sensitivity": "Also report earliest local capacity with registered fit/development exclusions only.",
+    "sham": "Any genuine changed Sid address in the same O05 block from a coalesced family different from its target. Every source family appears at most once across both roles.",
+    "sid_changed": "Both signed endpoints admit exact main amd64 binary Version with an identical Source package and different Version."
+  },
+  "original_registered_evaluation_edge": 5,
+  "original_registered_fixed_edges": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11
+  ],
+  "original_requested_imports": [
+    "20260404T000000Z",
+    "20260411T000000Z"
+  ],
+  "protocol": "kam-ld-debian-bookworm-o05-source-qualification-v1",
+  "readiness": {
+    "both_required": true,
+    "minimum_role_disjoint_cases": 43,
+    "minimum_stable_background_families": 128,
+    "stop_on_failure": true
+  },
+  "retained_prior_witness_edges": [
+    1,
+    7
+  ],
+  "retained_witness_expected_groups_before_recoalescing": 462,
+  "signed_cache_pins": {
+    "original_main_plan": "7c7cc9ba1efa5fcefebeefcec64a17080c76ede594dcc4b4f7bc091420e2a325",
+    "original_main_source_receipt": "d07a304c808494426a7cbff977fcbe0f8c5fd5d868b9821914b4e2ee9c84f567",
+    "original_materialization_receipt": "2bb581635961ff9b0a27567462176d24683c14785fd8b3011c5af1300ece2289",
+    "original_parser_source": "c2172d32e7b7469185bddf825a1db12fa919f44fb0b264b7949486e83c7e3f61",
+    "original_signed_index_inventory": "71501e7556ea7880bb360bfe1636b365bdead25cce5bcdc5565633c5e85f30cb",
+    "prior_six_edge_roles_receipt": "5a99f1684eeb6701001a5c47d460a8080c94cc27f152feaa4a85f7c3f67eabc5",
+    "prior_six_edge_roles_source": "15cb390acaad851aaf58c3dae0192029f603b9cbfb7b4302ec43be0909ecefa0"
+  },
+  "transfer_policy": {
+    "codename": "bookworm",
+    "hard_http_response_header_and_body_cap_bytes": 19000000,
+    "host": "snapshot.debian.org",
+    "only_paths": [
+      "main/binary-amd64/Packages.xz",
+      "main/source/Sources.xz"
+    ],
+    "per_response_header_cap_bytes": 16000,
+    "prefix_capture": "20260403T203237Z",
+    "redirects": "Optional once per object to same HTTPS publisher and exact content-addressed name.",
+    "requests_maximum": 4,
+    "retries": 0,
+    "signed_body_bytes": 18287080
+  }
+}
