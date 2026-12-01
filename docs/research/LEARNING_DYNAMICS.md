@@ -40,25 +40,25 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 
 | ID | Status | Current evidence or decision |
 |---|---|---|
-| LD00 | Instrumentation passed, arithmetic match submitted | Repository inventory and exact reload passed. A fresh comparison separates estimated training arithmetic from equal token exposure. |
+| LD00 | Instrumentation and estimated-arithmetic comparison complete | The arithmetic-matched association gap spans zero. The bank's optimizer loop took longer at the matched arithmetic budget. |
 | LD01 | Four-skill acquisition test complete | Learned-bank association missed the transfer gate. All four decoders learned short delayed copy and lost it under a longer context. |
 | LD02 | Stationary and four-skill causal replays complete | Predictive directions affected delayed copy in both architectures. Matching perturbation size across models preserved the effect and reversed the relative ordering at aligned width 80. |
 | LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
 | LD04 | Two position-only transfer rescues passed | Aligning phase restored Markov count behavior and delayed copy. A matched mixed-skill positional refit tests prospective transfer. |
 | LD05 | Span audit complete, Q/K factorial submitted | The active value span retained 15–23% of a linear reference's energy. The new factorial crosses projected Q/K activation and score normalization. |
-| LD06 | Rank and causal checks complete | A matched local linear map recovered the diagnostic gap. Rank eight passed the 512-token loss guardrail. |
-| LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
+| LD06 | Rank and four-skill causal checks complete | Task routing differentiated, while preferred-support deletion and bank disabling changed association loss little. |
+| LD07 | Gate intervention complete, routing warm-up submitted | Earlier gates restored first-step learning and missed the proficiency threshold. The next trial separates route width from bank learning rate. |
 | LD08 | Exact small probe complete | Held-out perturbations along predictive-Fisher directions exceeded those along covariance directions in both readers. |
-| LD09 | One-step comparison complete, sequential comparison submitted | The earlier estimate missed the one-step gate. A batch-permutation comparison measures realized old-skill forgetting. |
+| LD09 | One-step and sequential comparisons complete | Learned-bank old-skill loss increased slightly more under blocked training. The proposed forgetting advantage missed. |
 | LD10 | Local diagnostic complete | Validated Hessian and generalized Gauss–Newton actions at initialization and after fitting. |
-| LD11 | Positional and ordering comparisons submitted | Previous phase controls isolated context effects. The new curriculum control changes order while fixing the complete batch multiset. |
+| LD11 | Ordering comparison complete, positional refits ongoing | Replay reduced in-width loss for both readers and increased the average longer-context loss. |
 | LD12 | Natural transfer, full-history and prequential controls complete | Learned record heads miss on some known-address queries. Exact typed lookup recovered every tested case. A separate panel is reserved for unresolved addresses. |
 | LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
 
 | Experiment | Run identity | Decision |
 |---|---|---|
 | LD00-E001 | Local CPU and HPG 53579047 | Six unit fixtures and GPU exact training/checkpoint controls passed. |
-| LD00-E002 | HPG 53617329 | Fresh arithmetic-matched three-seed comparison submitted. |
+| LD00-E002 | HPG 53617329 | Complete. Matched arithmetic leaves an inconclusive association gap and a measured training-time disadvantage. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -69,7 +69,9 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD04/LD11-E003 | HPG 53616463 | Fresh positional refit and reference evaluation queued. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
-| LD09/LD11-E004 | HPG 53616767 and 53616768 | Identical-batch order and replay controls submitted on two non-Bala allocations. |
+| LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
+| LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
+| LD07-E003 | HPG 53618197 | Route-width and bank-learning-rate factorial submitted. |
 | LD05-E008 | HPG 53617166 and 53617167 | Matched Q/K activation, normalization and kernel factorial submitted. |
 | LD04-E003 | HPG 53583373 and 53583374 | Complete. Both readers improved from exact posterior training and missed the 128-token advancement gate. |
 | LD08-E001 | HPG 53583941 and 53583942 | Complete. The held-out Fisher sensitivity comparison passed. |
@@ -737,18 +739,18 @@ Refit the widened control and learned bank with random absolute translations per
 
 | ID | Evidence still needed for the broader claim |
 |---|---|
-| LD00 | Separate equal-FLOP and equal-token controls. Add product-key and sparse MLP comparators before claims specific to persistent routing. |
+| LD00 | Verify arithmetic estimates against a profiler and add product-key and sparse MLP comparators before broad persistent-routing claims. |
 | LD01 | Extend the transition, copy, association and composition battery with a hidden-regime and a regression task. Confirm acquisition against a separate compute budget. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Resolve the effect of additional scale or optimization at fixed modular pair coverage. Existing coverage results apply to the tested modular task. |
 | LD04 | Read the prospective positional refits at 48, 80 and 112. Check whether any improvement is shared across readers and survives fresh data. |
 | LD05 | Cross Q/K normalization, nonlinear maps and kernel temperature in a matched memory head. Measure Jacobian spectra and intervene on the learned nonlinear directions. |
-| LD06 | Extend task-conditional usage and causal deletion to the new four-skill checkpoints. Test support count and selection width at matched compute. |
-| LD07 | Compare a dense-to-sparse schedule and a memory-specific step size with the existing controlled gate initializations. |
+| LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
+| LD07 | Read the dense-to-sparse and bank-step-size factorial. Compare with controlled gate initializations if either treatment improves utility. |
 | LD08 | Extend the validated local Fisher experiment to query geometry and the new skill bank. Relate directional changes to independently measured behavior. |
-| LD09 | Run sequential task order and replay controls. Estimate realized forgetting with optimizer-state clones alongside the existing one-step effects. |
+| LD09 | Extend the completed sequential replay to an independent task family. Separate optimizer-state changes from persistent routing. |
 | LD10 | Compare optimizers at fixed tuning effort and validate routing-sensitive curvature across the new checkpoints. |
-| LD11 | Vary the order of the same four-skill training multiset. Keep exposure and objective fixed while testing order, interference and transfer. |
+| LD11 | Confirm the same-multiset ordering effect with native positional transfer. Evaluate the architecture-by-order interaction on an independent task family. |
 | LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
 | LD13 | Assemble a claim table with decision thresholds, seed sensitivity, raw reproductions and independent confirmations. Keep explanatory diagnoses separate from standard benchmark claims. |
 
@@ -760,6 +762,17 @@ Build 1,024 homogeneous 64-example batches per skill in each of four new seed pa
 
 Require a **0.02-nat** macro loss improvement for replay relative to blocked order on fresh 48-token test rows, with a paired upper interval below zero and a favorable change in at least three of four seeds. Score final per-skill generalization at width 80. The forgetting comparison uses the three pre-final skills in each blocked schedule and measures development NLL at the end of its phase and again at the end of training. Evaluate learned bank minus widened decoder on this difference, with the same practical threshold and sign requirement. [Locked orders and outcomes contract](../../results/general_benchmarks_evidence_loss/ld-mixed-ordering-manifest.json) · [Training](../../scripts/kam_mixed_ordering.py) · [Paired analysis](../../scripts/summarize_kam_mixed_ordering.py)
 
+### The batch order matters for both architectures
+
+| Change versus blocked training | Learned-bank NLL change | Widened-decoder NLL change |
+|---|---:|---:|
+| Replay at width 48 | −0.7375 [−0.7684, −0.7061] | −0.6754 [−0.7091, −0.6418] |
+| Round-robin at width 48 | −1.1029 [−1.1317, −1.0745] | −1.1651 [−1.1938, −1.1360] |
+| Shuffled at width 48 | −1.2299 [−1.2593, −1.2014] | −1.0535 [−1.0831, −1.0230] |
+| Replay at width 80 | +0.0988 [+0.0684, +0.1295] | +0.0601 [+0.0273, +0.0928] |
+
+Replay passed within width 48 in both architectures, with improvement in three of four bank seeds and all four widened seeds. Average loss increased at width 80. Under the blocked schedule, old-skill loss increased **1.5167 nats** from its own phase end for the bank and **1.4564** for the widened control. The between-model difference was **+0.0603**, with a paired interval **+0.0314 to +0.0892**. The proposed bank protection missed. The intervals resample held-out episodes conditional on four fitted seed pairs. The corresponding reverse-order difference spanned zero. [Ordering, forgetting and training time](../../results/general_benchmarks_evidence_loss/ld-mixed-ordering-summary.json) · [HPG receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-ordering-scheduling.txt)
+
 ## LD05-E008 · Cross nonlinear projections with score normalization
 
 Insert two learned 48-by-48 affine maps in each bank, initializing them identically to the identity. Apply either an identity activation or twice SiLU independently after the query map and the key map. Cross these four activation settings with unnormalized dot, normalized dot scaled by square root of dimension, and raw negative squared distance divided by two. Unit dot and half squared distance differ by a constant in exact arithmetic. Use one fitted normalized kernel for that equivalence. Train a separate widened decoder at the same stored-parameter budget. All cells use 4,096 updates, the same labels per seed, three fresh seeds, and 512 independent test examples per skill and width.
@@ -769,3 +782,15 @@ The primary comparison is both nonlinear maps versus both affine maps under norm
 ## LD00-E002 · Match estimated arithmetic separately from token exposure
 
 Count matrix multiply-adds for QKV and output projections, causal score/value products, the three feed-forward projections, vocabulary projection, all-support bank scoring, and top-four value contraction. Use two FLOPs per multiply-add and the corresponding forward plus two backward contractions. Under triangular causal pair counting, the learned bank uses **1.232 billion** estimated FLOPs per step and the widened decoder **1.279 billion**. Matching the bank's 4,096 updates takes **3,943** updates of the widened decoder. Replay exactly the first 3,943 original batches in a new widened fit and evaluate both full checkpoints and the arithmetic-matched control on fresh rows. Also report full-pair sensitivity and measured L4 time. The arithmetic model excludes optimizer, normalization, activation, weight movement, and routing comparison and gather work. [Arithmetic ledger and heldout hash](../../results/general_benchmarks_evidence_loss/ld-mixed-arithmetic-manifest.json) · [Matched fitting and replay](../../scripts/kam_mixed_arithmetic_match.py)
+
+The 4,096-step bank recovered **38.54%** of fresh width-80 associations. The widened decoder recovered **37.70%** at 3,943 arithmetic-matched updates and **41.47%** at equal label exposure. The respective bank-minus-decoder gaps were **+0.85 points [−1.37, +3.06]** and **−2.93 [−4.88, −0.91]**. The matched update budgets were within **0.001%** under the triangular estimate and within **0.24%** under the full-pair sensitivity. The widened optimizer loop took **9.05–9.34 seconds** at the arithmetic-matched budget, versus **14.58–16.01 seconds** from the published L4 bank training receipts. The arithmetic estimate is a separate resource axis from measured time. [Fresh matched scores and budgets](../../results/general_benchmarks_evidence_loss/ld-mixed-arithmetic-summary.json) · [HPG receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-arithmetic-scheduling.txt)
+
+## LD06-E009 · Separate support specialization from causal utility
+
+Replay both fixed- and learned-bank checkpoints at initialization, step 1,024 and step 4,096. Record the exact top-four assignments and routing weight mass at the last query token on a fresh development panel. Track zero-visit supports, effective support counts, routing entropy, the fourth-versus-fifth margin and weight movement. At each final fit, delete the four development-most-used supports per layer for each skill and compare with four equally sized random support deletions. Also disable the whole bank by setting the residual gates to zero. Measure all interventions on a separate 512-episode test panel per skill.
+
+In the second layer, mean between-skill routing-weight Jensen–Shannon divergence grew from **0.1220 to 0.3862 nats** for the learned bank and from **0.1220 to 0.3244** for the fixed bank. Learned key movement averaged **0.42–0.63** in L2 across layers and seeds. Fixed keys had zero motion. On held-out association, deleting frequently assigned supports increased learned-bank loss by **0.00064 nats** versus random deletion, paired interval **−0.00034 to +0.00161**. Disabling the bank changed it by **+0.00041 [−0.00006, +0.00087]**. Task-dependent routing and key movement appeared even though these causal effects were small. [Routing and interventions](../../results/general_benchmarks_evidence_loss/ld-mixed-support-use-summary.json) · [Replay code](../../scripts/audit_kam_mixed_support_use.py)
+
+## LD07-E003 · Test route warm-up and bank-specific learning rate
+
+Cross a constant top-four bank with a staged route width of 32, 16, eight and four at updates 0, 384, 768 and 1,024. Independently compare the base learning rate with a threefold multiplier for bank values and keys. Keep the backbone and gate learning rates fixed. Use the same batch order, initialization and supervised exposure in every cell. Test every fit at top four and measure loss again with both bank gates disabled. Require a **0.005-nat** increase in the association NLL effect of disabling the annealed bank, a positive lower paired bound and positive direction in at least two seeds, while retaining native accuracy within the one-point noninferiority margin. Record key and value gradient support and the extra training cost. [Frozen design](../../results/general_benchmarks_evidence_loss/ld-mixed-sparse-warmup-manifest.json) · [Implementation](../../scripts/kam_mixed_sparse_warmup.py)
