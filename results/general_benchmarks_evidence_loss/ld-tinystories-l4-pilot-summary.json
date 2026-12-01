@@ -1,0 +1,81 @@
+{
+  "gpu": "NVIDIA L4",
+  "manifest_sha256": "744d634a8de338a00ed36aaad76d022ad403eb2e5d94bb7b8abb7ce0fbc8717d",
+  "median_across_seeds": {
+    "T-KAM-F": {
+      "median_wall_labels_per_second": 8869.76827892665,
+      "projected_10M_fit_loop_seconds": 1127.4684620295593,
+      "timed_peak_allocated_bytes": 331394048,
+      "timed_peak_reserved_bytes": 375390208
+    },
+    "T-WIDE": {
+      "median_wall_labels_per_second": 203706.88764055603,
+      "projected_10M_fit_loop_seconds": 49.092026861879276,
+      "timed_peak_allocated_bytes": 390794752,
+      "timed_peak_reserved_bytes": 459276288
+    }
+  },
+  "protocol": "kam-ld01-tinystories-throughput-pilot-v1-summary",
+  "raw_sha256": {
+    "throughput-cuda-118031": "7f37f7d84fee9cd1f7dc11bcd9cb38bf2fa7b70c4b0d89dd1efe160be5f91477",
+    "throughput-cuda-118057": "533aa052f34591281e90e846ef5e6132a52ecf15bddfc4176cacb45c6f6e44ac",
+    "throughput-cuda-118061": "b093f92e9aa144128b09b5e2c8f4105775d1f69df8361bcadfcb88636bc5cec5"
+  },
+  "scope": "resident BF16-autocast matched byte training, three measurement blocks per arm; excludes holdout scoring and checkpoint writing",
+  "seed_cells": {
+    "118031": {
+      "T-KAM-F": {
+        "median_wall_labels_per_second": 8869.76827892665,
+        "projected_10M_fit_loop_seconds": 1127.4684620295593,
+        "timed_peak_allocated_bytes": 331394048,
+        "timed_peak_reserved_bytes": 375390208
+      },
+      "T-WIDE": {
+        "median_wall_labels_per_second": 203706.88764055603,
+        "projected_10M_fit_loop_seconds": 49.092026861879276,
+        "timed_peak_allocated_bytes": 390794752,
+        "timed_peak_reserved_bytes": 459276288
+      },
+      "architecture_order": [
+        "T-KAM-F",
+        "T-WIDE"
+      ]
+    },
+    "118057": {
+      "T-KAM-F": {
+        "median_wall_labels_per_second": 8757.687837400083,
+        "projected_10M_fit_loop_seconds": 1141.8977458060253,
+        "timed_peak_allocated_bytes": 327199744,
+        "timed_peak_reserved_bytes": 394264576
+      },
+      "T-WIDE": {
+        "median_wall_labels_per_second": 202449.81122984373,
+        "projected_10M_fit_loop_seconds": 49.39685514770099,
+        "timed_peak_allocated_bytes": 388828672,
+        "timed_peak_reserved_bytes": 463470592
+      },
+      "architecture_order": [
+        "T-WIDE",
+        "T-KAM-F"
+      ]
+    },
+    "118061": {
+      "T-KAM-F": {
+        "median_wall_labels_per_second": 9202.741372149858,
+        "projected_10M_fit_loop_seconds": 1086.674458793772,
+        "timed_peak_allocated_bytes": 331394048,
+        "timed_peak_reserved_bytes": 375390208
+      },
+      "T-WIDE": {
+        "median_wall_labels_per_second": 209432.7284822796,
+        "projected_10M_fit_loop_seconds": 47.74986255716067,
+        "timed_peak_allocated_bytes": 390794752,
+        "timed_peak_reserved_bytes": 459276288
+      },
+      "architecture_order": [
+        "T-KAM-F",
+        "T-WIDE"
+      ]
+    }
+  }
+}
