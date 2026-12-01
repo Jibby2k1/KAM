@@ -1,0 +1,132 @@
+{
+  "action": "smoke",
+  "compiler_version": "c++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+  "cpu_model": "AMD EPYC 75F3 32-Core Processor",
+  "cpu_topology": [
+    {
+      "core": 0,
+      "cpu": 0,
+      "numa": [
+        0
+      ],
+      "smt_siblings": "0",
+      "socket": 0
+    },
+    {
+      "core": 1,
+      "cpu": 1,
+      "numa": [
+        0
+      ],
+      "smt_siblings": "1",
+      "socket": 0
+    }
+  ],
+  "exclusive_node": false,
+  "manifest_sha256": "93b8be548bdd647c6a78d3840b1b9214b0e1681a1ea23e83197b6f778393ff15",
+  "node": "login11.ufhpc",
+  "rows": {
+    "1t-170933": {
+      "affinity_after_audit": {
+        "process_cpus": [
+          0
+        ],
+        "thread_masks": [
+          {
+            "count": 1,
+            "cpus": [
+              0
+            ]
+          }
+        ]
+      },
+      "affinity_before_import": {
+        "process_cpus": [
+          0
+        ],
+        "thread_masks": [
+          {
+            "count": 1,
+            "cpus": [
+              0
+            ]
+          }
+        ]
+      },
+      "audit_guard_dispatch": {
+        "specialized": 4
+      },
+      "audit_updates": 4,
+      "guard_edge_fixture": {
+        "layout fallback": 2,
+        "nonfinite fallback": 1,
+        "specialized": 1,
+        "tie fallback": 1
+      },
+      "interop_thread_count": 1,
+      "intraop_thread_count": 1,
+      "runtime": {
+        "numpy": "2.3.2",
+        "python": "3.13.5",
+        "torch": "2.8.0+cu128"
+      },
+      "seed": 170933,
+      "stepwise_bitwise_checks_vs_native": 8,
+      "thread_count": 1
+    },
+    "2t-170933": {
+      "affinity_after_audit": {
+        "process_cpus": [
+          0,
+          1
+        ],
+        "thread_masks": [
+          {
+            "count": 3,
+            "cpus": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "affinity_before_import": {
+        "process_cpus": [
+          0,
+          1
+        ],
+        "thread_masks": [
+          {
+            "count": 1,
+            "cpus": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "audit_guard_dispatch": {
+        "specialized": 4
+      },
+      "audit_updates": 4,
+      "guard_edge_fixture": {
+        "layout fallback": 2,
+        "nonfinite fallback": 1,
+        "specialized": 1,
+        "tie fallback": 1
+      },
+      "interop_thread_count": 1,
+      "intraop_thread_count": 2,
+      "runtime": {
+        "numpy": "2.3.2",
+        "python": "3.13.5",
+        "torch": "2.8.0+cu128"
+      },
+      "seed": 170933,
+      "stepwise_bitwise_checks_vs_native": 8,
+      "thread_count": 2
+    }
+  },
+  "selector_binary_sha256": "b71a9455e58e0118b9dda51cd7490d2ad9e987566ce58433dec0d6a90e778acb",
+  "slurm_job_id": null
+}

@@ -1,0 +1,41 @@
+{
+  "account": "uf-sps",
+  "allocated": {
+    "CPUs": 2,
+    "GPUs": 0,
+    "memory": "3G",
+    "nodes": 1
+  },
+  "cpu_topology": [
+    {
+      "core": 91,
+      "cpu": 67,
+      "numa": [
+        2
+      ],
+      "socket": 0
+    },
+    {
+      "core": 46,
+      "cpu": 86,
+      "numa": [
+        3
+      ],
+      "socket": 0
+    }
+  ],
+  "elapsed": "00:00:02",
+  "exit_code": "1:0",
+  "failure_stage": "controller admission before starting any worker, importing model, or timing",
+  "gate": "two different physical cores on the same socket and NUMA domain",
+  "job_id": "53643186",
+  "manifest_sha256": "93b8be548bdd647c6a78d3840b1b9214b0e1681a1ea23e83197b6f778393ff15",
+  "node": "c1105a-s5",
+  "partition": "hpg-turin",
+  "retry_job_id": "53643461",
+  "retry_scheduler_only_changes": [
+    "--nodelist=c0606a-s21",
+    "--distribution=block:block:block"
+  ],
+  "state": "FAILED"
+}

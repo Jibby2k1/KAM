@@ -1,0 +1,61 @@
+{
+  "affinity": "One thread uses the lowest allocated logical CPU. Two threads use both. Require two distinct physical cores in one socket and NUMA domain. Inter-op pool is 1 and intra-op pool is 1 or 2. Verify process and threads before import, after audit and after timing. Node is shared.",
+  "allocation": {
+    "account": "uf-sps",
+    "cpus_per_task": 2,
+    "gpu_count": 0,
+    "memory_gib": 3,
+    "nodes": 1,
+    "partition": "hpg-turin",
+    "tasks": 1,
+    "threads_per_core": 1,
+    "wall_limit_s": 300
+  },
+  "arms": [
+    "native",
+    "guarded",
+    "known_indices"
+  ],
+  "balanced_trials": 12,
+  "controls": "Same model and AdamW initialization per seed within each thread count. Native torch.topk, public guarded materialized FP32 C++ top four, and precomputed native IDs using ordinary score production and gather/adjoint. Stepwise bitwise native comparisons include routes, logits, NLL, all branch gradients, model and optimizer tensors. Each timed arm must match final audited model and optimizer state bitwise.",
+  "cpp_flags": [
+    "-O3",
+    "-std=c++17",
+    "-shared",
+    "-fPIC"
+  ],
+  "generated_byte_hashes": {
+    "170933": "5ebaa9cd5195b84d65649195468ea854328f7946f2d628c592c088b1722f0997",
+    "170941": "f01a38d72f21fe5d9f4a226645fdc46c343672a9c53089bbd8ef14e157c5aeb7",
+    "170947": "b55bbfe283de13faa75db4ba012e0db67df6d90f8d17ca334ac6c1e0146b7495",
+    "170953": "7852e1827d0eb72ba00827efeb04a1557441c025e0c04c487ad2ec1152dc70f1",
+    "170957": "66a808faeebcd8e499281cfa35923b6bb39ea8a2a73bc31d7d40c5fac1c714a2"
+  },
+  "input_recipe": "NumPy PCG64 default_rng integer bytes [0,256), 96 rows of width 129, uint8. Frozen freshly initialized decoder per seed, 8 \u00d7 128 routes, width 64 and top four.",
+  "jitter_rule": "For each fresh seed, median paired wall saving versus native strictly greater than twice the median absolute deviation of paired savings with at least 9 of 12 positive paired blocks. Confirm two-thread arm only if all four seeds pass. Separately report whether all four also reach the practical floor. No timing interpretation if interrupted or if any exact-state/affinity gate fails.",
+  "practical_floor_fraction": 0.05,
+  "protocol": "kam-generated-three-arm-top-four-oracle-x86-v1",
+  "runtime": {
+    "numpy": "2.3.2",
+    "python": "3.13.5",
+    "torch": "2.8.0+cu128"
+  },
+  "scope": "One CPU generation and one software stack. Primary is two-thread known-index oracle; guarded implementation and one-thread results are controls. A failed rule leaves the ceiling unresolved. Node sharing is recorded and not eliminated. Oracle is diagnostic and cannot be deployed. No language or benchmark quality conclusion.",
+  "seeds": [
+    170941,
+    170947,
+    170953,
+    170957
+  ],
+  "smoke_seed": 170933,
+  "smoke_updates": 4,
+  "source_lock_sha256": "6f6537bdc5a45e8f97ec77a1a414a237af620cc8c5d517b882811fbbefeb35d7",
+  "source_repository_commit": "8a8556849c5ab2edd3789c9792c02b2cf25aa1d1",
+  "threads": [
+    1,
+    2
+  ],
+  "timed_updates": 64,
+  "timing": "All six arm orders twice per seed \u00d7 threads. Rotate by seed and thread count, alternating which thread count runs first. Time only final 64 integrated fit updates after 12 warmups. Record monotonic wall and process CPU time. Hashes, route audit, compilation, and final-state checking are outside intervals.",
+  "warmup_updates": 12
+}
