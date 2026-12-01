@@ -1,0 +1,39 @@
+{
+  "fit_seeds": [
+    188173,
+    188179,
+    188189
+  ],
+  "paired_resampling_order": "Canonical sorted histogram of joint integer delta vectors across fits; no row identity is required to replay the paired bootstrap.",
+  "preregistration_sha256": "fbe1896e1a057cfa13bba6fdfdc5ee870c2b2ecc1d80b0638533b8929a06d7e2",
+  "primary_present_payload_exact_rule": "Sign-test the 16 payload logits on oracle-present rows independent of the separate presence logit.",
+  "prior_package_tree": {
+    "git_commit": "71f5234a4bc920328982d66a2d8643c3e5cad08d",
+    "git_tree": "c8c6ece78e59dcbe224128b57c662da5c2c45029",
+    "subtree": "kam"
+  },
+  "protocol": "kam-generated-revision-slot-copy-heldout-v1",
+  "registered_sources_sha256": {
+    "results/general_benchmarks_evidence_loss/ld-generated-revision-retained-holdout-protocol.json": "3941ccae477da3892fad5ecfa939b5d611f2a37dc5ae6e827cff10b1f1ca6eae",
+    "results/general_benchmarks_evidence_loss/ld-generated-revision-slot-copy-development-fixture.json": "3e8b2d0c96f8dbef188af5d0ac81d08a590db12894ae7eb20a61304a6e73a297",
+    "scripts/replay_inputs/generated_revision_slot_copy/development_fixture.py": "2dd1b8f5ec80659b28eb939f966f834b944f40a5c22839f988298b69251eefcd",
+    "scripts/replay_inputs/generated_revision_slot_copy/splits.json": "1cdda166ae4b274a6cd0592f8b8df1312ab2cea374fa6acc682c022b298dcc51",
+    "scripts/replay_inputs/persistent_revision_generated/revision_smoke.py": "88985487d49713af170a22ec4b9cc9d49bdf88e4c61f0cfa205f46fb4c82dffa"
+  },
+  "runner_sha256": "00b84494e4f1fbd6d28f11eb27a6471e4b3cf5eda720772fa23d50cc92aa99ff",
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "system": "Darwin",
+    "torch": "2.10.0",
+    "torch_threads": 1
+  },
+  "scoring_source": "Exact packed bytes, fixed last checkpoint, authenticated 9-fit seal.",
+  "steps": 256,
+  "trained_components": [
+    "router",
+    "isolated_bits",
+    "full_context"
+  ]
+}

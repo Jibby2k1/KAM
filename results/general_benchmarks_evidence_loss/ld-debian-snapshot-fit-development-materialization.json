@@ -1,0 +1,118 @@
+{
+  "independent_readback": {
+    "cohorts": {
+      "development": {
+        "independent_readback_cases": 928,
+        "independent_typed_memory_replay_views": 4640,
+        "maximum_observed_version_ascii_bytes": 44,
+        "maximum_unpadded_intervention_ascii_bytes": 104
+      },
+      "fit": {
+        "independent_readback_cases": 558,
+        "independent_typed_memory_replay_views": 2790,
+        "maximum_observed_version_ascii_bytes": 52,
+        "maximum_unpadded_intervention_ascii_bytes": 102
+      }
+    },
+    "materialization_receipt_sha256": "6fbe7545a1c9eaf2863a1f78e989f04e0bf09850e54af5b06e90d7799af5bf9e",
+    "protocol": "kam-ld06-debian-main-materialization-readback-v1",
+    "readback_script_sha256": "157cc3be78d9472a4b99da0a14ebc0d3a3a249883a08d91d17c886cdf52e22d2"
+  },
+  "independent_readback_receipt_sha256": "4f12fd17751ff17deb9f6aad902187213ed0d57d7de85e892b4c7cdd3a931355",
+  "materialization": {
+    "cohorts": {
+      "development": {
+        "archive_and_sql_views": 4640,
+        "cases": 928,
+        "distinct_auxiliary_prefill_groups": 4250,
+        "distinct_role_assigned_primary_or_sham_groups_in_writer_context": 500,
+        "distinct_visible_suffix_groups": 4241,
+        "fixed_wire_bytes_per_view": 33792,
+        "fixed_write_events_per_view": 132,
+        "input_receipt_sha256": "a45030a668210477e90fb5a381b0a3dc6c456533ff4949e89ea617dfc6d9b10e",
+        "minimum_stable_role_safe_auxiliary_group_pool_per_block": 4228,
+        "natural_auxiliary_prefill_record_uses": 89088,
+        "natural_visible_suffix_record_uses": 29696,
+        "observed_family_set_sha256": "dac91defe28bae30f315bf30386547d036acbf7bc5c60acfbf03655e7199d591",
+        "oracle_receipt_sha256": "11b1df981dbdf0503e75cacacdf56aabf388054b5954eeb3b7086e2010609fcc",
+        "publication_blocks": 4
+      },
+      "fit": {
+        "archive_and_sql_views": 2790,
+        "cases": 558,
+        "distinct_auxiliary_prefill_groups": 4230,
+        "distinct_role_assigned_primary_or_sham_groups_in_writer_context": 300,
+        "distinct_visible_suffix_groups": 4147,
+        "fixed_wire_bytes_per_view": 33792,
+        "fixed_write_events_per_view": 132,
+        "input_receipt_sha256": "aead037d5486576dde37ee6a382417d31ea7bae6d65686612b81007c336bccdb",
+        "minimum_stable_role_safe_auxiliary_group_pool_per_block": 4217,
+        "natural_auxiliary_prefill_record_uses": 53568,
+        "natural_visible_suffix_record_uses": 17856,
+        "observed_family_set_sha256": "c58a74ea55e090dfe0d84651604248823cbe836192f89d79ac8124b82ef3aab1",
+        "oracle_receipt_sha256": "bfc5c743589258d49bae8d822bdbbc65d2a5e79fdf59fdda1ba6442486ad34fe",
+        "publication_blocks": 5
+      }
+    },
+    "gates": {
+      "all_source_groups_disjoint_between_fit_and_development_observations": true,
+      "auxiliary_context_and_visible_suffix_have_only_role_safe_groups": true,
+      "equal_write_event_counts_and_wire_bytes_all_five_views": true,
+      "exact_identical_current_query_and_suffix_for_all_five_views": true,
+      "exact_natural_controls_and_independent_sql_agreement_for_all_views": true,
+      "no_registered_evaluation_protected_group_in_any_materialized_observations": true,
+      "version_bytes_preserved_and_independent_oracles_in_separate_streams": true
+    },
+    "materializer_sha256": "e58b61f4e854d851e53d2023089d5d39cb89e0cc3e728079cabc6bfa3547bd77",
+    "plan_sha256": "f98a51cb3dfa194e4d6b838903940ecbb23e998987ce9f1ebb70cb70f2cc7333",
+    "protocol": "kam-ld06-debian-main-materialization-feasibility-v1-receipt",
+    "registered_source_group_witness_sha256": "b51d0c4a46d39e17a99d5330b67b85d0208160c7bc2ad925a6f9a1e266c78299",
+    "registered_source_receipt_sha256": "d07a304c808494426a7cbff977fcbe0f8c5fd5d868b9821914b4e2ee9c84f567",
+    "scope": "Fit/development materialization only. No evaluation inputs, cases or labels serialized.",
+    "source_component_protection": {
+      "development": {
+        "protected_group_count": 500,
+        "protected_group_set_sha256": "b730bdd82358b1aa84c20562e2476be560482d8981a56a74f23308d835dcc4ae",
+        "registered_target_and_sham_group_count": 500,
+        "registered_target_and_sham_group_set_sha256": "b730bdd82358b1aa84c20562e2476be560482d8981a56a74f23308d835dcc4ae"
+      },
+      "evaluation": {
+        "protected_group_count": 4673,
+        "protected_group_set_sha256": "d7d0bcbf6ebd7bb190affee72053554c00d8680b4e35629cc9ae3c76e74c27fa",
+        "registered_target_and_sham_group_count": 4673,
+        "registered_target_and_sham_group_set_sha256": "d7d0bcbf6ebd7bb190affee72053554c00d8680b4e35629cc9ae3c76e74c27fa"
+      },
+      "fit": {
+        "protected_group_count": 300,
+        "protected_group_set_sha256": "7c5f8c23f73c01caf65e851d1b29d38fde146f601eaff316b616cc7e6a8056eb",
+        "registered_target_and_sham_group_count": 300,
+        "registered_target_and_sham_group_set_sha256": "7c5f8c23f73c01caf65e851d1b29d38fde146f601eaff316b616cc7e6a8056eb"
+      }
+    }
+  },
+  "materialization_receipt_sha256": "6fbe7545a1c9eaf2863a1f78e989f04e0bf09850e54af5b06e90d7799af5bf9e",
+  "protocol": "kam-ld06-debian-fit-development-aggregate-release-v1",
+  "registered_source_qualification": {
+    "path": "results/general_benchmarks_evidence_loss/ld-debian-snapshot-main-source-expansion.json",
+    "sha256": "16cea9afecc1c16f0c93b9acaf209192405fb53dca2cd3d0290c6e7a38b0cba9"
+  },
+  "scope": "Aggregate-only fit/development input materialization and independent exact replay.",
+  "serialized_stream_commitments": {
+    "development_inputs": {
+      "canonical_jsonl_sha256": "7861bab2e539e50edc76b8c19f2685b848019e7719fd0c82a56c697952d11e05",
+      "records": 928
+    },
+    "development_oracles": {
+      "canonical_jsonl_sha256": "60401207f4858c611b09578c80b2c21b5216c0c299c40787d36ee716b276741c",
+      "records": 928
+    },
+    "fit_inputs": {
+      "canonical_jsonl_sha256": "6ef01351586a1c04ca0928a05beb6bca51cecd3cdcb8abda47154e1fca0dba9c",
+      "records": 558
+    },
+    "fit_oracles": {
+      "canonical_jsonl_sha256": "1c01faf670880f07f09c87233283a9a366322de000668f1ef54ee9b4a362a417",
+      "records": 558
+    }
+  }
+}

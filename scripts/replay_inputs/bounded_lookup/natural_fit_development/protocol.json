@@ -1,0 +1,14 @@
+{
+  "protocol": "kam-bounded-memory-canonical-revision-fit-dev-timing-v1",
+  "scope": "Engineering timing of verified fit/dev writer inputs. Oracle and evaluation streams remain unopened.",
+  "roles": ["fit", "development"],
+  "selection": "For each role choose the 24 cases with smallest SHA-256 of the ASCII string 315257/ plus the registered case ID.",
+  "case_count_per_role": 24,
+  "selector_seed": 315257,
+  "views": ["previous", "current", "sham", "no_op", "withheld"],
+  "capacity": 131,
+  "modes": ["encode_write_read", "padded_write_read"],
+  "paired_blocks": 7,
+  "primary_gate": "In each role and mode, every paired wall-time reduction is positive and the paired median reduction exceeds 20 percent.",
+  "method": "Verify input stream bytes and exact reference parity. Time writer events through a fresh common 131-row allocation, then read the target. Measure wall and CPU time. Include operation encoding only in encode_write_read. No scoring or fitting."
+}

@@ -1,0 +1,75 @@
+{
+  "protocol": "kam-ld06-debian-main-source-expansion-v1",
+  "component": "main",
+  "codenames": [
+    "sid",
+    "trixie"
+  ],
+  "target_codename": "sid",
+  "architectures": [
+    "amd64"
+  ],
+  "plan_time_groups": {
+    "fit": [
+      "20250906T000000Z",
+      "20250913T000000Z",
+      "20250920T000000Z",
+      "20250927T000000Z",
+      "20251004T000000Z",
+      "20251011T000000Z"
+    ],
+    "development": [
+      "20251108T000000Z",
+      "20251115T000000Z",
+      "20251122T000000Z",
+      "20251129T000000Z",
+      "20251206T000000Z"
+    ],
+    "evaluation": [
+      "20260307T000000Z",
+      "20260314T000000Z",
+      "20260321T000000Z",
+      "20260328T000000Z",
+      "20260404T000000Z",
+      "20260411T000000Z",
+      "20260418T000000Z",
+      "20260425T000000Z",
+      "20260502T000000Z",
+      "20260509T000000Z",
+      "20260516T000000Z",
+      "20260523T000000Z"
+    ]
+  },
+  "date_observation": "Latest public archive import at or before each requested UTC cutoff; dates signed in Release metadata are separate.",
+  "pair_scope": "Use only successive sampled weekly states within each fixed chronological cohort.",
+  "index_paths": [
+    "main/binary-amd64/Packages.xz",
+    "main/source/Sources.xz"
+  ],
+  "primary_controls": "Same-package same-architecture alternate codename exact unchanged version, different from both old/new target versions, and a genuine version change in same sampled date block from another coalesced source group. Same release publisher files for both codenames are separately signed and share the same effective archive import.",
+  "arch_scope": "One amd64 archive index per codename; no architecture-transfer estimand.",
+  "data_scope": "Source-only. All script output contains aggregate counts and public source pins, with no model inputs or per-case answers.",
+  "project_grouping": "Coalesce by exact Debian source package or certified identical normalized repository/project-specific Homepage URL across the frozen chronology. Reserve all qualifying later components before earlier cohorts and block reused source aliases from matched shams.",
+  "matching": "Earliest eligible adjacent sampled event per typed target and release cohort. A genuine sham must match a same-block independently observed version change in a different available group. Assign through deterministic maximum-cardinality one-to-one matching. Real, previous, sham, no-op and withholding have byte-identical query/tail and agree with independent exact index oracle.",
+  "minimum_components": {
+    "fit": 40,
+    "development": 24,
+    "evaluation": 32
+  },
+  "minimum_paired_evaluation_blocks": 8,
+  "budget": {
+    "max_compressed_bytes": 900000000,
+    "concurrent_requests": 4,
+    "min_release_dates": 23,
+    "single_release_max_bytes": 400000
+  },
+  "early_chunk": {
+    "evaluation_first_snapshots": 5,
+    "rule": "If zero of the first four evaluation blocks can produce a primary matched target, the remaining seven blocks cannot meet the fixed eight-block evaluation requirement. Stop before further bulk index retrieval."
+  },
+  "auth_pins": {
+    "verifier": "OpenPGP.js 6.3.3 from official npm release, offline module digest and official Debian key fingerprints reused from authenticated contrib pilot",
+    "verifier_module_sha256": "e038c4d3ab3f7bcbd570425c72c9815ab3ac1c4f0813c5e7b7a780de11edc1dc",
+    "contrib_pilot_plan_sha256": "b37d226fb9d9d465f651c78639391a1ab15988fc8c503a2f018d538cf16f5ec6"
+  }
+}

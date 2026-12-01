@@ -136,6 +136,16 @@ BlockMassCertificate.lean faf1c5a9222f928bb829d791b3e3b60d565e597a50c1d48c29aeec
 'KAM.BlockMassCertificate.retained_fraction_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.target_mass_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.BlockMassCertificate.target_mass_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundedRevisionCodec.lean 3aca9aedf40f080de3dac0ff0d7c0b284226ff78dfddd7980d5a147925a80833
+'KAM.BoundedRevisionCodec.padded_injective' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.decoded_padded_is_canonical' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.key_frame_injective' depends on axioms: [propext, Quot.sound]
+'KAM.BoundedRevisionCodec.vacant_tag_invalid' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.absence_roundtrip' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.present_version_roundtrip' depends on axioms: [propext]
+'KAM.BoundedRevisionCodec.wire_event_roundtrip' depends on axioms: [propext, Quot.sound]
+'KAM.BoundedRevisionCodec.record_length' depends on axioms: [propext, Quot.sound]
+'KAM.BoundedRevisionCodec.allocation_partition' depends on axioms: [propext]
 CacheParityRisk.lean e8ef128f3e4c24b9cdcea72bd036e365098ea38179ae32c592ad94d427d87f1d
 'KAM.CacheParityRisk.zero_event_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.CacheParityRisk.zero_event_null_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -493,6 +503,16 @@ PerplexityWindows.lean e2d83900ba2989ee74d4a8daf74c28b0eb918dc08c0aeeb292928ca1a
 'KAM.PerplexityWindows.predecessor_in_history' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.PerplexityWindows.same_origin_extension' depends on axioms: [propext]
 'KAM.PerplexityWindows.longest_prefix_work_le_separate' depends on axioms: [propext, Quot.sound]
+PersistentRevisionDelete.lean 81d9fa653ebc6b41904490864c7028fe9a980c735e17037600b75a603b806b47
+'KAM.PersistentRevisionDelete.write_other' depends on axioms: [propext]
+'KAM.PersistentRevisionDelete.delete_noop_iff_absent' depends on axioms: [propext, Quot.sound]
+'KAM.PersistentRevisionDelete.delete_idempotent' depends on axioms: [propext, Quot.sound]
+'KAM.PersistentRevisionDelete.replay_preserves_unwritten' depends on axioms: [propext]
+'KAM.PersistentRevisionDelete.replay_common_preserves_agreement' depends on axioms: [propext]
+'KAM.PersistentRevisionDelete.common_untouched_suffix_preserves_put_delete' depends on axioms: [propext]
+'KAM.PersistentRevisionDelete.put_delete_same_unrelated_read_after_common_suffix' depends on axioms: [propext]
+'KAM.PersistentRevisionDelete.clear_row_zero_every_byte' depends on axioms: [propext]
+'KAM.PersistentRevisionDelete.clear_row_other_bytes_unchanged' depends on axioms: [propext]
 PointwiseReuse.lean 8ad109b43500e3a55da8e75fb6bf41e0874927cdb3b512aec0120f038238c9b0
 'KAM.PointwiseReuse.unscheduled_value_preserved' depends on axioms: [propext]
 'KAM.PointwiseReuse.scheduled_value_matches_fresh' depends on axioms: [propext]
@@ -652,6 +672,11 @@ RevisionHistoryIndex.lean cda751e2f6a5a409166ab12c779cd58724dab00f0fc48cbb889f2c
 'KAM.RevisionHistoryIndex.block_lookup_eq_scan' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.split_block_lookup' depends on axioms: [propext, Quot.sound]
 'KAM.RevisionHistoryIndex.release_clock_gap_two_rows' depends on axioms: [propext]
+RevisionReadoutScaling.lean a3ad40758050b3462f33d1996ac835726b3b282f4089eac73f9498cc3e689aa7
+'KAM.RevisionReadoutScaling.exact_decoder_iff_fiber_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionReadoutScaling.standardized_score_as_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionReadoutScaling.raw_score_as_standardized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.RevisionReadoutScaling.strict_sign_margin_iff_standardized' depends on axioms: [propext, Classical.choice, Quot.sound]
 RevisionStateCapacity.lean 9e69ecc044cf7eaf5d558ec3e85fe96805ae94d2921cead2ac06bf3243d00b34
 'KAM.RevisionStateCapacity.exact_snapshots_le_states' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KAM.RevisionStateCapacity.exact_independent_assignments_require_product_state' depends on axioms: [propext, Classical.choice, Quot.sound]

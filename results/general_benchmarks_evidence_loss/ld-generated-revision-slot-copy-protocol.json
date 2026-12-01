@@ -1,0 +1,78 @@
+{
+  "evaluation_cross": "2 router conditions (exact, learned) \u00d7 3 readers (byte copy, isolated learned, full-context learned). Exact+exact is the retention and interface oracle. Report router-only slot identity and payload-copy-only endpoints before any combined claims.",
+  "exact_routing": "Deterministic latest exact key match, or slot 36 as the null token. Current query and retained state only.",
+  "fit": {
+    "batch_episodes": 8,
+    "batch_views": 40,
+    "cpu_allocation": "One local CPU thread, estimated under two minutes. No HPG jobs.",
+    "development_ages": [
+      0,
+      64,
+      128,
+      256
+    ],
+    "fixed_training_updates": 256,
+    "initialization_seeds": [
+      188173,
+      188179,
+      188189
+    ],
+    "schedule": "PyTorch CPU Generator seeded by 2,189,000+fit seed. Shuffle the 32 training episodes per epoch, process four ordered batches of eight, and share this schedule across components.",
+    "select_checkpoints_or_hyperparameters": false
+  },
+  "learned_routing": {
+    "input": "Retained keys and cursor plus current query. Payload bytes are excluded.",
+    "loss": "Cross-entropy on latest exact slot, or null when withheld",
+    "model": "Shared Linear(42, 1) over 40 LSB-first bit mismatches, normalized position (slot+1)/36, and occupancy. One learned null logit initialized to zero. Mask unoccupied addresses. Choose first maximum on ties.",
+    "optimizer": "AdamW 0.03; remaining settings use defaults",
+    "parameters": 44
+  },
+  "panel": {
+    "allocation": "32 train, 16 development, 32 final episodes. All queried 5-byte addresses and generator seeds disjoint from each other and both predecessors.",
+    "exposures": "Train on remap A. Use both remaps jointly in dev and at the final endpoint. Five views are before, after, sham, no-op and withheld; 36 observable 7-byte events per view.",
+    "payload_recipe": "Within each episode, sort distinct visible 7-byte event records over all five views. Assign codes sampled without replacement from [0, 65536) using Random(2,470,000 + 37*seed). Separate disjoint code blocks for remaps A and B. Old/new and all non-null route targets have unique candidate answers within a view.",
+    "registered_split_sha256": "1cdda166ae4b274a6cd0592f8b8df1312ab2cea374fa6acc682c022b298dcc51",
+    "selection": "First unused queried target in ascending seed order, without constructing complete examples or payloads for the final panel."
+  },
+  "primary": {
+    "contrast": "On exact routing, isolated learned minus full-context learned present-row payload exact-match. Average all eight present views within each paired-remap episode, then average equally across episodes and paired fits.",
+    "gate": "Point gain at least 0.05, positive in at least two of three fit seeds, crossed paired lower 95% interval above zero.",
+    "uncertainty": "20,000 draws, PCG64 seed 188233; resample fit seeds and entire independent episodes, pairing all views, remaps and arms."
+  },
+  "protocol": "kam-generated-revision-slot-copy-heldout-v1",
+  "reading": {
+    "byte_copy": "Return selected slot payload verbatim; return absent at null. Zero learned parameters.",
+    "full_context": "32,049-parameter LocalMLP with the same 17 signed inputs plus raw bytes and current query, scaled by 255. Use residual read-time head input raw+.1*tanh(update(context)) plus the 17 conditioned features in the final 17 coordinates.",
+    "isolated_bits": "32,049-parameter LocalMLP; the input carries 17 signed bits from the selected slot (presence and 16 payload) and zero nuisance context. Same computation and parameter count as full-context.",
+    "optimizer": "AdamW 0.003; default other parameters and a sum of unit-weight BCE means for presence and present payload bits",
+    "training_slot_source": "Both readers are fitted with the exact slot only. Both fitted readers are evaluated with both routers without additional fitting."
+  },
+  "required_secondary": [
+    "Exact slot identity and latest-after selection; null/withheld and readout presence calibration",
+    "Exact arbitrary payload and bit accuracy conditional on correct slot, with paired remap consistency",
+    "Crossed route and copy joint exact outcomes for each seed, view, and both remaps",
+    "Direct byte-copy sufficiency and serialized byte limits, on every final row"
+  ],
+  "retention": {
+    "attempted_bytes_per_observation_ceiling": 8,
+    "cursor_bytes_included": 1,
+    "extra_persistent_bits": 0,
+    "observed_bytes_written_per_event": 7,
+    "required_checks": [
+      "Compare vectorized and byte-buffer serialization exactly",
+      "Changing only payload remap must leave keys, order, occupancy and route labels unchanged",
+      "For present episodes verify the true current payload differs from every wrong slot payload"
+    ],
+    "retained_total_bytes": 320,
+    "same_writer_all_arms": "Fixed append, storing exactly the visible event records"
+  },
+  "source_sha256": {
+    "results/general_benchmarks_evidence_loss/ld-generated-revision-retained-holdout-protocol.json": "3941ccae477da3892fad5ecfa939b5d611f2a37dc5ae6e827cff10b1f1ca6eae",
+    "results/general_benchmarks_evidence_loss/ld-generated-revision-slot-copy-development-fixture.json": "3e8b2d0c96f8dbef188af5d0ac81d08a590db12894ae7eb20a61304a6e73a297",
+    "scripts/replay_inputs/generated_revision_slot_copy/development_fixture.py": "2dd1b8f5ec80659b28eb939f966f834b944f40a5c22839f988298b69251eefcd",
+    "scripts/replay_inputs/generated_revision_slot_copy/splits.json": "1cdda166ae4b274a6cd0592f8b8df1312ab2cea374fa6acc682c022b298dcc51",
+    "scripts/replay_inputs/persistent_revision_generated/revision_smoke.py": "88985487d49713af170a22ec4b9cc9d49bdf88e4c61f0cfa205f46fb4c82dffa"
+  },
+  "status": "prespecified after development-only structural and CPU feasibility checks; no final payloads generated",
+  "test_seal": "Seal the three routers and six learned readers at step 256 before constructing final episode payloads. Preserve all three fits in both decoder arms and all control results. No natural evaluation."
+}

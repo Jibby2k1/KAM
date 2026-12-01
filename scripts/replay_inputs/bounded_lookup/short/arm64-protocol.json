@@ -1,0 +1,25 @@
+{
+  "events_per_block": 512,
+  "fidelity_gate": "Identical receipts, reads and state, exact rejection for forged unaligned and forged mismatched-padding candidates.",
+  "modes": [
+    "encode_write_read",
+    "padded_write_read"
+  ],
+  "paired_blocks_per_cell": 13,
+  "paired_order": "Balanced alternation with a fixed seed-dependent initial phase.",
+  "protocol": "kam-bounded-revision-unpadded-prefilter-v1",
+  "purpose": "Compare a short canonical key prefilter followed by alignment and full-key validation to the unchanged row scan. The padded full-buffer search previously failed the timing gate at 131 slots.",
+  "resource_scope": "Run timestamp and machine architecture recorded. Shared local CPython process; no claim about other software versions, cores, or natural model workloads.",
+  "row_capacities": [
+    40,
+    131,
+    256
+  ],
+  "seeds": [
+    315193,
+    315209,
+    315211
+  ],
+  "source": "Pinned v1 bounded codec and v2 explicit-delete adapter, generated observations only.",
+  "speed_gate": "For each seed and mode at 131 rows, at least 10 of 13 positive paired savings, median > twice paired median absolute deviation, and more than 5 percent median savings versus the unchanged reference."
+}

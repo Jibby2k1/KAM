@@ -1,0 +1,49 @@
+{
+  "archived_evidence_sha256": {
+    "access-audit": "cd07dc42acca73f383a964d48ade1fe005bd8604271a3544d187d4786cf2865e",
+    "execution-lock": "daa778b6d42fc1b76ca9ce0fd30586833990c758d1634713c368dfe1cf591115",
+    "fit-seal": "fb9b0c0f6af001e1c1fa5996845657dcd6c951d11e69f912f951b0e022c84369",
+    "protocol": "3941ccae477da3892fad5ecfa939b5d611f2a37dc5ae6e827cff10b1f1ca6eae",
+    "summary": "774fc6790890e8c3677a1933d85a05b2da2c5352a060b533c265dca96a0dce68",
+    "verification": "23e7fc2ccacdbe550e17adfc93e2185a8c44d5bb5ef61243ab763e66bf6c7d23"
+  },
+  "independent_replay": {
+    "dev_curves_and_endpoint_cells_exact": true,
+    "fit_only_access_logged": {
+      "development": 24,
+      "test": 0,
+      "train": 64
+    },
+    "test_payloads_generated_after_checkpoint_receipt_verification": 64,
+    "twelve_parameter_archive_byte_hash_matches": 12
+  },
+  "protocol": "kam-generated-revision-retained-holdout-provenance-v1",
+  "reference_runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "system": "Darwin",
+    "torch": "2.10.0",
+    "torch_intraop_threads": 1
+  },
+  "registered_comparison": {
+    "append_raw_minus_original_joint_cases_absolute_mean": 0.0,
+    "paired_95": [
+      0.0,
+      0.0
+    ],
+    "paired_effects_by_fit_seed": {
+      "188143": 0.0,
+      "188147": 0.0,
+      "188153": 0.0
+    },
+    "passes": false
+  },
+  "reproducibility_commands": [
+    "python3 -B scripts/replay_kam_generated_revision_retained_holdout.py verify",
+    "python3 -B scripts/replay_kam_generated_revision_retained_holdout.py replay --work /tmp/kam-fresh-retained-run"
+  ],
+  "scope": "Generated-only results, code, and aggregate receipts. Models and per-episode outputs are reproduced locally when running the optional replay.",
+  "serialization_note": "Fitted original seed 188147 had one held-out state whose rounded retained bytes differed between batched and serialized evaluation. Both paths yielded identical exact decisions for all rows. The reported endpoint uses independent byte deployment.",
+  "source_runner_sha256": "09b4af3d72791ad03e00b55de76ceea1a3af6f062b10008872ab3b455532baa6"
+}

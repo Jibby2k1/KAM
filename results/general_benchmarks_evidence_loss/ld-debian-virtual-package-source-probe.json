@@ -1,0 +1,114 @@
+{
+  "data_scope": "sid main amd64 architecture records, first chronological transition per fit/dev phase",
+  "holdout_indexes_opened": 0,
+  "limitations": "No model result or evidence of transfer. Common virtual names need group holdout. The restricted amd64 architecture slice omits Architecture: all and is not a distro-wide dependency resolver.",
+  "official_source": "https://www.debian.org/doc/debian-policy/ch-relationships.html#virtual-packages-provides",
+  "phases": {
+    "development": {
+      "snapshots": [
+        {
+          "effective_import": "20251107T211307Z",
+          "index_sha256": "3f3193ae51f55fd88d47014df493a61ff5e4a188015d8cb74699217fb6b35a4d",
+          "requested_import": "20251108T000000Z",
+          "stats": {
+            "called_virtual": 64466,
+            "concrete_addresses": 37375,
+            "concrete_addresses_with_multiple_versions": 0,
+            "multiple_candidates": 711,
+            "name_pair_edges": 66352,
+            "one_candidate": 63755,
+            "stanza_entries_with_versioned_provides": 59375,
+            "virtual_and_concrete": 168
+          }
+        },
+        {
+          "effective_import": "20251114T210935Z",
+          "index_sha256": "9b9a44f418c36db2cef8315b59dbc5636c4c041da6c5a04fe77f498b472110fc",
+          "requested_import": "20251115T000000Z",
+          "stats": {
+            "called_virtual": 64590,
+            "concrete_addresses": 37378,
+            "concrete_addresses_with_multiple_versions": 0,
+            "multiple_candidates": 708,
+            "name_pair_edges": 66473,
+            "one_candidate": 63882,
+            "stanza_entries_with_versioned_provides": 59486,
+            "virtual_and_concrete": 167
+          }
+        }
+      ],
+      "transition": {
+        "ambiguous_on_one_or_both_sides": 710,
+        "appeared": 680,
+        "disappeared": 556,
+        "distinct_changed_concrete_providers": 205,
+        "distinct_stable_source_names_of_changed_providers": 128,
+        "lexical_flags_among_unique_provider_version_changes": {
+          "contains_concrete_binary_name": 49,
+          "contains_entire_either_concrete_version": 0,
+          "rust_namespace_prefix": 1174
+        },
+        "provider_set_changed": 6,
+        "shared_virtual_names": 63910,
+        "unique_provider_replaced": 3,
+        "unique_same_other_provider": 63169,
+        "unique_same_other_provider_with_changed_concrete_version": 1447,
+        "unique_self_name": 28
+      }
+    },
+    "fit": {
+      "snapshots": [
+        {
+          "effective_import": "20250905T203213Z",
+          "index_sha256": "8891a9c596461b0f4e059245321d75ea8fdf6a9b5ffcfceca9c6a6400586976b",
+          "requested_import": "20250906T000000Z",
+          "stats": {
+            "called_virtual": 62453,
+            "concrete_addresses": 37204,
+            "concrete_addresses_with_multiple_versions": 0,
+            "multiple_candidates": 734,
+            "name_pair_edges": 64362,
+            "one_candidate": 61719,
+            "stanza_entries_with_versioned_provides": 57375,
+            "virtual_and_concrete": 168
+          }
+        },
+        {
+          "effective_import": "20250912T151102Z",
+          "index_sha256": "41351f2f1220d0d489a20f4c9ab6d34c21687df5a5bae33cb039a6667661fe7a",
+          "requested_import": "20250913T000000Z",
+          "stats": {
+            "called_virtual": 62824,
+            "concrete_addresses": 37210,
+            "concrete_addresses_with_multiple_versions": 0,
+            "multiple_candidates": 736,
+            "name_pair_edges": 64735,
+            "one_candidate": 62088,
+            "stanza_entries_with_versioned_provides": 57747,
+            "virtual_and_concrete": 170
+          }
+        }
+      ],
+      "transition": {
+        "ambiguous_on_one_or_both_sides": 734,
+        "appeared": 2221,
+        "disappeared": 1850,
+        "distinct_changed_concrete_providers": 366,
+        "distinct_stable_source_names_of_changed_providers": 259,
+        "lexical_flags_among_unique_provider_version_changes": {
+          "contains_concrete_binary_name": 58,
+          "contains_entire_either_concrete_version": 0,
+          "rust_namespace_prefix": 2121
+        },
+        "shared_virtual_names": 60603,
+        "unique_same_other_provider": 59840,
+        "unique_same_other_provider_with_changed_concrete_version": 2443,
+        "unique_self_name": 29
+      }
+    }
+  },
+  "protocol": "debian-provides-unversioned-cue-source-probe-v2",
+  "semantics": "Unversioned virtual-package cues can refer to concrete names and every declared provider. Provider candidates are deduplicated by concrete binary name. Transition versions are concrete binary Version values.",
+  "signed_budget_sha256": "71501e7556ea7880bb360bfe1636b365bdead25cce5bcdc5565633c5e85f30cb",
+  "source_sha256": "293fcf27c4fcbd1bd9d20ffd60b817284e0ce4584dbea604f07448ed63cf277f"
+}

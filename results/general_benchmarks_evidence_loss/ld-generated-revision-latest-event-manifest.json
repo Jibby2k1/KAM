@@ -1,0 +1,884 @@
+{
+  "arms": [
+    "unconstrained",
+    "positive_recency",
+    "key_score_then_latest"
+  ],
+  "checkpoint_or_hyperparameter_selection": false,
+  "component_control": "Identical append writer and direct packed-word copy after each selector. Route treats tombstone as an observed key event, while copy returns absent after a selected tombstone or null.",
+  "conditions": {
+    "key_score_then_latest": "Ignore position in learned scores; choose the newest observed record among exactly equal maximum scores. Exact ties with the null score follow the original preference for observed records.",
+    "positive_recency": "Softplus of the position parameter; first-maximum selection.",
+    "unconstrained": "Original unrestricted scalar position and first-maximum selection."
+  },
+  "data_splits": {
+    "development": {
+      "episode_count": 24,
+      "episodes": [
+        {
+          "key": "0ba57704b3",
+          "seed": 1992010
+        },
+        {
+          "key": "f76b6a735f",
+          "seed": 1992011
+        },
+        {
+          "key": "8573d9a9d2",
+          "seed": 1992012
+        },
+        {
+          "key": "72953135d1",
+          "seed": 1992013
+        },
+        {
+          "key": "3a57da5774",
+          "seed": 1992014
+        },
+        {
+          "key": "f33813fdd3",
+          "seed": 1992015
+        },
+        {
+          "key": "493ff924c2",
+          "seed": 1992016
+        },
+        {
+          "key": "8d7efba1bb",
+          "seed": 1992017
+        },
+        {
+          "key": "919bac8b86",
+          "seed": 1992018
+        },
+        {
+          "key": "c3029a6e09",
+          "seed": 1992019
+        },
+        {
+          "key": "4cc4c3dd38",
+          "seed": 1992020
+        },
+        {
+          "key": "a58d30b04b",
+          "seed": 1992021
+        },
+        {
+          "key": "2fc8fabe05",
+          "seed": 1992022
+        },
+        {
+          "key": "9745a0c81d",
+          "seed": 1992023
+        },
+        {
+          "key": "4780717377",
+          "seed": 1992024
+        },
+        {
+          "key": "a55c7504d5",
+          "seed": 1992025
+        },
+        {
+          "key": "b6c58ff3ba",
+          "seed": 1992026
+        },
+        {
+          "key": "73667ea43f",
+          "seed": 1992027
+        },
+        {
+          "key": "9251a351bb",
+          "seed": 1992028
+        },
+        {
+          "key": "b7f73d36ca",
+          "seed": 1992029
+        },
+        {
+          "key": "7f08600bf1",
+          "seed": 1992030
+        },
+        {
+          "key": "12cd1d4a62",
+          "seed": 1992031
+        },
+        {
+          "key": "187e924a0c",
+          "seed": 1992032
+        },
+        {
+          "key": "e2413dc398",
+          "seed": 1992033
+        }
+      ],
+      "intentionally_difficult": false,
+      "seed_key_sha256": "7051ff0ead31bb0d7d0132072a86818dc5bbb3cb626ad7b5bf96577a3dfe1576"
+    },
+    "test_id": {
+      "episode_count": 48,
+      "episodes": [
+        {
+          "key": "409c4dff25",
+          "seed": 1993010
+        },
+        {
+          "key": "ea9a075789",
+          "seed": 1993011
+        },
+        {
+          "key": "5127043ef1",
+          "seed": 1993012
+        },
+        {
+          "key": "15e4b7f45a",
+          "seed": 1993013
+        },
+        {
+          "key": "b4bce9050e",
+          "seed": 1993014
+        },
+        {
+          "key": "39de21cd28",
+          "seed": 1993015
+        },
+        {
+          "key": "f88755b442",
+          "seed": 1993016
+        },
+        {
+          "key": "5533d5bf01",
+          "seed": 1993017
+        },
+        {
+          "key": "a1ff511500",
+          "seed": 1993018
+        },
+        {
+          "key": "b7a879d721",
+          "seed": 1993019
+        },
+        {
+          "key": "447cfc25bc",
+          "seed": 1993020
+        },
+        {
+          "key": "09399e5561",
+          "seed": 1993021
+        },
+        {
+          "key": "0b94872a45",
+          "seed": 1993022
+        },
+        {
+          "key": "baa17accfe",
+          "seed": 1993023
+        },
+        {
+          "key": "17d0645778",
+          "seed": 1993024
+        },
+        {
+          "key": "994305f474",
+          "seed": 1993025
+        },
+        {
+          "key": "36efb9981e",
+          "seed": 1993026
+        },
+        {
+          "key": "592c9bf458",
+          "seed": 1993027
+        },
+        {
+          "key": "7542e785e2",
+          "seed": 1993028
+        },
+        {
+          "key": "8bf181ace4",
+          "seed": 1993029
+        },
+        {
+          "key": "04680fea2d",
+          "seed": 1993030
+        },
+        {
+          "key": "a938dd9724",
+          "seed": 1993031
+        },
+        {
+          "key": "bb1176552f",
+          "seed": 1993032
+        },
+        {
+          "key": "0f4034cd24",
+          "seed": 1993033
+        },
+        {
+          "key": "f6a8b03cc0",
+          "seed": 1993034
+        },
+        {
+          "key": "ee95913fc0",
+          "seed": 1993035
+        },
+        {
+          "key": "af6ff1ba0e",
+          "seed": 1993036
+        },
+        {
+          "key": "1279736cc0",
+          "seed": 1993037
+        },
+        {
+          "key": "2d1e8366b8",
+          "seed": 1993038
+        },
+        {
+          "key": "cce12edaef",
+          "seed": 1993039
+        },
+        {
+          "key": "b1495a1d3a",
+          "seed": 1993040
+        },
+        {
+          "key": "ec60db7db9",
+          "seed": 1993041
+        },
+        {
+          "key": "19c99cdde2",
+          "seed": 1993042
+        },
+        {
+          "key": "9fc921ea81",
+          "seed": 1993043
+        },
+        {
+          "key": "5c185a06e0",
+          "seed": 1993044
+        },
+        {
+          "key": "fa9f30c880",
+          "seed": 1993045
+        },
+        {
+          "key": "af925cd8c9",
+          "seed": 1993046
+        },
+        {
+          "key": "64fa2837a8",
+          "seed": 1993047
+        },
+        {
+          "key": "125eab60b5",
+          "seed": 1993048
+        },
+        {
+          "key": "63e077ffe4",
+          "seed": 1993049
+        },
+        {
+          "key": "a33acd5714",
+          "seed": 1993050
+        },
+        {
+          "key": "680b2acd62",
+          "seed": 1993051
+        },
+        {
+          "key": "ba33ba6ee3",
+          "seed": 1993052
+        },
+        {
+          "key": "c7a5459330",
+          "seed": 1993053
+        },
+        {
+          "key": "2410bf4829",
+          "seed": 1993054
+        },
+        {
+          "key": "551df0bbb4",
+          "seed": 1993055
+        },
+        {
+          "key": "54fcca2163",
+          "seed": 1993056
+        },
+        {
+          "key": "495abd1816",
+          "seed": 1993057
+        }
+      ],
+      "intentionally_difficult": false,
+      "seed_key_sha256": "fc1375c1321fd326240e15a3b760cbb2d7bd73de14ebf024b1f9259bd23fceec"
+    },
+    "test_ood": {
+      "episode_count": 48,
+      "episodes": [
+        {
+          "key": "c4f4ac439f",
+          "seed": 1994010
+        },
+        {
+          "key": "d3506e2fc3",
+          "seed": 1994011
+        },
+        {
+          "key": "ac1dd9f4ed",
+          "seed": 1994012
+        },
+        {
+          "key": "14e4b012d5",
+          "seed": 1994013
+        },
+        {
+          "key": "6e16c9f725",
+          "seed": 1994014
+        },
+        {
+          "key": "cabd26099d",
+          "seed": 1994015
+        },
+        {
+          "key": "984bd1c613",
+          "seed": 1994016
+        },
+        {
+          "key": "726ef63161",
+          "seed": 1994017
+        },
+        {
+          "key": "d5c0101fe0",
+          "seed": 1994018
+        },
+        {
+          "key": "c8fa8cd6fa",
+          "seed": 1994019
+        },
+        {
+          "key": "00f563182d",
+          "seed": 1994020
+        },
+        {
+          "key": "cc1c1d6a82",
+          "seed": 1994021
+        },
+        {
+          "key": "a6f12296e1",
+          "seed": 1994022
+        },
+        {
+          "key": "36a4ca3061",
+          "seed": 1994023
+        },
+        {
+          "key": "1aef2f4753",
+          "seed": 1994024
+        },
+        {
+          "key": "5b293ef06e",
+          "seed": 1994025
+        },
+        {
+          "key": "202c2b9435",
+          "seed": 1994026
+        },
+        {
+          "key": "4269810b7f",
+          "seed": 1994027
+        },
+        {
+          "key": "c7108535ec",
+          "seed": 1994028
+        },
+        {
+          "key": "01f3d0296f",
+          "seed": 1994029
+        },
+        {
+          "key": "a8adbebdc3",
+          "seed": 1994030
+        },
+        {
+          "key": "a8bedec709",
+          "seed": 1994031
+        },
+        {
+          "key": "3ccb2c5ca0",
+          "seed": 1994032
+        },
+        {
+          "key": "0c98ce4bf7",
+          "seed": 1994033
+        },
+        {
+          "key": "4109895503",
+          "seed": 1994034
+        },
+        {
+          "key": "a17dc5df63",
+          "seed": 1994035
+        },
+        {
+          "key": "4588d1e006",
+          "seed": 1994036
+        },
+        {
+          "key": "b9010547d7",
+          "seed": 1994037
+        },
+        {
+          "key": "4310085001",
+          "seed": 1994038
+        },
+        {
+          "key": "fa2b79e6aa",
+          "seed": 1994039
+        },
+        {
+          "key": "358038012e",
+          "seed": 1994040
+        },
+        {
+          "key": "cb1ddf5d03",
+          "seed": 1994041
+        },
+        {
+          "key": "48440780fd",
+          "seed": 1994042
+        },
+        {
+          "key": "6445323005",
+          "seed": 1994043
+        },
+        {
+          "key": "a6534cd9ec",
+          "seed": 1994044
+        },
+        {
+          "key": "4ec44b95d6",
+          "seed": 1994045
+        },
+        {
+          "key": "0ebf79082e",
+          "seed": 1994046
+        },
+        {
+          "key": "043a19a6a9",
+          "seed": 1994047
+        },
+        {
+          "key": "661ea29631",
+          "seed": 1994048
+        },
+        {
+          "key": "5503c75612",
+          "seed": 1994049
+        },
+        {
+          "key": "a259f42919",
+          "seed": 1994050
+        },
+        {
+          "key": "5fecb33bd8",
+          "seed": 1994051
+        },
+        {
+          "key": "abd35ecc18",
+          "seed": 1994052
+        },
+        {
+          "key": "870a0753e4",
+          "seed": 1994053
+        },
+        {
+          "key": "b8c06f9ad1",
+          "seed": 1994054
+        },
+        {
+          "key": "42b5a348e6",
+          "seed": 1994055
+        },
+        {
+          "key": "d5922c35cf",
+          "seed": 1994056
+        },
+        {
+          "key": "e66f16ed44",
+          "seed": 1994057
+        }
+      ],
+      "intentionally_difficult": true,
+      "seed_key_sha256": "7decfe48834ffb0c226bb02a51e4659db7789ad50951f84bc96298b2559d92b6"
+    },
+    "train": {
+      "episode_count": 64,
+      "episodes": [
+        {
+          "key": "d5574f3c15",
+          "seed": 1991010
+        },
+        {
+          "key": "6e8fa7b49d",
+          "seed": 1991011
+        },
+        {
+          "key": "f710a12afa",
+          "seed": 1991012
+        },
+        {
+          "key": "2dd4736d86",
+          "seed": 1991013
+        },
+        {
+          "key": "f54cdfcab6",
+          "seed": 1991014
+        },
+        {
+          "key": "cb703d5396",
+          "seed": 1991015
+        },
+        {
+          "key": "9b5cd4d16d",
+          "seed": 1991016
+        },
+        {
+          "key": "355da1ceba",
+          "seed": 1991017
+        },
+        {
+          "key": "389174b842",
+          "seed": 1991018
+        },
+        {
+          "key": "624fdbd85e",
+          "seed": 1991019
+        },
+        {
+          "key": "870eba5881",
+          "seed": 1991020
+        },
+        {
+          "key": "785160bf35",
+          "seed": 1991021
+        },
+        {
+          "key": "d07e3549a2",
+          "seed": 1991022
+        },
+        {
+          "key": "7830bd0023",
+          "seed": 1991023
+        },
+        {
+          "key": "9af67c7ab2",
+          "seed": 1991024
+        },
+        {
+          "key": "2e532ad950",
+          "seed": 1991025
+        },
+        {
+          "key": "b23cb4be13",
+          "seed": 1991026
+        },
+        {
+          "key": "ed2e2bec9a",
+          "seed": 1991027
+        },
+        {
+          "key": "d8ed1c9b36",
+          "seed": 1991028
+        },
+        {
+          "key": "e4ec508e12",
+          "seed": 1991029
+        },
+        {
+          "key": "04168e7b34",
+          "seed": 1991030
+        },
+        {
+          "key": "ab31cf59db",
+          "seed": 1991031
+        },
+        {
+          "key": "463f0297ea",
+          "seed": 1991032
+        },
+        {
+          "key": "f0a5107bb9",
+          "seed": 1991033
+        },
+        {
+          "key": "9a80939896",
+          "seed": 1991034
+        },
+        {
+          "key": "aff3fe686f",
+          "seed": 1991035
+        },
+        {
+          "key": "802b84ceb7",
+          "seed": 1991036
+        },
+        {
+          "key": "72f2a87d34",
+          "seed": 1991037
+        },
+        {
+          "key": "04ccc77c1f",
+          "seed": 1991038
+        },
+        {
+          "key": "3927515bf3",
+          "seed": 1991039
+        },
+        {
+          "key": "b1a91ef7a6",
+          "seed": 1991040
+        },
+        {
+          "key": "7b530dadcb",
+          "seed": 1991041
+        },
+        {
+          "key": "fc228399a4",
+          "seed": 1991042
+        },
+        {
+          "key": "ae8f562aae",
+          "seed": 1991043
+        },
+        {
+          "key": "6195a2ed00",
+          "seed": 1991044
+        },
+        {
+          "key": "0abb3bd233",
+          "seed": 1991045
+        },
+        {
+          "key": "0c1dcf2e0a",
+          "seed": 1991046
+        },
+        {
+          "key": "608eb3ad99",
+          "seed": 1991047
+        },
+        {
+          "key": "6731481bdd",
+          "seed": 1991048
+        },
+        {
+          "key": "e5a5b52a6d",
+          "seed": 1991049
+        },
+        {
+          "key": "9c9e18eb81",
+          "seed": 1991050
+        },
+        {
+          "key": "0601c379d6",
+          "seed": 1991051
+        },
+        {
+          "key": "ae99623d3e",
+          "seed": 1991052
+        },
+        {
+          "key": "5305709d6e",
+          "seed": 1991053
+        },
+        {
+          "key": "4adea01afa",
+          "seed": 1991054
+        },
+        {
+          "key": "b054d09f36",
+          "seed": 1991055
+        },
+        {
+          "key": "08fcd32202",
+          "seed": 1991056
+        },
+        {
+          "key": "16c433c29f",
+          "seed": 1991057
+        },
+        {
+          "key": "0768de067b",
+          "seed": 1991058
+        },
+        {
+          "key": "64ecb91b98",
+          "seed": 1991059
+        },
+        {
+          "key": "3cd9042c94",
+          "seed": 1991060
+        },
+        {
+          "key": "07693f6dfd",
+          "seed": 1991061
+        },
+        {
+          "key": "6b7343b1c7",
+          "seed": 1991062
+        },
+        {
+          "key": "5756e4abdf",
+          "seed": 1991063
+        },
+        {
+          "key": "529726b13f",
+          "seed": 1991064
+        },
+        {
+          "key": "fe18f89ca9",
+          "seed": 1991065
+        },
+        {
+          "key": "896779ce1b",
+          "seed": 1991066
+        },
+        {
+          "key": "4fc129c942",
+          "seed": 1991067
+        },
+        {
+          "key": "4b5928cc9b",
+          "seed": 1991068
+        },
+        {
+          "key": "661863ae05",
+          "seed": 1991069
+        },
+        {
+          "key": "deeb9f0d22",
+          "seed": 1991070
+        },
+        {
+          "key": "67abb1abfd",
+          "seed": 1991071
+        },
+        {
+          "key": "8d37991d81",
+          "seed": 1991072
+        },
+        {
+          "key": "dadc820a52",
+          "seed": 1991073
+        }
+      ],
+      "intentionally_difficult": false,
+      "seed_key_sha256": "e19023a5793fa44dd44bf57fff95c62f756c6c998841ef8e3dc28668889611b1"
+    }
+  },
+  "development_ages": [
+    0,
+    64,
+    128,
+    256
+  ],
+  "development_and_id": "Random distinct far keys and five late Hamming-distance 2 to 4 distractors. Relevant records sorted prior to the decoy tail. Tombstone and restoration alternatives included.",
+  "fit": {
+    "batch_episodes": 8,
+    "batch_rows": 40,
+    "optimizer": "AdamW learning rate 0.03, other settings default; same 256 updates for all arms.",
+    "reference_initial_recency": 0.125,
+    "reference_initial_recency_policy": "Unconstrained and positive-recency models begin with identical effective coefficient and same remaining weights. The third model masks the coefficient.",
+    "seeds": [
+      199051,
+      199057,
+      199069
+    ],
+    "shared_order_seed": "2,300,000 + seed, shuffle 64 base episodes once per epoch on the same Torch CPU generator",
+    "steps": 256,
+    "training_loss": "Cross entropy on the latest exact event slot, or null if the key never occurred."
+  },
+  "ood": "Twelve late distinct Hamming-distance 1 distractors, some with tombstones; up to six earlier revisions to the same target key; no score tuning for this distribution.",
+  "oracle": "exact_byte_key",
+  "primary_views": [
+    "repeat",
+    "tombstone",
+    "restore"
+  ],
+  "protocol": "kam-generated-latest-event-routing-v1",
+  "registered_gate": {
+    "absence_guardrail": "OOD false visible-presence rate on never-observed queries may exceed unconstrained by at most 0.02 pooled.",
+    "bootstrap": "20,000 independent paired seed and base-episode draws; NumPy PCG64 seed 199087. Views within an episode kept together. Canonical vector-histogram ordering.",
+    "estimand": "Exact latest-slot accuracy on repeat, tombstone, and restore views in OOD. Same-key score-then-latest minus unconstrained scalar.",
+    "min_favorable_seeds": 2,
+    "min_gain": 0.05,
+    "paired_lower_gt_zero": true
+  },
+  "routing_model": "Shared affine score on 40 key mismatch bits, one scaled position, and one occupancy bit, with a learned null logit. Forty-four allocated parameters per arm. The position coefficient has no effect in the score-then-latest arm.",
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "system": "Darwin",
+    "torch": "2.10.0",
+    "torch_interop_threads": 1,
+    "torch_intraop_threads": 1
+  },
+  "secondary": [
+    "Positive-recency comparison and all per-view exact slots, latest observed target abstention after tombstone, never-observed null and false presence, restored current payload, all-five-view joint recovery, and OOD versus ID deltas."
+  ],
+  "static_record_budget": {
+    "cursor_bytes": 1,
+    "event_bytes": 7,
+    "events": 36,
+    "flag": "high bit of packed two-byte word marks a tombstone",
+    "flag_bits": 1,
+    "key_bits": 40,
+    "payload_bits": 15,
+    "serialized_state_bytes": 320,
+    "write_bytes_limit": 8
+  },
+  "study_source_sha256": "7fac4ba9e5876300295e8282860efd6589b421451fb0cfd1d985e915782673ad",
+  "test_seal": "Authenticate all 9 fitted checkpoints and exact hashes before constructing either generated final distribution. Keep development calibration at all registered ages.",
+  "timing": {
+    "order_cycle_repeats": 3,
+    "orders": [
+      [
+        "unconstrained",
+        "positive_recency",
+        "exact_byte_key",
+        "key_score_then_latest"
+      ],
+      [
+        "positive_recency",
+        "key_score_then_latest",
+        "unconstrained",
+        "exact_byte_key"
+      ],
+      [
+        "key_score_then_latest",
+        "exact_byte_key",
+        "positive_recency",
+        "unconstrained"
+      ],
+      [
+        "exact_byte_key",
+        "unconstrained",
+        "key_score_then_latest",
+        "positive_recency"
+      ]
+    ],
+    "scope": "on step-256 checkpoints, CPU one thread, inference mode, includes serialized byte feature extraction, routing, and fixed copy. Uses first eight dev episodes (40 rows). Reuse identical input, no final panel timing.",
+    "timed_calls_per_block": 64,
+    "units": "wall microseconds per 40-row batch; report 12 balanced blocks and medians, descriptive.",
+    "warmup_calls_per_arm": 16
+  },
+  "views": [
+    "single",
+    "repeat",
+    "tombstone",
+    "restore",
+    "absent"
+  ]
+}

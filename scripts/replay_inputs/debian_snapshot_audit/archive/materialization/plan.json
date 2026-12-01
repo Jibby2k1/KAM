@@ -1,0 +1,16 @@
+{
+  "protocol": "kam-ld06-debian-main-materialization-feasibility-v1",
+  "registered_source_receipt_sha256": "d07a304c808494426a7cbff977fcbe0f8c5fd5d868b9821914b4e2ee9c84f567",
+  "registered_source_group_witness_sha256": "b51d0c4a46d39e17a99d5330b67b85d0208160c7bc2ad925a6f9a1e266c78299",
+  "role": "Fit and development input feasibility only. Use evaluation source archive metadata in memory only to reconstruct exclusion groups. Materialize no evaluation examples, answers, inputs or fitted models.",
+  "phases": ["fit", "development"],
+  "essential_prefill_records": 3,
+  "auxiliary_prefill_records": 96,
+  "visible_suffix_records": 32,
+  "intervention_events_per_view": 1,
+  "wire_fixture_bytes_per_record": 256,
+  "views": ["previous", "current", "sham", "no_op", "withheld"],
+  "family_rule": "Reconstruct all frozen primary and sham matches. Reserve all eligible target and used sham groups, including evaluation, under registered newest-first role assignment. Outside this protected union allocate auxiliary groups to fit or development by SHA-256 parity. Match-group and auxiliary roles never cross phases.",
+  "background_rule": "Use authentic package assertions stable across both signed captures. Choose one typed record per eligible auxiliary source group and sample a deterministic cyclic slice of 128 distinct groups per case. Use 96 before the intervention and 32 after, with the three true primary/control/sham records initialized separately in deterministic case-keyed order.",
+  "scoring_boundary": "Independent exact typed snapshot and SQL state checks on all five views. Raw source strings, typed queries and gold assertions stay in fit/development-only local scratch and have separate model-input and oracle streams. Export only aggregate counts and hashes."
+}

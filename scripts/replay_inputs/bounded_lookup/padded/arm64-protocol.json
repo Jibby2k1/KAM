@@ -1,0 +1,14 @@
+{
+  "protocol": "kam-bounded-revision-buffer-search-screen-v1",
+  "purpose": "Test whether a compiled buffer search can replace per-row Python slices without adding retained address index bytes.",
+  "source": "Pinned v1 bounded codec and v2 explicit-delete adapter, generated observations only.",
+  "seeds": [315179, 315181, 315187],
+  "row_capacities": [40, 131, 256],
+  "modes": ["encode_write_read", "padded_write_read"],
+  "events_per_block": 512,
+  "paired_blocks_per_cell": 13,
+  "paired_order": "Balanced alternation with a fixed seed-dependent initial phase.",
+  "fidelity_gate": "Identical touched/changed-byte receipts, read values, and serial store bytes on every event, plus a forged unaligned-key locator check.",
+  "speed_gate": "For each seed and mode at 131 rows, at least 10 of 13 positive paired savings, median > twice paired median absolute deviation, and more than 5 percent median savings versus the unchanged reference.",
+  "resource_scope": "Run timestamp and machine architecture recorded. Shared local CPython process; no claim about other software versions, cores, or natural model workloads."
+}

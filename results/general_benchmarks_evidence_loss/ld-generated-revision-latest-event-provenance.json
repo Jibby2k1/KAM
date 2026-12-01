@@ -1,0 +1,102 @@
+{
+  "commands": [
+    "python3 -B scripts/replay_kam_generated_revision_latest_event.py",
+    "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "python3 -B scripts/replay_inputs/generated_revision_latest_event/study.py freeze /tmp/kam-latest-event-new",
+    "python3 -B scripts/replay_inputs/generated_revision_latest_event/study.py fixture /tmp/kam-latest-event-new",
+    "python3 -B scripts/replay_inputs/generated_revision_latest_event/study.py fit /tmp/kam-latest-event-new",
+    "python3 -B scripts/replay_inputs/generated_revision_latest_event/study.py score /tmp/kam-latest-event-new"
+  ],
+  "horizon": "Latest observed event slot for an exact typed query; selected tombstones emit absence.",
+  "protocol": "kam-generated-latest-event-public-provenance-v1",
+  "registered_primary": false,
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "system": "Darwin",
+    "torch": "2.10.0",
+    "torch_interop_threads": 1,
+    "torch_intraop_threads": 1
+  },
+  "scope": "Generated-only, matched CPU architecture and exact byte writer/copy. Wall-clock timing blocks used the fixed development batch.",
+  "separate_endpoint_metrics": {
+    "199051": {
+      "exact_byte_key": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 48,
+        "never_observed_false_presence": 0
+      },
+      "key_score_then_latest": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 39
+      },
+      "positive_recency": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 39
+      },
+      "unconstrained": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 41
+      }
+    },
+    "199057": {
+      "exact_byte_key": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 48,
+        "never_observed_false_presence": 0
+      },
+      "key_score_then_latest": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 41
+      },
+      "positive_recency": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 42
+      },
+      "unconstrained": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 41
+      }
+    },
+    "199069": {
+      "exact_byte_key": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 48,
+        "never_observed_false_presence": 0
+      },
+      "key_score_then_latest": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 38
+      },
+      "positive_recency": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 39
+      },
+      "unconstrained": {
+        "exact_observed_latest_slots": 144,
+        "never_observed_exact_nulls": 0,
+        "never_observed_false_presence": 41
+      }
+    }
+  },
+  "stage_artifact_sha256": {
+    "development-only-fixture": "de604a61d27a5b81631d7333b799cd814610568ec8b342572bb0ebf8114fe7b8",
+    "endpoint": "97852b9582f890637e28a5dd05f59640019f2baf58f9f244eadc32f7783bd619",
+    "fit-seal": "f1a5d46d5ddf8a306a729381c1579f3d4e7700c05931b3d1f14a42f98182c090",
+    "manifest": "d184b8d695feb48955fe4a8794d55837be4b96dca5181b6df1f5cc035678eaba",
+    "verification": "6e891a8bcfa492049a74d694ddf787808c998c816bea3bf0783948d0b92b6062"
+  },
+  "stage_source_sha256": {
+    "study.py": "7fac4ba9e5876300295e8282860efd6589b421451fb0cfd1d985e915782673ad",
+    "verify_endpoint.py": "36013e36996a866561a018f4d47903fadc9286c4ab7c46b99efb6786ef3ce8f6"
+  }
+}

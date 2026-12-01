@@ -1,0 +1,35 @@
+{
+  "codec": {
+    "package_bound": 96,
+    "version_bound": 128
+  },
+  "inputs": [
+    "https://www.debian.org/doc/debian-policy/ch-controlfields.html#version",
+    "https://manpages.debian.org/testing/dpkg-dev/deb-version.7.en.html"
+  ],
+  "protocol": "kam-bounded-debian-revision-codec-v1",
+  "scope": "Generated strings and official format examples only. Caps illustrative and require development lock.",
+  "source_sha256": "83fb63ed98ce8394b071b3dd8f189cf3ceafe1b9604587a8582fe08401bb5446",
+  "tests": {
+    "accounting_for_35_generated_rows_in_40_slots": {
+      "common_static_schema_bytes_in_wire_form": 30,
+      "fitted_dictionary_bytes": 0,
+      "key_bytes_in_use": 1882,
+      "retained_dynamic_bits": 72640,
+      "retained_dynamic_bytes": 9080,
+      "row_bytes": 227,
+      "rows_allocated": 40,
+      "rows_occupied": 35,
+      "vacant_bytes": 1135,
+      "value_bytes_in_use": 1627,
+      "zero_padding_bytes_in_occupied_rows": 4436
+    },
+    "address_roundtrips_per_layout": 1026,
+    "direct_invalid_cases": 17,
+    "event_roundtrips": 1026,
+    "failed_overflow_and_replay_left_state_unchanged": true,
+    "long_to_short_cleared_stale_bytes": true,
+    "official_format_examples": 8,
+    "version_roundtrips_per_layout": 1038
+  }
+}

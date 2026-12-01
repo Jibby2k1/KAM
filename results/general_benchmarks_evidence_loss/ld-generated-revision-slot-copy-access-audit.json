@@ -1,0 +1,28 @@
+{
+  "dev_tables_test_tables_and_primary_reproduced": true,
+  "exact_checkpoint_archive_digests": 9,
+  "fresh_instrumented_replay": {
+    "fit": {
+      "checkpoints_authenticated": false,
+      "episodes": {
+        "development": 16,
+        "train": 32
+      },
+      "phase": "fit"
+    },
+    "freeze": {
+      "checkpoints_authenticated": false,
+      "episodes": {},
+      "phase": "freeze"
+    },
+    "score": {
+      "checkpoints_authenticated": true,
+      "episodes": {
+        "test": 32
+      },
+      "phase": "score"
+    }
+  },
+  "protocol": "kam-generated-revision-slot-copy-access-audit-v1",
+  "test_payloads_generated_after_nine_checkpoint_authentications": true
+}

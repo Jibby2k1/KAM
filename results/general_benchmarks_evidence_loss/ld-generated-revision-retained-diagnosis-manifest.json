@@ -1,0 +1,94 @@
+{
+  "artifact_sha256": {
+    "results/general_benchmarks_evidence_loss/ld-generated-revision-retained-diagnosis-margin-certificate.json": "2798ddbaa2d5d66a5cd8d3cd4fd37d978afdded13e675c27dcffbb251caa2ac8",
+    "results/general_benchmarks_evidence_loss/ld-generated-revision-retained-diagnosis-summary.json": "f6a0a0c5fb8233fec0936e2ad90a8e71c9c58c33ee60e36ccf283c368ea4d75c"
+  },
+  "canary_receipt_provenance": "Exact scratch inputs under reference_exact fix all replay digests. The benchmark-level public canary uses a renamed parameter field and records its source separately; the fit trace and deployment receipt are the same.",
+  "fit_objective": {
+    "optimizer": "AdamW 0.003, default other parameters; 96 updates on the same 40 views",
+    "payload_reduction": "separate binary cross entropy mean over 32 present rows \u00d7 16 LSB-first payload bits; absent rows unscored",
+    "presence_reduction": "binary cross entropy mean over all 40 views",
+    "raw_feature_scale": "float32 state/observation/query bytes divided by 255. The frozen diagnostic also tests per-dimension fit centering and standardization, clamping the scale at 1/255.",
+    "sum": "the two means enter with unit coefficients",
+    "writer": "rounded/clamped bytes; stable selection of eight largest absolute updates; straight-through gradient through chosen bytes"
+  },
+  "generated_input": {
+    "case_views": [
+      "before",
+      "after",
+      "sham",
+      "no_op",
+      "withheld"
+    ],
+    "episode_seeds": [
+      188101,
+      188102,
+      188103,
+      188104,
+      188105,
+      188106,
+      188107,
+      188108
+    ],
+    "logits_shape": [
+      40,
+      17
+    ],
+    "missing_event_replacement": "same case last neutral observed event; preserves 36 slots without exposing an absence marker",
+    "observed_stream_shape": [
+      40,
+      36,
+      7
+    ],
+    "query_shape": [
+      40,
+      5
+    ],
+    "shared_parameter_init_seed": 188129,
+    "state_shape": [
+      40,
+      320
+    ]
+  },
+  "kam_import_package": {
+    "git_commit": "71f5234a4bc920328982d66a2d8643c3e5cad08d",
+    "git_tree": "c8c6ece78e59dcbe224128b57c662da5c2c45029",
+    "subtree": "kam"
+  },
+  "matched_fixed_append_controls": {
+    "bytes_written_limit": 8,
+    "compute_scope": "Exposure and learned parameter counts match. Moving the update MLP into the raw/typed readout changes where computation occurs.",
+    "learned_param_count": 32049,
+    "matched_optimizer_updates": 96,
+    "one_counted_cursor_byte": true,
+    "record_bytes": 7,
+    "retained_state_bytes": 320,
+    "typed_conditional_readout": "read-time exact address match and last observation index in counted bytes; 17 derived temporary features"
+  },
+  "protocol": "kam-generated-retained-state-diagnosis-v1-public-manifest",
+  "reference_runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "scipy": "1.17.1",
+    "system": "Darwin",
+    "torch": "2.10.0",
+    "torch_intraop_threads": 1
+  },
+  "replay_accuracy": "The original trajectory replay uses loss tolerances (2e-6) and exact classification counts. Different CPU/GEMM/reduction backends can alter discrete writer choices; solver pivots can alter a valid coefficient witness. The evidence verifier separately checks exact archived bytes and claims.",
+  "scope": "Overfit diagnostics on the same generated 40 views. The typed control is given address equality and observation order.",
+  "signed_margin_check": {
+    "common_coefficient_denominator": 10000000,
+    "runtime_solver": "SciPy HiGHS proposes finite coefficients; integer arithmetic checks every required sign",
+    "targets": "one presence classifier on all 40 rows and 16 payload classifiers on 32 present rows"
+  },
+  "source_sha256": {
+    "results/general_benchmarks_evidence_loss/ld-persistent-revision-mlp-fit-canary.json": "8bd1b1051df732e890187f9e888be3449dc2172e0b8e67e9b17546bae43daa07",
+    "scripts/replay_inputs/generated_revision_retained_diagnosis/diagnose.py": "c2a17aab71b18a6c89da3af44eaa98772e48387cf2a97c496ec41bb943aeecf7",
+    "scripts/replay_inputs/generated_revision_retained_diagnosis/margin_certificate.py": "81a8bb7cd45d1911983d23864eecd27340b7323b638694cc00ddda51a6d87adf",
+    "scripts/replay_inputs/generated_revision_retained_diagnosis/reference_exact/fit-canary.json": "f410ad7bb20c626630cfdbb58ae812052a8958ccc908f4aa46b771bda1b74442",
+    "scripts/replay_inputs/generated_revision_retained_diagnosis/reference_exact/persistent_fit_smoke.py": "d77b50e61507e2f0c01f68bb890093f4fc9f20e13390645bb38585fb3262ca09",
+    "scripts/replay_inputs/persistent_revision_generated/persistent_fit_smoke.py": "ee833831292a5a64c8c22f03a3282613b0d923bce30caea26ddd95efcd876622",
+    "scripts/replay_inputs/persistent_revision_generated/revision_smoke.py": "88985487d49713af170a22ec4b9cc9d49bdf88e4c61f0cfa205f46fb4c82dffa"
+  }
+}

@@ -1,0 +1,696 @@
+{
+  "allocation": "Local CPU, one Torch thread, estimated 1\u20133 minutes; zero HPG allocations in this package.",
+  "arms": [
+    "original Learned LocalMLP STE writer/raw readout",
+    "fixed append with raw readout",
+    "fixed append with typed conditioned readout",
+    "query-only matched readout with an all-zero retained block and no-op observations",
+    "deterministic typed last matching record as a positive control"
+  ],
+  "execution_status": "prespecified only",
+  "fit_initialization_seeds": [
+    188143,
+    188147,
+    188153
+  ],
+  "negative_control": "The query-only learned arm shares the 32,049 parameters, optimizer schedule, query, and every observation call, with a 320-byte zero block and zero state updates. Also report the same-query exact-signature majority ceiling.",
+  "predecessor_manifest_sha256": "6ab2dfe239533cdddf4832d07ad74d28bc0a486ba595977d28cad394e4eee317",
+  "primary_contrast": "Whole five-view exact recovery, raw fixed append minus learned STE writer at the fixed test endpoint. The typed learned and deterministic arms diagnose address/readout structure.",
+  "primary_gate": {
+    "minimum_favorable_fit_seeds": 2,
+    "minimum_mean_gain_absolute": 0.05,
+    "paired_bootstrap": "20,000 resamples from fixed seed 188197; resample paired fit seeds and held-out episodes, sharing draws across arms. Percentile 95% interval.",
+    "strictly_positive_lower_bound": true
+  },
+  "protocol": "kam-generated-revision-retained-fresh-key-holdout-v1",
+  "prototype_source_sha256": "88985487d49713af170a22ec4b9cc9d49bdf88e4c61f0cfa205f46fb4c82dffa",
+  "same_budget": {
+    "aside_from_weights_no_other_retained_state": true,
+    "attempted_write_bytes_per_observation_ceiling": 8,
+    "fixed_append_cursor_bytes_within_budget": 1,
+    "fixed_append_observed_bytes": 7,
+    "persistent_bytes": 320,
+    "visible_observations_per_view": 36
+  },
+  "scope": "Generated revisional address/chronology controls. Same family as the canary and disjoint queried addresses. No natural records or natural performance claims.",
+  "secondary_metrics": [
+    "exact per-view",
+    "withheld abstention",
+    "old-answer retention on before/sham/no-op",
+    "new value after",
+    "payload bit accuracy among present",
+    "same-query serialization collisions",
+    "attempted and dirty writes",
+    "wall time"
+  ],
+  "split_construction": "Generate target labels only from the first address draw of the existing episode generator before model fitting. Choose the first unused target package in ascending seed order, excluding canary target keys. Exact queried addresses, not all incidental tail addresses, are disjoint.",
+  "splits": {
+    "development": {
+      "episode_count": 24,
+      "episodes": [
+        {
+          "episode_seed": 188289,
+          "query_address_hex": "3b00000000"
+        },
+        {
+          "episode_seed": 188290,
+          "query_address_hex": "d500000000"
+        },
+        {
+          "episode_seed": 188291,
+          "query_address_hex": "2e00000000"
+        },
+        {
+          "episode_seed": 188292,
+          "query_address_hex": "ef00000000"
+        },
+        {
+          "episode_seed": 188293,
+          "query_address_hex": "1d00000000"
+        },
+        {
+          "episode_seed": 188295,
+          "query_address_hex": "5900000000"
+        },
+        {
+          "episode_seed": 188296,
+          "query_address_hex": "e400000000"
+        },
+        {
+          "episode_seed": 188299,
+          "query_address_hex": "6e00000000"
+        },
+        {
+          "episode_seed": 188300,
+          "query_address_hex": "ec00000000"
+        },
+        {
+          "episode_seed": 188301,
+          "query_address_hex": "2300000000"
+        },
+        {
+          "episode_seed": 188303,
+          "query_address_hex": "fe00000000"
+        },
+        {
+          "episode_seed": 188304,
+          "query_address_hex": "9d00000000"
+        },
+        {
+          "episode_seed": 188305,
+          "query_address_hex": "1600000000"
+        },
+        {
+          "episode_seed": 188306,
+          "query_address_hex": "5000000000"
+        },
+        {
+          "episode_seed": 188308,
+          "query_address_hex": "0a00000000"
+        },
+        {
+          "episode_seed": 188309,
+          "query_address_hex": "c400000000"
+        },
+        {
+          "episode_seed": 188312,
+          "query_address_hex": "8f00000000"
+        },
+        {
+          "episode_seed": 188314,
+          "query_address_hex": "6700000000"
+        },
+        {
+          "episode_seed": 188315,
+          "query_address_hex": "1f00000000"
+        },
+        {
+          "episode_seed": 188320,
+          "query_address_hex": "9600000000"
+        },
+        {
+          "episode_seed": 188322,
+          "query_address_hex": "5200000000"
+        },
+        {
+          "episode_seed": 188323,
+          "query_address_hex": "dc00000000"
+        },
+        {
+          "episode_seed": 188324,
+          "query_address_hex": "f700000000"
+        },
+        {
+          "episode_seed": 188325,
+          "query_address_hex": "b800000000"
+        }
+      ],
+      "ordered_seed_target_sha256": "774ad2abdc888edfe66f14e05fc886a7642b0d80bd4f01d3b733bef1db01aa11",
+      "views": 120
+    },
+    "test": {
+      "episode_count": 64,
+      "episodes": [
+        {
+          "episode_seed": 188327,
+          "query_address_hex": "a300000000"
+        },
+        {
+          "episode_seed": 188330,
+          "query_address_hex": "5e00000000"
+        },
+        {
+          "episode_seed": 188331,
+          "query_address_hex": "e500000000"
+        },
+        {
+          "episode_seed": 188332,
+          "query_address_hex": "7400000000"
+        },
+        {
+          "episode_seed": 188333,
+          "query_address_hex": "ed00000000"
+        },
+        {
+          "episode_seed": 188335,
+          "query_address_hex": "7300000000"
+        },
+        {
+          "episode_seed": 188336,
+          "query_address_hex": "4800000000"
+        },
+        {
+          "episode_seed": 188338,
+          "query_address_hex": "2000000000"
+        },
+        {
+          "episode_seed": 188340,
+          "query_address_hex": "f000000000"
+        },
+        {
+          "episode_seed": 188341,
+          "query_address_hex": "e600000000"
+        },
+        {
+          "episode_seed": 188342,
+          "query_address_hex": "2a00000000"
+        },
+        {
+          "episode_seed": 188343,
+          "query_address_hex": "1400000000"
+        },
+        {
+          "episode_seed": 188344,
+          "query_address_hex": "fc00000000"
+        },
+        {
+          "episode_seed": 188345,
+          "query_address_hex": "8400000000"
+        },
+        {
+          "episode_seed": 188346,
+          "query_address_hex": "7800000000"
+        },
+        {
+          "episode_seed": 188348,
+          "query_address_hex": "3c00000000"
+        },
+        {
+          "episode_seed": 188349,
+          "query_address_hex": "df00000000"
+        },
+        {
+          "episode_seed": 188352,
+          "query_address_hex": "3300000000"
+        },
+        {
+          "episode_seed": 188354,
+          "query_address_hex": "1700000000"
+        },
+        {
+          "episode_seed": 188357,
+          "query_address_hex": "9400000000"
+        },
+        {
+          "episode_seed": 188359,
+          "query_address_hex": "0200000000"
+        },
+        {
+          "episode_seed": 188361,
+          "query_address_hex": "4000000000"
+        },
+        {
+          "episode_seed": 188364,
+          "query_address_hex": "c600000000"
+        },
+        {
+          "episode_seed": 188369,
+          "query_address_hex": "4c00000000"
+        },
+        {
+          "episode_seed": 188371,
+          "query_address_hex": "4500000000"
+        },
+        {
+          "episode_seed": 188373,
+          "query_address_hex": "cb00000000"
+        },
+        {
+          "episode_seed": 188376,
+          "query_address_hex": "ea00000000"
+        },
+        {
+          "episode_seed": 188377,
+          "query_address_hex": "a500000000"
+        },
+        {
+          "episode_seed": 188379,
+          "query_address_hex": "3700000000"
+        },
+        {
+          "episode_seed": 188380,
+          "query_address_hex": "6d00000000"
+        },
+        {
+          "episode_seed": 188382,
+          "query_address_hex": "7000000000"
+        },
+        {
+          "episode_seed": 188383,
+          "query_address_hex": "0e00000000"
+        },
+        {
+          "episode_seed": 188385,
+          "query_address_hex": "1300000000"
+        },
+        {
+          "episode_seed": 188387,
+          "query_address_hex": "5600000000"
+        },
+        {
+          "episode_seed": 188388,
+          "query_address_hex": "a200000000"
+        },
+        {
+          "episode_seed": 188390,
+          "query_address_hex": "0300000000"
+        },
+        {
+          "episode_seed": 188391,
+          "query_address_hex": "b500000000"
+        },
+        {
+          "episode_seed": 188392,
+          "query_address_hex": "f300000000"
+        },
+        {
+          "episode_seed": 188394,
+          "query_address_hex": "b600000000"
+        },
+        {
+          "episode_seed": 188395,
+          "query_address_hex": "af00000000"
+        },
+        {
+          "episode_seed": 188398,
+          "query_address_hex": "3600000000"
+        },
+        {
+          "episode_seed": 188400,
+          "query_address_hex": "8b00000000"
+        },
+        {
+          "episode_seed": 188402,
+          "query_address_hex": "ba00000000"
+        },
+        {
+          "episode_seed": 188408,
+          "query_address_hex": "4f00000000"
+        },
+        {
+          "episode_seed": 188409,
+          "query_address_hex": "eb00000000"
+        },
+        {
+          "episode_seed": 188412,
+          "query_address_hex": "f200000000"
+        },
+        {
+          "episode_seed": 188413,
+          "query_address_hex": "8c00000000"
+        },
+        {
+          "episode_seed": 188415,
+          "query_address_hex": "a100000000"
+        },
+        {
+          "episode_seed": 188416,
+          "query_address_hex": "6200000000"
+        },
+        {
+          "episode_seed": 188418,
+          "query_address_hex": "0700000000"
+        },
+        {
+          "episode_seed": 188420,
+          "query_address_hex": "8800000000"
+        },
+        {
+          "episode_seed": 188423,
+          "query_address_hex": "ac00000000"
+        },
+        {
+          "episode_seed": 188434,
+          "query_address_hex": "5f00000000"
+        },
+        {
+          "episode_seed": 188436,
+          "query_address_hex": "d900000000"
+        },
+        {
+          "episode_seed": 188438,
+          "query_address_hex": "fa00000000"
+        },
+        {
+          "episode_seed": 188439,
+          "query_address_hex": "5700000000"
+        },
+        {
+          "episode_seed": 188441,
+          "query_address_hex": "cd00000000"
+        },
+        {
+          "episode_seed": 188444,
+          "query_address_hex": "3e00000000"
+        },
+        {
+          "episode_seed": 188447,
+          "query_address_hex": "7e00000000"
+        },
+        {
+          "episode_seed": 188449,
+          "query_address_hex": "6c00000000"
+        },
+        {
+          "episode_seed": 188454,
+          "query_address_hex": "ab00000000"
+        },
+        {
+          "episode_seed": 188459,
+          "query_address_hex": "7200000000"
+        },
+        {
+          "episode_seed": 188463,
+          "query_address_hex": "1100000000"
+        },
+        {
+          "episode_seed": 188465,
+          "query_address_hex": "ce00000000"
+        }
+      ],
+      "ordered_seed_target_sha256": "564ef9d6c5b3f81a7e1907febff173ca897aae30fce6a623cdb75bec77d63e0f",
+      "views": 320
+    },
+    "train": {
+      "episode_count": 64,
+      "episodes": [
+        {
+          "episode_seed": 188202,
+          "query_address_hex": "c200000000"
+        },
+        {
+          "episode_seed": 188203,
+          "query_address_hex": "fd00000000"
+        },
+        {
+          "episode_seed": 188204,
+          "query_address_hex": "4400000000"
+        },
+        {
+          "episode_seed": 188205,
+          "query_address_hex": "e700000000"
+        },
+        {
+          "episode_seed": 188206,
+          "query_address_hex": "d400000000"
+        },
+        {
+          "episode_seed": 188207,
+          "query_address_hex": "3200000000"
+        },
+        {
+          "episode_seed": 188208,
+          "query_address_hex": "de00000000"
+        },
+        {
+          "episode_seed": 188209,
+          "query_address_hex": "f800000000"
+        },
+        {
+          "episode_seed": 188210,
+          "query_address_hex": "0500000000"
+        },
+        {
+          "episode_seed": 188211,
+          "query_address_hex": "dd00000000"
+        },
+        {
+          "episode_seed": 188212,
+          "query_address_hex": "5800000000"
+        },
+        {
+          "episode_seed": 188213,
+          "query_address_hex": "f500000000"
+        },
+        {
+          "episode_seed": 188214,
+          "query_address_hex": "9f00000000"
+        },
+        {
+          "episode_seed": 188215,
+          "query_address_hex": "8e00000000"
+        },
+        {
+          "episode_seed": 188217,
+          "query_address_hex": "1c00000000"
+        },
+        {
+          "episode_seed": 188219,
+          "query_address_hex": "4b00000000"
+        },
+        {
+          "episode_seed": 188220,
+          "query_address_hex": "8000000000"
+        },
+        {
+          "episode_seed": 188221,
+          "query_address_hex": "8a00000000"
+        },
+        {
+          "episode_seed": 188222,
+          "query_address_hex": "1a00000000"
+        },
+        {
+          "episode_seed": 188223,
+          "query_address_hex": "bd00000000"
+        },
+        {
+          "episode_seed": 188224,
+          "query_address_hex": "0000000000"
+        },
+        {
+          "episode_seed": 188225,
+          "query_address_hex": "1b00000000"
+        },
+        {
+          "episode_seed": 188226,
+          "query_address_hex": "2200000000"
+        },
+        {
+          "episode_seed": 188227,
+          "query_address_hex": "0800000000"
+        },
+        {
+          "episode_seed": 188228,
+          "query_address_hex": "e300000000"
+        },
+        {
+          "episode_seed": 188229,
+          "query_address_hex": "4200000000"
+        },
+        {
+          "episode_seed": 188230,
+          "query_address_hex": "c900000000"
+        },
+        {
+          "episode_seed": 188231,
+          "query_address_hex": "b100000000"
+        },
+        {
+          "episode_seed": 188232,
+          "query_address_hex": "f100000000"
+        },
+        {
+          "episode_seed": 188233,
+          "query_address_hex": "f600000000"
+        },
+        {
+          "episode_seed": 188234,
+          "query_address_hex": "9900000000"
+        },
+        {
+          "episode_seed": 188235,
+          "query_address_hex": "6900000000"
+        },
+        {
+          "episode_seed": 188237,
+          "query_address_hex": "4900000000"
+        },
+        {
+          "episode_seed": 188239,
+          "query_address_hex": "3f00000000"
+        },
+        {
+          "episode_seed": 188244,
+          "query_address_hex": "6400000000"
+        },
+        {
+          "episode_seed": 188245,
+          "query_address_hex": "5500000000"
+        },
+        {
+          "episode_seed": 188247,
+          "query_address_hex": "1500000000"
+        },
+        {
+          "episode_seed": 188248,
+          "query_address_hex": "7a00000000"
+        },
+        {
+          "episode_seed": 188249,
+          "query_address_hex": "2500000000"
+        },
+        {
+          "episode_seed": 188251,
+          "query_address_hex": "3400000000"
+        },
+        {
+          "episode_seed": 188252,
+          "query_address_hex": "ca00000000"
+        },
+        {
+          "episode_seed": 188254,
+          "query_address_hex": "6100000000"
+        },
+        {
+          "episode_seed": 188255,
+          "query_address_hex": "7700000000"
+        },
+        {
+          "episode_seed": 188256,
+          "query_address_hex": "9800000000"
+        },
+        {
+          "episode_seed": 188257,
+          "query_address_hex": "3100000000"
+        },
+        {
+          "episode_seed": 188259,
+          "query_address_hex": "3800000000"
+        },
+        {
+          "episode_seed": 188260,
+          "query_address_hex": "d300000000"
+        },
+        {
+          "episode_seed": 188262,
+          "query_address_hex": "3500000000"
+        },
+        {
+          "episode_seed": 188263,
+          "query_address_hex": "2100000000"
+        },
+        {
+          "episode_seed": 188264,
+          "query_address_hex": "3a00000000"
+        },
+        {
+          "episode_seed": 188265,
+          "query_address_hex": "b400000000"
+        },
+        {
+          "episode_seed": 188267,
+          "query_address_hex": "0100000000"
+        },
+        {
+          "episode_seed": 188270,
+          "query_address_hex": "2800000000"
+        },
+        {
+          "episode_seed": 188271,
+          "query_address_hex": "c700000000"
+        },
+        {
+          "episode_seed": 188273,
+          "query_address_hex": "b300000000"
+        },
+        {
+          "episode_seed": 188276,
+          "query_address_hex": "9300000000"
+        },
+        {
+          "episode_seed": 188277,
+          "query_address_hex": "9500000000"
+        },
+        {
+          "episode_seed": 188278,
+          "query_address_hex": "ad00000000"
+        },
+        {
+          "episode_seed": 188279,
+          "query_address_hex": "a900000000"
+        },
+        {
+          "episode_seed": 188280,
+          "query_address_hex": "7b00000000"
+        },
+        {
+          "episode_seed": 188281,
+          "query_address_hex": "7100000000"
+        },
+        {
+          "episode_seed": 188282,
+          "query_address_hex": "b200000000"
+        },
+        {
+          "episode_seed": 188284,
+          "query_address_hex": "1900000000"
+        },
+        {
+          "episode_seed": 188286,
+          "query_address_hex": "5b00000000"
+        }
+      ],
+      "ordered_seed_target_sha256": "8a1238a8b6b6d3e8fdaafebbab1894a43db14bf4c7b756fbc458a863e6450c21",
+      "views": 320
+    }
+  },
+  "test_seal": "Seal all twelve learned fits at the fixed endpoint before generating test episode payloads. Development scores are descriptive and do not select hyperparameters or checkpoints.",
+  "training_parameters_per_learned_arm": 32049,
+  "training_schedule": {
+    "batch_views": 40,
+    "checkpoint_or_hyperparameter_selection": false,
+    "episodes_per_batch": 8,
+    "epoch_episodes": 64,
+    "evaluate_frozen_test_once_at_step": 256,
+    "optimization_steps": 256,
+    "optimizer": "same AdamW lr 0.003, with default other parameters and the original summed BCE means",
+    "report_development_ages": [
+      0,
+      64,
+      128,
+      256
+    ],
+    "rng": "torch CPU Generator seeded with 1,880,000 + fit seed. Fresh episode permutation each epoch, contiguous 8-episode blocks. Every arm uses the same per-seed order."
+  }
+}

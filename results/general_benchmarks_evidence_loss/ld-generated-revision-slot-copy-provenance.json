@@ -1,0 +1,39 @@
+{
+  "additional_diagnosis": "The recency sign audit is post hoc and uses development only; it did not change the frozen trial or its decision.",
+  "commands": [
+    "python3 -B scripts/replay_kam_generated_revision_slot_copy.py",
+    "export PYTHONPATH=\"$PWD\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "python3 -B scripts/replay_inputs/generated_revision_slot_copy/audited_replay.py freeze /tmp/kam-slot-copy-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_slot_copy/audited_replay.py fit /tmp/kam-slot-copy-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_slot_copy/audited_replay.py score /tmp/kam-slot-copy-new --code-root \"$PWD\"",
+    "python3 -B scripts/replay_inputs/generated_revision_slot_copy/development_recency.py /tmp/kam-slot-copy-new --code-root \"$PWD\" --output /tmp/kam-slot-copy-recency.json"
+  ],
+  "numerical_note": "The archived CPU backend is pinned. Logits, fit costs and floating-point checkpoints can be sensitive to a different PyTorch backend. Deterministic byte-copy is evaluated directly; its outputs do not represent probabilities.",
+  "protocol": "kam-generated-revision-slot-copy-provenance-v1",
+  "receipt_sha256": {
+    "access-audit": "9cbf5116860453d5b79e0a0022712bb697c4252b9dc06c08023a086c85a5a24c",
+    "development-fixture": "3e8b2d0c96f8dbef188af5d0ac81d08a590db12894ae7eb20a61304a6e73a297",
+    "development-recency": "0f75378717ef407f17c7a63af41bbb68039f1e0e76f9fc05902694dc3b55101a",
+    "execution-lock": "dfcf30318093af9c27a1a50b27a3e2ad4f7ff04b4364897d92f6164ea1a38a06",
+    "fit-seal": "e4aa6058ecc52ca4d4c0921460662b4bf69783468e525ef571db94ebc8590650",
+    "protocol": "fbe1896e1a057cfa13bba6fdfdc5ee870c2b2ecc1d80b0638533b8929a06d7e2",
+    "summary": "4c24c30ed654d79d80717d48e44836d9fcb05f6b92ba017bd374b1880052f8bb",
+    "verification": "26f2d61c59b3ad2d091b8419697681d9e96f502681e40a854c6d7c16c8928e8b"
+  },
+  "registered_estimator": "Among present rows with exact routing, compare all sixteen payload signs independent of the presence decision. Both remaps are paired within the episode. The sorted paired delta histogram allows exact bootstrap replay without row identities.",
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "system": "Darwin",
+    "torch": "2.10.0",
+    "torch_threads": 1
+  },
+  "scientific_scope": "Generated-only fixed-append study, with nine independent fitted component checkpoints privately reproduced on a single CPU thread.",
+  "sealed_data": "Fit constructs only new train/development keys. Nine exact fitted archives are verified before constructing the final episode payloads. Replaying emits purely local generated model files.",
+  "source_sha256": {
+    "scripts/replay_inputs/generated_revision_slot_copy/audited_replay.py": "07388185073d3908b01196f38d7c5b4917af3fe93d03f4d8188e4240de4a17d9",
+    "scripts/replay_inputs/generated_revision_slot_copy/development_recency.py": "34684d45d8456a10a9c6689df2fcb91c7e5dda5568bbf8d1014d8540d582256f",
+    "scripts/replay_inputs/generated_revision_slot_copy/run_study.py": "00b84494e4f1fbd6d28f11eb27a6471e4b3cf5eda720772fa23d50cc92aa99ff"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "edge_cases": {
+    "absent_delete_unchanged": true,
+    "cleared_row_reused": true,
+    "full_state_sha256": "451e585336125d1b7af9b6a0979c23f409d9c315f12078409d3a10253a2345a6",
+    "full_store_put_failures_unchanged": 2,
+    "malformed_trials_rejected_atomically": 19,
+    "maximum_delete_wire_bytes": 99,
+    "maximum_put_wire_bytes": 228,
+    "repeated_delete_unchanged": true,
+    "state_after_delete_sha256": "d3cfad817b3530949a2d4c8d0fd597ff12a8df64927643cd923c62349c653390",
+    "target_row_zeroed": true,
+    "unrelated_same_package_codename_preserved": true
+  },
+  "five_view_deck": {
+    "common_fixture_digests": {
+      "prefix_sha256": "fc0afd44455034f7ddbed376bbb55c44fe530154597dca771612549d1acfd94b",
+      "suffix_sha256": "52a2422530797284f5fdee0a44344d83ff712e597ac2b66c86487c013cde7b9c"
+    },
+    "events_per_view": 132,
+    "padded_raw_state_parity_events": 660,
+    "put_only_state_parity_events": 528,
+    "query_sha256": "a9362030e96bb1cdf8981cdb2916977e682eab5474e03f5aaa1664b9201f3f0f",
+    "views": {
+      "before": {
+        "capacity_130_result": "atomic_last_event_rejection",
+        "changed_bytes_all_events": 1957,
+        "exact_expected_read": true,
+        "final_state_sha256": "2e58665d96f766e1b5ecbdf425f9a8415394f96152be2d053280d7c35b655d25",
+        "peak_rows": 131,
+        "touched_bytes_all_events": 29866,
+        "variant_step": {
+          "after_sha256": "8b36a0fd34e6df5df163b10ae033247eee9aa0e3b5ead21927ed583b43d05574",
+          "before_sha256": "8b36a0fd34e6df5df163b10ae033247eee9aa0e3b5ead21927ed583b43d05574",
+          "changed_bytes": 0,
+          "occupied": 99,
+          "touched_bytes": 129
+        },
+        "wire_sha256": "fa599a27b4ed6fbc824accd56f8f882e7041a6458fd004c5f9bf11abaa13faa4"
+      },
+      "genuine_sham": {
+        "capacity_130_result": "atomic_last_event_rejection",
+        "changed_bytes_all_events": 1958,
+        "exact_expected_read": true,
+        "final_state_sha256": "0189c0c8ee7e456ad83d9c48fcb9e4290b2cd70af70c9ab92fbe87c4eadcb42a",
+        "peak_rows": 131,
+        "touched_bytes_all_events": 29866,
+        "variant_step": {
+          "after_sha256": "d0a9bad9e02f9d3ce55a64147744a1dbf67c0437000f86107871687228087243",
+          "before_sha256": "8b36a0fd34e6df5df163b10ae033247eee9aa0e3b5ead21927ed583b43d05574",
+          "changed_bytes": 1,
+          "occupied": 99,
+          "touched_bytes": 129
+        },
+        "wire_sha256": "31e7926a11fb82c44092bc03ee1f2ebefd76f8b194dbf6cf37f6e6f7e48b6034"
+      },
+      "no_op": {
+        "capacity_130_result": "atomic_last_event_rejection",
+        "changed_bytes_all_events": 1957,
+        "exact_expected_read": true,
+        "final_state_sha256": "2e58665d96f766e1b5ecbdf425f9a8415394f96152be2d053280d7c35b655d25",
+        "peak_rows": 131,
+        "touched_bytes_all_events": 29866,
+        "variant_step": {
+          "after_sha256": "8b36a0fd34e6df5df163b10ae033247eee9aa0e3b5ead21927ed583b43d05574",
+          "before_sha256": "8b36a0fd34e6df5df163b10ae033247eee9aa0e3b5ead21927ed583b43d05574",
+          "changed_bytes": 0,
+          "occupied": 99,
+          "touched_bytes": 129
+        },
+        "wire_sha256": "26c3b46b57de27f5f60cf9c3ffdef03846257a9620263fb911cfb6687952c3a5"
+      },
+      "revised": {
+        "capacity_130_result": "atomic_last_event_rejection",
+        "changed_bytes_all_events": 2085,
+        "exact_expected_read": true,
+        "final_state_sha256": "6c91db87e0e0f0930454ccf4d366595b25adc21e3be5cc4338c3d22a65a9dc62",
+        "peak_rows": 131,
+        "touched_bytes_all_events": 29866,
+        "variant_step": {
+          "after_sha256": "7fb414c586731014ab0314d4720009c8cfe63d5340c4972640dbc9377fe33890",
+          "before_sha256": "8b36a0fd34e6df5df163b10ae033247eee9aa0e3b5ead21927ed583b43d05574",
+          "changed_bytes": 128,
+          "occupied": 99,
+          "touched_bytes": 129
+        },
+        "wire_sha256": "b35e7154df3d5727574fbac12b5e6d8cf18364436e62c4d19582e7c2ddc0ea72"
+      },
+      "withheld": {
+        "capacity_130_result": "fits",
+        "changed_bytes_all_events": 2094,
+        "exact_expected_read": true,
+        "final_state_sha256": "a91ea75b59f30ae074ca377044e6e1c5b0488f67f6ac0125a46730c75f15ac9a",
+        "peak_rows": 130,
+        "touched_bytes_all_events": 29964,
+        "variant_step": {
+          "after_sha256": "ef32ce68d115bb98701d95cc44eb3abc8d8eba1754d84429649a84a2e3c64870",
+          "before_sha256": "8b36a0fd34e6df5df163b10ae033247eee9aa0e3b5ead21927ed583b43d05574",
+          "changed_bytes": 137,
+          "occupied": 98,
+          "touched_bytes": 227
+        },
+        "wire_sha256": "2c411bb5094f7f677f8617da87763280a506e4d9683c9e11137b38d3400635f0"
+      }
+    }
+  },
+  "mixed_write_fixture": {
+    "disjoint_fixture_steps": {
+      "deleted_absent": 222,
+      "deleted_present": 137,
+      "full_capacity_rejection": 262,
+      "put_existing": 256,
+      "put_new": 147
+    },
+    "final_state_sha256": "cfd4914c2e59d0f90658feda9fb7f475525ce20893fbd9d367ec5915b5d36366"
+  },
+  "protocol": "kam-bounded-revision-delete-adapter-v1",
+  "scope": "Deterministic generated inputs and exact state-byte checks. The adapter holds one latest value per typed key.",
+  "sources_sha256": {
+    "adapter": "ede6f7e24e07eff488a3bd3c6659c9848a99d2664cc427c0ef630a9379da7ad1",
+    "checker": "124eb6dd2b70906dc99914acf8c881e083d7497f25092c0b1c1c321550bbd736",
+    "v1": "83fb63ed98ce8394b071b3dd8f189cf3ceafe1b9604587a8582fe08401bb5446"
+  },
+  "storage": {
+    "retained_row_bytes": 227,
+    "retained_state_bits": 237896,
+    "retained_state_bytes": 29737,
+    "slots": 131,
+    "writer_event_padded_width": 256
+  }
+}

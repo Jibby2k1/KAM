@@ -1,0 +1,23 @@
+{
+  "protocol": "kam-ld06-debian-snapshot-source-pilot-v1",
+  "role": "Source-only intake and exact-oracle feasibility. All time groups are pilot groups.",
+  "archive": "debian",
+  "component": "contrib",
+  "codenames": ["sid", "trixie"],
+  "target_codename": "sid",
+  "architectures": ["amd64", "arm64"],
+  "plan_time_groups": {
+    "early": ["20250201T000000Z", "20250208T000000Z", "20250215T000000Z"],
+    "middle": ["20250816T000000Z", "20250823T000000Z", "20250830T000000Z"],
+    "late": ["20260207T000000Z", "20260214T000000Z", "20260221T000000Z"]
+  },
+  "pair_scope": "Adjacent sampled weekly publication blocks within a pilot group. Intermediate imports need not be identical.",
+  "membership": "Only unanimous exact Package, Version and Architecture stanzas. Exclude Architecture all and ambiguous key versions. Cross-check source publisher stanzas under the same signed snapshot.",
+  "controls": "Require same package and architecture and unchanged alternate codename assertion with a distinct value. Count unchanged same-codename alternate architecture separately as a stricter diagnostic. Genuine sham is another observed same-transition-kind change in the same block, from a different coalesced source family. No-op writes an exact unchanged index record.",
+  "independence": "Union exact Debian source package name, project-specific Vcs-* identity, and normalized non-generic Homepage project identity across all pilot snapshots. Reserve components in late-to-early order and use at most one earliest observation per typed target in each group. Report sampled block and component counts.",
+  "download_limits": {
+    "concurrent_gets": 4, "single_archive_index_bytes": 500000, "single_release_bytes": 400000,
+    "only_archive_files": ["InRelease", "contrib/binary-amd64/Packages.xz", "contrib/binary-arm64/Packages.xz", "contrib/source/Sources.xz"],
+    "no_package_download_or_install": true
+  }
+}
