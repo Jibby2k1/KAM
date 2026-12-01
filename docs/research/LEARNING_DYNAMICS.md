@@ -52,7 +52,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD09 | One-step comparison complete | The estimated late KAM protection was below threshold, with an interval spanning zero. |
 | LD10 | Local diagnostic complete | Validated Hessian and generalized Gauss–Newton actions at initialization and after fitting. |
 | LD11 | First intervention complete | Preserving inputs and labeled absolute phases isolated the length of supervised history. The 256-token gate missed. |
-| LD12 | Natural-update comparison in preparation | Synthetic online and offline controls are complete. The next test starts with the verified archive pilot and screens a separate transfer source. |
+| LD12 | Independent natural-update comparison complete | Radial cleared the average transfer gate, with gains concentrated in one fit seed. Full-history and score-decomposition controls are open. |
 | LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
 
 | Experiment | Run identity | Decision |
@@ -88,6 +88,9 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD12-E004 | HPG 53595500 and 53595501 | Equal-budget bank missed at 128. The secondary result motivates a fresh longer-context score. |
 | LD06-E007 | HPG 53596028 and 53596029 | Rank eight passed. Rank three missed the 512-token quality margin. |
 | LD12-E005 | HPG 53596480 and 53596481 | The aligned 256-token result replicated. The native-coordinate comparison reversed. |
+| LD12-E007 | HPG 53608891 and 53609551 | Frozen encoding and six matched fits completed. Both heads recovered all 67 calibration pairs in every seed. |
+| LD12-E008 | HPG 53609789 and 53610881 | Key caching passed the practical CPU gate. With the same unmasked scorer, norm caching added a smaller gain. |
+| LD12-E009 | HPG 53610713 | Radial cleared the average Fed gate and trailed dot in two seeds. Full-history evaluation uses the identical candidate pool. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -550,3 +553,33 @@ On all 67 calibration addresses and the three checkpoint pairs from LD12-E007, r
 Both heads selected the exact record on all before, after and sham views and abstained on all constructed unknown addresses across all **67 calibration addresses and three paired seeds**. Their mean calibration NLLs were **0.07464** for dot and **0.08216** for radial. The empirical paired resampling interval collapses at zero because every measured pair agrees. That interval describes the observed calibration set. A one-sided independent-address Wilson upper bound for discordance is **3.88%**, corresponding to **122** addresses under the unclustered five-point planning approximation. The actual transfer panel will use all **613** addresses and expose sensitivity to observation-quarter and series blocks. Test the fixed 650-update checkpoints and keep the two-point sham guardrail and five-point advancement criterion. The 52 observation quarters provide a distinct time-block axis. [Calibration and planning receipt](../../results/general_benchmarks_evidence_loss/ld-revision-memory-calibration-summary.json) · [CPU job records](../../results/general_benchmarks_evidence_loss/ld-revision-memory-fit-scheduling.txt)
 
 The shared frozen encoder processed **3,804** unique query and record descriptions and **96,063** tokens in **29.50 seconds** after loading on an L4. The downstream paired heads took about two seconds each per seed on HPG CPUs. The reported encoder time is a batched feature-build measurement. [Frozen encoder receipt](../../results/general_benchmarks_evidence_loss/ld-revision-encoder-receipt.json) · [L4 allocation](../../results/general_benchmarks_evidence_loss/ld-revision-encoder-scheduling.txt) · [Record-ID L4 allocation](../../results/general_benchmarks_evidence_loss/ld-revision-record-labels-dev-scheduling.txt)
+
+## LD12-E009 · Open predictions on the independent quarterly archive
+
+Lock all 613 candidate addresses as the transfer test, with all six 650-update checkpoints fixed by hash. Read one addressed value at the same nominal quarter cutoff across before, after and sham. Draw 12 distractors from distinct addresses in the pinned archive and permute the full visible candidate row by a fixed hash. Map the source's quarter coordinates to quarter-end ordinals for the encoder and paired time features. Publication is known only at the archive's quarter granularity. The before view adds one simulated quarter of local arrival delay, and the after view makes the target revision available. Use the full canonical cohort as primary. Repeat with synchronized alias renaming and an equal 1,461-day shift in both cutoff and record clocks, alongside a 48-month observation shift. These controlled substitutions preserve typed relations and visible rows bit for bit while changing the frozen encoder text. They test invariance to consistent recoding.
+
+Compute paired joint exact dated-record recovery and sham retention conditional on the three fitted seed pairs. The advancement criterion requires radial recovery at least **five points** above dot, a paired lower interval above zero, and a sham retention lower bound within **two points** of dot. Report copied numeric value, unknown-address abstention and observation-quarter, series and crossed resampling separately. Use independent scoring against the sealed numeric oracle after saving predictions. The model runner receives the input archive dates and two-clock visibility bits and receives neither numeric payloads nor oracle results. [Locked test inputs and fit hashes](../../results/general_benchmarks_evidence_loss/ld-revision-fed-transfer-manifest.json) · [Independent encoder and inference runner](../../scripts/eval_kam_revision_memory_fed_transfer.py)
+
+### Caching projected keys reduces the profiled write and read cost
+
+All replay paths selected the same dated record and stayed within the logit tolerance. Across the three seeds and four reads per new write, caching projected keys saved a paired median **24.5–24.6%** for dot and **21.7–22.1%** for radial. The smallest lower bounds were **24.2%** and **21.4%**. Both passed the practical gate. The folded radial implementation saved **38.9–39.3%** versus repeated projection, with a **484–538 µs** p50. Its read path also omits the redundant all-true mask after the event store admits the visible records. [Exact parity and timing](../../results/general_benchmarks_evidence_loss/ld-revision-memory-write-summary.json) · [CPU allocations](../../results/general_benchmarks_evidence_loss/ld-revision-memory-write-scheduling.txt)
+
+Under the same unmasked scorer, caching radial key energies saved a further **9.2–9.8%** over caching projected keys alone at four reads. The minimum paired lower bound was **8.8%**. Combined caching saved **31.4–31.8%** against repeated projection and yielded a **479–532 µs** p50. All 67 cases retained exact selected-record parity across the three seeds. This isolates the incremental norm saving on AMD EPYC 7702 under the in-memory replay contract. [Unmasked score and latency receipt](../../results/general_benchmarks_evidence_loss/ld-revision-memory-write-unmasked-summary.json) · [HPG CPU allocations](../../results/general_benchmarks_evidence_loss/ld-revision-memory-write-unmasked-scheduling.txt)
+
+### Independent transfer gains vary sharply across fit seeds
+
+| Canonical Fed outcome | Dot | Radial | Radial minus dot |
+|---|---:|---:|---:|
+| Joint exact dated record | 60.90% | 75.37% | **+14.46 pp** |
+| Joint exact copied value | 60.90% | 75.37% | +14.46 pp |
+| After-update exact record | 100.00% | 100.00% | 0.00 pp |
+| Sham exact record | 60.90% | 75.37% | +14.46 pp |
+| Unknown-address abstention | 100.00% | 99.18% | −0.82 pp |
+
+The canonical joint result cleared the prespecified average advancement gate. Its crossed series-and-quarter 95% interval was **+9.51 to +19.36 pp**, conditional on the three fitted pairs. The per-seed changes were **+61.50, −7.99 and −10.11 pp**. Among correct before views, both heads retained every correct choice after a sham change. The before-view result therefore drives the joint and sham differences. Exact copied values and exact dated records agree at the paired endpoint for both arms.
+
+With exactly the same typed relations and visibility bits, renaming the series changed both heads' absolute pair recovery substantially. Dot fell to **26.32%** and radial to **60.69%**. The equal clock shift changed the scores to **65.91%** and **79.93%**, respectively. The recoding stresses are paired interventions on the frozen input representation. They show material reliance on encoded series names and dates even with explicit typed features. The L4 encoded 6,659 unique descriptions in **64.50 seconds** after loading. [Paired transfer outcomes and block intervals](../../results/general_benchmarks_evidence_loss/ld-revision-fed-transfer-summary.json) · [HPG GPU allocation](../../results/general_benchmarks_evidence_loss/ld-revision-fed-transfer-scheduling.txt)
+
+## LD12-E010 · Compare full-history reading on the identical archive views
+
+Show the same visible records and their numeric payloads to untouched Llama. Compare fixed chronological and permuted tables. Reverse the record ID assignments independently of the table ordering. For each of the 613 addresses, test before, after, sham and unknown using the same question and nominal cutoff. Score exact selection, copied value and the distinction between a stale correctly addressed record and a wrong address. Keep the numeric oracle and record-ID mapping outside the GPU stage. The full-history result uses constrained IDs and supplies an evidence-complete comparison for this interface. [Chronological manifest](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-chronological-manifest.json) · [Permuted manifest](../../results/general_benchmarks_evidence_loss/ld-revision-fed-history-permuted-manifest.json) · [Reader and scorer](../../scripts/eval_kam_revision_fed_history.py)

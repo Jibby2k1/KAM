@@ -71,13 +71,13 @@ def validate(work):
     return mark, permit
 
 
-def run(work, model_root, batch):
+def run(work, model_root, batch, *, validator=validate):
     import torch
     from eval_kam_pretrained import next_logits, pad
     from kam_adapter_preservation import load_registered_model, model_identity
     from kam_pretrained_adapters import AdapterStack
 
-    manifest, lock = validate(work)
+    manifest, lock = validator(work)
     inp = work/"revision-record-labels-inputs.json"
     assert digest(inp)==lock["prompts_sha256"]
     cases = read(inp)
@@ -112,7 +112,7 @@ def run(work, model_root, batch):
         if (start//batch)%10==0:
             print(start+len(indices),len(cases),flush=True)
     write_json(work/"revision-record-labels-predictions.json", {
-        "protocol":PROTOCOL,"manifest_sha256":digest(manifest),"gpu":torch.cuda.get_device_name(),
+        "protocol":lock["protocol"],"manifest_sha256":digest(manifest),"gpu":torch.cuda.get_device_name(),
         "model":model_identity(model_root)[:2],"checkpoint_program_sha256":digest(model_root/"model-sha256.txt"),
         "scores":result,"batch_seconds":elapsed,
     })

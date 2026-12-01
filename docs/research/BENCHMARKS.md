@@ -58,6 +58,20 @@ The matched local adapters share a frozen Llama, fit targets, trainable count an
 
 The tokenwise linear and eight-position dot pathways passed the registered **0.5%** improvement threshold against full dot on both corpora. The linear reader's rank-eight SVD retained 12.1% of the adapter weights and scored **6.449** on WikiText-103 and **6.116** on GovReport, passing the paired 0.01-nat guardrail against the uncompressed linear reader on both. Matched 4K and 8K prefill changed under **0.1%** on both HPG GPU families. [Full-corpus compression results](LEARNING_DYNAMICS.md#rank-eight-preserves-full-corpus-quality-within-the-registered-margin) · [Matched timing](LEARNING_DYNAMICS.md#rank-eight-weight-savings-leave-full-model-prefill-nearly-unchanged) [Per-corpus estimates and paired intervals](LEARNING_DYNAMICS.md#linear-and-eight-position-controls-transfer-to-both-complete-corpora)
 
+### Natural revision memory on an independent archive
+
+The same three pairs of record heads were fit on earlier Eurostat releases. The holdout comprises **613 Philadelphia Fed archive addresses** across 12 unseen series and 52 observation quarters. Both heads read the same causally visible records and use explicit typed address and time features. The queried values come from published archive releases. Local arrival delays and unknown addresses are controlled interventions. [Frozen holdout and uncertainty](LEARNING_DYNAMICS.md#independent-transfer-gains-vary-sharply-across-fit-seeds)
+
+| Metric | Dot record head | Radial record head |
+|---|---:|---:|
+| Exact dated record in both before and after views ↑ | 60.90% | 75.37% |
+| Exact copied value in both views ↑ | 60.90% | 75.37% |
+| After-update record accuracy ↑ | 100.00% | 100.00% |
+| Exact record after sham update ↑ | 60.90% | 75.37% |
+| Unknown-address abstention ↑ | 100.00% | 99.18% |
+
+The **+14.46-point** joint record gain passed the average gate, with a **+9.51 to +19.36-point** crossed 95% interval conditional on these fits. Radial trailed in two of the three seeds. Exact typed lookup is the reference when the parsed address and publication fields are available. [Matched transfer metrics](../../results/general_benchmarks_evidence_loss/ld-revision-fed-transfer-summary.json)
+
 ## General model benchmarks
 
 | Capability | Benchmark | Metric | KAM (T-KAM-F) | Dot (T-WIDE) | Full prompt, n |

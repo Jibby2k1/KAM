@@ -17,6 +17,7 @@ from kam_math_kl_protocol import write_json
 from prepare_kam_qasper_sufficiency import read
 
 PROTOCOL = "kam-ld12-revision-memory-write-cost-v1"
+UNMASKED_PROTOCOL = "kam-ld12-revision-memory-write-cost-unmasked-v1"
 QUERIES = (1, 4, 16)
 REPEATS = 5
 
@@ -26,7 +27,7 @@ def latency(values):
             "p95_us": quantiles(values,n=20,method="inclusive")[-1] / 1000}
 
 
-def state(model, q, records, relations, previous, after, arm):
+def state(model, q, records, relations, previous, after, arm, unmasked):
     arrived = (after & ~previous).nonzero().flatten()
     assert arrived.numel()==1 and not (previous & ~after).any()
     prior = previous.nonzero().flatten()
@@ -44,9 +45,11 @@ def state(model, q, records, relations, previous, after, arm):
 
     def predict(keys, energy=None):
         qv = model.project_queries(q[None])
-        if energy is None:
+        if energy is None and not unmasked:
             return model.read(qv,keys[None],selected_relations,ones,arm)[0]
-        product = (qv*keys).sum(-1)+energy
+        product = (qv*keys).sum(-1)
+        if arm=="radial":
+            product = product+(-.5*keys.square().sum(-1) if energy is None else energy)
         return product/WIDTH**.5+model.typed_score(selected_relations)[0,:,0]
 
     def recompute(n):
@@ -99,7 +102,7 @@ def cpu_name():
 
 
 @torch.inference_mode()
-def benchmark(work, split, encoded, heads, seed):
+def benchmark(work, split, encoded, heads, seed, unmasked):
     torch.set_num_threads(1)
     features, encoder = load(split,encoded)
     q, e, m, r, _, ids = panel(split,features,"calibration")
@@ -119,7 +122,7 @@ def benchmark(work, split, encoded, heads, seed):
             second = first+1
             assert ids[first][1]=="before" and ids[second]==(ids[first][0],"after")
             assert torch.equal(q[first],q[second]) and torch.equal(e[first],e[second])
-            modes, reference, positions = state(model,q[first],e[first],r[second],m[first],m[second],arm)
+            modes, reference, positions = state(model,q[first],e[first],r[second],m[first],m[second],arm,unmasked)
             for n in QUERIES:
                 bucket=observations[arm].setdefault(str(n),{})
                 for _ in range(REPEATS):
@@ -143,10 +146,17 @@ def benchmark(work, split, encoded, heads, seed):
                     "write_and_read":latency(durations[:,2].tolist()),
                     "paired_median_speedup":float(np.median(speed)),
                     "paired95":np.quantile(np.median(speed[draws],axis=1),[.025,.975]).tolist()}
+            if unmasked and arm == "radial":
+                projected = np.asarray(policies["cache_keys"])[:,2].reshape(cases,REPEATS)
+                folded = np.asarray(policies["cache_keys_and_energy"])[:,2].reshape(cases,REPEATS)
+                saving = np.median(1-folded/projected,axis=1)
+                result["cache_keys_and_energy"]["norm_cache_only_saving"] = float(np.median(saving))
+                result["cache_keys_and_energy"]["norm_cache_only_paired95"] = np.quantile(
+                    np.median(saving[draws],axis=1),[.025,.975]).tolist()
             results[arm][n]=result
     work.mkdir(parents=True,exist_ok=True)
     write_json(work/f"revision-memory-write-{seed}.json",{
-        "protocol":PROTOCOL,"seed":seed,"script_sha256":digest(Path(__file__)),"checkpoints":model_digests,
+        "protocol":UNMASKED_PROTOCOL if unmasked else PROTOCOL,"seed":seed,"script_sha256":digest(Path(__file__)),"checkpoints":model_digests,
         "encoder_features_sha256":encoder["features_sha256"],"cases":len(ids)//len(VIEWS),
         "replays":REPEATS,"cpu":cpu_name(),"torch_version":str(torch.__version__),
         "results":results,"scope":"one in-memory write plus record selection; frozen encoding and I/O excluded",
@@ -159,5 +169,6 @@ if __name__ == "__main__":
     for key in ("work","split","encoded","heads"):
         ap.add_argument(key,type=Path)
     ap.add_argument("--seed",type=int,choices=SEEDS,required=True)
+    ap.add_argument("--unmasked",action="store_true")
     a=ap.parse_args()
-    benchmark(a.work,a.split,a.encoded,a.heads,a.seed)
+    benchmark(a.work,a.split,a.encoded,a.heads,a.seed,a.unmasked)
