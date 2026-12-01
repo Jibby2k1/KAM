@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "scope": "Single-node NVIDIA timing replication on the frozen registered Meta-Llama-3-8B-Instruct BF16 SDPA reader. This is a systems route comparison on a panel already scored by the prior role study. Timing selection is made without using any scores or gold. It is not a new quality or generalization test.",
+  "pins": {
+    "source_execution_seal_sha256": "5858eddfacc7bb9c69b4c556d50a2f14c26f7b2ff328880d147e602ca9c07d6c",
+    "source_input_seal_sha256": "ed8dab308f4bd1260be380bb97c500a3b37ec4b452cdae37416dd40439e6c6a8",
+    "reader_code_sha256": "e3a4650dd67082b73b7e1672d4e0b64ad1afcb6bfe6780a1ac7fc497c767b1b6",
+    "source_blind_sha256": "067dff2cef93b1a39616767790c3d4a518ed840c97bc520f0be55d83df7c70f7",
+    "registered_model_pin_sha256": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0",
+    "tokenizers": "0.22.2"
+  },
+  "natural_selection": {
+    "families": ["creation", "institution", "place"],
+    "per_family": 12,
+    "salt": "kam-fewrel-llama-hpg-prefix-20261201-v1-1522",
+    "method": "For each family, select the first 12 distinct original pair ordinals ranked by SHA256(salt|pair|family|ordinal) with ordinal as a collision tie-breaker. Pick one of that pair's two intact source quartets by the low bit of the first SHA256 byte of salt|source|family|ordinal. Include the exact original four prompts and alignments. Seal panel bytes before any generated full-model fixture forward. No natural label, score, or alternative arm enters scoring. No replacements."
+  },
+  "routes": {
+    "full": "Pinned Reader computation on right-padded B4 token ids, with use_cache=False. Project vocabulary at the per-row last real hidden index and retain raw A/B BF16 bits.",
+    "repeat": "After fully encoding each prompt, share the longest exact common token prefix restricted to leave at least one suffix token in every row. Prefill prefix at batch one, then stock DynamicCache.batch_repeat_interleave(4). Continue with right-padded B4 suffixes, full key-validity mask including prefix, and absolute RoPE positions beginning at the prefix length.",
+    "expand": "Same prefix and suffix computation, replacing only stock repeat with zero-stride batch-dimension expand views of each initialized DynamicLayer K and V. Rely on the existing single torch.cat update per tensor for fresh final storage. Fail closed if the model uses a nonstandard or offloaded cache. No custom attention, cache mutation after the suffix, or numerical approximation."
+  },
+  "generated": {
+    "seed": 7812467,
+    "shapes_prefix_then_suffix_lengths": [[23, [1, 1, 1, 1]], [97, [4, 9, 15, 31]], [229, [3, 17, 31, 65]], [401, [7, 8, 49, 87]]],
+    "gate": "CPU fixture must verify stride-zero alias, original prefix ownership, final dynamic cache raw-bit equality with repeat and explicit concatenate, concatenated KV lengths, actual SDPA visibility mask on padded rows, and offsets. The NVIDIA generated fixture must verify the actual rotary positions, exact stock/expand cache bits on every layer and raw BF16 A/B bits before opening natural timing. It also checks that the full route exactly reproduces the inherited Reader forward on an authored prompt. Report full-versus-prefix decision and BF16 fidelity separately. A difference versus full does not fail the cache-layout gate."
+  },
+  "timing": {
+    "warmups_per_quartet_per_route": 1,
+    "timed_repeats_per_quartet_per_route": 3,
+    "order_seed": 9301267,
+    "method": "Warm all 36 natural quartets once on every route. In every sweep, visit quartets in a fixed seeded shuffle. Each quartet rotates a fixed three-route order across its three timed repeats, giving each route each within-quartet position once. Keep one resident model. Time from just before raw-prompt chat rendering/tokenization to final A/B readback and explicit device synchronization. Include input, padding, masks, RoPE positions, prefix and cache branching. Do not empty the allocator between routes.",
+    "memory": "Peak CUDA allocated bytes minus synchronized allocated bytes immediately before resetting the peak for each route. Do not report reserved caching-allocator memory as active. No generated parity instrumentation in timed routes.",
+    "statistics": "Report medians and empirical p95 across all timed route observations. Compute paired time and peak ratios per natural quartet using each path's median of three repeats; report median ratio and family-stratified paired percentile 95% intervals using 8192 draws with seed 794115.",
+    "primary": "Expand vs full and expand vs stock repeat paired elapsed and incremental peak; repeat vs full is a comparator. Report distinct generated, warmup and timed fidelities, matching individual BF16 logit bits, maximum absolute logit and margin deltas, exact A/B decision and tie status, and source-pooled aligned signs without gold. Strict exact replacement of the full path requires all A/B bits and decisions to match in all tested shapes and both natural stages. Storage optimization exactness compares expand with stock independently. A matching decision cannot certify an unmatched logit or any untested shape."
+  },
+  "privacy": "Open pinned blind reader input and harmless generated reader only. No natural labels, private scores, case IDs, prompts, logit arrays or raw KV are included in the aggregate. No cluster mutation or submission before root authorization."
+}

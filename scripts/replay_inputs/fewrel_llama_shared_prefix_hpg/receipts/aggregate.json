@@ -1,0 +1,184 @@
+{
+  "cpu_fixture_sha256": "9052afe409df1a91394ec8a7c705510f1d636de6ea25cc41af1affc120f16473",
+  "generated_fixture_sha256": "a4a49731f6e385e86b3e178dd86e931388c2f0c82fc083f2877389b63e97fde3",
+  "natural": {
+    "paired_ratios": {
+      "expand_vs_full": {
+        "elapsed_ns": {
+          "conditional_95pct": [
+            0.8943565836961966,
+            0.9522828129849132
+          ],
+          "median": 0.8973620338978527
+        },
+        "peak_incremental_bytes": {
+          "conditional_95pct": [
+            1.3650951974743943,
+            1.5139753451085425
+          ],
+          "median": 1.4738846288955467
+        }
+      },
+      "expand_vs_repeat": {
+        "elapsed_ns": {
+          "conditional_95pct": [
+            0.993508954517211,
+            0.9946140180288712
+          ],
+          "median": 0.9940103558451974
+        },
+        "peak_incremental_bytes": {
+          "conditional_95pct": [
+            1.0,
+            1.0
+          ],
+          "median": 1.0
+        }
+      },
+      "repeat_vs_full": {
+        "elapsed_ns": {
+          "conditional_95pct": [
+            0.900786849864117,
+            0.9579390786939854
+          ],
+          "median": 0.9020132761893359
+        },
+        "peak_incremental_bytes": {
+          "conditional_95pct": [
+            1.3790960840911013,
+            1.5139753451085425
+          ],
+          "median": 1.4738846288955467
+        }
+      }
+    },
+    "prompt_token_range": [
+      114,
+      163
+    ],
+    "quartets": 36,
+    "routes": {
+      "expand": {
+        "elapsed_ns": {
+          "median": 39219522.0,
+          "p95": 40033081.05
+        },
+        "observations": 108,
+        "peak_incremental_bytes": {
+          "median": 105547776.0,
+          "p95": 105981619.2
+        }
+      },
+      "full": {
+        "elapsed_ns": {
+          "median": 43771659.5,
+          "p95": 44842783.85
+        },
+        "observations": 108,
+        "peak_incremental_bytes": {
+          "median": 64297984.0,
+          "p95": 76029542.39999999
+        }
+      },
+      "repeat": {
+        "elapsed_ns": {
+          "median": 39429744.0,
+          "p95": 40583712.05
+        },
+        "observations": 108,
+        "peak_incremental_bytes": {
+          "median": 105547776.0,
+          "p95": 108071116.79999997
+        }
+      }
+    },
+    "shared_prefix_fraction_of_longest_prompt_median": 0.7854908821034775,
+    "timed_fidelity": {
+      "expand_vs_full": {
+        "bf16_bit_matches": 336,
+        "bf16_logit_values": 864,
+        "max_absolute_logit_delta": 0.375,
+        "max_absolute_margin_delta": 0.25,
+        "pooled_decision_or_tie_changed": 0,
+        "quartets": 108,
+        "quartets_with_any_view_decision_or_tie_change": 18,
+        "view_decision_or_tie_changes": 18,
+        "view_tie_status_changes": 15
+      },
+      "expand_vs_repeat": {
+        "bf16_bit_matches": 864,
+        "bf16_logit_values": 864,
+        "max_absolute_logit_delta": 0.0,
+        "max_absolute_margin_delta": 0.0,
+        "pooled_decision_or_tie_changed": 0,
+        "quartets": 108,
+        "quartets_with_any_view_decision_or_tie_change": 0,
+        "view_decision_or_tie_changes": 0,
+        "view_tie_status_changes": 0
+      },
+      "repeat_vs_full": {
+        "bf16_bit_matches": 336,
+        "bf16_logit_values": 864,
+        "max_absolute_logit_delta": 0.375,
+        "max_absolute_margin_delta": 0.25,
+        "pooled_decision_or_tie_changed": 0,
+        "quartets": 108,
+        "quartets_with_any_view_decision_or_tie_change": 18,
+        "view_decision_or_tie_changes": 18,
+        "view_tie_status_changes": 15
+      }
+    },
+    "warmup_fidelity": {
+      "expand_vs_full": {
+        "bf16_bit_matches": 112,
+        "bf16_logit_values": 288,
+        "max_absolute_logit_delta": 0.375,
+        "max_absolute_margin_delta": 0.25,
+        "pooled_decision_or_tie_changed": 0,
+        "quartets": 36,
+        "quartets_with_any_view_decision_or_tie_change": 6,
+        "view_decision_or_tie_changes": 6,
+        "view_tie_status_changes": 5
+      },
+      "expand_vs_repeat": {
+        "bf16_bit_matches": 288,
+        "bf16_logit_values": 288,
+        "max_absolute_logit_delta": 0.0,
+        "max_absolute_margin_delta": 0.0,
+        "pooled_decision_or_tie_changed": 0,
+        "quartets": 36,
+        "quartets_with_any_view_decision_or_tie_change": 0,
+        "view_decision_or_tie_changes": 0,
+        "view_tie_status_changes": 0
+      },
+      "repeat_vs_full": {
+        "bf16_bit_matches": 112,
+        "bf16_logit_values": 288,
+        "max_absolute_logit_delta": 0.375,
+        "max_absolute_margin_delta": 0.25,
+        "pooled_decision_or_tie_changed": 0,
+        "quartets": 36,
+        "quartets_with_any_view_decision_or_tie_change": 6,
+        "view_decision_or_tie_changes": 6,
+        "view_tie_status_changes": 5
+      }
+    }
+  },
+  "natural_gold_or_prior_scores_opened": false,
+  "natural_selection_sha256": "c971889b40c84933b64d92c2ff0dc95452768624a9a1cb435de2b568ff959769",
+  "protocol_sha256": "52f86067e392518c85ff795aae16ad6d94ec6a187278f7c65b0c405ab1cc5c23",
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "registered_model_pin": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+    "revision": "uf-hpg-2024-04-19",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0"
+  },
+  "strict_exact_expand_vs_stock_on_all_tested_inputs": true,
+  "strict_exact_full_replacement_on_all_tested_inputs": {
+    "expand": false,
+    "repeat": false
+  }
+}

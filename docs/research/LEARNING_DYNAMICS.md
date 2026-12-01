@@ -263,6 +263,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E121 | Test remaining SemEval fit and development capacity | The balanced caps after excluding the frozen test components are 36/0/44/11 per direction against a floor of 28. Stop before fitting. |
 | LD05/LD12-E122 | Qualify Retrosheet same-team changes across game slots | Across four fixed years, 48 official same-team doubleheaders change winner and 32 matched controls retain it. Independent inning sums confirm all 938 eligible game signs. |
 | LD04/LD05-E123 | Train additive versus post-SiLU rotary positions on fixed copy delays | Rotary is invariant at both held-out offsets and leads width-80 known codes by 25–26 points. It misses novel-code transfer and short-known noninferiority. |
+| LD05/LD13-E124 | Replicate explicit context use on SemEval-2010 | Llama intact 28/48 versus 21/48 mentions only, passing the context-use gate. SmolLM3 intact 16/48 versus 10/48 misses. |
+| LD05/LD13-E125 | Replicate the four-view cache test on NVIDIA | Expand reduces paired time 10.3% and raises paired incremental peak 47.4% versus full. It preserves all pooled decisions but only 336/864 raw logits. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -2433,3 +2435,15 @@ At width 80 on eight novel combinations and the two unseen offsets, rotary reach
 ## LD10-E030 · Verify exact typed addressing and softmax limits
 
 With target address $t$, integer key $k$, and one rotary pair, score $\cos(\omega(k-t))$. A common position shift cancels. In the interval where all absolute phases stay at most $\pi$, the correct key scores 1 and every different key scores at most $\cos(\omega)$. An adjacent key attains the gap $1-\cos(\omega)$. The target softmax weight at inverse temperature $\beta$ lies between $1/(1+m e^{-\beta(1-\cos\omega)})$ and $1/(1+e^{-\beta(1-\cos\omega)})$ when $m$ distractors include a neighbor. The unique top-one read can therefore coexist with a diffuse soft read at ordinary temperature. A full-turn phase example ties adjacent keys. [Ten Lean declarations and working numerical examples](../../scripts/replay_inputs/rotary_typed_address/README.md)
+
+## LD05/LD13-E124 · Check frozen role readers on an independent native corpus
+
+On the same **48** SemEval pairs, Llama gets **28/48** intact, **22/48** span-masked and **21/48** mentions-only. Its context effect is **+14.58 points [2.08, 29.17]** and passes the registered gate. SmolLM3 gets **16/48**, **11/48** and **10/48**, with context effect **+12.50 [0.00, 25.00]** points. It misses the intact floor and strictly positive interval rule. Both readers lose cases after masking marked spans. The relation remains supplied and the comparison uses the original training release under distinct lexical components.
+
+The Llama comparison ran on one Joel Harley RTX PRO 6000. Job **53701513** completed in **1:02**. The model/runtime contrast is descriptive across devices. [Frozen trial, intervals and verified aggregate](../../scripts/replay_inputs/semeval_frozen_reader_comparison/README.md)
+
+## LD05/LD13-E125 · Measure four-view prompt sharing on NVIDIA Llama
+
+On **36** independent natural FewRel quartets, compare full padding, standard repeated prefix, and expanded prefix with a single append. Include prompt construction, tokenization, cache work, and synchronized score timing. Longest prompts contain **114–163** tokens. Expand versus full takes **0.897× [0.894, 0.952]** paired elapsed time and **1.474× [1.365, 1.514]** paired incremental peak. Absolute medians are **43.77 → 39.22 ms** and **61.32 → 100.66 MiB**.
+
+Both cached arms match **336/864** full A/B bits and preserve the pooled decision or tie on all 108 timed quartets. Eighteen view-level decisions or ties change. Expand versus repeat matches all **864/864** timed bits, takes **0.994×** paired time and has the same median peak ratio. Four generated shapes verify **244,842,496** exact cache elements between the two cached arms. Full bit parity fails. The Apple and NVIDIA trials differ in model, runtime, range, and device. Joel Harley job **53701523** completed on one RTX PRO 6000 in **1:10**. [Per-route metrics, generated fidelity and scheduler receipt](../../scripts/replay_inputs/fewrel_llama_shared_prefix_hpg/README.md)

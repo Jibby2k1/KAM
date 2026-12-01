@@ -1,0 +1,177 @@
+{
+  "anonymization_effect": {
+    "conditional_95_pct": [
+      -0.22916666666666666,
+      -0.020833333333333332
+    ],
+    "delta": -0.125
+  },
+  "anonymized_retention_gate_passed": false,
+  "backend": "cuda",
+  "cases": 48,
+  "context_use_gate_passed": true,
+  "families": {
+    "cause-effect": {
+      "anonymized": {
+        "max_tokens": 130,
+        "mean_tokens": 111.54166666666667,
+        "min_tokens": 100,
+        "n": 12,
+        "pooled_complete_pairs": 3,
+        "raw_choice_accuracy": 0.6041666666666666,
+        "raw_choice_nll": 0.7405919183299714,
+        "source_pooled_accuracy": 0.625,
+        "strict_unpooled_pairs": 0
+      },
+      "identity_only": {
+        "max_tokens": 97,
+        "mean_tokens": 93.25,
+        "min_tokens": 92,
+        "n": 12,
+        "pooled_complete_pairs": 0,
+        "raw_choice_accuracy": 0.5,
+        "raw_choice_nll": 1.2300521738575234,
+        "source_pooled_accuracy": 0.5,
+        "strict_unpooled_pairs": 0
+      },
+      "literal": {
+        "max_tokens": 131,
+        "mean_tokens": 112.29166666666667,
+        "min_tokens": 101,
+        "n": 12,
+        "pooled_complete_pairs": 3,
+        "raw_choice_accuracy": 0.65625,
+        "raw_choice_nll": 0.6651897039249868,
+        "source_pooled_accuracy": 0.625,
+        "strict_unpooled_pairs": 0
+      }
+    },
+    "component-whole": {
+      "anonymized": {
+        "max_tokens": 142,
+        "mean_tokens": 118,
+        "min_tokens": 103,
+        "n": 12,
+        "pooled_complete_pairs": 9,
+        "raw_choice_accuracy": 0.5416666666666666,
+        "raw_choice_nll": 0.86998445440482,
+        "source_pooled_accuracy": 0.875,
+        "strict_unpooled_pairs": 0
+      },
+      "identity_only": {
+        "max_tokens": 103,
+        "mean_tokens": 98.45833333333333,
+        "min_tokens": 95,
+        "n": 12,
+        "pooled_complete_pairs": 6,
+        "raw_choice_accuracy": 0.5833333333333334,
+        "raw_choice_nll": 0.725037955837796,
+        "source_pooled_accuracy": 0.75,
+        "strict_unpooled_pairs": 0
+      },
+      "literal": {
+        "max_tokens": 143,
+        "mean_tokens": 118.45833333333333,
+        "min_tokens": 103,
+        "n": 12,
+        "pooled_complete_pairs": 9,
+        "raw_choice_accuracy": 0.6666666666666666,
+        "raw_choice_nll": 0.7221399734594917,
+        "source_pooled_accuracy": 0.875,
+        "strict_unpooled_pairs": 0
+      }
+    },
+    "instrument-agency": {
+      "anonymized": {
+        "max_tokens": 147,
+        "mean_tokens": 120.20833333333333,
+        "min_tokens": 101,
+        "n": 12,
+        "pooled_complete_pairs": 8,
+        "raw_choice_accuracy": 0.5729166666666666,
+        "raw_choice_nll": 0.8394300080256931,
+        "source_pooled_accuracy": 0.8333333333333334,
+        "strict_unpooled_pairs": 0
+      },
+      "identity_only": {
+        "max_tokens": 112,
+        "mean_tokens": 104.625,
+        "min_tokens": 99,
+        "n": 12,
+        "pooled_complete_pairs": 11,
+        "raw_choice_accuracy": 0.7708333333333334,
+        "raw_choice_nll": 0.4588604837758446,
+        "source_pooled_accuracy": 0.9583333333333334,
+        "strict_unpooled_pairs": 1
+      },
+      "literal": {
+        "max_tokens": 148,
+        "mean_tokens": 121.33333333333333,
+        "min_tokens": 103,
+        "n": 12,
+        "pooled_complete_pairs": 12,
+        "raw_choice_accuracy": 0.6770833333333334,
+        "raw_choice_nll": 0.5724799665994647,
+        "source_pooled_accuracy": 1.0,
+        "strict_unpooled_pairs": 0
+      }
+    },
+    "message-topic": {
+      "anonymized": {
+        "max_tokens": 122,
+        "mean_tokens": 110.66666666666667,
+        "min_tokens": 105,
+        "n": 12,
+        "pooled_complete_pairs": 2,
+        "raw_choice_accuracy": 0.53125,
+        "raw_choice_nll": 1.0779590702997306,
+        "source_pooled_accuracy": 0.5416666666666666,
+        "strict_unpooled_pairs": 0
+      },
+      "identity_only": {
+        "max_tokens": 100,
+        "mean_tokens": 98,
+        "min_tokens": 97,
+        "n": 12,
+        "pooled_complete_pairs": 4,
+        "raw_choice_accuracy": 0.5104166666666666,
+        "raw_choice_nll": 0.8891703386760641,
+        "source_pooled_accuracy": 0.6666666666666666,
+        "strict_unpooled_pairs": 0
+      },
+      "literal": {
+        "max_tokens": 122,
+        "mean_tokens": 111.16666666666667,
+        "min_tokens": 105,
+        "n": 12,
+        "pooled_complete_pairs": 4,
+        "raw_choice_accuracy": 0.5729166666666666,
+        "raw_choice_nll": 0.8548876932994451,
+        "source_pooled_accuracy": 0.6666666666666666,
+        "strict_unpooled_pairs": 0
+      }
+    }
+  },
+  "intact_context_effect": {
+    "conditional_95_pct": [
+      0.020833333333333332,
+      0.2916666666666667
+    ],
+    "delta": 0.14583333333333334
+  },
+  "pooled_pair_exact_match": {
+    "anonymized": 0.4583333333333333,
+    "identity_only": 0.4375,
+    "literal": 0.5833333333333334
+  },
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "registered_model_pin": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+    "revision": "uf-hpg-2024-04-19",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0"
+  },
+  "score_seal_sha256": "0797334a4148b596e5aedeca5f40a7d18f0132583964785694ef4a32387500ac"
+}

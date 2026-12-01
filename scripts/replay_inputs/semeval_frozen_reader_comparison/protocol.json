@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "scope": "SemEval-2010 Task 8 public original training source, held out from these two frozen reader studies. Four annotated directed roles, 12 lexical- and duplicate-component-disjoint opposing-order pairs per family. Neither official benchmark test nor older reused SemEval-2007 tail used.",
+  "arms": [
+    "literal",
+    "anonymized",
+    "identity_only"
+  ],
+  "families": [
+    "cause-effect",
+    "instrument-agency",
+    "component-whole",
+    "message-topic"
+  ],
+  "devices": "Frozen SmolLM3-3B original BF16 Apple Metal in no-thinking template and registered HPG Llama 3 8B Instruct BF16 CUDA with its original chat template. Same CPU rendering and ordering, local original tokenizer and literal A/B next-token validation per reader.",
+  "scoring": "Actual four-view batches per sentence for both readers, capture A/B margins and align to one physical orientation. Strict pooled complete pair needs both source means gold-correct, exact ties incorrect. Also report raw strict, NLL, single-view accuracy and length counts.",
+  "contrasts": "Primary per reader intact minus names/mention only, gate intact pooled≥40%, point≥10pp and conditional 95% paired lower >0. Secondary anonymized minus intact, floor −10pp for retention and negative interval for dependency. Same 8192 paired draws conditional on four fixed relation families. No causal backbone or globally same semantic-type conclusion.",
+  "method": "Seal scored arrays before reading separate labels. No model training or generated text, absent raw labels and scores in public result. A property relation gloss is given as input; not benchmark's open relation-classification task."
+}
