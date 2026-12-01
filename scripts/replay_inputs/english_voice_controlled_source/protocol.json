@@ -1,0 +1,21 @@
+{
+  "protocol": "kam-gum-anchored-controlled-passive-source-v1",
+  "native_result": {
+    "protocol_sha256": "7be53a8d287336930e3d383070d3628819640b3910f9fa2e79a58f8d81934db2",
+    "aggregate_sha256": "658f9b11903ba96fbf5354c66b8c97cfe2bc4d40d8065c3f2b26a078f215e574",
+    "audit_sha256": "350738780e33756a67050c0cabeafa0235cca7a78b9661933f46edc357b39576",
+    "fetch_sha256": "a9d8ea7a6b778bd576f8c3fcdc600289ba3965ae6fafa9039df3b94860bfe345",
+    "held_native_witnesses": ["primary_same_genre", "pooled_genre_sensitivity", "no_pronoun_sensitivity", "no_pronoun_equal_type_sensitivity"],
+    "exclusion": "Reproduce all four native maximum witness SHA-256 commitments and exclude their union of all source document fingerprints from both controlled active sources and corpus morphology anchors, including articles selected only in a sensitivity. Still exclude all prior eRST articles and all publisher dev/test/test2 objects. Use the same 59 immutable publisher-train files without additional downloads."
+  },
+  "active_source_rules": {
+    "predicate": "One root lexical VERB with native XPOS VBD, feature Tense=Past and VerbForm=Fin. Exactly one direct basic nominal subject and one direct object, using parent voice grammar. Entire sentence has one VERB and no AUX, PRON, syntactic negation label, Polarity=Neg, negating lexical particle from the frozen list, or multiword token range. The sentence has one closing period and no other punctuation.",
+    "negators": ["not", "n't", "n’t", "no", "never", "neither", "nor"],
+    "shape": "The complete original token order is exact contiguous core nominal subject, root verb, exact contiguous core nominal object, and period. Each core uses the parent simple nominal closure; no other elision, dependent, auxiliary or adjunct. Both heads NOUN or PROPN. Require explicit unambiguous Number=Sing or Number=Plur on the object head, so the moved passive subject licenses was/were without guessing. Initial-word case changes are allowed only for ordinary alphabetic initial words that are already lower/title-case, or preserve the existing PROPN initial form.",
+    "no_guessing": "No claim of whole-sentence semantic equivalence or source annotation of the controlled passive. Quantifier scope, lexical verb sense, and discourse information structure are outside the verified syntactic slots."
+  },
+  "passive_morphology_anchors": "An independently published native passive in an admitted source document with parent exact basic nsubj:pass and obl:agent plus exact by case, full parent clean geometry, and predicate XPOS VBN with VerbForm=Part. Require exact identical Unicode source FORM and exact normalized verb LEMMA to the active past. Never infer an inflection from a spelling pattern or treat the constructed sentence as a publisher annotation.",
+  "controlled_render": "Use original object unit sentence-first, labeled past passive auxiliary was or were from explicit noun number, unchanged attested verb surface form, literal by, original subject unit and period. The same original subject and object token content and lexical predicate are present in the new sequence, permitting only the stated first-word capitalization changes. Recompute exact token intervals and role orientation. The label-preserving claim refers solely to the construction retaining the same grammatical slot A and slot B referents with exchanged order.",
+  "assembly_gate": "Preceding filters apply before global disclosure. One active source clause and one independent passive morphology-anchor article per verb lemma, with all source and anchor document fingerprints disjoint globally, no repeated normalized sentence, and no repeated normalized active endpoint wording. Retain at least 12 different lemmas and at least two active source genres. Measure exact maximum via bounded one-thread integer optimization; stop if a 12-pair witness is impossible. No source examples or phrase-level outcomes persisted, no model scoring.",
+  "published_artifact_scope": "Only provenance, counts, exclusions, and witness digests plus generated fixtures. No raw corpus text, locations, morphology forms, clause row IDs, transformed natural strings, datasets for training or scores."
+}

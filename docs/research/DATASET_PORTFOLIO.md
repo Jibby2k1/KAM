@@ -37,6 +37,8 @@ Use three complementary evaluation regimes. Frozen natural evidence tests measur
 
 ## Additional datasets to screen
 
+- **GUM basic dependencies** provide human-checked syntactic active and by-passive roles in a document roster disjoint from the eRST pilot. The exact same-genre natural capacity is eight, below the required twelve. A separate scoped synthesis study requires independent publisher-witnessed passive morphology and finds zero admitted source clauses. [Native and license audit](../../scripts/replay_inputs/english_voice_source/README.md) · [Controlled transformation checks](../../scripts/replay_inputs/english_voice_controlled_source/README.md)
+
 - **GUM native human eRST** supplies semantic roles of two discourse spans across article genres. The source audit obtains 12 opposite-order pairs from 24 independent articles in cause, condition and evidence. A strict marker-free condition panel can provide at most three pairs under the frozen filters. Keep this discourse task distinct from entity relations. [Author exact splits and source feasibility](../../scripts/replay_inputs/erst_discourse_role_source/README.md)
 
 - **MuLMS scientific-paper relations** provide directed annotations and verified spans across publisher training articles. A source-only audit finds 12 mixed-type opposite-order pairs across 24 disjoint articles. Equal endpoint types qualify in material use and form only. Address type recognition before interpreting the panel as a binding test. [Scientific sources screened and source replay](../../scripts/replay_inputs/scientific_relation_source/README.md)

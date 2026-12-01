@@ -1,0 +1,75 @@
+{
+  "generated": {
+    "fixture_transport": "A separate non-timing generated MLX fixture may run during unrelated disk activity. Only the clean second phase measures latency and memory, after the fixture gate and coordinated exclusive GPU timing window.",
+    "model_gate": "Every float32 A/B logit bit of the candidate exactly matches the original prefix route and all three routes agree in A/B decisions and ties. Separately audit raw bit equality of both prefix paths to the padded full-batch path. Do not open natural prompts unless this generated-only gate passes.",
+    "prefix_lengths": [
+      1,
+      255,
+      256,
+      257,
+      512,
+      513
+    ],
+    "raw_cache_gate": "Every active BF16 K/V bit and the exact position offset match the ancestral KVCache at step-boundary lengths.",
+    "raw_cache_seed": 950063,
+    "reader_prefix_additions": [
+      0,
+      256,
+      512
+    ],
+    "suffix_lengths": [
+      1,
+      31,
+      257
+    ]
+  },
+  "natural": {
+    "families": [
+      "creation",
+      "institution",
+      "place"
+    ],
+    "hash_salt": "kam/fewrel/native-prefix/one-shot-natural-12/950071/v1",
+    "rows_per_family": 4,
+    "sample": "Twelve blind quartets drawn by opaque pair-id SHA-256 only. Exclude the entire prototype pair and all twelve prior independent warm panel pairs across both source groups and variants. Three primary families, four pair-disjoint quartets per family and two per prompt variant within each family."
+  },
+  "paths": {
+    "arms": [
+      "full-batch",
+      "prefix-batch",
+      "oneshot-prefix-batch"
+    ],
+    "candidate": "Archive the original one-row prefix values. For each layer, on the only suffix update broadcast the active prefix view across four branch rows and concatenate actual suffix K/V directly along sequence. Retain exact RoPE/mask offsets through the original KVCache interface. Existing native prefix prefill, FFN and last-hidden readout stay fixed. Current SDPA still receives dense batched arrays.",
+    "constraint": "Compare generated and natural arms with the same input token IDs and suffix lengths at each shape. No spare capacity, leftover step padding, second update or cache edits after the forward."
+  },
+  "privacy": "Only prior verified blind prompt sources; no original predictions, gold files, private prompt text, case identifiers or logits leave restricted process and storage. No network or HPG for this lane.",
+  "source": {
+    "blind_input_lock_sha256": "69fcc5a58c241d6164b1a162b5acc672f15c99e7ba445b894022ae96ad6a82a1",
+    "blind_source_sha256": "d23d4804f1aecebb058ff6782d3fb21bf89623b08a92784144f021fa0c54f9d1",
+    "framework_versions": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2"
+    },
+    "installed_dependency_sha256": {
+      "mlx/core.cpython-311-darwin.so": "38a02a3ec532b2f9ca880069c7bd5e713628de31286e6640dff21e53e6a04e19",
+      "mlx/lib/libmlx.dylib": "93e9d411d03d27c45884f2f3a5e8939e2989d09baf8ba8cc47b298976d30e942",
+      "mlx/lib/mlx.metallib": "2623f038a7d41fac6e5554328d8a10f783727b9738bad254b698cc9854ab9630",
+      "mlx_lm/models/base.py": "63d8e58a4b6f8c0902719499c693647fbf486bbd5d22b09868a07d37e08c83d6",
+      "mlx_lm/models/cache.py": "c96cb169fd5e0ec4584a162dd61dc62ab08ccdca03a9850f8a491ce6809145e6",
+      "mlx_lm/models/llama.py": "dfb656511e6740781cd0563f7994a78b3404c199b9aebaa2fbca28a19e280891",
+      "mlx_lm/utils.py": "2803ff8d2298b0854797d78b16387c394801d16c57bfb30cf42ac4efbdee2873"
+    },
+    "parent_warm_execution_lock_sha256": "6af821962c16408c87436907a8c6b426c247e293b34cb86cfa2d4c80c7cb033f",
+    "parent_warm_panel_sha256": "7bdf9277f4e324fc99b0ec8fd80a86be1c6eceee0ebad191123da083719ce98f",
+    "reader_protocol_sha256": "f975ff84116aaa0aed9d96d927d58f09a49e76cb20eefe995d999ff1da31ea56",
+    "reader_sha256": "e8eaf5afeb3be2fe2913ad7fea9b2d33e538e926caf587ef1165d9584f45c445"
+  },
+  "study": "fewrel-frozen-mlx-one-shot-broadcast-concat-prefix-v1",
+  "timing": {
+    "blocks": 8,
+    "closure": "Warm both prefix variants and padded full per case. Then synchronize all model, cache append and A/B host-return work in the exact original runner timing API. Input tokenization, generated cache verification and model load are outside the timing. Record per-call incremental active MLX peak and elapsed wall time.",
+    "primary": "Across the fresh natural quartets, zero low-copy A/B raw bit changes against original prefix and zero decision/tie changes against either prefix or padded full in warm and every timed call. Median of quartet ratios must be <=0.85 for incremental peak memory, with at least nine quartets per panel individually at <=0.85. Median elapsed ratio <=1.10 and at least nine quartets at <=1.10, all candidate compared with original prefix.",
+    "secondary": "Report all registered generated lengths separately with path wall, memory, raw A/B bit and decision comparisons. Report full-batch contrast descriptively. No alternate gate or production inference.",
+    "seed": 950083
+  }
+}

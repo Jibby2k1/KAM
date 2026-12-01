@@ -1,0 +1,36 @@
+{
+  "protocol": "kam-gum-cross-voice-syntax-source-v1",
+  "purpose": "Census feasibility of natural same-verb, opposite-native-order normalized grammatical role pairs. This tests syntactic alignment rather than external semantic intent or context reading.",
+  "source": {
+    "repository": "amir-zeldes/gum", "revision": "1d999e5a0327ecb83015007774f6a9be23ecbc41", "release": "V12.2.0",
+    "split_manifest": "splits.md", "split_manifest_bytes": 7378,
+    "split_manifest_git_blob": "6273af04cc384c1de4173cc41bff6cd251ee4161",
+    "annotation_license_git_blob": "4def56afef1961442cdbbac3f6581ab1b21abf4f",
+    "annotation_license": "CC BY 4.0",
+    "allowed_genres": {"court": 10, "interview": 15, "news": 20, "voyage": 14},
+    "underlying_text_terms": {"court": "CC BY 4.0, multiple public sources per GUM license", "interview": "Wikinews CC BY 2.5", "news": "Wikinews CC BY 2.5", "voyage": "Wikivoyage CC BY-SA 3.0"},
+    "excluded_prior_erst_genres": ["academic", "conversation", "textbook", "vlog"],
+    "only_split": "train", "publisher_train_docs": 211, "selected_docs": 59,
+    "native_payload_bytes": 5744189, "native_payload_read_cap_bytes": 5755000,
+    "exact_ordered_path_size_blob_genre_manifest_sha256": "357040122df1194921f0041ac70ef2d4bde8e2f0981c4df28930de1ec77311d9",
+    "only_member_paths": "dep/{official_train_doc}.conllu",
+    "publisher_scope": "Same publisher as previous eRST audit and different official document IDs, excluding all 47 eRST source articles before corpus access. Local basic FORM/LEMMA/UPOS/FEATS/ID/HEAD/DEPREL only, never original dev/test/test2, private headers, enhanced dependencies, or other annotation layers."
+  },
+  "annotation_scope": "Use human-reviewed basic UD arcs only. UPOS and verb lemma may derive from corpus preprocessing and are matching covariates. Normalize grammatical slot A and B as (active nsubj, active obj), or (passive explicit obl:agent, passive nsubj:pass). Slot A follows the reported by-oblique / subject alignment, with no claim that every lexical predicate has external agent-patient semantics.",
+  "heads": {
+    "valid_verb_upos": "VERB", "allowed_nominal_upos": ["NOUN", "PROPN", "PRON"],
+    "active": "Exactly one direct basic nsubj and one direct basic obj for predicate; no nsubj:pass, obl:agent, aux:pass, csubj:pass, or morphological Voice=Pass.",
+    "passive": "Exactly one direct basic nsubj:pass and one direct basic obl:agent for predicate; no direct nsubj or obj. The obl:agent must have exactly one direct case dependent, form and lemma lower-normalized by, UPOS ADP. Record aux:pass presence separately. All endpoints and the exact by qualifier are distinct basic tokens. Do not infer an implicit agent or replace unlabeled obl."
+  },
+  "geometry": {
+    "nominal_edges": ["amod", "compound", "det", "flat", "fixed", "nummod"],
+    "clause_edge_boundaries": ["acl", "advcl", "ccomp", "conj", "parataxis", "xcomp", "csubj"],
+    "definition": "Each nominal core is its exact basic head plus the recursive closure of frozen nominal-edge families. The entire closure must be one nonempty contiguous interval of integer native token rows. Both spans are disjoint from each other and the verb and from the passive by-token. The exact clause window is the minimum contiguous interval containing both spans, the verb and its direct aux/aux:pass particles, and the passive by-token. Every token in that interval must be inside the verbal anchor's subtree without traversing a separately labeled clausal boundary. Remove frozen multiword token ranges touching that window, malformed trees and ambiguous clauses. This yields exact native basic word-index sequences, with no claim of a complete semantic span. Head positions define native order and must agree with span positions."
+  },
+  "matching": {
+    "primary": "One active and one passive candidate of the same NFKC+casefold exact verb lemma and same source genre, with opposite native order of slot A versus B. Use at most one pair per verb lemma and one clause per exact document globally. Coalesce exact duplicate documents by ordered normalized tokenized-sentence digest. Selected endpoint and full-sentence wording may not repeat, including within cases. At least 12 pairs spread across at least two genres is a source-feasibility gate.",
+    "pooled_genre": "Same global restrictions, relaxing only same genre inside pair. Report exact maximum as sensitivity.",
+    "no_pronouns_equal_type": "Repeat across same-genre source using only source items with identical endpoint UPOS in {NOUN, PROPN}; require matched pair endpoint UPOS to be same across both voices as well. The threshold stays 12 pairs, at least two genres. Report no-pronouns alone as an additional feasibility count."
+  },
+  "outputs": "Only source provenance, counts, upper bounds, and opaque witness hashes leave scratch. No corpus rows, document IDs, text, labels, examples, evaluation readers, or model scores. Runtime limited to four public transfer workers, one CPU solver thread and 15 seconds per exact solve."
+}
