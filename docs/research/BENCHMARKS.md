@@ -642,6 +642,7 @@ PG-19 supplied the BABILong filler and Wikipedia supplied the indexed QA corpus.
 | [Procedural bitemporal revision](../../reports/nonlinear_retrieval_natural/GUARDED_CURRICULUM_ORDER.md) | Exact alias and payload at unseen depth 1,024 | Guarded radial, cyclic long → shallow-first, 11 → 1,535/1,536 at equal tokens and updates |
 | [Mixed-skill rotary extrapolation](LEARNING_DYNAMICS.md#the-exploratory-kam-copy-lead-fails-to-replicate) | Held-out exact copy accuracy | Five fresh fitted seed pairs, learned bank / widened decoder. At width 80 **97.79 / 96.86%**, at 112 **55.14 / 66.11%**, and at 160 **28.93 / 31.15%**. Copy delays stay within 4–19 tokens. |
 | [Distant association with paired target edits](LEARNING_DYNAMICS.md#distant-mirrored-recall-survives-unevenly-in-both-readers) | Both edited prompts must return their own exact value | Learned bank / widened decoder at width 112, **95.27 / 93.91%** near, **89.57 / 89.41%** middle and **53.44 / 55.00%** far. Above-training delays in the far condition span 85–107 tokens. |
+| [Paired 160-token placement sweep](LEARNING_DYNAMICS.md#ld0406-e006--localize-the-positional-retrieval-trough) | Both answer-bearing edits correct | Learned bank / widened decoder. Near **89.30 / 88.67%**, middle **60.70 / 61.56%**, far **79.30 / 81.33%**. Same 256 pairs per placement, five seeds per architecture. |
 | [Fixed-key and composed address probes](../../EXPERIMENTS.md) | Exact address and payload | Generated lookup, context and positional controls |
 
 Generalization is the score on a specified held-out condition, such as new articles, entities, countries or sequence lengths. The linked studies report how the held-out sets were formed and how uncertainty was estimated.
@@ -650,6 +651,7 @@ Generalization is the score on a specified held-out condition, such as new artic
 
 | Workload | Efficiency metric | Quality check |
 | --- | --- | --- |
+| [Mixed-skill training](LEARNING_DYNAMICS.md#both-training-loops-speed-up-and-a-training-time-gap-remains), L4 | Learned bank checked eager **3.575 ms** and graph **2.351 ms** per update. Widened decoder eager **2.393 ms** and graph **1.110 ms**. | Bitwise-equal held-out log probabilities across each architecture’s execution paths. Three matched seeds. |
 | [Guarded radial inference](../../reports/nonlinear_retrieval_natural/GUARDED_FP32_SDPA.md), L4, depth 1,024 | Eager → fused FP32 plus crop, **39.28 → 1.79 ms** per measured batch | Tested hard decisions matched across L4, RTX PRO 6000 and B200 |
 | [HotpotQA full requests](../../reports/nonlinear_retrieval_natural/FULLWIKI_SENTENCE_THROUGHPUT.md#confirmation-on-800-different-requests), L4 | Single FP32 → eight requests with FP16 sentence encoding, **10.61 → 19.83 requests/s** | Support, answer EM and joint flags matched on all 800 |
 | [Radial training](../../reports/nonlinear_retrieval_natural/RADIAL_CURRICULUM_CAPTURE.md), B200, 19,200 updates | Eager → CUDA Graph, **159.38 → 30.04 s** excluding setup | Complete optimizer trajectories matched under tested deterministic settings |

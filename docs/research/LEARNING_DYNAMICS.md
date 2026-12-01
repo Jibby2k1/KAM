@@ -38,13 +38,15 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 
 ## Research tracker
 
+The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions and open limits for all 14 work packages.
+
 | ID | Status | Current evidence or decision |
 |---|---|---|
-| LD00 | Instrumentation and estimated-arithmetic comparison complete | The arithmetic-matched association gap spans zero. The bank's optimizer loop took longer at the matched arithmetic budget. |
+| LD00 | Instrumentation, estimated arithmetic and CUDA launch audit complete | CUDA graphs sped up both readers. The learned bank still took 2.12× the widened decoder time under graph replay. |
 | LD01 | Four-skill acquisition complete, six-skill replication submitted | The original learned-bank association missed the transfer gate. The new battery adds hidden-regime inference and unseen-function regression. |
 | LD02 | Stationary and four-skill causal replays complete | Predictive directions affected delayed copy in both architectures. Matching perturbation size across models preserved the effect and reversed the relative ordering at aligned width 80. |
-| LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
-| LD04 | Rotary transfer, fresh replication and distance intervention complete | Copy was near ceiling at 80 tokens for both matched models. The exploratory 112-token KAM advantage failed to replicate, and the more distant association test missed its advantage gate. |
+| LD03 | Coverage and reversal complete, fixed-coverage exposure extension underway | Broader unordered-pair coverage restored delayed generalization. The new fits test whether wider exposure in updates changes that conclusion. |
+| LD04 | Rotary transfer, fresh replication and placement mechanism complete | Both readers show a middle-distance retrieval trough. The phase effect localizes to final-query attention in the second layer on these prompts. |
 | LD05 | Span audit and Q/K factorial complete | The active value span retained 15–23% of a linear reference's energy. Matched Q/K nonlinearity missed the association gate and the local tangent substitution had little effect. |
 | LD06 | Rank and causal replay checks complete | Task routing differentiated. Preferred-support deletion and bank disabling had small effects, including on the independent rotary copy and distant association panels. |
 | LD07 | Gate and warm-up interventions complete | Dense warm-up opened gradient access to more support rows. The causal bank-utility gate missed. |
@@ -53,24 +55,25 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD10 | Local diagnostic complete, matched optimizer comparison submitted | Validated Hessian and generalized Gauss–Newton actions. The paired AdamW/RAdam study selects rates on development before testing. |
 | LD11 | Ordering and positional comparisons complete | Replay reduced in-width loss for both readers. Rotary training restored width transfer on delayed copy. |
 | LD12 | Natural transfer, full-history and prequential controls complete | Learned record heads miss on some known-address queries. Exact typed lookup recovered every tested case. A separate panel is reserved for unresolved addresses. |
-| LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
+| LD13 | Two full corpora and standard suites complete, claim ledger verified | Linear and eight-position dot passed on both corpora. The ledger separates measured claims and outstanding tests across LD00–LD13. |
 
 | Experiment | Run identity | Decision |
 |---|---|---|
 | LD00-E001 | Local CPU and HPG 53579047 | Six unit fixtures and GPU exact training/checkpoint controls passed. |
 | LD00-E002 | HPG 53617329 | Complete. Matched arithmetic leaves an inconclusive association gap and a measured training-time disadvantage. |
-| LD00-E003 | HPG 53636454 | Exact-route validation and CUDA launch costs profiled in a paired training run. Submitted. |
+| LD00-E003 | HPG 53636454 | All three paired profiles complete with bitwise held-out log probabilities. Graph replay reduced both times and left a 2.12× bank-to-decoder time ratio. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
 | LD04-E002 | HPG 53582093 and 53582094 | Completed. Count response fell outside the training context window. |
 | LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Complete. Both readers gained proficiency. Dot improved more on each of the three held-out streams. |
 | LD01-E003 | HPG 53614341 | All 12 fits complete. Learned-bank association missed the 80-token transfer gate. |
-| LD01-E004 | HPG 53636804 and 53636805 | Twenty matched fits submitted. The new held-out panels include regime shift and extrapolation to steeper regression functions. |
+| LD01-E004 | HPG 53636804, 53636805 and 53636916 | Twenty matched fits submitted. Two tasks stopped before training because a staged rotary dependency was absent, then received targeted retries. |
 | LD04/LD11-E002 | HPG 53616088 | Aligning absolute phase restored delayed copy without changing the 80-token history. |
 | LD04/LD11-E003 | HPG 53616463 and 53617312 | All 18 score receipts collected. Both rotary arms passed at 80 tokens. The replay isolated a reduced-precision invariance check. |
 | LD04/LD06-E004 | HPG 53632703 and 53632704 | All 20 fits complete. Rotary copy improved in all architectures at width 80. The 112-token KAM advantage and causal utility gates missed. |
 | LD04/LD06-E005 | Twenty pinned LD04/LD06-E004 checkpoint replays on CPU | Both readers solved some of the farther mirrored cases. The 112-token KAM advantage missed and gate disabling barely moved it. |
+| LD04/LD06-E006 | Ten pinned CPU checkpoint replays | Both readers passed the far-minus-middle rebound and shared a positional trough. Layer-two evidence interventions isolated a mechanism. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
@@ -95,6 +98,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD05/LD06-E006 | HPG 53590966–53590968 | All linear and hybrid fits passed gap recovery. Both banks missed the causal utility threshold. |
 | LD13-E002 | HPG 53591500, 53591501 and 53593592 | Exact generated-index path passed on both devices. No practical prefill speedup. |
 | LD03-E003 | HPG 53592464–53592466 | All 18 complete. Increasing coverage passed the strict held-out criterion. |
+| LD03-E004 | HPG 53636793 and 53636794 | Twenty-four fixed-coverage fits through 120k updates underway. |
 | LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | All fits complete after CPU write retry. Bank versus frozen 128-token gate passed. |
 | LD12-E003 | HPG 53593590 | Complete. The compact CPU state passed numerical and timing criteria. |
 | LD13-E003 | HPG 53593991–53593993 | Full HellaSwag complete. SiLU passed the paired two-point guardrail. |
@@ -119,6 +123,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD13-E007 | HPG 53599761–53599763 | All five complete. Linear passed four individual dot margins and missed the joint margin at HumanEval. |
 | LD10-E001 | Local CPU, HPG-trained snapshots | All 18 finite-difference checks passed. Late leading Hessian values are close for K1 and the shared-backbone control. |
 | LD10-E002 | HPG 53632946, 53632947, 53632952–53632954 | Matched rate selection and fresh held-out runs submitted with dependencies. |
+| LD10-E003 | Ten pinned CPU fit replays, seven Lean theorems | Behavior-preserving parameter changes preserved outputs and changed directional curvature. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -778,8 +783,8 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD00 | Verify arithmetic estimates against a profiler and add product-key and sparse MLP comparators before broad persistent-routing claims. |
 | LD01 | Read the six-skill acquisition results under both equal exposure and the predeclared arithmetic budget. Confirm useful differences under a second learning objective. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
-| LD03 | Resolve the effect of additional scale or optimization at fixed modular pair coverage. Existing coverage results apply to the tested modular task. |
-| LD04 | Explain the nonmonotonic evidence-position response through a shared-prompt distance sweep and tokenwise attention diagnostics. Replicate on natural spans. |
+| LD03 | Collect the fixed-coverage 120k-update trajectories and causal spectral controls. Scope the coverage effect to the tested task and optimizer. |
+| LD04 | Compare position corrections selected on disjoint development prompts without evidence labels at inference. Replicate the placement effect on natural spans. |
 | LD05 | Revisit nonlinear Q/K only on a panel with demonstrated causal bank use or a prespecified binding constraint. The four-skill factorial did not establish a useful nonlinear read. |
 | LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
 | LD07 | Separate warm-up effects on the trained backbone from causal use of the bank. Confirm the exploratory larger-LR result on fresh seeds before adopting it. |
@@ -788,9 +793,9 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD10 | Read the matched optimizer results and compare actual update scales at corresponding checkpoints. Validate routing-sensitive curvature across the new checkpoints. |
 | LD11 | Confirm the same-multiset ordering effect with native positional transfer. Evaluate the architecture-by-order interaction on an independent task family. |
 | LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
-| LD13 | Assemble a claim table with decision thresholds, seed sensitivity, raw reproductions and independent confirmations. Keep explanatory diagnoses separate from standard benchmark claims. |
+| LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
 
-The next position check is a shared-prompt distance sweep at fixed width. Compare optimizers on the independently fixed development grid and isolate the training throughput cost of routing checks. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
+The next position check tests an inference-visible rotation policy on a separate development and test panel. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
 
 ## LD09/LD11-E004 · Separate curriculum order from the batch collection
 
@@ -865,10 +870,42 @@ At width 112, the learned and widened readers answered both edits correctly on *
 
 The eager learned bank checks that its internally generated top-four indices are in range. The actual top-four operation already generates indices in the scored width. Compare the existing checked path with the path that retains layout checks and relies on that bound for generated indices. Then compare the same generated-index path against CUDA graph replay. External index checks are outside the tested path. Use identical changing minibatches, weight initialization, optimizer settings, three paired seeds and 1,024 updates. Record separately the graph setup time and the stream elapsed time during the timed loop, including staging copies. Check all optimizer step counters and predeclare validation log-probability and predicted-label tolerances. [Frozen timing and fidelity protocol](../../results/general_benchmarks_evidence_loss/ld-mixed-train-launch-manifest.json) · [Runner](../../scripts/profile_kam_mixed_train_launch.py) · [Paired report](../../scripts/summarize_kam_mixed_train_launch.py)
 
+### Both training loops speed up and a training-time gap remains
+
+| Runtime path | Learned bank median per update | Widened decoder median per update |
+|---|---:|---:|
+| Checked eager | 3.575 ms | 2.393 ms |
+| Generated-index eager | 3.219 ms | 2.393 ms |
+| CUDA graph replay | 2.351 ms | 1.110 ms |
+
+The three paired L4 trials recorded **9.97%** median savings from relying on the known range of internally generated top-four indices in eager KAM, ranging **5.04–15.81%**. Graph replay saved another **27.98%** for the learned bank and **53.82%** for the widened control, compared with each generated-index eager path. The paired graph-time ratio was **2.12×** in the median seed, ranging **2.08–2.50×**. Every recorded held-out log probability matched bitwise. The loop includes graph input copies and excludes capture setup. Peak allocation varied with run order in this same-process profile. A memory comparison needs process-isolated trials. These timings cover short synthetic training, with the same L4 type, parameter match, labels and updates. [Numeric timing and fidelity](../../results/general_benchmarks_evidence_loss/ld-mixed-train-launch-summary.json) · [Archived trials](../../results/general_benchmarks_evidence_loss/ld-mixed-train-launch-outcomes.json.gz) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-mixed-train-launch-scheduling.txt)
+
+## LD04/LD06-E006 · Localize the positional retrieval trough
+
+Keep a 160-token prompt fixed apart from relocating its twelve-pair association block. Each of 256 new pairs uses the same ordered filler and one answer-bearing edit. Sweep 19 starting positions in five pinned fits per architecture. At the prespecified near, middle and far placements, KAM recovered **89.30%, 60.70%, and 79.30%** of paired answers. The widened decoder recovered **88.67%, 61.56%, and 81.33%**. The far-minus-middle recovery was **+18.59 points [10.08, 27.03]** for KAM and **+19.77 [11.72, 27.97]** for the control, passing in both architectures with five favorable seeds each. The two curves had their minimum at the same placement, with answer delay **87–109** tokens.
+
+At the middle placement, masking the true key and value at the final query in layer two cost **61.88 points** for KAM and **62.58 points** for the widened reader relative to masking an adjacent key and value. The corresponding layer-one effects were below one point. Replacing the rotary phase of only the two true layer-two evidence logits with their near-position phase improved middle paired recall by **34.38 points [29.77, 39.06]** for KAM and **35.70 [30.78, 40.47]** for the widened decoder against the adjacent-edge phase control. The intervention uses known evidence labels and tests the mechanism. The measurement hook preserved native logits exactly. Independently reconstructing attention outputs had maximum deviation **4.53 × 10⁻⁶**. [Frozen sweep and controls](../../results/general_benchmarks_evidence_loss/ld-rotary-placement-sweep-manifest.json) · [Results by layer and head](../../results/general_benchmarks_evidence_loss/ld-rotary-placement-sweep-summary.json) · [Archived replay receipts](../../results/general_benchmarks_evidence_loss/ld-rotary-placement-sweep-outcomes.json.gz)
+
+![At input length 160, both readers have a clear middle-distance retrieval trough and recover at longer delays. Layer-two target phase replacement recovers most of the trough.](../../results/general_benchmarks_evidence_loss/ld-rotary-placement-sweep.svg)
+
+## LD03-E004 · Extend training at fixed unordered-pair coverage
+
+Extend the reversal-exposed modular addition comparison from 40,000 to **120,000** updates. Hold all unordered groups, example order, holdout and optimizer settings fixed. Fit three historical seeds at both coverage levels with the small decoder, widened decoder, frozen-key bank and learned bank. Check the corresponding 40,000-step historical anchors where available. Probe the endpoint Fourier signature by module and compare removals with a norm-matched perturbation and per-key value re-pairing. The exact spectrum proof gives the diagonal consequence of dependence on the sum. The ablations test whether the measured structure contributes to the learned result. [Locked comparison](../../results/general_benchmarks_evidence_loss/ld-modular-exposure-manifest.json) · [Runner](../../scripts/kam_modular_addition_exposure.py) · [Verified spectrum](ModularAdditionSpectrum.lean)
+
+### The additive model is already identifiable at both coverage levels
+
+In the structured hypothesis \(y_{ab}=x_a+x_b\) over the field of 113 elements, a self-pair fixes one coordinate because two has an inverse. Observed edges determine neighboring latent coordinates by subtraction. Each of the six locked fit graphs covers all 113 operands within two hops from a self-pair. The exact reconstruction uses one loop and 112 edges and predicts all **18,831** held-out rows after pooling three seeds at each coverage level. It also recovers freshly permuted latent coordinates. The uniqueness proof assumes the additive-coordinate family, while the trained decoders can represent other rules. [Exact split and reconstruction audit](../../results/general_benchmarks_evidence_loss/ld-modular-coverage-identifiability.json) · [Reconstruction code](../../scripts/audit_kam_modular_coverage_identifiability.py) · [Lean uniqueness theorem](ModularCoverageIdentifiability.lean)
+
 ## LD01-E004 · Measure acquisition of hidden regimes and unseen functions
 
 Keep the transition, copy, association and composition tasks. Add a binary latent-state filter and in-context regression with an unseen coefficient pair. Every training batch contains 12 examples per skill. Match rotary positions, architecture families, minibatches, AdamW settings and 4,096 updates across five new paired seeds. The widened decoder has a reserved checkpoint at the learned bank's estimated matrix arithmetic budget. Report the equal-update and estimated equal-arithmetic comparisons separately.
 
-The hidden state of a two-state Markov process generates noisy observable symbols. The model predicts the final active state. The exact Bayes filter uses only the visible emissions with the same hazard and observation model. Enumerating all short hidden paths independently verifies the filter to numerical tolerance. The regression prompt shows seven shuffled points from an affine function and asks for the eighth value. Each demonstration uses lossless digits, and the query input is withheld. An exact interpolation control recovers every target. Slope/intercept pairs are disjoint across fit, development, and test. The shift panel uses only steeper slopes for regression and a higher switch hazard with lower emission reliability for the hidden-state task.
+The hidden state of a two-state Markov process generates noisy observable symbols. The model predicts the final active state. The exact Bayes filter uses only the visible emissions with the same hazard and observation model. Enumerating all short hidden paths independently verifies the filter to numerical tolerance. The regression prompt shows seven shuffled points from an affine function and asks for the eighth value. Each demonstration uses lossless digits, and the query input is withheld. An exact interpolation control recovers every target. [Verified binary prediction and update identities](BinaryRegimeFilter.lean) Slope/intercept pairs are disjoint across fit, development, and test. The shift panel uses only steeper slopes for regression and a higher switch hazard with lower emission reliability for the hidden-state task.
 
 Use excess log loss against the prefix filter, and regression squared error divided by the fit population's second moment. A joint positive result needs an excess loss reduction of **0.01 nats** for hidden-regime inference and an NMSE reduction of **0.03** for regression, both on width-80 test data with four favorable seeds and paired upper intervals below zero. Use three consecutive checkpoints to register first threshold attainment, report censored runs, and integrate the skill curves against both update and log-update grids. Score uniform, unigram, bigram, and exact posterior references on transitions. [Locked panels and acceptance rules](../../results/general_benchmarks_evidence_loss/ld-extended-acquisition-manifest.json) · [Training and reference filters](../../scripts/kam_extended_acquisition.py) · [Paired acquisition report](../../scripts/summarize_kam_extended_acquisition.py)
+
+## LD10-E003 · Separate parameter coordinates from model behavior
+
+Apply function-preserving changes to the fitted bank and attention parameters. A common key translation shifts every score in a query row equally. Reciprocal scaling of query and key preserves their score. With normalized routed weights, a shared value offset can be canceled by a global value offset. Reciprocal gate/value scaling preserves that residual output. These identities apply under the matching score, routing and downstream assumptions in the Lean statements.
+
+In an FP64 replay of ten pinned rotary fits, all **25** parameter transformations retained predicted labels and route sets across **409,600** routed rows. The largest final-logit difference was **3.55 × 10⁻¹⁵**. Scaling the query by four and the key by one quarter preserved the score while multiplying the corresponding directional squared-loss curvature magnitudes by **1/16** and **16**. Thus a curvature number needs a declared parameter coordinate system. [Exact gauge proofs](LearnedBankGauges.lean) · [Replay and parameter sensitivity](../../results/general_benchmarks_evidence_loss/ld-mixed-parameter-symmetries-summary.json) · [Audit code](../../scripts/audit_kam_mixed_parameter_symmetries.py)
