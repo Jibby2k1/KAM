@@ -37,15 +37,23 @@ def inspect(path, indicator, filter_countries):
     return updated, snapshot, histories
 
 
-def prepare(sources):
+def prepare(sources, *, years=(YEAR,), countries=None, publication_window=None):
     pairs, labels, pins = [], [], []
     for path, indicator, geos in sources:
         updated, snapshot, histories = inspect(path, indicator, geos)
+        if countries is not None:
+            histories = {k: v for k, v in histories.items() if k[0] in countries}
+        if publication_window is not None:
+            first_day, last_day = publication_window
+            snapshot = min(snapshot, last_day)
+            histories = {k: [(day, value) for day, value in v
+                             if first_day.toordinal() <= day <= snapshot.toordinal()]
+                         for k, v in histories.items()}
         pins.append({"indicator": indicator, "countries": geos or INDICATORS[indicator][1],
                      "as_of": updated, "source_sha256": digest(path.read_bytes())})
         for (country, month), history in sorted(histories.items()):
             year, month0 = divmod(month, 12)
-            if year != YEAR:
+            if year not in years:
                 continue
             month_end = date(year, month0 + 1, monthrange(year, month0 + 1)[1])
             first, second = (month_end + timedelta(days=lag) for lag in (90, 365))
