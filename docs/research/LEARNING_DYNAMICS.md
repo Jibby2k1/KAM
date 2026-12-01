@@ -41,7 +41,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | ID | Status | Current evidence or decision |
 |---|---|---|
 | LD00 | Instrumentation and estimated-arithmetic comparison complete | The arithmetic-matched association gap spans zero. The bank's optimizer loop took longer at the matched arithmetic budget. |
-| LD01 | Four-skill acquisition test complete | Learned-bank association missed the transfer gate. All four decoders learned short delayed copy and lost it under a longer context. |
+| LD01 | Four-skill acquisition complete, six-skill replication submitted | The original learned-bank association missed the transfer gate. The new battery adds hidden-regime inference and unseen-function regression. |
 | LD02 | Stationary and four-skill causal replays complete | Predictive directions affected delayed copy in both architectures. Matching perturbation size across models preserved the effect and reversed the relative ordering at aligned width 80. |
 | LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
 | LD04 | Rotary transfer, fresh replication and distance intervention complete | Copy was near ceiling at 80 tokens for both matched models. The exploratory 112-token KAM advantage failed to replicate, and the more distant association test missed its advantage gate. |
@@ -66,6 +66,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD04-E002 | HPG 53582093 and 53582094 | Completed. Count response fell outside the training context window. |
 | LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Complete. Both readers gained proficiency. Dot improved more on each of the three held-out streams. |
 | LD01-E003 | HPG 53614341 | All 12 fits complete. Learned-bank association missed the 80-token transfer gate. |
+| LD01-E004 | HPG 53636804 and 53636805 | Twenty matched fits submitted. The new held-out panels include regime shift and extrapolation to steeper regression functions. |
 | LD04/LD11-E002 | HPG 53616088 | Aligning absolute phase restored delayed copy without changing the 80-token history. |
 | LD04/LD11-E003 | HPG 53616463 and 53617312 | All 18 score receipts collected. Both rotary arms passed at 80 tokens. The replay isolated a reduced-precision invariance check. |
 | LD04/LD06-E004 | HPG 53632703 and 53632704 | All 20 fits complete. Rotary copy improved in all architectures at width 80. The 112-token KAM advantage and causal utility gates missed. |
@@ -775,7 +776,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | ID | Evidence still needed for the broader claim |
 |---|---|
 | LD00 | Verify arithmetic estimates against a profiler and add product-key and sparse MLP comparators before broad persistent-routing claims. |
-| LD01 | Extend the transition, copy, association and composition battery with a hidden-regime and a regression task. Confirm acquisition against a separate compute budget. |
+| LD01 | Read the six-skill acquisition results under both equal exposure and the predeclared arithmetic budget. Confirm useful differences under a second learning objective. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Resolve the effect of additional scale or optimization at fixed modular pair coverage. Existing coverage results apply to the tested modular task. |
 | LD04 | Explain the nonmonotonic evidence-position response through a shared-prompt distance sweep and tokenwise attention diagnostics. Replicate on natural spans. |
@@ -863,3 +864,11 @@ At width 112, the learned and widened readers answered both edits correctly on *
 ## LD00-E003 · Isolate validation checks and accelerator launch overhead
 
 The eager learned bank checks that its internally generated top-four indices are in range. The actual top-four operation already generates indices in the scored width. Compare the existing checked path with the path that retains layout checks and relies on that bound for generated indices. Then compare the same generated-index path against CUDA graph replay. External index checks are outside the tested path. Use identical changing minibatches, weight initialization, optimizer settings, three paired seeds and 1,024 updates. Record separately the graph setup time and the stream elapsed time during the timed loop, including staging copies. Check all optimizer step counters and predeclare validation log-probability and predicted-label tolerances. [Frozen timing and fidelity protocol](../../results/general_benchmarks_evidence_loss/ld-mixed-train-launch-manifest.json) · [Runner](../../scripts/profile_kam_mixed_train_launch.py) · [Paired report](../../scripts/summarize_kam_mixed_train_launch.py)
+
+## LD01-E004 · Measure acquisition of hidden regimes and unseen functions
+
+Keep the transition, copy, association and composition tasks. Add a binary latent-state filter and in-context regression with an unseen coefficient pair. Every training batch contains 12 examples per skill. Match rotary positions, architecture families, minibatches, AdamW settings and 4,096 updates across five new paired seeds. The widened decoder has a reserved checkpoint at the learned bank's estimated matrix arithmetic budget. Report the equal-update and estimated equal-arithmetic comparisons separately.
+
+The hidden state of a two-state Markov process generates noisy observable symbols. The model predicts the final active state. The exact Bayes filter uses only the visible emissions with the same hazard and observation model. Enumerating all short hidden paths independently verifies the filter to numerical tolerance. The regression prompt shows seven shuffled points from an affine function and asks for the eighth value. Each demonstration uses lossless digits, and the query input is withheld. An exact interpolation control recovers every target. Slope/intercept pairs are disjoint across fit, development, and test. The shift panel uses only steeper slopes for regression and a higher switch hazard with lower emission reliability for the hidden-state task.
+
+Use excess log loss against the prefix filter, and regression squared error divided by the fit population's second moment. A joint positive result needs an excess loss reduction of **0.01 nats** for hidden-regime inference and an NMSE reduction of **0.03** for regression, both on width-80 test data with four favorable seeds and paired upper intervals below zero. Use three consecutive checkpoints to register first threshold attainment, report censored runs, and integrate the skill curves against both update and log-update grids. Score uniform, unigram, bigram, and exact posterior references on transitions. [Locked panels and acceptance rules](../../results/general_benchmarks_evidence_loss/ld-extended-acquisition-manifest.json) · [Training and reference filters](../../scripts/kam_extended_acquisition.py) · [Paired acquisition report](../../scripts/summarize_kam_extended_acquisition.py)
