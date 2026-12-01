@@ -60,7 +60,7 @@ def read_series(path, series):
     for col, name in header.items():
         if col == "A":
             continue
-        match = re.fullmatch(rf"{series}(\d{{2}})Q([1-4])", name)
+        match = re.fullmatch(rf"{re.escape(series)}(\d{{2}})Q([1-4])", name, re.IGNORECASE)
         assert match, name
         yy, q = map(int, match.groups())
         vintages[col] = period(1900 + yy if yy >= 65 else 2000 + yy, q)
