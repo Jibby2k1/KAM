@@ -1,0 +1,8 @@
+{
+  "study": "Capacity for leakage-resistant learned Q/K readout fitting on four SemEval relation families",
+  "prior_information": "The source-qualification counts and coarse frozen SmolLM3 pooled accuracy were available before registration. No learned readout fitting or frozen Llama score used.",
+  "input": "Original SemEval-2010 train member only. Retain existing 2010-only, four-family component rules, exclude every component used in the frozen 48-pair reader panel, and continue to exclude all mixed-family components.",
+  "assignment": "A remaining component can supply at most one source sentence to either fit or development. Its candidate direction set is the set of organizer directions of its available rows. Fit and development need disjoint components and balanced opposite directions within each fixed family.",
+  "gate": "Each of four original families must be able to allocate twenty fit and eight development source components per direction. Require this gate before new model features or train rows are materialized. This is a capacity gate for the matched factorial, not power for the fixed 48-pair effect.",
+  "receipt": "Public count-only. Verify frozen selection digest exactly and remove every observed test component before calculating counts. Independently compute maximum equal-direction allocation by a separate integer program."
+}

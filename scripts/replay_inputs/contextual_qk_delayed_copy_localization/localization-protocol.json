@@ -1,0 +1,46 @@
+{
+  "protocol": "kam-ld-contextual-qk-delayed-copy-position-localization-v1",
+  "scope": "Prospective generated input-position intervention on width 80. Changing an embedding's absolute sinusoidal row is the manipulation. Decoder weights, causal mask, tokens, token sequence order, delay and held-out answer do not change.",
+  "parent_phase_files_sha256": {
+    "phase_diagnostic.py": "98685c3c14ac5e66dfb0c59393a2f25db37f271e38e59355cc2c4f1d24720c85",
+    "phase-protocol.json": "5dcca4e288e5896ebe7a3d672866e7ccd27ba0178bca10781e23f82e7b04dfef",
+    "phase-execution-lock.json": "dedf768d7dc00bfcf06eefb674ed39f82727437813393f155ef85362d3e99daf",
+    "frozen-v1/input-seal.json": "157465750b2a6f729183e7ce6dd1b331e297c38d2336c6e05e8a8b630e5370df",
+    "frozen-v1/result.json": "918b129d7a32635dbc14e3445ff2436c8f24817064c39a2acfaf50e60c3f4f94"
+  },
+  "arms": ["T0", "T4"],
+  "seeds": [405311, 405337, 405349],
+  "checkpoint_step": 1024,
+  "new_data": {
+    "seed": 1846441,
+    "split": 191717,
+    "episodes": 1024,
+    "width_wide": 80,
+    "width_short": 48,
+    "task": "delayed-copy",
+    "scope": "Retain the original wide rows only. Use fresh independent entropy, preserve all ground-truth tokens and delays exactly, and audit exact input overlaps with all seven parent arrays and previous phase-study wide rows. The code verifies equality to the frozen original data generator before model scoring."
+  },
+  "strata_bits": {"query": 1, "event": 2, "marker": 4, "other": 8},
+  "position": {
+    "factorial": "Score all 16 subsets, including none at native phase and all at global -32. A shifted token uses native position index minus 32. Query is index 79, requested event is index 79-d with delay d decoded from the final token, task marker is index zero, and other is the remaining 77 prior tokens. All tokens belong to exactly one stratum.",
+    "boundary": "Partial shifts can produce duplicate or nonmonotone absolute positions. The mask still orders original sequence indices. Event selection uses the coded final query to choose an earlier embedding's position. This is a diagnostic intervention; the input-conditioned position schedule can carry information backward even though attention remains triangular.",
+    "fixture": "For each of the six checkpoints test a distinct generated B4 fixture under all masks. Require exact output bits at none versus native and all versus uniform -32, all inherited decoder blocks to receive the exact upper-triangular mask, and no model-state change. No final-label use in selecting a mask."
+  },
+  "analysis": {
+    "endpoint": "Exact final-token delayed-copy accuracy on eight fixed answer symbols. Define g(S)=T4(S)-T0(S) as the gain for subset S. Record absolute accuracy/NLL and the native-relative change of each arm for all 16 subsets.",
+    "bootstrap": "Same shared episode redraws for every comparison across three fixed paired seeds. 8192 draws, seed 3830797. Pointwise 95% percentile intervals are conditional on these three checkpoints. Simultaneous one-sided 95% lower bounds use the shared draw's maximum centered error across the 14 proper nonempty subsets by both native/full contrasts plus four full-minus-one contrasts.",
+    "full_reference": "Advance only if g(all)-g(none)>=0.03, its pointwise lower bound is >0, at least two seed deltas are positive, and absolute T4(all)-T4(none)>0.",
+    "subset_sufficiency": "After the full gate, a proper subset qualifies if g(S)-g(none)>=0.03, its simultaneous lower bound >0, the simultaneous lower bound of g(S)-g(all) is >=-0.03, at least two seed effects versus native are positive, and absolute T4(S)>T4(none). Enumerate all passing subsets and the smallest ones. If none meet the familywise criterion, state that the tested proper subsets did not establish sufficiency.",
+    "removal": "For each stratum, report the full-minus-one change. A removal is detrimental in the full-shift neighborhood when its point change >=0.03 and simultaneous lower bound >0. This is a local omission result, with no universal necessity claim."
+  },
+  "cost": {
+    "cpu_workers": 1,
+    "torch_threads": 1,
+    "batch": 64,
+    "fixed_checkpoints": 6,
+    "theoretical_scoring_calls_excluding_fidelity": 1536,
+    "theoretical_token_visits_excluding_fidelity": 7864320,
+    "estimated_seconds": [50, 110],
+    "scope": "No training or remote workloads. Capture descriptive wall and process CPU under current host load."
+  }
+}

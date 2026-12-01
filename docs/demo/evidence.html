@@ -404,6 +404,22 @@
         <a href="media/switch-position-dependence.png"><img src="media/switch-position-dependence.png" width="2100" height="831" loading="lazy" alt="At 256 tokens under the original switch timing, bank loss minus SiLU loss is plus 0.055 nats at native positions and minus 0.034 nats when the final phase is set to 128. The later-switch aligned interval spans zero."></a>
         <figcaption>The two evaluations of each episode keep the history and predictive target fixed. Moving its final phase back into the training range reverses the 256-token ordering on the original switch schedule. The later-switch interval at the same aligned length includes zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#the-256-token-advantage-replicates-only-under-the-position-convention">Three-cohort experiment and paired estimates</a>.</figcaption>
       </figure>
+      <h3 id="position-origin">Shift both positions by the same angle</h3>
+      <p>Take two content vectors <var>x</var> = <var>y</var> = (1, 0) and the same positional vector <var>p</var>(<var>θ</var>) = (cos <var>θ</var>, sin <var>θ</var>) at both positions. The positional dot product is 1 at every angle. If we add position before scoring, expanding the dot product gives one content term, two content–position terms, and one position term.</p>
+      <div class="equation"><span>(<var>x</var> + <var>p</var>) · (<var>y</var> + <var>p</var>) = 1 + 2 cos <var>θ</var> + 1</span></div>
+      <p>Applying the same rotation to the two content vectors instead preserves their dot product. Both vectors have length 1 and still point in the same direction.</p>
+      <div id="position-origin-lab" class="lab" aria-labelledby="position-origin-lab-title" hidden>
+        <h4 id="position-origin-lab-title">Compare addition and rotation</h4>
+        <div class="controls">
+          <label class="control">Common angle <output id="position-angle-value" for="position-angle">0°</output><input id="position-angle" type="range" min="0" max="180" step="5" value="0"></label>
+        </div>
+        <table class="score-table">
+          <caption>Dot product at the selected angle</caption>
+          <thead><tr><th scope="col">Add position</th><th scope="col">Rotate content</th></tr></thead>
+          <tbody><tr><td id="position-add-score">4.00</td><td>1.00</td></tr></tbody>
+        </table>
+      </div>
+      <p>On generated delayed copy, shifting all positions while keeping all 80 tokens fixed restored 9.18 points of the two-sided SiLU head’s advantage over dot. On a fresh test, shifting only the requested token restored 6.97 points. Shifting only the query restored zero. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/additive_position_phase">Lean score identity</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_qk_delayed_copy_localization">Fixed-token localization</a>.</p>
     </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>

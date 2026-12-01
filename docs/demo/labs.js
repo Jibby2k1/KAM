@@ -679,6 +679,24 @@ const temperatureLab = document.getElementById('temperature-lab');
 if (temperatureLab) initTemperature(temperatureLab);
 const calibrationLab = document.getElementById('calibration-lab');
 if (calibrationLab) initCalibration(calibrationLab);
+function initPositionOrigin(lab) {
+  const angle = lab.querySelector('#position-angle');
+  const value = lab.querySelector('#position-angle-value');
+  const score = lab.querySelector('#position-add-score');
+
+  function render() {
+    const degrees = Number(angle.value);
+    value.textContent = `${degrees}°`;
+    score.textContent = (2 + 2 * Math.cos(degrees * Math.PI / 180)).toFixed(2);
+  }
+
+  angle.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
+const positionOriginLab = document.getElementById('position-origin-lab');
+if (positionOriginLab) initPositionOrigin(positionOriginLab);
 const mirroredViewLab = document.getElementById('mirrored-view-lab');
 if (mirroredViewLab) initMirroredViews(mirroredViewLab);
 const sourceClockLab = document.getElementById('source-clock-lab');

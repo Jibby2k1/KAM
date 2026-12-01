@@ -1,0 +1,21 @@
+{
+  "protocol": "kam-semeval2010-native-role-reader-v1",
+  "purpose": "CPU-only admission of the exact previously frozen source witnesses for future model comparison. The input gives the relation and two mention spans and measures their ordering only.",
+  "capacity_sha256": "3676bb5d8c8591c27317f1571fab4b5ccd77cb415460b75456ee8576b2c8f6df",
+  "capacity_source_sha256": "83b26956f0cfea880b2866378fc53059c112452b54b3fc88c238b52595cd71b5",
+  "selection_sha256": "491ccf8b23f28f6f687e86c349294888b440274ab51265d32ed570181d2e38f3",
+  "families": ["cause-effect", "instrument-agency", "component-whole", "message-topic"],
+  "source_bound": "Publisher training member with annotated spans and directed relation only. Original test bytes remain compressed and unopened in the mirror archive. The four pinned publisher role-definition PDFs describe task meaning. The author license and archive pins are inherited from the capacity receipt.",
+  "family_scope": "Twelve opposite-orientation pairs per family. Each of the 96 sources is in a different exact-endpoint/exact-sentence/masked-near-duplicate component. Original website or document IDs are unavailable. Repeated untouched non-target nouns, synonyms, case forms and role priors can remain in masked context and are not controlled. This checks a supplied relation and positions/lexical information and does not test corpus evidence retrieval.",
+  "reader_schema": ["id", "asked_role", "candidate_spans", "relation_label", "relation_gloss", "tokens"],
+  "surface_views": {
+    "literal": "Exact original source text after deleting gold-neutral organizer e1/e2 wrapper tags. Sentence spacing, case and punctuation unchanged. Both selected mentions are enclosed with role-neutral Span One/Span Two textual positions.",
+    "anonymized": "Replace only the two exact tagged surface spans with the identical string entity. Preserve every other source character and both positional wrappers. Audit exact normalized off-span repeats without filtering the frozen roster.",
+    "identity_only": "Retain the exact two validated endpoint surface strings in their original order, separated by a single space. Remove every other source character while retaining the same wrappers, role glossary, role question, and A/B mapping. This measures remaining cues from same-source noun identity and order jointly."
+  },
+  "keys_and_order": "Opaque SHA-256 identifiers and deterministic density-free order. Hash order across pairs, sources within pairs, and role by layout within each source using separately salted labels. Full two-role by reversed-choice product in every source. All surface modes are byte-identical outside Sentence contents and have identical opaque IDs and alignment sequences.",
+  "orientation": "Gold sign +1 means the earlier of two marked spans fills the first lexical role of the named directed relation. Alignment is +1 when A points to earlier for role 1 or later for role 2, otherwise -1. Correct slot A iff alignment times gold sign is positive. The portable prompt arrays contain only prompt and alignment; the parallel truth arrays contain signs in a separate directory. No grade opens reader/label joins before the separately prespecified model score seal.",
+  "counts": {"distinct_pairs":48, "sources":96, "rows_per_family_per_mode":96,"rows_per_mode":384,"total_rendered_views":1152},
+  "later_fitting_protocol_if_needed": "For each family in the frozen ring, use its preceding family for development and the two remaining families for fit. The test family stays unopened while fitting when separately run. A frozen zero-shot score can evaluate all four families because it fits no rows. In both cases official publisher test remains unopened.",
+  "release_scope": "Only protocol, renderer source, aggregate geometry and commitments. Exact corpus rows, parsed examples, prompt text, reader IDs, grade rows and any model outputs stay separate."
+}

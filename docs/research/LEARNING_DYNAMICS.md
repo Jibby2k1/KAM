@@ -259,6 +259,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E117 | Share the common prompt across four natural views | Apple M5 one-shot prefix reuse saves 54.5% elapsed and 58.0% incremental peak versus full batching with 864/864 exact timed logits. |
 | LD04/LD05-E118 | Separate absolute position from width on fresh copy episodes | With width-80 tokens held fixed, shifting all positions by −32 restores 9.18 points of the two-sided SiLU advantage [4.66, 14.19], positive in all three seeds. |
 | LD05/LD13-E119 | Qualify a second native directional relation corpus | SemEval-2010 supplies 48 matched opposite-direction pairs across four fixed relations and 96 distinct observable source components. Model transfer is a separate test. |
+| LD04/LD05-E120 | Localize the position shift to four token groups | A fresh 16-condition test recovers 11.56 points for the full shift. Event-only recovers 6.97. Event and other prior positions pass the omission gates. |
+| LD05/LD13-E121 | Test remaining SemEval fit and development capacity | The balanced caps after excluding the frozen test components are 36/0/44/11 per direction against a floor of 28. Stop before fitting. |
+| LD05/LD12-E122 | Qualify Retrosheet same-team changes across game slots | Across four fixed years, 48 official same-team doubleheaders change winner and 32 matched controls retain it. Independent inning sums confirm all 938 eligible game signs. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -302,6 +305,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 
 | LD10-E026 | Repeated distractor sign and confidence cutoffs | Lean verifies the exact count crossing and earlier nominal confidence threshold under a fixed per-record contribution. |
 | LD10-E027 | Check absolute-phase invariance for additive positions | Lean identifies the content–position terms left by a common shift, with a sine/cosine counterexample and a coordinate-SiLU obstruction. |
+| LD10-E028 | Verify all-layer key-mask noninterference | Visible states remain equal if their predecessors stay visible at every layer. A two-layer relay defeats a mask used only at the readout. |
+| LD10-E029 | Verify the order of SiLU and rotary positions | SiLU before the rotation preserves common-shift invariance. Coordinate SiLU after rotation can break it. A radial scalar gate commutes with rotation. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2391,4 +2396,28 @@ For any bilinear score on additive content and position, Lean expands the change
 
 ## LD05/LD13-E119 · Qualify SemEval-2010 for a native directional transfer check
 
-Freeze **48** opposite-direction pairs, 12 each from Cause–Effect, Instrument–Agency, Component–Whole and Message–Topic, within the original SemEval training release. Each source uses its own observable lexical or near-duplicate component. The exact pair capacities are **45/12/52/22**, independently verified by exhaustive duplicate checking and a matching optimization. Exclude the 891 reused examples and 33 mixed-relation components containing 2,221 candidates. The release lacks original document IDs. The frozen decoder comparison measures strict role accuracy with the relation supplied. Official test examples and keys remain unopened. [Source qualification and replay](../../scripts/replay_inputs/semeval_native_role_capacity/README.md)
+Freeze **48** opposite-direction pairs, 12 each from Cause–Effect, Instrument–Agency, Component–Whole and Message–Topic, within the original SemEval training release. Each source uses its own observable lexical or near-duplicate component. The exact pair capacities are **45/12/52/22**, independently verified by exhaustive duplicate checking and a matching optimization. Exclude the 891 reused examples and 33 mixed-relation components containing 2,221 candidates. The release lacks original document IDs. The frozen decoder comparison measures strict role accuracy with the relation supplied. Official test examples and keys remain unopened. [Source qualification and replay](../../scripts/replay_inputs/semeval_native_role_capacity/README.md) · [Four-view panel admission](../../scripts/replay_inputs/semeval_native_role_reader/README.md)
+
+## LD04/LD05-E120 · Localize phase dependence on fresh copy episodes
+
+Give each of four token groups its own −32 shift indicator. With the width-80 input, weights, event, delay and causal mask fixed, score all **16** conditions on **1,024** fresh episodes across the same three paired checkpoint seeds. The full shift restores **11.56 points [9.77, 13.41]** of the SiLU-over-dot advantage. Moving only the requested event restores **6.97** points with simultaneous lower bound **4.59**. Query alone gives **0.00**. Removing the event from the full shift costs **9.86** points and removing the remaining prior positions costs **4.30**. Both pass the simultaneous omission rule. The sole proper subset satisfying full-shift noninferiority leaves only the task marker unmoved.
+
+The intervention locates the event from the final delay code. Partial changes can produce repeated or nonmonotone positional indices. These observations concern the location of token-level input changes and motivate a common-shift-invariant operator test. The fixture verifies **268,800** endpoint logits and **216** causal mask comparisons exactly. [Protocol, outcomes and replay](../../scripts/replay_inputs/contextual_qk_delayed_copy_localization/README.md)
+
+## LD10-E028 · Verify isolation under an all-layer key mask
+
+For a visible readout, close the set of visible indices under each layer’s permitted input dependencies. Lean proves that arbitrary changes to hidden input states then leave every visible state equal throughout the stack. A fixed attention-key mask has this closure when all cross-token paths respect it and all other paths are pointwise. A two-layer relay example shows how earlier unmasked mixing can carry hidden information through a visible key. The result depends on operator locality and fixed positions and masks. [Source, six declarations and compiler audit](../../scripts/replay_inputs/masked_key_isolation/README.md)
+
+## LD05/LD13-E121 · Check disjoint SemEval capacity for matched readout training
+
+After reserving the **96** lexical components in the held-out reader panel, each family needs 20 fit and eight development components in each direction. The exact maxima are **36/0/44/11** for Cause–Effect, Instrument–Agency, Component–Whole and Message–Topic. A separate integer program reproduces each bound. The four-family gate misses, so no additional fit or development records are materialized and no matched readout is trained. [Count-only replay](../../scripts/replay_inputs/semeval_matched_readout_capacity/README.md)
+
+## LD10-E029 · Verify common-shift invariance for nonlinear rotary scores
+
+Apply coordinate SiLU to fixed projected content and then rotate each two-dimensional query and key block. Lean checks that a common change of position preserves the dot score across a finite collection of blocks with arbitrary fixed frequencies. Reversing the operator order can break the property. For both content vectors equal to $(1,1)$, the common shift from zero to $\pi$ drops the still-positive post-SiLU score by $2(e-1)/(e+1)$. A radial scalar gate of the form $g(\lVert x\rVert^2)x$ commutes with rotation and yields a content-scaled relative-phase score. These exact-real statements concern the score operator and fixed content. [Twelve Lean declarations and compiler audit](../../scripts/replay_inputs/rotary_silu_order/README.md)
+
+## LD05/LD12-E122 · Qualify natural outcomes that change with the exact record key
+
+Freeze **48** winner-changing doubleheaders and **32** matched stable controls across four fixed Retrosheet seasons. Each pair of games uses the same home and away team, venue and date. Slot one versus two identifies the game. Each year supplies 12 reversals with at least four per league and eight stable controls. All **80** unordered team-pair and date/venue groups are distinct. Two independent inning-sum parsers reproduce the original final-score signs of all **938** eligible games. Compact and explicit graph solvers verify source capacity before reader scoring.
+
+Natural game records supply outcomes and an exact typed key. They do not establish the historical publication clock. The next experiment holds the text and named teams fixed while varying only the typed game query. [Pinned source, exact Retrosheet credit and count-only replay](../../scripts/replay_inputs/retrosheet_same_identity_reversal/README.md)
