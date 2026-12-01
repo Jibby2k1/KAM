@@ -258,6 +258,27 @@
       </div>
       <p>This reweights the two reported evaluations, with their original document boundaries and strides. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GOVREPORT_PERPLEXITY.md#how-the-aggregate-changes-with-corpus-mixture">Worked mixture and checked crossover</a></p>
     </section>
+    <section id="learning-dynamics">
+      <h2>What does the memory learn?</h2>
+      <p>We trained the same small decoder with and without a persistent support bank on sequences generated from random transition matrices. At each step, exact transition counts give a reference probability for the next state. The checkpoint curves nearly coincided with and without the bank. Turning off contextual attention worsened next-token prediction much more than turning off both support gates.</p>
+      <figure>
+        <img src="media/markov-learning-trajectories.png" width="1632" height="720" loading="lazy" alt="On 64-token Markov episodes, the decoder-only and learned-support models closely overlap in predictive KL and both increase their final-block covariance effective rank.">
+        <figcaption>Final-block rank rose from about seven to seventeen in both models. More dimensions and informative support addresses can emerge while the stored values have little measured effect. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#independent-support-and-geometry-results">Matched trajectories and causal interventions</a>.</figcaption>
+      </figure>
+      <h3>Work through a next-state prediction</h3>
+      <p>The paths below end at A and share the same last three states. Count only arrows that leave A. Give each possible successor one extra count as a prior, then divide the count for B by the total. The middle history rearranges the same arrows. The last changes which arrows go out of A even though the number of A and B symbols stays fixed.</p>
+      <div id="markov-history-lab" class="lab">
+        <label class="control cutoff" for="markov-history-choice">Observed path
+          <select id="markov-history-choice">
+            <option value="original">Original path</option>
+            <option value="reordered">New order, same arrows</option>
+            <option value="altered">Different arrows</option>
+          </select>
+        </label>
+        <p id="markov-history-path" class="equation">A → A → B → A → B → B → A → A → B → A</p>
+        <p id="markov-history-result" class="choice" aria-live="polite">A → A occurred 2 times and A → B occurred 3 times. The probability of B is (3 + 1) / (2 + 3 + 2) = 57.1%.</p>
+      </div>
+    </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>
       <p>Equivalent answers can look different. For example, squaring both nonnegative expressions shows that √8 and 2√2 represent the same number. A symbolic grader can accept either form without requiring the model to write a special marker.</p>
@@ -387,6 +408,7 @@
       <a href="#temperature">Sharpen soft attention</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
+      <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
       <a href="#document-layout">Compare document layouts</a>
       <a href="#research">Read the studies</a>

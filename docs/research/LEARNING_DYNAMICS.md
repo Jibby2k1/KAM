@@ -42,12 +42,12 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 |---|---|---|
 | LD00 | Passed | Repository inventory, CPU fixtures, RTX model/optimizer reload and observation parity passed for LD04. |
 | LD01 | Ready | Reuse the Markov snapshots for acquisition curves and extend to independent diagnostic tasks. |
-| LD02 | Running | Reuse saved states in consistent activation coordinates. Prior key spectra use a different definition from centered covariance. |
+| LD02 | First panel complete | Representation spectral expansion was shared by KAM and the identical decoder. |
 | LD03 | Pending | Reproduce the modular-addition reference before comparing memory. |
-| LD04 | Screen complete | Paired K1 versus T1 missed the practical gate. Compare direct gate and memory interventions. |
+| LD04 | Two panels complete | Symmetric-prior KL, count-order counterfactuals and context extrapolation point to incomplete induction shared by both models. |
 | LD05 | Reviewed | Existing [geometry checks](AttentionGeometry.lean) and [frozen Q/K comparison](NONLINEAR_QK_EVIDENCE_BINDING.md) leave the query-geometry learning trajectory open. |
-| LD06 | Running | Native [support interventions](FIXED_MEMORY_SUPPORT_ABLATION.md) establish within-bank utility after training. The shared checkpoints let us ask when specialization appears. |
-| LD07 | Running | CPU fixtures confirm the direct zero-gate gradient path. The screen records actual gradient and parameter updates. |
+| LD06 | First panel complete | Route information emerged in the small decoder with nearly zero measured support utility. Native [support interventions](FIXED_MEMORY_SUPPORT_ABLATION.md) establish a different result for fitted Llama adapters. |
+| LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
 | LD08 | Pending | Validate small Jacobian and Fisher examples before large estimators. |
 | LD09 | Pending | Measure shared-support overlap, gradient cosine and realized optimizer interactions separately. |
 | LD10 | Pending | Reuse parameter traces before curvature estimation. |
@@ -59,7 +59,10 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 |---|---|---|
 | LD00-E001 | Local CPU and HPG 53579047 | Six unit fixtures and GPU exact training/checkpoint controls passed. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
-| LD02/LD06-E001 | HPG 53580807 and 53580808 | Fresh checkpoint diagnostics and inference interventions queued. |
+| LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
+| LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
+| LD04-E002 | HPG 53582093 and 53582094 | Completed. Count response fell outside the training context window. |
+| LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Native Llama dynamics in progress. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -86,3 +89,39 @@ All 12 validation curves first beat uniform in a sustained way at update **20**,
 ### Exact local results
 
 Lean checks predictive normalization and the direction of a one-count update to a positive posterior row. It also checks that at zero gate the direct expert-coordinate derivative vanishes while the independent gate derivative can be nonzero. The proofs use the posterior weights as inputs and do not establish the correctness of a sampled kernel, a learned Markov circuit or empirical convergence. [Verified statements](LearningDynamics.lean)
+
+## LD07-E002 · Open the gradient path at the same starting function
+
+The basic gate delayed direct expert gradients by one step, and the symmetric-prior screen showed little advantage from the bank. Test a zero gate, a gate initially set to 0.10, and a gate set to 0.10 on the difference between the trainable read and a frozen copy of its initial read. Add T0 on the same seed and draws. The centered read is exactly zero at initialization but its live keys and experts receive gradients. The frozen initial read remains a function of the shared hidden input. Its contribution to the input gradient cancels that of the identical live read at initialization. Verify these identities on the first training batch. The centered arm has the same trainable parameters and a second frozen bank. Report this additional storage and measured compute.
+
+Lock three fresh seeds, 384 validation and 384 independent test matrices, and the same deterministic 64-token batches and AdamW optimizer. At the original 1,024-update budget, compare the centered and zero gates on 64-token KL. Require a reduction of **at least 0.01 nats**, upper paired interval below zero and agreement in two seeds. Also report the uncentered arm, 128-token extrapolation and the fixed 4,096-update endpoint for each arm. The fit continues to the declared endpoint with no holdout-based checkpoint selection. Store 16 restorable checkpoints and record the actual support gradients and GPU time. [Test implementation](../../scripts/kam_markov_gate_initialization.py)
+
+### Independent support and geometry results
+
+On 512 new Markov episodes, the trained K1 predicted 64-token next states at **0.12976** nats from the posterior oracle. At step 1,024, disabling both support gates raised that gap by **0.000049 [−0.000032, +0.000128]** nats, far below the 0.01 threshold. Disabling contextual attention raised it by **0.27401 [0.25753, 0.29030]** nats. Rotating value assignments raised the gap by **0.000056 [−0.000050, +0.000161]**. A constant learned read gave the same practical result.
+
+At the last block, the centered covariance effective rank increased from **6.86 to 16.84** in the learned-bank arm and from **6.86 to 16.84** in the identical decoder without a bank. Linear CKA to initialization fell to **0.61** in both. The second-layer top route had **1.00–1.20 bits** of conditional association with the oracle's leading successor in learned-key KAM, above the within-current-symbol shuffle 95th percentile in all three seeds. Fixed keys also produced this association, at **1.01–1.28 bits**. The held-out ablations indicate that the contextual representation already supplies the useful information in this task. Its route association does not establish substantial behavioral use of the stored values. [Paired causal and representation outcomes](../../results/general_benchmarks_evidence_loss/ld-support-dynamics-summary.json) · [HPG receipts](../../results/general_benchmarks_evidence_loss/ld-support-dynamics-scheduling.txt)
+
+## LD04-E002 · Distinguish exact transition counts from order
+
+Use 256 independently generated held-out source matrices per width, at 64 and 128 tokens. Keep the most recent 16 symbols fixed and compare three paths with the same symbol frequencies. The original path is generated by the chain. The second follows a new Euler traversal of the early directed transition multigraph, preserving every count and the first and last symbols. The third permutes only the early interior symbols, preserving the symbol frequencies while changing transition counts and oracle predictions. Require at least eight changed symbols in each counterfactual and at least 0.02 nats oracle Jensen–Shannon divergence for the count-changing case. This eligibility rule defines a controlled diagnostic subset. [Counterfactual construction](../../kam/data/markov_counterfactuals.py) · [Exact fixtures](../../tests/test_markov_counterfactuals.py)
+
+With the matched saved checkpoints at steps 16, 64, 256 and 1,024, measure whether the predictive distribution changes under the count-preserving control and follows the oracle's componentwise log-odds shift under the count change. Select one candidate retained suffix length on a disjoint development panel by minimum model-to-posterior Jensen–Shannon divergence. Then measure its fit to the original held-out predictions. The chosen window is a descriptive proxy for recency. The predeclared fidelity criteria require an upper interval at or below 0.01 nats for count-preserving changes, mean projected response in [0.75, 1.25] and mean cosine alignment of at least 0.60 for count changes. [Checkpoint evaluator](../../scripts/audit_kam_markov_recency.py)
+
+### Centered-gate result
+
+All three HPG seeds passed exact initial prediction equality for the centered, zero-gate and no-bank models. Opening the centered gate restored nonzero first-step key and expert gradients while the copied branch stayed frozen. At step 1,024, it lowered 64-token KL by **0.000081 [0.000009, 0.000153] nats** against the zero gate. The uncentered gate lowered it by **0.000139 [0.000063, 0.000215] nats**. Both changes were much smaller than 0.01 nats.
+
+At 4,096 updates, the 64-token KL gap was **0.03563 centered, 0.03571 zero and 0.03579 without a bank**. At 128 tokens, the centered gate was **0.00121 [0.00072, 0.00172] nats worse** than zero. Restoring early support gradients did not yield a practically better learner on this task. The centered route used 69,780 stored and 63,538 trainable parameters, and its synchronized training-step time was 21.35–26.16 seconds versus 18.84–23.29 for the zero gate. [Paired endpoints and gradient profiles](../../results/general_benchmarks_evidence_loss/ld-gate-initialization-summary.json) · [HPG receipts](../../results/general_benchmarks_evidence_loss/ld-gate-initialization-scheduling.txt)
+
+## LD01/LD06-E002 · Native Llama adapter learning curves
+
+Return to the Llama 3 8B Instruct architecture used by the general scorecard. Refit the three paired seeds of the 2,162,688-parameter fixed-bank and live dot adapters on the original 1,048,576-target schedule, with learning rate 0.00008, forward KL weight 0.5, and an otherwise unchanged optimizer and training order. Assert original exposure and immutable checkpoint metadata. Observe pre-clip gradient norms, first Adam moments, and parameter norms at 16 ages, including steps 0, 1, 2 and 4. Save model and optimizer state privately at each age. The initial residual projection is zero in both adapters. Track whether zero expert loss gradients persist and separate them from weight decay and accumulated Adam moments.
+
+For each age trace next-token loss, residual magnitude, visit count and weighted support mass on 12 nonoverlapping 512-token validation windows per domain. The domains use archived WikiText, CodeSearchNet Python and synthetic arithmetic streams. Score 128 suffix labels per window. At steps 0 and 256, evaluate a fixed separate test subset from positions at or after token 32,768, beyond the earlier first-32K perplexity sample. Validation and test streams are distinct from fit streams. These windows are an observational measure of domain usage. The test does not identify semantically specialized keys through routing alone. [Original checkpoint selection](MATH_KL_TRANSFER.md) · [Instrumented native fit](../../scripts/audit_kam_llama_learning_dynamics.py)
+
+### Count and order results
+
+Every count-preserving control matched the original posterior exactly. All four readers changed their probabilities under the control. At 64 tokens, learned-key KAM shifted by **0.01695 [0.01512, 0.01893] nats** in mean Jensen–Shannon divergence under a count-preserving reorder. When true counts changed, the mean projection of its response onto the oracle log-score change was **0.565 [0.540, 0.592]**. At 128 tokens the projection fell to **0.225 [0.209, 0.242]** and response cosine to **0.499 [0.471, 0.527]**. The equivalent decoder without a bank produced the same results to three decimals.
+
+At 64 tokens, full context was the closest candidate posterior for all seeds and arms. At 128, the four-token posterior was the closest among the declared candidates in every arm. This is a descriptive fit with a finite candidate set. The held-out interventions show both order sensitivity and an attenuated response to exact earlier counts beyond training width. No arm passed the count-fidelity gate. [Held-out intervals and all checkpoints](../../results/general_benchmarks_evidence_loss/ld-markov-count-order-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-markov-count-order-scheduling.txt) · [Course visual and count lab](https://www.raulv.dev/KAM/evidence.html#learning-dynamics)

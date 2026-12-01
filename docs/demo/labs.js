@@ -433,6 +433,37 @@ function initPerplexityMixture(lab) {
   lab.hidden = false;
 }
 
+function initMarkovHistory(lab) {
+  const histories = {
+    original: 'AABABBAABA',
+    reordered: 'AAABABBABA',
+    altered: 'ABAABABABA',
+  };
+  const select = lab.querySelector('#markov-history-choice');
+  const path = lab.querySelector('#markov-history-path');
+  const result = lab.querySelector('#markov-history-result');
+
+  function render() {
+    const symbols = [...histories[select.value]];
+    let aa = 0;
+    let ab = 0;
+    for (let i = 0; i + 1 < symbols.length; i++) {
+      if (symbols[i] !== 'A') continue;
+      if (symbols[i + 1] === 'A') aa++;
+      else ab++;
+    }
+    const probability = (100 * (ab + 1) / (aa + ab + 2)).toFixed(1);
+    path.textContent = symbols.join(' → ');
+    result.textContent = `A → A occurred ${aa} times and A → B occurred ${ab} times. The probability of B is (${ab} + 1) / (${aa} + ${ab} + 2) = ${probability}%.`;
+  }
+
+  select.addEventListener('change', render);
+  render();
+}
+
+const markovHistoryLab = document.getElementById('markov-history-lab');
+if (markovHistoryLab) initMarkovHistory(markovHistoryLab);
+
 if (document.getElementById('geometry')) initGeometry();
 if (document.getElementById('cutoff')) initRevision();
 const arrivalLab = document.getElementById('arrival-lab');

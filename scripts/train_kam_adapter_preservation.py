@@ -90,7 +90,7 @@ def validation(model, stack, data, offsets):
 
 
 def train(root, seed, recipe, arm, teacher_cache=None, shared_teacher_prefix=False, *,
-          adapter_factory=AdapterStack, intervention=None):
+          adapter_factory=AdapterStack, intervention=None, observer=None):
     peak, penalty = TRAINING_RECIPES[recipe]
     if teacher_cache is not None or shared_teacher_prefix:
         if not penalty:
@@ -157,6 +157,8 @@ def train(root, seed, recipe, arm, teacher_cache=None, shared_teacher_prefix=Fal
         optim.load_state_dict(old["optimizer"])
         start, elapsed_before, history = old["step"], old["elapsed_s"], old["history"]
     started = time.perf_counter()
+    if observer is not None and start == 0:
+        observer.checkpoint(0, stack, optim, None, None)
     print(ident, identity["new_trainable_parameters"], identity["train_tokens"], torch.cuda.get_device_name(), flush=True)
     for i in range(start, STEPS):
         step = i + 1
@@ -174,8 +176,13 @@ def train(root, seed, recipe, arm, teacher_cache=None, shared_teacher_prefix=Fal
                             teacher_hidden=teacher_hidden)
         objective = ce + penalty * kl
         objective.backward()
+        observe = observer is not None and observer.wants(step)
+        if observe:
+            observer.before_update(stack)
         torch.nn.utils.clip_grad_norm_(stack.modules.parameters(), 1.0, error_if_nonfinite=True)
         optim.step()
+        if observe:
+            observer.checkpoint(step, stack, optim, ce, kl)
         if step == 4 or step % 64 == 0:
             print(ident, step, float(ce.detach()), float(kl.detach()), flush=True)
         if step % 128 == 0:

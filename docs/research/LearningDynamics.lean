@@ -49,4 +49,40 @@ theorem independent_gate_derivative (base memory gate : ℝ) :
   have linear : HasDerivAt (fun w : ℝ => w) 1 gate := hasDerivAt_id gate
   simpa using (linear.mul_const memory).const_add base
 
+/-- Equal sufficient counts at the same current state yield the same predictive row. -/
+theorem equal_predictive_from_current_row {State : Type*} [Fintype State]
+    (prior : State → State → ℝ) (a b : State → State → ℝ) (current next : State)
+    (counts : ∀ j, a current j = b current j) :
+    predictive (fun j => prior current j + a current j) next =
+      predictive (fun j => prior current j + b current j) next := by
+  have same : (fun j => prior current j + a current j) = (fun j => prior current j + b current j) := by
+    funext j
+    rw [counts j]
+  rw [same]
+
+/-- For a two-state symmetric unit prior the paths 0,0,0 and 0,1,0
+give successor-zero probabilities 3/4 and 1/3 from the same final
+state and position. Any one local prediction errs on at least one. -/
+theorem same_last_state_probability_floor (p : ℚ) :
+    5 / 24 ≤ max |p - 3 / 4| |p - 1 / 3| := by
+  have h1 : (3 : ℚ) / 4 - p ≤ |p - 3 / 4| := by
+    simpa only [neg_sub] using (neg_le_abs (p - 3 / 4))
+  have h2 : p - 1 / 3 ≤ |p - 1 / 3| := le_abs_self _
+  have h3 := le_max_left |p - (3 : ℚ) / 4| |p - 1 / 3|
+  have h4 := le_max_right |p - (3 : ℚ) / 4| |p - 1 / 3|
+  linarith
+
+/-- Centering a live read by a frozen value preserves the live derivative
+multiplied by the gate. -/
+theorem centered_expert_derivative (x gate theta md : ℝ) (memory : ℝ → ℝ)
+    (law : HasDerivAt memory md theta) :
+    HasDerivAt (fun w => x + gate * (memory w - memory theta)) (gate * md) theta := by
+  exact ((law.sub_const (memory theta)).const_mul gate).const_add x
+
+/-- With two identical read functions the entire centered residual is
+the identity as a function of the shared input. -/
+theorem centered_input_derivative (gate h : ℝ) (memory : ℝ → ℝ) :
+    HasDerivAt (fun x : ℝ => x + gate * (memory x - memory x)) 1 h := by
+  simpa using (hasDerivAt_id h)
+
 end KAM.LearningDynamics
