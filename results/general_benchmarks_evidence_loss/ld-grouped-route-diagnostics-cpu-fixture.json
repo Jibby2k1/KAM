@@ -1,0 +1,389 @@
+{
+  "batched_sort_source_sha256": "73b9409ae9f493f9ea971c4a0329b91db69a516c33900b20d5eb672669df92af",
+  "device": "cpu",
+  "fixture": {
+    "+0_-0_infinities_and_nan_payloads_match_bitwise": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "additional_default_float64_comparisons": 60,
+    "all_zero_weights_routing_entropy_preserved_negative_zero": true,
+    "previous_batched_reference_fixtures": {
+      "counts_cast_to_float32_before_mean": true,
+      "full_dictionary_cases": {
+        "torch.bfloat16": 153,
+        "torch.bool": 102,
+        "torch.float16": 153,
+        "torch.float32": 153,
+        "torch.float64": 153,
+        "torch.int32": 102
+      },
+      "noncontiguous_and_zero_shape_checked": true
+    },
+    "used_count_and_host_division_checks": [
+      {
+        "host_division": 17.0,
+        "used_int64": 0
+      },
+      {
+        "host_division": 17.0,
+        "used_int64": 1
+      },
+      {
+        "host_division": 1.0132789007855117e-06,
+        "used_int64": 16777217
+      },
+      {
+        "host_division": 1.8873791418627657e-15,
+        "used_int64": 9007199254740993
+      },
+      {
+        "host_division": 1.8431436932253575e-18,
+        "used_int64": 9223372036854775807
+      }
+    ]
+  },
+  "full_diagnostics": {
+    "0x4-diverse": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 180,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.04388518346887496,
+        "batched_sort_serial_scalars": 0.04413125053462055
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.043408566206279725,
+          0.04333309932715363,
+          0.04735115605096022,
+          0.047146060710979834,
+          0.04344421128431956,
+          0.04254676039434142,
+          0.045311110766811505,
+          0.04388518346887496,
+          0.0549789337027404
+        ],
+        "batched_sort_serial_scalars": [
+          0.041840278491791755,
+          0.04377986123371455,
+          0.0448057828988466,
+          0.04609004956566625,
+          0.04394513865311941,
+          0.042738888360973865,
+          0.04413125053462055,
+          0.04496319452300668,
+          0.04640740549398793
+        ]
+      },
+      "wall_speedup": 1.0056070647607094
+    },
+    "1024x32-repeated": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 20,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.296443747356534,
+        "batched_sort_serial_scalars": 0.2826854004524648
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.2971958485431969,
+          0.30009164474904537,
+          0.31426044879481196,
+          0.2882708562538028,
+          0.2864646026864648,
+          0.29728334629908204,
+          0.296443747356534,
+          0.2819666522555053,
+          0.28386040357872844
+        ],
+        "batched_sort_serial_scalars": [
+          0.3223042003810406,
+          0.2985645900480449,
+          0.28108960250392556,
+          0.2826854004524648,
+          0.31404580222442746,
+          0.2953978953883052,
+          0.2762729418464005,
+          0.2794479485601187,
+          0.27130210073664784
+        ]
+      },
+      "wall_speedup": 0.9535886756703221
+    },
+    "1x1-one": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 180,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.04681504538489713,
+        "batched_sort_serial_scalars": 0.044194216995189585
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.04764884425741103,
+          0.044643289099136986,
+          0.04845717792502708,
+          0.04681504538489713,
+          0.048210883202652134,
+          0.04938449451906814,
+          0.04587986170210772,
+          0.04376643984061149,
+          0.04466666658926341
+        ],
+        "batched_sort_serial_scalars": [
+          0.04513287114807301,
+          0.04268449524210559,
+          0.044194216995189585,
+          0.04351411739157306,
+          0.04613263946440485,
+          0.04682615658061372,
+          0.0428171336857809,
+          0.04337245546695259,
+          0.044412500897629395
+        ]
+      },
+      "wall_speedup": 0.9440173908161362
+    },
+    "1x4-diverse": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 180,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.0548907387484279,
+        "batched_sort_serial_scalars": 0.051818288759224944
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.05587777769606975,
+          0.05437708330444164,
+          0.05516111203986737,
+          0.05153148409186138,
+          0.05594027849535147,
+          0.051044445070955485,
+          0.0548907387484279,
+          0.05173888962922825,
+          0.05525254980764455
+        ],
+        "batched_sort_serial_scalars": [
+          0.05340115555251638,
+          0.050469211095737085,
+          0.051818288759224944,
+          0.0531076388950977,
+          0.05298981106736594,
+          0.049441666083617344,
+          0.05074583330295152,
+          0.05140787300964197,
+          0.05227268880440129
+        ]
+      },
+      "wall_speedup": 0.9440260769073553
+    },
+    "1x4-same": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 180,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.05552893401020103,
+        "batched_sort_serial_scalars": 0.052378245163708925
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.055943055647528835,
+          0.05351412110030651,
+          0.052800695670561656,
+          0.05743541599561771,
+          0.054446527630918555,
+          0.05572777784739932,
+          0.05141967752327522,
+          0.057157638689710036,
+          0.05552893401020103
+        ],
+        "batched_sort_serial_scalars": [
+          0.05495578904325763,
+          0.05235879345693522,
+          0.051718516947908535,
+          0.05517569499918156,
+          0.050344905402097434,
+          0.052378245163708925,
+          0.05245069429899255,
+          0.05453356748653783,
+          0.0500171277154651
+        ]
+      },
+      "wall_speedup": 0.9432604118437912
+    },
+    "3072x4-hot": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 20,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.14721039915457368,
+        "batched_sort_serial_scalars": 0.14456455828621984
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.15098749427124858,
+          0.1532646012492478,
+          0.1530166482552886,
+          0.14295835280790925,
+          0.14657920692116022,
+          0.14721039915457368,
+          0.14885414857417345,
+          0.14161454746499658,
+          0.1423937501385808
+        ],
+        "batched_sort_serial_scalars": [
+          0.15120204770937562,
+          0.15276045305654407,
+          0.1534958486445248,
+          0.14652295503765345,
+          0.14456455828621984,
+          0.14429375296458602,
+          0.14106044545769691,
+          0.138789601624012,
+          0.142114597838372
+        ]
+      },
+      "wall_speedup": 0.9820268073210259
+    },
+    "32x4-hot": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 180,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.0555849556500713,
+        "batched_sort_serial_scalars": 0.05620416615986162
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.056008561255617276,
+          0.05965277863045534,
+          0.05318611187653409,
+          0.05307383964666062,
+          0.0555849556500713,
+          0.05397222315271696,
+          0.055856017085413136,
+          0.05312823923304677,
+          0.055762033702598676
+        ],
+        "batched_sort_serial_scalars": [
+          0.05620416615986162,
+          0.05738564973904027,
+          0.052293982460267015,
+          0.05261990526277158,
+          0.05660369966386093,
+          0.05775347170937392,
+          0.05358750026466118,
+          0.0527805558198856,
+          0.05642407211578555
+        ]
+      },
+      "wall_speedup": 1.0111398939254082
+    },
+    "32x4-same": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 180,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.057269672914925546,
+        "batched_sort_serial_scalars": 0.05257847304973337
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.057993516222470336,
+          0.05424328329455522,
+          0.05760648313702808,
+          0.05179282872834139,
+          0.057269672914925546,
+          0.05317129479307267,
+          0.059440277982503176,
+          0.057756248861551285,
+          0.0532488442129559
+        ],
+        "batched_sort_serial_scalars": [
+          0.05189491073704428,
+          0.05812477320432663,
+          0.054937267365554966,
+          0.05209027763663067,
+          0.0525983787762622,
+          0.05152777820411655,
+          0.05575162229231662,
+          0.05257847304973337,
+          0.05250277722047435
+        ]
+      },
+      "wall_speedup": 0.918085792594608
+    },
+    "512x4-diverse": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 20,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.07073954911902547,
+        "batched_sort_serial_scalars": 0.06895625265315175
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.07175210630521178,
+          0.07139169611036777,
+          0.07105210097506642,
+          0.07073954911902547,
+          0.07305420003831387,
+          0.06552705308422446,
+          0.06649794522672892,
+          0.06645624525845051,
+          0.06951874820515513
+        ],
+        "batched_sort_serial_scalars": [
+          0.07004584185779095,
+          0.0701978919096291,
+          0.07000415353104472,
+          0.06938960868865252,
+          0.06895625265315175,
+          0.06347710732370615,
+          0.06371249910444021,
+          0.06461250595748425,
+          0.06445209728553891
+        ]
+      },
+      "wall_speedup": 0.9747906724303096
+    },
+    "8192x4-hot": {
+      "cuda_stream_samples": null,
+      "iterations_per_block": 20,
+      "median_wall_ms_per_call": {
+        "batched_sort_grouped_scalars": 0.296910444740206,
+        "batched_sort_serial_scalars": 0.2991646062582731
+      },
+      "wall_ms_per_call_samples": {
+        "batched_sort_grouped_scalars": [
+          0.2946437452919781,
+          0.2992124995216727,
+          0.31179790385067463,
+          0.29093334451317787,
+          0.2887270995415747,
+          0.2903562388382852,
+          0.296910444740206,
+          0.30012085335329175,
+          0.30072085792198777
+        ],
+        "batched_sort_serial_scalars": [
+          0.29771040426567197,
+          0.3010292071849108,
+          0.31124164815992117,
+          0.2926249988377094,
+          0.2924896078184247,
+          0.31357499537989497,
+          0.30862289713695645,
+          0.2991646062582731,
+          0.2831667079590261
+        ]
+      },
+      "wall_speedup": 1.007592058676277
+    }
+  },
+  "gpu": null,
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "protocol": "kam-exact-grouped-route-diagnostic-transfer-v1",
+  "router_source_sha256": "0310d5c59f79f23b1a33c71d2fcbe28d6eb887627d775c44dd750e05a2c92d9b",
+  "runner_sha256": "ffaf1c5945daf1bbab3a559120bb7b03c9c168c348cbc036bee5670b1c26e679",
+  "scope": "Paired explicit diagnostic calls, same sort and numerical reductions; grouped FP32 values plus one intact int64 support count. Includes host receipt of all outputs.",
+  "torch": "2.10.0"
+}

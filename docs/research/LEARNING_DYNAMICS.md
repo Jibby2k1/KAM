@@ -70,6 +70,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00-E009 | HPG 53640405 | Completed on an L4. Computing routing statistics only on request improved matched training throughput **22.19×** with bitwise replay parity after 56 updates. |
 | LD00/LD01-E011 | HPG 53641003 | All three on-demand diagnostics replays completed. Exact checkpoint and quality comparisons wait for the original fit set. |
 | LD00-E012 | CPU fixtures and HPG 53641346 | Exact batched distinct counts reduced explicit L4 diagnostic time from 115.58 to 0.45 ms at 3,072 × four. |
+| LD00-E013 | CPU fixtures and HPG 53642247 | Grouped host transfers saved 7.8–10.0% of explicit L4 reporting time relative to the batched-count baseline. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -92,13 +93,13 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
-| LD11-E005 | HPG 53638384 | Matched gradient-guided batch order, uniform order and permuted score control registered and running. |
+| LD11-E005 | HPG 53638384 | All ten guided-order tasks passed on-cluster verification, including matched schedule replay. The final numerical report is stored on HPG. |
 | LD08-E003 | Six fixed-key and learned-key fits on CPU | Router perturbations changed selected supports. The output KL effect missed the registered threshold. |
 | LD09/LD11-E006 | Local CPU, six pinned HPG fits | Update-aware ranking often changed the recommended minibatch. Its independent one-step improvement remained uncertain. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
 | LD06-E010 | Local CPU, five paired TinyShakespeare fits | The matched MLP had lower byte NLL in all five seeds. The support-swap effects missed both registered specificity thresholds. |
 | LD07-E003 | HPG 53618197 | All 12 fits complete. Greater key-gradient coverage and an exploratory accuracy benefit appeared. Causal utility missed. |
-| LD07-E004 | HPG 53639683 | Five arms across five independent seeds. Both CPU environments verified the matched backward-path intervention. |
+| LD07-E004 | HPG 53639683 | All 25 fits passed on-cluster verification across the five arms and five independent seeds. The final numerical report is stored on HPG. |
 | LD05-E008 | HPG 53617166 and 53617167 | All 39 fits complete. Both-SiLU normalized dot missed the registered association threshold. |
 | LD04-E003 | HPG 53583373 and 53583374 | Complete. Both readers improved from exact posterior training and missed the 128-token advancement gate. |
 | LD08-E001 | HPG 53583941 and 53583942 | Complete. The held-out Fisher sensitivity comparison passed. |
@@ -1239,6 +1240,12 @@ Sort support IDs across each row, count unequal neighbors, and add one for a non
 On one ARM64 CPU thread, all **816** full diagnostic dictionaries agreed across the registered fixture matrix. Finite outputs and signed zeros matched exactly, and NaNs matched by position. At **3,072 rows × four support IDs**, median wall time fell from **9.581 to 0.157 ms**. At **8,192 × four**, it fell from **25.219 to 0.327 ms**. At **one row × four**, the medians were **0.055 and 0.054 ms**. The test includes scalar outputs and timing-block allocation costs. The same opt-in replay ran as **53641346** on an L4. [Timing and fixture results](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-cpu-fixture.json) · [Pinned experiment](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-manifest.json) · [Operator benchmark](../../scripts/profile_kam_route_diagnostics_vectorized.py)
 
 On that L4, all **306** full diagnostic comparisons agreed using fixed dyadic weights. At **32 rows × four**, median synchronized time fell from **1.503 to 0.366 ms** on the hotspot pattern. At **3,072 × four**, it fell from **115.58 to 0.45 ms**. At **8,192 × four**, it fell from **307.32 to 0.41 ms**. A single row took about **0.35–0.37 ms** in both paths. The timing covers one explicit reporting call, with host scalar retrieval included. [Device and wall-time results](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-l4-summary.json) · [GPU accounting](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-scheduling.txt)
+
+## LD00-E013 · Group explicit diagnostic transfers to the host
+
+Use the same batched distinct counts in both paths. Retrieve the seven floating-point summary scalars in one transfer and keep the used-support count in a separate exact int64 transfer. The host uses the original division for token-to-support ratios. The CPU and L4 fixtures checked complete diagnostic dictionaries, signed zeros, nonfinite values and large integer conversion. All **876** local CPU, **876** HiPerGator CPU and **366** L4 comparisons agreed under the fixture contract. CPU timing was mixed at this scale.
+
+On the same L4, grouped transfer reduced synchronized reporting time by **7.8–10.0%** over six paired workloads. Every one of the **54** measured blocks favored grouping. Medians fell from **0.3740 to 0.3382 ms** for one diverse four-ID row, **0.3605 to 0.3304 ms** for **3,072 × four**, and **0.3685 to 0.3398 ms** for **8,192 × four**. The measurement covers a requested diagnostics call after the prior batched-count optimization. [Frozen protocol](../../results/general_benchmarks_evidence_loss/ld-grouped-route-diagnostics-manifest.json) · [CPU parity](../../results/general_benchmarks_evidence_loss/ld-grouped-route-diagnostics-cpu-fixture.json) · [Paired L4 blocks](../../results/general_benchmarks_evidence_loss/ld-grouped-route-diagnostics-l4-summary.json) · [Slurm accounting](../../results/general_benchmarks_evidence_loss/ld-grouped-route-diagnostics-scheduling.txt)
 
 ## LD06-E010 · Test whether native text benefits from learned support assignment
 
