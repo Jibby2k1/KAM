@@ -348,6 +348,14 @@
       </div>
       <p>Keep A alone to get output 0 with 50% of the mass. Add B to keep 80% and get (0.30 × 2⁄3) ÷ 0.80 = 0.25. Key C supplied the negative contribution that balanced B. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ATTENTION_MASS_AND_RECONSTRUCTION.md">Derivation and measured reconstruction</a></p>
     </section>
+    <section id="model-benchmarks">
+      <h2>Compare coding, knowledge and reading scores</h2>
+      <p>The same three fitted KAM and dot pairs were evaluated on familiar benchmarks. Positive differences favor KAM on the shown metric. KAM leads on HumanEval and the marked GSM8K prompt, while dot leads on GPQA Diamond and HellaSwag. The prompt and grader define each result. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Full scorecard and uncertainty</a></p>
+      <figure>
+        <a href="media/standard-benchmark-comparison.png"><img src="media/standard-benchmark-comparison.png" width="1836" height="1096" loading="lazy" alt="Eleven matched Llama benchmarks show mixed results. KAM gains 2.03 points on HumanEval and 1.87 on marked GSM8K. Dot leads by 2.86 on GPQA Diamond and by smaller amounts on most other rows."></a>
+        <figcaption>The difference uses the displayed rounded scores. In the DROP scalar subset, both fitted readers are near zero on official exact match, and strict reading depends on output format. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/drop_format_diagnostic">Independent answer-format diagnostic on the sealed completions</a></figcaption>
+      </figure>
+    </section>
     <section id="language-modeling">
       <h2>Compare next-token perplexity</h2>
       <p>Perplexity is the exponential of average next-token log loss. Lower is better. The fixed-memory KAM and dot adapters share the same Llama backbone and training budget. On GovReport at 8K, KAM scored 6.101 and dot 6.140. On WikiText, KAM scored 6.569 and dot 6.491. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Matched language, coding, science, and math benchmarks</a></p>
@@ -560,6 +568,7 @@
       <a href="#rank-vs-confidence">Separate confidence and rank</a>
       <a href="#mirrored-views">Average mirrored evidence views</a>
       <a href="#retained-mass">Explore retained mass</a>
+      <a href="#model-benchmarks">Compare matched model benchmarks</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#math-evaluation">Grade equivalent answers</a>

@@ -58,10 +58,10 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD07 | Gate and warm-up interventions complete | Dense warm-up opened gradient access to more support rows. The causal bank-utility gate missed. |
 | LD08 | Exact stationary and mixed-skill probes complete | Predictive-Fisher directions were more sensitive than equal-size random directions in both readers. The task loss changes were small. |
 | LD09 | Interference and fixed-capacity isolation tested | The learned bank missed its original forgetting advantage. Exact value and optimizer-state freezing preserved a fixed generated read. A small film title pilot reproduces the exact qualified recorded owner states. |
-| LD10 | Matched optimizer comparisons and fixed-read convergence completed | The RAdam interaction missed its criteria. Scoped Lean certificates explain route stability for monotone and oscillating fixed-read trajectories. |
+| LD10 | Matched optimizer comparisons and scoped Lean convergence and capacity claims complete | The RAdam interaction missed its criteria. Checked results cover fixed-read trajectories, exact historical shortlist size, stable payloads and numerical margins on typed clock grids. |
 | LD11 | Ordering and positional comparisons complete | Replay reduced in-width loss for both readers. Rotary training restored width transfer on delayed copy. |
-| LD12 | Natural typed execution, source capacity and online backoff assessed | Exact typed lookup recovered qualified known addresses. Six signed source blocks qualify for paired revision construction. Typed replay matches both dated snapshots for all four independent film changes. Native end-to-end efficacy remains open. |
-| LD13 | Standard scores and independent systems checks recorded | Linear and eight-position dot passed on both corpora. Scoped exact retrieval optimizations reduce Metal cache-build and CPU ranking costs. The claim ledger tracks broader tests still needed. |
+| LD12 | Natural typed execution, source capacity and online backoff assessed | Exact typed lookup recovers the NOAA and archival keys under stated metadata. The Fed and Eurostat capacity studies establish separate value and support outcomes. Native end-to-end efficacy remains open. |
+| LD13 | Standard scores and independent systems checks recorded | Linear and eight-position dot passed on both corpora. DROP shows a raw answer floor and a measurable format effect. The claim ledger tracks broader tests and qualification gates. |
 
 | Experiment | Run identity | Decision |
 |---|---|---|
@@ -290,6 +290,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06/LD12-E147 | Cross exact storm filtering and visible timestamp normalization | Four renderings pass source and oracle checks. Untouched Llama misses the generated preregistered competence floor and batch margin criterion. Natural outcomes remain unopened. |
 | LD06/LD12/LD13-E148 | Measure numeric and support capacity under a shared row cap | On 192 archived 40-record histories, optimal numeric recovery at cap eight is 100% and citations for that selector are 7.79%. CPU optimizer matches all checked values and selected rows. |
 | LD06/LD12/LD13-E150 | Replicate the retention comparison on Eurostat vintages | Eight rows recover 99.26% of values and 11.97% of original editions. Exact all-cutoff retention succeeds for 157/192 histories at that budget. |
+| LD05/LD13-E152 | Audit signed numerical answers in sealed DROP continuations | Unique-number extraction recovers 10.16% untouched, 11.33% KAM, 15.49% dot. Most recovered correct outputs end at EOS. A fresh matched prompt test remains separate. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -2624,3 +2625,7 @@ The same cap and objective apply to **192** 40-record day-stamped Eurostat histo
 ## LD10-E036 · Check margin limits at an inclusive issue cutoff
 
 A continuous score margin that has strict opposing signs on the open sides of the issue boundary must tie at the boundary. Its nonzero margins can be arbitrarily small on both sides. On a bounded discrete grid of step at least $\delta$, using $t-\lambda\max(0,t-q)$ with $\lambda\delta>T$ orders eligible records by their issue times and keeps future scores below zero. The pairwise error allowance follows from the positive gap $\min(\delta,\lambda\delta-T)$. These statements assume typed numeric clocks and a fixed finite range. [Nineteen Lean declarations and exact-rational fixture](../../scripts/replay_inputs/temporal_clock_rank_lean/README.md)
+
+## LD05/LD13-E152 · Extract an unambiguous signed value from sealed DROP outputs
+
+Keep the original DROP scores. A separate parser frozen before its individual response review credits one distinct signed value and abstains on ambiguous multiple values. It gets **26/256 (10.16%)** for untouched Llama, **87/768 (11.33%)** for KAM, and **119/768 (15.49%)** for dot. Of these correct responses, **24/26**, **87/87**, and **115/119** already ended at EOS. Hindsight credit for any matching number gives a different architecture order and serves only as an upper diagnostic. Recheck wording and token budget under a prospective paired protocol on fresh source components. [Frozen parser, output custody and full count table](../../scripts/replay_inputs/drop_format_diagnostic/README.md)
