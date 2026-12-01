@@ -1,0 +1,57 @@
+{
+  "author_resources": {
+    "dataset_paper": "https://openreview.net/pdf?id=9-LSfSU74n-",
+    "dataset_repository": "https://github.com/wenhuchen/Time-Sensitive-QA",
+    "pinned_license": "https://raw.githubusercontent.com/wenhuchen/Time-Sensitive-QA/38b05989070c1168b2bef3d5a2656afeeba763dc/LICENSE",
+    "publisher_code_and_data_license": "BSD-3-Clause",
+    "scope": "Author crowd-annotated Wikipedia text aligned to Wikidata temporal entity/relation segments. Easy and hard question forms use the same training entities.",
+    "training_counts_from_paper": {
+      "easy_questions": 14308,
+      "entity_count_each_form": 3500,
+      "hard_questions": 14681,
+      "relation_count_each_form": 70
+    }
+  },
+  "decision": "stop-before-training-row-acquisition-independent-native-revision-treatment-unqualified",
+  "prior_use": {
+    "checked_kam_head": "41683ed10f186b53b7483723cf793b50990136dd",
+    "dependency": "Prior constructed study already crossed same Wikipedia entity/relation, disjoint valid-time periods, different answer strings and distinct exact text spans. Prior control perturbed an irrelevant archival-review date in a same-entity wrong-period passage. Related date-role tests reused the same constructed bank.",
+    "official_train_members_in_prior_source_manifest": 0,
+    "prior_constructed_annotated_development_entities": 296,
+    "prior_constructed_annotated_test_entities": 320,
+    "prior_date_collision_sham_eligible_entities": 292,
+    "prior_kam_timeqa_members": 5,
+    "prior_report_and_code": {
+      "collision_producer": "scripts/run_kam_timeqa_contrasts.py",
+      "dependent_date_role_analysis": "scripts/run_kam_timeqa_date_roles.py",
+      "paired_contrast_builder": "scripts/prepare_kam_timeqa_contrasts.py",
+      "report": "reports/nonlinear_retrieval_natural/TEMPORAL_DATASETS.md"
+    },
+    "prior_source_manifest_sha256": "76fb7362520880d1cb8f92a9138b9f53c69e3f816d3371b680cc8ef24cc30768",
+    "prior_train_member_reservation_found_in_scoped_tracked_history_or_local_filename_search": false,
+    "scope_limit": "A new training split could support an entity-disjoint replication if separately proved, with shared upstream Wikipedia/Wikidata and fact-annotation mechanisms. The prior history and local path scan is limited to available worktrees and visible caches."
+  },
+  "protocol": "kam-ld12-timeqa-author-train-dependency-preflight-v1",
+  "source_metadata": {
+    "dev_or_test_member_requests": 0,
+    "git_blob_sha1": "ead5fd1ddd235627108a9d99a422398d8c2bd528",
+    "http_status": 200,
+    "metadata_endpoint": "https://api.github.com/repos/wenhuchen/Time-Sensitive-QA/contents/dataset/annotated_train.json?ref=38b05989070c1168b2bef3d5a2656afeeba763dc",
+    "metadata_response_bytes": 1138,
+    "official_commit": "38b05989070c1168b2bef3d5a2656afeeba763dc",
+    "official_train_member_path": "dataset/annotated_train.json",
+    "received_utc": "2026-12-01T17:04:59+00:00",
+    "train_document_rows_opened": 0,
+    "train_member_bytes": 40821820
+  },
+  "source_treatment_scope": {
+    "model_runs": 0,
+    "native_case_examples_created": 0,
+    "natural_fixed_reference_revision": "Unqualified. The documented data schema and pipeline expose event validity, with no independently dated archive arrivals or superseded states for the same entity/relation/reference time.",
+    "prospective_valid_time_only_option": "If independently commissioned, compare equal-sized query-date changes inside and across annotated support windows on the same fixed passages, requiring separate verified endpoint witnesses when independence is claimed and a previously reserved entity/source-identity exclusion manifest. This tests semantic query-time sensitivity, with fixed-reference update utility outside scope.",
+    "source_oracle": "A pinned annotation with an exact substring at its paragraph and character offsets can witness the answer string for its annotated event-time segment.",
+    "strict_eligible_pair_capacity": "unmeasured",
+    "strict_stable_sham": "Unqualified. The source does not natively designate an independent unchanged historical state across an arrival boundary. A date moved inside one supported interval can keep the answer fixed by reusing the same witness, which would define a query-time sensitivity test. Reappearance of the same answer in separated intervals alone leaves intermediate stability unknown.",
+    "training_complete_annotation_files_downloaded": 0
+  }
+}

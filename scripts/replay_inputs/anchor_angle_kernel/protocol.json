@@ -1,0 +1,7 @@
+{
+  "protocol": "kam-anchor-angle-no-trig-kernel-v1",
+  "hypothesis": "The same angular acceptance rule can run faster after replacing per-factor inverse trigonometry with a sine-of-sum formula and a narrow reference fallback.",
+  "reference": "Given rows of absolute dot product, two observed vector norms and two uncertainty radii, use guarded float64 arcsin normalized scores and positive angular margin greater than 1e-11. Both dot factors must accept.",
+  "design": "Compile both loops together with the same clang C++17 flags, no fast math or fusion. Compare direct arcsin against algebraic sine/cosine addition with a fixed 1e-9 boundary referral. Use generated independent model-free cases across d16,d64 and 4096,16384 paired decisions, plus 2400 synthetic exact/nextafter edge cases throughout the norm domain. Check every factor acceptance independently before timing. Time acceptance over ready dot and norm inputs, including C boundary and any fallbacks. Also report a fixed float64 raw-input NumPy dot/norm construction as shared setup. No natural labels or GPU claims.",
+  "primary": "Require zero acceptance change on every checked generated factor and median end-to-end operator time saving at least 15% for all four registered continuous dimensions and batch sizes. Time paired on identical repeated factor workloads after warmup, seven independently chosen order blocks, and report fallback share and cross-run variation."
+}

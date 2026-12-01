@@ -1,0 +1,11 @@
+import AngularDotCertificate
+
+#print axioms KAM.AngularDotCertificate.angle_triangle_of_nonzero
+#print axioms KAM.AngularDotCertificate.acute_iff_inner_positive
+#print axioms KAM.AngularDotCertificate.obtuse_iff_inner_negative
+#print axioms KAM.AngularDotCertificate.radius_ball_angular_cap
+#print axioms KAM.AngularDotCertificate.angle_difference_bound
+#print axioms KAM.AngularDotCertificate.angular_clearance_eq_arcsin_absolute_dot
+#print axioms KAM.AngularDotCertificate.angular_inner_sign_certificate
+#print axioms KAM.AngularDotCertificate.orthogonal_tangent_attains_cap
+#print axioms KAM.AngularDotCertificate.tangent_cap_attained_in_plane

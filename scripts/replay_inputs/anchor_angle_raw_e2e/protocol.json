@@ -1,0 +1,57 @@
+{
+  "boundary_seed": 685013,
+  "compiler": {
+    "flags": [
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fPIC",
+      "-dynamiclib",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
+    ],
+    "language": "C++17"
+  },
+  "conditions": [
+    [
+      0.4,
+      "isotropic"
+    ],
+    [
+      0.8,
+      "axis_adverse"
+    ],
+    [
+      0.4,
+      "shared_key_noise"
+    ]
+  ],
+  "fixtures": "Independent generated seeded panels, and 2048 paired planar raw boundary cases per width using exact threshold construction, nextafter neighbors, radius/norm rejection, near-unit and saturation checks. Count flips of query and key bits separately. No external text, GPU or production changes.",
+  "materials": {
+    "parent_angle_cpp_sha256": "45f6d02da6c127426c78c335c0b025ddf543e4f26cfa3336cfaf9972b91f799f",
+    "parent_generator_sha256": "b821d769f74f9c5dcac4fee86a385a8af8470729f50ba1849dad262e8d5c6c78"
+  },
+  "paired_batch_sizes": [
+    4096,
+    16384
+  ],
+  "primary": "With the pinned original NumPy preprocessing shared by both arms, require zero query/key bits changed on every scored generated case and at least 10% median total elapsed-time reduction under guarded algebra at each shape. Reproducing factor-only timings is outside this gate.",
+  "secondary": "A separate shared C++ joint dot/norm/radius accumulation compares the same inner decision kernels with the same ready embeddings. Require parity with original NumPy reference factor decisions and threshold at each shape, and report preprocessing and what changed separately. No bitwise reduction claim.",
+  "seeds": [
+    684811,
+    684829,
+    684893
+  ],
+  "study": "anchor-angle-raw-embeddings-cpu-v1",
+  "timing": {
+    "blocks": 9,
+    "boundary": "Ready float64 embeddings q, anchor, key difference, key anchor and four scalar radii to complete paired bit decisions. Includes shared dot/norm/radius construction, allocations for NumPy, branch dispatch and C ABI. Fixture generation, truth checks and reusable caller output allocation occur outside the timed window.",
+    "method_order_seed": 685327,
+    "repeat_workload_panel": 4,
+    "timer": "synchronized Python perf_counter_ns on local arm64 CPU, randomize four-arm order within each block after common warm-up. Report paired medians and all block values."
+  },
+  "widths": [
+    16,
+    64
+  ]
+}

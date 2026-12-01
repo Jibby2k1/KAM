@@ -1,0 +1,49 @@
+{
+  "protocol": "kam-ld12-alfred-public-vintage-terms-preflight-v1",
+  "decision": "stop-before-nomination-or-data-access",
+  "checked_on_utc_date": "2026-12-01",
+  "prior_use_scope": {
+    "checked_kam_commit": "41683ed10f186b53b7483723cf793b50990136dd",
+    "checked_paths": ["README.md", "docs", "scripts", "results", "reports"],
+    "tracked_history_commits_adding_or_removing_alfred_domain_literal": 0,
+    "tracked_history_commits_adding_or_removing_fred_domain_literal": 0,
+    "known_scratch_filenames_tagged_alfred": 0,
+    "prior_series_families_excluded_from_future_nominations": ["Philadelphia Fed historical macroeconomic series and equivalent upstream measures", "Dallas Fed archived GDP and equivalent upstream measures", "Eurostat historical unemployment and industrial-output series and equivalent upstream measures"],
+    "scope_limit": "Searches cover the checked research checkout, its reachable source history under the listed paths, and path names under the current local research scratch tree. They cannot prove that a dataset was never used on another private branch or cluster."
+  },
+  "clock_documentation": {
+    "available_clock": "The real-time export associates typed observation numbers and observation dates with assigned day-level vintage intervals, and publisher metadata includes unit, frequency and adjustment basis.",
+    "assigned_date_basis": ["original source release date when available", "date supplied by data provider if the source date is unavailable", "first availability in FRED if neither release date can be determined"],
+    "clock_scope": "An ALFRED vintage is a retrospective archive as-of label. The documented precedence and subsequent ingestion do not certify exact first publication at the original source or observation of the value on the ALFRED website on that calendar day."
+  },
+  "terms_and_access": {
+    "full_service_scope_includes_alfred": true,
+    "service_terms_section": "Summarized FRED Services Terms of Use, II. Prohibited Use",
+    "documented_service_constraint": "No use of FRED Services or Content in connection with development or training of software or machine learning. This study is preparation for KAM machine-learning research.",
+    "additional_api_constraint": "Additional Terms of Use for FRED API, Prohibitions (k) and (l), cover machine-learning-related access and data storage, caching, archiving and incorporation.",
+    "api_v1_and_v2_require_registered_key": true,
+    "credential_free_ui_scope": "The documented public human download interface exists; user authentication is separate from the FRED Services restrictions. No data download, API call or connector call was attempted.",
+    "publication_constraint": "Series-level third-party rights are separate from service usage. The publisher's summary conditions even public-domain series on avoiding prohibited uses."
+  },
+  "future_only_estimand_after_explicit_authorization": {
+    "nominated_or_reserved_alfred_series": [],
+    "max_independent_provider_release_families": 3,
+    "max_adjacent_vintage_boundaries_per_family": 2,
+    "exact_positive": "Same upstream series and observation period, type, units and adjustment basis fixed, two successive archive vintages differ as exact finite decimal values.",
+    "exact_control": "A distinct observation stays exactly equal across the same archive boundary, with identical measurement metadata. Match one held-in-common stable control per changed observation without reusing an upstream series observation group.",
+    "independence": "Coalesce rescaled, adjusted, reconstructed and mirrored versions of one upstream series and group release dependencies by original publisher and release stream. Treat publication blocks and series families as separate reporting axes.",
+    "count_only": "Report availability, revision and matched stable capacity by independent release family. Report provider-vintage and separately verified original-publication lanes. Require any claim about historical website availability to be supported by an authentic dated capture. No row results."
+  },
+  "observations_downloaded": 0,
+  "credential_requests": 0,
+  "evaluations_or_models_run": 0,
+  "pilot_capacity": "unmeasured",
+  "publisher_sources": {
+    "service_scope_and_terms": "https://fred.stlouisfed.org/legal/",
+    "assigned_release_date_and_ingestion": "https://alfred.stlouisfed.org/help",
+    "archive_formats": "https://alfred.stlouisfed.org/help/downloaddata",
+    "api_vintage_interval": "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+    "v1_authentication": "https://fred.stlouisfed.org/docs/api/api_key.html",
+    "v2_authentication": "https://fred.stlouisfed.org/docs/api/fred/v2/api_key.html"
+  }
+}

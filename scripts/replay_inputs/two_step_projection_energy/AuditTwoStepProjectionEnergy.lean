@@ -1,0 +1,18 @@
+import TwoStepProjectionEnergy
+
+#print axioms KAM.TwoStepProjectionEnergy.square_norm_nonnegative
+#print axioms KAM.TwoStepProjectionEnergy.step_energy_drop_exact
+#print axioms KAM.TwoStepProjectionEnergy.step_energy_drop_at_least
+#print axioms KAM.TwoStepProjectionEnergy.determinant_row_shear
+#print axioms KAM.TwoStepProjectionEnergy.measured_second_row
+#print axioms KAM.TwoStepProjectionEnergy.measured_rows_same_determinant
+#print axioms KAM.TwoStepProjectionEnergy.step_energy_nonincreasing
+#print axioms KAM.TwoStepProjectionEnergy.two_step_energy_drop
+#print axioms KAM.TwoStepProjectionEnergy.two_row_gram_remainder
+#print axioms KAM.TwoStepProjectionEnergy.two_row_gram_bound_without_division
+#print axioms KAM.TwoStepProjectionEnergy.two_row_gram_lower
+#print axioms KAM.TwoStepProjectionEnergy.two_step_energy_drop_from_trace
+#print axioms KAM.TwoStepProjectionEnergy.two_step_energy_drop_from_determinant
+#print axioms KAM.TwoStepProjectionEnergy.fixed_slope_step_invariant
+#print axioms KAM.TwoStepProjectionEnergy.fixed_slope_step_monotone
+#print axioms KAM.TwoStepProjectionEnergy.common_slope_path_invariant

@@ -1,0 +1,8 @@
+{
+  "protocol": "kam-projected-read-null-regularization-v1",
+  "question": "Can penalizing the nuisance value stop divergence without preventing the new target from being learned under moving old-read protection?",
+  "design": "Fit target 1 from value x, with y penalized by lambda*y^2/2. The population optimum (1,0) stays fixed for every positive lambda. Start both values at zero. Compare a monotone unit projected direction p with one whose y sign alternates at each scalar step, both with the exact same harmonic alpha_t=.25/(t+1), eta=.8 and p_x=sqrt(alpha/eta). Each realized old read is perpendicular to p. Use lambda=[0,.05,.2,.4,.6] as separate fixed cells, with no model and no outcome tuning.",
+  "steps": 262144,
+  "ages": [0,1,2,8,32,256,2048,32768,262144],
+  "verification": "Direct projected gradient must preserve the current old read exactly up to tolerance and decrease the full penalized objective. At lambda zero require the two signed schedules to reproduce every sampled x exactly. In the primary lambda=.6 monotone cell the lower bound 1−m0/sqrt(lambda) must hold in the limiting invariant and x stays bounded away from 1 in the observed late window. For the paired sign-changing schedule require at least 2x less late residual than monotone and decay at later sampled ages. Report finite trajectories, explicit assumptions and separate mathematical asymptotes if justified."
+}

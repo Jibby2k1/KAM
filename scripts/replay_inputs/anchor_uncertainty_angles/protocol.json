@@ -1,0 +1,12 @@
+{
+  "protocol": "kam-anchor-worst-case-angle-abstention-v1",
+  "question": "Can a geometric decision certify the signs of two uncertain anchor factors while abstaining on genuine ambiguities more precisely than a direct absolute margin bound?",
+  "seeds": [920003,920009,920011,920021,920033,920057],
+  "dimensions": [4,16,64],
+  "epsilon": [0.0,0.1,0.2,0.3,0.4,0.55,0.8,1.1],
+  "modes": ["isotropic","axis_adverse","shared_key_noise"],
+  "rows_per_cell": 512,
+  "design": "True factors are q·A in {-1,+1} and (k+−k−)·B in {-2,+2}, with orthogonal nuisance. Use frozen independent generated signs. Both q,A and key difference,B perturb by fixed radii. In shared_key_noise add the same large perturbation to each individual candidate key; compare a conservative independent difference budget against exact cancellation when common provenance is supplied. Report naive accuracy and guaranteed selective coverage.",
+  "decisions": "1. Direct bound: absolute observed dot greater than norm-of-first times error-of-second plus norm-of-second times error-of-first plus product of error radii. 2. Sharp two-ball angle: from each observed vector a Euclidean ball implies a spherical cap with half angle arcsin(error radius / norm), if radius is below norm. Certify when total cap half-angle is below the observed angular distance to orthogonality. Both sign factors must certify. Verify direct accept is a subset of angular accept, both have zero wrong certified selections, and produce a concrete zero-dot perturbation for sampled uncertified angular factors. Guard numerical comparisons with tolerance 1e-11.",
+  "primary": "At d16 isotropic epsilon .4, require zero false certification and at least 10 percentage points greater angle coverage than direct certificate averaged over six seeds. In shared-key-noise at the same operating point, report gain from proven common cancellation separately. The radii are stipulated by the generator; learning their calibration from text is outside this experiment."
+}

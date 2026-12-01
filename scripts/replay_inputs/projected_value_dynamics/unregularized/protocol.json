@@ -1,0 +1,8 @@
+{
+  "protocol": "kam-projected-read-parameter-convergence-separation-v1",
+  "question": "Can a fixed new scalar read converge while parameters continue moving under changing protected old spans?",
+  "fixture": "Two value coordinates, start at (0,0), new coefficient e1 and target 1, plain step eta=.8. At t choose a unit admissible direction p=(sqrt(alpha/eta),sqrt(1-alpha/eta)) and protect the perpendicular old coefficient c=(-p_y,p_x). Run three exact effective strengths: .025 constant, .25/(t+1), and .25/(t+1)^2. The analytic factor is 1-alpha. All use the identical target and update convention.",
+  "verification": "Recompute actual two-coordinate updates and evolving orthogonality for 262144 steps per schedule. Compare cumulative factor paths and both proven exponential envelopes, allowing absolute 3e-12 error across direct and analytic FP64. Export counts, sampled ages, final residuals, parameter growth and analytic implication based on comparison with power-law series. Distinguish scalar observation from parameter convergence. This is an exact fixture with a deterministic scheduled direction and one target, not a numerical stability assertion for trained KAM.",
+  "ages": [0,1,2,8,32,256,2048,32768,262144],
+  "decision": "The constant control should end at stable parameters in FP64. For harmonic projection strength, the observed error must decline while y grows by >50 percent after age 32768. The analytic limiting conclusion comes from the envelope and positive divergent comparison series. With squared-denominator strength, expect a strictly positive error floor and a growing y."
+}

@@ -210,6 +210,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD10-E074 | Binding with unseen local cue directions | Concatenated-anchor SiLU transfers within trained coordinates and fails on an orthogonal coordinate support. An explicit local dot feature transfers in all six seeds. |
 | LD05/LD12-E075 | Literal text-anchor census on original fitting queries | All 768 groups expose the literal anchors. A clause-and-distance rule solves 575 and misses the registered 85% floor. |
 | LD12-E076 | USGS creation-order and public-date source audit | Superseded origin metadata is accessible. One of four blocks qualifies for a natural change/control pair, and first-public visibility is unverified. |
+| LD05/LD10-E077 | Angular abstention with bounded anchor errors | Angular margins certify 97.53% in the registered isotropic cell versus 69.53% with the direct Cauchy bound, with zero wrong certified choices in the grid. |
+| LD05/LD13-E078 | Algebraic angular ranking and fused CPU statistics | The operator saves 71–72%. Ready-embedding speed passes the four-cell gate only with joint dot/norm accumulation. |
+| LD12-E079 | SEC, ALFRED, and TimeQA source eligibility | SEC is access-blocked, ALFRED terms stop data acquisition, and TimeQA revisions are outside the already studied validity-time treatment. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -227,11 +230,14 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09-E018 | Moving protected old-read coefficients | Protecting current old reads still lets the historical score drift. Joint historical and live correction preserves the original score and substantially slows new acquisition. |
 | LD09-E019 | AVeriTeC publisher train conflict provenance | 69 conflict rows have paired extractive answer sources and matching archive metadata. Only one matched-query temporal family qualifies. |
 | LD09-E020 | AVeriTeC exact source-host capacity | Matching on selected hosts, pages, and claim components gives 49 mutually disjoint candidate families. A stricter all-cited-source rule leaves 43. |
+| LD09-E021 | Eight fixed AVeriTeC source identity and date checks | None of the eight pairs verifies both fixed sources at the requisite scope. All remain pending before payload or scoring. |
 | LD10-E008 | Orthogonal fixed reads and joint convergence | Lean gives exact cross-effects and exposure-count invariance, plus joint convergence under stable single-read steps and unbounded realized exposure. |
 | LD10-E009 | Protected-span drift proof | Lean verifies exact preservation inside the span and a sharp bound on unseen drift from the uncovered coefficient component. |
 | LD10-E010 | Worst-case uniform read drift and address overlap | The extreme k-subsets attain the sharp cap. When old displacements sum to zero, a single new address sharply bounds the shared contribution. |
 | LD10-E011 | Dynamic read-drift telescopes | Exact formulas isolate historical drift from read movement. A two-step switch preserves each current protected score while increasing both endpoints by one. |
 | LD10-E012 | Convergence under a moving protected span | The exact new residual product is controlled by cumulative effective steps. A uniform no-full-correction gap permits a positive floor for bounded accumulation. |
+| LD10-E013 | Convergent scalar with divergent values | A two-coordinate harmonic schedule gives vanishing new residual and growing orthogonal values under exact current-read protection. |
+| LD10-E014 | Penalty and rotating update direction | The same effective step strengths produce a positive error floor with a monotone rotation and full convergence with alternating transverse signs in the constructed quadratic. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -1995,3 +2001,39 @@ The observed time is product creation, and first-public visibility is unverified
 For the 69 AVeriTeC cases with two matching archive metadata records, construct **173** distinct feasible host, page and claim-component choices. Exact packing finds **49** independent families with no selected host or page reuse. A matching anonymous 49-class upper certificate covers all 173 choices. An independent integer solve gives the same optimum. Requiring every reported host and page to be disjoint across chosen claims lowers capacity to **43**, still above eight. Grouping transitively on any evidence host throughout the source table leaves two components and gives a different, stricter estimand. [Anonymous exact certificate and separate source scope](../../scripts/replay_inputs/averitec_source_host_packing/README.md)
 
 The witness establishes room for a source feasibility audit. Stance, underlying source rights, archival chronology, and content sufficiency remain to be checked separately. No external evidence page has been opened.
+
+## LD05/LD10-E077 · Certify anchor predictions when their inputs can move
+
+The pairwise margin is the product of the query-anchor and key-difference–anchor dot products. Lean establishes a two-argument norm error bound for each factor. The difference of the key errors removes any additive shift common to both candidates. Requiring both factor signs to be strict preserves the original ranking. [Nine direct-bound Lean statements](../../scripts/replay_inputs/anchor_margin_stability/README.md)
+
+For a tighter test, measure the admissible directions in each input ball. Each half-angle is the arcsine of radius divided by the observed vector norm. Their sum must stay strictly below the original angle's distance to a right angle. Lean verifies the strict sign criterion and a tangent example attaining the single-cap bound. [Nine angular Lean statements](../../scripts/replay_inputs/angular_dot_certificate/README.md)
+
+On the generated six-seed 16-dimensional isotropic cell with noise scale **0.4**, the direct bound certifies **69.53%** and the angular rule **97.53%**. In a separate condition with identical noise added to both candidates, the conservative independent error budget certifies zero. With documented cancellation it certifies **97.53%**. Across **221,184** generated presentations, neither rule certifies an incorrect choice. The replay constructs **9,973** concrete tie witnesses inside the tested error balls. The radii are given by the fixture. Natural-text uncertainty needs an independent calibration. [Frozen uncertainty grid and exact replay](../../scripts/replay_inputs/anchor_uncertainty_angles/README.md)
+
+## LD05/LD13-E078 · Remove inverse trigonometry and time the whole ready-embedding path
+
+Replace normalized angle sums with exact sine/cosine addition and a narrow reference fallback. The compiled score checker preserves both factor decisions on all **371,040** audited pairs, with **4,800** factor fallbacks confined to the deliberately near-boundary inputs. After dot products and norms are ready, it reduces paired median operator time by **71–72%**. Lean verifies equivalence to the arcsine criterion under the required cosine branch guard and gives a counterexample without the guard. [Eight Lean statements](../../scripts/replay_inputs/algebraic_angular_guard/README.md) · [Compiled kernel, exact boundary checks and repeated timings](../../scripts/replay_inputs/anchor_angle_kernel/README.md)
+
+A separate ready-embedding replay uses fresh cases and includes the full dot, norm and packing cost. It matches all **745,472** factor decisions. With the existing NumPy preparation, it lowers median total time by **6.43–16.39%** and misses the registered 10% improvement at the largest 64-dimensional shape. Joint C++ dot-and-norm accumulation shared by both scoring arms gives **17.85–41.31%** reductions for the algebraic arm and clears the target in all **36** paired timing blocks. This is an exact-decision, generated local CPU comparison from ready embeddings. [Matched raw-input timing and parity](../../scripts/replay_inputs/anchor_angle_raw_e2e/README.md)
+
+## LD10-E013 · Separate scalar convergence from parameter convergence
+
+On two values, protect the read perpendicular to the current step direction and fix the new read to the first coordinate. A harmonic projected strength of $0.25/(t+1)$ brings the new residual to zero in the exact limit. Its lower envelope still leaves nonsummable positive motion in the orthogonal value. At **262,144** updates the new residual is **0.03606** and the other value has grown to **31.7828**. Under summable strength $0.25/(t+1)^2$, the residual stays positive and orthogonal motion also diverges. The constant-direction control converges in both coefficients. [Exact limiting argument and three verified FP64 traces](../../scripts/replay_inputs/projected_value_dynamics/README.md)
+
+## LD10-E014 · Keep projected step strengths fixed while changing direction signs
+
+The objective is the fixed squared target error plus $\lambda y^2/2$ on the orthogonal value. Its optimum is $(1,0)$ for every positive $\lambda$. At each step, the two paths have identical squared new-read access. One retains the positive transverse sign, and one alternates. At $\lambda=0.6$, the residuals at **262,144** updates are **0.78942** and **0.01315**. With $\lambda=0$, their new predictions match at all sampled ages while the unpenalized nuisance values differ. [Paired generated trajectories and independently derived limits](../../scripts/replay_inputs/projected_value_dynamics/README.md)
+
+In the always-positive path, an exact local slope invariant and objective descent leave a positive limiting residual for every fixed $0<\lambda\le0.6$. In the alternating path, the determinant of each pair of directions gives a lower bound on energy removed. The resulting cumulative relative contraction forces both coordinates to their optimum. Lean verifies the two-step energy inequality and the fixed-slope invariant. [Sixteen Lean bridge statements and audit](../../scripts/replay_inputs/two_step_projection_energy/README.md)
+
+## LD09-E021 · Check provenance of eight preselected conflict families
+
+Freeze eight AVeriTeC families with 16 distinct declared hosts. For the six claim dates present, all **12** date-comparable cited captures occur later. Two origin-header checks and one exact source archive-index check produce no authenticated permanent source version with the needed chronology and established access framework. The earliest source publication remains unresolved. All **eight** families remain pending and evidence-body requests stay at **zero**. [Count-only rights and provenance receipt](../../results/general_benchmarks_evidence_loss/ld-averitec-eight-source-metadata.json)
+
+## LD12-E079 · Check whether alternative publishers support fixed-date revision comparisons
+
+**SEC 13F.** The first fixed historical master-index request returned **403**. No filings or holdings were examined, and restatement capacity is unmeasured. The publisher documents separately that assignment and acceptance timestamps leave first website visibility unresolved. [Bounded stop and publisher sources](../../results/general_benchmarks_evidence_loss/ld12-sec13f-metadata-source-scout.json)
+
+**ALFRED.** The publisher documents a day-level assigned vintage based on original source, provider, or FRED availability in that order. Its service terms restrict use for machine-learning development. The audit stops before series nomination, observation access, or credential requests. [Source terms and clock receipt](../../results/general_benchmarks_evidence_loss/ld12-alfred-vintage-terms-preflight.json)
+
+**TimeQA.** The author archive verifies a separate, pinned training member. It could provide an entity-disjoint replication of prior valid-time retrieval, subject to overlap checks. The source defines when a fact was valid and lacks separately observed versions and arrival times for a fixed reference date. No training rows were opened for this check. [Source and benchmark dependency receipt](../../results/general_benchmarks_evidence_loss/ld12-timeqa-author-train-dependency-preflight.json)

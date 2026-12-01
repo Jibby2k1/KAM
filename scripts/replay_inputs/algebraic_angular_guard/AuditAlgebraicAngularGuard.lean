@@ -1,0 +1,10 @@
+import AlgebraicAngularGuard
+
+#print axioms KAM.AlgebraicAngularGuard.cap_sum_range
+#print axioms KAM.AlgebraicAngularGuard.cap_sine_exact
+#print axioms KAM.AlgebraicAngularGuard.cap_cosine_exact
+#print axioms KAM.AlgebraicAngularGuard.tolerance_threshold_exact
+#print axioms KAM.AlgebraicAngularGuard.cosine_guard_iff_acute
+#print axioms KAM.AlgebraicAngularGuard.threshold_iff_arcsine_gap_on_acute_branch
+#print axioms KAM.AlgebraicAngularGuard.algebraic_accept_iff_arcsine_gap
+#print axioms KAM.AlgebraicAngularGuard.unguarded_sine_can_pass_after_right_angle
