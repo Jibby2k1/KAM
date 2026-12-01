@@ -50,7 +50,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
 | LD08 | Exact small probe complete | Held-out perturbations along predictive-Fisher directions exceeded those along covariance directions in both readers. |
 | LD09 | One-step comparison complete | The estimated late KAM protection was below threshold, with an interval spanning zero. |
-| LD10 | Pending | Reuse parameter traces before curvature estimation. |
+| LD10 | Local diagnostic complete | Validated Hessian and generalized Gauss–Newton actions at initialization and after fitting. |
 | LD11 | First intervention complete | Preserving inputs and labeled absolute phases isolated the length of supervised history. The 256-token gate missed. |
 | LD12 | Online and offline controls complete | Explicit state passed the switch and retention decision. Bank-only adaptation helped versus its frozen start and missed the equal-budget gate at 128 tokens. |
 | LD13 | Two full corpora and standard suites complete | Linear and eight-position dot passed on both corpora. SiLU passed HellaSwag and missed the joint five-task gate. |
@@ -92,6 +92,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
 | LD13-E007 | HPG 53599761–53599763 | All five complete. Linear passed four individual dot margins and missed the joint margin at HumanEval. |
+| LD10-E001 | Local CPU, HPG-trained snapshots | All 18 finite-difference checks passed. Late leading Hessian values are close for K1 and the shared-backbone control. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -478,3 +479,13 @@ Use the same three linear fits and all original HumanEval, MBPP, GPQA Diamond, M
 | GSM8K, 1,319 | 62.55% | 73.36% | 71.49% | 74.20% | +2.70 pts [1.26, 4.14] |
 
 HumanEval's lower interval crossed the two-point loss margin. The same margin passed for the other four tasks. Linear led fixed KAM on GPQA by **2.86 [0.34, 5.72] points** and trailed it on MMLU by **0.67 [0.37, 0.97] points**. The paired item intervals hold the three fit seeds fixed. GSM8K uses the original marked-answer rule. The results support reporting the full-corpus loss reduction and individual task effects. [Decisions and complete numeric score receipt](../../results/general_benchmarks_evidence_loss/ld-linear-standard-summary.json) · [HPG generation and isolated grading](../../results/general_benchmarks_evidence_loss/ld-linear-standard-scheduling.txt)
+
+## LD10-E001 · Separate loss curvature from per-logit curvature
+
+Reuse the three original stationary Markov fit seeds, the exact decoder controls T0 and T1, and learned-bank K1. Compare initialization and the 1,024-update checkpoint in double precision on one fixed fresh batch of eight length-32 episodes. Evaluate empirical cross-entropy on the observed next symbols. Validate the exact Hessian action with symmetric gradient differences requiring identical active support sets. Require relative action error at most **10⁻⁴**. Check the true Hessian and the generalized Gauss–Newton action against explicitly formed matrices on a two-parameter nonlinear fixture. On the saved models, estimate extremal Ritz values with 14 fully reorthogonalized steps and report residuals. Estimate trace using eight fixed Rademacher probes. The small probe panel and two ages are for measurement validation and a local diagnostic, with no optimizer comparison. [CPU curvature diagnostic](../../scripts/audit_kam_markov_curvature.py)
+
+The first derivative check exposed an explicit FP32 norm-reduction cast in the small decoder. Replace only that cast in the diagnostic replay so the analytic derivative and symmetric finite differences refer to the same smooth FP64 operator. Compare the promoted and native replay logits and require a maximum score difference under 10⁻⁵ before measuring curvature. Retain the trained state and original epsilon. The initial invalid finite-difference check was discarded before computing any spectra.
+
+### The bank and shared-backbone control have similar leading Hessian values
+
+Across the 18 checkpoint replays, the largest Hessian-action discrepancy versus active-set-preserving finite differences was **5.1 × 10⁻¹⁰** relative. Normalization promotion moved logits by at most **1.44 × 10⁻⁶**. At 1,024 updates, K1's leading Hessian Ritz values were **9.669, 9.084 and 15.069**. T0 with the identical shared backbone gave **9.670, 9.086 and 15.051**. At the same approximate total parameter count, T1 gave **8.800, 7.762 and 10.723**. All three families had substantial negative Hessian directions. K1's corresponding generalized Gauss–Newton leading values were **7.015, 5.733 and 13.755**. The generalized Gauss–Newton operator measures curvature propagated from cross-entropy in logit space. The Hessian also includes second derivatives of the logits with respect to weights. Trace estimates use eight probes and are descriptive. The measured curvature is conditional on one short held-out batch, two fit ages, fixed routing within a neighborhood, and each model's own parameter coordinates. [Paired Hessian, generalized Gauss–Newton and residual data](../../results/general_benchmarks_evidence_loss/ld-markov-curvature-summary.json)
