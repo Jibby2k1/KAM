@@ -75,6 +75,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD04/LD06-E005 | Twenty pinned LD04/LD06-E004 checkpoint replays on CPU | Both readers solved some of the farther mirrored cases. The 112-token KAM advantage missed and gate disabling barely moved it. |
 | LD04/LD06-E006 | Ten pinned CPU checkpoint replays | Both readers passed the far-minus-middle rebound and shared a positional trough. Layer-two evidence interventions isolated a mechanism. |
 | LD04-E007 | Development and held-out CPU replays of ten pinned models | A shared inference-visible correction restored the 160-token middle band in both architectures and missed the near-band preservation gate. |
+| LD04-E008 | Ten pinned CPU model replays on independently generated pairs | Last-layer tail preservation passed the registered rescue and near guardrails across six widths. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
@@ -786,7 +787,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD01 | Read the six-skill acquisition results under both equal exposure and the predeclared arithmetic budget. Confirm useful differences under a second learning objective. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Collect the fixed-coverage 120k-update trajectories and causal spectral controls. Scope the coverage effect to the tested task and optimizer. |
-| LD04 | Confirm a near-preserving policy on independent widths and episodes, then test whether the positional effect appears in natural evidence spans. |
+| LD04 | Test the phase mechanism on natural evidence spans. For fixed-length inference, measure the far-position costs and total efficiency of the tail-preserving rule. |
 | LD05 | Revisit nonlinear Q/K only on a panel with demonstrated causal bank use or a prespecified binding constraint. The four-skill factorial did not establish a useful nonlinear read. |
 | LD06 | Test support count and selection width at matched compute. Confirm functional use on a family where the bank measurably improves the native reader. |
 | LD07 | Separate warm-up effects on the trained backbone from causal use of the bank. Confirm the exploratory larger-LR result on fresh seeds before adopting it. |
@@ -797,7 +798,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
 | LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
 
-The next position check tests edge-preserving interpolation on fresh widths and episodes. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
+The next position check targets natural evidence spans with a fixed-length protocol and predeclared placement contrasts. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
 
 ## LD09/LD11-E004 · Separate curriculum order from the batch collection
 
@@ -845,6 +846,8 @@ At update two, annealing gave all **32** support rows gradients in both layers a
 ## LD10-E002 · Compare optimizers at the same tuning effort
 
 Use the same rotary backbone, architecture pairing, minibatches and 4,096 updates in every cell. Compare AdamW with rectified Adam, using decoupled weight decay of 0.01, first and second moment coefficients 0.9 and 0.999, and identical treatment of matrix, vector and scalar parameters. Measure practical training time for the native fused AdamW and native foreach RAdam paths separately from the matched update and exposure comparison. Run three learning rates in each cell and select one using macro development NLL across four tasks, three widths and three independent tuning seeds. Lock those choices before the final five new paired seeds can evaluate the test panel. The primary is an architecture-by-optimizer interaction in test NLL with a practical margin of **0.03 nats** and favorable direction in at least four seeds. Trace weight, gradient and realized update norms of the attention, FFN, key/value, gate and remaining groups. [Locked optimizer study](../../results/general_benchmarks_evidence_loss/ld-mixed-optimizer-manifest.json) · [Matched fit and selection](../../scripts/kam_mixed_optimizer.py)
+
+Development selected learning rates **0.001 for AdamW** and **0.003 for RAdam** in both architectures. Each choice is the independent minimum over the three locked candidate rates, averaged over the registered development tasks and three tuning seeds. All 12 original tuning receipts are archived. The test runs use those fixed rates. [Frozen rate decision](../../results/general_benchmarks_evidence_loss/ld-mixed-optimizer-selection.json) · [Tuning receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-optimizer-tuning-outcomes.json.gz)
 
 ## Causal radius separates longer inputs from longer retrieval delays
 
@@ -931,3 +934,17 @@ Development selected **0.375× linear positions in the final layer**, with **97.
 | 160 tokens, near | 88.01 → 86.84% | 87.03 → 84.80% |
 
 The 160-token middle gains met the registered rescue threshold in both readers, with paired intervals **+30.43 to +44.77 points** for KAM and **+32.77 to +41.45** for the widened decoder. The same inference-visible change produced a large shared rescue and a smaller shared near-position cost. A new independent panel is required to assess a near-preserving follow-up. [Frozen candidate grid](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-manifest.json) · [Development-only selection](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-selection.json) · [Held-out estimates](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-summary.json) · [Signed development and test outputs](../../results/general_benchmarks_evidence_loss/ld-rotary-position-policy-outcomes.json.gz)
+
+## LD04-E008 · Confirm tail-preserving rotary compression on fresh widths
+
+Fix the final-layer factor at **0.375** ahead of testing and keep the final 24 positions of relative delay uncompressed. Two positions in the protected tail retain their exact relative phase under the mathematical map. For earlier positions, distance from the boundary is reduced by the same factor, and token order is preserved. The fixed-input model can still redistribute attention mass between recent and older tokens. [Five position-map theorems](TailPreservingPositions.lean)
+
+Evaluate **768** new paired prompts per placement and width, using the same five paired fitted checkpoints from the earlier sweep. In addition to 48, 80, 112 and 160 tokens, test fresh widths **144 and 192**. The registered gate requires a middle recall gain of at least ten points at 160 tokens and a paired lower bound within two points of native near recall at every width in both architectures.
+
+| Held-out middle placement | Learned bank, native → corrected | Widened decoder, native → corrected |
+|---|---:|---:|
+| 144 tokens | 71.17 → 97.94% | 70.29 → 97.27% |
+| 160 tokens | 58.96 → 96.09% | 59.87 → 94.51% |
+| 192 tokens | 50.44 → 87.79% | 49.90 → 86.07% |
+
+The 160-token improvements passed with both fit- and episode-resampling intervals **+30.63 to +43.83 points** and **+31.90 to +37.37 points**, respectively. All near lower bounds cleared **−2 points**, with the narrowest margin at width 160 for the widened decoder (**−1.85 points**). At the 192-token far placement, point estimates fell from **66.67 to 57.60%** and **67.29 to 60.83%**, with intervals spanning zero. The registered result establishes a shared synthetic middle-distance rescue with near-position retention. The far placement and transfer to naturally occurring evidence remain separate tests. [Predeclared fixed policy and fresh panel](../../results/general_benchmarks_evidence_loss/ld-rotary-tail-manifest.json) · [Results and guardrails](../../results/general_benchmarks_evidence_loss/ld-rotary-tail-summary.json) · [Signed receipts](../../results/general_benchmarks_evidence_loss/ld-rotary-tail-outcomes.json.gz)
