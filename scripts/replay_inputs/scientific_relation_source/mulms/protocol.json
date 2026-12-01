@@ -1,0 +1,44 @@
+{
+  "protocol": "kam-natural-directed-relation-mulms-source-v1",
+  "purpose": "Source-only feasibility for natural scientific same-relation opposite-mention-order role binding, independent of FewRel's Wikipedia corpus.",
+  "source": {
+    "publication": "https://aclanthology.org/2023.wiesp-1.11/",
+    "source_article_license": "CC BY (author report, section 3.1)",
+    "release_license": "CC BY-SA 4.0 (author corpus-specific license)",
+    "license_path": "https://huggingface.co/datasets/timo-pierre-schrader/MuLMS/blob/bc1c97d63b194e1102ff2e80f1b1bd7379148d6a/LICENSE_CORPUS",
+    "revision": "bc1c97d63b194e1102ff2e80f1b1bd7379148d6a",
+    "parquet": "MuLMS_Corpus/train-00000-of-00001.parquet",
+    "member_bytes": 2010819,
+    "member_git_pointer": "9e86d94a7e8d714f681ff0c68f44979a76d556ce",
+    "member_sha256": "802e019019c18e5543d9d96cb03f296a30f4ca8def35b368af1028430453add9",
+    "max_transfer_payload_bytes": 2020000,
+    "card_training_rows": 7538,
+    "inner_training_roles": ["tune1", "tune2", "tune3", "tune4", "tune5"],
+    "schema_reference": "https://github.com/boschresearch/mulms-az-codi2023/blob/21cc89f5d4a01d363c61fabaec25042e83195090/source/data_handling/mulms_dataset.py",
+    "schema_reference_git_blob": "f947667711f6d5ac9c9ebc8cf23a9ca25cf58254"
+  },
+  "primary_families": {
+    "material_use_or_form": ["hasForm", "usedAs", "usedIn", "dopedBy"],
+    "observed_property": ["measuresProperty", "propertyValue"],
+    "measurement_setup": ["conditionSampleFeatures", "usesTechnique", "conditionInstrument", "conditionProperty", "conditionEnvironment", "takenFrom"]
+  },
+  "excluded_relation_types": {
+    "usedTogether": "symmetric, not evidence of directed roles",
+    "conditionPropertyValue": "release can include loader-derived transitive links",
+    "measuresPropertyValue": "release can include loader-derived transitive links"
+  },
+  "span_rule": "Join both distinct relation endpoint IDs to unique named-entity records. Gov-to-dep assignment is the gold direction. Each half-open sentence-relative character interval must be nonempty, exact to publisher covered text, and agree exactly with the character boundaries of the first/last declared (inclusive) token indices. Align publisher tokens to the released sentence from left to right, requiring only whitespace between adjacent tokens. Both spans must be nonoverlapping at character and token levels. Exclude a selected edge if the same relation is annotated in both directions for those exact spans, and collapse same-sentence same-direction duplicates.",
+  "comparison_cell": "Relation label plus ordered governor and dependent publisher entity types. Opposite mention order means governor before dependent in one native sentence and after dependent in the other. Sensitivity retains only cells with identical governor and dependent entity types.",
+  "source_isolation": "Select at most one annotation from each article across all primary families and both orientations. Treat whole-document duplicates under ordered normalized sentence hashes as one article. Also prohibit any duplicate normalized full sentence or endpoint wording among selected annotations, including within an annotation. Normalization is NFKC, Unicode casefold and whitespace collapse. This is exact-string isolation, not cross-document entity resolution.",
+  "capacity_gate": {
+    "min_opposite_order_pairs_per_family": 4,
+    "min_labels_per_family_with_a_pair": 2,
+    "joint_support_required": "All three predeclared families and both endpoint orders in one globally disjoint witness; no rereading or adding split roles to rescue a miss.",
+    "same_type_sensitivity": "Repeat the identical gate restricting to equal publisher NER types. For this arm also report per-label upper bounds and one joint fallback optimization for maximum count by any family, with role-isolation otherwise fixed. No same-type gate inference from mixed types."
+  },
+  "solver": {
+    "method": "Deterministic assembly from real rows using binary feasibility constraints on exact article/sentence/entity exposures, opposite-direction equality in each label/type cell, and family/label minima. Bounded 15 seconds per solve and one thread. Validate all constraints from selected rows independently of solver status. Report relaxed count ceilings and lower bounds if a solver stops without a certificate.",
+    "row_tiebreak": "SHA-256 of the canonical public row geometry with tag mulms-role-source-v1, then canonical order; opaque witness digest only, no row identifiers."
+  },
+  "visibility": "Read only the pinned train parquet. Do not open publisher validation/test, other configs, other texts, scores or fitted model. No contexts, source IDs, examples, per-row labels, or chosen row locations in the result. Counts and digests only. No causal or model generalization claims."
+}

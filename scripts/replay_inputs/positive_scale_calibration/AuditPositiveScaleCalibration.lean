@@ -1,0 +1,12 @@
+import PositiveScaleCalibration
+
+#print axioms KAM.PositiveScaleCalibration.sign_and_tie
+#print axioms KAM.PositiveScaleCalibration.strict_all_view_success
+#print axioms KAM.PositiveScaleCalibration.strict_positive_count
+#print axioms KAM.PositiveScaleCalibration.scale_term_convex
+#print axioms KAM.PositiveScaleCalibration.scale_term_strict_convex
+#print axioms KAM.PositiveScaleCalibration.scaled_nll_sum_convex
+#print axioms KAM.PositiveScaleCalibration.scaled_nll_sum_strict_convex
+#print axioms KAM.PositiveScaleCalibration.mean_scaled_nll_convex
+#print axioms KAM.PositiveScaleCalibration.mean_scaled_nll_strict_convex
+#print axioms KAM.PositiveScaleCalibration.lower_nll_can_have_lower_strict_accuracy

@@ -1,0 +1,47 @@
+{
+  "numerics": {
+    "candidate_order": "Existing ascending opaque ASCII IDs, exact original ranking position tie break and return position arrays privately verified against those IDs.",
+    "controls": "Keep cutoff stable, collapse both signs of zero in native integer scores, no FP64 downcast, tie guards identical ordered output; compare every fresh output with the stable full sort. Reject nonfinite score rows.",
+    "full_stage": "After query encoding, compute scores, frozen full lexical and dense base ranks, canonical FP64 reciprocal rank fusion using lexical assignment followed by dense addition, and ordered final hybrid top-128. Reuse the dense full order prefix for the companion exact dense result.",
+    "primary_scoring": "Use same singleton-shaped FP32 matrix product for both B=1 and B=8, warmed and single-threaded. B=8 groups independent exact requests without changing dense arithmetic. Audit batched GEMM as a separate untimed dtype/ordered-drift diagnostic.",
+    "query_encode": "Use the original GTR CPU embedding procedure on the full blinded query inputs in original order in registered groups of 64 outside timing. Score only the fresh timing panel."
+  },
+  "sampling": {
+    "condition": "Exclude all previous timed request positions and any identical cue tuple from either bank. Exclude duplicate new cue tuples across the two cuts. Choice by RNG over remaining opaque positions before scoring. Predeclare immutable blinded order and match all arms.",
+    "new_rows_per_cutoff": 16,
+    "new_seed": 982313,
+    "previous_draw_count_per_cutoff": 32,
+    "previous_selection_rng": 64093112,
+    "previous_timing_permutations_per_cutoff": 24
+  },
+  "scope": "The same two prior opaque signed Debian development candidate banks, pinned blind query payload, public offline GTR weights and unchanged verified candidate vector cache. No relevance labels, exact holdouts, restricted HPG artifacts, query text/output exports or model fitting.",
+  "source": {
+    "prior_authorized_real_lock_sha256": "4210b1de620a6df2c1732d04cf4c9de362769031fe7c6af05e996317218e4bf7",
+    "prior_fp32_native_cpp_sha256": "9936bf9c9657891fed1204e5a6a8aece5dac39149ae1e2b21c74625c583adeb9",
+    "prior_signed_aggregate_sha256": "69869a2697a95ed8727040e6750415d0f8349b1b7875ec5ce04981bd88369f4d"
+  },
+  "study": "debian-signed-development-exact-post-encoding-cpu-workers-v1",
+  "timing": {
+    "batch_sizes": [
+      1,
+      8
+    ],
+    "cache_and_packing": "Report separately one-time lexical index/exact reused candidate preparation and query encoding. Timed outputs, dense score stacking, native caller scratch, RRF and final packing accounted identically by contract and stated by arm. Warm paths and matched call schedules. No setup/cold p95 claims.",
+    "decision": "Exact ordered dense and hybrid outputs at all requested shapes mandatory. At B=8 a native path needs at least 10% paired full-stage improvement vs published partial at both cutoffs and at least 6/7 blocks at 10%. The B=1 native serial companion must have no greater than 5% paired regression at either cutoff. Selection-only savings are diagnostic.",
+    "order_seed": 982321,
+    "paired_blocks": 7,
+    "paths": [
+      "previous_partial_serial",
+      "native_serial",
+      "native_final_pool2",
+      "native_final_pool4",
+      "native_request_pool4"
+    ],
+    "selector_boundaries": [
+      "dense_fp32_ready",
+      "fused_fp64_ready",
+      "full_hybrid_after_query_encoding"
+    ],
+    "thread_contract": "One PyTorch/BLAS inner thread across all arms with related thread flags forced. Persistent native or request workers, two/four maximum by arm, sleep between calls. Always min(worker cap,batch) and no simultaneous native plus request pools. Assert no nested timed BLAS in request tasks."
+  }
+}

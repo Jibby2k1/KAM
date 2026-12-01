@@ -247,6 +247,37 @@
       </div>
       <p>Sharpening also changes the relative weights among the four leaders. This bound concerns one score row and leaves the model’s value outputs and later layers to measurement. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SoftmaxStability.lean">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_SELECTOR_TEMPERATURE.md">Fused comparison protocol</a></p>
     </section>
+    <section id="rank-vs-confidence">
+      <h2>Separate confidence from correct ranking</h2>
+      <p>For two candidates, take the score of the supported answer minus the score of the other answer. Call this signed margin <var>m</var>. A positive margin picks the supported answer. Multiplying by any <var>t</var> &gt; 0 preserves the sign and any exact tie.</p>
+      <div class="equation"><span>Loss(<var>t</var>, <var>m</var>) = log(1 + e<sup>−<var>t</var><var>m</var></sup>)</span></div>
+      <p>Its second derivative in <var>t</var> is <var>m</var><sup>2</sup> e<sup><var>t</var><var>m</var></sup> ÷ (1 + e<sup><var>t</var><var>m</var></sup>)<sup>2</sup>. So the loss is convex in the common scale, while the set of correct choices stays fixed.</p>
+      <p>One reader has margins log 2 and −log 7. At scale 1 its two losses are log(3/2) and log 8, with mean log 12 ÷ 2. A second reader has margins −log 2 twice, for mean log 9 ÷ 2. It has lower loss while getting fewer choices right.</p>
+      <div id="calibration-lab" class="lab" aria-labelledby="calibration-lab-title" hidden>
+        <h3 id="calibration-lab-title">Change the probability scale</h3>
+        <div class="controls">
+          <label class="control">Positive scale <output for="calibration-scale">1.00</output><input id="calibration-scale" type="range" min=".02" max="2" step=".01" value="1"></label>
+        </div>
+        <table class="score-table">
+          <caption>Two readers on the same two questions</caption>
+          <thead><tr><th scope="col">Signed margins</th><th scope="col">Correct</th><th scope="col">Mean loss</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">log 2, −log 7</th><td>1 of 2</td><td id="calibration-first">1.2425</td></tr>
+            <tr><th scope="row">−log 2, −log 2</th><td>0 of 2</td><td id="calibration-second">1.0986</td></tr>
+          </tbody>
+        </table>
+        <p id="calibration-reading" role="status"></p>
+      </div>
+      <table class="score-table">
+        <caption>Matched natural FewRel heads across three held-out families</caption>
+        <thead><tr><th scope="col">Head</th><th scope="col">Both sentences correct</th><th scope="col">Raw loss</th><th scope="col">Scaled loss</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Affine</th><td>41.59%</td><td>1.5795</td><td>0.6496</td></tr>
+          <tr><th scope="row">SiLU on queries and keys</th><td>40.15%</td><td>1.2920</td><td>0.6569</td></tr>
+        </tbody>
+      </table>
+      <p>The scale was fitted separately on each development family. Its application to the already scored test pairs reversed the raw loss ordering and left every ranking unchanged. The paired accuracy estimate for SiLU minus affine was −1.44 points, with a conditional 95% interval of −2.66 to −0.16. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_role_transfer">Matched study and replay</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/positive_scale_calibration">Lean proof</a></p>
+    </section>
     <section id="retained-mass">
       <h2>Why keeping more mass can move the output</h2>
       <p>Each key has an attention weight and a scalar value. The full weighted average is zero. A shortlist divides the weighted sum of its retained values by the mass it keeps.</p>
@@ -451,6 +482,7 @@
       <a href="#binding">Bind a request to an assignment</a>
       <a href="#route-certificate">Check one-route decisions</a>
       <a href="#temperature">Sharpen soft attention</a>
+      <a href="#rank-vs-confidence">Separate confidence and rank</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>

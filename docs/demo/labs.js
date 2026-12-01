@@ -444,6 +444,35 @@ function initTemperature(lab) {
   lab.hidden = false;
 }
 
+function initCalibration(lab) {
+  const scale = lab.querySelector('#calibration-scale');
+  const display = lab.querySelector('output[for="calibration-scale"]');
+  const firstLoss = lab.querySelector('#calibration-first');
+  const secondLoss = lab.querySelector('#calibration-second');
+  const reading = lab.querySelector('#calibration-reading');
+  const firstMargins = [Math.log(2), -Math.log(7)];
+  const secondMargins = [-Math.log(2), -Math.log(2)];
+
+  function render() {
+    const value = Number(scale.value);
+    function meanLoss(margins) {
+      return margins.reduce((sum, margin) => sum + Math.log1p(Math.exp(-value * margin)), 0)
+        / margins.length;
+    }
+    const first = meanLoss(firstMargins).toFixed(4);
+    const second = meanLoss(secondMargins).toFixed(4);
+    display.value = value.toFixed(2);
+    firstLoss.textContent = first;
+    secondLoss.textContent = second;
+    reading.textContent = 'Reader one still gets 1 of 2 right at ' + first + ' nats. '
+      + 'Reader two gets 0 of 2 right at ' + second + ' nats.';
+  }
+
+  scale.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 function initSourceClock(lab) {
   const cutoff = document.getElementById('source-clock-cutoff');
   const reading = document.getElementById('source-clock-reading');
@@ -610,6 +639,8 @@ const routeLab = document.getElementById('route-lab');
 if (routeLab) initRouteCertificate(routeLab);
 const temperatureLab = document.getElementById('temperature-lab');
 if (temperatureLab) initTemperature(temperatureLab);
+const calibrationLab = document.getElementById('calibration-lab');
+if (calibrationLab) initCalibration(calibrationLab);
 const sourceClockLab = document.getElementById('source-clock-lab');
 if (sourceClockLab) initSourceClock(sourceClockLab);
 const cacheShiftLab = document.getElementById('cache-shift-lab');

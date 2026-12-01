@@ -223,6 +223,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E087 | Matched natural role binding across FewRel families | Strict pairs give 41.59% affine and 40.15% SiLU on both sides. Separate development scaling reverses the raw NLL advantage. |
 | LD05/LD10-E088 | Repeated anchors plus known-sign controls | Three of four valid controls fix the tested shared sign failure despite correlated errors. A shared wrong control reference defeats both methods. |
 | LD05/LD13-E089 | Exact batched Metal rank versus persistent CPU workers | Eight-query Metal beats the serial CPU at two corpus widths. Four workers beat Metal there, including with device-resident scores. |
+| LD05/LD13-E090 | Exact parallel ranking with fresh signed requests | Full request parallelism saves 50.8% and 49.4% after query encoding, with exact order. Selector-only parallelism saves at most 1.9% on the same full stage. |
+| LD05/LD13-E091 | Scientific relation source qualification | MuLMS supplies 12 article-disjoint mixed-type pairs. All same-type pairs belong to one family, so the three-family type-controlled gate fails. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -250,6 +252,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E014 | Penalty and rotating update direction | The same effective step strengths produce a positive error floor with a monotone rotation and full convergence with alternating transverse signs in the constructed quadratic. |
 | LD10-E015 | Finite residual floor for a monotone projected tail | Lean proves a positive bound from a finite restart under fixed-slope conservation, bounded values and a slope below the specified threshold. |
 | LD10-E016 | Orientation recovery from fixed known-sign controls | Arbitrarily many unanchored repeats leave sign ambiguous. A strict majority bounded by its pointwise margins identifies the orientation with arbitrary dependence. |
+| LD10-E017 | Positive scaling and logistic loss | Lean verifies exact rank invariance and loss convexity. A two-observation counterexample gives strictly lower NLL at lower accuracy. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -2111,3 +2114,23 @@ Add four fixed known-sign controls per eight-view generated family. Their shared
 ## LD05/LD13-E089 · Compare exact batched Metal ranking with four CPU workers
 
 The exact GPU selector and CPU controls return identical ordered top-128 rows on the generated adversarial and timed panels. A stored GPU tile reduction can beat the serial controls at eight queries and 37,197–100,000 candidates. Compare again against persistent CPU workers on a separate eight-query panel. Four workers reduce native serial time by **70.8%** and **68.5%** at those widths. Device-ready Metal takes **2.325×** and **1.590×** the four-worker time, and host-ready Metal takes **3.981×** and **3.047×**. At the larger exploratory 524,288 width, Metal is 14.3% faster on resident scores by paired median, with only three of seven blocks clearing 15%. Uploading scores makes Metal slower there. The Metal path misses the registered across-width gate against the serial references and the separate gate against four CPU workers. [Serial CPU and GPU comparison](../../scripts/replay_inputs/metal_exact_partial_rank/README.md) · [Four-worker follow-up](../../scripts/replay_inputs/metal_exact_partial_rank_parallel/README.md)
+
+## LD10-E017 · Verify what a positive confidence scale can change
+
+Positive scale preserves each signed decision and exact tie. The binary logistic loss is convex as a function of that scale, and the finite average is strictly convex if any margin is nonzero. The checked example gives 1/2 decisions right at mean loss $\log(12)/2$ and 0/2 right at the lower mean loss $\log(9)/2$. This explains why ranking and probability measurements give different information in the natural FewRel diagnostic. [Ten Lean statements](../../scripts/replay_inputs/positive_scale_calibration/README.md) · [Instructions and outcomes for fitted scale](../../scripts/replay_inputs/fewrel_role_transfer/README.md#confidence-diagnostic)
+
+## LD05/LD13-E090 · Parallelize complete ranking requests at eight queries
+
+Select 16 fresh cue-disjoint requests per signed development cutoff, with the candidate corpora and compatible cached GTR embeddings fixed. Parallelize complete requests on four persistent CPU workers while keeping one thread inside the score and sort libraries. All ordered dense and FP64 reciprocal-rank-fused top-128 outputs match for the **32** opaque requests. Both cutoffs clear the paired timing target in all seven blocks. At eight queries, median paired reductions are **50.8% and 49.4%** across the two cutoffs after query encoding. Running only the final selector in parallel reduces its own time by about 72–77% and contributes at most **1.9%** on the full stage. Single-request time stays near the existing path. Batching the FP32 score multiplication separately changes one dense order and one hybrid order at the later cutoff. The exact worker path keeps the original singleton score arithmetic. [Locked timing, order and process-core receipts](../../scripts/replay_inputs/debian_exact_full_rank_workers/README.md)
+
+## LD05/LD13-E091 · Check a non-Wikipedia source for role-direction transfer
+
+The bounded SciER and SciERC metadata checks leave their corpus provenance outside the declared source rule. For MuLMS, the authors document the source article licenses and train object. Check **7,538** sentences in **36** training articles. The frozen assembly accepts **12** opposite-order pairs across 24 distinct articles, four each in material use or form, observed property, and measurement setup. Every paired source uses a fixed relation and ordered endpoint type signature. The exact equal-type maximum is **16** pairs in material use or form and zero in both other families. A broad same-type transfer test remains unqualified. Type inference can help the mixed-type panel, and no learner was evaluated. [Source screen and pinned corpus audit](../../scripts/replay_inputs/scientific_relation_source/README.md)
+
+## Priorities after the FewRel and ranking results
+
+The matched FewRel comparison shifts LD05 toward the information in the relation and evidence representation. Preserving role and slot symmetry is an exact implementation property. Learning the correct orientation on a fresh relation family is the empirical bottleneck. The next frozen reader comparison measures how much a capable pretrained model can recover on the same selected source geometry. A different natural corpus must pass both provenance and type-control checks before it supports a broad replication.
+
+For LD13 systems work, keep singleton arithmetic where exact score order matters and parallelize complete requests before spending budget on standalone selectors. Batched arithmetic and cache reuse need separate numerical checks. The measured ranking improvement currently starts after query encoding and ends at ordered candidate IDs.
+
+For LD09–LD10 and LD12, prioritize inference-visible evidence ownership and verified changing source states. Generated control and convergence results specify conditions to measure. They leave uncontrolled ownership, shared wrong anchors, and real optimizer trajectories to independent experiments. [Current decisions and unresolved conditions](LEARNING_DYNAMICS_CLAIMS.md)
