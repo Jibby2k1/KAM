@@ -1,0 +1,13 @@
+HiPerGator historical weight reload audit
+CPU, one thread, Python 3.13.5, PyTorch 2.8.0+cu128
+Source sha256 331e59bcd7d607d707af4926e737165dca92b4372af4492d7ba6ce5b7720fb9a
+Historical manifest sha256 7a47d6a54cda5e782f37c1db86081838eab8561b361bac52f57a6c3ba9f851df
+Historical baseline source sha256 c6be66d392ecd3623a32825a78ef80824924668b01c3d0a25348724ba9ed3961
+Historical decoder source sha256 4977627166598adbed6de741a03c9c1461d379f07be4f7f2d96deea42ca8b8bc
+Historical memory source sha256 a4cfb712182b3a47ec6ed741585802bc1b277ea33d0f262e54d0430c528bf567
+Seeds 71001, 71002, 71003, arms T-KAM-F and T-WIDE, six final states.
+Two initializations then strict weights-only load per final state.
+FP32 logits finite and bitwise equal across reloads on both original panels.
+Each panel consists of 16 windows of 128 scored bytes.
+Read-only remote check exited 0. Archived model contents stayed on HiPerGator.
+The result covers weight reload and excludes optimizer and sampler resume.
