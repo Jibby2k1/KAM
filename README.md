@@ -27,7 +27,7 @@ Move the query, narrow the bandwidth, or change the learned metric in the [atten
 
 The [dataset breadth and temporal memory report](reports/nonlinear_retrieval_natural/DATASET_BREADTH_2026-11-26.md) compares frozen transfer across domains, archived revisions, controlled noise, and the KAM decoder’s length generalization.
 
-The [November 30 research handoff](reports/evidence_sufficiency_nov30/HANDOFF.md) covers native answerability, full WikiText perplexity, scientific stance, transcript evidence, GPU comparisons, and the Lean assumptions behind those measurements. The [matched Llama scorecard](docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results) groups coding, science, mathematics, knowledge, and language-modeling metrics for the same checkpoint family.
+The [November 30 research handoff](reports/evidence_sufficiency_nov30/HANDOFF.md) covers native answerability, full WikiText perplexity, scientific stance, transcript evidence, GPU comparisons, and the Lean assumptions behind those measurements. The [matched Llama scorecard](docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results) groups coding, science, mathematics, knowledge, and language-modeling metrics for the same checkpoint family. The [learning-dynamics tracker](docs/research/LEARNING_DYNAMICS.md) records the paired studies of training, transfer and support use.
 
 The [November 29 research handoff](reports/evidence_loss_nov29/HANDOFF.md) covers matched Flash and protected evidence supervision, natural transfer, GPU fidelity and latency, and machine-checked representation and routing results.
 

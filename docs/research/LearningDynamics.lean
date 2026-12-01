@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
@@ -84,5 +86,45 @@ the identity as a function of the shared input. -/
 theorem centered_input_derivative (gate h : ℝ) (memory : ℝ → ℝ) :
     HasDerivAt (fun x : ℝ => x + gate * (memory x - memory x)) 1 h := by
   simpa using (hasDerivAt_id h)
+
+/-- Conditional expected one-hot log loss differs from oracle self-loss by the
+finite KL expression. Individual classes' probabilities are the given weights. -/
+theorem soft_target_cross_entropy_gap {Label : Type*} [Fintype Label] (p q : Label → ℝ) :
+    (∑ j, p j * (-Real.log (q j))) - (∑ j, p j * (-Real.log (p j))) =
+      ∑ j, p j * (Real.log (p j) - Real.log (q j)) := by
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+noncomputable def projectedGradientMean {Label : Type*} [Fintype Label] (p g : Label → ℝ) : ℝ :=
+  ∑ j, p j * g j
+
+noncomputable def directionalFisher {Label : Type*} [Fintype Label] (p g : Label → ℝ) : ℝ :=
+  ∑ j, p j * (g j - projectedGradientMean p g) ^ 2
+
+theorem projected_gradient_mean_shift {Label : Type*} [Fintype Label] (p g : Label → ℝ)
+    (normalized : ∑ j, p j = 1) (c : ℝ) :
+    projectedGradientMean p (fun j => g j + c) = projectedGradientMean p g + c := by
+  simp only [projectedGradientMean, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, normalized, one_mul]
+
+/-- A common directional logit-gradient shift cancels in the categorical Fisher. -/
+theorem fisher_common_shift_invariant {Label : Type*} [Fintype Label] (p g : Label → ℝ)
+    (normalized : ∑ j, p j = 1) (c : ℝ) :
+    directionalFisher p (fun j => g j + c) = directionalFisher p g := by
+  unfold directionalFisher
+  rw [projected_gradient_mean_shift p g normalized c]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+/-- One sine-cosine pair has a translation-invariant positional Gram term.
+This says nothing about token-position cross terms. -/
+theorem sinusoidal_pair_common_phase (t u delta : ℝ) :
+    Real.sin (t + delta) * Real.sin (u + delta) +
+      Real.cos (t + delta) * Real.cos (u + delta) = Real.cos (t - u) := by
+  rw [add_comm, ← Real.cos_sub]
+  congr 1
+  ring
 
 end KAM.LearningDynamics

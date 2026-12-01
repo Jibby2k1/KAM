@@ -41,14 +41,14 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | ID | Status | Current evidence or decision |
 |---|---|---|
 | LD00 | Passed | Repository inventory, CPU fixtures, RTX model/optimizer reload and observation parity passed for LD04. |
-| LD01 | Ready | Reuse the Markov snapshots for acquisition curves and extend to independent diagnostic tasks. |
+| LD01 | Native fit complete | The frozen Llama adapters both reduced held-out loss. Dot reduced it more on all three archived streams. |
 | LD02 | First panel complete | Representation spectral expansion was shared by KAM and the identical decoder. |
 | LD03 | Pending | Reproduce the modular-addition reference before comparing memory. |
-| LD04 | Two panels complete | Symmetric-prior KL, count-order counterfactuals and context extrapolation point to incomplete induction shared by both models. |
+| LD04 | Transfer under test | Exact soft labels nearly solved the training width. Both architectures still showed large extrapolation and phase sensitivity. |
 | LD05 | Reviewed | Existing [geometry checks](AttentionGeometry.lean) and [frozen Q/K comparison](NONLINEAR_QK_EVIDENCE_BINDING.md) leave the query-geometry learning trajectory open. |
-| LD06 | First panel complete | Route information emerged in the small decoder with nearly zero measured support utility. Native [support interventions](FIXED_MEMORY_SUPPORT_ABLATION.md) establish a different result for fitted Llama adapters. |
+| LD06 | Native layer intervention complete | The fitted Llama bank uses support addresses, especially in early adapter layers. The causal role of live dot history is under test. |
 | LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
-| LD08 | Pending | Validate small Jacobian and Fisher examples before large estimators. |
+| LD08 | Exact small probe complete | Held-out perturbations along predictive-Fisher directions exceeded those along covariance directions in both readers. |
 | LD09 | Pending | Measure shared-support overlap, gradient cosine and realized optimizer interactions separately. |
 | LD10 | Pending | Reuse parameter traces before curvature estimation. |
 | LD11 | Pending | Preserve training multisets in curriculum controls. |
@@ -62,7 +62,13 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
 | LD04-E002 | HPG 53582093 and 53582094 | Completed. Count response fell outside the training context window. |
-| LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Native Llama dynamics in progress. |
+| LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Complete. Both readers gained proficiency. Dot improved more on each of the three held-out streams. |
+| LD04-E003 | HPG 53583373 and 53583374 | Complete. Both readers improved from exact posterior training and missed the 128-token advancement gate. |
+| LD08-E001 | HPG 53583941 and 53583942 | Complete. The held-out Fisher sensitivity comparison passed. |
+| LD06-E003 | HPG 53584418 and 53584419 | Complete. Last-layer reassignment missed the practical gate. Early layers were more sensitive. |
+| LD04-E004 | HPG 53585174 and 53585175 | Complete. A common phase shift at 64 tokens raised KL and final-phase alignment missed the transfer gate. |
+| LD04-E005 | HPG 53585825 and 53585826 | Scheduled. |
+| LD06-E004 | HPG 53586243 | Scheduled. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -125,3 +131,65 @@ For each age trace next-token loss, residual magnitude, visit count and weighted
 Every count-preserving control matched the original posterior exactly. All four readers changed their probabilities under the control. At 64 tokens, learned-key KAM shifted by **0.01695 [0.01512, 0.01893] nats** in mean Jensen–Shannon divergence under a count-preserving reorder. When true counts changed, the mean projection of its response onto the oracle log-score change was **0.565 [0.540, 0.592]**. At 128 tokens the projection fell to **0.225 [0.209, 0.242]** and response cosine to **0.499 [0.471, 0.527]**. The equivalent decoder without a bank produced the same results to three decimals.
 
 At 64 tokens, full context was the closest candidate posterior for all seeds and arms. At 128, the four-token posterior was the closest among the declared candidates in every arm. This is a descriptive fit with a finite candidate set. The held-out interventions show both order sensitivity and an attenuated response to exact earlier counts beyond training width. No arm passed the count-fidelity gate. [Held-out intervals and all checkpoints](../../results/general_benchmarks_evidence_loss/ld-markov-count-order-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-markov-count-order-scheduling.txt) · [Course visual and count lab](https://www.raulv.dev/KAM/evidence.html#learning-dynamics)
+
+### Held-out Llama acquisition
+
+| Domain | Untouched NLL | Fitted KAM NLL | Fitted dot NLL | KAM minus dot and paired 95% interval |
+|---|---:|---:|---:|---:|
+| WikiText | 2.15391 | 2.03457 | 1.97709 | +0.05748 [0.03379, 0.08565] |
+| CodeSearchNet Python | 1.40388 | 1.22361 | 1.13088 | +0.09273 [0.04919, 0.13703] |
+| Synthetic arithmetic stream | 1.21386 | 0.56911 | 0.40440 | +0.16472 [0.15212, 0.17895] |
+
+All values are nats per target. The paired gap favored dot in all three seeds on each stream. At step one, the residual output map carried the useful loss gradient in both arms. On step two, 251–256 support rows per layer had nonzero loss gradients. By step four, all rows had nonzero first Adam moments. Persistent support-gradient starvation is unlikely under this fit. The last layer's mean pairwise domain-routing JSD grew from 0.3935 to 0.6531 bits. The third layer's dropped from 0.2416 to 0.0581. These statistics measure differences in route frequency across source domains. [Trajectories, endpoints and uncertainty](../../results/general_benchmarks_evidence_loss/ld-llama-trajectories-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-llama-trajectories-scheduling.txt)
+
+## LD04-E003 · Remove label sampling noise at matched exposure
+
+For a known posterior predictive distribution, the expected one-hot next-token cross-entropy equals its soft-target cross-entropy when both condition on the same prefix. Replace individual sampled labels with this exact conditional distribution. Train the identical decoder with and without a learned bank under both objectives across the same three fresh seed streams. Keep width 64, input and context distribution, optimizer, and 4,096 updates fixed. Record the label construction separately from forward and backward time. The soft target supplies synthetic teacher structure that is unavailable for ordinary arbitrary text.
+
+The primary 128-token endpoint requires **at least 0.02 nats lower** KL than the sampled-label arm, a paired upper bound below zero and favorable effects in two of three seeds. Score 64 tokens, the architecture-by-objective contrast, and independent count-preserving and count-changing histories. Extra label supervision is the only intervention. It does not change the prediction head or invoke online updates. [Exact training and diagnostic protocol](../../scripts/kam_markov_posterior_training.py)
+
+### Soft labels recover the fitted width
+
+At 64 tokens, exact posterior supervision reduced mean KL from **0.025881 to 0.000874** nats for K1 and from **0.026039 to 0.001006** for T0. At 128 tokens the paired changes were **−0.01224 [−0.01908, −0.00565]** and **−0.01722 [−0.02478, −0.00982]** nats. Both missed the 0.02 gate. The 128-token count-change response improved from 0.492 to 0.675 for K1 and from 0.494 to 0.719 for T0. The nuisance Jensen–Shannon divergence from reordering without any count change also increased. The 128-token K1–T0 difference after soft-label fitting was +0.00528 nats with mixed seed directions. [All widths, counterfactuals and optimization time](../../results/general_benchmarks_evidence_loss/ld-posterior-supervision-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-posterior-supervision-scheduling.txt)
+
+## LD08-E001 · Predictive directions and activation geometry
+
+Compute exact eight-label logit Jacobians at the last position of block zero, holding earlier hidden positions fixed. Compare the raw logit gradient outer product, its class-centered version, the model-predictive Fisher pullback and centered hidden covariance. Use the same three paired decoder and learned-bank checkpoints at steps 0, 64, 256 and 1,024. Use independent development and test matrix draws of 128 episodes at each context width. Verify the shift invariance of centered AGOP and predictive Fisher by adding a common logit gradient.
+
+Find four leading directions for each matrix on development data. On the held-out episodes apply positive and negative matched perturbations along each direction, with scale set to 1% and 5% of median development feature norm. Include random orthonormal directions and the four bottom Fisher directions. The primary comparison requires the final 64-token learned-bank top-Fisher directions to induce at least **1.25 times** as much predictive KL as top covariance directions at 1%, with a paired lower bound above 1. Compare the observed response with the local quadratic Fisher prediction. The experiment compares local sensitivity in a fixed coordinate system. It does not treat the sensitivity directions as a training intervention. [Exact Jacobian and held-out perturbation probe](../../scripts/audit_kam_markov_fisher.py)
+
+### Fisher predicts sensitive directions
+
+At the final 64-token K1 checkpoint, matched perturbations along four leading predictive-Fisher directions produced **4.489× [4.225, 4.777]** the predictive KL of the covariance directions. The corresponding T0 ratio was **4.487× [4.224, 4.775]**. The K1 Fisher perturbations produced 0.00004188 nats, near 0.00004324 predicted by the local quadratic on development data. Both final readers reached about 6.08× at 128 tokens. Centered AGOP identified comparably sensitive directions. Thus large activation variation provided a poor proxy for output sensitivity on these frozen checkpoints, in either architecture. [Exact pullback, perturbations and subspace overlaps](../../results/general_benchmarks_evidence_loss/ld-predictive-fisher-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-predictive-fisher-scheduling.txt)
+
+## LD06-E003 · Which trained Llama reads matter?
+
+The native trajectory showed all 256 support rows acquired nonzero first Adam moments very early, while domain contrasts increased in some layers and collapsed in another. Freeze each final bank and evaluate one layer at a time. Keep the same selected keys and scores. Compare a fixed reassignment of learned values, replacement by the validation mass-weighted mean for the test domain, and replacement by the equally pooled means across domains. Mean replacements preserve a constant contribution while removing per-token value selection. The domain-specific comparator is supplied the benchmark's source domain.
+
+Use 24 new nonoverlapping 512-token windows from each of WikiText, CodeSearchNet and synthetic arithmetic. These windows exclude the earlier first-32K benchmark and the 12 archived trajectory test windows. Keep all other checkpoints, positions and projections fixed. Require at least **0.02 nats** larger next-token loss under last-layer reassignment and a positive paired interval for each of the two natural corpora. Report changes by layer and the extent to which domain constants recover native performance. [Frozen layer and domain interventions](../../scripts/audit_kam_llama_support_layers.py)
+
+### Causal support use is strongest early
+
+Reassigning values at the four adapter sites increased WikiText loss by **0.02981, 0.02701, 0.01476 and 0.00540** nats in layer order. On CodeSearchNet Python the increases were **0.03941, 0.03069, 0.01726 and 0.00561**. Synthetic arithmetic was more sensitive at every site, with increases of 0.19158, 0.17048, 0.11038 and 0.03649. The two natural corpora missed the last-layer gate. Their early-layer changes had positive paired intervals. Replacing the first site's reads with domain development means cost roughly 0.0005 nats on WikiText, 0.00942 on Python and 0.08052 on arithmetic. This comparison probes token-specific routing beyond a domain average. [Layerwise effects, three seeds and confidence intervals](../../results/general_benchmarks_evidence_loss/ld-llama-layer-values-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-llama-layer-values-scheduling.txt)
+
+## LD04-E004 · Fixed-history positional phase
+
+Exact-posterior training fits 64-token behavior closely and keeps a substantial 128-token oracle gap. Keep history tokens, parameters, causal mask and readout fixed. On 384 new independent matrices at each width, shift every sinusoidal phase by the same 64 or 128 coordinate units, or remove the positional term. At width 128, also compare a global shift that sets the final position to phase 63 and a linear compression into phases 0–63. The global shifts preserve relative phase differences. The compression changes relative spacing. No comparison changes the number of transitions or keys available.
+
+Use both trained objectives, both architectures and all three paired seeds at update 4,096. Report output divergence from the native predictions and gap to the unchanged count oracle. Require the final-phase condition on posterior-trained K1 to reduce 128-token KL by at least **0.02 nats**, with negative upper paired bound and improvements in two seeds, before promoting phase alignment. Removing or changing absolute phases at fixed 64 tokens is a causal sensitivity check. The alignment conditions can motivate matched training with varied phases if helpful. [Position-only evaluator](../../scripts/audit_kam_markov_position_offsets.py)
+
+### Common phase shifts break short-width predictions
+
+A 64-position shift of the input sinusoid at width 64 raised K1 KL from **0.0009 to 0.5071** nats, and T0 from **0.0011 to 0.4942**, on the two posterior-trained readers. At 128 tokens, aligning the last position to the training endpoint increased K1 KL by **0.08673 [0.06940, 0.10394]** nats and missed the gate. Stretching the same training phase span over 128 tokens was a secondary comparison. It moved K1 from 0.1436 to 0.0993 nats and T0 from 0.1395 to 0.1117. The sinusoid's position-only Gram matrix is invariant under a common shift. Cross terms with token embeddings and the model's learned projections can still change. [Fixed-history controls](../../results/general_benchmarks_evidence_loss/ld-position-attribution-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-position-attribution-scheduling.txt) · [Sinusoid and predictive identities in Lean](LearningDynamics.lean)
+
+## LD04-E005 · Train for phase and length transfer
+
+Large prediction changes under common phase shifts at fixed width implicate the learned use of absolute inputs. At matched parameters, exposures and exact posterior supervision, compare the original sinusoid, the same sinusoid with independent training offsets from −128 to 128, and one causal rotary attention control. Use three fresh paired seeds, both decoder-only and learned-bank readers, and 64-token training episodes. Fixed-offset rotations share Q/K projection shapes and remove the additive absolute encoding. Check ordinary phase-zero output exactly for the sinusoid and its translated implementation, and verify the rotary score response to a common shift before each fit. Record measured time separately because the rotary control changes the attention implementation. [Primary rotary attention paper](https://arxiv.org/abs/2104.09864) · [Control implementation](../../kam/transformer/positional_controls.py)
+
+At the 4,096-update checkpoint, require **0.02 nats lower** held-out 128-token KL, a negative upper paired interval and directional agreement in at least two seeds versus the absolute baseline. The 64-token upper regression bound must stay within **0.01 nats**. Also score 192, 256, an independent +128 offset and the predeclared 8,192-update endpoint. Keep checkpoints and held-out matrix draws common across positional modes. [Matched trajectory protocol](../../scripts/kam_markov_relative_position.py)
+
+## LD06-E004 · Does the live dot advantage require earlier token access?
+
+The native parameter-matched dot adapter rereads prompt-token states. The fixed KAM support read uses the current state only, after the same frozen Flash backbone has contextualized it. Remove progressively more past keys from only the fitted dot adapter. Its query and key projections, output map and all backbone attention stay fixed. Include a matched math-kernel full-history dot baseline to isolate the local band rule and retain the original native dot and KAM readers.
+
+Use the 24 reserved 512-token windows per domain from the layer intervention, plus the length-matched 4K WikiText and GovReport windows. At 512 test one, eight, 32 and 128 positions per query, including the query token. At 4K test one, 32, 256 and 1,024. Require the 32-position limit to erase at least half the dot-over-KAM loss difference and increase dot loss with a positive paired interval on both 512-token natural corpora. Require at most 0.02 nats mean absolute per-window discrepancy between the full math and native dot paths. The 4K endpoints are descriptive transfers on the fixed longer panels. [Controlled window evaluator](../../scripts/audit_kam_llama_live_history.py)
