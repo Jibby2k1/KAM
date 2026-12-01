@@ -205,6 +205,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD12-E070 | GTR source-family influence | Removing the largest component left positive gains on small remaining samples. Both full-panel conditional intervals included zero. |
 | LD06/LD12-E071 | Wikimedia literal lead-list source | Two dated pairs qualified, one with a literal addition. Both independent membership gates missed. |
 | LD05/LD10-E072 | Generated query-versus-key cue placement | Raw affine dot binds split cues; SiLU on the cue-bearing side solves colocated cues. Affine cosine also binds key-side cues through candidate-specific denominators. |
+| LD05/LD13-E073 | Cached normalized keys and order fidelity | Pre-scaling changes 2,556 ordered outputs on generated panels. The guarded path preserves all orders and misses the latency gate. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -217,6 +218,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09-E013 | Certified old-read drift budget | With a 0.01 cap on every old uniform read, the blend saves zero median updates against freezing in all tested ranks. |
 | LD09-E014 | Minimum-norm all-read protection | At cap 0.05, the certified optimum and the blend both take 40 median steps. A sharp relaxed bound rules out a five-step gain over freezing. |
 | LD09-E015 | Independent HealthVer publisher-train source | Human labels supply many refutations. Exact-width opposing/donor groups are empty, and report independence cannot be checked. |
+| LD09-E016 | NLI4CT train annotation geometry | 128 exact equal-line opposing pairs share the same gold source context. Zero exact matched-query opposite pairs point to distinct context. |
 | LD10-E008 | Orthogonal fixed reads and joint convergence | Lean gives exact cross-effects and exposure-count invariance, plus joint convergence under stable single-read steps and unbounded realized exposure. |
 | LD10-E009 | Protected-span drift proof | Lean verifies exact preservation inside the span and a sharp bound on unseen drift from the uncovered coefficient component. |
 | LD10-E010 | Worst-case uniform read drift and address overlap | The extreme k-subsets attain the sharp cap. When old displacements sum to zero, a single new address sharply bounds the shared contribution. |
@@ -1915,3 +1917,15 @@ The target stays $a=uv$ throughout. Raw affine dot has access to a bilinear prod
 Across **144** matched CPU fits with **2,008** parameters per arm, raw affine solves **1,536/1,536** fresh split quartets and **0/1,536** on each colocated-cue placement. Raw SiLU on the side containing both cues solves all **1,536** corresponding quartets. Affine cosine solves all **1,536** key-side quartets as well. The same pattern holds under doubling of the nuisance scale. [Six-seed factorial and sealed checkpoint selection](../../scripts/replay_inputs/binding_query_key_placement/README.md)
 
 On **3,072** new key-side groups at the six fixed affine cosine checkpoints, key-only normalization reproduces every success. Equalizing or exchanging the candidate denominators reduces strict success to zero, as does scoring the norms by themselves. The learned numerator and denominator contribute together. The generated cue-coordinate results identify a sufficient representation and exact scoring mechanism. Translation to native-text binding remains open after the original frozen-encoder comparison. [Fresh fixed-weight intervention](../../results/general_benchmarks_evidence_loss/ld-generated-binding-key-normalization.json)
+
+## LD05/LD13-E073 · Verify ordered lookup after caching normalized keys
+
+Compare float32 raw dot followed by cached reciprocal multiplication with lookup on a pre-scaled key matrix. Exact real rankings agree, while even the continuous finite-precision cases show **eight** changed prefix orders. Overall the unchecked path changes **2,556/7,380** ordered rankings and **2,461** memberships, concentrated in the deliberate top near-tie groups. A roundoff allowance, minimum-gap check and full-shape reference fallback give exact ordered parity on all 7,380 rows. [Frozen case grid and deterministic replay](../../scripts/replay_inputs/cached_normalized_rank/README.md)
+
+At the four registered continuous 4,096–16,384-key operating points with 8–32 queries and a top-64 prefix, every batch falls back. Paired medians run **1.986–2.189×** as long as the baseline, while the unchecked path ranges **0.982–1.014×**. The extra cache uses **1,536 bytes per key**. The tested optimization misses the speed gate and leaves the cached reciprocal reference as the qualified path for this generated CPU workload.
+
+## LD09-E016 · Separate natural hypothesis changes from evidence changes
+
+Select the exact training annotation from the pinned author archive and verify member bounds, CRC, byte size and SHA. Source counts cover **1,700** labels with **850** in each class, **851** distinct reports and **499** source-connected families. All **128** equal-line opposing pairs link to exactly the same evidence indices. These annotations support a shared-context, changed-hypothesis control. Four families also meet the restricted annotation-only internal-gap geometry before reading any report. [Verified train-member counts and ZIP range replay](../../scripts/replay_inputs/nli4ct_train_source_geometry/README.md)
+
+In a separate exact same-query audit, all **eight** opposite-label statement strings point to identical reported context and gold indices. Zero have distinct annotated context. Thus the train annotations provide no confirmed source-switch witness under the exact clause. Genuine donor text, token-width matching and witness sufficiency remain unqualified.

@@ -1,0 +1,42 @@
+{
+  "caps": {
+    "archive_bytes": 4000000,
+    "central_directory_bytes": 400000,
+    "entries": 3000,
+    "train_compressed_bytes": 1900000,
+    "train_uncompressed_bytes": 5000000
+  },
+  "census_expectations": {
+    "donors": "Unverified from annotation indices only and report bytes excluded.",
+    "labels": [
+      "Entailment",
+      "Contradiction"
+    ],
+    "rows": 1700,
+    "strata": [
+      "single source",
+      "paired source",
+      "any sorted unique contiguous gold index span on every referenced source",
+      "two observed polarities per exact report-section",
+      "possible source-connected independent components"
+    ]
+  },
+  "ordering": "Pinned HTTP range validation, single-disk ZIP central directory validation, exact one train member, frozen local member metadata and CRC/SHA identity, receipt, optional structural census.",
+  "protocol": "nli4ct-training-annotations-only-source-feasibility-v1",
+  "scope": "Private count-only use of the official train annotation member for research, as specifically invited by the competition. No data redistribution. No development or test annotations and no trial report members. No scoring or clinical judgments.",
+  "sources": {
+    "archive_contents": "https://sites.google.com/view/nli4ct/semeval-2023/get-data-and-starting-kit",
+    "clinical_trials_registry_terms": "https://clinicaltrials.gov/terms-conditions",
+    "competition": "https://codalab.lisn.upsaclay.fr/competitions/8937",
+    "competition_terms_text_sha256": "9d2dcd0c668c388143be9f67db975354322664810db4b16fd06f2e1cd0287ad0",
+    "paper": "https://aclanthology.org/2023.emnlp-main.1041/",
+    "raw_url": "https://raw.githubusercontent.com/ai-systems/nli4ct/8e8e5fc506b916984011873403b9ea5ed6dd96c2/training_data.zip",
+    "revision": "8e8e5fc506b916984011873403b9ea5ed6dd96c2"
+  },
+  "stop_conditions": [
+    "No exact partial response",
+    "Archive/encoding/metadata conflict",
+    "Unknown or invalid train member bounds",
+    "Unexpected schema or train row count"
+  ]
+}

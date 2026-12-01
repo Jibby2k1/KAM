@@ -1,0 +1,67 @@
+{
+  "archive_index": {
+    "archive_bytes": 2373613,
+    "member_count": 1009,
+    "train_compressed_bytes": 147285,
+    "train_crc32": "013b0a3a",
+    "train_member_count": 1,
+    "train_uncompressed_bytes": 1020261
+  },
+  "events": [
+    {
+      "accepted_bytes": 22,
+      "declared_content_length": "22",
+      "http_status": 206,
+      "purpose": "ZIP footer",
+      "range": "bytes=2373591-2373612",
+      "range_sha256": "29c6abcbbca6833de093a95930cc9d3be0cea1a520e9b6f8f8d99b3650c5331c",
+      "requested_bytes": 22
+    },
+    {
+      "accepted_bytes": 116944,
+      "declared_content_length": "116944",
+      "http_status": 206,
+      "purpose": "ZIP central directory",
+      "range": "bytes=2256647-2373590",
+      "range_sha256": "4a8333c2c2370459f516cf93272c8f025e5d920b823979431c38b4d70f0ece58",
+      "requested_bytes": 116944
+    },
+    {
+      "accepted_bytes": 30,
+      "declared_content_length": "30",
+      "http_status": 206,
+      "purpose": "train local header",
+      "range": "bytes=16606-16635",
+      "range_sha256": "9e8a9b3203a5548ba32eed17dbb98b0b0974460b956aedf55432853a89ecff20",
+      "requested_bytes": 30
+    },
+    {
+      "accepted_bytes": 24,
+      "declared_content_length": "24",
+      "http_status": 206,
+      "purpose": "train local filename",
+      "range": "bytes=16636-16659",
+      "range_sha256": "32ef53775c8fecadcc71a9a02b77221fc8b0b98a139b7e067fcad8a83e1f6d10",
+      "requested_bytes": 24
+    },
+    {
+      "accepted_bytes": 147285,
+      "declared_content_length": "147285",
+      "http_status": 206,
+      "purpose": "train compressed data",
+      "range": "bytes=16692-163976",
+      "range_sha256": "1065a2c7b22bb0559fe041e747c771000c67c89b21704f147d1edb1d3a59232d",
+      "requested_bytes": 147285
+    }
+  ],
+  "expected_archive_bytes": 2373613,
+  "protocol_sha256": "1878d36aa6b2d23472a89d60f3bd6ed67412d97b70bd08edfa84256d3fe8e2c1",
+  "publisher_url": "https://raw.githubusercontent.com/ai-systems/nli4ct/8e8e5fc506b916984011873403b9ea5ed6dd96c2/training_data.zip",
+  "state": "training annotation member verified",
+  "test_development_annotation_payloads_requested": 0,
+  "train_member": {
+    "bytes": 1020261,
+    "sha256": "51e86c799773a3cc2c475245c5d8790cd078e3e49f546c3fa7e1881f74757f7d"
+  },
+  "trial_report_payloads_requested": 0
+}

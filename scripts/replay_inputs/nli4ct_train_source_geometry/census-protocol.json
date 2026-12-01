@@ -1,0 +1,23 @@
+{
+  "claims": "Line topology and source-connected family bounds are descriptive for the official training annotations. Source availability, token-width matching, gold sufficiency, distractor irrelevance, cross-split disjointness and human review remain unresolved.",
+  "components": "Union rows sharing any primary/secondary trial ID. Report both this graph and a conservative graph adding equal exact canonicalized statements (NFKC, casefold, whitespace).",
+  "expected": {
+    "labels": [
+      "Entailment",
+      "Contradiction"
+    ],
+    "rows": 1700,
+    "types": [
+      "Single",
+      "Comparison"
+    ]
+  },
+  "index_normalization": "Canonicalize to ascending unique nonnegative integer offsets. Report list ordering and repeated offsets separately.",
+  "input_sha256": "51e86c799773a3cc2c475245c5d8790cd078e3e49f546c3fa7e1881f74757f7d",
+  "internal_gaps": "For each report and section, remove every index annotated as evidence in any train row, including secondary citations in comparisons. Consider only missing integer offsets strictly between known min and max evidence indices. For two proxy donor windows, require nonoverlapping contiguous spans of the same gold line width with a one-line guard from any annotated index. Count theoretical placements via gap widths, never read text or qualify meaning.",
+  "name": "nli4ct-training-annotation-geometry-v1",
+  "prior_observation": "After source gates, checked schema, official row count, type-label totals, and primary index list ordering/uniqueness. No component, witness, donor or model outcomes observed at lock.",
+  "reverse_labels": "Within the same report and section, opposite labels on eligible single rows, with equal canonical gold line width. Report width match, common indexed lines, exact equal line span, and disjoint spans separately on summaries of candidates and conservative components.",
+  "scoring": "Counts only; no hypotheses, reports, record identities, model, reviewer votes, interpretation or performance data exported.",
+  "short_single_gold": "Single trial and one contiguous canonical gold span of 1 to 8 source lines. Also report all exact-contiguous single lengths."
+}

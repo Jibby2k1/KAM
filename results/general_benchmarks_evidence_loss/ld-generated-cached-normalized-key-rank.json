@@ -1,0 +1,3604 @@
+{
+  "cache": [
+    {
+      "additional_cache_bytes": 786432,
+      "mode": "continuous",
+      "norm_bytes": 2048,
+      "norm_setup_ms": 0.457792,
+      "normalized_setup_ms": 0.06775,
+      "original_key_bytes": 786432,
+      "store": 512
+    },
+    {
+      "additional_cache_bytes": 786432,
+      "mode": "quantized",
+      "norm_bytes": 2048,
+      "norm_setup_ms": 0.190208,
+      "normalized_setup_ms": 0.070458,
+      "original_key_bytes": 786432,
+      "store": 512
+    },
+    {
+      "additional_cache_bytes": 786432,
+      "mode": "top_near_ties",
+      "norm_bytes": 2048,
+      "norm_setup_ms": 0.2845,
+      "normalized_setup_ms": 0.063458,
+      "original_key_bytes": 786432,
+      "store": 512
+    },
+    {
+      "additional_cache_bytes": 6291456,
+      "mode": "continuous",
+      "norm_bytes": 16384,
+      "norm_setup_ms": 2.393333,
+      "normalized_setup_ms": 0.614458,
+      "original_key_bytes": 6291456,
+      "store": 4096
+    },
+    {
+      "additional_cache_bytes": 6291456,
+      "mode": "quantized",
+      "norm_bytes": 16384,
+      "norm_setup_ms": 0.743459,
+      "normalized_setup_ms": 0.600334,
+      "original_key_bytes": 6291456,
+      "store": 4096
+    },
+    {
+      "additional_cache_bytes": 6291456,
+      "mode": "top_near_ties",
+      "norm_bytes": 16384,
+      "norm_setup_ms": 0.778459,
+      "normalized_setup_ms": 0.646083,
+      "original_key_bytes": 6291456,
+      "store": 4096
+    },
+    {
+      "additional_cache_bytes": 25165824,
+      "mode": "continuous",
+      "norm_bytes": 65536,
+      "norm_setup_ms": 10.956625,
+      "normalized_setup_ms": 2.117125,
+      "original_key_bytes": 25165824,
+      "store": 16384
+    },
+    {
+      "additional_cache_bytes": 25165824,
+      "mode": "quantized",
+      "norm_bytes": 65536,
+      "norm_setup_ms": 10.542708,
+      "normalized_setup_ms": 2.777666,
+      "original_key_bytes": 25165824,
+      "store": 16384
+    },
+    {
+      "additional_cache_bytes": 25165824,
+      "mode": "top_near_ties",
+      "norm_bytes": 65536,
+      "norm_setup_ms": 9.184708,
+      "normalized_setup_ms": 2.346042,
+      "original_key_bytes": 25165824,
+      "store": 16384
+    }
+  ],
+  "cells": [
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.000918595144814454,
+      "max_score_discrepancy": 8.344650268554688e-07,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.343265542715489,
+          1.3861852433281006,
+          1.5111367781155014
+        ],
+        "unchecked": [
+          0.946997208429062,
+          0.9748282623977899,
+          0.996274322169059
+        ]
+      },
+      "queries_total": 10,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.0200835,
+        "guarded": 0.02767725,
+        "unchecked": 0.01948975
+      },
+      "timing_ms": {
+        "baseline": [
+          0.0205625,
+          0.0200835,
+          0.01959375,
+          0.0200625,
+          0.01990625,
+          0.0202395,
+          0.02027075,
+          0.01983325,
+          0.02013525
+        ],
+        "guarded": [
+          0.03107275,
+          0.02896875,
+          0.02865625,
+          0.0276875,
+          0.02759375,
+          0.02767725,
+          0.027229,
+          0.02759375,
+          0.02733325
+        ],
+        "unchecked": [
+          0.020052,
+          0.019375,
+          0.01952075,
+          0.0197395,
+          0.01948975,
+          0.01916675,
+          0.0197605,
+          0.01930225,
+          0.019448
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 10,
+      "valid_rows": 10
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.000918595144814454,
+      "max_score_discrepancy": 8.344650268554688e-07,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.3075801749271134,
+          2.401826484018265,
+          2.535250755287009
+        ],
+        "unchecked": [
+          0.9329446064139941,
+          0.9690471841704719,
+          1.0815709969788518
+        ]
+      },
+      "queries_total": 10,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.0206875,
+        "guarded": 0.049677,
+        "unchecked": 0.02004175
+      },
+      "timing_ms": {
+        "baseline": [
+          0.02071875,
+          0.020802,
+          0.02053125,
+          0.02096875,
+          0.020646,
+          0.02029175,
+          0.02033325,
+          0.0214375,
+          0.0206875
+        ],
+        "guarded": [
+          0.05021875,
+          0.049875,
+          0.0493125,
+          0.04965625,
+          0.0490105,
+          0.04971875,
+          0.049677,
+          0.04946875,
+          0.052448
+        ],
+        "unchecked": [
+          0.02070825,
+          0.02,
+          0.01989575,
+          0.02004175,
+          0.0205,
+          0.01965625,
+          0.0203855,
+          0.02,
+          0.022375
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.005360274798754008,
+      "max_score_discrepancy": 5.0067901611328125e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.5908521303258145,
+          1.8681495809155384,
+          2.1556070266753418
+        ],
+        "unchecked": [
+          0.9490375939849623,
+          0.9977056702720419,
+          1.0395810019518543
+        ]
+      },
+      "queries_total": 80,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.09694775,
+        "guarded": 0.18140625,
+        "unchecked": 0.0959895
+      },
+      "timing_ms": {
+        "baseline": [
+          0.0989585,
+          0.0960625,
+          0.0969375,
+          0.098625,
+          0.09975,
+          0.09608325,
+          0.09534375,
+          0.09694775,
+          0.0975415
+        ],
+        "guarded": [
+          0.18459375,
+          0.207073,
+          0.18109375,
+          0.18140625,
+          0.1586875,
+          0.1816355,
+          0.204625,
+          0.18134375,
+          0.1715
+        ],
+        "unchecked": [
+          0.1021875,
+          0.09986475,
+          0.0959895,
+          0.09947925,
+          0.0946665,
+          0.09590625,
+          0.095125,
+          0.09616675,
+          0.09514575
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 3,
+      "valid_rows": 67
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.005360274798754008,
+      "max_score_discrepancy": 5.0067901611328125e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.59543261355175,
+          2.0876670793534715,
+          3.3200503018730343
+        ],
+        "unchecked": [
+          0.7285927029039464,
+          0.9693041410622282,
+          2.3409512069851055
+        ]
+      },
+      "queries_total": 80,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.1216875,
+        "guarded": 0.247948,
+        "unchecked": 0.1223125
+      },
+      "timing_ms": {
+        "baseline": [
+          0.167875,
+          0.161823,
+          0.11691675,
+          0.124,
+          0.11029175,
+          0.1149375,
+          0.1216875,
+          0.1205105,
+          0.12495825
+        ],
+        "guarded": [
+          0.26783325,
+          0.5372605,
+          0.24408325,
+          0.247948,
+          0.25452075,
+          0.2416355,
+          0.4020105,
+          0.24542725,
+          0.23709375
+        ],
+        "unchecked": [
+          0.1223125,
+          0.14975,
+          0.127573,
+          0.15984375,
+          0.10690625,
+          0.11790625,
+          0.2848645,
+          0.10615625,
+          0.1144585
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 1,
+      "valid_batches": 0,
+      "valid_rows": 1
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.005829695367756352,
+      "max_score_discrepancy": 5.4836273193359375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.5823904509849196,
+          2.0040331798551074,
+          2.224620271849808
+        ],
+        "unchecked": [
+          0.9084024060609164,
+          1.015885073552869,
+          1.1606358526034197
+        ]
+      },
+      "queries_total": 320,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.36416675,
+        "guarded": 0.74915625,
+        "unchecked": 0.366646
+      },
+      "timing_ms": {
+        "baseline": [
+          0.39953125,
+          0.3495105,
+          0.357979,
+          0.395177,
+          0.36416675,
+          0.4785415,
+          0.331948,
+          0.34796875,
+          0.36798975
+        ],
+        "guarded": [
+          0.7678125,
+          0.7715835,
+          0.7720105,
+          0.74915625,
+          0.72980225,
+          0.7572395,
+          0.73845825,
+          0.7125105,
+          0.7198645
+        ],
+        "unchecked": [
+          0.4351875,
+          0.3550625,
+          0.35804175,
+          0.363802,
+          0.366646,
+          0.43470825,
+          0.38527075,
+          0.35415625,
+          0.3831355
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 269
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.005829695367756352,
+      "max_score_discrepancy": 5.4836273193359375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.1115229810558214,
+          2.1594214679579316,
+          2.328010541818464
+        ],
+        "unchecked": [
+          0.9708362982453238,
+          0.9896045197740113,
+          1.0232262426058232
+        ]
+      },
+      "queries_total": 320,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.40678125,
+        "guarded": 0.8803855,
+        "unchecked": 0.41053125
+      },
+      "timing_ms": {
+        "baseline": [
+          0.4059585,
+          0.40315625,
+          0.40678125,
+          0.425875,
+          0.404677,
+          0.38871875,
+          0.415896,
+          0.41484375,
+          0.40789575
+        ],
+        "guarded": [
+          0.8766355,
+          0.938552,
+          0.8868125,
+          0.91467725,
+          0.86264575,
+          0.8584375,
+          0.94386475,
+          0.8803855,
+          0.86128125
+        ],
+        "unchecked": [
+          0.412375,
+          0.39848975,
+          0.41622925,
+          0.41823975,
+          0.41038525,
+          0.38309375,
+          0.42127075,
+          0.41053125,
+          0.396
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 1,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0005252241936718603,
+      "max_score_discrepancy": 9.5367431640625e-07,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.3543233190271817,
+          1.620661833770863,
+          1.6502613135521782
+        ],
+        "unchecked": [
+          0.9237081545064378,
+          0.969346303595752,
+          0.9925595238095238
+        ]
+      },
+      "queries_total": 10,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.0207605,
+        "guarded": 0.033698,
+        "unchecked": 0.020125
+      },
+      "timing_ms": {
+        "baseline": [
+          0.02184375,
+          0.02102075,
+          0.02073975,
+          0.0207605,
+          0.021,
+          0.020729,
+          0.0207605,
+          0.0208645,
+          0.0206875
+        ],
+        "guarded": [
+          0.0295835,
+          0.03427075,
+          0.0282395,
+          0.03426025,
+          0.0338855,
+          0.033698,
+          0.03364575,
+          0.033823,
+          0.0280835
+        ],
+        "unchecked": [
+          0.02017725,
+          0.02010425,
+          0.020104,
+          0.0203335,
+          0.02084375,
+          0.0202605,
+          0.020104,
+          0.01996875,
+          0.020125
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 8,
+      "valid_rows": 8
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0005252241936718603,
+      "max_score_discrepancy": 9.5367431640625e-07,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.3410646776335957,
+          2.3955679781111425,
+          2.4768570516534054
+        ],
+        "unchecked": [
+          0.9446544736214708,
+          0.9738065311736666,
+          0.9822659399642955
+        ]
+      },
+      "queries_total": 10,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.02134375,
+        "guarded": 0.05153125,
+        "unchecked": 0.02077075
+      },
+      "timing_ms": {
+        "baseline": [
+          0.02202075,
+          0.021677,
+          0.021198,
+          0.0210835,
+          0.021448,
+          0.02134375,
+          0.021323,
+          0.02134375,
+          0.02114575
+        ],
+        "guarded": [
+          0.051552,
+          0.051,
+          0.05078125,
+          0.05209375,
+          0.051875,
+          0.05153125,
+          0.050375,
+          0.050875,
+          0.052375
+        ],
+        "unchecked": [
+          0.020802,
+          0.02063525,
+          0.0208125,
+          0.02053125,
+          0.02096875,
+          0.0209585,
+          0.0204895,
+          0.020448,
+          0.02077075
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0033063866442371867,
+      "max_score_discrepancy": 6.198883056640625e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.3735657382449835,
+          1.8538385463211198,
+          1.912084592145015
+        ],
+        "unchecked": [
+          0.9477265056735525,
+          0.9799439976169197,
+          1.0139183055975793
+        ]
+      },
+      "queries_total": 80,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.10434375,
+        "guarded": 0.19447925,
+        "unchecked": 0.10179175
+      },
+      "timing_ms": {
+        "baseline": [
+          0.1034375,
+          0.10328125,
+          0.10621875,
+          0.10740625,
+          0.10490625,
+          0.10452075,
+          0.1034375,
+          0.102875,
+          0.10434375
+        ],
+        "guarded": [
+          0.19778125,
+          0.16745825,
+          0.1983855,
+          0.19826025,
+          0.19447925,
+          0.19373975,
+          0.1946355,
+          0.19370825,
+          0.143323
+        ],
+        "unchecked": [
+          0.10245825,
+          0.10471875,
+          0.10533325,
+          0.10179175,
+          0.10280225,
+          0.10166675,
+          0.10126025,
+          0.10122925,
+          0.101073
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 3,
+      "valid_rows": 70
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0033063866442371867,
+      "max_score_discrepancy": 6.198883056640625e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.0678058041768375,
+          2.1407856004333365,
+          2.219363662051427
+        ],
+        "unchecked": [
+          0.9433229353106622,
+          0.9753961523604864,
+          1.004039295536281
+        ]
+      },
+      "queries_total": 80,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.1126145,
+        "guarded": 0.24164575,
+        "unchecked": 0.10984375
+      },
+      "timing_ms": {
+        "baseline": [
+          0.11059375,
+          0.11020825,
+          0.113448,
+          0.12221875,
+          0.12121875,
+          0.11521875,
+          0.1126145,
+          0.11096875,
+          0.11234375
+        ],
+        "guarded": [
+          0.24544775,
+          0.24164575,
+          0.2505835,
+          0.2590835,
+          0.25260425,
+          0.23825,
+          0.2410835,
+          0.24115625,
+          0.23883325
+        ],
+        "unchecked": [
+          0.1097395,
+          0.1103335,
+          0.11390625,
+          0.11529175,
+          0.1158125,
+          0.10915625,
+          0.10984375,
+          0.1082395,
+          0.10821875
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 3,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.004760868941937135,
+      "max_score_discrepancy": 8.58306884765625e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.6568859038938195,
+          1.8553604471574614,
+          2.1077234756872048
+        ],
+        "unchecked": [
+          0.9039741119364566,
+          1.0027168371770419,
+          1.0694604044943188
+        ]
+      },
+      "queries_total": 320,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.37071875,
+        "guarded": 0.74376025,
+        "unchecked": 0.3693645
+      },
+      "timing_ms": {
+        "baseline": [
+          0.3604375,
+          0.37071875,
+          0.39683325,
+          0.42490625,
+          0.379125,
+          0.36225,
+          0.3681145,
+          0.39084375,
+          0.35527075
+        ],
+        "guarded": [
+          0.74376025,
+          0.766146,
+          0.66066675,
+          0.78835425,
+          0.6503125,
+          0.66196875,
+          0.75208325,
+          0.6475835,
+          0.7488125
+        ],
+        "unchecked": [
+          0.36141675,
+          0.36910425,
+          0.402896,
+          0.38410425,
+          0.38517725,
+          0.3551355,
+          0.3693645,
+          0.36916675,
+          0.379948
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 1,
+      "valid_rows": 279
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.004760868941937135,
+      "max_score_discrepancy": 8.58306884765625e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9912611099067852,
+          2.1014416337897424,
+          2.1757304925804064
+        ],
+        "unchecked": [
+          0.9882478970287113,
+          1.0082034123407058,
+          1.0596954557138905
+        ]
+      },
+      "queries_total": 320,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.40885425,
+        "guarded": 0.84508325,
+        "unchecked": 0.4160835
+      },
+      "timing_ms": {
+        "baseline": [
+          0.419625,
+          0.39379175,
+          0.40396875,
+          0.40885425,
+          0.424396,
+          0.3953335,
+          0.413823,
+          0.377177,
+          0.4104165
+        ],
+        "guarded": [
+          0.84397925,
+          0.84847925,
+          0.84891675,
+          0.839927,
+          0.84508325,
+          0.8425415,
+          0.84764575,
+          0.8206355,
+          0.883448
+        ],
+        "unchecked": [
+          0.4160835,
+          0.4165,
+          0.4116355,
+          0.41220825,
+          0.421979,
+          0.3906875,
+          0.41871875,
+          0.37747925,
+          0.4349165
+        ]
+      },
+      "unchecked_membership_changes": 1,
+      "unchecked_rank_changes": 17,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.004158721049401769,
+      "max_score_discrepancy": 3.814697265625e-06,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.3139204545454546,
+          2.398573829650502,
+          2.4414725196200426
+        ],
+        "unchecked": [
+          0.9123977272727274,
+          0.9738521870286576,
+          1.0999060754362548
+        ]
+      },
+      "queries_total": 10,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.02046875,
+        "guarded": 0.04933325,
+        "unchecked": 0.02
+      },
+      "timing_ms": {
+        "baseline": [
+          0.022,
+          0.020427,
+          0.02046875,
+          0.02029175,
+          0.02075,
+          0.02071875,
+          0.02047925,
+          0.020229,
+          0.02010425
+        ],
+        "guarded": [
+          0.05090625,
+          0.0494375,
+          0.04933325,
+          0.04954175,
+          0.049073,
+          0.04934375,
+          0.04853125,
+          0.04852075,
+          0.04878125
+        ],
+        "unchecked": [
+          0.02007275,
+          0.0196665,
+          0.02,
+          0.02039575,
+          0.02,
+          0.020177,
+          0.019896,
+          0.02225,
+          0.01998975
+        ]
+      },
+      "unchecked_membership_changes": 10,
+      "unchecked_rank_changes": 10,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.004158721049401769,
+      "max_score_discrepancy": 3.814697265625e-06,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.3492946298984037,
+          2.3857245508982032,
+          2.486197835049061
+        ],
+        "unchecked": [
+          0.9442840236686391,
+          0.9676934276950985,
+          0.980322826731894
+        ]
+      },
+      "queries_total": 10,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.020875,
+        "guarded": 0.04988525,
+        "unchecked": 0.0202395
+      },
+      "timing_ms": {
+        "baseline": [
+          0.02153125,
+          0.020875,
+          0.021125,
+          0.02105225,
+          0.0208645,
+          0.02071875,
+          0.0207395,
+          0.02094775,
+          0.02064575
+        ],
+        "guarded": [
+          0.05058325,
+          0.049802,
+          0.04978125,
+          0.049802,
+          0.05034375,
+          0.04988525,
+          0.0515625,
+          0.0495,
+          0.0510625
+        ],
+        "unchecked": [
+          0.02060425,
+          0.020302,
+          0.019948,
+          0.0205,
+          0.01995825,
+          0.020198,
+          0.01996875,
+          0.020271,
+          0.0202395
+        ]
+      },
+      "unchecked_membership_changes": 10,
+      "unchecked_rank_changes": 10,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.03317494945712585,
+      "max_score_discrepancy": 3.0517578125e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9426691688401032,
+          2.129449582567402,
+          2.1868624428014836
+        ],
+        "unchecked": [
+          0.950469592932376,
+          0.984260042931616,
+          1.0099772068218296
+        ]
+      },
+      "queries_total": 80,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.1023855,
+        "guarded": 0.220104,
+        "unchecked": 0.10114575
+      },
+      "timing_ms": {
+        "baseline": [
+          0.1148335,
+          0.10233325,
+          0.1023855,
+          0.1015105,
+          0.10357275,
+          0.104448,
+          0.10209375,
+          0.10333325,
+          0.10190625
+        ],
+        "guarded": [
+          0.2230835,
+          0.21905225,
+          0.22272925,
+          0.2219895,
+          0.21714575,
+          0.22241675,
+          0.220104,
+          0.21726025,
+          0.2146875
+        ],
+        "unchecked": [
+          0.10914575,
+          0.10335425,
+          0.10096875,
+          0.101198,
+          0.101698,
+          0.10114575,
+          0.10109375,
+          0.0998125,
+          0.10030225
+        ]
+      },
+      "unchecked_membership_changes": 80,
+      "unchecked_rank_changes": 80,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.03317494945712585,
+      "max_score_discrepancy": 3.0517578125e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.0013701904255625,
+          2.216769734529319,
+          2.4298780487804876
+        ],
+        "unchecked": [
+          0.9588757433025504,
+          0.9910622951956586,
+          1.09936377245509
+        ]
+      },
+      "queries_total": 80,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.109552,
+        "guarded": 0.24379175,
+        "unchecked": 0.1115105
+      },
+      "timing_ms": {
+        "baseline": [
+          0.1213335,
+          0.1088855,
+          0.110323,
+          0.10716675,
+          0.10777075,
+          0.109552,
+          0.115354,
+          0.11307275,
+          0.1081875
+        ],
+        "guarded": [
+          0.24283325,
+          0.23761475,
+          0.24379175,
+          0.23845825,
+          0.22698975,
+          0.266198,
+          0.26078125,
+          0.25065625,
+          0.24863525
+        ],
+        "unchecked": [
+          0.11634375,
+          0.1109375,
+          0.1115105,
+          0.10598975,
+          0.10628125,
+          0.1204375,
+          0.114323,
+          0.11133325,
+          0.11703125
+        ]
+      },
+      "unchecked_membership_changes": 80,
+      "unchecked_rank_changes": 80,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.03728135870068356,
+      "max_score_discrepancy": 3.4332275390625e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9901782248731414,
+          2.0232965009208104,
+          2.2461972361726477
+        ],
+        "unchecked": [
+          0.8934516264223487,
+          0.9815048718874053,
+          1.094659132267024
+        ]
+      },
+      "queries_total": 320,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.345552,
+        "guarded": 0.70008325,
+        "unchecked": 0.3401355
+      },
+      "timing_ms": {
+        "baseline": [
+          0.345552,
+          0.34233325,
+          0.35103125,
+          0.32628125,
+          0.347573,
+          0.346375,
+          0.342375,
+          0.339375,
+          0.38714575
+        ],
+        "guarded": [
+          0.69367725,
+          0.768948,
+          0.69861475,
+          0.70251025,
+          0.72346875,
+          0.6960105,
+          0.70008325,
+          0.68665625,
+          0.77702075
+        ],
+        "unchecked": [
+          0.33109375,
+          0.356573,
+          0.3401355,
+          0.35716675,
+          0.3446875,
+          0.33996875,
+          0.33436475,
+          0.3359895,
+          0.345896
+        ]
+      },
+      "unchecked_membership_changes": 318,
+      "unchecked_rank_changes": 319,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.03728135870068356,
+      "max_score_discrepancy": 3.4332275390625e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9582949250298103,
+          2.143487496923035,
+          2.2141990291262137
+        ],
+        "unchecked": [
+          0.9383847087378642,
+          0.9944879302283718,
+          1.0645559776536313
+        ]
+      },
+      "queries_total": 320,
+      "store": 512,
+      "timing_median_ms": {
+        "baseline": 0.39507275,
+        "guarded": 0.8423645,
+        "unchecked": 0.3960105
+      },
+      "timing_ms": {
+        "baseline": [
+          0.412,
+          0.39385425,
+          0.41040625,
+          0.39022925,
+          0.3923335,
+          0.41953125,
+          0.4138645,
+          0.39507275,
+          0.39453125
+        ],
+        "guarded": [
+          0.91225,
+          0.83884375,
+          0.889323,
+          0.838479,
+          0.8423645,
+          0.84905225,
+          0.81046875,
+          0.8468335,
+          0.83765625
+        ],
+        "unchecked": [
+          0.3866145,
+          0.3960105,
+          0.40190625,
+          0.4131355,
+          0.388896,
+          0.4466145,
+          0.41158325,
+          0.39428125,
+          0.38503125
+        ]
+      },
+      "unchecked_membership_changes": 320,
+      "unchecked_rank_changes": 320,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0007991605896068889,
+      "max_score_discrepancy": 7.152557373046875e-07,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.24247560575376,
+          1.2994045218085573,
+          1.5716670201484624
+        ],
+        "unchecked": [
+          0.8374121754776797,
+          0.9726958128365195,
+          1.0328344678745338
+        ]
+      },
+      "queries_total": 10,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.1202395,
+        "guarded": 0.15623975,
+        "unchecked": 0.117729
+      },
+      "timing_ms": {
+        "baseline": [
+          0.1202395,
+          0.11826025,
+          0.11757275,
+          0.117604,
+          0.12102075,
+          0.140052,
+          0.117875,
+          0.12425,
+          0.124927
+        ],
+        "guarded": [
+          0.15623975,
+          0.1535835,
+          0.18279175,
+          0.18309375,
+          0.15372925,
+          0.196427,
+          0.18526025,
+          0.15504175,
+          0.15521875
+        ],
+        "unchecked": [
+          0.1241875,
+          0.11503125,
+          0.11580225,
+          0.117729,
+          0.117375,
+          0.11728125,
+          0.121302,
+          0.11859375,
+          0.11936475
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 7,
+      "valid_rows": 7
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0007991605896068889,
+      "max_score_discrepancy": 7.152557373046875e-07,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9941148284452608,
+          2.0858718487394956,
+          2.1100078532100537
+        ],
+        "unchecked": [
+          0.9575830236659449,
+          0.9914953873106926,
+          1.1299357803820866
+        ]
+      },
+      "queries_total": 10,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.11760425,
+        "guarded": 0.2464895,
+        "unchecked": 0.117927
+      },
+      "timing_ms": {
+        "baseline": [
+          0.119,
+          0.11760425,
+          0.12573975,
+          0.1207605,
+          0.12170825,
+          0.117052,
+          0.1152395,
+          0.11758325,
+          0.11727075
+        ],
+        "guarded": [
+          0.24821875,
+          0.2440625,
+          0.2507395,
+          0.24704175,
+          0.24996875,
+          0.244573,
+          0.24315625,
+          0.2464895,
+          0.244875
+        ],
+        "unchecked": [
+          0.12059375,
+          0.13288525,
+          0.12040625,
+          0.122854,
+          0.117927,
+          0.11523975,
+          0.11544775,
+          0.11658325,
+          0.1160835
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0058997508391724325,
+      "max_score_discrepancy": 5.7220458984375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.8722737515648908,
+          2.132915243131932,
+          2.2179955120992494
+        ],
+        "unchecked": [
+          0.8882234162195106,
+          0.9962171557834241,
+          1.0735973725276666
+        ]
+      },
+      "queries_total": 80,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.67396875,
+        "guarded": 1.4545625,
+        "unchecked": 0.69907275
+      },
+      "timing_ms": {
+        "baseline": [
+          0.8433855,
+          0.696698,
+          0.74846875,
+          0.66501025,
+          0.65654175,
+          0.67595825,
+          0.66436475,
+          0.67396875,
+          0.66771875
+        ],
+        "guarded": [
+          1.74165625,
+          1.49586475,
+          1.58119775,
+          1.47498975,
+          1.4389895,
+          1.2700835,
+          1.4545625,
+          1.261854,
+          1.4241875
+        ],
+        "unchecked": [
+          0.74911475,
+          0.6940625,
+          0.7293125,
+          0.70020825,
+          0.65059375,
+          0.69907275,
+          0.71326025,
+          0.6554585,
+          0.67945825
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 1,
+      "valid_rows": 60
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0058997508391724325,
+      "max_score_discrepancy": 5.7220458984375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9616120775957229,
+          2.1894732365446385,
+          2.2676919953415946
+        ],
+        "unchecked": [
+          0.9454060834421174,
+          1.0135185228665815,
+          1.2205647832132474
+        ]
+      },
+      "queries_total": 80,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.7027395,
+        "guarded": 1.51808325,
+        "unchecked": 0.72115625
+      },
+      "timing_ms": {
+        "baseline": [
+          0.77389575,
+          0.72959375,
+          0.71129175,
+          0.74165625,
+          0.69975,
+          0.66739575,
+          0.68144775,
+          0.69464575,
+          0.7027395
+        ],
+        "guarded": [
+          1.51808325,
+          1.46691675,
+          1.55735425,
+          1.63252075,
+          1.5598855,
+          1.513448,
+          1.521604,
+          1.4545,
+          1.462698
+        ],
+        "unchecked": [
+          0.73164575,
+          0.7176875,
+          0.7105415,
+          0.9052395,
+          0.7214895,
+          0.72115625,
+          0.7492395,
+          0.67280225,
+          0.7122395
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.006004449034951902,
+      "max_score_discrepancy": 5.4836273193359375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.8814787536083821,
+          2.0259579044897964,
+          2.174845337737592
+        ],
+        "unchecked": [
+          0.8435397902089594,
+          0.9754465856031821,
+          1.0442881183230939
+        ]
+      },
+      "queries_total": 320,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 2.38722925,
+        "guarded": 4.85575,
+        "unchecked": 2.2829375
+      },
+      "timing_ms": {
+        "baseline": [
+          2.2326875,
+          2.26995825,
+          2.307573,
+          2.38722925,
+          2.23983325,
+          2.63059375,
+          2.567875,
+          2.59192725,
+          2.530198
+        ],
+        "guarded": [
+          4.85575,
+          4.6914585,
+          4.72186475,
+          4.69623975,
+          4.81253125,
+          4.94940625,
+          5.1601145,
+          5.2511355,
+          5.035875
+        ],
+        "unchecked": [
+          2.200427,
+          2.26659375,
+          2.2829375,
+          2.25121875,
+          2.33903125,
+          2.2190105,
+          2.49095825,
+          2.50833325,
+          2.468073
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 272
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.006004449034951902,
+      "max_score_discrepancy": 5.4836273193359375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.0136892708333334,
+          2.068233693413587,
+          2.123012977421397
+        ],
+        "unchecked": [
+          0.9694648739714714,
+          1.0059128926470986,
+          1.0380499566536627
+        ]
+      },
+      "queries_total": 320,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 2.3299375,
+        "guarded": 4.821979,
+        "unchecked": 2.33360425
+      },
+      "timing_ms": {
+        "baseline": [
+          2.3299375,
+          2.3060625,
+          2.31597925,
+          2.301771,
+          2.35691675,
+          2.4,
+          2.307,
+          2.3695,
+          2.35190625
+        ],
+        "guarded": [
+          4.7781665,
+          4.809552,
+          4.76471875,
+          4.82046875,
+          4.821979,
+          4.83285425,
+          4.8838855,
+          5.03047925,
+          4.86429175
+        ],
+        "unchecked": [
+          2.35383325,
+          2.319698,
+          2.301198,
+          2.3242395,
+          2.284948,
+          2.33360425,
+          2.39478125,
+          2.39964575,
+          2.35717725
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 3,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0007894359597498206,
+      "max_score_discrepancy": 1.430511474609375e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.349416293171632,
+          1.6767198887722576,
+          1.983683769633508
+        ],
+        "unchecked": [
+          0.935297982240324,
+          0.999108578171495,
+          1.9048858638743458
+        ]
+      },
+      "queries_total": 10,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.11741675,
+        "guarded": 0.196875,
+        "unchecked": 0.11653125
+      },
+      "timing_ms": {
+        "baseline": [
+          0.119375,
+          0.12976025,
+          0.11815625,
+          0.11640625,
+          0.116927,
+          0.116948,
+          0.11741675,
+          0.1159375,
+          0.11853125
+        ],
+        "guarded": [
+          0.23680225,
+          0.217854,
+          0.18817725,
+          0.18542725,
+          0.2255,
+          0.1858855,
+          0.196875,
+          0.21625,
+          0.159948
+        ],
+        "unchecked": [
+          0.22739575,
+          0.1213645,
+          0.11584375,
+          0.11653125,
+          0.1152395,
+          0.11684375,
+          0.1191355,
+          0.11620825,
+          0.11645825
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 6,
+      "valid_rows": 6
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0007894359597498206,
+      "max_score_discrepancy": 1.430511474609375e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9463354130796164,
+          2.1139547651297175,
+          2.38245366575809
+        ],
+        "unchecked": [
+          0.9624357798256026,
+          0.9900035578144853,
+          1.0095049293898215
+        ]
+      },
+      "queries_total": 10,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.120979,
+        "guarded": 0.255896,
+        "unchecked": 0.118396
+      },
+      "timing_ms": {
+        "baseline": [
+          0.12120825,
+          0.120979,
+          0.11804175,
+          0.11728125,
+          0.11754175,
+          0.118052,
+          0.12617725,
+          0.12296875,
+          0.124771
+        ],
+        "guarded": [
+          0.247698,
+          0.2625625,
+          0.281229,
+          0.2591875,
+          0.2512395,
+          0.24645825,
+          0.24558325,
+          0.255896,
+          0.26376025
+        ],
+        "unchecked": [
+          0.1179375,
+          0.119073,
+          0.1172605,
+          0.118396,
+          0.116625,
+          0.11803125,
+          0.1214375,
+          0.1217395,
+          0.12296875
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.003617256198310158,
+      "max_score_discrepancy": 6.67572021484375e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.5811073197578427,
+          1.9308988956355189,
+          1.9935166143319116
+        ],
+        "unchecked": [
+          0.8963419862260076,
+          0.9963748897079591,
+          1.155630688100706
+        ]
+      },
+      "queries_total": 80,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.73815625,
+        "guarded": 1.3292395,
+        "unchecked": 0.7247395
+      },
+      "timing_ms": {
+        "baseline": [
+          0.6651875,
+          0.66866675,
+          0.66678125,
+          0.7701145,
+          0.74733325,
+          0.73815625,
+          0.76684375,
+          0.69480225,
+          0.752448
+        ],
+        "guarded": [
+          1.30204175,
+          1.0891145,
+          1.3292395,
+          1.49347925,
+          1.21129175,
+          1.16710425,
+          1.48069775,
+          1.3846875,
+          1.4509375
+        ],
+        "unchecked": [
+          0.65397925,
+          0.65059375,
+          0.7247395,
+          0.76732275,
+          0.77270825,
+          0.7137085,
+          0.68735425,
+          0.76803125,
+          0.869552
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 3,
+      "valid_rows": 70
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.003617256198310158,
+      "max_score_discrepancy": 6.67572021484375e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.0001560363162847,
+          2.180157052200614,
+          2.487221981981982
+        ],
+        "unchecked": [
+          0.869645517257274,
+          0.9570047650176391,
+          1.0477924718461065
+        ]
+      },
+      "queries_total": 80,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.740396,
+        "guarded": 1.65089575,
+        "unchecked": 0.7085625
+      },
+      "timing_ms": {
+        "baseline": [
+          0.81152075,
+          0.69375,
+          0.688854,
+          0.8030105,
+          0.76328125,
+          0.69595825,
+          0.80269775,
+          0.71315625,
+          0.740396
+        ],
+        "guarded": [
+          1.6645415,
+          1.72551025,
+          1.65089575,
+          1.83795825,
+          1.664073,
+          1.60420825,
+          1.60552075,
+          1.49603125,
+          1.601427
+        ],
+        "unchecked": [
+          0.75534375,
+          0.68608325,
+          0.7070625,
+          0.741625,
+          0.7298645,
+          0.69398975,
+          0.6980625,
+          0.74723975,
+          0.7085625
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 3,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0050948164897540865,
+      "max_score_discrepancy": 9.5367431640625e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.930325107520346,
+          2.072139887570614,
+          2.0970159084401514
+        ],
+        "unchecked": [
+          0.9404926628735603,
+          0.9898731644555232,
+          1.0505308164725744
+        ]
+      },
+      "queries_total": 320,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 2.2990105,
+        "guarded": 4.7982395,
+        "unchecked": 2.322396
+      },
+      "timing_ms": {
+        "baseline": [
+          2.273573,
+          2.26253125,
+          2.2990105,
+          2.268625,
+          2.517198,
+          2.39154175,
+          2.35696875,
+          2.296302,
+          2.3610625
+        ],
+        "guarded": [
+          4.76771875,
+          4.68828125,
+          4.8145105,
+          4.7370105,
+          4.8590105,
+          4.8801355,
+          4.81304175,
+          4.7982395,
+          4.78853125
+        ],
+        "unchecked": [
+          2.3884585,
+          2.33375,
+          2.26603125,
+          2.27515625,
+          2.36740625,
+          2.367323,
+          2.322396,
+          2.2987915,
+          2.28421875
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 1,
+      "valid_batches": 0,
+      "valid_rows": 252
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0050948164897540865,
+      "max_score_discrepancy": 9.5367431640625e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.022942531383959,
+          2.0782570448565942,
+          2.22244992078852
+        ],
+        "unchecked": [
+          0.9756721334256167,
+          0.9991479383199823,
+          1.283572704546306
+        ]
+      },
+      "queries_total": 320,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 2.3894895,
+        "guarded": 5.023323,
+        "unchecked": 2.3783645
+      },
+      "timing_ms": {
+        "baseline": [
+          2.3894895,
+          2.356698,
+          2.43920825,
+          2.40440625,
+          2.34241675,
+          2.53033325,
+          2.4179165,
+          2.38503125,
+          2.367573
+        ],
+        "guarded": [
+          5.31052075,
+          4.9562395,
+          5.0558645,
+          5.023323,
+          4.848302,
+          5.11871875,
+          5.025052,
+          4.9001875,
+          4.945302
+        ],
+        "unchecked": [
+          3.0670835,
+          2.3243645,
+          2.45553125,
+          2.37502075,
+          2.447448,
+          2.52817725,
+          2.35909375,
+          2.3731145,
+          2.3783645
+        ]
+      },
+      "unchecked_membership_changes": 1,
+      "unchecked_rank_changes": 23,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.00424374450218426,
+      "max_score_discrepancy": 3.814697265625e-06,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.0734947194271687,
+          2.1314737423991157,
+          2.338809265426786
+        ],
+        "unchecked": [
+          0.9818183772165503,
+          1.0058561842359515,
+          1.0268332461457983
+        ]
+      },
+      "queries_total": 10,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.113854,
+        "guarded": 0.24098975,
+        "unchecked": 0.11452075
+      },
+      "timing_ms": {
+        "baseline": [
+          0.1137395,
+          0.1142395,
+          0.1141875,
+          0.1163125,
+          0.11510425,
+          0.1130625,
+          0.11357275,
+          0.113854,
+          0.1133335
+        ],
+        "guarded": [
+          0.23940625,
+          0.236875,
+          0.23798975,
+          0.25188525,
+          0.2406145,
+          0.24098975,
+          0.265625,
+          0.2466665,
+          0.25695825
+        ],
+        "unchecked": [
+          0.1167915,
+          0.11253125,
+          0.1136875,
+          0.11419775,
+          0.116302,
+          0.112948,
+          0.1147085,
+          0.11452075,
+          0.115625
+        ]
+      },
+      "unchecked_membership_changes": 10,
+      "unchecked_rank_changes": 10,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.00424374450218426,
+      "max_score_discrepancy": 3.814697265625e-06,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.4674446499734177,
+          2.0955207468879666,
+          2.5151415950834557
+        ],
+        "unchecked": [
+          0.6622934397202072,
+          0.9954533297673175,
+          1.0101430429128737
+        ]
+      },
+      "queries_total": 10,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.12015625,
+        "guarded": 0.25251025,
+        "unchecked": 0.11717725
+      },
+      "timing_ms": {
+        "baseline": [
+          0.12015625,
+          0.12134375,
+          0.17069775,
+          0.11745825,
+          0.11684375,
+          0.12170825,
+          0.1205,
+          0.114552,
+          0.11534375
+        ],
+        "guarded": [
+          0.251323,
+          0.25139575,
+          0.2504895,
+          0.2757395,
+          0.2493645,
+          0.2541145,
+          0.25251025,
+          0.2881145,
+          0.26527075
+        ],
+        "unchecked": [
+          0.121375,
+          0.11928125,
+          0.113052,
+          0.11717725,
+          0.1163125,
+          0.12091675,
+          0.119698,
+          0.115698,
+          0.1154585
+        ]
+      },
+      "unchecked_membership_changes": 10,
+      "unchecked_rank_changes": 10,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.03169686588100105,
+      "max_score_discrepancy": 2.86102294921875e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.721998607393911,
+          2.048257275878966,
+          3.3070639960348416
+        ],
+        "unchecked": [
+          0.5096940247159149,
+          0.9362271294984053,
+          1.227030694862378
+        ]
+      },
+      "queries_total": 80,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.7059585,
+        "guarded": 1.54521875,
+        "unchecked": 0.6609375
+      },
+      "timing_ms": {
+        "baseline": [
+          0.7059585,
+          0.651021,
+          0.705,
+          1.28745825,
+          1.27528125,
+          1.02845825,
+          1.27494775,
+          0.6014375,
+          0.67621875
+        ],
+        "guarded": [
+          1.36611475,
+          1.3334585,
+          1.54521875,
+          3.016927,
+          2.5680625,
+          3.40117725,
+          2.19545825,
+          1.45363525,
+          1.3201145
+        ],
+        "unchecked": [
+          0.6609375,
+          0.79882275,
+          0.598354,
+          1.08028125,
+          1.24125,
+          1.1556875,
+          0.64983325,
+          0.59625,
+          0.57621875
+        ]
+      },
+      "unchecked_membership_changes": 80,
+      "unchecked_rank_changes": 80,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.03169686588100105,
+      "max_score_discrepancy": 2.86102294921875e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.942016268165126,
+          2.3458237418885965,
+          2.676910779168349
+        ],
+        "unchecked": [
+          0.8424413605118414,
+          1.011455630023048,
+          1.1068298125983502
+        ]
+      },
+      "queries_total": 80,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 0.627,
+        "guarded": 1.4695625,
+        "unchecked": 0.63294775
+      },
+      "timing_ms": {
+        "baseline": [
+          0.70992725,
+          0.62305225,
+          0.739604,
+          0.7256145,
+          0.599927,
+          0.61469775,
+          0.65534375,
+          0.627,
+          0.61925
+        ],
+        "guarded": [
+          1.67567725,
+          1.4695625,
+          1.436323,
+          1.44983325,
+          1.407323,
+          1.603604,
+          1.496271,
+          1.4156355,
+          1.657677
+        ],
+        "unchecked": [
+          0.63294775,
+          0.67070825,
+          0.623073,
+          0.61514575,
+          0.636396,
+          0.6217395,
+          0.725354,
+          0.64552075,
+          0.6031875
+        ]
+      },
+      "unchecked_membership_changes": 80,
+      "unchecked_rank_changes": 80,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.03600114859846906,
+      "max_score_discrepancy": 3.24249267578125e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9975561416729464,
+          2.0645898752284833,
+          2.1216898354307845
+        ],
+        "unchecked": [
+          0.9229469895494586,
+          0.9968501998561705,
+          1.0489708336644679
+        ]
+      },
+      "queries_total": 320,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 1.9600625,
+        "guarded": 4.05917725,
+        "unchecked": 1.91235425
+      },
+      "timing_ms": {
+        "baseline": [
+          1.9795625,
+          1.9776875,
+          1.96609375,
+          1.936875,
+          1.9600625,
+          1.92654175,
+          1.9905,
+          1.88834375,
+          1.86853125
+        ],
+        "guarded": [
+          4.030125,
+          4.06791675,
+          4.05917725,
+          4.109448,
+          4.12395825,
+          4.068802,
+          3.9761355,
+          3.980698,
+          3.854625
+        ],
+        "unchecked": [
+          1.82703125,
+          1.8885625,
+          2.062375,
+          2.0185625,
+          1.90769775,
+          1.924,
+          1.91235425,
+          1.94685425,
+          1.86264575
+        ]
+      },
+      "unchecked_membership_changes": 320,
+      "unchecked_rank_changes": 320,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.03600114859846906,
+      "max_score_discrepancy": 3.24249267578125e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          2.0106802344800117,
+          2.0640706784883354,
+          2.1622840152383316
+        ],
+        "unchecked": [
+          0.9479394731820688,
+          0.9907568097693695,
+          1.0335245584675126
+        ]
+      },
+      "queries_total": 320,
+      "store": 4096,
+      "timing_median_ms": {
+        "baseline": 1.963323,
+        "guarded": 4.024552,
+        "unchecked": 1.94792725
+      },
+      "timing_ms": {
+        "baseline": [
+          2.0179375,
+          1.98498975,
+          1.9755625,
+          1.92334375,
+          1.963323,
+          1.95085425,
+          1.874646,
+          1.9540625,
+          1.987875
+        ],
+        "guarded": [
+          4.363354,
+          4.09019775,
+          4.1612605,
+          4.024552,
+          3.94761475,
+          4.02240625,
+          3.98670825,
+          4.0034375,
+          4.1031145
+        ],
+        "unchecked": [
+          1.9136875,
+          1.95782275,
+          1.957302,
+          1.987823,
+          1.94792725,
+          1.84929175,
+          1.89707275,
+          1.96644775,
+          1.9252395
+        ]
+      },
+      "unchecked_membership_changes": 320,
+      "unchecked_rank_changes": 320,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0010266152484964956,
+      "max_score_discrepancy": 9.5367431640625e-07,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          0.929596912319697,
+          1.0769332803985086,
+          1.507190731913353
+        ],
+        "unchecked": [
+          0.9394904670622432,
+          0.9830549264907791,
+          1.0610264888266079
+        ]
+      },
+      "queries_total": 10,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 0.52616675,
+        "guarded": 0.58253125,
+        "unchecked": 0.52621875
+      },
+      "timing_ms": {
+        "baseline": [
+          0.51594775,
+          0.4788855,
+          0.54091675,
+          0.516604,
+          0.56327075,
+          0.528729,
+          0.51790625,
+          0.53759375,
+          0.52616675
+        ],
+        "guarded": [
+          0.5165105,
+          0.59404175,
+          0.58253125,
+          0.6485415,
+          0.52361475,
+          0.6526355,
+          0.7805835,
+          0.5468855,
+          0.55664575
+        ],
+        "unchecked": [
+          0.494552,
+          0.47077075,
+          0.573927,
+          0.486854,
+          0.5291875,
+          0.5330625,
+          0.5259375,
+          0.52621875,
+          0.55194775
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 8,
+      "valid_rows": 8
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0010266152484964956,
+      "max_score_discrepancy": 9.5367431640625e-07,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.694415454923141,
+          1.9706296555190659,
+          2.1718018015397167
+        ],
+        "unchecked": [
+          0.8761855781221047,
+          0.975616547160051,
+          1.0743359681048557
+        ]
+      },
+      "queries_total": 10,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 0.5324895,
+        "guarded": 1.0700625,
+        "unchecked": 0.5426145
+      },
+      "timing_ms": {
+        "baseline": [
+          0.53733325,
+          0.60175,
+          0.518198,
+          0.5156145,
+          0.5671355,
+          0.484479,
+          0.51179175,
+          0.61929175,
+          0.5324895
+        ],
+        "guarded": [
+          1.053646,
+          1.0196145,
+          1.0700625,
+          1.1198125,
+          1.115302,
+          1.0176355,
+          1.008552,
+          1.11575,
+          1.11953125
+        ],
+        "unchecked": [
+          0.51430225,
+          0.56759375,
+          0.55671875,
+          0.47758325,
+          0.5693645,
+          0.47596875,
+          0.4993125,
+          0.5426145,
+          0.5704375
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.006326874097721378,
+      "max_score_discrepancy": 5.7220458984375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9936686936310082,
+          2.04932434749765,
+          2.111268858635972
+        ],
+        "unchecked": [
+          0.9667776126110149,
+          0.9785554140539888,
+          1.0880665003087415
+        ]
+      },
+      "queries_total": 80,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 3.40413525,
+        "guarded": 6.97617725,
+        "unchecked": 3.3935
+      },
+      "timing_ms": {
+        "baseline": [
+          3.4908645,
+          3.339854,
+          3.40413525,
+          3.2957085,
+          3.2041355,
+          3.4279165,
+          3.54713525,
+          3.6038335,
+          3.34439575
+        ],
+        "guarded": [
+          6.98695825,
+          6.726177,
+          6.97617725,
+          6.84325,
+          6.7647915,
+          7.05263525,
+          7.0718125,
+          7.296875,
+          6.9527395
+        ],
+        "unchecked": [
+          3.55283325,
+          3.25053125,
+          3.29104175,
+          3.381073,
+          3.4863125,
+          3.35440625,
+          3.46947925,
+          3.492125,
+          3.3935
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 58
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.006326874097721378,
+      "max_score_discrepancy": 5.7220458984375e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.782400861427508,
+          1.986163964076116,
+          2.029882425756451
+        ],
+        "unchecked": [
+          0.930773656601091,
+          0.9818251460734276,
+          1.016215184280522
+        ]
+      },
+      "queries_total": 80,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 3.49609375,
+        "guarded": 6.94908325,
+        "unchecked": 3.491927
+      },
+      "timing_ms": {
+        "baseline": [
+          3.567448,
+          3.41939575,
+          3.43620825,
+          3.58666675,
+          3.49609375,
+          3.45365625,
+          3.48467725,
+          3.590573,
+          3.92929175
+        ],
+        "guarded": [
+          7.2415,
+          6.85127075,
+          6.9288855,
+          7.12370825,
+          6.9176875,
+          6.85583325,
+          6.94908325,
+          7.02265625,
+          7.003573
+        ],
+        "unchecked": [
+          3.49259375,
+          3.453875,
+          3.491927,
+          3.42421875,
+          3.5168645,
+          3.3825,
+          3.42134375,
+          3.52548975,
+          3.65728125
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 2,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.006324439868215472,
+      "max_score_discrepancy": 5.9604644775390625e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.8400257041685018,
+          2.0094688307966337,
+          2.4426078981151456
+        ],
+        "unchecked": [
+          0.9344355401923236,
+          1.0082099516084164,
+          1.1195782632220255
+        ]
+      },
+      "queries_total": 320,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 10.22259375,
+        "guarded": 20.911052,
+        "unchecked": 10.2876875
+      },
+      "timing_ms": {
+        "baseline": [
+          11.6018125,
+          10.0248855,
+          9.831802,
+          10.01401025,
+          10.36194775,
+          10.14071875,
+          10.22259375,
+          10.4543645,
+          11.9754895
+        ],
+        "guarded": [
+          25.19947925,
+          24.4868645,
+          20.911052,
+          19.473073,
+          20.43353125,
+          20.37745825,
+          20.32332275,
+          22.101198,
+          22.0352085
+        ],
+        "unchecked": [
+          12.199802,
+          10.2876875,
+          10.15675,
+          9.44429175,
+          9.9665415,
+          9.94391675,
+          10.30652075,
+          11.70447925,
+          11.190323
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 263
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.006324439868215472,
+      "max_score_discrepancy": 5.9604644775390625e-06,
+      "mode": "continuous",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9573613484387922,
+          1.9962236591860023,
+          2.5240231678770777
+        ],
+        "unchecked": [
+          0.9719702948539316,
+          0.9874094098187557,
+          1.1508773062841366
+        ]
+      },
+      "queries_total": 320,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 10.26953125,
+        "guarded": 20.50028125,
+        "unchecked": 10.11195825
+      },
+      "timing_ms": {
+        "baseline": [
+          10.35946875,
+          10.413125,
+          10.3502605,
+          10.21398975,
+          10.22960425,
+          10.23996875,
+          10.0570625,
+          10.27110425,
+          10.26953125
+        ],
+        "guarded": [
+          20.5062915,
+          26.28296875,
+          20.93083325,
+          19.99246875,
+          20.18335425,
+          20.53478125,
+          20.46078125,
+          20.336302,
+          20.50028125
+        ],
+        "unchecked": [
+          10.09233325,
+          11.98422925,
+          10.06014575,
+          9.9495,
+          10.12772925,
+          10.1110415,
+          10.12930225,
+          10.11195825,
+          10.2068125
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 1,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0007713568473104221,
+      "max_score_discrepancy": 1.430511474609375e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.0571099748436605,
+          1.3225830125130695,
+          1.9325719528480705
+        ],
+        "unchecked": [
+          0.9112511429086995,
+          0.9863410816369034,
+          1.1231062032889234
+        ]
+      },
+      "queries_total": 10,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 0.5623125,
+        "guarded": 0.72871875,
+        "unchecked": 0.55954175
+      },
+      "timing_ms": {
+        "baseline": [
+          0.5623125,
+          0.5353645,
+          0.59497925,
+          0.5695415,
+          0.548375,
+          0.5791145,
+          0.517677,
+          0.57883325,
+          0.53297925
+        ],
+        "guarded": [
+          0.69225,
+          0.7229375,
+          0.6289585,
+          0.72871875,
+          0.87829175,
+          0.765927,
+          0.917625,
+          0.70760425,
+          1.03002075
+        ],
+        "unchecked": [
+          0.52975,
+          0.528052,
+          0.5970625,
+          0.5767395,
+          0.5731145,
+          0.52771875,
+          0.58140625,
+          0.55954175,
+          0.490552
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 8,
+      "valid_rows": 8
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0007713568473104221,
+      "max_score_discrepancy": 1.430511474609375e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.7620570460321945,
+          2.027391936549901,
+          2.2357987473440906
+        ],
+        "unchecked": [
+          0.8354355643415231,
+          0.9400738998706157,
+          1.1677000838556117
+        ]
+      },
+      "queries_total": 10,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 0.5683855,
+        "guarded": 1.16989575,
+        "unchecked": 0.556677
+      },
+      "timing_ms": {
+        "baseline": [
+          0.55454175,
+          0.5683855,
+          0.5870105,
+          0.567375,
+          0.6639375,
+          0.63138525,
+          0.5610835,
+          0.566323,
+          0.6469375
+        ],
+        "guarded": [
+          1.23984375,
+          1.20057275,
+          1.1970105,
+          1.1502915,
+          1.16989575,
+          1.13578125,
+          1.165052,
+          1.0891875,
+          1.238698
+        ],
+        "unchecked": [
+          0.58661475,
+          0.50216675,
+          0.55183325,
+          0.56347925,
+          0.554677,
+          0.65584375,
+          0.65517725,
+          0.52920825,
+          0.556677
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 0,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.0043153959505253855,
+      "max_score_discrepancy": 7.62939453125e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.25730664641466,
+          1.5583777208196015,
+          2.041649323575976
+        ],
+        "unchecked": [
+          0.8419877019852529,
+          0.9808979535006932,
+          1.0181204996474422
+        ]
+      },
+      "queries_total": 80,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 3.87120825,
+        "guarded": 5.850927,
+        "unchecked": 3.82534375
+      },
+      "timing_ms": {
+        "baseline": [
+          3.7226145,
+          3.87120825,
+          3.82678125,
+          3.92459375,
+          3.768177,
+          4.6709165,
+          4.024177,
+          3.835948,
+          3.969354
+        ],
+        "guarded": [
+          5.8012395,
+          5.8184375,
+          4.8114375,
+          6.77417725,
+          6.76590625,
+          7.8010625,
+          8.21595825,
+          5.850927,
+          5.82645825
+        ],
+        "unchecked": [
+          3.7894375,
+          3.79726025,
+          3.8852915,
+          3.724573,
+          3.83645825,
+          3.93285425,
+          3.82534375,
+          3.89154175,
+          3.61110425
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 1,
+      "valid_batches": 3,
+      "valid_rows": 60
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.0043153959505253855,
+      "max_score_discrepancy": 7.62939453125e-06,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.918486036301091,
+          2.0227137231978305,
+          2.1362694562603397
+        ],
+        "unchecked": [
+          0.9254741320780339,
+          0.9875896115791885,
+          1.0733211564543501
+        ]
+      },
+      "queries_total": 80,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 3.90945825,
+        "guarded": 7.89077075,
+        "unchecked": 3.8511875
+      },
+      "timing_ms": {
+        "baseline": [
+          3.77960425,
+          3.90945825,
+          4.1424375,
+          3.749979,
+          3.84015625,
+          3.95753125,
+          4.01390625,
+          3.96795825,
+          3.84909375
+        ],
+        "guarded": [
+          7.701677,
+          8.35165625,
+          7.9472085,
+          7.79240625,
+          8.05461475,
+          7.89077075,
+          7.86519775,
+          7.89446875,
+          7.78561475
+        ],
+        "unchecked": [
+          3.7094895,
+          4.19610425,
+          3.83371875,
+          3.84325,
+          3.8511875,
+          3.90841675,
+          3.8885625,
+          3.9826665,
+          3.7135625
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 5,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.005894702191886401,
+      "max_score_discrepancy": 1.0967254638671875e-05,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9205812526242527,
+          2.008716539786501,
+          2.0816097806493903
+        ],
+        "unchecked": [
+          0.9438472095203584,
+          0.9892784660157603,
+          0.999247005283011
+        ]
+      },
+      "queries_total": 320,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 10.3605625,
+        "guarded": 20.869396,
+        "unchecked": 10.17664575
+      },
+      "timing_ms": {
+        "baseline": [
+          10.166646,
+          10.2869375,
+          10.55395825,
+          10.3605625,
+          10.8661875,
+          10.2518125,
+          10.41673975,
+          10.22225,
+          10.6096145
+        ],
+        "guarded": [
+          21.16298975,
+          20.6635415,
+          21.26215625,
+          20.6604375,
+          20.869396,
+          21.05940625,
+          20.8763125,
+          20.73621875,
+          20.4105
+        ],
+        "unchecked": [
+          10.14659375,
+          10.17664575,
+          10.4120625,
+          10.327354,
+          10.25602075,
+          10.174271,
+          10.408896,
+          10.09716675,
+          10.1717605
+        ]
+      },
+      "unchecked_membership_changes": 0,
+      "unchecked_rank_changes": 2,
+      "valid_batches": 0,
+      "valid_rows": 247
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.005894702191886401,
+      "max_score_discrepancy": 1.0967254638671875e-05,
+      "mode": "quantized",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.8358267224884242,
+          1.9791782956471686,
+          2.037297986706498
+        ],
+        "unchecked": [
+          0.8876285202080791,
+          0.9871002485742496,
+          1.004304072295423
+        ]
+      },
+      "queries_total": 320,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 10.40958325,
+        "guarded": 20.257698,
+        "unchecked": 9.884573
+      },
+      "timing_ms": {
+        "baseline": [
+          10.5670625,
+          10.40958325,
+          10.42392725,
+          10.45283325,
+          11.034646,
+          9.98991675,
+          9.75508325,
+          9.70142725,
+          9.91470825
+        ],
+        "guarded": [
+          20.789323,
+          20.6577395,
+          21.236646,
+          21.16467725,
+          20.257698,
+          19.68340625,
+          19.624875,
+          19.20085425,
+          19.257521
+        ],
+        "unchecked": [
+          10.24265625,
+          10.15342725,
+          10.421573,
+          10.497823,
+          9.7946665,
+          9.884573,
+          9.75969775,
+          9.57628125,
+          9.49296875
+        ]
+      },
+      "unchecked_membership_changes": 1,
+      "unchecked_rank_changes": 34,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 8,
+      "largest_certified_error_fraction": 0.004221961515255919,
+      "max_score_discrepancy": 3.814697265625e-06,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.8632814623610598,
+          1.9790710912525078,
+          2.0949797737401443
+        ],
+        "unchecked": [
+          0.9220355054522468,
+          0.9514601306648147,
+          1.08417997171873
+        ]
+      },
+      "queries_total": 10,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 0.528802,
+        "guarded": 1.06748975,
+        "unchecked": 0.5140415
+      },
+      "timing_ms": {
+        "baseline": [
+          0.4861875,
+          0.5469375,
+          0.5191145,
+          0.51177075,
+          0.557698,
+          0.50586475,
+          0.528802,
+          0.59321875,
+          0.5470835
+        ],
+        "guarded": [
+          0.9811145,
+          1.145823,
+          1.0273645,
+          1.06748975,
+          1.10209375,
+          1.0336145,
+          1.032052,
+          1.1053335,
+          1.06884375
+        ],
+        "unchecked": [
+          0.52711475,
+          0.5140415,
+          0.49391675,
+          0.490177,
+          0.54596875,
+          0.533323,
+          0.495052,
+          0.54696875,
+          0.506323
+        ]
+      },
+      "unchecked_membership_changes": 10,
+      "unchecked_rank_changes": 10,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 1,
+      "k": 64,
+      "largest_certified_error_fraction": 0.004221961515255919,
+      "max_score_discrepancy": 3.814697265625e-06,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9943833965632674,
+          2.0611682125846076,
+          2.133893459904104
+        ],
+        "unchecked": [
+          0.9122780629323812,
+          0.9779801121436457,
+          1.115077752808989
+        ]
+      },
+      "queries_total": 10,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 0.52708325,
+        "guarded": 1.0754375,
+        "unchecked": 0.53921875
+      },
+      "timing_ms": {
+        "baseline": [
+          0.498625,
+          0.49530225,
+          0.48671875,
+          0.52972925,
+          0.5675415,
+          0.51253125,
+          0.560125,
+          0.53002075,
+          0.52708325
+        ],
+        "guarded": [
+          1.02775,
+          1.01758325,
+          0.991302,
+          1.1211875,
+          1.19111475,
+          1.071104,
+          1.117104,
+          1.0754375,
+          1.1247395
+        ],
+        "unchecked": [
+          0.54025,
+          0.48439575,
+          0.54272925,
+          0.50179175,
+          0.54740625,
+          0.55744775,
+          0.51098975,
+          0.53921875,
+          0.49864575
+        ]
+      },
+      "unchecked_membership_changes": 10,
+      "unchecked_rank_changes": 10,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 8,
+      "largest_certified_error_fraction": 0.02953001109552454,
+      "max_score_discrepancy": 2.6702880859375e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.953032207966398,
+          2.014709225337562,
+          2.0938783960262914
+        ],
+        "unchecked": [
+          0.9686220470266108,
+          0.980999772246217,
+          1.0220118877550906
+        ]
+      },
+      "queries_total": 80,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 3.46888525,
+        "guarded": 6.98376025,
+        "unchecked": 3.431604
+      },
+      "timing_ms": {
+        "baseline": [
+          3.33532275,
+          3.46888525,
+          3.5147605,
+          3.4266875,
+          3.40140625,
+          3.46528125,
+          3.5414375,
+          3.47853125,
+          3.48473975
+        ],
+        "guarded": [
+          6.98376025,
+          6.88584375,
+          6.88839575,
+          7.0272605,
+          7.0249165,
+          7.10017725,
+          6.9165415,
+          7.008229,
+          6.8417395
+        ],
+        "unchecked": [
+          3.4087395,
+          3.381698,
+          3.44797925,
+          3.348625,
+          3.45946875,
+          3.45835425,
+          3.431604,
+          3.479771,
+          3.37539575
+        ]
+      },
+      "unchecked_membership_changes": 80,
+      "unchecked_rank_changes": 80,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 8,
+      "k": 64,
+      "largest_certified_error_fraction": 0.02953001109552454,
+      "max_score_discrepancy": 2.6702880859375e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9052952657304252,
+          2.0003713921251807,
+          2.0437696056270056
+        ],
+        "unchecked": [
+          0.9472887289335539,
+          0.9723438713771465,
+          1.0493762613843813
+        ]
+      },
+      "queries_total": 80,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 3.51533325,
+        "guarded": 7.05180225,
+        "unchecked": 3.4331145
+      },
+      "timing_ms": {
+        "baseline": [
+          3.4948645,
+          3.51932275,
+          3.51533325,
+          3.50633325,
+          3.48939575,
+          3.5574895,
+          3.6746875,
+          3.59307275,
+          3.46254175
+        ],
+        "guarded": [
+          6.89603125,
+          7.05180225,
+          7.18453125,
+          7.09639575,
+          6.92848975,
+          7.05961475,
+          7.35073975,
+          6.8458645,
+          7.03361475
+        ],
+        "unchecked": [
+          3.31064575,
+          3.69309375,
+          3.5696355,
+          3.42217725,
+          3.44107275,
+          3.41804175,
+          3.48685425,
+          3.4331145,
+          3.36678125
+        ]
+      },
+      "unchecked_membership_changes": 80,
+      "unchecked_rank_changes": 80,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 8,
+      "largest_certified_error_fraction": 0.03153761097165943,
+      "max_score_discrepancy": 2.86102294921875e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9608689113632793,
+          1.991094111318237,
+          2.0447117653654128
+        ],
+        "unchecked": [
+          0.9614340855501358,
+          0.9684546353253071,
+          1.0021973447300212
+        ]
+      },
+      "queries_total": 320,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 9.744552,
+        "guarded": 19.40880225,
+        "unchecked": 9.484323
+      },
+      "timing_ms": {
+        "baseline": [
+          9.79447925,
+          9.59625,
+          9.4764375,
+          9.744552,
+          9.7425415,
+          9.83870825,
+          9.7174895,
+          9.8978335,
+          9.79691675
+        ],
+        "guarded": [
+          19.26797925,
+          19.45223975,
+          19.37658325,
+          19.40880225,
+          19.528625,
+          19.4405625,
+          19.17484375,
+          19.408354,
+          19.50658325
+        ],
+        "unchecked": [
+          9.4526355,
+          9.4594375,
+          9.4972605,
+          9.5712605,
+          9.39946875,
+          9.484323,
+          9.41094775,
+          9.5161145,
+          9.76225
+        ]
+      },
+      "unchecked_membership_changes": 320,
+      "unchecked_rank_changes": 320,
+      "valid_batches": 0,
+      "valid_rows": 0
+    },
+    {
+      "batch": 32,
+      "k": 64,
+      "largest_certified_error_fraction": 0.03153761097165943,
+      "max_score_discrepancy": 2.86102294921875e-05,
+      "mode": "top_near_ties",
+      "paired_runtime_ratio_min_median_max": {
+        "guarded": [
+          1.9748799414208622,
+          1.9870916135354146,
+          2.0176037059436824
+        ],
+        "unchecked": [
+          0.9567010309278349,
+          0.9764234942205662,
+          0.9962953000516854
+        ]
+      },
+      "queries_total": 320,
+      "store": 16384,
+      "timing_median_ms": {
+        "baseline": 9.72777075,
+        "guarded": 19.31538525,
+        "unchecked": 9.5301145
+      },
+      "timing_ms": {
+        "baseline": [
+          9.81578125,
+          9.61029175,
+          9.72777075,
+          9.781646,
+          9.610521,
+          9.6949375,
+          9.565552,
+          9.845604,
+          9.74546875
+        ],
+        "guarded": [
+          19.3849895,
+          19.38976025,
+          19.31538525,
+          19.4553855,
+          19.2918855,
+          19.264729,
+          19.14091675,
+          19.50458325,
+          19.2966145
+        ],
+        "unchecked": [
+          9.53889575,
+          9.5688855,
+          9.391729,
+          9.60794775,
+          9.490448,
+          9.46636475,
+          9.5301145,
+          9.5387915,
+          9.3235
+        ]
+      },
+      "unchecked_membership_changes": 320,
+      "unchecked_rank_changes": 320,
+      "valid_batches": 0,
+      "valid_rows": 0
+    }
+  ],
+  "environment": {
+    "arch": "arm64",
+    "numpy": "2.4.6"
+  },
+  "lock_sha256": "86afcaac711a4d8bd2a3a255e7409c79d3158dc8b4e6ae8f3472021aa2597143",
+  "primary_gate": false,
+  "protocol_sha256": "d44e5f392bc271e920955593add96ab541ff757500156adf11a12c364de15a63"
+}
