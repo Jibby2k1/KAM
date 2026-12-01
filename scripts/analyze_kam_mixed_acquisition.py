@@ -24,7 +24,7 @@ def summary(work,output):
         for arm in ARMS:
             stem = f"{arm}-{seed}"
             file = work/stem/"outcome.json"
-            hashes[stem] = file_hash(file)
+            hashes[f"ld-acquisition-{stem}"] = file_hash(file)
             row = read(file)
             assert row["protocol"]==PROTOCOL and row["manifest_sha256"]==file_hash(manifest)
             assert row["arm"]==arm and row["seed"]==seed and row["steps"]==STEPS
@@ -88,7 +88,7 @@ def summary(work,output):
     main = estimates[str(LONG_WIDTH)]["association"]["K1_minus_T1"]["right"]
     gate = main["delta"]>=.03 and main["interval"][0]>0. and sum(x>0. for x in main["by_seed"])>=2
     write_json(output,{"protocol":"kam-ld01-mixed-capability-acquisition-summary-v1",
-                       "manifest_sha256":file_hash(manifest),"outcome_hash_by_run":hashes,"gpu":next(iter(kinds)),
+                       "manifest_sha256":file_hash(manifest),"raw_sha256":hashes,"gpu":next(iter(kinds)),
                        "status":"complete","seeds":SEEDS,"corpus_separated_by_generation_seed":True,
                        "primary_passed":bool(gate),"primary":main,"reference_comparisons":estimates,
                        "skill_traces_and_endpoints":marks,"fit_profiles":times,

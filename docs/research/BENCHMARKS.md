@@ -78,6 +78,8 @@ On **341** separate archive addresses, the supplied publisher series name gave *
 
 As a follow-up on the same 341 addresses, direct catalog reading with untouched Llama resolved **30 of 30** supported alias forms in all three title orders. It chose the explicit unknown label for **zero of ten** unknown forms and the ambiguity label for **zero of four** true collision forms. [Direct catalog diagnostic](LEARNING_DYNAMICS.md#direct-catalog-reading-as-a-diagnostic)
 
+On six new income series, the calibrated semantic verifier resolved **5 of 24** supported forms and rejected all **12** unknown and all **6** ambiguous forms. Direct catalog reading resolved **19–23** supported forms, accepted **11–12** unknown forms and selected one series for **5–6** ambiguous forms, depending on order. [Fresh verifier comparison](LEARNING_DYNAMICS.md#ld12-e014--verify-shortlist-candidates-on-six-new-income-series)
+
 ## General model benchmarks
 
 | Capability | Benchmark | Metric | KAM (T-KAM-F) | Dot (T-WIDE) | Full prompt, n |

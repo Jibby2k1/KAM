@@ -41,8 +41,8 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | ID | Status | Current evidence or decision |
 |---|---|---|
 | LD00 | Passed | Repository inventory, CPU fixtures, RTX model/optimizer reload and observation parity passed for LD04. |
-| LD01 | Native threshold audit complete and mixed skills fitting | Dot reached sustained gains earlier on archived Llama traces. A matched four-skill test is running on HPG. |
-| LD02 | First panel complete | Representation spectral expansion was shared by KAM and the identical decoder. |
+| LD01 | Four-skill acquisition test complete | Learned-bank association missed the transfer gate. All four decoders learned short delayed copy and lost it under a longer context. |
+| LD02 | Stationary panel complete, four-skill causal replay queued | The stationary representation expansion was shared. The new fits supply held-out label probes and norm-matched subspace interventions. |
 | LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
 | LD04 | Conditional length transfer passed | Randomized training origins improved transfer. Moving only the position origin recovered exact-count behavior at 256 for both readers. |
 | LD05 | Span audit complete | The optimal rank-three reference retains 74–94% of linear-map energy. The active KAM value span retains 15–23%. The learning trajectory remains open. |
@@ -63,7 +63,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
 | LD04-E002 | HPG 53582093 and 53582094 | Completed. Count response fell outside the training context window. |
 | LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Complete. Both readers gained proficiency. Dot improved more on each of the three held-out streams. |
-| LD01-E003 | HPG 53614341 | Twelve registered fits on the same balanced four-skill mixture. |
+| LD01-E003 | HPG 53614341 | All 12 fits complete. Learned-bank association missed the 80-token transfer gate. |
 | LD04-E003 | HPG 53583373 and 53583374 | Complete. Both readers improved from exact posterior training and missed the 128-token advancement gate. |
 | LD08-E001 | HPG 53583941 and 53583942 | Complete. The held-out Fisher sensitivity comparison passed. |
 | LD06-E003 | HPG 53584418 and 53584419 | Complete. Last-layer reassignment missed the practical gate. Early layers were more sensitive. |
@@ -96,6 +96,9 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD12-E011 | HPG 53611621 | Complete. All canonical before-view failures were false abstentions. |
 | LD12-E012 | HPG 53612061 | Complete. Diagonal least squares reproduced dense and counted predictions. Fixed forgetting missed retention. |
 | LD12-E013 | HPG 53613393 | Complete. No calibrated matcher accepted a supported held-out alias. Lexical ranking still placed 29 of 30 distinct aliases first. |
+| LD12-E014 | HPG 53615133 | Complete. Semantic verification rejected all tested unknowns and collisions while retaining five of 24 supported forms. |
+| LD12-E015 | HPG 53615587 | Complete. Conditional reset passed recovery and retention on both fresh cohorts. |
+| LD12-E016 | HPG 53615700 | Complete. Compact exact reset counts cut state by 71.9% with small HPG CPU timing gains. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -652,8 +655,52 @@ The matched embedding outcome motivates a direct catalog reader with the same fr
 
 The joint reader recovered **30 of 30** distinct supported aliases and **341 of 341** corresponding archive pairs in every title order. It selected the correct unknown label for **zero of ten** unknown forms and the correct ambiguity label for **zero of four** collision forms. One title order returned the ambiguity label for one unknown form. This would abstain on 35 requests but misstates their category. The capability to rank the exact measure is present in the joint reader. The reliability problem is deciding whether any listed measure is entailed. [Three-order outcomes](../../results/general_benchmarks_evidence_loss/ld-fed-catalog-reader-summary.json) · [HPG run records](../../results/general_benchmarks_evidence_loss/ld-fed-query-resolution-scheduling.txt)
 
+## LD12-E014 · Verify shortlist candidates on six new income series
+
+Use the earlier ten-series corpus as calibration. Hold out six new Philadelphia Fed gross domestic income series over **60** archive addresses and **16** observation quarters. The new set separates wages from total compensation, private from total net operating surplus, and pretax from after-tax adjusted corporate profits. It includes **24** supported, **12** unknown and **6** ambiguous authored forms. The archive builder checked **180** actual before, after and sham views with an independent SQL scan. [Publisher definitions](https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/documentation/gen_doc_GDI.pdf#page=3) · [Frozen archive](../../results/general_benchmarks_evidence_loss/ld-fed-verifier-archive-manifest.json) · [Prompt and calibration manifest](../../results/general_benchmarks_evidence_loss/ld-fed-verifier-request-manifest.json)
+
+Lexical ranking shortlisted the correct title for all **24** supported forms. Apply one frozen Llama binary equivalence judgment per candidate in each numeric label order, then average the signed logit margins. Set a single margin floor on calibration, with caps of 10% for any proposal on unknowns and 25% for accepting a unique series on ambiguous requests. A request resolves when exactly one candidate clears that floor.
+
+| Method | Supported forms correct | Unknown forms accepted | Ambiguous forms accepted as unique |
+|---|---:|---:|---:|
+| Direct catalog, ascending | 23 / 24 | 12 / 12 | 6 / 6 |
+| Direct catalog, descending | 19 / 24 | 12 / 12 | 5 / 6 |
+| Direct catalog, shuffled | 21 / 24 | 11 / 12 | 6 / 6 |
+| Lexical shortlist and calibrated verifier | 5 / 24 | 0 / 12 | 0 / 6 |
+
+The verifier resolved **20 of 30** supported calibration forms and **five of 24** fresh forms. Its test decisions recover **35 of 240** known-alias archive pairs after exact execution, counting four forms per dated address. Its false-acceptance counts on the twelve unknown and six ambiguous forms describe this small cohort. Preserving high supported-alias recall while rejecting closely related quantities remains open. The verification stage processed **34,236** tokens in **10.61** batched forward seconds. Three-order catalog reading processed **42,954** in **13.61** seconds on the same L4. These figures use different presentation counts and measure the forward stage. [Per-method results](../../results/general_benchmarks_evidence_loss/ld-fed-verifier-summary.json) · [L4 job](../../results/general_benchmarks_evidence_loss/ld-fed-verifier-scheduling.txt)
+
+## LD12-E015 · Reset prior counts only after prefix evidence of change
+
+At each observed transition, compare the new label's probabilities under a recent window and the current long-running count state. Accumulate the penalized log likelihood ratio with a zero floor. A threshold crossing reinitializes the long-running counts from the recent window, with an eight-transition cooldown. Make each prediction before processing its label. Select window and threshold on 512 development episodes with one abrupt change. Freeze the **12-transition window** and **8.0 threshold** before opening the 1,024-episode repeated abrupt and repeated gradual holdouts. Keep the stationary diagonal least-squares, constant-step and discounted baselines fixed from LD12-E012. [Frozen design](../../results/general_benchmarks_evidence_loss/ld-conditional-reset-manifest.json) · [Runner](../../scripts/kam_prequential_conditional_reset.py)
+
+Conditional reset improved early post-change expected NLL by **0.039** nats on repeated abrupt changes and **0.089** on gradual changes. The paired 95% intervals for the reductions were **0.035–0.043** and **0.084–0.094**. Late loss on retained episodes increased by **0.00194 nats** for abrupt changes and stayed level on the gradual panel. It issued at least one false alarm on **three of 270** and **zero of 269** retained episodes. Both cohorts passed the recovery and retention gate. Fixed forgetting adapted faster after changes and continued to exceed the retained-loss allowance. The adaptive implementation took **76.0–77.6 ms** versus **49.3–49.6 ms** for diagonal least squares on the batched CPU replay. [Paired risk intervals and timings](../../results/general_benchmarks_evidence_loss/ld-conditional-reset-summary.json) · [HPG CPU job](../../results/general_benchmarks_evidence_loss/ld-conditional-reset-scheduling.txt)
+
+Only **198 of 1,508** abrupt changes and **174 of 2,265** gradual changes triggered an alarm in the first 16 transitions. The predictive gain averaged over repeated changes is therefore a separate metric from immediate detection. The Lean recurrence proof identifies the statistic exactly as the maximum suffix sum of observed increments since its last reset. It makes no assumption that a detected suffix corresponds to a true distribution change. [Causal threshold statistic](PrequentialCUSUM.lean)
+
+For the **256-step** replay, signed 16-bit event counts and cached row totals reduced count state from **1,024 to 288 bytes** per episode. All probabilities and decisions were bitwise identical to the reference on both 1,024-episode panels. The paired median time saving on the HPG CPU was **0.59%** on abrupt shifts and **1.62%** on gradual shifts. The byte count covers the two count tables and their compact row sums. Timing includes output allocation. [Exact compact replay and timing](../../results/general_benchmarks_evidence_loss/ld-conditional-reset-compact-summary.json) · [CPU allocation](../../results/general_benchmarks_evidence_loss/ld-conditional-reset-compact-scheduling.txt)
+
 ## LD01-E003 · Measure acquisition across a balanced capability mixture
 
 Train the original shallow decoder, a widened feed-forward control, and the fixed- and learned-key top-four banks on the same mixture of transition prediction, delayed copy, key–value association and two-table composition. Every row provides exactly one supervised target after a 48-token causal prefix. Each of 4,096 updates uses 16 episodes per skill. The widened and learned-bank arms match stored parameter counts to within 0.5%. The fixed and learned banks share initialization and training examples. Validate exact parsing and change the target using a one-token intervention in each deterministic skill. The Markov task has a prefix-only Dirichlet posterior reference.
 
 Freeze three new paired seeds and independent 512-episode panels at widths 48 and 80. Require an absolute **three-point** association advantage at width 80 over the stored-parameter control, an episode-bootstrap interval above zero and favorable direction in at least two seed pairs. Evaluate all four skills separately at 14 checkpoints, use three successive threshold passes to estimate acquisition, and retain right-censored outcomes. Report expected transition KL, sampled NLL, measured train time, peak memory, and early gate and key gradient trajectories. Keep compute and stored parameter matching as distinct conditions. [HPG runner](../../scripts/kam_mixed_capability_acquisition.py) · [Frozen task mixtures and hashes](../../results/general_benchmarks_evidence_loss/ld-mixed-capability-manifest.json)
+
+### The learned bank misses the association gate
+
+| Condition and skill | Shared decoder | Widened control | Fixed bank | Learned bank |
+|---|---:|---:|---:|---:|
+| Width 48 key–value recall | 58.59% | 56.77% | 55.08% | 53.06% |
+| Width 80 key–value recall | 43.36% | 42.58% | 40.95% | 40.82% |
+| Width 48 delayed copy | 98.83% | 99.93% | 100.00% | 99.80% |
+| Width 80 delayed copy | 11.33% | 10.16% | 10.55% | 10.55% |
+
+The learned bank's primary difference from the widened feed-forward control was **−1.76 points**, with a paired **−3.91 to +0.39-point** interval. At width 48 it gave **−3.71 points**, with a **−5.40 to −1.95-point** interval. Both intervals condition on the three seed pairs. Two-table composition stayed near the 12.5% chance rate across arms and widths. The delayed-copy failure appeared despite a maximum source distance of **19 tokens**, which fits both widths. All four readers crossed the 80% short-context copy threshold at the **1,536-update** checkpoint across all seeds. No reader reached even 40% sustained at width 80. The trained bank used **69,490** stored parameters and the widened control **69,380**. Learned-bank training steps took **14.6–16.0 seconds** on the same L4 family, compared with **10.1–10.7 seconds** for the widened control. [Matched outcomes and learning curves](../../results/general_benchmarks_evidence_loss/ld-mixed-capability-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-mixed-capability-scheduling.txt)
+
+### Delayed-copy alignment on the same inputs
+
+Evaluate all twelve fixed final checkpoints on the identical held-out delayed-copy rows. Reproduce the earlier native predictions at 48 and 80 tokens. At width 80, move all absolute position coordinates back by 32 so the query and correct input token have their training-range phases. At width 48, move the same input up by 32 as a reverse intervention. A separate control keeps the original task marker plus 47 suffix tokens. Assert with the deterministic oracle that every retained case has the same source token and target after shortening. Report exact accuracy, NLL and paired bootstrap intervals. [Position-only runner](../../scripts/audit_kam_mixed_copy_positions.py) · HPG job 53616088.
+
+## LD02-E002 · Trace and intervene on the four-skill representations
+
+Tap the last query position after attention, after the feed-forward block and after memory in both layers. Replay six locked ages from initialization through 4,096 updates on all four architectures. Measure covariance effective rank, participation ratio, covariance spectrum, linear CKA to the initialized state and the top-eight subspace overlap. Fit fixed-penalty linear probes on the independent validation rows and test on 512 separate rows per skill. The transition probe targets the exact posterior. At the final checkpoint, remove the rank-seven output probe subspace and compare with a random seven-dimensional intervention at the same L2 displacement on every input. Record the paired difference in token loss and the original prediction parity. The recovery run uses the same forward mode and log-softmax as the fit receipts, after the initial audit detected a near-tie mismatch. [Replay and matched subspaces](../../scripts/analyze_kam_mixed_representations.py) · [Pairing and causal summaries](../../scripts/summarize_kam_mixed_representations.py) · HPG job 53616038.

@@ -1,0 +1,27 @@
+{
+  "provenance": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/documentation/gen_doc_GDI.pdf#page=3",
+  "series": {
+    "YNCOMPEP": ["Nominal compensation of employees, including wages, salaries and supplements", "current-dollar employee compensation including benefits", "the compensation of workers including wage and salary supplements", "total compensation paid to employees at current prices", "nominal pay plus supplements for employees"],
+    "YNWS": ["Nominal wages and salaries, excluding supplements", "wages and salaries in current dollars", "employee pay limited to wages and salaries before adding supplements", "salary and wage income in nominal terms", "the cash wage and salary part of current-dollar compensation"],
+    "YNOS": ["Nominal net operating surplus, private enterprises and government combined", "combined net operating surplus of private and government enterprises", "total net operating surplus in current dollars", "economy-wide nominal operating surplus net of depreciation", "net operating surplus without a sector restriction, for the whole economy"],
+    "YNOSP": ["Nominal net operating surplus of private enterprises", "net operating surplus of private enterprises in current dollars", "the current-dollar operating surplus of the private sector net of depreciation", "private business net operating surplus at current prices", "nominal private-sector net operating surplus"],
+    "YNCPRFW": ["Corporate profits before tax with inventory valuation and capital consumption adjustments", "adjusted corporate profits before corporate income tax, with IVA and CCA", "pre-tax corporate earnings with inventory valuation and capital consumption adjustments", "corporate profits with IVA and CCA before subtracting taxes", "corporate earnings before taxes adjusted for inventory valuation and capital consumption"],
+    "YNCPRFATW": ["Corporate profits after tax with inventory valuation and capital consumption adjustments", "corporate profits net of income taxes with IVA and CCA", "adjusted company profits after corporate income tax, with IVA and CCA", "post-tax corporate earnings with inventory valuation and capital consumption adjustments", "corporate profits after deducting taxes, with both IVA and CCA"]
+  },
+  "ambiguous": {
+    "adjusted corporate profits with IVA and CCA, with the tax treatment unspecified": ["YNCPRFW","YNCPRFATW"],
+    "employee pay without saying whether to include supplements": ["YNCOMPEP","YNWS"],
+    "net operating surplus leaving the private-only versus all-sector scope unspecified": ["YNOS","YNOSP"],
+    "corporate income adjusted for inventory valuation and capital consumption with pre-tax or post-tax left open": ["YNCPRFW","YNCPRFATW"],
+    "the wage-and-salary or total employee compensation measure, with no choice given": ["YNCOMPEP","YNWS"],
+    "the nominal net operating surplus measure with whole-economy versus private sector left undecided": ["YNOS","YNOSP"]
+  },
+  "unknown": [
+    "employee compensation adjusted for inflation", "employer contributions to employee benefits on their own",
+    "nominal salaries excluding wages", "real wages and salaries", "nominal gross operating surplus of private enterprises",
+    "net operating surplus of government enterprises only", "net operating surplus adjusted for inflation",
+    "corporate profits before tax without inventory valuation and capital consumption adjustments",
+    "corporate profits after tax without capital consumption adjustment",
+    "corporate income taxes alone", "after-tax corporate profit margin", "corporate profits after taxes including capital gains"
+  ]
+}
