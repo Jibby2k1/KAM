@@ -170,6 +170,7 @@
         <a href="media/binding-valid-key-swap.png"><img src="media/binding-valid-key-swap.png" width="1984" height="720" loading="lazy" alt="All five seeds answer 192 of 192 with the original key. After switching the key, the full score answers zero and the same model under an exact mask answers 192. Matching record margins are positive, while unmatched record margins are negative relative to their own role."></a>
         <figcaption>Reversed-role fillers can reinforce the original answer because the full score gives them negative weight in their own role direction. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/generated_voice_frozen_stress">Frozen comparison</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/supplied_event_voice_binding">Lean derivation</a></figcaption>
       </figure>
+      <p>In a fresh matched fit, half the questions switched to a valid key with the opposite answer while every context stayed fixed. The balanced head solved 48 of 48 held-out groups in each of five seeds. The canonical-key fit solved zero. Both full scores answered malformed keys, so the validity check still matters. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/generated_voice_balanced_address">Matched training and replay</a></p>
     </section>
     <section id="order-center">
       <h2>When can one presentation recover a mirrored choice?</h2>
@@ -311,7 +312,8 @@
         </table>
         <p id="mirrored-view-reading" role="status">Both diagonals agree with the positive full mean.</p>
       </div>
-      <p>On 48 held-out FewRel pairs, the frozen reader solved 31 with explicit role wording and four views. The best retrospective two-view average solved 30. The paired interval spans a 16.7-point loss to a 12.5-point gain, so the smaller read still needs an independent test. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/role_layout_pooling">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_smollm3_role_replication">Study and replay</a></p>
+      <p>On 48 held-out FewRel pairs, the frozen reader solved 31 with explicit role wording and four views. The best retrospective two-view average solved 30. The paired interval spans a 16.7-point loss to a 12.5-point gain, which motivated a separate test with actual batches of two. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/role_layout_pooling">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_smollm3_role_replication">Study and replay</a></p>
+      <p>On 288 fresh pairs, scoring two views recovered 147, compared with 163 for four. A rule that asks for the remaining views when the first two look uncertain matched all 576 source decisions, with 6.16% fewer views. The required reduction was 20%. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_native_two_view">Independent comparison</a></p>
     </section>
     <section id="retained-mass">
       <h2>Why keeping more mass can move the output</h2>

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source": "Frozen FewRel publisher training-corpus role-reader families from the existing source commitment. The official publisher test stays sealed. This is fresh for the native reader selection and may overlap prior shallow-head studies.",
+  "families": [
+    "creation",
+    "institution",
+    "place"
+  ],
+  "newly_hashed_selection": "SHA256 of salt|pair_id. Exclude every original frozen native and smaller/larger explicit-prompt pair using their exact blind input manifests. Within each fixed family reserve first 32 for unlabeled calibration, next 96 for blind test. Keep paired opposing source order intact.",
+  "salt": "kam-native-fewrel-two-role-layout-second-independent-20261201-v1",
+  "calibration_pairs_per_family": 32,
+  "test_pairs_per_family": 96,
+  "fixed_route": "Prompt with explicit role descriptions. Run both roles while listing the earlier physical source span second in both views. This is the only first-stage policy, chosen from the previous retrospective outcome before observing new results.",
+  "reference_route": "Same wording and model, all four views in one BF16 batch, earlier or later physical span first and both roles. Order matches the frozen source reader.",
+  "diagnostic_route": "Run the fixed first two and complementary last two in separate real BF16 batches from the same frozen model. The mean of two stage means is the completed adaptive score. No padding or shape parity assumed.",
+  "calibration": "For each source pair, compute the larger of its two absolute first-two vs full-four aligned margin differences. Use the maximum of the 32 calibration pair discrepancies in each family. Under exchangeability within a fixed family the pair discrepancy exceeds this maximum with probability at most 1/33. No gold answer or parameters needed to calibrate the threshold. No guarantee for shifted inputs or the split-batch finish.",
+  "adaptive_route": "After initial two views, accept when absolute aligned margin strictly exceeds the frozen threshold for the family. Otherwise run the complementary two and use the average of both stage margins. Compare in diagnostic scores before dedicated adaptive timing. The family is known from the role prompt.",
+  "primary_metric": "Paired complete pooled exact match; each source in the opposite-order pair must be correct. Average equally over the three families. Paired 8192-draw bootstrap conditional on the three fixed families, seed 449701, resample pairs within each family. A tie is incorrect for EM and a distinct decision in agreement metrics.",
+  "adaptive_gate": {
+    "paired_lower_bound_min": -0.05,
+    "reference_source_decision_parity_min": 0.99,
+    "view_savings_min": 0.2
+  },
+  "fixed_two_gate": {
+    "paired_lower_bound_min": -0.05
+  },
+  "wall_time": "All actual diagnostic batch forwards are synchronized and interleaved in deterministic balanced rotation, and their durations are descriptive. The adaptive policy must be executed directly in a separately locked replay before any end-to-end speed claim.",
+  "disclosure": "Private scoring trace and source corpus stay local. Publish protocol, safe aggregate, hashes and positions/performance counts only."
+}

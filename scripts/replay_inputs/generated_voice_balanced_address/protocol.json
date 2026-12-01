@@ -1,0 +1,40 @@
+{
+  "protocol": "kam-generated-voice-balanced-key-training-v1",
+  "upstream_pins": {
+    "original_grammar_sha256": "5fab29e0f5efef7a800df3815acfc8de2a56a16809c83e854bed747d0f215922",
+    "source_parser_sha256": "7c370f19b85a65b29aa57b32dc59b43c11b68f15aca5f6532f616440df61f5c1",
+    "original_pilot_code_sha256": "1f846da344efde804dd546ebde458e6a78e7e0b2e49a9fece4e0c19e51179125",
+    "original_fit_sha256": "2db1881805b02d80f43fd15ad45be84213eb6be150bcd5a41011ef522ea3cc36",
+    "stress_feature_code_sha256": "32c4f67e98cc3dba28bf663b5506be3d8571a827f8db2d0eca0048b09a835bed",
+    "stress_aggregate_sha256": "703ac3f6fcf29b79341ba4b30c045527817f1b9c520150ac7056a3aa21d556c0"
+  },
+  "splits": {
+    "train": {"seed": 5238103, "repeats": 3, "units": 48,
+      "names": ["Amvorel", "Beltrin", "Cavarel", "Dalmery", "Envoril", "Farveth", "Gelvori", "Hanvorel", "Iravern", "Jelmarin", "Kolveth", "Lomiren", "Malverin", "Nevoria", "Ottaren", "Palveth"],
+      "verbs": [["recruit", "recruited", "recruited"], ["assist", "assisted", "assisted"], ["congratulate", "congratulated", "congratulated"], ["nominate", "nominated", "nominated"], ["challenge", "challenged", "challenged"], ["interview", "interviewed", "interviewed"], ["entertain", "entertained", "entertained"], ["remind", "reminded", "reminded"]],
+      "templates": [["arrival-atrium", "Upon arrival,", "beside the atrium."], ["session-terrace", "While the session continued,", "on the terrace."]]},
+    "development": {"seed": 5238131, "repeats": 3, "units": 24,
+      "names": ["Annurel", "Balvair", "Cernev", "Dorvain", "Ervonal", "Faldrev", "Geravin", "Hedvorel", "Ismeral", "Jorveth", "Kasvorel", "Lenvarel"],
+      "verbs": [["reassure", "reassured", "reassured"], ["salute", "saluted", "saluted"], ["quiz", "quizzed", "quizzed"], ["sponsor", "sponsored", "sponsored"]],
+      "templates": [["noon-gallery", "At noon,", "beneath the gallery."], ["meeting-ramp", "After the meeting,", "across the ramp."]]},
+    "transfer": {"seed": 5238167, "repeats": 4, "units": 48,
+      "names": ["Avrenel", "Bremval", "Celviron", "Dovarel", "Ethvarin", "Felvorel", "Gramver", "Hovrain", "Ilvorel", "Javarin", "Kemvorel", "Lomvarin"],
+      "verbs": [["accompany", "accompanied", "accompanied"], ["consult", "consulted", "consulted"], ["advise", "advised", "advised"], ["honor", "honored", "honored"], ["recommend", "recommended", "recommended"], ["choose", "chose", "chosen"]],
+      "templates": [["opening-landing", "Before the opening,", "near the landing."], ["afternoon-corridor", "Midafternoon,", "along the corridor."]]}
+  },
+  "paired_training_intervention": {
+    "identical_contexts": "Every exact context contains three separately addressed special records with the same verb, frame, names and voice. C0 and C1 have the same canonical direction. R has the reversed direction. The same context serves both arms. Address 0 points to C0 in both arms. Address 1 points to C1 for the canonical control and R for the balanced arm. Each arm therefore uses two distinct valid keys and exactly the same number of distinct query strings and contexts; opposite answers under a printed-key change occur only in the balanced arm.",
+    "views": "Both arms mix neutral independent names vs reversed same-name ordinary fillers and 4 vs 8 filler slots. Two of these slots are occupied by C1 and R, with C0 as the additional record. All three special records share voice. Ordinary fillers alternate active/passive in each train/dev panel. The position of the three special records is controlled by the same seeded rotation for both arms; no key spelling or record position is an input feature.",
+    "tile": "16 rows per base unit per source panel, crossing two target voices, two valid printed references, two complementary question roles, and two candidate layouts. Same reader text aside from address-1 question key and its licensed truth. Train contains 384 distinct contexts and 3072 rows for each arm, with unique prompt-choice presentations and exact voice, role, layout and answer-slot balance. Development uses only balanced references and the same four configurations, 24 units and 1536 rows.",
+    "selection": "Match original full both-SiLU 384-parameter head, input feature extractor, CPU deterministic one-thread AdamW LR 0.02, 512 update steps with batch-size 64, fixed shared initialization and exposure schedules across two arms within the five original seed values. Select checkpoint using highest development strict both-address/both-voice/role/layout macro, then lowest development BCE then earliest age. Save trace at ages 0,8,16,32,64,128,256,512. Record Q/K gradient norms before optimizer updates 0,7,15,31 and exact paired initial gradient cosine as descriptive. Open no transfer reader or truth while fitting. Seal blinded transfer scores before evaluation. No hyperparameter retuning.",
+    "seeds": [4310031, 4310051, 4310089, 4310113, 4310129]
+  },
+  "transfer_panel": {
+    "base_scope": "48 new units. All names, verb lemmas/forms, and templates are disjoint from train/dev and all earlier generated vocabularies. Query C0 and R against the same context, keeping the candidate base order and role wording fixed under the key intervention.",
+    "valid": "Four trained-count configurations (4/8 filler slots, neutral vs reversed ordinary names), six extrapolated noise configurations (16/32 filler slots with balanced, all-active, or all-passive reversed ordinary fillers), and first and last placements of all three special records for the mirrored 8-slot reversed panel. Standard position packs the three roles in middle slots.",
+    "invalid": ["missing_exact", "only_near", "duplicate_exact_two", "duplicate_exact_three", "wrong_names"],
+    "invalid_meaning": "Both queried records are structurally out of scope: each address missing, only near spelling, duplicated twice, duplicated three ways, or uniquely pointing to a record with unrelated candidate names. Test separately using raw model scores and gold-independent uniqueness/choice-membership guard. Confidence benchmark |logit|>=log(9) is uncalibrated.",
+    "control_readouts": "Evaluate older full-trained both-SiLU checkpoints separately from new training arms, with raw and exact mask versions. Apply the same printed-key guard and exact-record mask without tuning to each head. Include type-preserving exact-product-with-guard oracle as its own control. No learned retrieval selector or natural data.",
+    "primary": "New balanced minus new canonical raw full model on independent 8-slot reversed-noise strict both-address/both-voice full tile, requiring ≥90% balanced success, ≥20 pp improvement, five-seed ×48 base-unit paired percentile interval above 0, and positive effect in at least four seeds. Report per-seed strict and 16/32 out-of-fit and invalid outcomes descriptive, with matched no-retune margins. All 17 panels form 13056 sealed transfer rows. Seed/units paired bootstrap uses 5000 draws seed 8201707. A/B sign-equivariance is a symmetry check, not a scope safety test."
+  }
+}

@@ -1,0 +1,13 @@
+import BalancedAddressLoss
+
+#print axioms KAM.BalancedAddressLoss.zero_center
+#print axioms KAM.BalancedAddressLoss.center_penalty
+#print axioms KAM.BalancedAddressLoss.strict_center_penalty
+#print axioms KAM.BalancedAddressLoss.minimum_at_zero_center
+#print axioms KAM.BalancedAddressLoss.address_invariant_mean_loss_at_least_random
+#print axioms KAM.BalancedAddressLoss.address_invariant_attains_random_only_at_tie
+#print axioms KAM.BalancedAddressLoss.increasing_address_contrast_reduces_loss
+#print axioms KAM.BalancedAddressLoss.better_than_random_requires_positive_contrast
+#print axioms KAM.BalancedAddressLoss.both_addresses_correct_iff
+#print axioms KAM.BalancedAddressLoss.below_half_random_loss_forces_both_addresses
+#print axioms KAM.BalancedAddressLoss.below_random_loss_can_still_tie_one_address

@@ -1,0 +1,30 @@
+{
+  "study": "docred-training-blind-direct-evidence-review-v1",
+  "scope": "Private feasibility preparation only. No votes are requested or received by this preparer. No model, remote work, train-out split creation, or external publisher payload.",
+  "antecedent": {
+    "aggregate.json": "78d69cb4b1516178b72e741517a10ce4268c37cd48de757b478ad8fbbc30417c",
+    "census.py": "70e69db65d42555a97c3cb067fe8c2f7c9df1bfd9ea0499dfb414738412ac4c2",
+    "execution-lock.json": "a4bea4bdbf9a56edc183cc5c3409e5c4bfc0e63347eb1d5aa1771bd4a2df0a74",
+    "protocol.json": "c6a02e6e4c1e21bed4c93e7c5424775e317280ce72b2e36274147b486eecb47c",
+    "publication-manifest.json": "c75a88009e57c30834518968b0f79042c8f5ce8dd6e4bc8883dbff275186d3a3"
+  },
+  "selected_pairs": {"geographic_containment": 8, "kinship": 8, "organization_control": 4},
+  "retrieval": "Regenerate frozen same-type primary opposite-order pair witness allocation. Preserve source article, endpoint, and witness disjointness across all 20 pairs. Retain all four organization pairs. For the other two families, round-robin over sorted property IDs until quota, ranking pairs within property by SHA256 of a fixed scope salt, property and both frozen row fingerprints. Never choose by original width or reviewer response.",
+  "view": "Show the exact single annotated sentence token order with exactly the two annotated endpoint spans replaced by two equal-length visual placeholders [J] and [K]. Choose marker assignment per item and packet using separately named HMAC scopes. Show the publisher relation label and one fixed natural role gloss in the forward and reversed directions. Independently shuffle packet case order and A/B option orientation using disjoint HMAC scopes under one 32-byte private custody seed. The public-safe receipt names hashes and dimensions only. A and B see the same cases, under separate opaque IDs. Cohort, pair, article, endpoint identity, position order code and gold are absent from both reviewer files.",
+  "role_templates": {
+    "P22": "{t} is the father of {h}.",
+    "P25": "{t} is the mother of {h}.",
+    "P40": "{t} is a child of {h}.",
+    "P131": "{h} is located in the administrative territory of {t}.",
+    "P150": "{h} contains the administrative territory {t}.",
+    "P361": "{h} is part of {t}.",
+    "P527": "{h} has {t} as a part.",
+    "P749": "{t} is the parent organization of {h}.",
+    "P355": "{t} is a subsidiary of {h}.",
+    "P127": "{h} is owned by {t}.",
+    "P112": "{h} was founded by {t}."
+  },
+  "review": "Answer A, B, BOTH, or UNCLEAR using the displayed sentence alone. A/B requires the directed claim to follow from explicit wording or ordinary sentence-internal inference, with both placeholders unambiguous. A need for background entities, external fact lookup or additional document sentences makes the response UNCLEAR. No semantic judgement can be replaced by a matching keyword, typical grammar, physical order, likely type or the presumed annotation. Mark directness independently as EXPLICIT, LOCAL_INFERENCE, or INSUFFICIENT. Only EXPLICIT plus correct gold direction qualifies. Keep votes independently sealed before any final join, no adjudication by preparer.",
+  "gate": "A pair qualifies only when both independent reviewers mark both witnesses EXPLICIT and choose the originally annotated direction. Missing, BOTH, UNCLEAR, disagreement or wrong direction fails the whole pair. Advance feasibility only with at least four qualifying fixed pairs in each family. Report denominators and failures, with no substitutions or inference about generalization. The test is of this masked one-sentence interface, which differs from raw-width matching.",
+  "custody": "Private mode0600 files under mode0700 folders. Seal original raw source witnesses, article-title attribution URLs, marker/option mapping and gold in custody. Blind packets are never published. No external contact. Emit a count-only readiness receipt and hashes."
+}

@@ -1,0 +1,136 @@
+{
+  "adaptive_end_to_end_timed": false,
+  "comparisons": {
+    "adaptive": {
+      "correct_pairs": 163,
+      "gap_vs_full": 0.0,
+      "pair_em": 0.5659722222222222,
+      "paired_interval": [
+        0.0,
+        0.0
+      ],
+      "passes": false,
+      "reference_source_decision_parity": 1.0,
+      "view_savings": 0.06163194444444445
+    },
+    "fixed_two": {
+      "correct_pairs": 147,
+      "gap_vs_full": -0.05555555555555555,
+      "pair_em": 0.5104166666666666,
+      "paired_interval": [
+        -0.11805555555555555,
+        0.006944444444444444
+      ],
+      "passes": false,
+      "reference_source_decision_parity": 0.7152777777777778
+    },
+    "staged_full": {
+      "correct_pairs": 163,
+      "gap_vs_full": 0.0,
+      "pair_em": 0.5659722222222222,
+      "paired_interval": [
+        0.0,
+        0.0
+      ],
+      "reference_source_decision_parity": 1.0
+    }
+  },
+  "diagnostic_forward_median_milliseconds": {
+    "complement": 445.68568759132177,
+    "initial": 475.2016664715484,
+    "reference": 954.1347085032612
+  },
+  "inputs": {
+    "calibration-seal.json": "fa7389628e452823f236707fbe03c0fec179a4742e6da2f63a1b935bbfe00683",
+    "input-seal.json": "1e18daca16c87bf556c3123d6256685e310c14f237d8ea24d65b6986a65ef431",
+    "score-seal-calibration.json": "780e61dcde178ecec13ae6d5f93c2c26d6b269d57172151ddbaed0ed38d326e1",
+    "score-seal-test.json": "6e6fecf0ec26a08c3f4e92f30d2fb5e96f9a555751a6e00a1516c26012131c24"
+  },
+  "reference": {
+    "correct_pairs": 163,
+    "pair_em": 0.5659722222222222,
+    "pairs": 288
+  },
+  "test": {
+    "creation": {
+      "accepted_source_disagreement": 0,
+      "accepted_sources": 53,
+      "adaptive_source_disagreement": 0,
+      "exact_answer_logit_bit_denominator": 1536,
+      "exact_answer_logit_bits": 1536,
+      "fixed_two_source_disagreement": 20,
+      "maximum_initial_drift": 1.5,
+      "maximum_staged_drift": 0,
+      "pair_discrepancy_exceeds_q": 1,
+      "pair_em_correct": {
+        "adaptive": 76,
+        "fixed_two": 71,
+        "reference": 76,
+        "staged_full": 76
+      },
+      "pairs": 96,
+      "reference_source_disagreement": 0,
+      "source_count": 192,
+      "staged_full_source_disagreement": 0
+    },
+    "institution": {
+      "accepted_source_disagreement": 0,
+      "accepted_sources": 8,
+      "adaptive_source_disagreement": 0,
+      "exact_answer_logit_bit_denominator": 1536,
+      "exact_answer_logit_bits": 1536,
+      "fixed_two_source_disagreement": 86,
+      "maximum_initial_drift": 0.8125,
+      "maximum_staged_drift": 0,
+      "pair_discrepancy_exceeds_q": 4,
+      "pair_em_correct": {
+        "adaptive": 38,
+        "fixed_two": 39,
+        "reference": 38,
+        "staged_full": 38
+      },
+      "pairs": 96,
+      "reference_source_disagreement": 0,
+      "source_count": 192,
+      "staged_full_source_disagreement": 0
+    },
+    "place": {
+      "accepted_source_disagreement": 0,
+      "accepted_sources": 10,
+      "adaptive_source_disagreement": 0,
+      "exact_answer_logit_bit_denominator": 1536,
+      "exact_answer_logit_bits": 1536,
+      "fixed_two_source_disagreement": 58,
+      "maximum_initial_drift": 0.65625,
+      "maximum_staged_drift": 0,
+      "pair_discrepancy_exceeds_q": 0,
+      "pair_em_correct": {
+        "adaptive": 49,
+        "fixed_two": 37,
+        "reference": 49,
+        "staged_full": 49
+      },
+      "pairs": 96,
+      "reference_source_disagreement": 0,
+      "source_count": 192,
+      "staged_full_source_disagreement": 0
+    }
+  },
+  "thresholds": {
+    "creation": {
+      "calibration_pairs": 32,
+      "positive_extrapolation_upper_probability_if_exchangeable": 0.030303030303030304,
+      "q": 0.9375
+    },
+    "institution": {
+      "calibration_pairs": 32,
+      "positive_extrapolation_upper_probability_if_exchangeable": 0.030303030303030304,
+      "q": 0.65625
+    },
+    "place": {
+      "calibration_pairs": 32,
+      "positive_extrapolation_upper_probability_if_exchangeable": 0.030303030303030304,
+      "q": 0.6875
+    }
+  }
+}

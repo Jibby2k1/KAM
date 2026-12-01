@@ -1,0 +1,50 @@
+{
+  "study": "docred-author-training-same-type-role-binding-source-v1",
+  "source": {
+    "paper": "https://aclanthology.org/P19-1074/",
+    "author_data_instructions": "https://github.com/thunlp/DocRED/blob/master/data/README.md",
+    "author_repository_license": "https://raw.githubusercontent.com/thunlp/DocRED/master/LICENSE",
+    "dataset_license_card": "https://huggingface.co/datasets/thunlp/docred/blob/7985b4e0371e6c61a756feb41b7b27becf71c666/README.md",
+    "article_reuse_terms": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content",
+    "author_drive_folder": "https://drive.google.com/drive/folders/1c5-0YwnoJx8NS6CV2f-NoTHR__BdkNqw",
+    "direct_train_id": "1NN33RzyETbanw4Dg2sRrhckhWpzuBQS9",
+    "direct_train_bytes": 13029595,
+    "direct_relations_id": "1y9A0zKrvETc1ddUFuFhBg3Xfr7FEL4dW",
+    "direct_relations_bytes": 2452,
+    "hub_revision": "7985b4e0371e6c61a756feb41b7b27becf71c666",
+    "hub_files": {
+      "train_annotated.json.gz": {"bytes": 2810860, "sha256": "0d01cd07cabd7f9077db6ea8628832cf60281b4228ec1ba54647f836a3b17d02"},
+      "rel_info.json.gz": {"bytes": 1037, "sha256": "7ef27efff537ba89ae66f6f4e60e4908d4df3860a4c2819ea94fa5ed696bdc70"}
+    },
+    "preflight_metadata_sha256": {
+      "hf-revision.json": "eca39a1ecbd17e0603657da2905498ecffcb886312efd3218920023a2e2ab3d6",
+      "hf-tree.json": "7df2dac562333fdb91dc409b463da46579772754df943536b94edb45a6dba10d",
+      "author-drive-folder.html": "5b1ce2f920120dc2eed7b6c4f9da38775cfd3785f3c5b8bd35f90319e501067b",
+      "drive-train-headers": "c12350de91373826a0abcb7ebba167e888670734e1d17ef6de1a888e1cabfc89",
+      "drive-rel-headers": "8fd61e83a0a1ca8a0bd5537463204c918e8beb2b9013a14ac146a6dc335a2886"
+    },
+    "payload_total_ceiling_bytes": 16000000,
+    "fewrel_comparator": {
+      "official_training_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+      "publisher_train_release": "https://thunlp.github.io/1/fewrel1.html",
+      "paper": "https://aclanthology.org/D18-1514/"
+    },
+    "alternative": "https://aclanthology.org/2022.emnlp-main.580/",
+    "alternative_decision": "Re-DocRED keeps the original 3053 training documents and adds human/rule labels. Revised dev and test split the original dev documents. Revised data are an annotation sensitivity only; no revised bytes acquired for independent transfer."
+  },
+  "families": {
+    "kinship": {"endpoint_type": "PER", "relations": {"P22": "father", "P25": "mother", "P40": "child"}},
+    "geographic_containment": {"endpoint_type": "LOC", "relations": {"P131": "located in the administrative territorial entity", "P150": "contains the administrative territorial entity", "P361": "part of", "P527": "has part(s)"}},
+    "organization_control": {"endpoint_type": "ORG", "relations": {"P749": "parent organization", "P355": "subsidiary", "P127": "owned by", "P112": "founded by"}}
+  },
+  "admission": {
+    "source": "Use only the separate author Drive training JSON and glossary. Require same full parsed documents and annotations, in the same order, as the verified revision-pinned archive objects before opening for census. Use a private raw cache; development, test and distant splits never downloaded or opened.",
+    "positive": "One publisher-positive directed label on the frozen property roster, two different endpoints, and no separately published reversed positive for the same property and endpoints in that article. A missing reverse annotation never creates a semantic negative.",
+    "geometry": "Primary requires exactly one distinct valid publisher evidence sentence and exactly one visible mention from each endpoint there. Both directions in a pair use the same property and the exact same NER type for all mentions of both endpoints. Mentions must be contiguous, disjoint, token-rendered and unambiguous under normalization; exclude extra exact occurrences of any visible endpoint alias in the witness sentence. A separately counted multiple-evidence case with both endpoints in an annotated sentence is a candidate for future evidence audit only.",
+    "novelty": "Exclude articles with any exact normalized sentence fingerprint in the complete accessible FewRel training split. Exclude endpoints with any exact normalized alias or explicit linked QID fingerprint seen among those FewRel training endpoints. Compare compact Unicode alphanumeric/casefold renderings and include visible span renderings. Document-local IDs are not QIDs; paraphrase, hidden alias equivalence, and pretrained exposure are beyond this source check.",
+    "balance": "Within each property match one head-earlier row to one head-later row. Different normalized Wikipedia article titles, witness text fingerprints, and all endpoint surface or known ID fingerprints across all selected rows, including across properties. Calculate deterministic constructible lower bounds (round-robin property order, hashed within-side order) and cardinality upper bounds. Report a stricter independent pass with equal endpoint token width within every row and equal ordered width across a matched pair.",
+    "nulls": "Report original positive counts, rejected rule counts, both physical orders, exact-overlap counts, zero-evidence and multi-evidence cases, zero or missing properties, the constant-position 50 percent and paired 0 percent null for the balanced head-only views, and the one-type 50 percent null for equal endpoint types."
+  },
+  "decision": "Structural availability gate requires at least four globally disjoint matched pairs in each of all three fixed families, with at least one present property within each family. Separately report width-control numbers. Even a capacity pass requires an independent contextual witness review before any scoring, which is outside this study.",
+  "output": "Aggregate count, arithmetic bound, source digest and replay files only. No quotations, per-row hashes, title/endpoint names, selected IDs, model scores, new review or external payload."
+}

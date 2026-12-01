@@ -219,3 +219,4 @@ These modules have their own source hashes and compiler receipts. The main audit
 | [Role and layout pooling](../../scripts/replay_inputs/role_layout_pooling/README.md) | 11 | Two-view interaction conditions and sharp non-identifiability from any two unconstrained observations. |
 | [Adaptive two-view certificate](../../scripts/replay_inputs/adaptive_two_view_certificate/README.md) | 17 | Strict sign guard, matched fallback conditions, pair agreement and finite leave-one-out calibration. |
 | [Supplied-address voice binding](../../scripts/replay_inputs/supplied_event_voice_binding/README.md) | 16 | Affine cancellation, product-gate sufficiency and exact contrast needed under shared filler contributions. |
+| [Balanced address-swap loss](../../scripts/replay_inputs/balanced_address_loss/README.md) | 11 | Strict center penalty, monotone contrast, invariant-score floor and sufficient loss for both correct addresses. |

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "families": [
+    "creation",
+    "institution",
+    "place"
+  ],
+  "pairs_per_family": 12,
+  "salt": "kam-fewrel-role-end-to-end-separate-serving-dec01-v1",
+  "timing_panel": "Take a new hash-ordered 12 pairs per family, excluding all prior frozen native reader panels including the 96 calibration and 288 comparison pairs. This panel is committed before opening the 288 outcomes.",
+  "eligible_arms": "Always include reference. Include fixed two and adaptive each only if it passes its own preregistered native comparison. If neither passes, report no timing. Do not tune policies on timing inputs.",
+  "measurement": "Two warm-up pairs per family, excluded from numbers, then ten held pairs per family. Three rotations per source. Complete prompt rendering, append check, tokenization, model call, synchronized A/B extraction and policy selection. Adaptive renders only executed views. Fixed two and adaptive may have different tensor layouts from four. Include heap reporting outside the timer. Interleave per source without invoking another GPU workload.",
+  "advance": {
+    "max_paired_median_elapsed_ratio": 0.9,
+    "max_elapsed_p95_ratio": 1,
+    "minimum_source_decision_parity_with_reference": 0.99
+  },
+  "out": "Use privacy-safe aggregate counts and hardware measurements. No labels needed for timing parity."
+}
