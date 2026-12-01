@@ -1,0 +1,44 @@
+{
+  "backbone": {
+    "checkpoint_serialization_seconds": 0.0,
+    "labels": 16384,
+    "optimizer_labels_per_second": 148778.47578804335,
+    "optimizer_seconds": 0.11012345645576715,
+    "steps": 16
+  },
+  "backbone_serialization_seconds": 0.0015248339623212814,
+  "branches": {
+    "local_mlp": {
+      "checkpoint_serialization_seconds": 0.0006187499966472387,
+      "labels": 16384,
+      "optimizer_labels_per_second": 597261.3620321535,
+      "optimizer_seconds": 0.027431876631453633,
+      "steps": 16
+    },
+    "top_four": {
+      "checkpoint_serialization_seconds": 0.0008144581224769354,
+      "labels": 16384,
+      "optimizer_labels_per_second": 466427.95657774515,
+      "optimizer_seconds": 0.035126539412885904,
+      "steps": 16
+    }
+  },
+  "causal_fit_panel_controls_passed": true,
+  "causal_fit_panel_replay_seconds": 0.07244883314706385,
+  "checkpoint_reload_seconds": 0.0020655831322073936,
+  "frozen_fit_feature_replay_seconds": 0.013762625167146325,
+  "holdout_files_physically_absent": true,
+  "manifest_sha256": "8d338d88d1dc113c45f51f0fba53b01bf49d899c8ce2138b1183a193c1265940",
+  "maximum_fp32_fp64_native_nll_disagreement": 8.815989076538244e-07,
+  "protocol": "kam-ld06-public-native-support-v1",
+  "runtime": {
+    "cpu_threads": 1,
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "torch": "2.10.0"
+  },
+  "seed": 119231,
+  "strict_replay_of_saved_base_and_branches": true,
+  "test_release_refused_without_dev_seal": true,
+  "uses_only_fit_labels": true
+}

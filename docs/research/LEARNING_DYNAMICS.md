@@ -69,7 +69,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00-E008 | HPG 53640087, 53640414 and 53640834 | Both positive recipes increased disagreement at calibration. All five final tasks passed on-cluster artifact verification. Final scores remain on HPG. |
 | LD00-E009 | HPG 53640405 | Completed on an L4. Computing routing statistics only on request improved matched training throughput **22.19×** with bitwise replay parity after 56 updates. |
 | LD00/LD01-E011 | HPG 53641003 | All three on-demand diagnostics replays completed. Exact checkpoint and quality comparisons wait for the original fit set. |
-| LD00-E012 | CPU fixtures and HPG 53641346 | Batched distinct counts preserved every CPU diagnostic value and accelerated explicit diagnostics. The L4 measurement is queued. |
+| LD00-E012 | CPU fixtures and HPG 53641346 | Exact batched distinct counts reduced explicit L4 diagnostic time from 115.58 to 0.45 ms at 3,072 × four. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -96,6 +96,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD08-E003 | Six fixed-key and learned-key fits on CPU | Router perturbations changed selected supports. The output KL effect missed the registered threshold. |
 | LD09/LD11-E006 | Local CPU, six pinned HPG fits | Update-aware ranking often changed the recommended minibatch. Its independent one-step improvement remained uncertain. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
+| LD06-E010 | Local CPU, five paired TinyShakespeare fits | The matched MLP had lower byte NLL in all five seeds. The support-swap effects missed both registered specificity thresholds. |
 | LD07-E003 | HPG 53618197 | All 12 fits complete. Greater key-gradient coverage and an exploratory accuracy benefit appeared. Causal utility missed. |
 | LD07-E004 | HPG 53639683 | Five arms across five independent seeds. Both CPU environments verified the matched backward-path intervention. |
 | LD05-E008 | HPG 53617166 and 53617167 | All 39 fits complete. Both-SiLU normalized dot missed the registered association threshold. |
@@ -1235,7 +1236,25 @@ Replay the three fixed-key KAM fits from LD01-E007 with the same seeds, ordered 
 
 Sort support IDs across each row, count unequal neighbors, and add one for a nonempty row. Preserve the zero-width case and cast the integer counts at the same point as the original calculation. Lean verifies that the resulting integer is the exact number of distinct IDs for every nondecreasing permutation, including repeated IDs and empty rows. The benchmark isolates explicit diagnostics under this replacement. [Exact row-count proofs](SortedRouteCount.lean)
 
-On one ARM64 CPU thread, all **816** full diagnostic dictionaries agreed across the registered fixture matrix. Finite outputs and signed zeros matched exactly, and NaNs matched by position. At **3,072 rows × four support IDs**, median wall time fell from **9.581 to 0.157 ms**. At **8,192 × four**, it fell from **25.219 to 0.327 ms**. At **one row × four**, the medians were **0.055 and 0.054 ms**. The test includes scalar outputs and timing-block allocation costs. The same opt-in replay is queued as **53641346** on an L4 to measure device and synchronized wall time separately. [Timing and fixture results](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-cpu-fixture.json) · [Pinned experiment](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-manifest.json) · [Operator benchmark](../../scripts/profile_kam_route_diagnostics_vectorized.py)
+On one ARM64 CPU thread, all **816** full diagnostic dictionaries agreed across the registered fixture matrix. Finite outputs and signed zeros matched exactly, and NaNs matched by position. At **3,072 rows × four support IDs**, median wall time fell from **9.581 to 0.157 ms**. At **8,192 × four**, it fell from **25.219 to 0.327 ms**. At **one row × four**, the medians were **0.055 and 0.054 ms**. The test includes scalar outputs and timing-block allocation costs. The same opt-in replay ran as **53641346** on an L4. [Timing and fixture results](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-cpu-fixture.json) · [Pinned experiment](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-manifest.json) · [Operator benchmark](../../scripts/profile_kam_route_diagnostics_vectorized.py)
+
+On that L4, all **306** full diagnostic comparisons agreed using fixed dyadic weights. At **32 rows × four**, median synchronized time fell from **1.503 to 0.366 ms** on the hotspot pattern. At **3,072 × four**, it fell from **115.58 to 0.45 ms**. At **8,192 × four**, it fell from **307.32 to 0.41 ms**. A single row took about **0.35–0.37 ms** in both paths. The timing covers one explicit reporting call, with host scalar retrieval included. [Device and wall-time results](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-l4-summary.json) · [GPU accounting](../../results/general_benchmarks_evidence_loss/ld-vectorized-route-diagnostics-scheduling.txt)
+
+## LD06-E010 · Test whether native text benefits from learned support assignment
+
+Train one common byte decoder per seed on a public TinyShakespeare snapshot and freeze it. Fit top-four KAM and a two-matrix SiLU MLP at the same residual site, with **6,145** learned parameters and **524,288** training-byte labels per branch. The split uses separate speaker groups and speech documents, with exact duplicate window exclusion. Five paired fits used the fixed final checkpoint. The development seal verified the intervention before opening the **20,480** test labels from **160** speeches and **28** speaker groups.
+
+Swap ordered top-four IDs with those of a different speech within the same current byte and 16-position band. Keep each recipient’s routing weights, and match the residual norm and displacement against four controls whose directions are orthogonal to the native read. The donor assignment covered **20,433** test labels and changed the unordered support set in **53.84–69.87%** of eligible positions across seeds. The rotation preserves the unweighted route histogram. The observed weighted-mass total variation was **0.83–1.60%** across seeds. The maximum direct-FP32 versus locked-FP64 NLL difference was **3.27 × 10⁻⁶** nats. [Donor rotation proof](CyclicDonorRotation.lean) · [Matched displacement proof](MatchedDonorChord.lean)
+
+| Frozen test contrast | Difference in nats per byte | Crossed paired 95% interval | Favorable fits |
+| --- | ---: | ---: | ---: |
+| Native MLP minus native KAM | −0.003678 | [−0.004965, −0.002132] | 0/5 |
+| Donor swap minus equal-angle control | +0.000024 | [−0.000131, +0.000159] | 3/5 |
+| Donor swap minus native assignment | +0.000181 | [−0.000011, +0.000371] | 4/5 |
+
+Each gate required at least **0.01 nats/byte**, a positive lower bound and four favorable fits. The MLP had lower loss in every paired seed. Both causal contrasts missed the specificity gate even with frequent changes to selected support sets. The experiment applies to the shared frozen backbone, the two fitted residual branches, and this held-out speaker split at 128 bytes. Bucket matching preserves route histograms while context-to-route combinations can move outside those observed in training.
+
+The two-thread CPU run took **29.26 s** for the five paired fits and provenance checks, **1.98 s** for development verification and **1.55 s** for the held-out scorer. Median branch optimizer throughput was **456,822 KAM** and **531,997 MLP labels/s**. The branch timing excludes the common backbone and feature capture. [Frozen data and recipe](../../results/general_benchmarks_evidence_loss/ld-tinyshakespeare-support-manifest.json) · [Fit-only fixture](../../results/general_benchmarks_evidence_loss/ld-tinyshakespeare-support-cpu-fixture.json) · [Held-out results](../../results/general_benchmarks_evidence_loss/ld-tinyshakespeare-support-summary.json) · [Seal and audit](../../results/general_benchmarks_evidence_loss/ld-tinyshakespeare-support-audit.json) · [Replay runner](../../scripts/kam_native_support_study.py)
 
 ## LD12-E025 · Fuse the Gaussian archive forecasts at the same decisions
 
