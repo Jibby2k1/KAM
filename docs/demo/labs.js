@@ -473,6 +473,44 @@ function initCalibration(lab) {
   lab.hidden = false;
 }
 
+function initMirroredViews(lab) {
+  const control = lab.querySelector('#mirrored-view-interaction');
+  const value = lab.querySelector('output');
+  const scores = [...lab.querySelectorAll('[data-mirror-row]')];
+  const same = lab.querySelector('#mirrored-view-same');
+  const opposite = lab.querySelector('#mirrored-view-opposite');
+  const reading = lab.querySelector('#mirrored-view-reading');
+
+  function format(margin) {
+    const sign = margin > 0 ? '+' : margin < 0 ? '−' : '';
+    return sign + Math.abs(margin).toFixed(2);
+  }
+
+  function update() {
+    // Work in hundredths so the exact tie in the illustration stays a tie.
+    const interaction = Math.round(Number(control.value) * 100);
+    value.textContent = format(interaction / 100);
+    for (const cell of scores) {
+      const role = Number(cell.dataset.mirrorRow);
+      const layout = Number(cell.dataset.mirrorLayout);
+      const aligned = 100 + 125 * role + 75 * layout + role * layout * interaction;
+      cell.textContent = format(aligned / 100);
+    }
+    same.textContent = format((100 + interaction) / 100);
+    opposite.textContent = format((100 - interaction) / 100);
+    const magnitude = Math.abs(interaction);
+    reading.textContent = magnitude < 100
+      ? 'Both diagonals agree with the positive full mean.'
+      : magnitude === 100
+        ? 'One diagonal ties. The full mean is still positive.'
+        : 'One diagonal reverses. The full mean is still positive.';
+  }
+
+  control.addEventListener('input', update);
+  update();
+  lab.hidden = false;
+}
+
 function initSourceClock(lab) {
   const cutoff = document.getElementById('source-clock-cutoff');
   const reading = document.getElementById('source-clock-reading');
@@ -641,6 +679,8 @@ const temperatureLab = document.getElementById('temperature-lab');
 if (temperatureLab) initTemperature(temperatureLab);
 const calibrationLab = document.getElementById('calibration-lab');
 if (calibrationLab) initCalibration(calibrationLab);
+const mirroredViewLab = document.getElementById('mirrored-view-lab');
+if (mirroredViewLab) initMirroredViews(mirroredViewLab);
 const sourceClockLab = document.getElementById('source-clock-lab');
 if (sourceClockLab) initSourceClock(sourceClockLab);
 const cacheShiftLab = document.getElementById('cache-shift-lab');

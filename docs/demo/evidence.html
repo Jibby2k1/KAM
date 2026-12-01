@@ -278,6 +278,35 @@
       </table>
       <p>The scale was fitted separately on each development family. Its application to the already scored test pairs reversed the raw loss ordering and left every ranking unchanged. The paired accuracy estimate for SiLU minus affine was −1.44 points, with a conditional 95% interval of −2.66 to −0.16. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_role_transfer">Matched study and replay</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/positive_scale_calibration">Lean proof</a></p>
     </section>
+    <section id="mirrored-views">
+      <h2>Choose which evidence views to average</h2>
+      <p>Ask both roles in a relation and show the same two mentions in both orders. Convert each A/B score difference to the same convention first. Here a positive difference favors the earlier mention as the relation’s subject, regardless of how the question or answer choices are written.</p>
+      <p>Let <var>r</var> and <var>l</var> be ±1 for role and layout. The four aligned scores can always be written as a mean <var>s</var>, two main effects <var>a</var> and <var>b</var>, and an interaction <var>i</var>.</p>
+      <div class="equation"><span><var>m</var>(<var>r</var>, <var>l</var>) = <var>s</var> + <var>r a</var> + <var>l b</var> + <var>r l i</var></span></div>
+      <p>On a diagonal, one row uses <var>r</var> and <var>l</var> and the other flips both, so the terms <var>r a</var> and <var>l b</var> cancel. Their product keeps its sign. The two diagonal means are <var>s</var> + <var>i</var> and <var>s</var> − <var>i</var>. For positive <var>s</var>, both stay positive exactly when |<var>i</var>| &lt; <var>s</var>.</p>
+      <div id="mirrored-view-lab" class="lab" aria-labelledby="mirrored-view-lab-title" hidden>
+        <h3 id="mirrored-view-lab-title">Vary the interaction</h3>
+        <p>Hold the full mean at 1 and the two main effects at 1.25 and 0.75. Move the slider through 1 to see one diagonal tie and then reverse.</p>
+        <div class="controls">
+          <label class="control">Interaction <output for="mirrored-view-interaction">+0.25</output><input id="mirrored-view-interaction" type="range" min="-2" max="2" step=".05" value=".25"></label>
+        </div>
+        <table class="score-table">
+          <caption>Aligned margin for each evidence view</caption>
+          <thead><tr><th scope="col">Asked role</th><th scope="col">Earlier listed first</th><th scope="col">Earlier listed second</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Subject</th><td data-mirror-row="1" data-mirror-layout="1">+3.25</td><td data-mirror-row="1" data-mirror-layout="-1">+1.25</td></tr>
+            <tr><th scope="row">Object</th><td data-mirror-row="-1" data-mirror-layout="1">+0.25</td><td data-mirror-row="-1" data-mirror-layout="-1">−0.75</td></tr>
+          </tbody>
+        </table>
+        <table class="score-table">
+          <caption>Mean if you only read one diagonal</caption>
+          <thead><tr><th scope="col">Subject first / object second</th><th scope="col">Subject second / object first</th></tr></thead>
+          <tbody><tr><td id="mirrored-view-same">+1.25</td><td id="mirrored-view-opposite">+0.75</td></tr></tbody>
+        </table>
+        <p id="mirrored-view-reading" role="status">Both diagonals agree with the positive full mean.</p>
+      </div>
+      <p>On 48 held-out FewRel pairs, the frozen reader solved 31 with explicit role wording and four views. The best retrospective two-view average solved 30. The paired interval spans a 16.7-point loss to a 12.5-point gain, so the smaller read still needs an independent test. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/role_layout_pooling">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_smollm3_role_replication">Study and replay</a></p>
+    </section>
     <section id="retained-mass">
       <h2>Why keeping more mass can move the output</h2>
       <p>Each key has an attention weight and a scalar value. The full weighted average is zero. A shortlist divides the weighted sum of its retained values by the mass it keeps.</p>
@@ -483,6 +512,7 @@
       <a href="#route-certificate">Check one-route decisions</a>
       <a href="#temperature">Sharpen soft attention</a>
       <a href="#rank-vs-confidence">Separate confidence and rank</a>
+      <a href="#mirrored-views">Average mirrored evidence views</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
