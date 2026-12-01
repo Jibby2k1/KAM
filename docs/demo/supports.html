@@ -77,6 +77,34 @@
         <p>The keys are equally far away when <var>z</var> = 2, which requires a context update of +1. Their values cancel at equal weight, leaving the output at 2.</p>
       </details>
     </section>
+    <section id="support-rank">
+      <h2>How many directions can a support read move?</h2>
+      <p>Pick two constant values <var>v</var><sub>A</sub> and <var>v</var><sub>B</sub>. If the first gets weight <var>w</var>, the second gets 1 − <var>w</var>.</p>
+      <p class="equation"><var>r</var> = <var>wv</var><sub>A</sub> + (1 − <var>w</var>)<var>v</var><sub>B</sub> = <var>v</var><sub>B</sub> + <var>w</var>(<var>v</var><sub>A</sub> − <var>v</var><sub>B</sub>)</p>
+      <p>Every mixture of the same two values lies on their line segment. Changing either query coordinate can move the read along that segment. Selecting a different pair changes which segment the read can follow.</p>
+      <div class="lab" id="support-rank-lab">
+        <div class="controls">
+          <label class="control" for="rank-query-x">Query x <output id="rank-x-value" for="rank-query-x">1.25</output>
+            <input id="rank-query-x" type="range" min="-3" max="3" step=".05" value="1.25"></label>
+          <label class="control" for="rank-query-y">Query y <output id="rank-y-value" for="rank-query-y">0.55</output>
+            <input id="rank-query-y" type="range" min="-3" max="3" step=".05" value=".55"></label>
+        </div>
+        <svg class="support-rank-diagram" viewBox="0 0 360 250" role="img" aria-labelledby="rank-diagram-title rank-diagram-desc">
+          <title id="rank-diagram-title">The support read moves along the selected line segment</title>
+          <desc id="rank-diagram-desc">Three fixed support values form a triangle. An emphasized edge joins the two currently selected values, and a larger point marks their weighted read.</desc>
+          <path d="M30 125h300M180 17v216" class="rank-grid"/>
+          <path d="M300 125 120 21 120 229Z" class="rank-edges"/>
+          <path id="rank-edge" d="M300 125 120 21"/>
+          <g class="rank-key">
+            <circle cx="300" cy="125" r="4"/><circle cx="120" cy="21" r="4"/><circle cx="120" cy="229" r="4"/>
+            <text x="309" y="119">A</text><text x="100" y="26">B</text><text x="100" y="234">C</text>
+          </g>
+          <circle id="rank-read" cx="264.4" cy="104.4" r="8"/>
+        </svg>
+        <p class="choice" id="rank-result" aria-live="polite">Supports A and B. Weights 80.2% and 19.8%. Read (1.41, 0.34).</p>
+      </div>
+      <p>With four selected values, subtract one reference value and work with three differences. The correction can vary in at most three directions while that set stays fixed. The original token still takes the residual identity path. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#ld05ld06-e006--restore-local-rank-at-matched-capacity">Matched Llama test and Lean rank proof</a>.</p>
+    </section>
     <section id="measured-supports">
       <h2>Do the learned supports matter after fitting?</h2>
       <p>In the fitted Llama adapter, each token selects four of 256 fixed keys. Training learns the value at each address. Moving those values to different addresses raised perplexity on both sets of 4K windows. Giving the four selected values equal weight also hurt.</p>
@@ -94,6 +122,7 @@
       <strong>On this page</strong>
       <a href="#derive">Two residual reads</a>
       <a href="#support-lab">Support routing lab</a>
+      <a href="#support-rank">Directions of the support read</a>
       <a href="#measured-supports">Measured support ablations</a>
     </nav>
   </aside>

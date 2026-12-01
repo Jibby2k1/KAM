@@ -224,4 +224,28 @@ theorem sequential_normalization_cancels {H : Type*} [Fintype H]
   rw [common, redistribute]
   field_simp
 
+/-- Along each differentiable path inside a normalized routing region,
+the selected weight derivatives must sum to zero. -/
+theorem normalized_weight_derivatives_sum_zero {K : Type*} [Fintype K]
+    (weight : K → ℝ → ℝ) (derivative : K → ℝ) (x : ℝ)
+    (smooth : ∀ k, HasDerivAt (weight k) (derivative k) x)
+    (normalized : ∀ t, ∑ k, weight k t = 1) :
+    ∑ k, derivative k = 0 := by
+  have summed : HasDerivAt (fun t => ∑ k, weight k t) (∑ k, derivative k) x :=
+    HasDerivAt.fun_sum (u := Finset.univ) (fun k _ => smooth k)
+  have constant : (fun t => ∑ k, weight k t) = fun _ => (1 : ℝ) := funext normalized
+  rw [constant] at summed
+  exact summed.unique (hasDerivAt_const x (1 : ℝ))
+
+/-- A fixed low-rank read cannot by itself implement a full-width identity correction. -/
+theorem fixed_read_cannot_match_identity {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n] {k : ℕ}
+    (up : Matrix n m ℝ) (v : Matrix m (Fin (k + 1)) ℝ)
+    (dw : Matrix (Fin (k + 1)) n ℝ) (zeroSum : ∀ j, ∑ i, dw i j = 0)
+    (wide : k < Fintype.card n) :
+    up * (v * dw) ≠ 1 := by
+  intro equal
+  have bound := projected_fixed_read_rank up v dw zeroSum
+  rw [equal, Matrix.rank_one] at bound
+  exact (not_le_of_gt wide) bound
+
 end KAM.LearningDynamics

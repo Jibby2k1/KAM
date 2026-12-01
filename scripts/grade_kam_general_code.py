@@ -93,8 +93,11 @@ def main(args):
         return
     generation = json.loads(args.generation.read_text())
     metadata = generation["metadata"]
-    full_program = metadata.get("protocol") in {"qwen-pretrained-v1", "smollm2-preservation-v1", "llama3-preservation-v1"}
-    allowed_arms = ("kam", "dot", "pretrained") if full_program else ARMS
+    protocol = metadata.get("protocol")
+    local_mixer = protocol == "kam-ld13-local-mixer-standard-transfer-v1"
+    preservation = protocol in {"qwen-pretrained-v1", "smollm2-preservation-v1", "llama3-preservation-v1"}
+    full_program = preservation or local_mixer
+    allowed_arms = ("mlp",) if local_mixer else (("kam", "dot", "pretrained") if preservation else ARMS)
     assert metadata["task"] == args.task and metadata["arm"] in allowed_arms
     assert digest(source) == metadata["source_sha256"]
     rows = []

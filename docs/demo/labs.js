@@ -461,6 +461,43 @@ function initMarkovHistory(lab) {
   render();
 }
 
+function initSupportRank(lab) {
+  const keys = [[1, 0], [-.5, Math.sqrt(3) / 2], [-.5, -Math.sqrt(3) / 2]];
+  const names = ['A', 'B', 'C'];
+  const sliders = ['x', 'y'].map(axis => lab.querySelector('#rank-query-' + axis));
+  const labels = ['x', 'y'].map(axis => lab.querySelector('#rank-' + axis + '-value'));
+  const edge = lab.querySelector('#rank-edge');
+  const point = lab.querySelector('#rank-read');
+  const label = lab.querySelector('#rank-result');
+  const screen = ([x, y]) => [180 + 60 * x, 125 - 60 * y];
+
+  function render() {
+    const [x, y] = sliders.map((control, axis) => {
+      const value = Number(control.value);
+      labels[axis].value = value.toFixed(2);
+      return value;
+    });
+    const ranked = keys.map(([kx, ky], index) => ({index, score: kx * x + ky * y}));
+    ranked.sort((a, b) => b.score - a.score || a.index - b.index);
+    const [a, b] = ranked;
+    const weight = 1 / (1 + Math.exp(b.score - a.score));
+    const first = keys[a.index].map(v => 2 * v);
+    const second = keys[b.index].map(v => 2 * v);
+    const output = first.map((v, axis) => weight * v + (1 - weight) * second[axis]);
+    const [px, py] = screen(output);
+    edge.setAttribute('d', `M${screen(first).join(' ')} L${screen(second).join(' ')}`);
+    point.setAttribute('cx', px);
+    point.setAttribute('cy', py);
+    label.textContent = `Supports ${names[a.index]} and ${names[b.index]}. Weights ${(100 * weight).toFixed(1)}% and ${(100 * (1 - weight)).toFixed(1)}%. Read (${output.map(v => v.toFixed(2)).join(', ')}).`;
+  }
+
+  sliders.forEach(control => control.addEventListener('input', render));
+  render();
+}
+
+const supportRankLab = document.getElementById('support-rank-lab');
+if (supportRankLab) initSupportRank(supportRankLab);
+
 const markovHistoryLab = document.getElementById('markov-history-lab');
 if (markovHistoryLab) initMarkovHistory(markovHistoryLab);
 

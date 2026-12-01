@@ -4,7 +4,7 @@
 import argparse
 from pathlib import Path
 
-from kam_modular_addition_dynamics import read, summary, write
+from kam_modular_addition_dynamics import digest, read, summary, write
 
 
 def report(work, output):
@@ -14,6 +14,13 @@ def report(work, output):
     assert s["split"] == "grouped"
     outcomes = {}
     for seed, arms in s["results"].items():
+        path = work / f"ld-grokking-graph-retry-{seed}.json"
+        audit = read(path)
+        source = Path(__file__).with_name("kam_modular_addition_graph_retry.py")
+        assert audit["source_sha256"] == digest(source)
+        assert audit["outcome_sha256"] == s["raw_sha256"][f"ld-grokking-{seed}-K1"]
+        assert audit["comparison"]["exact_forward_and_gradients_at_open_gate"]
+        s["raw_sha256"][path.stem] = digest(path)
         k, t = (arms[arm] for arm in ("K1", "T1"))
         a, b = (r["first_stable_heldout"] for r in (k, t))
         delta = k["final_test_accuracy"] - t["final_test_accuracy"]

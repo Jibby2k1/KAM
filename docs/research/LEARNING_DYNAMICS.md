@@ -75,9 +75,11 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD03-E001 | HPG 53587987, 53587988 and 53587989 | All three reference runs passed. |
 | LD04-E006 | HPG 53588333 | Complete. The position-only rescue passed in both readers. |
 | LD12-E001 | HPG 53589223 and 53589295 | Complete. Prefix-only mixture met its change and retention gates. |
-| LD03-E002 | HPG 53589254–53589256 and 53590268–53590269 | Swap-grouped comparison running. |
+| LD03-E002 | HPG 53589254–53589256 and 53590268–53590269 | Complete. All nine fits memorized the training set, and all missed the held-out threshold. |
 | LD13-E001 | HPG 53590342, 53590344, 53590346–53590349 | Full benchmark and perplexity replication running. |
 | LD05/LD06-E006 | HPG 53590966–53590968 | Matched hybrid and local rank runs scheduled. |
+| LD13-E002 | HPG 53591500 and 53591501 | L4 and RTX prefill timing running. |
+| LD03-E003 | HPG 53592464–53592466 | Matched coverage and reversal fits running. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -275,11 +277,19 @@ Observe test accuracy and loss at the fixed checkpoints. In at least two of thre
 After the reference gate, compare the original decoder, widened feed-forward control and learned top-four bank under a new split that groups each unordered pair and its reversal. Match trainable counts within 0.5% for the widened and bank variants and require exact initialization parity between bank and original. Select five embedding frequencies from weights alone. Evaluate frozen frequency-removal and norm-matched perturbations on the held-out split, and separately test removal of the fitted bank. Accuracy, timing and causal sensitivity are distinct endpoints. [Reproduction and matched-trial harness](../../scripts/kam_modular_addition_dynamics.py)
 
 
-For the swap-grouped comparison, preregister that K1 must reach the same sustained 95% held-out threshold in at most **80% of T1's observed updates** in at least two paired seeds. Require final held-out accuracy within one point of T1 in all three. A comparison without a recorded threshold crossing in either arm is censored and cannot count as a timing win. Report truncated histories, first in-sample fit, wall time and peak memory for all three arms. The grouped split is disjoint from its own fitting pairs up to operand order. Its pairs can overlap the reference experiment because both experiments enumerate the same finite arithmetic grid.
+## LD03-E002 · Keep swapped operands in one split
+
+Require that K1 must reach the same sustained 95% held-out threshold in at most **80% of T1's observed updates** in at least two paired seeds. Require final held-out accuracy within one point of T1 in all three. A comparison without a recorded threshold crossing in either arm is censored and cannot count as a timing win. Report truncated histories, first in-sample fit, wall time and peak memory for all three arms. The grouped split is disjoint from its own fitting pairs up to operand order. Its pairs can overlap the reference experiment because both experiments enumerate the same finite arithmetic grid.
 
 ### Reference delayed generalization reproduced
 
 All three ordered-split references reached at least 99% train accuracy by update 300, when held-out accuracy was between **0.49% and 1.36%**. Sustained 95% held-out accuracy first appeared at updates **5,000, 14,000 and 24,000**. Final held-out accuracy ranged from **99.91% to 100%**. At the final checkpoints, removing five dominant input frequencies lowered held-out accuracy to 0.84–1.34%. Random perturbations of matched norm left it at 78.68–86.92%. Removing dominant frequencies checks an embedding dependency. The complete circuit identification remains separate. The graph-captured reference took about 75 seconds per seed, including evaluation and checkpoint timings. [Reference traces and ablations](../../results/general_benchmarks_evidence_loss/ld-grokking-reference-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-grokking-reference-scheduling.txt)
+
+### All swap-grouped arms fail to generalize at this coverage
+
+All nine runs reached the in-sample threshold by update 300. At 40,000 updates, held-out accuracy ranged from **0.07% to 0.22%** across the three parameterizations and seeds. No run crossed the stable 95% gate. The three bank runs used roughly **1.81–1.82 times** the widened controls' training-and-audit wall time. Removing the fitted bank at the endpoint changed NLL by at most 0.020 nats in magnitude without improving accuracy. The original capture path attempted a host index range check. The successful exact top-k path uses shape-only checks for generated indices and verified bitwise predictions and gradients on 64 open-gate inputs for each seed. [Grouped trajectories and capture receipts](../../results/general_benchmarks_evidence_loss/ld-grokking-grouped-summary.json) · [HPG accounting](../../results/general_benchmarks_evidence_loss/ld-grokking-grouped-scheduling.txt)
+
+The reference's 3,830 ordered rows represented **3,244–3,265** distinct unordered pairs. The grouped fit had almost the same ordered rows and **1,932** distinct unordered pairs. For two different orientations in a simple random sample of size m from N ordered rows, the chance of seeing at least one is 1 − (N − m)(N − m − 1) / [N(N − 1)]. The ordered reference's aggregate errors imply **at least 99.87%** final accuracy even if every error is on items with neither orientation seen. The matched coverage study holds the strict held-out identities fixed and varies the number of unordered groups and which orientations supply the remaining exposures.
 
 ## LD04-E006 · Separate absolute phase coverage from exact-count use
 
@@ -316,3 +326,25 @@ In a fixed top-four region, a normalized weighted sum of constant support values
 Compare four trained mechanisms under the same parameter count, input exposure, backbone and optimizer. The full-width SiLU control is already fitted. Fit its identity-activation counterpart from the same initialization, and two hybrids that allocate half of the original 256-value storage to an additional rank-capable width-64 local map. The hybrids share 128 fixed keys and learned values and differ only in identity versus SiLU in the two-matrix map. Estimate the analytic intermediate Jacobian on 32 sampled token positions per domain and layer. Verify the formula against automatic differentiation in double precision.
 
 Require a new arm to recover half the existing full-dot gain on the natural 512-token panels, with positive paired intervals and favorable directions in at least two seeds. For a hybrid support-specific claim, additionally require at least **0.005 nats** more loss when removing only its bank on both natural panels, with positive paired intervals. Removing only the local map is a separate diagnostic. Repeat checks on synthetic arithmetic and the predeclared 4K panels without fitting on those inputs. [Fixtures, matched fits and intervention runner](../../scripts/audit_kam_llama_local_rank.py)
+
+## LD13-E002 · Check prefill latency on two GPU types
+
+Time the frozen backbone, full dot, tokenwise SiLU, and fixed bank on the same 24 GovReport requests, three fit seeds, and RTX PRO 6000 and L4 GPUs. Each request supplies paired 4K and 8K context. Score the last 128 labels. Measure synchronized wall time, device events and peak allocation above the loaded model on a common path. Warm each policy and balance order across requests and repeats. Summarize within each device because the numerical and serving contracts can differ across GPUs.
+
+Within fixed-bank KAM, compare the ordinary generated-index validation with the existing shape-only path. PyTorch top-k generates indices bounded by the scored width. The requested optimization removes the redundant host synchronization solely for those generated indices. Require bitwise agreement of every scored token loss and a **5%** median paired wall-time gain with a positive paired interval to claim practical savings. Compare the other policies on measured prefill cost independently of full-corpus quality. [End-to-end latency and exactness harness](../../scripts/benchmark_kam_adapter_portable_latency.py)
+
+## LD12-E002 · Match adaptation data and isolate trainable paths
+
+Start from each of the three paired stationary, mixed-history checkpoints. Give both architectures the same fresh switching trajectories and the same exact prefix-only predictive targets. Compute this teacher once per seed in a CPU job and reuse it across GPU arms. Train the untied readout alone and the full model in both architectures. For learned-bank KAM also train only the bank's keys, values, global vector and gates. Use the same optimizer, 2,048 updates, randomized starting phases and **4,194,304 supervised targets** in each fit. Check that all frozen tensors remain unchanged. Keep episode-predictive inference separate from these offline updates.
+
+Use three distinct out-of-fit panels. The late-switch panel has newly drawn matrices and a switch-time range partly outside the fit range. Test the bank-only arm at width 128 against its frozen starting checkpoint. Require a reduction of at least **0.02 nats** in expected held-out token loss, a positive paired interval and signs in two seeds, and recovery of at least half the full K1 update's gain. Report trainable parameters and KL to the fixed mixture teacher alongside this decision. [Offline adaptation and CPU teacher pipeline](../../scripts/kam_markov_switch_adaptation.py)
+
+## LD03-E003 · Vary pair coverage and order independently
+
+The swap-grouped trial failed to generalize in all arms. At a 30% ordered-row budget, random ordered sampling touches more distinct unordered pairs than sampling 30% of complete unordered groups. Test that difference explicitly. Keep 3,830 input rows and 40,000 full-batch updates per fit. Use either 30% of unordered groups or the number touched by an independent 30% ordered-row split. Select one random order per included group. Spend the remaining rows either repeating selected orders or presenting the reversal of the same selected group. Within each coverage level, the two variants have the same unordered examples, labels and minibatch positions. Compare both coverage levels on the same held-out groups, strictly disjoint from the larger training set up to operand order.
+
+Across three new seeds, require increasing coverage in the reversal condition to improve final held-out accuracy by at least **20 percentage points** and reach stable 95% accuracy in at least two seeds. Also compare the pure and wider decoders with learned-bank KAM in the high-coverage reversal condition. Train all arms on L4 with the same graph capture settings and verify the generated-index check on each KAM seed. [Grouped coverage and reversal harness](../../scripts/kam_modular_addition_coverage.py)
+
+## LD12-E003 · Share filter state for future switch hypotheses
+
+A candidate switch that has yet to occur has the same visible-data likelihood and next-state prediction as the no-switch model. Add its prior mass to the other pending candidates while maintaining one stationary state. When its possible switch arrives, instantiate its own count state and start its weight from the stationary prefix likelihood. Run identical CPU inputs through the original enumerated and compact filters, with paired execution order. Require probabilities and switched-state posteriors to agree within **10⁻¹²**, at least **20%** median elapsed-time savings on 384 histories of length 64, and a positive paired interval on the preregistered timing difference. Report logical peak storage in the count tables separately. [Exact compaction](../../kam/data/markov_switching_compact.py) · [Independent CPU timing](../../scripts/benchmark_kam_switch_compaction.py)
