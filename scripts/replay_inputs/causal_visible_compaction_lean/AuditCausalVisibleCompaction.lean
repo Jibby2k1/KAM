@@ -1,0 +1,12 @@
+import CausalVisibleCompaction
+
+#print axioms KAM.CausalVisibleCompaction.predecessors_compact
+#print axioms KAM.CausalVisibleCompaction.compact_map_states
+#print axioms KAM.CausalVisibleCompaction.compact_positions
+#print axioms KAM.CausalVisibleCompaction.compact_maskedLayer
+#print axioms KAM.CausalVisibleCompaction.compact_runMasked
+#print axioms KAM.CausalVisibleCompaction.visible_readout_eq
+#print axioms KAM.CausalVisibleCompaction.lookup_compact
+#print axioms KAM.CausalVisibleCompaction.lookup_runCompact_eq
+#print axioms KAM.CausalVisibleCompaction.compact_validRows
+#print axioms KAM.CausalVisibleCompaction.renumbering_can_change_relative_readout

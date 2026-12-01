@@ -73,6 +73,24 @@
         <p>A tie sets Δ to zero, so each weight is ½ and the average is 15 degrees. If you double both scores while the first score is higher, the gap doubles and the read moves toward 10 degrees.</p>
       </details>
     </section>
+    <section id="causal-compaction">
+      <h2>Remove a masked row while keeping its position gap</h2>
+      <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>
+      <p>Pack the visible rows together in memory and carry their original position IDs. Their distance still equals 2, so the read stays 18. If the position IDs are assigned from the packed slots, the distance is 1. The same values now receive weights ⅓ and ⅔, giving 16⅔. Each row of a fixed-mask causal layer receives the same original query state and ordered list of allowed keys after position-preserving compaction. Lean extends this equality to any finite depth in exact arithmetic. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/causal_visible_compaction_lean">Compaction proof and position counterexample</a></p>
+      <div class="lab" id="causal-compaction-lab" hidden>
+        <label class="control" for="compaction-layout">Sequence layout
+          <select id="compaction-layout">
+            <option value="masked">Original with the middle row masked</option>
+            <option value="compacted">Packed with original position IDs</option>
+            <option value="renumbered">Packed with new position IDs</option>
+          </select>
+        </label>
+        <p>Positions by physical slot <code id="compaction-slots">0 · masked · 2</code></p>
+        <div class="blend" aria-hidden="true"><span id="compaction-first-weight"></span><span></span></div>
+        <div class="axis-labels"><span>Earlier key · 10</span><span>Query’s own key · 20</span></div>
+        <p class="choice" id="compaction-result" role="status">Position gap 2. Weights 20.0% and 80.0%. Read 18.00.</p>
+      </div>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="./">← Start here</a><a rel="next" href="radial.html">Learning a distance →</a></nav>
     </footer>
@@ -82,6 +100,7 @@
       <strong>On this page</strong>
       <a href="#derive">Derive the read by hand</a>
       <a href="#weight-lab">Blend two readings</a>
+      <a href="#causal-compaction">Remove a masked row</a>
     </nav>
   </aside>
 </div>

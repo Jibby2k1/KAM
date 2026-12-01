@@ -749,6 +749,28 @@ function initAdamwGauge(lab) {
 const adamwGaugeLab = document.getElementById('adamw-gauge-lab');
 if (adamwGaugeLab) initAdamwGauge(adamwGaugeLab);
 
+function initCausalCompaction(lab) {
+  const layout = lab.querySelector('#compaction-layout');
+  const slots = lab.querySelector('#compaction-slots');
+  const bar = lab.querySelector('#compaction-first-weight');
+  const result = lab.querySelector('#compaction-result');
+  const positions = { masked: '0 · masked · 2', compacted: '0 · 2', renumbered: '0 · 1' };
+  function render() {
+    const gap = layout.value === 'renumbered' ? 1 : 2;
+    const first = 1 / (1 + 2 ** gap);
+    const second = 1 - first;
+    slots.textContent = positions[layout.value];
+    bar.style.width = `${100 * first}%`;
+    result.textContent = `Position gap ${gap}. Weights ${(100 * first).toFixed(1)}% and ${(100 * second).toFixed(1)}%. Read ${(10 * first + 20 * second).toFixed(2)}.`;
+  }
+  layout.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
+const causalCompactionLab = document.getElementById('causal-compaction-lab');
+if (causalCompactionLab) initCausalCompaction(causalCompactionLab);
+
 if (document.getElementById('outline')) {
   const oldLinks = {
     '#attention': 'attention.html',

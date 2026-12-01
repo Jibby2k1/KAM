@@ -1,0 +1,11 @@
+# E179 · Fixed-rank conditioning stopped before held generation
+
+Fresh development failed one registered source gate. Routed checkpoint `658639` had numerical rank seven at the inherited `1e-8` relative cutoff. Its weakest-to-leading eigenvalue ratio was `9.96275971440098e-9` by covariance eigendecomposition, and direct float64 SVD of the same native rows independently gave rank seven. Its candidate conditioned stream reached thresholded rank eight with an invertible map condition of 282.29. This case shows why the fixed-rank comparison was stopped. [Development summary](receipts/development-summary.json) · [Independent SVD](receipts/independent-dev-readback.json)
+
+All other geometry, source, causality, scalar/rotation, exact switching-count, and projected runtime gates passed. No conditioning map was sealed and no held episode or performance measure was generated. The failed rank threshold measures empirical geometry of a fresh 64-episode feature stream. Algebraic invertibility of the proposed conditioner is a separate property. [Frozen protocol](PROTOCOL.md)
+
+## Verify
+
+Run `python3 -B verify_public.py` in this directory. It checks package hashes, every development rank, the exact cutoff decision, and the held custody. The development summary removes private episode identities and preserves the original report's digest.
+
+The package contains the byte-exact study runner. It can regenerate the development stop from the authorized E173 original projection seal, E163/E166/E169/E173 study roots, the published E173 package, and pinned decoder checkpoint files on the original one-thread CPU layout. Use the isolated scratch directory named `decoder_conditioning_e179` beside `decoder_matched_rank_e173`, `decoder_prequential_e163`, `decoder_coordinate_e166` and `decoder_whitening_e169`, with the published package under the same parent workspace's `kam-dec01-public.qux912/scripts/replay_inputs/decoder_matched_rank`. Copy the three source files plus `receipts/design-lock.json` into that isolated study root. Use CPU Python 3.11.18, NumPy 2.4.6 and PyTorch 2.10.0 with the original dependencies. The exact original archived inputs are held privately by design. Run `python3.11 -B run_e179.py dev` with one BLAS and Torch worker. The full suite should produce the same non-clock aggregate and only the development stop.

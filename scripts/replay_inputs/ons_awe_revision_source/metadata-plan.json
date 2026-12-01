@@ -1,0 +1,37 @@
+{
+  "study": "E178 ONS EMP first-revision metadata readiness",
+  "authority": "https://www.ons.gov.uk",
+  "emp_archive_path": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/averageweeklyearnings/current",
+  "earn03_archive_path": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/averageweeklyearningsbyindustryearn03/current",
+  "awe_bulletin_path": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/averageweeklyearningsingreatbritain/",
+  "release_path": "/releases/uklabourmarket",
+  "publisher_zone": "Europe/London",
+  "scheduled_wall_time": "07:00",
+  "study_type": "AWE employee nominal weekly earnings in GBP as a single-month level, including bonuses and excluding arrears, not seasonally adjusted, Great Britain",
+  "panels": {
+    "development": {
+      "predecessor": ["2023-03-14", "2023-01"],
+      "births": [["2023-04-18","2023-02"],["2023-05-16","2023-03"],["2023-06-13","2023-04"],["2023-07-11","2023-05"],["2023-08-15","2023-06"]],
+      "closing_successor": ["2023-09-12", "2023-07"]
+    },
+    "held": {
+      "predecessor": ["2025-01-21", "2024-11"],
+      "births": [["2025-02-18","2024-12"],["2025-03-20","2025-01"],["2025-04-15","2025-02"],["2025-05-13","2025-03"],["2025-06-10","2025-04"]],
+      "closing_successor": ["2025-07-17", "2025-05"]
+    }
+  },
+  "primary_candidate_birth_count": 3,
+  "diagnostic_birth_index_zero_based": 3,
+  "preferred_same_type_cdids_per_phase": 16,
+  "minimum_same_type_cdids_per_phase": 12,
+  "future_floor_per_class_per_phase": 16,
+  "future_min_cdids_per_class": 4,
+  "future_min_release_boundaries_per_class": 2,
+  "roster_order_domain": "kam-e178-awe-nsa-total-minus-arrears-family-allocation-v1",
+  "scope": "Metadata only. Publisher archive rows, dated release and AWE bulletin publication metadata, complete earnings dictionary results and SIC mapping only. No time-series observations pages, native CSV/XLSX/XLS, structured-text exports, PDF chart/table data, model outcomes or compute jobs.",
+  "total_metadata_byte_cap": 6500000,
+  "per_metadata_page_byte_cap": 1250000,
+  "maximum_metadata_requests": 42,
+  "minimum_seconds_between_requests": 1.0,
+  "http_timeout_seconds": 20
+}
