@@ -1,0 +1,13 @@
+{
+  "protocol": "kam-ld12-usgs-comcat-sentinel-transport-repair-v1",
+  "original_protocol_sha256": "1f7d71adc7bcd664d68fbfd7d17dd508b203196f6a114fb3af56e06c71c02399",
+  "original_source_program_sha256": "6afd5fd3de4ab97efc3ea27190fb86b94c1e11aa39f016b0fe68f6c1eaa4915f",
+  "reason": "The selected sentinel returned HTTP 200 under both variants, but its superseded response reached 310,000 bytes before parsing. The original stop remains recorded. No panel reached. Only the sentinel transport cap changes in this prospective repair; the same default response is paired again to verify exact product identity during the new capture.",
+  "only_changed_limit": "superseded sentinel response byte allowance",
+  "old_sentinel_maximum_bytes": 310000,
+  "new_sentinel_maximum_bytes": 2000000,
+  "maximum_total_response_bytes_unchanged": 5500000,
+  "no_event_block_route_fallback": true,
+  "public_as_of_publication_clock_precondition_unchanged": true,
+  "acquisition_source": "Only https://earthquake.usgs.gov/fdsnws/event/1/query with exact original parameters. Continue to discard raw HTTP bodies and product content after metadata projection."
+}

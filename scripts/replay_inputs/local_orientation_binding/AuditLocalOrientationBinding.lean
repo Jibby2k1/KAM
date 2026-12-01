@@ -1,0 +1,14 @@
+import LocalOrientationBinding
+
+#print axioms KAM.LocalOrientationBinding.oriented_correct_sign
+#print axioms KAM.LocalOrientationBinding.flip_query_orientation_flips_label
+#print axioms KAM.LocalOrientationBinding.flip_key_orientation_flips_label
+#print axioms KAM.LocalOrientationBinding.raw_collision_opposite_labels
+#print axioms KAM.LocalOrientationBinding.raw_only_two_of_four
+#print axioms KAM.LocalOrientationBinding.query_anchor_only_one_per_visible_sign
+#print axioms KAM.LocalOrientationBinding.key_anchor_only_one_per_visible_sign
+#print axioms KAM.LocalOrientationBinding.local_anchor_inner
+#print axioms KAM.LocalOrientationBinding.observed_anchor_score_exact
+#print axioms KAM.LocalOrientationBinding.observed_anchors_exact_correct_and_wrong
+#print axioms KAM.LocalOrientationBinding.observed_anchors_strict_ranking
+#print axioms KAM.LocalOrientationBinding.observed_anchor_score_invariant

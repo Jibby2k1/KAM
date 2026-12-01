@@ -1,0 +1,56 @@
+{
+  "protocol": "kam-ld12-usgs-comcat-revision-source-pilot-v1",
+  "documents": {
+    "fdsn": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "geojson_detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson_detail.php",
+    "product_identity": "https://earthquake.usgs.gov/data/comcat/products.php",
+    "pdl_index": "https://usgs.github.io/pdl/indexer.html",
+    "pdl_tracker": "https://usgs.github.io/pdl/userguide/tracking.html",
+    "credit_policy": "https://www.usgs.gov/information-policies-and-instructions/acknowledging-or-crediting-usgs",
+    "licensing": "https://www.usgs.gov/data-management/data-licensing"
+  },
+  "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+  "requests": {
+    "connect_timeout_seconds": 8,
+    "per_response_deadline_seconds": 14,
+    "maximum_discovery_bytes": 65000,
+    "maximum_event_details_bytes": 310000,
+    "maximum_total_response_bytes": 5500000,
+    "minimum_seconds_between_requests": 0.35,
+    "retry": false,
+    "request_manifest_maximum": 30
+  },
+  "sentinel_id": "us7000ti1p",
+  "sentinel_scope": "Documented USGS example, used only to check default versus includesuperseded exact version identities and inspect the clock schema. It cannot count in the roster.",
+  "selected_source": "us",
+  "product_type": "origin",
+  "discovery": {
+    "format": "geojson",
+    "eventtype": "earthquake",
+    "producttype": "origin",
+    "contributor": "us",
+    "orderby": "time-asc",
+    "limit": 4
+  },
+  "blocks": [
+    {"name": "alaska-2024-11", "start": "2024-11-01", "end": "2024-11-15", "latitudes": [51,66], "longitudes": [-169,-139], "minimum_magnitude": 4.4},
+    {"name": "california-nevada-2025-04", "start": "2025-04-01", "end": "2025-04-22", "latitudes": [33,40], "longitudes": [-122,-114], "minimum_magnitude": 3.5},
+    {"name": "japan-2025-08", "start": "2025-08-01", "end": "2025-08-15", "latitudes": [31,45], "longitudes": [129,145], "minimum_magnitude": 4.4},
+    {"name": "andes-2026-02", "start": "2026-02-01", "end": "2026-02-15", "latitudes": [-39,-17], "longitudes": [-77,-66], "minimum_magnitude": 4.4}
+  ],
+  "scope": "Metadata only, no linked attachment fetches or report, narrative or user-data products retained. Decimal origin estimates are archive observations, not physical ground truth. One FDSN detail response for up to four discovered events in each block. Hold two additional detection requests per pair as unused budget except tests explicitly permitted by the decision rules.",
+  "clock_contract": {
+    "observation": "origin product eventtime is the origin-time estimate for that exact version.",
+    "creation": "updateTime is documented product creation and version order. Use only as a version label. Differences from estimated origin time are creation delays, not public distribution delays.",
+    "publication": "Require a documented, version-level historical first-publicly-visible timestamp, independent of updateTime and eventtime. No fields in the documented detail schema verify this. Even if creation precedes a file modified time, a documented public-visibility guarantee or dated independent archive snapshot is still required. Fetch Date is an audit capture clock only. Legacy tracker is unsupported; make no tracker requests.",
+    "strict_action": "If sentinel shows no exact superseded products, stop before panel. If historical creation versions exist but publication is unverified, allow product-created-only retrospective capacity counts without creating any public-as-of cases."
+  },
+  "typed_endpoints": {
+    "identity": "Product key (source,type,code), version updateTime, origin network and source code plus event aliases grouped by their transitive union. Ignore changing preferred event ID for identity. Group different product codes of an event; never use two versions as independent families.",
+    "kind": "Consecutive active/update versions of same source/type/code, same magnitude type, finite exact decimal payload (magnitude in magnitude-scale units, latitude/longitude in degrees, depth in km). Require same metadata review-status for the matched-capacity lane; retain review-transition and type-switch counts separately. An explicit DELETE breaks adjacency. If no same review-status pair then the event remains descriptive only.",
+    "positive": "Exact decimal magnitude changed with magnitude type held fixed. Keep any exact location/depth/origin-time change as separate diagnostic and cumulative timing. Magnitude remains the single primary recalled field.",
+    "stable_sham": "A real adjacent active pair with the same exact Decimal magnitude and magnitude type, distinct version IDs, and unchanged review status. Location, time, or unrelated metadata may change. Label only stable magnitude, no implied whole-record equality. For matched capacity choose a distinct family in the same block, same magnitude type and review class, plus same creation-delay bin (0–1h, 1–24h, 1–30d, over 30d; negative excluded).",
+    "independence": "Union alias and product identity overlaps globally, plus a conservative seismic cluster edge if latest event times differ by no more than 24 hours and geography by no more than 100 km. Block labels enforce time/location dispersion but do not guarantee tectonic independence. Count at most one event-family role and solve exact disjoint positive/sham matching per block."
+  },
+  "sample_gate": "Need at least three of four blocks each with one distinct matched positive/sham pair, exact superseded version proof at sentinel, and genuine publication timestamp evidence for both versions. Record retrospective size separately. No model examples, switches or prompts created."
+}

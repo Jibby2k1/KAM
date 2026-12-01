@@ -207,6 +207,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06/LD12-E071 | Wikimedia literal lead-list source | Two dated pairs qualified, one with a literal addition. Both independent membership gates missed. |
 | LD05/LD10-E072 | Generated query-versus-key cue placement | Raw affine dot binds split cues; SiLU on the cue-bearing side solves colocated cues. Affine cosine also binds key-side cues through candidate-specific denominators. |
 | LD05/LD13-E073 | Cached normalized keys and order fidelity | Pre-scaling changes 2,556 ordered outputs on generated panels. The guarded path preserves all orders and misses the latency gate. |
+| LD05/LD10-E074 | Binding with unseen local cue directions | Concatenated-anchor SiLU transfers within trained coordinates and fails on an orthogonal coordinate support. An explicit local dot feature transfers in all six seeds. |
+| LD05/LD12-E075 | Literal text-anchor census on original fitting queries | All 768 groups expose the literal anchors. A clause-and-distance rule solves 575 and misses the registered 85% floor. |
+| LD12-E076 | USGS creation-order and public-date source audit | Superseded origin metadata is accessible. One of four blocks qualifies for a natural change/control pair, and first-public visibility is unverified. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -222,10 +225,13 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09-E016 | NLI4CT train annotation geometry | 128 exact equal-line opposing pairs share the same gold source context. Zero exact matched-query opposite pairs point to distinct context. |
 | LD09-E017 | NLI4CT train-exclusive report boundary | Eight candidate families are frozen. The inspected source scope does not verify report ownership by split. No report payload is opened. |
 | LD09-E018 | Moving protected old-read coefficients | Protecting current old reads still lets the historical score drift. Joint historical and live correction preserves the original score and substantially slows new acquisition. |
+| LD09-E019 | AVeriTeC publisher train conflict provenance | 69 conflict rows have paired extractive answer sources and matching archive metadata. Only one matched-query temporal family qualifies. |
+| LD09-E020 | AVeriTeC exact source-host capacity | Matching on selected hosts, pages, and claim components gives 49 mutually disjoint candidate families. A stricter all-cited-source rule leaves 43. |
 | LD10-E008 | Orthogonal fixed reads and joint convergence | Lean gives exact cross-effects and exposure-count invariance, plus joint convergence under stable single-read steps and unbounded realized exposure. |
 | LD10-E009 | Protected-span drift proof | Lean verifies exact preservation inside the span and a sharp bound on unseen drift from the uncovered coefficient component. |
 | LD10-E010 | Worst-case uniform read drift and address overlap | The extreme k-subsets attain the sharp cap. When old displacements sum to zero, a single new address sharply bounds the shared contribution. |
 | LD10-E011 | Dynamic read-drift telescopes | Exact formulas isolate historical drift from read movement. A two-step switch preserves each current protected score while increasing both endpoints by one. |
+| LD10-E012 | Convergence under a moving protected span | The exact new residual product is controlled by cumulative effective steps. A uniform no-full-correction gap permits a positive floor for bounded accumulation. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -1953,3 +1959,39 @@ A value update orthogonal to the current old coefficients preserves that old sco
 On 64 generated values, compare five update rules under an old scalar read that turns within a fixed plane or precesses around its historical direction. At registered old–new overlap **0.875** and old rotation up to **0.2 radians**, preserving the current read takes **22** median steps to a 1% new residual and allows **0.02236** historical drift. Joint projection preserves the historical output and takes **28.5** steps. The moving read still evaluates the learned values differently from the original values by **0.3055** at the maximum along a median path. Correcting to the original-value live score at each update reduces that drift to **0.0208** and takes **57** steps. [Five-arm comparison and exact endpoint replay](../../scripts/replay_inputs/moving_read_updates/README.md)
 
 The exact decomposition checks run across **1,600** trajectories with **57** first-threshold times censored at 256 updates, all outside the primary cell. These limits concern fixed new coefficient vectors and scheduled changes to old reads. Learned routing may change both.
+
+## LD10-E012 · Verify when a new read converges under moving protection
+
+Fix the new read and target while its update direction is projected against whichever old span applies at each realized step. With $\alpha_t=\eta_t\lVert P_tb\rVert^2$, Lean verifies the exact residual product $r_T=r_0\prod_{t<T}(1-\alpha_t)$. For $0\le\alpha_t\le1$, its magnitude is at most $|r_0|\exp(-\sum_{t<T}\alpha_t)$. Diverging cumulative strength therefore suffices for convergence, even with some very weak steps. If also $\alpha_t\le q<1$, the corresponding lower envelope is $|r_0|\exp(-\sum_{t<T}\alpha_t/(1-q))$. With bounded accumulation and nonzero initial error, a positive floor rules out convergence under that gap. [Twelve scoped Lean statements and audit](../../scripts/replay_inputs/scheduled_projected_read/README.md)
+
+## LD05/LD10-E074 · Use local anchors to test transfer across cue orientations
+
+Each generated family has independent local cue axes. Four orientation worlds share the identical raw inputs and change visible anchor signs. An opaque deterministic ranker can solve at most half the orientation decisions. With orthogonal nuisance, multiplying the two local anchor inner products gives the correct signed score exactly. Lean verifies ambiguity with zero or one visible anchor, exact both-anchor binding, and invariance under independent isometric coordinate changes on the two sides. [Twelve scoped Lean statements and audit](../../scripts/replay_inputs/local_orientation_binding/README.md)
+
+Across **36** matched fits with **3,282** parameters per head, concatenated anchors with SiLU solve **1,152/1,152** new groups in the trained coordinate support. They solve **0/1,152** where the cue and nuisance features occupy disjoint coordinates. Add a local anchor dot product to each side of the same input shape. Both the affine and SiLU heads then solve **1,152/1,152** groups in each scope. Reversing the visible query anchor drops every strict group to zero. [Sealed six-seed results and replay](../../scripts/replay_inputs/binding_anchored_orientation/README.md)
+
+The designed support shift tests invariance of the supplied feature map, with anchor validity guaranteed by construction. Natural text still requires a reliable observable anchor in the first place.
+
+## LD05/LD12-E075 · Check literal anchor access on the old training-only text
+
+On the original **768** publisher-train HotpotQA fitting quartets with authored assignments, use only request, note and displayed title strings to locate both title spans and the unique shared role token. All **3,072** views parse. A nearest-title rule solves **192** groups. Clause separation followed by distance solves **575** and returns **2,686/3,072** correct views. Every candidate swap is consistent, and removing the note makes the rule abstain on every row. The **74.87%** strict clause result misses the **85%** training-only floor. [Frozen prediction interface and count-only replay](../../scripts/replay_inputs/binding_literal_anchor_census/README.md)
+
+This separates literal anchor availability from relation resolution in an already observed corpus. Independent grammar families and native evidence require new qualification.
+
+## LD09-E019 · Qualify author-annotated conflict sources without opening their pages
+
+In the exact AVeriTeC publisher training file, **195 of 3,068** rows carry a conflict verdict. **90** have separately identified extractive answers from different pages and hosts. **69** also have matching archive URL metadata for both sources. Those 69 give **53** exact claim/page components and two components after linking through every common evidence host. Zero have two qualifying archive captures already dated at the recorded claim date. Capture time alone leaves actual first publication unresolved. [Training-only provenance census and replay](../../scripts/replay_inputs/averitec_train_source_provenance/README.md)
+
+Only one same-claim, opposite-verdict cross-date family qualifies, below the eight-family threshold. The files support a source and stance feasibility study. Independent evidence page provenance and genuine conflicts are still unverified.
+
+## LD12-E076 · Check event revision source capacity and publication metadata
+
+The USGS detail API exposes superseded same-key origin estimates. The 13-event predeclared sample yields **10** complete details, **nine** coalesced event families, **31** same-key version rows and **21** adjacent typed pairs. Exact magnitude changes on **two** pairs. A matched stable control in a distinct family is available in **one of four** time-geography blocks. All incomplete details occur in one other block, leaving an optimistic bound of two matched blocks below the required three. [Original and bounded repair receipts, matching and typed source controls](../../scripts/replay_inputs/usgs_origin_revision_source/README.md)
+
+The observed time is product creation, and first-public visibility is unverified in all four blocks. This gives limited retrospective revision geometry and stops the public-as-of study before a model comparison.
+
+## LD09-E020 · Find a genuinely disjoint set of proposed conflict sources
+
+For the 69 AVeriTeC cases with two matching archive metadata records, construct **173** distinct feasible host, page and claim-component choices. Exact packing finds **49** independent families with no selected host or page reuse. A matching anonymous 49-class upper certificate covers all 173 choices. An independent integer solve gives the same optimum. Requiring every reported host and page to be disjoint across chosen claims lowers capacity to **43**, still above eight. Grouping transitively on any evidence host throughout the source table leaves two components and gives a different, stricter estimand. [Anonymous exact certificate and separate source scope](../../scripts/replay_inputs/averitec_source_host_packing/README.md)
+
+The witness establishes room for a source feasibility audit. Stance, underlying source rights, archival chronology, and content sufficiency remain to be checked separately. No external evidence page has been opened.

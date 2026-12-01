@@ -1,0 +1,43 @@
+{
+  "admission": {
+    "archive_time": "When Wayback capture and claim date are known, report whether both matching URL archive captures are on or before the claim date. Capture dates are availability evidence for the archived object only. Later captures do not determine original publication date.",
+    "article_pages": "Canonical HTTP(S) URL: HTTPS and HTTP equivalent, remove www prefix, lowercase host, remove default port/fragments and explicit tracking parameters, remove one trailing slash, keep substantive query. Unwrap a strict dated web.archive.org URL for underlying identity. No URL resolves.",
+    "claim_revision": "Opposite support/refute rows sharing the exact normalized claim, each with a known date and nonempty evidence URLs; differences in source sets and common-source overlap reported separately. Different dates preclude same-day duplicates. No claim of semantic revision without underlying source review.",
+    "comparison_overlap": "Opposite support/refute rows with at least one common exact evidence page, distinct normalized claims and known chronology. Also report exact normalized shared claims and common evidence without temporal prerequisite.",
+    "decision_thresholds": {
+      "conflict_families_with_distinct_hosts_and_extracts_for_review": 16,
+      "conflict_families_with_two_matching_archive_captures_for_review": 8,
+      "distinct_date_same_claim_opposite_verdict_families_for_time_study": 8
+    },
+    "known_dates": "Exact calendar day when dd-mm-yyyy or ISO yyyy-mm-dd is parseable; absent or ambiguous date unscored.",
+    "report": "Aggregate counts by predeclared types, date availability, URL alias/host association, connected components, distinct and repeated source-context support, prerequisites remaining. Suppress row-level fields and examples.",
+    "row_families": "Connected components under exact NFKC\u2013casefold\u2013whitespace normalized claim, exact normalized original or fact-check article URL, or exact normalized cited evidence URL; measure a stricter host-linked graph as a sensitivity for source-publisher reuse.",
+    "structural_conflict": "Published conflict verdict, at least two distinct extractive answer texts grounded in distinct normalized original pages on different normalized hosts. Stronger gate adds matching usable archive provenance for both origins. Answers have no official per-answer stance.",
+    "verdicts": [
+      "Supported",
+      "Refuted",
+      "Not Enough Evidence",
+      "Conflicting Evidence/Cherrypicking"
+    ]
+  },
+  "bounds": {
+    "max_bytes": 11000000,
+    "row_count_max": 4000,
+    "row_count_min": 2000
+  },
+  "publisher": {
+    "documentation": "https://github.com/MichSchli/AVeriTeC/blob/7c62d1ec8df3fb560d6efe2b85fa191135636f81/README.md",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "official_schema": "https://fever.ai/dataset/averitec.html",
+    "paper": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/cd86a30526cd1aff61d6f89f107634e4-Abstract-Datasets_and_Benchmarks.html",
+    "release": {
+      "body_bytes_requested": 0,
+      "bytes": 10184813,
+      "http_status": 200,
+      "revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+      "url": "https://raw.githubusercontent.com/MichSchli/AVeriTeC/7c62d1ec8df3fb560d6efe2b85fa191135636f81/data/train.json"
+    }
+  },
+  "scope": "Private noncommercial research. Only verified publisher train.json and annotation metadata in the census. Do not access, follow or publish any evidence/claim URL, protected annotation source, data row, raw label assignments, clause/question/answer text, or outcome. No semantic review or model.",
+  "study": "averitec-official-train-source-metadata-feasibility-v1"
+}

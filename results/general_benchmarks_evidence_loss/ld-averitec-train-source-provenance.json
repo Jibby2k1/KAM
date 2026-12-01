@@ -1,0 +1,115 @@
+{
+  "counts": {
+    "annotation_metadata_diagnostics": {
+      "answer_without_source_identity": 936,
+      "answers": 8479,
+      "answers_with_disagreeing_source_and_archive_identities": 389,
+      "blank_normalized_claim": 1,
+      "date_missing": 105
+    },
+    "conflict_verdict_structural_candidates": {
+      "also_two_captures_by_claim_date": {
+        "components": 0,
+        "components_with_host_grouping": 0,
+        "rows": 0
+      },
+      "also_two_matching_archive_captures": {
+        "components": 53,
+        "components_with_host_grouping": 2,
+        "rows": 69
+      },
+      "distinct_extractive_text_and_origin_page_hosts": {
+        "components": 66,
+        "components_with_host_grouping": 3,
+        "rows": 90
+      },
+      "semantically_reviewed_opposite_stance_pairs": 0
+    },
+    "distinct_normalized_claim_shared_source_supported_refuted": {
+      "all": {
+        "components": 19,
+        "pairs": 228
+      },
+      "known_distinct_dates": {
+        "components": 13,
+        "pairs": 118
+      }
+    },
+    "exact_claim_page_components": {
+      "components": 1814,
+      "largest_rows": 472,
+      "singletons": 1559
+    },
+    "matching_archived_answers": 6078,
+    "same_normalized_claim_distinct_dates": {
+      "all": {
+        "components": 1,
+        "pairs": 1
+      },
+      "changed_source_page_set": {
+        "components": 1,
+        "pairs": 1
+      },
+      "shared_source_page": {
+        "components": 1,
+        "pairs": 1
+      }
+    },
+    "same_normalized_claim_supported_refuted_nonempty_sources": {
+      "components": 1,
+      "pairs": 3
+    },
+    "thresholds": {
+      "conflict_cached_volume": true,
+      "conflict_candidate_volume": true,
+      "temporal_same_claim_volume": false
+    },
+    "training_rows": 3068,
+    "unique_evidence_pages": 5280,
+    "unique_normalized_claims": 2996,
+    "unique_normalized_evidence_hosts": 2178,
+    "verdicts": {
+      "Conflicting Evidence/Cherrypicking": {
+        "at_least_one_source_page": 195,
+        "components": 142,
+        "components_with_host_grouping": 17,
+        "known_claim_dates": 184,
+        "reannotated": 95,
+        "rows": 195
+      },
+      "Not Enough Evidence": {
+        "at_least_one_source_page": 269,
+        "components": 177,
+        "components_with_host_grouping": 36,
+        "known_claim_dates": 278,
+        "reannotated": 100,
+        "rows": 282
+      },
+      "Refuted": {
+        "at_least_one_source_page": 1684,
+        "components": 1246,
+        "components_with_host_grouping": 293,
+        "known_claim_dates": 1676,
+        "reannotated": 435,
+        "rows": 1742
+      },
+      "Supported": {
+        "at_least_one_source_page": 828,
+        "components": 433,
+        "components_with_host_grouping": 82,
+        "known_claim_dates": 825,
+        "reannotated": 232,
+        "rows": 849
+      }
+    },
+    "with_shared_evidence_host_components": {
+      "components": 407,
+      "largest_rows": 2609,
+      "singletons": 368
+    }
+  },
+  "member_sha256": "ae5eda7c42ddf1695ef185a7ba1bc716928f5adf57103e4f78aae5f9afe00f9c",
+  "protocol_sha256": "87ef0a7275f1ba17eb2e24433746387cb204936111fa511ab8818084eb141ba5",
+  "schema_amendment_sha256": "ec884f437647bf313d0ed6bfbdf39046e00f1518b42ee387d0c78606389e4c3f",
+  "scope": "Official train-only private annotated source metadata. No claims, raw labels, evidence pages or model outcomes exported."
+}

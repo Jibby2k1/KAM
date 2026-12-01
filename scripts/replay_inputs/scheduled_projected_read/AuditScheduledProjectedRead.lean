@@ -1,0 +1,14 @@
+import ScheduledProjectedRead
+
+#print axioms KAM.ScheduledProjectedRead.cumulative_strength_monotone
+#print axioms KAM.ScheduledProjectedRead.cumulative_strength_diverges_of_unbounded
+#print axioms KAM.ScheduledProjectedRead.exact_residual_product
+#print axioms KAM.ScheduledProjectedRead.finite_residual_exp_envelope
+#print axioms KAM.ScheduledProjectedRead.residual_converges_of_cumulative_divergence
+#print axioms KAM.ScheduledProjectedRead.finite_residual_exp_lower
+#print axioms KAM.ScheduledProjectedRead.bounded_cumulative_obstructs_convergence
+#print axioms KAM.ScheduledProjectedRead.scheduled_projected_residual_step
+#print axioms KAM.ScheduledProjectedRead.scheduled_projected_residual_product
+#print axioms KAM.ScheduledProjectedRead.scheduled_projected_exp_envelope
+#print axioms KAM.ScheduledProjectedRead.scheduled_projected_converges
+#print axioms KAM.ScheduledProjectedRead.scheduled_projected_bounded_obstruction

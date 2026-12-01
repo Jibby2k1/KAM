@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "published_parent_aggregate_sha256": "7da111eee16e85dbfbb8d7ae6f8c76a68a7d6d5053b119517178d90109dba729",
+    "selection_receipt": {
+      "archive_qualified_cases": 69,
+      "exact_claim_page_components": 53,
+      "transitive_evidence_host_components": 2
+    },
+    "train_member_sha256": "ae5eda7c42ddf1695ef185a7ba1bc716928f5adf57103e4f78aae5f9afe00f9c"
+  },
+  "interpretation": "A valid metadata roster has one claim-level author conflict verdict with disjoint selected source resources under registered normalized identities. Underlying source stance, source ownership independence, visibility as of claim, and evidence sufficiency require independent adjudication. No model or causal result.",
+  "launch_gate": {
+    "independent_claims": 8
+  },
+  "option": "Within each author-conflict verdict row, choose two distinct nonblank extractive answer strings attributed to distinct normalized document pages on distinct normalized evidence hosts, both with known matching archive dates as in the original census. Keep every qualifying choice, including multiple choices per row, and collapse identical source-resource options for the packing. No capture filter change.",
+  "orientation": "Canonical increasing (normalized page, normalized host, archive day, normalized extract) order gives slots A and B. Slots carry no premise truth, credibility, or stance. Sources may not be reused in either slot.",
+  "primary": "Maximize count using at most one option per row, at most one per original exact claim/page component, and disjoint selected normalized hosts and selected normalized reported pages. Each option consumes both slots' resources globally.",
+  "scope": "Private reuse of the already-authorized official train annotation metadata only. No live URL, raw evidence, reviewer, model or protected split access. All outcomes describe metadata packing and possible adjudication logistics.",
+  "sensitivities": [
+    "Exact selected pages and claim components, relaxing only host resource exclusivity",
+    "Require disjoint all reported evidence hosts and pages for accepted rows, keeping the same option universe",
+    "Add at most one option per original transitive host component, keeping the same option universe",
+    "Repeat the primary capacity after removing cases in the largest exact source-connected family in the full original training graph",
+    "Exact primary capacity with each normalized evidence host excluded one at a time; summarize essential multiplicity and lost options without names"
+  ],
+  "study": "averitec-archive-qualified-source-host-packing-v1",
+  "verification": "Exact integer maximum clique with independent MILP upper-bound check for each reference sensitivity, and exact combinatorial upper bound for every host deletion. Recheck returned witness constraints and generated adversarial fixtures. Commit an ordered private incidence projection but export only aggregate counts and anonymized optimum witness resources."
+}

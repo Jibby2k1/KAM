@@ -1,0 +1,19 @@
+{
+  "protocol": "kam-binding-visible-anchor-orientation-v1",
+  "question": "Can a shared dot or nonlinear reader bind when each family has its own cue direction and raw examples are compatible with opposing semantic orientations?",
+  "seeds": [902003,902009,902017,902029,902051,902063],
+  "base_width": 16,
+  "feature_width": 33,
+  "head_width": 24,
+  "fit_groups": 192,
+  "dev_groups": 64,
+  "sealed_groups": 192,
+  "quartets_per_batch": 24,
+  "epochs": 48,
+  "epochs_for_selection": [4,8,16,32,48],
+  "learning_rate": 0.004,
+  "weight_decay": 0.01,
+  "design": "Each latent family independently picks unit directions A and B and orthogonal nuisance centers for query and key. A query has coefficient u times A and a key a*v times B with candidates a in {-1,+1}. The observed anchors independently have signs sigma_q and sigma_k along these axes. The label is a=u*v*sigma_q*sigma_k. Exactly match raw views across all four anchor-sign worlds, including both declarations of each raw target. Fit/dev rotations and one fresh test cohort use the first eight dimensions. A second fresh test cohort places both entire cue and nuisance support into the unseen last eight dimensions. Only instantiate the test seeds after all selected fits are sealed.",
+  "arms": "Match feature tensor width and head parameter counts. Opaque input lifts raw features into the shared width and masks anchors; concatenated input exposes the two raw anchors; anchor-product input additionally exposes the scalar dot between each local raw vector and its own visible anchor. Fit both reader sides as affine or SiLU using the shared residual initialization, raw dot score, batches, templates and fixed optimizer. In the fixed-trained anchor-product arm rotate or sign-reverse anchors as a misassignment control while retaining the true labels. Report explicit score witness separately.",
+  "gate": "For each disjoint test condition and each seed, require zero all-world success for opaque arms and at most 50% strict marginal success. Require affine with anchor products >=95% all-world success in at least five seeds and median >=95% in both test conditions. Raw concatenated arms are reported separately. The scoring unit is both four sign orientations and all four views inside them; group-clustered descriptive metrics and per-seed results. This is a generated representation and observability diagnostic."
+}
