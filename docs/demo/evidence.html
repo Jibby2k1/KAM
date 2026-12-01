@@ -139,6 +139,31 @@
       <h3>Measure the interaction directly</h3>
       <p>Multiply each score by its expected sign <var>xy</var>. The new average is <var>w</var> because the other three terms cancel. The affine preset gives +1, +1, +1 and −3 after this change, with an average of zero. Any correction that preserves that average must leave at least one score at zero or below.</p>
       <p>When we applied this check to the continuous SiLU Q/K scores, the average was positive on 41.99% of HotpotQA quartets and 35.90% of 2Wiki quartets. That limits how much even a perfect correction of the other terms can recover. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EVIDENCE_BINDING_INTERACTION.md">Frozen-score replay and proof</a></p>
+      <h3 id="local-anchor-explanation">Measure each cue relative to its anchor</h3>
+      <p>Give the query <var>q</var> = (1, ½) and the candidate key difference <var>d</var> = (2, −1) each a local reference vector (1, 0). Their local dot products are 1 and 2, so their product is +2. Rotate the key and its anchor together by 180°. Both local dot products stay fixed even though the direct dot <var>q</var> · <var>d</var> changes from +1.5 to −1.5.</p>
+      <div class="lab" id="local-anchor-lab" hidden>
+        <div class="controls">
+          <label class="control" for="query-frame-angle">Query frame rotation <output for="query-frame-angle" id="query-frame-degrees">0°</output>
+            <input id="query-frame-angle" type="range" min="-180" max="180" step="1" value="0">
+          </label>
+          <label class="control" for="key-frame-angle">Key frame rotation <output for="key-frame-angle" id="key-frame-degrees">0°</output>
+            <input id="key-frame-angle" type="range" min="-180" max="180" step="1" value="0">
+          </label>
+        </div>
+        <canvas id="anchor-frames" width="720" height="270" aria-hidden="true"></canvas>
+        <table class="score-table">
+          <caption>Scores for the same cues in independently rotated frames</caption>
+          <thead><tr><th scope="col">Comparison</th><th scope="col">Score</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Query with its own anchor</th><td id="query-anchor-dot">+1.00</td></tr>
+            <tr><th scope="row">Key difference with its own anchor</th><td id="key-anchor-dot">+2.00</td></tr>
+            <tr><th scope="row">Direct query–key dot</th><td id="direct-anchor-dot">+1.50</td></tr>
+            <tr><th scope="row">Product of the local dots</th><td id="local-anchor-product">+2.00</td></tr>
+          </tbody>
+        </table>
+        <p id="local-anchor-reading" role="status">Both scores favor the first candidate at these rotations.</p>
+      </div>
+      <p>In a generated six-seed test, SiLU with raw anchor vectors solved all 1,152 groups in the familiar coordinate support and zero in an orthogonal support. A matched affine dot head given the two local products solved all groups in both. On the original text fitting panel, a literal clause rule could locate the cues but resolved 575 of 768 complete groups. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/local_orientation_binding/README.md">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#ld05ld10-e074--use-local-anchors-to-test-transfer-across-cue-orientations">Generated transfer comparison</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#ld05ld12-e075--check-literal-anchor-access-on-the-old-training-only-text">Training-text census</a></p>
     </section>
     <section id="order-center">
       <h2>When can one presentation recover a mirrored choice?</h2>
@@ -278,6 +303,12 @@
         <p id="markov-history-path" class="equation">A → A → B → A → B → B → A → A → B → A</p>
         <p id="markov-history-result" class="choice" aria-live="polite">A → A occurred 2 times and A → B occurred 3 times. The probability of B is (3 + 1) / (2 + 3 + 2) = 57.1%.</p>
       </div>
+      <h3>Preserve a prediction while the memory changes</h3>
+      <p>Start with values (0, 0). Protect the first-coordinate read and add (0, 1). Then protect the second-coordinate read and add (1, 0). Each update is perpendicular to the read it protects. At the end, the historical first-coordinate read has changed from 0 to 1. Protection across training depends on which reads the updates preserve.</p>
+      <figure>
+        <img src="media/fixed-read-retention-tradeoff.png" width="1699" height="627" loading="lazy" alt="Partial old-read protection permits drift on new reads. In the generated fixed-read comparison, a tight worst-case drift cap limits the speedup over freezing.">
+        <figcaption>At a 0.05 cap on every old read, the optimized fixed-read update and a simple blend both took 40 median steps, versus 44 when freezing old values. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/moving_read_drift/README.md">Moving-read proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fixed_read_minimum_norm_budget/README.md">Generated tradeoff and exact bound</a></figcaption>
+      </figure>
     </section>
     <section id="length-transfer">
       <h2>When does a learned counting rule transfer?</h2>

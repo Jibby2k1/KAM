@@ -85,6 +85,93 @@ function initRevision() {
   asOf();
 }
 
+function initLocalAnchors(lab) {
+  const query = lab.querySelector('#query-frame-angle');
+  const key = lab.querySelector('#key-frame-angle');
+  const ctx = lab.querySelector('#anchor-frames').getContext('2d');
+  const rotate = ([x, y], degrees) => {
+    const angle = degrees * Math.PI / 180;
+    const c = Math.cos(angle);
+    const s = Math.sin(angle);
+    return [c * x - s * y, s * x + c * y];
+  };
+  const dot = ([x, y], [a, b]) => x * a + y * b;
+  const choice = score => Math.abs(score) < 1e-10 ? 'a tie' : score > 0 ? 'the first candidate' : 'the second candidate';
+  const format = score => {
+    if (Math.abs(score) < .005) return '0.00';
+    return (score < 0 ? '−' : '+') + Math.abs(score).toFixed(2);
+  };
+
+  function drawFrame(origin, title, data, anchor, dataLabel) {
+    const baseline = 140;
+    const scale = 43;
+    ctx.strokeStyle = '#32445f';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(origin - 124, baseline);
+    ctx.lineTo(origin + 124, baseline);
+    ctx.moveTo(origin, 49);
+    ctx.lineTo(origin, 234);
+    ctx.stroke();
+    ctx.fillStyle = '#e5eefb';
+    ctx.font = '600 17px system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, origin, 26);
+    ctx.textAlign = 'left';
+    for (const [vector, label, color] of [[anchor, 'Anchor', '#87beee'], [data, dataLabel, '#75efd0']]) {
+      const x = origin + vector[0] * scale;
+      const y = baseline - vector[1] * scale;
+      const angle = Math.atan2(y - baseline, x - origin);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(origin, baseline);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x - 10 * Math.cos(angle - .42), y - 10 * Math.sin(angle - .42));
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 10 * Math.cos(angle + .42), y - 10 * Math.sin(angle + .42));
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.font = '600 13px system-ui';
+      const alignLeft = x + 8 + ctx.measureText(label).width <= origin + 147;
+      ctx.textAlign = alignLeft ? 'left' : 'right';
+      ctx.fillText(label, x + (alignLeft ? 8 : -8), Math.max(43, y - 8));
+    }
+  }
+
+  function render() {
+    const queryAngle = Number(query.value);
+    const keyAngle = Number(key.value);
+    const q = rotate([1, .5], queryAngle);
+    const qa = rotate([1, 0], queryAngle);
+    const d = rotate([2, -1], keyAngle);
+    const ka = rotate([1, 0], keyAngle);
+    const queryDot = dot(q, qa);
+    const keyDot = dot(d, ka);
+    const direct = dot(q, d);
+    const local = queryDot * keyDot;
+    lab.querySelector('#query-frame-degrees').value = queryAngle + '°';
+    lab.querySelector('#key-frame-degrees').value = keyAngle + '°';
+    lab.querySelector('#query-anchor-dot').textContent = format(queryDot);
+    lab.querySelector('#key-anchor-dot').textContent = format(keyDot);
+    lab.querySelector('#direct-anchor-dot').textContent = format(direct);
+    lab.querySelector('#local-anchor-product').textContent = format(local);
+    lab.querySelector('#local-anchor-reading').textContent =
+      'The direct dot gives ' + choice(direct) + '. The local product gives ' + choice(local) + '.';
+    if (ctx) {
+      ctx.fillStyle = '#0e192c';
+      ctx.fillRect(0, 0, 720, 270);
+      drawFrame(178, 'Query frame', q, qa, 'Query');
+      drawFrame(541, 'Key frame', d, ka, 'Key difference');
+    }
+  }
+
+  query.addEventListener('input', render);
+  key.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 function initArrivalLab(lab) {
   const publication = document.getElementById('publication-cutoff');
   const arrival = document.getElementById('arrival-cutoff');
@@ -515,6 +602,8 @@ const mathGrader = document.getElementById('math-grader');
 if (mathGrader) initMathGrader(mathGrader);
 const massLab = document.getElementById('mass-lab');
 if (massLab) initRetainedMass(massLab);
+const localAnchorLab = document.getElementById('local-anchor-lab');
+if (localAnchorLab) initLocalAnchors(localAnchorLab);
 const bindingLab = document.getElementById('binding-lab');
 if (bindingLab) initBinding(bindingLab);
 const routeLab = document.getElementById('route-lab');
