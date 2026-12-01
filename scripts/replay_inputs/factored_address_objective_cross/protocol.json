@@ -1,0 +1,11 @@
+{
+  "study": "Does a broad-to-narrow address schedule work under answer log loss?",
+  "parent": "Matched mean-answer-mass trial already completed. Its estimated 37/96 vs 0/96 all-held recovery motivates an independent repeat crossed with log loss.",
+  "data": "96 fresh matched independent streams in the four-high/eight-low delay generator. Same 24 known codes, eight held pairs and numeric candidate lag range 4–35. 16 examples per known pair, eight equiprobable symbols and .15 chance of replacing a label uniformly with another symbol. Train/test seed separation excludes prior study seeds. Held inputs fresh clean, 128 copies per held pair per stream.",
+  "architecture": "Same eleven additive address offsets, optimizer, initialization scale, identical matched data, 1024 full-batch updates and unchanged regularization. Relative weights softmax(-tau*(d-mu)^2). All arms mix the resulting probability distribution with .02 mass of uniform answer probabilities.",
+  "cross": "Use fixed tau .5 or the previously frozen .004 → .02 → .09 → .5 schedule. In each schedule minimize either negative mean observed answer probability or average negative log of the actual per-row observed answer probability after the common uniform floor.",
+  "primary": "Within the log-loss objective, require warm schedule minus fixed sharp at least .20 of streams with all eight held hard addresses correct, paired lower 95% >0 and final known-code exact hard-address accuracy >=.75. 8192 whole-stream resamples, seeded 4941071. Report the training objective by schedule interaction descriptively.",
+  "secondary": "Final known and novel hard-address correctness, fresh noisy-free answer exactness, held answer-token NLL and conditional answer-token perplexity at shared tau .5. Separate parameter update count from elapsed time. No claim about full-model next-token perplexity.",
+  "seeds": {"train":8980011,"test":8980051,"init":8980071,"paired":4941071},
+  "requirements": "Use finite differences on both matched analytic gradients before training. Seal every final parameter set before generating test contexts or grading; use all fit streams. No tuning or test-based schedule selection."
+}

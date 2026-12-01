@@ -1,0 +1,12 @@
+{
+  "study": "Does broad-to-narrow weighting improve noisy answer-only optimization of a factored relative address?",
+  "scope": "Matched optimization schedules on the same 11-parameter additively factored generated-copy address reader. All arms share model, data, initialization, number of updates and end learning rate. This does not fit a whole decoder.",
+  "data": "96 independent streams at 16 available copies per known code, 15% independent corruption to a uniformly different label. Four high/eight low identities, held diagonal pairs with low integer half equal high. IID capacity 8, candidate lags integers 4 through 35 and 24 exposed codes. All attributes except correct numeric address are available to the objective. Each held-code test uses 128 new clean canvases.",
+  "score": "A fixed affine query address mu=19.5 plus additive high/low trainable offsets (high zero gauge). Candidate weight is softmax(-tau*(lag-mu)^2). Objective minimizes negative mean assigned supervised answer mass with 1e-5 squared parameter penalty. Accumulate exact analytical gradients from empirical candidate matches; hard address for evaluation is nearest in-range integer.",
+  "match": "1024 full-batch Adam updates, LR 0.12, beta .9/.999, epsilon 1e-8. Common initial offsets sampled from N(0, .01^2). All runs use the same precomputed answer match rates per stream. Only tau schedules differ.",
+  "arms": {"narrow":"tau .5 throughout","wide":"tau .004 throughout","warm_to_narrow":"tau .004 for steps 1-384, .02 to 640, .09 to 896, .5 to 1024"},
+  "primary": "warm-to-narrow vs fixed-narrow difference in fraction of streams where all eight held hard addresses match. Require at least +20 points with >0 paired 95% lower plus mean known-code final hard-address accuracy >=75%. All 96 source streams scored. 8192 whole-stream resamples, seed 883515.",
+  "secondary": "Per code and stream exact hard-address and target accuracy, known versus novel gaps, average candidate radius, target-mass and early gradient scores at updates 0/64/384/640/896/1024. Compare with a deterministic registered answer-only rectangle fit. Effort budget matches gradient steps, empirical reductions and parameters; timing is CPU-only descriptive.",
+  "seeds": {"training":8812103,"test":8812199,"initialization":8812209},
+  "admission": "Before simulation, compare analytic gradient with central finite differences and check initialized parameters, train/test shapes and all schedules. Test seeds and source commitments recorded, with no test use in fitting or decisions."
+}

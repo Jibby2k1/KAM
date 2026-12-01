@@ -226,3 +226,4 @@ These modules have their own source hashes and compiler receipts. The main audit
 | [Rotary and SiLU order](../../scripts/replay_inputs/rotary_silu_order/README.md) | 12 | Common-shift invariance for rotation after coordinate SiLU, an exact counterexample for the reversed order, and equivariance of radial scalar gating. |
 | [Typed rotary addressing](../../scripts/replay_inputs/rotary_typed_address/README.md) | 10 | Shift-invariant integer address score, sharp adjacent-key margin, a full-turn collision, and two-sided softmax concentration bounds. |
 | [Additive delay completion](../../scripts/replay_inputs/delay_completion_lean/README.md) | 7 | Exact three-corner recovery, finite held-code coverage, sharp error propagation and an unrestricted table counterexample. |
+| [Noisy address mass](../../scripts/replay_inputs/noisy_address_mass_lean/README.md) | 10 | Exact normalized noise threshold and strict centered softmax optimum under a symmetric candidate set. |

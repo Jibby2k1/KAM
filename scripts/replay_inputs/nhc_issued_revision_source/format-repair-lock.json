@@ -1,0 +1,11 @@
+{
+  "frozen_advisory_capture_sha256": "d6dcef783153da1fa32f7efa6f5c9550765856c690348d387b157163579b810c",
+  "frozen_advisory_plan_sha256": "32ceecda17d102236ce6a1a608ce1d9a96bfc212dd474b8229fa1d5bd09aa500",
+  "official_product_format": "https://www.nhc.noaa.gov/pdf/NHC_Product_Description_2023.pdf",
+  "original_aggregate_sha256": "24dc803bca6e9703cbac6a8cf56d67ed496288ea4076f8cd42ca9d72937954ab",
+  "original_execution_lock_sha256": "797c52981b20ded7fe668cd744b10e0f21ab2f41a16d0fa925755a875d13a8ab",
+  "preserved_exclusions": "Header CORRECTED remains excluded. A target block without its own uniquely typed numeric maximum wind remains excluded. Exact 12-hour pair, full-date issuer clock, immutable identity and 24h/12h target co-validity are unchanged.",
+  "regression": "A marked non-target horizon is accepted and a marked target without a typed wind remains rejected. No additional transport, substitutions or relaxed gate. Original frozen result kept.",
+  "repaired_parser_sha256": "868baf3534f03a9b332ae6213d8d99e779855119839d80550e2b62b346b47019",
+  "shape_only_defect": "Official forecast blocks may carry status annotations. Nineteen frozen bodies contain the shape FORECAST VALID DD/HHMMZ...DISSIPATED and the independent scanner treated that attached marker as part of the timestamp. The main scanner also needed to delimit this row before scanning for MAX WIND."
+}

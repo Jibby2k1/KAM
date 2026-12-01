@@ -269,6 +269,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD04/LD05-E126 | Look for consistent lag fallback on fixed inputs | A known-coupling qualification misses in both arms. Descriptively, the dominant wrong known lag shares the low digit in 48/48 selections. |
 | LD04/LD05-E127 | Learn copy addresses from noisy answer tokens under an additive code | An explicit median of observed rectangles recovers all eight held addresses in all 256 streams at the registered dose. The common categorical fallback recovers none jointly. |
 | LD05/LD13-E128 | Verify native context dependence with tokens and positions fixed | Hiding unmarked SemEval sentence keys lowers Llama strict pair exactness from 28/48 to 14/48. Stock bridge and hidden-ID mutation both match 768/768 logits. |
+| LD01/LD07-E129 | Match retrieval width schedules for factored copy addresses | Starting broad and sharpening reaches all eight new addresses in 37/96 streams versus 0/96 at fixed narrow or wide. Direct completion reaches 96/96. |
+| LD01/LD07-E130 | Cross the same schedule with answer log loss | On fresh streams, broad-to-narrow log loss recovers all new addresses in 95/96 versus 0/96 fixed, and improves conditional answer PPL from 24.869 to 2.042. |
+| LD06/LD12-E131 | Qualify issued NHC forecasts at a fixed valid time | The corrected-format source check passes 3/4 blocks and yields five independent changed–stable matches. Issuer times are directly checked. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -316,6 +319,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E029 | Verify the order of SiLU and rotary positions | SiLU before the rotation preserves common-shift invariance. Coordinate SiLU after rotation can break it. A radial scalar gate commutes with rotation. |
 | LD10-E030 | Bound exact rotary addressing and softmax concentration | A supplied integer offset has unique maximum in the registered non-aliased range. A neighboring key gives the sharp margin and an upper cap on softmax weight. |
 | LD10-E031 | Prove which delay combinations are identified by observed cells | Every held two-digit delay has a complete three-corner rectangle under an additive code. The sharp error factor is three. Unrestricted tables can vary unseen values. |
+| LD10-E032 | Verify noisy answer mass and a symmetric softmax optimum | Expected answer mass varies with target weight according to the match-rate gap. A symmetric candidate denominator has its unique minimum at the target center under the named strength conditions. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2480,3 +2484,23 @@ The ordinary explicit path matches stock logits **768/768**. Changing every hidd
 On **384** fresh confirmatory canvases, the rotary decoder reads known delays at **42.88%** and novel delays at **12.67%**, difference **+30.21 points [20.83, 40.71]**. Cross a native target edit and matched adjacent sham in both query contexts. The known-minus-novel difference in target selectivity is **+1.9686 logits [1.4001, 2.9247]**.
 
 An equal-norm, signed query-only intervention after the first block gives a structured-minus-random result of **−0.003249 logits [−0.005891, −0.001133]**. The registered gate misses. Neither the fixed-recipient donor contrast nor fixed-donor recipient contrast clears its directional criterion. On the exact replay subset, a full edited-state patch gives **+2.089** logits for known codes, with positive effects from both query-only and prefix-only patches. The full-state novel effect is **+0.0415**. The actual known edit has larger query-state displacement. These outcomes support a gap in realized paths and leave local normalized attribution unresolved. [Fixed probe, confirmed edits and retry audit](../../scripts/replay_inputs/rotary_copy_geometry/README.md)
+
+## LD01/LD07-E129 · Test a width schedule within a factored soft address reader
+
+Across **96** paired generated streams, hold initialization, exposures, the **11** address parameters, and **1,024** optimizer steps fixed. Train from symbol answers with 15% wrong labels. Start broad and then sharpen the candidate weighting. The scheduled arm finds all eight novel addresses in **37/96**, versus **0/96** at either fixed width. The primary gain is **+38.54 points [29.17, 48.96]**, with **84.42%** known exact addresses. The direct three-corner estimate solves **96/96** with the same exposures. The study concerns one factored query-to-address module. [Center and trajectory readouts](../../scripts/replay_inputs/factored_address_soft_optimization/README.md)
+
+## LD10-E032 · Verify how wrong labels affect a weighted address read
+
+If an observed answer matches the true location with probability $1-\eta$ and each distractor with $u$, a normalized position weight $w$ on the target gives expected observed-answer mass $u+(1-\eta-u)w$. The weight increases expected mass exactly when $1-\eta>u$. With symmetric candidate pairs around the target, each contributes $b(e^{a s}+e^{-a s})$ to the recovered softmax denominator. Lean verifies the denominator's minimum at zero shift, strict when a positive pair has nonzero slope. The result assumes the stated match rates and geometry. [Ten declarations and audit](../../scripts/replay_inputs/noisy_address_mass_lean/README.md)
+
+## LD01/LD07-E130 · Compare address schedules under probability and log loss
+
+In **96** fresh generated streams, train the same factored reader under both probability and per-answer log loss with 2% uniform smoothing. Cross the fixed narrow and broad-to-narrow schedules. The four matched arms share data and 1,024 updates, with final weights sealed before generating the independent test contexts.
+
+Under log loss, the scheduled arm finds all eight held addresses in **95/96** and the fixed arm **0/96**. The paired effect is **+98.96 points [96.88, 100.00]** and all known addresses are exact. The matched conditional answer-token perplexity is **24.869 → 2.042**. The probability-loss replication gives **31/96** versus **0/96**. Direct completion still solves **96/96**. The log-loss effect concerns controlled answer selection with an explicit factored query, and full language-model perplexity is measured separately. [Sealed objective comparison and wider metrics](../../scripts/replay_inputs/factored_address_objective_cross/README.md)
+
+## LD06/LD12-E131 · Qualify forecasts revised for the same valid time
+
+Freeze the publisher's first six storm listings per selected basin–season across four blocks. Compare an older routine 24-hour forecast and a newer 12-hour forecast for exactly the same valid UTC instant, using issued times 12 hours apart. The original parser qualifies **2/4** blocks. Both independently updated parsers recognize a documented status token adjacent to UTC without changing the source boxes or chronology. On the same **46** downloaded bodies and **2,068,998** response bytes, the corrected qualification passes **3/4** blocks. All **21** typed storm pairs comprise **10** changed and **11** stable rows. Exact grouping and matching retain **five** independent changed–stable pairs.
+
+The fixed number field is forecast maximum sustained wind, and the stable controls compare newer evidence even when the numeric value stays fixed. Duplicate or overlapping storm groups and date reuse are excluded. The published products supply a verified advisory issuer clock. Historical first web delivery is unobserved. The result qualifies source geometry only. [Issuer clocks, both parser receipts and replay](../../scripts/replay_inputs/nhc_issued_revision_source/README.md)

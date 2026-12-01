@@ -1,0 +1,14 @@
+{
+  "protocol": "kam-ld12-nhc-issued-revision-source-v1",
+  "scout_sha256": "4fdaf17697418825612931e756627e1420d965e0cd968dfd6c86f05ba7439dd3",
+  "index_roster": [
+    {"year": 2021, "basin": "Atlantic", "atcf_prefix": "AL", "url": "https://www.nhc.noaa.gov/archive/2021/index.shtml"},
+    {"year": 2022, "basin": "E. Pacific", "atcf_prefix": "EP", "url": "https://www.nhc.noaa.gov/archive/2022/index.shtml"},
+    {"year": 2023, "basin": "Atlantic", "atcf_prefix": "AL", "url": "https://www.nhc.noaa.gov/archive/2023/index.shtml"},
+    {"year": 2024, "basin": "E. Pacific", "atcf_prefix": "EP", "url": "https://www.nhc.noaa.gov/archive/2024/index.shtml"}
+  ],
+  "acquisition": {"season_pages":4,"storm_pages":24,"advisory_bodies":48,"maximum_response_bytes":262144,"maximum_all_response_bytes":4000000,"retries":0,"request_timeout_seconds":8,"redirects":false},
+  "roster": "First six distinct storm links in publisher order in each locked index column. Earliest pair of routine same-storm advisory links twelve hours apart at scheduled time, integer advisory numbers separated by two, excluding special/correction rows. No replacements or additional bodies.",
+  "clock": "Public product issuance documented by the publisher index and header, distinct from nominal initialization and target-valid time. Historical web first-arrival unknown.",
+  "matching": "Integer maximum sustained wind knots for the same ATCF storm target UTC, older nominal +24h = newer nominal +12h, with exact old-wind 20kt bin and both seasonal basin/lead conditions matched. Cross-storm coalescence on repeated identities, archived body hashes, and conservative within-block 48h/overlapping forecast windows; no issuance-date reuse between roles. Source passes with at least one role-disjoint change/stable pair in at least three of four fixed blocks. No models or query examples."
+}

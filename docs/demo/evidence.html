@@ -423,6 +423,12 @@
       </div>
       <p>On generated delayed copy, shifting all positions while keeping all 80 tokens fixed restored 9.18 points of the two-sided SiLU head’s advantage over dot. On a fresh test, shifting only the requested token restored 6.97 points. Shifting only the query restored zero. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/additive_position_phase">Lean score identity</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_qk_delayed_copy_localization">Fixed-token localization</a>.</p>
       <p>In a new fit, rotating Q and K after SiLU preserved every answer under both unseen offsets. At width 80, the rotary reader improved known delay codes by 25–26 points. With unseen combinations of the same digit tokens, rotary scored 12.60% and additive positions 14.29%. A shift-invariant score can still learn a rule tied to familiar codes. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_qk_rotary_copy_transfer">Matched delay-code results</a>.</p>
+      <h3 id="factored-address-training">Learn a delay from noisy answers</h3>
+      <p>Let the delay be a contribution from each digit added together. From observed values at three corners of a rectangle, compute the fourth. A soft reader can instead train the two contributions to put probability on the observed answer. Starting with a broad read lets nearby and distant candidates contribute to that update.</p>
+      <figure>
+        <a href="media/factored-address-warmup.png"><img src="media/factored-address-warmup.png" width="1785" height="630" loading="lazy" alt="At the final update the broad-to-narrow reader recovers 84.4 percent of familiar addresses. It gets all eight unseen addresses in 37 of 96 streams. Fixed schedules get zero and the direct estimator gets 96."></a>
+        <figcaption>On fresh streams with answer log loss, the broad-to-narrow schedule got all eight unseen addresses in 95 of 96 streams versus zero at fixed narrow weighting. The direct estimate still solved all 96. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/factored_address_soft_optimization">Training curves</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/factored_address_objective_cross">Matched log-loss test</a>.</figcaption>
+      </figure>
     </section>
     <section id="math-evaluation">
       <h2>Grade the mathematics across answer forms</h2>
