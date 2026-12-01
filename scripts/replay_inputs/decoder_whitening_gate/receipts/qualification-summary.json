@@ -1,0 +1,432 @@
+{
+  "commitments": {
+    "checkpoint_files": {
+      "K1-658621": "00f645a605687d869145a3cc1c3835f751f255b05ebccba3d0668dc58a8e3a42",
+      "K1-658639": "182a1e75a944547de4cb0d80118de41b193f8d0163f4c10e45c9e7e1f25e9927",
+      "K1-658663": "daa2cc58a58f1c874772d8912ce5f7d2d5a97810c45d64baafad50b87d98cbda",
+      "T1-658621": "b89617fab05f48320210dd95906adf7c193a41b8c0f9303c825a337caa1ca716",
+      "T1-658639": "03c670ea601896de9ce0707764c0a7f6c85dbfa51865056f754ba3d07ade6f80",
+      "T1-658663": "7b52e3aaf35127f601b7cfc319c0511c25a20957aed2f67c0973d710e596bd91"
+    },
+    "decoder": {
+      "kam/data/markov_induction.py": "1d7c02f501b94456e74de379e8be37c8e5880643126b9ffc218e6ab379aedd6a",
+      "kam/memory/experts.py": "ff5a7c44f84aa18e86caf429431353f4af83dcc0666f62739b15a52be249cef5",
+      "kam/memory/gates.py": "fd46522afdf2a25b522c3cfcaa56d0a02a04b86370a970783f5bd0c29991da5e",
+      "kam/memory/routers.py": "0310d5c59f79f23b1a33c71d2fcbe28d6eb887627d775c44dd750e05a2c92d9b",
+      "kam/memory/sparse_kam.py": "755edf6991793ec836673911de5c73ce36c3a7842e8df5d1274cffc7ac97b7b6",
+      "kam/transformer/config.py": "bca00cd481fb8ef2a05fc56e74f3a17d4cda573e3531d31888cd117a17e7b75a",
+      "kam/transformer/decoder.py": "4977627166598adbed6de741a03c9c1461d379f07be4f7f2d96deea42ca8b8bc",
+      "kam/transformer/layers.py": "fa225f2f75512bd554ab8a72710f4de0f514170b671c6181b5c4d750a314caac",
+      "scripts/kam_mixed_capability_acquisition.py": "716a6d1b4c137c6ff95feba97d4270d82365133f07514a3635c94c935ac21c44"
+    },
+    "own": {
+      "PROTOCOL.md": "89c0c7b141a3d2a2792acf3186f964f8531e6bda6f36d8087f8e16e61335808f",
+      "design.json": "de25c7409ac10d37e1182ed3cb47cc6651a21564b5c7e989c71bccf6be537efc",
+      "run_e169.py": "c5339cde4cb8f66587bd5e19931d3c1d4ce1bacf66db5605957b90afc76cde48"
+    },
+    "previous": {
+      "decoder_coordinate_e166/E169_PROPOSAL.md": "89c0c7b141a3d2a2792acf3186f964f8531e6bda6f36d8087f8e16e61335808f",
+      "decoder_coordinate_e166/design.json": "ccfc7be29f52b632af07866b2bbca3e252591ef9e467a22ca66013bcefc18833",
+      "decoder_coordinate_e166/public-e166/SHA256SUMS": "0bab0c8b29ffe888eadb6a104c376abb42870a6251f78d63eccfa6fc45087150",
+      "decoder_coordinate_e166/receipts/held.json": "36db3f9adb34d8cfa2e0bc77f7f5dd9a1e6f0a075ef61677926a4a146f99b7ff",
+      "decoder_prequential_e163/design.json": "ff3e85724b551b699d214b6d8d90be94c8df248eaec097853a3d708130faad1e",
+      "decoder_prequential_e163/experiment.py": "257a037fe14eca6539b59b5e8107b4308cc0fa7a00a269b1b57cae119a44ee59",
+      "decoder_prequential_e163/receipts/held-outcome.json": "7644987a0ab6dda9bf337c54647925db9345ec906a3705b1481f557c57b4e842",
+      "decoder_prequential_e163/run.py": "69a4e9dd45afb2283d0ebaf51270e9b77ce73842c135495a199c9e57fb1b224b"
+    }
+  },
+  "dev_covariance_fidelity": {},
+  "dev_role_counts": {
+    "episodes": 64
+  },
+  "development_qualifications": {
+    "658621": {
+      "branches": {
+        "dense": {
+          "eigenvalues_at_or_below_ridge_mass": 23,
+          "floor": 0.0015624999999999986,
+          "gate": {
+            "map_condition_admitted": true,
+            "raw_second_moment_rank_32": true,
+            "ridge_floor_count_admitted": false
+          },
+          "map_condition": 18.79806229295278,
+          "maximum_eigenvalue": 0.5522186125745201,
+          "minimum_eigenvalue": 4.6550648965901755e-06,
+          "raw_rank": 32,
+          "raw_second_moment_eigenvalues": [
+            4.6550648965901755e-06,
+            7.4172675677343105e-06,
+            1.219770275444675e-05,
+            1.4421872409670072e-05,
+            2.219333003066652e-05,
+            2.7172848758931963e-05,
+            3.608653284655546e-05,
+            4.2072694029847e-05,
+            4.7671307005991814e-05,
+            5.9946248077776995e-05,
+            7.443734492450079e-05,
+            8.307940959836737e-05,
+            0.00012591871690686174,
+            0.00014825659350645054,
+            0.00019343030214293396,
+            0.00022364737819985449,
+            0.00028266252704395875,
+            0.0003526243822157461,
+            0.00038218400568236857,
+            0.0005583721288890638,
+            0.0006454121565420343,
+            0.0009978222714136934,
+            0.0010916020947816722,
+            0.002729178812695432,
+            0.03234337164682785,
+            0.04164449093817213,
+            0.0500924245415005,
+            0.06083022494296168,
+            0.07670243993034381,
+            0.0853285933373665,
+            0.09267737909538527,
+            0.5522186125745201
+          ],
+          "raw_trace": 0.999999999999999,
+          "relative_cutoff": 5.522186125745201e-09,
+          "transformed_trace": 1.0000000000000049
+        },
+        "route": {
+          "eigenvalues_at_or_below_ridge_mass": 26,
+          "floor": 0.0015624999999999994,
+          "gate": {
+            "map_condition_admitted": true,
+            "raw_second_moment_rank_32": false,
+            "ridge_floor_count_admitted": false
+          },
+          "map_condition": 24.750093935826598,
+          "maximum_eigenvalue": 0.955573671612884,
+          "minimum_eigenvalue": -4.470619697254558e-16,
+          "raw_rank": 11,
+          "raw_second_moment_eigenvalues": [
+            -4.470619697254558e-16,
+            -3.7518938720129757e-16,
+            -2.6427920769171403e-16,
+            -2.1401584913371588e-16,
+            -1.2332735207044897e-16,
+            -1.9000814702186777e-17,
+            2.2330896297036346e-17,
+            2.4691485102044626e-17,
+            4.700694207567298e-17,
+            6.470874287384043e-17,
+            8.779110888616923e-17,
+            9.061162086295616e-17,
+            1.1686558531018314e-16,
+            1.5679363605023522e-16,
+            1.8472199754067382e-16,
+            2.8808698132639424e-16,
+            3.6945039268302337e-16,
+            3.859878157719957e-16,
+            2.8140705043799187e-11,
+            2.6873104530724214e-09,
+            4.329476808310806e-09,
+            8.865434908941821e-07,
+            1.4745399901324432e-05,
+            1.966167527057332e-05,
+            6.908044871438621e-05,
+            0.00035865476140167237,
+            0.0016315464470141234,
+            0.0022804753063489923,
+            0.005768362510049107,
+            0.009168935586056828,
+            0.025113972663939384,
+            0.955573671612884
+          ],
+          "raw_trace": 0.9999999999999996,
+          "relative_cutoff": 9.55573671612884e-09,
+          "transformed_trace": 0.9999999999999336
+        }
+      },
+      "frozen_tensor_sha256": "da574450b3a646b1872dd6fa669afe2cf56a5d8ad4b9363874e60d4809b406d4"
+    },
+    "658639": {
+      "branches": {
+        "dense": {
+          "eigenvalues_at_or_below_ridge_mass": 21,
+          "floor": 0.0015624999999999997,
+          "gate": {
+            "map_condition_admitted": true,
+            "raw_second_moment_rank_32": true,
+            "ridge_floor_count_admitted": false
+          },
+          "map_condition": 22.59269038422299,
+          "maximum_eigenvalue": 0.7978090330277489,
+          "minimum_eigenvalue": 3.57579369736237e-06,
+          "raw_rank": 32,
+          "raw_second_moment_eigenvalues": [
+            3.57579369736237e-06,
+            5.1017541389856205e-06,
+            6.326462773560213e-06,
+            8.271462328851095e-06,
+            1.663700836528799e-05,
+            1.992133393828785e-05,
+            2.6209588150227942e-05,
+            3.3538594127993666e-05,
+            3.7744284357809695e-05,
+            4.426006454778464e-05,
+            6.987377919789893e-05,
+            8.180947558844806e-05,
+            0.00012737609335428799,
+            0.00016635074368991613,
+            0.00021288488595915754,
+            0.00023149742586623133,
+            0.00029297745916557187,
+            0.0003478334261500712,
+            0.00041270900196011163,
+            0.0006003696482000675,
+            0.000716290646374967,
+            0.0016025174193471546,
+            0.002456629938717848,
+            0.0036667801479248006,
+            0.005034814615407197,
+            0.005790713732722873,
+            0.010086216669446665,
+            0.02973080060505302,
+            0.035714102277099695,
+            0.04384415048307363,
+            0.06080268215152513,
+            0.7978090330277489
+          ],
+          "raw_trace": 0.9999999999999998,
+          "relative_cutoff": 7.978090330277488e-09,
+          "transformed_trace": 1.0000000000000027
+        },
+        "route": {
+          "eigenvalues_at_or_below_ridge_mass": 29,
+          "floor": 0.001562499999999977,
+          "gate": {
+            "map_condition_admitted": true,
+            "raw_second_moment_rank_32": false,
+            "ridge_floor_count_admitted": false
+          },
+          "map_condition": 25.20210576979301,
+          "maximum_eigenvalue": 0.9908533362997267,
+          "minimum_eigenvalue": -1.0335228553853825e-14,
+          "raw_rank": 10,
+          "raw_second_moment_eigenvalues": [
+            -1.0335228553853825e-14,
+            -5.2959505553505464e-15,
+            -2.746624829583962e-15,
+            -2.3602593408593006e-15,
+            -1.3334103533128944e-15,
+            -1.9559513282787465e-16,
+            8.004165331319616e-16,
+            1.1706115743292377e-15,
+            1.9105085614870393e-15,
+            6.5553522586656125e-15,
+            1.027919601575513e-14,
+            3.7041221851656715e-13,
+            5.578802034772895e-13,
+            1.5238376179102066e-12,
+            8.251797276052292e-12,
+            1.449665857064408e-11,
+            2.8794153664187766e-11,
+            3.123663752698866e-11,
+            3.8342925957196376e-10,
+            7.020298754622277e-10,
+            1.1430599243311868e-09,
+            6.736229486677178e-09,
+            1.6695781282698522e-08,
+            4.603053013309077e-07,
+            2.511581898857468e-06,
+            3.19778187710004e-05,
+            0.0002542684115131935,
+            0.0007293001376647921,
+            0.0008971667868768581,
+            0.0031213708212898977,
+            0.004109582091182916,
+            0.9908533362997267
+          ],
+          "raw_trace": 0.9999999999999852,
+          "relative_cutoff": 9.908533362997268e-09,
+          "transformed_trace": 0.9999999999956296
+        }
+      },
+      "frozen_tensor_sha256": "8e261e97856a7e0a0f75ee1dcfe9322266929afab780b46282ae6686d73fccd1"
+    },
+    "658663": {
+      "branches": {
+        "dense": {
+          "eigenvalues_at_or_below_ridge_mass": 18,
+          "floor": 0.0015624999999999988,
+          "gate": {
+            "map_condition_admitted": true,
+            "raw_second_moment_rank_32": true,
+            "ridge_floor_count_admitted": false
+          },
+          "map_condition": 14.264639529841828,
+          "maximum_eigenvalue": 0.31788757593911393,
+          "minimum_eigenvalue": 7.4339920217380885e-06,
+          "raw_rank": 32,
+          "raw_second_moment_eigenvalues": [
+            7.4339920217380885e-06,
+            1.204326004366421e-05,
+            2.0403019805842443e-05,
+            3.8054502950880296e-05,
+            4.208412907390601e-05,
+            5.8020959559114644e-05,
+            6.632939736731132e-05,
+            9.848176898818225e-05,
+            0.00015940006824613576,
+            0.0001940607443413981,
+            0.0002232436145617104,
+            0.00029981535447101384,
+            0.00040720462584112153,
+            0.0004431020625060152,
+            0.0005302505431861262,
+            0.0006345982962469265,
+            0.0009058953508744338,
+            0.0013953975857316813,
+            0.0017034013666049372,
+            0.002086587721533241,
+            0.00254145167898306,
+            0.0034767199134012813,
+            0.005080136480393271,
+            0.012563138471958302,
+            0.04019404752118599,
+            0.04463630940573023,
+            0.051538806258953705,
+            0.08097988268466035,
+            0.11538616475846038,
+            0.14657530695436352,
+            0.16981465156883976,
+            0.31788757593911393
+          ],
+          "raw_trace": 0.9999999999999992,
+          "relative_cutoff": 3.1788757593911395e-09,
+          "transformed_trace": 1.000000000000002
+        },
+        "route": {
+          "eigenvalues_at_or_below_ridge_mass": 24,
+          "floor": 0.0015625000000000014,
+          "gate": {
+            "map_condition_admitted": true,
+            "raw_second_moment_rank_32": false,
+            "ridge_floor_count_admitted": false
+          },
+          "map_condition": 23.1089875134655,
+          "maximum_eigenvalue": 0.8328520373399125,
+          "minimum_eigenvalue": 1.0070135010655709e-16,
+          "raw_rank": 30,
+          "raw_second_moment_eigenvalues": [
+            1.0070135010655709e-16,
+            7.2636647825529895e-09,
+            1.781874546890828e-08,
+            1.2483303459069434e-07,
+            2.3900978196008116e-07,
+            3.9090217196956497e-07,
+            4.494087185546281e-07,
+            7.727977059402329e-07,
+            1.940090553476631e-06,
+            3.4648738156414077e-06,
+            4.6046351071572825e-06,
+            9.436226281964221e-06,
+            1.67731661532232e-05,
+            1.9540231953124194e-05,
+            3.283130901193939e-05,
+            5.1108059006208386e-05,
+            7.378491651199076e-05,
+            9.361762008344747e-05,
+            0.00013846161013939708,
+            0.00026557008983393594,
+            0.00047388286124529374,
+            0.0005721159519045342,
+            0.0009700922335233956,
+            0.001503889614868565,
+            0.003349699671498843,
+            0.006953817753541309,
+            0.013559769332854556,
+            0.023059792564789,
+            0.030978126118301006,
+            0.03493297866342863,
+            0.050080663031858284,
+            0.8328520373399125
+          ],
+          "raw_trace": 1.0000000000000009,
+          "relative_cutoff": 8.328520373399126e-09,
+          "transformed_trace": 1.0000000000000049
+        }
+      },
+      "frozen_tensor_sha256": "5aa872f92d0ec04e72d455be1e30e43b87c445fd81c239f53e834623cd90affe"
+    }
+  },
+  "elapsed_seconds": 0.15573195810429752,
+  "failed_dev_branches": [
+    {
+      "branch": "route",
+      "misses": [
+        "raw_second_moment_rank_32",
+        "ridge_floor_count_admitted"
+      ],
+      "seed": "658621"
+    },
+    {
+      "branch": "dense",
+      "misses": [
+        "ridge_floor_count_admitted"
+      ],
+      "seed": "658621"
+    },
+    {
+      "branch": "route",
+      "misses": [
+        "raw_second_moment_rank_32",
+        "ridge_floor_count_admitted"
+      ],
+      "seed": "658639"
+    },
+    {
+      "branch": "dense",
+      "misses": [
+        "ridge_floor_count_admitted"
+      ],
+      "seed": "658639"
+    },
+    {
+      "branch": "route",
+      "misses": [
+        "raw_second_moment_rank_32",
+        "ridge_floor_count_admitted"
+      ],
+      "seed": "658663"
+    },
+    {
+      "branch": "dense",
+      "misses": [
+        "ridge_floor_count_admitted"
+      ],
+      "seed": "658663"
+    }
+  ],
+  "frozen_causality": {
+    "short_prefix_max_abs": 0.0,
+    "unseen_suffix_and_padding_bitwise": true
+  },
+  "held_generated": false,
+  "numerics_fixture": {
+    "coordinate_inverse_max_abs": 3.9968028886505635e-15,
+    "covariant_probability_max_abs": 2.886579864025407e-15,
+    "covariant_update_max_abs": 1.7430501486614958e-14,
+    "native_update_replay_max_abs": 0.0,
+    "orthogonal_isotropic_probability_max_abs": 1.4432899320127035e-15,
+    "predict_before_reveal_exact": true,
+    "synthetic_affine_compensation_max_abs": 1.1546319456101628e-14
+  },
+  "original_private_qualification_sha256": "0a8fe9cfcd47aa6a74735037bd21d7ed03fc65f5a05de1ec3e954e9459101f2c",
+  "private_map_sha256": null,
+  "projected_held_seconds": 6.24585566483438,
+  "runtime": {
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "torch": "2.10.0",
+    "torch_cpu_threads": 1
+  },
+  "status": "source_rank_and_floor_gate_failed"
+}

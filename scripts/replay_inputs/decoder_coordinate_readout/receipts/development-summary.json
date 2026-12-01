@@ -1,0 +1,271 @@
+{
+  "commitments": {
+    "code": {
+      "PROTOCOL.md": "ae3da08b72fd6f34ccdbb4c7e49456151c22d0caa2b02230ece783886b6f3540",
+      "coordinates.py": "acb8a52b6c37c124c309bb9b17a04460f6af7a88d712e15995cb4be49e77c24b",
+      "design.json": "ccfc7be29f52b632af07866b2bbca3e252591ef9e467a22ca66013bcefc18833",
+      "run_e166.py": "a6d591326b478279715511c39fb116cd1e37d89068026edfd63d7abd9dd22d92"
+    },
+    "decoder_implementation": {
+      "kam/data/markov_induction.py": "1d7c02f501b94456e74de379e8be37c8e5880643126b9ffc218e6ab379aedd6a",
+      "kam/memory/experts.py": "ff5a7c44f84aa18e86caf429431353f4af83dcc0666f62739b15a52be249cef5",
+      "kam/memory/gates.py": "fd46522afdf2a25b522c3cfcaa56d0a02a04b86370a970783f5bd0c29991da5e",
+      "kam/memory/routers.py": "0310d5c59f79f23b1a33c71d2fcbe28d6eb887627d775c44dd750e05a2c92d9b",
+      "kam/memory/sparse_kam.py": "755edf6991793ec836673911de5c73ce36c3a7842e8df5d1274cffc7ac97b7b6",
+      "kam/transformer/config.py": "bca00cd481fb8ef2a05fc56e74f3a17d4cda573e3531d31888cd117a17e7b75a",
+      "kam/transformer/decoder.py": "4977627166598adbed6de741a03c9c1461d379f07be4f7f2d96deea42ca8b8bc",
+      "kam/transformer/layers.py": "fa225f2f75512bd554ab8a72710f4de0f514170b671c6181b5c4d750a314caac",
+      "scripts/kam_mixed_capability_acquisition.py": "716a6d1b4c137c6ff95feba97d4270d82365133f07514a3635c94c935ac21c44"
+    },
+    "decoder_inputs": {
+      "K1-658621": "00f645a605687d869145a3cc1c3835f751f255b05ebccba3d0668dc58a8e3a42",
+      "K1-658639": "182a1e75a944547de4cb0d80118de41b193f8d0163f4c10e45c9e7e1f25e9927",
+      "K1-658663": "daa2cc58a58f1c874772d8912ce5f7d2d5a97810c45d64baafad50b87d98cbda",
+      "T1-658621": "b89617fab05f48320210dd95906adf7c193a41b8c0f9303c825a337caa1ca716",
+      "T1-658639": "03c670ea601896de9ce0707764c0a7f6c85dbfa51865056f754ba3d07ade6f80",
+      "T1-658663": "7b52e3aaf35127f601b7cfc319c0511c25a20957aed2f67c0973d710e596bd91"
+    },
+    "e163": {
+      "PROTOCOL.md": "cef7a550a7461eddd4b4824b322deaf81a7564570ec94167cd38c3e08a4e0a8c",
+      "design.json": "ff3e85724b551b699d214b6d8d90be94c8df248eaec097853a3d708130faad1e",
+      "experiment.py": "257a037fe14eca6539b59b5e8107b4308cc0fa7a00a269b1b57cae119a44ee59",
+      "receipts/development-selection.json": "1a032f86186208e74d107fcf104924eba8132faa662b20cda81583dadcfee380",
+      "receipts/held-outcome.json": "7644987a0ab6dda9bf337c54647925db9345ec906a3705b1481f557c57b4e842",
+      "run.py": "69a4e9dd45afb2283d0ebaf51270e9b77ce73842c135495a199c9e57fb1b224b"
+    }
+  },
+  "dev_cohort": {
+    "coincident_redraws": 0,
+    "distinct_source_symbols_per_episode_mean": 7.46875,
+    "distinct_source_symbols_per_episode_min": 3,
+    "episodes": 64,
+    "first_source_occurrences_total": 478,
+    "noise_probability": 0.1,
+    "repeated_source_occurrences_total": 4578,
+    "retained": 32,
+    "scheduled_switches": 32,
+    "switch_counts": {
+      "28": 7,
+      "36": 14,
+      "44": 11
+    },
+    "tied_uniform_expected_accuracy": 0.125,
+    "true_permutation_successor_observed_rate": 0.9202927215189873,
+    "uniform_expected_nll": 2.0794415416798357
+  },
+  "development_fidelity": {
+    "658621": {
+      "actual_native_forward_reconstruction_max_abs": 6.388226503339922e-08,
+      "actual_native_inverse_diagnostic_max_abs": 2.512258466657205e-05,
+      "algebraic_inverse_roundtrip_max_abs": 9.266792811118244e-14,
+      "analytic_probability_max_abs": 3.885780586188048e-16,
+      "condition_number": 9243.818237816586,
+      "frozen_gate": 0.2120579332113266,
+      "head_roundtrip_max_abs": 5.329070518200751e-15,
+      "max_singular_value": 0.507816654448809,
+      "min_singular_value": 5.493581130482685e-05,
+      "model_tensor_sha256": "da574450b3a646b1872dd6fa669afe2cf56a5d8ad4b9363874e60d4809b406d4",
+      "native_expected_nll_max_abs": 1.1615001302145434e-07,
+      "native_inverse_absolute_error_bound": 0.00026160635569444574,
+      "native_mean_squared_norm": 1.0,
+      "native_probability_max_abs": 5.950499981643986e-08,
+      "rank": 32,
+      "seed": 658621,
+      "support_mean_squared_norm": 0.9999999999999998
+    },
+    "658639": {
+      "actual_native_forward_reconstruction_max_abs": 5.0063547085699156e-08,
+      "actual_native_inverse_diagnostic_max_abs": 2.6737845166942213e-06,
+      "algebraic_inverse_roundtrip_max_abs": 1.7058958879899774e-14,
+      "analytic_probability_max_abs": 3.3306690738754696e-16,
+      "condition_number": 840.7642361063483,
+      "frozen_gate": 0.471692830324173,
+      "head_roundtrip_max_abs": 1.5543122344752192e-15,
+      "max_singular_value": 1.3638836805664476,
+      "min_singular_value": 0.0016221951672001542,
+      "model_tensor_sha256": "8e261e97856a7e0a0f75ee1dcfe9322266929afab780b46282ae6686d73fccd1",
+      "native_expected_nll_max_abs": 9.969663243847293e-08,
+      "native_inverse_absolute_error_bound": 2.3565180396780358e-05,
+      "native_mean_squared_norm": 1.0,
+      "native_probability_max_abs": 4.818556370578264e-08,
+      "rank": 32,
+      "seed": 658639,
+      "support_mean_squared_norm": 1.0000000000000002
+    },
+    "658663": {
+      "actual_native_forward_reconstruction_max_abs": 6.764289173233351e-08,
+      "actual_native_inverse_diagnostic_max_abs": 5.976432911925796e-06,
+      "algebraic_inverse_roundtrip_max_abs": 2.230697358863648e-14,
+      "analytic_probability_max_abs": 4.440892098500626e-16,
+      "condition_number": 1171.465556047136,
+      "frozen_gate": 0.2117730975151062,
+      "head_roundtrip_max_abs": 4.440892098500626e-15,
+      "max_singular_value": 0.4932118467728722,
+      "min_singular_value": 0.00042102121076193806,
+      "model_tensor_sha256": "5aa872f92d0ec04e72d455be1e30e43b87c445fd81c239f53e834623cd90affe",
+      "native_expected_nll_max_abs": 1.45721038301988e-07,
+      "native_inverse_absolute_error_bound": 3.88880334782512e-05,
+      "native_mean_squared_norm": 1.0,
+      "native_probability_max_abs": 5.828210419833724e-08,
+      "rank": 32,
+      "seed": 658663,
+      "support_mean_squared_norm": 1.0
+    }
+  },
+  "elapsed_seconds": 0.3035268750973046,
+  "fixtures": {
+    "all_future_padding_checks_exact": true,
+    "fixture_seconds": 0.09118895907886326,
+    "generated_stats": [
+      {
+        "covariance": {
+          "actual_native_forward_reconstruction_max_abs": 5.931652724555647e-08,
+          "actual_native_inverse_diagnostic_max_abs": 1.9912268721789824e-05,
+          "algebraic_inverse_roundtrip_max_abs": 1.0861857015758751e-13,
+          "analytic_probability_max_abs": 2.7755575615628914e-16,
+          "head_roundtrip_max_abs": 2.220446049250313e-15,
+          "native_expected_nll_max_abs": 5.227486513659229e-08,
+          "native_inverse_absolute_error_bound": 0.00024044047855706967,
+          "native_mean_squared_norm": 1.0,
+          "native_probability_max_abs": 2.666047416166606e-08,
+          "support_mean_squared_norm": 1.0
+        },
+        "matrix": {
+          "condition_number": 9243.818237816586,
+          "frozen_gate": 0.2120579332113266,
+          "max_singular_value": 0.507816654448809,
+          "min_singular_value": 5.493581130482685e-05,
+          "rank": 32
+        },
+        "seed": 658621,
+        "short_prefix_max_abs": {
+          "dense": 0.0,
+          "logits": 0.0,
+          "route": 0.0,
+          "weights": 0.0
+        }
+      },
+      {
+        "covariance": {
+          "actual_native_forward_reconstruction_max_abs": 3.699778106103224e-08,
+          "actual_native_inverse_diagnostic_max_abs": 1.130163529565392e-06,
+          "algebraic_inverse_roundtrip_max_abs": 1.3317545440103433e-14,
+          "analytic_probability_max_abs": 4.440892098500626e-16,
+          "head_roundtrip_max_abs": 1.1102230246251565e-15,
+          "native_expected_nll_max_abs": 7.596189832148604e-08,
+          "native_inverse_absolute_error_bound": 1.730363146365586e-05,
+          "native_mean_squared_norm": 1.0,
+          "native_probability_max_abs": 2.9361095832403095e-08,
+          "support_mean_squared_norm": 1.0
+        },
+        "matrix": {
+          "condition_number": 840.7642361063483,
+          "frozen_gate": 0.471692830324173,
+          "max_singular_value": 1.3638836805664476,
+          "min_singular_value": 0.0016221951672001542,
+          "rank": 32
+        },
+        "seed": 658639,
+        "short_prefix_max_abs": {
+          "dense": 0.0,
+          "logits": 0.0,
+          "route": 0.0,
+          "weights": 0.0
+        }
+      },
+      {
+        "covariance": {
+          "actual_native_forward_reconstruction_max_abs": 6.075134306726682e-08,
+          "actual_native_inverse_diagnostic_max_abs": 3.497031239280135e-06,
+          "algebraic_inverse_roundtrip_max_abs": 1.9726438103492514e-14,
+          "analytic_probability_max_abs": 3.3306690738754696e-16,
+          "head_roundtrip_max_abs": 2.220446049250313e-15,
+          "native_expected_nll_max_abs": 9.812381741095e-08,
+          "native_inverse_absolute_error_bound": 3.423342024377867e-05,
+          "native_mean_squared_norm": 1.0,
+          "native_probability_max_abs": 2.988629965727796e-08,
+          "support_mean_squared_norm": 0.9999999999999998
+        },
+        "matrix": {
+          "condition_number": 1171.465556047136,
+          "frozen_gate": 0.2117730975151062,
+          "max_singular_value": 0.4932118467728722,
+          "min_singular_value": 0.00042102121076193806,
+          "rank": 32
+        },
+        "seed": 658663,
+        "short_prefix_max_abs": {
+          "dense": 0.0,
+          "logits": 0.0,
+          "route": 0.0,
+          "weights": 0.0
+        }
+      }
+    ],
+    "projected_held_seconds": 9.377070035785437,
+    "reveal_after_predict_exact": true
+  },
+  "held_generated": false,
+  "original_private_development_sha256": "69244d4c29d60995ca7fced01f55490ceeed9852e37a06eb03c2ba6870135974",
+  "private_generated_episode_count": 64,
+  "projection_sha256": "5952e24802e9b984968aafc25bfca52451f8645b0eed2d6da08e58ac5147f287",
+  "rms_scales_unlabeled_development": {
+    "658621": 0.12912421637248522,
+    "658639": 0.4040918160196072,
+    "658663": 0.16106527994661837
+  },
+  "runtime": {
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "torch": "2.10.0",
+    "torch_cpu_threads": 1
+  },
+  "value_scalar_sensitivity_grid": [
+    {
+      "decay": 0.96,
+      "objective": 2.0832346152256958,
+      "rate": 0.1
+    },
+    {
+      "decay": 1.0,
+      "objective": 2.08824181573261,
+      "rate": 0.1
+    },
+    {
+      "decay": 0.96,
+      "objective": 2.0436584607665145,
+      "rate": 0.25
+    },
+    {
+      "decay": 1.0,
+      "objective": 2.0736149049031707,
+      "rate": 0.25
+    },
+    {
+      "decay": 0.96,
+      "objective": 2.0387297228416927,
+      "rate": 0.5
+    },
+    {
+      "decay": 1.0,
+      "objective": 2.0902347403570958,
+      "rate": 0.5
+    },
+    {
+      "decay": 0.96,
+      "objective": 2.117427419296593,
+      "rate": 1.0
+    },
+    {
+      "decay": 1.0,
+      "objective": 2.1818781017667943,
+      "rate": 1.0
+    }
+  ],
+  "value_scalar_sensitivity_selected": {
+    "decay": 0.96,
+    "objective": 2.0387297228416927,
+    "rate": 0.5
+  }
+}

@@ -2716,3 +2716,23 @@ The UK Office for National Statistics calendar and dated file headers establish 
 Untouched Llama, fixed-memory KAM and dot score **71.86%, 71.93%, 71.94%** on all **5,153** LAMBADA OpenAI final words. Holding tokens and positions fixed while masking earlier keys reduces the three scores to **31.36%, 31.55%, 31.25%**. Full word perplexity is **3.105, 3.274, 3.302**. The KAM-minus-dot full accuracy difference is **−0.01 [−0.48, +0.45]** points, and the context-use difference is **−0.31 [−0.94, +0.31]** points. Both miss their registered gates.
 
 All 5,153 source rows match the original OpenAI JSON in order. The adapter-fit scan detects no exact complete passages. Generated GPU interventions validate fixed positions and isolation from masked or future IDs. Job **53731697** completes in **8:16**. Follow up with a blinded earlier exact-word occurrence audit and a separately identified live-token top-four versus soft comparison. [Official full score, fixed-position ablation, and custody](../../scripts/replay_inputs/lambada_context/README.md)
+
+## LD09/LD12-E166 · Change online coordinates with the feature information held fixed
+
+An invertible 32-dimensional map connects the same route features in support and value coordinates. Tight covariant replay checks reproduce the original predictor before changing the optimizer metric. On the new held episodes, native route values again lose to within-K1 dense attention by **+0.05037 [0.01011, 0.08362]** nats early after a switch. An isotropic update in support coordinates adds **+0.02500 [0.00016, 0.07130]** nats to the native value update. All three matched coordinate maps have full rank. The result concerns the fixed generated task and its update rule. [Independent exact-information replay](../../scripts/replay_inputs/decoder_coordinate_readout/README.md)
+
+## LD04/LD05-E168 · Separate distal lexical occurrence from other context
+
+The blinded LAMBADA source classification gives **2,434** distal-only exact words, **1,042** with no occurrence, **1,187** local-only, **423** with both, and **67** crossing or unsupported. On distal-only passages, all three readers gain about **73** accuracy points from opening early context. Without an exact occurrence they gain approximately **19**. The registered distal-minus-none KAM-versus-dot change in context-related NLL reduction is **+0.05629 [0.02952, 0.08278]** nats per word. The corresponding exact accuracy difference is **+0.72 [−1.15, +2.71]** points. The labels describe observed word occurrence. A direct test must mask the occurrence separately from a matched sham. [Sealed stratified results and lexical audit](../../scripts/replay_inputs/lambada_lexical_occurrence/README.md)
+
+## LD06/LD12-E172 · Replay irreversible retention at actual release times
+
+Two ONS original rows first become necessary one and two releases after their own publication. On all **1,568** original-prefix queries, permanent discard at birth changes **3** outcomes even with complete visibility at that birth. Rechecking after one later publication leaves **2** errors. Rechecking after two leaves **0**, with **186** retained or still buffered at the end of both blocks versus **119** hot rows for the reference with complete cold storage. All observed differences are numeric. [Atomic release policies and exact replay](../../scripts/replay_inputs/ons_live_retention/README.md)
+
+## LD10-E041 · Verify retrospective retention and a deletion counterexample
+
+The unique minimum original-row subset through a fixed knowledge horizon is formed by all rows with a witness in any historic issue-prefix query. It can grow when the horizon advances. Two histories with equal past queries and equal retained subsets can differ after the same new predecessor release. If every source row in an issue prefix has arrived, Lean proves that its membership in the final exact subset is already settled. [Thirteen checked statements](../../scripts/replay_inputs/live_payload_retention_lean/README.md)
+
+## LD02/LD09/LD12-E169 · Qualify one common whitening rule for routed and dense features
+
+On unlabeled development inputs, routed raw sampled ranks are **11, 10, and 30** of 32, while all three dense ranks are 32. All six settings also exceed the frozen limit on directions at or below the tied ridge floor. The equal-treatment whitening protocol stops before generating held episodes. Independent SVD reproduces all counts. Use these development spectra to frame a separate, fixed-rank question. No whitening outcome is available. [Frozen gate and SVD readback](../../scripts/replay_inputs/decoder_whitening_gate/README.md)

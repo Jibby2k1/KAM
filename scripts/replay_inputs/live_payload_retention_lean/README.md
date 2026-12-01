@@ -1,0 +1,9 @@
+# When is an archival deletion safe?
+
+Fix an issue order and a publication-time horizon. For every original position, compare the full reader immediately before and after the position, at each knowledge cutoff available through that horizon. A position is required through the horizon exactly when at least one of those comparisons changes the answer. Those positions form the unique smallest original-row subset that reproduces every historical query through that time. Extending the horizon can only add required rows.
+
+Consider three records in issue order, with values 0, 1, 0. The first and third arrive together. At that time the third record repeats the current preceding value. The middle record arrives later. Now the third record is needed to recover the value 0 after its issue position. A history where the third record has yet to arrive gives identical early queries and retains the same minimum position set. It gives a different answer after the same middle-record arrival. Therefore the earlier minimum alone cannot determine the later answer in the original-row subset model.
+
+A sufficient condition for finalizing membership is knowing that the entire issue prefix through that position has arrived. Once this holds, later knowledge times cannot change either of the two adjacent prefix answers. This condition is about the complete source chronology. A live system needs an independently established completion watermark or another way to recover an omitted record. [Fixed-horizon underlying model](../bitemporal_payload_capacity_lean/README.md) · [ONS release replay](../ons_live_retention/README.md)
+
+Run `sh check.sh "$mathlib" "$lean" "$lake"` from a copy of the repository. The audit covers thirteen statements with Lean 4.23.0 and Mathlib v4.23.0. Both modules compile with warnings as errors. [Lean source](LivePayloadRetention.lean) · [Axiom audit](lean-audit.txt)

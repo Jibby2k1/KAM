@@ -1,0 +1,21 @@
+# E168 · Source-only lexical recurrence strata for LAMBADA
+
+Group the exact 5,153 rows of E164 before reading any likelihood, accuracy or model-output artifacts. Use the pinned original text mirrors, final-target split, registered Llama tokenizer, exact source group map, and physical 32-context-token rule from E164. Retain every row and its original index in the owner-only classification map. Public artifacts contain group counts and commitments.
+
+Treat a whitespace-trimmed target as a supported word when its raw span and its normalized span each consist of one complete lexical word. A word begins with a Unicode letter or number, admits letters, combining marks and numbers, and may contain apostrophe or hyphen connectors only between valid lexical segments. At least one Unicode letter is required. Leading/trailing punctuation and numeric-only answers enter the unsupported category. Segment the original context on original character offsets with the same grammar. Compare NFKC then casefold for each whole word. This does not equate punctuation classes that Unicode normalization leaves different. An independent regex scanner must recover the same original spans.
+
+Reconstruct original context, exact registered target, and tokenizer character offsets. Require all encoded IDs to match the frozen E164 wire. The local mode retains context token indices at and after `len(context_ids) - 32`. For each exact lexical match, intersect its half-open original character span with every nonempty context token offset. A complete match is distal when every intersecting token precedes this threshold. It is local when every intersecting token is at or after it. A match that uses both sides crosses the boundary, including the case where one original Unicode character has subtoken offsets on both sides. A match that cannot be fully covered by the recorded offsets is unsupported.
+
+Use these exclusive categories, in this order.
+
+1. **Boundary crossing or unsupported.** Unsupported lexical target, unsupported matching offset or at least one exact match spanning both sides.
+2. **No exact occurrence.** Supported target with no exact whole-context lexical match.
+3. **Distal only.** One or more matches, all wholly before the local context boundary.
+4. **Local only.** One or more matches, all wholly inside the local context.
+5. **Both.** At least one wholly local and one wholly distal match, with no crossing or unsupported match.
+
+Freeze the count receipt, canonical category-order digest and owner-only source map before touching outcomes. Also archive target-token counts and exact E164 duplicate-group sizes by stratum. Report exclusions by reason without showing text, substrings, names, positions or source row identifiers.
+
+A separately activated read-only scoring phase must authenticate the already-sealed seven E164 outcomes against their original commitment and match the same row and token lengths in both modes. For each supported stratum report absolute word accuracy and word perplexity for untouched, KAM and dot in both modes. The KAM/dot estimands pair the two modes per row and the three original fit seeds, clustering exact E164 source groups. The main descriptive contrast is the architecture difference in full-minus-local word accuracy gain for distal-only rows relative to no-occurrence rows, with the counterpart in local-minus-full word NLL. Keep individual contrasts and their paired confidence intervals. Crossed resampling uses equal seed draws and resamples complete exact duplicate groups. For a between-stratum contrast, reuse seed samples and globally resample groups from their union so a cross-stratum duplicate stays shared. Scope any interval to the fixed cohort and three fits. Freeze 8,192 draws and report a point-only estimate when the compared cells have fewer than 64 distinct groups. Never infer copying or causal source dependence from category comparisons. Repetition, word length, token count, syntax and source identity can covary. All published E164 decisions keep their original denominator.
+
+A prospective source-edit study, if warranted, requires a separate authors' development source and tests matched token geometry with an explicitly registered counterfactual scope. E168 itself changes no source inputs and performs no additional model inference.
