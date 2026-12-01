@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
@@ -160,5 +161,67 @@ theorem rotary_pair_common_phase (a b c d t : ℝ) :
   calc
     _ = (a * c + b * d) * (Real.sin t ^ 2 + Real.cos t ^ 2) := by ring
     _ = _ := by rw [Real.sin_sq_add_cos_sq, mul_one]
+
+/-- Under a fixed support set, normalized weight derivatives sum to zero.
+The constant value read therefore factors through its remaining value differences. -/
+theorem fixed_read_jacobian_factors {m n : Type*} [Fintype m] [Fintype n] {k : ℕ}
+    (v : Matrix m (Fin (k + 1)) ℝ) (dw : Matrix (Fin (k + 1)) n ℝ)
+    (zeroSum : ∀ j, ∑ i, dw i j = 0) :
+    v * dw =
+      (Matrix.of fun i (r : Fin k) => v i r.succ - v i 0) *
+        (Matrix.of fun (r : Fin k) j => dw r.succ j) := by
+  ext i j
+  have hz := zeroSum j
+  rw [Fin.sum_univ_succ] at hz
+  have h0 : dw 0 j = -(∑ r : Fin k, dw r.succ j) := by linarith
+  simp only [Matrix.mul_apply, Matrix.of_apply]
+  rw [Fin.sum_univ_succ, h0]
+  simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  ring
+
+/-- A differentiable constant-value read with k+1 fixed supports has
+correction Jacobian rank at most k. -/
+theorem fixed_read_jacobian_rank {m n : Type*} [Fintype m] [Fintype n] {k : ℕ}
+    (v : Matrix m (Fin (k + 1)) ℝ) (dw : Matrix (Fin (k + 1)) n ℝ)
+    (zeroSum : ∀ j, ∑ i, dw i j = 0) :
+    (v * dw).rank ≤ k := by
+  rw [fixed_read_jacobian_factors v dw zeroSum]
+  exact (Matrix.rank_mul_le_left _ _).trans <| by
+    simpa using (Matrix.rank_le_card_width
+      (Matrix.of fun i (r : Fin k) => v i r.succ - v i 0))
+
+/-- An additional fixed output projection cannot increase the local rank bound. -/
+theorem projected_fixed_read_rank {l m n : Type*} [Fintype l] [Fintype m] [Fintype n] {k : ℕ}
+    (up : Matrix l m ℝ) (v : Matrix m (Fin (k + 1)) ℝ)
+    (dw : Matrix (Fin (k + 1)) n ℝ) (zeroSum : ∀ j, ∑ i, dw i j = 0) :
+    (up * (v * dw)).rank ≤ k :=
+  (Matrix.rank_mul_le_right _ _).trans (fixed_read_jacobian_rank v dw zeroSum)
+
+/-- Averaging normalized candidate predictives with normalized hypothesis weights
+gives a normalized predictive distribution. -/
+theorem normalized_predictive_mixture {H S : Type*} [Fintype H] [Fintype S]
+    (w : H → ℝ) (p : H → S → ℝ)
+    (weight : ∑ h, w h = 1) (rows : ∀ h, ∑ s, p h s = 1) :
+    ∑ s, ∑ h, w h * p h s = 1 := by
+  rw [Finset.sum_comm]
+  simpa [← Finset.mul_sum, rows] using weight
+
+/-- Normalizing current hypothesis weights before incorporating an observation
+does not change the next normalized posterior. -/
+theorem sequential_normalization_cancels {H : Type*} [Fintype H]
+    (w likelihood : H → ℝ) (norm : ℝ) (hn : norm ≠ 0)
+    (positive : (∑ h, w h * likelihood h) ≠ 0) (x : H) :
+    ((w x / norm) * likelihood x) / (∑ h, (w h / norm) * likelihood h) =
+      (w x * likelihood x) / (∑ h, w h * likelihood h) := by
+  have redistribute (h : H) : (w h / norm) * likelihood h = (w h * likelihood h) / norm := by ring
+  have common : (∑ h, (w h / norm) * likelihood h) = (∑ h, w h * likelihood h) / norm := by
+    calc
+      _ = ∑ h, (w h * likelihood h) * norm⁻¹ := by
+        apply Finset.sum_congr rfl
+        intro h _
+        rw [redistribute, div_eq_mul_inv]
+      _ = _ := by rw [← Finset.sum_mul, div_eq_mul_inv]
+  rw [common, redistribute]
+  field_simp
 
 end KAM.LearningDynamics

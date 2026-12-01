@@ -43,17 +43,17 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD00 | Passed | Repository inventory, CPU fixtures, RTX model/optimizer reload and observation parity passed for LD04. |
 | LD01 | Native fit complete | The frozen Llama adapters both reduced held-out loss. Dot reduced it more on all three archived streams. |
 | LD02 | First panel complete | Representation spectral expansion was shared by KAM and the identical decoder. |
-| LD03 | Reference in progress | Reproduce the one-layer modular addition result before comparing banks on swap-disjoint pairs. |
-| LD04 | Two positional interventions complete | Randomized absolute offsets improved transfer. With labeled phases matched, longer supervision improved 128-token fits and hurt 256-token transfer. |
+| LD03 | Reference passed | All three seeds showed delayed generalization. The swap-grouped architecture comparison is running. |
+| LD04 | Conditional length transfer passed | Randomized training origins improved transfer. Moving only the position origin recovered exact-count behavior at 256 for both readers. |
 | LD05 | Reviewed | Existing [geometry checks](AttentionGeometry.lean) and [frozen Q/K comparison](NONLINEAR_QK_EVIDENCE_BINDING.md) leave the query-geometry learning trajectory open. |
-| LD06 | Local model refit in progress | Support reads matter more at early Llama layers. Restricting the fitted dot history leaves most of its advantage. |
+| LD06 | Local controls passed | The matched tokenwise SiLU and eight-position control recovered the full dot gain on both primary natural panels. |
 | LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
 | LD08 | Exact small probe complete | Held-out perturbations along predictive-Fisher directions exceeded those along covariance directions in both readers. |
-| LD09 | Optimizer audit in progress | Cloned AdamW holds the fitted state fixed while each domain contributes the next gradient. |
+| LD09 | One-step comparison complete | The estimated late KAM protection was below threshold, with an interval spanning zero. |
 | LD10 | Pending | Reuse parameter traces before curvature estimation. |
 | LD11 | First intervention complete | Preserving inputs and labeled absolute phases isolated the length of supervised history. The 256-token gate missed. |
-| LD12 | Reviewed | Prior [Phase 6 adaptation](../../reports/phase6/stage4_online_adaptation_profile_adapt2/stage4_online_adaptation_report.md) and frozen routing use distinct evaluation contracts. |
-| LD13 | Pending | Confirm decisions with independent seeds and tasks. |
+| LD12 | First online reference passed | Explicit sufficient statistics handled a hidden switch with low loss on episodes that remained stationary. |
+| LD13 | Full benchmark replication in progress | Reevaluate the already-fitted local adapters on fixed full-corpus and standard splits. |
 
 | Experiment | Run identity | Decision |
 |---|---|---|
@@ -70,10 +70,14 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD04-E005 | HPG 53585825 and 53585826 | Complete. Randomized offsets passed both primary gates. Rotary transfer missed. |
 | LD06-E004 | HPG 53586243 | Complete. A 32-position limit did not erase half the gap on the natural domains. |
 | LD04/LD11-E001 | HPG 53587045 and 53587046 | Complete. Longer supervision improved 128 tokens; both 256-token gates missed. |
-| LD09-E001 | HPG 53587105, 53587106 and 53587107 | Running. |
-| LD06-E005 | HPG 53587569, 53587570 and 53587571 | Running. |
-| LD03-E001 | HPG 53587987, 53587988 and 53587989 | Reference running. |
-| LD04-E006 | HPG 53588333 | Running. |
+| LD09-E001 | HPG 53587105, 53587106 and 53587107 | Complete. One-step interference advantage missed the practical and interval gates. |
+| LD06-E005 | HPG 53587569, 53587570 and 53587571 | Complete. Both local controls passed. |
+| LD03-E001 | HPG 53587987, 53587988 and 53587989 | All three reference runs passed. |
+| LD04-E006 | HPG 53588333 | Complete. The position-only rescue passed in both readers. |
+| LD12-E001 | HPG 53589223 and 53589295 | Complete. Prefix-only mixture met its change and retention gates. |
+| LD03-E002 | HPG 53589254–53589256 and 53590268–53590269 | Swap-grouped comparison running. |
+| LD13-E001 | HPG 53590342, 53590344, 53590346–53590349 | Full benchmark and perplexity replication running. |
+| LD05/LD06-E006 | HPG 53590966–53590968 | Matched hybrid and local rank runs scheduled. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -240,11 +244,27 @@ Freeze the original final and early Llama adapter states at updates 16, 64 and 2
 
 Starting from the same weights and AdamW state, apply one clipped update per domain using the checkpoint learning rate and original teacher weight. Also apply one step with zero current gradient to capture the contribution of optimizer history and weight decay. Keep untouched loss and the zero-gradient reference separate. Report the directional derivative from the actual parameter delta alongside held-out realized loss. Require at update 256 at least **0.001 nats less** positive off-diagonal loss in KAM than dot, an interval above zero and favorable directions in two seeds. Average the positive part of each direction's mean incremental loss, with zero-gradient updates as reference. Independently bootstrap windows within target domains and keep the three fit seeds paired. This is a local one-step study. [Frozen optimizer and independent gradient runner](../../scripts/audit_kam_llama_gradient_interference.py)
 
+### No practically important late interference benefit
+
+After subtracting the zero-current-gradient AdamW step, the final positive off-diagonal loss was **0.0000017** nats for KAM and **0.0001760** for dot. Their difference was **0.000174 [−0.000039, 0.000348]**, below the prespecified 0.001 gate. At step 16 the advantage estimate was 0.000586, and at step 64 it was −0.000073. The WikiText–Python KAM gradient cosine turned from about +0.69 at step 64 to −0.25 at step 256. Yet the final WikiText update lowered Python loss by 0.00030 nats relative to the zero-gradient reference. The first-order estimate from the actual weight displacement agreed with held-out loss signs in 12 of 27 KAM and 14 of 27 dot seed-by-direction comparisons at the final age. These steps are small and the local measurements are sensitive to low-precision nonlinearities. The results leave longer-run interference open. [Actual AdamW updates and overlap matrices](../../results/general_benchmarks_evidence_loss/ld-gradient-interference-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-gradient-interference-scheduling.txt)
+
 ## LD06-E005 · Fit local nonlinear and local attention controls
 
 The frozen intervention attributed under one fifth of the natural 512-token dot advantage to its ability to reread over 32 positions. Holding weights fixed can understate how a local model learns to compensate. Refit two controls with the same frozen Llama, four sites, exact trainable count, three seeds, exposure digest, optimizer and forward KL. One control uses a tokenwise two-layer SiLU transformation between the same down and up projections. Its hidden width is 128, so its two internal matrices together match the four 64-square dot projections. The second control keeps the dot parameters and restricts causal reads to eight positions from the first fit step.
 
 Freeze the existing 512-token and 4K natural panels. Compare to the native KAM and dot scores from identical inputs and suffix labels. The primary gate requires recovering at least half of the native dot gain over KAM on both WikiText and Python at 512 tokens, with positive paired intervals and favorable signs in at least two seeds. Synthetic arithmetic, 4K WikiText and 4K GovReport are secondary. Check initialization identity, stored parameter counts, and the stated input dependencies directly. [Matched local adapter fit and sealed comparison](../../scripts/audit_kam_llama_local_mixers.py)
+
+### Tokenwise SiLU and eight-token dot recover the gap
+
+| Panel | Fixed bank NLL | Full dot NLL | Eight-position dot NLL | Tokenwise SiLU NLL |
+|---|---:|---:|---:|---:|
+| WikiText, 512 | 1.78301 | 1.74192 | 1.73835 | 1.73367 |
+| CodeSearchNet Python, 512 | 1.16247 | 1.09689 | 1.08999 | 1.09041 |
+| Synthetic arithmetic, 512 | 0.55165 | 0.39040 | 0.38936 | 0.38937 |
+| WikiText, 4K | 1.92453 | 1.91109 | 1.90527 | 1.90679 |
+| GovReport, 4K | 1.76096 | 1.76690 | 1.76082 | 1.76215 |
+
+Both controls passed. Full-dot minus SiLU loss at 512 was **0.00825 [0.00337, 0.01263]** nats on WikiText and **0.00648 [0.00254, 0.01042]** on Python. Both effects favored SiLU in all three seeds. The 4K GovReport interval comparing SiLU with KAM spanned zero. Because the Llama backbone remains contextual, a local adapter can transform information already present in its current token representation. The full-corpus tests use their own locked evaluation geometry. [Held-out measurements and fit receipts](../../results/general_benchmarks_evidence_loss/ld-local-mixers-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-local-mixers-scheduling.txt)
 
 ## LD03-E001 · Reproduce delayed generalization before testing support memory
 
@@ -254,8 +274,45 @@ Observe test accuracy and loss at the fixed checkpoints. In at least two of thre
 
 After the reference gate, compare the original decoder, widened feed-forward control and learned top-four bank under a new split that groups each unordered pair and its reversal. Match trainable counts within 0.5% for the widened and bank variants and require exact initialization parity between bank and original. Select five embedding frequencies from weights alone. Evaluate frozen frequency-removal and norm-matched perturbations on the held-out split, and separately test removal of the fitted bank. Accuracy, timing and causal sensitivity are distinct endpoints. [Reproduction and matched-trial harness](../../scripts/kam_modular_addition_dynamics.py)
 
+
+For the swap-grouped comparison, preregister that K1 must reach the same sustained 95% held-out threshold in at most **80% of T1's observed updates** in at least two paired seeds. Require final held-out accuracy within one point of T1 in all three. A comparison without a recorded threshold crossing in either arm is censored and cannot count as a timing win. Report truncated histories, first in-sample fit, wall time and peak memory for all three arms. The grouped split is disjoint from its own fitting pairs up to operand order. Its pairs can overlap the reference experiment because both experiments enumerate the same finite arithmetic grid.
+
+### Reference delayed generalization reproduced
+
+All three ordered-split references reached at least 99% train accuracy by update 300, when held-out accuracy was between **0.49% and 1.36%**. Sustained 95% held-out accuracy first appeared at updates **5,000, 14,000 and 24,000**. Final held-out accuracy ranged from **99.91% to 100%**. At the final checkpoints, removing five dominant input frequencies lowered held-out accuracy to 0.84–1.34%. Random perturbations of matched norm left it at 78.68–86.92%. Removing dominant frequencies checks an embedding dependency. The complete circuit identification remains separate. The graph-captured reference took about 75 seconds per seed, including evaluation and checkpoint timings. [Reference traces and ablations](../../results/general_benchmarks_evidence_loss/ld-grokking-reference-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-grokking-reference-scheduling.txt)
+
 ## LD04-E006 · Separate absolute phase coverage from exact-count use
 
 Freeze both position-randomized curricula after 4,096 updates. Measure 64, 128, 256 and 512 visible tokens on independent Markov streams. Keep token order and relative spacing fixed while setting the last token's phase to −64, 32, 128 or 256. The primary phase 32 lies inside the common labeled phase range. Require it to remove at least **0.02 nats** of the mixed-minus-short KL penalty at 256, with a positive paired interval and direction in two seeds. Earlier positions can still extend beyond the original exposure range under this intervention.
 
 For the same width and phase combinations, use fresh matched histories with a common last 16 tokens. Reordering by an Euler traversal preserves every transition count. A separate permutation of early symbols preserves token frequencies while changing transition counts. Check the oracle probability, nuisance sensitivity, and whether the observed change follows the oracle's count response. Report the established thresholds for all cells and retain any matching failures. [Coverage and count diagnostic](../../scripts/audit_kam_markov_phase_coverage.py)
+
+### A position-only intervention reverses the 256-token result
+
+The native 256-token K1 mixed-minus-short loss was **+0.03838** nats on the new ordinary panel. Moving only the position origin so that the final token used phase 32 changed the gap to **−0.22305**. The preregistered recovery metric was **0.26143 [0.24777, 0.27536]** nats. T0's corresponding recovery was **0.26434 [0.25047, 0.27851]**. Much of the reversal at phase 32 came from deterioration in the short arm. At the secondary phase 128, both K1 arms improved over their native phases, and the mixed arm reached **0.00763** nats. It passed the separate count gate at phases 32 and 128. At phase 128 it preserved output under reordering to 0.00029 nats of mean Jensen–Shannon change and reached **0.947** oracle response projection with **0.981** cosine. The equivalent T0 passed too. At width 512, both readers still missed the count gate at every phase. [Fresh ordinary and controlled results](../../results/general_benchmarks_evidence_loss/ld-phase-coverage-summary.json) · [GPU receipts](../../results/general_benchmarks_evidence_loss/ld-phase-coverage-scheduling.txt)
+
+## LD12-E001 · Evaluate an unannounced change in the transition rule
+
+Use fresh Markov sequences with an independently drawn second transition matrix. Keep the original matrix throughout one quarter of episodes. In the remaining episodes, draw a hidden switch uniformly from transitions 32 through 96. The reader sees only the prefix and its own fixed model of possible switches. At each visible symbol, update each hypothesis's posterior weight using only the transition that has already arrived. Reset that hypothesis's counts at its candidate boundary. Predict by averaging its next-symbol probabilities with the current weights. Exhaustively compare this update with a separate likelihood calculation on every binary path of length seven.
+
+Compare the online mixture with full stationary counts, a sliding window and discounted counts selected on disjoint development data, and a diagnostic with the actual boundary supplied. Require at least **0.02 nats** lower expected next-token loss than stationary counts over transitions 96 through 127, a negative upper 95% interval and at most **0.03 nats** upper loss on the no-switch subset. Keep selection fixed on a second cohort with a sharper transition prior and later possible switches. Also compare the three frozen K1 and T0 short and mixed curricula at widths 64, 128 and 192, with native positions and a fixed final phase of 128. These neural readers keep their parameters fixed during inference. [Prefix filter](../../kam/data/markov_switching.py) · [Disjoint development, evaluation and GPU runner](../../scripts/benchmark_kam_markov_switching.py)
+
+### An explicit online count state handles the hidden switch
+
+On 768 held-out episodes, the mixture reduced expected loss by **0.14778 [0.13849, 0.15728]** nats versus stationary counts and by 0.22442 nats over the first 16 evaluated transitions after a switch. On the 176 retained episodes, the cost was **0.01077 [0.00752, 0.01459]** nats, below the no-switch cap. The best fixed window and discount rates on development incurred costs of 0.07176 and 0.09015 nats on retained episodes. On the separate 768-episode prior-and-boundary shift, the frozen mixture still lowered expected loss by **0.13094 [0.11778, 0.14447]** overall.
+
+The position-adjusted frozen K1 mixed model scored **1.80697** nats at 128 tokens, versus **1.66769** for the online count mixture on the same histories. The paired gap was **0.13928 [0.12457, 0.15406]** nats. The larger gap under switching places a limit on claims about the decoder's in-context adaptation. The count model uses a known family of potential regime changes and writes sufficient statistics, while the frozen decoder was fitted on stationary episodes. [Held-out outcomes and matched slices](../../results/general_benchmarks_evidence_loss/ld-temporal-switching-summary.json) · [CPU and GPU receipts](../../results/general_benchmarks_evidence_loss/ld-temporal-switching-scheduling.txt)
+
+## LD13-E001 · Replicate the local adapter result on full benchmarks
+
+For the already fitted tokenwise SiLU and eight-position adapters, score complete WikiText-103 and all 200 GovReport reports at 4K and 8K. Reuse the published source tokens, report boundaries, stride and paired KAM/dot readouts. Require at least **0.5% lower 8K perplexity** than dot with a paired source interval below zero. Both complete corpora are required to claim a broadly lower perplexity. At the full scale, use identical Flash in the frozen backbone and the prescribed kernels for each adapter.
+
+The tokenwise SiLU adapter also runs on the original five fixed benchmark splits, including isolated Python grading for HumanEval and MBPP and the same marked GSM8K metric. Use the original prompts and matched cache budget. The tokenwise adapter needs no persistent adapter cache. Run the original cached-versus-uncached numerical check before evaluation. The general transfer gate requires every paired 95% lower bound for SiLU minus full dot to stay above **−2 percentage points**. Report each full score regardless of this decision. [Published benchmark protocols](BENCHMARKS.md#matched-llama-3-benchmark-results) · [Frozen matched evaluation](../../scripts/eval_kam_local_mixer_transfer.py)
+
+## LD05/LD06-E006 · Restore local rank at matched capacity
+
+In a fixed top-four region, a normalized weighted sum of constant support values can change only in the span of three value differences. If the weights are differentiable there, the Jacobian of that correction factors into matrices with an intermediate dimension of three. A linear output projection can only preserve or reduce this rank. The full residual includes the identity path, and crossing a routing boundary can change the active span. [Lean factorization and rank bounds](LearningDynamics.lean)
+
+Compare four trained mechanisms under the same parameter count, input exposure, backbone and optimizer. The full-width SiLU control is already fitted. Fit its identity-activation counterpart from the same initialization, and two hybrids that allocate half of the original 256-value storage to an additional rank-capable width-64 local map. The hybrids share 128 fixed keys and learned values and differ only in identity versus SiLU in the two-matrix map. Estimate the analytic intermediate Jacobian on 32 sampled token positions per domain and layer. Verify the formula against automatic differentiation in double precision.
+
+Require a new arm to recover half the existing full-dot gain on the natural 512-token panels, with positive paired intervals and favorable directions in at least two seeds. For a hybrid support-specific claim, additionally require at least **0.005 nats** more loss when removing only its bank on both natural panels, with positive paired intervals. Removing only the local map is a separate diagnostic. Repeat checks on synthetic arithmetic and the predeclared 4K panels without fitting on those inputs. [Fixtures, matched fits and intervention runner](../../scripts/audit_kam_llama_local_rank.py)

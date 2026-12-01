@@ -39,6 +39,8 @@ These later-stream diagnostics use 12 disjoint 512-token evaluation windows per 
 | CodeSearchNet Python | 4.071 | 3.399 | 3.098 | 1,536 |
 | Synthetic arithmetic stream | 3.366 | 1.767 | 1.498 | 1,536 |
 
+On the separate 24-window-per-domain test, a matched tokenwise SiLU residual scored **1.73367** nats per target on WikiText and **1.09041** on Python, versus **1.74192** and **1.09689** for full dot. The eight-position adapter also recovered the full dot gain over the fixed support bank. The full benchmark replication uses the original prompts and targets. [24-window refits and paired diagnostics](LEARNING_DYNAMICS.md#tokenwise-silu-and-eight-token-dot-recover-the-gap)
+
 ## General model benchmarks
 
 | Capability | Benchmark | Metric | KAM (T-KAM-F) | Dot (T-WIDE) | Full prompt, n |
