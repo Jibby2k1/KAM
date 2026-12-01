@@ -1,0 +1,7 @@
+{
+  "protocol": "kam-protected-overlapping-fixed-read-update-v1",
+  "purpose": "Quantify the tradeoff between freezing every old expert row and projecting updates to preserve the old realized read at the same total parameter count. Use deterministic synthetic fixed read weights.",
+  "fixture": "32 stored values, two top-eight normalized uniform reads and exactly 0 through 8 shared rows. Six permutation seeds. Preset the old read to +1 and fit the new read to -1. All methods see the same scalar loss, steps and stores. A separate signed-read stress control has overlapping support but orthogonal read coefficients; positive normalized routing conclusions are separate.",
+  "arms": "Native gradient, freeze all old support rows, project new gradient off the old read, project and match the native update direction norm, project and restore the native residual rate. Last two pay larger steps. No states or extra active parameters. Scope plain gradient descent with fixed support and no moments.",
+  "verification": "Predeclare all three endpoints, exact integrated analytic predicted parameter vector, max old prediction movement, and number of updates to 1 percent of initial new residual. Verify each state at all 129 ages against closed form with max absolute discrepancy 2e-12, preserve old protected read within 2e-12, and handle coincident unsatisfiable reads without denominator floor artifacts. Source contains no model checkpoints or natural data."
+}

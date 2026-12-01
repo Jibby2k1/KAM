@@ -1,0 +1,7 @@
+{
+  "protocol": "kam-fixed-read-projection-observed-unseen-v1",
+  "question": "When gradient projection protects a set of old outputs, what happens to a fresh old read on the same addresses whose coefficients fall outside the protected span?",
+  "fixture": "Use 64 stored values with a fixed 32-address old union. The first four observed old top-eight uniform reads partition this union. Add independent positive normalized old reads to give nested constraints. The new read uses seven old addresses and one unused address. Six independent generated seeds. Evaluate 256 fresh same-union normalized top-eight reads and 256 in-span positive mixtures of observed reads. No labels, models or natural data.",
+  "comparison": "Same 128 plain-gradient updates and 0.8 normalized new step. Compare native, freeze every old address and orthogonally project new gradient off the observed old row span. Compute the row-space from observed old reads only, report numerical rank. The protected guarantee covers those observed outputs and the in-span control.",
+  "verification": "Check every update against the analytic residual path. Require observed and in-span old endpoints exact to tolerance 2e-12 under projection and freezing. Report held-out errors, attribution by orthogonal old coefficient norm, and updates to 1% residual; mark any rank/wall measurement as generated operator scope. Stage primary rank sweep 4,8,16,24,32,48 fixed before outcomes."
+}

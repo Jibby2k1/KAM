@@ -1,0 +1,10 @@
+{
+  "protocol": "kam-fixed-read-drift-budget-generated-v1",
+  "question": "At a common new gradient step, how many iterations can a protected blend save while bounding the change of every unseen uniform top-eight read on the old union?",
+  "seeds": [715031, 715049, 715051, 715063, 715093, 715109, 715123, 715151],
+  "observed_constraints": [4, 16, 24, 32],
+  "drift_budgets": [0.0, 0.01, 0.03, 0.05, 0.1, 0.2, 0.4, 1.0],
+  "fixture": "Use 64 values and four disjoint groups of eight old addresses followed by nested independently generated uniform old reads. Share seven old addresses with the new read, add one unused address and change the new target by exactly one. Evaluate 256 new old-union reads per seed for a descriptive RMS, plus certify all C(32,8) possible reads analytically.",
+  "comparison": "Run 128 plain scalar-gradient iterations with step .8 / norm(b)^2. Blend novel-address direction c and null projected shared direction p with factor alpha in [0,1]; choose the largest analytically feasible alpha given a stated old output budget. Report median, minimum and maximum steps to reach 1% residual and attained and worst-case drift; baseline alpha=0 or alpha=1 when budget inactive. Include actual given coefficient cap, not an estimate from the unseen query sample.",
+  "verification": "Derive extremal averages by sorted largest and smallest coefficients; independently enumerate all size-four supports for 24 generated vectors of 16 coefficients. Verify direct and analytic residuals, antitone update counts, exact observed preservation within 2e-12, attaining extremal supports when budget binds and that a strictly larger alpha violates the budget if the cap is active. Use numerical zero for within 2e-12 direction drift. No model, labels or natural data."
+}

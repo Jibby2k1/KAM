@@ -1,0 +1,23 @@
+{
+  "protocol": "kam-ld03-p31-cpu-train-only-fourier-causal-screen-v1",
+  "source_scope": "Generated fresh prime-31 arithmetic. Public modular decoder and sparse-bank code only. No previous p113 fit, weights, data, or outcome archives may be read.",
+  "public_reference_runner_sha256": "1b9b03e091af9fb9a172b3b604a6400f97d5d097a1ce9a5d49362d7caab647db",
+  "public_sparse_bank_sha256": "755edf6991793ec836673911de5c73ce36c3a7842e8df5d1274cffc7ac97b7b6",
+  "prime": 31,
+  "ordered_arms": ["T1", "K1"],
+  "fit_seeds": [104531, 104537, 104543],
+  "split_seed_offset": 14008009,
+  "group_split": "Enumerate each unordered (min,max) operand pair exactly once including diagonals. One PCG64 permutation per fit seed gives 347 train, 74 development, 75 final groups. A phase includes both orders of every nondiagonal pair. Grouped accuracy requires every submitted orientation correct. Give each group equal weight and use equal paired-seed weights. Generate final features and labels only after all six fit receipts, the learning gate and fit-only intervention seals are durable.",
+  "model": {"width":32,"heads":4,"base_hidden":128,"bank_supports":16,"bank_top_k":4,"max_relative_parameter_difference":0.005,"max_initial_logit_difference":0.000001},
+  "matched_budget": "Use the same generated label order, 128 examples per update, learning rate, optimizer, fixed update count, two CPU threads per fit, and learned absolute positions. Same input/readout and common FFN initialization. The added T1 outward columns start at zero and K1 bank gate starts at zero. Report parameters, observed time and label count separately. The two models need not consume identical arithmetic or have matching internal gradient pathways.",
+  "toy_preflight": {"prime":13,"iterations_each_arm":160,"warmup_each_arm":16,"max_projected_serial_all_fit_seconds":600},
+  "optimizer": {"name":"AdamW","learning_rate":0.003,"weight_decay":0.5,"betas":[0.9,0.98]},
+  "batch_size":128,
+  "total_steps":6144,
+  "learning_checkpoints": [0,512,1024,2048,4096,6144],
+  "checkpoint_choice": "Use only the fixed 6144-step endpoint. The study advance requires at least two paired seeds with both arms attaining 0.90 development grouped accuracy at both 4096 and 6144 updates and at least 0.99 fit grouped accuracy at 6144. Every submitted fit must finish and pass artifact integrity checks. If this gate misses, stop with the registered fit outcome and keep the final split untouched.",
+  "fourier_intervention": "Capture pre-readout hidden vectors from fit rows only. Center at the fit mean. For each of the 15 nonzero positive output frequencies, regress the two-dimensional sine/cosine phase on the centered hidden coordinates using empirical phase covariance whitening. Select the three frequency pairs with the largest squared fit cross-covariance norm and take an orthonormal basis of their six hidden coefficient columns. A phase-permuted control independently applies each of 8 preregistered fixed bijections of output residues to fit labels, excludes affine bijections, and repeats the same frequency search. A random control uses 8 preregistered Haar bases of the same rank. Seal all baselines, frequencies, checkpoints, RNG domains and directions on fit only.",
+  "perturbation": "Remove the Fourier projection of h minus the fit mean at the input of the frozen readout. For each matched random and permuted control direction, rescale its removal to equal the norm of that example's Fourier displacement. Maintain zero displacement when the primary norm is zero. Resolve vanishing control subspace projection using that basis's first vector and count the fallback. Readout weights and every earlier activation stay fixed. Forecast class decision without tie credit beyond normal native argmax.",
+  "mechanism_gate": "Analyze only pairs passing the development gate, and require all examined final native grouped accuracies at least 0.85 and mean Fourier-removal additional held-out NLL at least 0.02 nats above both the averaged random and averaged phase-permuted controls within each arm. Require both effects positive in at least two paired seeds. Report blocked and nonqualified fits, NLL and accuracy, perturbation parity, and a paired crossed seed/group percentile interval; no broad architecture superiority, causal necessity of an internal arithmetic circuit, or grokking claim.",
+  "audit": "Hash the input protocol and exact runner, original source, grouped phase memberships, shared batch index sequence, checkpoint and intervention bytes. Publish no raw outputs before independent verification. Never change fixed exposure or inspect final scores after an acquisition-gate miss. CPUs only."
+}

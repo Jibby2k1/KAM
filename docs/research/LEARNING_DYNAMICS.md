@@ -129,6 +129,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD13-E002 | HPG 53591500, 53591501 and 53593592 | Exact generated-index path passed on both devices. No practical prefill speedup. |
 | LD03-E003 | HPG 53592464–53592466 | All 18 complete. Increasing coverage passed the strict held-out criterion. |
 | LD03-E004 | HPG 53636793, 53636794, and 53644890 | All twenty-four fixed-coverage fits through 120k updates completed. The independent CPU receipt check passed, and the aggregate is retained on HiPerGator. |
+| LD03-E005 | Generated CPU acquisition and locked Fourier preflight | All six fits memorize; no seed pair reaches the development gate. Final inputs and model intervention stay sealed. |
 | LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | All fits complete after CPU write retry. Bank versus frozen 128-token gate passed. |
 | LD12-E003 | HPG 53593590 | Complete. The compact CPU state passed numerical and timing criteria. |
 | LD13-E003 | HPG 53593991–53593993 | Full HellaSwag complete. SiLU passed the paired two-point guardrail. |
@@ -201,12 +202,18 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD11-E068 | Reorder the same generated binding views | Complete quartets stay at zero. Label-balanced individual shuffling provides a nonzero gradient and restores strict AdamW binding. |
 | LD06/LD12-E069 | Wikimedia named-group literal source audit | All 20 pinned bodies verified. Only one panel pair had complete qualifying sections, with zero strict membership transitions. |
 | LD05/LD12-E070 | GTR source-family influence | Removing the largest component left positive gains on small remaining samples. Both full-panel conditional intervals included zero. |
+| LD06/LD12-E071 | Wikimedia literal lead-list source | Two dated pairs qualified, one with a literal addition. Both independent membership gates missed. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
 | LD09-E007 | ContractNLI donor qualifier exclusion | Matching exact donor padding retains 413 of 667 rows and supplies only three contradiction replacements. |
 | LD09-E008 | ContractNLI matched context geometry | Both added-context doses retained seven of eight families, leaving three complete entailment–contradiction strata. |
 | LD09-E009 | Fresh joint ContractNLI geometry | Exact symmetric +8 qualified 127 fixed-pair rows and four disjoint matched hypotheses for a fresh blind sample. |
+| LD09-E010 | Fresh blinded ContractNLI local screen | Two of eight families pass, both entailment. Neither reviewer confirms any local contradiction witness. |
+| LD09-E011 | Two overlapping fixed expert reads | At seven of eight shared values, preserving the old scalar in a projected update took 23 steps versus 44 with frozen addresses. |
+| LD09-E012 | Fixed-read projection beyond observed examples | Projected updates preserve in-span reads. Partial spans allow drift on fresh old reads sharing the same addresses. |
+| LD09-E013 | Certified old-read drift budget | With a 0.01 cap on every old uniform read, the blend saves zero median updates against freezing in all tested ranks. |
+| LD10-E008 | Orthogonal fixed reads and joint convergence | Lean gives exact cross-effects and exposure-count invariance, plus joint convergence under stable single-read steps and unbounded realized exposure. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -1822,3 +1829,43 @@ The separate eight-tokens-per-side sensitivity retained **104** rows and **14** 
 Keep the original dense and lexical predictions fixed and regroup paired cases by source and role-family dependence. One group contained **72/81** cases in discovery and one contained **46/80** later. At the original sample sizes, GTR gained **45.68 points [0.00, 49.38]** and **20.00 points [−3.03, 27.89]** under the conditional paired cluster bootstrap. Removing the largest group left gains of **22.22 points** on nine cases early and **8.82 points** on 34 cases later. Adding exact normalized cue edges did not change the grouping. [Frozen sensitivity and paired arithmetic](../../scripts/replay_inputs/debian_balanced_gtr_family_influence/README.md)
 
 The later gain is descriptively **25.68 points** smaller. There is one calendar block at each date scope and a heavily connected case graph. Learned transfer or general performance cannot be estimated precisely from these two source blocks. The replay selected no new thresholds.
+
+## LD06/LD12-E071 · Verify literal lead-list changes on the same dated bodies
+
+Keep the exact 20 previously qualified immutable bodies and apply the separately frozen whole-page lead-list rule. All bodies again match the publisher's size and SHA-1. Two independent narrow parsers agreed. One of six early pairs has a complete unchanged roster. One of six later pairs has a complete roster with a counterpart-anchored literal addition. No qualified exact one-to-two transition or removal occurs. Ten pairs remain unresolved under this grammar. Both gates require at least two independent qualifying groups in each cohort and miss. [Bounded lead replay and counts](../../scripts/replay_inputs/wikimedia_literal_membership_lead_development/README.md)
+
+This result measures explicit source-authored list membership. Semantic alias validity, omission in unresolved structures and learned address recovery require separate evidence.
+
+## LD09-E010 · Review eight fresh symmetric-context families
+
+On the publisher's training member, use four fresh matched entailment–contradiction strata from the qualified +4/+4 rows. Each independent packet has an opaque code, one isolated excerpt and its hypothesis, with no provenance labels. Two separately tasked assistant readers from the same underlying model family agree on **23/24** tags. Both reviewers confirm **3/8** witnesses and call **12/16** individual donors irrelevant. **2/8** families pass all conditions, both entailment. No contradiction witness receives a contradiction tag. [Frozen protocol, custody verification and exact count replay](../../scripts/replay_inputs/contractnli_fresh_context_review/README.md)
+
+This closes the fresh local pilot with a stop for larger balanced fitting. The original and fresh reviews use distinct families and screen rules. Identifying a context effect requires a matched contextual intervention, and establishing independent reference validity requires additional qualified witnesses or domain expertise. Source development and test stay sealed.
+
+## LD09-E011 · Preserve an old read while updating overlapping values
+
+On two fixed uniform top-eight reads, varying retained overlap separates the old output constraint from a freeze on each old value. Projecting the new direction orthogonally to the old read preserves that old scalar. At seven of eight shared values, freezing takes **44** updates to reach 1% of the new residual, versus **23** for equal-step projection. Norm-matched projection takes **10**, and rate-matched projection takes **3** while using **2.066×** the native update norm. Native takes **3** and shifts the old read by **1.640625**. The closed form matches all direct generated trajectories to **6.22 × 10⁻¹⁵**. [Matched projection and numerical controls](../../scripts/replay_inputs/overlapping_fixed_reads/README.md)
+
+Learned weights, additional old reads and read or route motion alter the guarantee. Coincident reads with incompatible targets cannot both succeed under exact retention.
+
+## LD09-E012 · Measure retention on unseen reads using the same addresses
+
+Keep the old union of 32 addresses, the new seven-of-eight overlap, and the plain gradient step fixed. At ranks **4, 8, 16, 24, 32**, the projected update takes median **5, 6, 10.5, 17.5, 44** steps to reach 1% residual. Every observed and in-span mixture old read remains fixed within **7 × 10⁻¹⁵**. On 256 fresh same-union uniform old reads per seed, the median RMS drift across those ranks is **0.1671, 0.1730, 0.2099, 0.2218**, and at most **2 × 10⁻¹⁵** at full rank. Freezing all old addresses takes **44** and gives zero drift; native takes **3** and gives median RMS **0.2567**. [Six-seed generated rank sweep](../../scripts/replay_inputs/fixed_read_projection_generalization/README.md)
+
+The update's dot product with the unseen coefficients depends only on their component orthogonal to the protected span. Covering the entire union removes both the old drift and the new fit speedup in this fixture.
+
+## LD09-E013 · Put a worst-case budget on unobserved old reads
+
+Separate the novel-address update from the null-projected part on shared addresses. Any old read in the observed span stays fixed. To bound all unseen uniform top-eight old reads, the two extremal drifts are attained by averaging the eight lowest or highest old-value displacements. Choose the largest feasible blend analytically, before evaluating sampled old reads. An independent small exhaustive control checks **43,680** subsets. [Guaranteed update family and eight-seed replay](../../scripts/replay_inputs/fixed_read_drift_budget/README.md)
+
+A **0.01** cap on every old read leaves all tested ranks at the frozen median **44** steps. At **0.10**, ranks four, sixteen and twenty-four take **39**, **40** and **42**, respectively. Unrestricted projection in the same panel takes **5.5**, **11** and **23.5**. The small uniformly certified budget therefore gives much less improvement. The result measures the fastest tested blend at a shared step and leaves room for a better direction within the constraint set.
+
+## LD10-E008 · Verify joint convergence of orthogonal fixed reads
+
+One plain least-squares update changes another fixed read by the product of the current residual, step size, and the inner product of their coefficient vectors. Lean verifies the active orthogonality criterion, commutation, and an exact finite-path representation by per-read exposure counts. If every read's exposure count grows without bound and its step is in the strict scalar contraction interval, the full finite-family state converges to a common solution. The same package verifies the rank-one projected old-read preservation and new residual multiplier. [Eighteen scoped Lean statements and axiom audit](../../scripts/replay_inputs/orthogonal_fixed_reads/README.md)
+
+## LD03-E005 · Check an acquisition gate before opening the Fourier intervention
+
+Train parameter-matched wide dot and learned-bank decoders on generated prime-31 addition, with both operand orders kept inside each unordered group. The three paired CPU seeds match **786,432** labels and **6,144** steps across arms. All six models reach **100%** fit accuracy. Zero seed pairs satisfy sustained **90%** grouped development at both scheduled ages. Endpoint differences are **+12.16, −9.46, −1.35 points** in learned-bank minus wide-dot order. The final split stays sealed. An independent reload reproduces all six fit and development endpoints. [Acquisition and arithmetic Fourier fixture](../../scripts/replay_inputs/modular_smallprime_fourier/README.md)
+
+The synthetic prime-13 preflight verifies norm-matched Fourier and random intervention controls. The fitted models never reach the gate for that mechanistic test. Five of six development curves still rise over the last interval. The next design reserves common development and final groups first, then varies the unique fit coverage at matched labels and records a fixed longer endpoint.
