@@ -7,7 +7,7 @@ import unicodedata
 
 HEADING = re.compile(r"== ([A-Za-z ]+) ==")
 BULLET = re.compile(r"\* \[\[([^\[\]|{}:#<>&]+)(?:\|([^\[\]|{}<>]+))?\]\]")
-EXCLUDED_SECTIONS = {"see also", "references"}
+EXCLUDED_SECTIONS = {"see also", "references", "external links"}
 
 
 def literal_key(text):
@@ -21,12 +21,15 @@ def parse_generated_source(text):
     keys = set()
     skip = False
     for raw in text.splitlines():
-        line = raw.strip()
-        if not line:
+        line = raw.rstrip(" \t")
+        if not line.strip():
             continue
         heading = HEADING.fullmatch(line)
         if heading:
-            skip = heading[1].casefold() in EXCLUDED_SECTIONS
+            name = " ".join(heading[1].casefold().split())
+            if name != "meanings" and name not in EXCLUDED_SECTIONS:
+                raise ValueError("unresolved section")
+            skip = name in EXCLUDED_SECTIONS
             continue
         if skip:
             continue
@@ -57,7 +60,8 @@ if __name__ == "__main__":
     assert classified_pairs("* [[Fixture Cafe\u0301]]", "* [[Fixture Café]]") == {"Fixture Café":(True,True)}
     unresolved = ("#REDIRECT [[Fixture Copper]]", "** [[Fixture Copper]]", "* [[Fixture Copper#Anchor]]",
                   "* [[Category:Fixture Copper]]", "{{generated-template|Fixture Copper}}",
-                  "<!-- * [[Fixture Copper]] -->", "* [[Fixture Bronze]] [[Fixture Copper]]")
+                  "<!-- * [[Fixture Copper]] -->", "* [[Fixture Bronze]] [[Fixture Copper]]",
+                  " * [[Fixture Copper]]", "== Unregistered ==\n* [[Fixture Copper]]")
     for invalid in unresolved:
         assert classified_pairs(old,invalid) is None
-    print("Three generated membership pairs and seven unresolved markup controls passed.")
+    print("Three generated membership pairs and nine unresolved markup controls passed.")

@@ -1,0 +1,23 @@
+{
+  "protocol": "kam-wikimedia-disambiguation-age-prefilter-v1",
+  "prospective_protocol_sha256": "3835ebc72e84aba1cb04849022556e00a916963304092ee88b2cb18aac6dc639",
+  "prior_metadata_runner_sha256": "53ae043651316c4f5bc27a271848fc0f59d772d608239d2cc6e0786c4fbed31e",
+  "prior_category_response_sha256": "7640e1a95202968a0a71162946ec82c4a70ebb749f9e565ab7b911623f3a0cb5",
+  "prior_category_members": 25,
+  "api": "https://en.wikipedia.org/w/api.php",
+  "user_agent": "KAMTemporalAliasResearchBot/0.1 (https://github.com/Jibby2k1/KAM)",
+  "base_query": {"action":"query","format":"json","formatversion":"2","maxlag":"5"},
+  "category_query": {"list":"categorymembers","cmtitle":"Category:Disambiguation pages","cmnamespace":"0","cmprop":"ids|title","cmsort":"sortkey","cmdir":"ascending","cmstartsortkeyprefix":"T","cmendsortkeyprefix":"U","cmlimit":"24"},
+  "revision_query": {"prop":"revisions","rvdir":"older","rvlimit":"1"},
+  "age_cutoff": "2019-12-31T23:59:59Z",
+  "age_revision_fields": "ids|timestamp",
+  "endpoint_revision_fields": "ids|timestamp|size|sha1",
+  "pacing": {"min_seconds_after_previous_end":2.05,"stage_attempt_caps":{"category":1,"age":24,"endpoint":24},"total_attempt_cap":49,"timeout_seconds":10,"per_body_bytes":8192,"total_wire_bytes":131072,"total_decoded_bytes":131072},
+  "cohorts": {"early":["2020-01-01T00:00:00Z","2022-01-01T00:00:00Z"],"late":["2023-01-01T00:00:00Z","2025-01-01T00:00:00Z"]},
+  "selection": {"eligible_groups":12,"group_identity":"Transitive closure on shared numeric page ID or title key across the old and current responses. Title key is Unicode NFKC, case folding, underscore-to-space and Unicode whitespace folding, then one terminal space and (disambiguation) qualifier removed.","representative":"First returned row in each group that has no old-slice member. No continuation or representative replacement.","age_rule":"Take the first 12 representatives with same-ID main-namespace verifiable visible revision at or before the age cutoff. Freeze a commitment to group representative ID, positive age record and alternating early/late assignment before either temporal endpoint is requested.","assign":"Alternate early/late starting with early, one pair at a time, old then new."},
+  "gate": {"min_complete_pairs_per_cohort":5,"min_changed_visible_sha1_pairs_per_cohort":2,"required_endpoint_attempts":24},
+  "stop": "Stop on any HTTP refusal, retry, rate or lag instruction, warning, redirect, cap breach, unrecognized shape, out-of-scope field or transport issue. No retries, pagination, fallback, or replacements. Fewer than 12 age-qualified groups is a false screening gate. Explicitly missing, hidden or unavailable records at an endpoint remain counted as incomplete.",
+  "emit": "Only aggregate counts, preparation status and full-artifact commitments. Category and revision payloads exist only in memory. No page titles/IDs, cutoff-specific per-page timestamps, revision IDs/hashes, editor fields, comments or article bytes are printed or written.",
+  "claim": "Availability of bounded dated metadata and changed visible SHA1, conditional on current category membership and the age screen. Historical category membership, real content, alias transitions and source link membership are outside this run.",
+  "guidance": ["https://www.mediawiki.org/wiki/API:Categorymembers","https://www.mediawiki.org/wiki/API:Revisions","https://www.mediawiki.org/wiki/API:Etiquette","https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy","https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits"]
+}

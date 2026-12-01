@@ -1,0 +1,7 @@
+{
+  "protocol": "generated-silu-zero-start-symmetry-replay-v1",
+  "prior_observation": "In the isolated high-precision generated fixture, stock AdamW sometimes acquired strict product binding after initialization of the first layer at exact zero. At zero, the ideal full-quartet gradient vanishes. Test whether ordinary floating-point accumulation order starts the trajectory.",
+  "comparison": "Reproduce the original same six data/initialization seeds, 96 identical AdamW updates, eight hidden units and same readout initialization. Compare stock PyTorch autograd with a transparent manual gradient whose four signed contributions are added within each quartet before summing across quartets. Both use the same analytic smooth loss. Starts are exactly zero and independent matched tiny random positive scales 1e-16 and 1e-12.",
+  "correctness": "On nonzero-scale FP64 fixtures manual and autograd gradients agree within 1e-13 absolute. At the exact grouped zero start, first-layer and read gradients must remain exactly zero with strict whole-quartet accuracy zero throughout. Report native first update gradients, later max gradients, norms, and held-out learning. Generated fixtures only.",
+  "scope": "Gradient accumulation order, not an optimizer ranking. No trainable encoder, natural corpus or real KAM router. Preserve original synthetic results, then attribute any exact-zero behavior against the matched arithmetic control. Tiny perturbations demonstrate how deliberately breaking symmetry can restore learning."
+}

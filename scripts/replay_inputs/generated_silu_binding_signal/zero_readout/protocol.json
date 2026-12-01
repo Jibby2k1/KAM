@@ -1,0 +1,8 @@
+{
+  "protocol": "kam-zero-readout-balanced-binding-first-step-v1",
+  "purpose": "Compare exactly matched zero starting functions, with random, rotated paired, and factor-aligned paired hidden rows. Measure the first optimizer update on the known binding fixture.",
+  "scope": "Use the existing six seed/data streams and fresh heldout nuisance-group generation. Eight SiLU rows, 104 trainable coordinates, no biases, fixed labels and balanced entire quartets. Every outward read weight starts exactly zero. The factor-aligned initializer is an oracle-known orientation.",
+  "calculation": "The exact label-driven initial read gradient uses only the even part of SiLU, using z*tanh(z/2)/2 to avoid subtractive cancellation near zero. The hidden weights have exactly zero gradient because the outward read is zero. Check stock PyTorch AdamW and SGD one-step outputs against their analytic first equations, fixed rates and no decay. Distinguish raw whole-quartet correctness from a parity-projected score, which requires the four views.",
+  "scales": [0.0000001,0.0000005,0.000002,0.00001,0.0001,0.001,0.01,0.1],
+  "interpretation": "This directly measures first-step access and the optimizer epsilon regime on one synthetic balanced task. The parity projection, cue locations and heldout outcomes are unavailable to a general natural scorer. Scope excludes optimizer ranking across tasks."
+}
