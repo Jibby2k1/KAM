@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "scope": "Fresh native-reader prompt ablation on the certified FewRel author training corpus with two candidate spans. The model, role question, relation text, A/B marker choices, original no-thinking chat template and full B4 inference are fixed.",
+  "source_manifest_sha256": "336b5a9c81e21d47dd402732e9a6cafe4f00453a3e04f1ea99768c4e06d793bf",
+  "families": ["creation", "institution", "place"],
+  "pairs_per_family": 24,
+  "selection_salt": "kam-smollm3-context-identity-role-control-20261201-v1-0934",
+  "prior_selection_seals_sha256": {
+    "native": "69fcc5a58c241d6164b1a162b5acc672f15c99e7ba445b894022ae96ad6a82a1",
+    "wording-v1": "4945c4a21f2a8aa956c2721a770576e3812bd990e65c1cee49b394d153e50a6d",
+    "wording-v2": "82351b5fbd3978c4689de6dd0f9693eb4387ab37145b0bafd023c5b935ca6cd9",
+    "adaptive-v1": "211195f53903c3c7040cafc69d6759f662b1f3ceb4ba65d6afceae56eb3befd9",
+    "adaptive-v2": "1e18daca16c87bf556c3123d6256685e310c14f237d8ea24d65b6986a65ef431",
+    "adaptive-timing-v1": "7e003b0a79071012e1d880ce3231a3012b049c03fbaa6622fe7bc72b244dfedf"
+  },
+  "software_sha256": {
+    "native_code": "e8eaf5afeb3be2fe2913ad7fea9b2d33e538e926caf587ef1165d9584f45c445",
+    "native_protocol": "f975ff84116aaa0aed9d96d927d58f09a49e76cb20eefe995d999ff1da31ea56",
+    "role_renderer": "f41436f3c21dc6378ff1232aa4fa4b1fafd689fa8c5fc1b2fb474398a9cb4836",
+    "role_glossary": "7ab7d097d8fd2e8919ce3652b1fd58744cb2809396686fd59e2d6a1c5addda7c",
+    "model_reader": "e176ed4a1d1a46cc8df06a75fadfced766afe53cd45cf43c082dedc02114733e",
+    "model_protocol": "e15576aab60759fb9bd3585a5d4f0356981720860430403d75c564472153cc01",
+    "model_lock": "6af667441e41174acbf2588a2eb8509fd18de62af1f2a3f91c3f4d78ecd97be0",
+    "model_assets": "523ff7c18ff662cb59d64ab7cc651802afc8d870bcf0f6cfff4f98cb1536a3db"
+  },
+  "selection": "First 24 available opaque pair IDs per family sorted by SHA256(salt|pair_id), with opaque ID as collision tie-breaker. Exclude the pinned original, wording, adaptive calibration/test and timing selections. All timing subpanels of the original native panel are subsets of that panel, and generated-only timing runs contribute no natural IDs. Use exactly two source IDs and four role/layout views per source. The canonical source guarantees opposing directional targets; check that directly only in grading. Preserve independent scoring of both sources instead of passing their paired relation to the model.",
+  "arms": {
+    "literal": "Exact frozen explicit-role user prompt.",
+    "anonymized": "Only replace the candidate strings inside the two numbered span markers with the same token, entity. Keep every other source token in order.",
+    "identity_only": "Keep the two exact candidate strings in earlier/later numbered span order, delete every source token outside them, and keep the relation gloss and explicit role question. This preserves the relative position and physical choice layout without original offsets or window length."
+  },
+  "gate": "With no target use, require all three user prompts to match outside the sentence payload, verify each geometry and mask, and require no exact normalized full mention token sequence in the retained outside-span segments. Failure stops this panel without a replacement rule. Freeze ordered user, full chat, and token-stream digests using CPU tokenization, and require exact frozen-reader token replay before any model forward.",
+  "analysis": {
+    "endpoint": "Within a sentence, average four gold-aligned A/B margins by exact original role/layout signs. Require strictly positive pooled margin for both opposing-order source sentences. Equal family weight; one family-conditional paired bootstrap using 8192 paired redraws per family, seed 37812619 and two-sided pointwise percentile intervals.",
+    "primary": "Literal minus identity_only pooled complete-pair EM. A point estimate >= +0.10 and lower 95% interval > 0 support incremental use of this supplied sentence context when candidate names are visible.",
+    "literal_health_floor": "Interpret the ablation mechanistically only if full literal pooled primary complete-pair EM is >=0.40. Always report locked readouts, even below that floor.",
+    "secondary": "Anonymized minus literal pooled complete-pair EM. Lower interval >= -0.10 meets the registered retention criterion; point <= -0.10 and upper interval <0 support dependence on the removed marked name strings in this prompt. Report other outcomes as unresolved.",
+    "diagnostics": "Per-family and macro pooled and strict-unpooled pair/source EM, source-level physical order, raw point accuracy and binary NLL, and aggregate per-prompt/full-batch token ranges. Descriptive diagnostics only. Different lengths and grammar may affect calibration; marked names may have contextual cues, and an identity-only success provides sufficiency of identity plus query and position cues, without determining which external facts the reader used.",
+    "phase_boundary": "Selection reads only projected identifier metadata, and scoring receives only sealed blind reader rows and frozen inputs. Grade after verifying complete score sealing and both source IDs' opposing targets. Official evaluation split remains sealed."
+  }
+}

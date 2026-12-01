@@ -250,6 +250,13 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E108 | DocRED same-type directional source census | Construct 24 kinship, 24 containment and four organization pairs. Blind review admits 3/8, 1/8 and 0/4 complete direct witness pairs, missing the gate. |
 | LD05/LD13-E109 | Run real two- and four-view batches on fresh FewRel | Fixed two yields 147/288 versus 163/288. Adaptive preserves all 576 reference source decisions and saves 6.16% of views, below the 20% floor. |
 | LD05/LD11/LD13-E110 | Balance valid key swaps during fitting | Same-architecture matched training restores 48/48 strict held-out groups per seed versus 0/48 on canonical supervision. Invalid keys still require a separate guard. |
+| LD05/LD13-E111 | Separate names from sentence context in SmolLM3 | Intact 37/72, masked names 24/72, names only 43/72. Anonymization hurts. The intact-context advantage gate misses. |
+| LD05/LD13-E112 | Check exactly two DocRED evidence sentences | Three-family capacity 13/38/1. A split-endpoint two-family review confirms 2/8 kinship and 1/8 containment, missing the witness floor. |
+| LD05/LD13-E113 | Predict frozen failure from repeated distractor scores | All 10 reachable predicted crossings through 256 records verified in both layouts. No refit. |
+| LD05/LD11-E114 | Vary the dose of balanced address supervision | 6.25% changed row exposures solves ordinary lengths across seeds. 12.5% is the first tested dose with all 12 valid stress panels exact. |
+| LD00/LD01/LD05-E115 | Cross contextual Q/K geometry in the small decoder | 21 matched fits. Q-only changes width-80 association by +0.07 points in both strata, with one favorable seed and intervals spanning zero. |
+| LD05/LD13-E116 | Replicate sentence-context control on frozen HPG Llama | Intact 58/72, masked 45/72, names only 44/72. Paired positive context effect, substantially larger than SmolLM3 on these same cases. |
+| LD05/LD13-E117 | Share the common prompt across four natural views | Apple M5 one-shot prefix reuse saves 54.5% elapsed and 58.0% incremental peak versus full batching with 864/864 exact timed logits. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -290,6 +297,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E024 | Supplied key and voice binding | Lean verifies cue cancellation, exact feature products, and a sharp condition for both correct addresses with shared distractor contributions. |
 
 | LD10-E025 | Logistic loss on balanced valid-address swaps | At fixed address contrast, the unique optimal shared score is zero. At fixed shared score, increasing address contrast lowers loss. |
+
+| LD10-E026 | Repeated distractor sign and confidence cutoffs | Lean verifies the exact count crossing and earlier nominal confidence threshold under a fixed per-record contribution. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2165,7 +2174,7 @@ The bounded SciER and SciERC metadata checks leave their corpus provenance outsi
 
 ## Priorities after the FewRel and ranking results
 
-The matched FewRel comparison shifts LD05 toward the information in the relation and evidence representation. Preserving role and slot symmetry is an exact implementation property. Learning the correct orientation on a fresh relation family is the empirical bottleneck. Explicit role descriptions and four-view pooling recover substantial natural accuracy with frozen SmolLM3. The independent reader panel preserves four-view decisions under conservative calibration and saves only 6.16% of views. Reuse the common prompt computation before discarding needed views. A different natural corpus still needs both provenance and type-control checks before supporting a broad replication. The generated voice transfer gate is insufficient for address following. Matched paired valid-key supervision restores generated address following. Measure its extrapolation at substantially greater distractor counts and preserve independent tests of invalid-address abstention.
+The matched FewRel comparison shifts LD05 toward the information in the relation and evidence representation. Preserving role and slot symmetry is an exact implementation property. Learning the correct orientation on a fresh relation family is the empirical bottleneck. Explicit role descriptions and four-view pooling recover substantial natural accuracy with frozen SmolLM3. The independent reader panel preserves four-view decisions under conservative calibration and saves only 6.16% of views. Reuse common prompt computation before dropping needed views. On matched full, anonymized and names-only inputs, Llama shows a positive sentence-context effect that SmolLM3 lacks at the registered criterion. Prioritize evidence edits that keep candidate identities visible and change the stated role. A different natural corpus still needs both provenance and type-control checks before supporting a broad replication. The generated voice transfer gate is insufficient for address following. Matched paired valid-key supervision restores generated address following. Measure its extrapolation at substantially greater distractor counts and preserve independent tests of invalid-address abstention.
 
 For LD13 systems work, keep singleton arithmetic where exact score order matters and parallelize complete requests before spending budget on standalone selectors. Batched arithmetic and cache reuse need separate numerical checks. The measured ranking improvement currently starts after query encoding and ends at ordered candidate IDs.
 
@@ -2320,3 +2329,49 @@ Fit the same **384-parameter** both-SiLU head on two matched streams. Reuse the 
 Balanced training solves **48/48** complete held-out groups in each of five seeds against **0/48** for canonical training, with finite-panel paired difference **+100 points [100, 100]**. The result transfers to all 12 registered valid panels, including 16- and 32-filler conditions and all tested voice mixtures. Every balanced seed reaches the development threshold by step 32. Nonmatching atomic role margins move from **−25.745 to −5.632** under canonical supervision to **−1.877 to +0.554** under balanced supervision. Matching-record margins are **+87.287 to +111.492** after balancing.
 
 The balanced unmasked score answers all invalid inputs. A separate exact structural guard abstains on **3,840/3,840** invalid rows and retains all **9,216** valid ones. This tests whether a learned head follows supplied key equality in a controlled grammar. Transfer to natural mention extraction and untyped requests is still open. [Valid-key recovery and invalid-key abstention](../../scripts/replay_inputs/generated_voice_balanced_address/aggregate.json)
+
+## LD05/LD13-E111 · Separate sentence evidence from marked names in FewRel
+
+On **72** fresh pairs at four views, frozen SmolLM3 recovers **37/72** with intact input, **24/72** after replacing the two marked names with the same neutral token, and **43/72** with the original names and relation request but no sentence text. Intact minus names-only is **−8.33 points [−22.22, +5.56]**. The registered context-use gate misses. Anonymized minus intact is **−18.06 [−30.56, −5.56]**, passing the registered marked-name dependence test. Every native source was selected independently of the earlier prompt and calibration panels.
+
+These controls change name availability and sentence availability, with corresponding changes in token length. The names-only result may reflect lexical associations, recognition of entities or other model information. Exact recovery on the original natural prompt alone does not identify how the reader used the sentence. [Frozen prompts and paired result](../../scripts/replay_inputs/fewrel_smollm3_context_control/README.md)
+
+## LD05/LD13-E112 · Qualify exactly two nominated DocRED evidence sentences
+
+Exclude the first DocRED roster and screen the same fixed property families at a two-sentence boundary. The independently replayed structural result finds **13** kinship, **38** geography and **one** organization-control pair, and the organization upper bound is one. The three-family gate misses. [Frozen source and counts](../../scripts/replay_inputs/docred_two_sentence_source/README.md)
+
+A separately prespecified two-family source screen requires that the two marked endpoints be in different evidence sentences. Eight fixed pairs per family go to separate blinded assistant reviewers with independent layouts. Both reviewers jointly confirm **2/8** kinship and **1/8** containment complete pairs, below the floor of four in each family. They agree on **30/32** directions and explicitly confirm **11/32** publisher directions. The review tests the displayed two-sentence evidence; the native model study stays sealed. [Two-family protocol and readout](../../scripts/replay_inputs/docred_two_sentence_review/README.md)
+
+## LD05/LD13-E113 · Predict learned distraction failures without refitting
+
+Measure one matched and one unmatched record's score across seed, role, voice and alignment. Predict the count at which repetition of an adverse unmatched record reverses the signed sum. Of **80** strata, **40** have finite crossings and **10** occur by 256 unmatched records. A separately sealed forward replay confirms all ten predicted boundaries in both candidate layouts. Signs and nominal confidence threshold decisions match the analytical readout on all **1,000** audited outputs. Maximum score discrepancy is **1.53 × 10⁻⁵**.
+
+On the fixed count grid, all 160 choices remain correct at 48 fillers, while **124/160** drop below the nominal log-odds threshold. At 64 and 128 fillers the raw head errs **4/160** times, and at 256 it errs **20/160**. Exact masking preserves all tested choices. Multiple agreeing records with the same forbidden key can remain high-confidence before the independent validity guard. The repeat construction fixes per-record contributions and uses supplied keys. [Prospective onset table and no-refit replay](../../scripts/replay_inputs/generated_voice_atomic_extrapolation/README.md)
+
+## LD05/LD11-E114 · Measure the amount of paired address supervision
+
+Train five matched seeds at each of five fractions of selected base units. All **25** fits use the same **384** parameters, model initializations, contexts, row schedules and exposure count. Change one of the two valid query references in selected units, retaining global slot, role and voice balance. Select checkpoint age on separate development units.
+
+Pairing **6/48** base units changes **6.25%** of exposures and reaches all five seeds' strict valid-key accuracy at four and eight fillers. At length 32 with all-passive distractors it gives **40% [0, 80]**, with seed results from 0% to 100%. Pairing **12/48** units changes **12.5%** of exposures and is the smallest tested fraction with exact recovery on all 12 valid panels in all five seeds. The finite generated benchmark supplies exact key equality. Every raw dose still responds to malformed references, and the separate validity guard abstains on **3,840/3,840** invalid rows. [Matched dose design, thresholds and outcomes](../../scripts/replay_inputs/generated_voice_address_dose/README.md)
+
+## LD00/LD01/LD05-E115 · Test normalized and nonlinear contextual projections
+
+Reuse the existing decoder block projections inside one causal SDPA wrapper. In FP64 the stock-versus-wrapper logits and gradients agree to at most **7.11 × 10⁻¹⁵** in the fixture. Causal-prefix behavior passes for all seven arms. Contextual activation leaves the bank route implementation fixed. Match parameters and initialization inside each bank stratum, then fit **21** seed–arm combinations for **1,024** updates on identical mixed-task labels. Seal all **105** checkpoints before evaluating fresh width-48 and width-80 episodes.
+
+On width-80 associative recall, query-only SiLU gives **23.11%** versus **23.05%** in either bank stratum, **+0.07 points [−2.54, +2.60]**, with one favorable seed. The two strata agree on all **1,536** correctness flags for each matched contextual treatment, although losses and learned bank gates differ. The registered controller promotion gate misses. Width-48 delayed copy gains about **4.3 points** with query-only SiLU in both strata and falls below **0.6 points** at width 80. Copy is a secondary diagnostic. Report fit time under measured concurrent host load as descriptive. [Operator fixture, 21 fit seals and held-out aggregate](../../scripts/replay_inputs/contextual_qk_geometry/README.md)
+
+## LD05/LD13-E116 · Compare native sentence dependence on HPG Llama
+
+On the registered BF16 Llama 3 8B Instruct, the generated exact-pair canary gives **0/10** generic, **10/10** explicit role and **7/10** assignment. The explicit arm passes. On the same **72** FewRel pairs and user text as E111, Llama solves **58/72** intact, **45/72** anonymized and **44/72** names-only. The intact-minus-names paired improvement is **+19.44 points [9.72, 29.17]** and passes the registered context-use gate.
+
+The retrospective paired difference in the two readers' context effects is **+27.78 points [11.11, 44.44]** conditional on three fixed families, with institution relations contributing the largest gain. Both readers lose 13 pairs under name masking. The model, tokenizer, chat template and runtime differ across readers. The evidence supports a difference in reader behavior on matched text. HiPerGator job **53698671** completes on one Joel Harley RTX PRO 6000 in **57 seconds** including startup. [Canary, frozen outcomes and on-cluster paired readback](../../scripts/replay_inputs/fewrel_llama_context_hpg/README.md)
+
+## LD10-E026 · Verify the repeated-distractor decision and confidence bounds
+
+With matched contribution $A$, fixed unmatched contribution $B<0$, and $n$ identical fillers, the pooled sign is positive exactly while $n<A/(-B)$. The mean drops below a positive threshold $t$ at $n>(A-t)/(t-B)$ when $B<t<A$. This threshold occurs before sign reversal. If unmatched contributions can vary but are all bounded below by $B$, repeating $B$ attains the worst-case sum. An independent replay checks these scalar conditions on learned scores and measures finite-precision error. [Nine Lean statements and compiler audit](../../scripts/replay_inputs/repeated_distractor_margin/README.md)
+
+## LD05/LD13-E117 · Reuse the full four-view prefix without discarding evidence
+
+On **36** independent natural SmolLM3 quartets, retain all four views and compare full padded scoring, repeated prefix storage, and a one-shot active-length append. The prompts are **163–229** tokens, with median shared fraction **83.4%**. Include prompt building, tokenization, cache construction and synchronized scoring. All **864/864** timed A/B logits per comparator match, as do all warmup logits.
+
+Against full batching, the one-shot route takes **0.455×** paired median elapsed time and **0.420×** median incremental peak. Absolute medians are **1,064.70 → 466.93 ms** and **444.39 → 186.56 MiB**. Compared with repeated prefix storage, the paired elapsed ratio is **1.004×** and peak **0.731×**. The generated shape audit matches all **2,344,960** logical K/V elements and stock-to-one-shot A/B logits. Full padding versus cached reuse matches **51/64** generated A/B logits and every decision or tie. Keep the exact natural result scoped to the tested prompt sizes, device and checkpoint. [Measured table, input reconstruction and verification](../../scripts/replay_inputs/fewrel_smollm3_shared_prefix/README.md)

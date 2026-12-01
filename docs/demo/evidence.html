@@ -314,6 +314,19 @@
       </div>
       <p>On 48 held-out FewRel pairs, the frozen reader solved 31 with explicit role wording and four views. The best retrospective two-view average solved 30. The paired interval spans a 16.7-point loss to a 12.5-point gain, which motivated a separate test with actual batches of two. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/role_layout_pooling">Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_smollm3_role_replication">Study and replay</a></p>
       <p>On 288 fresh pairs, scoring two views recovered 147, compared with 163 for four. A rule that asks for the remaining views when the first two look uncertain matched all 576 source decisions, with 6.16% fewer views. The required reduction was 20%. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_native_two_view">Independent comparison</a></p>
+      <p>All four views can share their common prompt. On 36 natural SmolLM3 quartets the shared path cut elapsed time by 54.5% and peak extra memory by 58.0%, with all 864 timed answer logits matching. Wider generated prompts changed some logits. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_smollm3_shared_prefix">Scoped cache timings</a></p>
+      <h3 id="sentence-or-names">Check what the reader uses</h3>
+      <p>Keep the role question and show the same two marked mentions. Remove their names to check name dependence, or keep the names and remove the rest of the sentence to check context use.</p>
+      <table class="score-table">
+        <caption>Both sentences correct on 72 opposite-order pairs, using four views</caption>
+        <thead><tr><th scope="col">Supplied input</th><th scope="col">SmolLM3</th><th scope="col">Llama 3 Instruct</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Intact sentence</th><td>37/72</td><td>58/72</td></tr>
+          <tr><th scope="row">Names masked</th><td>24/72</td><td>45/72</td></tr>
+          <tr><th scope="row">Names and role question</th><td>43/72</td><td>44/72</td></tr>
+        </tbody>
+      </table>
+      <p>Llama gains 19.44 points from the intact sentence over the names and question, with a paired interval of 9.72 to 29.17. The corresponding interval for SmolLM3 includes zero. The comparison measures two frozen readers on the same cases. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fewrel_llama_context_hpg">Matched reader outcomes</a></p>
     </section>
     <section id="retained-mass">
       <h2>Why keeping more mass can move the output</h2>

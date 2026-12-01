@@ -1,0 +1,48 @@
+{
+  "protocol": "kam-ld-contextual-qk-geometry-v1",
+  "upstream_commit": "d2c856657fe9bbff4a38bd913c09c2e8988cc725",
+  "scope": "Fresh generated shallow-decoder causal attention geometry on local CPU. Reuse the existing ModernDecoder shell, mixed generator, measurement and original MHA parameters. Compare paired arms within bank-free and learned-bank strata only.",
+  "arms": {
+    "T0": {"stratum": "bank_free", "query": "identity", "key": "identity"},
+    "T2": {"stratum": "bank_free", "query": "unit", "key": "unit"},
+    "T3": {"stratum": "bank_free", "query": "silu2", "key": "identity"},
+    "T3K": {"stratum": "bank_free", "query": "identity", "key": "silu2"},
+    "T4": {"stratum": "bank_free", "query": "silu2", "key": "silu2"},
+    "K1": {"stratum": "learned_bank", "query": "identity", "key": "identity"},
+    "K2": {"stratum": "learned_bank", "query": "silu2", "key": "identity"}
+  },
+  "operator": "Pack Q/K/V with inherited MHA weights and bias, reshape by head, apply the registered postprojection maps, then apply the same SDPA and inherited output projection. Identity passes through, silu2 is 2*SiLU, and unit is L2-normalize each head with norm floor 1e-12 then multiply by sqrt(head_dim). SDPA scale is always 1/sqrt(head_dim), so both unit maps give sqrt(head_dim)*cosine. Keep the same causal mask, V path, layers, optimizer, positional encoding and bank runtime.",
+  "fit": {
+    "seeds": [405311, 405337, 405349],
+    "train_split": 87743,
+    "steps": 1024,
+    "batch": 32,
+    "width": 48,
+    "checkpoints": [0, 64, 256, 512, 1024],
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "precision": "float32/highest",
+    "torch_threads_per_fit": 1,
+    "paired": "Every arm uses the same per-seed arrays, batch order and initial shared parameter values. State shapes and stored parameter counts must match within stratum. No validation selection or early stopping."
+  },
+  "panels": {
+    "dev": {"seed": 639307, "split": 47101},
+    "test": {"seed": 638599, "split": 48233},
+    "widths": [48, 80],
+    "count_per_task": 512,
+    "separation": "Independent entropy tuples for every phase, width and task. Freeze exact arrays and verify no identical width-matched token rows across test, development and any training stream from a paired seed. Test arrays are opened by the evaluator only after all fit receipts and checkpoints are verified."
+  },
+  "primary": {
+    "endpoint": "Final 1024-step exact association answer accuracy on fresh width-80 test rows.",
+    "contrasts": [["T3", "T0"], ["K2", "K1"]],
+    "minimum_delta": 0.03,
+    "minimum_positive_seeds": 2,
+    "bootstrap_seed": 711263,
+    "bootstrap_draws": 8192,
+    "interval": "Pointwise two-sided 95% paired crossed bootstrap across the three seeds and the common held-out episodes, independently resampling each axis and preserving matching between arms. Lower bound must be strictly above zero. Gates are separate."
+  },
+  "secondary": "Validation trajectories at every specified age, final test accuracy and NLL on all four tasks at 48 and 80, transition oracle predictive KL, and descriptive contextual Q-only/K-only/both and normalized arms including the bank-free Q×K interaction. Record per-episode outcomes for exact paired replay.",
+  "fidelity": "Compare packed identity wrapper forward, input gradient and all parameter gradients versus stock masked MHA in FP64. Compare stock and wrapper full T0/K1 logits and all parameter gradients in FP64. Check all arms' prefix causality, inherited parameter objects, initialization/shape/accounting parity, and exact bank route indices, weights and scores on identical bank inputs. Non-identity contextual transforms can change the hidden states sent to the unchanged bank.",
+  "compute": "Fit wall and process CPU clocks are separate and exclude dev, serialization and evaluation. A bounded eager B32 CPU preflight estimates per-fit cost; record throughput separately. Arm activations differ in FLOPs. Scheduling and any concurrent load are recorded."
+}

@@ -1,0 +1,28 @@
+{
+  "study": "docred-two-family-split-evidence-blind-v1",
+  "scope": "Fresh private training-only feasibility screen for kinship and geographic containment. The separate three-family source audit failed and its result remains intact. No source acquisition, external contact, verdicts, model scores, or train/dev/test construction during preparation.",
+  "source_audit_lock": {
+    "aggregate.json": "c6c8d0aff441831ee91c28c07710e9f166aae7398c94963b91c8137663aed97f",
+    "execution-lock.json": "242339f682b1749d2c0e27e7f93d6132fb19ee4ecbc3e6611ed28d83f74cdf3d",
+    "protocol.json": "d731d3d6d4a7528ed211d901594115dc21a523b5311d05af7395194ddfca573d"
+  },
+  "chosen_boundary": {
+    "name": "split",
+    "reason": "The previously locked split-endpoint packing constructs 12 kinship and 19 geographic pairs, exceeding both quotas of eight. Require exactly two publisher-nominated sentences, and one distinct registered endpoint in each of them. No extra or intervening sentence is shown. Adjacent and nonadjacent nominated sentences are both eligible.",
+    "verified_available_pairs": {"kinship": 12, "geographic_containment": 19},
+    "selected_pairs": {"kinship": 8, "geographic_containment": 8}
+  },
+  "selection": "Replay the source audit with the exact verified caches and no new acquisition. Use the fixed split packing from that audit, which is globally disjoint by source article, full document, normalized endpoint alias and known ID, each of the two witness sentences and the ordered witness-pair fingerprint. The packing excludes all exact overlap with the first census main allocation and FewRel training as previously locked. Restrict to the two named families. Independently within each family, round-robin over sorted property IDs, ranking available pairs within property by SHA256 of the scope string, property ID, then the two fixed source row fingerprints in head-first and head-later order. Stop at eight pairs per family. Never inspect reviewer responses or substitute cases.",
+  "view": "In original order, show exactly the two publisher-nominated token-rendered sentences as two separate strings. Replace each complete validated annotated endpoint span with its assigned marker [J] or [K], including repeated annotations of that endpoint in its nominated sentence. Retain all remaining tokens in publisher order. Keep the relation label and the registered forward and reversed role glosses. Randomize marker assignment, A/B orientation, row order and opaque item IDs independently per reviewer and purpose using HMAC under one private random 32-byte seed. The two packets show the same 32 witnesses using independently assigned masks, directions, order and IDs. They omit family, source attribution, physical-order code, paired keys and answer labels.",
+  "role_templates": {
+    "P22": "{t} is the father of {h}.",
+    "P25": "{t} is the mother of {h}.",
+    "P40": "{t} is a child of {h}.",
+    "P131": "{h} is located in the administrative territory of {t}.",
+    "P150": "{h} contains the administrative territory {t}.",
+    "P361": "{h} is part of {t}.",
+    "P527": "{h} has {t} as a part."
+  },
+  "future_gate": "Each of two independent reviewers uses only the two displayed sentences. A witness qualifies only if both independently choose the publisher direction and mark EXPLICIT. A pair qualifies only if both its witnesses qualify. At least four qualifying locked pairs in each of the two families is the feasibility threshold. Missing, BOTH, UNCLEAR, inference-only, disagreement and wrong direction do not qualify. Qualification is about role sufficiency in this interface, not external validity or proof that a particular model uses cross-sentence evidence. Preparation does not open votes or execute this gate.",
+  "custody": "Keep raw source witness spans, article attribution, marker/option mapping and original publisher labels in private custody. Folder permissions 0700, files 0600. Keep packets and blank votes private. Share only reviewer-specific paths with reviewers. Use an aggregate readiness receipt for counts and packet hashes. No automatic write of votes, joins with votes or decisions."
+}

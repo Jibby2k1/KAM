@@ -1,0 +1,34 @@
+{
+  "protocol": "kam-generated-voice-address-dose-v1",
+  "previous": {
+    "balanced_protocol_sha256": "33dcb0b52a8d427531c2c092fd36b5a721b3aeb793c722e9f1f242fd133c1627",
+    "balanced_data_sha256": "859daae9b6678caa575b15f0d1fa7d284a736fb285233fbd6e79891da60808c3",
+    "balanced_train_sha256": "ccf4dc893519a0004927943bea7259fecb8de04db93654f977c97a8ce1c3fd64",
+    "balanced_evaluate_sha256": "54649607741f7f428e47a58594f50c43df7744fd0316ab024039f6fab525901a",
+    "balanced_qualification_sha256": "556aebaff1620d5ab3a0d5a067ece3cbf75e57bea07bea54b13389286b794d1e",
+    "balanced_data_manifest_sha256": "ca34390c9b1fca47c82d9b41b60f976baab1b2894c468a8a9bed5a132e895688",
+    "original_source_code_and_fitted_conditions_remain_immutable": true
+  },
+  "exposure": {
+    "five_fit_seeds": [4310031, 4310051, 4310089, 4310113, 4310129],
+    "dose_context_units": {"zero": 0, "one_eighth": 6, "one_quarter": 12, "one_half": 24, "all": 48},
+    "unit_assignment": "Sort the 48 original fit-unit identities by SHA-256 over fixed seed 5821719 and the unit key, with nested activation prefixes of size 0,6,12,24,48. Activate both voices/all four contexts for any selected base unit. Canonical views and balanced views share context, role, layout and slot marginals; only every second address question changes in selected source units. 0%, 6.25%, 12.5%, 25%, and 50% of actual training row exposures change across the five doses.",
+    "matched_schedule": "Five seeds with identical initialization and update order across doses. For each seed, 10 full seeded permutations of all 3072 training row indices, followed by 2048 rows from 32 whole units chosen with exact nested dose proportions. The four fixed disjoint strata of sizes 6,6,12,24 contribute 4,4,8,16 units in the tail, then shuffle the tail row order with the shared seed generator. Exactly 512 updates of 64 rows. No GPU, deterministic one-thread CPU.",
+    "architecture_and_optimizer": "Identical prior 384-parameter full both-SiLU directed head and lexical input extractor, float32 CPU AdamW, LR 0.02, betas 0.9/0.999, eps 1e-8, decay 0. All 25 fits are new under this exact exposure schedule and the same fresh dev split. Selection uses dev strict both-address/both-voice/both-role/both-layout macro, lowest BCE, earliest age. Trace ages zero,8,16,32,64,128,256,512, branch gradient norms before steps 0,7,15,31. No test tuning."
+  },
+  "new_source": {
+    "development": {"seed": 5238701, "repeats": 3, "units": 24,
+      "names": ["Arvelis", "Belnira", "Cermavel", "Dovriana", "Elvassim", "Ferovia", "Galverl", "Helvaris", "Irmavel", "Jenvarel", "Kavriel", "Levorin"],
+      "verbs": [["comfort", "comforted", "comforted"], ["dismiss", "dismissed", "dismissed"], ["observe", "observed", "observed"], ["promote", "promoted", "promoted"]],
+      "templates": [["shops-balcony", "When the shops opened,", "under the balcony."], ["rest-turnstile", "After a rest,", "near the turnstile."]]},
+    "transfer": {"seed": 5238717, "repeats": 4, "units": 48,
+      "names": ["Avrenil", "Belvira", "Carvemin", "Delvenar", "Elvarinel", "Favrinel", "Gelmend", "Havrielle", "Ismarin", "Jelvart", "Kervanel", "Lemvert"],
+      "verbs": [["protect", "protected", "protected"], ["guide", "guided", "guided"], ["amuse", "amused", "amused"], ["brief", "briefed", "briefed"], ["inspect", "inspected", "inspected"], ["find", "found", "found"]],
+      "templates": [["evening-passage", "Early that evening,", "inside the passage."], ["muster-portico", "After the muster,", "under the portico."]]}
+  },
+  "transfer": {
+    "source": "Fresh generated windows and content vocabularies disjoint from both earlier generated corpora and each other, using original grammar tokens and unchanged data/check protocol. 1536 fresh development rows, 13,056 fresh transfer rows across the same 12 valid and 5 malformed-key panels. Analyze raw full and exact-key-masked outputs per dose and fixed exact product. Separate validity guard figures. Keys remain explicitly supplied; no natural semantic transfer or learned retrieval claim.",
+    "gates": "Define a dose as robust in-support if all five seedwise strict both-address/voice/role/layout completions are ≥90% on every 4/8-slot neutral/reverse panel. Define robust-long separately as simultaneously satisfying the in-support gate and ≥90% on all six 16/32 filler-mix and both moved-position panels for all five seeds. Report minimum tested dose for each, and separate per-seed bands and first observed dev-age success grid. Production test reader opened only after dev selection, and transfer truth only after blind scores sealed.",
+    "uncertainty": "On valid panels report paired seedwise effect bands (min/max) and paired seed × base-unit 5000-draw bootstrap difference versus zero dose, shared draw seed 9136671. These summarize a fixed synthetic panel and are not general-purpose sample-complexity estimates. Report invalid answer rate and nominal abs(logit)>=log(9) separately."
+  }
+}

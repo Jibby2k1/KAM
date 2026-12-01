@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "model": "Frozen official BF16 SmolLM3-3B immutable model lock used in E100/E109",
+  "comparison": [
+    "full-batch",
+    "repeat-prefix",
+    "one-shot-prefix"
+  ],
+  "generated": {
+    "seed": 606242,
+    "shapes": [
+      [
+        192,
+        96
+      ],
+      [
+        192,
+        144
+      ],
+      [
+        384,
+        192
+      ],
+      [
+        384,
+        288
+      ],
+      [
+        640,
+        320
+      ],
+      [
+        640,
+        480
+      ],
+      [
+        1024,
+        512
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "rows": 4
+  },
+  "natural": {
+    "families": [
+      "creation",
+      "institution",
+      "place"
+    ],
+    "pairs_per_family": 6,
+    "groups_per_pair": 2,
+    "salt": "smollm3-fourview-prefix-m5-dec01",
+    "source": "Reuse part of the locked but never previously scored 36-pair timing panel. Compare the complete explicit-role four-view pipeline, with no role labels read."
+  },
+  "device": "Single Apple GPU with pinned official MLX dependencies. No other GPU workload and only descriptive run detail if host contention is found.",
+  "warmups_per_case": 1,
+  "measured_blocks": 3,
+  "schedule_seed": 15211,
+  "fidelities": "Compare exact uint32 representations of captured BF16 A/B values and exact discrete choice/tie outcomes. Require generated stock vs one-shot bit agreement and no gap in cache offsets/capacity before natural processing. Full padded vs cache is a separately measured fidelity lane.",
+  "timing": "Natural starts from sealed reader rows and includes prompt construction, tokenizer, batch and cache construction, prefill and synchronized A/B return. Record both elapsed and median incremental active allocation. Generated fixture records fidelity only.",
+  "gates": {
+    "existing_prefix_memory_peak_ratio_max": 0.85,
+    "existing_prefix_elapsed_ratio_max": 1.05,
+    "full_reference_elapsed_ratio_max": 0.9,
+    "full_reference_peak_ratio_max": 1.25
+  },
+  "privacy": "Publish counts, timing and anonymous aggregate descriptors, no natural rows or raw logits."
+}

@@ -1,0 +1,11 @@
+import RepeatedDistractor
+
+#print axioms KAM.RepeatedDistractor.strict_sign_cutoff
+#print axioms KAM.RepeatedDistractor.nonpositive_cutoff
+#print axioms KAM.RepeatedDistractor.normalized_sign_equals_raw
+#print axioms KAM.RepeatedDistractor.adjacent_integer_crossing
+#print axioms KAM.RepeatedDistractor.normalized_below_level_iff
+#print axioms KAM.RepeatedDistractor.increasing_count_strictly_decreases_mean
+#print axioms KAM.RepeatedDistractor.positive_confidence_cutoff_before_sign_cutoff
+#print axioms KAM.RepeatedDistractor.finite_mixture_worst_case
+#print axioms KAM.RepeatedDistractor.repeated_worst_case_is_attainable
