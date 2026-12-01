@@ -63,7 +63,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00-E002 | HPG 53617329 | Complete. Matched arithmetic leaves an inconclusive association gap and a measured training-time disadvantage. |
 | LD00-E003 | HPG 53636454 | All three paired profiles complete with bitwise held-out log probabilities. Graph replay reduced both times and left a 2.12× bank-to-decoder time ratio. |
 | LD00/LD06-E004 | HPG 53638121 | CPU fixtures passed for product-key and selected-expert comparators. Twenty GPU fits queued at reduced priority. |
-| LD00-E005 | HPG 53637335 and 53638134 | Isolated operator audit retried after a staging import failure. The corrected stage passed remote preflight. |
+| LD00-E005 | HPG 53637335 and 53638134 | Isolated allocator and operator audit completed on the retry. K1-only indexed backward is the largest displayed kernel difference. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -791,7 +791,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 
 | ID | Evidence still needed for the broader claim |
 |---|---|
-| LD00 | Verify arithmetic estimates against a profiler and add product-key and sparse MLP comparators before broad persistent-routing claims. |
+| LD00 | Compare exact indexed-read gradients with alternative kernels. Collect product-key and sparse MoE baselines. The isolated profiler verifies a remaining training-time gap. |
 | LD01 | Read the six-skill acquisition results under both equal exposure and the predeclared arithmetic budget. Confirm useful differences under a second learning objective. |
 | LD02 | Confirm the measured copy subspace effect at another width or on natural data. Match the intervention size across architectures as well as within each run. |
 | LD03 | Collect the fixed-coverage 120k-update trajectories and causal spectral controls. Scope the coverage effect to the tested task and optimizer. |
@@ -984,7 +984,13 @@ Stationary counts still have substantially lower immediate return loss, by **0.1
 
 Train K1, product-key memory, selected-expert GELU MoE and a widened decoder on the same balanced task streams and five paired seeds. Stored parameters range from **69,380 to 69,554**. Per layer, candidate and active counts are **32/4** for K1, **56/4** for product-key and **4/2** for MoE. Match labels at the main endpoint and score an additional checkpoint at the preregistered arithmetic estimates. The selected-expert implementation executes the selected projections. CPU fixtures compare product-key choices with materialized concatenated keys and compare selected-only expert values and gradients with the eager all-expert reference. Both passed in the local and HPG environments. Arithmetic estimates omit route search overhead and other listed costs. The GPU comparisons are queued. [Frozen accounting and gates](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-manifest.json) · [CPU smoke](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-cpu-smoke.json) · [Runner](../../scripts/kam_mixed_routed_baselines.py)
 
-The separate process-isolated training profile repeats the checked launch protocol with peak allocated and reserved bytes and named kernel timings. The first job exited during a staged import before training. The corrected stage's CPU preflight found the locked modules and source manifest, and a retry is queued. [Operator attribution protocol](../../results/general_benchmarks_evidence_loss/ld-mixed-train-operators-manifest.json)
+The process-isolated profile repeats the launch workload in fresh processes. The first job stopped during a staged import before training. The corrected retry completed, with bitwise-equal held-out probabilities in all six eager-to-graph comparisons. All 12 profiler workers reproduce their separate timing workers' evaluation records.
+
+### LD00-E005 · Locate the largest operator difference
+
+Median synchronized graph replay took **2.122×** as long for the learned bank as for the widened decoder. The capture-or-loop allocated peaks were **95.22 versus 88.69 MiB** in graph mode and **96.38 versus 88.66 MiB** in eager mode. Steady graph replay allocations were **58.33 versus 58.32 MiB**. Reserved graph memory was **152 versus 150 MiB**. Process isolation removes the earlier order-dependent allocator ambiguity.
+
+The CUDA trace shows a K1-only generic indexed backward kernel at **0.742–1.320 ms per update**, with two launches per update. This kernel accounts for **78.7–86.7%** of the displayed difference in summed device activity. Its module scope remains unassigned. The strict scope transfer from eager to graph covers **9.8–12.5%** of K1 and **21.9%** of widened graph durations. Strictly named bank forward routing contributes **47.3–47.8 μs** per update, of which **about 44.7 μs** comes from top-k gather and sort. These device durations motivate a matched indexed-read gradient intervention. The uninstrumented wall-time ratio is measured separately. [Frozen profile](../../results/general_benchmarks_evidence_loss/ld-mixed-train-operators-manifest.json) · [Isolated memory and traces](../../results/general_benchmarks_evidence_loss/ld-mixed-train-operators-summary.json) · [All 25 receipts](../../results/general_benchmarks_evidence_loss/ld-mixed-train-operators-outcomes.json.gz) · [Runs and initial import failure](../../results/general_benchmarks_evidence_loss/ld-mixed-train-operators-scheduling.txt)
 
 ## LD04-E009 · Check the placement trough on natural MuSiQue sources
 
