@@ -1,0 +1,66 @@
+{
+  "counts": {
+    "annotation_categories": {
+      "Contradiction": 841,
+      "Entailment": 3530,
+      "NotMentioned": 2820
+    },
+    "by_label": {
+      "Contradiction": {
+        "in_eligible_document": 774,
+        "single_source_span": 480,
+        "two_equal_token_windows_outside_any_evidence": 446,
+        "two_whole_annotated_unit_candidates": 11,
+        "unique_normalized_witness": 451,
+        "within_token_budget": 451
+      },
+      "Entailment": {
+        "in_eligible_document": 3082,
+        "single_source_span": 1429,
+        "two_equal_token_windows_outside_any_evidence": 1304,
+        "two_whole_annotated_unit_candidates": 37,
+        "unique_normalized_witness": 1318,
+        "within_token_budget": 1319
+      }
+    },
+    "document_types": {
+      "search-pdf": 261,
+      "sec-html": 79,
+      "sec-text": 83
+    },
+    "family_capacity": {
+      "native_notmentioned_geometry_groups": 366,
+      "sliding_window_any": 358,
+      "sliding_window_by_label": {
+        "Contradiction": 257,
+        "Entailment": 345
+      },
+      "whole_source_span_any": 34,
+      "whole_source_span_by_label": {
+        "Contradiction": 10,
+        "Entailment": 29
+      }
+    },
+    "publisher_train_document_count": 423,
+    "token_counts_min_median_max": [
+      272,
+      1905,
+      11340
+    ],
+    "witness_lengths_min_median_max": [
+      24,
+      60,
+      190
+    ]
+  },
+  "donor_semantic_irrelevance_adjudicated": false,
+  "fit_or_evaluate_models": false,
+  "lock_sha256": "ddddf228cf61cc21418f8a54741a269960d5373d0ed8e7a9378b3120846dbb5a",
+  "protocol": "contractnli-matched-store-source-geometry-v1",
+  "scope": "Publisher training source only. No test or development member data was accessed.",
+  "template_family_coalescing": {
+    "after_exact_text_and_url": 420,
+    "families": 414,
+    "near_duplicate_edges": 8
+  }
+}

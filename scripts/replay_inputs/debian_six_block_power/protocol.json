@@ -1,0 +1,6 @@
+{
+  "design_basis": "Two balanced caps from the source allocation record (43/128 per block). The simulations use no source examples, estimates, predictions, or test labels.",
+  "sampling": "Independently generate six block distributions with Dirichlet probabilities for paired differences +1, -1 and zero. Conditional cases are independent categorical samples from the corresponding block. For a given cell the marginal discordance is 0.2/0.4/0.6 and average gain is 0/3/5/10/15 points. Dirichlet concentration gives a within-block paired-difference correlation 0/0.01/0.03/0.05, with multinomial as the independent special case.",
+  "inference": "Unweighted block mean and two-sided 95% t interval with five degrees of freedom. As a separate small-sample check, enumerate all 64 block sign flips with an absolute sum statistic. Report positive rejection and a sensitivity additionally requiring sample gain at least 10 points.",
+  "scope": "Power is model based and does not estimate a real effect or this study's intrablock correlation. The simulation omits fit-seed variation, shared-domain effects, differential block covariates and selection. The exact sign randomization requires independent block differences symmetric at zero under the null."
+}

@@ -183,6 +183,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD13-E050 | Label-free tokenizer-length Metal cache build | Cold encoding fell 48.0% in the first pair. Two ordered rows changed in each ranker, so the exact-order adoption gate failed. |
 | LD05/LD12-E051 | Sealed cross-block candidate ceiling | Even the six-list union missed 25/163 and 39/190 cases. A separate proof bounds any deterministic singleton reader that sees the same normalized cue. |
 | LD05/LD12-E052 | Frozen store-local address scout | At depth 64, lexical metadata recovered 158/163 and 181/190. At depth one it recovered 83/163 and 109/190. The store is part of the observation. |
+| LD05/LD12-E053 | Store membership shortcut audit | A cue-free inverse-membership frequency score placed the intended address first across both dates for 83/163 and 97/190. |
+| LD05/LD12-E054 | Balanced opposing cues on identical stores | Metadata lexical scored exact joint rank-one 21/81 and 35/80. Every cue-invariant control scored zero. |
+| LD12/LD13-E055 | Six-block design sensitivity | Model-based power for a ten-point effect was 44.55% under correlation 0.01 at 128 pairs per block. |
+| LD06/LD12-E056 | Recoalesced signed development ambiguity controls | Temporal duplicate wording tops out at one case and temporal alias ambiguity at zero. Exact typed absence has adequate source support. |
+| LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
+| LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -193,6 +199,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E002 | HPG 53632946, 53632947, 53632952–53632954 | Development selected both rates before all 20 held-out fits. The prespecified architecture-by-optimizer interaction missed. |
 | LD10-E003 | Ten pinned CPU fit replays, seven Lean theorems | Behavior-preserving parameter changes preserved outputs and changed directional curvature. |
 | LD10-E004 | Eighteen pinned CPU checkpoint replays | Fresh paired batches measured gradient noise and same-input route turnover. |
+| LD10-E005 | Fixed-read least-squares convergence and affine route certificate | Eleven Lean theorems verify exact contraction and the finite-horizon support certificate under a nonoscillating gradient step. |
 
 ## LD02/LD06-E001 · Shared geometric and causal diagnostics
 
@@ -1621,3 +1628,43 @@ Within each panel every target identity is distinct, but the normalized cue has 
 Freeze each episode's signed Sid addresses from its common writer prefill and suffix. Use the same candidate membership in the paired views, with median store widths of **127** and **124**. At depth one, metadata raised BM25 and trigram fusion from **78 to 83 of 163** discovery pairs and **102 to 109 of 190** late pairs. At depth 64, augmented recall reached **158/163** and **181/190**, covering about half of the typical store. Exact typed and verbatim recovered every pair. [Frozen lexical protocol, paired metrics and timings](../../scripts/replay_inputs/debian_store_local_address_scout/README.md)
 
 The writer fixture includes designated role records. The result estimates lexical associated-address recall given that candidate set. Candidate construction can itself expose information about the target, and the score does not measure revision handling or value accuracy. The next check evaluates what membership reveals on cue-matched and symmetrized development episodes. [Independent aggregate verification](../../results/general_benchmarks_evidence_loss/ld-debian-store-local-address-scout.json)
+
+
+## LD05/LD12-E053 · Isolate the signal in store membership
+
+The two normalized cue counts grew from **70 to 163** and **144 to 190** when the input included the actual store membership. A cue-free inverse-membership-frequency ranker recovered the intended address at rank one on both dates in **83/163** and **97/190** cases. It also recovered the sham address in **73/163** and **89/190**. At rank four it retained both opposing addresses in **150/163** and **185/190**. Rare role insertion explains an important part of the initial store-local result. Keep the candidate membership and row order fixed while changing which address the cue requests. [Verified membership diagnostic](../../scripts/replay_inputs/debian_store_membership_diagnostic/README.md)
+
+## LD05/LD12-E054 · Change the requested address while holding the store fixed
+
+Qualify authored wording for both role addresses. Require identical visible candidates and row order for the opposing cues and matched role frequencies at both cutoffs using the other development block. The resulting panels contained **81** early and **80** late pairs, plus **20** signed unchanged controls per panel. Score a pair only when both cues choose their own addresses at rank one on both dates. [Frozen paired rerender](../../scripts/replay_inputs/debian_store_balanced_role_rerender/README.md)
+
+Synopses scored **18/81** and **29/80**. Signed candidate metadata raised this to **21/81** and **35/80**. Cue-invariant controls scored exactly zero. Exact typed lookup passed every opposing pair and all 40 unchanged controls. At rank four, cue-free rarity could still retain both role addresses, scoring **48/81** and **77/80** versus metadata lexical's **46/81** and **46/80**. The result shows source-associated resolution at rank one under the controlled shared store. Semantic uniqueness and native revision accuracy remain separate questions. [Independent aggregate](../../results/general_benchmarks_evidence_loss/ld-debian-store-balanced-role-rerender.json)
+
+## LD12/LD13-E055 · Estimate the resolution available from six source blocks
+
+Simulate paired readings at 43 and 128 cases per block under independent source blocks and varying within-block correlations. For a hypothetical **10-point** gain, **40%** paired discordance and **0.01** within-block correlation, both a positive 95% t lower endpoint and the exact block sign-flip confirmed in **22.38%** and **44.55%**, respectively. At 128 cases, the same probability was **77.82%** at correlation zero and **23.10%** at correlation 0.03. No evaluation data enter this sensitivity. [Full simulation grid](../../scripts/replay_inputs/debian_six_block_power/README.md)
+
+With six blocks, a two-sided 5% exact sign flip requires all six to be favorable. In the stated model with correlation 0.01, its directional limit is **71.25%** even with arbitrarily many cases per block. Additional independent sources and measured development discordance matter more than a nominal count of 768 individual records. The simulation leaves fit-seed variation and common archive shocks outside its scope.
+
+## LD06/LD12-E056 · Qualify ambiguity and absence under observable membership changes
+
+Screen the four historical development capture pairs after excluding all **4,526** expanded known fit observation families. Under time-varying membership, singleton-to-two duplicate wording has an exact source-family ceiling of **one**, or **zero** if the role-address inventory stays fixed. Literal alternate names from Provides yield **zero**. Exact typed natural presence-to-absence qualifies **116** independent families across four blocks, up to **68** across a disjoint pair, and passes the **12+12** per-pair control requirement. [Separate counts and exact verification](../../scripts/replay_inputs/debian_development_observed_controls/README.md)
+
+In a separate single-publication scope, the conservative distinct-family ceilings are **57** for duplicate wording and **21** for literal alternate names. The all-class witness attained **24** on each other lane and **21** on literal ambiguity. Neither scope clears the full temporal ambiguity gate. These are authenticated catalog membership labels and make no claim about semantic unknown queries.
+
+## LD09-E004 · Check unused source papers for a natural ownership test
+
+A metadata-only roster census finds at most **27** unused QASPER papers under the prior full-width edit rule, or **42** with crops. The proposed controlled study needs **56** independent papers with two verified irrelevant donors each. This is an upper bound before donor review and further exclusions. Keep the fixed-capacity generated retention result at its controlled scope. A natural test requires a newly qualified edit rule or an independent evidence dataset. [Count-only audit and replay](../../scripts/replay_inputs/qasper_selector_source_capacity/README.md)
+
+
+## LD09-E005 · Qualify a distinct natural source with annotated evidence spans
+
+The publisher's training archive contains **423** ContractNLI documents and the family audit retained **414** groups. Each contract carries fixed hypotheses with publisher entailment, contradiction, absent-mention and evidence annotations. Require a single unique witness and two disjoint equal-token donors with the same width and at least 32 tokens of distance from the witness. Equal-token windows outside every published witness supplied **358** groups. Requiring both donors to be whole spans of exactly the requested width yielded only **34**. [Publisher specification](https://stanfordnlp.github.io/contract-nli/) · [Training-only source replay](../../scripts/replay_inputs/contractnli_store_source/README.md)
+
+A locked follow-up lets each full donor span include up to eight of its original neighboring tokens while preserving prompt width. This yielded **292** groups, including **270** entailment-eligible and **128** contradiction-eligible groups, with an exact balanced ceiling of **128 per label**. Even a two-token extension gave **50** per label. The data source clears geometric qualification. Both donor irrelevance and witness sufficiency require blinded review before any score is interpreted. The publisher development and test members remain unopened. [Bounded donor source results](../../results/general_benchmarks_evidence_loss/ld-contractnli-complete-donor-source.json)
+
+## LD10-E005 · Certify a fixed expert read and its route cell during optimization
+
+For a scalar expert read with fixed coefficient vector \(a\), target \(y\) and plain constant-step gradient descent on squared error, the residual advances as \(r_{t+1}=(1-\eta\|a\|^2)r_t\). Lean derives the exact path and proves convergence for \(0<\eta\|a\|^2<2\). In the nonoscillating range \(0\leq\eta\|a\|^2\leq1\), the path coordinate is monotone and the total travelled length is explicit. For affine scores, positive selected-versus-omitted gaps at steps zero and \(N\) then certify the selected set at every intermediate step, provided the routed branch implements the stipulated update. [Eleven scoped Lean theorems and compiler audit](../../scripts/replay_inputs/fixed_read_least_squares/README.md)
+
+The checked oscillating example has positive endpoint gaps at steps zero and two and crosses the route boundary at step one despite strict residual contraction. The result concerns one repeated target and fixed read weights in real arithmetic. Changing examples, AdamW, and changing normalized scores need new arguments.
