@@ -1,0 +1,3 @@
+# Official page audit readback
+
+The first full public metadata pass resolved 500 of 576 edits and detected five current canonical titles in existing reservations. Preserve the candidate roster and its original audit. Retry the same requests as smaller fixed 30-edit chunks with one retry per chunk, then query author archive titles that differ from current titles with Wikipedia's redirect resolution enabled. Use public metadata only. Report repeat, collision, missing and alias counts separately. The five observed intersections already stop scoring under the frozen gate. No changes to roster, protocol, evidence text or author case keys result from this follow-up.

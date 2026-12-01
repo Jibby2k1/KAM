@@ -284,9 +284,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD01/LD07-E141 | Separate finite normalization and correlated neighbors | Virtual support passes 64 population checks and misses all empirical boundary-rescue and direction gates. Direct completion remains exact. |
 | LD06/LD12-E142 | Build a frozen issuer-cutoff comparison for wind and support | The exact oracle reproduces all 928 views, including 864 held-out views across eight blocks. |
 | LD06/LD12/LD13-E143 | Score frozen readers on issuance changes | All eight frozen readers get 0/27 changed strict joint. The typed reference gets 27/27 changed and 27/27 stable; stable values alone can remain correct. |
+| LD05/LD13-E144 | Compare matched readers on full DROP passages | Native scalar DROP exact match is 0.26% for KAM and dot and 0% for untouched Llama. Formatting and cap rates limit inference at the floor. |
 | LD13-E145 | Check article disjointness of the official TabFact Test-small split | The 298 tables are table-ID disjoint. Metadata shows 143 shared article keys with publisher train or validation and 17 missing article bindings. The page-disjoint experiment stops at metadata. |
+| LD05/LD13-E146 | Qualify authored VitaminC-revision evidence flips | Both evidence sides are witnessed for 576 selected pairs. Public page metadata shows five prior-reservation collisions and incomplete resolution. Stop before prompts. |
 | LD06/LD12-E147 | Cross exact storm filtering and visible timestamp normalization | Four renderings pass source and oracle checks. Untouched Llama misses the generated preregistered competence floor and batch margin criterion. Natural outcomes remain unopened. |
 | LD06/LD12/LD13-E148 | Measure numeric and support capacity under a shared row cap | On 192 archived 40-record histories, optimal numeric recovery at cap eight is 100% and citations for that selector are 7.79%. CPU optimizer matches all checked values and selected rows. |
+| LD06/LD12/LD13-E150 | Replicate the retention comparison on Eurostat vintages | Eight rows recover 99.26% of values and 11.97% of original editions. Exact all-cutoff retention succeeds for 157/192 histories at that budget. |
 | LD09-E004 | Unused QASPER swap source census | Under the old edit rule at most 42 unused papers remain, against 56 independent papers required. |
 | LD09-E005 | Independent ContractNLI evidence geometry | Whole equal-length donor spans supplied 34 source families. Up to eight untouched neighboring tokens yielded 292 families and cleared the source geometry floor. |
 | LD09-E006 | Blinded ContractNLI excerpt feasibility | No family cleared the witness and both donor checks under two separate automated reviews. |
@@ -338,6 +341,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD10-E033 | Verify issuer cutoffs and stable answer/support separation | The newest eligible of two ordered displayed editions is exact. A stable payload may remain right after the selected support must switch. |
 | LD10-E034 | Verify the sharp size of a shared historical shortlist | The union of the distinct support winners is both necessary and sufficient under immutable typed metadata and priorities. |
 | LD10-E035 | Verify the sharp original-row budget for exact payloads | On one dense cutoff history, every equal-payload run start is necessary and sufficient. Repeated values after intervening changes require a fresh row. |
+| LD10-E036 | Verify cutoff score continuity and finite-grid margins | Continuous strict switching requires a boundary tie. A discrete hinge gives a uniform positive margin when its guard clears the clock width. |
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -2583,6 +2587,10 @@ Lean proves the ordered two-edition cutoff rule and eligibility, the support swi
 
 All **seven** frozen Llama configurations and SmolLM3 get **0/27** strict joint changed, **0/27** strict changed support, and **0/27** strict stable support. Stable numerical response gets **27/27** for untouched Llama and each dot seed, **26–27/27** across KAM seeds, and **22/27** for SmolLM3. Exact typed lookup recovers **27/27** jointly in each cohort. Each of earliest, latest, first displayed, and last displayed reaches **27/27** stable values and **0/27** stable support. Both registered model gates miss. Never infer evidence recovery from wind correctness alone. Joel Harley job **53709625** completed in **3:29**. [Frozen outputs, reference and scheduler receipt](../../scripts/replay_inputs/nhc_frozen_reader_comparison/README.md)
 
+## LD05/LD13-E144 · Score native scalar DROP reading without an answer marker
+
+The same Llama backbone and three registered matched adapter seeds read **256** untouched passages on distinct official labeled-development components. No exact question or passage match occurs in the three checked adapter fit streams. The unmodified author scorer verifies all seven complete greedy-continuation score tables. Official EM / F1 is **0.00% / 7.34** untouched, **0.26% / 9.21** KAM, and **0.26% / 10.62** dot. The KAM-minus-dot EM difference is **0.00 [−1.04, +1.04]** points. The exact-match equivalence interval sits at a floor, and long or capped outputs are common. The result applies to this answer protocol and scalar subset. Joel Harley job **53711530** completes in **5:32**. [Matched scores and timing seal](../../scripts/replay_inputs/drop_scalar_benchmark/README.md)
+
 ## LD10-E034 · Find the minimum shared exact-support shortlist
 
 Fix a finite panel of typed key/cutoff queries and a total record priority. With unchanged row identities and metadata, one subset of original rows preserves all exact as-of winners if and only if it contains the union of the distinct reference winners. That union is the unique minimum. Absence is preserved under any subset. For chronological priority, use recorded issuer time and a deterministic tie key. This cardinality bound concerns a shortlist shared before the query is known. A generated finite check covers **31,104** cases and exhibits a panel requiring **four** support rows and only **three** rows to preserve numeric values. [Twelve Lean declarations and finite check](../../scripts/replay_inputs/temporal_cutoff_shortlist_lean/README.md)
@@ -2590,6 +2598,10 @@ Fix a finite panel of typed key/cutoff queries and a total record priority. With
 ## LD13-E145 · Check article independence in TabFact Test-small
 
 The fixed publisher Test-small panel contains **298** author-test tables with disjoint table IDs from their train and validation sets. Those other splits share **143** known article keys with the panel, representing **149** tables. Seventeen panel tables lack a mapped article. The page-disjoint full-panel gate fails before opening table text or labels. If standard accuracy is measured later, preserve the author roster, then report article-disjoint transfer as a separate comparison. [Publisher metadata and independent count](../../scripts/replay_inputs/tabfact_testsmall_article_audit/README.md)
+
+## LD05/LD13-E146 · Verify source revision and page identity in VitaminC
+
+Independent readback confirms **576** unchanged claims, **1,152** original evidence variants and the two-sided author revision witness in all **576** selected pairs. Exact formatting equivalence allows a larger source roster than strict rendered-string equality, which supplies only **83** independent test components. Public page metadata resolves **500/576** in the first pass and reveals at least **five** prior-reservation collisions missed by archived title matching. The source criterion fails before any model prompt. A separate prospective pass starts with current canonical page IDs and reservation resolution, then allocates splits. [Source, formatting amendment, privacy check and stop](../../scripts/replay_inputs/vitaminc_real_source_audit/README.md)
 
 ## LD06/LD12-E147 · Isolate clock representation and irrelevant storm records
 
@@ -2604,3 +2616,11 @@ The weighted interval optimizer matches exhaustive search on **14,214** generate
 ## LD10-E035 · Verify exactly which original rows preserve all payloads
 
 For one ordered typed key, query at every recorded cutoff and select the last eligible retained index. Lean verifies that the starts of equal-value runs are necessary and sufficient for exact payload answers, and form the unique minimum shared subset. A return to the first of two distinct values, as in $a,b,a$, requires all three rows. An independent exhaustive audit checks **335,923** subsets across **3,280** histories. A chronological check on the same Philadelphia Fed data reproduces the **598** required rows and finds at most **five** runs per history. [Seventeen Lean declarations](../../scripts/replay_inputs/temporal_payload_runs_lean/README.md) · [Native run count](../../scripts/replay_inputs/temporal_payload_capacity/receipts/run-starts.json)
+
+## LD06/LD12/LD13-E150 · Replicate the typed retention comparison on Eurostat
+
+The same cap and objective apply to **192** 40-record day-stamped Eurostat histories. Cap eight gives **99.26%** numeric exactness, **11.97%** original-edition recovery, and a separate **20%** maximum exact support under equal recorded-cutoff weighting. The numeric threshold clears in every country. All cutoffs remain exact on **157/192** histories, with a maximum of **14** run starts. Calendar-day weighting gives **99.31%** numeric and **12.22%** exact support for the numeric optimizer. Both source access and independently executed selections preserve the exact native fields. [Cross-source replication and readback](../../scripts/replay_inputs/eurostat_payload_capacity/README.md)
+
+## LD10-E036 · Check margin limits at an inclusive issue cutoff
+
+A continuous score margin that has strict opposing signs on the open sides of the issue boundary must tie at the boundary. Its nonzero margins can be arbitrarily small on both sides. On a bounded discrete grid of step at least $\delta$, using $t-\lambda\max(0,t-q)$ with $\lambda\delta>T$ orders eligible records by their issue times and keeps future scores below zero. The pairwise error allowance follows from the positive gap $\min(\delta,\lambda\delta-T)$. These statements assume typed numeric clocks and a fixed finite range. [Nineteen Lean declarations and exact-rational fixture](../../scripts/replay_inputs/temporal_clock_rank_lean/README.md)

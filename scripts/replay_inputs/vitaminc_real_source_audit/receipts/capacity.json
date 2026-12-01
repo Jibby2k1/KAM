@@ -1,0 +1,199 @@
+{
+  "capacity_exact_nfc_and_whitespace": {
+    "cross_phase_components_reserved_for_test": 1,
+    "phase": {
+      "dev": {
+        "capacity_passed": true,
+        "max_disjoint_quota_assignments_up_to_gate": 32,
+        "min_per_direction": 16,
+        "private_selection_sha256": "241ea44cfb39f13cd1cef8b80585a2dc9c7b3c5ccd1e37b98065dc17791dc1dd",
+        "quotas_available_by_direction": {
+          "support_earlier": 82,
+          "support_later": 83
+        },
+        "selected_claim_plus_evidence_words": {
+          "maximum": 69,
+          "median": 24,
+          "minimum": 11,
+          "p95": 46
+        },
+        "selected_components": 64,
+        "selected_directions": {
+          "support_earlier": 33,
+          "support_later": 31
+        },
+        "target_components": 64,
+        "unreserved_capacity_components": 83
+      },
+      "test": {
+        "capacity_passed": false,
+        "max_disjoint_quota_assignments_up_to_gate": 83,
+        "min_per_direction": 64,
+        "quotas_available_by_direction": {
+          "support_earlier": 83,
+          "support_later": 82
+        },
+        "selected_components": 0,
+        "selected_directions": {},
+        "target_components": 512,
+        "unreserved_capacity_components": 83
+      }
+    },
+    "source_gate_passed": false
+  },
+  "capacity_exact_tokens": {
+    "cross_phase_components_reserved_for_test": 3,
+    "phase": {
+      "dev": {
+        "capacity_passed": true,
+        "max_disjoint_quota_assignments_up_to_gate": 32,
+        "min_per_direction": 16,
+        "private_selection_sha256": "e98ae985fcb9635a632fa523ae88c17241bf3688f8e9ae0c817a1772424ecd16",
+        "quotas_available_by_direction": {
+          "support_earlier": 1265,
+          "support_later": 1267
+        },
+        "selected_claim_plus_evidence_words": {
+          "maximum": 89,
+          "median": 42,
+          "minimum": 15,
+          "p95": 73
+        },
+        "selected_components": 64,
+        "selected_directions": {
+          "support_earlier": 28,
+          "support_later": 36
+        },
+        "target_components": 64,
+        "unreserved_capacity_components": 1271
+      },
+      "test": {
+        "capacity_passed": true,
+        "max_disjoint_quota_assignments_up_to_gate": 128,
+        "min_per_direction": 64,
+        "private_selection_sha256": "3ba6bc45f9f4840158a8d1cf04ccf4cea3fe5cd933b7cced0118ab0b971755f3",
+        "quotas_available_by_direction": {
+          "support_earlier": 1259,
+          "support_later": 1259
+        },
+        "selected_claim_plus_evidence_words": {
+          "maximum": 271,
+          "median": 39,
+          "minimum": 14,
+          "p95": 72
+        },
+        "selected_components": 512,
+        "selected_directions": {
+          "support_earlier": 274,
+          "support_later": 238
+        },
+        "target_components": 512,
+        "unreserved_capacity_components": 1263
+      }
+    },
+    "source_gate_passed": true
+  },
+  "commitments": {
+    "FORMATTER-INTERPRETATION.md": "e2d23719e003507933a89be001ed6b718c642a571e8a1b16ecba6553c828f6cc",
+    "PROTOCOL.md": "62f4f3fa49856f4a1b98d35ad39a2150fcf6735175b335d5e15cdb24efd25af2",
+    "inspect_release.py": "5a8ffbb4cf34698f3af9940ec1d7727145bb001fe12c369817a818160db06db6",
+    "qualify.py": "ff7eebb97f021b0cd904dc5328d218d807ee50c9da5a21447890b49ddaa79793",
+    "source-lock.json": "49572916532c3c496d624c01a694efce51fc512cfbbef1ce28ce342181a161e7"
+  },
+  "official_archive_members_read": {
+    "vitaminc/dev.jsonl": {
+      "bytes": 27826242,
+      "sha256": "a3258bc959754c84bade150d3bf447fd9c91a529d93bb676f034fdafda5f26e5"
+    },
+    "vitaminc_flagging/dev.jsonl": {
+      "bytes": 27961722,
+      "sha256": "fd1e6a3c15d53b7529e5c04533619c1ffa6091435aa6864842fe2f0e47363733"
+    },
+    "vitaminc_flagging/test.jsonl": {
+      "bytes": 23819197,
+      "sha256": "0e1094b357d72716febc75ebccf24581b558d0a3e6ae69c23d23f892aeed3a3a"
+    },
+    "vitaminc_real/test.jsonl": {
+      "bytes": 15634561,
+      "sha256": "4d9a916d430ac4a6507671f7414f7b3ac8bdb7636008b5a5dd85be65d1b8d86f"
+    }
+  },
+  "official_archives": {
+    "vitaminc.zip": {
+      "bytes": 22381149,
+      "sha256": "49d82dc1690cbee420d18e2c26f687a7937710bb211845d2571430dfd4dc0337"
+    },
+    "vitaminc_flagging.zip": {
+      "bytes": 51778363,
+      "sha256": "7e13400c6c2f1aeca8a084eedbdbb3dff797d3660c93b9229fdeb85ebd82006e"
+    },
+    "vitaminc_real.zip": {
+      "bytes": 1644623,
+      "sha256": "04cce67d000a61fd83885d68924210dd08f3d0ac91fde9f5a4b0bfb768339418"
+    }
+  },
+  "phase_schema": {
+    "dev": {
+      "counts": {
+        "exact_claim_support_refute_dyads": 11976,
+        "missing_or_ambiguous_author_witness": 2,
+        "native_claim_edit_groups": 21220,
+        "native_rows": 42290,
+        "neutral_or_ambiguous_claim_edit_groups": 9244,
+        "no_two_sided_exact_token_witness": 1899,
+        "official_rows": 63054,
+        "official_synthetic_rows_excluded": 20764,
+        "ordered_arrow_reconstruction": 183,
+        "support_earlier": 5029,
+        "support_later": 5046,
+        "two_sided_exact_nfc_space": 229,
+        "two_sided_exact_tokens": 10075,
+        "unique_witness_key": 11974,
+        "witness_keys": 36624,
+        "witness_rows": 36624
+      },
+      "native_labels": {
+        "NOT ENOUGH INFO": 9042,
+        "REFUTES": 12146,
+        "SUPPORTS": 21102
+      }
+    },
+    "test": {
+      "counts": {
+        "exact_claim_support_refute_dyads": 9874,
+        "native_claim_edit_groups": 17303,
+        "native_rows": 34481,
+        "neutral_or_ambiguous_claim_edit_groups": 7429,
+        "no_two_sided_exact_token_witness": 1810,
+        "official_rows": 34481,
+        "ordered_arrow_reconstruction": 155,
+        "support_earlier": 4034,
+        "support_later": 4030,
+        "two_sided_exact_nfc_space": 403,
+        "two_sided_exact_tokens": 8064,
+        "unique_witness_key": 9874,
+        "witness_keys": 31048,
+        "witness_rows": 31048
+      },
+      "native_labels": {
+        "NOT ENOUGH INFO": 7268,
+        "REFUTES": 9907,
+        "SUPPORTS": 17306
+      }
+    }
+  },
+  "reservation_and_article_components": {
+    "exact_component_count_before_exclusion": 2669,
+    "exact_distinct_normalized_article_titles": 2681,
+    "fullwiki_rows": 28798,
+    "literal_id_collision_excluded_components": 0,
+    "matched_tracked_reservation_titles": 135,
+    "normalized_titles": 28977,
+    "pilot_question_ids": 192,
+    "pilot_rows": 192,
+    "title_excluded_components": 135,
+    "total_reserved_components": 135
+  },
+  "source_trial_only": true,
+  "tokenizer_admission": "future exact prompt rendering gate"
+}

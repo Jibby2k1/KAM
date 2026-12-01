@@ -1,0 +1,31 @@
+{
+  "protocol": "kam-drop-numeric-source-balanced-v1",
+  "approved_design_sha256": "8f594d5adae423ddd6ee7d8f9820a8b34bd25b2d0683a7ba3725b21feb71365a",
+  "archive_sha256": "39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6",
+  "excluded_previous_roster_count": 256,
+  "prior_scout_execution_sha256": "24dc8a6852bbf9855799d7b16042fae82f8c0571bd623fee7b15f6303c0de83a",
+  "eligible_capacity_census_sha256": "49f5342dd3603fb655929be23db147880e7721a32761f14c3307cbe955a5bcea",
+  "sample": {"timing": {"history": 16, "nfl": 8}, "benchmark": {"history": 173, "nfl": 83}},
+  "component_salt": "kam-drop-256-scalar-source-2026-12-01-v1",
+  "question_salt": "kam-drop-256-one-question-per-component-2026-12-01-v1",
+  "prompt": "Read the passage and answer the question. Use a short answer.",
+  "context": 4096,
+  "steps": 32,
+  "batch": 8,
+  "selection_sha256": "2ab8ce7a572ec41318c86072425c1f2230e7dce19ac799641036eb4f727633d2",
+  "numeric_scoring": {
+    "repo": "https://github.com/allenai/allennlp-models",
+    "commit": "b1f372248c17ad12684d344955fbcd98e957e77e",
+    "file": "allennlp_models/rc/tools/drop.py",
+    "sha256": "589abfbb8a85760cdb3d30381068acb4545c82076311c2da5a112e283193e0a2",
+    "passed_through": "skip chat control tokens while decoding, trim outer whitespace and send the whole resulting prediction to official EM/F1. Keep primary and every author alternate."
+  },
+  "model": {"id": "meta-llama/Meta-Llama-3-8B-Instruct", "revision": "uf-hpg-2024-04-19", "seeds": [731201, 731211, 731221],
+             "recipe":"lower_lr_kl05", "lr": 0.00008, "kl": 0.5, "arms": ["kam", "dot"]},
+  "runtime": {"transformers": "5.14.0", "tokenizers": "0.22.2", "torch": "2.8.0+cu128",
+              "expected_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "bf16": true},
+  "timing": {"shapes_per_model": 2, "repeats_per_shape": 2, "warmups_per_shape": 1,
+              "forced_maximum": true, "slack_factor": 1.2, "max_projection_s": 3000,
+              "reservation_s": 3600, "minimum_decommission_s": 120, "peak_allocated_cap_mib": 81920},
+  "primary": {"metric": "official_exact", "minimum_effect": 0.03, "bootstrap_seed": 519373, "draws": 8192}
+}
