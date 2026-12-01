@@ -119,6 +119,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD12-E014 | HPG 53615133 | Complete. Semantic verification rejected all tested unknowns and collisions while retaining five of 24 supported forms. |
 | LD12-E015 | HPG 53615587 | Complete. Conditional reset passed recovery and retention on both fresh cohorts. |
 | LD12-E016 | HPG 53615700 | Complete. Compact exact reset counts cut state by 71.9% with small HPG CPU timing gains. |
+| LD12-E017 | CPU, four disjoint test cohorts | A window-evidence detector passed the slow-drift comparison and missed the joint gate with rapid return. |
+| LD12-E018 | CPU, three further disjoint test cohorts | Reactivating four archived count states passed versus the same resets. Stationary counts retained lower immediate return loss. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -795,7 +797,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD09 | Extend the completed sequential replay to an independent task family. Separate optimizer-state changes from persistent routing. |
 | LD10 | Read the matched optimizer results and compare actual update scales at corresponding checkpoints. Validate routing-sensitive curvature across the new checkpoints. |
 | LD11 | Confirm the same-multiset ordering effect with native positional transfer. Evaluate the architecture-by-order interaction on an independent task family. |
-| LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
+| LD12 | Confirm qualifier-aware abstention on disjoint natural sources. Test an online mixture that can retain the stationary predictor when previously seen regimes return. |
 | LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
 
 The next position check targets natural evidence spans with a fixed-length protocol and predeclared placement contrasts. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
@@ -948,3 +950,26 @@ Evaluate **768** new paired prompts per placement and width, using the same five
 | 192 tokens | 50.44 → 87.79% | 49.90 → 86.07% |
 
 The 160-token improvements passed with both fit- and episode-resampling intervals **+30.63 to +43.83 points** and **+31.90 to +37.37 points**, respectively. All near lower bounds cleared **−2 points**, with the narrowest margin at width 160 for the widened decoder (**−1.85 points**). At the 192-token far placement, point estimates fell from **66.67 to 57.60%** and **67.29 to 60.83%**, with intervals spanning zero. The registered result establishes a shared synthetic middle-distance rescue with near-position retention. The far placement and transfer to naturally occurring evidence remain separate tests. [Predeclared fixed policy and fresh panel](../../results/general_benchmarks_evidence_loss/ld-rotary-tail-manifest.json) · [Results and guardrails](../../results/general_benchmarks_evidence_loss/ld-rotary-tail-summary.json) · [Signed receipts](../../results/general_benchmarks_evidence_loss/ld-rotary-tail-outcomes.json.gz)
+
+## LD12-E017 · Compare detectors at new drift rates and recurrence
+
+Score the same prefix with stationary diagonal least squares, constant-step and discounted readouts, the original CUSUM reset, a development-retuned CUSUM reset, and an independent detector. The new detector compares two adjacent equal windows. The alternative likelihood integrates independent transition rows for each window, while the reference uses pooled transition counts. Compute the likelihood ratio from raised factorial products. A small path fixture matches sequential multiplication of predictive probabilities. At each four-transition check, a threshold upcrossing can reset the active model to the recent window. Predictions always precede their next labels. Full test prefix edits preserved all earlier predictions and alarm decisions exactly.
+
+Give both detectors the same **12** window/threshold combinations on two separate development panels. Both meet the development retention filters. Retuning selects the original CUSUM settings, **12 transitions and threshold 8**. Window evidence selects **48 transitions and log-ratio threshold 4**.
+
+| Shift in 1,024 unseen episodes | Window evidence minus retuned CUSUM, expected NLL in first 16 after change | Registered result versus stationary |
+|---|---:|---|
+| 32-transition gradual drift | −0.01046 [−0.01264, −0.00835] | Both improve |
+| Rapid return to a previous regime | +0.01966 [+0.01263, +0.02670] | Both miss |
+| Weak changes | +0.00080 [−0.00023, +0.00181] | Both miss |
+| Prior shift with sharper rows | +0.04732 [+0.04309, +0.05151] | Both improve |
+
+The new detector missed the joint slow-drift and rapid-return gate. In slow drift it improved by **0.08498** nats versus stationary counts and increased retained loss by **0.00301** nats. In rapid return, reset worsened first-16 loss versus stationary by **0.14352** nats under CUSUM and **0.16318** under window evidence. The windowed detector took **47.5–50.8 ms** versus **34.2–37.2 ms** for CUSUM in local single-thread arm64 replay with forecast allocation. The compact detector's three count tables take **384 bytes** per episode, with token history, alarm bookkeeping and forecast storage accounted separately. The Lean proof covers exact likelihood updates and reversal. Threshold behavior for repeated overlapping windows is measured by calibration and testing. [Frozen cohorts](../../results/general_benchmarks_evidence_loss/ld-window-evidence-manifest.json) · [Development-only selection](../../results/general_benchmarks_evidence_loss/ld-window-evidence-selection.json) · [Risk and timings](../../results/general_benchmarks_evidence_loss/ld-window-evidence-summary.json) · [Five Lean likelihood theorems](WindowEvidence.lean)
+
+## LD12-E018 · Preserve and reactivate previous regime counts
+
+Keep the original CUSUM alarms fixed across conditions. On each alarm, make a copy of the previous active counts after subtracting the recent window, storing it in up to four slots. Evaluate how well each saved table predicts the same recent observations from its posterior. If the best archive entry exceeds the fresh-window likelihood by the selected margin, merge that entry with the recent counts. An empty archive reproduces the ordinary reset path bit for bit. The one-slot variant stores only the table from the immediately preceding alarm. A separate fixture verified causal prefix invariance.
+
+Select the reuse margin on disjoint recurring and novel development panels. The selected margin is **zero log likelihood units**. On 1,024 new episodes per cohort, with a fixed 32-transition recovery window after the second and third changes, four slots reduce expected NLL versus the same resets by **0.02087 [0.01683, 0.02488]** for exact returns and **0.01395 [0.00985, 0.01813]** for returning regimes with drift. Both pass. The novel-regime error rises **0.00904 [0.00698, 0.01120]**, within the 0.02-nat guardrail. Retained loss matches the same reset path exactly. A fourth slot represents older states more often than a single slot under this eviction policy.
+
+Stationary counts still have substantially lower immediate return loss, by **0.18504–0.18692 nats** versus the four-slot policy. Aggregate expected NLL across the entire episode favors the four-slot policy over stationary by **0.00673–0.01207** nats on the two recurring panels. The extra four tables occupy **512 bytes** per episode alongside the 256 bytes of active and recent count tables. End-to-end arm64 replay, including the common detection pass, takes **67.5–71.4 ms** for four slots versus **37.3–38.4 ms** for one reset pass. This is direct evidence for retaining count state when using these reset triggers. The comparison motivates maintaining a stationary backoff during return. [Locked protocol](../../results/general_benchmarks_evidence_loss/ld-regime-archive-manifest.json) · [Selection](../../results/general_benchmarks_evidence_loss/ld-regime-archive-selection.json) · [Risk and timing results](../../results/general_benchmarks_evidence_loss/ld-regime-archive-summary.json)
