@@ -1,0 +1,170 @@
+{
+  "allowed_debian_authority_key_pins": {
+    "archive-key-12.asc": {
+      "fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+      "sha256": "c2a9a16fde95e037bafd0fa6b7e31f41b4ff1e85851de5558f19a2a2f0e955e2"
+    },
+    "archive-key-13.asc": {
+      "fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+      "sha256": "6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7"
+    },
+    "release-12.asc": {
+      "fingerprint": "4d64fec119c2029067d6e791f8d2585b8783d481",
+      "sha256": "521e9f6a9f9b92ee8d5ce74345e8cfd04028dae9db6f571259d584b293549824"
+    }
+  },
+  "authenticated_bookworm_release_pins": [
+    {
+      "codename": "bookworm",
+      "effective_import": "20260403T203237Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 8791704,
+          "sha256": "74ba52142a25572b51596f22e6652dbcdd59ce29477e91f0bfdd491e1ecd046f"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 9495376,
+          "sha256": "239b89174b520803ca0ad432d1aff05748f7728eb0a35c1c2f22c32171c31bd6"
+        }
+      },
+      "inrelease_sha256": "b5c149281c1fe8ff18b1385d9fcbc3bc6663f33f0baa027de49c48da73b5ea7f",
+      "requested_import": "20260403T203237Z",
+      "signed_release_date": "2026-01-10T22:28:35+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "4d64fec119c2029067d6e791f8d2585b8783d481",
+          "verified_signer_key_id": "f8d2585b8783d481"
+        }
+      ],
+      "verified_content_sha256": "58fb846736b65569130f36edf41db2eabbe01e096ea5e289e5344026ff623d19"
+    },
+    {
+      "codename": "bookworm",
+      "effective_import": "20260410T202910Z",
+      "indexes": {
+        "main/binary-amd64/Packages.xz": {
+          "bytes": 8791704,
+          "sha256": "74ba52142a25572b51596f22e6652dbcdd59ce29477e91f0bfdd491e1ecd046f"
+        },
+        "main/source/Sources.xz": {
+          "bytes": 9495376,
+          "sha256": "239b89174b520803ca0ad432d1aff05748f7728eb0a35c1c2f22c32171c31bd6"
+        }
+      },
+      "inrelease_sha256": "b5c149281c1fe8ff18b1385d9fcbc3bc6663f33f0baa027de49c48da73b5ea7f",
+      "requested_import": "20260410T202910Z",
+      "signed_release_date": "2026-01-10T22:28:35+00:00",
+      "signed_valid_until": null,
+      "signers": [
+        {
+          "primary_fingerprint": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+          "verified_signer_key_id": "6ed0e7b82643e131"
+        },
+        {
+          "primary_fingerprint": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+          "verified_signer_key_id": "78dba3bc47ef2265"
+        },
+        {
+          "primary_fingerprint": "4d64fec119c2029067d6e791f8d2585b8783d481",
+          "verified_signer_key_id": "f8d2585b8783d481"
+        }
+      ],
+      "verified_content_sha256": "58fb846736b65569130f36edf41db2eabbe01e096ea5e289e5344026ff623d19"
+    }
+  ],
+  "bookworm_release_payload_objects": 1,
+  "bookworm_retained_control_identity_collisions": 0,
+  "exact_signed_index_cost_on_identity_pass": {
+    "existing_retained_schedule_signed_index_bytes": 174979840,
+    "marginal_bookworm_index_bytes": 18287080,
+    "marginal_cached_sid_index_bytes": 0,
+    "new_bookworm_distinct_signed_index_objects": 2,
+    "remaining_description_charged_cap_after_proposed_index_fetch_bytes": 73183080,
+    "remaining_original_cap_after_proposed_index_fetch_bytes": 88106180,
+    "total_new_signed_index_bytes_if_next_requested": 193266920,
+    "under_both_marginal_caps": true
+  },
+  "fixed_sid_endpoint_metadata": [
+    {
+      "effective_import": "20260403T203237Z",
+      "inrelease_sha256": "9703aea2e61cc5e37fc58507aa20284b40e98b6c2e40d159cd935a12dd969da7",
+      "signed_release_date": "2026-04-03T20:09:50+00:00"
+    },
+    {
+      "effective_import": "20260410T202910Z",
+      "inrelease_sha256": "8e9bcc298de1f36010b1ac9766a6f660c68cab0ab88af7625d688d6d3322452d",
+      "signed_release_date": "2026-04-10T20:07:38+00:00"
+    }
+  ],
+  "gates": {
+    "all_bookworm_control_identities_disjoint_from_retained_scope": true,
+    "both_fixed_endpoints_authenticated": true,
+    "both_signed_main_index_pins_identical_within_pair": true,
+    "identical_bookworm_inrelease_envelope": true,
+    "scope_fallback_used": false
+  },
+  "official_signer_provenance": "https://ftp-master.debian.org/keys.html",
+  "official_source_data_index_download_bytes": 0,
+  "plan_sha256": "9eab1d1e40e0e1367dc5f0df798d7fe77c5871c72bc8e1823e505272cc851c0b",
+  "protocol": "kam-ld06-debian-bookworm-o05-release-preflight-v1-receipt",
+  "retained_control_metadata_identities_checked": 15,
+  "scope": "Metadata preflight only. Fetch no signed index bodies, open no evaluation cases, synopses, labels or outcomes, and leave exact selected-Version, source role, auxiliary-bank, and codec checks pending.",
+  "signed_metadata_identity_passed": true,
+  "signed_metadata_transfer": {
+    "http_header_and_body_cap_bytes": 1000000,
+    "http_response_body_bytes": 151539,
+    "http_response_header_and_body_bytes": 154354,
+    "http_response_header_bytes": 2815,
+    "index_catalog_download_bytes": 0,
+    "request_accounting": [
+      {
+        "body_bytes": 461,
+        "curl_exit": 0,
+        "header_bytes": 458,
+        "kind": "release_public_key",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "body_bytes": 0,
+        "curl_exit": 0,
+        "header_bytes": 792,
+        "kind": "release_discovery",
+        "method": "HEAD",
+        "status": 302
+      },
+      {
+        "body_bytes": 151078,
+        "curl_exit": 0,
+        "header_bytes": 773,
+        "kind": "release_envelope",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "body_bytes": 0,
+        "curl_exit": 0,
+        "header_bytes": 792,
+        "kind": "release_discovery",
+        "method": "HEAD",
+        "status": 302
+      }
+    ],
+    "request_count": 4,
+    "requests_by_kind": {
+      "release_discovery": 2,
+      "release_envelope": 1,
+      "release_public_key": 1
+    }
+  },
+  "verifier_code_sha256": "5de8012154cb3ce460ab617857dbb81697a2a57f17a60921d2d40e2b15f33a84"
+}

@@ -1,0 +1,29 @@
+{
+  "protocol": "kam-ld06-debian-bookworm-o05-release-preflight-v1",
+  "prospective_control_plan_sha256": "703de4c459ec1007c1adf478740596e0ae1ad6b843f47f86292db130a8bb18f5",
+  "prospective_control_inventory_sha256": "abfddaffe0a80484b463e83f3995c85e006fdbf86cec0d484512fcb7c8649b1b",
+  "protected_relaxed_schedule_receipt_sha256": "c51c4508c6c549e95dcc61d3a07ec97f4a92e4b7961c1f9d619e7330a78cedc8",
+  "verified_main_signed_catalog_receipt_sha256": "71501e7556ea7880bb360bfe1636b365bdead25cce5bcdc5565633c5e85f30cb",
+  "prior_later_signed_release_receipt_sha256": "7a76183412eb5acb9f2a25a1ed1b3e52e15bd8de3b438450cfe609927f4e7f5b",
+  "fixed_cached_sid_edge_one_based": 5,
+  "fixed_effective_archive_endpoints": ["20260403T203237Z", "20260410T202910Z"],
+  "control_codename": "bookworm",
+  "strict_candidate_scope": "Use only the exact two Bookworm Release routes, content-addressed redirects discovered for those routes, and the one official Bookworm release public key. No date, codename, signer policy or prior-schedule fallback.",
+  "retained_five_block_metadata_scope": ["O01", "O07", "P1", "P2", "R2"],
+  "relevant_signed_index_paths": ["main/binary-amd64/Packages.xz", "main/source/Sources.xz"],
+  "http_header_and_body_cap_bytes": 1000000,
+  "individual_release_body_cap_bytes": 400000,
+  "official_signing_key_body_cap_bytes": 50000,
+  "official_signer_provenance": "https://ftp-master.debian.org/keys.html",
+  "official_allowed_primary_fingerprints": {
+    "archive-key-12.asc": "b8b80b5b623eab6ad8775c45b7c5d7d6350947f8",
+    "archive-key-13.asc": "04b54c3cdca79751b16bc6b5225629df75b188bd",
+    "release-12.asc": "4d64fec119c2029067d6e791f8d2585b8783d481"
+  },
+  "exact_official_release_key_url": "https://ftp-master.debian.org/keys/release-12.asc",
+  "verifier_module_sha256": "e038c4d3ab3f7bcbd570425c72c9815ab3ac1c4f0813c5e7b7a780de11edc1dc",
+  "signature_gate": "Require at least one valid signature under an exact allowed Debian authority fingerprint at each historical effective import. Confirm Debian Origin, Bookworm Codename, main and amd64, UTC signed Release Date no later than capture time, and Valid-Until at each capture when present.",
+  "identity_gate": "Require identical Bookworm InRelease SHA-256 and identical main Packages and Sources index SHA-256 and sizes within pair. The envelope and both index identities must be disjoint from all retained alternate control identities and indexes.",
+  "cost_gate": "On identity pass, account exact marginal SHA-deduplicated bytes against the union of existing verified inventory and retained schedule. Cached Sid O05 contributes zero new index bytes. Compare against 106393260 original and 91470160 description-pilot-charged conservative residual caps.",
+  "scope": "Metadata preflight only. Fetch no signed index bodies, open no evaluation cases, synopses, labels or outcomes, and leave exact selected-Version, source role, auxiliary-bank, and codec checks pending."
+}

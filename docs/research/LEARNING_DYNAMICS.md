@@ -172,6 +172,10 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD05/LD12-E041 | Signed English-description body feasibility | The first development pair provided a distinct authored body cue for 163 of 168 joined synopsis cases. |
 | LD05/LD12-E042 | Paired authored-body lexical shortlist | BM25 and trigram fusion recovered 83 of 163 authored queries at depth 64, compared with 163 of 163 matched synthetic queries. |
 | LD05/LD12-E043 | Frozen Google GTR on the same development shortlist | Hybrid recovered 117/163 at depth 64 and 126/163 at 128. An unbudgeted union still missed 34 cases. |
+| LD05/LD12-E044 | Signed as-of candidate metadata | Hybrid gained nine both-date recoveries at depth 64. Cold encoding rose from 51 to 155 seconds. |
+| LD05/LD12-E045 | Development ambiguity and associated address absence | Source-defined ambiguity missed its independent family-count gate. Exact alternate-address absence had enough witnesses. |
+| LD06/LD12-E046 | Bookworm control-envelope and codec preflight | The cached Sid pair has an authenticated, disjoint Bookworm control. The extended tag preserved old bytes and reads. |
+
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
@@ -1523,3 +1527,24 @@ Keep the **163** authored body cues, the two signed candidate banks, and their s
 At depth 64, hybrid rescued **34** cases and preserved every lexical success. Dense rescued **33** and lost **10**. An unbudgeted union of the three top-128 sets recovered **129/163**, with a median **225** candidates per capture. A scorer restricted to that union still misses **34** associated targets. Deduplicating by candidate text reduced **74,753** instances to **33,968** encodings, which took **51.07 s** on the local GPU. These are descriptive results on one development block. The next comparison checks whether other signed, as-of candidate fields can improve recovery without copying the query body into the index. [Paired recall and resource measurements](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-dense-scout.json) · [Unbudgeted candidate ceiling](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-candidate-union.json)
 
 ![Both-date candidate recall at depths 16 through 128 for lexical, dense, and hybrid retrieval from synopsis-only profiles](figures/debian-authored-recall.png)
+
+
+## LD05/LD12-E044 · Add signed as-of candidate metadata to the frozen shortlist
+
+Use the same **163** authored queries and the same candidate IDs at both dates. Add signed package name, source name, section, and unversioned `Provides` to each candidate synopsis. Omit the long descriptions, version values, and researcher-defined family IDs. Keep the lexical and GTR ranking functions, tie order and budgets fixed, and score after sealing ranks. [Paired metadata verification](../../results/general_benchmarks_evidence_loss/ld-debian-gtr-asof-metadata.json)
+
+At depth 64, lexical both-date recall moved from **83** to **88**, dense from **106** to **119**, and hybrid from **117** to **126** out of 163. Hybrid rescued **11** and lost **two**, for a **5.52-point** gain. At depth 128 it recovered **132/163**, or **80.98%**. All verbatim controls passed and the synopsis-only ranks reproduced exactly.
+
+The extended profiles raised cold candidate tokenization and encoding from **51.05 s** to **155.02 s**. Warm hybrid medians changed by about **0–1.2%** for one query and **0–2.4%** for batch 64 across the two dates. The change measures candidate fields with fixed retrieval methods. Repeat the same comparison on separate development captures and source families before selecting these fields for a final experiment. [Replay and state scope](../../scripts/replay_inputs/debian_metadata_augmented_scout/README.md)
+
+## LD05/LD12-E045 · Qualify source-defined ambiguity and absence separately
+
+Use signed development catalogs to identify stable duplicate normalized synopses, bare-query `Provides` membership collisions, and addresses in a signed alternate catalog that are absent from the target catalog. The strict revised lanes contained **53** duplicate-synopsis cue-block rows, **43** `Provides` collision rows and **984** alternate-address absence rows. Cases share source families and time blocks.
+
+Across any two capture-disjoint development blocks, the family-count ceilings are **21** duplicate-synopsis and **11** `Provides` collision cases. Both miss the **24-per-class** gate. Associated address absence can meet it and measures coverage of the exact scoped catalog. Semantic uncertainty remains a separate task. A version-free single-catalog membership contrast can test structural collisions at lower source cost. [Typed ambiguity and absence audit](../../results/general_benchmarks_evidence_loss/ld-debian-ambiguity-absence-development-summary.json) · [Independent replay](../../scripts/replay_inputs/debian_ambiguity_absence/README.md)
+
+## LD06/LD12-E046 · Authenticate a distinct alternate codename and preserve the record format
+
+At the cached April 3 and April 10, 2026 Sid endpoints, both Bookworm Release envelopes authenticated to the same signed contents dated January 10, 2026. The two signed index identities were unchanged within the pair and shared no digest with the five retained Trixie controls. The incremental signed index size is **18,287,080 bytes**, with the Sid endpoints already cached. This was a Release-metadata preflight. Stable exact control Versions, independent role families and auxiliary-bank size require the separate source check. [Signed preflight receipt](../../results/general_benchmarks_evidence_loss/ld-debian-bookworm-release-preflight.json) · [Signature verification](../../scripts/replay_inputs/debian_bookworm_release/README.md)
+
+One existing tag byte can represent Bookworm while preserving the Sid and Trixie tags. Lean checks round-trip, injectivity, vacancy separation and old frame preservation. The generated storage replay matched **516** original byte encodings, restored **126** values from an original snapshot and isolated a Bookworm Put and Delete from both legacy codenames. Retained storage stays at **29,737 bytes** for 131 slots. The fixed shared schema grows from **30 to 39 bytes**. [Tag extension proof](BookwormTagExtension.lean) · [Generated codec check](../../results/general_benchmarks_evidence_loss/ld-debian-bookworm-codec-smoke.json)
