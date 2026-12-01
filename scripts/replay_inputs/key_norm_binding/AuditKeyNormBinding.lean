@@ -1,0 +1,15 @@
+import KeyNormBinding
+
+#print axioms KAM.KeyNormBinding.correct_candidate_is_product
+#print axioms KAM.KeyNormBinding.equal_positive_key_norm_preserves_order
+#print axioms KAM.KeyNormBinding.shared_slope_raw_margin_only_second_cue
+#print axioms KAM.KeyNormBinding.shared_slope_raw_at_most_one_per_second_cue
+#print axioms KAM.KeyNormBinding.shared_slope_raw_wins_at_most_two
+#print axioms KAM.KeyNormBinding.shared_slope_raw_two_win_witness
+#print axioms KAM.KeyNormBinding.key_only_construction_has_shared_affine_slope
+#print axioms KAM.KeyNormBinding.key_only_raw_scores_tie
+#print axioms KAM.KeyNormBinding.key_only_cosine_score
+#print axioms KAM.KeyNormBinding.key_only_cosine_exact_scores
+#print axioms KAM.KeyNormBinding.key_only_cosine_solves_quartet
+#print axioms KAM.KeyNormBinding.split_raw_exact_scores
+#print axioms KAM.KeyNormBinding.split_raw_solves_quartet

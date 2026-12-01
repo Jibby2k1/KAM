@@ -1,0 +1,21 @@
+{
+  "protocol": "kam-binding-query-key-placement-v1",
+  "hypothesis": "For the same product task and matched reader, moving one known feature to the key can make an affine dot head sufficient. Keeping both features in one side can require a nonlinear map on that side.",
+  "seeds": [793007, 793021, 793043, 793051, 793057, 793073],
+  "fit_groups": 192,
+  "dev_groups": 96,
+  "sealed_groups": 256,
+  "feature_width": 20,
+  "head_width": 24,
+  "fit_noise": 0.45,
+  "dev_noise": 0.45,
+  "test_noise": [0.45, 0.90],
+  "epochs": 32,
+  "epochs_for_selection": [4, 8, 16, 24, 32],
+  "quartets_per_batch": 24,
+  "learning_rate": 0.004,
+  "weight_decay": 0.01,
+  "design": "Generate orthonormal signal and nuisance axes once per seed. Every group has four sign combinations (u,v); the target candidate identity is a=u*v. Query-side lane q=q0+u*x+v*y, k_a=k0+a*w. Split lane q=q0+u*x, k_a=k0+a*v*w. Key-side lane q=q0, k_a=k0+u*z+a*v*w. q0 and k0 have reserved orthogonal nuisance coordinates and q0 contains an independent constant direction. Both candidates are presented as signed identities and with registered axis reversal. Pair every arm on nuisance values, context groups, initialization, batches, labels and parameter count. Each side is an identity residual plus a 24-unit affine/SiLU residual branch with shared inward initial draw, zero outward initialization, affine bias and matched counts. Register raw inner product primary plus cosine sensitivity for all arms.",
+  "metrics": "Strict quartet success requires all four signed logit margins above 1e-9. Fit and select per arm, seed and lane on disjoint dev with highest whole-quartet accuracy, lowest margin-BCE then earliest checkpoint. Test uses two never-instantiated seed ranges until all development checkpoint digests exist. Analyze absolute scores, paired seed effects, same- and double-nuisance splits, exact 4-way contrast, candidate reversal, and analytic ideal controls. Also report fit loss and deterministic CPU training time excluding evaluation and no compilation.",
+  "gates": "Primary same-noise test. First require each raw affine ceiling lane has zero strict successes and the exact ideal formula solves every quadrant. Require raw affine split >=95% median and at least five seeds >=95%. Require raw SiLU query on query-only and raw SiLU key on key-only each >=90% median and at least five seeds >=80%; report which of these distinct criteria pass. Compare losses and doubled-noise results descriptively; no claim on natural learnability or entire architecture."
+}
