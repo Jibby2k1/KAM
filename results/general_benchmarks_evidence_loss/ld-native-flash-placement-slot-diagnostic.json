@@ -1,0 +1,37 @@
+{
+  "by_placement": {
+    "far": {
+      "absolute_mean_slot_component_median": 1.75,
+      "absolute_swapped_order_component_median": 0.21875,
+      "at_least_one_tie": 1,
+      "both_chose_a": 93,
+      "both_chose_b": 0
+    },
+    "middle": {
+      "absolute_mean_slot_component_median": 1.9375,
+      "absolute_swapped_order_component_median": 0.1875,
+      "at_least_one_tie": 0,
+      "both_chose_a": 95,
+      "both_chose_b": 0
+    },
+    "near": {
+      "absolute_mean_slot_component_median": 1.8125,
+      "absolute_swapped_order_component_median": 0.1875,
+      "at_least_one_tie": 0,
+      "both_chose_a": 95,
+      "both_chose_b": 0
+    }
+  },
+  "formulas": {
+    "slot": "mean of B minus A margins across the two orders",
+    "swapped": "half (B-correct order margin minus A-correct order margin)"
+  },
+  "input_summary_sha256": "4453ed38d4004fd5ec031f54c6a6581cef7f3ad998490c3cbdaca6bb3e94fd46",
+  "protocol": "kam-ld04-native-flash-placement-slot-diagnostic-v1",
+  "raw_sha256": {
+    "ld-native-flash-far": "efd30f34acafee446d4295a9833e053f2e08d0de4db41b52e45aeeaac5efdc4e",
+    "ld-native-flash-middle": "0bafe3a6aa961c8d1024ed3863f00f4bdabc0f169eae8be76c3577a4f2e2fe9a",
+    "ld-native-flash-near": "2fc5e5187e89891756ba28873cd2c2b07b935a2d196cae7dd64719fa956d0bc5"
+  },
+  "scope": "post-hoc diagnosis of the scoring floor"
+}

@@ -79,7 +79,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD04/LD06-E006 | Ten pinned CPU checkpoint replays | Both readers passed the far-minus-middle rebound and shared a positional trough. Layer-two evidence interventions isolated a mechanism. |
 | LD04-E007 | Development and held-out CPU replays of ten pinned models | A shared inference-visible correction restored the 160-token middle band in both architectures and missed the near-band preservation gate. |
 | LD04-E008 | Ten pinned CPU model replays on independently generated pairs | Last-layer tail preservation passed the registered rescue and near guardrails across six widths. |
-| LD04-E009 | HPG 53638120 | Independent 96-question MuSiQue panel passed CPU feasibility and full token invariance. Native Flash scoring queued. |
+| LD04-E009 | HPG 53638120 | All three MuSiQue placements complete. The trough missed with strict scoring near its floor and large shared slot bias. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
@@ -1010,7 +1010,7 @@ The CUDA trace shows a K1-only generic indexed backward kernel at **0.742–1.32
 
 ## LD04-E009 · Check the placement trough on natural MuSiQue sources
 
-Freeze **96** unused two-hop questions, half with linked native foils, under the same exact **8,192** token count. The source audit excludes all registered prior question and title keys. For each mirror order, the far, middle and near prompts share the exact token multiset, the original bridge, the ordered non-bridge stream and the ending choices. The original mixed feasibility selector missed the minimum linked sample count. A source-only rerun that considered linked foils first reached 48 examples per group with the same thresholds. Untouched Llama with native Flash is the first test. The registered trough requires both near-minus-middle and far-minus-middle to exceed five points with positive paired lower bounds. [Natural study, feasibility receipts and HPG scoring plan](LD04_NATIVE_FLASH_PLACEMENT.md)
+Freeze **96** unused two-hop questions, half with linked native foils, under the same exact **8,192** token count. The source audit excludes all registered prior question and title keys. For each mirror order, the far, middle and near prompts share the exact token multiset, the original bridge, the ordered non-bridge stream and the ending choices. The original mixed feasibility selector missed the minimum linked sample count. A source-only rerun that considered linked foils first reached 48 examples per group with the same thresholds. Untouched Llama with native Flash is the first test. The registered trough requires both near-minus-middle and far-minus-middle to exceed five points with positive paired lower bounds. Native Flash yielded **1/96, 0/96 and 1/96** joint successes from far to near. Both placement effects missed the gate. Both orders preferred A in **93–95** pairs per placement, and pooled ranking was **50.00%, 53.13% and 53.13%**. This panel leaves natural transfer of the synthetic trough unresolved. [Natural study, feasibility and paired results](LD04_NATIVE_FLASH_PLACEMENT.md)
 
 ## LD12-E019 · Keep a stationary forecast alongside the archive
 
