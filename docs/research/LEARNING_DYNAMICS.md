@@ -131,6 +131,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD03-E004 | HPG 53636793, 53636794, and 53644890 | All twenty-four fixed-coverage fits through 120k updates completed. The independent CPU receipt check passed, and the aggregate is retained on HiPerGator. |
 | LD03-E005 | Generated CPU acquisition and locked Fourier preflight | All six fits memorize; no seed pair reaches the development gate. Final inputs and model intervention stay sealed. |
 | LD03-E006 | New common prime-31 split with matched label exposure | The higher-coverage stream leads early and trails late in both architecture means. One of three high-coverage seed pairs qualifies for the two-pair Fourier gate. |
+| LD03-E007 | Repetition weighting at a fixed 396-pair roster | Held-out trajectories diverge strongly within some seeds. Both preregistered late improvement gates miss. |
 | LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | All fits complete after CPU write retry. Bank versus frozen 128-token gate passed. |
 | LD12-E003 | HPG 53593590 | Complete. The compact CPU state passed numerical and timing criteria. |
 | LD13-E003 | HPG 53593991–53593993 | Full HellaSwag complete. SiLU passed the paired two-point guardrail. |
@@ -219,9 +220,12 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09-E014 | Minimum-norm all-read protection | At cap 0.05, the certified optimum and the blend both take 40 median steps. A sharp relaxed bound rules out a five-step gain over freezing. |
 | LD09-E015 | Independent HealthVer publisher-train source | Human labels supply many refutations. Exact-width opposing/donor groups are empty, and report independence cannot be checked. |
 | LD09-E016 | NLI4CT train annotation geometry | 128 exact equal-line opposing pairs share the same gold source context. Zero exact matched-query opposite pairs point to distinct context. |
+| LD09-E017 | NLI4CT train-exclusive report boundary | Eight candidate families are frozen. The inspected source scope does not verify report ownership by split. No report payload is opened. |
+| LD09-E018 | Moving protected old-read coefficients | Protecting current old reads still lets the historical score drift. Joint historical and live correction preserves the original score and substantially slows new acquisition. |
 | LD10-E008 | Orthogonal fixed reads and joint convergence | Lean gives exact cross-effects and exposure-count invariance, plus joint convergence under stable single-read steps and unbounded realized exposure. |
 | LD10-E009 | Protected-span drift proof | Lean verifies exact preservation inside the span and a sharp bound on unseen drift from the uncovered coefficient component. |
 | LD10-E010 | Worst-case uniform read drift and address overlap | The extreme k-subsets attain the sharp cap. When old displacements sum to zero, a single new address sharply bounds the shared contribution. |
+| LD10-E011 | Dynamic read-drift telescopes | Exact formulas isolate historical drift from read movement. A two-step switch preserves each current protected score while increasing both endpoints by one. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -1929,3 +1933,23 @@ At the four registered continuous 4,096–16,384-key operating points with 8–3
 Select the exact training annotation from the pinned author archive and verify member bounds, CRC, byte size and SHA. Source counts cover **1,700** labels with **850** in each class, **851** distinct reports and **499** source-connected families. All **128** equal-line opposing pairs link to exactly the same evidence indices. These annotations support a shared-context, changed-hypothesis control. Four families also meet the restricted annotation-only internal-gap geometry before reading any report. [Verified train-member counts and ZIP range replay](../../scripts/replay_inputs/nli4ct_train_source_geometry/README.md)
 
 In a separate exact same-query audit, all **eight** opposite-label statement strings point to identical reported context and gold indices. Zero have distinct annotated context. Thus the train annotations provide no confirmed source-switch witness under the exact clause. Genuine donor text, token-width matching and witness sufficiency remain unqualified.
+
+## LD03-E007 · Change repetitions while keeping every training pair
+
+Use a new prime-31 split with **396** unordered training pairs and **50** each for development and final. Both streams expose all 396 pairs and match **9,437,184** ordered label-and-orientation slots across seed schedules. In the skewed treatment, redirect three of four visits to 49 preassigned rare pairs after the first full pass, to common pairs from the same label and orientation stratum. This redirects about **9.62%** of late training events while keeping all candidates in the training data. [Locked repetition profile and exact replay](../../scripts/replay_inputs/modular_fixed_roster_repetition/README.md)
+
+At **24,576** updates, strict skewed-minus-balanced final accuracy is **+28.00 [−19.33, +96.00]** points for K1 and **+4.67 [−6.67, +18.00]** for widened dot. Individual K1 changes are **+98, −20 and +6**. Equal-group NLL differences are **−2.638 [−8.242, +0.911]** and **−0.116 [−0.858, +0.681]**. All 12 fits exactly solve their training groups. The late and age-interaction intervals include zero, and both registered improvement gates miss. Repetition affects individual learning trajectories at fixed coverage. The direction and the earlier reversal across coverage conditions remain unresolved. [Paired point estimates, intervals and 24 sealed checkpoints](../../results/general_benchmarks_evidence_loss/ld-modular-fixed-roster-repetition.json)
+
+## LD09-E017 · Check whether the NLI4CT source reports qualify as train-only
+
+The train annotation census admits **127** distinct same-context hypothesis pairs after excluding an identical decoded-text conflict. Freeze eight source-family pairs covering four ordinary and four internal-gap cases. The author materials describe separate annotation splits and leave report-level exclusive train membership unverified. The public archive places test-referenced trial reports in the same report collection. Stop with **zero** report payload requests. [Frozen sample commitment and boundary decision](../../scripts/replay_inputs/nli4ct_report_split_boundary/README.md)
+
+## LD10-E011 · Separate historical and moving-read drift exactly
+
+A value update orthogonal to the current old coefficients preserves that old score during the step. Lean shows that a historical score still accumulates inner products between the update and the difference from the historical coefficients. For a changing evaluated read, the endpoint also contains a separate coefficient-motion term at every step. Both terms have cumulative norm bounds. The exact two-step switch fixture preserves both current scores at their respective steps and changes the historical and live endpoint scores by **one**. [Ten verified statements and an attained bound](../../scripts/replay_inputs/moving_read_drift/README.md)
+
+## LD09-E018 · Test train-time protection under a moving old read
+
+On 64 generated values, compare five update rules under an old scalar read that turns within a fixed plane or precesses around its historical direction. At registered old–new overlap **0.875** and old rotation up to **0.2 radians**, preserving the current read takes **22** median steps to a 1% new residual and allows **0.02236** historical drift. Joint projection preserves the historical output and takes **28.5** steps. The moving read still evaluates the learned values differently from the original values by **0.3055** at the maximum along a median path. Correcting to the original-value live score at each update reduces that drift to **0.0208** and takes **57** steps. [Five-arm comparison and exact endpoint replay](../../scripts/replay_inputs/moving_read_updates/README.md)
+
+The exact decomposition checks run across **1,600** trajectories with **57** first-threshold times censored at 256 updates, all outside the primary cell. These limits concern fixed new coefficient vectors and scheduled changes to old reads. Learned routing may change both.

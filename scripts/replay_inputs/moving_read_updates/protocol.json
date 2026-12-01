@@ -1,0 +1,12 @@
+{
+  "protocol": "kam-moving-fixed-read-orthogonality-v1",
+  "question": "Does preserving each current old read also preserve the historical output or the current read of the original values when read coefficients evolve?",
+  "seeds": [883003,883013,883019,883031,883037,883067,883069,883073],
+  "overlaps": [0,0.5,0.875,0.98],
+  "angles": [0,0.01,0.05,0.2,0.5],
+  "paths": ["fixed_plane","precess"],
+  "steps": 256,
+  "schedule": "On 64-dimensional values, raise the angle of the unit old read from its original direction to the specified cap over 32 updates. The direction of departure either remains fixed or rotates in an independent old-orthogonal plane. The new scalar read is fixed with a specified initial old overlap, a fixed 0.8 fraction of its transverse vector in the rotating plane and the rest in a fourth direction. Use the same unit new target shift, optimizer step .8, and generated states across all arms. Deliberately separate the old render at current coefficients with original values from the historical old original render.",
+  "comparison": "Native current gradient, current-read projection, historical-read projection, joint historical/current projection, and joint projection with a minimal correction to enforce the current-read score of the original values. For the last arm, constrain correction to the historical orthogonal complement so the old fixed read remains fixed too. Count new updates to a 1% residual, report 256-step censored cells separately, and measure historical and live read effects, exact telescope, and bound. Report correction norm and path length for the transport comparison.",
+  "primary": "At angle .2, overlap .875 and precession require current-only median maximum historical change at least .02, joint historical effect at most 2e-12 in every seed, and each per-step protected old read unchanged at least to 2e-12. The transport arm may perform extra work and is a geometry diagnostic. Check the exact two-step switch fixture separately. Any path identity or bound miss invalidates its cell. This is deterministic generated plain gradient geometry, no model or natural data."
+}

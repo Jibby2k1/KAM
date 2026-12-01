@@ -1,0 +1,47 @@
+{
+  "protocol": "kam-ld03-p31-fixed-roster-repetition-v1",
+  "scope": "Fresh generated p31 modular addition. Compare balanced ordered-row exposure with attenuated repeated exposures to a small preassigned subset of the same complete training roster. This tests sufficiency of a distinct repetition manipulation for a late accuracy pattern, not exact mediation of an earlier roster intervention.",
+  "prime": 31,
+  "public_sources": {
+    "scripts/replay_inputs/modular_smallprime_fourier/fit_study.py": "2ac47f1d24f4523a319fa4a75071a789ba67b1463cd20c1cc5bafdb724360826",
+    "scripts/kam_modular_addition_dynamics.py": "1b9b03e091af9fb9a172b3b604a6400f97d5d097a1ce9a5d49362d7caab647db",
+    "kam/memory/sparse_kam.py": "755edf6991793ec836673911de5c73ce36c3a7842e8df5d1274cffc7ac97b7b6",
+    "scripts/replay_inputs/modular_coverage_exposure_followup/protocol.json": "c21d68e89846cfab261d020b746784fa86e167960e1cf2e42f292755c585ee98"
+  },
+  "historical_unordered_id_exclusions_only": {
+    "smallprime_fourier_holdout_previous_fit_seeds": [104531, 104537, 104543],
+    "smallprime_fourier_split_seed_offset": 14008009,
+    "smallprime_fourier_first_nonfit_group_index": 347,
+    "prior_coverage_split_seed": 10061273,
+    "prior_coverage_first_nonfit_group_index": 396,
+    "scope": "Regenerate only historical split memberships from public seed recipes. Both new reserved rosters are disjoint from all generated p31 historical development and test memberships. The new training complement may contain historical membership IDs, but historical fits, outcome files or case rows are never accessed or evaluated. The old Fourier intervention remains untouched."
+  },
+  "global_split_seed": 10152711,
+  "fit_groups": 396,
+  "development_groups": 50,
+  "final_groups": 50,
+  "paired_seeds": [116627, 116639, 116651],
+  "paired_arms": ["T1", "K1"],
+  "repetition_modes": ["balanced", "skewed"],
+  "sampling_seed_offsets": {"role": 9133517, "base_order": 9520999, "control_redirect": 9721031, "retention_phase": 15310151},
+  "rare_offdiagonal_groups_per_seed": 49,
+  "rare_retention_period_after_shared_start": 4,
+  "schedule": "Within each paired seed balanced traverses shuffled complete ordered-roster cycles. Both profiles keep the first entire ordered-roster cycle verbatim. Choose 49 rare off-diagonal groups by seeded residue cycling; at least two non-rare groups remain in every label. Thereafter retain exactly one per group phase in each four visits to each rare ordered row. Both orders of a rare pair have the same retained phase. Redirect all other visits to uniformly cycled non-rare rows from that exact answer-and-orientation stratum. All originally non-rare events stay in place. Diagonal placements remain identical. Both schedules have full support at both fixed checkpoints. Check the same ordered answer and orientation sequence globally and exactly, including every batch position.",
+  "exposure_gates": {
+    "maximum_rare_retained_fraction_after_full_start_at_each_scored_age": 0.26,
+    "minimum_rare_retained_fraction_after_full_start_at_each_scored_age": 0.24,
+    "minimum_replacement_fraction_in_whole_stream_at_each_scored_age": 0.08,
+    "maximum_replacement_fraction_in_whole_stream_at_each_scored_age": 0.12
+  },
+  "model": {"width": 32, "heads": 4, "base_hidden": 128, "bank_supports": 16, "bank_top_k": 4, "max_relative_parameter_difference": 0.005, "max_initial_logit_difference": 0.000001},
+  "optimizer": {"name": "AdamW", "learning_rate": 0.003, "weight_decay": 0.5, "betas": [0.9, 0.98]},
+  "batch_size": 128,
+  "maximum_total_steps": 24576,
+  "validation_ages": [0, 1024, 4096, 6144, 12288, 24576],
+  "scored_ages": [6144, 24576],
+  "toy_cpu_gate": {"prime": 13, "warmup_steps": 16, "timed_steps": 96, "max_projected_12_fit_serial_seconds": 950},
+  "primary_contrast": "At 24576 updates estimate skewed minus balanced strict unordered-group accuracy (percentage points) and equal-group NLL (nats), separately by arm. Also report the same contrast at 6144, late-minus-early within each mode, mode-by-age, and mode-by-architecture. Report absolute endpoints and all dev trajectories without selection. Scored groups are disjoint from fit/dev and shared by every fit. Use separately resampled paired fit seeds and one common final-group resample per draw.",
+  "bootstrap": {"seed": 17542733, "draws": 4000},
+  "stop_gates": "Abort before fitting on pinned-source mismatch, insufficient fresh ID capacity, failed toy CPU time/analytic check, non-parameter-matched or unmatched initial logits, accidental roster or label/orientation mismatch, or failed intensity checks. If these pass, train exactly the fixed 12 fits to 24576 regardless of dev trend. No final target materialization before sealing both fixed snapshots and all fit receipts. No Fourier fitting, gate or test. An incomplete fit or any nonfinite diagnostics stops scoring.",
+  "mechanism_decision": "This is evidence consistent with late repetition sufficiency only if both arms have late mean skew-minus-balance accuracy at least five percentage points, lower crossed 95% bound strictly above zero and at least two seeds favorable per arm. Report NLL direction independently and all estimates even on failure. Neither gate nor estimates adjudicate monotonicity, historical mediation, or generalization outside this recipe. No follow-up tuning on this final panel."
+}

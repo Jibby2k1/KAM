@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "f192c7ea0f7deb38be10d733b1665944043ef76902c194ceb1bfc9f25c94d4b2",
+  "runner_sha256": "c008f6d73a48eecb4c05b6c92ba1deb4babdb1ace89306e642a4eeb3866fabf6",
+  "pre_receipt_serialization_fix": {
+    "prior_runner_sha256": "05b47e4c07c473ddc18737c7dc0085692664fba9907576722dadd81096f8201d",
+    "reason": "After all verified paths, the first run stopped before writing any outcome bytes because its derived Boolean gate used NumPy bool_. Convert that same predicate to the standard Boolean for JSON."
+  }
+}

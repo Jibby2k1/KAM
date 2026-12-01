@@ -1,0 +1,12 @@
+import MovingReadDrift
+
+#print axioms KAM.MovingReadDrift.historical_one_step_drift
+#print axioms KAM.MovingReadDrift.historical_path_drift
+#print axioms KAM.MovingReadDrift.historical_path_drift_bound
+#print axioms KAM.MovingReadDrift.historical_drift_with_moving_spans
+#print axioms KAM.MovingReadDrift.moving_one_step_drift
+#print axioms KAM.MovingReadDrift.moving_path_drift
+#print axioms KAM.MovingReadDrift.protected_moving_path_drift
+#print axioms KAM.MovingReadDrift.protected_moving_path_drift_bound
+#print axioms KAM.MovingReadDrift.switched_protection_endpoint_drift
+#print axioms KAM.MovingReadDrift.historical_one_step_norm_bound_sharp
