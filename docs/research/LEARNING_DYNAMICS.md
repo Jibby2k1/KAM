@@ -54,7 +54,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09 | One-step and sequential comparisons complete | Learned-bank old-skill loss increased slightly more under blocked training. The proposed forgetting advantage missed. |
 | LD10 | Local diagnostic complete, matched optimizer comparison submitted | Validated Hessian and generalized Gauss–Newton actions. The paired AdamW/RAdam study selects rates on development before testing. |
 | LD11 | Ordering and positional comparisons complete | Replay reduced in-width loss for both readers. Rotary training restored width transfer on delayed copy. |
-| LD12 | Natural transfer, full-history and prequential controls complete | Learned record heads miss on some known-address queries. Exact typed lookup recovered every tested case. A separate panel is reserved for unresolved addresses. |
+| LD12 | Natural execution, qualifier stress and online backoff assessed | Exact typed lookup recovered qualified known addresses. On synthetic regimes, a causal backoff meets both adaptation and retention thresholds. |
 | LD13 | Two full corpora and standard suites complete, claim ledger verified | Linear and eight-position dot passed on both corpora. The ledger separates measured claims and outstanding tests across LD00–LD13. |
 
 | Experiment | Run identity | Decision |
@@ -62,6 +62,8 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00-E001 | Local CPU and HPG 53579047 | Six unit fixtures and GPU exact training/checkpoint controls passed. |
 | LD00-E002 | HPG 53617329 | Complete. Matched arithmetic leaves an inconclusive association gap and a measured training-time disadvantage. |
 | LD00-E003 | HPG 53636454 | All three paired profiles complete with bitwise held-out log probabilities. Graph replay reduced both times and left a 2.12× bank-to-decoder time ratio. |
+| LD00/LD06-E004 | HPG 53638121 | CPU fixtures passed for product-key and selected-expert comparators. Twenty GPU fits queued at reduced priority. |
+| LD00-E005 | HPG 53637335 and 53638134 | Isolated operator audit retried after a staging import failure. The corrected stage passed remote preflight. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -76,6 +78,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD04/LD06-E006 | Ten pinned CPU checkpoint replays | Both readers passed the far-minus-middle rebound and shared a positional trough. Layer-two evidence interventions isolated a mechanism. |
 | LD04-E007 | Development and held-out CPU replays of ten pinned models | A shared inference-visible correction restored the 160-token middle band in both architectures and missed the near-band preservation gate. |
 | LD04-E008 | Ten pinned CPU model replays on independently generated pairs | Last-layer tail preservation passed the registered rescue and near guardrails across six widths. |
+| LD04-E009 | HPG 53638120 | Independent 96-question MuSiQue panel passed CPU feasibility and full token invariance. Native Flash scoring queued. |
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
@@ -121,6 +124,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD12-E016 | HPG 53615700 | Complete. Compact exact reset counts cut state by 71.9% with small HPG CPU timing gains. |
 | LD12-E017 | CPU, four disjoint test cohorts | A window-evidence detector passed the slow-drift comparison and missed the joint gate with rapid return. |
 | LD12-E018 | CPU, three further disjoint test cohorts | Reactivating four archived count states passed versus the same resets. Stationary counts retained lower immediate return loss. |
+| LD12-E019 | CPU, 3,072 new episodes | A causal blend of stationary and archived predictions passed novel, early-return and retention gates. |
+| LD12-E020 | CPU, four unused industrial-release series | Typed qualifier matcher recovered 22 of 24 authored aliases and abstained on all 12 controlled negatives. |
+| LD12-E021 | CPU, nine replay cases | Fused archive blend preserves every recorded decision, removes two large intermediate traces and shortens replay. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -797,7 +803,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD09 | Extend the completed sequential replay to an independent task family. Separate optimizer-state changes from persistent routing. |
 | LD10 | Read the matched optimizer results and compare actual update scales at corresponding checkpoints. Validate routing-sensitive curvature across the new checkpoints. |
 | LD11 | Confirm the same-multiset ordering effect with native positional transfer. Evaluate the architecture-by-order interaction on an independent task family. |
-| LD12 | Confirm qualifier-aware abstention on disjoint natural sources. Test an online mixture that can retain the stationary predictor when previously seen regimes return. |
+| LD12 | Confirm qualifier matching with independently authored language. Replicate the stationary/archive blend on a different transition family and parallel CPU runtime. |
 | LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
 
 The next position check targets natural evidence spans with a fixed-length protocol and predeclared placement contrasts. The optimizer comparison uses rates selected on its independent development grid. The next systems check can profile which remaining device kernels dominate the CUDA graph time. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
@@ -964,7 +970,7 @@ Give both detectors the same **12** window/threshold combinations on two separat
 | Weak changes | +0.00080 [−0.00023, +0.00181] | Both miss |
 | Prior shift with sharper rows | +0.04732 [+0.04309, +0.05151] | Both improve |
 
-The new detector missed the joint slow-drift and rapid-return gate. In slow drift it improved by **0.08498** nats versus stationary counts and increased retained loss by **0.00301** nats. In rapid return, reset worsened first-16 loss versus stationary by **0.14352** nats under CUSUM and **0.16318** under window evidence. The windowed detector took **47.5–50.8 ms** versus **34.2–37.2 ms** for CUSUM in local single-thread arm64 replay with forecast allocation. The compact detector's three count tables take **384 bytes** per episode, with token history, alarm bookkeeping and forecast storage accounted separately. The Lean proof covers exact likelihood updates and reversal. Threshold behavior for repeated overlapping windows is measured by calibration and testing. [Frozen cohorts](../../results/general_benchmarks_evidence_loss/ld-window-evidence-manifest.json) · [Development-only selection](../../results/general_benchmarks_evidence_loss/ld-window-evidence-selection.json) · [Risk and timings](../../results/general_benchmarks_evidence_loss/ld-window-evidence-summary.json) · [Five Lean likelihood theorems](WindowEvidence.lean)
+The new detector missed the joint slow-drift and rapid-return gate. In slow drift it improved by **0.08498** nats versus stationary counts and increased retained loss by **0.00301** nats. In rapid return, reset worsened first-16 loss versus stationary by **0.14352** nats under CUSUM and **0.16318** under window evidence. The windowed detector took **47.5–50.8 ms** versus **34.2–37.2 ms** for CUSUM in local single-thread arm64 replay with forecast allocation. The compact detector's three count tables take **384 bytes** per episode, counting only the three matrices. The Lean proof covers exact likelihood updates and reversal. Threshold behavior for repeated overlapping windows is measured by calibration and testing. [Frozen cohorts](../../results/general_benchmarks_evidence_loss/ld-window-evidence-manifest.json) · [Development-only selection](../../results/general_benchmarks_evidence_loss/ld-window-evidence-selection.json) · [Risk and timings](../../results/general_benchmarks_evidence_loss/ld-window-evidence-summary.json) · [Five Lean likelihood theorems](WindowEvidence.lean)
 
 ## LD12-E018 · Preserve and reactivate previous regime counts
 
@@ -973,3 +979,39 @@ Keep the original CUSUM alarms fixed across conditions. On each alarm, make a co
 Select the reuse margin on disjoint recurring and novel development panels. The selected margin is **zero log likelihood units**. On 1,024 new episodes per cohort, with a fixed 32-transition recovery window after the second and third changes, four slots reduce expected NLL versus the same resets by **0.02087 [0.01683, 0.02488]** for exact returns and **0.01395 [0.00985, 0.01813]** for returning regimes with drift. Both pass. The novel-regime error rises **0.00904 [0.00698, 0.01120]**, within the 0.02-nat guardrail. Retained loss matches the same reset path exactly. A fourth slot represents older states more often than a single slot under this eviction policy.
 
 Stationary counts still have substantially lower immediate return loss, by **0.18504–0.18692 nats** versus the four-slot policy. Aggregate expected NLL across the entire episode favors the four-slot policy over stationary by **0.00673–0.01207** nats on the two recurring panels. The extra four tables occupy **512 bytes** per episode alongside the 256 bytes of active and recent count tables. End-to-end arm64 replay, including the common detection pass, takes **67.5–71.4 ms** for four slots versus **37.3–38.4 ms** for one reset pass. This is direct evidence for retaining count state when using these reset triggers. The comparison motivates maintaining a stationary backoff during return. [Locked protocol](../../results/general_benchmarks_evidence_loss/ld-regime-archive-manifest.json) · [Selection](../../results/general_benchmarks_evidence_loss/ld-regime-archive-selection.json) · [Risk and timing results](../../results/general_benchmarks_evidence_loss/ld-regime-archive-summary.json)
+
+## LD00/LD06-E004 · Add product-key and conventional routed comparators
+
+Train K1, product-key memory, selected-expert GELU MoE and a widened decoder on the same balanced task streams and five paired seeds. Stored parameters range from **69,380 to 69,554**. Per layer, candidate and active counts are **32/4** for K1, **56/4** for product-key and **4/2** for MoE. Match labels at the main endpoint and score an additional checkpoint at the preregistered arithmetic estimates. The selected-expert implementation executes the selected projections. CPU fixtures compare product-key choices with materialized concatenated keys and compare selected-only expert values and gradients with the eager all-expert reference. Both passed in the local and HPG environments. Arithmetic estimates omit route search overhead and other listed costs. The GPU comparisons are queued. [Frozen accounting and gates](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-manifest.json) · [CPU smoke](../../results/general_benchmarks_evidence_loss/ld-mixed-routed-baselines-cpu-smoke.json) · [Runner](../../scripts/kam_mixed_routed_baselines.py)
+
+The separate process-isolated training profile repeats the checked launch protocol with peak allocated and reserved bytes and named kernel timings. The first job exited during a staged import before training. The corrected stage's CPU preflight found the locked modules and source manifest, and a retry is queued. [Operator attribution protocol](../../results/general_benchmarks_evidence_loss/ld-mixed-train-operators-manifest.json)
+
+## LD04-E009 · Check the placement trough on natural MuSiQue sources
+
+Freeze **96** unused two-hop questions, half with linked native foils, under the same exact **8,192** token count. The source audit excludes all registered prior question and title keys. For each mirror order, the far, middle and near prompts share the exact token multiset, the original bridge, the ordered non-bridge stream and the ending choices. The original mixed feasibility selector missed the minimum linked sample count. A source-only rerun that considered linked foils first reached 48 examples per group with the same thresholds. Untouched Llama with native Flash is the first test. The registered trough requires both near-minus-middle and far-minus-middle to exceed five points with positive paired lower bounds. [Natural study, feasibility receipts and HPG scoring plan](LD04_NATIVE_FLASH_PLACEMENT.md)
+
+## LD12-E019 · Keep a stationary forecast alongside the archive
+
+Average the stationary and cached-regime predictors before each observation. After observing the next symbol, update the two weights from their predictive probabilities. A fixed share mixes the posterior weights with equal prior weights before the next prediction. Choose the share using two development panels with a locked early-return allowance. The selected share is **0.04**. The numerical fixture originally caught direct weight rounding after a long likelihood streak. The corrected implementation stores FP64 log odds and passes the finite-product check to **10⁻¹⁰**. The cohort hashes and decision thresholds stayed fixed during the numerical correction.
+
+| Held-out cohort | First 32 after return or later change, difference from stationary | Whole-episode expected NLL difference |
+|---|---:|---:|
+| Recurring | +0.01553 [+0.01348, +0.01758] | −0.03078 [−0.03322, −0.02842] |
+| Recurring with drift | +0.01480 [+0.01256, +0.01707] | −0.03749 [−0.04013, −0.03487] |
+| Novel regimes | −0.12017 [−0.12507, −0.11542] | −0.08972 [−0.09350, −0.08596] |
+
+The blend meets all registered thresholds. Its early-return increase stays below the **0.02-nat** allowance in both cohorts, and its overall benefit on novel regimes exceeds **0.02 nats**. The largest retained-loss upper bound is **0.00054 nats**. The no-share control gives exact equal-prior cumulative likelihood in real arithmetic. Lean verifies its posterior update, finite likelihood product and cumulative realized loss excess of at most **log 2** versus either expert. The positive-share test remains empirical. [Locked backoff study](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-manifest.json) · [Development choices](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-selection.json) · [Risk and intervals](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-summary.json) · [Verified no-share comparison](AdaptiveForecastMixture.lean)
+
+![Early and whole-episode paired differences in expected NLL versus stationary counts, with bootstrap intervals for all four policies.](figures/regime-backoff.svg)
+
+## LD12-E020 · Put explicit qualifiers before exact archive execution
+
+Resolve known industrial aliases with explicit predicates for measure, scope and reporting basis. Return a candidate set for an underspecified match and apply the existing archive agreement rule when executing it. Test four unused Philadelphia Fed industrial production and utilization series, **48** monthly addresses and **576** independently cross-checked Python and SQL choice views. The parser and labels were authored in the same workflow, so this cohort tests controlled coverage of source-backed distinctions.
+
+The typed matcher resolved **22 of 24** supported authored forms, proposed no answer for **12** controlled negatives and preserved all **six** correct ambiguity sets. It recovered **264 of 288** paired dated lookups. Forced lexical ranking resolved **20 of 24** supported forms, uniquely accepted all **12** negatives and committed to one candidate for all six ambiguous forms. Two capacity-use paraphrases missed the explicit qualifier vocabulary. On the earlier opened E013 panel, the same matcher still made one false acceptance and preserved only three of four ambiguity sets. Record-title and code lookups remain exact references. [Fresh forms and provenance](../../results/general_benchmarks_evidence_loss/ld-fed-qualifier-fresh-forms.json) · [Archive validation](../../results/general_benchmarks_evidence_loss/ld-fed-qualifier-fresh-archive.json) · [Per-cohort matcher outcomes](../../results/general_benchmarks_evidence_loss/ld-fed-qualifier-matching-summary.json)
+
+## LD12-E021 · Fuse the exact prequential replay
+
+Share recent counts between the detector and archive. Compute the stationary and restored predictive rows only when needed, then emit the weighted forecast in the same pass. Compare with a staged implementation that releases unused detector output before constructing the archive predictions. Across nine cohort/batch cases, alarm and reactivation decisions were identical. Maximum forecast error was **6.66 × 10⁻¹⁶**.
+
+At batch 1,024, warm single-thread arm64 replay including output allocation took **95.1–98.2 ms** fused versus **142.1–153.7 ms** staged, a **32.5–36.2%** savings. The batch-one and batch-32 tests also improved. The fused code uses one full forecast trace and the staged reference uses three live full forecast traces. For 1,024 histories × 352 times × eight labels in FP64, that is **22 MiB versus 66 MiB** of large forecast buffers alone. The fused count tables add **1,024 bytes per episode**, with weights and status bookkeeping separate. [Frozen replay and fidelity rules](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-profile-manifest.json) · [All timing repetitions and equality checks](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-profile-summary.json)

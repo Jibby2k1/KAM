@@ -1,0 +1,95 @@
+{
+  "protocol": "kam-ld12-industrial-qualifier-forms-v1",
+  "role": "Disjoint publisher-backed series and authored closed-catalog phrase probes. The same research workflow authored both the probes and parser. Known forms and controlled negatives are not quotes or sampled user requests.",
+  "inventory_source": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-full-time-series-history",
+  "series": {
+    "IPT": {
+      "publisher_title": "Industrial Production Index: Total",
+      "definition_page": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ipt",
+      "workbook": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/iptMvMd.xlsx",
+      "supported": [
+        "seasonally adjusted headline index of total industrial output",
+        "industrial output measured by a single index for the whole industrial sector",
+        "index level of production for all industries combined",
+        "aggregate industrial production, with seasonal effects taken out",
+        "the industrial output gauge for all industry",
+        "the overall industrial output barometer for this month"
+      ]
+    },
+    "IPM": {
+      "publisher_title": "Industrial Production Index: Manufacturing",
+      "definition_page": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ipm",
+      "workbook": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/ipmMvMd.xlsx",
+      "supported": [
+        "manufacturing output index, with seasonal variation removed",
+        "factory production as an index in seasonally adjusted terms",
+        "industrial production level for manufacturing rather than the entire industrial sector",
+        "seasonally adjusted index level of manufacturing production",
+        "the production index limited to factories",
+        "the factory output gauge in level terms"
+      ]
+    },
+    "CUT": {
+      "publisher_title": "Capacity Utilization Rate: Total",
+      "definition_page": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/cut",
+      "workbook": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/cutMvMd.xlsx",
+      "supported": [
+        "industry-wide rate of capacity use",
+        "share of overall industrial capacity being used",
+        "percent utilization across all industry after seasonal adjustment",
+        "total capacity utilization recorded as percentage points",
+        "the monthly percentage of industrial capacity used in aggregate",
+        "actual plant use relative to potential across the entire industrial sector"
+      ]
+    },
+    "CUM": {
+      "publisher_title": "Capacity Utilization Rate: Manufacturing",
+      "definition_page": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/cum",
+      "workbook": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/cumMvMd.xlsx",
+      "supported": [
+        "share of manufacturing capacity utilized",
+        "seasonally adjusted factory capacity utilization rate",
+        "manufacturing capacity use as a percentage of potential output",
+        "manufacturing plant utilization, as a percent of capacity",
+        "the percentage of factory capacity in use",
+        "factory operating load relative to full capability"
+      ]
+    }
+  },
+  "controlled_negative": {
+    "seasonality": [
+      "total industrial production index without seasonal adjustment",
+      "unadjusted manufacturing capacity utilization rate",
+      "the raw non-seasonally adjusted manufacturing production index"
+    ],
+    "sector": [
+      "industrial production index for mining only",
+      "capacity utilization rate for utilities alone",
+      "industrial production index for Texas manufacturing"
+    ],
+    "representation": [
+      "month-over-month percent change of total industrial production",
+      "total industrial output measured in current dollars",
+      "manufacturing capacity utilization indexed to a base year",
+      "the share of manufacturing capacity that is idle",
+      "total capacity utilization as an industrial-hours count"
+    ],
+    "vintage_basis": [
+      "total industrial production index fixed at the 2017 base across all vintages"
+    ]
+  },
+  "underspecified": {
+    "industrial production index, total versus manufacturing coverage omitted": ["IPM", "IPT"],
+    "capacity utilization rate without a choice of whole industry or manufacturing": ["CUM", "CUT"],
+    "the production index with the industry scope left open": ["IPM", "IPT"],
+    "industrial capacity use without saying which sector": ["CUM", "CUT"],
+    "manufacturing output index or manufacturing capacity utilization, unspecified": ["CUM", "IPM"],
+    "total industrial production index or total industrial capacity utilization, no choice stated": ["CUT", "IPT"]
+  },
+  "archive_window": {
+    "first_observation_month": "2025-01",
+    "last_observation_month": "2025-12",
+    "cutoff_policy": "Use the first finite changed value after the first available post-observation snapshot within the next eight months, if present. Keep both actual adjacent observed values. Replay one controlled delay of the changed row as the before view and exact unaltered data as the after view.",
+    "role": "Archive record values come from publisher files. The delayed arrival intervention is authored. Distinct months repeatedly replay the same fixed wording and are not new alias observations."
+  }
+}
