@@ -74,6 +74,10 @@ The **+14.46-point** joint record gain passed the average gate, with a **+9.51 t
 
 Untouched Llama saw the same visible records as a table. Its joint dated-record accuracy was **47.47–50.57%** in chronological order and **36.22–37.52%** under permutation. Unknown abstention was **15.17–18.27%** across the four presentations. The two fitted heads received typed equality and age features alongside frozen Llama encodings. The full-history comparison measures an evidence-complete text interface. [Presentation-specific counts and errors](LEARNING_DYNAMICS.md#table-order-affects-full-history-recovery)
 
+On **341** separate archive addresses, the supplied publisher series name gave **100%** paired dated-record accuracy. Exact-name-only, lexical, frozen cosine, scaled dot and scaled radial matchers all gave **0%** paired accuracy with unseen aliases under their frozen acceptance rules. Lexical ranking alone put the correct series first for **29 of 30** distinct supported alias forms. The knownness score failed to separate supported phrases from near-matching unknowns. [Disjoint alias and cutoff evaluation](LEARNING_DYNAMICS.md#maximum-similarity-fails-as-a-knownness-score)
+
+As a follow-up on the same 341 addresses, direct catalog reading with untouched Llama resolved **30 of 30** supported alias forms in all three title orders. It chose the explicit unknown label for **zero of ten** unknown forms and the ambiguity label for **zero of four** true collision forms. [Direct catalog diagnostic](LEARNING_DYNAMICS.md#direct-catalog-reading-as-a-diagnostic)
+
 ## General model benchmarks
 
 | Capability | Benchmark | Metric | KAM (T-KAM-F) | Dot (T-WIDE) | Full prompt, n |
