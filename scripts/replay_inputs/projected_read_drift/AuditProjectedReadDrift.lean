@@ -1,0 +1,9 @@
+import ProjectedReadDrift
+
+#print axioms KAM.ProjectedReadDrift.in_span_residual_unchanged
+#print axioms KAM.ProjectedReadDrift.outside_span_drift_exact
+#print axioms KAM.ProjectedReadDrift.outside_span_drift_bound
+#print axioms KAM.ProjectedReadDrift.finite_protected_displacement_bound
+#print axioms KAM.ProjectedReadDrift.projected_step_unseen_drift
+#print axioms KAM.ProjectedReadDrift.projected_step_own_residual
+#print axioms KAM.ProjectedReadDrift.norm_budget_drift_bound_attained

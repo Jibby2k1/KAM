@@ -130,6 +130,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD03-E003 | HPG 53592464–53592466 | All 18 complete. Increasing coverage passed the strict held-out criterion. |
 | LD03-E004 | HPG 53636793, 53636794, and 53644890 | All twenty-four fixed-coverage fits through 120k updates completed. The independent CPU receipt check passed, and the aggregate is retained on HiPerGator. |
 | LD03-E005 | Generated CPU acquisition and locked Fourier preflight | All six fits memorize; no seed pair reaches the development gate. Final inputs and model intervention stay sealed. |
+| LD03-E006 | New common prime-31 split with matched label exposure | The higher-coverage stream leads early and trails late in both architecture means. One of three high-coverage seed pairs qualifies for the two-pair Fourier gate. |
 | LD12-E002 | HPG 53592485–53592486 and 53593126–53593127 | All fits complete after CPU write retry. Bank versus frozen 128-token gate passed. |
 | LD12-E003 | HPG 53593590 | Complete. The compact CPU state passed numerical and timing criteria. |
 | LD13-E003 | HPG 53593991–53593993 | Full HellaSwag complete. SiLU passed the paired two-point guardrail. |
@@ -213,7 +214,11 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD09-E011 | Two overlapping fixed expert reads | At seven of eight shared values, preserving the old scalar in a projected update took 23 steps versus 44 with frozen addresses. |
 | LD09-E012 | Fixed-read projection beyond observed examples | Projected updates preserve in-span reads. Partial spans allow drift on fresh old reads sharing the same addresses. |
 | LD09-E013 | Certified old-read drift budget | With a 0.01 cap on every old uniform read, the blend saves zero median updates against freezing in all tested ranks. |
+| LD09-E014 | Minimum-norm all-read protection | At cap 0.05, the certified optimum and the blend both take 40 median steps. A sharp relaxed bound rules out a five-step gain over freezing. |
+| LD09-E015 | Independent HealthVer publisher-train source | Human labels supply many refutations. Exact-width opposing/donor groups are empty, and report independence cannot be checked. |
 | LD10-E008 | Orthogonal fixed reads and joint convergence | Lean gives exact cross-effects and exposure-count invariance, plus joint convergence under stable single-read steps and unbounded realized exposure. |
+| LD10-E009 | Protected-span drift proof | Lean verifies exact preservation inside the span and a sharp bound on unseen drift from the uncovered coefficient component. |
+| LD10-E010 | Worst-case uniform read drift and address overlap | The extreme k-subsets attain the sharp cap. When old displacements sum to zero, a single new address sharply bounds the shared contribution. |
 
 
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
@@ -1869,3 +1874,35 @@ One plain least-squares update changes another fixed read by the product of the 
 Train parameter-matched wide dot and learned-bank decoders on generated prime-31 addition, with both operand orders kept inside each unordered group. The three paired CPU seeds match **786,432** labels and **6,144** steps across arms. All six models reach **100%** fit accuracy. Zero seed pairs satisfy sustained **90%** grouped development at both scheduled ages. Endpoint differences are **+12.16, −9.46, −1.35 points** in learned-bank minus wide-dot order. The final split stays sealed. An independent reload reproduces all six fit and development endpoints. [Acquisition and arithmetic Fourier fixture](../../scripts/replay_inputs/modular_smallprime_fourier/README.md)
 
 The synthetic prime-13 preflight verifies norm-matched Fourier and random intervention controls. The fitted models never reach the gate for that mechanistic test. Five of six development curves still rise over the last interval. The next design reserves common development and final groups first, then varies the unique fit coverage at matched labels and records a fixed longer endpoint.
+
+## LD09-E014 · Minimize the update norm with a guarantee on all uniform old reads
+
+The new fit shares seven of eight old addresses and requires a unit output shift. Compare address freezing, a novel/shared blend, and the certified smallest-norm displacement that preserves all observed old reads and keeps every possible uniform top-eight old read within the cap. All candidates use the same progress-to-norm normalization and scalar step. A cut solver checks feasibility over the full family and uses its subset's dual for an optimum certificate. Across **288** cells its largest relative primal–dual gap is **2.24 × 10⁻¹²**. At cap **0.05**, both the blend and optimum take **40** median steps at ranks four and sixteen. Zero of 12 and one of 12 seeds, respectively, improve. The five-step, nine-favorable-seed gate misses. [Frozen comparison and optimum check](../../scripts/replay_inputs/fixed_read_minimum_norm_budget/README.md)
+
+A symmetry relaxation explains the small gain. The observed partition forces the old displacements to sum to zero. Averaging cap constraints bounds the shared group's contribution to the new output by **25/24** times the cap. At cap **0.01**, even the relaxed problem needs at least **43** steps, versus **44** for exact freezing. At cap **0.05**, it needs at least **40**. The relaxed lower bound is attained by a group-constant direction under its weaker constraints. The setup cost of the optimizer alone has median **11.9 ms** in the local nontrivial solves. [Exact rational bound and code](../../scripts/replay_inputs/fixed_read_minimum_norm_budget/lower-bound-audit.json)
+
+![The left panel shows drift on fresh old fixed reads at partial protected ranks. The right panel shows median steps under rising old-output caps, with the certified optimum close to the simple blend at rank sixteen.](figures/fixed-read-retention-tradeoff.png)
+
+## LD10-E009 · Prove what protects a previously unseen read
+
+For an update confined to the orthogonal complement of an old-read span, Lean proves that any fixed scalar read inside the span keeps its output. The exact unseen-reader drift is the inner product of its uncovered coefficients with the net update. Cauchy–Schwarz bounds its absolute value, and aligning that update with the uncovered component attains the norm-budget bound. A new fixed projected-gradient step has an exact cross-read drift and a contraction factor governed by the new reader's projected coefficient norm. [Seven scoped Lean statements and axiom audit](../../scripts/replay_inputs/projected_read_drift/README.md)
+
+## LD09-E015 · Qualify a different publisher training source for local refutation
+
+The independently authored HealthVer annotation train file has **3,782** support, **2,411** refutation and **4,397** neutral rows. Coalescing exact normalized claim, evidence, topic and question links leaves **64** components. A proposed same-claim quartet requires opposing labeled snippets and two distinct annotated-neutral snippets. It admits **136** claims without a width restriction, **56** in the same width band, **six** within four words and **zero** at equal width. With separate class-specific cases the near-width graph gives an upper bound of seven candidate families per decisive class. [Publisher training-only source and exact counts](../../scripts/replay_inputs/healthver_train_source_geometry/README.md)
+
+The released training file lacks report identifiers and offsets. The neutral annotation leaves donor irrelevance unresolved. This source misses the matched refutation-family gate before blind review or model fitting.
+
+## LD10-E010 · Verify the worst-case drift of every uniform old read
+
+The sum of any $k$ distinct coordinates is bounded by the first and last $k$ sums after sorting, with equality at the two endpoint subsets. Lean proves the sharp absolute mean bound, including duplicate displacement values at distinct positions. For $0<k<n$, exact preservation of every uniform read forces all $n$ old changes to zero by comparing two reads that differ by one coordinate. [Ten scoped Lean statements and axiom audit](../../scripts/replay_inputs/uniform_read_drift/README.md)
+
+Under a cap $d$ and zero total old displacement, a read using $k-1$ old addresses and one new one gets at most $d(n-k+1)/(n-k)$ absolute contribution from its shared addresses. The proof averages each completion of those shared addresses to an old uniform read. For 32 old addresses and $k=8$, the multiplier is **25/24**. The result holds in exact arithmetic without assuming an ordering of the old coordinates. [Overlap proof and fixed-step application](../../scripts/replay_inputs/fixed_read_minimum_norm_budget/README.md)
+
+## LD03-E006 · Compare pair coverage and repetition at two fixed ages
+
+On a fresh shared prime-31 roster, compare **396** versus **347** distinct fit pairs with separate development and final sets of **50** unordered pairs each. The two conditions match answer and operand-order position at all **9,437,184** audited slots across the three seed schedules. The lower condition substitutes same-answer, same-orientation fit pairs where needed. This changes pair coverage and repetition jointly at the same ordered label exposure. A final group passes only when all its operand orders are correct. [Locked study, paired curves and independent replay](../../scripts/replay_inputs/modular_coverage_exposure_followup/README.md)
+
+Higher minus lower coverage strict accuracy favors higher coverage at **6,144** updates in both seed-averaged comparisons, by **6.00** points in K1 and **20.67** in widened dot. At **24,576** updates the signs reverse to **−24.67 [−46.67, 0.00]** and **−7.33 [−26.00, +6.67]**. K1's late equal-group NLL is **1.425 nats [0.014, 3.038]** higher with the broader stream. All four strict-accuracy intervals reach zero. All intervals resample the three seed pairs and 50 common final groups on this one generated roster. They do not account for variation across roster constructions.
+
+Only **one of three** high-coverage paired seeds clears the sustained development gate, below the required two. All **24** previously locked acquisition scores replay exactly. The Fourier direction and ablation phase stays closed. The next comparison will fix the roster and vary only within-answer repetitions at the same ordered target exposure.

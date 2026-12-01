@@ -1,0 +1,12 @@
+import UniformReadDrift
+
+#print axioms KAM.UniformReadDrift.first_positions_card
+#print axioms KAM.UniformReadDrift.last_positions_card
+#print axioms KAM.UniformReadDrift.mem_first_positions
+#print axioms KAM.UniformReadDrift.mem_last_positions
+#print axioms KAM.UniformReadDrift.selected_sum_between_ends
+#print axioms KAM.UniformReadDrift.uniform_mean_between_ends
+#print axioms KAM.UniformReadDrift.uniform_mean_absolute_bound
+#print axioms KAM.UniformReadDrift.uniform_mean_absolute_bound_attained
+#print axioms KAM.UniformReadDrift.one_new_address_shared_mean_bound
+#print axioms KAM.UniformReadDrift.all_uniform_means_zero_forces_zero
