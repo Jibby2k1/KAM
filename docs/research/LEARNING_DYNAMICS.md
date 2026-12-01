@@ -64,6 +64,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00-E003 | HPG 53636454 | All three paired profiles complete with bitwise held-out log probabilities. Graph replay reduced both times and left a 2.12× bank-to-decoder time ratio. |
 | LD00/LD06-E004 | HPG 53638121 | CPU fixtures passed for product-key and selected-expert comparators. Twenty GPU fits queued at reduced priority. |
 | LD00-E005 | HPG 53637335 and 53638134 | Isolated allocator and operator audit completed on the retry. K1-only indexed backward is the largest displayed kernel difference. |
+| LD00-E006 | HPG 53638376 and 53638505 | Alternative exact value reads have CPU forward and gradient parity. CUDA fits are in the queue. The optional profiler capture is separate. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -82,6 +83,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD02-E002 | HPG 53616038 | All 12 replays complete. Delayed-copy probe removal hurt both fitted architectures. |
 | LD02-E003 | Local CPU, six pinned HPG checkpoints | Fresh cross-model norm-matched copy replay complete. Relative reliance changes with positional setting. |
 | LD09/LD11-E004 | HPG 53616767 and 53616768 | All 40 fits complete. Replay passed within width 48 for both architectures and missed at 80. |
+| LD11-E005 | HPG 53638384 | Matched gradient-guided batch order, uniform order and permuted score control registered and running. |
 | LD06-E009 | Local CPU, HPG checkpoints | Held-out support deletion, exact route counts and gate disabling complete. |
 | LD07-E003 | HPG 53618197 | All 12 fits complete. Greater key-gradient coverage and an exploratory accuracy benefit appeared. Causal utility missed. |
 | LD05-E008 | HPG 53617166 and 53617167 | All 39 fits complete. Both-SiLU normalized dot missed the registered association threshold. |
@@ -126,7 +128,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD12-E018 | CPU, three further disjoint test cohorts | Reactivating four archived count states passed versus the same resets. Stationary counts retained lower immediate return loss. |
 | LD12-E019 | CPU, 3,072 new episodes | A causal blend of stationary and archived predictions passed novel, early-return and retention gates. |
 | LD12-E020 | CPU, four unused industrial-release series | Typed qualifier matcher recovered 22 of 24 authored aliases and abstained on all 12 controlled negatives. |
-| LD12-E021 | CPU, nine replay cases | Fused archive blend preserves every recorded decision, removes two large intermediate traces and shortens replay. |
+| LD12-E021 | Local arm64 and HiPerGator 53638286 and 53638382 | Fused replay matches decisions across nine cases on both CPUs. The HPG retry used hash-verified exact input tokens. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -802,7 +804,7 @@ At width 112, the learned bank averaged **−10.98 points** relative to the wide
 | LD08 | Test whether geometry predicts a useful intervention on a fresh architecture or natural objective. The measured association sensitivity appears in both readers. |
 | LD09 | Extend the completed sequential replay to an independent task family. Separate optimizer-state changes from persistent routing. |
 | LD10 | Read the matched optimizer results and compare actual update scales at corresponding checkpoints. Validate routing-sensitive curvature across the new checkpoints. |
-| LD11 | Confirm the same-multiset ordering effect with native positional transfer. Evaluate the architecture-by-order interaction on an independent task family. |
+| LD11 | Collect guided, permuted and uniform results on six tasks under a common rotary schedule. Assess the architecture-by-order interaction and paired probe cost. |
 | LD12 | Confirm qualifier matching with independently authored language. Replicate the stationary/archive blend on a different transition family and parallel CPU runtime. |
 | LD13 | Keep the verified claim ledger current. Broad advantage needs an independently positive quality-and-cost result on natural tasks. |
 
@@ -1021,3 +1023,23 @@ The typed matcher resolved **22 of 24** supported authored forms, proposed no an
 Share recent counts between the detector and archive. Compute the stationary and restored predictive rows only when needed, then emit the weighted forecast in the same pass. Compare with a staged implementation that releases unused detector output before constructing the archive predictions. Across nine cohort/batch cases, alarm and reactivation decisions were identical. Maximum forecast error was **6.66 × 10⁻¹⁶**.
 
 At batch 1,024, warm single-thread arm64 replay including output allocation took **95.1–98.2 ms** fused versus **142.1–153.7 ms** staged, a **32.5–36.2%** savings. The batch-one and batch-32 tests also improved. The fused code uses one full forecast trace and the staged reference uses three live full forecast traces. For 1,024 histories × 352 times × eight labels in FP64, that is **22 MiB versus 66 MiB** of large forecast buffers alone. The fused count tables add **1,024 bytes per episode**, with weights and status bookkeeping separate. [Frozen replay and fidelity rules](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-profile-manifest.json) · [All timing repetitions and equality checks](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-profile-summary.json)
+
+### The CPU replay gain transfers to AMD EPYC
+
+Repeat the same nine paired cases on the HPG AMD EPYC 9655P CPU with one thread. The first run stopped on the full cohort hash. A diagnostic shows that regeneration on x86 produced identical visible tokens for all three panels and a different floating-point cohort hash. The successful retry reads hash-verified token arrays exported from the original arm64 panels. The scorer's inputs are exactly the same in both environments.
+
+At batch 1,024, fused replay took **138.3–141.9 ms** versus **205.9–210.4 ms** staged, reducing median time by **32.5–33.5%**. Batch one improved by **37.2–38.0%**, and batch 32 improved by **32.5–33.8%**. On the AMD CPU every alarm and reactivation decision matched and the largest probability difference remained **6.66 × 10⁻¹⁶**. [Exact-token manifest](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-cross-cpu-manifest.json) · [AMD reproduction](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-cross-cpu-summary.json) · [Both Slurm receipts](../../results/general_benchmarks_evidence_loss/ld-archive-backoff-cross-cpu-scheduling.txt)
+
+## LD00-E006 · Intervene on the indexed value read
+
+Keep the top-four routes, scoring, parameters, seed and batches fixed. Compare native advanced indexing, flattening indices and using `index_select`, and forming weighted routes with additive scatter followed by a matrix multiply. Run each implementation and an independent advanced-indexing repeat in fresh processes. The widened T1 comparator uses the same labels and updates. Test separate FP32 `highest` and `high` matmul settings, with timing measured during uninstrumented graph replay. Register a practical median reduction of at least **10%** with favorable direction in all three seeds and the held-out fidelity gates satisfied.
+
+CPU fixtures compare output, value gradients and route-weight gradients against a native reference on diverse routes, a heavily concentrated support and duplicates within a token. The observed FP32 relative error remained below **1.4 × 10⁻⁶**, and after four paired CPU updates flat `index_select` gave bitwise-identical logits. Scatter–matmul changed the maximum logit by **4.77 × 10⁻⁷** in that short fixture. The Lean result derives the fixed-index value adjoint as the sum of weighted output cotangents for every support, including duplicates, and the route-weight adjoint as a feature inner product. The proof covers exact arithmetic and the fixed route map.
+
+The initial auxiliary GPU micro timing failed inside CUDA capture before training. Its failure is preserved. The two micro-enabled indices are covered by a fit-only retry with the same eager CUDA correctness checks. The other four fit indices continue from the original array. The separate operator timer should have its own failure boundary. [Pinned training and quality protocol](../../results/general_benchmarks_evidence_loss/ld-expert-backward-manifest.json) · [CPU fixture](../../results/general_benchmarks_evidence_loss/ld-expert-backward-fixture-cpu-highest.json) · [Lean adjoints](IndexedValueAdjoints.lean) · [Training runner](../../scripts/profile_kam_expert_backward.py)
+
+## LD11-E005 · Test guided ordering on the same complete minibatch multiset
+
+Train KAM and its widened comparator on the six-skill acquisition suite. For each task and seed, generate **512** single-task minibatches of **72** examples at width 48. The 3,072-update order is partitioned into 96-update blocks, with exactly 16 minibatches from each skill per block. Every policy sees exactly the same global sample multiset, and minibatches within each task retain their original order. Record and verify all selected batch IDs.
+
+Compare uniform permutation with a guided order and a permuted-score control. At the start of each block, derive an evenly weighted development loss gradient from fresh 80-token probes and compare it by dot product with the training gradient of the first available minibatch for each skill. The guided order weights available batches using these scores plus a **15%** uniform exploration mixture. The permuted control pays for the same score computations and shuffles the six scores among tasks. Both remain subject to the same per-block quotas. Report training, policy/probe and diagnostic time separately. The independent width-80 acceptance criterion requires guided KAM to lower normalized macro loss by at least **0.02** against both controls, with paired upper bounds below zero and at least four favorable seeds. [Locked panel and policy](../../results/general_benchmarks_evidence_loss/ld-guided-curriculum-manifest.json) · [Runner](../../scripts/kam_guided_curriculum.py) · [Strict receipt and order audit](../../scripts/summarize_kam_guided_curriculum.py)
