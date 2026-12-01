@@ -1,0 +1,24 @@
+{
+  "cpu_model": "AMD EPYC 9655P 96-Core Processor",
+  "full_fit_seed_count": 4,
+  "launch_sources_sha256": "16c75421766c9e3b640c6b5feafb44d476cfa5a17759d583f917e1ac4df45bb9",
+  "original_reference_sha256": "93b8be548bdd647c6a78d3840b1b9214b0e1681a1ea23e83197b6f778393ff15",
+  "placement_retry_policy": "Scheduler-only retry once if first job stops before importing/writing timings because the required physical placement is absent.",
+  "proposal_sha256": "21e3050c1931e028b3056f02ae6fcd6e1553e784ab58ae0dcff8050a74d65b2c",
+  "protocol": "kam-generated-parallel-top-four-x86-v1",
+  "resource_request": {
+    "account": "uf-sps",
+    "gpus": 0,
+    "memory_gib": 3,
+    "partition": "hpg-turin",
+    "physical_single_socket_single_numa_cores": 2,
+    "shared_node": true,
+    "time_seconds": 360
+  },
+  "runtime": {
+    "numpy": "2.3.2",
+    "python": "3.13.5",
+    "torch": "2.8.0+cu128"
+  },
+  "x86_smoke_updates": 4
+}

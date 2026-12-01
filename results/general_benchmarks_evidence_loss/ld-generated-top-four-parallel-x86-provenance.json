@@ -1,0 +1,86 @@
+{
+  "evidence_scope": "Generated random bytes and public source. The archive contains aggregate timings, checks, and digests.",
+  "experiment": "kam-generated-parallel-top-four-x86-v1",
+  "generated_smoke": {
+    "generated_bytes_sha256": "d2a62587a80b3cc7e2893ec5e5666495b20733c507189a1b030e95572c46e8b2",
+    "hpg_operator_cases": 41,
+    "hpg_updates": 4,
+    "local_arm_operator_cases": 41,
+    "local_arm_updates": 76,
+    "seed": 186811
+  },
+  "prerecorded_index_control": {
+    "arm": "known_indices",
+    "canonical_hash_bytes": "contiguous little-endian int64",
+    "index_dtype": "int64",
+    "model_input_byte_shape": [
+      96,
+      129
+    ],
+    "ordered_top_four_ids_shape_per_seed": [
+      76,
+      1024,
+      4
+    ],
+    "raw_ids_shipped": false,
+    "routed_tokens_per_update": 1024,
+    "score_shape_per_update": [
+      1024,
+      64
+    ],
+    "scored_labels_per_update": 1024,
+    "timing_scope": "The control uses ordinary scores plus gather and its adjoint. At each update it uses ordered native IDs captured from the same seed and slot in the untimed audit.",
+    "treatment_gate": false
+  },
+  "raw_sha256": {
+    "arm-smoke.json": "15aeca2b6674cdf62ca6fb90d1e2dc4e6ca027592e3867bae2bb18676557fd62",
+    "manifest.json": "92f21dffe3b8b895b6751ad4e123c37640301b63519db9ae981b8a501a987045",
+    "scheduling.txt": "98955714d1e2d19c2d3b30720efd8f4ace4ceb4fd531299839e54717f07adc31",
+    "smoke.json": "d20855a12ac16eae630a62d8b8a7cc23d06bb6fdcb312f1e00cda40ecfcd495f",
+    "summary.json": "497f340e45ea554ddb8cdcdd3dff50f5d6d907df6fba3495de668e027c441acf",
+    "verification.json": "8bd9050e389adad4647ae17a2622102c3048ebdd3b4c38262397a7ee9d8f28c2"
+  },
+  "runtime": {
+    "compile_flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-pthread",
+      "-fno-fast-math",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-shared"
+    ],
+    "compiler": "c++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+    "fitted_cpu_model": "AMD EPYC 9655P 96-Core Processor",
+    "precisions": "CPU FP32 scores; same software and thread settings for all four arms",
+    "software": {
+      "numpy": "2.3.2",
+      "python": "3.13.5",
+      "torch": "2.8.0+cu128"
+    },
+    "two_physical_cores_one_socket_numa": true
+  },
+  "source_provenance": {
+    "candidate_proposal_sha256": "21e3050c1931e028b3056f02ae6fcd6e1553e784ab58ae0dcff8050a74d65b2c",
+    "independent_verifier_sha256": "eb7ded24bea030e948f7f1efdc5453cbaa1240b5dbb582ca0028483af9de606d",
+    "launch_source_lock": "scripts/replay_inputs/generated_top_four_parallel_x86/launch-sources.sha256",
+    "launch_source_lock_sha256": "16c75421766c9e3b640c6b5feafb44d476cfa5a17759d583f917e1ac4df45bb9",
+    "reference_contained_in_public_revision": "8a8556849c5ab2edd3789c9792c02b2cf25aa1d1",
+    "reference_manifest_sha256": "93b8be548bdd647c6a78d3840b1b9214b0e1681a1ea23e83197b6f778393ff15",
+    "reference_source_lock_sha256": "6f6537bdc5a45e8f97ec77a1a414a237af620cc8c5d517b882811fbbefeb35d7",
+    "registered_reference_files": 154
+  },
+  "timing_trials": {
+    "balanced_paired_blocks": 12,
+    "seeds": [
+      186817,
+      186827,
+      186833,
+      186853
+    ],
+    "timed_updates": 64,
+    "warmup_updates": 12
+  }
+}

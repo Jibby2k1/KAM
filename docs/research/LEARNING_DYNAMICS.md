@@ -72,6 +72,7 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD00-E012 | CPU fixtures and HPG 53641346 | Exact batched distinct counts reduced explicit L4 diagnostic time from 115.58 to 0.45 ms at 3,072 × four. |
 | LD00-E013 | CPU fixtures and HPG 53642247 | Grouped host transfers saved 7.8–10.0% of explicit L4 reporting time relative to the batched-count baseline. |
 | LD00-E014 | ARM64 and controlled AMD EPYC CPU replay | Guarded serial selection improved one-thread fits. At two threads on EPYC, the precomputed-index control cleared both timing gates and the serial selector missed. |
+| LD00-E015 | CPU-only HPG job 53644359 | The two-worker guard passed exact parity and reduced median step time in four seeds. One seed cleared the full speed gate. |
 | LD04-E001 | HPG 53579048 and 53579056 | Twelve complete traces. Continue to causal support and gate tests. |
 | LD02/LD06-E001 | HPG 53580807 and 53580808 | Complete. Turning off attention had a large effect and turning off memory missed the causal utility gate. |
 | LD07-E002 | HPG 53581517 and 53581518 | Completed. Early gradient access changed measured capability by less than the practical threshold. |
@@ -151,6 +152,9 @@ The [claim ledger](LEARNING_DYNAMICS_CLAIMS.md) records the registered decisions
 | LD06/LD12-E026 | MDN catalog source audit | The 122-release expansion cleared basic family counts. Coalescing shared upstream sources left too few independent components. Stopped before model fitting. |
 | LD12-E027 | Lean state-capacity analysis | Exact per-address recovery on independently varied revision masks implies an exponential number of distinguishable states. |
 | LD06/LD12-E028 | Signed Debian Snapshot source pilot | Exact same-query revision controls passed independent oracle checks. The narrow contrib panel had too few independent target families for fitting. |
+| LD12-E029 | Lean five-view scoring analysis | A constant old-value answer can score 60% per view. The corresponding joint bound is zero at a common seed and 0.864% with independent draws. |
+| LD06/LD12-E030 | Generated persistent revision fixtures | The exact and routed stores agree on all reads under a common bit budget. The first trainable byte-state MLP missed its fit-only correctness check. |
+| LD06/LD12-E031 | Signed Debian main source expansion | Registered source gates passed. A separate diagnostic retained 830 evaluation cases with mutually exclusive target and sham families. |
 | LD13-E005 | HPG 53596807 and 53596808 | Rank eight passed the full 8K quality margin on both corpora. |
 | LD13-E006 | HPG 53597714 and 53597715 | Both devices complete. Paired full-model prefill changed by under 0.1%. |
 | LD06-E008 | HPG 53599171 and 53599172 | Activation weighting helped prose and missed the paired Python quality gate. |
@@ -1265,6 +1269,12 @@ HiPerGator ran four fresh generated seeds on an AMD EPYC 9655P, with both physic
 
 At one thread the guarded selector saved **8.0–11.0%** across seeds. At two threads it was **0.2–5.8%** slower with the specialized path active throughout. The precomputed-index control saved **16.0–19.7%** at two threads and improved every paired block. It cleared both the per-seed jitter rule and the **5%** practical floor across all four seeds. This control measures the opportunity for a faster parallel selector by passing in the recorded native routes. [Frozen x86 protocol](../../results/general_benchmarks_evidence_loss/ld-generated-top-four-oracle-x86-manifest.json) · [Timing and exact parity](../../results/general_benchmarks_evidence_loss/ld-generated-top-four-oracle-x86-summary.json) · [Independent audit](../../results/general_benchmarks_evidence_loss/ld-generated-top-four-oracle-x86-verification.json) · [Both Slurm attempts](../../results/general_benchmarks_evidence_loss/ld-generated-top-four-oracle-x86-scheduling.txt)
 
+## LD00-E015 · Test two-worker guarded selection under a fixed CPU allocation
+
+Compare native top-four, the serial guard, a two-worker row-split guard, and recorded native indices on four new generated fits. HiPerGator task **53644359** completed in **32 s** on two distinct AMD EPYC 9655P cores in the same socket and NUMA domain. The guard passed **41** adversarial operator cases, **912** stepwise comparisons and **192** final model and optimizer comparisons bitwise. Each timed block used the same seed, observations, update schedule and ordered routes.
+
+Median step-time savings for the parallel guard were **4.57–8.87%** against native top-four and **6.09–8.44%** against the serial guard. **One of four** seeds cleared the full gate. The gate required at least nine of twelve positive paired blocks and median savings greater than twice the paired median absolute deviation against both baselines, with a **5%** floor against native. The recorded native-index control cleared its jitter rule on all four seeds and saved **17.47–21.27%**. This was a shared-node generated fit. [Frozen experiment](../../results/general_benchmarks_evidence_loss/ld-generated-top-four-parallel-x86-manifest.json) · [Paired timing and fidelity](../../results/general_benchmarks_evidence_loss/ld-generated-top-four-parallel-x86-summary.json) · [Independent audit](../../results/general_benchmarks_evidence_loss/ld-generated-top-four-parallel-x86-verification.json) · [Replay verifier](../../scripts/replay_kam_generated_top_four_parallel_x86.py)
+
 ## LD06-E010 · Test whether native text benefits from learned support assignment
 
 Train one common byte decoder per seed on a public TinyShakespeare snapshot and freeze it. Fit top-four KAM and a two-matrix SiLU MLP at the same residual site, with **6,145** learned parameters and **524,288** training-byte labels per branch. The split uses separate speaker groups and speech documents, with exact duplicate window exclusion. Five paired fits used the fixed final checkpoint. The development seal verified the intervention before opening the **20,480** test labels from **160** speeches and **28** speaker groups.
@@ -1316,3 +1326,29 @@ The `contrib` pilot used nine effective imports grouped in three separate time w
 Two parsers agreed on **6,073** exact package-version keys. The strict source join admitted **5,636**. Of **144** changed target address-block pairs, **34** had both a distinct unchanged alternate codename and a genuine same-block update to a disjoint source family. The early, middle and late groups contributed **0, 32 and 2** retained pairs. They came from only **four** coalesced target families and **two** publication blocks. No alternate-architecture control met the same conditions.
 
 An independent SQLite replay agreed on all **170** matched previous, current, sham, no-op and withheld views. Their visible inputs were byte-identical within each comparison. This establishes that the controls and version oracle work on the pilot. The sample size ended qualification before fitting. A prospective expansion to `main` uses additional publication blocks and retains the independent source-grouping requirement. [Authenticated pins and pilot results](../../results/general_benchmarks_evidence_loss/ld-debian-snapshot-revision-source-pilot.json)
+
+## LD12-E029 · Calibrate exact scoring on the five revision views
+
+The previous, sham and unchanged-write views accept the old value. The true edit accepts the revised value, and the withheld view accepts absence. The query and visible suffix are byte-identical. With this label pattern, a stateless old-value rule attains **60%** average per-view accuracy. A stateless decoder with the same random seed across views cannot get both the old and revised values correct.
+
+For independent draws from one stateless output distribution, the joint success probability is `pOld³ × pNew × pAbsent`. Lean proves the sharp bound **27/3125 = 0.864%**, achieved by allocating probabilities **3/5, 1/5 and 1/5**. With positive gold probabilities, mean negative log-likelihood across the five views is at least **0.95027 nats**. The product bound applies when the draws are independent and the decoder sees the same observable input and available side information. Joint exact accuracy and per-view metrics therefore test different properties. [Five-view scoring proof](RevisionFiveView.lean)
+
+The generated scorer reproduced the **60%** per-view and **zero** joint exact rates of a constant old-value baseline, the log-loss floor and the perfect typed oracle. It preserves infinite loss for an impossible gold. The fixture also rejects reuse of source groups across target and sham roles and shares positive multiplier draws across paired contrasts, with independent weights for seeds, source groups and publication blocks. [Generated scoring fixture](../../results/general_benchmarks_evidence_loss/ld-revision-five-view-metrics-fixture.json) · [Reproduction](../../scripts/audit_revision_five_view_metrics.py) · [Crossed-factor reweighting](https://arxiv.org/abs/1106.2125)
+
+## LD06/LD12-E030 · Verify an equal-budget generated revision comparison
+
+Give each arm **2,560 retained bits** and an **eight-byte** write ceiling per observation. Exact keyed lookup, hard radial and hard dot share one record store and payload readout. A local recurrent MLP consumes the same event bytes and stores its finite state under the same budget. On eight generated episodes the exact and routed stores agreed on **160** queries including **48** abstentions. The fixture checked **16** update-locality cases, eight matched payload swaps and exact MLP state reloads. Equal-norm keys gave the same ranked results for dot and radial. An unequal-norm case reproduced the radial result using scaled dot with the key-norm bias. [Generated smoke results](../../results/general_benchmarks_evidence_loss/ld-persistent-revision-generated-smoke.json) · [Fixture and initial comparison](../../scripts/replay_inputs/persistent_revision_generated/protocol.md)
+
+A fit-only engineering test matched the number of observations across all five views and trained the initial MLP for **96** updates on eight generated episodes. It produced **0/40** exact fit views. Presence accuracy was **32/40**, the score obtained by always reporting presence on these examples. The training and deployment paths agreed on the retained bytes. The learning baseline needs further calibration before the natural comparison. [Generated fit-only result](../../results/general_benchmarks_evidence_loss/ld-persistent-revision-mlp-fit-canary.json) · [Fit reproduction](../../scripts/replay_inputs/persistent_revision_generated/persistent_fit_smoke.py)
+
+## LD06/LD12-E031 · Qualify the signed Debian main archive for a follow-up study
+
+Authenticate **46** release envelopes from **23** effective imports. The **92** required indexes deduplicated to **58** verified objects totaling **618,626,900** compressed bytes. Independent exact version extraction agreed on **1,672,022** typed index keys and excluded **190** ambiguous records. The registered oracle and byte-equality checks passed for all **90,880** previous, revised, sham, unchanged-write and withheld views.
+
+| Source split | Matched addresses | Coalesced target groups | Publication blocks | Family-disjoint witnesses | Witness blocks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fit | 558 | 228 | 5 | 69 | 5 |
+| Development | 928 | 392 | 4 | 140 | 4 |
+| Evaluation | 16,690 | 4,574 | 11 | 830 | 9 |
+
+The registered source gates passed. The witness subset uses each coalesced source group once across target and sham roles and across all phases. The archive scope is `main`, `amd64`, and fixed package-version fields with a stable alternate codename control. Source qualification precedes model-input materialization, scope checks on all background records, and the development-only check of statistical power. [Authenticated source and witness receipts](../../results/general_benchmarks_evidence_loss/ld-debian-snapshot-main-source-expansion.json)

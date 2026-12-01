@@ -1,0 +1,105 @@
+{
+  "allocated_cpu_mask": null,
+  "binary_sha256": "4c911ec1a5d2a4978a3a28f43e266ab0ac8e084085a8a6b4d620003e5afeddba",
+  "completed_helper_calls": 115,
+  "direct": {
+    "cases": [
+      "finite_0",
+      "finite_1",
+      "finite_31",
+      "finite_255",
+      "finite_256",
+      "finite_257",
+      "finite_513",
+      "finite_1024",
+      "finite_2049",
+      "nonzero_storage_offset",
+      "negative_view",
+      "strided_columns",
+      "fp64",
+      "bf16",
+      "fp16",
+      "rank3",
+      "positive_dim",
+      "k_five",
+      "different_width",
+      "nonfinite_nan_2",
+      "nonfinite_inf_2",
+      "nonfinite_-inf_2",
+      "internal_tie_2",
+      "cutoff_tie_2",
+      "signed_zero_tie_2",
+      "nonfinite_nan_256",
+      "nonfinite_inf_256",
+      "nonfinite_-inf_256",
+      "internal_tie_256",
+      "cutoff_tie_256",
+      "signed_zero_tie_256",
+      "nonfinite_nan_512",
+      "nonfinite_inf_512",
+      "nonfinite_-inf_512",
+      "internal_tie_512",
+      "cutoff_tie_512",
+      "signed_zero_tie_512",
+      "first_failure_tie_before_nonfinite",
+      "first_failure_nonfinite_before_tie",
+      "ties_far_below_boundary",
+      "subnormal_scores"
+    ],
+    "direct_case_count": 41,
+    "strict_values_and_signed_zero_gradients": true,
+    "whole_batch_first_failing_shard_reason_preserved": true
+  },
+  "fixture_dispatch": {
+    "parallel": {
+      "layout fallback": 9,
+      "nonfinite fallback": 10,
+      "specialized": 12,
+      "tie fallback": 10
+    },
+    "serial": {
+      "layout fallback": 9,
+      "nonfinite fallback": 10,
+      "specialized": 12,
+      "tie fallback": 10
+    }
+  },
+  "frozen_reference_sources_sha256": {
+    "fit_engine.py": "9e8da13704f73e6e4200896151e06f5f34debe16cc293eff64043473f05cdb59",
+    "source/kam/memory/routers.py": "0310d5c59f79f23b1a33c71d2fcbe28d6eb887627d775c44dd750e05a2c92d9b",
+    "source/scripts/kam_guarded_top_four.cpp": "6973758c5caac5687beb9e0b148521d7f6fcc0de36941c936f844bbc0e851fd1",
+    "source/scripts/profile_kam_small_top_four.py": "dd0c3775a1139fd6c5a4833bf2727b4d9fa8db769c408dbbcf2873c4842e4465"
+  },
+  "guard_parallel_dispatch": {
+    "parallel_requested": 104,
+    "serial_for_small_input": 4
+  },
+  "interop": 1,
+  "machine": "arm64",
+  "matched_training": {
+    "branches": [
+      "native",
+      "serial",
+      "parallel",
+      "known_indices"
+    ],
+    "generated_bytes_sha256": "d2a62587a80b3cc7e2893ec5e5666495b20733c507189a1b030e95572c46e8b2",
+    "model_and_full_adam_state_exact_after_each_update": true,
+    "native_same_slot_indices_sha256": "1babe7d50b198099373350fcf85dbb99805757fd598526aa040adfe0686a0d39",
+    "same_slot_routes_scores_weights_logits_losses_and_gradients_exact": true,
+    "seed": 186811,
+    "updates": 76
+  },
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "protocol": "kam-generated-parallel-top-four-probe-v1",
+  "requested_cpu_affinity": -1,
+  "threads": 2,
+  "torch": "2.10.0",
+  "verified_caller_cpu": null,
+  "verified_helper_cpu": -1,
+  "worker_fixtures": {
+    "concurrent_callers_match_sequential_native_guard": true,
+    "concurrent_requests": 8,
+    "floating_environment_switch_fixture": "passed"
+  }
+}

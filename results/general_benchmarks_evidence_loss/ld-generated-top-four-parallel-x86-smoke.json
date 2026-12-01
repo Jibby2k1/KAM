@@ -1,0 +1,144 @@
+{
+  "all_seed_registered_speed_gate": null,
+  "compiler": "c++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+  "direct_fixture": {
+    "cases": [
+      "finite_0",
+      "finite_1",
+      "finite_31",
+      "finite_255",
+      "finite_256",
+      "finite_257",
+      "finite_513",
+      "finite_1024",
+      "finite_2049",
+      "nonzero_storage_offset",
+      "negative_view",
+      "strided_columns",
+      "fp64",
+      "bf16",
+      "fp16",
+      "rank3",
+      "positive_dim",
+      "k_five",
+      "different_width",
+      "nonfinite_nan_2",
+      "nonfinite_inf_2",
+      "nonfinite_-inf_2",
+      "internal_tie_2",
+      "cutoff_tie_2",
+      "signed_zero_tie_2",
+      "nonfinite_nan_256",
+      "nonfinite_inf_256",
+      "nonfinite_-inf_256",
+      "internal_tie_256",
+      "cutoff_tie_256",
+      "signed_zero_tie_256",
+      "nonfinite_nan_512",
+      "nonfinite_inf_512",
+      "nonfinite_-inf_512",
+      "internal_tie_512",
+      "cutoff_tie_512",
+      "signed_zero_tie_512",
+      "first_failure_tie_before_nonfinite",
+      "first_failure_nonfinite_before_tie",
+      "ties_far_below_boundary",
+      "subnormal_scores"
+    ],
+    "direct_case_count": 41,
+    "strict_values_and_signed_zero_gradients": true,
+    "whole_batch_first_failing_shard_reason_preserved": true
+  },
+  "linux_caller_cpu": 0,
+  "linux_helper_cpu": 1,
+  "local_fit_fixture": {
+    "branches": [
+      "native",
+      "serial",
+      "parallel",
+      "known_indices"
+    ],
+    "generated_bytes_sha256": "d2a62587a80b3cc7e2893ec5e5666495b20733c507189a1b030e95572c46e8b2",
+    "model_and_full_adam_state_exact_after_each_update": true,
+    "native_same_slot_indices_sha256": "e009e22367db56a16f0decce259359a80053d0ece5c333fd935007ff765dfa21",
+    "same_slot_routes_scores_weights_logits_losses_and_gradients_exact": true,
+    "seed": 186811,
+    "updates": 4
+  },
+  "manifest_sha256": "92f21dffe3b8b895b6751ad4e123c37640301b63519db9ae981b8a501a987045",
+  "mode": "smoke",
+  "placement": {
+    "checks": {
+      "linux_x86_64": true,
+      "registered_amd_model": false,
+      "same_numa": true,
+      "same_socket": true,
+      "two_allocated_cpus": true,
+      "two_distinct_physical_cores": true
+    },
+    "cpu_mask": [
+      0,
+      1
+    ],
+    "cpu_model": "AMD EPYC 75F3 32-Core Processor",
+    "cpu_topology": [
+      {
+        "core": 0,
+        "cpu": 0,
+        "numa": [
+          0
+        ],
+        "smt_siblings": "0",
+        "socket": 0
+      },
+      {
+        "core": 1,
+        "cpu": 1,
+        "numa": [
+          0
+        ],
+        "smt_siblings": "1",
+        "socket": 0
+      }
+    ],
+    "mode": "smoke",
+    "node": "login11.ufhpc",
+    "slurm_job_id": null,
+    "stage": "before_import"
+  },
+  "protocol": "kam-generated-parallel-top-four-x86-v1",
+  "rows": null,
+  "runtime": {
+    "numpy": "2.3.2",
+    "python": "3.13.5",
+    "torch": "2.8.0+cu128"
+  },
+  "selector_binary_sha256": "e4f905c06dcc788449bd4a0ba4932f07db644aa17ef969930fce2da14edb1c88",
+  "selector_helper_completions": 43,
+  "thread_masks": [
+    {
+      "cpus": [
+        0
+      ],
+      "thread_count": 1
+    },
+    {
+      "cpus": [
+        0,
+        1
+      ],
+      "thread_count": 2
+    },
+    {
+      "cpus": [
+        1
+      ],
+      "thread_count": 1
+    }
+  ],
+  "worker_fixtures": {
+    "concurrent_callers_match_sequential_native_guard": true,
+    "concurrent_requests": 8,
+    "floating_environment_switch_fixture": "passed"
+  }
+}
