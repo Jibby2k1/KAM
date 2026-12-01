@@ -44,7 +44,7 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD01 | Four-skill acquisition test complete | Learned-bank association missed the transfer gate. All four decoders learned short delayed copy and lost it under a longer context. |
 | LD02 | Stationary panel complete, four-skill causal replay queued | The stationary representation expansion was shared. The new fits supply held-out label probes and norm-matched subspace interventions. |
 | LD03 | Coverage and reversal controls complete | Broader unordered-pair coverage restored delayed generalization. Reversal exposure improved reliability at high coverage. |
-| LD04 | Conditional length transfer passed | Randomized training origins improved transfer. Moving only the position origin recovered exact-count behavior at 256 for both readers. |
+| LD04 | Two position-only transfer rescues passed | Aligning phase restored Markov count behavior and delayed copy. A matched mixed-skill positional refit tests prospective transfer. |
 | LD05 | Span audit complete | The optimal rank-three reference retains 74–94% of linear-map energy. The active KAM value span retains 15–23%. The learning trajectory remains open. |
 | LD06 | Rank and causal checks complete | A matched local linear map recovered the diagnostic gap. Rank eight passed the 512-token loss guardrail. |
 | LD07 | First intervention complete | Open and centered gates restored first-step learning. Neither reached the matched proficiency threshold. |
@@ -64,6 +64,9 @@ The primary comparison is K1 versus T1 on mean predictive KL from the true-prior
 | LD04-E002 | HPG 53582093 and 53582094 | Completed. Count response fell outside the training context window. |
 | LD01/LD06-E002 | HPG 53582769, 53582770 and 53582771 | Complete. Both readers gained proficiency. Dot improved more on each of the three held-out streams. |
 | LD01-E003 | HPG 53614341 | All 12 fits complete. Learned-bank association missed the 80-token transfer gate. |
+| LD04/LD11-E002 | HPG 53616088 | Aligning absolute phase restored delayed copy without changing the 80-token history. |
+| LD04/LD11-E003 | HPG 53616463 | Fresh positional refit and reference evaluation queued. |
+| LD02-E002 | HPG 53616038 | Fit-matched hidden state and causal subspace replays in progress. |
 | LD04-E003 | HPG 53583373 and 53583374 | Complete. Both readers improved from exact posterior training and missed the 128-token advancement gate. |
 | LD08-E001 | HPG 53583941 and 53583942 | Complete. The held-out Fisher sensitivity comparison passed. |
 | LD06-E003 | HPG 53584418 and 53584419 | Complete. Last-layer reassignment missed the practical gate. Early layers were more sensitive. |
@@ -701,6 +704,33 @@ The learned bank's primary difference from the widened feed-forward control was 
 
 Evaluate all twelve fixed final checkpoints on the identical held-out delayed-copy rows. Reproduce the earlier native predictions at 48 and 80 tokens. At width 80, move all absolute position coordinates back by 32 so the query and correct input token have their training-range phases. At width 48, move the same input up by 32 as a reverse intervention. A separate control keeps the original task marker plus 47 suffix tokens. Assert with the deterministic oracle that every retained case has the same source token and target after shortening. Report exact accuracy, NLL and paired bootstrap intervals. [Position-only runner](../../scripts/audit_kam_mixed_copy_positions.py) · HPG job 53616088.
 
+Holding all 80 input tokens fixed and aligning only their absolute phases lifted the learned bank from **10.55% to 98.57%** exact copy and the widened control from **10.16% to 99.48%**. The paired gains were **88.02** points with interval **85.42–90.56**, and **89.32** points with interval **86.78–91.80**, respectively. The fixed bank and shared decoder also gained **87.04** and **79.95** points. Moving the original 48-token inputs forward by 32 reversed the gains across every architecture. With the task marker retained, the 48-token tail control also reached **99.15–99.93%**. All native predictions matched the original measured rows. The failure depends on absolute phase even when the entire causal history and exact target are held fixed. [Paired position results](../../results/general_benchmarks_evidence_loss/ld-mixed-copy-phase-summary.json) · [L4 accounting](../../results/general_benchmarks_evidence_loss/ld-mixed-copy-phase-scheduling.txt)
+
 ## LD02-E002 · Trace and intervene on the four-skill representations
 
 Tap the last query position after attention, after the feed-forward block and after memory in both layers. Replay six locked ages from initialization through 4,096 updates on all four architectures. Measure covariance effective rank, participation ratio, covariance spectrum, linear CKA to the initialized state and the top-eight subspace overlap. Fit fixed-penalty linear probes on the independent validation rows and test on 512 separate rows per skill. The transition probe targets the exact posterior. At the final checkpoint, remove the rank-seven output probe subspace and compare with a random seven-dimensional intervention at the same L2 displacement on every input. Record the paired difference in token loss and the original prediction parity. The recovery run uses the same forward mode and log-softmax as the fit receipts, after the initial audit detected a near-tie mismatch. [Replay and matched subspaces](../../scripts/analyze_kam_mixed_representations.py) · [Pairing and causal summaries](../../scripts/summarize_kam_mixed_representations.py) · HPG job 53616038.
+
+## LD04/LD11-E003 · Compare positional refits on freshly generated longer prompts
+
+Refit the widened control and learned bank with random absolute translations per training batch or with rotary query and key phases. Reuse the pinned original absolute checkpoints because they received the identical example order, labels and update count. Evaluate all three modes on a newly generated 512-episode panel per skill at **48, 80 and 112 tokens**. Require at least **20 points** of improved exact delayed copy at width 80 with a positive paired lower bound, and a paired lower bound of at least **−2 points** at width 48. Measure association, composition and Markov prediction as secondary outcomes. Check logits under a common translation in each fitted rotary model. The exact rotary identity holds for the real-arithmetic Q/K score. Measure finite-precision error independently in the fitted network. [Fresh experiment manifest](../../results/general_benchmarks_evidence_loss/ld-mixed-position-training-manifest.json) · [Matched training](../../scripts/kam_mixed_position_training.py) · [Paired scorer](../../scripts/summarize_kam_mixed_position_training.py) · [Rotation identity](LearningDynamics.lean)
+
+## Remaining evidence by work package
+
+| ID | Evidence still needed for the broader claim |
+|---|---|
+| LD00 | Separate equal-FLOP and equal-token controls. Add product-key and sparse MLP comparators before claims specific to persistent routing. |
+| LD01 | Extend the transition, copy, association and composition battery with a hidden-regime and a regression task. Confirm acquisition against a separate compute budget. |
+| LD02 | Finish the mixed-skill spectral and causal replay. Confirm any architecture-specific subspace effect at another width or on natural data. |
+| LD03 | Resolve the effect of additional scale or optimization at fixed modular pair coverage. Existing coverage results apply to the tested modular task. |
+| LD04 | Read the prospective positional refits at 48, 80 and 112. Check whether any improvement is shared across readers and survives fresh data. |
+| LD05 | Cross Q/K normalization, nonlinear maps and kernel temperature in a matched memory head. Measure Jacobian spectra and intervene on the learned nonlinear directions. |
+| LD06 | Extend task-conditional usage and causal deletion to the new four-skill checkpoints. Test support count and selection width at matched compute. |
+| LD07 | Compare a dense-to-sparse schedule and a memory-specific step size with the existing controlled gate initializations. |
+| LD08 | Extend the validated local Fisher experiment to query geometry and the new skill bank. Relate directional changes to independently measured behavior. |
+| LD09 | Run sequential task order and replay controls. Estimate realized forgetting with optimizer-state clones alongside the existing one-step effects. |
+| LD10 | Compare optimizers at fixed tuning effort and validate routing-sensitive curvature across the new checkpoints. |
+| LD11 | Vary the order of the same four-skill training multiset. Keep exposure and objective fixed while testing order, interference and transfer. |
+| LD12 | Confirm semantic rejection with stronger qualifier-aware baselines or abstention labels. Extend conditional resets to different drift rates and compare an independent change detector. |
+| LD13 | Assemble a claim table with decision thresholds, seed sensitivity, raw reproductions and independent confirmations. Keep explanatory diagnoses separate from standard benchmark claims. |
+
+The next experiments with already saved checkpoints are the mixed-skill causal audit and the positional refit comparison. Then reuse the four-skill streams for matched query geometry and task-order studies. The typed archive executor remains the reference for supplied addresses. Alias tests should improve the knownness decision before spending more compute on radial versus dot reranking.
