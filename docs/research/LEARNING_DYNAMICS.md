@@ -3623,3 +3623,7 @@ The two registered mask-preserving scouts replay every archived score and staged
 ## LD07/LD10-E409 · Audit the moments required by moving affine head coordinates
 
 Lean verifies that a fixed shift of an affine center transports the first, squared and mixed gradient moments, including composition and compatibility with EMA updates. Diagonal moments alone are insufficient: histories with the same means and diagonal squared moments can produce shifted seconds of zero and four. [Proof and 1,348 exact replays](../../scripts/replay_inputs/affine_moment_transport_lean/README.md)
+
+## LD02/LD04/LD06-E394 · Verify the alias basis and key-only control assumptions
+
+Lean verifies seven statements for the finite-real cross moment and the identical-input limit. Under a nonzero scalar-identity canonical signed cross moment, orthogonal basis maps allow recovery of the canonical cross dot products. Two dictionaries with identical key-only observations and distinct target keys permit at most one correct deterministic prediction. The generated exact fixture checks all 180 distinct-target and prediction combinations. The proofs specify the premises and were checked independently of the frozen reader assessment. [Exact proofs and fixture](../../scripts/replay_inputs/alias_metric_basis_lean/README.md)
