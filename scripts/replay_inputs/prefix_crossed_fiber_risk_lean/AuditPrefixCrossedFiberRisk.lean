@@ -1,0 +1,23 @@
+import PrefixCrossedFiberRisk
+
+#print axioms KAM.PrefixCrossedFiberRisk.weighted_odd_sum_zero
+#print axioms KAM.PrefixCrossedFiberRisk.adaptive_risk_decomposition
+#print axioms KAM.PrefixCrossedFiberRisk.no_adaptive_gain
+#print axioms KAM.PrefixCrossedFiberRisk.fiber_weight_preserved
+#print axioms KAM.PrefixCrossedFiberRisk.weighted_fiber_signal_centered
+#print axioms KAM.PrefixCrossedFiberRisk.conditional_risk_decomposition
+#print axioms KAM.PrefixCrossedFiberRisk.polarity_not
+#print axioms KAM.PrefixCrossedFiberRisk.polarity_mul_sq
+#print axioms KAM.PrefixCrossedFiberRisk.conditional_signed_amplitude_risk
+#print axioms KAM.PrefixCrossedFiberRisk.conditional_known_amplitude_risk
+#print axioms KAM.PrefixCrossedFiberRisk.known_amplitude_optimum_iff_zero
+#print axioms KAM.PrefixCrossedFiberRisk.twist_involutive
+#print axioms KAM.PrefixCrossedFiberRisk.twist_no_fixed_point
+#print axioms KAM.PrefixCrossedFiberRisk.twist_first_product
+#print axioms KAM.PrefixCrossedFiberRisk.twist_second_product
+#print axioms KAM.PrefixCrossedFiberRisk.twist_preserves_crossed_and_first_raw
+#print axioms KAM.PrefixCrossedFiberRisk.twist_preserves_permitted_history
+#print axioms KAM.PrefixCrossedFiberRisk.exact_history_adaptive_risk_of_crossed_cues
+#print axioms KAM.PrefixCrossedFiberRisk.current_response_leak_breaks_invariance
+#print axioms KAM.PrefixCrossedFiberRisk.constant_history_risk_witness
+#print axioms KAM.PrefixCrossedFiberRisk.leaked_current_response_attains_strictly_lower_risk

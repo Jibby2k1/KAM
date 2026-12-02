@@ -3361,3 +3361,7 @@ There are **6,894** official development questions and **5,566** after the froze
 ## LD00/LD10/LD13-E318 · Replicate detached optimizer clocks and check CUDA graph observability
 
 The exact detached optimizer comparison reproduces savings of **11.75–16.48%** versus stable KAM on L4 and **23.51–27.91%** on RTX PRO 6000. All four device-seed pairs pass exactness. Both profiling canaries link eight launch pairs and expose zero source node IDs and zero linked staging copies in the known two-grid fixture. RTX short-clock ratios also cross the 5% perturbation limit at width 48. Keep the clean clocks and close the original per-family attribution path. [Matched clocks and scope stop](../../scripts/replay_inputs/expert_cross_device_observability/README.md)
+
+## LD01/LD04/LD12-E073 · Verify the crossed-control risk for arbitrary prefix predictors
+
+Pair each possible current target with its negation while preserving the entire visible history, both crossed cue products, and the source weights. The cross term cancels for any fitted predictor based on those inputs. Conditional squared risk is the target's second moment plus squared prediction. The current-response witness breaks the pairing and lowers risk from 4 to 0. The result assumes the stated information restriction, while the trained compact encoder receives all four raw bits. [Lean proof and exact independent fixture](../../scripts/replay_inputs/prefix_crossed_fiber_risk_lean/README.md)
