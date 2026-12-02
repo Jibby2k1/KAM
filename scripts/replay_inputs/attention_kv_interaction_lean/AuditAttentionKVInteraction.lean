@@ -1,0 +1,11 @@
+import AttentionKVInteraction
+
+#print axioms KAM.AttentionKVInteraction.value_edit
+#print axioms KAM.AttentionKVInteraction.key_edit
+#print axioms KAM.AttentionKVInteraction.interaction_exact
+#print axioms KAM.AttentionKVInteraction.interaction_localizes
+#print axioms KAM.AttentionKVInteraction.unchanged_weights_on_edited_slots
+#print axioms KAM.AttentionKVInteraction.constant_dose_on_edited_slots
+#print axioms KAM.AttentionKVInteraction.uniform_shift_has_no_interaction
+#print axioms KAM.AttentionKVInteraction.scalar_readout_bound
+#print axioms KAM.AttentionKVInteraction.equal_dose_distinct_interactions

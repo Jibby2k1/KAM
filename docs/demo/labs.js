@@ -254,6 +254,30 @@ function initBlend(gap) {
   render();
 }
 
+function initKeyValueInteraction(lab) {
+  const slot = lab.querySelector('#kv-edited-slot');
+  const originalRead = lab.querySelector('#kv-original-weights-read');
+  const editedRead = lab.querySelector('#kv-edited-weights-read');
+  const originalEffect = lab.querySelector('#kv-original-weights-effect');
+  const editedEffect = lab.querySelector('#kv-edited-weights-effect');
+  const result = lab.querySelector('#kv-interaction-result');
+  const signed = number => number < 0 ? `−${Math.abs(number)}` : `+${number}`;
+
+  function render() {
+    const first = [1, 2][Number(slot.value)];
+    const second = [2, 1][Number(slot.value)];
+    originalRead.textContent = first;
+    editedRead.textContent = second;
+    originalEffect.textContent = signed(first);
+    editedEffect.textContent = signed(second);
+    result.textContent = `Interaction = ${second} − ${first} = ${signed(second - first)}.`;
+  }
+
+  slot.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
 function initSupports(context) {
   function render() {
     const delta = Number(context.value);
@@ -682,6 +706,8 @@ const arrivalLab = document.getElementById('arrival-lab');
 if (arrivalLab) initArrivalLab(arrivalLab);
 const gap = document.getElementById('score-gap');
 if (gap) initBlend(gap);
+const keyValueLab = document.getElementById('key-value-interaction-lab');
+if (keyValueLab) initKeyValueInteraction(keyValueLab);
 const context = document.getElementById('context-delta');
 if (context) initSupports(context);
 const cohort = document.getElementById('cohort');

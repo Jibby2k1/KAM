@@ -74,6 +74,30 @@
         <p>A tie sets Δ to zero, so each weight is ½ and the average is 15 degrees. If you double both scores while the first score is higher, the gap doubles and the read moves toward 10 degrees.</p>
       </details>
     </section>
+    <section id="key-value-interaction">
+      <h2>When a key edit changes what a value edit does</h2>
+      <p>Start with two weights, ⅓ and ⅔, and set both values to zero. A key edit shifts the weights to ⅔ and ⅓. A value edit adds 3 at one position. Apply the edits separately and together to see whether either edit changes the effect of the other.</p>
+      <div class="lab" id="key-value-interaction-lab" hidden>
+        <label class="control" for="kv-edited-slot">Position receiving the value increment
+          <select id="kv-edited-slot">
+            <option value="0">First position</option>
+            <option value="1">Second position</option>
+          </select>
+        </label>
+        <table>
+          <caption>Immediate attention read</caption>
+          <thead><tr><th scope="col">Weights</th><th scope="col">Original values</th><th scope="col">Edited values</th><th scope="col">Value edit effect</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original (⅓, ⅔)</th><td>0</td><td id="kv-original-weights-read">1</td><td id="kv-original-weights-effect">+1</td></tr>
+            <tr><th scope="row">Key edit (⅔, ⅓)</th><td>0</td><td id="kv-edited-weights-read">2</td><td id="kv-edited-weights-effect">+2</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="kv-interaction-result" role="status">Interaction = 2 − 1 = +1.</p>
+      </div>
+      <p>The same value increment produces a different effect because the key edit changes its coefficient. Subtract the effect under the original weights from the effect under the edited weights.</p>
+      <div class="equation"><span>Interaction = ∑<sub>j</sub> (<var>w</var><sub>edited,j</sub> − <var>w</var><sub>original,j</sub>)(<var>v</var><sub>edited,j</sub> − <var>v</var><sub>original,j</sub>)</span></div>
+      <p>Only the edited value positions contribute. A uniform increment across all positions gives zero interaction because both weight vectors sum to one. This is an identity for the immediate attention read at a fixed incoming state. The effect on a later token prediction also depends on the layers that process that read. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/attention_kv_interaction_lean">Lean proof and exact rational replay</a></p>
+    </section>
     <section id="alias-ranking">
       <h2>Find the address behind an alias</h2>
       <p>Two records contain values at fixed positions. A separate legend says that Cedar names the first record and Ash names the second. The query asks for Cedar. If you swap the two names in the legend, the correct record changes while the query row, record tokens and their positions keep the same local inputs.</p>
@@ -175,6 +199,7 @@
       <strong>On this page</strong>
       <a href="#derive">Derive the read by hand</a>
       <a href="#weight-lab">Blend two readings</a>
+      <a href="#key-value-interaction">Interact with keys and values</a>
       <a href="#alias-ranking">Find the address behind an alias</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
