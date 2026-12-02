@@ -1,0 +1,7 @@
+import CenterResidualMargin
+
+#print axioms KAM.CenterResidualMargin.minimum_with_residual
+#print axioms KAM.CenterResidualMargin.midpoint_estimate_formula
+#print axioms KAM.CenterResidualMargin.strict_iff_residual_below_direction
+#print axioms KAM.CenterResidualMargin.nonpositive_direction_unrepairable
+#print axioms KAM.CenterResidualMargin.uniform_lower_margin

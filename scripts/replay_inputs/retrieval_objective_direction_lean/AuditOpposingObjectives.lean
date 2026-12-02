@@ -1,0 +1,24 @@
+import OpposingObjectives
+
+#print axioms KAM.OpposingObjectives.positive_means_exact
+#print axioms KAM.OpposingObjectives.exclusive_gap_sum_exact
+#print axioms KAM.OpposingObjectives.exclusive_gap_index_exact
+#print axioms KAM.OpposingObjectives.exclusive_half_pooled_margin
+#print axioms KAM.OpposingObjectives.common_gold_weight_tilt
+#print axioms KAM.OpposingObjectives.exclusive_positive_means_zero_slope
+#print axioms KAM.OpposingObjectives.strict_twin_iff_positive
+#print axioms KAM.OpposingObjectives.no_both_complete_at_five
+#print axioms KAM.OpposingObjectives.part_has_derivative
+#print axioms KAM.OpposingObjectives.part_slope_monotone
+#print axioms KAM.OpposingObjectives.auxiliary_is_softplus_average
+#print axioms KAM.OpposingObjectives.ordinary_has_derivative
+#print axioms KAM.OpposingObjectives.auxiliary_has_derivative
+#print axioms KAM.OpposingObjectives.ordinary_derivative_at_zero
+#print axioms KAM.OpposingObjectives.auxiliary_derivative_at_zero
+#print axioms KAM.OpposingObjectives.objective_has_derivative
+#print axioms KAM.OpposingObjectives.objective_derivative_at_zero
+#print axioms KAM.OpposingObjectives.objective_slope_strictly_increasing
+#print axioms KAM.OpposingObjectives.unique_stationary_point
+#print axioms KAM.OpposingObjectives.stationary_is_strict_global_minimum
+#print axioms KAM.OpposingObjectives.aligned_threshold_exact
+#print axioms KAM.OpposingObjectives.swapped_stationary_is_negative

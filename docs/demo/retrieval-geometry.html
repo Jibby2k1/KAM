@@ -93,6 +93,15 @@
       <p>The inference features can identify the right key once the scoring rule is known. The training comparisons in this example cannot tell which scoring rule generated them. Observing both types in both roles is insufficient if the pairings never cross. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md#4-what-does-the-training-exposure-determine">Study design and interpretation</a></p>
       <p>In a generated study, both training conditions showed each query and key the same number of times. When the fit included all four type pairings, a rank-three scorer got <strong>98.02%</strong> of held cross-type pairs right in both display orders. With diagonal-only pairings it got <strong>50.00%</strong> across the two indistinguishable worlds. The test uses unseen pairings of familiar items. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_pair_coverage/CPU_RESULT.md">Five-seed comparison and exact audits</a></p>
     </section>
+    <section id="objective" aria-labelledby="objective-heading">
+      <h2 id="objective-heading">Can a well-fit loss choose the wrong key?</h2>
+      <p>Take six keys (2, 1, 0, −1, −2, −33). Question A scores each key as <var>wk</var> and needs {2, 1, −33}. Question B scores each key as −<var>wk</var> and needs {0, −1, −2, −33}. The two exclusive rankings both succeed exactly when <var>w</var> is positive.</p>
+      <details>
+        <summary>Work out the training slope</summary>
+        <p>At <var>w</var> = 0, both softmax distributions are uniform, so the two normalization slopes cancel. Subtract each gold set’s average score. Their mean key values are −10 and −9, giving ordinary loss slope (−9 − (−10))/2 = ½. The shared gold key contributes one third of the first mean and one quarter of the second.</p>
+        <p>Adding a directional term with weight λ changes the slope at zero to ½ − 5λ/4. Positive ridge makes that slope increase with <var>w</var>. Its zero moves to positive <var>w</var> when λ exceeds 2/5, so both exclusive rankings become correct. The shared key is still last for one question, and a five-slot list misses it. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_objective_direction_lean/README.md">Checked derivative and exact threshold</a></p>
+      </details>
+    </section>
     <section id="signs" aria-labelledby="signs-heading">
       <h2 id="signs-heading">Full rank can leave a ranking open</h2>
       <p>Work in two coordinates. Training on the positive comparisons (1, 0) and (0, 1) tells you that both weights are positive. The training features span the plane. Which key wins on the held comparison (1, −1)?</p>
@@ -154,6 +163,7 @@
         <p id="retrieval-bias-summary" class="choice" aria-live="polite">The strict pair fails. The sum is +2. Offset +2 gives the best minimum margin of +1.</p>
       </div>
       <p>With more evidence rows, subtract each key’s average score across the two questions. This balances both margins at once for every exclusive comparison. The smallest gap in the difference between the question scores sets the best minimum margin. This audit needs both questions. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_twin_shared_bias_lean/README.md">Checked max–min proof</a></p>
+      <p>Suppose a single-query system estimates the common score. The smaller adjusted margin equals the ideal half-gap minus the absolute difference between its estimation errors on rows x and y. With ideal margin 1 and errors +0.4 and −0.4, both rankings remain strict with minimum margin 0.2. Errors +0.5 and −0.5 force a tie on one question. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_twin_bias_error_lean/README.md">Checked error bound</a></p>
       <figure>
         <img src="media/mashqa-shared-bias.png" width="1962" height="882" loading="lazy" style="width:100%;height:auto" alt="On 411 held MASH-QA evidence pairs, the paired midpoint raises strict ranking from 11.58 to 54.06 percent for rank 16 and from 7.06 to 51.34 percent for the hybrid. Wrong direction remains in 45.94 percent of the learned trials.">
         <figcaption>The learned scorer’s original strict gain over hybrid is +4.53 points, below the preset +5-point threshold. The midpoint chart uses both questions to distinguish repairable common preferences from scores with the wrong direction. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_paired_midpoint/README.md">Exact diagnostics and separate verification</a></figcaption>
@@ -224,6 +234,7 @@
       <a href="#coverage">Risk and coverage</a>
       <a href="#score">Score comparisons</a>
       <a href="#training">Training pair coverage</a>
+      <a href="#objective">Training loss and ranking</a>
       <a href="#signs">What signs determine</a>
       <a href="#design">Choosing training pairs</a>
       <a href="#direction">Precision in a direction</a>
