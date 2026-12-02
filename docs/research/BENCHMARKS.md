@@ -840,6 +840,8 @@ On two separate 384-episode generated tapes, calibration selects infinite ridge 
 
 Full-optimizer L4 timing preserves exact K1 state for both route-packing strategies. Tiled packing saves **5.65–10.28%** against stable int64. Indexed terminal-position selection saves **6.29–10.38%** against stable int64 and **2.25–4.27%** against the last-bank zero sentinel. Neither meets its complete speed gate, and both remain slower than widened dot. [Tiled full graph](../../scripts/replay_inputs/expert_tiled_optimizer_graph/README.md) · [Indexed terminal graph](../../scripts/replay_inputs/expert_terminal_position_graph/README.md)
 
+Composing tiled earlier routing with the indexed final bank saves **13.71–16.64%** against stable int64 and **41.26–50.40%** against stock KAM. It preserves every audited optimizer bit. At width 80, the composition improves over indexing alone by **3.36–3.49%**, below the registered 5% floor. The full update takes **21.2–24.3%** more time than widened dot across both widths and seeds. [Paired clocks, p95, memory and exactness](../../scripts/replay_inputs/expert_combined_optimizer_graph/README.md)
+
 ### Official SciFact rationale metrics
 
 Use the same BM25 sentence selector for each frozen reader on the full 300-claim official development set and the historical fused top-four abstract pool. KAM and dot average three matched checkpoints. The original author grader and an independent implementation agree on all 168 metrics across both selectors and all readers. [All P/R/F1 rows, paired intervals and replay](../../scripts/replay_inputs/scifact_standard_rationale/README.md)

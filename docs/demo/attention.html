@@ -117,6 +117,15 @@
       </div>
       <p>The tested backward kernel groups contributions by expert and keeps their original order within each group. It can load several contributions together and hold each running sum in a register without changing the sequence of additions. On generated training runs this preserves every tested gradient and optimizer bit, while cutting update wall time by 34–44% on L4 and 38–52% on RTX PRO 6000. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/expert_fixed_order_backward">Exactness tests and timing on both GPUs</a></p>
     </section>
+    <section id="terminal-loss-gradient">
+      <h2>Find which token rows the loss can reach</h2>
+      <p>Take two final-bank outputs, <var>v</var><sub>1</sub> and <var>v</var><sub>2</sub>. The remaining layers act independently on each row, and we score only the second row. In the simplest case, the loss is (<var>v</var><sub>2</sub> − <var>y</var>)². Changing <var>v</var><sub>1</sub> leaves this expression constant, so its derivative with respect to <var>v</var><sub>1</sub> is zero. Lean checks this argument for arbitrary rowwise maps and any set of scored rows. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/expert_terminal_dependency_lean">Exact dependency proof</a></p>
+      <p>Earlier in the model, a layer may combine rows. If <var>v</var><sub>2</sub> = <var>u</var><sub>1</sub> + <var>u</var><sub>2</sub>, the derivative with respect to <var>u</var><sub>1</sub> is 2(<var>u</var><sub>1</sub> + <var>u</var><sub>2</sub> − <var>y</var>). With <var>u</var><sub>1</sub> = 1, <var>u</var><sub>2</sub> = 2, and <var>y</var> = 2 it equals 2. The final bank can skip the first row in this example while the earlier bank still needs its contribution.</p>
+      <figure>
+        <a href="media/exact-optimizer-timing.png"><img src="media/exact-optimizer-timing.png" width="1944" height="864" loading="lazy" alt="Full optimizer wall time on L4. Combining tiled routing with indexed final-position gradients lowers average seed medians from 1.93 to 1.62 milliseconds at 48 tokens and from 2.66 to 2.29 at 80. Widened dot takes 1.31 and 1.89 milliseconds."></a>
+        <figcaption>For the tested one-target loss, the composed KAM path retains every audited optimizer bit and saves 14–17% versus the stable ordered version. It takes 21–24% more wall time than widened dot across the two measured widths. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/expert_combined_optimizer_graph">Matched timing, exactness and resource checks</a></figcaption>
+      </figure>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="./">← Start here</a><a rel="next" href="radial.html">Learning a distance →</a></nav>
     </footer>
@@ -128,6 +137,7 @@
       <a href="#weight-lab">Blend two readings</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
+      <a href="#terminal-loss-gradient">Trace the terminal loss</a>
     </nav>
   </aside>
 </div>

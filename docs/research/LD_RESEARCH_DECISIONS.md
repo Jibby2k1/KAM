@@ -2,6 +2,15 @@
 
 The tested KAM variants show different results across evaluation tasks and operating conditions. The main architecture question is whether a learned reader can identify the relevant interaction in genuinely new inputs and then use it at a cost that compares favorably with strong conventional attention. Keep representation, acquisition, evidence selection and implementation cost measurable on the same path. [Matched benchmark scorecard](BENCHMARKS.md#matched-llama-3-benchmark-results) · [Work-package ledger](LEARNING_DYNAMICS_CLAIMS.md)
 
+## December 2 decisions
+
+| Finding | Research decision |
+| --- | --- |
+| Finite causal ridge improves with exact signed teacher features and calibration disables it on both frozen learned bases. Orthogonal re-expression plus the teacher prior does little. [E303 diagnostic](../../scripts/replay_inputs/frozen_prefix_ridge_diagnostic/README.md) | Check supervised decoding in the compact and pre-head states on probe-unseen scalar directions before widening the online update. Keep the two original generated held roles sealed. |
+| Exact composition reduces full-optimizer wall time on L4 and still takes **21–24%** more time than widened dot. [E306 paired timing](../../scripts/replay_inputs/expert_combined_optimizer_graph/README.md) | Replicate the measured objective and shapes on independent GPU hardware. Check workload coverage before applying final-position indexing elsewhere. [Exact dependency contract](../../scripts/replay_inputs/expert_terminal_dependency_lean/README.md) |
+| The broad CRAN retained roster clears the source class quotas with only four held changed cases. [E307 exact roster join](../../scripts/replay_inputs/cran_broad_clock_join/README.md) | Begin with frozen complete and truncated retrieval controls on development. Use the held cohort for corroboration only after separate release and keep model claims out of the source qualification. |
+| The native science mechanism gates stop on eQASC and SciFact. The original SciFact rationale benchmark is a matched null result across the tested readers. [eQASC source](../../scripts/replay_inputs/eqasc_chain_source/README_E297.md) · [SciFact metrics](../../scripts/replay_inputs/scifact_standard_rationale/README.md) | Qualify a new independent corpus at the exact task and source level before allocating more reader fits. |
+
 ## Where the current evidence puts the bottleneck
 
 | Question | Current evidence | Decision |

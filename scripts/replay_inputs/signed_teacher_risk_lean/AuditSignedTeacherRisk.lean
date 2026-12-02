@@ -1,0 +1,16 @@
+import SignedTeacherRisk
+
+#print axioms SignedTeacherRisk.sign_centered
+#print axioms SignedTeacherRisk.target_centered
+#print axioms SignedTeacherRisk.two_product_affine_risk
+#print axioms SignedTeacherRisk.affine_risk
+#print axioms SignedTeacherRisk.cue_free_risk
+#print axioms SignedTeacherRisk.affine_risk_lower_bound
+#print axioms SignedTeacherRisk.cue_free_risk_equal_iff
+#print axioms SignedTeacherRisk.affine_risk_equal_iff
+#print axioms SignedTeacherRisk.conditional_last_cue_risk
+#print axioms SignedTeacherRisk.missing_last_cue_optimal
+#print axioms SignedTeacherRisk.missing_last_cue_equal_iff
+#print axioms SignedTeacherRisk.missing_first_cue_risk
+#print axioms SignedTeacherRisk.product_capacity_sharp
+#print axioms SignedTeacherRisk.conditional_bias_exact

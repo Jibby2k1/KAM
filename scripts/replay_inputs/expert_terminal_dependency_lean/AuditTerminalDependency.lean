@@ -1,0 +1,13 @@
+import TerminalDependency
+
+#print axioms KAM.TerminalDependency.select_map_rows
+#print axioms KAM.TerminalDependency.factors_through_mask_iff
+#print axioms KAM.TerminalDependency.row_objective_invariant
+#print axioms KAM.TerminalDependency.terminal_objective_invariant
+#print axioms KAM.TerminalDependency.row_objective_constant_along_omitted
+#print axioms KAM.TerminalDependency.row_objective_hasDerivAt_omitted
+#print axioms KAM.TerminalDependency.omitted_coordinate_invariant
+#print axioms KAM.TerminalDependency.omitted_coordinate_hasDerivAt
+#print axioms KAM.TerminalDependency.fderiv_annihilates_omitted
+#print axioms KAM.TerminalDependency.earlier_mixing_counterexample
+#print axioms KAM.TerminalDependency.auxiliary_objective_counterexample
