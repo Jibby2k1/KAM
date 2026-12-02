@@ -3375,3 +3375,11 @@ The pinned QuaRTz training-file resolver passes its revision check and redirects
 ## LD06/LD12-E329 · Confirm the original numeric Census roster with two exact reads
 
 The corrected source gate validates the same ordered numeric place rows from two byte-identical 1,206,088-byte ZIPs. Independent projection and ranking freeze **16 development / 16 confirmation** addresses, with ten independent components each, after excluding 380 cross-stripe shared-name components. This confirms the geography-only frame. No historical entity or population field is opened. [Roster counts, private commitments and replay](../../scripts/replay_inputs/census_confirmed_geography/README.md)
+
+## LD02/LD05/LD12-E074 · Bound the headwise motion needed to reverse a matched alias ranking
+
+Lean verifies two endpoint bounds and one symmetric midpoint bound for a fixed candidate pair. The change splits exactly into signed query and differential-key terms. On a sharp planar witness the required raw margin change is **4**, the midpoint bound is **4**, and both endpoint bounds give **4√2**. Use the decomposition to quantify how learned second-layer scores change. Its scope is one head and two candidate logits. [Checked statement and fixtures](../../scripts/replay_inputs/alias_margin_displacement_lean/README.md)
+
+## LD06/LD12-E327 · Freeze a retained electronic amendment source prospect
+
+The authority distinguishes electronic receipt day, the reported fiscal period and the archive capture. The frozen Q2 2020 and 2022 roles require independently reconciled complete amendment families with stable and changed exact-cent payloads. No dataset response is requested during this prospect. The available ordinary API credential is still needed for the named source gates. [Protocol and tracked-exposure audit](../../scripts/replay_inputs/fec_amendment_source_prospect/README.md)

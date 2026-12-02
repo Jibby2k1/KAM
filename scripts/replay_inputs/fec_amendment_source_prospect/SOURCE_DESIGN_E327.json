@@ -1,0 +1,32 @@
+{
+  "study": "E327",
+  "disposition": "documentation_only_candidate_no_native_requests",
+  "authority": "Federal Election Commission",
+  "typed_value": "USD integer cents, total receipts for the Form 3 reporting period",
+  "time": "FEC recorded civil receipt date",
+  "source_commit": "39a6f18e8e64fd6b3d613450dd9d57af57c44e69",
+  "filings_route": "https://api.open.fec.gov/v1/filings/",
+  "version_route": "https://api.open.fec.gov/v1/committee/{committee_id}/reports/",
+  "historical_relationship_route": "https://api.open.fec.gov/v1/committee/{committee_id}/candidates/history/{cycle}/",
+  "frozen_filing_query": {"committee_type": "H", "report_type": "Q2", "filer_type": "e-file", "per_page": 100},
+  "roles": {
+    "development": {"report_year": 2020, "state": ["AZ", "GA", "MI", "WA"], "coverage": ["2020-04-01", "2020-06-30"], "salt": "kam-e327-fec-development-2020-q2-v1"},
+    "confirmation": {"report_year": 2022, "state": ["CO", "MN", "NC", "VA"], "coverage": ["2022-04-01", "2022-06-30"], "salt": "kam-e327-fec-confirmation-2022-q2-v1"}
+  },
+  "max_eligible_receipt_date_inclusive": "2025-12-31",
+  "minimum_original_amendment_separation_days": 2,
+  "minimum_reconciled_families_per_role": 12,
+  "nominees_per_role": 16,
+  "minimum_changed_per_role": 4,
+  "minimum_stable_per_role": 4,
+  "source_only_caps": {
+    "phase_a": {"pages_per_role_pass": 8, "passes": 2, "requests": 64, "decoded_bytes": 16777216, "wall_seconds": 900},
+    "phase_b": {"versions_per_family": 2, "passes": 2, "requests": 160, "decoded_bytes": 41943040, "wall_seconds": 2400},
+    "response_max_decoded_bytes": 262144,
+    "minimum_serial_spacing_seconds": 2,
+    "per_request_seconds": 12,
+    "request_retries": 0
+  },
+  "native_records_requested": 0,
+  "model_calls": 0
+}
