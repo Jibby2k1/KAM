@@ -3281,3 +3281,11 @@ All 15 current descriptions and full archive filename lists repeat exactly. The 
 ## LD04/LD13-E304 · Report standard SciFact evidence metrics on the original development set
 
 A shared BM25 rationale selector gives sentence-plus-label F1 **15.10 KAM**, **15.19 dot**, and **15.63 untouched**. The matched **−0.087 [−0.835, +0.762]** F1-point difference spans zero. Both CPU replays preserve every metric and prediction commitment. Two graders agree on all **168** precision, recall and F1 calculations. The historical reader and document pool stay fixed. [Complete standard metrics](../../scripts/replay_inputs/scifact_standard_rationale/README.md)
+
+## LD01/LD08/LD12-E303 · Isolate feature geometry from prior and regularization
+
+All 20 frozen E290 development endpoints replay exactly before two new generated roles open. Calibration selects **infinity** for both adaptive architectures and the blind scalar basis, and **0.25** for the true teacher basis. The teacher's late nMSE decreases from **0.56479 to 0.15225** with genuine prefix labels and rises to **1.17188** with donor labels. Calibration-only affine-coordinate orthogonal rotation followed by the teacher prior moves the fixed-regularizer learned scores by under **0.00036**. With the learned prior correctly co-rotated, predictions differ by at most **3.72 × 10⁻¹⁵**. Both original held roles stay sealed. Follow-up tests supervised decodability at the four-coordinate output and the earlier 32-dimensional state. [Matched assessment and public verifier](../../scripts/replay_inputs/frozen_prefix_ridge_diagnostic/README.md)
+
+## LD06/LD12-E305 · Expand independent retained membership with official bulk metadata
+
+Duplicate exact reads yield **25,898** current filenames and **184,421** archive filename rows. After excluding prior name groups, fixed membership selection seals **32 / 32** new development and held source groups. Twelve exact matches to the independent direct-route controls corroborate the bulk identities. The next phase joins publication events on this frozen roster using the inherited bounded-clock rule. [Source methods and exact verification](../../scripts/replay_inputs/cran_bulk_membership/README.md)

@@ -836,6 +836,8 @@ Exact zero-cotangent omission at the last bank preserves the audited L4 trajecto
 
 On joint causal prefix regression, mean late development nMSE is **0.7389** for static KAM, **0.9884** for adaptive KAM, **0.7842** for static dot and **1.0422** for adaptive dot. Both adaptive arms worsen relative to their static controls in **5/5** seeds. Both held domains stay closed. [Four-arm learning curves, error and matched L4 fit](../../scripts/replay_inputs/joint_prefix_ridge_development/README.md)
 
+On two separate 384-episode generated tapes, calibration selects infinite ridge for both frozen adaptive checkpoints and the raw scalar basis. At that choice, new assessment late nMSE is **0.92858** for KAM and **0.96778** for dot versus **0.70893 / 0.75662** for their separately fitted static counterparts. True teacher features retain ridge 0.25 and improve from **0.56479 to 0.15225** relative to their own prior. The known-feature donor-label control raises error to **1.17188**. [Exact replay, donor controls and paired intervals](../../scripts/replay_inputs/frozen_prefix_ridge_diagnostic/README.md)
+
 Full-optimizer L4 timing preserves exact K1 state for both route-packing strategies. Tiled packing saves **5.65–10.28%** against stable int64. Indexed terminal-position selection saves **6.29–10.38%** against stable int64 and **2.25–4.27%** against the last-bank zero sentinel. Neither meets its complete speed gate, and both remain slower than widened dot. [Tiled full graph](../../scripts/replay_inputs/expert_tiled_optimizer_graph/README.md) · [Indexed terminal graph](../../scripts/replay_inputs/expert_terminal_position_graph/README.md)
 
 ### Official SciFact rationale metrics
