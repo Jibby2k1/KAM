@@ -1,0 +1,8 @@
+import AffineHeadDecay
+
+#print axioms KAM.AffineHeadDecay.anchored_decay_has_effective_bias_forcing
+#print axioms KAM.AffineHeadDecay.compensate_coordinate_bias_to_restore_effective_decay
+#print axioms KAM.AffineHeadDecay.effective_bias_forcing_vanishes_exactly
+#print axioms KAM.AffineHeadDecay.translated_steps_have_the_same_forcing
+#print axioms KAM.AffineHeadDecay.accumulated_forcing_bound
+#print axioms KAM.AffineHeadDecay.constant_anchor_attains_geometric_coefficient
