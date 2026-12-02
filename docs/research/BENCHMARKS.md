@@ -99,6 +99,8 @@ Untouched Llama answers **272/358 (75.98%)** on the source-disjoint development 
 
 In a separate development source study, **58** groups have token-matched author-book distractors. Two blinded reviews agree that **28/48** groups satisfy all evidence and distractor checks, above the **24** floor. Held causal evidence capacity and model outcomes are separate. [Matched geometry and blind source grade](../../scripts/replay_inputs/openbookqa_clue_feasibility/README.md)
 
+On the source-disjoint held audit, **46** components admit distinct donors against the registered **96** floor. The held clue comparison stops at source qualification. [Exact reservations and matched geometry](../../scripts/replay_inputs/openbookqa_held_clue_capacity/README.md)
+
 ### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)

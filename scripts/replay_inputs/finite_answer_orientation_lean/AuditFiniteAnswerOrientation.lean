@@ -1,0 +1,12 @@
+import FiniteAnswerOrientation
+
+#print axioms KAM.FiniteAnswerOrientation.corrected_canonical_mean_is_pool
+#print axioms KAM.FiniteAnswerOrientation.strict_gap_exactly_half_on_disagreement
+#print axioms KAM.FiniteAnswerOrientation.fair_gap_bounded_by_discordant_fraction
+#print axioms KAM.FiniteAnswerOrientation.exchangeable_quota_marginal
+#print axioms KAM.FiniteAnswerOrientation.quota_correction_factors
+#print axioms KAM.FiniteAnswerOrientation.quota_correction_bound
+#print axioms KAM.FiniteAnswerOrientation.shared_one_case_covariance
+#print axioms KAM.FiniteAnswerOrientation.shared_panel_covariance_contraction
+#print axioms KAM.FiniteAnswerOrientation.independent_shared_covariance_bound
+#print axioms KAM.FiniteAnswerOrientation.fixed_quota_off_diagonal_covariance

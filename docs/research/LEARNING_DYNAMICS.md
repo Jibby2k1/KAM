@@ -3143,3 +3143,11 @@ Repeating the entire L4 workload on RTX retains all K1 state bits in all **eight
 ## LD05/LD08/LD10-E262 · Isolate key endpoint rounding in the Fisher estimate
 
 For final first-layer shaping, direct FP32 Fisher is **0.009046**. The rounded-endpoint FP32 scorer estimates **0.009077 / 0.009364** at 0.05 / 0.025 radians. Native BF16 Flash gives **0.018090 / 0.036212**. FP32 passes the two-scale criterion for all three seeds and both directions, with and without the same key quantization. Native fails all six cases. The residual difference combines the native precision stack and reference-path change. Test where downstream quantization adds an apparent sensitivity floor. [Exact derivative, rounded control and native lane](../../scripts/replay_inputs/wikitext_key_fisher_precision/README.md)
+
+## LD04/LD13-E060 · Prove how balanced answer order changes fixed-panel expectations
+
+The absolute fair one-view gap on a strict binary case is **one half** exactly when its two orientations disagree in correctness, with ties counted as errors. Averaging yields a bound by half the disagreement fraction. A common mirror quota shifts the mean by the quota imbalance times the mean signed orientation response. Fixed quotas couple cases across readers even where their sensitive cases are disjoint. The exact-rational checks include **39,366** shared-assignment covariance calculations. [Ten Lean statements and exact replay](../../scripts/replay_inputs/finite_answer_orientation_lean/README.md)
+
+## LD04/LD12-E267 · Check independent held capacity for matched science clues
+
+With every shared development component and all **96** previously reviewed facts excluded, **47** held groups admit a natural matched donor and **46** can simultaneously obtain distinct donors. The required floor is **96**. The label-free source gate stops before held reviews or model work. Keep the development-positive scope and seek a larger annotated science source for independent causal evidence. [Source exclusions and held capacity](../../scripts/replay_inputs/openbookqa_held_clue_capacity/README.md)
