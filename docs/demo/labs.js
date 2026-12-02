@@ -1048,3 +1048,35 @@ function initFactorFit(lab) {
 
 const factorFitLab = document.getElementById('factor-fit-lab');
 if (factorFitLab) initFactorFit(factorFitLab);
+
+const transferOffsetLab = document.getElementById('transfer-offset-lab');
+if (transferOffsetLab) {
+  const slider = transferOffsetLab.querySelector('#transfer-offset');
+  const label = transferOffsetLab.querySelector('output');
+  const status = transferOffsetLab.querySelector('#transfer-offset-reading');
+  const rows = [...transferOffsetLab.querySelectorAll('[data-offset-margins]')];
+  const name = first => first ? 'First option' : 'Second option';
+
+  function renderTransferOffset() {
+    const offset = Number(slider.value);
+    const shown = (offset > 0 ? '+' : '') + (offset / 10).toFixed(1).replace('-', '−');
+    let matches = 0;
+    for (const row of rows) {
+      const [nativeGap, mirrorGap] = row.dataset.offsetMargins.split(',').map(Number);
+      const native = offset <= nativeGap;
+      const mirror = mirrorGap < offset;
+      const pooled = mirrorGap <= nativeGap;
+      row.cells[2].textContent = name(native);
+      row.cells[3].textContent = name(mirror);
+      if (native === pooled && mirror === pooled) matches += 1;
+    }
+    label.value = shown;
+    slider.setAttribute('aria-valuetext', shown);
+    const count = ['neither question', 'one of two questions', 'both questions'][matches];
+    status.textContent = 'Offset ' + shown + ' works in both orders for ' + count + '.';
+  }
+
+  slider.addEventListener('input', renderTransferOffset);
+  renderTransferOffset();
+  transferOffsetLab.querySelector('#transfer-offset-control').hidden = false;
+}

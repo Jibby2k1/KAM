@@ -6,7 +6,7 @@
   <meta name="description" content="Reading the experiments · Kernel Adaptive Memory. Worked derivations, interactive labs, and research results.">
   <title>Reading the experiments · Kernel Adaptive Memory</title>
   <link rel="stylesheet" href="course.css">
-  <script src="labs.js?v=2fdbac29ef4f" defer></script>
+  <script src="labs.js?v=3435cda77df4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to course</a>
@@ -418,6 +418,24 @@
         <a href="media/piqa-goal-and-order.png"><img src="media/piqa-goal-and-order.png" width="2205" height="997" loading="lazy" alt="Supplying the goal brings all three readers from about 71 percent to about 79 percent. KAM minus dot is 0.15 points for standard continuations, 0.05 when two letter views are pooled, and 22.76 when both letter views must be correct. The first two intervals include zero."></a>
         <figcaption>Character normalization changes how continuation scores are compared. Swapping letters tests whether a choice follows the solution across presentations. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/piqa_matched_development">Complete scores, paired intervals and reader checks</a></figcaption>
       </figure>
+      <h3 id="letter-offset">Can one correction fix both answer orders?</h3>
+      <p>Subtract the same value <var>b</var> from both displayed A-minus-B margins. For a question with margins 2.0 and 0.4, both presentations select the pooled answer when 0.4 &lt; <var>b</var> ≤ 2.0. A tie goes to displayed A, so only the upper endpoint works.</p>
+      <div id="transfer-offset-lab" class="lab" aria-labelledby="letter-offset">
+        <label id="transfer-offset-control" class="control" hidden>Offset subtracted from the displayed margin <output for="transfer-offset">+0.8</output>
+          <input id="transfer-offset" type="range" min="-20" max="24" step="1" value="8">
+        </label>
+        <table class="score-table">
+          <caption>Two examples with the same pooled answer</caption>
+          <thead><tr><th scope="col">Displayed margins</th><th scope="col">Offsets that work</th><th scope="col">Original order</th><th scope="col">Swapped order</th></tr></thead>
+          <tbody>
+            <tr data-offset-margins="20,4"><th scope="row">+2.0, +0.4</th><td>(+0.4, +2.0]</td><td>First option</td><td>First option</td></tr>
+            <tr data-offset-margins="-2,-16"><th scope="row">−0.2, −1.6</th><td>(−1.6, −0.2]</td><td>Second option</td><td>First option</td></tr>
+          </tbody>
+        </table>
+        <p id="transfer-offset-reading" role="status">Offset +0.8 works in both orders for one of two questions.</p>
+      </div>
+      <p>The two intervals do not overlap. A median offset learned without answer keys on QuaRTz lifts dot from 37.58% to 61.32% in both orders on PIQA. The KAM–dot gap drops from 22.76 to 0.82 points. Even the best possible constant on the PIQA scores reaches only 61.75% for dot. A different correction per question can reach 82.90%, using both original scores.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/letter_offset_transfer">Matched cross-benchmark results</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/letter_offset_intervals_lean">Lean proof of the interval and finite maximum</a></p>
       <h3 id="drop-answer-wording">Change the requested answer on the same passage</h3>
       <p>On 128 fresh scalar DROP questions, an instruction to give a short answer yielded zero exact matches for untouched Llama. Asking for a number only yielded 63 of 128. The two cutoffs read the same greedy generation from each prompt, so the longer limit has the same first 32 tokens.</p>
       <table>
@@ -742,6 +760,7 @@
       <a href="#ropes-field-visibility">Hide evidence fields</a>
       <a href="#quartz-choice-order">Swap answer choices</a>
       <a href="#piqa-goal-and-order">Score solutions and letters</a>
+      <a href="#letter-offset">Test a fixed letter correction</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#factor-fit">Compare two factor readouts</a>
