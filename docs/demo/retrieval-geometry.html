@@ -115,6 +115,30 @@
         <figcaption>Every dose uses the same number of comparisons and the same query and key marginals. Exact scalar design rank plateaus at the first cross-type pair. The rank-three learner continues to improve from sign supervision. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_pair_dose/RESULT.md">Five-seed study and uncertainty</a></figcaption>
       </figure>
     </section>
+    <section id="observation-links" aria-labelledby="observation-links-heading">
+      <h2 id="observation-links-heading">When do training comparisons determine a new one?</h2>
+      <p>Give each query and key a hidden sign. The label of an observed pair is the product of its two signs. Multiplying labels along an alternating path cancels every interior sign because its square is one. The product determines the label between the path's endpoints.</p>
+      <p>Suppose the labels for (query 1, key 1) and (query 2, key 1) are +1 and −1. If the observed label for (query 2, key 3) is +1, the path product gives −1 for the unobserved pair (query 1, key 3). With no path to key 3, flipping every hidden sign in its connected group changes the held answer while preserving all observed labels.</p>
+      <div class="lab" id="observation-links-lab" hidden>
+        <label class="control" for="observation-topology">Training comparisons
+          <select id="observation-topology">
+            <option value="separate">Two separate groups</option>
+            <option value="joined">Groups joined by observed comparisons</option>
+          </select>
+        </label>
+        <label class="control" for="observation-world"><input type="checkbox" id="observation-world"> Flip all hidden signs in the second group</label>
+        <table>
+          <thead><tr><th scope="col">Comparison</th><th scope="col">Label available for training</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Query 1 × key 1</th><td>+1</td></tr>
+            <tr><th scope="row">Query 2 × key 1</th><td>−1</td></tr>
+            <tr><th scope="row">Query 2 × key 3</th><td id="observation-bridge">Unobserved</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="observation-result" role="status">The held label is −1. The training comparisons also allow +1.</p>
+      </div>
+      <p>In the generated comparison, swapping two observed edges joins the groups while keeping every query and key degree fixed. Exact sign propagation recovers 100% of the connected held cross-group labels. The fitted rank-one model gets 50.79%. Exact neighborhood checks find a nearby suboptimal minimum in both worlds for all 12 paired seeds. Knowing that the data determine an answer establishes identifiability. It leaves the dynamics of the parameterized fit to be checked. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/paired_connectivity">Matched learning experiment</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/paired_connectivity_curvature">Exact curvature certificates</a></p>
+    </section>
     <section id="design" aria-labelledby="design-heading">
       <h2 id="design-heading">Choose which pairs get labeled</h2>
       <p>A training schedule gives a matrix of query–key differences. Full rank says that matrix contains every direction. Its Gram matrix also records how much variation the schedule gives each direction. Adding a small ridge and maximizing the logarithm of the determinant rewards spreading variation across directions. The choice can use features before seeing labels.</p>
@@ -235,7 +259,7 @@
         <p>Against the tuned hybrid, the learned ranker still loses on FinQA and gains on ContractNLI when their exclusive-set sizes are weighted the same and each correct pair gets partial credit. These are two observed tasks with fixed score archives. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_twin_arity/README.md">Matched sizes and paired intervals</a></p>
       </details>
       <p>On 883 FinQA questions, the learned score retrieves all annotated support in three slots <strong>69.74%</strong> of the time, up from <strong>58.10%</strong> for frozen cosine. On the 123 same-page pairs, strict exclusive ranking falls from <strong>82.93% to 72.20%</strong>. The learned score makes more shortlists complete while losing some exact rival comparisons. The separate matched reader experiment did not have enough eligible pairs to measure answer change. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_ranked_evidence/README.md">FinQA scorecard and evidence limits</a></p>
-      <p>To guarantee all required rows fit, look at the last required row under the stable ordering. If there are <var>g</var> required rows, exactly <var>g</var> − 1 other required rows come first. The remaining capacity allows at most <var>k</var> − <var>g</var> nonrequired rows ahead. Learning can move the background below that cutoff while flipping a particular rival comparison. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_topk_cutoff_lean/README.md">Exact shortlist capacity proof</a></p>
+      <p>To guarantee all required rows fit, look at the last required row under the stable ordering. If there are <var>g</var> required rows, exactly <var>g</var> − 1 other required rows come first. The remaining capacity allows at most <var>k</var> − <var>g</var> nonrequired rows ahead. These rows are the smallest set of exceptions to putting every support ahead of every background row. Learning can move the background below that cutoff while flipping a particular rival comparison. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/topk_exception_geometry_lean">Exact exception and ordinal tie proof</a></p>
       <figure>
         <img src="media/finqa-retrieval-tradeoff.png" width="2181" height="967" loading="lazy" alt="The 883-question shortlist score is 58.1% for cosine, 66.4% for hybrid and 69.7% for rank 16. On 123 twins the strict ranking scores are 82.9%, 85.4% and 72.2%. In 88 paired trials strict ranking stays correct and both shortlists become complete.">
         <figcaption>A tuned hybrid nearly closes the ordinary shortlist gap and leads on strict same-page ranking. The right panel counts paired trials across all five learned seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_hybrid_and_crossover/README.md">Hybrid baseline and paired intervals</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_twin_diagnostics/RESULT.md">Transition counts</a></figcaption>
@@ -278,6 +302,7 @@
       <a href="#training">Training pair coverage</a>
       <a href="#objective">Training loss and ranking</a>
       <a href="#signs">What signs determine</a>
+      <a href="#observation-links">Which pairs connect the data</a>
       <a href="#design">Choosing training pairs</a>
       <a href="#direction">Precision in a direction</a>
       <a href="#shared-bias">Common key bias</a>

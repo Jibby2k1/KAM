@@ -1,0 +1,9 @@
+import TopKExceptionGeometry
+
+#print axioms KAM.TopKExceptionGeometry.exists_weakest
+#print axioms KAM.TopKExceptionGeometry.above_weakest_sdiff
+#print axioms KAM.TopKExceptionGeometry.above_weakest_inter
+#print axioms KAM.TopKExceptionGeometry.weakest_rank
+#print axioms KAM.TopKExceptionGeometry.complete_iff_exception_count
+#print axioms KAM.TopKExceptionGeometry.complete_iff_exception_witness
+#print axioms KAM.TopKExceptionGeometry.lattice_ordinal_comparison

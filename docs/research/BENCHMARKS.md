@@ -1304,6 +1304,8 @@ QuAC's publisher validation annotations supply **712** source-disjoint pairs wit
 
 Across the fixed 772 MASH-QA pairs, a second target-label-conditioned full-matrix certificate preserves all strict reversals and raises joint complete@5 from **136** to **293**. Only **501** pairs are cardinality-eligible across both endpoints. The remaining **208** are unresolved by this construction. [Joint exact certificate](../../scripts/replay_inputs/mashqa_raw_complete_capacity/README.md)
 
+The native key-and-value LAMBADA pilot reproduces historical baseline encodings bitwise on 64 calibration passages. At layers 0–7, authentic restoration improves word NLL by **1.364 nats** against its unedited host and authentic disruption worsens it by **1.189**. The shams damage predictions in both directions and all three layer bands fail the registered sham-relative gate. The separate 192-passage assessment remains closed. [Calibration table and HPG job receipts](../../scripts/replay_inputs/llama_kv_native_calibration/README.md)
+
 ## Whole-optimizer throughput and table-source scope
 
 With CPU affinity and one host BLAS thread, the grouped RTX solver moves **197.22 → 30.06 ms** at 5,600 generated queries, **6.54×** paired, with identical four-call trajectories and independently checked terminal bounds. The earlier unbound full-solver timing misses its variability gate. [Both full optimizer runs](../../scripts/replay_inputs/retrieval_ragged_fp64_throughput/README.md)

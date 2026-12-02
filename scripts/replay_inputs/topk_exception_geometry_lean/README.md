@@ -1,0 +1,9 @@
+# Exact stable top-k evidence geometry
+
+Let \(U\) be a finite candidate bank, let \(G\subseteq U\) be a nonempty support set, and let each candidate have a distinct ordered key, such as its score followed by its tie-breaking ordinal. Let \(B\) contain each background row that outranks at least one support. The weakest support is outranked by all \(|G|-1\) other supports and exactly the rows in \(B\). Its one-based rank is therefore \(|G|+|B|\). All supports appear in the top \(k\) exactly when \(|G|+|B|\le k\).
+
+Equivalently, there must be a set of exceptions among background rows of size at most \(k-|G|\), with every unexcepted background row ranked behind every support. The smallest exception set is unique and equals \(B\). Proving existence of a single shared scorer that completes many endpoints permits different exception sets for their candidate inventories. Requiring every support above every background row fixes every exception set to empty and solves a stronger problem.
+
+For scores on a known lattice with minimum nonzero gap at least \(d>0\), a deterministic ordinal perturbation whose pairwise difference has magnitude strictly less than \(d\) preserves every genuine strict comparison. On tied raw scores it gives exactly the ordinal order. This yields a finite strict comparison for the stable shortlist while leaving the separate metric for raw strict preference on unperturbed scores. The gap premise is about the evaluated score roster or a declared common lattice.
+
+Lean 4.23.0 with built Mathlib at `37df177aaa770670452312393d4e84aaad56e7b6` checks the finite count, exception equivalence and lattice ordering. An independent Python fixture enumerates generated tied scores, support sets and cutoffs. Check with `./check.sh /path/to/mathlib /path/to/lean /path/to/python3`.

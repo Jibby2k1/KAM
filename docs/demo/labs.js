@@ -302,6 +302,30 @@ function initDownstreamInteraction(lab) {
   lab.hidden = false;
 }
 
+function initObservationLinks(lab) {
+  const topology = lab.querySelector('#observation-topology');
+  const flipped = lab.querySelector('#observation-world');
+  const bridgeCell = lab.querySelector('#observation-bridge');
+  const result = lab.querySelector('#observation-result');
+
+  function render() {
+    const bridge = flipped.checked ? '−1' : '+1';
+    const held = flipped.checked ? '+1' : '−1';
+    if (topology.value === 'joined') {
+      bridgeCell.textContent = bridge;
+      result.textContent = `The path product (+1) × (−1) × (${bridge}) forces the held label ${held}.`;
+    } else {
+      bridgeCell.textContent = 'Unobserved';
+      result.textContent = `The held label is ${held}. The training comparisons allow both signs.`;
+    }
+  }
+
+  topology.addEventListener('change', render);
+  flipped.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
 function initSupports(context) {
   function render() {
     const delta = Number(context.value);
@@ -734,6 +758,8 @@ const keyValueLab = document.getElementById('key-value-interaction-lab');
 if (keyValueLab) initKeyValueInteraction(keyValueLab);
 const downstreamLab = document.getElementById('downstream-interaction-lab');
 if (downstreamLab) initDownstreamInteraction(downstreamLab);
+const observationLinks = document.getElementById('observation-links-lab');
+if (observationLinks) initObservationLinks(observationLinks);
 const context = document.getElementById('context-delta');
 if (context) initSupports(context);
 const cohort = document.getElementById('cohort');
