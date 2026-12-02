@@ -6,7 +6,7 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
-[Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Active research plan](docs/research/RESEARCH_PLAN.md) · [Latest learning-dynamics results](reports/learning_dynamics_nov30/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
+[Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Active research plan](docs/research/RESEARCH_PLAN.md) · [Latest learning-dynamics results](reports/learning_dynamics_dec02/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
 
 ## See how the method works
 

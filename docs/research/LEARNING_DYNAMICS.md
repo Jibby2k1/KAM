@@ -3661,3 +3661,7 @@ On 20 frozen models and 2,880 literal complete contexts, every registered learne
 The mask-preserving minimum is subadditive across layouts of the same width and numerical family. If both layout groups are constrained by total occupancy, or both by full-row capacity, pooling two groups saves at most one batch. Complementary groups can save more. Lean checks six statements against the E407 parent output. An independent reachability search checks 65,536 generated input pairs. Exact scores under a cross-layout batch still require a GPU replay. [Checked packing result](../../scripts/replay_inputs/masked_layout_pooling_lean/README.md)
 
 The E413 Joel CPU job 53844182 reproduces all 224 existing E405 per-window family counts. Pooling compatible ready layouts in the exact count reduces full six-layout forwards by 110 per checkpoint, and staged forwards by 46 per checkpoint. The relative staged forward advantage becomes 38.55–40.49% after giving both arms the optimization. The new physical fidelity and timing scout is separate. [Complete seven-reader census](../../scripts/replay_inputs/dream_layout_pooling_census/README.md)
+
+## December 2 research handoff
+
+The report tracks all 14 learning-dynamics work packages and their remaining acceptance criteria. It includes the named-model benchmark scorecard, the exact DREAM repair, the native reading sensitivity runs and the independent optimizer and routing diagnostics. [December 2 research handoff](../../reports/learning_dynamics_dec02/HANDOFF.md)

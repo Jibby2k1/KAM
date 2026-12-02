@@ -1,0 +1,3 @@
+# E414 · Replay compatible DREAM layout pooling on two RTX scouts
+
+Retain every original score input and numerical family. Pool six full layouts or the first three mandatory staged layouts within each ready window. Compare each pooled arm with the corresponding separate-layout execution on the same GPU. Use the first 256 and last 248 questions of the fixed E405 panel and readers zero and two. The generated fixture preserves every score and action and uses fewer B8 forwards. HPG Joel RTX array 53844774 uses slots zero and two. [Frozen plan](stage-v1/PROSPECTIVE_E414.md) · [Generated acceptance](stage-v1/GENERATED_E414.safe.json) · [Verified physical count opportunity](../dream_layout_pooling_census/README.md)

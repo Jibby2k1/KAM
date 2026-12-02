@@ -1195,3 +1195,5 @@ A same-batch DREAM control recovers **24,480/24,480** archived triplets for two 
 The family-preserving DREAM repair passes the exact gate on all seven readers. It reproduces **85,680 full and 48,780 staged score triplets** and every archived action. Median ready-window savings are **40.14%**, with **40.29%** median p95-window saving, under the frozen reference batch plan. Three staged winners already differ from full scoring in the archived policy. [Complete seven-reader physical replay](../../scripts/replay_inputs/dream_mask_family_serving/README.md)
 
 The fresh generated E394 alias alignment study solves **0/2,880** complete literal and key-following contexts and **0/1,440** complete two-form glossary contexts. Held strict row accuracy is **16.91%** with either aligned or mismatched keys, and aligned NLL is **1.87294 nats** against 1.79176 uniform. The exact symbolic reader solves every literal and individual glossary form. [Frozen features and matched baselines](../../scripts/replay_inputs/alias_metric_readability/README.md)
+
+[December 2 matched results and research handoff](../../reports/learning_dynamics_dec02/HANDOFF.md)
