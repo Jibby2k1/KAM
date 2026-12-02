@@ -1,0 +1,16 @@
+import AdditiveLogitInteraction
+
+open KAM.AdditiveLogitInteraction
+
+#print axioms partition_positive
+#print axioms normalized_baseline_mass
+#print axioms shift_partition_by_baseline_mean
+#print axioms gold_cancels_in_loss_interaction
+#print axioms loss_interaction_log_ratio
+#print axioms positive_loss_interaction_iff_negative_covariance
+#print axioms negative_loss_interaction_iff_positive_covariance
+#print axioms zero_loss_interaction_iff_zero_covariance
+#print axioms disjoint_suppression_covariance
+#print axioms disjoint_nontrivial_logit_suppressions_give_positive_nll_interaction
+#print axioms three_class_positive_nll_witness
+#print axioms three_class_positive_loss_and_joint_only_accuracy_witness

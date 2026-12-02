@@ -91,6 +91,7 @@
         <p class="choice" id="compaction-result" role="status">Position gap 2. Weights 20.0% and 80.0%. Read 18.00.</p>
       </div>
       <p>On the GPU, changing the packed width changed the computed BF16 values as early as the first layer’s key projection, before attention. The original and packed layouts each repeat bit for bit under the same shape. This distinguishes equality of the mathematical read from equality of a particular numerical implementation. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_compaction_drift_trace">Measured projection differences</a></p>
+      <p>To isolate width, keep each visible input at the same flattened row index and append zero rows. Roughly one in four BF16 key coordinates changes on the tested GPU. The corresponding FP32 projection gives identical rounded values across the two widths. In isolation it takes about 69 microseconds on the compact layout, before rounding, versus about 12 microseconds for stock BF16. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_projection_shape_audit">Generated precision and timing control</a></p>
     </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="./">← Start here</a><a rel="next" href="radial.html">Learning a distance →</a></nav>

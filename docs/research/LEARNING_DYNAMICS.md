@@ -2826,3 +2826,31 @@ Ten immutable Federal Reserve G.17 releases agree with the publisher calendar at
 ## LD09/LD10-E046 · Verify expected acquisition of a two-checkpoint policy
 
 For two frozen gains bracketing the target, Lean checks that a corresponding sampling probability hits the target in expectation and uses the same weights for old-domain loss. The weighted endpoint calibration errors bound held acquisition error. A separate example proves that probability pooling can have a different log loss from checkpoint sampling. Eleven audited statements and a rational fixture establish these identities. Fresh calibration and held panels are needed to evaluate transfer. [Exact proof and prospective acquisition matching](../../scripts/replay_inputs/expected_acquisition_mixture_lean/README.md)
+
+## LD04/LD05/LD12-E188 · Qualify annotated candidate cues in native GAP
+
+The author's validation and test files admit **96 development / 384 held** snippets with exact candidate and pronoun alignment and disjoint normalized Wikipedia titles. The independent audit reproduces the selected source bytes and the known historical title exclusions. Redirect identity and uncovered title catalogs remain open. The source labels annotate the referent among marked candidates. Independent model competence must precede analysis of the window controls. [Publisher source, exact counts and source lock](../../scripts/replay_inputs/gap_annotated_candidate_source/README.md)
+
+## LD04/LD05/LD13-E190 · Cross the token payload with its original locations
+
+On the reused **256** E180 passages with the true center, the same real neighbors score **23.05%** in sham slots and **65.63%** in native slots for untouched Llama. Sham neighbors score **16.41%** in sham slots and **38.67%** in native slots. Holding the other factor fixed, both interventions matter. Mean word-loss reductions across the other factor are **0.92795** nats for content and **3.02174** for slots. The content effect is stronger at the native slots by **1.39007 [1.09272, 1.69970]** nats. All **10,752** original full, local and diagonal scoring rows agree exactly before unblinding. Strict novel-source distance-bin capacity reaches **17**, and its wider sensitivity reaches **70** versus **192** required. Treat the observations as exploratory and allow for unnatural crossed sequences. [Sealed crossover and paired effects](../../scripts/replay_inputs/lambada_neighbor_crossover/README.md)
+
+## LD00/LD10-E192 · Isolate physical width at the first key projection
+
+On RTX PRO 6000, stock BF16 K changes **949,533 / 3,815,424** aligned coordinates under a width-only change with the same flattened row indices. The fixed-width controls are exact across all **27** pairs. V also changes, and Q stays exact. FP32 without TF32 agrees before and after explicit BF16 rounding, and the isolated operators reproduce all **18** original forward-hook pairs. The measured isolated compact K projection rises from about **11.6 µs** on stock BF16 to **68.6–69.5 µs** with precast FP32 before rounding. Retain the full-model quality stop and evaluate the reduction policy separately on generated inputs. [HPG receipts, timing scope and replay](../../scripts/replay_inputs/lambada_projection_shape_audit/README.md)
+
+## LD09/LD12-E193 · Enforce fresh old-domain retention calibration
+
+The locked publisher WikiText test object is byte-identical to the earlier complete test. The independent article check reproduces **62** groups and **289,075** target positions, with zero independent article groups available against the floor of **24**. The cached Python pool has at most **228** prospective repository groups after known exclusions. Both domains are required, so the join stops before new training or held scoring. Qualify a fresh Wikipedia source as a separate transfer domain. [Publisher identity, replay and fixed stop](../../scripts/replay_inputs/wiki_retention_source_stop/SOURCE_STOP_REPLAY.md)
+
+## LD06/LD12-E194 · Verify as-of values and exact editions at a publication boundary
+
+Each phase supplies **48** changing provisional and **48** unchanged mature histories, with disjoint industry families across phases. All **576** exact typed cutoff probes return the correct four-decimal value and the latest available edition. For all **96** mature controls, the support edition advances even when the number stays the same. Reference age determines the class in this roster. A separate reader experiment can test exact value and edition recovery from the released records. The earlier same-age class gate stays closed. [Federal Reserve archive qualification and independent typed replay](../../scripts/replay_inputs/fed_g17_edition_lookup/README.md)
+
+## LD09/LD12-E195 · Check capacity in a fixed English Wikipedia revision frame
+
+Within a frozen shortlist of **64** English Wikipedia creation events across four dates, only **10** cutoff revisions have the required size. The four date counts are **3, 3, 1, 3**, each below its floor of **8**. All cutoff sizes resolve without acquiring prose. Even the combined pool falls below the later **24**-article independence floor. A separately chosen mature frame can test transfer with established article-length support. [Metadata-only replay and source limits](../../scripts/replay_inputs/wiki_creation_frame_source_stop/README.md)
+
+## LD05/LD10-E047 · Verify how outcome interactions arise with additive logits
+
+For fixed finite logits and two additive cue increments, the gold logit cancels from the factorial NLL contrast. The contrast is the log of the product of two baseline-softmax expectations divided by the expectation of their product. Its sign reverses that covariance's sign. Lean checks two explicit three-class additive constructions. When the base exp-weights are **2, 3, 3**, each cue alone leaves a losing distractor and both suppress different distractors, making the gold class the strict winner. The NLL interaction is **log(9/8)** and the hard-accuracy interaction is **+1**. This identifies a mathematical explanation compatible with an observed outcome interaction. A direct logit analysis is needed to measure contributions on the actual cohort. [Twelve checked statements and independent exact witnesses](../../scripts/replay_inputs/additive_logit_interaction_lean/README.md)

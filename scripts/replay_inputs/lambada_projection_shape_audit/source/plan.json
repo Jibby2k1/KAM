@@ -1,0 +1,105 @@
+{
+  "batch": 8,
+  "bucket_ceilings": [
+    32,
+    64,
+    96,
+    128,
+    192,
+    256
+  ],
+  "canary": {
+    "actual_result_mutation_must_be_bit_exact": true,
+    "dense_outcome_exact": true,
+    "dense_projection_token_nll_error_max": 0.125,
+    "same_logits_fp32_token_nll_error_max": 2e-05,
+    "seed": 640169
+  },
+  "checkpoints": [
+    [
+      0,
+      "untouched",
+      "pretrained"
+    ],
+    [
+      731201,
+      "lower_lr_kl05",
+      "kam"
+    ],
+    [
+      731201,
+      "lower_lr_kl05",
+      "dot"
+    ],
+    [
+      731211,
+      "lower_lr_kl05",
+      "dot"
+    ],
+    [
+      731211,
+      "lower_lr_kl05",
+      "kam"
+    ],
+    [
+      731221,
+      "lower_lr_kl05",
+      "kam"
+    ],
+    [
+      731221,
+      "lower_lr_kl05",
+      "dot"
+    ]
+  ],
+  "context_native_limit": 8192,
+  "cpu_fixture_sha256": "7420333281f2b9230ba756beb8910bb0cad1e2288cf13b8c455971495e3cca95",
+  "decision": {
+    "long_context_gap": 0.5,
+    "minimum_untouched_full_accuracy": 0.45,
+    "recovered_fraction": 0.1,
+    "target_gain": 0.3,
+    "target_specificity": 0.3
+  },
+  "e164_historical_source_receipt_sha256": "577d5efd478a6aac3d0502121fc5f2b6003e7fea098a96eb06abac29bc97f282",
+  "local_context": 32,
+  "minimum_components": 384,
+  "model": {
+    "checkpoint_roster_sha256": "379f892c81f8141e230b9e8776c1a49478267e32a3de9a656c9ef4e04f126d52",
+    "historical_model_sha256": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "revision": "uf-hpg-2024-04-19",
+    "selection_sha256": "2ab8ce7a572ec41318c86072425c1f2230e7dce19ac799641036eb4f727633d2"
+  },
+  "modes": [
+    "full",
+    "local",
+    "keep_a",
+    "keep_b"
+  ],
+  "panel_max_physical_tokens": 256,
+  "protocol_sha256": "faffb955a7484d24d6f140fcd21a5543665708e335ac72f6b864ff6bbc66fdcd",
+  "rows": 384,
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0"
+  },
+  "source_protocol_sha256": "18329061fe7be620a81ec81f02511318a2c53350fe2b7d8ef5156b3935bbf44e",
+  "source_receipt_sha256": "8f77b482ea05de8fe62ce4f7d17b3a3f0023738e5bb14f1db46751bb24e1bebe",
+  "stats": {
+    "bootstrap_draws": 8192,
+    "bootstrap_seed": 300573
+  },
+  "study": "kam-e177-author-dev-distal-key-sufficiency-v1",
+  "timing": {
+    "allocator_cap_bytes": 85899345920,
+    "application_s": 3480,
+    "closure_s": 120,
+    "headroom": 1.2,
+    "max_projected_s": 3000,
+    "physical_s": 3600,
+    "repeated_shapes": 2
+  }
+}

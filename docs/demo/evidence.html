@@ -379,6 +379,17 @@
       </figure>
       <h4>Keep the same word and change its neighbors</h4>
       <p>Keep the earlier word and six other keys. Put the six keys around the actual mention, or draw them from a nearby region. On 256 different passages untouched Llama scored 65.63% with the real neighbors and 16.41% with the matched region, with 75.39% for full context. Without the true center, restoring its neighbors gave 5.08%. The two neighborhoods differ in both word content and location. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_neighborhood_factorial">Equal-count results and evidence controls</a></p>
+      <h4 id="lambada-neighbor-positions">Move the same words to different slots</h4>
+      <p>Reuse those passages and keep the earlier reference word fixed. Move the same six tokens between the two sets of slots. In each column below the model sees the same positions. In each row it sees the same six neighboring tokens.</p>
+      <table>
+        <caption>Untouched Llama final-word accuracy on the same 256 passages</caption>
+        <thead><tr><th scope="col">Six tokens</th><th scope="col">Control slots</th><th scope="col">Original slots</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Control neighborhood</th><td>16.41%</td><td>38.67%</td></tr>
+          <tr><th scope="row">Original neighborhood</th><td>23.05%</td><td>65.63%</td></tr>
+        </tbody>
+      </table>
+      <p>Position contributes even with the control tokens. The original words help more when they occupy their original slots. Some moved sequences are unnatural, and the result describes these particular passages. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_neighbor_crossover">Paired likelihoods and source checks</a></p>
     </section>
     <section id="language-modeling">
       <h2>Compare next-token perplexity</h2>

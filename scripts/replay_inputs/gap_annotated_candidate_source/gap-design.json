@@ -1,0 +1,24 @@
+{
+  "study": "E188-GAP-source-v1",
+  "repository": "google-research-datasets/gap-coreference",
+  "publisher_commit": "83135f26025cdd705c04f77e940d0c9201116b80",
+  "git_tree": "a22b569a14611e42973ee165c4d06ca8bda8d107",
+  "publisher_readme_sha256": "09ac093e90eb221e762bdc34f558aeadd4378564222c80c401026ea52881cebe",
+  "publisher_licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "publisher_licence": "Apache-2.0 repository licence; retain separate Wikipedia snippet attribution and applicable original text terms",
+  "attribution_policy": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content",
+  "source_metadata_receipt_scope": "publisher commit and author public archive only; no MediaWiki canonical-page resolution",
+  "cumulative_publisher_body_cap_bytes": 4000000,
+  "held_target": 384,
+  "development_target": 96,
+  "geometry": {"nonmention_lexical_words_per_window": 4, "anchor_distance_min_words": 2, "anchor_distance_max_words": 48, "max_window_distance_difference": 8, "max_window_character_width_difference": 12, "max_snippet_lexical_words": 320, "focal_padding_words": 12},
+  "case_salt": "E188-GAP-single-coreference-source-v1",
+  "roles": {
+    "dev": {"native_split":"validation", "file":"gap-validation.tsv", "rows":454,"bytes":245089,"git_blob_sha1":"5d0012cd63e967db99b45c0724c985e343118edc","target_per_cell":24},
+    "held": {"native_split":"test", "file":"gap-test.tsv", "rows":2000,"bytes":1075889,"git_blob_sha1":"b1569ffdf86f68507904d0f864ea08b79c35e86c","target_per_cell":96}
+  },
+  "prior_catalogs": {
+    "restored_wikipedia_reservations": {"path":"../vitaminc_canonical_capacity_v3/private/prior-reservation-spellings.json","sha256":"9d23387ea9bbc81af87496eaaee3e4a8795366def054c717e3d483a6af6e2030","entries":28977},
+    "tabfact_published_table_pages": {"path":"../tabfact_small_source/metadata/table_to_page.json","sha256":"3a33bbc87b87939cbf6a86761a8920bdd55dc1ffa0a26b4dc6088c5542a47f41","entries":15807}
+  }
+}
