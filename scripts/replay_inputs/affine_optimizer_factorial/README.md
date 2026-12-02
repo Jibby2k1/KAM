@@ -2,7 +2,7 @@
 
 A fresh generated 2×2 compares invariant and centered diagonals under ordinary effective decay or the separately controlled anchored-offset term. All arms see the same untreated center trace. The new CPU fixture matches zero-coordinate physical storage bitwise on **144 steps** across BF16, FP32 and FP64, including five optimizer moment arrays. Separate fixtures verify that decay and centered preconditioning can each change the effective intercept. The two HPG L4 jobs are in array 53845523 under UF DSI. [Frozen plan](stage-v1/PROSPECTIVE_E412.md) · [Generated receipt](stage-v1/GENERATED_E412.safe.json) · [Exact preconditioner](../affine_preconditioner_congruence_lean/README.md) · [Effective decay](../affine_head_decay_lean/README.md)
 
-Both L4 jobs completed. The effective-coordinate branch reproduces the zero-center reference's stored head and all five optimizer-state arrays on the first update in every seed. The owner recomputed the entire paired test output from the recorded generated held summaries, byte for byte after parsing.
+Both L4 jobs completed. The effective-coordinate branch reproduces the zero-center reference's stored head and all five optimizer-state arrays on the first update in every seed. The owner recomputed every paired statistic exactly from the recorded generated held summaries.
 
 | Centered diagonal versus invariant, effective decay held fixed | Factor 1 loss reduction [95% interval] | Factor 2 loss reduction [95% interval] | Late prediction nMSE harm, one-sided upper |
 | --- | ---: | ---: | ---: |
