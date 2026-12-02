@@ -1,0 +1,25 @@
+import TwinPairFraction
+
+#print axioms KAM.TwinPairFraction.wins_le
+#print axioms KAM.TwinPairFraction.strict_iff_all_indicators
+#print axioms KAM.TwinPairFraction.strict_iff_pairwise_fraction_one
+#print axioms KAM.TwinPairFraction.strict_failure_count_le
+#print axioms KAM.TwinPairFraction.strict_failure_fraction_le
+#print axioms KAM.TwinPairFraction.identical_scores_wins_and_ties
+#print axioms KAM.TwinPairFraction.identical_scores_cannot_be_strict
+#print axioms KAM.TwinPairFraction.identical_scores_fraction_eq_half_untied
+#print axioms KAM.TwinPairFraction.identical_scores_tie_free_fraction_half
+#print axioms KAM.TwinPairFraction.boundary_ranks_consecutive
+#print axioms KAM.TwinPairFraction.boundary_swap_exactly_one_reversal
+#print axioms KAM.TwinPairFraction.right_separated_all
+#print axioms KAM.TwinPairFraction.adjacent_swap_sharp_count
+#print axioms KAM.TwinPairFraction.adjacent_swap_achieves_fraction_bound
+#print axioms KAM.TwinPairFraction.interleavings_card
+#print axioms KAM.TwinPairFraction.frontSlots_card
+#print axioms KAM.TwinPairFraction.mem_frontSlots
+#print axioms KAM.TwinPairFraction.slotwise_strict_iff_front
+#print axioms KAM.TwinPairFraction.front_mem_interleavings
+#print axioms KAM.TwinPairFraction.two_endpoint_space_card
+#print axioms KAM.TwinPairFraction.strict_slot_sample_unique
+#print axioms KAM.TwinPairFraction.uniform_independent_interleaving_strict_probability
+#print axioms KAM.TwinPairFraction.labeled_factorial_ratio_eq_interleaving_ratio

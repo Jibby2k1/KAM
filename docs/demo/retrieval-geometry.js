@@ -168,3 +168,57 @@ function initializeRetrievalDesign() {
 if (typeof document !== "undefined" && document.getElementById("retrieval-design-direction")) {
   initializeRetrievalDesign();
 }
+
+function retrievalPairOutcomes(size, swap) {
+  let interleavings = 1;
+  for (let i = 1; i <= size; i++) interleavings *= (size + i) / i;
+  const total = 2 * size ** 2;
+  return { total, correct: total - Number(swap), randomDenominator: Math.round(interleavings) ** 2 };
+}
+
+function initializeRetrievalStrictPairs() {
+  const sizeSelector = document.getElementById("retrieval-pair-size");
+  const swap = document.getElementById("retrieval-pair-swap");
+  const summary = document.getElementById("retrieval-pair-summary");
+  const canvas = document.getElementById("retrieval-pair-matrices");
+  const ctx = canvas.getContext("2d");
+  function render() {
+    const size = Number(sizeSelector.value);
+    const { total, correct, randomDenominator } = retrievalPairOutcomes(size, swap.checked);
+    const fraction = (100 * correct / total).toFixed(1).replace(/\.0$/, "");
+    const strict = correct === total ? "passes" : "fails";
+    summary.textContent = correct + " of " + total + " directed comparisons are correct (" + fraction +
+      "%). The strict twin " + strict + ". Independent random orders would pass with probability 1/" + randomDenominator + ".";
+    canvas.setAttribute("aria-label", "Two comparison grids with " + correct + " correct comparisons out of " + total);
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const side = Math.min(36, 134 / size);
+    for (let direction = 0; direction < 2; direction++) {
+      const center = direction === 0 ? 174 : 466;
+      ctx.fillStyle = "#d7e6f1";
+      ctx.font = "18px system-ui";
+      ctx.fillText(direction === 0 ? "Question A" : "Question B", center, 25);
+      for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size; col++) {
+          const left = center - size * side / 2 + col * side;
+          const top = 117 - size * side / 2 + row * side;
+          const wrong = swap.checked && direction === 0 && row === size - 1 && col === 0;
+          ctx.fillStyle = wrong ? "#8f472f" : "#295952";
+          ctx.fillRect(left + 1, top + 1, side - 2, side - 2);
+          ctx.fillStyle = wrong ? "#ffd2b8" : "#a4f3dc";
+          ctx.font = "19px system-ui";
+          ctx.fillText(wrong ? "×" : "✓", left + side / 2, top + side / 2);
+        }
+      }
+    }
+  }
+  sizeSelector.addEventListener("change", render);
+  swap.addEventListener("change", render);
+  render();
+}
+
+if (typeof document !== "undefined" && document.getElementById("retrieval-pair-size")) {
+  initializeRetrievalStrictPairs();
+}

@@ -134,6 +134,25 @@
       <h2>Check what happens after picking the key</h2>
       <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
       <p>Two questions can share exactly the same page while requiring different evidence. Suppose the first needs {shared, x} and the second {shared, y}. A fixed ordering can put all three in both outputs. It cannot score x above y for the first question and y above x for the second. Measure the two strict preferences alongside complete support. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_twin_support_lean/README.md">Checked twin ranking and shortlist proof</a></p>
+      <details>
+        <summary>See what one wrong comparison does</summary>
+        <p>If each question has <var>m</var> exclusive rows, it has <var>m</var><sup>2</sup> required comparisons. The strict twin passes when both questions get every comparison right. Swap the adjacent weakest target and strongest rival for one question to miss exactly one comparison.</p>
+        <div class="lab">
+          <label for="retrieval-pair-size">Exclusive rows per question</label>
+          <select id="retrieval-pair-size">
+            <option value="1">1 row</option>
+            <option value="2" selected>2 rows</option>
+            <option value="4">4 rows</option>
+          </select>
+          <label for="retrieval-pair-swap"><input type="checkbox" id="retrieval-pair-swap" checked> Swap one adjacent target and rival</label>
+          <figure>
+            <canvas id="retrieval-pair-matrices" width="640" height="192" role="img" aria-label="Two grids of directed evidence comparisons"></canvas>
+            <figcaption>Each cell compares a required row with a competing row on the same page.</figcaption>
+          </figure>
+          <p id="retrieval-pair-summary" class="choice" aria-live="polite">7 of 8 directed comparisons are correct (87.5%). The strict twin fails. Independent random orders would pass with probability 1/36.</p>
+        </div>
+        <p>Against the tuned hybrid, the learned ranker still loses on FinQA and gains on ContractNLI when their exclusive-set sizes are weighted the same and each correct pair gets partial credit. These are two observed tasks with fixed score archives. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_twin_arity/README.md">Matched sizes and paired intervals</a></p>
+      </details>
       <p>On 883 FinQA questions, the learned score retrieves all annotated support in three slots <strong>69.74%</strong> of the time, up from <strong>58.10%</strong> for frozen cosine. On the 123 same-page pairs, strict exclusive ranking falls from <strong>82.93% to 72.20%</strong>. The learned score makes more shortlists complete while losing some exact rival comparisons. The separate matched reader experiment did not have enough eligible pairs to measure answer change. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_ranked_evidence/README.md">FinQA scorecard and evidence limits</a></p>
       <p>To guarantee all required rows fit, look at the last required row under the stable ordering. If there are <var>g</var> required rows, exactly <var>g</var> − 1 other required rows come first. The remaining capacity allows at most <var>k</var> − <var>g</var> nonrequired rows ahead. Learning can move the background below that cutoff while flipping a particular rival comparison. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_topk_cutoff_lean/README.md">Exact shortlist capacity proof</a></p>
       <figure>
@@ -157,6 +176,8 @@
         <summary>Why identical score maps can learn differently</summary>
         <p>Factor the score map as <var>W</var> = <var>UV</var><sup>T</sup>. Rescaling <var>U</var> by two and <var>V</var> by one half leaves <var>W</var> unchanged. A gradient step takes place in the coordinates of <var>U</var> and <var>V</var>, where the two Grams now differ by factors of four and one quarter. Even if the effective score map is initially identical, those Grams change which held comparisons move. A checked two-by-two example gives identical training improvement and opposite held ordering after the same small step. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_factored_sgd_geometry_lean/README.md">Exact update and worked example</a></p>
       </details>
+      <p>When MultiRC questions are freely worded, the relative result changes. The learned score reaches 29.77% strict reversal compared with 30.08% for the tuned hybrid on the 133-pair exploratory pool. Complete support at five is 52.33% for original labels and 52.93% for the same fit with permuted labels. The separate publisher test qualifies 79 pairs, one short of the preregistered floor. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/eraser_multirc_fixed_inventory_ranking/README.md">Free-form evaluation and intervals</a></p>
+      <p>Compressing that stronger direct table to rank 16 keeps strict reversal at 76.25%, close to the full table’s 76.88%. The original rank-16 fit reaches 68.75%. The frozen catalog can represent the stronger solution at this width, so training needs its own explanation. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contractnli_direct_rank_truncation/README.md">Constructive width check</a></p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md">Research note, proofs and matched experiments</a></p>
     </section>
     <footer><nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="evidence.html">← Reading the experiments</a></nav></footer>

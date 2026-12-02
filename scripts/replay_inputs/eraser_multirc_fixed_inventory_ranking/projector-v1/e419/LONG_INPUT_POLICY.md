@@ -1,0 +1,7 @@
+# Preserve complete E5 inputs with a fixed chunk rule
+
+The initial owner projection stopped without writing a numeric carrier because four table candidate instances exceed the model limit of 512 tokens. Exact count-only diagnosis found a largest table length of 538, largest text length of 247, and largest query length of 56. No ranking or feature computation had run. A deterministic chunking rule retains all content and keeps every document unit intact in the candidate inventory.
+
+Store original full token sequences. Each has opening and closing specials and an exact two-token role prefix, verified by the original tokenizer. For an overlength sequence, split only the content tokens into consecutive spans of at most 508, repeat the same role prefix and specials around each span, and encode each at its natural length. Compute FP32 pooled features in the usual attention-mask mean. Average these unnormalized chunk means in proportion to content tokens before the final L2 normalization. Ordinary inputs still use exactly one pooled sequence. Zero-content inputs use one legal prefixed sequence. Freeze the rule across fit, internal tuning and official development. Report the long-input count and compare aggregate timing only as a feature-build diagnostic.
+
+This policy was fixed after source-length diagnosis and before any model scoring or model selection. The original stop, complete source, tokenizer, candidate order and corrected author renderer stay in the record.

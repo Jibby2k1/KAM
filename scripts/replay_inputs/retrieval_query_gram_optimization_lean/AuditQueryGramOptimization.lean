@@ -1,0 +1,16 @@
+import QueryGramOptimization
+
+#print axioms KAM.QueryGramOptimization.dense_pullback
+#print axioms KAM.QueryGramOptimization.dense_table_step
+#print axioms KAM.QueryGramOptimization.right_inverse_table_step
+#print axioms KAM.QueryGramOptimization.lift_commutes_with_step
+#print axioms KAM.QueryGramOptimization.row_gram_right_inverse
+#print axioms KAM.QueryGramOptimization.all_unscaled_gradients_iff_identity
+#print axioms KAM.QueryGramOptimization.single_template_coupling
+#print axioms KAM.QueryGramOptimization.one_active_inactive_update
+#print axioms KAM.QueryGramOptimization.independent_two_rows
+#print axioms KAM.QueryGramOptimization.independent_rows_still_couple
+#print axioms KAM.QueryGramOptimization.independent_rows_lift_decouples
+#print axioms KAM.QueryGramOptimization.adam_first_exceeds_half_iff
+#print axioms KAM.QueryGramOptimization.adam_first_leakage_bound
+#print axioms KAM.QueryGramOptimization.adam_first_leakage_attained

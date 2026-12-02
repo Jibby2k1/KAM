@@ -1243,3 +1243,15 @@ On RTX PRO 6000 the warmed paired ratio is **1.189×** for the held FinQA worklo
 ## MultiRC source qualification
 
 ERASER MultiRC retains **79 strict same-document question pairs** on the publisher test, one below the 80-component confirmatory threshold. The prespecified pooled publisher validation and test cohort contains **133 strict pairs** and is exploratory. A document-disjoint split of publisher train yields 2,466 fit questions and 779 tuning questions. These are only source metrics. [Exact inventory and rationale census](../../scripts/replay_inputs/eraser_multirc_fixed_inventory_source/README.md)
+
+On the preregistered exploratory 133 free-form MultiRC twins, the CPU matched rank-16 head scores **29.77%** strict reversal versus **30.08%** for the tuned hybrid and **29.32%** for matched permuted labels. Complete@5 is **52.33%** versus **50.00%** hybrid and **52.93%** permuted. Strict plus both complete@5 is **20.15%** versus **21.05%** hybrid. All corresponding true-minus-hybrid paired intervals include zero. The 79-pair pure test remains separately reported. Independent HPG RTX features, fit and rank reproduce every reported metric and paired interval. [Paired CPU and RTX evidence results](../../scripts/replay_inputs/eraser_multirc_fixed_inventory_ranking/README.md)
+
+## ContractNLI rank capacity and exact cache reuse
+
+On the fixed known-template task, truncating the direct table to width 16 gives **76.25%** strict reversal, **63.28%** complete@5 and **39.69%** strict plus both complete@5. The registered −3 point retention bounds pass against the full direct table, and the portable full table reproduces every registered decision. These are fixed-checkpoint capacity diagnostics. [Matched truncation and polarity audits](../../scripts/replay_inputs/contractnli_direct_rank_truncation/README.md)
+
+Caching on the original padded projection batches preserves every tested RTX score bit and rank. Warm end-to-end scoring and stable ranking improve by **1.291×** on FinQA and **1.231×** on ContractNLI. The additional logical cache footprint is **7.162 MB** and **1.751 MB**, with increased peak allocation and paired cold overhead. [Exact score cache clocks](../../scripts/replay_inputs/retrieval_occurrence_projection_cache/README.md)
+
+## FinQA fixed-evidence reader intervention
+
+The frozen RTX reader returns **0/690 grammar-valid programs** on 230 matched original/operand/sham triplets. The original condition reaches zero execution accuracy and 663 views hit the 96-token cap. The registered result measures the failure of the format-and-reader path on this panel. It supplies no inference on operand following. [Readout gate, clocks and source controls](../../scripts/replay_inputs/finqa_operand_reader/README.md)
