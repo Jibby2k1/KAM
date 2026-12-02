@@ -1,0 +1,117 @@
+{
+  "batch": 8,
+  "bootstrap": {
+    "draws": 8192,
+    "seed": 761919
+  },
+  "bucket_ceilings": [
+    64,
+    128,
+    192,
+    256,
+    384,
+    512,
+    768,
+    1024
+  ],
+  "canary": {
+    "full_stock_choice_and_ties_match": true,
+    "full_stock_max_label_logit_error": 0.125,
+    "future_position_bits_exact": true,
+    "local_hidden_bf16_bits_exact": true,
+    "seed": 641915
+  },
+  "checkpoints": [
+    [
+      0,
+      "untouched",
+      "pretrained"
+    ],
+    [
+      731201,
+      "lower_lr_kl05",
+      "kam"
+    ],
+    [
+      731201,
+      "lower_lr_kl05",
+      "dot"
+    ],
+    [
+      731211,
+      "lower_lr_kl05",
+      "dot"
+    ],
+    [
+      731211,
+      "lower_lr_kl05",
+      "kam"
+    ],
+    [
+      731221,
+      "lower_lr_kl05",
+      "kam"
+    ],
+    [
+      731221,
+      "lower_lr_kl05",
+      "dot"
+    ]
+  ],
+  "context_native_limit": 8192,
+  "gate": {
+    "minimum_positive_absolute_nearest_margin": 0.0,
+    "minimum_untouched_full_pooled_dev_accuracy": 0.6
+  },
+  "label_token_tail": [
+    " A",
+    " B"
+  ],
+  "local_pronoun_radius": 32,
+  "model": {
+    "checkpoint_roster_sha256": "379f892c81f8141e230b9e8776c1a49478267e32a3de9a656c9ef4e04f126d52",
+    "historical_model_sha256": "d05cf9e23791cef700188ca67c41c889cb94c69c038b00af1c8fe21de5b505ab",
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "revision": "uf-hpg-2024-04-19",
+    "selection_sha256": "2ab8ce7a572ec41318c86072425c1f2230e7dce19ac799641036eb4f727633d2"
+  },
+  "original_scorer_sha256": "ee48c3786d503f538c304eab61339c2932d2ae536cad5eb69de86f818f6ec143",
+  "original_source_map_sha256": "e89ec728798ff6e565fcbecd34ecd01d8261906890754aaaaa494e3124e396c9",
+  "position_modes": [
+    "full",
+    "anchor-window"
+  ],
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0"
+  },
+  "source_mode": "annotated candidate and pronoun spans in unmodified snippet",
+  "source_native_roles": {
+    "dev": "author validation",
+    "held": "author test"
+  },
+  "source_qualification_sha256": "0aa14b109eacb8e84643cf79cc20c338a605886a2470d0d37b390e12a859ae06",
+  "source_readback_sha256": "7a766c516b7c6236056f498e4458c205a151150dbbc8023008bcc4cf30eae89c",
+  "source_roles": {
+    "dev": 96,
+    "held": 384
+  },
+  "stack_tokenizer_file_pins": {
+    "config.json": "2430cee764b6530ff8673cf9ba8561e1d5a33152d503cd0de909ff5718261441",
+    "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+    "tokenizer.json": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+    "tokenizer_config.json": "f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94"
+  },
+  "study": "kam-e191-gap-mirrored-candidates-v1",
+  "timing": {
+    "allocator_cap_bytes": 85899345920,
+    "application_s": 3480,
+    "closure_s": 120,
+    "headroom": 1.2,
+    "max_projected_s": 3000,
+    "physical_s": 3600,
+    "repeated_shapes": 2
+  }
+}

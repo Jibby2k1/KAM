@@ -27,6 +27,8 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#complete-matched-test-results) | Pooled accuracy ↑ | 46.67% | 46.81% | 46.53% | 1,200 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises) | Three-choice NLL, development-calibrated ↓ | 1.030 | 1.031 | 1.034 | 1,200 |
 | [HellaSwag](HELLASWAG_MATCHED.md#full-validation-scores) | Character-normalized accuracy ↑ | 75.81% | 77.00% | 77.83% | 10,042 |
+| [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Suffix continuation accuracy ↑ | 72.14% | 72.32% | 72.17% | 1,267 |
+| [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Binary option NLL ↓ | 0.62305 | 0.57923 | 0.56996 | 1,267 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
 | [LongBench v2, BM25 passages](LONGBENCH_V2_PASSAGE_SELECTION.md#equal-width-held-out-comparison) | Four-order pooled 8K-capped accuracy ↑ | 32.01% | 31.94% | 31.94% | 503 |
 | [RULER MultiKey-3, 4K](../../scripts/replay_inputs/ruler_multikey3/README.md) | Official UUID recall ↑ | 100.00% | 100.00% | 100.00% | 128 |
@@ -83,9 +85,11 @@ KAM minus dot is **+20.92 [17.19, 24.74]** points for raw both-order exact and *
 
 The fixed-batch HiPerGator serving replay on these 384 cases measures pretokenized host p50 **20.45 / 34.79 ms** single-order / mirrored for one logical request and **87.15 / 152.43 ms** for eight. Paired median savings are **40.91% / 42.81%**, with accuracy equivalent at both workloads and the **0.05-nat** classwise NLL fidelity limit exceeded at both. The joint quality-adjusted speed gate fails. [RTX time, throughput, memory, and numerical audit](../../scripts/replay_inputs/gap_fixed_batch_serving/README.md)
 
-### WinoGrande letter-choice calibration
+### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)
+
+A separately registered suffix-likelihood protocol clears calibration at **147/192 (76.56%)**. On all **1,267** official labeled validation items, accuracy is **72.14% / 72.32% / 72.17%** for untouched, matched KAM and dot. KAM minus dot is **+0.16 [−0.89, +1.19]** points across 821 source components and three fixed pairs. There are zero exact ties. Binary option NLL favors both adapters over untouched. The KAM-versus-dot NLL difference is **+0.00926 [−0.00149, +0.01948]** nats. [Complete evaluation, fixed prompts, and custody](../../scripts/replay_inputs/winogrande_continuation/README.md)
 
 ### Held-out token loss during native adapter refits
 
@@ -1008,7 +1012,7 @@ With real frozen Llama layer-zero weights on generated carriers, fused width-40 
 
 On generated L4 optimizer inputs in the key-only TinyStories model, Inductor lowers median warm host time by **6.33%**. Forward and backward BF16 scores change, and the resulting weights differ after eight updates. Including the first compilation projects **54.86 s** versus **50.19 s** eager at 4,883 updates. [Compiler timing and failed fidelity gate](../../scripts/replay_inputs/tinystories_key_crossover_compile/README.md#generated-compiler-benchmark)
 
-On L4, capturing forward, loss and backward and leaving AdamW eager preserves all checked trajectory bits on the generated TinyStories tape. Paired median host savings are **5.97%** identity and **4.91%** key-only, with the latter just below the **5%** gate. [Matched graph timing and exact-state audit](../../scripts/replay_inputs/tinystories_partial_cuda_graph/README.md)
+On L4, capturing forward, loss and backward and leaving AdamW eager preserves all checked trajectory bits on the generated TinyStories tape. Paired median host savings are **5.97%** identity and **4.91%** key-only, with the latter just below the **5%** gate. [Matched graph timing and exact-state audit](../../scripts/replay_inputs/tinystories_partial_cuda_graph/README.md) A separate RTX PRO 6000 replication preserves the same inspected bits and saves **36.40% / 40.26%** for identity / key-only. Both clear the local time gate. [RTX timing and cross-device scope](../../scripts/replay_inputs/tinystories_partial_cuda_graph_rtx/README.md)
 
 ## Controlled binding diagnostics
 

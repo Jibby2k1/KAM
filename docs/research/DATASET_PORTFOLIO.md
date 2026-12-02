@@ -76,3 +76,6 @@ The later PG-19 optimizer comparison reports next-token NLL, perplexity and accu
 
 
 ReCoRD supplied **65,709** source-verified training articles for a new fixed-content and position design. Its exact development frame admits **0/24** required components, so no reader scores enter the scorecard for this construction. Only the publisher training member is in scope. [Source and capacity qualification](../../scripts/replay_inputs/record_content_position_preflight/README.md)
+
+
+WinoGrande continuation likelihood covers all **1,267** labeled publisher validation items across **821** source components. A separate **192**-item training calibration role gates release. Metrics are strict and canonical accuracy, binary option NLL and gold-suffix NLL. [Complete source and reader comparison](../../scripts/replay_inputs/winogrande_continuation/README.md)

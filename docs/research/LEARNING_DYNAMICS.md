@@ -3051,3 +3051,12 @@ The official archive verifies, with **65,709** articles and **100,730** queries 
 ## LD00/LD05/LD10-E244 · Test exact graph replay around the eager optimizer
 
 On L4, both identity and key-only preserve all inspected loss, gradient, parameter and optimizer bits through the generated timing study. The six-block paired median host savings are **5.97%** for identity and **4.91%** for key-only, with six of six favorable blocks. The key-only result misses the fixed **5%** speed gate. Capture costs **88–89 ms**. The independent RTX test keeps the same arithmetic and profiling scope. [Exact checks, paired timing and projection](../../scripts/replay_inputs/tinystories_partial_cuda_graph/README.md)
+
+
+## LD04/LD05/LD13-E233 · Score full WinoGrande as native suffix continuations
+
+The alternative continuation protocol clears calibration at **76.56%**, versus **58.33%** from the earlier letter-choice protocol on the same disjoint 192 train cases. All **2,534** options on the full **1,267** validation items encode without truncation and share exact target lists within pairs. Untouched/KAM/dot accuracy is **72.14% / 72.32% / 72.17%**. KAM minus dot is **+0.16 [−0.89, +1.19]** points in a paired interval over 821 components. Matched binary NLL favors dot by **0.00926** nats with an interval spanning zero. The data support comparable validation accuracy for the three frozen readers under this native output interface. [Full denominator, likelihood, and independent validation](../../scripts/replay_inputs/winogrande_continuation/README.md)
+
+## LD00/LD05/LD10-E246 · Cross-check CUDA graph replay on RTX hardware
+
+The same generated body and exact-state checks on RTX preserve all inspected bits for both key-only and identity attention. Both pass the **5%** gate, with measured paired median host savings **40.26%** key-only and **36.40%** identity. Median 32-update key-only host time is **144.10 → 86.07 ms**, including source staging and eager AdamW. Both devices reproduce exactness for the checked trajectory. Report the distinct within-device timing outcomes. [Exact RTX receipts and the L4 comparison](../../scripts/replay_inputs/tinystories_partial_cuda_graph_rtx/README.md)
