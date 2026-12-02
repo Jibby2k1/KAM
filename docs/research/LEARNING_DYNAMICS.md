@@ -3651,3 +3651,7 @@ Every RTX checkpoint meets combined archived fidelity and clock gates. The full 
 ## LD07/LD10-E408 · Train with a moving affine center
 
 The live center releases all ten remeasured late factor gradients from near opposition, compared with zero of 30 controls. The generated held joint factor criterion misses under both architectures versus every control. E410 and E411 define the invariant optimizer and independently matched decay needed to isolate the mechanisms. [Matched generated training and HPG receipts](../../scripts/replay_inputs/moving_affine_head/README.md)
+
+## LD02/LD04/LD06-E394 · Test position-normalized matching on fresh frozen alias carriers
+
+On 20 frozen models and 2,880 literal complete contexts, every registered learned or numeric fixed comparison solves zero full literal or key-following families. Alignment's strict row accuracy matches wrong-context keys at 16.91% rounded. It also gets zero of 1,440 complete two-form glossary contexts. The exact symbolic comparator solves every tested literal and individual glossary form. New carrier and readout-pair separation were preserved, and all 20 prediction seals were verified before grading. [Matched fit, transport and results](../../scripts/replay_inputs/alias_metric_readability/README.md)
