@@ -1,0 +1,26 @@
+{
+  "study": "kam-e308-frozen-teacher-recovery-v1",
+  "prospective_sha256": "c365665104f692829e884f5aaa891395c6394cccac03f462f8dbdb61acd59be8",
+  "e303_manifest_sha256": "0d1e72d771d4b4ade41bf8a554018bdd281f4fb7fc66e8a7af4c4b7987b03562",
+  "e303_receipts": {
+    "aggregate.json": "59c2ba9ad711d86b4ce79289c334b775a9dc38f1dbfe777ab184b63b83e00885",
+    "calibration-seal.json": "ae7c8d90b0f86d1dcb02c420d9ef097d493c18df7db807611580a2bb46fcc1a2",
+    "endpoint-replay.json": "a02905061c4b779ce665ea225f61bf2dd7455d8de8023cfd83dbd868e92c99d4"
+  },
+  "roles": {"fit":{"seed":308031,"episodes":768,"domain":"fit"},
+            "calibration":{"seed":308047,"episodes":384,"domain":"calibration"},
+            "assessment":{"seed":308059,"episodes":384,"domain":"assessment"}},
+  "direction_hash_domain":"kam-e308-direction-v1",
+  "role_edges":{"fit":[0,60],"calibration":[60,80],"assessment":[80,100]},
+  "physical_episode_batch":12,
+  "coordinate_sd_floor":0.000001,
+  "affine_ridge":[0.00001,0.0001,0.001,0.01,0.1,1.0],
+  "silu":{"hidden":32,"lr":0.003,"weight_decay":0.01,"betas":[0.9,0.98],"eps":0.00000001,
+          "batch":256,"updates":768,"ages":[128,256,512,768],"cuda_fused":true,
+          "init_domain":"kam-e308-probe-init-v1","tape_domain":"kam-e308-probe-schedule-v1"},
+  "prefix":{"teacher_ridge":"0.25","grid":["0.03125","0.0625","0.125","0.25","0.5","1","2","4","16","inf"]},
+  "recovery":{"minimum_r2":0.25,"minimum_late_gain":0.05,"minimum_same_paired_seeds":4},
+  "bootstrap":{"draws":8192,"seed":308083},
+  "limits":{"application_seconds":780,"physical_seconds":900,"allocator_reserve_bytes":6442450944},
+  "measure_cosine_minimum_positive_norm":0.0
+}

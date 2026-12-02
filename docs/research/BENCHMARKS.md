@@ -844,6 +844,12 @@ Full-optimizer L4 timing preserves exact K1 state for both route-packing strateg
 
 Composing tiled earlier routing with the indexed final bank saves **13.71–16.64%** against stable int64 and **41.26–50.40%** against stock KAM. It preserves every audited optimizer bit. At width 80, the composition improves over indexing alone by **3.36–3.49%**, below the registered 5% floor. The full update takes **21.2–24.3%** more time than widened dot across both widths and seeds. [Paired clocks, p95, memory and exactness](../../scripts/replay_inputs/expert_combined_optimizer_graph/README.md)
 
+On RTX PRO 6000 the exact composition saves **22.98–27.30%** against stable int64 and **7.42–9.19%** against indexing alone. All of its within-KAM speed gates pass on both widths. Widened dot improves more on this GPU, leaving a **30.4–39.7%** wall-time gap. Each device has its own exact stock reference and the same generated tapes. [Cross-device clocks and exactness](../../scripts/replay_inputs/expert_combined_optimizer_rtx/README.md)
+
+The separate six-arm contextual Q/K and persistent-bank study finishes all **30** matched generated fits. At width 48 first-alias accuracy averages **65.90–66.39%** across the six arms, versus a 75% gate. Mean strict equality ranges from **0.16% to 2.24%**, versus 35%. Zero paired seeds qualify and the designated held comparison stays closed. [All development curves and timing](../../scripts/replay_inputs/contextual_qk_bank_development/README.md)
+
+On probe-unseen directions, supervised reconstruction of the signed teacher coordinates from the frozen 32-dimensional pre-head states gives mean R² **0.0450 for KAM** and **0.0169 for dot**. Both fitted families miss the joint reconstruction and truly causal prefix-adaptation gate. The exact teacher-feature oracle reduces mean late nMSE from **0.63327 to 0.15907**. [Matched supervised diagnostic](../../scripts/replay_inputs/frozen_teacher_feature_recovery/README.md)
+
 ### Official SciFact rationale metrics
 
 Use the same BM25 sentence selector for each frozen reader on the full 300-claim official development set and the historical fused top-four abstract pool. KAM and dot average three matched checkpoints. The original author grader and an independent implementation agree on all 168 metrics across both selectors and all readers. [All P/R/F1 rows, paired intervals and replay](../../scripts/replay_inputs/scifact_standard_rationale/README.md)

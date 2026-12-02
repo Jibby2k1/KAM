@@ -1,0 +1,24 @@
+import CueWalshDecomposition
+
+#print axioms KAM.CueWalshDecomposition.character_symmetric
+#print axioms KAM.CueWalshDecomposition.character_neutral
+#print axioms KAM.CueWalshDecomposition.polarity_flip
+#print axioms KAM.CueWalshDecomposition.character_flip
+#print axioms KAM.CueWalshDecomposition.character_orthogonal
+#print axioms KAM.CueWalshDecomposition.dual_orthogonal
+#print axioms KAM.CueWalshDecomposition.reconstruct
+#print axioms KAM.CueWalshDecomposition.coefficient_neutral
+#print axioms KAM.CueWalshDecomposition.inner_equals_coefficients
+#print axioms KAM.CueWalshDecomposition.parseval
+#print axioms KAM.CueWalshDecomposition.coefficient_of_expansion
+#print axioms KAM.CueWalshDecomposition.flip_involution
+#print axioms KAM.CueWalshDecomposition.character_squared
+#print axioms KAM.CueWalshDecomposition.character_sign
+#print axioms KAM.CueWalshDecomposition.flip_difference_coefficient
+#print axioms KAM.CueWalshDecomposition.flip_energy
+#print axioms KAM.CueWalshDecomposition.nonconstant_energy
+#print axioms KAM.CueWalshDecomposition.coordinate_energies
+#print axioms KAM.CueWalshDecomposition.direct_product_absent_from_first_cue
+#print axioms KAM.CueWalshDecomposition.direct_product_absent_from_second_cue
+#print axioms KAM.CueWalshDecomposition.nonlinear_recovery_without_direct_product
+#print axioms KAM.CueWalshDecomposition.opposite_scalar_contexts_cancel
