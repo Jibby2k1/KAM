@@ -59,6 +59,8 @@ On **384** held publisher test snippets, the reader chooses between the two supp
 
 Full pooled accuracy KAM minus dot is **+0.52 [−1.30, +2.52]** points and binary NLL is **−0.03058 [−0.04403, −0.01665]**. Untouched full versus the fixed anchor window gains **8.59 [4.17, 13.28]** accuracy points. Nearest mention scores **51.30%**. This is marked-candidate selection on publisher examples. GAP's mention-detection task has a different input contract. [Three paired seeds, pronoun strata and exact source scope](../../scripts/replay_inputs/gap_matched_annotated_reader/README.md)
 
+On the same scored cases, the matched **18.84 [15.45, 22.40]** point full both-order difference decomposes into **+0.52** points in pooled correctness and **+18.32 [14.50, 22.22]** points from fewer order failures. The follow-up resamples title components conditional on the three fixed seeds. [Exact decomposition and strict ties](../../scripts/replay_inputs/gap_mirror_order_audit/README.md)
+
 ### Held-out token loss during native adapter refits
 
 These later-stream diagnostics use 12 disjoint 512-token evaluation windows per domain and 128 suffix labels per window. The published full-test metrics above use their own document boundaries and scoring rules. Both fitted readers improved at identical exposure on the diagnostic streams. Perplexity below is the exponential of mean target loss. [Three seeds, natural adapter trajectories, and paired token loss](LEARNING_DYNAMICS.md#held-out-llama-acquisition)

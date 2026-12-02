@@ -2878,3 +2878,27 @@ The independently pinned editorial index supplies **266** potential title record
 ## LD05/LD10-E048 · Bound nonadditive loss changes and strict choice stability
 
 The change in NLL from a logit residual is the log of the original softmax-weighted mean of the exponentiated gold-centered residual. Lean verifies the minimum and maximum residual envelope, every strict interior value of one two-class bound, the exact strict winner criterion and the factorial decomposition with independent per-view common shifts. The identity permits measuring the normalization contribution using additive counterfactual logits and bounding the remaining contribution. [Thirteen checked statements and exact rational checks](../../scripts/replay_inputs/logit_residual_bounds_lean/README.md)
+
+## LD05/LD10-E200 · Separate softmax normalization from the measured logit contribution
+
+On the reused **256** LAMBADA passages with the true earlier word, form additive counterfactual logits from the three baseline and one-factor cells. The observed interaction of **1.39007** nats per word decomposes into **−0.12754 [−0.17989, −0.08227]** from normalization with additive logits and **+1.51761 [1.23515, 1.80616]** from the actual-logit residual. Joint greedy accuracy is **40.23%** with the counterfactual and **65.63%** with the actual joint logits. Both earlier-word conditions fail the practical residual sufficiency check. All **17,920** original scalar rows match before source roles are released. This measures whole-model response and includes the changed causal geometry. It supplies no layer-level localization or independent confirmation. [Sealed logit decomposition and practical checks](../../scripts/replay_inputs/lambada_interaction_decomposition/README.md)
+
+## LD00/LD10-E202 · Test whole-reader fidelity under the BF16 reduction policy
+
+All **3,564** geometry checks pass. Across **27** generated cases, the stock, matched reduced-precision-disabled and stock-reference deployment contrasts pass the combined practical gate in **10, 11 and 12** cases respectively. Comparing the modified compact reader against the original physical reader changes **9/270** greedy token choices. Maximum absolute word NLL change is **0.27442** against a ceiling of **0.125**. The separate raw parity gate fails for every case. This withholds timing for the full reader and leaves the native evaluation closed. [Exact generated fidelity audit](../../scripts/replay_inputs/lambada_compaction_reduction_gate/README.md)
+
+## LD06/LD12-E203 · Apply deterministic release eligibility to the frozen predictions
+
+On the original **96** development histories, a mask keeping only the eligible edition improves pooled joint exact from **88/192 to 182/192**. A mask keeping only the target row improves it to **91/192**, and the fully typed choice gives **192/192**. Choosing from the wrong edition still recovers **87/96** unchanged mature values and zero exact editions. The diagnostic uses a supplied typed cutoff and the same frozen logits, with no new model or held role. This isolates edition ambiguity on the tested prompts. [Fixed predictions and control masks](../../scripts/replay_inputs/fed_g17_typed_output_mask/README.md)
+
+## LD04/LD05/LD13-E204 · Attribute the strict GAP difference to answer-order loss
+
+With full context, KAM gives **+18.84 [15.45, 22.40]** points in strict both-order correctness over dot. Mean pooled gain is **+0.52** points, and a reduction of **18.32 [14.50, 22.22]** points in order failures accounts for the rest by exact addition. Smaller absolute slot centers and larger gold-aligned margins both appear in all three fixed seed pairs. The anchor-window strict difference is **+21.18** points. Untouched Llama retains the highest absolute strict accuracy. The analysis reconstructs all **224** original aggregate cells exactly on the same 384 titles. A fresh title cohort is needed to evaluate one-pass correction. [Mirrored margin identities and matched effects](../../scripts/replay_inputs/gap_mirror_order_audit/README.md)
+
+## LD06/LD12-E206 · Check independent six-digit industry alias capacity
+
+Ten locked Federal Reserve G.17 catalogs share only **23** exact six-digit headings across **11** three-digit parent families before reservations and alias checks. The independent-phase design requires at least **32** headings and **12** families. The exact role-constrained count is **8 / 15** headings in development and held. Stop before acquiring Census metadata. Use a separate five-digit design if it can verify complete descendant membership. [Metadata constraint and independent upper-bound replay](../../scripts/replay_inputs/fed_g17_six_digit_alias_stop/README.md)
+
+## LD00/LD10-E207 · Hold the CUDA projection arithmetic fixed across widths
+
+Both the separate and fused fixed-order BF16 projections are exact across layouts in all **27** generated comparisons, with one compiled program per feature shape. The fused compact projection takes **90.30–90.45 µs** versus **65.92–65.99 µs** for the original-width stock Q/K/V calls. It takes about **1.48×** as long as compact stock Q/K/V. The hardware opportunity gate misses. Compiled numerical stability within an operator cannot replace agreement with the stock reader. [Fused implementation, fixed-input checks and timings](../../scripts/replay_inputs/lambada_fixed_order_projection/README.md)
