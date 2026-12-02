@@ -37,7 +37,7 @@ Use three complementary evaluation regimes. Frozen natural evidence tests measur
 
 ## Additional datasets to screen
 
-- **SciQ** provides four-choice science questions with explanatory passages. All 1,000 validation and 1,000 test questions remain in the ordinary task. A separate exact-geometry audit finds **463 / 482** validation/test clue-and-distractor pairs with disjoint components and unique donors. Interpretation awaits blinded semantic qualification. [Original split, exact scope and audited options](../../scripts/replay_inputs/sciq_source_capacity/README.md)
+- **SciQ** provides four-choice science questions with explanatory passages. All 1,000 validation and 1,000 test questions remain in the ordinary task. A separate exact-geometry audit finds **463 / 482** validation/test clue-and-distractor pairs with disjoint components and unique donors. The separate blinded development audit accepts **4/48** against a requirement of 24. [Original split and exact structure](../../scripts/replay_inputs/sciq_source_capacity/README.md) · [Semantic review](../../scripts/replay_inputs/sciq_blind_development/README.md)
 
 - **SciTail** pairs a supplied science claim with retrieved entailment and neutral premises. The strict length and lexical-overlap control leaves **25** test-exclusive components across the complete release and **10** after excluding publisher-marked SciQ ancestry. The test capacity is too small for a 24-component check independent of SciQ. [Original paired capacity and provenance](../../scripts/replay_inputs/scitail_source_capacity/README.md)
 

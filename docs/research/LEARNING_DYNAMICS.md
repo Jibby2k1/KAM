@@ -3197,3 +3197,7 @@ The original publisher validation and test roles each retain **1,000** questions
 ## LD04/LD12-E283 · Audit native SciTail entailment and neutral premise pairs
 
 The official **27,026** rows yield **25** test-exclusive components with **31** strict premise pairs under the fixed length and lexical-overlap conditions. Internal source capacity passes the 24-component floor. Excluding all publisher-marked SciQ ancestry leaves **10** components and **12** pairs, below the same threshold for an independent science replication. The supplied hypothesis includes its original answer. [Exact source lineage, publisher label joins and replay](../../scripts/replay_inputs/scitail_source_capacity/README.md)
+
+## LD04/LD12/LD13-E286 · Test whether structurally matched SciQ clues carry the right evidence
+
+Two independent blinded agent reviews each score **96** shuffled development presentations. Both accept the complete genuine-clue criteria in **10/48** pairs and the donor criteria in **16/48** pairs. Both conditions pass in **4/48**, below **24**. The held evidence roles stay closed. Test whether the original full author passage gives a stronger native evidence unit in a disjoint development follow-up. [Agreement, frozen rubric and exact grade](../../scripts/replay_inputs/sciq_blind_development/README.md)
