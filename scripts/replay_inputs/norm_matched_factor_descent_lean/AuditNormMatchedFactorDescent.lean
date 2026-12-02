@@ -1,0 +1,17 @@
+import NormMatchedFactorDescent
+
+#print axioms KAM.NormMatchedFactorDescent.positive_rescale_sign
+#print axioms KAM.NormMatchedFactorDescent.normalized_weighted_alignments
+#print axioms KAM.NormMatchedFactorDescent.normalized_weighted_energy
+#print axioms KAM.NormMatchedFactorDescent.opposed_mixture_joint_iff
+#print axioms KAM.NormMatchedFactorDescent.ellipse_span_identity
+#print axioms KAM.NormMatchedFactorDescent.joint_alignment_ellipse
+#print axioms KAM.NormMatchedFactorDescent.fixed_radius_maximin_upper
+#print axioms KAM.NormMatchedFactorDescent.unit_bisector_size
+#print axioms KAM.NormMatchedFactorDescent.fixed_radius_maximin_attained
+#print axioms KAM.NormMatchedFactorDescent.antibisector_cannot_decrease_both
+#print axioms KAM.NormMatchedFactorDescent.inverse_root_weights_equalize_unclipped
+#print axioms KAM.NormMatchedFactorDescent.negative_step_first_order_iff
+#print axioms KAM.NormMatchedFactorDescent.scalar_plus_aux_maximin_upper
+#print axioms KAM.NormMatchedFactorDescent.composite_opposition
+#print axioms KAM.NormMatchedFactorDescent.clipped_norm_matched_witness

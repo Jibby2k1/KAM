@@ -3427,3 +3427,7 @@ All **60** L4 fit cells complete. Zero architecture-by-seed fits meet all width-
 ## LD04/LD12/LD13-E345 · Account for the QuaRTz answer-order effect
 
 On the same E334 development outputs, KAM loses **15.80 [12.22, 19.56] points fewer** between pooled and both-layout correctness. Combined with the pooled KAM-minus-dot difference of −0.61 points, this gives **+15.19 [11.72, 18.88]** for both orders independently. The prespecified native lead is an aggregate of opposite official-letter class effects. The exploratory replay preserves the exact original tie rule and all 384 rows. [Decomposition and checked group intervals](../../scripts/replay_inputs/quartz_choice_order_diagnostic/README.md)
+
+## LD07/LD10 · What norm-matched allocation can guarantee
+
+For two normalized factor gradients with cosine ρ, the best achievable smaller alignment at auxiliary norm R is R√((1+ρ)/2). Balanced effective contributions attain that bound when the gradients are not opposed. The frozen E340 policy accepts an exact case where weight clipping preserves the gradient norm and leaves one factor with negative alignment. The scalar objective and AdamW can further change the update direction. The paired replay will measure all three directions at the same optimizer steps. [Lean proof, exact fixtures and policy replay](../../scripts/replay_inputs/norm_matched_factor_descent_lean/README.md)
