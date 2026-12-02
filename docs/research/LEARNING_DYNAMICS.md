@@ -3451,3 +3451,11 @@ A median displayed-letter offset fitted without labels on QuaRTz raises dot’s 
 ## LD04/LD05/LD13-E350 · Evaluate social commonsense with the same readers
 
 On all 1,954 Social IQa validation questions, raw continuation accuracy is **48.62% untouched, 48.60% KAM and 47.73% dot**. The KAM–dot gap is **+0.87 [−0.03, +1.79] points** and excludes the registered +2-point gain at the paired upper bound. All three gain about 11.77 points when the publisher context is present. Across six aligned A/B/C orders, KAM leads dot by **1.21 [0.41, 2.01]** pooled points. The untouched point estimate is higher. Compare balanced three-order pools against the exact six-order reference before changing inference work. [Source, complete metrics and GPU receipts](../../scripts/replay_inputs/social_iqa_matched_development/README.md)
+
+## LD04/LD05-E332 · Locate the second-block alias response
+
+Width 48 passes the narrow score localization gate, with 8.32% strict two-slot reversals under true-address supervision and 1.04%/0.63% under answer-only and trained sham. Of successful true-trained cases, 5,055/5,114 pass at both fixed queries when only the candidate-key difference changes. Query-only passes three. Shuffled target reverses at a similar rate, and a complete strict answer effect remains absent. Test whether swapping only those key rows mediates actual answers before fitting another routing objective. [Frozen readout and full controls](../../scripts/replay_inputs/contextual_alias_margin/README.md)
+
+## LD01/LD07/LD10-E340 · Balance two supervised factor gradients at fixed norm
+
+Both architectures miss the +0.10 weaker-factor gain and recover both factors in 0/5 balanced seeds. Active balanced steps range from 95.70% to 99.22% across all ten fits. Late causal nMSE does improve from 0.652 to 0.632 for the bank and 0.707 to 0.675 for widened dot. The exact optimizer replay measures the sign with which each factor aligns to the observed AdamW update. The next fit changes the cross-factor derivative through normalization while preserving the forward feature and auxiliary gradient norm. [Thirty-fit result and verification](../../scripts/replay_inputs/factor_gradient_redistribution/README.md)
