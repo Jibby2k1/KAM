@@ -1118,3 +1118,7 @@ The matched teacher objective lowers late development normalized MSE by 0.3474 f
 ### QuaRTz with the supplied qualitative rule
 
 On all **384** development questions, the paired original-order KAM–dot accuracy difference is **+4.17 [1.29, 7.12] points**, positive in all three checkpoint pairs. Untouched Llama scores **82.03%**, KAM **79.95%**, and dot **75.78%**. Averaging aligned margins across both option orders gives **83.59%**, **83.07%**, and **83.68%** respectively. Requiring both orders independently correct gives **75.26%**, **72.40%**, and **57.20%**. The supplied rule improves every original-order reader over its question-only condition. [Native score, answer-order controls, and replay](../../scripts/replay_inputs/quartz_matched_development/README.md) · [Publisher source audit](../../scripts/replay_inputs/quartz_verified_source/README.md)
+
+### Controlled contextual evidence addresses
+
+At width 48, true-address supervision increases measured eligible-attention mass to about 16.26%, with matched sham at 15.73%. The best strict-equality mean reaches 1.20% and no paired fit passes all development thresholds. Both held widths remain closed. [Matched objectives, true and sham counts, and replay](../../scripts/replay_inputs/contextual_address_supervision/README.md)
