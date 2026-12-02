@@ -3082,3 +3082,12 @@ An interpolated key restored to its original norm moves by at most **twice the s
 ## LD06/LD12-E247 · Qualify retained release sources with independent publishers
 
 Eight official crates.io category pages and **57** current owner lookups yield **22** connected owner and repository components against **24** required. All **65** requests complete in **80.52 seconds**, using **82,086** metadata bytes. The source stops before release records. Preserve the floor and broaden the rank envelope in a separate source pass. [Official source, study roster criteria, and count-only stop](../../scripts/replay_inputs/crates_retained_release_identity_stop/README.md)
+
+
+## LD01/LD05/LD12/LD13-E243 and E249 · Freeze independent WikiText byte windows before fitting
+
+The original fixed selected window triggers an exact overlap stop. A separately registered selection counts all aligned archive windows before splitting roles and excludes **46,618 / 2,079,966** candidate occurrences that repeat or match the prior archive. The new roles include **160,000** training windows across 1,109 article components and **256** independent article components per scoring role. Held bytes stay closed. Separately generated L4 throughput is **214,117 / 207,505 / 193,964** labels/s for identity, first-layer key shaping and all-layer key shaping. The unchanged training comparator fits all three arms at both fixed exposure and the registered optimizer-time budget. [Scope, complete source counts and generated admission](../../scripts/replay_inputs/wikitext_key_direction_source/README.md)
+
+## LD06/LD12-E250 · Keep publisher identity and history transport as separate gates
+
+The lower-rank category scope qualifies **52** owner/repository components and freezes **18** representatives per role. The first dual-history pass reaches an official response with **671,163** announced sparse-index bytes against its locked **524,288** cap. The collector reads zero bytes from that response and stops before any typed history adjudication. Preserve the source-partition decision and authenticate the same identities under a separate fresh transport envelope. [Count-only metadata, exact transport guard and limit](../../scripts/replay_inputs/crates_lower_rank_transport_stop/README.md)

@@ -82,3 +82,6 @@ WinoGrande continuation likelihood covers all **1,267** labeled publisher valida
 
 
 The ReCoRD fixed-carrier follow-up finds 132 mechanically eligible development groups. Two independent reviews of the sealed 72-group panel certify **3/72** against a **24** minimum. The study stops before opening held prompts or computing model outcomes. [Blinded evidence relevance and shortcut checks](../../scripts/replay_inputs/record_fixed_carrier_visibility/DEVELOPMENT_REVIEW.md)
+
+
+The second official WikiText-103 raw training shard supplies a distinct byte-model source after global aligned-window duplicate removal. It yields **160,000** training windows and two disjoint **256-article** evaluation panels. The method records the original failed exact-window source separately. [Independent source and generated readiness](../../scripts/replay_inputs/wikitext_key_direction_source/README.md)
