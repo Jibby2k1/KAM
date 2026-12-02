@@ -1,0 +1,14 @@
+import AffineMomentTransport
+
+#print axioms KAM.AffineMomentTransport.covector_pairing_for_shift
+#print axioms KAM.AffineMomentTransport.first_moment_shift
+#print axioms KAM.AffineMomentTransport.mixed_moment_shift
+#print axioms KAM.AffineMomentTransport.square_moment_shift
+#print axioms KAM.AffineMomentTransport.shifted_square_nonnegative
+#print axioms KAM.AffineMomentTransport.transport_replays_history
+#print axioms KAM.AffineMomentTransport.transport_zero
+#print axioms KAM.AffineMomentTransport.transport_composition
+#print axioms KAM.AffineMomentTransport.transport_reversible
+#print axioms KAM.AffineMomentTransport.second_moment_determinant_invariant
+#print axioms KAM.AffineMomentTransport.transport_commutes_with_blend
+#print axioms KAM.AffineMomentTransport.same_diagonals_need_distinct_transported_squares

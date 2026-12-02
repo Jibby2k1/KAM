@@ -3615,3 +3615,11 @@ The fixed initial center loses its separation as the head inputs move. Across 19
 ## LD00/LD10-E407 · Prove the padded batch capacity used by the geometry repair
 
 For F full-width active rows and S short active rows, the least masked B8 work is max(ceil((F+S)/8),ceil(F/7)). Lean checks the constructive row and dummy assignment, and separate exact replay verifies 2,025 minimal counts and 17,153 schedules. [Verified batch bound](../../scripts/replay_inputs/masked_b8_packing_lean/README.md)
+
+## LD00/LD10/LD13-E405/E406 · Preserve DREAM numerical families and inspect the contributing GPU dispatch
+
+The two registered mask-preserving scouts replay every archived score and staged action exactly. Paired ready-window savings after charging mask planning are 40.88% (untouched) and 39.62% (dot). A separate paired device factorial confirms implicit Flash and explicit masked efficient or math dispatch on generated tensors. [Exact timed scout](../../scripts/replay_inputs/dream_mask_family_serving/README.md) · [Two-device generated dispatch](../../scripts/replay_inputs/sdpa_mask_gqa_factorial/README.md)
+
+## LD07/LD10-E409 · Audit the moments required by moving affine head coordinates
+
+Lean verifies that a fixed shift of an affine center transports the first, squared and mixed gradient moments, including composition and compatibility with EMA updates. Diagonal moments alone are insufficient: histories with the same means and diagonal squared moments can produce shifted seconds of zero and four. [Proof and 1,348 exact replays](../../scripts/replay_inputs/affine_moment_transport_lean/README.md)

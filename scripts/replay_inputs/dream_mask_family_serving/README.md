@@ -1,0 +1,7 @@
+# E405 · Preserve the original attention-mask family during staged serving
+
+Derive an archived all-visible or padded mask family from the original fixed B8 batch for each layout. Preserve that family when either the six-layout reader or the adaptive scorer regroups its active requests. The padded planner uses a genuine short row or a generated short dummy as needed. [Prospective paired test](stage-v1/PROSPECTIVE_E405.md) · [Minimum feasible batch proof](../masked_b8_packing_lean/README.md) · [Measured dispatch factorial](../sdpa_mask_gqa_factorial/README.md)
+
+The two registered scout readers, untouched Llama and the first matched dot adapter, passed the combined gate on RTX PRO 6000. Across both, the full arm reproduced **24,480/24,480** archived logit triplets, the staged arm reproduced **13,897/13,897** requested triplets, and all **4,080** staged actions matched their archived policy. The paired ready-window savings after charging the mask planning overhead are **40.88%** and **39.62%**. The p95 savings are **40.76%** and **40.54%**. Both full arms also reproduce their six-layout pooled decisions. Each staged reader has one winner different from its full arm, exactly as expected from the inherited calibrated policy. [Scout aggregate and receipts](scout.safe.json)
+
+This is timing from ready-token windows on one frozen task. Original grouping is known to the scheduler. Arrival, ingestion and response transport fall outside the clock.
