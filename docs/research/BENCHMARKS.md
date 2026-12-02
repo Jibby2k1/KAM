@@ -130,6 +130,8 @@ On full SciQ validation with publisher support visible, unique literal choice re
 
 On all 1,838 author validation questions, the paired standard accuracy difference is **+0.15 [−0.69, +0.96] points** for KAM versus dot. Both adapters gain about eight points when the goal is supplied. In a separate letter-choice prompt, combining the two order margins puts all three readers near 85%. Requiring each order to be correct gives **62.24% untouched, 60.34% KAM and 37.58% dot**. The paired +22.76-point KAM–dot difference comes almost entirely from fewer order-sensitive failures. [Counts, intervals and exact source protocol](../../scripts/replay_inputs/piqa_matched_development/README.md)
 
+A fixed positional offset fitted without labels on QuaRTz lifts dot’s PIQA both-order accuracy to **61.32%** and reduces the corrected KAM–dot gap to **+0.82 [−0.47, +2.13]**. The ordinary continuation benchmark above keeps its original scoring rule. [Cross-dataset correction and constant-offset limits](../../scripts/replay_inputs/letter_offset_transfer/README.md)
+
 ### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)

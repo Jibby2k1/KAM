@@ -3443,3 +3443,7 @@ The seven matched frozen readers cover all 1,838 author validation questions at 
 ## LD06/LD12-E351 · Count natural changed and stable map revisions
 
 The full capture verifies 64 archived diffs and 170,494 node-version rows. The narrow amenity locator admits 40 candidate nodes in five dependence families. None yields an eligible family edge under the fixed changed-versus-stable matching rules, so the exact maximum is zero. The four short windows support a source-capacity conclusion and no model benchmark. [Independent parsers, counts and exact matching replay](../../scripts/replay_inputs/osm_revision_source_capacity/README.md)
+
+## LD04/LD05/LD13-E352 · Transfer a fixed correction for answer order
+
+A median displayed-letter offset fitted without labels on QuaRTz raises dot’s PIQA both-order accuracy from **37.58% to 61.32%**. The correction reduces the KAM–dot gap from **22.76 points to 0.82 [−0.47, 2.13]** and passes both prespecified forward gates. Dot’s corrected fair one-order accuracy is 77.71% and its unchanged two-order pool is 84.58%. The maximum rate attainable by any one constant on these fixed outputs is 61.75% for independently correct orders. Lean verifies the exact half-open feasibility interval and finite maximum. [Transfer and exact replay](../../scripts/replay_inputs/letter_offset_transfer/README.md) · [Nineteen Lean statements](../../scripts/replay_inputs/letter_offset_intervals_lean/README.md)

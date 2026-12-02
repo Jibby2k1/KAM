@@ -1,0 +1,21 @@
+import LetterOffsetIntervals
+
+#print axioms KAM.LetterOffsetIntervals.canonical_iff_half_open
+#print axioms KAM.LetterOffsetIntervals.strict_iff_open
+#print axioms KAM.LetterOffsetIntervals.canonical_gold_iff_pooled_gold_and_interval
+#print axioms KAM.LetterOffsetIntervals.no_canonical_agreement_at_lower
+#print axioms KAM.LetterOffsetIntervals.upper_endpoint_iff_distinct
+#print axioms KAM.LetterOffsetIntervals.strict_midpoint_iff_distinct
+#print axioms KAM.LetterOffsetIntervals.canonical_midpoint_iff_distinct
+#print axioms KAM.LetterOffsetIntervals.midpoint_gold_iff_pooled_gold_and_distinct
+#print axioms KAM.LetterOffsetIntervals.mem_active
+#print axioms KAM.LetterOffsetIntervals.active_rows_survive_to_observed_right
+#print axioms KAM.LetterOffsetIntervals.observed_right_endpoint_dominates
+#print axioms KAM.LetterOffsetIntervals.observed_right_endpoint_attains_maximum
+#print axioms KAM.LetterOffsetIntervals.empty_panel_coverage
+#print axioms KAM.LetterOffsetIntervals.all_rows_iff_extrema
+#print axioms KAM.LetterOffsetIntervals.common_offset_iff_separated_extrema
+#print axioms KAM.LetterOffsetIntervals.interval_between_events
+#print axioms KAM.LetterOffsetIntervals.event_count_update
+#print axioms KAM.LetterOffsetIntervals.robust_offset_range
+#print axioms KAM.LetterOffsetIntervals.robust_radius_iff_eroded_interval
