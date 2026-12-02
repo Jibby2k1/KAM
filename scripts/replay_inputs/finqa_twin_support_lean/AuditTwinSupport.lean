@@ -1,0 +1,9 @@
+import TwinSupport
+
+#print axioms KAM.TwinSupport.exclusive_twins_cannot_both_win
+#print axioms KAM.TwinSupport.shared_exclusive_win_iff_nested
+#print axioms KAM.TwinSupport.shared_list_iff_union_capacity
+#print axioms KAM.TwinSupport.promoted_ordinal_is_strict_top
+#print axioms KAM.TwinSupport.shared_tie_free_top_k_iff_union_capacity
+#print axioms KAM.TwinSupport.exact_union_capacity_from_exclusive_count
+#print axioms KAM.TwinSupport.top_k_filled_by_one_support_cannot_include_extra_other

@@ -111,9 +111,30 @@
       <p>A training schedule gives a matrix of query–key differences. Full rank says that matrix contains every direction. Its Gram matrix also records how much variation the schedule gives each direction. Adding a small ridge and maximizing the logarithm of the determinant rewards spreading variation across directions. The choice can use features before seeing labels.</p>
       <p>In a fresh generated test, all schedules have full rank and each query gets the same number of comparisons. Choosing the highest ridge log determinant raises strict held pair accuracy from <strong>90.20%</strong> for the uniform reference to <strong>95.75%</strong>. The paired interval is +2.35 to +8.63 points. This measures transfer within a known generated pairing problem. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_pair_schedule/RESULT.md">Matched schedule experiment</a></p>
     </section>
+    <section id="direction" aria-labelledby="direction-heading">
+      <h2 id="direction-heading">Which comparison gets more precise?</h2>
+      <p>Compare two full-rank designs that put the same total raw information into two coordinates. Design A has Gram diagonal (5, 5). Design B has (1, 9). Add a ridge of 1 to both. The determinants are 36 and 20. The larger determinant favors A.</p>
+      <p>For a single comparison, use its direction instead. Unit direction <var>z</var> at angle θ puts weights cos²θ and sin²θ on the coordinate variances. In a Gaussian score model those variances are the reciprocals of the ridged Gram diagonal. The ellipse shows where each design leaves uncertainty.</p>
+      <div class="lab">
+        <label for="retrieval-design-direction">Held direction</label>
+        <select id="retrieval-design-direction">
+          <option value="0">First coordinate · 0°</option>
+          <option value="45">Equal mix · 45°</option>
+          <option value="90" selected>Second coordinate · 90°</option>
+        </select>
+        <figure>
+          <canvas id="retrieval-design-ellipse" width="640" height="270" role="img" aria-label="Uncertainty ellipse and selected comparison direction for each design"></canvas>
+          <figcaption>Both designs use the same scale. A longer ellipse radius along a principal axis indicates higher uncertainty on that axis.</figcaption>
+        </figure>
+        <p id="retrieval-design-summary" class="choice" aria-live="polite">Directional variance is 0.167 for A and 0.100 for B. B gives the more precise comparison at this angle.</p>
+      </div>
+      <p>Directional precision is measurable in its own right. In a generated shift test, choosing for a target direction lowered realized leverage by 1.65%. The ranker improved by 0.24 points, with a paired interval from −1.18 to +1.84. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_directional_schedule/RESULT.md">Shifted ranking experiment</a></p>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
+      <p>Two questions can share exactly the same page while requiring different evidence. Suppose the first needs {shared, x} and the second {shared, y}. A fixed ordering can put all three in both outputs. It cannot score x above y for the first question and y above x for the second. Measure the two strict preferences alongside complete support. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_twin_support_lean/README.md">Checked twin ranking and shortlist proof</a></p>
+      <p>On 883 FinQA questions, the learned score retrieves all annotated support in three slots <strong>69.74%</strong> of the time, up from <strong>58.10%</strong> for frozen cosine. On the 123 same-page pairs, strict exclusive ranking falls from <strong>82.93% to 72.20%</strong>. The learned score makes more shortlists complete while losing some exact rival comparisons. The separate matched reader experiment did not have enough eligible pairs to measure answer change. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_ranked_evidence/README.md">FinQA scorecard and evidence limits</a></p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md">Research note, proofs and matched experiments</a></p>
     </section>
     <footer><nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="evidence.html">← Reading the experiments</a></nav></footer>
@@ -127,6 +148,7 @@
       <a href="#training">Training pair coverage</a>
       <a href="#signs">What signs determine</a>
       <a href="#design">Choosing training pairs</a>
+      <a href="#direction">Precision in a direction</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

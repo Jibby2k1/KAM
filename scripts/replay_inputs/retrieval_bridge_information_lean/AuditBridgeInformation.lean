@@ -1,0 +1,18 @@
+import BridgeInformation
+
+#print axioms KAM.BridgeInformation.insertion_posDef
+#print axioms KAM.BridgeInformation.target_reduction_eq
+#print axioms KAM.BridgeInformation.target_reduction_nonneg
+#print axioms KAM.BridgeInformation.target_reduction_zero_iff
+#print axioms KAM.BridgeInformation.determinant_update
+#print axioms KAM.BridgeInformation.log_gain_eq
+#print axioms KAM.BridgeInformation.log_gain_order_iff_candidate_leverage
+#print axioms KAM.BridgeInformation.later_log_gain_le
+#print axioms KAM.BridgeInformation.cross_leverage_update
+#print axioms KAM.BridgeInformation.opposite_observed_response_opposite_prediction
+#print axioms KAM.BridgeInformation.pair_dot
+#print axioms KAM.BridgeInformation.identity_leverage
+#print axioms KAM.BridgeInformation.identity_cross_leverage
+#print axioms KAM.BridgeInformation.d_opt_and_target_disagree
+#print axioms KAM.BridgeInformation.target_reduction_can_increase_after_bridge
+#print axioms KAM.BridgeInformation.fixed_geometry_opposite_response_ranking

@@ -90,3 +90,81 @@ function initializeRetrievalCoverage() {
 if (typeof document !== "undefined" && document.getElementById("retrieval-coverage")) {
   initializeRetrievalCoverage();
 }
+
+function retrievalDirectionalVariance(ridgedDiagonal, radians) {
+  return Math.cos(radians) ** 2 / ridgedDiagonal[0] + Math.sin(radians) ** 2 / ridgedDiagonal[1];
+}
+
+function initializeRetrievalDesign() {
+  const direction = document.getElementById("retrieval-design-direction");
+  const summary = document.getElementById("retrieval-design-summary");
+  const canvas = document.getElementById("retrieval-design-ellipse");
+  const ctx = canvas.getContext("2d");
+  const designs = [
+    { name: "Design A", diagonal: [6, 6], color: "#ffbc95", center: 165 },
+    { name: "Design B", diagonal: [2, 10], color: "#81e8c9", center: 475 },
+  ];
+
+  function drawDesign(design, radians) {
+    const x = design.center;
+    const y = 143;
+    const radius = 134;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#476079";
+    ctx.beginPath();
+    ctx.moveTo(x - 117, y);
+    ctx.lineTo(x + 117, y);
+    ctx.moveTo(x, y - 111);
+    ctx.lineTo(x, y + 89);
+    ctx.stroke();
+    ctx.fillStyle = "#d7e6f1";
+    ctx.font = "15px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText(design.name + " · determinant " + design.diagonal[0] * design.diagonal[1], x, 25);
+    ctx.fillText("1st", x + 117, y + 20);
+    ctx.fillText("2nd", x - 16, y - 91);
+
+    ctx.strokeStyle = design.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(x, y, radius / Math.sqrt(design.diagonal[0]), radius / Math.sqrt(design.diagonal[1]),
+      0, 0, 2 * Math.PI);
+    ctx.stroke();
+
+    const dirX = Math.cos(radians);
+    const dirY = -Math.sin(radians);
+    const tipX = x + 104 * dirX;
+    const tipY = y + 104 * dirY;
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#f6fbff";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(tipX, tipY);
+    ctx.lineTo(tipX - 9 * dirX + 5 * dirY, tipY - 9 * dirY - 5 * dirX);
+    ctx.moveTo(tipX, tipY);
+    ctx.lineTo(tipX - 9 * dirX - 5 * dirY, tipY - 9 * dirY + 5 * dirX);
+    ctx.stroke();
+
+    ctx.fillStyle = design.color;
+    ctx.fillText("Directional variance " + retrievalDirectionalVariance(design.diagonal, radians).toFixed(3),
+      x, 252);
+  }
+
+  function render() {
+    const radians = Number(direction.value) / 180 * Math.PI;
+    const [a, b] = designs.map(design => retrievalDirectionalVariance(design.diagonal, radians));
+    const choice = a < b ? "A" : "B";
+    summary.textContent = "Directional variance is " + a.toFixed(3) + " for A and " + b.toFixed(3) +
+      " for B. " + choice + " gives the more precise comparison at this angle.";
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    designs.forEach(design => drawDesign(design, radians));
+  }
+
+  direction.addEventListener("change", render);
+  render();
+}
+
+if (typeof document !== "undefined" && document.getElementById("retrieval-design-direction")) {
+  initializeRetrievalDesign();
+}
