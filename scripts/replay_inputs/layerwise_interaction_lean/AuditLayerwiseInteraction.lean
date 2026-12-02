@@ -1,0 +1,13 @@
+import LayerwiseInteraction
+
+#print axioms KAM.LayerwiseInteraction.contrast_commutes_with_fixed_linear_readout
+#print axioms KAM.LayerwiseInteraction.contrast_commutes_with_shared_affine_readout
+#print axioms KAM.LayerwiseInteraction.contrast_of_finite_injections
+#print axioms KAM.LayerwiseInteraction.trajectory_contrast_telescope
+#print axioms KAM.LayerwiseInteraction.common_basis_change
+#print axioms KAM.LayerwiseInteraction.opposite_injections_cancel
+#print axioms KAM.LayerwiseInteraction.margin_increment_independent_stage_gauges
+#print axioms KAM.LayerwiseInteraction.same_reads_arbitrary_nonzero_hidden_magnitude
+#print axioms KAM.LayerwiseInteraction.same_factorial_contrast_allows_any_joint_benefit
+#print axioms KAM.LayerwiseInteraction.square_creates_interaction_from_additive_states
+#print axioms KAM.LayerwiseInteraction.same_hidden_contrast_opposite_benefits_under_fixed_square

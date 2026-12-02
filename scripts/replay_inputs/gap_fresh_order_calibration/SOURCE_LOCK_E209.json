@@ -1,0 +1,102 @@
+{
+  "archive_roles": {
+    "calibration": {
+      "bytes": 245089,
+      "file": "gap-validation.tsv",
+      "git_blob_sha1": "5d0012cd63e967db99b45c0724c985e343118edc",
+      "old_role": "dev",
+      "rows": 454,
+      "split": "validation",
+      "target_per_stratum": 24
+    },
+    "held": {
+      "bytes": 1075889,
+      "file": "gap-test.tsv",
+      "git_blob_sha1": "b1569ffdf86f68507904d0f864ea08b79c35e86c",
+      "old_role": "held",
+      "rows": 2000,
+      "split": "test",
+      "target_per_stratum": 96
+    }
+  },
+  "author_development_access_permitted": false,
+  "e188_artifact_sha256": {
+    "GAP_PROTOCOL.md": "993fab4fdf91f3f93d7d01f277bc0566ec8d83276e280331c514d0fbdb35b3a7",
+    "acquire_gap.py": "92c2e9883d4d6f89146cdf8fc8402b3336dbbb6396454687c00a465eb3c75995",
+    "blinded-private/source-map.json": "e89ec728798ff6e565fcbecd34ecd01d8261906890754aaaaa494e3124e396c9",
+    "gap-design.json": "478db4445788208ba2975998929bd4646b9263777242af18a5fb9a4db5c62bfd",
+    "qualify_gap.py": "e55ecacdb011f14714a157665ac257d42bf21488507375f498c74dd6ec0ae62f",
+    "receipts/independent-source-readback.json": "7a766c516b7c6236056f498e4458c205a151150dbbc8023008bcc4cf30eae89c",
+    "receipts/native-capture.json": "9b287fdbb6a7e76801306853c7e728aa814add9a0063ad25c47675cd305cc06f",
+    "receipts/pre-source-lock.json": "d5cfd5be3c4a86b2ca12ac083d0baabeb0499751a8c70fbf88eb805daf84b305",
+    "receipts/source-qualification.json": "0aa14b109eacb8e84643cf79cc20c338a605886a2470d0d37b390e12a859ae06",
+    "scorer-private/source-labels.json": "ee48c3786d503f538c304eab61339c2932d2ae536cad5eb69de86f818f6ec143"
+  },
+  "e188_dir": "context_ambiguity_source_e188",
+  "frozen_domains": {
+    "one_pass_order": "E209-label-blind-order-seed-952109-v1",
+    "opaque": "E209-case-opaque-v1",
+    "page": "E209-unique-title-selection-v1",
+    "record_order": "E209-record-order-v1",
+    "select": "E209-role-roster-v1"
+  },
+  "historical_reserve_inputs": {
+    "docred_official_annotated_train": {
+      "bytes": 13029595,
+      "parser": "author-train-title",
+      "path": "docred_train_role_source/private/train_annotated.json",
+      "sha256": "7e706348a02cf91f38bd8c379f934ab61aedadc901fca10d962c1d82ab78e95b"
+    },
+    "restored_wikipedia_reservations": {
+      "bytes": 1747510,
+      "parser": "case-preserving-vectors",
+      "path": "vitaminc_canonical_capacity_v3/private/prior-reservation-spellings.json",
+      "sha256": "9d23387ea9bbc81af87496eaaee3e4a8795366def054c717e3d483a6af6e2030"
+    },
+    "tabfact_published_table_pages": {
+      "bytes": 2200290,
+      "parser": "tabfact-page-url",
+      "path": "tabfact_small_source/metadata/table_to_page.json",
+      "sha256": "3a33bbc87b87939cbf6a86761a8920bdd55dc1ffa0a26b4dc6088c5542a47f41"
+    },
+    "vitaminc_e158_archive_candidates": {
+      "bytes": 11667860,
+      "parser": "official-author-source-title-projection",
+      "path": "vitaminc_canonical_capacity_v3/private/inventory.json",
+      "sha256": "db669204e178e46404689233a9ab9bf92a5cb542183de0f02b95a4ab9aabb1ce"
+    },
+    "wikidata_film_enwiki_sitelinks": {
+      "bytes": 1961,
+      "parser": "sitelinks-enwiki-title",
+      "path": "wikidata_alias_revision_source/film_title_transfer/fixed-v1/exact-title-source.json",
+      "sha256": "61e0b785e955219ea06dc61c2a4ff05399b67fef07ba4014554a29332723da54"
+    },
+    "wikimedia_disambiguation_source": {
+      "bytes": 1328,
+      "parser": "official-category-main-title",
+      "path": "wiki_disambiguation_source/category.json",
+      "sha256": "7640e1a95202968a0a71162946ec82c4a70ebb749f9e565ab7b911623f3a0cb5"
+    },
+    "wikimedia_featured_index": {
+      "bytes": 7517,
+      "parser": "official-main-title-buckets",
+      "path": "native_mixture_mature_wiki/index-preflight-v1/private-main-title-metadata.json",
+      "sha256": "9c9894dc5b6b39649720ac498c618c96c73bce5a83c34cad8d0626fd3e6e84f6"
+    }
+  },
+  "network_body_byte_cap": 0,
+  "original_e191_roster_expected": {
+    "dev": 96,
+    "held": 384
+  },
+  "planned_reader_inference": {
+    "bootstrap_draws": 8192,
+    "bootstrap_seed": 209065,
+    "paired_equivalence_tolerance": 0.05,
+    "strict_minimum_kam_minus_dot": 0.1
+  },
+  "publisher_commit": "83135f26025cdd705c04f77e940d0c9201116b80",
+  "sequence": "source-policy, reserve inventory and code locked before two authorized cached publisher rows files are opened",
+  "source_body_cap_bytes": 1320978,
+  "study": "kam-e209-gap-fresh-source-v1"
+}

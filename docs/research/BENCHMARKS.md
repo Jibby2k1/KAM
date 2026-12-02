@@ -47,6 +47,8 @@ Reusing those 256 passages for a crossover, the same six **real tokens** score *
 
 On those same 256 cases, additive counterfactual logits predict **40.23%** joint-view exact accuracy versus **65.63%** for the actual untouched joint logits. The observed **1.39007** nats-per-word interaction divides into **−0.12754 [−0.17989, −0.08227]** from softmax normalization with the additive logits and **+1.51761 [1.23515, 1.80616]** from the actual-logit residual. This measures a within-model interaction on the reused crossover. [Exact replay, word-loss decomposition and paired intervals](../../scripts/replay_inputs/lambada_interaction_decomposition/README.md)
 
+A separate trace reproduced all **7,680/7,680** historical scores across three model configurations before grading. At the sampled input to layer 7, **134/256** true-earlier-word and **105/256** sham-earlier-word cases exceed the registered RMS threshold in each configuration. This precedes all fitted adapter hooks and describes an observed hidden-state contrast. [Layerwise aggregates, exact checks and fixed-seed scope](../../scripts/replay_inputs/lambada_layerwise_interaction/README.md)
+
 ### Annotated-candidate coreference on GAP
 
 On **384** held publisher test snippets, the reader chooses between the two supplied candidate mentions. Pooled accuracy combines the two mirrored letter margins. Both-order exact requires two correct individual choices.
@@ -62,6 +64,20 @@ On **384** held publisher test snippets, the reader chooses between the two supp
 Full pooled accuracy KAM minus dot is **+0.52 [−1.30, +2.52]** points and binary NLL is **−0.03058 [−0.04403, −0.01665]**. Untouched full versus the fixed anchor window gains **8.59 [4.17, 13.28]** accuracy points. Nearest mention scores **51.30%**. This is marked-candidate selection on publisher examples. GAP's mention-detection task has a different input contract. [Three paired seeds, pronoun strata and exact source scope](../../scripts/replay_inputs/gap_matched_annotated_reader/README.md)
 
 On the same scored cases, the matched **18.84 [15.45, 22.40]** point full both-order difference decomposes into **+0.52** points in pooled correctness and **+18.32 [14.50, 22.22]** points from fewer order failures. The follow-up resamples title components conditional on the three fixed seeds. [Exact decomposition and strict ties](../../scripts/replay_inputs/gap_mirror_order_audit/README.md)
+
+#### Fresh GAP order and calibration confirmation
+
+The independent **384-title** evaluation uses the same seven frozen checkpoints. Fit one positional offset per checkpoint without labels on a separate **96-title** split. The marked candidate contract stays fixed. [Source separation, frozen calibration and aggregate verification](../../scripts/replay_inputs/gap_fresh_order_calibration/README.md)
+
+| Metric | Untouched Llama | Matched KAM | Matched dot |
+| --- | ---: | ---: | ---: |
+| Raw both-order exact ↑ | 55.99% | 50.09% | 29.17% |
+| Raw pooled two-order exact ↑ | 81.77% | 81.68% | 81.60% |
+| Raw assigned single-order exact ↑ | 76.04% | 72.74% | 61.89% |
+| Calibrated assigned single-order exact ↑ | 81.25% | 79.95% | 80.12% |
+| Calibrated both-order exact ↑ | 66.15% | 65.71% | 66.49% |
+
+KAM minus dot is **+20.92 [17.19, 24.74]** points for raw both-order exact and **+0.09 [−0.95, 1.13]** for pooled accuracy with the registered 90% equivalence interval. The corrected single-order versus raw pooled 90% intervals are **[−3.39, +2.34]**, **[−4.60, +1.13]** and **[−3.99, +0.95]** in model order. All meet the registered **±5-point** band, with paired case disagreements in every arm. The intervals resample titles conditional on the three fixed seed pairs. Single-pass serving latency still requires its own experiment. [Held point estimates and interval checks](../../scripts/replay_inputs/gap_fresh_order_calibration/README.md)
 
 ### Held-out token loss during native adapter refits
 
@@ -970,6 +986,8 @@ On **786,432 query-head rows per corpus**, the best half-width coordinate scan c
 On generated LAMBADA carriers, compact BF16 prefill with restricted intermediate reductions changes **9/270** greedy decisions versus stock original-width prefill. Maximum absolute word NLL change is **0.27442** nats. The complete reader misses the fidelity gate before whole-reader timing. [Generated quality gate](../../scripts/replay_inputs/lambada_compaction_reduction_gate/README.md)
 
 All three fixed projection variants match their respective cross-width BF16 outputs in **27/27** fixture cases on RTX PRO 6000. Compact fused single-reduction and four-part projection take **88.90–89.03 µs** and **101.48–101.65 µs** versus **65.47–65.67 µs** for original-width stock. The independent L4 compact fused path takes **480.77–493.76 µs** versus **315.14–323.14 µs** for original-width stock. These measurements cover layer-zero Q/K/V. [RTX projection timing](../../scripts/replay_inputs/lambada_fixed_partition_projection/README.md) · [L4 replication](../../scripts/replay_inputs/lambada_fixed_order_projection_l4/README.md) · [Stock CUDA dispatch trace](../../scripts/replay_inputs/lambada_vendor_projection_dispatch/README.md)
+
+An explicit cuBLASLt descriptor preserved every generated K4096 by N1024 BF16 projection bit across M160 and two M256 layouts. With that one shared descriptor, exact compact versus exact original-prefix timing was **11.67 versus 16.35 µs**. The independent stock defaults disagree and fail timing admission. This establishes an isolated layout opportunity against the same admitted descriptor. [Exact generated algorithm search](../../scripts/replay_inputs/lambada_vendor_shared_projection/README.md)
 
 ## Controlled binding diagnostics
 

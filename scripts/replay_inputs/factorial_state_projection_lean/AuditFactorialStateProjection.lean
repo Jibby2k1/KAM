@@ -1,0 +1,17 @@
+import FactorialStateProjection
+
+#print axioms KAM.FactorialStateProjection.reconstruct
+#print axioms KAM.FactorialStateProjection.coefficients_recover
+#print axioms KAM.FactorialStateProjection.distance_in_coefficients
+#print axioms KAM.FactorialStateProjection.zero_distance_iff
+#print axioms KAM.FactorialStateProjection.replacement_preserves_marginals
+#print axioms KAM.FactorialStateProjection.replacement_pythagoras
+#print axioms KAM.FactorialStateProjection.unique_closest_at_interaction
+#print axioms KAM.FactorialStateProjection.explicit_symmetric_removal
+#print axioms KAM.FactorialStateProjection.removal_is_idempotent
+#print axioms KAM.FactorialStateProjection.single_corner_removal_moves_main_effects
+#print axioms KAM.FactorialStateProjection.single_corner_cost_ratio
+#print axioms KAM.FactorialStateProjection.replacement_cost
+#print axioms KAM.FactorialStateProjection.rotated_sham_matches_edit_cost
+#print axioms KAM.FactorialStateProjection.rotated_sham_preserves_original_direction
+#print axioms KAM.FactorialStateProjection.rounding_residual_bound
