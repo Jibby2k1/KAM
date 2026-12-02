@@ -823,6 +823,8 @@ The separate **1,024-update** BF16 graph test stays exact across three new seeds
 
 On two GPUs, a frozen shape-only policy keeps the original gather and dispatches the exact fixed-order adjoint at four qualified shapes. In a generated 96-call operator mix, throughput rises **71.9% on L4** and **62.7% on RTX PRO 6000** at 50% eligibility. At 25% eligibility, the gains are **31.3% / 32.4%**. All 66 operator cells per device preserve the stock bits. [Aggregate, p95 and scope](../../scripts/replay_inputs/expert_static_shape_dispatch/README.md)
 
+On two new L4 profiles of the complete generated optimizer, fixed K1 takes **1.488× / 1.431×** widened-dot wall time at 48 / 80 tokens. In separate traces its fixed expert folds add **266 / 459 µs** and the sort/search category adds **137 / 143 µs** of device activity. [Matched training clocks and trace scope](../../scripts/replay_inputs/expert_full_optimizer_profile/README.md)
+
 | Workload | Efficiency metric | Quality check |
 | --- | --- | --- |
 | [TabFact repeated table context](../../scripts/replay_inputs/tabfact_shared_table_prefix/README.md), RTX PRO 6000 and 48 held tables | One cache per table **141.72 ms**, recomputed at the same cut **245.19 ms**. Paired **42.30% [36.80%, 44.00%]** reduction at the same incremental peak. | All **6,096** measured logit values match bit for bit at the same cut. Ordinary full prefill has **92/1,524** paired pooled differences and lower incremental allocation. |

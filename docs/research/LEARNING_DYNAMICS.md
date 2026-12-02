@@ -3201,3 +3201,15 @@ The official **27,026** rows yield **25** test-exclusive components with **31** 
 ## LD04/LD12/LD13-E286 · Test whether structurally matched SciQ clues carry the right evidence
 
 Two independent blinded agent reviews each score **96** shuffled development presentations. Both accept the complete genuine-clue criteria in **10/48** pairs and the donor criteria in **16/48** pairs. Both conditions pass in **4/48**, below **24**. The held evidence roles stay closed. Test whether the original full author passage gives a stronger native evidence unit in a disjoint development follow-up. [Agreement, frozen rubric and exact grade](../../scripts/replay_inputs/sciq_blind_development/README.md)
+
+## LD05/LD08/LD10-E278 · Isolate final casting at the actual terminal operands
+
+Using the same native hidden stream and literal BF16 matrix operands, preserve the last projection's FP32 output. This removes **73.86–80.92%** of the native shaping-direction midpoint gap at 0.025 radians across six development fits. All six pass bounded localization and none meet the exact BF16 recast criterion. At most **0.01374%** of scored bit patterns differ on recast. [Arithmetic budgets and independent checks](../../scripts/replay_inputs/fisher_native_terminal_rounding/README.md)
+
+## LD05/LD08/LD10-E285 · Predict the measured cast contribution from local quantization phases
+
+On the exact prior terminal checkpoints, both uniform phase models explain the magnitude of the shaping-direction even midpoint cast increment at both radii in **3/3** seeds per corpus. Both models miss the separate central cross-corpus gate, passing **2/3** TinyStories and **0/3** WikiText seeds. These models address the named cast contribution, with observed probabilities held fixed. [Exact coupling models, B16 replay and seed results](../../scripts/replay_inputs/fisher_rounding_phase_covariance/README.md)
+
+## LD00/LD10/LD13-E284 · Profile the remaining complete optimizer gap
+
+Fresh exact training compares stock and fixed K1 with widened dot on the same L4. Outside profiling, fixed K1 requires **1.488× / 1.431×** widened-dot time at widths 48 / 80. Separate graph-replay traces measure **+266 / +459 µs** from fixed expert fold kernels and **+137 / +143 µs** of sort/search activity versus widened dot. Explicit host-marker parsing repairs the original trace qualification stop without changing the matched experiment. Prioritize exact packing and the two expert folds. [Paired clocks, activity scopes and replay](../../scripts/replay_inputs/expert_full_optimizer_profile/README.md)
