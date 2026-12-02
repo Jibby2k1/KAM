@@ -79,3 +79,6 @@ ReCoRD supplied **65,709** source-verified training articles for a new fixed-con
 
 
 WinoGrande continuation likelihood covers all **1,267** labeled publisher validation items across **821** source components. A separate **192**-item training calibration role gates release. Metrics are strict and canonical accuracy, binary option NLL and gold-suffix NLL. [Complete source and reader comparison](../../scripts/replay_inputs/winogrande_continuation/README.md)
+
+
+The ReCoRD fixed-carrier follow-up finds 132 mechanically eligible development groups. Two independent reviews of the sealed 72-group panel certify **3/72** against a **24** minimum. The study stops before opening held prompts or computing model outcomes. [Blinded evidence relevance and shortcut checks](../../scripts/replay_inputs/record_fixed_carrier_visibility/DEVELOPMENT_REVIEW.md)
