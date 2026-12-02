@@ -1,0 +1,9 @@
+# Official CRAN publish-action log preflight
+
+E295 found the official action-log route named directly by R Core. The CRAN-hosted consumer reference describes a version-specific publish action that adds that version to CRAN's repository index. The source documentation does not establish timezone or historical range for the currently advertised body. [R Core route](https://svn.r-project.org/R/trunk/src/library/tools/R/CRANtools.R#L776) · [CRAN action semantics](https://cran.r-project.org/web/packages/repo.data/refman/repo.data.html#cran_actions)
+
+A single HEAD to the exact URL returned HTTP 200, advertised an identity-encoded 2,340,748-byte representation with a strong quoted ETag, and supplied an aware Last-Modified header. The response had no single admitted Content-Type header value. The frozen protocol stopped before the second HEAD. This is a header admission stop. It does not establish denial, body identity across independent observations, archive retention coverage, UTC action semantics, or any changed or stable release case. No GET, body bytes, package content, user values or source rows entered the study.
+
+An independent follow-up can test whether a bounded official transport exact-pins two stable matching headers without expecting an optional MIME field. Any eventual body still requires separate scope, exact strong identity, physical and decoded caps, an inert format audit, strict timestamp and explicit publish semantics, privacy-preserving in-memory field projection, and official raw version reconciliation. E295's preregistration and stop remain unchanged. No action data or raw source rows are in this package.
+
+Use `shasum -a 256 -c E295_HEAD_STAGE.sha256` and `python3 -B fixture_heads_e295.py | cmp - generated-header-verification-safe.json` for generated, no-network verification.

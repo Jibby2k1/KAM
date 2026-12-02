@@ -832,6 +832,8 @@ On two new L4 profiles of the complete generated optimizer, fixed K1 takes **1.4
 
 A tiled integer route pack preserves every forward and backward bit in **16/16** L4 cells. At the two matched-training route sizes, its eager operator time falls **39.0–46.1% / 31.0–48.7%** versus the stable int64 path. The timed operator includes packing, allocation, gather and adjoint. [Matched timing by shape and concentration](../../scripts/replay_inputs/expert_tiled_route_packing/README.md)
 
+Exact zero-cotangent omission at the last bank preserves the audited L4 trajectory and saves **7.68–10.26%** of full optimizer wall time versus fixed. Both masking options miss the every-cell **10%** gate. Last-only remains **0.449–0.609 ms/update** behind widened dot. [Paired training clocks and memory](../../scripts/replay_inputs/expert_zero_cotangent_graph/README.md)
+
 | Workload | Efficiency metric | Quality check |
 | --- | --- | --- |
 | [TabFact repeated table context](../../scripts/replay_inputs/tabfact_shared_table_prefix/README.md), RTX PRO 6000 and 48 held tables | One cache per table **141.72 ms**, recomputed at the same cut **245.19 ms**. Paired **42.30% [36.80%, 44.00%]** reduction at the same incremental peak. | All **6,096** measured logit values match bit for bit at the same cut. Ordinary full prefill has **92/1,524** paired pooled differences and lower incremental allocation. |

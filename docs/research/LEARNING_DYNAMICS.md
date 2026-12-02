@@ -3237,3 +3237,11 @@ With the official support visible, the unique literal rule answers **750/1,000**
 ## LD00/LD10/LD13-E279 · Pack integer routes before the original ordered sum
 
 All **16** matched L4 cells preserve forward and backward bits. The tiled path saves **39.0–46.1% / 31.0–48.7%** of generated eager operator time against the existing stable int64 implementation at widths 48 / 80. These shapes and a partial-tile neighbor qualify for a training follow-up. The 512-slot shape does not beat stock. An x86 fixture retry changes only the runtime-specific input commitment, and all 16 GPU inputs match it. [Controls, clock ranges and replay](../../scripts/replay_inputs/expert_tiled_route_packing/README.md)
+
+## LD00/LD10-E292 and E065 · Omit exact zeros without changing fold order
+
+The last bank has **97.92% / 98.75%** zero gradient rows at widths 48 / 80 and the earlier bank is dense. All four seed-width cells preserve the audited optimizer state. Masking only the final bank saves **7.68–10.26%** end to end versus fixed. Masking both saves **6.54–10.17%**. Both miss the full 10% gate while keeping the original sort size. The separate 23-statement Lean audit proves stable signed-zero omission in the finite gradual-underflow model with positive-zero initialization. [Complete L4 comparison](../../scripts/replay_inputs/expert_zero_cotangent_graph/README.md) · [Formal model](../../scripts/replay_inputs/expert_zero_cotangent_lean/README.md)
+
+## LD06/LD12-E293/E295/E296 · Qualify retained-release clock sources for CRAN
+
+The first current package DESCRIPTION has an explicit UTC publication date. The per-package archive index fails response admission before body access. The first official action-log HEAD separately stops for an absent MIME field. A frozen follow-up obtains two exact matching strong representation pins for **2,340,748** advertised bytes despite the optional field's absence. Action bodies, native rows and qualified cutoff pairs remain at zero across these checks. [Direct archive stop](../../scripts/replay_inputs/cran_release_clock_scout/README.md) · [Initial action headers](../../scripts/replay_inputs/cran_action_head_scout/README.md) · [Exact HEAD recheck](../../scripts/replay_inputs/cran_action_head_recheck/README.md)

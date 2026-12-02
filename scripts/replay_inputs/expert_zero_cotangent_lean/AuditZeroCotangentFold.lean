@@ -1,0 +1,25 @@
+import ZeroCotangentFold
+
+#print axioms KAM.ZeroCotangentFold.foldl_preserves
+#print axioms KAM.ZeroCotangentFold.foldl_filter_eq_of_invariant
+#print axioms KAM.ZeroCotangentFold.foldl_map_eq_of_invariant
+#print axioms KAM.ZeroCotangentFold.units_eq_zero_iff
+#print axioms KAM.ZeroCotangentFold.units_ofUnits
+#print axioms KAM.ZeroCotangentFold.ofUnits_ne_negZero
+#print axioms KAM.ZeroCotangentFold.ofUnits_units_of_ne_negZero
+#print axioms KAM.ZeroCotangentFold.nearest_nonzero_of_exact_nonzero
+#print axioms KAM.ZeroCotangentFold.successful_round_zero_iff
+#print axioms KAM.ZeroCotangentFold.binary32_neighbors
+#print axioms KAM.ZeroCotangentFold.binary32_successful_round_zero_iff
+#print axioms KAM.ZeroCotangentFold.signed_zero_table
+#print axioms KAM.ZeroCotangentFold.exact_cancellation_is_posZero
+#print axioms KAM.ZeroCotangentFold.binary32_finite_add_posZero_iff
+#print axioms KAM.ZeroCotangentFold.advance_preserves_domain
+#print axioms KAM.ZeroCotangentFold.advance_zero_of_domain
+#print axioms KAM.ZeroCotangentFold.ordered_zero_skip
+#print axioms KAM.ZeroCotangentFold.negative_start_counterexample
+#print axioms KAM.ZeroCotangentFold.target_subsequence_after_remap
+#print axioms KAM.ZeroCotangentFold.sentinel_mask_preserves_fold
+#print axioms KAM.ZeroCotangentFold.exactZeroRow_iff
+#print axioms KAM.ZeroCotangentFold.binary32_exact_mask_preserves_fold
+#print axioms KAM.ZeroCotangentFold.binary32_false_positive_counterexample
