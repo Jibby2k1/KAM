@@ -10,6 +10,8 @@ Kernel Adaptive Memory (KAM) studies how attention reads from the current contex
 
 [Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html) · [Paper argument and evidence](reports/learning_geometry_dec03/PAPER_ARGUMENT.md)
 
+The current research asks which evidence relationships a representation can express, what its training comparisons identify, and how the resulting attention edits affect predictions. On one frozen MASH-QA roster, a shared matrix built with the target labels correctly reverses all 772 evidence preferences. The corresponding train-only comparison exposes a much larger generalization gap than its objective error suggests. The causal analysis follows changes in keys and values through a frozen readout. [Exact ranking certificate](scripts/replay_inputs/mashqa_raw_joint_certificate/README.md) · [Train-only results](scripts/replay_inputs/mashqa_native_direction_capacity/README.md) · [Interactive key and value derivation](https://www.raulv.dev/KAM/attention.html#key-value-interaction)
+
 ## See how the method works
 
 [<img src="docs/demo/media/attention-preview.gif" width="540" alt="The query moves between four keys while their attention weights change.">](https://www.raulv.dev/KAM/radial.html#geometry-lab)
@@ -22,12 +24,13 @@ The [alias ranking lab](https://www.raulv.dev/KAM/attention.html#alias-ranking) 
 
 | Area | Question | Evidence |
 | --- | --- | --- |
+| Retrieval geometry | Which query-dependent comparisons can a frozen representation express and learn? | [Shared capacity](scripts/replay_inputs/mashqa_raw_joint_certificate/README.md) · [Matched fits](scripts/replay_inputs/mashqa_native_direction_capacity/README.md) · [Course](https://www.raulv.dev/KAM/retrieval-geometry.html#score-fields) |
+| Mechanistic interpretation | What reaches the network after intervening separately on keys and values? | [Local attention identity](scripts/replay_inputs/attention_kv_interaction_lean/README.md) · [Downstream composition](scripts/replay_inputs/kv_readout_composition_lean/README.md) |
 | Attention and memory | How do radial context attention and persistent learned supports behave under matched controls? | [Implementation](kam/) and [experimental guide](EXPERIMENTS.md) |
 | Pretrained adapters | How do KAM and dot retain benchmark scores under matched training and KL? | [SmolLM2 and Llama 3](docs/research/GENERAL_BENCHMARKS_FACTORIAL.md) · [Timing and fidelity checks](docs/research/GENERAL_BENCHMARKS_DIAGNOSTICS.md) |
 | Persistent revision state | Can the model retrieve the latest value when its query stays fixed? | [Signed-data checks](docs/research/LEARNING_DYNAMICS.md#ld06ld12-e032--verify-the-bounded-revision-codec-on-signed-fit-and-development-inputs) · [Exact lookup timing](docs/research/figures/bounded-lookup.png) · [Unseen keys and abstention](docs/research/LEARNING_DYNAMICS.md#ld06ld12-e037--check-whether-identity-verification-avoids-false-presence) |
 | Mathematical evaluation | How do answer requirements and competing context change the measured scores? | [Full MATH-500](docs/research/FULL_MATH500.md) · [GSM8K grading intervention](docs/research/GSM8K_FORMAT_EFFECTS.md) · [TabMWP table noise](docs/research/TABMWP_ARCHIVE_NOISE.md) |
 | Multi-hop retrieval | Can a one-pass pair scorer distinguish useful title mentions from linked distractors? | [HotpotQA study](reports/nonlinear_retrieval_natural/SUPPORT_LINKS.md) · [Matched MuSiQue adapter study](docs/research/PRETRAINED_ENDPOINT_CHOICE.md) |
-| Retrieval geometry | When do complete shortlists hide wrong query-specific ordering? | [411 held MASH-QA pairs](scripts/replay_inputs/mashqa_fixed_inventory_ranking/README.md) · [Exact score decomposition and visual](https://www.raulv.dev/KAM/retrieval-geometry.html#shared-bias) |
 | Retrieval systems | How do corpus retrieval and serving choices affect latency and evidence recall? | [Corpus and serving findings](docs/research/RESULTS.md#corpus-retrieval-and-serving) |
 | Training systems | Can a faster expert backward preserve the original optimization trajectory? | [Two-GPU exactness](scripts/replay_inputs/expert_fixed_order_backward/README.md) · [1,024-update widened-dot timing](scripts/replay_inputs/expert_fixed_order_long/README.md) |
 | Revision memory | Can a router resolve ambiguous aliases and abstain on unseen identities? | [Revision-memory findings](docs/research/RESULTS.md#revision-memory) |

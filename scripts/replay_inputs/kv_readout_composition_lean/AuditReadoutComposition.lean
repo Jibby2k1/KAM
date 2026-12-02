@@ -1,0 +1,24 @@
+import ReadoutComposition
+
+#print axioms KAM.ReadoutComposition.reconstruct
+#print axioms KAM.ReadoutComposition.split_at_additive_shadow
+#print axioms KAM.ReadoutComposition.split_actual_cells
+#print axioms KAM.ReadoutComposition.reference_trajectory_correction
+#print axioms KAM.ReadoutComposition.reference_trajectory_budget
+#print axioms KAM.ReadoutComposition.finite_interval
+#print axioms KAM.ReadoutComposition.error_adds
+#print axioms KAM.ReadoutComposition.finite_lipschitz
+#print axioms KAM.ReadoutComposition.rectangle_bound
+#print axioms KAM.ReadoutComposition.transport_linear_bound
+#print axioms KAM.ReadoutComposition.quadratic_remainder
+#print axioms KAM.ReadoutComposition.transport_lipschitz_derivative
+#print axioms KAM.ReadoutComposition.quadratic_remainder_sharp
+#print axioms KAM.ReadoutComposition.derivative_budget
+#print axioms KAM.ReadoutComposition.smooth_derivative_budget
+#print axioms KAM.ReadoutComposition.strict_sign_of_margin
+#print axioms KAM.ReadoutComposition.curved_strict_mono
+#print axioms KAM.ReadoutComposition.curvature_threshold
+#print axioms KAM.ReadoutComposition.two_slot_monotone_sign_reversal
+#print axioms KAM.ReadoutComposition.no_local_mixed_term_does_not_zero_end_contrast
+#print axioms KAM.ReadoutComposition.arbitrary_transport_sign_without_curvature_term
+#print axioms KAM.ReadoutComposition.two_error_terms_jointly_attainable

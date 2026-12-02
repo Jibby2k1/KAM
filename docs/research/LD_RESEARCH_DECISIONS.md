@@ -8,6 +8,8 @@ The tested KAM variants show different results across evaluation tasks and input
 2. State the numerical score unit for a paired field intervention. Report native strict ranks, the fixed-unit oracle and exact scale sensitivity. Preserve ties and the original candidate inventory. [Scale and ordinal audit](../../scripts/replay_inputs/mashqa_endpoint_scale_oracle/README.md)
 3. Trace evidence use inside a frozen backbone with separately matched key and value edits. The exact local read interaction is the sum of key-induced weight changes times edited value increments. Qualify a positive control on separate calibration examples, then compare restoration and disruption against equal-site shams on the held texts. [Local Lean identity](../../scripts/replay_inputs/attention_kv_interaction_lean/README.md) · [Research argument and intervention boundaries](../../reports/learning_geometry_dec03/PAPER_ARGUMENT.md)
 
+The matched training design compares a fixed hash with query-only and joint query–key selection at 496 components per arm. It keeps support structure, padding and original fit exposure matched. QuAC has enough distinct author validation source groups under original answer offsets. Reviewer agreement and conversational history make it a provisional address assay. The proposed fit comparison leaves the earlier MASH-QA assessment closed. [Prospective matched geometry](../../scripts/replay_inputs/mashqa_geometry_matched_fit/README.md) · [QuAC source audit](../../scripts/replay_inputs/quac_span_capacity/README.md)
+
 ## December 2 decisions
 
 | Finding this window | Research decision |

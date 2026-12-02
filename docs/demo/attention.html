@@ -97,6 +97,25 @@
       <p>The same value increment produces a different effect because the key edit changes its coefficient. Subtract the effect under the original weights from the effect under the edited weights.</p>
       <div class="equation"><span>Interaction = ∑<sub>j</sub> (<var>w</var><sub>edited,j</sub> − <var>w</var><sub>original,j</sub>)(<var>v</var><sub>edited,j</sub> − <var>v</var><sub>original,j</sub>)</span></div>
       <p>Only the edited value positions contribute. A uniform increment across all positions gives zero interaction because both weight vectors sum to one. This is an identity for the immediate attention read at a fixed incoming state. The effect on a later token prediction also depends on the layers that process that read. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/attention_kv_interaction_lean">Lean proof and exact rational replay</a></p>
+      <h3 id="downstream-interaction">Follow the interaction through a nonlinear readout</h3>
+      <p>Keep the original and edited weights from the first example. Now start with values (2, −1) and add 3 at the first position. The four reads are 0 before either edit, 1 after either edit alone and 3 after both. The immediate mixed effect is 3 − 1 − 1 + 0 = +1.</p>
+      <p>The two single edits add up to a hypothetical read of 2. Pass this extra point through the same output function <var>F</var>. The change from <var>F</var>(2) to <var>F</var>(3) measures how much of the local interaction reaches the output. The difference <var>F</var>(2) − 2<var>F</var>(1) + <var>F</var>(0) measures the interaction that the readout would create even if the edits combined additively.</p>
+      <div class="lab" id="downstream-interaction-lab" hidden>
+        <label class="control" for="downstream-curvature">Readout <var>F</var>(<var>t</var>) = <var>t</var> − <var>κt</var><sup>2</sup>
+          <select id="downstream-curvature">
+            <option value="0">κ = 0</option>
+            <option value="1">κ = 1/7</option>
+            <option value="2">κ = 1/6</option>
+          </select>
+        </label>
+        <table>
+          <caption>Two contributions to the output interaction</caption>
+          <thead><tr><th scope="col">Transport of the local difference</th><th scope="col">Interaction created by the readout</th><th scope="col">Total</th></tr></thead>
+          <tbody><tr><td id="downstream-transport">+1</td><td id="downstream-rectangle">0</td><td id="downstream-total">+1</td></tr></tbody>
+        </table>
+        <p class="choice" id="downstream-result" role="status">Local interaction +1. Output interaction +1.</p>
+      </div>
+      <p>All three readouts are strictly increasing over the four input values and the extra point. The local difference still contributes positively, but the curved readout can create a larger interaction of the opposite sign. This is why a four-run change in token loss can disagree with a local attention interaction. In a frozen model, the extra replay needs the full state at the chosen cut and the same downstream computation. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/kv_readout_composition_lean">Lean decomposition and quantitative bound</a></p>
     </section>
     <section id="alias-ranking">
       <h2>Find the address behind an alias</h2>
@@ -200,6 +219,7 @@
       <a href="#derive">Derive the read by hand</a>
       <a href="#weight-lab">Blend two readings</a>
       <a href="#key-value-interaction">Interact with keys and values</a>
+      <a href="#downstream-interaction">Follow the downstream readout</a>
       <a href="#alias-ranking">Find the address behind an alias</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>

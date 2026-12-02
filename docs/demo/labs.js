@@ -278,6 +278,30 @@ function initKeyValueInteraction(lab) {
   lab.hidden = false;
 }
 
+function initDownstreamInteraction(lab) {
+  const curvature = lab.querySelector('#downstream-curvature');
+  const transport = lab.querySelector('#downstream-transport');
+  const rectangle = lab.querySelector('#downstream-rectangle');
+  const total = lab.querySelector('#downstream-total');
+  const status = lab.querySelector('#downstream-result');
+
+  function render() {
+    const [moved, created, combined] = [
+      ['+1', '0', '+1'],
+      ['+2/7', '−2/7', '0'],
+      ['+1/6', '−1/3', '−1/6'],
+    ][Number(curvature.value)];
+    transport.textContent = moved;
+    rectangle.textContent = created;
+    total.textContent = combined;
+    status.textContent = `Local interaction +1. Output interaction ${combined}.`;
+  }
+
+  curvature.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
 function initSupports(context) {
   function render() {
     const delta = Number(context.value);
@@ -708,6 +732,8 @@ const gap = document.getElementById('score-gap');
 if (gap) initBlend(gap);
 const keyValueLab = document.getElementById('key-value-interaction-lab');
 if (keyValueLab) initKeyValueInteraction(keyValueLab);
+const downstreamLab = document.getElementById('downstream-interaction-lab');
+if (downstreamLab) initDownstreamInteraction(downstreamLab);
 const context = document.getElementById('context-delta');
 if (context) initSupports(context);
 const cohort = document.getElementById('cohort');

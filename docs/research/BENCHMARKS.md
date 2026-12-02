@@ -1300,6 +1300,10 @@ For strict raw single-query rankings, one full target-label-conditioned residual
 
 The correction preserves every exact directional difference. It restores **266** of 1,645 theoretically repairable failures and loses **74** of 364 original strict successes. Another 1,851 original failures have a wrong direction beyond the reach of a shared score offset. [Exact transitions](../../scripts/replay_inputs/mashqa_one_query_center_transitions/RESULT.md)
 
+QuAC's publisher validation annotations supply **712** source-disjoint pairs with opposed original answer addresses in fixed 12-token blocks. **685** have at least two exclusive blocks per side. Requiring all reviewer alternatives to agree on the block sets gives **130** pairs, **65** strong. LongDocURL supplies a conditional **300/212** page-evidence count under matched document identity. Its text-only subset gives **98/56**, below the 200/60 floors. Neither source census yields a model score. [QuAC census](../../scripts/replay_inputs/quac_span_capacity/README.md) · [LongDocURL census](../../scripts/replay_inputs/longdocurl_annotation_capacity/README.md)
+
+Across the fixed 772 MASH-QA pairs, a second target-label-conditioned full-matrix certificate preserves all strict reversals and raises joint complete@5 from **136** to **293**. Only **501** pairs are cardinality-eligible across both endpoints. The remaining **208** are unresolved by this construction. [Joint exact certificate](../../scripts/replay_inputs/mashqa_raw_complete_capacity/README.md)
+
 ## Whole-optimizer throughput and table-source scope
 
 With CPU affinity and one host BLAS thread, the grouped RTX solver moves **197.22 → 30.06 ms** at 5,600 generated queries, **6.54×** paired, with identical four-call trajectories and independently checked terminal bounds. The earlier unbound full-solver timing misses its variability gate. [Both full optimizer runs](../../scripts/replay_inputs/retrieval_ragged_fp64_throughput/README.md)
