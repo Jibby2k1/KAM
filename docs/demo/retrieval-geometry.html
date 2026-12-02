@@ -200,6 +200,14 @@
         </figure>
       </details>
       <p>An exact local check finds a separating direction for all 772 MASH-QA pairs when each pair can choose its own weights. A single full-matrix model trained to separate evidence recovers 404 of those directions. Its rank-16 truncation also recovers 404, gaining one and losing one, even though its measured training objective is worse. This comparison separates what the frozen vectors can express from what a shared model learns across pairs. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_native_direction_capacity/README.md">Held results and objective bound</a></p>
+      <details>
+        <summary>Can one shared scorer express every direction?</summary>
+        <p>Give the construction all the target labels. One example must put its first exclusive rows above their rivals and another may need the opposite order. Each pair can use its own threshold, but the matrix is shared. A rank-64 residual meets all 772 direction requirements exactly. This reveals what the frozen features can express when the targets are known.</p>
+        <figure>
+          <img src="media/mashqa-shared-direction-capacity.png" width="1960" height="800" loading="lazy" style="width:100%;height:auto" alt="A scorer learned from 235 separate pairs gets 404 directions. A rank-64 matrix constructed with all target labels certifies 772.">
+          <figcaption>The left panel measures held behavior. The right panel measures capacity on the same inputs after seeing their labels. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_joint_direction_capacity/README.md">Exact margins and source</a></figcaption>
+        </figure>
+      </details>
     </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>

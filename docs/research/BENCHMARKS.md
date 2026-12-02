@@ -1294,6 +1294,8 @@ The matched five-sentence reader test stops during source qualification. **49 of
 
 An exact per-pair separator exists on all 772 fixed MASH-QA embeddings. A certified shared full-matrix directional fit gets **52.33%** paired direction versus **52.20%** for ordinary likelihood and **51.81%** with swapped labels. It gets **5.05%** raw strict versus **6.74%** ordinary. The directional gates miss. A numerical rank-16 objective lower bound exceeds the full iterate by **0.004242**, while both full and truncated fits recover **404** directional pairs with two cases changed. [Matched full-matrix comparison and exact local capacity](../../scripts/replay_inputs/mashqa_native_direction_capacity/README.md)
 
+A separate joint capacity construction uses all assessment labels. A single rank-at-most-64 residual certifies **772 of 772** directions exactly. One rank-16 truncation certifies **601**. Holding the originally learned ranks and ties fixed instead, arbitrary per-pair increasing score maps could recover **80.70%** for ordinary scores and **76.94%** for inventory-conditioned scores. Both are diagnostic capacity bounds on the existing cohort. [Shared matrix witness](../../scripts/replay_inputs/mashqa_joint_direction_capacity/README.md) · [Exact rank-only feasibility](../../scripts/replay_inputs/mashqa_ordinal_attainability/README.md)
+
 The correction preserves every exact directional difference. It restores **266** of 1,645 theoretically repairable failures and loses **74** of 364 original strict successes. Another 1,851 original failures have a wrong direction beyond the reach of a shared score offset. [Exact transitions](../../scripts/replay_inputs/mashqa_one_query_center_transitions/RESULT.md)
 
 ## Whole-optimizer throughput and table-source scope

@@ -1,0 +1,15 @@
+import RetrievalJointThreshold
+
+#print axioms KAM.RetrievalJointThreshold.threshold_margin_iff_pair_gap
+#print axioms KAM.RetrievalJointThreshold.strict_pairs_iff_positive_margin
+#print axioms KAM.RetrievalJointThreshold.strict_pairs_iff_threshold
+#print axioms KAM.RetrievalJointThreshold.score_is_bilinear
+#print axioms KAM.RetrievalJointThreshold.score_scale
+#print axioms KAM.RetrievalJointThreshold.outer_gram
+#print axioms KAM.RetrievalJointThreshold.query_difference_outer_gram
+#print axioms KAM.RetrievalJointThreshold.score_query_difference
+#print axioms KAM.RetrievalJointThreshold.augmented_threshold_gram
+#print axioms KAM.RetrievalJointThreshold.score_key_difference
+#print axioms KAM.RetrievalJointThreshold.shared_direction_iff_rescaled_unit_margin
+#print axioms KAM.RetrievalJointThreshold.exists_shared_direction_iff_unit_margin
+#print axioms KAM.RetrievalJointThreshold.one_weight_separate_thresholds_needed

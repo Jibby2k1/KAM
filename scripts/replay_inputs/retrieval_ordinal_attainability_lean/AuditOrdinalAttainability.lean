@@ -1,0 +1,18 @@
+import OrdinalAttainability
+
+#print axioms KAM.OrdinalAttainability.row_preserves_of_strictMono
+#print axioms KAM.OrdinalAttainability.row_reconstructs_strict_and_ties
+#print axioms KAM.OrdinalAttainability.row_reconstructs_stable_comparator
+#print axioms KAM.OrdinalAttainability.row_reconstruction_factors
+#print axioms KAM.OrdinalAttainability.forbidden_pair_precludes_wins
+#print axioms KAM.OrdinalAttainability.prefixMax_monotone
+#print axioms KAM.OrdinalAttainability.firstLevel_strictMono
+#print axioms KAM.OrdinalAttainability.bump_unit_interval
+#print axioms KAM.OrdinalAttainability.secondLevel_strictMono
+#print axioms KAM.OrdinalAttainability.constructed_negative
+#print axioms KAM.OrdinalAttainability.constructed_positive
+#print axioms KAM.OrdinalAttainability.explicit_zero_separator
+#print axioms KAM.OrdinalAttainability.exists_ordinal_wins_iff
+#print axioms KAM.OrdinalAttainability.exists_strict_rank_maps_iff
+#print axioms KAM.OrdinalAttainability.shared_rival_no_linear_rescaling
+#print axioms KAM.OrdinalAttainability.shared_rival_ordinal_rescue
