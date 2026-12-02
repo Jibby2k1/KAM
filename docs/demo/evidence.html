@@ -493,6 +493,43 @@
         <p id="markov-history-path" class="equation">A → A → B → A → B → B → A → A → B → A</p>
         <p id="markov-history-result" class="choice" aria-live="polite">A → A occurred 2 times and A → B occurred 3 times. The probability of B is (3 + 1) / (2 + 3 + 2) = 57.1%.</p>
       </div>
+      <h3 id="factor-fit">Separate factor energy from direct fit</h3>
+      <p>Take four independent fair signs <var>a</var>, <var>b</var>, <var>c</var>, <var>d</var>. The teacher puts the products <var>U</var> = <var>ab</var> and <var>V</var> = <var>cd</var> in coordinates 1 and 3. Give the feature a share <var>p</var> of its energy in <var>U</var> and rotate both coordinate pairs by <var>θ</var>. Both vectors have unit length.</p>
+      <div class="equation">
+        <span><var>t</var> = (<var>U</var>, 0, <var>V</var>, 0) / √2</span>
+        <span><var>f</var> = (√<var>p</var> · <var>Ue</var><sub>θ</sub>, √(1 − <var>p</var>) · <var>Ve</var><sub>θ</sub>), where <var>e</var><sub>θ</sub> = (cos <var>θ</var>, sin <var>θ</var>)</span>
+        <span>Raw <var>R</var><sup>2</sup> = 1 − mean ‖<var>f</var> − <var>t</var>‖<sup>2</sup> = 2 mean(<var>f</var> · <var>t</var>) − 1</span>
+      </div>
+      <div id="factor-fit-lab" class="lab" aria-labelledby="factor-fit">
+        <div id="factor-fit-control" hidden>
+          <div class="controls theme cutoff">
+            <label for="factor-fit-setup">Coordinate angle and energy split</label>
+            <select id="factor-fit-setup">
+              <option value="balanced-aligned">0° · 50% U, 50% V</option>
+              <option value="balanced-sideways">90° · 50% U, 50% V</option>
+              <option value="concentrated-aligned">0° · 98% U, 2% V</option>
+              <option value="concentrated-sideways" selected>90° · 98% U, 2% V</option>
+              <option value="concentrated-reversed">180° · 98% U, 2% V</option>
+              <option value="first-only">0° · 100% U, 0% V</option>
+              <option value="single-signs">Store the four individual signs</option>
+            </select>
+          </div>
+        </div>
+        <table class="score-table">
+          <caption>All 16 equally weighted cue worlds</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Energy in <var>U</var> · ‖mean(<var>Uf</var>)‖<sup>2</sup></th><td data-factor-result="uEnergy">98%</td></tr>
+            <tr><th scope="row">Energy in <var>V</var> · ‖mean(<var>Vf</var>)‖<sup>2</sup></th><td data-factor-result="vEnergy">2%</td></tr>
+            <tr><th scope="row">Mean inner product · mean(<var>f</var> · <var>t</var>)</th><td data-factor-result="alignment">0.000</td></tr>
+            <tr><th scope="row">Raw coordinate <var>R</var><sup>2</sup></th><td data-factor-result="rawR2">−1.000</td></tr>
+            <tr><th scope="row"><var>R</var><sup>2</sup> after the known readout</th><td data-factor-result="recoveredR2">1.000</td></tr>
+          </tbody>
+        </table>
+        <p id="factor-fit-reading" role="status">At 90°, all the energy moves to coordinates 2 and 4. Raw R² is −1.000. The known readout gives R² 1.000.</p>
+      </div>
+      <p>For rotated products the readout projects each pair onto <var>e</var><sub>θ</sub>, then rescales it to the teacher’s amplitude. An absent factor gets zero. The individual-sign setting uses <var>f</var> = (<var>a</var>, <var>b</var>, <var>c</var>, <var>d</var>) / 2, so the readout multiplies 2<var>f</var><sub>1</sub> by 2<var>f</var><sub>2</sub> and 2<var>f</var><sub>3</sub> by 2<var>f</var><sub>4</sub> to recover the products.</p>
+      <p>The generated prefix experiment tested learners that fit a readout from earlier responses. Both architectures met the shared development criterion in one of five paired seeds. The separate calibration study found zero seeds that recovered both factors at its registered threshold. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/factor_training_diagnostics">Checkpoint diagnostic</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/normalized_walsh_factor_bound_lean">Lean proof</a></p>
       <h3 id="six-skill-transfer">Test two new skills on longer sequences</h3>
       <p>In the hidden-regime task, a noisy stream gives clues about a state that can switch. Compare the model’s log loss with an exact Bayes filter that sees the same stream. In regression, seven observed points come from a new line. An exact interpolator predicts the eighth point. The model’s squared error is divided by a fixed scale computed from the training targets.</p>
       <figure>
@@ -691,6 +728,7 @@
       <a href="#ropes-field-visibility">Hide evidence fields</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
+      <a href="#factor-fit">Compare two factor readouts</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
       <a href="#document-layout">Compare document layouts</a>
       <a href="#research">Read the studies</a>

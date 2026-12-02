@@ -983,3 +983,68 @@ if (adaptiveRiskLab) {
   renderAdaptiveRisk();
   adaptiveRiskLab.hidden = false;
 }
+
+function initFactorFit(lab) {
+  const setup = lab.querySelector('#factor-fit-setup');
+  const reading = lab.querySelector('#factor-fit-reading');
+  const cells = lab.querySelectorAll('[data-factor-result]');
+  const choices = {
+    'balanced-aligned': [0.5, 1, 0, 'Both factors fill their assigned coordinates.'],
+    'balanced-sideways': [0.5, 0, 1, 'At 90°, all the energy moves to coordinates 2 and 4.'],
+    'concentrated-aligned': [0.98, 1, 0, 'The factors occupy their assigned coordinates with unequal amplitudes.'],
+    'concentrated-sideways': [0.98, 0, 1, 'At 90°, all the energy moves to coordinates 2 and 4.'],
+    'concentrated-reversed': [0.98, -1, 0, 'Both factors retain their energy and point against the teacher.'],
+    'first-only': [1, 1, 0, 'Only U is present. The known readout predicts zero for V.'],
+    'single-signs': [null, 1, 0, 'Each product has zero direct energy. Multiplying the individual signs recovers both.'],
+  };
+  const worlds = Array.from({length: 16}, (_, world) =>
+    [1, 2, 4, 8].map(bit => (world & bit) ? 1 : -1));
+  const mean = values => values.reduce((sum, x) => sum + x, 0) / worlds.length;
+  const dot = (left, right) => left.reduce((sum, x, i) => sum + x * right[i], 0);
+  const error = (target, value) => target.reduce((sum, x, i) => sum + (x - value[i]) ** 2, 0);
+  const format = value => (Math.abs(value) < 0.0005 ? '0.000' : value.toFixed(3).replace('-', '−'));
+
+  function render() {
+    const [share, cosine, sine, explanation] = choices[setup.value];
+    const uScale = share === null ? 0 : Math.sqrt(share);
+    const vScale = share === null ? 0 : Math.sqrt(1 - share);
+    const project = (x, y, scale) => scale ? (cosine * x + sine * y) / scale : 0;
+    const rows = worlds.map(([a, b, c, d]) => {
+      const u = a * b;
+      const v = c * d;
+      const f = share === null ? [a / 2, b / 2, c / 2, d / 2] : [
+        uScale * u * cosine, uScale * u * sine, vScale * v * cosine, vScale * v * sine,
+      ];
+      const [f1, f2, f3, f4] = f;
+      const [readU, readV] = share === null ? [4 * f1 * f2, 4 * f3 * f4] : [
+        project(f1, f2, uScale), project(f3, f4, vScale),
+      ];
+      const target = [u / Math.SQRT2, 0, v / Math.SQRT2, 0];
+      const recovered = [readU / Math.SQRT2, 0, readV / Math.SQRT2, 0];
+      return {u, v, f, target, recovered};
+    });
+    const energy = mode => rows[0].f.reduce((sum, _, i) =>
+      sum + mean(rows.map(row => row[mode] * row.f[i])) ** 2, 0);
+    const alignment = mean(rows.map(({f, target}) => dot(f, target)));
+    const rawR2 = 1 - mean(rows.map(({f, target}) => error(target, f)));
+    const recoveredR2 = 1 - mean(rows.map(({recovered, target}) => error(target, recovered)));
+    const values = {
+      uEnergy: Math.round(100 * energy('u')) + '%',
+      vEnergy: Math.round(100 * energy('v')) + '%',
+      alignment: format(alignment),
+      rawR2: format(rawR2),
+      recoveredR2: format(recoveredR2),
+    };
+
+    for (const cell of cells) cell.textContent = values[cell.dataset.factorResult];
+    reading.textContent = explanation + ' Raw R² is ' + values.rawR2
+      + '. The known readout gives R² ' + values.recoveredR2 + '.';
+  }
+
+  setup.addEventListener('change', render);
+  render();
+  lab.querySelector('#factor-fit-control').hidden = false;
+}
+
+const factorFitLab = document.getElementById('factor-fit-lab');
+if (factorFitLab) initFactorFit(factorFitLab);

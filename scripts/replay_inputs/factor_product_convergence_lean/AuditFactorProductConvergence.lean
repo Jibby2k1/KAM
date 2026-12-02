@@ -1,0 +1,19 @@
+import FactorProductConvergence
+
+#print axioms KAM.FactorProductConvergence.loss_increment_left
+#print axioms KAM.FactorProductConvergence.loss_increment_right
+#print axioms KAM.FactorProductConvergence.zero_is_fixed
+#print axioms KAM.FactorProductConvergence.equal_factors_invariant
+#print axioms KAM.FactorProductConvergence.opposed_factors_invariant
+#print axioms KAM.FactorProductConvergence.squared_imbalance_step
+#print axioms KAM.FactorProductConvergence.aligned_gap_factorization
+#print axioms KAM.FactorProductConvergence.aligned_step_within_interval
+#print axioms KAM.FactorProductConvergence.aligned_step_strict
+#print axioms KAM.FactorProductConvergence.aligned_path_within_interval
+#print axioms KAM.FactorProductConvergence.aligned_path_early_growth
+#print axioms KAM.FactorProductConvergence.aligned_path_geometric_gap
+#print axioms KAM.FactorProductConvergence.aligned_path_converges
+#print axioms KAM.FactorProductConvergence.opposed_step_stays_nonpositive_product
+#print axioms KAM.FactorProductConvergence.opposed_step_upper
+#print axioms KAM.FactorProductConvergence.opposed_path_geometric
+#print axioms KAM.FactorProductConvergence.opposed_path_converges_to_zero

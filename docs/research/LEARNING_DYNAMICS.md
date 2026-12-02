@@ -3403,3 +3403,15 @@ For finite cue worlds, the teacher alignment depends exactly on the matching Wal
 ## LD04/LD13-E324/E333 · Test whether visible ROPES fields drive the paired gain
 
 All seven readers reproduce all 11,816 archived full-context outputs before the new grade. The registered **word-F1** interaction is **+0.50 [−8.75, +7.38] points** across 1,688 development questions and 51 source components, with two of three positive seed pairs. It misses the primary gate. Situation visibility has a positive secondary interaction of **+7.90 [2.06, 13.90]** F1 points, with all three seeds positive. Five original jobs contribute complete results and two timing-only stops are recovered by four separate RTX phases. The second grader run is byte-identical. [Full scorecard, controlled visibility scope and replay](../../scripts/replay_inputs/ropes_context_visibility/README.md)
+
+## LD01/LD02/LD08/LD12-E337 · Measure which factor can be recovered within one fit
+
+All **120** checkpoint development endpoints replay exactly. Independent calibration and assessment groups preserve the original held closure. Positive diagonal calibration reaches the practical gain threshold for three of four architecture/block comparisons. Additional signed or joint affine calibration and the raw four-dimensional feature do little. Zero seeds in either architecture recover both factors at 0.25 R² in the same fit. The weakest block averages 0.048 for the K4 bank and approximately zero for widened dot. The next causal step holds the auxiliary gradient norm fixed while changing its allocation across factors. [Aggregate decisions, exact readback and control scopes](../../scripts/replay_inputs/factor_training_diagnostics/README.md)
+
+## LD00/LD10/LD13-E323/E341 · Diagnose the two failed external graph probes
+
+The first generated L4 canary stops on the Systems version after the installed Nsight Compute module leaves CUDA's Systems executable on the path. A separately pinned job verifies the actual Systems 2024.6.2 binary, compiles the generated probe and reaches node tracing. At that point the client graph-ID query returns CUPTI error 39, which is the CUDA 12.8 multiple-subscriber restriction. No training trace is admitted. A direct single-subscriber Activity API probe is a separate follow-up. [NVIDIA CUDA 12.8 CUPTI result codes](https://docs.nvidia.com/cupti/12.8/api/group__CUPTI__RESULT__API.html)
+
+## LD01/LD07/LD10/LD12-E076 · Verify convergence and slow growth in a product learner
+
+For one scalar coefficient and ordinary gradient descent, an aligned nonzero pair reaches the positive target, with the update gap and rate verified in Lean. Both a zero start and an exactly opposed trajectory can avoid learning the target. The early-growth cap gives at least 112 updates in the exact tiny-initialization fixture before the factor can reach one half. This is a controlled optimization model. The tested AdamW architecture has separate measured dynamics. [Seventeen checked statements and 2,531 rational controls](../../scripts/replay_inputs/factor_product_convergence_lean/README.md)
