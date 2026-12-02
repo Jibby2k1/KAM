@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Reading the experiments · Kernel Adaptive Memory. Worked derivations, interactive labs, and research results.">
   <title>Reading the experiments · Kernel Adaptive Memory</title>
-  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="course.css?v=bbb7fabb0d3c">
   <script src="labs.js?v=3435cda77df4" defer></script>
+  <script src="pullback.js?v=f400f8fd309c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to course</a>
@@ -617,6 +618,51 @@
       </div>
       <p>For rotated products the readout projects each pair onto <var>e</var><sub>θ</sub>, then rescales it to the teacher’s amplitude. An absent factor gets zero. The individual-sign setting uses <var>f</var> = (<var>a</var>, <var>b</var>, <var>c</var>, <var>d</var>) / 2, so the readout multiplies 2<var>f</var><sub>1</sub> by 2<var>f</var><sub>2</sub> and 2<var>f</var><sub>3</sub> by 2<var>f</var><sub>4</sub> to recover the products.</p>
       <p>The generated prefix experiment tested learners that fit a readout from earlier responses. Both architectures met the shared development criterion in one of five paired seeds. The separate calibration study found zero seeds that recovered both factors at its registered threshold. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/factor_training_diagnostics">Checkpoint diagnostic</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/normalized_walsh_factor_bound_lean">Lean proof</a></p>
+      <h3 id="gradient-pullback">Follow two gradients through the same encoder</h3>
+      <p>Start with two feature gradients along perpendicular axes, <var>u</var> = (1, 0) and <var>v</var> = (0, 1). Backpropagation applies the transpose of the encoder’s Jacobian to each gradient. Use <var>J</var> for that linear map in this example. Its columns give the images of the two axes.</p>
+      <div class="equation">
+        <span><var>Ju</var> = (1, 0), &nbsp; <var>Jv</var> = (<var>σ</var>, <var>t</var>), &nbsp; <var>σ</var> = +1 or −1</span>
+        <span>cos <var>θ</var> = (<var>Ju</var> · <var>Jv</var>) / (‖<var>Ju</var>‖ ‖<var>Jv</var>‖) = <var>σ</var> / √(1 + <var>t</var><sup>2</sup>)</span>
+      </div>
+      <p>At <var>t</var> = 1, the two image vectors have lengths 1 and √2. Their dot product is +1 or −1, so their angle is 45° or 135°. At <var>t</var> = 0, the images point along the same line. The sign decides whether they agree or oppose one another.</p>
+      <div class="lab" id="gradient-pullback-lab" aria-labelledby="gradient-pullback">
+        <div class="pullback-controls" hidden>
+          <label class="control" for="pullback-height"><span>Second coordinate <var>t</var></span>
+            <output id="pullback-height-value" for="pullback-height">1.00</output>
+            <input id="pullback-height" type="range" min="0" max="2" step="0.01" value="1">
+          </label>
+          <label class="control" for="pullback-sign"><span>First coordinate <var>σ</var></span>
+            <select id="pullback-sign">
+              <option value="1">Positive (+1)</option>
+              <option value="-1">Negative (−1)</option>
+            </select>
+          </label>
+        </div>
+        <div class="pullback-frames" hidden>
+          <figure><figcaption>Feature gradients</figcaption><canvas width="320" height="216" data-pullback-canvas="raw" aria-hidden="true"></canvas></figure>
+          <figure><figcaption>Encoder parameter gradients</figcaption><canvas width="320" height="216" data-pullback-canvas="encoder" aria-hidden="true"></canvas></figure>
+          <p class="pullback-legend">
+            <span><i aria-hidden="true"></i> First gradient</span>
+            <span><i aria-hidden="true"></i> Second gradient</span>
+          </p>
+        </div>
+        <table class="score-table pullback-results">
+          <caption>Angles and distance from collinearity</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Feature angle</th><td data-pullback-result="rawAngle">90°</td></tr>
+            <tr><th scope="row">Encoder angle</th><td data-pullback-result="encoderAngle">45°</td></tr>
+            <tr><th scope="row">Encoder cosine</th><td data-pullback-result="cosine">0.707107</td></tr>
+            <tr><th scope="row">Gap from collinearity, 1 − |cos <var>θ</var>|</th><td data-pullback-result="gap">0.292893</td></tr>
+            <tr><th scope="row">Singular-value ratio, <var>m</var> / <var>M</var></th><td data-pullback-result="ratio">0.381966</td></tr>
+            <tr><th scope="row">Certified lower bound on the gap, (<var>m</var> / <var>M</var>)<sup>2</sup></th><td data-pullback-result="certificate">0.145898</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="pullback-reading" role="status">Encoder angle 45°. The certified lower bound rounds to 0.145898.</p>
+      </div>
+      <p>The smallest and largest singular values, <var>m</var> and <var>M</var>, give the least and most this map stretches unit vectors in the two-gradient span. The sum of their squares is 2 + <var>t</var><sup>2</sup>, the sum of the squared column lengths. Their product is <var>t</var>, the absolute determinant, so dividing <var>t</var> by <var>M</var><sup>2</sup> gives <var>m</var>/<var>M</var>. For perpendicular inputs, Lean proves that 1 − |cos <var>θ</var>| is at least (<var>m</var>/<var>M</var>)<sup>2</sup> when <var>m</var> is positive. The positive lower-stretch condition fails at <var>t</var> = 0. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/pullback_angle_lean/README.md">Lean proof and exact examples</a></p>
+      <p>In a separate generated training diagnostic, the raw feature-gradient cosine had magnitude below 0.95 while the encoder cosine was ≤ −0.95 in 35 of 40 fresh states for each of the two models, KAM and its matched dot control. Removing the radial component from each raw gradient moved none of those encoder cosines inside the threshold. The two-dimensional example illustrates how a shared linear map can change angles. The diagnostic measures the change in the tested encoders. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/factor_gradient_alignment/README.md">Matched gradient diagnostic</a></p>
+
       <h3 id="six-skill-transfer">Test two new skills on longer sequences</h3>
       <p>In the hidden-regime task, a noisy stream gives clues about a state that can switch. Compare the model’s log loss with an exact Bayes filter that sees the same stream. In regression, seven observed points come from a new line. An exact interpolator predicts the eighth point. The model’s squared error is divided by a fixed scale computed from the training targets.</p>
       <figure>
@@ -821,6 +867,7 @@
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#factor-fit">Compare two factor readouts</a>
+      <a href="#gradient-pullback">Follow two gradients through the encoder</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
       <a href="#document-layout">Compare document layouts</a>
       <a href="#research">Read the studies</a>

@@ -199,3 +199,37 @@ footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line);
 .odd-walk-node b, .odd-walk-edge, .odd-walk-closure { font-variant-numeric: tabular-nums; }
 .odd-walk-edge { text-align: center; border-bottom: 2px solid var(--link); color: var(--muted); font-size: .85rem; }
 .odd-walk-closure { grid-column: 1/-1; margin: .35rem 1.25rem 0; text-align: center; border: 2px solid var(--link); border-top: 0; border-radius: 0 0 .5rem .5rem; font-size: .85rem; }
+
+.pullback-controls:not([hidden]), .pullback-frames:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: .85rem 1rem;
+}
+.pullback-controls:first-child { margin-bottom: .85rem; }
+.pullback-controls select {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  padding: .25rem .4rem;
+}
+.pullback-frames figure { min-width: 0; margin: 0; }
+.pullback-frames figcaption { margin: 0 0 .3rem; }
+.pullback-legend {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  margin: -.2rem 0 .2rem;
+  color: var(--muted);
+  font-size: .83rem;
+}
+.pullback-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.pullback-legend i { display: inline-block; width: 1.2rem; border-top: 3px solid var(--link); }
+.pullback-legend span + span i { border-top: 3px dashed var(--success); }
+.pullback-results td { min-width: 8ch; white-space: nowrap; }
