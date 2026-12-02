@@ -1,0 +1,5 @@
+# Social IQa grouped uncertainty clarification
+
+Use all 1,954 publisher validation rows in each observed micro accuracy. For the primary cluster bootstrap, sample 1,930 context clusters with replacement and use the actual number of rows in each resample as its denominator. All seven readers, conditions, and contrasts use the same cluster multiplicities in each draw. Use fixed matched seed pairs and 8,192 PCG64 draws at seed 348219. As a sensitivity, divide each resampled numerator by the original 1,954 rows. This retains the literal fixed-denominator reading of the source prospect without making it the primary interval. Unequal cluster sizes can change a bootstrap numerator even when every question's paired difference is the same. The resampled denominator preserves such a constant pointwise contrast.
+
+The ordinary raw accuracy gate remains +2 percentage points or greater, lower paired 95% bound strictly above zero and at least two favorable matched seeds. The final native key and all model scores remained unopened when this clarification was written.

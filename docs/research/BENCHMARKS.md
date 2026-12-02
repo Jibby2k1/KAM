@@ -30,6 +30,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises) | Three-choice NLL, development-calibrated ↓ | 1.030 | 1.031 | 1.034 | 1,200 |
 | [HellaSwag](HELLASWAG_MATCHED.md#full-validation-scores) | Character-normalized accuracy ↑ | 75.81% | 77.00% | 77.83% | 10,042 |
 | [PIQA author validation](../../scripts/replay_inputs/piqa_matched_development/README.md) | Character-normalized continuation accuracy ↑ | 78.67% | 79.27% | 79.13% | 1,838 |
+| [Social IQa author validation](../../scripts/replay_inputs/social_iqa_matched_development/README.md) | Raw continuation accuracy ↑ | 48.62% | 48.60% | 47.73% | 1,954 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Suffix continuation accuracy ↑ | 72.14% | 72.32% | 72.17% | 1,267 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Binary option NLL ↓ | 0.62305 | 0.57923 | 0.56996 | 1,267 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
@@ -131,6 +132,10 @@ On full SciQ validation with publisher support visible, unique literal choice re
 On all 1,838 author validation questions, the paired standard accuracy difference is **+0.15 [−0.69, +0.96] points** for KAM versus dot. Both adapters gain about eight points when the goal is supplied. In a separate letter-choice prompt, combining the two order margins puts all three readers near 85%. Requiring each order to be correct gives **62.24% untouched, 60.34% KAM and 37.58% dot**. The paired +22.76-point KAM–dot difference comes almost entirely from fewer order-sensitive failures. [Counts, intervals and exact source protocol](../../scripts/replay_inputs/piqa_matched_development/README.md)
 
 A fixed positional offset fitted without labels on QuaRTz lifts dot’s PIQA both-order accuracy to **61.32%** and reduces the corrected KAM–dot gap to **+0.82 [−0.47, +2.13]**. The ordinary continuation benchmark above keeps its original scoring rule. [Cross-dataset correction and constant-offset limits](../../scripts/replay_inputs/letter_offset_transfer/README.md)
+
+### Social IQa social commonsense
+
+The complete author validation carries **+0.87 [−0.03, +1.79] points** for KAM minus dot on standard raw accuracy. Untouched Llama and KAM have nearly identical primary scores. All three gain around 11.77 points from the original context. A separate six-order letter-choice readout measures 72.67%, 72.23% and 71.02% pooled accuracy for untouched, KAM and dot. [Matched scores, log loss and source checks](../../scripts/replay_inputs/social_iqa_matched_development/README.md)
 
 ### WinoGrande continuation and answer format
 

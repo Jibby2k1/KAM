@@ -1,0 +1,36 @@
+{
+  "scope": "prospective documented source plus generated-only fixtures",
+  "publisher": "Ai2; Sap, Rashkin, Chen, Le Bras and Choi (2019)",
+  "author_paper": "https://aclanthology.org/D19-1454/",
+  "dataset_card_license": "CC BY 4.0",
+  "authorized_native_acquisition_here": false,
+  "selected": {
+    "object_url": "https://storage.googleapis.com/ai2-mosaic/public/socialiqa/socialiqa-train-dev.zip",
+    "length": 2198056,
+    "sha256": "ee073914a0fc33265cfbcfc50ec20df9b2e07809c3f420f599138d1f394ef5c3",
+    "metadata_revision": "54e4776dd86d0a52f6a96b034456107cbe8cad1f",
+    "release_version": "0.1.0",
+    "dev_prompt_member": "socialiqa-train-dev/dev.jsonl",
+    "held_key_member": "socialiqa-train-dev/dev-labels.lst",
+    "published_dev_row_count": 1954,
+    "published_train_row_count": 33410,
+    "per_member_publisher_digest_verified": false,
+    "hidden_test_in_scope": false
+  },
+  "assessed_but_not_adopted_validation_only_conversion": {
+    "object_url": "https://huggingface.co/datasets/allenai/social_i_qa/resolve/b6a780ae5fe670bd07f19669adb44987d57acf74/default/social_i_qa-validation.parquet",
+    "revision": "b6a780ae5fe670bd07f19669adb44987d57acf74",
+    "length": 203279,
+    "sha256": "a46f661f3886a07f8b74d6520657c91c5ccb41edacae17c185b7e4d5bb6ecec3",
+    "row_order_and_label_equivalence_to_author_verified": false
+  },
+  "harness_task": {
+    "revision": "v0.4.9",
+    "task_path": "lm_eval/tasks/siqa/siqa.yaml",
+    "github_blob_sha1": "6e387a73a9e005520f426b9d097a10d433279ce2",
+    "validation_metric": "acc",
+    "score_before_argmax": "summed literal-candidate token log likelihood"
+  },
+  "native_archive_downloads": 0,
+  "native_train_or_key_members_opened": 0
+}
