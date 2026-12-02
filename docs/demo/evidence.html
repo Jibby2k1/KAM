@@ -392,6 +392,12 @@
         <a href="media/standard-benchmark-comparison.png"><img src="media/standard-benchmark-comparison.png" width="1836" height="1275" loading="lazy" alt="Fourteen benchmark rows show mixed results across the matched Llama readers. KAM gains 2.03 points on HumanEval and 0.78 on the RULER 8K task. Dot leads by 2.86 on GPQA Diamond and both adapters score about 72 percent on LAMBADA."></a>
         <figcaption>The difference uses the displayed rounded scores. Each score has its own source, prompt and grader. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Matched scores and evaluation scopes</a></figcaption>
       </figure>
+      <h3 id="ropes-paired-scores">Score the words in an open answer</h3>
+      <p>Suppose the reference is “blue water” and the reader says “cool blue water.” The normalized strings differ, so exact match gives zero. Two words overlap, giving precision 2/3 and recall 2/2. Their harmonic mean is 2 × 2/(3 + 2) = <strong>0.80 word F1</strong>.</p>
+      <figure>
+        <a href="media/ropes-paired-scores.png"><img src="media/ropes-paired-scores.png" width="2040" height="700" loading="lazy" alt="On 1,688 ROPES development questions, KAM minus dot exact match gains are 12.26, 12.20, and 0.24 percentage points in the three paired seeds. Word F1 gains are 10.55, 10.69, and 0.56 points. Untouched Llama scores 34.95 percent exact match and 49.22 word F1."></a>
+        <figcaption>All seven frozen readers see the original background and situation. The three paired gains vary by seed. The official test is unopened. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/ropes_standard_development">Author metrics, paired intervals and exact replay</a></figcaption>
+      </figure>
       <h3 id="drop-answer-wording">Change the requested answer on the same passage</h3>
       <p>On 128 fresh scalar DROP questions, an instruction to give a short answer yielded zero exact matches for untouched Llama. Asking for a number only yielded 63 of 128. The two cutoffs read the same greedy generation from each prompt, so the longer limit has the same first 32 tokens.</p>
       <table>
@@ -675,6 +681,7 @@
       <a href="#mirrored-views">Average mirrored evidence views</a>
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#model-benchmarks">Compare matched model benchmarks</a>
+      <a href="#ropes-paired-scores">Score open answers</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#math-evaluation">Grade equivalent answers</a>
