@@ -3354,6 +3354,8 @@ Across all **104,976** input sign and scalar combinations per model, the adaptiv
 
 The official Census Gazetteer ZIP passes transport, ZIP, member, encoding and header checks, then fails the projected identity-row check. The **1,206,088-byte** response is discarded under the frozen rule, before any roster or Wikidata access. The failure does not identify an offending predicate. A separate generated-only parser can diagnose each predicate while retaining original membership gates. [Native Phase F stop](../../scripts/replay_inputs/wikidata_statement_revision_source/phase-f/PHASE_F_READOUT.md) · [Offline parser tests](../../scripts/replay_inputs/wikidata_statement_revision_source/offline-recovery/HANDOFF_E317_RECOVERY.md)
 
+A separate sealed GET and independent offline parsers isolate **seven of 31,909** rows with documented alphanumeric area type codes. Six match the incorporated-place subset, and a consolidated-city sensitivity accounts for the seventh. The original numeric eligibility filter retains the identical ordered **18,271** national rows in either check. The diagnostic itself leaves roster release closed. [Verified predicate counts and source interpretation](../../scripts/replay_inputs/wikidata_statement_revision_source/phase-f-diagnostic/READOUT_PHASE_F_V3.md)
+
 ## LD04/LD12/LD13-E319 · Audit native WIQA matched perturbation capacity
 
 There are **6,894** official development questions and **5,566** after the frozen whole-component exclusions. The mechanism rule retains three calibration and ten assessment graph pairs across two and five independent components. None is in-paragraph. The registered paired study stops before inference. The ordinary three-choice benchmark remains a distinct source role. [Exact source audit and sensitivity to path semantics](../../scripts/replay_inputs/wiqa_perturbation_source/README_E319.md)
@@ -3365,3 +3367,11 @@ The exact detached optimizer comparison reproduces savings of **11.75–16.48%**
 ## LD01/LD04/LD12-E073 · Verify the crossed-control risk for arbitrary prefix predictors
 
 Pair each possible current target with its negation while preserving the entire visible history, both crossed cue products, and the source weights. The cross term cancels for any fitted predictor based on those inputs. Conditional squared risk is the target's second moment plus squared prediction. The current-response witness breaks the pairing and lowers risk from 4 to 0. The result assumes the stated information restriction, while the trained compact encoder receives all four raw bits. [Lean proof and exact independent fixture](../../scripts/replay_inputs/prefix_crossed_fiber_risk_lean/README.md)
+
+## LD04/LD12/LD13-E325 · Qualify an independently authored qualitative reasoning benchmark
+
+The pinned QuaRTz training-file resolver passes its revision check and redirects to a CDN address outside the first registered host restriction. An independent metadata-only check validates the vendor CDN and expected Xet path shape without following it. The real generated parser verifies role-limited projections at the official **2,696 / 384** shape. Ordinary development scoring and a source-exclusive causal panel require distinct admissions. No native body or model outcome enters these receipts. [Metadata stops and decoder qualification](../../scripts/replay_inputs/quartz_evidence_source/README.md)
+
+## LD06/LD12-E329 · Confirm the original numeric Census roster with two exact reads
+
+The corrected source gate validates the same ordered numeric place rows from two byte-identical 1,206,088-byte ZIPs. Independent projection and ranking freeze **16 development / 16 confirmation** addresses, with ten independent components each, after excluding 380 cross-stripe shared-name components. This confirms the geography-only frame. No historical entity or population field is opened. [Roster counts, private commitments and replay](../../scripts/replay_inputs/census_confirmed_geography/README.md)
