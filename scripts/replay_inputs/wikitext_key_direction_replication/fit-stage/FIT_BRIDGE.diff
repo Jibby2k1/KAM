@@ -1,0 +1,58 @@
+--- run_e243.py
++++ run_e249.py
+@@ -1,4 +1,4 @@
+-"""Generated L4 timing and gated, train-plus-dev-only model fitting for E243."""
++"""E249 train/development fit; validate the separately generated same-shape E243 probe."""
+ 
+ from argparse import ArgumentParser
+ from collections import OrderedDict
+@@ -23,6 +23,8 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ FIT_CONFIG_SHA = 'd812a5819e49615db0d5845840a5d732890fafd6e4f6410a4fba8bf028ee2f82'
++SOURCE_STUDY = 'kam-e249-wt103-unique-window-key-direction-replication-v1'
++SOURCE_LOCK_SHA = 'f882e067c5908ce3d5a50f935c8251bfcd9e1664f260426ecefb17eb13439910'
+ GEOMETRY_FIXTURE_SHA = '59ed177178e95f18743f62ac1168c955610c43328a1d855e4076e14dc32db188'
+ 
+ 
+@@ -208,7 +210,7 @@
+ 
+ def snapshot(net, opt, phase, seed, arm, at, prefix, pins):
+     need(optimizer_age(opt, net, at), 'actual AdamW age does not match checkpoint')
+-    return {'kind': 'E243-frozen-model-and-optimizer-v1', 'arm': arm, 'seed': seed, 'phase': phase, 'step': at,
++    return {'kind': 'E249-frozen-model-and-optimizer-v1', 'arm': arm, 'seed': seed, 'phase': phase, 'step': at,
+             'ordered_training_prefix_sha256': prefix, 'pins': pins, 'model': freeze_cpu(net.state_dict()),
+             'optimizer': freeze_cpu(opt.state_dict()), 'rng_cpu': torch.get_rng_state(), 'rng_cuda': torch.cuda.get_rng_state()}
+ 
+@@ -336,8 +338,11 @@
+ def source_gate(args, cfg, env):
+     source = json.loads(checked(args.source_receipt, args.source_sha256))
+     timing = json.loads(checked(args.generated_receipt, args.generated_sha256))
+-    need(source['status'] == 'qualified_source_only' and source['study'] == cfg['study'] and
+-         source['source_lock_sha256'] == cfg['source_lock_sha256'] and
++    need(source['status'] == 'qualified_source_only' and source['study'] == SOURCE_STUDY and
++         source['source_lock_sha256'] == SOURCE_LOCK_SHA and
++         source['global_fresh_window_gate_passed'] is True and
++         source['candidate_selection_started_before_global_occurrence_count'] is False and
++         source['global_occurrence_census']['reconstructed_E243_selected_cases'] == 0 and
+          source['held_text_written'] is False and source['model_outcomes_opened'] == 0 and
+          source['physical_window_bytes'] == cfg['physical_row_bytes'] and source['train_windows'] == cfg['train_windows'] and
+          source['development_components'] == source['held_components'] == cfg['development_windows'] and
+@@ -447,7 +452,7 @@
+          'matched seed arms differ in start, training data, or app wall')
+     times = [row['timed']['matched_optimizer_loop_s'] for row in report.values() if row['timed'] is not None]
+     match = len(times) == len(order) and max(times) - min(times) <= cfg['max_matched_time_spread_s']
+-    seed_result = {'status': 'complete', 'seed': args.seed, 'study': cfg['study'], 'runtime': env, 'pins': pins,
++    seed_result = {'status': 'complete', 'seed': args.seed, 'study': SOURCE_STUDY, 'generated_probe_study': cfg['study'], 'runtime': env, 'pins': pins,
+                    'effect_choice_used_development': False, 'held_text_or_offset_plan_opened': False,
+                    'order': order, 'terminal_arm_sha256': receipts, 'initial_tensor_sha256': next(iter(initial)),
+                    'equal_data_prefixes_sha256': list(next(iter(prefixes))), 'equal_time_matching_passed': match,
+@@ -459,7 +464,7 @@
+ def main():
+     args = ArgumentParser(description=__doc__)
+     sub = args.add_subparsers(dest='mode', required=True)
+-    for name in ('generated', 'fit'):
++    for name in ('fit',):
+         mode = sub.add_parser(name)
+         for path in ('history', 'history-manifest', 'out'):
+             mode.add_argument('--' + path, type=Path, required=True)
