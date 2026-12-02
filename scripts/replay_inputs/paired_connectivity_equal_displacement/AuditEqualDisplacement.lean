@@ -1,0 +1,8 @@
+import EqualDisplacement
+
+#print axioms KAM.EqualDisplacement.tangent_orthogonal
+#print axioms KAM.EqualDisplacement.normalized_tangent_unit_orthogonal
+#print axioms KAM.EqualDisplacement.unit_orthogonal_squared_embedding
+#print axioms KAM.EqualDisplacement.norm_and_displacement_squared
+#print axioms KAM.EqualDisplacement.e534_sphere_and_chord
+#print axioms KAM.EqualDisplacement.e534_two_directions_equal_geometry

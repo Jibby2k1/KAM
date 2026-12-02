@@ -1,0 +1,37 @@
+import PositiveRankOneLogistic
+import PositiveRankOneSquared
+import SignedFactorCoordinates
+
+#print axioms KAM.PositiveRankOneLogistic.logisticPush_pos
+#print axioms KAM.PositiveRankOneLogistic.logistic_derivative
+#print axioms KAM.PositiveRankOneLogistic.row_derivative
+#print axioms KAM.PositiveRankOneLogistic.objective_transpose
+#print axioms KAM.PositiveRankOneLogistic.objective_left_derivative
+#print axioms KAM.PositiveRankOneLogistic.objective_right_derivative
+#print axioms KAM.PositiveRankOneLogistic.step_is_simultaneous_gradient
+#print axioms KAM.PositiveRankOneLogistic.push_nonneg
+#print axioms KAM.PositiveRankOneLogistic.step_preserves_positive_factors
+#print axioms KAM.PositiveRankOneLogistic.iteration_preserves_positive_factors
+#print axioms KAM.PositiveRankOneLogistic.zero_pair_stationary
+#print axioms KAM.PositiveRankOneLogistic.decay_boundary_can_reach_zero
+#print axioms KAM.PositiveRankOneSquared.exact_row_quadratic
+#print axioms KAM.PositiveRankOneSquared.row_derivative
+#print axioms KAM.PositiveRankOneSquared.objective_transpose
+#print axioms KAM.PositiveRankOneSquared.objective_left_derivative
+#print axioms KAM.PositiveRankOneSquared.objective_right_derivative
+#print axioms KAM.PositiveRankOneSquared.step_is_simultaneous_gradient
+#print axioms KAM.PositiveRankOneSquared.force_nonneg
+#print axioms KAM.PositiveRankOneSquared.step_preserves_positive_factors
+#print axioms KAM.PositiveRankOneSquared.zero_pair_stationary
+#print axioms KAM.PositiveRankOneSquared.trajectory_preserves_positive_factors
+#print axioms KAM.PositiveRankOneSquared.bounded_curvature_step
+#print axioms KAM.PositiveRankOneSquared.no_ridge_above_curvature_bound_can_flip
+#print axioms KAM.SignedFactorCoordinates.chart_involution
+#print axioms KAM.SignedFactorCoordinates.gauge_product
+#print axioms KAM.SignedFactorCoordinates.gauged_logistic_entry
+#print axioms KAM.SignedFactorCoordinates.gauged_square_entry
+#print axioms KAM.SignedFactorCoordinates.gauged_ridge_coordinate
+#print axioms KAM.SignedFactorCoordinates.connected_positive_edge_sign
+#print axioms KAM.SignedFactorCoordinates.connected_signed_label_forced
+#print axioms KAM.SignedFactorCoordinates.gauged_squared_row_step
+#print axioms KAM.SignedFactorCoordinates.signed_squared_step_equivariant

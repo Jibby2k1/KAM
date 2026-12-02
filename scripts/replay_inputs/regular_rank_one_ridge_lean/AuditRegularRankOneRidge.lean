@@ -1,0 +1,11 @@
+import RegularRankOneRidge
+
+#print axioms KAM.RegularRankOneRidge.edge_square_completion
+#print axioms KAM.RegularRankOneRidge.residual_nonnegative
+#print axioms KAM.RegularRankOneRidge.edge_collection_completion
+#print axioms KAM.RegularRankOneRidge.regular_objective_decomposition
+#print axioms KAM.RegularRankOneRidge.regular_objective_lower_bound
+#print axioms KAM.RegularRankOneRidge.signed_factors_attain_edge_bound
+#print axioms KAM.RegularRankOneRidge.wrong_edge_excess
+#print axioms KAM.RegularRankOneRidge.wrong_edges_collective_excess
+#print axioms KAM.RegularRankOneRidge.regular_objective_attainment

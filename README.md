@@ -8,7 +8,7 @@ Kernel Adaptive Memory (KAM) studies how attention reads from the current contex
 
 [Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Active research plan](docs/research/RESEARCH_PLAN.md) · [Latest learning-dynamics results](reports/learning_dynamics_dec02/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
 
-[Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html) · [Paper argument and evidence](reports/learning_geometry_dec03/PAPER_ARGUMENT.md)
+[Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html) · [Working manuscript](reports/learning_geometry_dec03/MANUSCRIPT.md) · [Detailed paper evidence](reports/learning_geometry_dec03/PAPER_ARGUMENT.md)
 
 The current research asks which evidence relationships a representation can express, what its training comparisons identify, and how the resulting attention edits affect predictions. On one frozen MASH-QA roster, a shared matrix built with the target labels correctly reverses all 772 evidence preferences. The corresponding train-only comparison exposes a much larger generalization gap than its objective error suggests. The causal analysis follows changes in keys and values through a frozen readout. [Exact ranking certificate](scripts/replay_inputs/mashqa_raw_joint_certificate/README.md) · [Train-only results](scripts/replay_inputs/mashqa_native_direction_capacity/README.md) · [Interactive key and value derivation](https://www.raulv.dev/KAM/attention.html#key-value-interaction)
 
