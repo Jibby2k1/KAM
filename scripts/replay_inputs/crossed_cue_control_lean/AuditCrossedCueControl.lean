@@ -1,0 +1,15 @@
+import CrossedCueControl
+
+#print axioms KAM.CrossedCueControl.decode_encode
+#print axioms KAM.CrossedCueControl.encode_decode
+#print axioms KAM.CrossedCueControl.uniform_relabeling_bijective
+#print axioms KAM.CrossedCueControl.true_first_coordinates
+#print axioms KAM.CrossedCueControl.true_second_coordinates
+#print axioms KAM.CrossedCueControl.crossed_coordinates
+#print axioms KAM.CrossedCueControl.joint_parity_shared
+#print axioms KAM.CrossedCueControl.true_first_balanced_at_fixed_crossed
+#print axioms KAM.CrossedCueControl.true_second_balanced_at_fixed_crossed
+#print axioms KAM.CrossedCueControl.signal_is_remaining_sign_times_known_amplitude
+#print axioms KAM.CrossedCueControl.correct_target_centered_at_fixed_crossed
+#print axioms KAM.CrossedCueControl.risk_at_fixed_crossed
+#print axioms KAM.CrossedCueControl.crossed_changed_variance_witness

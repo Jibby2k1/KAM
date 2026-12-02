@@ -19,6 +19,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [MATH-500](FULL_MATH500.md#results) | Shared mathematical equivalence ↑ | 29.40% | 27.67% | 28.13% | 500 |
 | [DROP scalar subset](../../scripts/replay_inputs/drop_scalar_benchmark/README.md#published-scores) | Raw-continuation official EM / F1 ↑ | 0.00% / 7.34 | 0.26% / 9.21 | 0.26% / 10.62 | 256 |
 | [DROP number-only fresh](../../scripts/replay_inputs/drop_format_prompt_budget/README.md) | Number-only official EM / F1 ↑ | 49.22% / 58.52 | 48.70% / 59.22 | 47.92% / 57.27 | 128 |
+| [ROPES official development](../../scripts/replay_inputs/ropes_standard_development/README.md) | Author EM / word F1 ↑ | 34.95% / 49.22 | 54.78% / 66.45 | 46.54% / 59.19 | 1,688 |
 | [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
 | [WikiText-103, article resets](WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results) | 8K token perplexity ↓ | 7.289 | 6.671 | 6.523 | 289,014 |
 | [GovReport](GOVREPORT_PERPLEXITY.md#complete-200-report-results) | 8K token perplexity ↓ | 6.859 | 6.101 | 6.140 | 2,047,873 |
@@ -38,6 +39,10 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [LAMBADA OpenAI, last 32](../../scripts/replay_inputs/lambada_context/README.md) | Final-word accuracy with early keys masked ↑ | 31.36% | 31.55% | 31.25% | 5,153 |
 
 The GSM8K marked score is sensitive to the answer format. On the same 128 fresh DROP passages, number-only wording lifts untouched exact match from zero to 49.22%. The 32-token and 96-token exact-match results coincide. RULER MultiKey-3 scores UUID retrieval inside a response and saturates at 4K. The 8K difference is **+0.78 [−0.78, +2.60]** points for KAM versus dot. The complete MATH-500 comparison and the SciFact joint outcome both have paired intervals spanning zero. Fixed-memory KAM has lower perplexity on GovReport, and dot has lower perplexity on WikiText-103. The opposite signs persisted after matching article boundaries and target stride on WikiText. [GSM8K prompt intervention](GSM8K_FORMAT_EFFECTS.md) · [NVIDIA MultiKey-3 score and format](../../scripts/replay_inputs/ruler_multikey3/README.md) · [Paired mathematical evaluation](FULL_MATH500.md#results) · [Scientific retrieval and stance](SCIFACT_VERIFICATION.md#full-corpus-and-frozen-reader-results)
+
+### Native ROPES short answers
+
+Across all **1,688** original author development questions, KAM exceeds dot by **+8.23 [0.44, 16.43] EM points** and **+7.27 [0.30, 13.94] word F1 points**. The paired 95% intervals resample 51 complete source components and the three checkpoint pairs. The smallest paired seed gain is **+0.24 EM / +0.56 F1** points. The 447-question exact-source-clean cohort is descriptive. Use the full development result as the ordinary benchmark. The official test stayed closed. [Metrics and reproducibility](../../scripts/replay_inputs/ropes_standard_development/README.md)
 
 ### Native LAMBADA evidence add-back
 

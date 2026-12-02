@@ -1,0 +1,9 @@
+import FirstAttentionAliasRank
+
+#print axioms KAM.FirstAttentionAliasRank.equal_query_key_rows_preserve_first_score
+#print axioms KAM.FirstAttentionAliasRank.equal_candidate_rows_preserve_restricted_table
+#print axioms KAM.FirstAttentionAliasRank.restricted_reader_cannot_satisfy_both
+#print axioms KAM.FirstAttentionAliasRank.restricted_reader_two_view_count
+#print axioms KAM.FirstAttentionAliasRank.shared_denominator_cancels
+#print axioms KAM.FirstAttentionAliasRank.different_denominators_preserve_restricted_odds
+#print axioms KAM.FirstAttentionAliasRank.contextualized_unique_alias_ranks_first

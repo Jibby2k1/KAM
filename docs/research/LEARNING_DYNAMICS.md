@@ -3325,3 +3325,15 @@ The same two seeds and widths retain every checked optimizer bit on RTX PRO 6000
 ## LD06/LD12-E313 · Qualify official arXiv version observables
 
 The exact first official Atom HEAD returns **403**. The source stop leaves six registered routes untested and zero source body bytes. The prospective semantics distinguish documented submission or processing, metadata maintenance and announcement clocks. Historical title and abstract fidelity remain open. [Count-only source receipt and checks](../../scripts/replay_inputs/arxiv_version_source_scout/README.md)
+
+## LD04/LD13-E314 · Score all original ROPES development questions
+
+The frozen KAM and dot adapters get **54.78% / 46.54% EM** and **66.45 / 59.19 word F1**, with untouched at **34.95% EM / 49.22 F1**. KAM minus dot is **+8.23 [0.44, 16.43] EM points** and **+7.27 [0.30, 13.94] F1 points**, resampling 51 source components and three paired fits. The seven-component source-clean slice is descriptive. Both scorers agree itemwise and the separate grading job reproduces the aggregate exactly. Preserve the standard benchmark as scoped development evidence and seek independent inference transfer. [Official scores and source records](../../scripts/replay_inputs/ropes_standard_development/README.md)
+
+## LD01/LD08/LD12-E071 · Prove the crossed control's information boundary
+
+At fixed crossed products and one primitive sign, each true product is balanced. The product of the two true signs equals the product of the two crossed signs, so conditional variance can change across control assignments. The exact squared-risk identity guides interpretation of the matched supervised experiment. [Lean and rational replay](../../scripts/replay_inputs/crossed_cue_control_lean/README.md)
+
+## LD02/LD04/LD05-E072 · Prove what an unmixed alias score can distinguish
+
+Swapping separate alias metadata leaves the restricted first-layer query-to-record score table unchanged when the query and both local record rows stay fixed. The pair odds share that invariance even under a changed global denominator. A context-enriched key can distinguish the swapped assignments. Use this to target the second-layer supervision test while allowing other first-layer context reads. [Lean and rational replay](../../scripts/replay_inputs/first_attention_alias_rank_lean/README.md)
