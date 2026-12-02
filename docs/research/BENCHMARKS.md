@@ -53,6 +53,8 @@ A separate trace reproduced all **7,680/7,680** historical scores across three m
 
 On the same crossed LAMBADA cohort, a symmetric edit at final RMSNorm input changes true-content, true-position exact word accuracy from **65.63% to 61.72%** versus the equally sized rotated control. Mean word NLL rises from **1.64780 to 1.85857**, a paired increase of **0.21077 [0.14765, 0.27455]** nats. The original no-op is **65.63% / 1.63346**. This tests one untouched checkpoint, with the 2,560 original scalar rows verified exactly. [Causal result and practical decision](../../scripts/replay_inputs/lambada_symmetric_edit_causal/README.md)
 
+On the same fixed 256 passages, a separate post-RMSNorm edit raises true joint-view word NLL by **0.23493 [0.17093, 0.30090]** nats versus the equal-movement rotation. Word accuracy goes from **65.63% to 60.94%**. The pre-normalization edit with the original gains held fixed gives a **0.22975 [0.16825, 0.29341]**-nat difference. These are conditional causal estimates for one untouched checkpoint. [Full normalization contrast, rounding and custody](../../scripts/replay_inputs/lambada_normalization_causal/README.md)
+
 ### Annotated-candidate coreference on GAP
 
 On **384** held publisher test snippets, the reader chooses between the two supplied candidate mentions. Pooled accuracy combines the two mirrored letter margins. Both-order exact requires two correct individual choices.
@@ -84,6 +86,8 @@ The independent **384-title** evaluation uses the same seven frozen checkpoints.
 KAM minus dot is **+20.92 [17.19, 24.74]** points for raw both-order exact and **+0.09 [−0.95, 1.13]** for pooled accuracy with the registered 90% equivalence interval. The corrected single-order versus raw pooled 90% intervals are **[−3.39, +2.34]**, **[−4.60, +1.13]** and **[−3.99, +0.95]** in model order. All meet the registered **±5-point** band, with paired case disagreements in every arm. The intervals resample titles conditional on the three fixed seed pairs. [Held point estimates and interval checks](../../scripts/replay_inputs/gap_fresh_order_calibration/README.md)
 
 The fixed-batch HiPerGator serving replay on these 384 cases measures pretokenized host p50 **20.45 / 34.79 ms** single-order / mirrored for one logical request and **87.15 / 152.43 ms** for eight. Paired median savings are **40.91% / 42.81%**, with accuracy equivalent at both workloads and the **0.05-nat** classwise NLL fidelity limit exceeded at both. The joint quality-adjusted speed gate fails. [RTX time, throughput, memory, and numerical audit](../../scripts/replay_inputs/gap_fixed_batch_serving/README.md)
+
+Separating geometry on the same source and three checkpoints reproduces every original score bit before testing. Batch size **8→1** and **8→16** produce classwise NLL shifts up to **0.237** and **0.250** nats. Rotating the same peers within each original batch and removing the unused auxiliary mask preserve all **768** scored columns per checkpoint. Mask-only host savings are **0.35–0.41%**. Both presentations always share their original width bucket, so paired width promotion has no coverage. [Matched layout factors](../../scripts/replay_inputs/gap_bf16_layout_isolation/README.md)
 
 ### WinoGrande continuation and answer format
 

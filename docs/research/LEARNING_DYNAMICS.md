@@ -3060,3 +3060,16 @@ The alternative continuation protocol clears calibration at **76.56%**, versus *
 ## LD00/LD05/LD10-E246 · Cross-check CUDA graph replay on RTX hardware
 
 The same generated body and exact-state checks on RTX preserve all inspected bits for both key-only and identity attention. Both pass the **5%** gate, with measured paired median host savings **40.26%** key-only and **36.40%** identity. Median 32-update key-only host time is **144.10 → 86.07 ms**, including source staging and eager AdamW. Both devices reproduce exactness for the checked trajectory. Report the distinct within-device timing outcomes. [Exact RTX receipts and the L4 comparison](../../scripts/replay_inputs/tinystories_partial_cuda_graph_rtx/README.md)
+
+
+## LD05/LD10-E241 · Test the crossed interaction on both sides of final RMSNorm
+
+In the reused **256** passages, post-normalization removal raises true joint-view word loss by **0.23493 [0.17093, 0.30090]** nats versus the rotated edit and reduces exact output from **65.63% to 60.94%**. Pre-normalization removal with gain frozen gives **0.22975 [0.16825, 0.29341]**, and the stock recomputed-gain version gives **0.21077**. Recomputing gain attenuates the pre-normalization comparison by **0.01898** nats. Post-normalization pooled movement matches within **0.00921%**. Pre-normalization pooled movement mismatches are larger and meet the **10%** bound. The scorer first reproduces **2,560** raw historical no-ops against both old references and **4,096** earlier arm rows. This is fixed-cohort causal evidence for the untouched model. [Exact parity, matched displacement, and all effects](../../scripts/replay_inputs/lambada_normalization_causal/README.md)
+
+## LD00/LD04/LD10-E236 · Isolate GAP numerical drift by physical cardinality
+
+All **768** original score pairs are exact within each of three checkpoints. Replaying complete groups at B1 or B16 changes BF16 scores and breaks the **0.05-nat** max binary NLL tolerance. A same-peer row rotation and the exact full-only assembly preserve all score bits. Auxiliary mask removal alone saves only **0.346–0.405%** median host time. Each mirrored pair has the same original width bucket, giving zero eligible width promotions. Test inter-batch peer changes and saturated regrouping at fixed historical cardinality separately. [One-factor source, exact timing and serialization repair](../../scripts/replay_inputs/gap_bf16_layout_isolation/README.md)
+
+## LD04/LD12-E245 · Keep the native ReCoRD carrier fixed while changing visible evidence
+
+A new fixed-token design gives **132** eligible development components where two equal six-token neighborhoods touch the same answer mention. It preserves carrier tokens, candidates and positions while toggling visibility. Generated tests verify no-op and future-token parity. Both semantic reviewers receive independently randomized versions of **72** eligible groups. The source remains at mechanical eligibility until the separate review passes. [Registered design and generated controls](../../scripts/replay_inputs/record_fixed_carrier_visibility/README.md)
