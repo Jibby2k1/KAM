@@ -1,0 +1,18 @@
+import RidgeLikelihoodCertificate
+
+#print axioms KAM.RidgeLikelihoodCertificate.scalar_completed_square
+#print axioms KAM.RidgeLikelihoodCertificate.gradient_gap_to_every_point
+#print axioms KAM.RidgeLikelihoodCertificate.stationary_distance_bound
+#print axioms KAM.RidgeLikelihoodCertificate.ridge_adds_strong_lower_support
+#print axioms KAM.RidgeLikelihoodCertificate.quadratic_witness
+#print axioms KAM.RidgeLikelihoodCertificate.centered_covariance
+#print axioms KAM.RidgeLikelihoodCertificate.covariance_diagonal_nonnegative
+#print axioms KAM.RidgeLikelihoodCertificate.partition_pos
+#print axioms KAM.RidgeLikelihoodCertificate.probabilities_normalized
+#print axioms KAM.RidgeLikelihoodCertificate.moment_derivative
+#print axioms KAM.RidgeLikelihoodCertificate.log_partition_second_derivative
+#print axioms KAM.RidgeLikelihoodCertificate.mean_positive_loss_second_derivative
+#print axioms KAM.RidgeLikelihoodCertificate.mean_positive_directional_curvature_nonnegative
+#print axioms KAM.RidgeLikelihoodCertificate.mean_positive_convex_on_line
+#print axioms KAM.RidgeLikelihoodCertificate.weighted_positive_summary_affine
+#print axioms KAM.RidgeLikelihoodCertificate.mean_positive_line_tangent

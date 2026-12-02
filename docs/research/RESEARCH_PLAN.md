@@ -16,6 +16,8 @@ The matched direct coefficient table improves held ContractNLI completion and jo
 
 The first freely worded MultiRC reference has an exploratory strict effect of −0.30 points over the tuned hybrid and similar completion to the label-permuted fit. Replay on HPG and compare a converged convex score on the same diagnostic roles. Qualify a larger independently sourced native panel for a prospective test. The local ContractNLI query catalog is numerically full rank, while its generated computed inverse fails adaptive trajectory replay. Keep an exact selector reference and isolate rank by truncating the fitted direct table under a frozen assessment. [Free-form matched readout](../../scripts/replay_inputs/eraser_multirc_fixed_inventory_ranking/README.md) · [Catalog and exact-gradient checks](../../scripts/replay_inputs/contractnli_query_spectrum/README.md)
 
+The unrestricted MultiRC fit improves top-five coverage under a checked objective-gap threshold, while its strict retrieval remains uncertain. The next independent free-form evaluation uses 411 MASH-QA literal-test pairs qualified before model scoring. Freeze the train-only fit, tuning and primary strict gate. Report ordinary support, exclusive ordering, their conjunction and both shared-union and endpoint feasibility. [Converged comparison](../../scripts/replay_inputs/multirc_convex_residual/README.md) · [Native source qualification](../../scripts/replay_inputs/mashqa_literal_role_source/README.md)
+
 ## 1. Full MATH-500 under one neutral prompt
 
 | Design element | Locked choice |

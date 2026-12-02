@@ -1255,3 +1255,13 @@ Caching on the original padded projection batches preserves every tested RTX sco
 ## FinQA fixed-evidence reader intervention
 
 The frozen RTX reader returns **0/690 grammar-valid programs** on 230 matched original/operand/sham triplets. The original condition reaches zero execution accuracy and 663 views hit the 96-token cap. The registered result measures the failure of the format-and-reader path on this panel. It supplies no inference on operand following. [Readout gate, clocks and source controls](../../scripts/replay_inputs/finqa_operand_reader/README.md)
+
+## MultiRC convex relaxation and MASH-QA source capacity
+
+The full shared MultiRC residual passes the optimization certificate and achieves **54.51% vs. 50.00%** complete@5 against the hybrid, **28.57% vs. 30.08%** strict reversal, and **21.80% vs. 21.05%** joint. The completion change is **+4.51 [0.38, 8.65] points**, while strict and joint intervals include zero. The original 79-pair source cutoff remains missed and the 133-pair role pool is exploratory. [Full matrix and matched controls](../../scripts/replay_inputs/multirc_convex_residual/README.md)
+
+The MASH-QA literal-release source qualifies **411** same-document evidence twins. **126** fit both required support sets in a shared top-five shortlist. Archive validation and test counts differ from the publisher paper in reversed order. This result reports source capacity under the explicitly named file roles. [Source qualification with exact role provenance](../../scripts/replay_inputs/mashqa_literal_role_source/README.md)
+
+## FinQA constrained readout
+
+On the original 690 identical-input-identity views, the finite numeric grammar recovers **690/690** valid responses, including **639** explicit empty programs. Three matched triplets execute correctly and match their exact visible reference programs. The unchanged E434 source qualifies a correct menu program for all three views of **229/230** cases. The **+1.74 [0.42, 3.57] point** changed-versus-stale effect misses the fixed five-point gate. [RTX readout and exact reachability audit](../../scripts/replay_inputs/finqa_operand_constrained_reader/README.md)
