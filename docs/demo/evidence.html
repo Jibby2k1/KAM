@@ -139,6 +139,31 @@
       <h3>Measure the interaction directly</h3>
       <p>Multiply each score by its expected sign <var>xy</var>. The new average is <var>w</var> because the other three terms cancel. The affine preset gives +1, +1, +1 and −3 after this change, with an average of zero. Any correction that preserves that average must leave at least one score at zero or below.</p>
       <p>When we applied this check to the continuous SiLU Q/K scores, the average was positive on 41.99% of HotpotQA quartets and 35.90% of 2Wiki quartets. That limits how much even a perfect correction of the other terms can recover. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EVIDENCE_BINDING_INTERACTION.md">Frozen-score replay and proof</a></p>
+      <h3 id="additive-logit-interaction">Can independent cues look like an interaction?</h3>
+      <p>Start with three exponentiated logits, 2 for the correct choice and 3 for each distractor. Cue A divides the first distractor’s weight by 3. Cue B divides the second by 3. Each change adds the fixed amount −log 3 to a different logit. Together the two cues change the weights to (2, 1, 1), so the correct choice wins. With either cue alone, a distractor still wins.</p>
+      <p>Negative log likelihood is log of the total weight minus log of the correct weight. The correct weight stays 2. The single-cue losses minus the baseline and joint losses give log((6 × 6) / (8 × 4)) = log(9/8). Softmax normalization produces this positive outcome interaction even with independent logit increments.</p>
+      <div class="lab" id="additive-logit-lab" aria-labelledby="additive-logit-interaction" hidden>
+        <label class="control" for="logit-cue-divisor">Divide each acted-on weight by <output id="logit-cue-divisor-value" for="logit-cue-divisor">3.00</output>
+          <input id="logit-cue-divisor" type="range" min="1" max="6" step=".25" value="3">
+        </label>
+        <fieldset class="mass-options">
+          <legend>Which distractor does cue B lower?</legend>
+          <label><input type="radio" name="logit-cue-b" value="other" checked> Second distractor</label>
+          <label><input type="radio" name="logit-cue-b" value="same"> First distractor</label>
+        </fieldset>
+        <table class="score-table">
+          <caption>Correct-class probability equals 2 divided by the total weight</caption>
+          <thead><tr><th scope="col">Cues</th><th scope="col">Weights</th><th scope="col">P(correct)</th><th scope="col">Top choice</th></tr></thead>
+          <tbody>
+            <tr data-cue-a="0" data-cue-b="0"><th scope="row">Neither</th><td>2, 3, 3</td><td>25.0%</td><td>Tie</td></tr>
+            <tr data-cue-a="1" data-cue-b="0"><th scope="row">A</th><td>2, 1, 3</td><td>33.3%</td><td>Distractor 2</td></tr>
+            <tr data-cue-a="0" data-cue-b="1"><th scope="row">B</th><td>2, 3, 1</td><td>33.3%</td><td>Distractor 1</td></tr>
+            <tr data-cue-a="1" data-cue-b="1"><th scope="row">Both</th><td>2, 1, 1</td><td>50.0%</td><td>Correct</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="additive-logit-result" role="status">Loss interaction +0.1178 nats. Hard-accuracy interaction +1.</p>
+      </div>
+      <p>Switch cue B to the first distractor to see the loss interaction change sign. To test for interaction in a trained model, inspect the logits before normalization. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/additive_logit_interaction_lean">Lean proof and exact rational examples</a></p>
       <h3 id="local-anchor-explanation">Measure each cue relative to its anchor</h3>
       <p>Give the query <var>q</var> = (1, ½) and the candidate key difference <var>d</var> = (2, −1) each a local reference vector (1, 0). Their local dot products are 1 and 2, so their product is +2. Rotate the key and its anchor together by 180°. Both local dot products stay fixed even though the direct dot <var>q</var> · <var>d</var> changes from +1.5 to −1.5.</p>
       <div class="lab" id="local-anchor-lab" hidden>

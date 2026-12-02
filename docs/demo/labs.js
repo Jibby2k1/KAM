@@ -771,6 +771,44 @@ function initCausalCompaction(lab) {
 const causalCompactionLab = document.getElementById('causal-compaction-lab');
 if (causalCompactionLab) initCausalCompaction(causalCompactionLab);
 
+function initAdditiveLogits(lab) {
+  const slider = lab.querySelector('#logit-cue-divisor');
+  const displayed = lab.querySelector('#logit-cue-divisor-value');
+  const locationOptions = [...lab.querySelectorAll('input[name="logit-cue-b"]')];
+  const rows = [...lab.querySelectorAll('tr[data-cue-a]')];
+  const result = lab.querySelector('#additive-logit-result');
+  const classNames = ['Correct', 'Distractor 1', 'Distractor 2'];
+  function render() {
+    const divisor = Number(slider.value);
+    const shareDistractor = locationOptions.find(option => option.checked).value === 'same';
+    displayed.textContent = divisor.toFixed(2);
+    const cells = rows.map(row => {
+      const a = Number(row.dataset.cueA);
+      const b = Number(row.dataset.cueB);
+      const weights = [2, 3 / divisor ** (a + (shareDistractor ? b : 0)), 3 / divisor ** (shareDistractor ? 0 : b)];
+      const total = weights.reduce((sum, weight) => sum + weight, 0);
+      const best = Math.max(...weights);
+      const winners = weights.map((weight, index) => weight === best ? classNames[index] : '').filter(Boolean);
+      row.cells[1].textContent = weights.map(weight => Number(weight.toFixed(2))).join(', ');
+      row.cells[2].textContent = `${(200 / total).toFixed(1)}%`;
+      row.cells[3].textContent = winners.length === 1 ? winners[0] : 'Tie';
+      return { total, correct: Number(winners.length === 1 && winners[0] === classNames[0]) };
+    });
+    const [base, cueA, cueB, both] = cells;
+    const lossInteraction = Math.log(cueA.total * cueB.total / (base.total * both.total));
+    const accuracyInteraction = both.correct + base.correct - cueA.correct - cueB.correct;
+    const signed = (value, digits) => value > 0 ? `+${value.toFixed(digits)}` : value.toFixed(digits);
+    result.textContent = `Loss interaction ${signed(lossInteraction, 4)} nats. Hard-accuracy interaction ${signed(accuracyInteraction, 0)}.`;
+  }
+  slider.addEventListener('input', render);
+  locationOptions.forEach(option => option.addEventListener('change', render));
+  render();
+  lab.hidden = false;
+}
+
+const additiveLogitLab = document.getElementById('additive-logit-lab');
+if (additiveLogitLab) initAdditiveLogits(additiveLogitLab);
+
 if (document.getElementById('outline')) {
   const oldLinks = {
     '#attention': 'attention.html',
