@@ -91,9 +91,13 @@ Separating geometry on the same source and three checkpoints reproduces every or
 
 At unchanged physical cardinality, changing peers retains every score bit and the timed hashed one-view schedule runs at **94.82–95.55 requests/s**, versus **49.79–50.19** for mirrored inputs on RTX. Against the exact mirrored score, the frozen-offset hashed policy loses **3.91 / 5.21 / 3.65 points** for untouched, KAM and dot. All three miss the **±5-point** equivalence criterion. Binary NLL rises **0.0701 / 0.0581 / 0.0320** nats. These are three fixed checkpoints on the same 384 titles. [Throughput, exactness and independent quality grade](../../scripts/replay_inputs/gap_fixed_cardinality_quality/README.md)
 
+An exact conditional assignment audit gives expected calibrated one-view deficits of **2.21 / 4.17 / 3.39 points** in model order. Averaged across the fixed readers, the original balanced assignment lands **1.78 points above** fair one-view expectation and the later timed hash lands **1.00 point below**. Changing the global mirror count from 192 to 201 explains about **0.14 points**. [Exact independent and balanced laws](../../scripts/replay_inputs/gap_orientation_randomization/README.md)
+
 ### OpenBookQA source and development
 
 Untouched Llama answers **272/358 (75.98%)** on the source-disjoint development subset and gives a four-choice conditional NLL of **0.89596**. Both frozen competence gates pass. The official 500-item test and all seven nominated checkpoints are fixed. The full-test score awaits held inference. [Publisher joins, exact accuracy rule and Llama development score](../../scripts/replay_inputs/openbookqa_source_and_development/README.md)
+
+In a separate development source study, **58** groups have token-matched author-book distractors. Two blinded reviews agree that **28/48** groups satisfy all evidence and distractor checks, above the **24** floor. Held causal evidence capacity and model outcomes are separate. [Matched geometry and blind source grade](../../scripts/replay_inputs/openbookqa_clue_feasibility/README.md)
 
 ### WinoGrande continuation and answer format
 
@@ -808,6 +812,8 @@ PG-19 supplied the BABILong filler and Wikipedia supplied the indexed QA corpus.
 Generalization is the score on a specified held-out condition, such as new articles, entities, countries or sequence lengths. The linked studies report how the held-out sets were formed and how uncertainty was estimated.
 
 ## Efficiency at measured quality
+
+On generated K1 training runs, keeping the stock expert-value addition order exactly in Triton saves **34.06–43.95%** of graph update wall time on L4 and **38.18–52.45%** on RTX PRO 6000. On each GPU, every inspected route, logit, gradient, parameter and optimizer bit agrees across eight two-seed, two-width and two-precision cells. The workload includes staging and optimizer updates. [Preregistered exactness and matched clocks](../../scripts/replay_inputs/expert_fixed_order_backward/README.md)
 
 | Workload | Efficiency metric | Quality check |
 | --- | --- | --- |

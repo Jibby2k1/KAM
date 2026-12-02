@@ -3123,3 +3123,23 @@ Exact Main and Additional joins retain the **500-question** official test. Sourc
 ## LD05/LD08/LD10-E257 · Probe trained key use and local predictive sensitivity
 
 Across **27** fixed checkpoints, the late-minus-initial directional NLL advantage versus matched random rotation is **+0.000051 [−0.000335, +0.000421]** on the reused WikiText development subset. It misses **0.001**. All **18** BF16 radius-stability checks miss. Bypassing the trained layer-zero key map raises terminal NLL by **0.06189** and **0.05885** nats in the two active fits and has zero effect in identity. Test precision before interpreting the local curvature estimates. [Authenticated interventions, finite-radius TV and KL, and generated Fisher](../../scripts/replay_inputs/wikitext_key_direction_fisher/README.md)
+
+## LD00/LD10-E258 · Preserve the expert adjoint's floating-point order
+
+The stable-slot Triton accumulator reproduces the stock GPU gradient and an independent serial oracle under four collision layouts. All eight generated L4 training cells preserve routes, logits, gradients, parameters and AdamW bits through the checked trajectory. Paired graph update time falls **34.06–43.95%** including input staging. The speedup applies to the pinned K1 value shape and FP32 master values. Test another GPU and a longer trajectory against widened dot before a wider training efficiency claim. [Exact kernel scope and timings](../../scripts/replay_inputs/expert_fixed_order_backward/README.md)
+
+## LD04/LD13-E260 · Separate the cost of one view from the realized assignment
+
+On the same fixed GAP outcomes, fair expected calibrated accuracy trails pooling by **2.21 / 4.17 / 3.39 points**. The later hash gives 201 mirrored requests. That amount of imbalance shifts equal-reader expected accuracy by about **0.14 points**, while its realized accuracy is about **1.00 point** below unconditioned fair expectation. The earlier balanced assignment is **1.78 points** above fair expectation. Exact single-reader laws and all inherited semantic grades independently replay. [Finite-panel laws and shared assignment effects](../../scripts/replay_inputs/gap_orientation_randomization/README.md)
+
+## LD04/LD12-E264 · Establish a natural clue and distractor pair on development
+
+Exact token geometry, normalized option overlap, and unique author-book donors yield **58** independent OpenBookQA development components. Both blind reviewers accept the originating fact and matched distractor in **28/48** cases, clearing the **24** floor. Register a source-only held capacity check with every reviewed development clue excluded before new model work. [Source and agreement counts](../../scripts/replay_inputs/openbookqa_clue_feasibility/README.md)
+
+## LD00/LD10-E263 · Replicate the exact expert adjoint on RTX
+
+Repeating the entire L4 workload on RTX retains all K1 state bits in all **eight** cells. Paired wall savings are **38.18–43.53%** at width 48 and **48.74–52.45%** at width 80. Each device independently passes strict arithmetic and timing criteria. A longer K1 trajectory and same-node widened-dot comparison remain open. [Matched RTX protocol and result](../../scripts/replay_inputs/expert_fixed_order_backward/README.md#rtx-pro-6000-replication)
+
+## LD05/LD08/LD10-E262 · Isolate key endpoint rounding in the Fisher estimate
+
+For final first-layer shaping, direct FP32 Fisher is **0.009046**. The rounded-endpoint FP32 scorer estimates **0.009077 / 0.009364** at 0.05 / 0.025 radians. Native BF16 Flash gives **0.018090 / 0.036212**. FP32 passes the two-scale criterion for all three seeds and both directions, with and without the same key quantization. Native fails all six cases. The residual difference combines the native precision stack and reference-path change. Test where downstream quantization adds an apparent sensitivity floor. [Exact derivative, rounded control and native lane](../../scripts/replay_inputs/wikitext_key_fisher_precision/README.md)

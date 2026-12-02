@@ -771,6 +771,32 @@ function initCausalCompaction(lab) {
 const causalCompactionLab = document.getElementById('causal-compaction-lab');
 if (causalCompactionLab) initCausalCompaction(causalCompactionLab);
 
+function initExpertSum(lab) {
+  const order = lab.querySelector('#expert-sum-order');
+  const rows = lab.querySelector('#expert-sum-steps').rows;
+  const result = lab.querySelector('#expert-sum-result');
+  const format = new Intl.NumberFormat('en-US');
+  const original = [16777216, 1, -16777216];
+
+  function render() {
+    const values = order.value === 'cancel' ? [original[0], original[2], original[1]] : original;
+    let total = 0;
+    values.forEach((value, index) => {
+      total = Math.fround(total + value);
+      rows[index].cells[0].textContent = format.format(value);
+      rows[index].cells[1].textContent = format.format(total);
+    });
+    result.textContent = `Final Float32 sum ${format.format(total)}. Exact real sum 1.`;
+  }
+
+  order.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
+const expertSumLab = document.getElementById('expert-sum-lab');
+if (expertSumLab) initExpertSum(expertSumLab);
+
 function initAdditiveLogits(lab) {
   const slider = lab.querySelector('#logit-cue-divisor');
   const displayed = lab.querySelector('#logit-cue-divisor-value');

@@ -1,0 +1,23 @@
+{
+  "study": "kam-e258-k1-expert-fixed-order-backward-v1",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA L4",
+  "inherited_expert_manifest_sha256": "02c1e40ca76eefcd4af469be868df04b70a0b36ca34052a1b91b584353041aa0",
+  "registered_top_k": 4,
+  "registered_bank": 32,
+  "registered_feature_width": 48,
+  "largest_supported_flat_slots": 20480,
+  "seeds": [258037, 258039],
+  "shape_batch": 64,
+  "shape_widths": [48, 80],
+  "low_and_high_duplicate_control": true,
+  "stock_repeats": 5,
+  "training_eager_updates": 16,
+  "training_graph_updates": 16,
+  "timing_warmup": 3,
+  "timing_pairs": 5,
+  "timing_updates_per_block": 32,
+  "minimum_median_savings": 0.1,
+  "limits": {"peak_allocator_bytes": 8589934592, "application_seconds": 420}
+}

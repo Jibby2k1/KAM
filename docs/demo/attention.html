@@ -99,6 +99,24 @@
       </figure>
       <p>Put the same three values into two sums. If 256 + 1 rounds to 256, adding −256 next gives 0. Group 1 with −256 first and the sum gives 1. A fixed GPU reduction preserves the order of these operations independently of the number of rows. Both GPU families matched their corresponding packed and unpacked projection values under the fixed kernel. Its compact projection still took longer than the original stock projection. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fixed_reduction_schedule_lean">Checked reduction reasoning</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_fixed_order_projection_l4">Two hardware measurements</a></p>
     </section>
+    <section id="expert-gradient-order">
+      <h2>Keep the sum order when many tokens update one expert</h2>
+      <p>Suppose three routed tokens each contribute to the same expert feature. Use contributions 16,777,216, 1 and −16,777,216. Float32 spacing at 16,777,216 is two, so the first sum with 1 is exactly halfway between adjacent floats. Round-to-nearest-even returns 16,777,216, and adding the final negative contribution gives zero. Canceling the two large contributions first leaves 1.</p>
+      <div class="lab" id="expert-sum-lab" hidden>
+        <label class="control" for="expert-sum-order">Addition order
+          <select id="expert-sum-order">
+            <option value="slot">Original slot order</option>
+            <option value="cancel">Large terms first</option>
+          </select>
+        </label>
+        <table>
+          <thead><tr><th scope="col">Added contribution</th><th scope="col">Rounded Float32 running sum</th></tr></thead>
+          <tbody id="expert-sum-steps"><tr><td>16,777,216</td><td>16,777,216</td></tr><tr><td>1</td><td>16,777,216</td></tr><tr><td>−16,777,216</td><td>0</td></tr></tbody>
+        </table>
+        <p class="choice" id="expert-sum-result" role="status">Final Float32 sum 0. Exact real sum 1.</p>
+      </div>
+      <p>The tested backward kernel groups contributions by expert and keeps their original order within each group. It can load several contributions together and hold each running sum in a register without changing the sequence of additions. On generated training runs this preserves every tested gradient and optimizer bit, while cutting update wall time by 34–44% on L4 and 38–52% on RTX PRO 6000. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/expert_fixed_order_backward">Exactness tests and timing on both GPUs</a></p>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="./">← Start here</a><a rel="next" href="radial.html">Learning a distance →</a></nav>
     </footer>
@@ -109,6 +127,7 @@
       <a href="#derive">Derive the read by hand</a>
       <a href="#weight-lab">Blend two readings</a>
       <a href="#causal-compaction">Remove a masked row</a>
+      <a href="#expert-gradient-order">Keep the sum order</a>
     </nav>
   </aside>
 </div>
