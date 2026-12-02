@@ -191,6 +191,14 @@
         <p id="retrieval-fields-summary" class="choice" aria-live="polite">One comparison has three passes. Its interaction is +1.</p>
       </div>
       <p>One comparison cannot pass in a checkerboard pattern. Two comparisons can pass in both original models while failing in both mixed score lists. On the 772 MASH-QA pairs, equalizing shared positive weights in training changes strict reversal from <strong>9.43% to 9.22%</strong>. Swapping only the direction gives <strong>9.35%</strong>. These experiments measure the score fields after fitting. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_center_direction_factorial_lean/README.md">Checked interaction proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_center_direction_factorial/README.md">All four matched cells</a></p>
+      <details>
+        <summary>See how the score unit changes the diagnosis</summary>
+        <p>Multiply all scores from the edited model by a positive constant. Its original ranking stays the same. In the mixed cells this rescales just one field, so the inequality can change. With a relative scale from 0.9 to 1.1, both field effects on the same 772 pairs can change sign.</p>
+        <figure>
+          <img src="media/mashqa-factorial-scale-sensitivity.png" width="1900" height="780" loading="lazy" style="width:100%;height:auto" alt="Exact center and direction effect ranges span zero even when relative scale stays between 0.9 and 1.1. All native rankings stay fixed.">
+          <figcaption>Dots mark the original scale. Lines give the exact range over each displayed scale interval on the same cases. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_factorial_scale_sensitivity/README.md">Native scale audit with exact cutoffs</a></figcaption>
+        </figure>
+      </details>
     </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
