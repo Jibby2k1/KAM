@@ -1,0 +1,5 @@
+# E435 mechanical blank-option disposition
+
+The original stage and header-only replay outcomes stay archived. The prior replay (stage manifest 5b2c2cce1249c6d63e0ee3d8c8e33eb6900710c5ee0ed7220d8fcc1a2c9c4257) passed the archive header and stopped at its question/option geometry assertion. Count-only analysis at SHA-256 886719e007707f6fb9ed05fb8eb2eed7a8c241bf4a556c03f4ec98c9835d5090 found three empty answer strings in the train member. All 32,091 option rows carry one exact delimiter, a valid nonempty question, and evidence-group lists. Those three train rows have no independent usable positive answer text.
+
+Retain these exact raw rows in the label-blind document/question graph. Assign their whole original query groups to the dedicated ineligible blank-option reason at collapse before comparing annotations. This replay changes no cohort, source or fit role, source offsets, support or strict twin criterion, answer-use condition, capacity floor or count denominator. It uses the exact already authenticated body with no new transfer.

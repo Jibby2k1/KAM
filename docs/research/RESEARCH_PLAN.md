@@ -12,6 +12,8 @@ The pretrained adapter factorial established that KL can recover the untouched m
 
 FinQA official test repeats the coverage and ordering divergence with frozen checkpoints. Broader report overlap and the small clean subset constrain the transfer claim. ContractNLI improves both endpoints on held contracts using recurring questions. Compare against a direct coefficient table with the same training exposures to test whether the shared factorization adds value. Qualify a separately sourced benchmark with freely worded queries and fixed sentence inventories before claiming wording transfer. The fixed-row FinQA operand experiment meets source capacity and can test value use with a frozen reader and paired same-row sham. Keep coverage, ranking, scoped reader causality and task-wide answers distinct in the scorecard. [Retrieval first principles and results](LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Native scorecard](BENCHMARKS.md)
 
+The matched direct coefficient table improves held ContractNLI completion and joint recovery over the shared factorization. Prioritize free-form query transfer and measure the frozen catalog spectrum before attributing the observed gap to rank or optimization. The cached GPU ranker preserves every assessed ranking and changes some score bits. Preserve original projection geometry in an exact-score cache follow-up and quantify repeat-use payoff. [Direct evidence head](../../scripts/replay_inputs/contractnli_direct_template_control/README.md) · [Measured rank cache scope](../../scripts/replay_inputs/retrieval_cached_factors/README.md)
+
 ## 1. Full MATH-500 under one neutral prompt
 
 | Design element | Locked choice |

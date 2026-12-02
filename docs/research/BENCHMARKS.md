@@ -1233,3 +1233,13 @@ The frozen FinQA official-test replay includes **1,147 questions and 167 twins**
 ## ContractNLI evidence localization
 
 On 64 held contracts with known hypotheses, the rank-16 residual beats the tuned hybrid in strict twin reversal (**68.75% vs. 45.31%**), complete@5 (**56.72% vs. 39.06%**) and strict plus both complete@5 (**30.00% vs. 14.06%**). Query macro AP is **57.23% vs. 48.68%**. The five-seed strict gain is **+23.44 [10.63, 36.56] points** and passes the registered test with both completion safeguards. This compares evidence on an Entailment subset with the fixed author inventory. [Matched arms, intervals and HiPerGator receipts](../../scripts/replay_inputs/contractnli_fixed_inventory_ranking/README.md)
+
+The direct per-template control reaches **76.88%** strict reversal, **62.97%** complete@5, **39.06%** joint and **59.69%** macro AP. Against shared rank 16 the joint gain is **+9.06 [1.82, 17.27] points** and the strict gain **+8.13 [0.00, 16.77]**, with the strict interval touching zero under crossed template-pair and seed resampling. All 128 assessed hypotheses were seen in fit. [Direct comparator, original clocks and score contract](../../scripts/replay_inputs/contractnli_direct_template_control/README.md)
+
+## Cached rank-16 score path
+
+On RTX PRO 6000 the warmed paired ratio is **1.189×** for the held FinQA workload and **1.147×** for held ContractNLI, including host transfers and the full stable sort. All ranks agree. GPU score bits differ at 7,846 and 3,558 occurrences, respectively, and warmed peak allocation grows by 12.90 and 12.09 MB. The matched CPU comparisons preserve both score bits and ranks. [Timing, cold variance and memory](../../scripts/replay_inputs/retrieval_cached_factors/README.md)
+
+## MultiRC source qualification
+
+ERASER MultiRC retains **79 strict same-document question pairs** on the publisher test, one below the 80-component confirmatory threshold. The prespecified pooled publisher validation and test cohort contains **133 strict pairs** and is exploratory. A document-disjoint split of publisher train yields 2,466 fit questions and 779 tuning questions. These are only source metrics. [Exact inventory and rationale census](../../scripts/replay_inputs/eraser_multirc_fixed_inventory_source/README.md)

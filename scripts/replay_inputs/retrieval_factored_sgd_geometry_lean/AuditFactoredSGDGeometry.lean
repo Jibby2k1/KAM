@@ -1,0 +1,17 @@
+import FactoredSGDGeometry
+
+#print axioms KAM.FactoredSGDGeometry.product_step_expansion
+#print axioms KAM.FactoredSGDGeometry.factor_gradient_pairing
+#print axioms KAM.FactoredSGDGeometry.functional_sgd_step
+#print axioms KAM.FactoredSGDGeometry.equal_residual_update_difference
+#print axioms KAM.FactoredSGDGeometry.gram_step_expansion
+#print axioms KAM.FactoredSGDGeometry.gram_imbalance_drift
+#print axioms KAM.FactoredSGDGeometry.zero_factors_fixed
+#print axioms KAM.FactoredSGDGeometry.only_right_zero_step
+#print axioms KAM.FactoredSGDGeometry.only_left_zero_step
+#print axioms KAM.FactoredSGDGeometry.common_right_step_commutes
+#print axioms KAM.FactoredSGDGeometry.common_orthogonal_residual
+#print axioms KAM.FactoredSGDGeometry.reciprocal_residual
+#print axioms KAM.FactoredSGDGeometry.reciprocal_rate_transport
+#print axioms KAM.FactoredSGDGeometry.identical_objective_descent_opposite_held
+#print axioms KAM.FactoredSGDGeometry.balanced_gram_drift_example
