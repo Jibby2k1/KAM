@@ -1,0 +1,146 @@
+{
+  "fixture": {
+    "count_prefix_guard_exact": true,
+    "exact_enumeration_error": 2.3425705819590803e-14,
+    "future_pad_exact": true,
+    "references": {
+      "658621": {
+        "dense": {
+          "warm_first_vs_frozen_max_abs": 0.0,
+          "zero_vs_independent_unit_rule_max_abs": 3.3306690738754696e-16
+        },
+        "route": {
+          "warm_first_vs_frozen_max_abs": 0.0,
+          "zero_vs_independent_unit_rule_max_abs": 3.3306690738754696e-16
+        }
+      },
+      "658639": {
+        "dense": {
+          "warm_first_vs_frozen_max_abs": 0.0,
+          "zero_vs_independent_unit_rule_max_abs": 3.3306690738754696e-16
+        },
+        "route": {
+          "warm_first_vs_frozen_max_abs": 0.0,
+          "zero_vs_independent_unit_rule_max_abs": 3.3306690738754696e-16
+        }
+      },
+      "658663": {
+        "dense": {
+          "warm_first_vs_frozen_max_abs": 0.0,
+          "zero_vs_independent_unit_rule_max_abs": 3.3306690738754696e-16
+        },
+        "route": {
+          "warm_first_vs_frozen_max_abs": 0.0,
+          "zero_vs_independent_unit_rule_max_abs": 2.220446049250313e-16
+        }
+      }
+    },
+    "warm_and_zero_pending_label_exact": true
+  },
+  "fixture_episodes": 8,
+  "held_generated": false,
+  "original_private_preheld_sha256": "7ae71cd8032e4f8f118d2dc1c3fce24f53268e7b2f9171489b227eb7fe378f83",
+  "planned_work": {
+    "frozen_oracles_costed_separately": true,
+    "local_scalars": 32,
+    "online_arms_per_checkpoint": 4,
+    "updates_per_episode": 79,
+    "warm_parameters_fixed": true
+  },
+  "prior_counts": {
+    "E163-dev": 96,
+    "E163-late": 128,
+    "E163-main": 192,
+    "E163-noise": 128,
+    "E166-dev": 64,
+    "E166-fixture": 8,
+    "E166-held": 128,
+    "E169-dev": 64,
+    "E173-dev": 64,
+    "E173-held": 128,
+    "E179-dev": 64,
+    "E181-dev": 64,
+    "E183-dev": 64,
+    "E183-fit": 192,
+    "E183-held": 128
+  },
+  "profile_projected_seconds": 9.504701316356659,
+  "qualification_seconds": 0.18123900005593896,
+  "runtime": {
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "torch": "2.10.0",
+    "torch_cpu_threads": 1
+  },
+  "source_pins": {
+    "e183_fit_dev_sha256": "f4b9662b582f7bdf00feca6703a10baee5b74f6add6a01f20024c62bac8f31f1",
+    "e183_held_sha256": "d18876de213031c1017eddd55d3c1851ffbffbbf14b1eb4fb747117140031b0b",
+    "e183_public": "0b726edae4e34384fc14d863a82fc23b20d03567dfb591d00ecd11fc059114d5",
+    "e183_weight_sha256": "1ad73c069f4543fa6c6712bfb19da406a055df980e52035ebe35b88ed0d4daab",
+    "earlier": {
+      "e181_manifest": "d44bb2dc01d3bb71789a2c078036ee7b5ede527a17e06c51e663317a79a54702",
+      "e181_stop": "601fe3dce73e0c442a1405dca7b1b538681cf8c126f4632af104784d890a4580",
+      "feature_ancestry": {
+        "current": {
+          "PROTOCOL.md": "87c060cc3a94ec56c696b2e956bfae7688b98e35afe43b65c347e1171856f737",
+          "design.json": "1505bc4d2615b6d74869b8d6d30bd3687088deda84749252bf2f1fa7fa21666b",
+          "run_e181.py": "f49db1ced333d50eb42e7225718ad5e0a4a6847c3b3fd37e1ddd0f78191166d1"
+        },
+        "e173_pca_sources": "97113de2187558de32514cdde7d5d54776a503bb8f469c8d956112d048308eb1",
+        "e173_public": "0dcdd3660a21e7b52eb46379b44fcb808e4e37f5e50383064f261dd73a9e1fe4",
+        "e179_public": "e2767db3443cfc1604b690fba310fbcb7fc3bfb33e94005da82dd27b39d9aa93",
+        "e179_source_stop": "da05d5a0d37629b6530781946a98efc9e1a60f4cc9189191bbb884ab596c1dd5",
+        "inherited": {
+          "architecture": {
+            "kam/data/markov_induction.py": "1d7c02f501b94456e74de379e8be37c8e5880643126b9ffc218e6ab379aedd6a",
+            "kam/memory/experts.py": "ff5a7c44f84aa18e86caf429431353f4af83dcc0666f62739b15a52be249cef5",
+            "kam/memory/gates.py": "fd46522afdf2a25b522c3cfcaa56d0a02a04b86370a970783f5bd0c29991da5e",
+            "kam/memory/routers.py": "0310d5c59f79f23b1a33c71d2fcbe28d6eb887627d775c44dd750e05a2c92d9b",
+            "kam/memory/sparse_kam.py": "755edf6991793ec836673911de5c73ce36c3a7842e8df5d1274cffc7ac97b7b6",
+            "kam/transformer/config.py": "bca00cd481fb8ef2a05fc56e74f3a17d4cda573e3531d31888cd117a17e7b75a",
+            "kam/transformer/decoder.py": "4977627166598adbed6de741a03c9c1461d379f07be4f7f2d96deea42ca8b8bc",
+            "kam/transformer/layers.py": "fa225f2f75512bd554ab8a72710f4de0f514170b671c6181b5c4d750a314caac",
+            "scripts/kam_mixed_capability_acquisition.py": "716a6d1b4c137c6ff95feba97d4270d82365133f07514a3635c94c935ac21c44"
+          },
+          "checkpoint_files": {
+            "K1-658621": "00f645a605687d869145a3cc1c3835f751f255b05ebccba3d0668dc58a8e3a42",
+            "K1-658639": "182a1e75a944547de4cb0d80118de41b193f8d0163f4c10e45c9e7e1f25e9927",
+            "K1-658663": "daa2cc58a58f1c874772d8912ce5f7d2d5a97810c45d64baafad50b87d98cbda",
+            "T1-658621": "b89617fab05f48320210dd95906adf7c193a41b8c0f9303c825a337caa1ca716",
+            "T1-658639": "03c670ea601896de9ce0707764c0a7f6c85dbfa51865056f754ba3d07ade6f80",
+            "T1-658663": "7b52e3aaf35127f601b7cfc319c0511c25a20957aed2f67c0973d710e596bd91"
+          },
+          "current": {
+            "PROTOCOL.md": "b1e9de51d0415ec7003a9ae256914ede156df4d816dddb3504346d874ccf0899",
+            "design.json": "fd397832382e06905dda4527d7f5526b147ae0e01374a498cad98dd758772719",
+            "run_e173.py": "d99cdf77260ae7c4a9cba16a3c9aab2744ef4b681a108af4c2aaa1f31de7ca4e"
+          },
+          "preserved": {
+            "decoder_coordinate_e166/design.json": "ccfc7be29f52b632af07866b2bbca3e252591ef9e467a22ca66013bcefc18833",
+            "decoder_coordinate_e166/public-e166/SHA256SUMS": "0bab0c8b29ffe888eadb6a104c376abb42870a6251f78d63eccfa6fc45087150",
+            "decoder_prequential_e163/design.json": "ff3e85724b551b699d214b6d8d90be94c8df248eaec097853a3d708130faad1e",
+            "decoder_prequential_e163/experiment.py": "257a037fe14eca6539b59b5e8107b4308cc0fa7a00a269b1b57cae119a44ee59",
+            "decoder_prequential_e163/receipts/held-outcome.json": "7644987a0ab6dda9bf337c54647925db9345ec906a3705b1481f557c57b4e842",
+            "decoder_prequential_e163/run.py": "69a4e9dd45afb2283d0ebaf51270e9b77ce73842c135495a199c9e57fb1b224b",
+            "decoder_whitening_e169/E173_PROPOSAL.md": "b1e9de51d0415ec7003a9ae256914ede156df4d816dddb3504346d874ccf0899",
+            "decoder_whitening_e169/public-e169/SHA256SUMS": "80f0a7231cd6223d552d40e3779889a59acf277d19af1303f878897b68ec60c4",
+            "decoder_whitening_e169/receipts/independent-rank-readback.json": "38f716023f7f0324505c94a627a60a1dc77656dd3e1aff634abfa16ea580b82b",
+            "decoder_whitening_e169/receipts/qualification.json": "0a8fe9cfcd47aa6a74735037bd21d7ed03fc65f5a05de1ec3e954e9459101f2c"
+          }
+        }
+      },
+      "study": {
+        "PROTOCOL.md": "87db9ae30ee7d3faeb6c6438f6f40776da2e143c53f0357ea19a32a4d6da12d1",
+        "design.json": "1abf575a9bbae389e9e49e3738f8db0251ac668d48c167230a5c4586b2c8ad01",
+        "run_e183.py": "7f5d487f51ff5c69a1e7150f8d88b402fe8b7661d1a8afe77438006a5001e785"
+      }
+    },
+    "study": {
+      "PROTOCOL.md": "627bcd8c8dfd73745aeee5d173555d68f471cc6ad1227b1590b3879e29a11c54",
+      "design.json": "0e762bfffd7471b836da21ff25ed760138c9c2939425b819bebe0e08b34df816",
+      "run_e185.py": "97fe6a62a276899423c88aca030224eaa605be909ca52cd3caa207e7d9490d1a"
+    }
+  },
+  "status": "held_authorized"
+}

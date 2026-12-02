@@ -377,6 +377,8 @@
         <a href="media/lambada-distant-word-recovery.png"><img src="media/lambada-distant-word-recovery.png" width="1665" height="805" loading="lazy" alt="All three readers achieve about 72 to 74 percent accuracy with full context and less than 9 percent under any restricted condition. In untouched Llama, restoring the exact word recovers 23.4 percent of the full-context log-loss benefit. A matched span recovers about 0.2 percent."></a>
         <figcaption>The matched span has the same number of keys and a similar distance from the query. The right panel shows paired intervals on the fraction of log-loss benefit recovered. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/lambada_distal_key_addback/receipts/aggregate.json">Source scores and intervals</a></figcaption>
       </figure>
+      <h4>Keep the same word and change its neighbors</h4>
+      <p>Keep the earlier word and six other keys. Put the six keys around the actual mention, or draw them from a nearby region. On 256 different passages untouched Llama scored 65.63% with the real neighbors and 16.41% with the matched region, with 75.39% for full context. Without the true center, restoring its neighbors gave 5.08%. The two neighborhoods differ in both word content and location. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_neighborhood_factorial">Equal-count results and evidence controls</a></p>
     </section>
     <section id="language-modeling">
       <h2>Compare next-token perplexity</h2>

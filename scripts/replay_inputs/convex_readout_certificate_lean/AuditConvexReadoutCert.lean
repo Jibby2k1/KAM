@@ -1,0 +1,13 @@
+import ConvexReadoutCert
+
+#print axioms KAM.ConvexReadoutCert.quadratic_completion
+#print axioms KAM.ConvexReadoutCert.global_objective_gap
+#print axioms KAM.ConvexReadoutCert.perturbed_gradient_gap
+#print axioms KAM.ConvexReadoutCert.ridge_support
+#print axioms KAM.ConvexReadoutCert.stationary_global_minimum
+#print axioms KAM.ConvexReadoutCert.stationary_unique
+#print axioms KAM.ConvexReadoutCert.parameter_distance
+#print axioms KAM.ConvexReadoutCert.sharp_quadratic_bound
+#print axioms KAM.ConvexReadoutCert.weighted_variance_is_square_sum
+#print axioms KAM.ConvexReadoutCert.simplex_directional_variance_nonnegative
+#print axioms KAM.ConvexReadoutCert.ridge_directional_curvature_lower_bound
