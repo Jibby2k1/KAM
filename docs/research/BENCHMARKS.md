@@ -719,6 +719,8 @@ PG-19 supplied the BABILong filler and Wikipedia supplied the indexed QA corpus.
 
 ## Direct model and controlled tasks
 
+In a generated six-skill comparison across five paired fits, 80-token hidden-regime excess log loss is **0.01997 / 0.02102** nats and unseen-function normalized MSE **0.12302 / 0.17344** for learned bank / widened dot. Both paired intervals span zero after resampling seeds and episodes, and the joint gate misses. Median fitting time is **16.646 / 12.979** seconds on L4. [Four model arms, all six metrics and independent checks](../../scripts/replay_inputs/extended_acquisition_results/README.md)
+
 | Dataset or task | Conventional metric | Archived result |
 | --- | --- | --- |
 | Tiny Shakespeare | Character NLL, perplexity and bits per character, lower is better | Affine C0 / nonlinear C3 / parameter-matched linear branch at 1,000 updates, three development seeds: **1.5946 / 1.5906 / 1.5891 nats per character**. Exponentiating mean NLL gives **4.93 / 4.91 / 4.90** character perplexity. Dividing mean NLL by ln 2 gives **2.300 / 2.295 / 2.293** bits per character. The archived M4 text study reserved the test split. |

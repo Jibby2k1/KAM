@@ -481,6 +481,12 @@
         <p id="markov-history-path" class="equation">A → A → B → A → B → B → A → A → B → A</p>
         <p id="markov-history-result" class="choice" aria-live="polite">A → A occurred 2 times and A → B occurred 3 times. The probability of B is (3 + 1) / (2 + 3 + 2) = 57.1%.</p>
       </div>
+      <h3 id="six-skill-transfer">Test two new skills on longer sequences</h3>
+      <p>In the hidden-regime task, a noisy stream gives clues about a state that can switch. Compare the model’s log loss with an exact Bayes filter that sees the same stream. In regression, seven observed points come from a new line. An exact interpolator predicts the eighth point. The model’s squared error is divided by a fixed scale computed from the training targets.</p>
+      <figure>
+        <a href="media/six-skill-held-transfer.png"><img src="media/six-skill-held-transfer.png" width="1708" height="604" loading="lazy" alt="The learned bank has lower average error for hidden-state filtering and unseen-function regression. The paired 95 percent intervals cross zero in both held 80-token measurements."></a>
+        <figcaption>All four decoders see the same six skills during training on 48-token inputs. On held 80-token sequences, the two primary differences are uncertain across five paired seeds. Setting the learned memory’s contribution to zero after training changes both measured errors by about one hundred-thousandth or less. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/extended_acquisition_results">All six tasks and the exact reference methods</a></figcaption>
+      </figure>
       <h3>Preserve a prediction while the memory changes</h3>
       <p>Start with values (0, 0). Protect the first-coordinate read and add (0, 1). Then protect the second-coordinate read and add (1, 0). Each update is perpendicular to the read it protects. At the end, the historical first-coordinate read has changed from 0 to 1. Protection across training depends on which reads the updates preserve.</p>
       <figure>
