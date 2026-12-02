@@ -255,3 +255,32 @@ function initializeRetrievalSharedBias() {
 if (typeof document !== "undefined" && document.getElementById("retrieval-bias-example")) {
   initializeRetrievalSharedBias();
 }
+
+function retrievalFieldOutcomes(needsSecond) {
+  const directions = [[1, 3], [3, 1]];
+  const thresholds = [[0, 2], [2, 0]];
+  return directions.flatMap(gaps => thresholds.map(limits =>
+    gaps[0] > limits[0] && (!needsSecond || gaps[1] > limits[1])));
+}
+
+function initializeRetrievalScoreFields() {
+  const second = document.getElementById("retrieval-fields-extra");
+  const result = ["00", "01", "10", "11"].map(cell => document.getElementById("retrieval-fields-" + cell));
+  const summary = document.getElementById("retrieval-fields-summary");
+
+  function render() {
+    const passes = retrievalFieldOutcomes(second.checked);
+    result.forEach((cell, index) => { cell.textContent = passes[index] ? "Pass" : "Fail"; });
+    const [a, b, c, d] = passes.map(Number);
+    const interaction = a + d - b - c;
+    summary.textContent = (second.checked ? "Both original combinations pass. Both mixed combinations fail." :
+      "One comparison has three passes.") + " Its interaction is +" + interaction + ".";
+  }
+
+  second.addEventListener("change", render);
+  render();
+}
+
+if (typeof document !== "undefined" && document.getElementById("retrieval-fields-extra")) {
+  initializeRetrievalScoreFields();
+}

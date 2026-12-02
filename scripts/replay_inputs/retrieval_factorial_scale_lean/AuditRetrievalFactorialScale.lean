@@ -1,0 +1,29 @@
+import RetrievalFactorialScale
+
+#print axioms KAM.RetrievalFactorialScale.native_orders_and_ties
+#print axioms KAM.RetrievalFactorialScale.native_stable_comparator
+#print axioms KAM.RetrievalFactorialScale.native_strict_preserved
+#print axioms KAM.RetrievalFactorialScale.center_and_direction_scale
+#print axioms KAM.RetrievalFactorialScale.contrast_scale
+#print axioms KAM.RetrievalFactorialScale.hybrid_scale
+#print axioms KAM.RetrievalFactorialScale.common_scale_factor
+#print axioms KAM.RetrievalFactorialScale.center_only_threshold
+#print axioms KAM.RetrievalFactorialScale.direction_only_threshold
+#print axioms KAM.RetrievalFactorialScale.mem_nonzeroCenter
+#print axioms KAM.RetrievalFactorialScale.center_zero_caps
+#print axioms KAM.RetrievalFactorialScale.direction_zero_caps
+#print axioms KAM.RetrievalFactorialScale.center_sharp_upper
+#print axioms KAM.RetrievalFactorialScale.direction_sharp_lower
+#print axioms KAM.RetrievalFactorialScale.nonpositive_obstructs_both
+#print axioms KAM.RetrievalFactorialScale.finite_boundary_fails
+#print axioms KAM.RetrievalFactorialScale.center_antitone
+#print axioms KAM.RetrievalFactorialScale.direction_monotone
+#print axioms KAM.RetrievalFactorialScale.effect_order_from_cell_order
+#print axioms KAM.RetrievalFactorialScale.passValue_le_of_imp
+#print axioms KAM.RetrievalFactorialScale.passRate_le_of_imp
+#print axioms KAM.RetrievalFactorialScale.cohort_effect_monotone
+#print axioms KAM.RetrievalFactorialScale.cohort_interval_envelopes
+#print axioms KAM.RetrievalFactorialScale.cohort_robust_strict_signs
+#print axioms KAM.RetrievalFactorialScale.interaction_endpoint_bounds
+#print axioms KAM.RetrievalFactorialScale.explicit_witness_is_scores
+#print axioms KAM.RetrievalFactorialScale.explicit_interior_witness

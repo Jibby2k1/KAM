@@ -174,6 +174,24 @@
         <p>Let <var>α</var> be the subtraction strength. Each rank comparison becomes a linear inequality in <var>α</var>. Suppose a required reversal has margin <var>3α</var> − 1. It passes for <var>α</var> &gt; 1/3. Suppose an original shortlist member leads an outsider by 2 − <var>3α</var> and wins their tie by row order. Keeping it requires <var>α</var> ≤ 2/3. Together these two constraints give (1/3, 2/3]. Repeating this calculation for all comparisons gives the exact interval for strict reversal and an unchanged shortlist. Complete evidence can survive beyond that interval if only background rows change places. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_center_dose_interval_lean/README.md">Lean proof and exact fixture</a></p>
       </details>
     </section>
+    <section id="score-fields" aria-labelledby="score-fields-heading">
+      <h2 id="score-fields-heading">What changes when the model trains?</h2>
+      <p>For each key, take the mean of the two question scores as the center and half their difference as the direction. Add the direction to the center to recover the first score. Subtract it to recover the second. To prefer one key in the first question and its rival in the second, the directed gap must be greater than the absolute center contrast.</p>
+      <p>Mix the direction from one fitted scorer with the center from the other. In the example, the original and edited center thresholds for the first comparison are 0 and 2. The corresponding direction gaps are 1 and 3. That gives three passes, because only 1 is too small for 2. Add a second comparison with those two pairs reversed to see what changes.</p>
+      <div class="lab">
+        <label for="retrieval-fields-extra"><input id="retrieval-fields-extra" type="checkbox"> Require the second comparison</label>
+        <table class="score-table">
+          <caption>Do all required comparisons reverse?</caption>
+          <thead><tr><th scope="col">Direction</th><th scope="col">Original center</th><th scope="col">Edited center</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original direction</th><td id="retrieval-fields-00">Pass</td><td id="retrieval-fields-01">Fail</td></tr>
+            <tr><th scope="row">Edited direction</th><td id="retrieval-fields-10">Pass</td><td id="retrieval-fields-11">Pass</td></tr>
+          </tbody>
+        </table>
+        <p id="retrieval-fields-summary" class="choice" aria-live="polite">One comparison has three passes. Its interaction is +1.</p>
+      </div>
+      <p>One comparison cannot pass in a checkerboard pattern. Two comparisons can pass in both original models while failing in both mixed score lists. On the 772 MASH-QA pairs, equalizing shared positive weights in training changes strict reversal from <strong>9.43% to 9.22%</strong>. Swapping only the direction gives <strong>9.35%</strong>. These experiments measure the score fields after fitting. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_center_direction_factorial_lean/README.md">Checked interaction proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_center_direction_factorial/README.md">All four matched cells</a></p>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
@@ -244,6 +262,7 @@
       <a href="#design">Choosing training pairs</a>
       <a href="#direction">Precision in a direction</a>
       <a href="#shared-bias">Common key bias</a>
+      <a href="#score-fields">Center and direction interventions</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

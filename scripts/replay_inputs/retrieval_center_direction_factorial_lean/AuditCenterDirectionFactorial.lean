@@ -1,0 +1,24 @@
+import CenterDirectionFactorial
+
+set_option format.width 180
+
+#print axioms KAM.CenterDirectionFactorial.exact_coordinates
+#print axioms KAM.CenterDirectionFactorial.mixed_margins
+#print axioms KAM.CenterDirectionFactorial.gauge_invariance
+#print axioms KAM.CenterDirectionFactorial.center_swap_effect
+#print axioms KAM.CenterDirectionFactorial.direction_swap_effect
+#print axioms KAM.CenterDirectionFactorial.strict_iff_all_thresholds
+#print axioms KAM.CenterDirectionFactorial.nonpositive_direction_obstruction
+#print axioms KAM.CenterDirectionFactorial.improvement_under_contrast_dominance
+#print axioms KAM.CenterDirectionFactorial.cell_observability
+#print axioms KAM.CenterDirectionFactorial.contribution_sum
+#print axioms KAM.CenterDirectionFactorial.interaction_is_difference_of_effects
+#print axioms KAM.CenterDirectionFactorial.cohort_decomposition
+#print axioms KAM.CenterDirectionFactorial.interaction_unit_interval_bound
+#print axioms KAM.CenterDirectionFactorial.threshold_drop
+#print axioms KAM.CenterDirectionFactorial.one_comparison_interaction_bound
+#print axioms KAM.CenterDirectionFactorial.singleton_score_interaction_bound
+#print axioms KAM.CenterDirectionFactorial.cohort_interaction_of_pointwise_caps
+#print axioms KAM.CenterDirectionFactorial.mixed_cohort_interaction_bound
+#print axioms KAM.CenterDirectionFactorial.two_comparison_fixture_checkerboard
+#print axioms KAM.CenterDirectionFactorial.two_comparison_sharp_endpoints

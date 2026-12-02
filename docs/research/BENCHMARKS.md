@@ -1288,6 +1288,10 @@ On the generated 5,600-query FP64 ragged workload, grouping all equal-length-buc
 
 Over **772** unused source components, conditional centering improves strict reversal **9.43% → 14.40%**, **+4.974 [3.24, 6.79] points** over frozen rank 16, with all five fits favorable. The estimate falls one component-by-fit trial short of the exact +5-point criterion. Improvements are **+5.08 [3.50, 6.71]** against a global center and **+4.59 [3.03, 6.19]** against a donor center. Complete@5 rises **17.81% → 19.17%**, and joint@5 moves **2.05% → 2.59%**. [Full matched scores and preregistered decision](../../scripts/replay_inputs/mashqa_one_query_center/README.md)
 
+On the same 772 components, equalizing shared positive mass during training moves strict reversal **9.43% → 9.22%**, **−0.21 [−0.67, +0.21] points**, and leaves the exact positive-direction rate at **52.07%** versus **52.05%**. Its completion safeguards pass. A separate two-field intervention gives **−0.194** points to the altered center and **−0.013** to the altered direction, with both intervals spanning zero. [Matched training null](../../scripts/replay_inputs/mashqa_shared_mass_training/README.md) · [Exact score-field interventions](../../scripts/replay_inputs/mashqa_center_direction_factorial/README.md)
+
+The matched five-sentence reader test stops during source qualification. **49 of 772** assessment pairs and **43 of 361** eligible-to-screen tuning pairs pass all evidence matching rules, below the required **250** and **48**. No model or answer scores are reported. [Source qualification](../../scripts/replay_inputs/mashqa_reader_evidence_capacity/README.md)
+
 The correction preserves every exact directional difference. It restores **266** of 1,645 theoretically repairable failures and loses **74** of 364 original strict successes. Another 1,851 original failures have a wrong direction beyond the reach of a shared score offset. [Exact transitions](../../scripts/replay_inputs/mashqa_one_query_center_transitions/RESULT.md)
 
 ## Whole-optimizer throughput and table-source scope

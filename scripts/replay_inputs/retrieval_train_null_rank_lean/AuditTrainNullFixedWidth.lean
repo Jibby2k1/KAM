@@ -1,0 +1,15 @@
+import TrainNullFixedWidth
+
+#print axioms KAM.TrainNullFixedWidth.dot_add_scaled
+#print axioms KAM.TrainNullFixedWidth.residual_rank_at_most_width
+#print axioms KAM.TrainNullFixedWidth.score_is_residual_bilinear
+#print axioms KAM.TrainNullFixedWidth.score_shift
+#print axioms KAM.TrainNullFixedWidth.margin_shift
+#print axioms KAM.TrainNullFixedWidth.direction_shift
+#print axioms KAM.TrainNullFixedWidth.center_shift
+#print axioms KAM.TrainNullFixedWidth.fixed_query_scores
+#print axioms KAM.TrainNullFixedWidth.fixed_pair_directions
+#print axioms KAM.TrainNullFixedWidth.invariant_direction_iff
+#print axioms KAM.TrainNullFixedWidth.every_held_direction_at_fixed_width
+#print axioms KAM.TrainNullFixedWidth.exact_training_direction_and_any_held
+#print axioms KAM.TrainNullFixedWidth.exact_all_training_scores_and_any_held
