@@ -32,6 +32,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [PIQA author validation](../../scripts/replay_inputs/piqa_matched_development/README.md) | Character-normalized continuation accuracy ↑ | 78.67% | 79.27% | 79.13% | 1,838 |
 | [Social IQa author validation](../../scripts/replay_inputs/social_iqa_matched_development/README.md) | Raw continuation accuracy ↑ | 48.62% | 48.60% | 47.73% | 1,954 |
 | [DREAM author development](../../scripts/replay_inputs/dream_matched_development/README.md) | Original-order continuation accuracy ↑ | 76.55% | 75.65% | 75.39% | 2,040 |
+| [BoolQ author development](../../scripts/replay_inputs/boolq_matched_development/README.md) | Yes/no accuracy ↑ | 81.21% | 81.44% | 81.13% | 3,270 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Suffix continuation accuracy ↑ | 72.14% | 72.32% | 72.17% | 1,267 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Binary option NLL ↓ | 0.62305 | 0.57923 | 0.56996 | 1,267 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
@@ -144,11 +145,17 @@ On generated hidden states, restricting the BF16 output head to the letter candi
 
 The paired reduction-mode diagnostic preserves all 6,318 selected full-reference logits with either accumulation setting. Disabling BF16 reduced-precision reduction removes over 99.6% of restricted-projection mismatches and leaves **5/6,318** on both paths and GPUs. All generated winners and tie sets agree in either order. The exact-bit gate still misses. [Cross-device numeric diagnostic](../../scripts/replay_inputs/choice_projection_reduction/E373_EVIDENCE.md)
 
+The independent integer dot oracle allocates those five disagreements to **three** correctly rounded restricted results and **two** correctly rounded stock results on both GPUs. Every residual case lies outside the numerically certified region of the conditional FP32 error interval. [Exact-real arithmetic and observed counts](../../scripts/replay_inputs/choice_projection_exact_real/README.md)
+
 ### DREAM dialogue comprehension
 
 KAM scores **76.55%**, matched dot **75.65%**, and untouched Llama **75.39%** on all 2,040 questions in the author's development release. The paired original-order accuracy gain is **+0.90 [0.24, 1.57] points**, below the registered 2-point threshold. Hiding dialogue reduces all seven readers' accuracy by **39.90–41.57 points**. The paired option NLL difference is **+0.0046 [−0.0152, 0.0246]**, and length-normalized accuracy intervals include zero. [Full scores and sealed replay](../../scripts/replay_inputs/dream_matched_development/README.md)
 
 The separate six-layout score replay stops early on **87.05%** of 7,777 held reader decisions and uses **3.41 of 6** layouts on average. It differs from full pooling on **3** decisions in **2/701** source components. The one-sided exact 95% component upper bound is **0.8954%**. This is gold-free agreement, measured from frozen scores. [Grouped replay and dependence sensitivity](../../scripts/replay_inputs/dream_parity_stopping_replay/README.md)
+
+### BoolQ yes/no reading
+
+KAM scores **81.21%**, dot **81.44%**, and untouched Llama **81.13%** on all 3,270 author development questions. The paired full-context difference is **−0.22 [−0.62, +0.17] points**. Adding the supplied passage above the title improves every reader. The paired KAM–dot difference in that passage gain is **−0.88 [−1.62, −0.12] points**. Full-context NLL is **0.5471, 0.5252 and 0.5960 nats** respectively, with AUROC near 0.93 across models. [Grouped intervals and full classification metrics](../../scripts/replay_inputs/boolq_matched_development/README.md)
 
 ### WinoGrande continuation and answer format
 

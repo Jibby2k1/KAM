@@ -3535,3 +3535,11 @@ For a fixed observation, a deterministic decoder must choose one address. Severa
 ## LD06/LD12-E378/E381 · Verify RubyGems publication-cutoff capacity
 
 The initial transport stops on digest syntax. The separate format repair verifies **all eight responses, 446,165 bytes and 1,356 plain retained versions** with two parsers. The frozen matching rule yields **4 pairs** across three projects and both strata, below the minimum of **6**. Later source roles stayed closed. [Count-only commissioning and generated replay](../../scripts/replay_inputs/rubygems_temporal_commissioning/README.md)
+
+## LD04/LD05/LD13-E380 · Test passage-specific gains on BoolQ
+
+The full-context KAM–dot accuracy gap is **−0.22 [−0.62, +0.17] points** on all 3,270 author development questions. The paired interaction for adding the passage above its title is **−0.88 [−1.62, −0.12] points**. Both gates miss across three frozen seed pairs. The experiment separates a conventional native score from the amount each reader gains when the passage becomes visible. [Complete benchmark and source custody](../../scripts/replay_inputs/boolq_matched_development/README.md)
+
+## LD00/LD10/LD13-E382 · Compare surviving stock shape differences with exact real dots
+
+Both GPUs reproduce the original E373 counts. Among five stock–restriction differences per restricted-Off lane, the exact BF16 target agrees with the restriction at **three** and full stock at **two**. All five are in the ambiguous part of the conditional FP32 bracket. Exact real dot rounding and the observed native PyTorch output are separate fidelity goals. [Integer oracle and two physical receipts](../../scripts/replay_inputs/choice_projection_exact_real/README.md)
