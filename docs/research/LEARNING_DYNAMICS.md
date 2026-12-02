@@ -3265,3 +3265,19 @@ Two exact native reads agree byte for byte. The inert source has **228,332** act
 ## LD04/LD12/LD13-E300 · Audit literal rationale replacement on SciFact
 
 Of the **300** previously scored development claims, **104** across **83** components are independent of publisher train under exact claim, cited-document and evidence identity checks. Among the train-clean subset, five units have identical-token-width rationale and candidate control slots, and none admits the mandatory exact common donor. This stops the literal substitution. The historical development evaluation can still report the separate official sentence-rationale metrics with blind selection. [Native source counts, stops and metric definitions](../../scripts/replay_inputs/scifact_literal_rationale_source/README_E300.md)
+
+## LD00/LD10/LD13-E294 · Measure tiled route packing through fused AdamW
+
+Both route sizes retain bitwise agreement at **27** audit points per width and seed across **1,024** graph updates. Tiled packing saves **9.93–10.28%** at width 48 and **5.65–6.22%** at width 80 against stable int64. The 10% two-seed gate misses both widths. The tiled bank still takes about **30–32%** more optimizer wall time than widened dot. [Full clock, p95 and exactness](../../scripts/replay_inputs/expert_tiled_optimizer_graph/README.md)
+
+## LD00/LD10-E298 · Fold only the original final-position gradient slots
+
+The conditioned objective and the tokenwise head restrict the last-bank adjoint to **256** of the **12,288 / 20,480** value slots. Physical and indexed selection both preserve the audited optimizer state. Indexed yields **6.29–10.38%** median wall savings versus the full stable sort and **2.25–4.27%** versus zero-sentinel omission. The p95 decreases in all four indexed cells against the sentinel, and neither arm passes the registered joint speed gate. [Exact objective-boundary checks and full training latency](../../scripts/replay_inputs/expert_terminal_position_graph/README.md)
+
+## LD06/LD12-E302 · Join retained CRAN versions to bounded publication clocks
+
+All 15 current descriptions and full archive filename lists repeat exactly. The eight prespecified family representatives provide **777** retained raw versions, with **765** single observed clocks, **11** missing and **1** conflicting. Development has **2** certified changes and **0** stable controls. The held source role has **1** change and **3** controlled stable cases. Both roles miss the independent two-per-class floor. [Exact source and classification receipt](../../scripts/replay_inputs/cran_retained_clock_join/README.md)
+
+## LD04/LD13-E304 · Report standard SciFact evidence metrics on the original development set
+
+A shared BM25 rationale selector gives sentence-plus-label F1 **15.10 KAM**, **15.19 dot**, and **15.63 untouched**. The matched **−0.087 [−0.835, +0.762]** F1-point difference spans zero. Both CPU replays preserve every metric and prediction commitment. Two graders agree on all **168** precision, recall and F1 calculations. The historical reader and document pool stay fixed. [Complete standard metrics](../../scripts/replay_inputs/scifact_standard_rationale/README.md)

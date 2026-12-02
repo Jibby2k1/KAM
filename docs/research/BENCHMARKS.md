@@ -836,6 +836,20 @@ Exact zero-cotangent omission at the last bank preserves the audited L4 trajecto
 
 On joint causal prefix regression, mean late development nMSE is **0.7389** for static KAM, **0.9884** for adaptive KAM, **0.7842** for static dot and **1.0422** for adaptive dot. Both adaptive arms worsen relative to their static controls in **5/5** seeds. Both held domains stay closed. [Four-arm learning curves, error and matched L4 fit](../../scripts/replay_inputs/joint_prefix_ridge_development/README.md)
 
+Full-optimizer L4 timing preserves exact K1 state for both route-packing strategies. Tiled packing saves **5.65–10.28%** against stable int64. Indexed terminal-position selection saves **6.29–10.38%** against stable int64 and **2.25–4.27%** against the last-bank zero sentinel. Neither meets its complete speed gate, and both remain slower than widened dot. [Tiled full graph](../../scripts/replay_inputs/expert_tiled_optimizer_graph/README.md) · [Indexed terminal graph](../../scripts/replay_inputs/expert_terminal_position_graph/README.md)
+
+### Official SciFact rationale metrics
+
+Use the same BM25 sentence selector for each frozen reader on the full 300-claim official development set and the historical fused top-four abstract pool. KAM and dot average three matched checkpoints. The original author grader and an independent implementation agree on all 168 metrics across both selectors and all readers. [All P/R/F1 rows, paired intervals and replay](../../scripts/replay_inputs/scifact_standard_rationale/README.md)
+
+| Reader | Abstract label F1 | Abstract label and rationale F1 | Sentence selection F1 | Sentence selection and label F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Untouched Llama | 41.76 | 32.57 | 21.46 | 15.63 |
+| KAM | 40.78 | 31.88 | 21.22 | 15.10 |
+| Dot | 40.69 | 31.90 | 21.18 | 15.19 |
+
+The primary KAM–dot sentence-plus-label difference is **−0.087 F1 points [−0.835, +0.762]**. Returning the first three sentences gives **4.75 / 4.44 / 4.43** in the same row order. These values describe historical stance outputs with two shared blind sentence selectors.
+
 | Workload | Efficiency metric | Quality check |
 | --- | --- | --- |
 | [TabFact repeated table context](../../scripts/replay_inputs/tabfact_shared_table_prefix/README.md), RTX PRO 6000 and 48 held tables | One cache per table **141.72 ms**, recomputed at the same cut **245.19 ms**. Paired **42.30% [36.80%, 44.00%]** reduction at the same incremental peak. | All **6,096** measured logit values match bit for bit at the same cut. Ordinary full prefill has **92/1,524** paired pooled differences and lower incremental allocation. |
