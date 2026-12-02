@@ -3007,3 +3007,17 @@ On 96 held pairs across 11 families, strict known-owner plus absent abstention i
 ## LD00/LD04/LD10-E226 · Time calibrated single-order and mirrored GAP at fixed batch budgets
 
 On the same 384 frozen cases and all seven checkpoints, median warm host time is **20.45 vs 34.79 ms** for one logical request and **87.15 vs 152.43 ms** for eight. Paired median savings are **40.91%** and **42.81%**. All model families meet paired **±5-point** accuracy equivalence at both workloads. Fidelity to the frozen original scores fails at both workloads, with maximum classwise NLL differences of **0.18486–0.36023** against a **0.05-nat** limit. Exact repeats with identical local layouts are independently verified. Keep the timing descriptive and isolate width, physical batch size and row order before retesting the full speed gate. [Measured serving, fidelity and repeat audit](../../scripts/replay_inputs/gap_fixed_batch_serving/README.md)
+
+
+## LD04/LD10-E055 · Certify strict binary output from a numerical budget
+
+The sum of the two absolute classwise NLL shifts exactly equals absolute signed log-odds drift. Their maximum is between half and all of that drift. A **0.05-nat** bound for both possible classes implies a **0.10** log-odds bound. For an individual score, a strict winner is protected by a score tolerance below its distance to zero, or a classwise loss tolerance below its exact movement to the tie. Either presentation order has the same absolute one-pass centering error. The certificate combines it with a separately bounded serving deviation. [Eleven checked statements and runtime interpretation](../../scripts/replay_inputs/gap_binary_fidelity_lean/README.md)
+
+## LD06/LD12-E237 · Locate the O*NET knownness failure before and after thresholding
+
+The exact held best shared threshold on the original calibration grid solves **19/96**, **48/288** and **51/288** for untouched, KAM and dot. The frozen thresholds solve **15/96**, **44/288** and **51/288**. Even a separate hindsight threshold per pair can solve only **33/96**, **98/288** and **84/288**. The remaining pairs have an incorrect or tied known owner, or the absent view is at least as confident as the known view. Most held failures therefore survive threshold retuning under this fixed score. [On-cluster reproduction, exact interval arithmetic and limits](../../scripts/replay_inputs/onet_threshold_feasibility/README.md)
+
+
+## LD01/LD05/LD10/LD13-E229 · Match query/key exposure, projection norms, and Flash
+
+The bank-free **10,000,128-parameter** decoder fits all four Q/K cells with the same three paired seeds, **4,883** AdamW steps and **10,000,384** labels per checkpoint. All **84** snapshots pass custody before an independent **256-story** final panel opens. Relative to identity, both nonlinear projections improve held loss by **0.00503 [0.00223, 0.00785]** nats per byte, below the **0.01000** material threshold, and use **17.51%** more measured optimizer-loop time. The key-only secondary improves by **0.00596 [0.00326, 0.00857]** and uses **8.63%** more time. Query-only is **−0.00052 [−0.00302, +0.00192]** and the key-by-query interaction interval spans zero. Keep the key-only signal as a fixed-exposure result and test its dependence on read-time rotation and fitted weights using development data. [Absolute metrics, all ages, and GPU receipts](../../scripts/replay_inputs/tinystories_norm_restored_qk/README.md)

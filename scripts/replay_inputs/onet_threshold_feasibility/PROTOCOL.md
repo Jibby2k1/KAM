@@ -1,0 +1,12 @@
+# E237 · Locate the limit of a single O*NET abstention threshold
+
+This secondary diagnosis follows the sealed and published E220 outcome. The study was designed after the held totals and interval were known, before access to the held row scores for this diagnosis. Use the exact E220 seven checkpoints, two roles, 96 pairs per role and once-presented title views. Stay inside the original HPG custody. Run one CPU job with no model and no new dataset. Authenticate the original source, model score seals, both role joins and calibration and held aggregate commitments. Reproduce every original jointly correct count from the recovered confidence and owner before interpreting a result. Export count summaries only.
+
+For threshold t ≥ 0, both views are right if the known view has a uniquely top-ranked correct owner with confidence b > t, and the absent view has no acceptable owner at threshold t. Let a be the larger of zero and the absent view's confidence for its unique top. For tied absent scores set a = 0. Then each feasible pair contributes the half-open interval [a, b). Check exact endpoints, equal scores, nonpositive top and tie behavior on generated inputs. For each checkpoint and each source role record these mutually exclusive pair counts:
+
+1. Known top ties or names the wrong owner at every threshold.
+2. Known top is correct but its confidence is nonpositive, so no allowed threshold accepts it.
+3. Known confidence is positive but absent confidence is at least as high, so no threshold satisfies both.
+4. Both can be correct with a pair-specific threshold, the interval feasibility ceiling.
+
+Measure the original fixed threshold's joint count, the best single threshold on the same fixed grid, and the best single nonnegative threshold across all exact interval endpoints. Check the interval sweep against a direct brute-force evaluation of all endpoints. The difference between pair-specific feasibility and the best single threshold diagnoses incompatible thresholds across pairs. The difference between the best shared grid threshold and the frozen-threshold held count diagnoses how much the original transferred threshold leaves available under a hindsight choice. The held maxima are label-informed ceilings, with no new deployment threshold or policy. No inference beyond E220 is warranted. State both fixed seeds and source scope and omit per-pair confidences, gold, and maximizing threshold values.

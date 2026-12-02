@@ -1,0 +1,13 @@
+import BinaryFidelity
+
+#print axioms BinaryFidelity.nll_class_difference
+#print axioms BinaryFidelity.nll_stable_formula
+#print axioms BinaryFidelity.classwise_total_shift
+#print axioms BinaryFidelity.classwise_shift_bounds
+#print axioms BinaryFidelity.classwise_shift_of_reversal
+#print axioms BinaryFidelity.agreement_allows_large_classwise_shift
+#print axioms BinaryFidelity.prediction_radius_iff
+#print axioms BinaryFidelity.classwise_shift_to_tie
+#print axioms BinaryFidelity.classwise_prediction_radius_iff
+#print axioms BinaryFidelity.one_pass_drift
+#print axioms BinaryFidelity.perturbed_one_pass_certificate

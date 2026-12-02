@@ -1,0 +1,38 @@
+{
+  "study":"kam-e229-causal-qk-direction-only-v1",
+  "history_commit":"fa888b99fffb9413222f0f64cfee931d0f95072e",
+  "source_registry_sha256":{
+    "ld-tinystories-legacy-curves.json":"e4287ec1e342cbd94e7bf7aeedb7d9ac59b5f5deb6f110e1c7c30425996e1109",
+    "ld-tinystories-l4-pilot-manifest.json":"744d634a8de338a00ed36aaad76d022ad403eb2e5d94bb7b8abb7ce0fbc8717d",
+    "ld-tinystories-fresh-10m-manifest.json":"8242f34888e098975d61bac7da05c9ab1c5eb49e472f136bad5fbd37449f2ee2"
+  },
+  "ld02_manifest_sha256":"a3c0384af309dc192a54775165792c0744cbcdb569a30c77fb54c909ed7f9cb8",
+  "ld02_source_sha256":{
+    "audit_kam_tinystories_checkpoint_reload.py":"331e59bcd7d607d707af4926e737165dca92b4372af4492d7ba6ce5b7720fb9a",
+    "audit_kam_tinystories_representation.py":"c4d94282203a503188bd4b1deaf1b5155983d3ba91d446f1c414a2d83b3035a9",
+    "profile_kam_tinystories_l4_pilot.py":"7482e613ec2a094840ba1d9ae4dea7a01d475925337c99c31ffbf0176efcbba0"
+  },
+  "corpus":{
+    "train":["TinyStoriesV2-GPT4-train.128MiB.txt",134217728,"7fdce72ef72919e8db78cc2580e100b4d0d17702fd70b261978480e8bad1a618"],
+    "validation":["TinyStories-valid.validation.txt",11251300,"cd86432a3efbee3d7bc32902641ce3272830f696ddc12e15514d1f7800b23603"],
+    "test":["TinyStories-valid.test.txt",11251301,"2ea11a0939f6e0a536e317e91aac293035886d138a0879ea4f38ee3396e32671"]
+  },
+  "byte_tokenizer_spec_sha256":"0adb7be7dd69aada871a863998bfeff60aff7f46091fcd5f1de9c02e09f9bf5e",
+  "model":[384,8,3,2304,256,128,10000128],
+  "cells":["identity","query","key","both"],
+  "seeds":[229071,229079,229093],
+  "source_salt":"kam-e229-independent-story-window-v1",
+  "source_panels_by_role":{"development":"validation","held":"test"},
+  "story_window_bytes":129,
+  "stories_per_panel":256,
+  "batch":16,
+  "fit_steps":4883,
+  "fit_label_exposure":10000384,
+  "fit_train_order_seed_offset":900000,
+  "fit_checkpoints":[0,123,245,489,977,2442,4883],
+  "timing":{"seed":229097,"warmup":12,"intervals":3,"steps_per_interval":32,"min_streamed_labels_per_s":80000,
+            "max_projected_s":900,"application_s":360,"peak_allocated_or_reserved_bytes":8589934592,
+            "closeout_s":120,"headroom":1.25,"generated_rows":256,"checkpoint_writes_per_arm":7,
+            "norm_relative_gate":0.01,"norm_near_zero":0.00000001,"gpu":"NVIDIA L4","torch":"2.8.0+cu128","cuda":"12.8",
+            "force_sdpa_backend":"FLASH_ATTENTION"}
+}

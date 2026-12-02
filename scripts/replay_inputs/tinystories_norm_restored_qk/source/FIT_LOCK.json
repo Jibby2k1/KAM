@@ -1,0 +1,23 @@
+{
+  "fit_study":"kam-e229-fixed-10m-byte-fits-v1",
+  "source_timing_lock_sha256":"6aadde353523b8c354faff111ddc9935b1b7ea7beccaeee06ef8852433dc16ac",
+  "earlier_stage_manifest_sha256":"22f27d194aa4139832c7d949e2030eae83789e4ad36cdf2520abc5eaea8fca8b",
+  "accepted_source_readiness_sha256":"0eab1c6e8bfc966b6fd4c8c48f8c7a2844793e7137571395c56510d67986aa18",
+  "accepted_timing_readiness_sha256":"85d91e296966ab2355f18875d3fc1818beb2d95bdd715ad35e0a0cacbac4c3ce",
+  "checkpoints":[0,123,245,489,977,2442,4883],
+  "execution_order":{
+    "229071":["identity","query","key","both"],
+    "229079":["query","both","identity","key"],
+    "229093":["key","identity","both","query"]
+  },
+  "fit_application_s":1080,
+  "held_scoring_application_s":540,
+  "seed_output_disk_minimum_bytes":4294967296,
+  "fit_scheduler_seconds":1200,
+  "required_terminal_count":12,
+  "required_checkpoint_count":84,
+  "old_optimizer":{"lr":0.0003,"weight_decay":0.1,"clip":1.0},
+  "primary":{"minimum_positive_nll_gain":0.01,"minimum_positive_seed_count":2,
+             "bootstrap_draws":8192,"bootstrap_seed":229163},
+  "runtime_scope":"identical forced Flash SDPA, BF16 autocast, TF32 disabled on fixed L4"
+}
