@@ -1,0 +1,53 @@
+{
+  "study": "kam-e231-pypi-retained-sdist-support-v1",
+  "registration": "source-only, no project metadata inspected at registration",
+  "request": {
+    "origin": "https://pypi.org",
+    "path_template": "/simple/{canonical_project}/",
+    "accept": "application/vnd.pypi.simple.v1+json",
+    "accept_encoding": "identity",
+    "requests_per_project": 2,
+    "max_requests": 32,
+    "max_body_bytes_per_request": 393216,
+    "max_body_bytes_total": 8388608,
+    "minimum_seconds_between_requests": 1,
+    "request_timeout_seconds": 10,
+    "wall_limit_seconds": 120,
+    "redirects": 0,
+    "retries": 0
+  },
+  "oracle": {
+    "packaging": "26.3",
+    "cutoff_early": "2024-10-01T00:00:00Z",
+    "cutoff_late": "2026-01-01T00:00:00Z",
+    "runtime_old": "3.8.20",
+    "runtime_new": "3.12.5",
+    "literal_filename_suffixes": [".tar.gz", ".zip"],
+    "allow_final_and_post_public_versions": true,
+    "require_documented_membership_when_outcome_visible": true,
+    "minimum_main_transition_families_per_role": 3,
+    "require_prespecified_independent_stable_sentinel_per_role": true
+  },
+  "roster": {
+    "development": [
+      {"project": "attrs", "family": "python-attrs", "purpose": "transition"},
+      {"project": "click", "family": "pallets", "purpose": "transition"},
+      {"project": "more-itertools", "family": "more-itertools", "purpose": "transition"},
+      {"project": "filelock", "family": "filelock", "purpose": "transition"},
+      {"project": "tqdm", "family": "tqdm", "purpose": "transition"},
+      {"project": "typing-extensions", "family": "python-typing", "purpose": "transition"},
+      {"project": "rich", "family": "textualize", "purpose": "transition"},
+      {"project": "python-dateutil", "family": "dateutil", "purpose": "stable"}
+    ],
+    "held": [
+      {"project": "urllib3", "family": "urllib3", "purpose": "transition"},
+      {"project": "pluggy", "family": "pytest-dev", "purpose": "transition"},
+      {"project": "pygments", "family": "pygments", "purpose": "transition"},
+      {"project": "platformdirs", "family": "platformdirs", "purpose": "transition"},
+      {"project": "markdown-it-py", "family": "executablebooks", "purpose": "transition"},
+      {"project": "idna", "family": "kjd-idna", "purpose": "transition"},
+      {"project": "babel", "family": "python-babel", "purpose": "transition"},
+      {"project": "python-slugify", "family": "un33k-slugify", "purpose": "stable"}
+    ]
+  }
+}

@@ -995,6 +995,8 @@ At fused output width **N6144**, the exact shared descriptor takes **61.20 / 61.
 
 The independent L4 N1024 search returns **6/14** exact configurations. With its own fixed descriptor, compact versus wider prefix takes **27.75 / 52.02 µs**, a paired **1.876×** ratio with **12/12** favorable timing blocks. The independently selected defaults fail fidelity. [Same-device exact and timing replication](../../scripts/replay_inputs/lambada_vendor_shared_projection_l4/README.md)
 
+With real frozen Llama layer-zero weights on generated carriers, fused width-40 Q/K/V takes **61.80–61.86 µs**, versus **59.72–59.79 µs** for compact stock. Its visible outputs match across widths within the fused path and differ from stock. The method misses the generated stock-replacement gate. [Matched checkpoint and runtime](../../scripts/replay_inputs/lambada_vendor_llama_qkv/README.md)
+
 ## Controlled binding diagnostics
 
 On generated complete-quartet binding, raw affine dot recovered **1,536/1,536** groups with cues split across query and key, and **0/1,536** with both cues on either side. Placing SiLU on the side with both cues recovered all corresponding groups. Affine cosine also recovered all key-side groups. At fixed affine cosine weights, its fresh key-normalization comparison scored **3,072/3,072** versus **0/3,072** when the candidate key denominators were shared. The frozen text-encoder comparison still gives below **0.2%** strict controlled binding across fitted heads. [Generated results and replay](LEARNING_DYNAMICS.md#ld05ld10-e072--move-the-required-product-cues-between-query-and-key) · [Natural-encoder comparison](NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results)

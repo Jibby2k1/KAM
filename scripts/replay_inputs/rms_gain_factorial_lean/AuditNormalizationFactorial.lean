@@ -1,0 +1,9 @@
+import NormalizationFactorial
+
+#print axioms KAM.NormalizationFactorial.constant_gain_scales_interaction
+#print axioms KAM.NormalizationFactorial.removal_commutes_with_constant_gain
+#print axioms KAM.NormalizationFactorial.post_normalization_removal_zero
+#print axioms KAM.NormalizationFactorial.pre_normalization_frozen_gain_interaction
+#print axioms KAM.NormalizationFactorial.exact_gain_recomputation_decomposition
+#print axioms KAM.NormalizationFactorial.all_projected_inputs_stay_additive_iff_constant
+#print axioms KAM.NormalizationFactorial.actual_scalar_rms_can_create_interaction

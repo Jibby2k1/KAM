@@ -1,0 +1,86 @@
+{
+  "bounded_filter_by_role": {
+    "development": {
+      "excluded_verified_before_2018": 309,
+      "retained_unknown_or_in_range": 1216,
+      "retained_without_verified_time": 0
+    },
+    "held": {
+      "excluded_verified_before_2018": 266,
+      "retained_unknown_or_in_range": 687,
+      "retained_without_verified_time": 0
+    }
+  },
+  "distribution_body_bytes": 0,
+  "lower_retained_upload_bound_utc": "2018-01-01T00:00:00Z",
+  "model_or_case_rows_exported": false,
+  "new_network_requests": 0,
+  "parent_canonical_capture_commitment": "daeb38f31684d1e5c63fd1339f4d464023436d6590e66bfc9158c2a84f2ac816",
+  "parent_capture_sha256": "116a7bb4c9fae87ca702e3cf2d86c36156e22d11be2d60134f57d7d4e3d6a041",
+  "previous_verified_metadata_bytes": 2630270,
+  "registered_source_decision": {
+    "model_calls": 0,
+    "native_prompts_materialized": 0,
+    "role_family_overlap": 0,
+    "role_gates": {
+      "development": false,
+      "held": true
+    },
+    "roles": {
+      "development": {
+        "classification": {
+          "matched_transition_pattern_failed": 5,
+          "stable_sentinel_qualified": 1,
+          "transition_qualified": 2
+        },
+        "eligible_families": 3,
+        "file_census": {
+          "all_files_seen": 1216,
+          "currently_yanked_profile_files": 6,
+          "in_profile_files": 577,
+          "legacy_unparseable_declared_versions": 0,
+          "missing_file_identity_profile_files": 0,
+          "missing_or_invalid_requires_python_profile_files": 36,
+          "missing_or_invalid_upload_time_profile_files": 0,
+          "other_format_files": 613,
+          "other_pep440_release_class_files": 26
+        },
+        "fixed_purposes": {
+          "stable": 1,
+          "transition": 7
+        },
+        "oracle_query_states": {
+          "known": 32
+        }
+      },
+      "held": {
+        "classification": {
+          "matched_transition_pattern_failed": 3,
+          "stable_sentinel_qualified": 1,
+          "transition_qualified": 4
+        },
+        "eligible_families": 5,
+        "file_census": {
+          "all_files_seen": 687,
+          "currently_yanked_profile_files": 5,
+          "in_profile_files": 337,
+          "legacy_unparseable_declared_versions": 0,
+          "missing_file_identity_profile_files": 0,
+          "missing_or_invalid_requires_python_profile_files": 19,
+          "missing_or_invalid_upload_time_profile_files": 0,
+          "other_format_files": 339,
+          "other_pep440_release_class_files": 11
+        },
+        "fixed_purposes": {
+          "stable": 1,
+          "transition": 7
+        },
+        "oracle_query_states": {
+          "known": 32
+        }
+      }
+    },
+    "source_qualified": false
+  },
+  "study": "kam-e234-pypi-bounded-retained-sdist-v1"
+}

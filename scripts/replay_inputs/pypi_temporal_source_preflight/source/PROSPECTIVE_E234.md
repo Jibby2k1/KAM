@@ -1,0 +1,9 @@
+# E234 · Qualify a bounded retained release archive
+
+The exact E231 metadata capture has 16 stable paired project snapshots. Its typed source admission failed when three pre-2018 source distributions named versions absent from their corresponding project version lists. Preserve the registered E231 failure. This separate source-only qualification bounds the eligible retained archive from 2018-01-01T00:00:00Z onward, before the first released Python 3.8 runtime. The bound is an analysis assumption after the E231 transport and type diagnostic. It leaves the original query endpoints, family reservations, threshold, and stable sentinel checks unchanged.
+
+Use only the 32 exact previously captured API responses. Authenticate both snapshots and original immutable locks. Drop a candidate from the bounded archive only when its timestamp parses as an aware UTC time and precedes the bound. Retain missing or unparsable dates for strict conservative adjudication. The other project/file/PEP 440 identity and uncertain-eligibility rules apply unchanged. Assert source contract role stability, no file/body/media retrieval, no model outcome read, and no candidate human selection. If the previous fixed counts fail after that explicit time bound, report the source-only stop. Each phase still needs at least three matched changes and its fixed stable family. No new packages, thresholds, anchor dates or data requests enter the study.
+
+Repeat materialization independently on the same frozen bytes, comparing the exclusion count, retained parsed-version identity census and per-role aggregate. Export only aggregate counts, no winners, labels, project-specific version rows or metadata body.
+
+[Archive API](https://packaging.python.org/en/latest/specifications/simple-repository-api/) · [Version specification](https://packaging.python.org/en/latest/specifications/version-specifiers/)
