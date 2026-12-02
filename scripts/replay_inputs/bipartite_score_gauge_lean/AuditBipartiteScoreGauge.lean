@@ -1,0 +1,21 @@
+import BipartiteScoreGauge
+
+#print axioms KAM.BipartiteScoreGauge.equal_along_path
+#print axioms KAM.BipartiteScoreGauge.three_observed_edges_connect
+#print axioms KAM.BipartiteScoreGauge.component_flag_constant_along_path
+#print axioms KAM.BipartiteScoreGauge.flip_ne_zero
+#print axioms KAM.BipartiteScoreGauge.flip_preserves_norm
+#print axioms KAM.BipartiteScoreGauge.flip_same_inner
+#print axioms KAM.BipartiteScoreGauge.flip_opposite_inner
+#print axioms KAM.BipartiteScoreGauge.observed_scores_preserved
+#print axioms KAM.BipartiteScoreGauge.opposite_keys_margin_negated
+#print axioms KAM.BipartiteScoreGauge.disconnected_candidates_reverse_margin
+#print axioms KAM.BipartiteScoreGauge.supported_linear_factor_flip
+#print axioms KAM.BipartiteScoreGauge.equal_observations_opposite_golds_average_half
+#print axioms KAM.BipartiteScoreGauge.opposite_golds_with_abstention_upper
+#print axioms KAM.BipartiteScoreGauge.rank_one_ratios_along_path
+#print axioms KAM.BipartiteScoreGauge.rank_one_connected_score_forced
+#print axioms KAM.BipartiteScoreGauge.rank_one_score_identified_iff_connected
+#print axioms KAM.BipartiteScoreGauge.rank_one_missing_rectangle_quotient
+#print axioms KAM.BipartiteScoreGauge.rank_one_three_edge_zero_counterexample
+#print axioms KAM.BipartiteScoreGauge.width_two_connected_counterexample

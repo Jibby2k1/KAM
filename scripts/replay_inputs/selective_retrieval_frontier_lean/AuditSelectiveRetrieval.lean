@@ -1,0 +1,20 @@
+import SelectiveRetrievalFrontier
+import ObservationRefinement
+
+#print axioms KAM.SelectiveRetrievalFrontier.threshold_accept_bounds
+#print axioms KAM.SelectiveRetrievalFrontier.score_minus_price
+#print axioms KAM.SelectiveRetrievalFrontier.cell_price_upper
+#print axioms KAM.SelectiveRetrievalFrontier.threshold_cell_attains
+#print axioms KAM.SelectiveRetrievalFrontier.priced_upper
+#print axioms KAM.SelectiveRetrievalFrontier.threshold_priced_exact
+#print axioms KAM.SelectiveRetrievalFrontier.threshold_coverage
+#print axioms KAM.SelectiveRetrievalFrontier.tie_mass_nonnegative
+#print axioms KAM.SelectiveRetrievalFrontier.attainable_target
+#print axioms KAM.SelectiveRetrievalFrontier.exact_frontier_at_target
+#print axioms KAM.SelectiveRetrievalFrontier.conditional_accuracy_optimal
+#print axioms KAM.ObservationRefinement.posterior_mix_at_most_local_winner
+#print axioms KAM.ObservationRefinement.randomized_selector_cannot_exceed_fiber_envelope
+#print axioms KAM.ObservationRefinement.exact_refinement_gap
+#print axioms KAM.ObservationRefinement.refinement_cannot_lose_correct_mass
+#print axioms KAM.ObservationRefinement.refinement_ties_iff_coarse_action_also_maximizes_every_positive_fiber
+#print axioms KAM.ObservationRefinement.selective_randomized_priced_bound

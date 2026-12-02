@@ -3673,3 +3673,7 @@ Both registered UF DSI L4 cells complete and reproduce their first effective opt
 ## LD00/LD10/LD13-E414 · Test actual cross-layout pooling on the two RTX scouts
 
 Both readers reproduce every triplet and action at the same archived mask family. Ready-window reductions from pooling alone are 11.97–12.02% for full scoring and 9.17–9.20% for staged scoring. When both methods receive the stronger schedule, staging saves 38.90–39.16% relative to full, within those two fixed windows per reader. [Exact score checks and clocks](../../scripts/replay_inputs/dream_layout_pooling_scout/README.md)
+
+## E415–E416 · Learning the geometry of retrieval
+
+The first-principles note separates observation limits, shared score feasibility, training identifiability, downstream value and system cost. Three independent proof packages verify finite Bayes and selective coverage envelopes, an exact convex-hull margin alternative, and bipartite score ambiguity. In the five-seed generated pair-coverage study, rank-three strict held cross-pair recovery is 98.02% with coverage and exactly 50.00% across indistinguishable blocked worlds, with a paired gain of 48.02 [47.19, 48.75] points. The experiment holds fit candidate count and marginal exposures fixed. [Research note](LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Matched study](../../scripts/replay_inputs/retrieval_pair_coverage/CPU_RESULT.md)

@@ -1,0 +1,5 @@
+# E416 · Independently replay the frozen training-pair study
+
+Replay the same five-seed design once on HiPerGator CPU and once on an authorized RTX GPU. Keep all data generation, fit settings, validation selection, tie rules, exact teacher checks, group estimators and fixed aggregation. No native data or existing model weights are involved. Require the original exact rank and gauge identities and the original primary gate on each environment. Use the local CPU registered primary estimate as an external computational reference. Report the absolute difference in the factorized covered–blocked effect in percentage points and flag differences beyond 0.5 points. Any clock from this replay measures one small generated run on that device and software. The CPU and GPU rows are independent work packages, with no resource-speed promotion rule.
+
+Run the separate no-refit audit for all 23,040 mirrored observations and report the actual secondary cross-type floating-point leakage against the original fixed tie rule. No alternate threshold selects any result.

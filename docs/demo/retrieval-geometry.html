@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learning the Geometry of Retrieval · Kernel Adaptive Memory. Worked derivations, interactive labs, and research results.">
+  <title>Learning the Geometry of Retrieval · Kernel Adaptive Memory</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="labs.js" defer></script>
+  <script src="retrieval-geometry.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to course</a>
+<div class="book">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-heading">
+      <div><a class="brand" href="./">Kernel Adaptive Memory</a><p>Raul Valle</p></div>
+      <button id="course-menu" type="button" aria-controls="course-navigation" aria-expanded="false" hidden>Contents</button>
+    </div>
+    <div id="course-navigation">
+      <nav aria-label="Chapters">
+        <strong>Course contents</strong>
+        <ol>
+          <li><a href="./">Start here</a></li>
+          <li><a href="attention.html">1. Attention as a weighted average</a></li>
+          <li><a href="radial.html">2. Learning a distance</a></li>
+          <li><a href="supports.html">3. Reading a persistent memory</a></li>
+          <li><a href="revision.html">4. Looking up a revision</a></li>
+          <li><a href="evidence.html">5. Reading the experiments</a></li>
+          <li><a href="retrieval-geometry.html" aria-current="page">6. Learning the geometry of retrieval</a></li>
+        </ol>
+      </nav>
+      <div class="sidebar-links">
+        <a href="https://www.raulv.dev/projects/kernel-adaptive-memory.html">Research project</a>
+        <a href="https://github.com/Jibby2k1/KAM">Source on GitHub</a>
+        <a href="https://www.raulv.dev/">Raul Valle’s home page</a>
+      </div>
+      <label class="theme">Theme
+        <select id="theme">
+          <option value="auto">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header id="start">
+      <h1>Learning the geometry of retrieval</h1>
+      <p class="lead">A better score can move the winning key. First ask whether the retriever sees what it needs, then ask whether the score and the training comparisons can use it.</p>
+    </header>
+    <section id="observation">
+      <h2>What can the retriever distinguish?</h2>
+      <p>Imagine ten requests share the same visible query and candidate features. Six require address A and four require B. Every deterministic rule sees the same input. Choose A on every request and six are correct. Randomly choosing A with probability a gives 6a + 4(1−a) correct in expectation, at most six.</p>
+      <p>Call the probability of the best answer within a group its <em>purity</em>. An extra observation can split a group. It helps exactly when the best shared answer loses on some finer group with positive mass. If every finer group still allows that answer as a best choice, the split adds no address accuracy. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/selective_retrieval_frontier_lean/README.md">Checked observation and refinement proof</a></p>
+    </section>
+    <section id="coverage">
+      <h2>Choose which requests to answer</h2>
+      <p>Start with three observation groups. Their masses are 40%, 30% and 30%, and their purities are 100%, 75% and 50%. At 70% coverage, accept the first two groups. Their correct mass is 40% + 0.75 × 30% = 62.5%, giving 62.5/70 ≈ <strong>89.3% conditional accuracy</strong>.</p>
+      <div class="equation"><span>Correct mass − <var>t</var> × coverage = Σ <var>w</var>(<var>p</var> − <var>t</var>)<var>a</var> ≤ Σ <var>w</var> max(<var>p</var> − <var>t</var>, 0)</span></div>
+      <p>Here <var>w</var> is group mass, <var>p</var> purity, <var>a</var> acceptance probability and <var>t</var> a purity threshold. Accept the groups above <var>t</var>, skip those below and accept a fraction of a boundary group to meet the desired coverage in expectation.</p>
+      <div class="lab">
+        <label class="control" for="retrieval-coverage">Coverage <output id="retrieval-coverage-value" for="retrieval-coverage">70%</output>
+          <input id="retrieval-coverage" type="range" min="10" max="100" value="70" step="1">
+        </label>
+        <label><input id="retrieval-reveal" type="checkbox"> Reveal a cue that resolves the 50%-pure group</label>
+        <figure>
+          <canvas id="retrieval-frontier" width="640" height="300" role="img" aria-label="Risk–coverage frontier showing a lower error when a cue resolves the ambiguous group"></canvas>
+          <figcaption>Risk is the error rate among accepted requests. The curve tracks the best possible address choices under the stated observations.</figcaption>
+        </figure>
+        <p id="retrieval-frontier-summary" class="choice" aria-live="polite">At 70% coverage, expected conditional accuracy is 89.3% and error is 10.7%.</p>
+        <noscript><p>At full coverage, conditional accuracy is 77.5%. Revealing the cue raises it to 92.5%.</p></noscript>
+      </div>
+    </section>
+    <section id="score">
+      <h2>Turn an address decision into a comparison</h2>
+      <p>Let the query be <var>q</var> = 1 and the keys be 0, 1 and 2. The middle key should win. A scalar dot scorer gives scores 0, <var>w</var> and 2<var>w</var>. To beat 0 it needs <var>w</var> &gt; 0. To beat 2 it needs −<var>w</var> &gt; 0. Adding the two requested margins gives zero.</p>
+      <p>Negative squared distance makes the same three keys score −1, 0 and −1. Its expansion contains a query-only constant and a key-energy term. The query-only part cancels at fixed query. The key-energy term changes the comparisons.</p>
+      <div class="equation"><span>−(<var>q</var> − <var>k</var>)ᵀ<var>M</var>(<var>q</var> − <var>k</var>)/2 = <var>q</var>ᵀ<var>Mk</var> − <var>k</var>ᵀ<var>Mk</var>/2 − <var>q</var>ᵀ<var>Mq</var>/2</span></div>
+      <p>For a full bilinear score, each winner–rival test is one feature difference <var>q</var> ⊗ (<var>k</var>₊ − <var>k</var>₋). If a convex combination of these differences is zero, no shared weight can give all of them a positive margin. Otherwise the best common margin under a unit weight budget equals the distance to their convex hull. A width restriction can still remove the winning metric. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_ranking_hull_lean/README.md">Checked ranking and margin proofs</a></p>
+    </section>
+    <section id="training">
+      <h2>See what the training pairs teach</h2>
+      <p>Suppose training pairs only combine a query and key of the same type. Flip both embeddings for type two. Every within-type dot product stays the same because both signs cancel. Every cross-type product flips because just one sign changes. The two rules agree on all observed comparisons and disagree on a new comparison between other-type keys.</p>
+      <table class="score-table">
+        <caption>Effect of flipping both encoders for type two</caption>
+        <thead><tr><th scope="col">Query</th><th scope="col">Type-one key</th><th scope="col">Type-two key</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Type one</th><td>Unchanged</td><td>Negated</td></tr>
+          <tr><th scope="row">Type two</th><td>Negated</td><td>Unchanged</td></tr>
+        </tbody>
+      </table>
+      <p>The inference features can identify the right key once the scoring rule is known. The training comparisons in this example cannot tell which scoring rule generated them. Observing both types in both roles is insufficient if the pairings never cross. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md#4-what-does-the-training-exposure-determine">Study design and interpretation</a></p>
+      <p>In a generated study, both training conditions showed each query and key the same number of times. When the fit included all four type pairings, a rank-three scorer got <strong>98.02%</strong> of held cross-type pairs right in both display orders. With diagonal-only pairings it got <strong>50.00%</strong> across the two indistinguishable worlds. The test uses unseen pairings of familiar items. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_pair_coverage/CPU_RESULT.md">Five-seed comparison and exact audits</a></p>
+    </section>
+    <section id="value">
+      <h2>Check what happens after picking the key</h2>
+      <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md">Research note, proofs and matched experiments</a></p>
+    </section>
+    <footer><nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="evidence.html">← Reading the experiments</a></nav></footer>
+  </main>
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#observation">What the retriever sees</a>
+      <a href="#coverage">Risk and coverage</a>
+      <a href="#score">Score comparisons</a>
+      <a href="#training">Training pair coverage</a>
+      <a href="#value">Address and value</a>
+    </nav>
+  </aside>
+</div>
+</body>
+</html>

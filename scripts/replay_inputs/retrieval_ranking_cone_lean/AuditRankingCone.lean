@@ -1,0 +1,12 @@
+import RankingCone
+
+#print axioms KAM.RankingCone.cone_margin_positive
+#print axioms KAM.RankingCone.adjoined_zero_witness_gives_cone
+#print axioms KAM.RankingCone.reversal_exists_iff_outside_cone
+#print axioms KAM.RankingCone.forced_positive_iff_in_cone
+#print axioms KAM.RankingCone.forced_negative_iff_neg_in_cone
+#print axioms KAM.RankingCone.signed_cones_disjoint_nonzero
+#print axioms KAM.RankingCone.opposite_fits_admit_tie
+#print axioms KAM.RankingCone.outside_both_cones_admits_all_signs
+#print axioms KAM.RankingCone.forced_nonnegative_iff_forced_positive
+#print axioms KAM.RankingCone.positive_margin_can_be_arbitrarily_small

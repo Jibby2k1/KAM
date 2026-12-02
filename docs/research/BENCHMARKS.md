@@ -1199,3 +1199,7 @@ The fresh generated E394 alias alignment study solves **0/2,880** complete liter
 [December 2 matched results and research handoff](../../reports/learning_dynamics_dec02/HANDOFF.md)
 
 The two follow-up DREAM scouts preserve **6,048 full** and **3,451 staged** score triplets and all **1,008** archived actions per pooled arm. Compatible cross-layout grouping reduces ready-window wall time **11.97–12.02%** for full scoring and **9.17–9.20%** for staged scoring. Staging remains **38.90–39.16%** faster within the two windows once both comparators use the stronger schedule. [Two matched physical loop replays](../../scripts/replay_inputs/dream_layout_pooling_scout/README.md)
+
+## Generated retrieval geometry
+
+With equal marginal exposures and 1,152 fit pairs per condition, rank-three strict cross-type recovery is **98.02%** when training covers all type pairings and **50.00%** when training covers the two diagonal pairings. The five-seed paired effect is **+48.02 [47.19, 48.75] points**. Complete-query recovery is 88.75% versus 9.48%. HPG CPU and RTX independently reproduce both decisions and the paired estimate. [Frozen generated benchmark and audits](../../scripts/replay_inputs/retrieval_pair_coverage/CPU_RESULT.md)

@@ -1,0 +1,17 @@
+import RankingHull
+
+#print axioms KAM.RankingHull.zero_witness_iff_origin_mem_hull
+#print axioms KAM.RankingHull.margin_le_inner_of_mem_hull
+#print axioms KAM.RankingHull.zero_witness_forbids_strict
+#print axioms KAM.RankingHull.exists_nearest_support
+#print axioms KAM.RankingHull.sharp_norm_one_margin
+#print axioms KAM.RankingHull.strict_feasible_iff_no_zero_witness
+#print axioms KAM.RankingHull.bilinear_gap_eq_lift_inner
+#print axioms KAM.RankingHull.shared_bilinear_strict_iff_no_zero_witness
+#print axioms KAM.RankingHull.rank_one_block_determinant_zero
+#print axioms KAM.RankingHull.crossed_sign_block_forbids_width_one
+#print axioms KAM.RankingHull.crossed_sign_block_width_two_realizes
+#print axioms KAM.RankingHull.row_positive_scale_preserves_strict
+#print axioms KAM.RankingHull.weighted_zero_linear_iff
+#print axioms KAM.RankingHull.perturbation_preserves_positive_margin
+#print axioms KAM.RankingHull.central_key_radial_repair
