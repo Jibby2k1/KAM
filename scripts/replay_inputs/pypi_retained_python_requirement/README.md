@@ -1,0 +1,7 @@
+# PyPI release requirement changes at recorded file upload time
+
+The fixed commissioning pass requests ten independent PyPI Simple Index metadata objects in two topical strata. Each admitted release uses its earliest retained unyanked file upload in UTC and requires exact agreement among eligible artifact declarations. The census keeps later conflicting or absent requirement rows visible as abstentions and counts compatible unchanged releases separately. [Frozen source prospect](stage-v1/PROSPECTIVE_E383.md) · [Official Simple API](https://docs.pypi.org/api/index-api/)
+
+Nine bodies qualify and total **3,431,203 bytes**. One object exceeds the frozen per-object cap. The nine verified objects supply **980** exact declaration releases, **15** narrowed transitions, **325** stable transitions, and **13 matched changed/stable pairs** across eight source components, both topical strata and three years. The commissioning floor is six matched pairs across four components, both strata and two years. The first census passes provisionally. [Count and custody receipt](commissioning.safe.json) · [Source-only transport replay](physical-stage-v1/HANDOFF_PHYSICAL_E383.md)
+
+The reported clock is retained file upload time under the current yank state. It gives no guarantee about earlier deleted files, registry-wide first availability, or an in-place change to a declaration. A confirmation must reproduce the frozen cutoff prefix before opening the separate replication roster. No package payload, per-file fields or raw bodies are published.

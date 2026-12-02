@@ -1,0 +1,22 @@
+# E376 · Compare radial and tangent contributions over matched training
+
+E363’s complete decrease raises late causal nMSE by 0.349 for the bank and 0.333 for widened dot while nearly erasing first-factor affine recovery. E374 replicates the norm and readback checks on clean, independently generated one-step clones. The radial and tangent treatments move their corresponding raw feature components more than the other component on those matched states. Immediate fresh-tape nMSE effects are much smaller than the late E363 outcome. This five-arm training comparison tests the cumulative behavior of the two edit recipes.
+
+## Fixed arms and scope
+
+Use the eight audited steps per architecture and exact prior-state result from E374 as the physical source gate. The complete E374 receipt SHA-256 is 090dcc3652198f116b293d98ce5e1d6ba9248db9a7215d1273a20fd5ba4eaa77. Follow E374’s actual implementation for stock, common full decrease, tangent-only decrease, radial-only decrease and scale-only arms. Use the same bounded strength and the same full-arm restoration factor for the four edited-policy outputs calculated on a shared model state. At the floor exclude the decomposition from edited terms. Preserve the same forward predictor and scalar gradient path. The complete-decrease arm restores stock auxiliary norm in encoder parameters. Partial and scale-only arms may have different total norms because holding the amplitude of the stock and retained component fixed is part of the intervention. Consequently the full-fit contrasts compare policies selected at each lane’s encountered states. They do not identify a formal mediation effect at all later states.
+
+Freeze five original paired initialization seeds, the two matched E340 model families and 1,536 updates per arm. Reuse the exact E340 fit tapes, 384 causal development episodes, 96 affine probe calibration groups and 192 probe assessment groups. Read no prior fit checkpoint. Native control trajectories reproduce all four stored weight fingerprints, causal metrics and final frozen probes. Record each edited lane’s actual norms, common angular/radial magnitude counters, synchronized time, memory, engagement and fallback by age. Retain terminal packages and raw score arrays on HPG. Keep all held scopes unopened.
+
+## Prespecified decision
+
+First require that the new complete-decrease policy raises late nMSE over native by at least +0.10, with a strictly positive lower paired 95% bound and at least four positive fixed seeds for that architecture. For the same architecture, compare each of the isolated additions:
+
+| Edit component | Without the other component | With the other component |
+| --- | --- | --- |
+| Radial | Radial-only minus scale-only | Full decrease minus tangent-only |
+| Tangent | Tangent-only minus scale-only | Full decrease minus radial-only |
+
+A component explains the registered training harm only if both of its effects are at least +0.10 with positive lower paired 95% bounds, at least the same four fixed seeds are positive on both, and both 90% intervals for the other component lie strictly inside [−0.05,+0.05]. If both components have positive harm without the other’s equivalence, the data can support joint contributions and the single-component gate misses. Report the factorial interaction full − tangent − radial + scale and scale-only minus native as descriptive paired controls. Also report exact matched first-factor and weakest-factor affine R² with 95% intervals, without promoting a primary theory based on those outcomes alone.
+
+Use 4,096 whole-episode paired resamples with seed 376107 and whole-probe-group resamples with seed 376103. Share resampled indices across all matched arms and keep the five training seeds fixed. Calculate and disclose seedwise means and errors. Each edited recipe must engage on at least 20% of each trajectory for component interpretation. An engaged full edit differs from stock by more than 2% of its encoder auxiliary norm. A partial component counts if its added encoder norm after scaling exceeds 2% of stock, and scale-only counts if its scalar differs from one by more than 0.02. For the native control, log what the full policy would have done without changing the update. Complete generated and exact source checks are mandatory before training. Run 50 cells with at most two non-Bala L4 placements. No native or independent confirmatory role is opened.

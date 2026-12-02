@@ -1,0 +1,233 @@
+{
+  "clock": {
+    "after_offset_us": 0,
+    "artifact_floor_utc_inclusive": "2018-01-01T00:00:00Z",
+    "before_offset_us": -1,
+    "maximum_anchor_separation_us": 46656000000000,
+    "maximum_file_cohort_span_us": 2592000000000,
+    "minimum_gap_us": 1000000
+  },
+  "excluded_prior_names": [
+    "attrs",
+    "click",
+    "more-itertools",
+    "filelock",
+    "tqdm",
+    "typing-extensions",
+    "rich",
+    "python-dateutil",
+    "urllib3",
+    "pluggy",
+    "pygments",
+    "platformdirs",
+    "markdown-it-py",
+    "idna",
+    "babel",
+    "python-slugify"
+  ],
+  "probe": {
+    "expected_count": 68,
+    "packaging_version": "26.3",
+    "patches": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "prereleases": false,
+    "python_2": [
+      "2.7.0",
+      "2.7.18"
+    ],
+    "python_3_minor_inclusive": [
+      5,
+      15
+    ]
+  },
+  "roles": {
+    "commissioning": {
+      "anchor_end_utc_exclusive": "2023-01-01T00:00:00Z",
+      "anchor_start_utc_inclusive": "2020-01-01T00:00:00Z",
+      "projects": [
+        {
+          "component": "github.com/psf/black",
+          "documentation": "https://black.readthedocs.io/",
+          "name": "black",
+          "path": "/simple/black/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/nedbat/coveragepy",
+          "documentation": "https://coverage.readthedocs.io/",
+          "name": "coverage",
+          "path": "/simple/coverage/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/python/mypy",
+          "documentation": "https://mypy.readthedocs.io/",
+          "name": "mypy",
+          "path": "/simple/mypy/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/PyCQA/isort",
+          "documentation": "https://pycqa.github.io/isort/",
+          "name": "isort",
+          "path": "/simple/isort/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/tox-dev/tox",
+          "documentation": "https://tox.wiki/",
+          "name": "tox",
+          "path": "/simple/tox/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/pydata/xarray",
+          "documentation": "https://docs.xarray.dev/",
+          "name": "xarray",
+          "path": "/simple/xarray/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/dask/dask",
+          "documentation": "https://docs.dask.org/",
+          "name": "dask",
+          "path": "/simple/dask/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/cgohlke/tifffile",
+          "documentation": "https://github.com/cgohlke/tifffile",
+          "name": "tifffile",
+          "path": "/simple/tifffile/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/h5netcdf/h5netcdf",
+          "documentation": "https://h5netcdf.org/",
+          "name": "h5netcdf",
+          "path": "/simple/h5netcdf/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/imageio/imageio",
+          "documentation": "https://imageio.readthedocs.io/",
+          "name": "imageio",
+          "path": "/simple/imageio/",
+          "stratum": "data-science"
+        }
+      ]
+    },
+    "replication": {
+      "anchor_end_utc_exclusive": "2026-01-01T00:00:00Z",
+      "anchor_start_utc_inclusive": "2023-01-01T00:00:00Z",
+      "projects": [
+        {
+          "component": "github.com/sphinx-doc/sphinx",
+          "documentation": "https://www.sphinx-doc.org/",
+          "name": "sphinx",
+          "path": "/simple/sphinx/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/pyinvoke/invoke",
+          "documentation": "https://www.pyinvoke.org/",
+          "name": "invoke",
+          "path": "/simple/invoke/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/HypothesisWorks/hypothesis",
+          "documentation": "https://hypothesis.readthedocs.io/",
+          "name": "hypothesis",
+          "path": "/simple/hypothesis/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/pre-commit/pre-commit",
+          "documentation": "https://pre-commit.com/",
+          "name": "pre-commit",
+          "path": "/simple/pre-commit/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/wntrblm/nox",
+          "documentation": "https://nox.thea.codes/",
+          "name": "nox",
+          "path": "/simple/nox/",
+          "stratum": "development-workflow"
+        },
+        {
+          "component": "github.com/scikit-image/scikit-image",
+          "documentation": "https://scikit-image.org/",
+          "name": "scikit-image",
+          "path": "/simple/scikit-image/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/networkx/networkx",
+          "documentation": "https://networkx.org/",
+          "name": "networkx",
+          "path": "/simple/networkx/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/zarr-developers/zarr-python",
+          "documentation": "https://zarr.readthedocs.io/",
+          "name": "zarr",
+          "path": "/simple/zarr/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/hgrecco/pint",
+          "documentation": "https://pint.readthedocs.io/",
+          "name": "pint",
+          "path": "/simple/pint/",
+          "stratum": "data-science"
+        },
+        {
+          "component": "github.com/pydata/patsy",
+          "documentation": "https://patsy.readthedocs.io/",
+          "name": "patsy",
+          "path": "/simple/patsy/",
+          "stratum": "data-science"
+        }
+      ]
+    }
+  },
+  "scope": "documentation-and-generated-prospect-only",
+  "source_gate": {
+    "maximum_cadence_bin_distance": 2,
+    "maximum_candidate_edges_per_component": 4096,
+    "maximum_pairs_per_component": 2,
+    "minimum_UTC_years": 2,
+    "minimum_components": 4,
+    "minimum_pairs": 6,
+    "minimum_strata": 2
+  },
+  "study": "kam-e383-pypi-file-consistent-requires-python-v1",
+  "transport": {
+    "accept": "application/vnd.pypi.simple.v1+json",
+    "accept_encoding": "identity",
+    "authority": "pypi.org",
+    "body_bytes_per_object": 2097152,
+    "body_bytes_per_round": 20971520,
+    "concurrency": 1,
+    "first_round_maximum_attempts": 10,
+    "header_bytes_per_object": 16384,
+    "maximum_round_s": 270,
+    "method": "GET",
+    "minimum_start_gap_s": 1,
+    "protocol_version_minimum": "1.1",
+    "redirects": 0,
+    "retries": 0,
+    "scheme": "https",
+    "socket_deadline_s": 25,
+    "user_agent": "kam-e383-source-qualification/1"
+  }
+}

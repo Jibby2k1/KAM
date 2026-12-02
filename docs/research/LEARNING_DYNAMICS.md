@@ -3543,3 +3543,11 @@ The full-context KAM–dot accuracy gap is **−0.22 [−0.62, +0.17] points** o
 ## LD00/LD10/LD13-E382 · Compare surviving stock shape differences with exact real dots
 
 Both GPUs reproduce the original E373 counts. Among five stock–restriction differences per restricted-Off lane, the exact BF16 target agrees with the restriction at **three** and full stock at **two**. All five are in the ambiguous part of the conditional FP32 bracket. Exact real dot rounding and the observed native PyTorch output are separate fidelity goals. [Integer oracle and two physical receipts](../../scripts/replay_inputs/choice_projection_exact_real/README.md)
+
+## LD01/LD07/LD10-E376 · Separate radial, tangent and scale policies over training
+
+The full decrease reproduces the harm in all ten paired architecture and seed trajectories, raising late nMSE by **0.362** for K4 and **0.328** for widened dot. Adding the radial component clears both prespecified harm comparisons in both architectures. The tangent-only effect misses the equivalence requirement and changes direction after adding the radial component. Scale alone also harms learning. Neither exclusive component explains the trajectory effect under the registered decision. [Full fifty-run factorial and bootstrap](../../scripts/replay_inputs/radial_tangent_gradient_training/README.md)
+
+## LD06/LD12-E383 · Count independent PyPI requirement changes
+
+Nine of ten fixed Simple Index metadata bodies qualify, supplying **3,431,203 bytes** and **980** exact retained releases. The census finds **13** matched change/control pairs across eight source components, both strata and three years. It passes the provisional six-pair gate. Exact prefix confirmation precedes the separate source replication. [Source scope, aggregate and generated replay](../../scripts/replay_inputs/pypi_retained_python_requirement/README.md)
