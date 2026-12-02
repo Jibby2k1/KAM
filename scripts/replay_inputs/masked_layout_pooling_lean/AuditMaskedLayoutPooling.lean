@@ -1,0 +1,8 @@
+import MaskedLayoutPooling
+
+#print axioms KAM.MaskedLayoutPooling.pooled_minimum_le_separate
+#print axioms KAM.MaskedLayoutPooling.occupancy_dominates
+#print axioms KAM.MaskedLayoutPooling.full_rows_dominate
+#print axioms KAM.MaskedLayoutPooling.shared_occupancy_bottleneck_at_most_one_batch
+#print axioms KAM.MaskedLayoutPooling.shared_full_bottleneck_at_most_one_batch
+#print axioms KAM.MaskedLayoutPooling.complementary_layouts_save_arbitrarily_many_batches

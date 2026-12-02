@@ -3655,3 +3655,7 @@ The live center releases all ten remeasured late factor gradients from near oppo
 ## LD02/LD04/LD06-E394 · Test position-normalized matching on fresh frozen alias carriers
 
 On 20 frozen models and 2,880 literal complete contexts, every registered learned or numeric fixed comparison solves zero full literal or key-following families. Alignment's strict row accuracy matches wrong-context keys at 16.91% rounded. It also gets zero of 1,440 complete two-form glossary contexts. The exact symbolic comparator solves every tested literal and individual glossary form. New carrier and readout-pair separation were preserved, and all 20 prediction seals were verified before grading. [Matched fit, transport and results](../../scripts/replay_inputs/alias_metric_readability/README.md)
+
+## LD00/LD10/LD13-E413 · Bound savings from pooling ready layouts
+
+The mask-preserving minimum is subadditive across layouts of the same width and numerical family. If both layout groups are constrained by total occupancy, or both by full-row capacity, pooling two groups saves at most one batch. Complementary groups can save more. Lean checks six statements against the E407 parent output. An independent reachability search checks 65,536 generated input pairs. Exact scores under a cross-layout batch still require a GPU replay. [Checked packing result](../../scripts/replay_inputs/masked_layout_pooling_lean/README.md)
