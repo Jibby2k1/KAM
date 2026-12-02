@@ -124,6 +124,19 @@
       </figure>
       <p>Put the same three values into two sums. If 256 + 1 rounds to 256, adding −256 next gives 0. Group 1 with −256 first and the sum gives 1. A fixed GPU reduction preserves the order of these operations independently of the number of rows. Both GPU families matched their corresponding packed and unpacked projection values under the fixed kernel. Its compact projection still took longer than the original stock projection. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/fixed_reduction_schedule_lean">Checked reduction reasoning</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_fixed_order_projection_l4">Two hardware measurements</a></p>
     </section>
+    <section id="peer-padding">
+      <h2>Keep the same attention arithmetic when regrouping requests</h2>
+      <p>Attention treats batch rows as separate sequences. Holding one row’s query, keys, values and mask fixed therefore fixes its mathematical output. The implementation can still choose a different floating-point reduction when another row introduces padding.</p>
+      <figure>
+        <a href="media/sdpa-peer-padding.png"><img src="media/sdpa-peer-padding.png" loading="lazy" alt="On L4 and RTX PRO 6000, adding one padded peer switches the automatic backend and changes target bits even though the target's allowed keys stay fixed. The two implicit Flash paths agree bitwise at all four widths."></a>
+        <figcaption>Generated BF16 attention on HPG. The upper panels show synchronized operator time, and the lower panels compare target bits with grouped-query Flash. The target’s allowed keys are identical in every condition.</figcaption>
+      </figure>
+      <h3>Work through a batch of eight</h3>
+      <p>A schedule that reproduces a padded path needs at least one short row in every batch. With 15 full-width requests and one short request, the 16 real rows fit in two unconstrained batches. They need three padded-path batches because two can hold at most 14 full-width rows. Put the true short row in one batch and a short dummy in each of the others. With 14 full-width requests and one short request, two batches suffice.</p>
+      <p>For <em>F</em> full-width and <em>S</em> short requests at one width, take the larger of the total-occupancy bound ⌈(<em>F</em> + <em>S</em>)/8⌉ and the full-width bound ⌈<em>F</em>/7⌉. The proof shows both bounds can be attained together. The separate GPU replay checks whether this packing preserves the archived scores.</p>
+      <p class="source"><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/masked_b8_packing_lean/README.md">Packing proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/sdpa_mask_gqa_factorial/README.md">Two-GPU profiler</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/dream_mask_family_serving/README.md">DREAM replay</a></p>
+    </section>
+
     <section id="expert-gradient-order">
       <h2>Keep the sum order when many tokens update one expert</h2>
       <p>Suppose three routed tokens each contribute to the same expert feature. Use contributions 16,777,216, 1 and −16,777,216. Float32 spacing at 16,777,216 is two, so the first sum with 1 is exactly halfway between adjacent floats. Round-to-nearest-even returns 16,777,216, and adding the final negative contribution gives zero. Canceling the two large contributions first leaves 1.</p>
