@@ -3111,3 +3111,15 @@ For a fixed causal row, the omitted-to-kept odds growth is at most **exp(omitted
 ## LD06/LD12/LD13-E256 · Separate retrieving an archived release from applying its cutoff
 
 Across **45** qualified held pairs, the fixed exact cutoff reader returns the correct version at both dates and under both evidence orders on **26/45** BM25 top-16 versus **43/45** top-64 pairs. The gain is **37.78 [21.28, 58.14]** points over eight donor dyads. The full typed table solves **45/45**. The cutoff-blind control solves **14/45** and none of the **18** changed pairs. SemVer ranking with a correct cutoff solves **42/45**, including three disagreements with event-time ranking. All cutoff errors at both BM25 depths coincide with missing the gold row. [Held cuts, source scope, and independent aggregate check](../../scripts/replay_inputs/crates_temporal_cutoff_benchmark/README.md)
+
+## LD00/LD04/LD13-E248 and E255 · Preserve exact scores at fixed batch size and grade the timed presentation
+
+Regrouping **752** changed-peer views preserves all **768** historical view bits at fixed physical shape for each of three checkpoints. One presentation per request raises median saturated throughput from about **50 to 95 requests/s**. The independent grade finds calibrated hashed one-view accuracy lower by **3.91 / 5.21 / 3.65** points for untouched, KAM and dot, with every paired 90% interval extending below the **−5-point** equivalence boundary. Binary NLL also rises in all three. Keep numerical fidelity and presentation policy as distinct decisions. Analyze the original balanced assignment and the timed hash without changing either. [Exactness, timing and paired quality](../../scripts/replay_inputs/gap_fixed_cardinality_quality/README.md)
+
+## LD04/LD12/LD13-E252 · Qualify and calibrate the ordinary OpenBookQA readout
+
+Exact Main and Additional joins retain the **500-question** official test. Source grouping yields **358** disjoint publisher development questions. Untouched Llama scores **272/358** on RTX. Conditional four-letter NLL is **0.89596**, and both competence criteria pass. Full-test inference awaits release of the frozen held prompts. [Counts, original source scope, and isolated development grade](../../scripts/replay_inputs/openbookqa_source_and_development/README.md)
+
+## LD05/LD08/LD10-E257 · Probe trained key use and local predictive sensitivity
+
+Across **27** fixed checkpoints, the late-minus-initial directional NLL advantage versus matched random rotation is **+0.000051 [−0.000335, +0.000421]** on the reused WikiText development subset. It misses **0.001**. All **18** BF16 radius-stability checks miss. Bypassing the trained layer-zero key map raises terminal NLL by **0.06189** and **0.05885** nats in the two active fits and has zero effect in identity. Test precision before interpreting the local curvature estimates. [Authenticated interventions, finite-radius TV and KL, and generated Fisher](../../scripts/replay_inputs/wikitext_key_direction_fisher/README.md)

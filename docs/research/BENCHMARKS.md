@@ -89,6 +89,12 @@ The fixed-batch HiPerGator serving replay on these 384 cases measures pretokeniz
 
 Separating geometry on the same source and three checkpoints reproduces every original score bit before testing. Batch size **8→1** and **8→16** produce classwise NLL shifts up to **0.237** and **0.250** nats. Rotating the same peers within each original batch and removing the unused auxiliary mask preserve all **768** scored columns per checkpoint. Mask-only host savings are **0.35–0.41%**. Both presentations always share their original width bucket, so paired width promotion has no coverage. [Matched layout factors](../../scripts/replay_inputs/gap_bf16_layout_isolation/README.md)
 
+At unchanged physical cardinality, changing peers retains every score bit and the timed hashed one-view schedule runs at **94.82–95.55 requests/s**, versus **49.79–50.19** for mirrored inputs on RTX. Against the exact mirrored score, the frozen-offset hashed policy loses **3.91 / 5.21 / 3.65 points** for untouched, KAM and dot. All three miss the **±5-point** equivalence criterion. Binary NLL rises **0.0701 / 0.0581 / 0.0320** nats. These are three fixed checkpoints on the same 384 titles. [Throughput, exactness and independent quality grade](../../scripts/replay_inputs/gap_fixed_cardinality_quality/README.md)
+
+### OpenBookQA source and development
+
+Untouched Llama answers **272/358 (75.98%)** on the source-disjoint development subset and gives a four-choice conditional NLL of **0.89596**. Both frozen competence gates pass. The official 500-item test and all seven nominated checkpoints are fixed. The full-test score awaits held inference. [Publisher joins, exact accuracy rule and Llama development score](../../scripts/replay_inputs/openbookqa_source_and_development/README.md)
+
 ### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)

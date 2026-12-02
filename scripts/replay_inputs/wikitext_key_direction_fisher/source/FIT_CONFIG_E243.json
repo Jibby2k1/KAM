@@ -1,0 +1,32 @@
+{
+  "study": "kam-e243-wt103-key-direction-replication-v1",
+  "source_lock_sha256": "d5044a618d93c4e248f3cdc26cd5a98d9c95f6c8c52e0909d8e34d94bcce986f",
+  "history_commit": "fa888b99fffb9413222f0f64cfee931d0f95072e",
+  "history_manifest_sha256": "a3c0384af309dc192a54775165792c0744cbcdb569a30c77fb54c909ed7f9cb8",
+  "model_shape": [384, 8, 3, 2304, 256, 128, 10000128],
+  "batch": 16,
+  "physical_row_bytes": 129,
+  "train_windows": 160000,
+  "development_windows": 256,
+  "seeds": [243071, 243079, 243093],
+  "execution_order": {
+    "243071": ["identity", "key-first", "key-all"],
+    "243079": ["key-first", "key-all", "identity"],
+    "243093": ["key-all", "identity", "key-first"]
+  },
+  "fixed_data_steps": 4883,
+  "development_ages": [0, 123, 245, 489, 977, 2442, 4883],
+  "maximum_steps": 10000,
+  "chunk_steps": 32,
+  "time_floor_s": 58.0,
+  "time_cap_s": 60.0,
+  "max_matched_time_spread_s": 2.0,
+  "lr": 0.0003,
+  "weight_decay": 0.1,
+  "clip": 1.0,
+  "peak_allocator_bytes": 8589934592,
+  "minimum_seed_free_disk_bytes": 5368709120,
+  "fit_app_seconds": 1080,
+  "runtime": {"gpu": "NVIDIA L4", "torch": "2.8.0+cu128", "cuda": "12.8", "backend": "FLASH_ATTENTION"},
+  "generated": {"seed": 243097, "warm_steps": 12, "intervals": 3, "norm_tolerance": 0.01, "min_streamed_labels_s": 80000, "max_serial_projection_s": 900, "headroom": 1.25, "closeout_s": 120, "application_s": 360}
+}

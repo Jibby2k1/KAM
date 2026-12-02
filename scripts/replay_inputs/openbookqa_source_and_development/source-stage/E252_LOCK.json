@@ -1,0 +1,42 @@
+{
+  "study":"kam-e252-official-openbookqa-standard-v1",
+  "source_history_revision":"becae746eaa1c05567e8e236e24cc32a0bd5b07f",
+  "archive":{
+    "url":"https://s3-us-west-2.amazonaws.com/ai2-website/data/OpenBookQA-V1-Sep2018.zip",
+    "bytes":1446098,
+    "maximum_actual_bytes":2000000,
+    "sha256":"82368cf05df2e3b309c17d162e10b888b4d768fad6e171e0a041954c8553be46",
+    "etag":"e07b3b2714762fb7b7cdc32a5ea0aa25",
+    "version":"SJXTuRkUGotGLCcLWhRkLtnY1qLw54s8",
+    "release_code_commit":"ed34b156c94ace96cd87bde6855d92b6b5832b62",
+    "member_base":"OpenBookQA-V1-Sep2018/Data/",
+    "main":{"development":"Main/dev.jsonl","held":"Main/test.jsonl"},
+    "additional":{"development":"Additional/dev_complete.jsonl","held":"Additional/test_complete.jsonl"},
+    "openbook":"Main/openbook.txt"
+  },
+  "official_scorer":{
+    "commit":"60d5be31b5a7d36f29d13223ece29a8d2bfa8b5f",
+    "source_sha256":"3c4db51279476e353d0bc34598f3c9e2cd0e811bda6ba6e0b16fe2b4d9df3f45",
+    "source_bytes":4585,
+    "dummy_all_A_accuracy":0.276,
+    "one_prediction_per_row":true
+  },
+  "decisions":{
+    "raw_development_count":500,
+    "fixed_test_count":500,
+    "book_inventory_count":1326,
+    "min_calibration_rows":100,
+    "min_calibration_components":50,
+    "evidence_minimum_development_components":24,
+    "evidence_minimum_held_components":96
+  },
+  "prompt":{
+    "prefix":"Question: ",
+    "suffix":"Answer:",
+    "temperature":1,
+    "tokenizer_sha256":"c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+    "tokenizer_config_sha256":"f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94"
+  },
+  "labels":["A","B","C","D"],
+  "roles":["development","held"]
+}

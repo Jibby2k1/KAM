@@ -1,0 +1,16 @@
+# E257 development-only angular key-sensitivity run
+
+The generated CPU fixture independently computes a float64 causal attention JVP and a dense predictive Fisher. The maximum directional comparison error was 1.023×10⁻⁸, and the symmetric predictive KL finite-curvature check deviated by at most 1.722×10⁻⁸. Separate per-query common shifts leave all registered metrics invariant up to the numerical tolerance. The genuine historical 10M model path on invented bytes passes no-op and restore equality on each CPU arm exercised. BF16 key norm and angular arithmetic passed on generated arrays. This does not confirm the actual L4 Flash runtime or data findings.
+
+The stage uses all 27 original fixed checkpoints at 0, 977 and 4,883 steps. It authenticates the frozen E249 fit seal and exact intermediate ledger digests, all 27 files, and separately checks original serialized optimizer layout and exact native development baselines before scoring interventions. Provide only the existing E249 safe source receipt and its original named `development-windows.u8` file. The workload accepts no held file, private offset plan, fit data, native prose corpus, held outcome or training tape argument. Model states and article-level results remain in custody. The exact fit and timing artifact pins are in `LOCK_E257.json` and the launcher.
+
+After moving the source-only package and verifying its manifest's independently supplied SHA, the sole run is on one UF DSI L4 with no Bala allocation. Use fresh owner-only output and log paths. The path called SOURCE_QUALIFICATION must be the same verified E249 source receipt with SHA 02cbad09…. DEVPANEL names the file in that exact E249 source project's authorized fit-only area. Do not transfer either private source bytes or native checkpoints to prepare this package.
+
+```sh
+sbatch --parsable "$STAGE/e257_probe.sbatch" "$STAGE" "$E257_STAGE_SHA" \
+  "$NEW_OUTPUT" "$SOURCE_QUALIFICATION" "$DEVPANEL"
+```
+
+Read the small generated-admission receipt first. It has full-size B16 protected timing, exact BF16 native/no-op, repeat and future controls, different use/sensitivity controls, exact angular norm budget and projected complete-job scope. Only a passing generated receipt triggers a development read. The terminal safe aggregate includes byte loss and predictive Fisher for 64 reused article components and 16 fixed query positions per article. Peak and cost measurements are for diagnostic execution, not production throughput. An exact calibrated-radius resource failure is a technical stop rather than a developmental model outcome.
+
+A positive primary point is a gain in local true-byte loss ordering between the more-shaped and less-shaped finite direction relative to frozen matched Rademacher movement, from start to final key-first age. Report all independent terms, half-angle estimates and scale stability. Interpret a local null at the fixed radius and development scope. A finite layer-zero bypass gives the separate tested usage under frozen trained weights. Keep estimates of attention response, logit sensitivity, useful orientation, and native transform use distinct in public reports. No claims depend on the earlier WikiText held records.
