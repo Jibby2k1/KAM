@@ -8,6 +8,10 @@ The active learning-dynamics sequence prioritizes isolating the signed teacher r
 
 The pretrained adapter factorial established that KL can recover the untouched model's correct answers while reducing gains on previously missed items. The strength that worked best depended on the backbone. A held-out two-format rule selected KL 4 for SmolLM2 and 0.5 for Llama 3 at a learning rate of 0.00008. On the MATH-500 integer subset, KAM led under one marker on SmolLM2, dot led under that marker on Llama, and the two adapters tied or nearly tied under the alternate marker. The Llama both-marker result also reflected whether the required output appeared. This leaves a direct question about the same frozen checkpoints under a neutral prompt with mathematical equivalence scoring. [Matched factorial](GENERAL_BENCHMARKS_FACTORIAL.md) · [Two-marker evaluation](MATH_KL_TRANSFER.md)
 
+### Current retrieval-geometry decisions
+
+FinQA official test repeats the coverage and ordering divergence with frozen checkpoints. Broader report overlap and the small clean subset constrain the transfer claim. ContractNLI improves both endpoints on held contracts using recurring questions. Compare against a direct coefficient table with the same training exposures to test whether the shared factorization adds value. Qualify a separately sourced benchmark with freely worded queries and fixed sentence inventories before claiming wording transfer. The fixed-row FinQA operand experiment meets source capacity and can test value use with a frozen reader and paired same-row sham. Keep coverage, ranking, scoped reader causality and task-wide answers distinct in the scorecard. [Retrieval first principles and results](LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Native scorecard](BENCHMARKS.md)
+
 ## 1. Full MATH-500 under one neutral prompt
 
 | Design element | Locked choice |

@@ -1,0 +1,5 @@
+# Matched FinQA operand and same-row sham capacity
+
+The fixed selection admits **230 cases across 148 conservative report components** of the 1,147-question official test carrier. It includes 187 table edits and 43 prose edits. Each case has one original view, a view with one authored arithmetic operand changed, and a same-row numeric sham view. The two edits each change exactly one tokenizer position. The original and sham have the same author-executed answer. The author evaluator and an independent rational executor agree on the changed answer, which differs from the original. The intervention keeps the same question, support row identities, order and prompt width. [Frozen source rule](stage-v1/PROSPECTIVE_E434.md) · [Owner capacity receipt](qualification.safe.json)
+
+This is source capacity on the full official split. The report-separated slice admits only **21 cases in 17 components**. No reader output was opened during qualification. A frozen reader scored against these matched edit roles measures local use of the delivered operand under supplied support. [Source and generated replay](stage-v1/README.md)

@@ -1,0 +1,17 @@
+import HeldSignTrustRegion
+
+#print axioms KAM.HeldSignTrustRegion.residual_budget_decomposition
+#print axioms KAM.HeldSignTrustRegion.upper_abs_bound
+#print axioms KAM.HeldSignTrustRegion.exact_scalar_image
+#print axioms KAM.HeldSignTrustRegion.forced_positive_iff
+#print axioms KAM.HeldSignTrustRegion.forced_negative_iff
+#print axioms KAM.HeldSignTrustRegion.feasible_tie_iff
+#print axioms KAM.HeldSignTrustRegion.feasible_opposite_signs_iff
+#print axioms KAM.HeldSignTrustRegion.fixed_fit_attains_any_margin
+#print axioms KAM.HeldSignTrustRegion.opposite_fit_indistinguishable
+#print axioms KAM.HeldSignTrustRegion.same_fit_same_margin
+#print axioms KAM.HeldSignTrustRegion.repr_excludes_arbitrary_exact_fit
+#print axioms KAM.HeldSignTrustRegion.range_representer_unique
+#print axioms KAM.HeldSignTrustRegion.representer_squared_norm_excess
+#print axioms KAM.HeldSignTrustRegion.range_repr_of_annihilates_kernel
+#print axioms KAM.HeldSignTrustRegion.interval_or_arbitrary_at_exact_fit

@@ -1,0 +1,16 @@
+import KnownTemplateGeometry
+
+#print axioms KAM.KnownTemplateGeometry.effective_base_decomposition
+#print axioms KAM.KnownTemplateGeometry.effective_rank_le_width
+#print axioms KAM.KnownTemplateGeometry.effective_rank_le_queries
+#print axioms KAM.KnownTemplateGeometry.effective_column_lift
+#print axioms KAM.KnownTemplateGeometry.effective_row_lift
+#print axioms KAM.KnownTemplateGeometry.left_annihilator_preserved
+#print axioms KAM.KnownTemplateGeometry.lift_factorization_on_target
+#print axioms KAM.KnownTemplateGeometry.lift_factorization_with_right_inverse
+#print axioms KAM.KnownTemplateGeometry.template_width_realizes_every_table
+#print axioms KAM.KnownTemplateGeometry.right_inverse_implies_full_template_rank
+#print axioms KAM.KnownTemplateGeometry.effective_iff_width_factorization_on_target
+#print axioms KAM.KnownTemplateGeometry.repeated_template_rows_agree
+#print axioms KAM.KnownTemplateGeometry.example_parameter_counts
+#print axioms KAM.KnownTemplateGeometry.fixed_width_unseen_reversal
