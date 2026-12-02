@@ -205,6 +205,40 @@
         <figcaption>Reversed-role fillers can reinforce the original answer because the full score gives them negative weight in their own role direction. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/generated_voice_frozen_stress">Frozen comparison</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/supplied_event_voice_binding">Lean derivation</a></figcaption>
       </figure>
       <p>In a fresh matched fit, half the questions switched to a valid key with the opposite answer while every context stayed fixed. The balanced head solved 48 of 48 held-out groups in each of five seeds. The canonical-key fit solved zero. Both full scores answered malformed keys, so the validity check still matters. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/generated_voice_balanced_address">Matched training and replay</a></p>
+      <h3 id="alias-address-and-value">Can the reader use a value once it finds the address?</h3>
+      <p>Ask for the bit stored under Lark. Give the requested record weight <var>a</var> and the other record weight 1 − <var>a</var>. In this example, their weighted bit determines the margin for answering 1 over 0.</p>
+      <div class="equation"><span><var>d</var> = 2[<var>a</var><var>v</var><sub>requested</sub> + (1 − <var>a</var>)<var>v</var><sub>other</sub>] − 1</span></div>
+      <p>If Lark stores 1 and the other record stores 0, the margin is 2<var>a</var> − 1. At 75% it is +0.50. At 50% the answers tie. If both records store 0, every choice of weight answers 0, so this single answer gives no evidence about which record the reader used.</p>
+      <div class="lab" id="alias-value-lab" aria-labelledby="alias-address-and-value">
+        <div id="alias-value-controls" class="controls" hidden>
+          <label>Record layout
+            <select id="alias-value-layout">
+              <option value="first">Lark in the first slot</option>
+              <option value="second">Lark in the second slot</option>
+            </select>
+          </label>
+          <label>Weight on the requested record
+            <output id="alias-value-weight-label" for="alias-value-weight">100%</output>
+            <input id="alias-value-weight" type="range" min="0" max="100" step="1" value="100">
+          </label>
+          <label>Requested payload
+            <select id="alias-value-payload">
+              <option value="honest">Original bit</option>
+              <option value="flipped">Flip only the requested bit</option>
+            </select>
+          </label>
+        </div>
+        <table class="score-table">
+          <caption>Query: read the bit under Lark</caption>
+          <thead><tr><th scope="col">Physical slot</th><th scope="col">Alias</th><th scope="col">Bit</th><th scope="col">Read weight</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">First</th><td id="alias-first-name">Lark</td><td id="alias-first-bit">1</td><td id="alias-first-weight">100%</td></tr>
+            <tr><th scope="row">Second</th><td id="alias-second-name">Pine</td><td id="alias-second-bit">0</td><td id="alias-second-weight">0%</td></tr>
+          </tbody>
+        </table>
+        <p id="alias-value-result" role="status">Margin +1.00. The reader outputs 1, matching the requested bit.</p>
+      </div>
+      <p>On 384 generated contexts, the frozen models solved 0% of complete groups with their stock read. Supplying the requested address for the existing value raised recovery to 99.00%. Supplying an unrequested address still scored 0%. Flipping the bit at the same requested address moved the actual model’s output toward the opposite bit. These interventions test the frozen reader when an address is supplied. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_alias_value_oracle/README.md">Matched experiment and control results</a></p>
     </section>
     <section id="order-center">
       <h2>When can one presentation recover a mirrored choice?</h2>
@@ -771,6 +805,7 @@
       <a href="#derive">Derive the coverage bound</a>
       <a href="#cohort-lab">Compare by cohort</a>
       <a href="#binding">Bind a request to an assignment</a>
+      <a href="#alias-address-and-value">Separate addresses from values</a>
       <a href="#route-certificate">Check one-route decisions</a>
       <a href="#temperature">Sharpen soft attention</a>
       <a href="#rank-vs-confidence">Separate confidence and rank</a>

@@ -1113,3 +1113,47 @@ if (parityStopLab) {
   renderParityStop();
   parityStopLab.querySelector('#parity-bound-control').hidden = false;
 }
+
+const aliasValueLab = document.getElementById('alias-value-lab');
+if (aliasValueLab) {
+  const layout = aliasValueLab.querySelector('#alias-value-layout');
+  const weight = aliasValueLab.querySelector('#alias-value-weight');
+  const payload = aliasValueLab.querySelector('#alias-value-payload');
+  const weightLabel = aliasValueLab.querySelector('#alias-value-weight-label');
+  const result = aliasValueLab.querySelector('#alias-value-result');
+  const slots = ['first', 'second'].map(slot => ({
+    name: aliasValueLab.querySelector(`#alias-${slot}-name`),
+    bit: aliasValueLab.querySelector(`#alias-${slot}-bit`),
+    weight: aliasValueLab.querySelector(`#alias-${slot}-weight`)
+  }));
+
+  function showAliasRead() {
+    const requested = Number(layout.value === 'second');
+    const bits = [1, 0];
+    if (payload.value === 'flipped') bits[requested] = 1 - bits[requested];
+    const requestedWeight = Number(weight.value);
+    const weights = slots.map((_, index) => index === requested ? requestedWeight : 100 - requestedWeight);
+    for (const [index, slot] of slots.entries()) {
+      slot.name.textContent = index === requested ? 'Lark' : 'Pine';
+      slot.bit.textContent = bits[index];
+      slot.weight.textContent = `${weights[index]}%`;
+    }
+    weightLabel.textContent = `${requestedWeight}%`;
+    weight.setAttribute('aria-valuetext', weightLabel.textContent);
+    const margin = 2 * (weights[0] * bits[0] + weights[1] * bits[1]) - 100;
+    const printedMargin = ((margin > 0 ? '+' : '') + (margin / 100).toFixed(2)).replace('-', '−');
+    if (margin === 0) {
+      result.textContent = `Margin ${printedMargin}. The two possible answers tie.`;
+      return;
+    }
+    const prediction = Number(margin > 0);
+    const match = prediction === bits[requested] ? 'matching' : 'differing from';
+    result.textContent = `Margin ${printedMargin}. The reader outputs ${prediction}, ${match} the requested bit.`;
+  }
+
+  layout.addEventListener('change', showAliasRead);
+  weight.addEventListener('input', showAliasRead);
+  payload.addEventListener('change', showAliasRead);
+  showAliasRead();
+  aliasValueLab.querySelector('#alias-value-controls').hidden = false;
+}
