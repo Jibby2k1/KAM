@@ -3167,3 +3167,7 @@ All **48** generated operator cells match stock and an ordered FP32 CPU oracle b
 ## LD05/LD08/LD10-E269 · Isolate final-logit and first-layer output rounding
 
 On the fixed WikiText development subset, rounding final logits in the common FP32 scaffold recovers **72.9% / 63.9%** of the shaping direction's mean native central Fisher gap at the two radii. It passes the signed two-radius criterion in **two of three** seeds for shaping and only **one** for the random direction. First-layer attention-output rounding alone passes neither direction. The joint two-direction gate misses, and the half-angle native midpoint term retains a large residual. [Matched factorial levels and exact E262 replay](../../scripts/replay_inputs/wikitext_fisher_downstream_rounding/README.md)
+
+## LD05/LD08/LD10-E277 · Replicate the terminal-rounding diagnostic across two corpora
+
+Six matched all-layer key-shaping checkpoints reproduce their original development aggregates exactly. Final-logit casting clears both signed recovery checks on **3/3 seeds in each corpus**, for both directions. The shaping-direction point means recover **80.9% / 75.2%** of the native central gap on WikiText and **80.9% / 62.0%** on TinyStories at 0.05 / 0.025 radians. The native midpoint remains substantially larger. Use the native terminal-head inputs to separate output casting from precision changes upstream. [Cross-corpus protocol, checked aggregates and independent verification](../../scripts/replay_inputs/fisher_rounding_cross_corpus/README.md)
