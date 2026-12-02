@@ -93,6 +93,24 @@
       <p>The inference features can identify the right key once the scoring rule is known. The training comparisons in this example cannot tell which scoring rule generated them. Observing both types in both roles is insufficient if the pairings never cross. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md#4-what-does-the-training-exposure-determine">Study design and interpretation</a></p>
       <p>In a generated study, both training conditions showed each query and key the same number of times. When the fit included all four type pairings, a rank-three scorer got <strong>98.02%</strong> of held cross-type pairs right in both display orders. With diagonal-only pairings it got <strong>50.00%</strong> across the two indistinguishable worlds. The test uses unseen pairings of familiar items. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_pair_coverage/CPU_RESULT.md">Five-seed comparison and exact audits</a></p>
     </section>
+    <section id="signs" aria-labelledby="signs-heading">
+      <h2 id="signs-heading">Full rank can leave a ranking open</h2>
+      <p>Work in two coordinates. Training on the positive comparisons (1, 0) and (0, 1) tells you that both weights are positive. The training features span the plane. Which key wins on the held comparison (1, −1)?</p>
+      <details>
+        <summary>Work out two compatible scores</summary>
+        <p>The score weights (2, 1) give held margin +1. The weights (1, 2) give −1. Both fit the observed signs. If the training margins themselves were 2 and 1, they would fix the held margin at +1. A positive combination such as (1, 1) is already forced by the signs. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_ranking_cone_lean/README.md">Checked sign and cone result</a></p>
+      </details>
+      <p>A near combination can also certify a sign. Suppose a known comparison has margin at least 7, and the held direction differs from it by a vector of length at most 1. With score norm at most 5, the held margin loses at most 5, leaving at least 2. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_ranking_margin_lean/README.md">Checked residual bound</a></p>
+      <figure>
+        <img src="media/retrieval-pair-coverage-dose.png" width="1674" height="756" loading="lazy" style="width:100%;height:auto" alt="On five generated seeds, scalar design rank rises from 72 to 144 at the first cross-type comparison. With more exposure, rank-three held pair accuracy rises from 85.90% to 97.43%, while complete-query accuracy rises from 54.69% to 85.83%.">
+        <figcaption>Every dose uses the same number of comparisons and the same query and key marginals. Exact scalar design rank plateaus at the first cross-type pair. The rank-three learner continues to improve from sign supervision. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_pair_dose/RESULT.md">Five-seed study and uncertainty</a></figcaption>
+      </figure>
+    </section>
+    <section id="design" aria-labelledby="design-heading">
+      <h2 id="design-heading">Choose which pairs get labeled</h2>
+      <p>A training schedule gives a matrix of query–key differences. Full rank says that matrix contains every direction. Its Gram matrix also records how much variation the schedule gives each direction. Adding a small ridge and maximizing the logarithm of the determinant rewards spreading variation across directions. The choice can use features before seeing labels.</p>
+      <p>In a fresh generated test, all schedules have full rank and each query gets the same number of comparisons. Choosing the highest ridge log determinant raises strict held pair accuracy from <strong>90.20%</strong> for the uniform reference to <strong>95.75%</strong>. The paired interval is +2.35 to +8.63 points. This measures transfer within a known generated pairing problem. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_pair_schedule/RESULT.md">Matched schedule experiment</a></p>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
@@ -107,6 +125,8 @@
       <a href="#coverage">Risk and coverage</a>
       <a href="#score">Score comparisons</a>
       <a href="#training">Training pair coverage</a>
+      <a href="#signs">What signs determine</a>
+      <a href="#design">Choosing training pairs</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

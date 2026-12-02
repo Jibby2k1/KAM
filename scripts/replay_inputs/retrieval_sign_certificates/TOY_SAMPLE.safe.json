@@ -1,0 +1,86 @@
+{
+  "parent": {
+    "E416_aggregate_sha256": "40f34d00a7f901317649650813cd350dcbcbfb427834cdac29db56f6d8dfc4ff",
+    "E416_design_sha256": "a98fc6fb183c890319a28b07a3150ad566d5c80b1144f51e10ae85c0211a8ea8",
+    "E416_fit_release_sha256": "e11fd4d4ae9f2fb3320844e9766e868bdafec9b14bb52c5bdf87fe4fbfd0495b",
+    "E416_model_state_sha256": "bf36db8e8cb7d023ef810d56846a5ee769b5dc22c28c7e41ca2a2fdc0ceba0f6"
+  },
+  "per_seed_cases": {
+    "603019": {
+      "alternate_column_action_sha256": "ec17cb5f90e6a120797f295e66136840f4ff9948b4a13dd2da74ea5cf8953ab4",
+      "exact_blocked_cross_gauge_reversed_pairs": 96,
+      "feasible_true_teacher_min_integer_train_margins": {
+        "blocked": 4365776,
+        "covered": 4111072
+      },
+      "oriented_train_sha256": {
+        "blocked": "0e8cac43eb50407f5b5a925bc2603a43460f93accbcbf30fab27b567f439a9dc",
+        "covered": "bdbf0cf69b328b63715675ab0fe2dea1b9ce7e122c23ac60213b5f165534687e"
+      },
+      "sample": {
+        "cross": {
+          "oriented_design_sha256": "1eb896fc01b271d8c911ebe2a6389bfadea0573944463f48c28a51265904c815",
+          "raw_design_sha256": "03f441bad88edf1852ac6827d36db18a1e20045a432724655cc33dfd6bef5be8",
+          "selected_base_pair_ordinals": [
+            21,
+            30,
+            52,
+            49,
+            12,
+            95
+          ],
+          "selected_query_group_ids": [
+            7,
+            10,
+            17,
+            16,
+            4,
+            31
+          ]
+        },
+        "within": {
+          "oriented_design_sha256": "f60cb3964a71337b03f6dc4d8c2b764aa4da3fd1f6f301088c97022cbdf2e683",
+          "raw_design_sha256": "94570a6152d1c4a5f2037faf367d185b7864eb9c66f0d9fcede66c383f2cf8c9",
+          "selected_base_pair_ordinals": [
+            0,
+            87
+          ],
+          "selected_query_group_ids": [
+            0,
+            29
+          ]
+        }
+      }
+    }
+  },
+  "pre_fitting_or_LP_labels_not_used_in_row_selection": true,
+  "prior_fitted_weights_opened_before_freeze": false,
+  "protocol_sha256": "3cf2fb582f3f91358480c3902aba635ce07cb11252aa9f27ab9f0d1b42dc54ea",
+  "scope": "toy",
+  "seeds": [
+    603019
+  ],
+  "solver_protocol": {
+    "candidate_denominator_order": [
+      1024,
+      1048576,
+      1073741824,
+      1099511627776
+    ],
+    "cone_positive_support_cutoffs": [
+      1e-07,
+      1e-09,
+      1e-11,
+      0.0
+    ],
+    "feasibility_tolerance": 1e-08,
+    "method": "highs-ds",
+    "one_solver_thread": true,
+    "per_LP_wall_timeout_seconds": 3.0
+  },
+  "source_sha256": {
+    "certificates.py": "4e84750347cba8b9ddf28e756430683c2c05b15a80a46fcc5ea5699c6180add8",
+    "run.py": "34c2bcb5b51f25790684eb72431e8b0fd23160b1bb353162886a7728d6d5e349"
+  },
+  "study": "kam-e418-ranking-sign-cone-certificates-v1"
+}
