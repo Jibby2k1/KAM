@@ -3221,3 +3221,15 @@ Across 24 fits and six paired seeds, the prime-61 observation-certificate schedu
 ## LD08/LD10/LD12-E064 · Verify finite ridge refits after moving a feature
 
 Moving one observed feature row has an exact effect on the ridge weight given the original residual, the displacement and the new positive-regularized Gram system. The Lean proof verifies positive definiteness when replacing an actual observed row. Changes strictly after a cutoff preserve its unique solution when every supplied in-prefix feature and label stays fixed. The ten checks cover fixed finite ridge refits. [Lean source and independent rational checks](../../scripts/replay_inputs/prefix_ridge_feature_drift_lean/README.md)
+
+## LD04/LD12-E287 · Try complete publisher paragraphs under the same evidence constraints
+
+Exclude all **48** previous development targets and donor components. Of **1,000** official validation rows, **770** encounter a complete displayed option in the full support under ordered exclusion. Only **8** of **1,508** lexical-matched edges meet every geometry condition. The maximum matching is **4**, against a floor of **48**. The complete-passage causal design stops before new review packets. [Exact attrition and replay](../../scripts/replay_inputs/sciq_complete_passage_source/README.md)
+
+## LD04/LD12/LD13-E289 · Measure lexical signal on native SciTail development
+
+On **760** source-exclusive development rows, fixed Jaccard reaches **67.6%** balanced accuracy and a premise-only baseline **57.1%**, against **50.0%** train-majority. On **13** strict pairs across ten components, fixed Jaccard and the trained lexical contrast both reach **76.9%** with half-credit ties. The fit improves NLL from **0.649 to 0.543**, with the paired interval for the difference spanning zero. Training fits and calibrates every arm. [Corrected diagnostic, two exact replays and uncertainty](../../scripts/replay_inputs/scitail_lexical_development/README.md)
+
+## LD04/LD12/LD13-E291 · Measure literal answer availability in full SciQ validation
+
+With the official support visible, the unique literal rule answers **750/1,000** questions and gets **749** right. Full-denominator accuracy is **74.9% [72.2%, 77.7%]**, and conditional accuracy is **99.87%**. A question-only Jaccard rule answers **80** and has **32** correct across the same full denominator. This diagnostic measures access to literal answer evidence. Explicitly retain literal and inferred evidence strata for future evaluations. [Coverage, accuracy and exact source scope](../../scripts/replay_inputs/sciq_lexical_development/README.md)

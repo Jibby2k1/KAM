@@ -101,6 +101,11 @@ In a separate development source study, **58** groups have token-matched author-
 
 On the source-disjoint held audit, **46** components admit distinct donors against the registered **96** floor. The held clue comparison stops at source qualification. [Exact reservations and matched geometry](../../scripts/replay_inputs/openbookqa_held_clue_capacity/README.md)
 
+### Science evidence baselines on publisher development
+
+On full SciQ validation with publisher support visible, unique literal choice reaches **74.9% [72.2%, 77.7%]** over all **1,000** questions at **75.0%** coverage and **99.87%** correctness among answered. Question-only Jaccard corrects **32/1,000** at **8.0%** coverage under the same strict tie rule. On **760** source-exclusive SciTail development rows, fixed Jaccard has **67.6%** balanced accuracy. In a separate 13-pair matched diagnostic, Jaccard and the train-fitted contrast both score **76.9%**, with half-credit for ties. These are inference-visible source controls. [SciQ accuracy and coverage](../../scripts/replay_inputs/sciq_lexical_development/README.md) · [SciTail balanced accuracy and calibration](../../scripts/replay_inputs/scitail_lexical_development/README.md)
+
+
 ### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)

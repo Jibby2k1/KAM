@@ -1,0 +1,33 @@
+{
+  "study": "kam-e270-sciq-original-publisher-source-v1",
+  "archive": {
+    "url": "https://s3-us-west-2.amazonaws.com/ai2-website/data/SciQ.zip",
+    "bytes": 2821345,
+    "sha256": "7f3312f6ac6b09970b32942d106a8c44ec0dad46a0369f17d635aff8e348a87c",
+    "etag": "bac9513c69b90fcf7c43273ee25747e8",
+    "s3_version": "5lyKVUmi2jrUh_AG4lmH6fyssA18u21L",
+    "last_modified": "Fri, 11 Aug 2017 21:44:38 GMT",
+    "decoded_all_registered_member_cap": 23068672,
+    "network_request_timeout_s": 15
+  },
+  "roles": {
+    "train": {"member":"SciQ dataset-2 3/train.json","rows":11679,"decoded_cap":16777216},
+    "validation": {"member":"SciQ dataset-2 3/valid.json","rows":1000,"decoded_cap":3145728},
+    "test": {"member":"SciQ dataset-2 3/test.json","rows":1000,"decoded_cap":3145728}
+  },
+  "license": "CC-BY-NC-3.0-Unported",
+  "historic_metadata_revision": "7ce59c0e27ca07d2c3d90d683b7a5c1a6dea57a8",
+  "historic_builder_revision": "b4fbcf80d3a117943a9980f81119c1f4120cd3da",
+  "standard_option_domains": {"position":"kam-e270-balanced-mcq-slot-v1", "distractors":"kam-e270-distractors-v1"},
+  "evidence": {
+    "validation_component_floor": 48,
+    "test_component_floor": 96,
+    "minimum_sentence_words": 6,
+    "maximum_sentence_words": 48,
+    "lexical_and_exact_token_geometry": "E264",
+    "donor_component_salt": "kam-e270-train-support-donor-role-v1",
+    "pair_order_salt": "kam-e270-natural-sentence-matching-v1",
+    "llama_tokenizer_sha256": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+    "llama_tokenizer_config_sha256": "f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94"
+  }
+}
