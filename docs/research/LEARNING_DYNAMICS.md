@@ -3587,3 +3587,7 @@ Excluding the E390 matched event neighborhoods leaves zero same-day changes and 
 ## LD07/LD10-E397 · Test output-head centering at matched gradient size
 
 The shared mean-head component explains the severe pair opposition in this generated panel. Centered factor heads average cosine around −0.05, versus −0.994 for the native heads. Matching the native auxiliary gradient norm is out of range in 38/40 states per architecture, so the one-step method does not clear its eligibility gate. [Exact clone and head decomposition](../../scripts/replay_inputs/output_head_centering/README.md)
+
+## LD00/LD10/LD13-E395 · Isolate companion-dependent DREAM score drift
+
+The original batch assignments reproduce all 24,480 archived triplets for two frozen RTX readers. Changing companion prompts reproduces all 96 archive-to-window mismatches at either target slot. Swapping only the target slot leaves 98 difference cases and 32 controls exact. The first observed target state changes appear in layers one and two. No accelerated exact path follows from this isolation. [Physical replay and receipts](../../scripts/replay_inputs/dream_batch_fidelity/README.md)
