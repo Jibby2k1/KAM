@@ -1,0 +1,12 @@
+import PrefixRidgeFeatureDrift
+
+#print axioms KAM.PrefixRidgeFeatureDrift.replacement_applied_to_old_weights
+#print axioms KAM.PrefixRidgeFeatureDrift.replacement_difference_system
+#print axioms KAM.PrefixRidgeFeatureDrift.feature_replacement_refit_difference
+#print axioms KAM.PrefixRidgeFeatureDrift.positive_ridge_row_replacement
+#print axioms KAM.PrefixRidgeFeatureDrift.canonical_replacement_refit_difference
+#print axioms KAM.PrefixRidgeFeatureDrift.replacement_unchanged_iff_forcing_zero
+#print axioms KAM.PrefixRidgeFeatureDrift.feature_drift_forcing_polynomial
+#print axioms KAM.PrefixRidgeFeatureDrift.prefix_normal_system_unique
+#print axioms KAM.PrefixRidgeFeatureDrift.prefix_refit_no_future_dependence
+#print axioms KAM.PrefixRidgeFeatureDrift.empty_prefix_refit_zero
