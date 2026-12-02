@@ -2969,7 +2969,7 @@ At the prespecified fused output width N6144, all **three** queried configuratio
 
 ## LD04/LD05/LD13-E224 · Freeze the complete labeled WinoGrande source
 
-The official version 1.1 archive matches its prior size and checksum. The full **1,267-row validation** group qualifies across **821** registered components, with **192** separate training components for neutral calibration. The matched overlap and near-pair audit finds zero selected cross-role links. The A/B assignment uses visible length groups and remains balanced to within one per group. Compare same-task calibration, the previously frozen GAP offset and two-order pooling under the fixed WinoGrande prompt. [Source-side verification](../../scripts/replay_inputs/winogrande_order_source_preflight/README.md)
+The official version 1.1 archive matches its prior size and checksum. The full **1,267-row validation** group qualifies across **821** registered components, with **192** separate training components for neutral calibration. The matched overlap and near-pair audit finds zero selected cross-role links. The A/B assignment uses visible length groups and remains balanced to within one per group. Untouched Llama reaches **112/192 (58.33%)** with the letter-choice prompt and exact two-order pooling, above the invariant lexical **99/192 (51.56%)** and below the registered **60%** minimum. The letter protocol stops before full validation scoring. Requalify a separate protocol using publisher-style candidate prefixes and suffix likelihood. [Source-side verification](../../scripts/replay_inputs/winogrande_order_source_preflight/README.md) · [Sealed calibration stop and exact replay](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)
 
 ## LD05/LD10-E222 · Check symmetric contrast removal on the registered GPU runtime
 
@@ -2998,3 +2998,12 @@ The signed interaction after removing the pre-normalization contrast with frozen
 ## LD06/LD12-E231 and E234 · Separate package archive transport from temporal capacity
 
 Two PyPI metadata passes match across all **16** project groups, using **32** requests and **2.63 MB** of metadata. Three older source distributions have versions missing from their project version list, so the original source type gate stops. A separately registered scope beginning in 2018 removes those old artifacts under its date condition and reuses the prior transport. All **64** typed queries are known and both stable controls pass. The matched change count is only **2 development / 4 held** against **3 / 3** required. No model prompts, archive payloads or output labels were produced. [Both source decisions and scope](../../scripts/replay_inputs/pypi_temporal_source_preflight/README.md)
+
+
+## LD06/LD12-E220 · Measure scoped exact title knownness on fresh occupation families
+
+On 96 held pairs across 11 families, strict known-owner plus absent abstention is **15.63% / 15.28% / 17.71%** for untouched, KAM and dot. KAM minus dot is **−2.43 [−6.43, +0.75]** points by paired family bootstrap, with a negative difference in all three seed pairs. The strict rate falls from 28–31 calibration pairs per arm to 14–18 held. The exact typed authority solves all 96 pairs and the lexical abstention control solves zero. This comparison uses only exact absence from eight visible bank rows. [Final held scores, thresholds and custody](../../scripts/replay_inputs/onet_knownness_reader/README.md)
+
+## LD00/LD04/LD10-E226 · Time calibrated single-order and mirrored GAP at fixed batch budgets
+
+On the same 384 frozen cases and all seven checkpoints, median warm host time is **20.45 vs 34.79 ms** for one logical request and **87.15 vs 152.43 ms** for eight. Paired median savings are **40.91%** and **42.81%**. All model families meet paired **±5-point** accuracy equivalence at both workloads. Fidelity to the frozen original scores fails at both workloads, with maximum classwise NLL differences of **0.18486–0.36023** against a **0.05-nat** limit. Exact repeats with identical local layouts are independently verified. Keep the timing descriptive and isolate width, physical batch size and row order before retesting the full speed gate. [Measured serving, fidelity and repeat audit](../../scripts/replay_inputs/gap_fixed_batch_serving/README.md)

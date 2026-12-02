@@ -79,7 +79,13 @@ The independent **384-title** evaluation uses the same seven frozen checkpoints.
 | Calibrated assigned single-order exact ↑ | 81.25% | 79.95% | 80.12% |
 | Calibrated both-order exact ↑ | 66.15% | 65.71% | 66.49% |
 
-KAM minus dot is **+20.92 [17.19, 24.74]** points for raw both-order exact and **+0.09 [−0.95, 1.13]** for pooled accuracy with the registered 90% equivalence interval. The corrected single-order versus raw pooled 90% intervals are **[−3.39, +2.34]**, **[−4.60, +1.13]** and **[−3.99, +0.95]** in model order. All meet the registered **±5-point** band, with paired case disagreements in every arm. The intervals resample titles conditional on the three fixed seed pairs. Single-pass serving latency still requires its own experiment. [Held point estimates and interval checks](../../scripts/replay_inputs/gap_fresh_order_calibration/README.md)
+KAM minus dot is **+20.92 [17.19, 24.74]** points for raw both-order exact and **+0.09 [−0.95, 1.13]** for pooled accuracy with the registered 90% equivalence interval. The corrected single-order versus raw pooled 90% intervals are **[−3.39, +2.34]**, **[−4.60, +1.13]** and **[−3.99, +0.95]** in model order. All meet the registered **±5-point** band, with paired case disagreements in every arm. The intervals resample titles conditional on the three fixed seed pairs. [Held point estimates and interval checks](../../scripts/replay_inputs/gap_fresh_order_calibration/README.md)
+
+The fixed-batch HiPerGator serving replay on these 384 cases measures pretokenized host p50 **20.45 / 34.79 ms** single-order / mirrored for one logical request and **87.15 / 152.43 ms** for eight. Paired median savings are **40.91% / 42.81%**, with accuracy equivalent at both workloads and the **0.05-nat** classwise NLL fidelity limit exceeded at both. The joint quality-adjusted speed gate fails. [RTX time, throughput, memory, and numerical audit](../../scripts/replay_inputs/gap_fixed_batch_serving/README.md)
+
+### WinoGrande letter-choice calibration
+
+The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)
 
 ### Held-out token loss during native adapter refits
 
@@ -663,6 +669,8 @@ On **204** held-out ExplainMeetSum queries, the learned duplicate-evidence score
 On **112** real Mathlib declaration addresses, KAM and dot scored **2.68% and 1.49%** on paired absolute commit/publication choices and **0%** under relative wording. Keeping only the two versions at the correct address moved either score by **0.30 points**. Typed eligibility reached **100%** with explicit query fields. [Publication timestamp and edition failure decomposition](MATHLIB_RELEASE_CLOCKS.md#matched-results-on-112-declaration-addresses)
 
 ## Retrieval and structured memory
+
+For the scoped **O*NET** known/absent test with eight visible records, strict paired exact is **15.63% / 15.28% / 17.71%** for untouched Llama, matched KAM and dot across **96** held title pairs. KAM minus dot is **−2.43 [−6.43, +0.75]** points, conditioning on the three fitted seeds and resampling 11 occupation families. The exact typed authority solves **96/96**. [Exact owner, abstention, repeated-title scores and controls](../../scripts/replay_inputs/onet_knownness_reader/README.md)
 
 Hit@k asks whether a target appears in the first k results. Complete recall@k asks whether every required target is present. Recall@k measures the fraction of relevant targets recovered, and nDCG@k also rewards placing them near the top. Structured exact accuracy checks a discrete answer, such as a count or snapshot.
 

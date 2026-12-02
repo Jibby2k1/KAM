@@ -1,0 +1,5 @@
+# E226 execution and matched resource scope
+
+Run one job per checkpoint with the array limited to one simultaneous GPU. Each checkpoint's two policies are paired in the same job and on the same physical GPU. This keeps the per-job warm replay and generated admission bounded by 12 software minutes and 15 physical minutes while preserving one GPU in use. Dataset roles, estimands, timing order and outcome thresholds stay as registered.
+
+Classwise NLL comparisons bound either answer label before grader custody. Use the stable two-class logistic loss for each possible correct class and require their absolute difference from its corresponding historical result to stay at most 0.05 nats. Repeat parity applies to the two actual label logits at each view and frozen work-unit shape. Accuracy differences and exact deployment gate can be scored later with the original protected role. Compare performance on fixed items at the same batch concurrency. The empirical p95 ratio and 8-item throughput claim use exact matching work units.
