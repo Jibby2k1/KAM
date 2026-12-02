@@ -398,6 +398,12 @@
         <a href="media/ropes-paired-scores.png"><img src="media/ropes-paired-scores.png" width="2040" height="700" loading="lazy" alt="On 1,688 ROPES development questions, KAM minus dot exact match gains are 12.26, 12.20, and 0.24 percentage points in the three paired seeds. Word F1 gains are 10.55, 10.69, and 0.56 points. Untouched Llama scores 34.95 percent exact match and 49.22 word F1."></a>
         <figcaption>All seven frozen readers see the original background and situation. The three paired gains vary by seed. The official test is unopened. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/ropes_standard_development">Author metrics, paired intervals and exact replay</a></figcaption>
       </figure>
+      <h3 id="ropes-field-visibility">Hide one evidence field at a time</h3>
+      <p>Keep the question and every token position fixed. Hide keys for the background, the situation, or both. On the same 1,688 ROPES development questions, KAM leads dot by 7.27 word-F1 points with both fields visible and by 6.77 with both hidden. Subtract those gaps to get +0.50 points. The paired interval spans −8.75 to +7.38.</p>
+      <figure>
+        <a href="media/ropes-visibility.png"><img src="media/ropes-visibility.png" width="2196" height="999" loading="lazy" alt="The ROPES situation mask lowers word F1 sharply in all three reader families. The full minus both-hidden change in KAM's lead is 0.50 points and its paired interval spans zero. Situation visibility has a positive secondary interaction of 7.90 points."></a>
+        <figcaption>The left panel gives word F1 for each mask. The right panel tests how much the KAM–dot gap changes from full context. The paired interval preserves whole source groups. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/ropes_context_visibility">Protocol, EM and F1 scores, and exact replay</a></figcaption>
+      </figure>
       <h3 id="drop-answer-wording">Change the requested answer on the same passage</h3>
       <p>On 128 fresh scalar DROP questions, an instruction to give a short answer yielded zero exact matches for untouched Llama. Asking for a number only yielded 63 of 128. The two cutoffs read the same greedy generation from each prompt, so the longer limit has the same first 32 tokens.</p>
       <table>
@@ -682,6 +688,7 @@
       <a href="#retained-mass">Explore retained mass</a>
       <a href="#model-benchmarks">Compare matched model benchmarks</a>
       <a href="#ropes-paired-scores">Score open answers</a>
+      <a href="#ropes-field-visibility">Hide evidence fields</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#math-evaluation">Grade equivalent answers</a>

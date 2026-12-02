@@ -44,6 +44,19 @@ The GSM8K marked score is sensitive to the answer format. On the same 128 fresh 
 
 Across all **1,688** original author development questions, KAM exceeds dot by **+8.23 [0.44, 16.43] EM points** and **+7.27 [0.30, 13.94] word F1 points**. The paired 95% intervals resample 51 complete source components and the three checkpoint pairs. The smallest paired seed gain is **+0.24 EM / +0.56 F1** points. The 447-question exact-source-clean cohort is descriptive. Use the full development result as the ordinary benchmark. The official test stayed closed. [Metrics and reproducibility](../../scripts/replay_inputs/ropes_standard_development/README.md)
 
+### ROPES field visibility
+
+Each score below is author exact match / word F1 on the same 1,688 development questions. Fitted arms average the three paired seeds.
+
+| Visible fields | Untouched Llama | KAM | Dot |
+| --- | ---: | ---: | ---: |
+| Both | 34.95 / 49.22 | 54.78 / 66.45 | 46.54 / 59.19 |
+| Situation only | 36.20 / 49.73 | 56.99 / 65.58 | 46.05 / 56.42 |
+| Background only | 11.91 / 21.16 | 17.61 / 26.76 | 18.52 / 27.40 |
+| Neither | 31.99 / 43.97 | 39.02 / 48.80 | 31.77 / 42.03 |
+
+The prespecified F1 interaction is **+0.50 [−8.75, +7.38] points**, below the release gate. Situation visibility yields **+7.90 [2.06, 13.90]** F1 points as a secondary interaction. The question remains visible under every mask. All original full responses replay exactly. [All paired effects and source sensitivity](../../scripts/replay_inputs/ropes_context_visibility/README.md)
+
 ### Native LAMBADA evidence add-back
 
 On **384** independently reserved author-development passages containing the target word earlier, full / last-32 / last-32-plus-target accuracy is **73.96% / 3.39% / 8.33%** for untouched Llama, **72.66% / 2.86% / 6.86%** for KAM, and **71.70% / 2.60% / 5.38%** for dot. Full word perplexity is **2.719 / 3.099 / 3.385** in that model order. The exact add-back recovers **23.39% [19.60%, 27.26%]** of untouched Llama's full-versus-local word log-loss benefit, with **0.18% [−0.61%, 0.97%]** for the matched sham. The cohort selects passages with a verified distant literal cue. [All four restrictions, three paired seeds and exact scorer receipts](../../scripts/replay_inputs/lambada_distal_key_addback/README.md)
