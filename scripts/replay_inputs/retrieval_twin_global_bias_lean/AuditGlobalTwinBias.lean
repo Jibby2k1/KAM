@@ -1,0 +1,19 @@
+import GlobalTwinBias
+
+#print axioms KAM.GlobalTwinBias.paired_tensor_lift
+#print axioms KAM.GlobalTwinBias.walk_weight_le_bias_difference
+#print axioms KAM.GlobalTwinBias.closed_weight_nonpositive
+#print axioms KAM.GlobalTwinBias.raw_floor_iff_feasible
+#print axioms KAM.GlobalTwinBias.required_walk_reweight
+#print axioms KAM.GlobalTwinBias.cycle_raw_budget_necessary
+#print axioms KAM.GlobalTwinBias.nonempty_cycle_strict_budget_necessary
+#print axioms KAM.GlobalTwinBias.bounded_walks_suffice
+#print axioms KAM.GlobalTwinBias.finite_bias_iff_bounded_walks
+#print axioms KAM.GlobalTwinBias.finite_dominating_envelopes_suffice
+#print axioms KAM.GlobalTwinBias.finite_closed_envelope_feasible
+#print axioms KAM.GlobalTwinBias.disjoint_domains_global_feasible
+#print axioms KAM.GlobalTwinBias.bad_two_twin_cycle
+#print axioms KAM.GlobalTwinBias.separate_twin_midpoints_positive
+#print axioms KAM.GlobalTwinBias.bad_family_exact_floor
+#print axioms KAM.GlobalTwinBias.separately_positive_global_impossible
+#print axioms KAM.GlobalTwinBias.common_positive_example

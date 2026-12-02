@@ -1,0 +1,15 @@
+# Exact worst-margin certificate for a shared key bias
+
+Two queries have real frozen score fields `s₁(k)` and `s₂(k)` over a common key inventory. For an ordered pair `(a,b)` of exclusive keys the first query wants `a > b`, and the second wants `b > a`. A shared additive key field `c(k)` changes their directed margins by `c(a)−c(b)` and `c(b)−c(a)`. Their sum is unchanged and equals `d(a)−d(b)` for `d=s₁−s₂`.
+
+The one shared choice `c(k)=−(s₁(k)+s₂(k))/2` makes the adjusted score fields `d/2` and `−d/2`. The same bias therefore gives both queries **exactly half their directional gap on every pair**. A uniform inclusive margin floor `m` is feasible precisely when every directional gap is at least `2m`. Strictly positive margins on every comparison is possible precisely when all gaps are positive. If a gap equals `2m`, any bias achieving the floor on both comparisons gives equality at both. At zero gap a strict win forces a strict loss in the other direction, and a tie forces two ties.
+
+On a nonempty finite comparison roster the exact maximum over all shared biases of the worst directed margin is `min(d(a)−d(b))/2`. For the complete cross product of nonempty exclusive sets `A` and `B`, the minimum is `min_A d−max_B d`, attained by separate key extrema. Pair-level half-gap feasibility works for any pair relation, including an empty relation with vacuous constraints. Only the max–min statements require a nonempty finite roster.
+
+For bilinear scores `sᵢ(k)=⟨qᵢ,Tk⟩` the gap is `⟨q₁−q₂,T(a−b)⟩`. An operator bound `‖Tx‖≤C‖x‖` gives absolute gap at most `C‖q₁−q₂‖‖a−b‖`. For any two nonzero directions, the explicit rank-one map `x ↦ ⟨k,x⟩q/(‖q‖‖k‖)` attains the unit-operator ceiling on that one pair. Per-pair sharpness does not imply that one map attains every pair's bound. A real rational fixture independently verifies a rank-one unit Frobenius example.
+
+The common bias is allowed to use both frozen score fields for each paired item. The method gives an oracle decomposition for fixed predictions, with a strict comparison test on specified exclusive support labels. It makes no claim about a deployable single-query bias, learned score behavior, exact top-k recovery, numerical arithmetic on arbitrary hardware, or generalization. The shared-score impossibility and shortlist-inventory results are separate from feasibility under a paired-query bias added to two different frozen fields.
+
+## Replay
+
+Run `./check.sh /path/to/mathlib /path/to/lean python3` with Lean 4.23.0, built Mathlib v4.23.0 at commit `37df177aaa770670452312393d4e84aaad56e7b6`, and Python 3.9 or newer. The script checks source manifests, compiles with warnings as errors, audits every exported theorem against standard axioms, and independently enumerates 729 pairs of three-key score fields and 12 nonempty disjoint cross-product rosters over 125 bias choices. The exact fixture includes positive directional margin repair, zero-gap ties, and the sharp bilinear witness. All checked arithmetic is exact.

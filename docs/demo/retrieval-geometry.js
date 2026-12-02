@@ -222,3 +222,36 @@ function initializeRetrievalStrictPairs() {
 if (typeof document !== "undefined" && document.getElementById("retrieval-pair-size")) {
   initializeRetrievalStrictPairs();
 }
+
+function initializeRetrievalSharedBias() {
+  const example = document.getElementById("retrieval-bias-example");
+  const offset = document.getElementById("retrieval-bias-offset");
+  const offsetValue = document.getElementById("retrieval-bias-offset-value");
+  const firstMargin = document.getElementById("retrieval-bias-first");
+  const secondMargin = document.getElementById("retrieval-bias-second");
+  const summary = document.getElementById("retrieval-bias-summary");
+  const examples = { repair: [-1, 3], tie: [-2, 2], blocked: [-3, 1] };
+  const signed = value => value > 0 ? "+" + value : String(value).replace("-", "−");
+
+  function render() {
+    const [first, second] = examples[example.value];
+    const change = Number(offset.value);
+    const a = first + change;
+    const b = second - change;
+    const strict = a > 0 && b > 0 ? "passes" : "fails";
+    offsetValue.textContent = signed(change);
+    firstMargin.textContent = signed(a);
+    secondMargin.textContent = signed(b);
+    summary.textContent = "The strict pair " + strict + ". The sum is " + signed(first + second) +
+      ". Offset " + signed((second - first) / 2) + " gives the best minimum margin of " +
+      signed((first + second) / 2) + ".";
+  }
+
+  example.addEventListener("change", render);
+  offset.addEventListener("input", render);
+  render();
+}
+
+if (typeof document !== "undefined" && document.getElementById("retrieval-bias-example")) {
+  initializeRetrievalSharedBias();
+}

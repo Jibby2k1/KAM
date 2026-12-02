@@ -1265,3 +1265,13 @@ The MASH-QA literal-release source qualifies **411** same-document evidence twin
 ## FinQA constrained readout
 
 On the original 690 identical-input-identity views, the finite numeric grammar recovers **690/690** valid responses, including **639** explicit empty programs. Three matched triplets execute correctly and match their exact visible reference programs. The unchanged E434 source qualifies a correct menu program for all three views of **229/230** cases. The **+1.74 [0.42, 3.57] point** changed-versus-stale effect misses the fixed five-point gate. [RTX readout and exact reachability audit](../../scripts/replay_inputs/finqa_operand_constrained_reader/README.md)
+
+### Forced-program check
+
+On those same 230 triplets, removing only the empty-program branch raises correctly grounded triplets **3 → 30** and executable views **51 → 687 of 690**. Changed-versus-stale accuracy rises **1.74 → 14.78 points** with a forced-arm 95% interval **[10.36, 19.56]** and a passing sham safeguard. This policy was evaluated after seeing the earlier format outcomes. [Matched grade and HiPerGator clocks](../../scripts/replay_inputs/finqa_operand_forced_reader/README.md)
+
+## MASH-QA held evidence localization
+
+All **411** prespecified literal-test components enter the matched comparison. Rank 16 reaches **11.58% strict reversal** versus **7.06%** hybrid, **+4.53 [2.14, 7.01] points** with all five seeds favorable. Complete@5 improves **15.82% → 19.51%**, and strict plus both complete@5 moves **1.70% → 2.14%**. The strict gain misses the preset +5-point practical threshold. The strict comparison against permuted labels is **+1.31 [−1.17, 3.84] points**. [Full scorecard, separate 401-pair verification and RTX jobs](../../scripts/replay_inputs/mashqa_fixed_inventory_ranking/README.md)
+
+With both queries available to a paired oracle, subtracting their score midpoint lifts learned strict reversal **11.58% → 54.06%** and hybrid **7.06% → 51.34%**. Learned complete@5 falls **19.51% → 17.27%**. Of 1,817 learned failures over five fits, **873** can clear all required comparisons under a shared bias and **944** have a wrong direction no such bias can fix. [Exact decomposition and matched intervals](../../scripts/replay_inputs/mashqa_paired_midpoint/README.md)

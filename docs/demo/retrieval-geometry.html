@@ -130,6 +130,35 @@
       </div>
       <p>Directional precision is measurable in its own right. In a generated shift test, choosing for a target direction lowered realized leverage by 1.65%. The ranker improved by 0.24 points, with a paired interval from −1.18 to +1.84. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_directional_schedule/RESULT.md">Shifted ranking experiment</a></p>
     </section>
+    <section id="shared-bias" aria-labelledby="shared-bias-heading">
+      <h2 id="shared-bias-heading">Can one key bias fix both rankings?</h2>
+      <p>Question A needs row x above row y. Question B needs y above x. Start with directed margins −1 and +3. Adding a common extra score <var>t</var> to row x shifts the margins to −1 + <var>t</var> and 3 − <var>t</var>. Their sum stays 2. At <var>t</var> = 2 both margins equal 1. If the sum is zero, the best common margin is zero and both tie.</p>
+      <div class="lab">
+        <label for="retrieval-bias-example">Starting margins</label>
+        <select id="retrieval-bias-example">
+          <option value="repair">−1 and +3 · positive sum</option>
+          <option value="tie">−2 and +2 · zero sum</option>
+          <option value="blocked">−3 and +1 · negative sum</option>
+        </select>
+        <label class="control" for="retrieval-bias-offset">Change in score of row x <output id="retrieval-bias-offset-value" for="retrieval-bias-offset">0</output>
+          <input id="retrieval-bias-offset" type="range" min="-4" max="4" value="0" step="0.5">
+        </label>
+        <table class="score-table">
+          <caption>Directed margins for the two questions</caption>
+          <thead><tr><th scope="col">Required ordering</th><th scope="col">Margin</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Question A · x above y</th><td id="retrieval-bias-first">−1</td></tr>
+            <tr><th scope="row">Question B · y above x</th><td id="retrieval-bias-second">+3</td></tr>
+          </tbody>
+        </table>
+        <p id="retrieval-bias-summary" class="choice" aria-live="polite">The strict pair fails. The sum is +2. Offset +2 gives the best minimum margin of +1.</p>
+      </div>
+      <p>With more evidence rows, subtract each key’s average score across the two questions. This balances both margins at once for every exclusive comparison. The smallest gap in the difference between the question scores sets the best minimum margin. This audit needs both questions. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_twin_shared_bias_lean/README.md">Checked max–min proof</a></p>
+      <figure>
+        <img src="media/mashqa-shared-bias.png" width="1962" height="882" loading="lazy" style="width:100%;height:auto" alt="On 411 held MASH-QA evidence pairs, the paired midpoint raises strict ranking from 11.58 to 54.06 percent for rank 16 and from 7.06 to 51.34 percent for the hybrid. Wrong direction remains in 45.94 percent of the learned trials.">
+        <figcaption>The learned scorer’s original strict gain over hybrid is +4.53 points, below the preset +5-point threshold. The midpoint chart uses both questions to distinguish repairable common preferences from scores with the wrong direction. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_paired_midpoint/README.md">Exact diagnostics and separate verification</a></figcaption>
+      </figure>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
@@ -183,6 +212,7 @@
         <p>For a one-coordinate quadratic with ridge weight λ and optimum <var>a</var>, the objective gap at <var>w</var> is λ(<var>w</var> − <var>a</var>)<sup>2</sup>/2. Its gradient is <var>g</var> = λ(<var>w</var> − <var>a</var>), so the gap is <var>g</var><sup>2</sup>/(2λ). Under λ-strong convexity the same expression is an upper bound in multiple dimensions.</p>
         <p>The full-matrix MultiRC fit meets an objective gap bound of 0.0002 nats in the numerical check. Complete support at five improves from 50.00% to 54.51% versus the hybrid. Strict reversal goes from 30.08% to 28.57% with an interval that includes zero. The likelihood and held-rank criteria answer different questions. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/multirc_convex_residual/README.md">Converged comparison</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_ridge_likelihood_certificate_lean/README.md">Exact gap proof</a></p>
       </details>
+      <p>In one FinQA reader experiment, the correct arithmetic program was in the menu for all three matched views in 229 of 230 cases. Requiring a nonempty program raised exact grounded triplets from 3 to 30. A valid expression and a correct answer still require selecting the right operands. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_operand_forced_reader/README.md">Controlled operand edits and result</a></p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md">Research note, proofs and matched experiments</a></p>
     </section>
     <footer><nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="evidence.html">← Reading the experiments</a></nav></footer>
@@ -197,6 +227,7 @@
       <a href="#signs">What signs determine</a>
       <a href="#design">Choosing training pairs</a>
       <a href="#direction">Precision in a direction</a>
+      <a href="#shared-bias">Common key bias</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>
