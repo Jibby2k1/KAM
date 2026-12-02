@@ -29,3 +29,5 @@ All seven RTX PRO 6000 jobs in HPG array **53803930** sealed 3,072 two-logit rec
 The public [runner](read_e334.py), [grader](grade_e334.py) and [generated scorer fixture](fixture_grade_e334.py) retain the registered mechanics. Native prompt tokens, item titles, individual outcomes and answer keys remain in owner custody.
 
 The [exact deployed source and generated reader fixture](E334_READER_CODE.tar.gz) are retained together to preserve the HPG stage manifest byte for byte.
+
+An [exploratory exact decomposition](../quartz_choice_order_diagnostic/README.md) accounts for the pooled and both-orders difference using both recorded margins and the original tie policy.

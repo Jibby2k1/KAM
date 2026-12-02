@@ -3423,3 +3423,7 @@ All **384** official QuaRTz development questions receive the publisher's rule a
 ## LD02/LD04/LD05/LD12-E322 · Train native contextual evidence addresses
 
 All **60** L4 fit cells complete. Zero architecture-by-seed fits meet all width-48 competence gates. Both auxiliary terms raise mean true-slot mass substantially, with **16.25–16.26%** under true targeting and **15.72–15.74%** under matched sham, compared with **6.98–8.02%** answer-only. True-supervised strict equality reaches at most **1.20%** among the four width-48 means. Preserve both new held widths and the original E301 closure. A read-only follow-up tests signed query and differential-key motion on the same sealed development checkpoints. [Fixed-exposure metrics and exact gate computation](../../scripts/replay_inputs/contextual_address_supervision/README.md)
+
+## LD04/LD12/LD13-E345 · Account for the QuaRTz answer-order effect
+
+On the same E334 development outputs, KAM loses **15.80 [12.22, 19.56] points fewer** between pooled and both-layout correctness. Combined with the pooled KAM-minus-dot difference of −0.61 points, this gives **+15.19 [11.72, 18.88]** for both orders independently. The prespecified native lead is an aggregate of opposite official-letter class effects. The exploratory replay preserves the exact original tie rule and all 384 rows. [Decomposition and checked group intervals](../../scripts/replay_inputs/quartz_choice_order_diagnostic/README.md)
