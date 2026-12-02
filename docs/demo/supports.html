@@ -110,6 +110,33 @@
       <p>Imagine approximating a desired correction with a point on the highlighted line above. Drop a perpendicular from the desired point to the line. The distance to that foot is the part of the error every point on the line must keep.</p>
       <p>Across 12 fitted Llama adapter sites, the best three-dimensional approximations retained 74–94% of a learned linear map’s squared norm. The spans selected by the learned bank on WikiText and GovReport retained 15–23%. A separate intervention found that keeping eight singular directions preserved the 512-token natural-panel loss within 0.01 nats. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_DYNAMICS.md#kams-selected-value-spans-capture-little-of-the-fitted-correction">Matched span experiment</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LearningDynamics.lean">Lean projection bound</a>.</p>
     </section>
+    <section id="additive-observations">
+      <h2>When do pairwise observations fix a representation?</h2>
+      <p>Give three unknown values the names A, B and C. Observe A + B = 7 and B + C = 13. Starting from (2, 5, 8), the alternatives (2 + <var>t</var>, 5 − <var>t</var>, 8 + <var>t</var>) produce both sums for every <var>t</var>.</p>
+      <p class="equation">A + C = (2 + <var>t</var>) + (8 + <var>t</var>) = 10 + 2<var>t</var></p>
+      <p>Observe A + C = 10 as well and the third observation forces <var>t</var> = 0. The two candidate representations differ by opposite amounts on every observed edge. An odd closed walk flips that difference an odd number of times, bringing it back to its negative at the same vertex.</p>
+      <div class="lab" id="odd-walk-lab" hidden>
+        <div class="controls">
+          <label class="control" for="odd-walk-shift">Latent shift <var>t</var> <output id="odd-walk-value" for="odd-walk-shift">2</output>
+            <input id="odd-walk-shift" type="range" min="-4" max="4" step="1" value="2"></label>
+          <fieldset class="mass-options">
+            <legend>Observed graph</legend>
+            <label><input type="radio" name="odd-walk-edges" value="path" checked> Two-edge path</label>
+            <label><input type="radio" name="odd-walk-edges" value="cycle"> Close the triangle</label>
+          </fieldset>
+        </div>
+        <div class="odd-walk-graph" aria-hidden="true">
+          <span class="odd-walk-node">A <b id="odd-walk-a">4</b></span>
+          <span class="odd-walk-edge">7</span>
+          <span class="odd-walk-node">B <b id="odd-walk-b">3</b></span>
+          <span class="odd-walk-edge">13</span>
+          <span class="odd-walk-node">C <b id="odd-walk-c">10</b></span>
+          <div id="odd-walk-closure" class="odd-walk-closure" hidden>A + C = <b id="odd-walk-ac">14</b></div>
+        </div>
+        <p class="choice" id="odd-walk-result" role="status">Values A 4, B 3, C 10. Both observed sums are preserved.</p>
+      </div>
+      <p>The Lean proof covers any odd closed walk over a field where two has an inverse. In the real-valued case with an error at most ε per observed edge, a closed walk of length <var>L</var> bounds the starting uncertainty by <var>L</var>ε/2. Walking <var>d</var> more edges adds at most <var>d</var>ε. The modular training comparison separately measures how early examples change learning. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/modular_odd_walk_lean">Checked proof and worked error bounds</a>.</p>
+    </section>
     <section id="adamw-coordinates">
       <h2>Do equivalent parameters train the same way?</h2>
       <p>Take a scalar read <var>x</var><var>y</var> with both parameters initially 1. Replace them by <var>a</var> and 1/<var>a</var> for positive <var>a</var>. The starting read stays 1. In a first AdamW update with positive gradients, zero stabilizer, and no weight decay, normalization gives the same native displacement η in both coordinates. At η = ⅛ the original read becomes (1 − ⅛)² = 49/64. With <var>a</var> = 4 the native update gives (4 − ⅛)(¼ − ⅛) = 31/64.</p>
@@ -158,6 +185,7 @@
       <a href="#support-lab">Support routing lab</a>
       <a href="#support-rank">Directions of the support read</a>
       <a href="#span-alignment">Alignment with the correction</a>
+      <a href="#additive-observations">Pairwise observations</a>
       <a href="#adamw-coordinates">Equivalent parameter scales</a>
       <a href="#corpus-perplexity">Quality after compression</a>
       <a href="#measured-supports">Measured support ablations</a>

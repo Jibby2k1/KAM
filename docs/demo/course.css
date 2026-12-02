@@ -192,3 +192,9 @@ footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line);
 .rank-key { fill: var(--ink); font: 600 13px system-ui, sans-serif; }
 #rank-edge { stroke: var(--link); stroke-width: 4; stroke-linecap: round; }
 #rank-read { fill: var(--link); stroke: var(--page); stroke-width: 2.5; }
+
+.odd-walk-graph { display: grid; grid-template-columns: max-content 1fr max-content 1fr max-content; align-items: center; max-width: 27rem; margin: 1.1rem auto 0; }
+.odd-walk-node { padding: .35rem .65rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--page); }
+.odd-walk-node b, .odd-walk-edge, .odd-walk-closure { font-variant-numeric: tabular-nums; }
+.odd-walk-edge { text-align: center; border-bottom: 2px solid var(--link); color: var(--muted); font-size: .85rem; }
+.odd-walk-closure { grid-column: 1/-1; margin: .35rem 1.25rem 0; text-align: center; border: 2px solid var(--link); border-top: 0; border-radius: 0 0 .5rem .5rem; font-size: .85rem; }

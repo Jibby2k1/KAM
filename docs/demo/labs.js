@@ -886,3 +886,35 @@ if (document.getElementById('outline')) {
   const chapter = oldLinks[location.hash];
   if (chapter) location.replace(chapter);
 }
+
+function initOddWalk(lab) {
+  const slider = lab.querySelector('#odd-walk-shift');
+  const output = lab.querySelector('#odd-walk-value');
+  const options = [...lab.querySelectorAll('input[name="odd-walk-edges"]')];
+  const values = ['a', 'b', 'c'].map(id => lab.querySelector(`#odd-walk-${id}`));
+  const edge = lab.querySelector('#odd-walk-closure');
+  const edgeValue = lab.querySelector('#odd-walk-ac');
+  const status = lab.querySelector('#odd-walk-result');
+
+  function render() {
+    const shift = Number(slider.value);
+    const [a, b, c] = [2 + shift, 5 - shift, 8 + shift];
+    const closed = options.some(option => option.value === 'cycle' && option.checked);
+    [a, b, c].forEach((value, index) => { values[index].textContent = value; });
+    output.textContent = shift;
+    edge.hidden = !closed;
+    edgeValue.textContent = a + c;
+    const observation = closed
+      ? `A plus C is ${a + c}. ${shift === 0 ? 'All three sums agree.' : 'The observed sum is 10.'}`
+      : 'A plus B is 7 and B plus C is 13. Both observed sums agree.';
+    status.textContent = `Values A ${a}, B ${b}, C ${c}. ${observation}`;
+  }
+
+  slider.addEventListener('input', render);
+  options.forEach(option => option.addEventListener('change', render));
+  render();
+  lab.hidden = false;
+}
+
+const oddWalkLab = document.getElementById('odd-walk-lab');
+if (oddWalkLab) initOddWalk(oddWalkLab);
