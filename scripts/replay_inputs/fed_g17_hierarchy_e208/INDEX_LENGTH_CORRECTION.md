@@ -1,0 +1,5 @@
+# E208 · Index length validation at end of bounded stream
+
+The first GET returned HTTP 200 on the exact index URL, unchanged XLSX MIME and Last-Modified, and identity encoding. It omitted Content-Length, which had been present on the preceding HEAD. The application stopped before reading any workbook bytes. Structure GET was unattempted. Keep the original HEAD and no-body abort byte receipts. [First GET intake](private-input/streamed-intake.json)
+
+In one authorized reattempt, check the exact index MIME, origin and original Last-Modified before reading. A present positive GET Content-Length must equal the admitted HEAD size, 509,235 bytes. If GET omits Content-Length, require exactly 509,235 actual bytes after bounded streaming. Maintain the original per-file and cumulative byte caps and abort with no additional attempt on any contradiction, source denial, size disagreement or invalid workbook. The first request consumed zero body bytes. Existing structure rule and all phase, address, title and metadata qualification gates stay fixed.

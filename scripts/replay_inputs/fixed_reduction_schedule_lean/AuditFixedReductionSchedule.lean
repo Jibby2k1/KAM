@@ -1,0 +1,11 @@
+import FixedReductionSchedule
+
+#print axioms KAM.FixedReductionSchedule.eval_congr_on_inputs
+#print axioms KAM.FixedReductionSchedule.placed_rows_agree
+#print axioms KAM.FixedReductionSchedule.partition_placement_agrees
+#print axioms KAM.FixedReductionSchedule.exact_partition_sum
+#print axioms KAM.FixedReductionSchedule.exact_tree_sum
+#print axioms KAM.FixedReductionSchedule.positive_tie_rounds_to_even
+#print axioms KAM.FixedReductionSchedule.negative_tie_rounds_to_even
+#print axioms KAM.FixedReductionSchedule.rounded_grouping_differs
+#print axioms KAM.FixedReductionSchedule.rounded_addition_is_not_associative

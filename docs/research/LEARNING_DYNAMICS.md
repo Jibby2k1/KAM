@@ -2902,3 +2902,19 @@ Ten locked Federal Reserve G.17 catalogs share only **23** exact six-digit headi
 ## LD00/LD10-E207 · Hold the CUDA projection arithmetic fixed across widths
 
 Both the separate and fused fixed-order BF16 projections are exact across layouts in all **27** generated comparisons, with one compiled program per feature shape. The fused compact projection takes **90.30–90.45 µs** versus **65.92–65.99 µs** for the original-width stock Q/K/V calls. It takes about **1.48×** as long as compact stock Q/K/V. The hardware opportunity gate misses. Compiled numerical stability within an operator cannot replace agreement with the stock reader. [Fused implementation, fixed-input checks and timings](../../scripts/replay_inputs/lambada_fixed_order_projection/README.md)
+
+## LD04/LD12/LD13-E205 · Check independent narrative book capacity
+
+The publisher Children's Book Test has **five** official test books. The independent IBM BookTest roster remains unauthenticated. Existing title and identifier reservations cover all **100** official PG-19 test books. A separate constructed cloze design on previously unused publisher-train books has an upper bound of **5,816** distinct normalized title values after known exclusions. Its author, narrative genre and edition-family checks still require authenticated publisher metadata. The official catalog transport returned HTTP 503. No book prose was acquired. [Publisher pins, source ceiling and sample-size design](../../scripts/replay_inputs/pg19_native_cloze_source_preflight/README.md)
+
+## LD06/LD12-E208 and E213 · Verify five-digit hierarchy capacity and source identity
+
+The separate five-digit G.17 design gives **26** development rows across **10** parent families and **16** held across **7** after reservations. The official Census workbook route stops on metadata binding before any taxonomy bytes. The separately registered official manual PDF admits its announced **7.69 MB** size, then returns a different Last-Modified validator on GET. The verifier reads zero bytes. Transport evidence leaves the actual content identity and native alias qualification open. [Five-digit capacity and workbook stops](../../scripts/replay_inputs/fed_g17_hierarchy_e208/README.md) · [Separate official manual decision](../../scripts/replay_inputs/fed_g17_manual_transport_stop/README.md)
+
+## LD00/LD10-E211 · Replicate fixed-order projection on L4
+
+The independent L4 replay verifies both fixed-order implementations in all **27** layout comparisons. Compact fused Q/K/V takes **480.77–493.76 µs** versus **315.14–323.14 µs** for original-width stock. The isolated speed opportunity remains closed on both devices. The L4-specific guard passes at **15.28 GiB**. This tests generated layer-0 projection and holds software versions fixed across the two devices. [L4 replay, timing and exact output controls](../../scripts/replay_inputs/lambada_fixed_order_projection_l4/README.md)
+
+## LD00/LD10-E049 · Verify arithmetic order as a separate premise
+
+A fixed reduction tree gives equal outputs for two placements when the leaf inputs match, even with nonassociative arithmetic. A second theorem gives the same condition through a fixed list of partitions and a deterministic final reduction. Exact additive arithmetic gives the familiar flattened sum. An independent nearest-even rounding witness returns **0** or **1** for two parenthesizations of **256, 1, −256**. CUDA evidence still needs to verify the observed operator, layout and timing. [Nine checked statements and 7,203 integer controls](../../scripts/replay_inputs/fixed_reduction_schedule_lean/README.md)
