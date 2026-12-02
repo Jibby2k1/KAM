@@ -3439,3 +3439,7 @@ All four prospective 16-state OpenStreetMap windows qualify on the documented fo
 ## LD04/LD05/LD13-E346 · Transfer native continuation and order tests to PIQA
 
 The seven matched frozen readers cover all 1,838 author validation questions at the referenced character-normalized metric. KAM leads dot by **+0.15 [−0.69, +0.96] points**. The matched goal-visibility interaction is **−0.51 [−1.66, +0.65] points**. A separate explicit A/B prompt gives **+22.76 [20.90, 24.67]** points for KAM versus dot when each order has to be correct, with **+0.05 [−0.64, +0.75]** after pooling the two margins. Both results replicate the separation of pooled quality and order consistency on QuaRTz. The untouched reader is slightly ahead of KAM in the strict-order comparison. [Standard scores, paired controls, and HPG provenance](../../scripts/replay_inputs/piqa_matched_development/README.md)
+
+## LD06/LD12-E351 · Count natural changed and stable map revisions
+
+The full capture verifies 64 archived diffs and 170,494 node-version rows. The narrow amenity locator admits 40 candidate nodes in five dependence families. None yields an eligible family edge under the fixed changed-versus-stable matching rules, so the exact maximum is zero. The four short windows support a source-capacity conclusion and no model benchmark. [Independent parsers, counts and exact matching replay](../../scripts/replay_inputs/osm_revision_source_capacity/README.md)
