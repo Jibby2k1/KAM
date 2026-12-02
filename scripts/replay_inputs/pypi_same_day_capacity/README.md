@@ -1,0 +1,5 @@
+# E396 · Candidate capacity for testing within-day cutoffs
+
+The calendar-day baseline tied exact timestamp routing on E390's native cases. The separate capacity audit searches for same-day changes with four exact, ordered wheel and source-distribution witnesses, leaving E390's matched event neighborhoods untouched. The strictly disjoint project arms have only one and two available whole projects, short of four each. The wider event-disjoint census retains 15 and 11 stable transitions and zero usable same-day semantic changes after exclusions. No matched same-day pairs qualify.
+
+The busiest retained days contain three and six active cards under the registered census. Both counts fit inside the previous eight-card budget. A generated test exercises genuine same-day crowding above eight and separates timestamp resolution from source scarcity. The native score and fit stages remained closed. [Prospective capacity check](stage-v1/PROSPECTIVE_E396.md) · [Verified counts](capacity.safe.json) · [Previous native comparison](../pypi_typed_temporal/README.md)

@@ -1,0 +1,86 @@
+{
+  "acquisition": {
+    "accepted_encodings": [
+      "identity"
+    ],
+    "credentials": false,
+    "follow_redirects": false,
+    "max_attempts": 1,
+    "max_body_bytes": 1613806,
+    "max_header_bytes": 32768,
+    "method": "GET"
+  },
+  "author_commit": "252a59674b564721120e9423f4a97c1397830684",
+  "author_readme": {
+    "bytes": 3739,
+    "git_blob_sha1": "f8972d5f18e25b9a39cff558835bdd418a84ab63",
+    "path": "README.md"
+  },
+  "author_repository": "google-research-datasets/TimeDial",
+  "author_tree_metadata_url": "https://api.github.com/repos/google-research-datasets/TimeDial/git/trees/252a59674b564721120e9423f4a97c1397830684",
+  "license": {
+    "author_statement": "https://github.com/google-research-datasets/TimeDial/blob/252a59674b564721120e9423f4a97c1397830684/README.md#license",
+    "dataset_spdx": "CC-BY-NC-SA-4.0",
+    "legal_code": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en"
+  },
+  "prior_benchmarks_sha256": "dc58f2e09acaccdcd7eca0aab70da79d5a4fa395919ae6a02661df6c10ca8423",
+  "runner": {
+    "batch": 8,
+    "checkpoint_registry_sha256": "379f892c81f8141e230b9e8776c1a49478267e32a3de9a656c9ef4e04f126d52",
+    "checkpoints": [
+      "0-untouched-pretrained",
+      "731201-lower_lr_kl05-kam",
+      "731201-lower_lr_kl05-dot",
+      "731211-lower_lr_kl05-kam",
+      "731211-lower_lr_kl05-dot",
+      "731221-lower_lr_kl05-kam",
+      "731221-lower_lr_kl05-dot"
+    ],
+    "e334_manifest_sha256": "bd2d0ab7022e6f76a0ff66078c67fd6ec04e0f138cb508dad26076d959988c8a",
+    "e346_manifest_sha256": "63630fddd23451fc0627464ad5bb3f5ab89bd7ce626cdc6bfbb72b0ade0567d3",
+    "e350_manifest_sha256": "69910dce121a6de9df904643cb5195c6f62a417aadbc00fa5182861259664caa",
+    "letter_token_ids": [
+      362,
+      426,
+      356,
+      423
+    ],
+    "mode_order": [
+      "full-native",
+      "full-mirror",
+      "hide-native",
+      "hide-mirror"
+    ],
+    "vocab": 128256,
+    "widths": [
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "source": {
+    "bytes": 1613806,
+    "documented_extra_single_positive": 342,
+    "file": "test.json",
+    "git_blob_sha1": "2684bce1aa5e53da1cc1879079e2b5c946ac7d04",
+    "mode": "100644",
+    "paper_questions": 1104,
+    "role": "official-test-challenge",
+    "total_objects": 1446,
+    "url": "https://raw.githubusercontent.com/google-research-datasets/TimeDial/252a59674b564721120e9423f4a97c1397830684/test.json"
+  },
+  "study": "kam-e389-timedial-native-challenge-v1",
+  "tokenizer": {
+    "files": {
+      "config.json": "2430cee764b6530ff8673cf9ba8561e1d5a33152d503cd0de909ff5718261441",
+      "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+      "tokenizer.json": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+      "tokenizer_config.json": "f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94"
+    },
+    "package": "tokenizers",
+    "version": "0.22.2"
+  }
+}

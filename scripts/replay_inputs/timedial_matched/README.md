@@ -1,0 +1,15 @@
+# TimeDial temporal dialogue challenge
+
+Matched KAM and dot adapters and untouched Llama 3 8B Instruct score all **1,104 official TimeDial challenge items**. Each question has two correct answers among four. The official 2-best metric requires the predicted pair to contain both of them. The registered first order randomizes the displayed candidate identities per item. A second order rotates them by two positions. Both orders are aligned to the same identities before grading. These runs use the frozen three seed pairs with KL weight 0.5 and perform zero benchmark fitting. [Author paper](https://aclanthology.org/2021.acl-long.549/) · [Original licensed release](https://github.com/google-research-datasets/TimeDial/blob/252a59674b564721120e9423f4a97c1397830684/README.md) · [Frozen source and scoring protocol](source-v2/PROSPECTIVE_E389.md)
+
+| Reader | Full 2-best | Full rotated | Full both orders | Full pooled | Carrier-only 2-best | Full overlap F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untouched | **69.66%** | 73.91% | **60.14%** | 75.27% | **66.21%** | 83.79% |
+| KAM | 69.44% | **73.97%** | 59.45% | **76.24%** | 65.79% | **83.83%** |
+| Dot | 65.01% | 69.50% | 51.27% | 74.12% | 60.48% | 81.25% |
+
+With the surrounding dialogue visible, KAM exceeds matched dot by **+4.44 points [2.97, 5.95]**, favorable in all three paired seeds and clearing the registered +2 point practical gate. Strict both-order and pooled differences are +8.18 [6.56, 9.81] and +2.11 [0.99, 3.28] points. Untouched Llama is slightly ahead of KAM under the primary and both-order metrics. The KAM–dot advantage grows to +5.31 points when only the masked carrier turn is shown. The full-minus-carrier interaction is **−0.88 [−2.88, +1.09] points** and misses the positive dialogue-use criterion. The 20,000 paired resamples treat the 936 source-proxy components as sampling units conditional on the fixed checkpoint seeds.
+
+![TimeDial full and carrier-only two-best accuracy and paired KAM-minus-dot intervals. KAM leads adapted dot both with and without dialogue. The gain from dialogue is uncertain.](../../../docs/demo/media/timedial-results.png)
+
+The original test file also contains 342 documented extras with one valid answer, outside the author challenge denominator. The v1 projector stopped on blank dialogue entries before creating an output. The v2 serialization preserves those author strings in full dialogue and retains every eligible question. The source body, blinded token rows, answer key and model scores remain in private study custody. All seven RTX PRO 6000 readers and the dependent prediction-only CPU seal passed on HPG under 53829642 and 53829643. The generated projection control had zero score difference in every reader. Two owner-local grading replays produced identical aggregate bytes. [Serialization note](source-v2/SOURCE_ABI_ADDENDUM_E389.md) · [Prediction qualification](qualification-v1.safe.json) · [Aggregate scores and uncertainty](grade-v1.safe.json) · [Scoring replay](grade-v1/HANDOFF_GRADE_E389.md)

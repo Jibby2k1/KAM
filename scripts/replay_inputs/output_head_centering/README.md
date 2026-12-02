@@ -1,0 +1,7 @@
+# E397 · Center an auxiliary gradient while preserving the model's forward pass
+
+For a linear head with per-row hidden states and output cotangents, the output-weight gradient is a sum of outer products. Replacing each hidden state by its deviation from the current batch mean removes the contribution of that shared hidden direction. The generated matched study splits the actual auxiliary head and verifies exact stock AdamW clones alongside a norm-and-chord matched sham.
+
+In both architectures, all 40 states have native head factor cosine at or below −0.95. The decomposed common head component reproduces all 40. The centered components meet that threshold in zero states, with mean cosine **−0.0497** in K4 and **−0.0478** in widened dot. The joint common-component norm averages **99.26%** and **99.27%** of native head norm, respectively. Removing it leaves a small candidate almost everywhere.
+
+Only two of 40 states qualify per architecture. The other 38 require more than the registered scale range to norm-match the centered head. The study supplies an observed common-component mechanism and misses the one-step intervention eligibility gate. It makes no prediction about sustained training or native transfer. [Frozen protocol](stage-v1/PROSPECTIVE_E397.md) · [K4 result](K4-adaptive.safe.json) · [Widened-dot result](T1-adaptive.safe.json) · [Previous parameter-block localization](../encoder_pullback_spectrum/README.md) · [Lean mean decomposition](../head_centering_lean/README.md)

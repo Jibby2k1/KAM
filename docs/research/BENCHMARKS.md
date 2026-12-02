@@ -157,6 +157,19 @@ The separate six-layout score replay stops early on **87.05%** of 7,777 held rea
 
 KAM scores **81.21%**, dot **81.44%**, and untouched Llama **81.13%** on all 3,270 author development questions. The paired full-context difference is **−0.22 [−0.62, +0.17] points**. Adding the supplied passage above the title improves every reader. The paired KAM–dot difference in that passage gain is **−0.88 [−1.62, −0.12] points**. Full-context NLL is **0.5471, 0.5252 and 0.5960 nats** respectively, with AUROC near 0.93 across models. [Grouped intervals and full classification metrics](../../scripts/replay_inputs/boolq_matched_development/README.md)
 
+### TimeDial official temporal dialogue challenge
+
+All 1,104 challenge items have two correct choices out of four. The seven matched frozen Llama readers use the same four score-token IDs in independently checked full and carrier-only prompts.
+
+| 2-best accuracy | Untouched | KAM | Dot |
+| --- | ---: | ---: | ---: |
+| Full dialogue, first randomized order | 69.66% | 69.44% | 65.01% |
+| Full dialogue, both orders correct | 60.14% | 59.45% | 51.27% |
+| Full dialogue, pool the two orders | 75.27% | 76.24% | 74.12% |
+| Carrier turn only, first order | 66.21% | 65.79% | 60.48% |
+
+KAM minus dot is **+4.44 points [2.97, 5.95]** on the author metric with all three seeds favorable. The KAM-minus-dot difference in benefit from revealing the dialogue is **−0.88 [−2.88, +1.09] points**. The matched accuracy gate passes and the context-use gate misses. [Results, figure and replay](../../scripts/replay_inputs/timedial_matched/README.md)
+
 ### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)

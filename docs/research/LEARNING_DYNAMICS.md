@@ -3575,3 +3575,15 @@ At an equal eight-card budget, typed upload time and calendar recency tie at 52/
 ## LD00/LD13-E384 · Time adaptive DREAM scoring on the actual GPU
 
 The RTX staged path saves 40.14% in paired median ready-window wall time and misses exact archived and same-window numeric fidelity. The baseline grouping itself changes archived logits on 333 of 85,680 triplets while preserving all full pooled winners. [Timing and reproduction](../../scripts/replay_inputs/dream_staged_serving/README.md)
+
+## LD04/LD12/LD13-E389 · Compare temporal dialogue on the native author metric
+
+Across all 1,104 original TimeDial challenge items, KAM achieves 69.44% exact top-two recovery, compared with 65.01% for dot and 69.66% for untouched Llama. The paired KAM–dot difference is +4.44 [2.97, 5.95] points with three favorable seeds and clears the practical gate. The visibility interaction is −0.88 [−2.88, +1.09] points and misses. [Matched metric and plot](../../scripts/replay_inputs/timedial_matched/README.md)
+
+## LD06/LD12-E396 · Check capacity for a same-day timestamp benchmark
+
+Excluding the E390 matched event neighborhoods leaves zero same-day changes and 15/11 stable commissioning/replication transitions. Native day occupancy peaks at three/six cards, below eight, and the fixed replication gate stops. [Capacity and generated control](../../scripts/replay_inputs/pypi_same_day_capacity/README.md)
+
+## LD07/LD10-E397 · Test output-head centering at matched gradient size
+
+The shared mean-head component explains the severe pair opposition in this generated panel. Centered factor heads average cosine around −0.05, versus −0.994 for the native heads. Matching the native auxiliary gradient norm is out of range in 38/40 states per architecture, so the one-step method does not clear its eligibility gate. [Exact clone and head decomposition](../../scripts/replay_inputs/output_head_centering/README.md)

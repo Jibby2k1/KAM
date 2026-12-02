@@ -1,0 +1,15 @@
+import HeadCentering
+
+#print axioms KAM.HeadCentering.contraction_split
+#print axioms KAM.HeadCentering.centered_shift_invariant
+#print axioms KAM.HeadCentering.centered_equals_raw_iff
+#print axioms KAM.HeadCentering.affine_coordinates_preserve_logits
+#print axioms KAM.HeadCentering.tied_intercept_preserves_bias_free_logits
+#print axioms KAM.HeadCentering.gradient_pairing_in_affine_coordinates
+#print axioms KAM.HeadCentering.weighted_affine_head
+#print axioms KAM.HeadCentering.fixed_intercept_centered_derivative
+#print axioms KAM.HeadCentering.tied_intercept_raw_derivative
+#print axioms KAM.HeadCentering.fixed_intercept_bias_free_displacement
+#print axioms KAM.HeadCentering.fixed_intercept_differs_iff
+#print axioms KAM.HeadCentering.true_mean_components_can_align
+#print axioms KAM.HeadCentering.centered_proxy_can_break_exact_cancellation
