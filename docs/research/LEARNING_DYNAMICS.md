@@ -3559,3 +3559,19 @@ Lean 4.23 verifies 25 statements covering the two-constraint projection, unique 
 ## LD06/LD12-E387/E388 · Confirm two independent temporal source cohorts
 
 The original PyPI cutoff census reproduced in all nine admitted projects. The independent prime cohort used disjoint projects and anchor years, with 13 matched changed/stable pairs across seven projects, two topical strata and 2023–25. Its cutoff prefixes and complete capacity census also reproduced in all nine admitted projects. Each first pass left one capped response outside the census. Source feasibility is established for the registered retained-upload clock, so a frozen owner-local evaluation can now measure temporal retrieval. [Methods and evidence](../../scripts/replay_inputs/pypi_retained_python_requirement/README.md)
+
+## LD04/LD05-E377 · Test the frozen readout on new pair combinations
+
+The complete learned address and learned native-value read gates miss on the sealed generated split. The frozen bilinear probe, stock rank, query-only and mismatch each solve zero of 5,760 complete contexts. Delivering the correct address to the existing value read gives 5,697/5,760 (98.91%), versus zero for the sham. The second-block exact-collision ceiling stays much higher than the measured row accuracy. [Final methods and counts](../../scripts/replay_inputs/frozen_alias_address/README.md)
+
+## LD07/LD10-E391/E392/E393 · Localize the gradient opposition
+
+Both models reproduce near-antiparallel encoder factor gradients despite moderate raw cosines in 35/40 independent states. Removing the observed radial component releases zero. Lean verifies a restricted-span norm condition sufficient for separation and exact counterexamples without it. A new two-tape, five-seed probe finds the effect already at initialization with >93% mean output-head factor energy, then finds only three opposed seeds of five per tape and architecture at age 96. [Signed gradient results](../../scripts/replay_inputs/factor_gradient_alignment/README.md) · [Spectrum and age](../../scripts/replay_inputs/encoder_pullback_spectrum/README.md) · [Lean](../../scripts/replay_inputs/pullback_angle_lean/README.md)
+
+## LD06/LD12-E390 · Match temporal routes on confirmed PyPI cohorts
+
+At an equal eight-card budget, typed upload time and calendar recency tie at 52/52 native final endpoints. BM25 recovers 40/52, with a +23.21 point project-equal typed–BM25 difference. Missing-clock controls expose a separate expected benefit of explicit time typing. [Held temporal routing](../../scripts/replay_inputs/pypi_typed_temporal/README.md)
+
+## LD00/LD13-E384 · Time adaptive DREAM scoring on the actual GPU
+
+The RTX staged path saves 40.14% in paired median ready-window wall time and misses exact archived and same-window numeric fidelity. The baseline grouping itself changes archived logits on 333 of 85,680 triplets while preserving all full pooled winners. [Timing and reproduction](../../scripts/replay_inputs/dream_staged_serving/README.md)

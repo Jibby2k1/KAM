@@ -1160,3 +1160,9 @@ On 384 fresh generated first-alias contexts, supplying the true address for the 
 ## Retained file-clock temporal benchmark feasibility
 
 The PyPI Simple Index census qualified two disjoint source cohorts. Commissioning retained **980 releases and 13 matched pairs across eight projects** from 2020–22. Independent replication retained **406 releases and 13 matched pairs across seven projects** from 2023–25. Both rereads reproduced all nine admitted cutoff prefixes and their complete capacity decisions. This is benchmark construction evidence based on retained unyanked artifact uploads. [Methods and four receipts](../../scripts/replay_inputs/pypi_retained_python_requirement/README.md)
+
+## Exactness and external validity updates
+
+On the frozen DREAM six-layout workload, physical staged scoring reduces paired median ready-window wall time by **40.14%** on RTX PRO 6000. The exact score-and-action gate misses. The new six-layout batches preserve pooled winners but drift in 333 archived triplets. The result gives a measured serving tradeoff with the full quality scope explicit. [Physical clock and fidelity table](../../scripts/replay_inputs/dream_staged_serving/README.md)
+
+In an independently confirmed temporal PyPI cohort, typed time and calendar recency each recover **52/52** endpoints and **13/13** matched pairs. BM25 recovers **40/52** and **5/13**. The shared-budget project-equal typed–BM25 difference is **+23.21 [12.50, 33.93] points** across seven projects. The missing-clock advantage is a separate generated check. [Temporal comparison](../../scripts/replay_inputs/pypi_typed_temporal/README.md)
