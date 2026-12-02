@@ -3189,3 +3189,11 @@ On a uniform grid with common endpoint phase, the normalized signed secant has m
 ## LD04/LD12/LD13-E281 · Check independent proof-and-distractor capacity on EntailmentBank
 
 The official Task 2 test contains **77** strict two-premise rows with two named distractors. Shared publisher IDs, exact questions, hypotheses or full gold sets leave **66** test-only eligible components. Adding any shared gold leaf leaves **28**, and including every shown context fact connects all **1,840** rows. The prespecified full-context gate leaves **0/24** and stops. The supplied question-and-answer hypotheses measure proof composition. Archive-specific license remains unresolved. [Source provenance, narrower sensitivity and independent replay](../../scripts/replay_inputs/entailmentbank_source_audit/README.md)
+
+## LD04/LD12/LD13-E270 · Qualify SciQ source capacity for matched natural clues
+
+The original publisher validation and test roles each retain **1,000** questions for ordinary four-choice scoring. With anonymous options, an exact token-geometry and lexical-overlap matcher qualifies **463 / 482** independent validation/test components with distinct donor components, above **48 / 96**. An exact-reject shortcut reproduces the complete aggregate byte for byte. The conventional benchmark stays intact and the structural match goes to a separately blinded development review. [Role custody and reproducible counts](../../scripts/replay_inputs/sciq_source_capacity/README.md)
+
+## LD04/LD12-E283 · Audit native SciTail entailment and neutral premise pairs
+
+The official **27,026** rows yield **25** test-exclusive components with **31** strict premise pairs under the fixed length and lexical-overlap conditions. Internal source capacity passes the 24-component floor. Excluding all publisher-marked SciQ ancestry leaves **10** components and **12** pairs, below the same threshold for an independent science replication. The supplied hypothesis includes its original answer. [Exact source lineage, publisher label joins and replay](../../scripts/replay_inputs/scitail_source_capacity/README.md)

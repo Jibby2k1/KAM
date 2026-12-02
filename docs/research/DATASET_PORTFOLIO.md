@@ -37,6 +37,10 @@ Use three complementary evaluation regimes. Frozen natural evidence tests measur
 
 ## Additional datasets to screen
 
+- **SciQ** provides four-choice science questions with explanatory passages. All 1,000 validation and 1,000 test questions remain in the ordinary task. A separate exact-geometry audit finds **463 / 482** validation/test clue-and-distractor pairs with disjoint components and unique donors. Interpretation awaits blinded semantic qualification. [Original split, exact scope and audited options](../../scripts/replay_inputs/sciq_source_capacity/README.md)
+
+- **SciTail** pairs a supplied science claim with retrieved entailment and neutral premises. The strict length and lexical-overlap control leaves **25** test-exclusive components across the complete release and **10** after excluding publisher-marked SciQ ancestry. The test capacity is too small for a 24-component check independent of SciQ. [Original paired capacity and provenance](../../scripts/replay_inputs/scitail_source_capacity/README.md)
+
 - **EntailmentBank Task 2** supplies annotated science proofs and publisher distractors. The official test has 77 suitable two-premise rows, which fall into a component shared by all 1,840 role rows when any displayed fact induces a linkage. The design yields zero independent held components under that rule. Archive-specific license terms remain unresolved. [Independent source audit and exact counts](../../scripts/replay_inputs/entailmentbank_source_audit/README.md)
 
 - **GUM basic dependencies** provide human-checked syntactic active and by-passive roles in a document roster disjoint from the eRST pilot. The exact same-genre natural capacity is eight, below the required twelve. A separate scoped synthesis study requires independent publisher-witnessed passive morphology and finds zero admitted source clauses. [Native and license audit](../../scripts/replay_inputs/english_voice_source/README.md) · [Controlled transformation checks](../../scripts/replay_inputs/english_voice_controlled_source/README.md)
