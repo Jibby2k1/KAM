@@ -411,6 +411,13 @@
         <a href="media/quartz-layout.png"><img src="media/quartz-layout.png" width="2170" height="927" loading="lazy" alt="QuaRTz pooled accuracy is about 83 percent for all three readers. Requiring both orders independently correct gives 72.40 percent for KAM and 57.20 percent for dot. A 15.80-point reduction in order-related losses offsets KAM's 0.61-point lower pooled accuracy."></a>
         <figcaption>The paired intervals use 41 publisher groups and the three fixed checkpoint pairs. This replay explains the recorded gaps under the original tie rule. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/quartz_choice_order_diagnostic">Exact arithmetic and classwise scores</a></figcaption>
       </figure>
+      <h3 id="piqa-goal-and-order">Score a solution, then score its letter</h3>
+      <p>Suppose a ten-character solution has summed log likelihood −6 and a twenty-character solution has −8. The raw sum favors the shorter solution. Dividing by the original character counts yields −0.60 and −0.40, so PIQA’s character-normalized score favors the longer solution.</p>
+      <p>On 1,838 author validation questions, the physical goal adds around eight points for each reader when scoring the two solutions separately. KAM and dot achieve 79.27% and 79.13% with the goal supplied. In a separate prompt, ask for a letter with both solutions visible. Combining the two answer orders gives about 85% for all three readers. Requiring both presentations to be correct gives 60.34% for KAM, 37.58% for dot, and 62.24% for untouched Llama.</p>
+      <figure>
+        <a href="media/piqa-goal-and-order.png"><img src="media/piqa-goal-and-order.png" width="2205" height="997" loading="lazy" alt="Supplying the goal brings all three readers from about 71 percent to about 79 percent. KAM minus dot is 0.15 points for standard continuations, 0.05 when two letter views are pooled, and 22.76 when both letter views must be correct. The first two intervals include zero."></a>
+        <figcaption>Character normalization changes how continuation scores are compared. Swapping letters tests whether a choice follows the solution across presentations. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/piqa_matched_development">Complete scores, paired intervals and reader checks</a></figcaption>
+      </figure>
       <h3 id="drop-answer-wording">Change the requested answer on the same passage</h3>
       <p>On 128 fresh scalar DROP questions, an instruction to give a short answer yielded zero exact matches for untouched Llama. Asking for a number only yielded 63 of 128. The two cutoffs read the same greedy generation from each prompt, so the longer limit has the same first 32 tokens.</p>
       <table>
@@ -734,6 +741,7 @@
       <a href="#ropes-paired-scores">Score open answers</a>
       <a href="#ropes-field-visibility">Hide evidence fields</a>
       <a href="#quartz-choice-order">Swap answer choices</a>
+      <a href="#piqa-goal-and-order">Score solutions and letters</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#factor-fit">Compare two factor readouts</a>
