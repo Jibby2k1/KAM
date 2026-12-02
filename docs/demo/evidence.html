@@ -212,6 +212,8 @@
         </tbody>
       </table>
       <p>A learned score reduced the slot effect in frozen Llama states. It still missed the two-pass quality margin on both corpora. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/AnswerOrder.lean">Lean statement</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ONE_PASS_BINDING_READOUT.md#locked-held-out-results">Locked held-out comparison</a></p>
+      <h3>Check pooled accuracy and independent choices</h3>
+      <p>On 384 GAP examples, two names are marked in a passage. The reader chooses which name a pronoun refers to. Swapping the choice labels keeps the passage fixed. KAM and dot score 78.82% and 78.30% after combining the two answer orders. Requiring each order to give the correct answer independently changes the scores to 48.18% and 29.34%. Untouched Llama scores 80.47% pooled and 54.43% independently. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/gap_matched_annotated_reader">Matched checkpoints, pronoun strata and scoring details</a></p>
     </section>
     <section id="route-certificate">
       <h2>When is one route enough?</h2>

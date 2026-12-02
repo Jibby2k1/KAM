@@ -45,6 +45,20 @@ On a fresh **256**-passage cohort, keep the earlier exact word and the same six-
 
 Reusing those 256 passages for a crossover, the same six **real tokens** score **23.05%** in the sham slots and **65.63%** in their original slots for untouched Llama. The `real content × real slots` word-loss interaction is **1.39007 [1.09272, 1.69970]** nats with the actual center. Absolute scores for both center states and all three model families are available. This estimates position and content effects within the reused cohort. [Crossed scores, source-capacity stop and exact original-row replay](../../scripts/replay_inputs/lambada_neighbor_crossover/README.md)
 
+### Annotated-candidate coreference on GAP
+
+On **384** held publisher test snippets, the reader chooses between the two supplied candidate mentions. Pooled accuracy combines the two mirrored letter margins. Both-order exact requires two correct individual choices.
+
+| Metric | Untouched Llama | Matched KAM | Matched dot |
+| --- | ---: | ---: | ---: |
+| Full pooled exact ↑ | 80.47% | 78.82% | 78.30% |
+| Full pooled positive-pair F1 ↑ | 80.47% | 79.27% | 78.95% |
+| Full pooled binary NLL ↓ | 0.43552 | 0.44380 | 0.47438 |
+| Full both-order exact ↑ | 54.43% | 48.18% | 29.34% |
+| Anchor-window pooled exact ↑ | 71.88% | 72.66% | 72.14% |
+
+Full pooled accuracy KAM minus dot is **+0.52 [−1.30, +2.52]** points and binary NLL is **−0.03058 [−0.04403, −0.01665]**. Untouched full versus the fixed anchor window gains **8.59 [4.17, 13.28]** accuracy points. Nearest mention scores **51.30%**. This is marked-candidate selection on publisher examples. GAP's mention-detection task has a different input contract. [Three paired seeds, pronoun strata and exact source scope](../../scripts/replay_inputs/gap_matched_annotated_reader/README.md)
+
 ### Held-out token loss during native adapter refits
 
 These later-stream diagnostics use 12 disjoint 512-token evaluation windows per domain and 128 suffix labels per window. The published full-test metrics above use their own document boundaries and scoring rules. Both fitted readers improved at identical exposure on the diagnostic streams. Perplexity below is the exponential of mean target loss. [Three seeds, natural adapter trajectories, and paired token loss](LEARNING_DYNAMICS.md#held-out-llama-acquisition)

@@ -2858,3 +2858,23 @@ For fixed finite logits and two additive cue increments, the gold logit cancels 
 ## LD00/LD10-E196 · Replicate projection arithmetic on an independent GPU family
 
 On L4, the same width-only change alters **1,116,567 / 3,815,424** stock BF16 K coordinates. All fixed-width controls and both FP32 lanes remain exact. Stock Q also changes on L4, whereas it was exact on RTX PRO 6000. The fixed generated cases, model, operators and software versions are shared. Median isolated compact K time on L4 is **27.39–29.82 µs** for stock BF16 and **138.94–150.66 µs** for precast FP32 before rounding. The first submission stops at the inherited RTX-only device check. The second accepts the exact L4 name and preserves model and software identity checks. It completes in **0:56** within the L4-specific envelope. [Cross-device counts, timing, runtime amendment and replay](../../scripts/replay_inputs/lambada_projection_cross_device/README.md)
+
+## LD04/LD05/LD13-E191 · Test the annotated referent across both choice orders
+
+The untouched development reader scores **85.42%** pooled versus nearest-mention **57.29%**, opening the separate held role. On **384** held GAP cases, full pooled exact is **80.47 / 78.82 / 78.30%** for untouched, KAM and dot. Both-order exact is **54.43 / 48.18 / 29.34%**. Full versus the fixed anchor window improves untouched pooled accuracy by **8.59 [4.17, 13.28]** points. KAM pools only **+0.52 [−1.30, +2.52]** points above dot, yet lowers binary NLL by **0.03058** with a paired interval excluding zero. Diagnose margin and answer-slot effects before interpreting the strict-order difference. The candidate mentions and pronoun are supplied. [Protocol, scorecard and independently sealed readout](../../scripts/replay_inputs/gap_matched_annotated_reader/README.md)
+
+## LD06/LD12-E197 · Test chronological reading before releasing held data
+
+On **96** development components with two mirrored orders at each cutoff, untouched Llama recovers **0/96** complete value-and-edition histories and **88/192** pooled joint decisions. All three cutoff-blind controls achieve **96/192** pooled joint. Marginal edition and value accuracy reach **49.48%** and **69.27%**. The typed source succeeds on **192/192** joint decisions. The GPU score seal completes, and separate CPU grading exits with the predetermined competence stop. No held input is rendered. [Archived source, score and fail-closed gate](../../scripts/replay_inputs/fed_g17_reader_development/README.md)
+
+## LD00/LD10-E198 · Restrict BF16 reductions at fixed software and hardware
+
+The default RTX run reproduces the earlier isolated projection counts exactly. Disabling reduced-precision reductions cuts width-only K mismatches **949,533 → 1,419** and V mismatches **2,022,618 → 6,912**. Both still differ in every pair and miss the raw parity gate. Median isolated compact K timing changes by **−0.05% to +0.27%** across the three generated views. The precision flag also changes same-width Q results. An independent whole-model control must compare output fidelity with the stock reader before any serving claim. [Generated comparison, two separate gates and paired timings](../../scripts/replay_inputs/lambada_bf16_reduction_policy/README.md)
+
+## LD09/LD12-E199 · Verify the documented origin of mature Wikipedia articles
+
+The independently pinned editorial index supplies **266** potential title records. All four quarters offer verified age-and-size candidates. The second quarter exhausts all **54** post-prefilter titles and only **5** satisfy the locked corroborated creation rule, below the eventual floor of **6**. Nine other age-and-size candidates have no returned creation event under the registered traversal. The review stops without article bodies or PG-19 access. An alternative must establish its own public-time proxy and identity scope before inspecting content. [Mature frame, binding upper bound and exact replay](../../scripts/replay_inputs/wiki_mature_provenance_stop/README.md)
+
+## LD05/LD10-E048 · Bound nonadditive loss changes and strict choice stability
+
+The change in NLL from a logit residual is the log of the original softmax-weighted mean of the exponentiated gold-centered residual. Lean verifies the minimum and maximum residual envelope, every strict interior value of one two-class bound, the exact strict winner criterion and the factorial decomposition with independent per-view common shifts. The identity permits measuring the normalization contribution using additive counterfactual logits and bounding the remaining contribution. [Thirteen checked statements and exact rational checks](../../scripts/replay_inputs/logit_residual_bounds_lean/README.md)

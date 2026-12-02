@@ -1,0 +1,16 @@
+import LogitResidualBounds
+
+open KAM.LogitResidualBounds
+#print axioms exact_nll_residual
+#print axioms nll_common_shift_invariant
+#print axioms factorial_independent_common_shifts_invariant
+#print axioms centered_factorial_residual_gauge_invariant
+#print axioms gold_centered_nll_envelope
+#print axioms strict_gold_centered_nll_envelope
+#print axioms absolute_nll_residual_bound
+#print axioms strict_winner_iff_pairwise_residual_margin
+#print axioms strict_winner_preserved_under_margin_budget
+#print axioms additive_counterfactual_matches_additive_increments
+#print axioms factorial_contrast_residual_decomposition
+#print axioms factorial_correction_envelope
+#print axioms two_class_envelope_sharp
