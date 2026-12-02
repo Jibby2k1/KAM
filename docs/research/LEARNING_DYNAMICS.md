@@ -3301,3 +3301,11 @@ All **503** exact retained raw versions join one usable action each on the froze
 ## LD01/LD08/LD12-E068 · Establish the minimum affine risk for the balanced cue teacher
 
 At fixed history and scalars, two sign products contribute orthogonal terms to the target. Under the registered fair current cue law the optimal conditional affine prediction is zero and its squared risk is the sum of the two squared product coefficients. Including both product features realizes zero noiseless error. The proof also gives the exact risk when one cue is hidden. Lean verifies **14** statements and the independent rational check covers all 16 sign assignments per full comparison. [Proof, interpretation and replay](../../scripts/replay_inputs/signed_teacher_risk_lean/README.md)
+
+## LD06/LD12-E309 and E069 · Measure retained version lookup and prove the interval certificate
+
+Both exact typed full-bank solvers get **42/42** cutoff answers on 21 development pairs. The latest-publication control gets **41/42** with one interval-overlap abstention. The cutoff-blind and current-version guesses each get **6/42**. At eight rows, BM25 recovers both answers for **5/12 changed** and **7/9 stable** pairs. It misses the changed floor of eight, and held text scoring stays closed. The exact name plus fixed hash comparator reaches **18/21** paired answer presence. The Lean certificate establishes when bounded publication clocks imply the same largest eligible rank, including correlated clocks with attainable marginal bounds. [Development baselines](../../scripts/replay_inputs/cran_cutoff_development/README.md) · [15 checked statements](../../scripts/replay_inputs/temporal_interval_certificate_lean/README.md)
+
+## LD04/LD13-E311 · Gate matched native ROPES context swaps
+
+The original 1,688-question development archive gives **46** same-background, same-question opposite-answer pairs. Eight pairs across two exact source components survive exclusions, and none meets the fixed answer-echo gate. The same-situation lane yields no native same-question swaps. A **447-question / seven-component** exact-source-clean cohort remains available as a sensitivity for ordinary author EM and word-F1 evaluation. No reader is run for this source audit. [Independent source checks and alternate task scope](../../scripts/replay_inputs/ropes_context_swap_source/README_E311.md)

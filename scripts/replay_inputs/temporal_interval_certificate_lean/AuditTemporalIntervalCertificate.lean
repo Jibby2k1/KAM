@@ -1,0 +1,17 @@
+import TemporalIntervalCertificate
+
+#print axioms KAM.TemporalIntervalCertificate.retained_winner_unique
+#print axioms KAM.TemporalIntervalCertificate.earliest_fits
+#print axioms KAM.TemporalIntervalCertificate.latest_fits
+#print axioms KAM.TemporalIntervalCertificate.robust_rank_from_extrema
+#print axioms KAM.TemporalIntervalCertificate.robust_rank_iff_extrema
+#print axioms KAM.TemporalIntervalCertificate.pointwise_rank_certificate
+#print axioms KAM.TemporalIntervalCertificate.robust_absence_iff_earliest
+#print axioms KAM.TemporalIntervalCertificate.different_extrema_forbid_robust_rank
+#print axioms KAM.TemporalIntervalCertificate.eligibility_change_forbids_robust_rank
+#print axioms KAM.TemporalIntervalCertificate.tighten_preserves_robust_rank
+#print axioms KAM.TemporalIntervalCertificate.correlated_rank_iff_pointwise
+#print axioms KAM.TemporalIntervalCertificate.shared_offset_iff_extrema
+#print axioms KAM.TemporalIntervalCertificate.changed_pair_forbids_one_fixed_answer
+#print axioms KAM.TemporalIntervalCertificate.winner_rank_nondecreasing
+#print axioms KAM.TemporalIntervalCertificate.later_higher_excludes_cutoff_blind

@@ -4,6 +4,8 @@ This plan advances the matched KAM and dot residual comparison, the natural retr
 
 ## Current evidence and decision
 
+The active learning-dynamics sequence prioritizes isolating the signed teacher representation from prefix fitting, measuring exact optimizer savings across hardware and supervised-row patterns, and adding standard native benchmark scores on independently audited source roles. Exact CRAN typed lookup reproduced the development answers while the BM25 changed-case gate failed. The ROPES fixed-question mechanism also stopped at source qualification and leaves the standard author development evaluation available. [Current learning-dynamics decisions](LD_RESEARCH_DECISIONS.md#december-2-decisions) · [CRAN control results](../../scripts/replay_inputs/cran_cutoff_development/README.md) · [ROPES source gate](../../scripts/replay_inputs/ropes_context_swap_source/README_E311.md)
+
 The pretrained adapter factorial established that KL can recover the untouched model's correct answers while reducing gains on previously missed items. The strength that worked best depended on the backbone. A held-out two-format rule selected KL 4 for SmolLM2 and 0.5 for Llama 3 at a learning rate of 0.00008. On the MATH-500 integer subset, KAM led under one marker on SmolLM2, dot led under that marker on Llama, and the two adapters tied or nearly tied under the alternate marker. The Llama both-marker result also reflected whether the required output appeared. This leaves a direct question about the same frozen checkpoints under a neutral prompt with mathematical equivalence scoring. [Matched factorial](GENERAL_BENCHMARKS_FACTORIAL.md) · [Two-marker evaluation](MATH_KL_TRANSFER.md)
 
 ## 1. Full MATH-500 under one neutral prompt
