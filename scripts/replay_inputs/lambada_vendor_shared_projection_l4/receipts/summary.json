@@ -1,0 +1,323 @@
+{
+  "ancestor_rtx_summary_sha256": "6e32e2c560d994f88dee0da814f5c29326396f4fd816ba145af2f265d71da14f",
+  "e228_protocol_sha256": "f4699b10a1534236d7b0df1fcc5599e2caff9342caa9649dd6d25f67a78de4c9",
+  "exact_replication": true,
+  "frozen_thresholds": {
+    "paired_shared_compact_ratio_to_default_floor": 0.95,
+    "width_only_faster_blocks_minimum": 9,
+    "width_only_paired_median_minimum": 1.1
+  },
+  "identical_cross_device_output_tested": false,
+  "independent_default_comparisons_available": false,
+  "independent_per_device_config_search": true,
+  "inherited_l4_verifier_summary_sha256": "85758f87db9eda73b2cceaaa1378b0a93159f0a80ed017aecb6baf747d100c3d",
+  "kernel_identity_or_serving_claim": false,
+  "l4_checked_receipt": {
+    "candidate_counts": {
+      "both_shape_checks": 14,
+      "both_shape_pointer_launches": 14,
+      "strict_exact": 6,
+      "union": 14
+    },
+    "default_own_rank_one_matrix_pair": {
+      "attempted_launches": 27,
+      "checks_by_layout": [
+        {
+          "exact_sentinel_misses": 45,
+          "fp64_sentinel_misses": 18,
+          "name": "compact",
+          "nonfinite_active": 0,
+          "nonzero_dead": 0,
+          "repeat_bit_mismatches": 0
+        },
+        {
+          "exact_sentinel_misses": 63,
+          "fp64_sentinel_misses": 24,
+          "name": "wide_prefix",
+          "nonfinite_active": 0,
+          "nonzero_dead": 0,
+          "repeat_bit_mismatches": 0
+        },
+        {
+          "exact_sentinel_misses": 63,
+          "fp64_sentinel_misses": 24,
+          "name": "wide_shifted",
+          "nonfinite_active": 0,
+          "nonzero_dead": 0,
+          "repeat_bit_mismatches": 0
+        }
+      ],
+      "compact_prefix_bit_mismatches": 643362,
+      "compact_shifted_bit_mismatches": 643362,
+      "crop_fnv64_by_seed": [
+        [
+          "f27b560843de39cb",
+          "1184c3cf371224d1",
+          "1184c3cf371224d1"
+        ],
+        [
+          "76087cb17521c567",
+          "c00a1a0570b3fc53",
+          "c00a1a0570b3fc53"
+        ],
+        [
+          "cd18fa7f0b3b6427",
+          "a4c93ce5c41ea9a7",
+          "a4c93ce5c41ea9a7"
+        ]
+      ],
+      "launchable": true,
+      "prefix_shifted_bit_mismatches": 0,
+      "strict_exact": false
+    },
+    "elapsed_s": 0.774965091,
+    "exact_descriptor_ordinals": [
+      2,
+      6,
+      7,
+      9,
+      11,
+      12
+    ],
+    "frozen_runtime_and_geometry": {
+      "compute_capability": [
+        8,
+        9
+      ],
+      "cublaslt_cudart": 12080,
+      "cublaslt_version": 120804,
+      "cuda_driver": 13020,
+      "cuda_runtime": 12080,
+      "device": "NVIDIA L4",
+      "event": "header",
+      "heuristics_requested_per_m": 24,
+      "k": 4096,
+      "m": [
+        160,
+        256
+      ],
+      "n": 1024,
+      "only_generated_data": true,
+      "opaque_config_bytes": 64,
+      "repetitions_per_seed_layout": 3,
+      "seeds": [
+        2181909,
+        2181913,
+        2181917
+      ],
+      "study": "E218",
+      "workspace_bytes": 33554432
+    },
+    "jsonl_sha256": "f7888c2530d3ccc230618c3a3e201c7fb9f4fc8f546512475eb99de7f576334c",
+    "kernel_identity_established": false,
+    "matched_ratios": {
+      "same_width_shared_shifted_vs_prefix": {
+        "after_faster_blocks": 10,
+        "before_divided_by_after_each_block": [
+          1.0084458640297511,
+          1.0057947461040313,
+          1.0014177863022422,
+          1.0049669252311952,
+          1.0100539014534862,
+          1.0033140269081047,
+          0.9656000166904493,
+          1.007429390560361,
+          1.005956858543963,
+          1.004443912453492,
+          1.0037119807188195,
+          0.9933968683675005
+        ],
+        "median_ratio": 1.0047054188423437
+      },
+      "shape_defaults_compact_vs_native": null,
+      "shared_compact_vs_default_compact": null,
+      "shared_compact_vs_default_wide_shifted": null,
+      "shared_compact_vs_shared_wide_prefix": {
+        "after_faster_blocks": 12,
+        "before_divided_by_after_each_block": [
+          1.8771153895254935,
+          1.872111041203128,
+          1.8676923752001735,
+          1.870660293229101,
+          1.8740384430278567,
+          1.8602150643386335,
+          1.8569230624602477,
+          2.020864367300261,
+          2.013412919083379,
+          2.0078601705367967,
+          2.008915372464703,
+          2.017695736037664
+        ],
+        "median_ratio": 1.875576916276675
+      }
+    },
+    "median_microseconds_per_gemm_by_route": {
+      "shared_compact": 27.7546669046,
+      "shared_wide_prefix": 52.01599995295,
+      "shared_wide_shifted": 52.52866695325
+    },
+    "role": "primary",
+    "selected": {
+      "compact_check": {
+        "state": 0,
+        "status": 0,
+        "viable": true,
+        "waves": 0.827586233616,
+        "workspace_bytes": 0
+      },
+      "config": {
+        "cluster_shape": {
+          "bytes": 2,
+          "status": 0,
+          "value": 0
+        },
+        "custom_option": {
+          "bytes": 4,
+          "status": 0,
+          "value": 0
+        },
+        "id": {
+          "bytes": 4,
+          "status": 0,
+          "value": 6
+        },
+        "inner_shape": {
+          "bytes": 2,
+          "status": 0,
+          "value": 0
+        },
+        "numerical_impl_flags": {
+          "bytes": 8,
+          "hex": "0000000000020202",
+          "status": 0
+        },
+        "reduction_scheme": {
+          "bytes": 4,
+          "status": 0,
+          "value": 0
+        },
+        "split_k": {
+          "bytes": 4,
+          "status": 0,
+          "value": 1
+        },
+        "stages": {
+          "bytes": 4,
+          "status": 0,
+          "value": 17
+        },
+        "swizzle": {
+          "bytes": 4,
+          "status": 0,
+          "value": 0
+        },
+        "tile": {
+          "bytes": 4,
+          "status": 0,
+          "value": 15
+        }
+      },
+      "descriptor_fingerprint_fnv64": "446ad16fcf3b8079",
+      "event": "candidate_check",
+      "ordinal": 2,
+      "origin": [
+        "compact_rank_1"
+      ],
+      "wide_check": {
+        "state": 0,
+        "status": 0,
+        "viable": true,
+        "waves": 1.10344827175,
+        "workspace_bytes": 0
+      }
+    },
+    "status": "shared_exact",
+    "study": "E218",
+    "synthetic_only": true
+  },
+  "l4_lock_sha256": "4162cc8b76094c491daafca110a7d7f602b172ec318597830077d209dba08dd8",
+  "rtx_reference": {
+    "candidate_counts": {
+      "both_shape_checks": 6,
+      "both_shape_pointer_launches": 6,
+      "strict_exact": 3,
+      "union": 6
+    },
+    "device_local_selected_config": {
+      "cluster_shape": {
+        "bytes": 2,
+        "status": 0,
+        "value": 0
+      },
+      "custom_option": {
+        "bytes": 4,
+        "status": 0,
+        "value": 0
+      },
+      "id": {
+        "bytes": 4,
+        "status": 0,
+        "value": 21
+      },
+      "inner_shape": {
+        "bytes": 2,
+        "status": 0,
+        "value": 0
+      },
+      "numerical_impl_flags": {
+        "bytes": 8,
+        "hex": "0000000000020202",
+        "status": 0
+      },
+      "reduction_scheme": {
+        "bytes": 4,
+        "status": 0,
+        "value": 2
+      },
+      "split_k": {
+        "bytes": 4,
+        "status": 0,
+        "value": 3
+      },
+      "stages": {
+        "bytes": 4,
+        "status": 0,
+        "value": 12
+      },
+      "swizzle": {
+        "bytes": 4,
+        "status": 0,
+        "value": 0
+      },
+      "tile": {
+        "bytes": 4,
+        "status": 0,
+        "value": 15
+      }
+    },
+    "driver": 13020,
+    "independent_default_pair_timed": false,
+    "width_only_ratio": {
+      "after_faster_blocks": 12,
+      "before_divided_by_after_each_block": [
+        1.3942733557060507,
+        1.4078751337156288,
+        1.3989507537647472,
+        1.4030910099934963,
+        1.3940468923815617,
+        1.405269668708768,
+        1.3998408677560137,
+        1.3927273019731201,
+        1.4029303611514077,
+        1.4001591260860158,
+        1.4102563173180427,
+        1.4012133418354111
+      ],
+      "median_ratio": 1.4006862339607133
+    }
+  },
+  "shared_compact_below_default_practical_floor": null,
+  "status": "shared_exact",
+  "study": "E228",
+  "width_only_practical_speed_gate": true
+}

@@ -1,0 +1,3 @@
+# E218 · Authenticate linked CUDA libraries with the active interpreter
+
+Job 53751176 compiled the frozen CUDA program against NVIDIA's headers and replayed the exact host fixture. It stopped at the GCC module's ldd wrapper, before the program produced experiment bytes. The executable is an x86-64 dynamically linked ELF. Its declared glibc interpreter enumerates the installed CUDA 12.8.1 cuBLASLt and cudart library paths. Call the executable's interpreter directly in the metadata check and require both exact selected CUDA-library paths. The fixture, CUDA operations, compiler flags and experiment remain unchanged.

@@ -49,6 +49,8 @@ On those same 256 cases, additive counterfactual logits predict **40.23%** joint
 
 A separate trace reproduced all **7,680/7,680** historical scores across three model configurations before grading. At the sampled input to layer 7, **134/256** true-earlier-word and **105/256** sham-earlier-word cases exceed the registered RMS threshold in each configuration. This precedes all fitted adapter hooks and describes an observed hidden-state contrast. [Layerwise aggregates, exact checks and fixed-seed scope](../../scripts/replay_inputs/lambada_layerwise_interaction/README.md)
 
+On the same crossed LAMBADA cohort, a symmetric edit at final RMSNorm input changes true-content, true-position exact word accuracy from **65.63% to 61.72%** versus the equally sized rotated control. Mean word NLL rises from **1.64780 to 1.85857**, a paired increase of **0.21077 [0.14765, 0.27455]** nats. The original no-op is **65.63% / 1.63346**. This tests one untouched checkpoint, with the 2,560 original scalar rows verified exactly. [Causal result and practical decision](../../scripts/replay_inputs/lambada_symmetric_edit_causal/README.md)
+
 ### Annotated-candidate coreference on GAP
 
 On **384** held publisher test snippets, the reader chooses between the two supplied candidate mentions. Pooled accuracy combines the two mirrored letter margins. Both-order exact requires two correct individual choices.
@@ -990,6 +992,8 @@ All three fixed projection variants match their respective cross-width BF16 outp
 An explicit cuBLASLt descriptor preserved every generated K4096 by N1024 BF16 projection bit across M160 and two M256 layouts. With that one shared descriptor, exact compact versus exact original-prefix timing was **11.67 versus 16.35 µs**. The independent stock defaults disagree and fail timing admission. This establishes an isolated layout opportunity against the same admitted descriptor. [Exact generated algorithm search](../../scripts/replay_inputs/lambada_vendor_shared_projection/README.md)
 
 At fused output width **N6144**, the exact shared descriptor takes **61.20 / 61.21 µs** compact / wider prefix. The independent compact and wider shifted defaults take **61.21 / 145.00 µs**, with both defaults exact. At this generated shape the measured advantage comes from descriptor selection. No whole-model latency is measured here. [Wider projection study](../../scripts/replay_inputs/lambada_vendor_shared_projection/README.md#fused-output-width-n6144)
+
+The independent L4 N1024 search returns **6/14** exact configurations. With its own fixed descriptor, compact versus wider prefix takes **27.75 / 52.02 µs**, a paired **1.876×** ratio with **12/12** favorable timing blocks. The independently selected defaults fail fidelity. [Same-device exact and timing replication](../../scripts/replay_inputs/lambada_vendor_shared_projection_l4/README.md)
 
 ## Controlled binding diagnostics
 
