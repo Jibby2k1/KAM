@@ -1,0 +1,5 @@
+# Stop the full-strength cross-block gradient edit at qualification
+
+The original E356 CUDA run stopped at its combined eligibility and budget gate. A separate generated-only audit measured all six lanes with the same code and unchanged thresholds. Eligibility was **1–4 of 48 measured updates** in every lane, below the required 20%. All 273 rejected lane updates hit the symmetric radial-scale range. Causal and forward controls, projected wall time and the allocation ceiling passed. No E356 development fit was admitted. [Frozen protocol](PROSPECTIVE_E356.md) · [Exact derivative proof](../block_normalization_vjp_lean/README.md)
+
+HiPerGator job **53816033** preserves the original stop. Job **53816301** produces the [generated diagnostic](diagnostic-v1.safe.json), SHA-256 adf370f8fe17942c21e8a1364fef00d7f3b054a768ba959db99dcf0418a5dc89, with the fit entry point disabled. A separate bounded perturbation reruns qualification on a new tape and initialization. [Bounded canary](../bounded_cross_gradient_canary/README.md)

@@ -3467,3 +3467,23 @@ Exact additive letter scores require only three balanced layouts. On all 1,954 S
 ## LD00/LD10/LD13-E355 · Restrict the output head to displayed letters
 
 Both restricted BF16 matrices are substantially faster on the generated L4 and RTX PRO 6000 fixtures. Both change candidate logits and fail the bit-exact qualification on both devices, even though the generated canonical winners and top tie sets all agree. The native readers keep the stock head. Preserve the implementation as a diagnostic for numerical paths and device-specific exact projection. [Exact generated comparisons](../../scripts/replay_inputs/restricted_choice_projection/README.md)
+
+## LD07/LD08/LD09/LD10-E349 · Compare gradients with the actual AdamW step
+
+All 30 exact E340 trajectories replay. In the balanced arm the auxiliary direction is locally downhill for both factors at **40/40** sampled ages per architecture. After including the scalar task gradient the count drops to **28/40** for the bank and **29/40** for widened dot. The actual stored AdamW displacement points downhill for both at **9/40** versus **5/40** under native supervision for each architecture. These are same-batch directional signs at repeated fit ages. [Complete direction and optimizer-state audit](../../scripts/replay_inputs/optimizer_factor_direction/README.md)
+
+## LD01/LD07/LD10-E356/E360 · Bound the gradient edit before rescaling
+
+The full-strength cross-block derivative edit stops at the generated eligibility gate, with **1–4/48** qualifying updates across six lanes. Scale cancellation accounts for all 273 fallback decisions. A distinct bounded rule caps the edit norm at one half the stock auxiliary norm, giving exact radial scale bounds **[2/3, 2]**. On a new generated L4 tape all six lanes qualify on **48/48** updates. Longer matched fits are a separate decision. [Full-strength stop](../../scripts/replay_inputs/cross_block_normalization_test/README.md) · [Fresh bounded check](../../scripts/replay_inputs/bounded_cross_gradient_canary/README.md)
+
+## LD00/LD10/LD13-E342/E358 · Attribute generated GPU activity without an external profiler
+
+Direct CUPTI compilation and exact generated endpoints pass. The strict source-graph verifier stops on HiPerGator because the trace reports executable graph identity. A separate diagnostic with the original traces sealed in place authenticates all 16 executable IDs and their launch links. Original source-node attribution and exact external staging-copy links still fail the registered checks. [GPU receipts and in-place replay](../../scripts/replay_inputs/direct_cupti_graph_identity/README.md)
+
+## LD04/LD05/LD12-E357 · Swap the requested candidate keys in the frozen reader
+
+Across 20 frozen true-address readers on fresh generated contexts, the requested minus nonrequested key transplant gain in two-direction candidate ranking is **+0.04 [−0.45, +0.43] points**. The all-row strict first-alias effect is zero. Correct stock reversal also fails its inversion and seed tests. The earlier observational score variation does not establish a route that controls these answers. [Causal operand grid and uncertainty](../../scripts/replay_inputs/contextual_alias_key_intervention/README.md)
+
+## LD04/LD05/LD13-E359 · Certify when unseen answer layouts cannot change a winner
+
+Weighted per-candidate error budgets compose across unseen score layouts. With independently realizable errors, a simultaneous adverse completion attains the pairwise lower gaps. Against earlier rivals the lower gap must be strictly positive under the original tie rule. Against later rivals it may be zero. Unseen margins from the other balanced triple contribute half their bound to the six-order center. Empirical calibration requires independent components and separate runtime tests. [Proof and exact fixture](../../scripts/replay_inputs/parity_stopping_certificate_lean/README.md)

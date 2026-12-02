@@ -1,0 +1,22 @@
+import BoundedCrossRestoration
+
+#print axioms KAM.BoundedCrossRestoration.strength_at_zero_cross
+#print axioms KAM.BoundedCrossRestoration.strength_bounds
+#print axioms KAM.BoundedCrossRestoration.strength_positive
+#print axioms KAM.BoundedCrossRestoration.edit_norm_at_most_half
+#print axioms KAM.BoundedCrossRestoration.endpoints_norm_bracket
+#print axioms KAM.BoundedCrossRestoration.endpoints_nonzero
+#print axioms KAM.BoundedCrossRestoration.radial_scales_bracket
+#print axioms KAM.BoundedCrossRestoration.restored_both_norms
+#print axioms KAM.BoundedCrossRestoration.strength_neg_cross
+#print axioms KAM.BoundedCrossRestoration.plus_neg_is_minus
+#print axioms KAM.BoundedCrossRestoration.minus_neg_is_plus
+#print axioms KAM.BoundedCrossRestoration.parallel_sharp_norms
+#print axioms KAM.BoundedCrossRestoration.antiparallel_sharp_norms
+#print axioms KAM.BoundedCrossRestoration.parallel_sharp_scales
+#print axioms KAM.BoundedCrossRestoration.antiparallel_sharp_scales
+#print axioms KAM.BoundedCrossRestoration.collinear_restores_both_to_original
+#print axioms KAM.BoundedCrossRestoration.restored_endpoints_coincide_iff_collinear
+#print axioms KAM.BoundedCrossRestoration.orthogonal_endpoints_equal_norm
+#print axioms KAM.BoundedCrossRestoration.orthogonal_restored_distance
+#print axioms KAM.BoundedCrossRestoration.orthogonal_nonzero_edit_separates

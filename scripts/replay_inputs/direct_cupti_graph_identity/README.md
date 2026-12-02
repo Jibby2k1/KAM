@@ -1,0 +1,7 @@
+# CUDA graph attribution with a single CUPTI subscriber
+
+The direct L4 canary compiles both a CUPTI-traced executable and a separate no-CUPTI control. Both satisfy the independent endpoint checksum across eight generated replays. The strict verifier then stops because the activity rows carry the executable graph ID where it requires the source graph ID. This preserves the disposition of the earlier tool conflict. [E342 registered check](parent_e342/PROSPECTIVE_E342.md) · [Original stop](e342-stop.safe.json)
+
+An in-place diagnostic authenticates the executable domain from the prelaunch construction trace. All **16** kernel rows match the executable identity, preserve the launch links and pass the linked-pair timing check. They fail the exact source-node identity condition. The two external device copies per replay also fail the full structure/link check, so source-node attribution and staged-copy timing remain unresolved. No native training traces were admitted. [E358 diagnostic and clone conditions](PROSPECTIVE_E358.md)
+
+The generated L4 job is **53815700**. The [diagnostic receipt](diagnostic-v1.safe.json) has SHA-256 857759c830f7cc50485370e65d441b3524f4c8570dcc0f013c368da25ab56677 and contains only decision flags. It keeps the original source trace and no-CUPTI output in owner custody. [Verification commands](HANDOFF_E358.md) · [NVIDIA CUPTI Activity API](https://docs.nvidia.com/cupti/12.8.1/api/group__CUPTI__ACTIVITY__API.html)
