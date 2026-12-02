@@ -3171,3 +3171,7 @@ On the fixed WikiText development subset, rounding final logits in the common FP
 ## LD05/LD08/LD10-E277 · Replicate the terminal-rounding diagnostic across two corpora
 
 Six matched all-layer key-shaping checkpoints reproduce their original development aggregates exactly. Final-logit casting clears both signed recovery checks on **3/3 seeds in each corpus**, for both directions. The shaping-direction point means recover **80.9% / 75.2%** of the native central gap on WikiText and **80.9% / 62.0%** on TinyStories at 0.05 / 0.025 radians. The native midpoint remains substantially larger. Use the native terminal-head inputs to separate output casting from precision changes upstream. [Cross-corpus protocol, checked aggregates and independent verification](../../scripts/replay_inputs/fisher_rounding_cross_corpus/README.md)
+
+## LD00/LD10/LD13-E274 · Verify an exact static dispatch on two GPUs
+
+The policy selects four shapes frozen by the earlier L4 discovery. Both GPUs preserve stock bits in **66/66** generated cells and pass dynamic-input graph replay at all eleven shapes. For complete eager forward/backward operator calls, dispatch-inclusive throughput gains are **71.9% / 31.3%** on L4 and **62.7% / 32.4%** on RTX PRO 6000 at 50% / 25% eligible calls. Each GPU passes isolated and p95 guards. End-to-end gain depends on the eligible call share of the training workload. [Two-device clocks, safety scope and replay](../../scripts/replay_inputs/expert_static_shape_dispatch/README.md)

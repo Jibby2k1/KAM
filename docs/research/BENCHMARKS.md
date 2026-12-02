@@ -819,6 +819,8 @@ On generated K1 training runs, keeping the stock expert-value addition order exa
 
 The separate **1,024-update** BF16 graph test stays exact across three new seeds and two context widths. The optimized K1 path saves **26.92–41.79%** versus stock K1 while taking **1.439× / 1.384×** widened dot time at 48 and 80 tokens. The isolated shape sweep is exact in **48/48** cells and reaches 10% savings in **29/48**. [Long trajectories and widened-dot control](../../scripts/replay_inputs/expert_fixed_order_long/README.md) · [Operator shape and traffic census](../../scripts/replay_inputs/expert_operator_shape_sweep/README.md)
 
+On two GPUs, a frozen shape-only policy keeps the original gather and dispatches the exact fixed-order adjoint at four qualified shapes. In a generated 96-call operator mix, throughput rises **71.9% on L4** and **62.7% on RTX PRO 6000** at 50% eligibility. At 25% eligibility, the gains are **31.3% / 32.4%**. All 66 operator cells per device preserve the stock bits. [Aggregate, p95 and scope](../../scripts/replay_inputs/expert_static_shape_dispatch/README.md)
+
 | Workload | Efficiency metric | Quality check |
 | --- | --- | --- |
 | [TabFact repeated table context](../../scripts/replay_inputs/tabfact_shared_table_prefix/README.md), RTX PRO 6000 and 48 held tables | One cache per table **141.72 ms**, recomputed at the same cut **245.19 ms**. Paired **42.30% [36.80%, 44.00%]** reduction at the same incremental peak. | All **6,096** measured logit values match bit for bit at the same cut. Ordinary full prefill has **92/1,524** paired pooled differences and lower incremental allocation. |
