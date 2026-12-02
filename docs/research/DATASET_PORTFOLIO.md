@@ -37,6 +37,8 @@ Use three complementary evaluation regimes. Frozen natural evidence tests measur
 
 ## Additional datasets to screen
 
+- **EntailmentBank Task 2** supplies annotated science proofs and publisher distractors. The official test has 77 suitable two-premise rows, which fall into a component shared by all 1,840 role rows when any displayed fact induces a linkage. The design yields zero independent held components under that rule. Archive-specific license terms remain unresolved. [Independent source audit and exact counts](../../scripts/replay_inputs/entailmentbank_source_audit/README.md)
+
 - **GUM basic dependencies** provide human-checked syntactic active and by-passive roles in a document roster disjoint from the eRST pilot. The exact same-genre natural capacity is eight, below the required twelve. A separate scoped synthesis study requires independent publisher-witnessed passive morphology and finds zero admitted source clauses. [Native and license audit](../../scripts/replay_inputs/english_voice_source/README.md) · [Controlled transformation checks](../../scripts/replay_inputs/english_voice_controlled_source/README.md)
 
 - **GUM native human eRST** supplies semantic roles of two discourse spans across article genres. The source audit obtains 12 opposite-order pairs from 24 independent articles in cause, condition and evidence. A strict marker-free condition panel can provide at most three pairs under the frozen filters. Keep this discourse task distinct from entity relations. [Author exact splits and source feasibility](../../scripts/replay_inputs/erst_discourse_role_source/README.md)

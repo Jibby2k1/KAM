@@ -1,0 +1,11 @@
+import UniformQuantizedSecant
+
+#print axioms KAM.UniformQuantizedSecant.real_phase_crossings
+#print axioms KAM.UniformQuantizedSecant.finite_tick_crossings
+#print axioms KAM.UniformQuantizedSecant.finite_high_phase_count
+#print axioms KAM.UniformQuantizedSecant.mixture_weights
+#print axioms KAM.UniformQuantizedSecant.secant_mean
+#print axioms KAM.UniformQuantizedSecant.secant_second_moment
+#print axioms KAM.UniformQuantizedSecant.secant_variance
+#print axioms KAM.UniformQuantizedSecant.sub_bin_second_moment
+#print axioms KAM.UniformQuantizedSecant.sub_bin_halving_doubles_second_moment
