@@ -1,6 +1,6 @@
 # DREAM dialogue comprehension
 
-All 2,040 questions in the pinned author's development release are scored in their original three-choice order. The same untouched Llama 3.1 8B and three matched KAM and dot-adapter checkpoint pairs see either the full dialogue or the question and choices alone. No fitting or tuning uses DREAM. [Author release](https://github.com/nlpdata/dream/tree/bb64644c209cb6497bb9e13244fbf220c900a740)
+All 2,040 questions in the pinned author's development release are scored in their original three-choice order. The same untouched Llama 3 8B Instruct and three matched KAM and dot-adapter checkpoint pairs see either the full dialogue or the question and choices alone. No fitting or tuning uses DREAM. [Author release](https://github.com/nlpdata/dream/tree/bb64644c209cb6497bb9e13244fbf220c900a740)
 
 | Reader | Full accuracy | Without dialogue | Full token-normalized accuracy | Full character-normalized accuracy | Full option NLL |
 | --- | ---: | ---: | ---: | ---: | ---: |
