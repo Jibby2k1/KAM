@@ -1080,3 +1080,36 @@ if (transferOffsetLab) {
   renderTransferOffset();
   transferOffsetLab.querySelector('#transfer-offset-control').hidden = false;
 }
+
+const parityStopLab = document.getElementById('parity-stop-lab');
+if (parityStopLab) {
+  const slider = parityStopLab.querySelector('#parity-bound');
+  const output = parityStopLab.querySelector('output');
+  const first = parityStopLab.querySelector('#parity-first-margin');
+  const last = parityStopLab.querySelector('#parity-last-margin');
+  const status = parityStopLab.querySelector('#parity-stop-reading');
+  const showMargin = units => {
+    const margin = units / 20;
+    return (margin > 0 ? '+' : '') + margin.toFixed(2).replace('-', '−');
+  };
+
+  function renderParityStop() {
+    const ticks = Number(slider.value);
+    const bound = (ticks / 10).toFixed(1);
+    output.value = bound;
+    slider.setAttribute('aria-valuetext', bound);
+    first.textContent = showMargin(20 - ticks);
+    last.textContent = showMargin(80 - ticks);
+    if (ticks < 20) {
+      status.textContent = 'B stays ahead of both rivals. Three layouts suffice under this bound.';
+    } else if (ticks === 20) {
+      status.textContent = 'A can tie B and wins that tie. Read the remaining layouts.';
+    } else {
+      status.textContent = 'A can overtake B. Read the remaining layouts.';
+    }
+  }
+
+  slider.addEventListener('input', renderParityStop);
+  renderParityStop();
+  parityStopLab.querySelector('#parity-bound-control').hidden = false;
+}

@@ -421,9 +421,10 @@
       <h3 id="letter-offset">Can one correction fix both answer orders?</h3>
       <p>Subtract the same value <var>b</var> from both displayed A-minus-B margins. For a question with margins 2.0 and 0.4, both presentations select the pooled answer when 0.4 &lt; <var>b</var> ≤ 2.0. A tie goes to displayed A, so only the upper endpoint works.</p>
       <div id="transfer-offset-lab" class="lab" aria-labelledby="letter-offset">
-        <label id="transfer-offset-control" class="control" hidden>Offset subtracted from the displayed margin <output for="transfer-offset">+0.8</output>
+        <div id="transfer-offset-control" class="control" hidden>
+          <label for="transfer-offset">Offset subtracted from the displayed margin</label><output for="transfer-offset">+0.8</output>
           <input id="transfer-offset" type="range" min="-20" max="24" step="1" value="8">
-        </label>
+        </div>
         <table class="score-table">
           <caption>Two examples with the same pooled answer</caption>
           <thead><tr><th scope="col">Displayed margins</th><th scope="col">Offsets that work</th><th scope="col">Original order</th><th scope="col">Swapped order</th></tr></thead>
@@ -436,6 +437,26 @@
       </div>
       <p>The two intervals do not overlap. A median offset learned without answer keys on QuaRTz lifts dot from 37.58% to 61.32% in both orders on PIQA. The KAM–dot gap drops from 22.76 to 0.82 points. Even the best possible constant on the PIQA scores reaches only 61.75% for dot. A different correction per question can reach 82.90%, using both original scores.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/letter_offset_transfer">Matched cross-benchmark results</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/letter_offset_intervals_lean">Lean proof of the interval and finite maximum</a></p>
+      <h3 id="three-answer-orders">When are three answer orders enough?</h3>
+      <p>For three choices, the layouts ABC, BCA and CAB put each choice exactly once in each slot. A fixed letter bias adds the same average to every choice, so it disappears from every comparison. The other three layouts share that balance. If the score also depends on how the choices sit beside each other, their averages can differ.</p>
+      <p>Suppose the first three layouts give scores (3, 4, 0) in original choice order. B leads A by 1 and C by 4. Predict the same margins for the three unseen layouts. If the unseen margins can differ from that prediction by at most <var>q</var>, the smallest six-order margin is the visible margin minus <var>q</var>/2. The unseen layouts carry half of the total weight.</p>
+      <div id="parity-stop-lab" class="lab" aria-labelledby="three-answer-orders">
+        <div id="parity-bound-control" class="control" hidden>
+          <label for="parity-bound">Maximum error in an unseen margin</label><output for="parity-bound">1.0</output>
+          <input id="parity-bound" type="range" min="0" max="50" step="1" value="10">
+        </div>
+        <table class="score-table">
+          <caption>B's lead under the worst permitted unseen scores</caption>
+          <thead><tr><th scope="col">Rival</th><th scope="col">Visible lead</th><th scope="col">Smallest pooled lead</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>+1</td><td id="parity-first-margin">+0.50</td></tr>
+            <tr><th scope="row">C</th><td>+4</td><td id="parity-last-margin">+3.50</td></tr>
+          </tbody>
+        </table>
+        <p id="parity-stop-reading" role="status">B stays ahead of both rivals. Three layouts suffice under this bound.</p>
+      </div>
+      <p>At <var>q</var> = 2 the first margin can tie. A wins a tie because it comes before B in the original order. If the unseen scores actually are (3, 0, 4), the six-order average is (3, 2, 2) and A wins.</p>
+      <p>On Social IQa the balanced three-layout pools agreed with all six on 95.09–96.57% of questions. Across readers and triples, none of the 14 comparisons passed the registered quality gate. A stopping rule still needs a reliable bound for the unseen scores. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/social_iqa_cyclic_quality">Social IQa results</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/parity_stopping_certificate_lean">Lean stopping rule</a></p>
       <h3 id="drop-answer-wording">Change the requested answer on the same passage</h3>
       <p>On 128 fresh scalar DROP questions, an instruction to give a short answer yielded zero exact matches for untouched Llama. Asking for a number only yielded 63 of 128. The two cutoffs read the same greedy generation from each prompt, so the longer limit has the same first 32 tokens.</p>
       <table>
@@ -761,6 +782,7 @@
       <a href="#quartz-choice-order">Swap answer choices</a>
       <a href="#piqa-goal-and-order">Score solutions and letters</a>
       <a href="#letter-offset">Test a fixed letter correction</a>
+      <a href="#three-answer-orders">Check when three orders suffice</a>
       <a href="#language-modeling">Compare next-token perplexity</a>
       <a href="#learning-dynamics">Trace learning and memory</a>
       <a href="#factor-fit">Compare two factor readouts</a>
