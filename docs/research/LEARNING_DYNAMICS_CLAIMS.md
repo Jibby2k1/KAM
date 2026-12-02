@@ -207,3 +207,11 @@ PY
 | LD13 · Full corpus and named benchmark panels | `python3.11 scripts/eval_kam_linear_full_corpora.py summary "$WORK" --mixer "$WORK" --wiki "$WORK" --corpus wiki --output "$OUT"` with the WikiText receipt archive unpacked as-is, or follow the recorded standard grading pipeline. [Perplexity protocols](LEARNING_DYNAMICS.md#ld13-e004--test-the-factorized-linear-path-on-both-complete-corpora) · [Five standard tasks](LEARNING_DYNAMICS.md#ld13-e007--extend-the-linear-reader-to-the-original-five-task-suite) |
 
 The supported synthesis is a shared positional retrieval mechanism in the two matched decoders and narrower, task-specific effects of particular fitted memory systems. Learning-speed or scaling claims need additional independent budget-matched evidence. The intervention and confirmation gates remain separate from the verified negative findings above. Preserve the exploratory 112-token result, the failed general benchmark margin and the systems nulls in the registry as scope boundaries for future claims.
+
+### Explicit factor supervision
+
+The matched generated development assay passes both architectures in **1/5** paired seeds. Late nMSE improves on average against scalar-only for both. Per-seed direct R² and the model's own prior-only read determine whether the new held assay can open. Neither new held panel was generated. [Independent decision replay](../../scripts/replay_inputs/factor_supervision_development/README.md)
+
+### Census identity
+
+The authorized current P774 lookup maps **32/32** unique places with all planned whole homonym components and no reserved identities. Population revision and as-of identity data remain unverified. [Exact current-identity aggregate](../../scripts/replay_inputs/census_wikidata_identity/README.md)

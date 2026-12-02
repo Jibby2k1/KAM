@@ -1,0 +1,7 @@
+# Current Wikidata identities for the frozen Census roster
+
+All 32 places from the authenticated Census frame resolve to unique current Wikidata items through exact normal or preferred P774 statements. Both roles retain 16 usable identities and six complete two-member cross-state homonym components. No item conflicts with another input code or the prior reservation set. The source criterion was 12 distinct usable identities and four complete homonym components per role.
+
+The one native attempt completed four serial requests, all HTTP 200, totaling 6,794 response bytes. The projection asks for the exact Census identifier and item URI. It admits the registered plain or dashed spellings and ignores deprecated P774 statements. Historical item metadata and population statements require separate validation. The current lookup provides no resolution of either historical identity or population change. [Prior Census frame](../census_confirmed_geography/README.md) · [Scope and request rules](PROSPECTIVE_E331.md) · [Aggregate source receipt](aggregate.safe.json)
+
+Run the synthetic fixture with `python3 -B fixture_map_e331.py`. Seven tests cover exact and dashed bindings, ambiguous or duplicate items, prior reservations, whole-component removal and bounded response failures. The native projection's identity commitment is recorded in the receipt. Individual identifiers and queries remain in the owner workspace.

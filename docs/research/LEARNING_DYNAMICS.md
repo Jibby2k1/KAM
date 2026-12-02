@@ -3383,3 +3383,11 @@ Lean verifies two endpoint bounds and one symmetric midpoint bound for a fixed c
 ## LD06/LD12-E327 · Freeze a retained electronic amendment source prospect
 
 The authority distinguishes electronic receipt day, the reported fiscal period and the archive capture. The frozen Q2 2020 and 2022 roles require independently reconciled complete amendment families with stable and changed exact-cent payloads. No dataset response is requested during this prospect. The available ordinary API credential is still needed for the named source gates. [Protocol and tracked-exposure audit](../../scripts/replay_inputs/fec_amendment_source_prospect/README.md)
+
+## LD01/LD02/LD08/LD12-E320 · Give a causal prefix learner both teacher coordinates
+
+All 30 fixed-exposure L4 fits completed. Explicit factor supervision reaches the joint development release threshold in **one of five** paired seeds, short of four. Individually, the bank passes in 3/5 seeds and widened dot in 2/5. Their mean late development nMSE improvements over scalar-only are 0.3474 and 0.2380. The comparison against the crossed auxiliary control is 0.2517 and 0.0580 on the same scale. Both new held roles and the earlier E290 held roles remain closed. Examine the two coordinate blocks separately and distinguish direct coordinate error from recoverable signal and the late prior-only gain. [Protocol, physical jobs, gate replay and aggregates](../../scripts/replay_inputs/factor_supervision_development/README.md)
+
+## LD06/LD12-E331 · Map the frozen roster to current exact Wikidata identities
+
+All **16 development and 16 confirmation** Census places resolve uniquely with exact P774 and preserve all six complete cross-state town-name components per role. Four serial requests delivered 6,794 bytes and zero historical or population evidence. Zero mapped items conflict with prior reservations or with another selected code. A new stage must separately resolve item revision metadata at the planned historical cutoffs before any statement retrieval. [Identity scope and aggregate](../../scripts/replay_inputs/census_wikidata_identity/README.md)
