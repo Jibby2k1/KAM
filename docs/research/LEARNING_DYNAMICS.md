@@ -3431,3 +3431,7 @@ On the same E334 development outputs, KAM loses **15.80 [12.22, 19.56] points fe
 ## LD07/LD10 · What norm-matched allocation can guarantee
 
 For two normalized factor gradients with cosine ρ, the best achievable smaller alignment at auxiliary norm R is R√((1+ρ)/2). Balanced effective contributions attain that bound when the gradients are not opposed. The frozen E340 policy accepts an exact case where weight clipping preserves the gradient norm and leaves one factor with negative alignment. The scalar objective and AdamW can further change the update direction. The paired replay will measure all three directions at the same optimizer steps. [Lean proof, exact fixtures and policy replay](../../scripts/replay_inputs/norm_matched_factor_descent_lean/README.md)
+
+## LD06/LD12-E344/E347/E348 · Qualify a public minutely revision archive
+
+All four prospective 16-state OpenStreetMap windows qualify on the documented foundation archive. Two parsers agree on all 65 state responses, and all 64 registered diffs report a valid size under the frozen caps. The first endpoint stopped at a redirect. A separate header receipt verifies the published destination and the direct archive returns 129 HTTP 200 responses. The archive metadata supports a bounded count of adjacent changed and stable revisions as the next source study. Pair availability and historical first-public time remain open. [Original stop, verified redirect and direct metadata receipts](../../scripts/replay_inputs/osm_replication_source/README.md)
