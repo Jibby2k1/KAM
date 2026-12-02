@@ -3487,3 +3487,11 @@ Across 20 frozen true-address readers on fresh generated contexts, the requested
 ## LD04/LD05/LD13-E359 · Certify when unseen answer layouts cannot change a winner
 
 Weighted per-candidate error budgets compose across unseen score layouts. With independently realizable errors, a simultaneous adverse completion attains the pairwise lower gaps. Against earlier rivals the lower gap must be strictly positive under the original tie rule. Against later rivals it may be zero. Unseen margins from the other balanced triple contribute half their bound to the six-order center. Empirical calibration requires independent components and separate runtime tests. [Proof and exact fixture](../../scripts/replay_inputs/parity_stopping_certificate_lean/README.md)
+
+## LD00/LD10-E365/E366 · Correlate staging copies with explicit driver calls
+
+The original generated Runtime path reports 16 physical copies and zero links under the exact staging contract. In the new L4 canary, explicit Driver copies recover **16/16** callback, API and device joins and pass the scoped staging order. Original source-node identity remains unresolved in both lanes. [Generated physical comparison](../../scripts/replay_inputs/cupti_direct_copy_links/README.md)
+
+## LD06/LD12-E353/E362/E367–E369 · Verify retained annual regulation editions
+
+The original eCFR documentation returns a redirect before any native reads. The separate annual GovInfo roster verifies **four exact 2021–2022 volume bodies** and commits **19,286,004 bytes**. Bounded range headers establish precise lengths after the initial HEAD omits the length field. The content census is a separate admission under the frozen matching rules. [Annual source evidence](../../scripts/replay_inputs/annual_cfr_source/README.md) · [Original eCFR scope](../../scripts/replay_inputs/ecfr_temporal_source/README.md)

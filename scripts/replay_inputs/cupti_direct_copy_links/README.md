@@ -1,0 +1,7 @@
+# Correlate physical D2D staging on a generated CUDA graph
+
+The original generated trace has 16 standalone D2D device records. All carry a zero runtime correlation field. Their other correlation field lacks a matching driver API activity record under the original strict decoder. This explains the independent E358 copy-link stop without changing it. [Count-only diagnostic](schema-e365/diagnostic-v1.safe.json) · [Original executable identity result](../direct_cupti_graph_identity/README.md)
+
+A fresh L4 comparison runs the same generated two-node graph using CUDA Runtime copies, then explicit CUDA Driver copies. Both implementations reproduce the exact independent host endpoints and all eight launch windows. The driver lane links **16/16** D2D operations through the matching callback, API activity and device record, with exact byte sizes, scoped context and stream, and staging order. The runtime lane links **0/16** under its matching contract. Both lanes still lack an exact join to the original source-node IDs under this toolchain.
+
+HiPerGator L4 job **53818847** completed. The [safe aggregate](driver-e366/aggregate-v1.safe.json) has SHA-256 3e49916fa28571fad0a119bc815d4ce3de87ced7bf25371b71b642cc2727d117. The canary measures attribution on generated data. [Source and replay](driver-e366/HANDOFF_E366.md) · [CUDA 12.8 CUPTI copy records](https://docs.nvidia.com/cupti/12.8.1/api/structCUpti__ActivityMemcpy6.html)
