@@ -1,0 +1,18 @@
+# Jointly train a causal ridge readout with and without a persistent bank
+
+Four matched learners combine a static or causal prefix ridge readout with a widened conventional decoder or a learned support bank. The adaptive learner predicts from a four-dimensional normalized feature map and the previous labels in its own episode. Every prediction at position t uses labels strictly before t. Features and the prior train jointly. Across five paired seeds, cells use the same resident episodes, **1,536 AdamW updates**, **442,368 labels**, and a common 384-episode development set. Stored parameters are **12,506** in the two dot arms and **12,485** in the bank arms. The frozen training-target second moment **269293/524880 ≈ 0.5130563** normalizes MSE.
+
+| Arm | Initial late nMSE | Final first-position nMSE | Final late nMSE | Final full nMSE | Median L4 optimizer wall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| T1 static | 1.0000 | 0.8112 | 0.7842 | 0.7928 | 3.396 s |
+| T1 adaptive | 1.0466 | 1.0226 | 1.0422 | 1.1386 | 5.249 s |
+| K1 static | 1.0000 | 0.7588 | 0.7389 | 0.7467 | 4.685 s |
+| K4 adaptive | 1.0466 | 0.9920 | 0.9884 | 1.0859 | 6.784 s |
+
+The quality entries average the five fit seeds. The late window contains the last 12 of each 24 predictions. K4 adaptive minus K1 static is **+0.24948** nMSE with a descriptive paired seed interval of **[+0.1626, +0.3015]**. T1 adaptive minus T1 static is **+0.25796 [+0.1261, +0.3700]**. Both are worse in **5/5** seeds. The development-only K4 minus adaptive dot difference is **−0.05377 [−0.1615, +0.0042]**. The interval enumerates all 3,125 paired seed-resampling draws on this one fixed development cohort. It supports only descriptive within-cohort interpretation. Common elapsed budgets use adjacent actual checkpoints as brackets in the immutable development receipt.
+
+The development gate requires a late nMSE gain of at least **0.05** for both adaptive arms in at least four of the same five seeds. **Zero** seed pairs qualify. Both E290 held domains stay sealed. The architecture and bank-clamp endpoints remain unmeasured. The separate generated admission checks all 24 causal cutoffs, episode reset, exact initial feature equality and agreement with independent FP64 prefix solves. Worst allocator pressure in the admission is **94 MiB reserved**. Slurm canary `53782455`, all 20 array slots in `53782683`, and independent CPU seal `53782702` complete on UF DSI.
+
+The result concerns this fitted ridge objective with fixed regularization, compact features, discrete uniform visible cues and Gaussian episode coefficients and observation noise. With the true features in the idealized linear Gaussian law, the prior and noise scales give a ridge precision ratio of **0.25**. The next generated diagnostic isolates the regularizer, labels and learned features against that true-feature ridge reference. The separate finite squared-risk proof gives counterexamples to extrapolating from a within-model gain to a bank claim. [Formal analysis](../finite_prefix_prediction_risk_lean/README.md)
+
+Run `python3 -B verify_development_e290.py` with Python 3.10 or newer to reproduce `verification.json` from the safe aggregate. The archive publishes the [adaptive readout](adaptive_readout.py), [generated fixture](generated-fixture.json), [frozen protocol](PROSPECTIVE_E290.md), [L4 admission](generated-L4-admission.json), [development seal](development-seal.json) and the [original source commitments](HPG_E290_STAGE.sha256). The original checkpoints and held generation lock stay in the experiment directory. [Checksums](SHA256SUMS)

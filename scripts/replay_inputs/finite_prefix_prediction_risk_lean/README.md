@@ -14,7 +14,9 @@ All masses and within-class weights are nonnegative and normalized exactly. The 
 
 **Transfer across laws.** The observed feature and outcome map are fixed. The latent-teacher mixture shifts from probability `3/4` to `1/4` for its positive sign. A fixed source predictor has squared risk `3/4` under the source law and `7/4` under the shifted law. A fixed conservative baseline has risk 1 under both. The exact conditional mean under the shifted law still attains `3/4`, and Lean proves that both laws' own conditional means are optimal over all predictors of the observed prefix.
 
-The scope is a finite weighted squared-loss model. The theorem uses exact within-law conditional means and requires no Gaussian conjugacy. It leaves the empirical performance of the learned E290 readout, the actual E290 distribution shift and the usefulness of its bank to separate measurements. The ridge reference under the uniform teacher can be evaluated as a fixed reference without identifying it as the exact conditional-mean oracle. The noise theorem applies to a separate independent additive target-noise term under a fixed prediction rule.
+The scope is a finite weighted squared-loss model. The theorem uses exact within-law conditional means and requires no Gaussian conjugacy. E290 samples discrete uniformly distributed visible cues and Gaussian episode coefficients and observation noise. Under its idealized linear Gaussian law with the true features, the ridge precision ratio is 0.25 and the ridge predictor is the posterior mean. The empirical behavior of the learned feature maps, numerical solves and bank clamp requires separate measurement. The noise theorem applies to a separate independent additive target-noise term under a fixed prediction rule.
+
+The initial release description called E290's coefficient prior uniform. The generator samples Gaussian coefficients. This documentation correction leaves both proof source files, their checks and the generated finite fixtures unchanged.
 
 ## Verification and replay
 

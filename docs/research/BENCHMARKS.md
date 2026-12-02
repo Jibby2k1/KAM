@@ -834,6 +834,8 @@ A tiled integer route pack preserves every forward and backward bit in **16/16**
 
 Exact zero-cotangent omission at the last bank preserves the audited L4 trajectory and saves **7.68–10.26%** of full optimizer wall time versus fixed. Both masking options miss the every-cell **10%** gate. Last-only remains **0.449–0.609 ms/update** behind widened dot. [Paired training clocks and memory](../../scripts/replay_inputs/expert_zero_cotangent_graph/README.md)
 
+On joint causal prefix regression, mean late development nMSE is **0.7389** for static KAM, **0.9884** for adaptive KAM, **0.7842** for static dot and **1.0422** for adaptive dot. Both adaptive arms worsen relative to their static controls in **5/5** seeds. Both held domains stay closed. [Four-arm learning curves, error and matched L4 fit](../../scripts/replay_inputs/joint_prefix_ridge_development/README.md)
+
 | Workload | Efficiency metric | Quality check |
 | --- | --- | --- |
 | [TabFact repeated table context](../../scripts/replay_inputs/tabfact_shared_table_prefix/README.md), RTX PRO 6000 and 48 held tables | One cache per table **141.72 ms**, recomputed at the same cut **245.19 ms**. Paired **42.30% [36.80%, 44.00%]** reduction at the same incremental peak. | All **6,096** measured logit values match bit for bit at the same cut. Ordinary full prefill has **92/1,524** paired pooled differences and lower incremental allocation. |
