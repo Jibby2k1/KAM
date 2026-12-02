@@ -1,0 +1,27 @@
+import PostAdamTwoConstraint
+
+#print axioms KAM.PostAdamTwoConstraint.gram_determinant_positive
+#print axioms KAM.PostAdamTwoConstraint.stock_branch
+#print axioms KAM.PostAdamTwoConstraint.first_branch
+#print axioms KAM.PostAdamTwoConstraint.second_branch
+#print axioms KAM.PostAdamTwoConstraint.two_active_branch
+#print axioms KAM.PostAdamTwoConstraint.single_active_cases_disjoint
+#print axioms KAM.PostAdamTwoConstraint.remaining_strictly_positive_numerators
+#print axioms KAM.PostAdamTwoConstraint.both_binding_residuals
+#print axioms KAM.PostAdamTwoConstraint.selected_multipliers_certified
+#print axioms KAM.PostAdamTwoConstraint.gram_homogeneous_trivial
+#print axioms KAM.PostAdamTwoConstraint.unit_normals_linearly_independent
+#print axioms KAM.PostAdamTwoConstraint.corrected_first_margin
+#print axioms KAM.PostAdamTwoConstraint.corrected_second_margin
+#print axioms KAM.PostAdamTwoConstraint.projected_step_feasible
+#print axioms KAM.PostAdamTwoConstraint.exact_squared_excess_identity
+#print axioms KAM.PostAdamTwoConstraint.projected_squared_excess
+#print axioms KAM.PostAdamTwoConstraint.projected_is_unique_nearest
+#print axioms KAM.PostAdamTwoConstraint.projected_is_invariant_to_constraint_swap
+#print axioms KAM.PostAdamTwoConstraint.combined_margin_norm_bound
+#print axioms KAM.PostAdamTwoConstraint.near_opposition_forces_large_feasible_steps
+#print axioms KAM.PostAdamTwoConstraint.correlation_minus_one_means_opposed
+#print axioms KAM.PostAdamTwoConstraint.opposed_feasible_iff
+#print axioms KAM.PostAdamTwoConstraint.opposed_positive_margins_infeasible
+#print axioms KAM.PostAdamTwoConstraint.correction_norm_gram
+#print axioms KAM.PostAdamTwoConstraint.finite_step_declines_under_quadratic_models

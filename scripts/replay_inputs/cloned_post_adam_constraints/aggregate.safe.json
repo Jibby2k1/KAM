@@ -1,0 +1,347 @@
+{
+  "E374_generated_sha256": "090dcc3652198f116b293d98ce5e1d6ba9248db9a7215d1273a20fd5ba4eaa77",
+  "E376_sha256": "f6bde1cd24a914bfa22ee5fc07bbe21812e2e1d56672254966e39e1f94f4c3d3",
+  "all_qualified_states_pass_registered_stored_rounding_tolerances": true,
+  "bootstrap": {
+    "interval": "linear percentile with common draws across each architecture's controls",
+    "point_weighting": "equal fixed seed weights",
+    "random_seed": 386271,
+    "registered_resamples": 4096,
+    "unit": "eligible shared whole candidate state within each fixed seed"
+  },
+  "both_architectures_pass_mechanism_gate": false,
+  "generated_current_tape_sha256_by_seed": {
+    "386031": "c30ca27fa37d14ebae5cc9e8bc15bfaa3655e7e84950ebd7392a9fb87d60fc76",
+    "386047": "4d35755e36d986f8f6d9a8946e128982cff0a2ac37b4c68d0d2c4a46b98fd0dd",
+    "386059": "5305c36593c619387993bb31a69549feffe5855dc5f7399bc5efc50066a3077c",
+    "386063": "7a3a628f7755e1fa776b80b391b3eff9795b62940cf8ce3cf138e3194bb8c428",
+    "386087": "a72b86ff3147e4dc36fea5417dfd427252dfce92a8737ed2d370b4366d0941f7"
+  },
+  "generated_fresh_tape_sha256": "d92617bb5746df52924b2870fb63c952fcb526332958fe0153cd99e38c423e9b",
+  "generated_probe_episodes": 144,
+  "protocol_sha256": "376194a45a8eeb2f2dd03c0186ee29efdae2988d4c1119458236dd813bc96230",
+  "resource_receipts_by_architecture": {
+    "K4-adaptive": {
+      "allocator": {
+        "allocated_bytes": 100154368,
+        "reserved_bytes": 123731968
+      },
+      "application_s": 8.377052223309875
+    },
+    "T1-adaptive": {
+      "allocator": {
+        "allocated_bytes": 99011584,
+        "reserved_bytes": 102760448
+      },
+      "application_s": 6.8437065340112895
+    }
+  },
+  "runtime": {
+    "cuda": "12.8",
+    "device": "cuda",
+    "gpu": "NVIDIA L4",
+    "optimizer_graph_captured": false,
+    "precision": "deterministic FP32 TF32 off",
+    "sdpa_flash_enabled": true,
+    "torch": "2.8.0+cu128"
+  },
+  "seed_roster": [
+    386031,
+    386047,
+    386059,
+    386063,
+    386087
+  ],
+  "stage_manifest_sha256": "aa6fd3feef558923be2f567cd02a1ecc39470fa3beead4b6c23a7e5ab966cecb",
+  "study": "kam-e386-cloned-post-adam-constrained-step-v1",
+  "summaries": {
+    "K4-adaptive": {
+      "arms": {
+        "chord_sham": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        },
+        "norm_only": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        },
+        "projected": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        },
+        "stock": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        }
+      },
+      "at_least_two_eligible_in_every_seed": false,
+      "candidate_states": 40,
+      "completed_bootstrap_resamples": 0,
+      "dual_fresh_improvement_contrasts": null,
+      "eligibility_gate": false,
+      "eligible_at_least_30_percent": false,
+      "eligible_fraction": 0.0,
+      "eligible_per_seed": {
+        "386031": 0,
+        "386047": 0,
+        "386059": 0,
+        "386063": 0,
+        "386087": 0
+      },
+      "eligible_states": 0,
+      "exact_stock_model_optimizer_checks": 40,
+      "geometry_counts_all_candidate_states": {
+        "both-active": 0,
+        "correction-over-half-step": 0,
+        "cosine-outside-range": 40,
+        "first-only": 0,
+        "no-chord-sham-direction": 0,
+        "second-only": 0,
+        "stock-already-feasible": 0,
+        "zero-direction": 0
+      },
+      "late_nmse_harm": null,
+      "max_rounded_norm_match_error": null,
+      "max_rounded_sham_chord_match_error": null,
+      "mechanism_gate": false
+    },
+    "T1-adaptive": {
+      "arms": {
+        "chord_sham": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        },
+        "norm_only": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        },
+        "projected": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        },
+        "stock": {
+          "both_actual_normals_at_or_below_minus_0_020": 0,
+          "both_actual_normals_negative": 0,
+          "equal_seed_mean_fresh_changes_factor1_factor2_late_nmse": null,
+          "equal_seed_strict_both_fresh_improvement_fraction": null,
+          "max_relative_stored_endpoint_error": null,
+          "normal_1_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "normal_2_sign_counts": {
+            "negative": 0,
+            "positive": 0,
+            "zero": 0
+          },
+          "per_seed_strict_both_fresh_improvement_counts": {
+            "386031": 0,
+            "386047": 0,
+            "386059": 0,
+            "386063": 0,
+            "386087": 0
+          },
+          "relative_stored_chord_range": null,
+          "relative_stored_endpoint_norm_range": null,
+          "strict_both_fresh_improvement_count": 0
+        }
+      },
+      "at_least_two_eligible_in_every_seed": false,
+      "candidate_states": 40,
+      "completed_bootstrap_resamples": 0,
+      "dual_fresh_improvement_contrasts": null,
+      "eligibility_gate": false,
+      "eligible_at_least_30_percent": false,
+      "eligible_fraction": 0.0,
+      "eligible_per_seed": {
+        "386031": 0,
+        "386047": 0,
+        "386059": 0,
+        "386063": 0,
+        "386087": 0
+      },
+      "eligible_states": 0,
+      "exact_stock_model_optimizer_checks": 40,
+      "geometry_counts_all_candidate_states": {
+        "both-active": 0,
+        "correction-over-half-step": 0,
+        "cosine-outside-range": 40,
+        "first-only": 0,
+        "no-chord-sham-direction": 0,
+        "second-only": 0,
+        "stock-already-feasible": 0,
+        "zero-direction": 0
+      },
+      "late_nmse_harm": null,
+      "max_rounded_norm_match_error": null,
+      "max_rounded_sham_chord_match_error": null,
+      "mechanism_gate": false
+    }
+  },
+  "terminal_sha256_by_architecture": {
+    "K4-adaptive": "8491575e4f3d13b39289b9d23cd24f375fb45a604fb8ecbb5b62551009bfdf1b",
+    "T1-adaptive": "2bef52fb371414639d2a5ecdfa4071c30a1fe0d1f1137bf189e45f4a16bdfc30"
+  }
+}

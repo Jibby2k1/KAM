@@ -1,0 +1,7 @@
+# E386 · Direct AdamW displacement diagnostic
+
+The physical comparison sampled 40 generated states in each of the matched K4 bank and widened-dot models and reproduced every unedited AdamW state exactly. All **80 of 80** states fell outside the registered absolute cosine range below 0.95 for the two current-batch factor gradients. Zero states qualified for comparing the projected update, scalar norm match and norm-plus-chord sham. The preregistered geometry gate stopped the experiment before any fresh effect estimate or uncertainty calculation. The saved receipt reports the absolute-cosine exclusion only. Its sign and cause remain open.
+
+One initial L4 launch exited before data generation because it resolved the wrong ancestor module for the seed-lock check. The immutable v2 source corrects that import and uses a new output directory. Both v2 cells completed on HPG Joel L4 under job array 53828012. [Frozen experiment](stage-v2/PROSPECTIVE_E386.md) · [Aggregate decision](aggregate.safe.json) · [K4 receipt](K4-adaptive.safe.json) · [Dot receipt](T1-adaptive.safe.json) · [Independent reducer replay](reducer-v1/HANDOFF_REDUCER_E386.md)
+
+The separate [Lean certificate](../post_adam_two_constraint_lean/README.md) proves the closest displacement under its stated assumptions. The physical experiment establishes how often this particular matched test admitted a state in the sampled training window.

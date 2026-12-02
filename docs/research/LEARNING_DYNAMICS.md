@@ -3551,3 +3551,11 @@ The full decrease reproduces the harm in all ten paired architecture and seed tr
 ## LD06/LD12-E383 · Count independent PyPI requirement changes
 
 Nine of ten fixed Simple Index metadata bodies qualify, supplying **3,431,203 bytes** and **980** exact retained releases. The census finds **13** matched change/control pairs across eight source components, both strata and three years. It passes the provisional six-pair gate. Exact prefix confirmation precedes the separate source replication. [Source scope, aggregate and generated replay](../../scripts/replay_inputs/pypi_retained_python_requirement/README.md)
+
+## LD07/LD10-E385/E386 · Derive the closest constrained AdamW step and audit regime coverage
+
+Lean 4.23 verifies 25 statements covering the two-constraint projection, unique closest displacement, opposition and the conditional finite-step descent result. A separate exact rational replay checks 8,400 proposals and 33,600 feasible competitors. On HPG, both 40-state generated AdamW samples missed the registered absolute gradient-cosine range at every state. Exact stock optimizer replay passed in all 80 cases. The projected-update success decision remains closed at the geometry gate and has no fresh factor-loss estimate. [Lean replay](../../scripts/replay_inputs/post_adam_two_constraint_lean/README.md) · [Physical receipts and reducer](../../scripts/replay_inputs/cloned_post_adam_constraints/README.md)
+
+## LD06/LD12-E387/E388 · Confirm two independent temporal source cohorts
+
+The original PyPI cutoff census reproduced in all nine admitted projects. The independent prime cohort used disjoint projects and anchor years, with 13 matched changed/stable pairs across seven projects, two topical strata and 2023–25. Its cutoff prefixes and complete capacity census also reproduced in all nine admitted projects. Each first pass left one capped response outside the census. Source feasibility is established for the registered retained-upload clock, so a frozen owner-local evaluation can now measure temporal retrieval. [Methods and evidence](../../scripts/replay_inputs/pypi_retained_python_requirement/README.md)
