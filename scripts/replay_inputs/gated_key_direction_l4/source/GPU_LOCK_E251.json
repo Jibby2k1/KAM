@@ -1,0 +1,30 @@
+{
+  "study": "kam-e251-guarded-key-blend-generated-readiness-v1",
+  "cpu_stage_manifest_sha256": "fbe24697a28e96e188c45ceb8ad93751626765916976859db2b4e094c3b1e537",
+  "e229_timing_lock_sha256": "6aadde353523b8c354faff111ddc9935b1b7ea7beccaeee06ef8852433dc16ac",
+  "e229_context_qk_sha256": "114db0fda22297528809be78cae92ed92014d83eea46768893c092d00a205f03",
+  "e229_generated_helper_sha256": "bfcbe03fe6935a48997391b23d21969d801dfe6aaeb4a1b6a8b5b44b501fe7f8",
+  "e229_auth_helper_sha256": "ca28df6ec83c24452f59d0149c5e446376d28193af08c2a3c309b88ce1135ff9",
+  "gpu": "NVIDIA L4",
+  "runtime": "2.8.0+cu128",
+  "cuda": "12.8",
+  "sdpa_backend": "FLASH_ATTENTION",
+  "modes": ["identity", "direction", "temperature"],
+  "generated_seed": 251147,
+  "gradient": {
+    "pointwise_atol": 0.00002,
+    "pointwise_rtol": 0.015,
+    "max_per_tensor_relative_l2": 0.01,
+    "min_reference_norm": 0.00001,
+    "min_abs_scalar": 0.00000001
+  },
+  "nonzero_scalar_presets": [0.45, -0.55, 0.6],
+  "geometry": {
+    "near_zero_input_norm": 0.00000001,
+    "max_bf16_relative_norm_or_scale_error": 0.01,
+    "min_direction_median_orthogonal_fraction": 0.02,
+    "max_temperature_orthogonal_fraction": 0.01
+  },
+  "timing": {"warmup_updates": 12, "rotated_blocks": 6, "updates_per_block": 24,
+             "application_seconds": 180, "peak_allocator_bytes": 8589934592}
+}

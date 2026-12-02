@@ -3091,3 +3091,11 @@ The original fixed selected window triggers an exact overlap stop. A separately 
 ## LD06/LD12-E250 · Keep publisher identity and history transport as separate gates
 
 The lower-rank category scope qualifies **52** owner/repository components and freezes **18** representatives per role. The first dual-history pass reaches an official response with **671,163** announced sparse-index bytes against its locked **524,288** cap. The collector reads zero bytes from that response and stops before any typed history adjudication. Preserve the source-partition decision and authenticate the same identities under a separate fresh transport envelope. [Count-only metadata, exact transport guard and limit](../../scripts/replay_inputs/crates_lower_rank_transport_stop/README.md)
+
+## LD05/LD10-E251 · Verify full-size generated BF16 training and measure active gate cost
+
+At the tested 10M-parameter, B16 by T128 Flash shape on L4, both zero-initialized gates reproduce the baseline's BF16 output, Q/K/V and all **34** original gradient tensors bit for bit. All six added scalar gradients are nonzero at initialization and in the fixed active presets. Active direction control preserves key norms within **0.174%** and changes key angles. Direction and temperature add **13.42%** and **4.41%** to median generated update wall time. Use matched time as well as matched exposure for any native quality fit. [Frozen protocol, six timing blocks and exact controls](../../scripts/replay_inputs/gated_key_direction_l4/README.md)
+
+## LD06/LD12-E253 · Complete retained dual-clock source qualification
+
+The original lower-rank roster and **36/36** current owners authenticate before fresh histories are opened. All **216** requests complete without retries. Calibration has **15 changed / 30 stable** pairs and held has **18 changed / 27 stable** pairs. Both roles pass the frozen component and age-bin constraints. Preserve the role split when defining typed event retrieval and exact lexical baselines. [Scope, all split counts and replay](../../scripts/replay_inputs/crates_retained_history_qualification/README.md)

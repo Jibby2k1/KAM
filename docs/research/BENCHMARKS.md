@@ -678,6 +678,8 @@ On **112** real Mathlib declaration addresses, KAM and dot scored **2.68% and 1.
 
 ## Retrieval and structured memory
 
+The **crates.io retained history** source qualifies for a temporal evaluation with **18 changed / 27 stable held pairs**, across 13 and 14 owner/repository components respectively. Model scores have yet to be measured. [Source scope, calibration counts and audit receipt](../../scripts/replay_inputs/crates_retained_history_qualification/README.md)
+
 For the scoped **O*NET** known/absent test with eight visible records, strict paired exact is **15.63% / 15.28% / 17.71%** for untouched Llama, matched KAM and dot across **96** held title pairs. KAM minus dot is **−2.43 [−6.43, +0.75]** points, conditioning on the three fitted seeds and resampling 11 occupation families. The exact typed authority solves **96/96**. [Exact owner, abstention, repeated-title scores and controls](../../scripts/replay_inputs/onet_knownness_reader/README.md) A hindsight threshold from the original grid raises KAM from **44/288 to 48/288** and leaves dot at **51/288**. Allowing a distinct hindsight threshold per pair caps KAM at **98/288** and dot at **84/288**. [Threshold and ranking diagnostic](../../scripts/replay_inputs/onet_threshold_feasibility/README.md)
 
 Hit@k asks whether a target appears in the first k results. Complete recall@k asks whether every required target is present. Recall@k measures the fraction of relevant targets recovered, and nDCG@k also rewards placing them near the top. Structured exact accuracy checks a discrete answer, such as a count or snapshot.
