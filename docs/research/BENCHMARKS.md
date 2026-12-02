@@ -29,6 +29,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#complete-matched-test-results) | Pooled accuracy ↑ | 46.67% | 46.81% | 46.53% | 1,200 |
 | [ANLI R3](ANLI_ADVERSARIAL_INFERENCE.md#calibration-on-disjoint-development-premises) | Three-choice NLL, development-calibrated ↓ | 1.030 | 1.031 | 1.034 | 1,200 |
 | [HellaSwag](HELLASWAG_MATCHED.md#full-validation-scores) | Character-normalized accuracy ↑ | 75.81% | 77.00% | 77.83% | 10,042 |
+| [PIQA author validation](../../scripts/replay_inputs/piqa_matched_development/README.md) | Character-normalized continuation accuracy ↑ | 78.67% | 79.27% | 79.13% | 1,838 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Suffix continuation accuracy ↑ | 72.14% | 72.32% | 72.17% | 1,267 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Binary option NLL ↓ | 0.62305 | 0.57923 | 0.56996 | 1,267 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
@@ -124,6 +125,10 @@ On the source-disjoint held audit, **46** components admit distinct donors again
 
 On full SciQ validation with publisher support visible, unique literal choice reaches **74.9% [72.2%, 77.7%]** over all **1,000** questions at **75.0%** coverage and **99.87%** correctness among answered. Question-only Jaccard corrects **32/1,000** at **8.0%** coverage under the same strict tie rule. On **760** source-exclusive SciTail development rows, fixed Jaccard has **67.6%** balanced accuracy. In a separate 13-pair matched diagnostic, Jaccard and the train-fitted contrast both score **76.9%**, with half-credit for ties. These are inference-visible source controls. [SciQ accuracy and coverage](../../scripts/replay_inputs/sciq_lexical_development/README.md) · [SciTail balanced accuracy and calibration](../../scripts/replay_inputs/scitail_lexical_development/README.md)
 
+
+### PIQA physical commonsense and answer order
+
+On all 1,838 author validation questions, the paired standard accuracy difference is **+0.15 [−0.69, +0.96] points** for KAM versus dot. Both adapters gain about eight points when the goal is supplied. In a separate letter-choice prompt, combining the two order margins puts all three readers near 85%. Requiring each order to be correct gives **62.24% untouched, 60.34% KAM and 37.58% dot**. The paired +22.76-point KAM–dot difference comes almost entirely from fewer order-sensitive failures. [Counts, intervals and exact source protocol](../../scripts/replay_inputs/piqa_matched_development/README.md)
 
 ### WinoGrande continuation and answer format
 
