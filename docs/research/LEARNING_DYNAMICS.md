@@ -3459,3 +3459,11 @@ Width 48 passes the narrow score localization gate, with 8.32% strict two-slot r
 ## LD01/LD07/LD10-E340 · Balance two supervised factor gradients at fixed norm
 
 Both architectures miss the +0.10 weaker-factor gain and recover both factors in 0/5 balanced seeds. Active balanced steps range from 95.70% to 99.22% across all ten fits. Late causal nMSE does improve from 0.652 to 0.632 for the bank and 0.707 to 0.675 for widened dot. The exact optimizer replay measures the sign with which each factor aligns to the observed AdamW update. The next fit changes the cross-factor derivative through normalization while preserving the forward feature and auxiliary gradient norm. [Thirty-fit result and verification](../../scripts/replay_inputs/factor_gradient_redistribution/README.md)
+
+## LD04/LD05/LD13-E354 · Test balanced three-order scoring
+
+Exact additive letter scores require only three balanced layouts. On all 1,954 Social IQa validation questions, the two balanced triples preserve **95.09–96.57%** of six-order decisions across the seven readers. **Zero of fourteen** checkpoint and layout cells clear both thresholds. The exact parity residual explains when either triple can change a six-view winner. A future early stop needs a bound or independently calibrated estimate of the unseen layouts. [Fixed-output study](../../scripts/replay_inputs/social_iqa_cyclic_quality/README.md) · [Seventeen verified statements](../../scripts/replay_inputs/cyclic_choice_pooling_lean/README.md)
+
+## LD00/LD10/LD13-E355 · Restrict the output head to displayed letters
+
+Both restricted BF16 matrices are substantially faster on the generated L4 and RTX PRO 6000 fixtures. Both change candidate logits and fail the bit-exact qualification on both devices, even though the generated canonical winners and top tie sets all agree. The native readers keep the stock head. Preserve the implementation as a diagnostic for numerical paths and device-specific exact projection. [Exact generated comparisons](../../scripts/replay_inputs/restricted_choice_projection/README.md)

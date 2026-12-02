@@ -1,0 +1,19 @@
+import CyclicChoicePooling
+
+#print axioms KAM.CyclicChoicePooling.registered_layouts_exact
+#print axioms KAM.CyclicChoicePooling.layout_slot_inverse
+#print axioms KAM.CyclicChoicePooling.slot_layout_inverse
+#print axioms KAM.CyclicChoicePooling.registered_layouts_exhaust_S3
+#print axioms KAM.CyclicChoicePooling.cyclic_once_per_slot
+#print axioms KAM.CyclicChoicePooling.balanced_triple_has_one_parity
+#print axioms KAM.CyclicChoicePooling.balanced_count_multiple_and_min
+#print axioms KAM.CyclicChoicePooling.each_triple_cancels_additive_slots
+#print axioms KAM.CyclicChoicePooling.full_pool_cancels_additive_slots
+#print axioms KAM.CyclicChoicePooling.additive_slots_leave_no_parity_residual
+#print axioms KAM.CyclicChoicePooling.decompose_pairwise_margins
+#print axioms KAM.CyclicChoicePooling.both_triples_strict_iff_residual
+#print axioms KAM.CyclicChoicePooling.both_triples_canonical_iff_residual
+#print axioms KAM.CyclicChoicePooling.strict_joint_implies_strict_center
+#print axioms KAM.CyclicChoicePooling.parity_boundary_ties_one_view
+#print axioms KAM.CyclicChoicePooling.parity_overshoot_reverses_some_view
+#print axioms KAM.CyclicChoicePooling.distinct_rivals_can_spoil_both_triples

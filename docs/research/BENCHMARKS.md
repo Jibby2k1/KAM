@@ -137,6 +137,10 @@ A fixed positional offset fitted without labels on QuaRTz lifts dot’s PIQA bot
 
 The complete author validation carries **+0.87 [−0.03, +1.79] points** for KAM minus dot on standard raw accuracy. Untouched Llama and KAM have nearly identical primary scores. All three gain around 11.77 points from the original context. A separate six-order letter-choice readout measures 72.67%, 72.23% and 71.02% pooled accuracy for untouched, KAM and dot. [Matched scores, log loss and source checks](../../scripts/replay_inputs/social_iqa_matched_development/README.md)
 
+The two balanced three-order subsets agree with the six-order decision on **95.09–96.57%** of questions across the seven readers. **Zero of fourteen** cells meet both the registered agreement and accuracy equivalence criteria. [Paired quality and exact arithmetic replay](../../scripts/replay_inputs/social_iqa_cyclic_quality/README.md)
+
+On generated hidden states, restricting the BF16 output head to the letter candidates reduces isolated synchronized projection wall time from **4,187.92 to 13.13 μs** on L4 and **694.51 to 9.29 μs** on RTX PRO 6000 at batch eight with three choices. The restricted kernels change candidate-logit bits on both devices and fail the exactness gate. The times cover the head and extraction. [Matched CUDA timings and numerical controls](../../scripts/replay_inputs/restricted_choice_projection/README.md)
+
 ### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)

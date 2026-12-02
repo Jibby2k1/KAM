@@ -1,0 +1,25 @@
+import BlockNormalizationVJP
+
+#print axioms KAM.BlockNormalizationVJP.sqNorm_nonnegative
+#print axioms KAM.BlockNormalizationVJP.moved_square_expansion
+#print axioms KAM.BlockNormalizationVJP.radius_is_moved_euclidean
+#print axioms KAM.BlockNormalizationVJP.energy_derivative_zero
+#print axioms KAM.BlockNormalizationVJP.continuous_radius
+#print axioms KAM.BlockNormalizationVJP.radius_derivative_zero
+#print axioms KAM.BlockNormalizationVJP.unclamped_probe_derivative
+#print axioms KAM.BlockNormalizationVJP.clamped_probe_above
+#print axioms KAM.BlockNormalizationVJP.clamped_probe_below
+#print axioms KAM.BlockNormalizationVJP.clamped_probe_boundary_tangent
+#print axioms KAM.BlockNormalizationVJP.clamped_probe_boundary_sides
+#print axioms KAM.BlockNormalizationVJP.clamped_probe_boundary_not_differentiable
+#print axioms KAM.BlockNormalizationVJP.cotangent_is_shared_denominator
+#print axioms KAM.BlockNormalizationVJP.normalized_component_cross_derivative
+#print axioms KAM.BlockNormalizationVJP.cross_vjp_contracts_to_directional
+#print axioms KAM.BlockNormalizationVJP.normalized_cotangent_cross_vjp
+#print axioms KAM.BlockNormalizationVJP.normalized_cotangent_below_zero
+#print axioms KAM.BlockNormalizationVJP.drop_yields_diagonal
+#print axioms KAM.BlockNormalizationVJP.add_yields_double_cross
+#print axioms KAM.BlockNormalizationVJP.symmetric_edit_midpoint
+#print axioms KAM.BlockNormalizationVJP.anchored_forward_preserved
+#print axioms KAM.BlockNormalizationVJP.anchored_line_exact
+#print axioms KAM.BlockNormalizationVJP.anchored_surrogate_derivative
