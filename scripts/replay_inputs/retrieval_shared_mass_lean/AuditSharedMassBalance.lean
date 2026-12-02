@@ -1,0 +1,24 @@
+import SharedMassBalance
+
+#print axioms KAM.SharedMassBalance.total_shared_mass_fixed
+#print axioms KAM.SharedMassBalance.shared_mass_lt_one
+#print axioms KAM.SharedMassBalance.balanced_mass_range
+#print axioms KAM.SharedMassBalance.balanced_mass_pos
+#print axioms KAM.SharedMassBalance.no_shared_mass
+#print axioms KAM.SharedMassBalance.uniform_gold_mean_decomposes
+#print axioms KAM.SharedMassBalance.uniform_mass_logit_sum
+#print axioms KAM.SharedMassBalance.uniform_mass_is_normalized
+#print axioms KAM.SharedMassBalance.balanced_weight_normalized
+#print axioms KAM.SharedMassBalance.exclusive_mean_strict
+#print axioms KAM.SharedMassBalance.balanced_tilt_formula
+#print axioms KAM.SharedMassBalance.unequal_tilt_formula
+#print axioms KAM.SharedMassBalance.balance_is_native_swapped_mean
+#print axioms KAM.SharedMassBalance.twin_loss_derivative
+#print axioms KAM.SharedMassBalance.derivative_at_zero
+#print axioms KAM.SharedMassBalance.twin_slope_strict_mono
+#print axioms KAM.SharedMassBalance.twin_unique_stationary
+#print axioms KAM.SharedMassBalance.stationary_is_strict_minimum
+#print axioms KAM.SharedMassBalance.balanced_unique_positive_minimizer
+#print axioms KAM.SharedMassBalance.finite_balanced_derivative
+#print axioms KAM.SharedMassBalance.finite_balanced_positive_minimizer
+#print axioms KAM.SharedMassBalance.e464_balanced_numeric

@@ -1279,3 +1279,7 @@ With both queries available to a paired oracle, subtracting their score midpoint
 ### Future independent role and external source screen
 
 The source replay seals **772** unused original-train MASH-QA components in a new KAM held role. This is separate from the publisher’s original validation and test files. **674** have a strict pair with eligible position-matched background controls. The independent MMDocIR annotation screen gives provisional **297** layout-pair and **106** strong-pair components. No model outcome accompanies either source census. [MASH-QA disjoint role](../../scripts/replay_inputs/mashqa_pure_train_projection/RESULT.md) · [MMDocIR source and geometry limits](../../scripts/replay_inputs/mmdocir_annotation_capacity/README.md)
+
+## Full-matrix retrieval objective throughput
+
+On the generated 5,600-query FP64 ragged workload, grouping all equal-length-bucket rows into one GPU batch reduces the synchronized RTX objective-and-gradient call **46.83 → 5.41 ms**, **8.66×** on the paired median and faster in **12/12** rounds. Scoped allocation falls **2.046 → 1.105 GB**. The 32-row bucketed layout improves CPU time **203.68 → 142.79 ms** and is slightly slower on RTX. The grouped calculation preserves loss and stays within **6.72×10⁻¹⁶** relative gradient error for the full-width workload. [Fit callback and hardware receipts](../../scripts/replay_inputs/retrieval_ragged_fp64_throughput/README.md)
