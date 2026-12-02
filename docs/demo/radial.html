@@ -87,6 +87,29 @@
         </video>
       </div>
     </section>
+    <section id="key-interpolation">
+      <h2>Change a key’s direction while keeping its length</h2>
+      <p>With query (1, 0), first compare keys A = (1, 0) and B = (0.6, 0.8). Both are unit vectors. Their dot scores are 1 and 0.6, so A leads by 0.4. Give A the endpoint (0, 1) and B the endpoint (1, 0). Move each key a fraction <var>t</var> toward its endpoint, then scale it back to unit length.</p>
+      <h3>Work out a bound on the margin change</h3>
+      <p>The first move has length <code>t × ‖endpoint − key‖</code>. Restoring the length adds at most that much distance by the reverse triangle inequality. The unit query turns each distance into a score-error bound. Add the two bounds to get <code>2t × (√2 + √0.8)</code> for the original score margin. When that sum is below 0.4, the original winner is guaranteed. At <var>t</var> = 0.05, the bound is about 0.231.</p>
+      <div id="key-interpolation-lab" class="lab" hidden>
+        <label class="control" for="key-interpolation-mix">Blend fraction <output id="key-interpolation-value" for="key-interpolation-mix">0.05</output>
+          <input id="key-interpolation-mix" type="range" min="0" max="1" step="0.01" value="0.05">
+        </label>
+        <div class="key-score">
+          <label for="interpolation-score-a">Key A</label>
+          <meter id="interpolation-score-a" min="0" max="1" value="1"></meter>
+          <output id="interpolation-value-a" for="key-interpolation-mix">1.000</output>
+        </div>
+        <div class="key-score">
+          <label for="interpolation-score-b">Key B</label>
+          <meter id="interpolation-score-b" min="0" max="1" value="0.6"></meter>
+          <output id="interpolation-value-b" for="key-interpolation-mix">0.600</output>
+        </div>
+        <p class="choice" id="key-interpolation-result" role="status">A wins. The initial 0.400 margin exceeds the 0.231 drift bound.</p>
+      </div>
+      <p>These are illustrative key directions. The fixed-query proof allows any real key vectors and includes a fallback when the interpolation reaches zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/guarded_key_blend_lean/README.md">Checked norm and margin bounds</a></p>
+    </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="attention.html">← Attention as a weighted average</a><a rel="next" href="supports.html">Reading a persistent memory →</a></nav>
     </footer>

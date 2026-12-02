@@ -95,6 +95,10 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .5rem; }
 .control input { grid-column: 1/-1; width: 100%; margin: .25rem 0; accent-color: var(--link); }
 output, .number { font-variant-numeric: tabular-nums; }
 output { font-weight: 650; }
+.key-score { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 4ch; align-items: center; gap: .65rem; margin-top: .55rem; }
+.key-score meter { width: 100%; height: .9rem; }
+.key-score output { text-align: right; }
+
 .weights { display: grid; gap: .25rem; }
 .weight { display: grid; grid-template-columns: 42px 1fr 44px; align-items: center; gap: .4rem; font-size: .8rem; }
 .track { height: .5rem; border-radius: 1rem; background: #273345; overflow: hidden; }

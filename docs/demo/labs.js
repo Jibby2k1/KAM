@@ -809,6 +809,43 @@ function initAdditiveLogits(lab) {
 const additiveLogitLab = document.getElementById('additive-logit-lab');
 if (additiveLogitLab) initAdditiveLogits(additiveLogitLab);
 
+function initKeyInterpolation(lab) {
+  const slider = lab.querySelector('#key-interpolation-mix');
+  const fraction = lab.querySelector('#key-interpolation-value');
+  const aBar = lab.querySelector('#interpolation-score-a');
+  const bBar = lab.querySelector('#interpolation-score-b');
+  const aValue = lab.querySelector('#interpolation-value-a');
+  const bValue = lab.querySelector('#interpolation-value-b');
+  const result = lab.querySelector('#key-interpolation-result');
+  const originalMargin = 0.4;
+  const endpointDistances = Math.SQRT2 + Math.sqrt(0.8);
+
+  function render() {
+    const t = Number(slider.value);
+    const originalPart = 1 - t;
+    const a = originalPart / Math.hypot(originalPart, t);
+    const bFirst = 0.6 * originalPart + t;
+    const b = bFirst / Math.hypot(bFirst, 0.8 * originalPart);
+    const margin = a - b;
+    const drift = 2 * t * endpointDistances;
+    const winner = Math.abs(margin) < 1e-10 ? 'The keys tie' : margin > 0 ? 'Key A wins' : 'Key B wins';
+    const certificate = drift < originalMargin ? 'The bound certifies the original winner.' : 'The bound leaves the winner open.';
+    fraction.textContent = t.toFixed(2);
+    aBar.value = a;
+    bBar.value = b;
+    aValue.textContent = a.toFixed(3);
+    bValue.textContent = b.toFixed(3);
+    result.textContent = `${winner}. Margin ${margin.toFixed(3)}. Drift bound ${drift.toFixed(3)}. ${certificate}`;
+  }
+
+  slider.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
+const keyInterpolationLab = document.getElementById('key-interpolation-lab');
+if (keyInterpolationLab) initKeyInterpolation(keyInterpolationLab);
+
 if (document.getElementById('outline')) {
   const oldLinks = {
     '#attention': 'attention.html',
