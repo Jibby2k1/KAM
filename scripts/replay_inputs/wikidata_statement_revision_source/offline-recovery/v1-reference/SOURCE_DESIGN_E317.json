@@ -1,0 +1,79 @@
+{
+  "study": "kam-e317-wikidata-recorded-population-source-v1",
+  "scope": "prospective only; no native source acquisition without review",
+  "frame": {
+    "authority": "U.S. Census Bureau 2020 national Places Gazetteer",
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_place_national.zip",
+    "expected_zip_member": "2020_Gaz_place_national.txt",
+    "encoding": "utf-8-sig strict; known extra trailing whitespace allowed only within tab-delimited formal fields",
+    "required_header_in_order": ["USPS","GEOID","ANSICODE","NAME","LSAD","FUNCSTAT","ALAND","AWATER","ALAND_SQMI","AWATER_SQMI","INTPTLAT","INTPTLONG"],
+    "project_only": ["USPS","GEOID","NAME","LSAD"],
+    "legal_suffix_by_lsad": {"25":"city","43":"town","47":"village"},
+    "roles": {"development":["IL","IN","IA","OH"],"confirmation":["AL","GA","NC","SC"]},
+    "homonym_components_per_role": 6,
+    "singleton_components_per_role": 4,
+    "primary_entities_per_component": 1,
+    "domain": "kam/e317/census-place-frame/v1",
+    "ranking": "SHA256 UTF8 canonical compact sorted-key JSON [domain, role, label, artifact], ascending hex with canonical JSON UTF8 tie. Label homonym-group, singleton-group (artifact normalized short name), homonym-pair (short name and sorted code pair), or class-representative (short name and code). Candidate pair codes in different states; all cross-role short-name components excluded before ranking."
+  },
+  "identity": {
+    "map_url":"https://query.wikidata.org/sparql",
+    "map_field":"P774",
+    "map_forms":["7-digit","2-digit hyphen 5-digit"],
+    "history_url":"https://www.wikidata.org/w/api.php",
+    "fixed_history_fields":["ids","timestamp","size","sha1","contentmodel","roles","slotsha1","slotsize"],
+    "explicit_body_template":"https://www.wikidata.org/wiki/Special:EntityData/{qid}.json?revision={oldid}",
+    "history_per_call_limit":2,
+    "cutoffs_utc":["2020-04-30T00:00:00Z","2023-01-01T00:00:00Z","2025-01-01T00:00:00Z"],
+    "mandatory_known_reservation_studies":["E102","E103","E106"],
+    "allow_redirects":false
+  },
+  "value":{
+    "property":"P1082",
+    "effective_qualifier":"P585",
+    "optional_method_qualifier":"P459",
+    "calendar":"Q1985727",
+    "date_precision":11,
+    "allowed_reference_dates":["2010-04-01","2020-04-01"],
+    "fixed_reference_ceiling_inclusive":"2020-04-01",
+    "eligible_ranks":["normal","preferred"],
+    "currency_or_units_conversion":false,
+    "quantity_unit":"1"
+  },
+  "reused_api_rules":{
+    "user_agent":"KAMRevisionResearchBot/1.0 (+https://github.com/Jibby2k1/KAM)",
+    "connection_cap":1,
+    "start_pacing_seconds":2,
+    "request_timeout_seconds":12,
+    "maxlag_action_api":5,
+    "retry_count":0,
+    "native_payload_commit_type":"sha256 plus verified oldid binding",
+    "max_retries_after_denial":0,
+    "editor_or_comment_fields_requestable":false
+  },
+  "caps":{
+    "census_head":1,"census_get":2,"census_file_max_encoded_bytes":2097152,
+    "census_total_encoded_bytes":4194304,"census_member_max_decoded_bytes":8388608,
+    "wdqs_calls":4,"wdqs_bound_codes_per_call":8,"pageinfo_calls":4,"cutoff_metadata_calls":96,
+    "metadata_total_limit_bytes":2621440,"metadata_per_response_limit_bytes":24576,"metadata_total_wall_seconds":300,
+    "body_calls":192,"body_per_response_decoded_limit_bytes":262144,"body_total_decoded_limit_bytes":25165824,
+    "body_total_wall_seconds":580
+  },
+  "minimum_each_role":{
+    "complete_three_cutoff_metadata_entities":12,
+    "complete_metadata_homonym_components":4,
+    "changed_independent_components":4,
+    "controlled_stable_independent_components":4,
+    "dual_verified_lexical_collision_components":2,
+    "unique_native_alternate_alias_components":2,
+    "bounded_source_known_owner_absent_components":2
+  },
+  "scope_limits":{
+    "time_basis":"publicly retained Wikidata edit timestamps, statement effective date distinct",
+    "historical_external_population_correctness":false,
+    "actual_first_public_instant":false,
+    "complete_global_alias_coverage":false,
+    "model_or_held_answers_accessed":false,
+    "native_bodies_accessed":false
+  }
+}

@@ -3337,3 +3337,27 @@ At fixed crossed products and one primitive sign, each true product is balanced.
 ## LD02/LD04/LD05-E072 · Prove what an unmixed alias score can distinguish
 
 Swapping separate alias metadata leaves the restricted first-layer query-to-record score table unchanged when the query and both local record rows stay fixed. The pair odds share that invariance even under a changed global denominator. A context-enriched key can distinguish the swapped assignments. Use this to target the second-layer supervision test while allowing other first-layer context reads. [Lean and rational replay](../../scripts/replay_inputs/first_attention_alias_rank_lean/README.md)
+
+## LD00/LD10/LD13-E312 · Run exact variable loss masks in the full optimizer
+
+All generated varying-mask and reference paths match the inspected numerical state. Including device descriptor work, the nominal 12.5% selected-row band saves **2.72–3.75% at width 48** and **0.58–2.04% at width 80**. The 25% band saves **1.76–2.49% / 0.04–0.15%**. The dense fallback passes. Zero sparse cells meet the 10% timing gate, and the planned further engineering is closed on this path. [Complete L4 timing and replay](../../scripts/replay_inputs/expert_variable_loss_mask/README.md)
+
+## LD02/LD04/LD05-E315 · Supply the frozen decoder with true operand locations
+
+The matched +6 attention-score bias raises strict four-view equality relative to the same-position-count sham by **+72.50 [41.94, 96.07] points** at width 48, positive across all five seeds. The independent native replay is exact for all 60 checkpoint-widths, and all 60 neutral shadow checks pass their declared bounds. Hard selection with both layers lowers strict accuracy relative to the softer bias. This generated development intervention supplies the labels as positions. The next matched training test uses addresses only during learning and changes the unordered alias pairs across roles. [Causal intervention, exact controls and scope](../../scripts/replay_inputs/contextual_operand_access/README.md)
+
+## LD01/LD02/LD08/LD12-E316 · Measure which sign products the fitted features encode directly
+
+Across all **104,976** input sign and scalar combinations per model, the adaptive KAM and dot mean pre-minus-post target cue shares are **−0.66** and **−0.14** points. Neither meets the prespecified head-loss gate. The strongest adaptive KAM seed places **97.43%** of cue energy on the designated modes post-head, almost all on their first product. The same imbalance already appears pre-head. Use separate supervision of both factors and a same-shape active objective control. Direct cue-product energy measures one basis in the fitted features. [Census and reconstruction](../../scripts/replay_inputs/frozen_cue_walsh_census/README.md) · [Exact mathematical scope](../../scripts/replay_inputs/cue_walsh_decomposition_lean/README.md)
+
+## LD06/LD12-E317 · Gate a prospective Wikidata statement revision source
+
+The official Census Gazetteer ZIP passes transport, ZIP, member, encoding and header checks, then fails the projected identity-row check. The **1,206,088-byte** response is discarded under the frozen rule, before any roster or Wikidata access. The failure does not identify an offending predicate. A separate generated-only parser can diagnose each predicate while retaining original membership gates. [Native Phase F stop](../../scripts/replay_inputs/wikidata_statement_revision_source/phase-f/PHASE_F_READOUT.md) · [Offline parser tests](../../scripts/replay_inputs/wikidata_statement_revision_source/offline-recovery/HANDOFF_E317_RECOVERY.md)
+
+## LD04/LD12/LD13-E319 · Audit native WIQA matched perturbation capacity
+
+There are **6,894** official development questions and **5,566** after the frozen whole-component exclusions. The mechanism rule retains three calibration and ten assessment graph pairs across two and five independent components. None is in-paragraph. The registered paired study stops before inference. The ordinary three-choice benchmark remains a distinct source role. [Exact source audit and sensitivity to path semantics](../../scripts/replay_inputs/wiqa_perturbation_source/README_E319.md)
+
+## LD00/LD10/LD13-E318 · Replicate detached optimizer clocks and check CUDA graph observability
+
+The exact detached optimizer comparison reproduces savings of **11.75–16.48%** versus stable KAM on L4 and **23.51–27.91%** on RTX PRO 6000. All four device-seed pairs pass exactness. Both profiling canaries link eight launch pairs and expose zero source node IDs and zero linked staging copies in the known two-grid fixture. RTX short-clock ratios also cross the 5% perturbation limit at width 48. Keep the clean clocks and close the original per-family attribution path. [Matched clocks and scope stop](../../scripts/replay_inputs/expert_cross_device_observability/README.md)

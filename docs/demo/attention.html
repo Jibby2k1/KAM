@@ -73,6 +73,31 @@
         <p>A tie sets Δ to zero, so each weight is ½ and the average is 15 degrees. If you double both scores while the first score is higher, the gap doubles and the read moves toward 10 degrees.</p>
       </details>
     </section>
+    <section id="alias-ranking">
+      <h2>Find the address behind an alias</h2>
+      <p>Two records contain values at fixed positions. A separate legend says that Cedar names the first record and Ash names the second. The query asks for Cedar. If you swap the two names in the legend, the correct record changes while the query row, record tokens and their positions keep the same local inputs.</p>
+      <p>Suppose the unmixed record scores are ln 3 and 0, so their exponentials are 3 and 1. Let <var>z</var> be the total exponential mass at other positions. The record weights are 3/(4 + <var>z</var>) and 1/(4 + <var>z</var>). Their ratio is 3, even as <var>z</var> changes. A key that carries the resolved alias can instead give the matching record the larger mass.</p>
+      <div class="lab" id="alias-ranking-lab" hidden>
+        <label class="control" for="alias-legend">Alias legend
+          <select id="alias-legend">
+            <option value="original">Cedar names record 1</option>
+            <option value="swapped">Cedar names record 2</option>
+          </select>
+        </label>
+        <label class="control cutoff" for="alias-other-mass">Mass at other positions <output id="alias-mass-value" for="alias-other-mass">1</output>
+          <input id="alias-other-mass" type="range" min="0" max="12" step="1" value="1">
+        </label>
+        <table>
+          <thead><tr><th scope="col">Record keys</th><th scope="col">Record 1</th><th scope="col">Record 2</th><th scope="col">Pair odds</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unmixed</th><td id="alias-unmixed-first">60%</td><td id="alias-unmixed-second">20%</td><td>3 to 1</td></tr>
+            <tr><th scope="row">Alias resolved</th><td id="alias-resolved-first">60%</td><td id="alias-resolved-second">20%</td><td id="alias-resolved-odds">3 to 1</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="alias-ranking-result" role="status">Record 1 is correct. Both score tables choose it.</p>
+      </div>
+      <p>For a generated four-view task, biasing attention toward the true record positions raised strict accuracy by 72.5 points over a position-matched sham. The external bias supplies the correct addresses. The experiment leaves open whether a model can reliably find those addresses itself. Lean verifies the restricted first-layer score argument. Other rows can still carry useful alias information to later reads. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/first_attention_alias_rank_lean">Exact ranking proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_operand_access">Matched address intervention</a></p>
+    </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
       <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>
@@ -135,6 +160,7 @@
       <strong>On this page</strong>
       <a href="#derive">Derive the read by hand</a>
       <a href="#weight-lab">Blend two readings</a>
+      <a href="#alias-ranking">Find the address behind an alias</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

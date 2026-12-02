@@ -1,0 +1,109 @@
+{
+  "e290_source_bindings": {
+    "cuda_canary_sha256": "ea4cdb964a04073336d9b4a32d5612238f6aaa8e94434965b387a6a8e20e398d",
+    "development_seal_sha256": "2c8c2c794d01b499d3b8595c86112157999001c9a68c68f506ca756190e7d614",
+    "initial_checkpoint_age": 0,
+    "initialization_arms": [
+      "T1-static",
+      "K1-static"
+    ],
+    "paired_seeds": [
+      290031,
+      290047,
+      290059,
+      290063,
+      290087
+    ],
+    "plan_sha256": "7886f3f504c164f951dde38d16bcea738d31859a7c312514196519792fefcdef",
+    "predictor_response_access": false,
+    "terminal_arms": [
+      "T1-static",
+      "T1-adaptive",
+      "K1-static",
+      "K4-adaptive"
+    ],
+    "terminal_checkpoint_age": 1536
+  },
+  "e308_manifest_sha256": "24f99a5494c7e2311c54bd15469df91697d46c0429ee93961676c2b10d545765",
+  "e308_safe_receipt_sha256": {
+    "aggregate.json": "7e1bf0ee92e3376bbb582353acc72b81c1a62fc819321972c2645681d60843a5",
+    "calibration-seal.json": "66150b258e687b78360cf9d9335340d941b6c98d1f9a51ea44d485156c4411b7",
+    "endpoint-replay.json": "56c1c9988b9c09f2a4500dd09908d8e0354a269cc97d5dac908648ea1115fecc"
+  },
+  "execution_status": "prospective-only",
+  "geometry": {
+    "cue_world_count": 16,
+    "encoder_input_shape": [
+      288,
+      9
+    ],
+    "head_locations": {
+      "post4": 4,
+      "pre32": 32,
+      "raw4": 4
+    },
+    "logical_observations": 104976,
+    "logical_tail_padding_rows_excluded": 144,
+    "model_count": 30,
+    "physical_batches_per_model": 365,
+    "physical_episode_shape": [
+      12,
+      24,
+      9
+    ],
+    "physical_rows": 105120,
+    "scalar_tuple_count": 6561
+  },
+  "physical_run_requires_parent_review": true,
+  "primary_post_projection_localization": {
+    "leave_one_out_means_all_strict_positive": true,
+    "mean_adaptive_share_drop_strictly_greater_than": 0.05,
+    "minimum_positive_paired_seed_count": 4,
+    "missing_share_never_passes": true,
+    "observations_as_sampling_units": false
+  },
+  "reference_and_checks": {
+    "covariance_relative_rank": 1e-08,
+    "flip_masks": [
+      1,
+      2,
+      4,
+      8,
+      3,
+      12
+    ],
+    "max_scaled_linear_head_bridge_error": 2e-05,
+    "max_scaled_rebatched_or_pad_drift": 2e-06,
+    "maximum_scaled_moment_identity_error": 1e-10,
+    "psd_scaled_eigenvalue_error_max": 1e-12,
+    "row_unit_norm_divisor_floor": 1e-06,
+    "scalar_q_inclusive_top": [
+      0,
+      4,
+      16,
+      32,
+      64
+    ],
+    "teacher_masks": [
+      3,
+      12
+    ]
+  },
+  "run": {
+    "blas_threads": 1,
+    "dtype": "fp32 CUDA eager TF32 off",
+    "gpu": "NVIDIA L4",
+    "gpus": 1,
+    "max_application_seconds": 300,
+    "max_cuda_reserved_bytes": 4294967296,
+    "max_physical_seconds": 480,
+    "no_optimization_or_probe_fits": true
+  },
+  "source_sha256": {
+    "PROSPECTIVE_E316.md": "a4a89fb33815bf5a976b3879a9929741b175405e0fe056279ea840d1262724b9",
+    "bare_e316.py": "ef466a9f2fb789b8973bc59ca8c93285426fd4bf731bd9186a547a52dca9cf4f",
+    "fixture_e316.py": "9d01433dd02a12bf81033607009df57d915673c1bdfa416713051a8cea173ee9",
+    "generated-cpu-safe.json": "9460c34c15045d0f436cb1a20adc3a0a2ab9be4dc095d5c9e0ea86d34cba9e99"
+  },
+  "study": "kam-e316-balanced-cue-walsh-frozen-feature-census-v1"
+}

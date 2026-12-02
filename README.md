@@ -14,6 +14,8 @@ Kernel Adaptive Memory (KAM) studies how attention reads from the current contex
 
 Move the query, narrow the bandwidth, or change the learned metric in the [attention demo](https://www.raulv.dev/KAM/radial.html#geometry-lab). The [revision lookup demo](https://www.raulv.dev/KAM/revision.html#revision-lab) lets you move a release cutoff and see which version was available that day. The [method guide](docs/research/METHOD.md) explains both memory reads and connects the diagram to the implementation.
 
+The [alias ranking lab](https://www.raulv.dev/KAM/attention.html#alias-ranking) shows why swapping names in a separate legend can change the right record while leaving first-layer record scores unchanged. The [address experiment](scripts/replay_inputs/contextual_operand_access/README.md) measures what happens when the correct record positions reach the reader.
+
 ## Research at a glance
 
 | Area | Question | Evidence |

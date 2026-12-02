@@ -1,0 +1,49 @@
+{
+  "phase": "F",
+  "stage": "prospective immutable offline diagnostic v2",
+  "native_execution_approved": false,
+  "prior_v1_archive_sha256": "3405682e547f7f6e046c6e1dbfbc3075b09a8e173d85f31f4f583df579e6e038",
+  "prior_v1_safe_stop_sha256": "447341e24639a1a72b539cf0d71c266461ba51a84f944b06eb06a1f8ce09216e",
+  "unchanged_prospective_sha256": "786c1b57dea33687a865f0cd864d918617980778f4d4669c34524110e046195c",
+  "unchanged_source_design_sha256": "633682e6c542241d2a7959ea93a1d5ecbf12bf0f054432af0d8e58defd1f1ec9",
+  "next_reviewed_diagnostic_wire": {
+    "max_new_head_requests": 0,
+    "max_new_get_requests": 1,
+    "method": "GET",
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_place_national.zip",
+    "query": null,
+    "request_ranges": false,
+    "expected_status": 200,
+    "known_retained_head_representation_length_bytes": 1206088,
+    "required_response_content_length_bytes": 1206088,
+    "max_encoded_bytes_original": 2097152,
+    "max_decoded_member_bytes_original": 8388608,
+    "max_serial_concurrent_connections": 1,
+    "minimum_seconds_between_request_starts": 2,
+    "request_timeout_seconds": 12,
+    "headers": {
+      "Accept": "application/zip, application/octet-stream",
+      "Accept-Encoding": "identity",
+      "User-Agent": "KAMRevisionResearchBot/1.0 (+https://github.com/Jibby2k1/KAM)"
+    },
+    "allow_credentials_redirects_or_retries": false,
+    "hold_successful_wire_body_owner_only_mode": "0600",
+    "seal_wire_sha256_before_table_parse": true,
+    "single_diagnostic_can_admit_roster": false
+  },
+  "authority": {
+    "documented_noncohort_lsad_tokens_ready_for_native_use": [],
+    "arbitrary_token_padding_trimming_or_case_folding": false,
+    "allow_geoid_deduplication_or_conversion": false,
+    "national_identity_shape_and_global_duplicate_gate_retained": true,
+    "local_exact_publisher_row_evidence_available": false
+  },
+  "release": {
+    "counts_and_artifact_digests_only": true,
+    "row_identifiers_names_lsads_locations_or_examples": false,
+    "per_row_hashes": false,
+    "two_identical_gets_independent_validation_for_admission": true,
+    "original_geographic_roles_suffixes_cross_role_reservations_and_ranking_unchanged": true,
+    "native_wikidata_requests": 0
+  }
+}

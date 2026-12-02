@@ -1,0 +1,1757 @@
+{
+  "check": {
+    "conservative_full_path_diagnostic_projection_seconds": 380.516694040969,
+    "measured_B64_batches": 8,
+    "native_all_token_logit_checks": {
+      "48": {
+        "bank-affine": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "bank-q-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "bank-qk-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "wide-affine": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "wide-q-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "wide-qk-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  48,
+                  8
+                ],
+                "read_stride": [
+                  1536,
+                  384,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        }
+      },
+      "80": {
+        "bank-affine": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "bank-q-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "bank-qk-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "wide-affine": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "wide-q-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        },
+        "wide-qk-silu": {
+          "attention_geometry": {
+            "block0": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              }
+            },
+            "block1": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": false,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": null,
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            },
+            "both": {
+              "0": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              },
+              "1": {
+                "changed_terminal_only": true,
+                "intervened": true,
+                "native_read_dtype": "torch.bfloat16",
+                "qkv_dtype": "torch.bfloat16",
+                "qkv_shape": [
+                  64,
+                  4,
+                  80,
+                  8
+                ],
+                "read_stride": [
+                  2560,
+                  640,
+                  8,
+                  1
+                ],
+                "replacement_pre_cast_dtype": "torch.float32",
+                "same_physical_shape": true
+              }
+            }
+          },
+          "earlier_classifier_rows_bit_identical": true,
+          "zero_bias_support_symmetry_bit_identical": true
+        }
+      }
+    },
+    "projection_is_descriptive_physical_caps_enforced_directly": true,
+    "warm_B64_batches": 2,
+    "warm_measured_batch_wall_seconds": {
+      "48": {
+        "bank": {
+          "both_hard": 0.004028029507026076,
+          "both_plus6": 0.003931517014279962,
+          "both_shadow": 0.0032544464338570833,
+          "native": 0.00224045617505908,
+          "native_capture": 0.0031838708091527224
+        },
+        "wide": {
+          "both_hard": 0.003929959610104561,
+          "both_plus6": 0.0037841147277504206,
+          "both_shadow": 0.0031971586868166924,
+          "native": 0.0020582503639161587,
+          "native_capture": 0.0030842977575957775
+        }
+      },
+      "80": {
+        "bank": {
+          "both_hard": 0.0039903256110847,
+          "both_plus6": 0.003957619424909353,
+          "both_shadow": 0.0033806099090725183,
+          "native": 0.0022361157462000847,
+          "native_capture": 0.003164570312947035
+        },
+        "wide": {
+          "both_hard": 0.0038270941004157066,
+          "both_plus6": 0.0037315746303647757,
+          "both_shadow": 0.003192037111148238,
+          "native": 0.002066119806841016,
+          "native_capture": 0.0029877680353820324
+        }
+      }
+    }
+  },
+  "held_opened": false,
+  "native_development_opened": false,
+  "study": "kam-e315-e301-last-query-operand-access-v1",
+  "weights_sha256": {
+    "301037:bank-affine": {
+      "file_sha256": "28ede28235826b367cbfa65059d00bf05a4eed2425863320f32071dd4616685e",
+      "tensors_sha256": "c1db12e357844ae9609726ef698198353b51dd24056eb4065e610dc88358962c"
+    },
+    "301037:bank-q-silu": {
+      "file_sha256": "389a009500ff7db0894b29ee797acc28e8d7fadb80c5cccc46b073bc3fab90a6",
+      "tensors_sha256": "c687987234ed77010967d5b4d8292d3a8a4d876b59d85afa259dab7865d44611"
+    },
+    "301037:bank-qk-silu": {
+      "file_sha256": "dae44e8c89535cae0781b4e44e4171554b0736c7d09da162b18f2a8519f8c15b",
+      "tensors_sha256": "01690b6e6156d11bbeddd234c8ed87467aac59a5dfe819ef1531aa889418791f"
+    },
+    "301037:wide-affine": {
+      "file_sha256": "c2abf981ae4b2a7f77a1bb19ad0d4cdce6cbc0923fbbad9d5f3cf2bb56aab61e",
+      "tensors_sha256": "edc29bccc1f6d57a50828a0ab1a0aecde27555b5a613e3fdcaebbdc1f7a5949e"
+    },
+    "301037:wide-q-silu": {
+      "file_sha256": "7c18eec9853130756862d47c54a26ce85815189645c259cbcd0fcc16f9a271e9",
+      "tensors_sha256": "2a255d0f8216f1e4788d3d7f821bcafb8fc56c63ca57e3054e57480a6bcf2b0f"
+    },
+    "301037:wide-qk-silu": {
+      "file_sha256": "d68efc885748afd10a79bb0518a438cfc1cc7fb2c2c940ecc98fb962e3c3e5ca",
+      "tensors_sha256": "c07c4097fd0d07b30e284fc3f3b95a4560b5011ff7f7fb0406ff08e134dcee23"
+    },
+    "301051:bank-affine": {
+      "file_sha256": "ba8bba1158d87ee9b07046bf903534d0daa2255dc35e771b6fd758a898f4dc19",
+      "tensors_sha256": "7dd9c745cc5e890932c5d3c1778f6f067b411492aa950e8629af61fbad6d8a09"
+    },
+    "301051:bank-q-silu": {
+      "file_sha256": "88970063a43c5e009eff91a007a5118188450dc9612bdfc116b959d2e1704626",
+      "tensors_sha256": "7accaba80687fb3edd2406e1f3a0b050452331f8a943c275a99304e04033e173"
+    },
+    "301051:bank-qk-silu": {
+      "file_sha256": "82df085e704fddb4cce81e72c85077b7090b99f718d0f72c953ae2d32cb74015",
+      "tensors_sha256": "5c9f751ebaf39577936b66d558290f168e7ae2c4dee8d86014dc7441d07bf4db"
+    },
+    "301051:wide-affine": {
+      "file_sha256": "6d952f594c523670c4765c53f851813fced8cc315d5213635d5d77616516375f",
+      "tensors_sha256": "c9d4982dfa5aa03075a23a482a15d7f513763913ea136946dee96c9b91fce95f"
+    },
+    "301051:wide-q-silu": {
+      "file_sha256": "0874a67cfc9bc4c30f7d97272f17982dfd9872b9104a4c7519cf46edcf6fe8d5",
+      "tensors_sha256": "4eb31acbf2cd74255a6ba3b1c363cb10f8aad6e98c65379e2f90a5b20088adc3"
+    },
+    "301051:wide-qk-silu": {
+      "file_sha256": "db9b865d46cace14d44f149e8708f133d6d0b9b11bbfd467270ccdeaa378132f",
+      "tensors_sha256": "68d8c5c9fc2d96f2c93f8b50bed081a105022a54b3e3dfe8c02fe03b339804c5"
+    },
+    "301067:bank-affine": {
+      "file_sha256": "3c905b01a475d553731f1e58186f3a13e1cb47c44bbeff8d5590584629fafd7d",
+      "tensors_sha256": "d927d3a1ca38e98b3dd617d7202e161256227f212372bd75ed00a7c7a51fee6f"
+    },
+    "301067:bank-q-silu": {
+      "file_sha256": "04cc90b9be0d0eae0227ee579c5d8b464c05f43d6d63f6e261264fed3c5d98ea",
+      "tensors_sha256": "b2256c7823a95ebdbd1302cd19ab0ee43445950d22941284638dc21bbcfb05b2"
+    },
+    "301067:bank-qk-silu": {
+      "file_sha256": "f291bec35b4a78eeb3a09cf8374aae163e15d8bd328e657d7012d9d81df59767",
+      "tensors_sha256": "92576622f29000289a33385d74e957ee1469e8b6dca5d96dc39bfe85d87cafe3"
+    },
+    "301067:wide-affine": {
+      "file_sha256": "fcc25d9140547795c288135df0293ce8dd65eeadfc90b07454449056dea5ff28",
+      "tensors_sha256": "92778afe03e0d74685b6b3606657dee5a1a46843ebf00f0a17aab7595fafd63e"
+    },
+    "301067:wide-q-silu": {
+      "file_sha256": "3d236d77aae03710599ba7c42251595edc8f9cb531b44fbd2baef49080838859",
+      "tensors_sha256": "ae67fbf842f115ffd334959bc7484a24a463edb03ae4ded8fff34c6f7d0cb5c7"
+    },
+    "301067:wide-qk-silu": {
+      "file_sha256": "8513a39fc927587d12be40667aaf6b2655e612a7c9f257c779552bf15d889f7d",
+      "tensors_sha256": "f3ec1453260b532e4d132c46bc85a47578c6939c08eb37fd399914535d801a88"
+    },
+    "301079:bank-affine": {
+      "file_sha256": "e835f8cde91dfb0dbfcd1f2d419169ad188165624201ae1d787597ffc9c5e65f",
+      "tensors_sha256": "ce04df81e0f2caf7f1e1a54f70e8e781c8c59c5d226ac21fe105cf9123cc6ceb"
+    },
+    "301079:bank-q-silu": {
+      "file_sha256": "69c5c38d08df94970f243cf5c52503c14b0521c31556c0937ef938ba2c58a53c",
+      "tensors_sha256": "a354739812be270d5511f7df3b7bfed5cf3cd4e0b42ff58d982ee599c1ef77d5"
+    },
+    "301079:bank-qk-silu": {
+      "file_sha256": "bc5fe3a61f506ac52a92631a6d538e388198f6d1e8dc6743f9a2746af4dad351",
+      "tensors_sha256": "e677af4c10a00451d31e8d805d844cf31c12fd68501614d1f3b6714d5cb1ca1c"
+    },
+    "301079:wide-affine": {
+      "file_sha256": "8aa5cb21d91bd4219bab40bfa88226049e22d9268c9126f22b13d0f7829cfd29",
+      "tensors_sha256": "afae372282aaf285d4fe29f9f0d64580f0a162791afeb376f7132feda31aaf2e"
+    },
+    "301079:wide-q-silu": {
+      "file_sha256": "329c35be08aaa2eed1bd38d8e70d5b759bf573d36a3d3235fe2bf235b559e332",
+      "tensors_sha256": "63a1f4edc4dbc3d4c898b42e4742dd70461a6ce439b4ab6e35dbb9980b0719a5"
+    },
+    "301079:wide-qk-silu": {
+      "file_sha256": "e10f74761334589e247b2ab1cc7d78a7e0fb5190c636cbcbedf1b1a136ecf01f",
+      "tensors_sha256": "3c08edb40cdba0d244982fde30035a4936112fbd01420587d2b31ad8053ca0a9"
+    },
+    "301093:bank-affine": {
+      "file_sha256": "dd2668119e9b3ae42003c57c2a40bacf23402ffa3a04a1f985b0841b69b1e8d9",
+      "tensors_sha256": "485fbc1e634524603863ff37a050940788fb927c1c607209bc909d7d2e2d0c47"
+    },
+    "301093:bank-q-silu": {
+      "file_sha256": "b5f82ab3c1d0cba6c86d82731cdee6bae76dc235a811f2b60796a326574fd724",
+      "tensors_sha256": "4a7f05153ac870282a569482a8231128badc1b561fe1e1eb81d8f9a531c66a01"
+    },
+    "301093:bank-qk-silu": {
+      "file_sha256": "f096c760c9fb667842723e714e89a0a6da1c56605d22718f7f04f3f159fe31ed",
+      "tensors_sha256": "3a8e28729e27e2c8e4c120b3bf57cee559f17a9f2b5a94c04ae9a6fa9749a29f"
+    },
+    "301093:wide-affine": {
+      "file_sha256": "41b9f52522ce983a6d797d5f3408fa386d68f96b5212f92708d79e8490897736",
+      "tensors_sha256": "1a1488073881cfc77657c495a62bbfb94ce5d91b7813c30da1ab43de19726545"
+    },
+    "301093:wide-q-silu": {
+      "file_sha256": "a945d17c6228ac4755096845db4719a741f04fb633d4d966d6ffc11d5922621d",
+      "tensors_sha256": "d8575a55bcfa5bc05acd22b5afa016333906c9ecccecb6837733e139d6a08e20"
+    },
+    "301093:wide-qk-silu": {
+      "file_sha256": "e52cfe86a800fc386518b9b8a2fc2d236dd588362349970afadd4519f3eeb50b",
+      "tensors_sha256": "f81124cc8fd15902557d64047b8804037d96be4b5c9fb7c295e5acfbd9bace23"
+    }
+  }
+}

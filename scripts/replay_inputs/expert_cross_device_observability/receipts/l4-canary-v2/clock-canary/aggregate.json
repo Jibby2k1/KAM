@@ -1,0 +1,1032 @@
+{
+  "device": "L4",
+  "generated_only": true,
+  "native_canary_terminal_sha256": "9d10e9ca2299505809c618b911e85105509f4e770d33467a3f8c7a0d7f762778",
+  "phase": "canary-clocks",
+  "prospective_sha256": "b24946364da7e7d8305e2805d6a7ea167cc847c81d7b0926dc3665556591b685",
+  "raw_trace_exported": false,
+  "runtime": {
+    "compute_capability": [
+      8,
+      9
+    ],
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "torch": "2.8.0+cu128",
+    "triton": "3.4.0"
+  },
+  "seed": 306059,
+  "slot": null,
+  "status": "detached-complete-canary-clock",
+  "study": "kam-e318-composed-full-optimizer-cross-device-profile-v1",
+  "task_peak_cuda": {
+    "allocated_bytes": 329587712,
+    "reserved_bytes": 1048576000
+  },
+  "width_order": [
+    48,
+    80
+  ],
+  "widths": {
+    "48": {
+      "arm_order": [
+        "stock",
+        "fixed",
+        "tiled",
+        "indexed",
+        "combined",
+        "T1"
+      ],
+      "complete_block_clocks_detached": {
+        "T1": {
+          "cuda_event_ms_per_update": 1.3114545345306396,
+          "wall_ms_per_update": 1.3117307644279208
+        },
+        "combined": {
+          "cuda_event_ms_per_update": 1.6342065334320068,
+          "wall_ms_per_update": 1.6346198935934808
+        },
+        "fixed": {
+          "cuda_event_ms_per_update": 1.994447946548462,
+          "wall_ms_per_update": 1.9952475777245127
+        },
+        "indexed": {
+          "cuda_event_ms_per_update": 1.726464033126831,
+          "wall_ms_per_update": 1.7269831550947856
+        },
+        "stock": {
+          "cuda_event_ms_per_update": 3.231743574142456,
+          "wall_ms_per_update": 3.2324260464520194
+        },
+        "tiled": {
+          "cuda_event_ms_per_update": 1.7870399951934814,
+          "wall_ms_per_update": 1.7875627818284556
+        }
+      },
+      "same_device_exactness_audits": [
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": false,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": false,
+          "graph_update": 0,
+          "optimizer_age": 1,
+          "phase": "eager",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 0,
+          "optimizer_age": 2,
+          "phase": "eager",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 0,
+          "optimizer_age": 3,
+          "phase": "eager",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 1,
+          "optimizer_age": 4,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 2,
+          "optimizer_age": 5,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 3,
+          "optimizer_age": 6,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 4,
+          "optimizer_age": 7,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 5,
+          "optimizer_age": 8,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 6,
+          "optimizer_age": 9,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 7,
+          "optimizer_age": 10,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 8,
+          "optimizer_age": 11,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 9,
+          "optimizer_age": 12,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 10,
+          "optimizer_age": 13,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 11,
+          "optimizer_age": 14,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 12,
+          "optimizer_age": 15,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 13,
+          "optimizer_age": 16,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 14,
+          "optimizer_age": 17,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 15,
+          "optimizer_age": 18,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 16,
+          "optimizer_age": 19,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 196608,
+            "route_weights": 98304
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 430084,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 80,
+          "optimizer_age": 83,
+          "phase": "block-endpoint",
+          "profile_arm_bytes": null
+        }
+      ],
+      "tape_sha256": "e98fd163acd63215bd935fa222d5df7f6a23995b651f27b4575a065fd945a4bc",
+      "timed_graph_updates_each_arm": 64
+    },
+    "80": {
+      "arm_order": [
+        "fixed",
+        "tiled",
+        "indexed",
+        "combined",
+        "T1",
+        "stock"
+      ],
+      "complete_block_clocks_detached": {
+        "T1": {
+          "cuda_event_ms_per_update": 1.9186559915542603,
+          "wall_ms_per_update": 1.9189469712728169
+        },
+        "combined": {
+          "cuda_event_ms_per_update": 2.3519320487976074,
+          "wall_ms_per_update": 2.352140687435167
+        },
+        "fixed": {
+          "cuda_event_ms_per_update": 2.719188928604126,
+          "wall_ms_per_update": 2.719670046644751
+        },
+        "indexed": {
+          "cuda_event_ms_per_update": 2.3969595432281494,
+          "wall_ms_per_update": 2.3971446098585147
+        },
+        "stock": {
+          "cuda_event_ms_per_update": 4.876560211181641,
+          "wall_ms_per_update": 4.87691001399071
+        },
+        "tiled": {
+          "cuda_event_ms_per_update": 2.5524799823760986,
+          "wall_ms_per_update": 2.552652844315162
+        }
+      },
+      "same_device_exactness_audits": [
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": false,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": false,
+          "graph_update": 0,
+          "optimizer_age": 1,
+          "phase": "eager",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 0,
+          "optimizer_age": 2,
+          "phase": "eager",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 0,
+          "optimizer_age": 3,
+          "phase": "eager",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 1,
+          "optimizer_age": 4,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 2,
+          "optimizer_age": 5,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 3,
+          "optimizer_age": 6,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 4,
+          "optimizer_age": 7,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 5,
+          "optimizer_age": 8,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 6,
+          "optimizer_age": 9,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 7,
+          "optimizer_age": 10,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 8,
+          "optimizer_age": 11,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 9,
+          "optimizer_age": 12,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 10,
+          "optimizer_age": 13,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 11,
+          "optimizer_age": 14,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 12,
+          "optimizer_age": 15,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 13,
+          "optimizer_age": 16,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 14,
+          "optimizer_age": 17,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 15,
+          "optimizer_age": 18,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 16,
+          "optimizer_age": 19,
+          "phase": "graph-entry",
+          "profile_arm_bytes": null
+        },
+        {
+          "KAM_bytes": {
+            "adamw_step_first_and_second_moments": 556044,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 293832,
+            "original_gradients": 277960,
+            "route_ids_including_order": 327680,
+            "route_weights": 163840
+          },
+          "T1_bytes": {
+            "adamw_step_first_and_second_moments": 555132,
+            "logits_and_loss": 716804,
+            "model_parameters_and_buffers": 292880,
+            "original_gradients": 277520
+          },
+          "earlier_omitted_position_gradient_nonzero": true,
+          "final_omitted_fp32_magnitudes_zero": true,
+          "final_retained_gradient_nonzero": true,
+          "graph_update": 80,
+          "optimizer_age": 83,
+          "phase": "block-endpoint",
+          "profile_arm_bytes": null
+        }
+      ],
+      "tape_sha256": "cde7dca571c2365b43ed1815ca33c4914726a0b3e139717571a65bc0bdc666d9",
+      "timed_graph_updates_each_arm": 64
+    }
+  }
+}

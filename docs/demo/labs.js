@@ -919,6 +919,41 @@ function initOddWalk(lab) {
 const oddWalkLab = document.getElementById('odd-walk-lab');
 if (oddWalkLab) initOddWalk(oddWalkLab);
 
+function initAliasRanking(lab) {
+  const legend = lab.querySelector('#alias-legend');
+  const otherMass = lab.querySelector('#alias-other-mass');
+  const massLabel = lab.querySelector('#alias-mass-value');
+  const unmixedFirst = lab.querySelector('#alias-unmixed-first');
+  const unmixedSecond = lab.querySelector('#alias-unmixed-second');
+  const resolvedFirst = lab.querySelector('#alias-resolved-first');
+  const resolvedSecond = lab.querySelector('#alias-resolved-second');
+  const odds = lab.querySelector('#alias-resolved-odds');
+  const status = lab.querySelector('#alias-ranking-result');
+
+  function render() {
+    const mass = Number(otherMass.value);
+    const percent = weight => `${(100 * weight / (4 + mass)).toFixed(1)}%`;
+    const swapped = legend.value === 'swapped';
+    massLabel.value = String(mass);
+    unmixedFirst.textContent = percent(3);
+    unmixedSecond.textContent = percent(1);
+    resolvedFirst.textContent = swapped ? percent(1) : percent(3);
+    resolvedSecond.textContent = swapped ? percent(3) : percent(1);
+    odds.textContent = swapped ? '1 to 3' : '3 to 1';
+    status.textContent = swapped
+      ? 'Record 2 is correct. Unmixed keys choose record 1. Alias-resolved keys choose record 2.'
+      : 'Record 1 is correct. Both score tables choose it.';
+  }
+
+  legend.addEventListener('change', render);
+  otherMass.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
+const aliasRankingLab = document.getElementById('alias-ranking-lab');
+if (aliasRankingLab) initAliasRanking(aliasRankingLab);
+
 const adaptiveRiskLab = document.getElementById('adaptive-risk-lab');
 if (adaptiveRiskLab) {
   const mixture = adaptiveRiskLab.querySelector('#adaptive-risk-mixture');

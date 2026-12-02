@@ -1,0 +1,16 @@
+{
+  "study": "kam-e315-e301-last-query-operand-access-v1",
+  "prospective_sha256": "157033bf9584b04e8f8da419ee07e65d654020568777ce8d32fdddda1dc5fc74",
+  "e301_manifest_sha256": "4e5e5cc8e5fadce25f4470aa0330e2b59818e4672aa25f899adc2dd81c2c939c",
+  "e301_plan_sha256": "80a62fd9d5a5c15b93218b8c4f22de76883da544ce9b506e4d3ccbef5b3191d1",
+  "e301_l4_canary_sha256": "cd90d72413443e0f51bec7fdf7215f51fdfbe391ac348dc6ae51f12014cd88bf",
+  "e301_development_sha256": "87bf141488a5649783be99bd5e9324830397f36ab33077895d81be3047a03342",
+  "placements": {"block0": [0], "block1": [1], "both": [0, 1]},
+  "modes": ["plus2", "plus6", "hard"],
+  "boosts": {"plus2": 2.0, "plus6": 6.0},
+  "shadow": {"prediction_mismatch_must_be_at_most": 0.01, "per_task_mean_abs_nll_drift_must_be_below": 0.02},
+  "primary": {"width": 48, "placement": "both", "mode": "plus6", "minimum_gain": 0.10, "minimum_favorable_seeds": 4,
+              "bootstrap_draws": 8192, "bootstrap_seed": 315071},
+  "runtime": {"gpu": "NVIDIA L4", "application_seconds": 450, "reserved_bytes": 4294967296, "physical_seconds": 600},
+  "diagnostic_resource_canary": {"warm_batches": 2, "measured_batches": 8, "drain_reserve_seconds": 22, "projection_slack": 1.35}
+}
