@@ -3412,6 +3412,10 @@ All **120** checkpoint development endpoints replay exactly. Independent calibra
 
 The first generated L4 canary stops on the Systems version after the installed Nsight Compute module leaves CUDA's Systems executable on the path. A separately pinned job verifies the actual Systems 2024.6.2 binary, compiles the generated probe and reaches node tracing. At that point the client graph-ID query returns CUPTI error 39, which is the CUDA 12.8 multiple-subscriber restriction. No training trace is admitted. A direct single-subscriber Activity API probe is a separate follow-up. [NVIDIA CUDA 12.8 CUPTI result codes](https://docs.nvidia.com/cupti/12.8/api/group__CUPTI__RESULT__API.html)
 
-## LD01/LD07/LD10/LD12-E076 · Verify convergence and slow growth in a product learner
+## LD01/LD07/LD10/LD12 · Verify convergence and slow growth in a product learner
 
 For one scalar coefficient and ordinary gradient descent, an aligned nonzero pair reaches the positive target, with the update gap and rate verified in Lean. Both a zero start and an exactly opposed trajectory can avoid learning the target. The early-growth cap gives at least 112 updates in the exact tiny-initialization fixture before the factor can reach one half. This is a controlled optimization model. The tested AdamW architecture has separate measured dynamics. [Seventeen checked statements and 2,531 rational controls](../../scripts/replay_inputs/factor_product_convergence_lean/README.md)
+
+## LD04/LD12/LD13-E334 · Score an independently authored native reasoning benchmark
+
+All **384** official QuaRTz development questions receive the publisher's rule and original choices. The original-order KAM–dot accuracy effect is **+4.17 [1.29, 7.12] points**, positive in all three pairs. Untouched Llama scores 82.03%, above both adapters. Pooling both orders shifts KAM–dot to −0.61 points. KAM gets both orders independently right 15.19 points more often than dot. The rule improves each reader's original-order accuracy. The official test and the exact-clean claim remain separate. Seven HPG GPU outputs pass their admission gates and both native scorer replays are bit-identical. [Scores, source scope and uncertainty](../../scripts/replay_inputs/quartz_matched_development/README.md)

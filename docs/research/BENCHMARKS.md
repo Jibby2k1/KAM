@@ -20,6 +20,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [DROP scalar subset](../../scripts/replay_inputs/drop_scalar_benchmark/README.md#published-scores) | Raw-continuation official EM / F1 ↑ | 0.00% / 7.34 | 0.26% / 9.21 | 0.26% / 10.62 | 256 |
 | [DROP number-only fresh](../../scripts/replay_inputs/drop_format_prompt_budget/README.md) | Number-only official EM / F1 ↑ | 49.22% / 58.52 | 48.70% / 59.22 | 47.92% / 57.27 | 128 |
 | [ROPES official development](../../scripts/replay_inputs/ropes_standard_development/README.md) | Author EM / word F1 ↑ | 34.95% / 49.22 | 54.78% / 66.45 | 46.54% / 59.19 | 1,688 |
+| [QuaRTz official development](../../scripts/replay_inputs/quartz_matched_development/README.md) | Author choice accuracy, supplied rule ↑ | 82.03% | 79.95% | 75.78% | 384 |
 | [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
 | [WikiText-103, article resets](WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results) | 8K token perplexity ↓ | 7.289 | 6.671 | 6.523 | 289,014 |
 | [GovReport](GOVREPORT_PERPLEXITY.md#complete-200-report-results) | 8K token perplexity ↓ | 6.859 | 6.101 | 6.140 | 2,047,873 |
@@ -1114,6 +1115,6 @@ In a generated anchor-certification benchmark, the angular rule certifies **97.5
 
 The matched teacher objective lowers late development normalized MSE by 0.3474 for K4 and 0.2380 for widened dot versus each scalar-only arm. The joint gate additionally required direct teacher-coordinate R² and improvement over the frozen prior in four of the same five seeds. One seed passed in both architectures. Neither held law panel was generated. [Five seeds, matched objectives and gate replay](../../scripts/replay_inputs/factor_supervision_development/README.md)
 
-### QuaRTz source readiness
+### QuaRTz with the supplied qualitative rule
 
-The exact publisher objects qualify all 384 development questions for the ordinary gold-rule evaluation. Two independently implemented source audits agree on the label-blind projection, with 41 publisher-parent groups. Model scores are pending. Verified flip and exact-clean claims remain withheld. [Verified source and custody](../../scripts/replay_inputs/quartz_verified_source/README.md)
+On all **384** development questions, the paired original-order KAM–dot accuracy difference is **+4.17 [1.29, 7.12] points**, positive in all three checkpoint pairs. Untouched Llama scores **82.03%**, KAM **79.95%**, and dot **75.78%**. Averaging aligned margins across both option orders gives **83.59%**, **83.07%**, and **83.68%** respectively. Requiring both orders independently correct gives **75.26%**, **72.40%**, and **57.20%**. The supplied rule improves every original-order reader over its question-only condition. [Native score, answer-order controls, and replay](../../scripts/replay_inputs/quartz_matched_development/README.md) · [Publisher source audit](../../scripts/replay_inputs/quartz_verified_source/README.md)
