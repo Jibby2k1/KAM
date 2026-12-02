@@ -3034,3 +3034,20 @@ Adding the SiLU key transform to the identity weights increases development loss
 ## LD00/LD05/LD10-E240 · Screen compiler fusion against eager key shaping
 
 On a generated L4 optimizer tape, Inductor reduces median warm host time by **6.33%** in five paired blocks. Across eight generated carriers it changes **145** forward words and **265** input-gradient words out of **6,291,456** BF16 values each. Matched update loss and final parameters also differ. Including only the first compiled forward/backward setup gives an optimistic **54.86 s** fit-time projection versus **50.19 s** eager. The candidate misses exact training fidelity and the setup-adjusted speed comparison at this budget. [Generated, fixed-shape timing and matching checks](../../scripts/replay_inputs/tinystories_key_crossover_compile/README.md#generated-compiler-benchmark)
+
+
+## LD05/LD10-E057 · Verify the gradient through norm-restored directions
+
+For a differentiable activation curve with nonzero input and output norms, the restored map keeps the input norm. Its exact derivative has a radial component equal to the input norm derivative, plus an orthogonal activation derivative scaled by the input-to-activation norm ratio. Their squared norms add. Matching norms can therefore leave different local sensitivities. [Eight Lean statements and 60 SiLU finite-difference checks](../../scripts/replay_inputs/norm_restored_key_gradient_lean/README.md)
+
+## LD05/LD10-E232 · Qualify normalization-side causal edits on generated Llama carriers
+
+Actual checkpoint and RTX execution pass **40** exact stock comparisons, **64** exact earlier pre-arm replays, and all **16** precision cells across the four widths and two fixed blind centers. Maximum retained interaction is **8.87%** before and **8.60%** after normalization. The largest displacement mismatch against the rotated control is **0.386%** and **0.169%**, respectively. The initial source fingerprint failed because two Python versions serialize empty AST fields differently. Exact Transformers source bytes and an explicit field representation authenticate the successful rerun. [Generated evidence and checksum repair](../../scripts/replay_inputs/lambada_final_norm_generated/README.md)
+
+## LD04/LD12-E238 · Check native ReCoRD source capacity at fixed 192-token geometry
+
+The official archive verifies, with **65,709** articles and **100,730** queries in the original training release. On **1,670** reserved development components, **0** pass the full matched natural-frame design against a **24** minimum. Among **218** queries with matched mentions, **215** lack the exact disjoint natural frame and the other three fail final token and shadow guards. Keep held prompts, official validation and test closed. Test a separately registered fixed-token visibility intervention to remove the need for two naturally occurring twin contexts. [Source receipts, generated renderer checks, and capacity stop](../../scripts/replay_inputs/record_content_position_preflight/README.md)
+
+## LD00/LD05/LD10-E244 · Test exact graph replay around the eager optimizer
+
+On L4, both identity and key-only preserve all inspected loss, gradient, parameter and optimizer bits through the generated timing study. The six-block paired median host savings are **5.97%** for identity and **4.91%** for key-only, with six of six favorable blocks. The key-only result misses the fixed **5%** speed gate. Capture costs **88–89 ms**. The independent RTX test keeps the same arithmetic and profiling scope. [Exact checks, paired timing and projection](../../scripts/replay_inputs/tinystories_partial_cuda_graph/README.md)

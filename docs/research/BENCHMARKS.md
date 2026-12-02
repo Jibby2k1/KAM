@@ -1008,6 +1008,8 @@ With real frozen Llama layer-zero weights on generated carriers, fused width-40 
 
 On generated L4 optimizer inputs in the key-only TinyStories model, Inductor lowers median warm host time by **6.33%**. Forward and backward BF16 scores change, and the resulting weights differ after eight updates. Including the first compilation projects **54.86 s** versus **50.19 s** eager at 4,883 updates. [Compiler timing and failed fidelity gate](../../scripts/replay_inputs/tinystories_key_crossover_compile/README.md#generated-compiler-benchmark)
 
+On L4, capturing forward, loss and backward and leaving AdamW eager preserves all checked trajectory bits on the generated TinyStories tape. Paired median host savings are **5.97%** identity and **4.91%** key-only, with the latter just below the **5%** gate. [Matched graph timing and exact-state audit](../../scripts/replay_inputs/tinystories_partial_cuda_graph/README.md)
+
 ## Controlled binding diagnostics
 
 On generated complete-quartet binding, raw affine dot recovered **1,536/1,536** groups with cues split across query and key, and **0/1,536** with both cues on either side. Placing SiLU on the side with both cues recovered all corresponding groups. Affine cosine also recovered all key-side groups. At fixed affine cosine weights, its fresh key-normalization comparison scored **3,072/3,072** versus **0/3,072** when the candidate key denominators were shared. The frozen text-encoder comparison still gives below **0.2%** strict controlled binding across fitted heads. [Generated results and replay](LEARNING_DYNAMICS.md#ld05ld10-e072--move-the-required-product-cues-between-query-and-key) · [Natural-encoder comparison](NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results)

@@ -1,0 +1,44 @@
+{
+  "protocol": "kam-e238-record-entity-context-position-v1",
+  "kAM_scope_base_commit": "1414ad6b8c4bbbcad46ee542d5b5e24094c8c25d",
+  "archive": {
+    "url":"https://dl.fbaipublicfiles.com/glue/superglue/data/v2/ReCoRD.zip",
+    "bytes":51757880,
+    "max_actual_bytes":52000000,
+    "sha256":"30c7b651ab21b8bf8fab986495cd1084333010e040548f861b839eec0044ac18",
+    "etag":"16d6d4a68ea121219e9206207e109fae-4",
+    "s3_version":"kWmMxBV6Ts6ED5R35pXHGsFpuGotvGTt",
+    "allowed_native_member":"ReCoRD/train.jsonl",
+    "maximum_training_uncompressed_bytes":240000000,
+    "physically_unopened_members":["ReCoRD/test.jsonl","ReCoRD/val.jsonl"],
+    "train_passages":65709,
+    "train_queries":100730,
+    "primary_paper_url":"https://arxiv.org/pdf/1810.12885",
+    "author_schema_url":"https://sheng-z.github.io/ReCoRD-explorer/dataset-readme.txt",
+    "author_transport_terms_url":"https://sheng-z.github.io/ReCoRD-explorer/",
+    "independent_inventory_url":"https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/url_checksums/super_glue.txt"
+  },
+  "roster":{
+    "pool":8192,
+    "id_salt":"kam-e238-record-article-reservoir-v1",
+    "component_split_salt":"kam-e238-record-component-role-v1",
+    "within_role_salt":"kam-e238-record-case-order-v1",
+    "development_fraction":[1,5],
+    "article_word_shingle_width":5,
+    "article_jaccard_threshold":[13,20],
+    "query_entity_template_jaccard_threshold":[17,20],
+    "review_cap":{"development":72,"held":288},
+    "admitted_floor":{"development":24,"held":96},
+    "adjudicators":2
+  },
+  "render":{
+    "tokenizer_sha256":"c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+    "tokenizer_config_sha256":"f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94",
+    "active_source_tokens":192,
+    "far_slot_offset":24,
+    "near_slot_offset":128,
+    "context_radius_predeclared":[8,12],
+    "maximum_gold_subwords":8,
+    "total_position_budget":512
+  }
+}
