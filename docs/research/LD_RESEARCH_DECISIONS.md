@@ -1,6 +1,12 @@
 # Research decisions after the evidence and capacity audits
 
-The tested KAM variants show different results across evaluation tasks and operating conditions. The main architecture question is whether a learned reader can identify the relevant interaction in genuinely new inputs and then use it at a cost that compares favorably with strong conventional attention. Keep representation, acquisition, evidence selection and implementation cost measurable on the same path. [Matched benchmark scorecard](BENCHMARKS.md#matched-llama-3-benchmark-results) · [Work-package ledger](LEARNING_DYNAMICS_CLAIMS.md)
+The tested KAM variants show different results across evaluation tasks and input conditions. The current architecture question is which relationships the representation can express and how those relationships drive evidence selection and value use on new inputs. Keep the matched controls, original benchmark metrics and exact mathematical limits visible. [Matched benchmark scorecard](BENCHMARKS.md#matched-llama-3-benchmark-results) · [Work-package ledger](LEARNING_DYNAMICS_CLAIMS.md)
+
+## Current representation priorities
+
+1. Test whether one shared score can realize the held directions that the frozen query and key features admit locally. Keep this label-conditioned capacity diagnostic separate from train-only generalization and endpoint completeness. [Native local capacity and matched fit](../../scripts/replay_inputs/mashqa_native_direction_capacity/README.md)
+2. State the numerical score unit for a paired field intervention. Report native strict ranks, the fixed-unit oracle and exact scale sensitivity. Preserve ties and the original candidate inventory. [Scale and ordinal audit](../../scripts/replay_inputs/mashqa_endpoint_scale_oracle/README.md)
+3. Trace evidence use inside a frozen backbone with separately matched key and value edits. Qualify a positive control on separate calibration examples, then compare restoration and disruption against equal-site shams on the held texts. [Research argument and intervention boundaries](../../reports/learning_geometry_dec03/PAPER_ARGUMENT.md)
 
 ## December 2 decisions
 

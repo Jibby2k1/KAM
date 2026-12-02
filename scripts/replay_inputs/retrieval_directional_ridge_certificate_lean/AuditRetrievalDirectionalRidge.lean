@@ -1,0 +1,26 @@
+import RetrievalDirectionalRidge
+
+#print axioms KAM.RetrievalDirectionalRidge.completed_square
+#print axioms KAM.RetrievalDirectionalRidge.strong_support_retains_distance
+#print axioms KAM.RetrievalDirectionalRidge.constrained_objective_bound
+#print axioms KAM.RetrievalDirectionalRidge.ridge_constrained_bound
+#print axioms KAM.RetrievalDirectionalRidge.softplus_derivative
+#print axioms KAM.RetrievalDirectionalRidge.softplus_has_lower_tangent
+#print axioms KAM.RetrievalDirectionalRidge.directional_derivative_on_line
+#print axioms KAM.RetrievalDirectionalRidge.directional_has_lower_tangent
+#print axioms KAM.RetrievalDirectionalRidge.directional_ridge_constrained_bound
+#print axioms KAM.RetrievalDirectionalRidge.directional_data_slope_in_span
+#print axioms KAM.RetrievalDirectionalRidge.directional_ridge_slope_on_null
+#print axioms KAM.RetrievalDirectionalRidge.directional_square_center_in_span
+#print axioms KAM.RetrievalDirectionalRidge.invisible_ridge_excess
+#print axioms KAM.RetrievalDirectionalRidge.observation_fiber_iff
+#print axioms KAM.RetrievalDirectionalRidge.ridge_fiber_exact_difference
+#print axioms KAM.RetrievalDirectionalRidge.ridge_fiber_unique_min
+#print axioms KAM.RetrievalDirectionalRidge.finite_fiber_has_span_representative
+#print axioms KAM.RetrievalDirectionalRidge.every_positive_ridge_minimizer_in_finite_span
+#print axioms KAM.RetrievalDirectionalRidge.null_norm_le_gradient_over_ridge
+#print axioms KAM.RetrievalDirectionalRidge.directional_ridge_minimizer_in_span
+#print axioms KAM.RetrievalDirectionalRidge.rank_constrained_directional_ridge
+#print axioms KAM.RetrievalDirectionalRidge.same_observation_opposite_held
+#print axioms KAM.RetrievalDirectionalRidge.concrete_ridge_formula
+#print axioms KAM.RetrievalDirectionalRidge.concrete_ridge_canonical_optimum

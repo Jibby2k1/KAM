@@ -1292,6 +1292,8 @@ On the same 772 components, equalizing shared positive mass during training move
 
 The matched five-sentence reader test stops during source qualification. **49 of 772** assessment pairs and **43 of 361** eligible-to-screen tuning pairs pass all evidence matching rules, below the required **250** and **48**. No model or answer scores are reported. [Source qualification](../../scripts/replay_inputs/mashqa_reader_evidence_capacity/README.md)
 
+An exact per-pair separator exists on all 772 fixed MASH-QA embeddings. A certified shared full-matrix directional fit gets **52.33%** paired direction versus **52.20%** for ordinary likelihood and **51.81%** with swapped labels. It gets **5.05%** raw strict versus **6.74%** ordinary. The directional gates miss. A numerical rank-16 objective lower bound exceeds the full iterate by **0.004242**, while both full and truncated fits recover **404** directional pairs with two cases changed. [Matched full-matrix comparison and exact local capacity](../../scripts/replay_inputs/mashqa_native_direction_capacity/README.md)
+
 The correction preserves every exact directional difference. It restores **266** of 1,645 theoretically repairable failures and loses **74** of 364 original strict successes. Another 1,851 original failures have a wrong direction beyond the reach of a shared score offset. [Exact transitions](../../scripts/replay_inputs/mashqa_one_query_center_transitions/RESULT.md)
 
 ## Whole-optimizer throughput and table-source scope

@@ -199,6 +199,7 @@
           <figcaption>Dots mark the original scale. Lines give the exact range over each displayed scale interval on the same cases. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_factorial_scale_sensitivity/README.md">Native scale audit with exact cutoffs</a></figcaption>
         </figure>
       </details>
+      <p>An exact local check finds a separating direction for all 772 MASH-QA pairs when each pair can choose its own weights. A single full-matrix model trained to separate evidence recovers 404 of those directions. Its rank-16 truncation also recovers 404, gaining one and losing one, even though its measured training objective is worse. This comparison separates what the frozen vectors can express from what a shared model learns across pairs. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_native_direction_capacity/README.md">Held results and objective bound</a></p>
     </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>

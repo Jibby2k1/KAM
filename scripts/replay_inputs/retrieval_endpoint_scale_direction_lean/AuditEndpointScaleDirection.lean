@@ -1,0 +1,23 @@
+import EndpointScaleDirection
+
+#print axioms KAM.EndpointScaleDirection.native_orders_ties
+#print axioms KAM.EndpointScaleDirection.same_native_stable_order
+#print axioms KAM.EndpointScaleDirection.directional_scaling
+#print axioms KAM.EndpointScaleDirection.oracle_ratio_iff
+#print axioms KAM.EndpointScaleDirection.oracle_two_scales
+#print axioms KAM.EndpointScaleDirection.cancellation_ratio
+#print axioms KAM.EndpointScaleDirection.uniform_affine_iff
+#print axioms KAM.EndpointScaleDirection.oracle_uniform_iff
+#print axioms KAM.EndpointScaleDirection.tie_free_uniform_equals_raw
+#print axioms KAM.EndpointScaleDirection.positive_slope_cutoff
+#print axioms KAM.EndpointScaleDirection.negative_slope_cutoff
+#print axioms KAM.EndpointScaleDirection.lowerSet_zero_member
+#print axioms KAM.EndpointScaleDirection.lower_bound_iff
+#print axioms KAM.EndpointScaleDirection.below_upper_iff
+#print axioms KAM.EndpointScaleDirection.exact_open_interval
+#print axioms KAM.EndpointScaleDirection.exists_ratio_iff
+#print axioms KAM.EndpointScaleDirection.robust_band_iff_endpoints
+#print axioms KAM.EndpointScaleDirection.finite_oracle_open_interval
+#print axioms KAM.EndpointScaleDirection.ordinal_robust_iff_uniform
+#print axioms KAM.EndpointScaleDirection.shared_key_obstruction
+#print axioms KAM.EndpointScaleDirection.same_ranks_can_restore_oracle
