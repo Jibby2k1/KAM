@@ -918,3 +918,33 @@ function initOddWalk(lab) {
 
 const oddWalkLab = document.getElementById('odd-walk-lab');
 if (oddWalkLab) initOddWalk(oddWalkLab);
+
+const adaptiveRiskLab = document.getElementById('adaptive-risk-lab');
+if (adaptiveRiskLab) {
+  const mixture = adaptiveRiskLab.querySelector('#adaptive-risk-mixture');
+  const mixtureLabel = adaptiveRiskLab.querySelector('#adaptive-risk-q');
+  const trainedLabel = adaptiveRiskLab.querySelector('#adaptive-risk-trained-value');
+  const currentLabel = adaptiveRiskLab.querySelector('#adaptive-risk-current-value');
+  const trainedBar = adaptiveRiskLab.querySelector('#adaptive-risk-trained-bar');
+  const currentBar = adaptiveRiskLab.querySelector('#adaptive-risk-current-bar');
+  const status = adaptiveRiskLab.querySelector('#adaptive-risk-result');
+
+  function renderAdaptiveRisk() {
+    const percent = Number(mixture.value);
+    const q = percent / 100;
+    const trained = 2.25 - 2 * q;
+    const current = 4 * q * (1 - q);
+    mixtureLabel.value = `${percent}%`;
+    trainedLabel.textContent = trained.toFixed(3);
+    currentLabel.textContent = current.toFixed(3);
+    trainedBar.value = trained;
+    currentBar.value = current;
+    if (trained < 1) status.textContent = 'The fixed trained readout beats the constant baseline.';
+    else if (trained > 1) status.textContent = 'The constant baseline beats the fixed trained readout.';
+    else status.textContent = 'The fixed trained readout and constant baseline tie.';
+  }
+
+  mixture.addEventListener('input', renderAdaptiveRisk);
+  renderAdaptiveRisk();
+  adaptiveRiskLab.hidden = false;
+}

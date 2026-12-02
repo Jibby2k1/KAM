@@ -1,0 +1,27 @@
+import AdaptiveRiskCounterexamples
+
+#print axioms KAM.PrefixPredictionRisk.weighted_square_center_on
+#print axioms KAM.PrefixPredictionRisk.weighted_square_center
+#print axioms KAM.PrefixPredictionRisk.fineMean_centered
+#print axioms KAM.PrefixPredictionRisk.risk_decomposition_of_centered
+#print axioms KAM.PrefixPredictionRisk.risk_difference_eq_displacement
+#print axioms KAM.PrefixPredictionRisk.displacement_nonnegative
+#print axioms KAM.PrefixPredictionRisk.displacement_eq_zero_iff
+#print axioms KAM.PrefixPredictionRisk.conditional_mean_minimizes_risk
+#print axioms KAM.PrefixPredictionRisk.coarse_risk_difference
+#print axioms KAM.PrefixPredictionRisk.coarse_risk_improvement_and_equality
+#print axioms KAM.PrefixPredictionRisk.coarseMean_centers_fiber
+#print axioms KAM.PrefixPredictionRisk.coarse_displacement_split
+#print axioms KAM.PrefixPredictionRisk.coarse_conditional_mean_minimizes_risk
+#print axioms KAM.PrefixPredictionRisk.noise_variance_nonnegative
+#print axioms KAM.PrefixPredictionRisk.independent_noise_adds_variance
+#print axioms KAM.PrefixPredictionRisk.independent_noise_preserves_risk_differences
+#print axioms KAM.PrefixPredictionRisk.adaptive_prefix_causal
+#print axioms KAM.PrefixPredictionRisk.first_fixture_adaptive_is_oracle
+#print axioms KAM.PrefixPredictionRisk.first_fixture_static_is_coarse_oracle
+#print axioms KAM.PrefixPredictionRisk.first_fixture_static_is_optimal
+#print axioms KAM.PrefixPredictionRisk.both_architectures_strictly_adapt
+#print axioms KAM.PrefixPredictionRisk.zero_architecture_interaction_and_bank_effect
+#print axioms KAM.PrefixPredictionRisk.shifted_conditional_means
+#print axioms KAM.PrefixPredictionRisk.fixed_predictor_transfer_reversal
+#print axioms KAM.PrefixPredictionRisk.both_own_law_oracles_are_optimal

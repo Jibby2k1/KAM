@@ -153,6 +153,26 @@
       <p>Suppose one learner gains <var>t</var> and incurs old loss 2<var>t</var>, while the second gains 4<var>t</var> and incurs old loss 3<var>t</var>. At equal time the first loses less. To gain one unit, the first loses 2 and the second loses ¾. A slope correction maps both learners back to the same gain target when retention is affine. The proof bounds the error when the slopes and curves are approximate. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/matched_gain_retention_lean">Worked retention comparison and Lean bounds</a></p>
       <p>In a fresh comparison at equal fit time, dot reduced new-text loss by about 0.068 nats per token and KAM by 0.023. KAM’s old-domain loss fell slightly while dot’s rose. Selecting earlier checkpoints to align gains on development still left the held gains outside the equivalence criterion. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/llama_matched_acquisition_retention">Three ways to match adaptation budgets</a></p>
     </section>
+    <section id="adaptive-transfer-risk">
+      <h2>When does a fitted readout transfer?</h2>
+      <p>Observe a sign <var>x</var> and predict an outcome <var>y</var> = <var>sx</var>. The unobserved sign <var>s</var> equals +1 with probability <var>q</var>. At the training mixture <var>q</var> = ¾, the conditional mean is <var>x</var>/2. Keep that readout fixed as the mixture changes.</p>
+      <p class="equation">Expected squared error of <var>x</var>/2 = <var>q</var>(1 − ½)² + (1 − <var>q</var>)(−1 − ½)² = 2¼ − 2<var>q</var></p>
+      <p>A constant prediction of zero has risk 1. The best prediction for the current mixture is (2<var>q</var> − 1)<var>x</var>, with risk 4<var>q</var>(1 − <var>q</var>). At <var>q</var> = ¼ the fixed trained readout's risk rises from ¾ to 1¾, while the current mixture's conditional mean still reaches ¾.</p>
+      <div class="lab" id="adaptive-risk-lab" hidden>
+        <label class="control" for="adaptive-risk-mixture">Probability <var>q</var> of a positive hidden sign <output id="adaptive-risk-q" for="adaptive-risk-mixture">75%</output>
+          <input id="adaptive-risk-mixture" type="range" min="0" max="100" step="0.5" value="75"></label>
+        <table class="score-table">
+          <thead><tr><th scope="col">Prediction rule</th><th scope="col">Expected squared error</th><th scope="col">Risk scale</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fixed trained readout</th><td id="adaptive-risk-trained-value">0.750</td><td><meter id="adaptive-risk-trained-bar" class="risk-meter" min="0" max="2.25" value="0.75" aria-label="Fixed trained readout risk"></meter></td></tr>
+            <tr><th scope="row">Constant zero</th><td>1.000</td><td><meter class="risk-meter" min="0" max="2.25" value="1" aria-label="Constant zero risk"></meter></td></tr>
+            <tr><th scope="row">Current conditional mean</th><td id="adaptive-risk-current-value">0.750</td><td><meter id="adaptive-risk-current-bar" class="risk-meter" min="0" max="2.25" value="0.75" aria-label="Current conditional mean risk"></meter></td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="adaptive-risk-result" role="status">The fixed trained readout beats the constant baseline.</p>
+      </div>
+      <p>Under one fixed distribution, the squared-risk gain from a fine conditional mean equals its expected squared difference from a coarser prediction. An adapted readout can gain from past labels in both architectures. An equal-budget comparison tests an architectural effect, and a bank clamp tests whether the adapted prediction uses that bank. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/finite_prefix_prediction_risk_lean">Lean derivation and exact counterexamples</a></p>
+    </section>
     <section id="corpus-perplexity">
       <h2>How much quality survives compression?</h2>
       <p>Perplexity is the exponential of average next-token loss. Lower values assign more probability to the recorded next tokens. Each reader below uses the same 8K windows and causal Llama backbone.</p>
@@ -187,6 +207,7 @@
       <a href="#span-alignment">Alignment with the correction</a>
       <a href="#additive-observations">Pairwise observations</a>
       <a href="#adamw-coordinates">Equivalent parameter scales</a>
+      <a href="#adaptive-transfer-risk">Readout transfer</a>
       <a href="#corpus-perplexity">Quality after compression</a>
       <a href="#measured-supports">Measured support ablations</a>
     </nav>
