@@ -3665,3 +3665,11 @@ The E413 Joel CPU job 53844182 reproduces all 224 existing E405 per-window famil
 ## December 2 research handoff
 
 The report tracks all 14 learning-dynamics work packages and their remaining acceptance criteria. It includes the named-model benchmark scorecard, the exact DREAM repair, the native reading sensitivity runs and the independent optimizer and routing diagnostics. [December 2 research handoff](../../reports/learning_dynamics_dec02/HANDOFF.md)
+
+## LD07/LD10-E412 · Separate the preconditioner and effective weight decay
+
+Both registered UF DSI L4 cells complete and reproduce their first effective optimizer update against the exact reference. With physical decay fixed, centered preconditioning reduces held factor-one loss by 0.1725 in K4 and 0.1577 in dot, while increasing factor-two loss by 0.2088 and 0.1857. The reported paired intervals exclude zero in each respective direction. The joint two-factor and late harm gates miss. The matched decay-only factor effects have magnitudes at most 0.0085; the interaction intervals include zero. The evidence concerns a shared untreated center trace on generated carriers. [Four-arm tests and exact receipts](../../scripts/replay_inputs/affine_optimizer_factorial/README.md)
+
+## LD00/LD10/LD13-E414 · Test actual cross-layout pooling on the two RTX scouts
+
+Both readers reproduce every triplet and action at the same archived mask family. Ready-window reductions from pooling alone are 11.97–12.02% for full scoring and 9.17–9.20% for staged scoring. When both methods receive the stronger schedule, staging saves 38.90–39.16% relative to full, within those two fixed windows per reader. [Exact score checks and clocks](../../scripts/replay_inputs/dream_layout_pooling_scout/README.md)
