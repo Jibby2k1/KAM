@@ -1,0 +1,13 @@
+import ExpectedAcquisitionMixture
+
+#print axioms KAM.ExpectedAcquisitionMixture.bracketing_weight
+#print axioms KAM.ExpectedAcquisitionMixture.exact_expected_gain
+#print axioms KAM.ExpectedAcquisitionMixture.common_target
+#print axioms KAM.ExpectedAcquisitionMixture.endpoint_bounds
+#print axioms KAM.ExpectedAcquisitionMixture.held_minus_calibration
+#print axioms KAM.ExpectedAcquisitionMixture.held_transfer_radius
+#print axioms KAM.ExpectedAcquisitionMixture.pair_held_gap_radius
+#print axioms KAM.ExpectedAcquisitionMixture.mixture_retention_line
+#print axioms KAM.ExpectedAcquisitionMixture.weight_error_sensitivity
+#print axioms KAM.ExpectedAcquisitionMixture.finite_expectation_linearity
+#print axioms KAM.ExpectedAcquisitionMixture.probability_pooling_differs_from_random_checkpoint_nll

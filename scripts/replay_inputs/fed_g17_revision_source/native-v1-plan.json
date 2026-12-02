@@ -1,0 +1,19 @@
+{
+  "native_stage": "E187 exact seasonally adjusted detailed G.17 source validation",
+  "source_metadata_seal_sha256": "3ee8423d016b3018e1bf5cac3b25057e7467f84b0786cff96a611dee927c6339",
+  "fixed_roster_sha256": "7ac80aa806d51a01bfe6d4719e3d79beeb35d9b5a2ae358353e6ce174642b691",
+  "earlier_native_heads_sha256": "4a9273e7207211a5409ccd46c821fd85dc5324e3f4468ede3b3f32c053807ca9",
+  "initial_metadata_stage_cap_kept": 40,
+  "intake_metadata_caps": {"requests":18,"maximum_total_metadata_bytes":2000000,"per_response_bytes":250000,"timeout_seconds":20,"minimum_seconds_between_requests":1.0},
+  "native_stage_caps": {"observation_bodies":10,"unit_header_document_bodies":2,"total_bodies":12,"maximum_total_body_bytes":28500000,"per_observation_body_bytes":2800000,"per_unit_header_body_bytes":300000,"timeout_seconds":25,"minimum_seconds_between_requests":1.0,"retries":0},
+  "unit_and_coverage_preflight": "Read publisher archive HTML metadata at the first registered issue of each phase. Extract only dated headers and season/base descriptors. Read no observation columns from those two pages. Require exact expected issue and 2017=100 alongside seasonally adjusted production, then the phase's first narrow SA ASCII file and strict two-reader parse. If unclear, stop before the rest.",
+  "native_form_expected": "ASCII exact monthly IP level, seasonally adjusted, with no rescaling. Expected exact IP.<documented IP code>.S per matched industry. Complete year must contain 12 slots in publisher order. Published tenths and finer are retained exactly; accepted native IP fields are signed fixed decimals with exactly four decimal places. Case matches use exact Decimal equality.",
+  "earliest_issue_timing_policy": "Independent monthly index by reference month, exact date-specific issue catalog cutoff, and official declared issue clock. A first slot is the latest matching printed month, successive observed editions add one reference month each. Native cell availability is required in the first, second, third. Server Last-Modified is recorded separately.",
+  "component_scope": "Whole phase-native series and reference month. First/second/third across the original locked issue chain, no same component in both class roles and no other observations used as labels.",
+  "minimum_revised": 16,
+  "minimum_stable": 16,
+  "minimum_distinct_series_per_class": 4,
+  "minimum_distinct_revision_boundaries_per_class": 2,
+  "code_stop_if_input_checks_fail": true,
+  "analysis_separate_from_model_work": true
+}

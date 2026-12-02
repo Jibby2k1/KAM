@@ -1,0 +1,35 @@
+{
+  "study": "E187 Federal Reserve G.17 retrospective edition and detailed-industry metadata readiness",
+  "publisher": "https://www.federalreserve.gov",
+  "clock_zone": "America/New_York",
+  "publisher_local_wall": "09:15",
+  "official_candidate_clocks_preverified": "E184 FED_G17_PROSPECTIVE.md",
+  "issue_paths": {
+    "development": [["2023-04","2023-05-16"],["2023-05","2023-06-15"],["2023-06","2023-07-18"],["2023-07","2023-08-16"],["2023-08","2023-09-15"]],
+    "held": [["2025-04","2025-05-15"],["2025-05","2025-06-17"],["2025-06","2025-07-16"],["2025-07","2025-08-15"],["2025-08","2025-09-16"]]
+  },
+  "data_type": "Monthly U.S. industrial production index level, seasonally adjusted, 2017=100, one exact four-digit NAICS production industry per series",
+  "three_digit_NAICS_parent_cohort_disjoint": true,
+  "maximum_exact_industries_per_parent": 4,
+  "required_exact_industries_per_phase": 16,
+  "required_same_definition_NAICS_4digit_candidate_count": 32,
+  "required_distinct_NAICS_3digit_parents_per_phase": 4,
+  "primary_birth_references_per_phase": 3,
+  "successors_observed_per_primary_birth": 2,
+  "minimum_revised_per_phase": 16,
+  "minimum_stable_per_phase": 16,
+  "minimum_distinct_exact_industries_per_class": 4,
+  "minimum_distinct_issue_boundaries_per_class": 2,
+  "roster_hash_domain": "kam-e187-fed-g17-matched-4digit-naics-SA2017-v1",
+  "format_unit_must_be_positively_declared": true,
+  "accept_prior_unit_conversion": false,
+  "body_policy": "GET only known catalog, calendar, narrative methodology and documentation without measured observations. No GET of releases which include native value tables, observations, bundles, time-series files or data file ranges. HEAD on exact publisher-linked data resource, with zero response body, is permitted.",
+  "authority_paths": {
+    "archive": "/releases/g17/default.htm",
+    "calendar": "/releases/g17/release_dates.htm",
+    "latest_documentation_root": "/releases/g17/download.htm"
+  },
+  "caps": {"requests": 40, "maximum_total_metadata_bytes": 8000000, "per_response_bytes": 1500000, "timeout_seconds": 20, "minimum_seconds_between_requests": 1.0},
+  "native_observations_read": 0,
+  "hpg_jobs": 0
+}

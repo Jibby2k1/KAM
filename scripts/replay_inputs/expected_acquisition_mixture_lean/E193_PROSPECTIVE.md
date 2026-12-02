@@ -1,0 +1,21 @@
+# Prospective E193 · Match expected acquisition without choosing a held checkpoint
+
+E176 genuinely matched measured fit time and approximately matched acquisition on development. The latter missed held gain equivalence. Discrete age spacing and generalization across books can contribute separately. A checkpoint lottery provides a continuous knob over expected acquisition without changing the ages or retraining the submitted checkpoints.
+
+## Fixed policies and held target
+
+For each paired model seed and architecture, use two frozen bracketing checkpoints from the E176 path and the same exact age-zero origin. The policy can sample one chosen checkpoint per request with a fixed, input-independent probability. Score the expected NLL analytically by scoring both endpoints with the same target labels and weighting the endpoint losses. This eliminates extra evaluation randomness. Averaging logits or probabilities produces a different model.
+
+Set the primary new-domain gain to **0.015 nats per token** for every seed. Register a broad, fixed early age grid before calibration. Use fresh **calibration A** books to choose the narrowest gain pair among increasing ages that brackets this target by at least 0.002 nats on each side. Break ties by largest age, then smallest age. Freeze the candidate age pairs at this point. Use a second independent **calibration B** book panel to estimate one probability for each of the six previously chosen pairs. Require each pair to bracket the same target, a finite width at least 0.004 nats, and an interior probability in [0.10,0.90]. Keep calibration B blind to original old-domain outcomes. Lock the ages, each probability and the scoring code before opening either held panel. An absent bracket stops the primary claim without switching ages based on calibration B.
+
+## Source qualification and interpretation
+
+Use independent, exact normalized-book and token-window reservations from the same PG-19 subdomain. Exclude the full E160 and E176 materialization candidates, listed archive windows, author-book duplicates and historical fit tokens under a documented exact overlap check. A practical target is 64 books in each calibration and 128 independent held. Check capacity before issuing download or GPU work. Collect new held Wiki article and Python repository families with exact source matching outside E176 and the original model tapes and reserved evaluation panels. The same source and groups score all policies. Keep their old-domain outcomes independent from all selection decisions and publish realized counts before evaluation. Require at least 24 eligible Wiki and 32 Python held groups, or record the source stop before model scoring. The scope includes only documented source reservations, with pretraining overlap unknown.
+
+For each seed and architecture, evaluate the mean new-domain gain and old-domain NLL change relative to its frozen age-zero predictor. Use the same number of scored tokens per group and equal old Wiki/code domain weights. Preserve paired seed and source resamples. The existing held-equivalence rule remains a positive gain of at least 0.010, paired 90% KAM-minus-dot gain interval strictly inside ±0.005, and within-seed absolute gaps at most 0.010. If the held mixture passes, compare old-domain changes at that fixed policy. Require at least 0.005 nats and a paired interval excluding zero for a practical claim.
+
+Retain results for fixed endpoint ages and report mixture uncertainty, calibration-to-held transfer, old absolute NLL and perplexity, and all fit ages. Existing compute exposure and expected inference work form different quantities. The effective training budget of a randomized choice still depends on fitting both checkpoints, and this experiment makes no direct throughput claim. All constraints remain prospective until exact source and checkpoint checks pass.
+
+## Math
+
+With lower and upper gains g₀ and g₁, the frozen probability on the upper age is (0.015 − g₀)/(g₁ − g₀). Old loss expectations mix with the same weight. A calibration-to-held endpoint gain error propagates with the same weights. The deterministic Lean transfer bound does not estimate actual held errors. This design therefore still measures held equivalence.
