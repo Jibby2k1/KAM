@@ -1,0 +1,35 @@
+{
+  "study": "kam-finqa-native-retrieval-source-dev-v1",
+  "prospective_sha256": "cecd1e1203b2a05ce9e678b527863a057876c6a20820b9949287d5efbb9e2849",
+  "repo": "czyssrs/FinQA",
+  "commit": "0f16e2867befa6840783e58be38c9efb9229d742",
+  "allowed_role": {
+    "name": "official-development",
+    "path": "dataset/dev.json",
+    "bytes": 10954658,
+    "git_blob_sha1": "970f239f591c782b17df420c0d343b780737f3da",
+    "rows": 883
+  },
+  "future_fit_role": {
+    "name": "official-training",
+    "path": "dataset/train.json",
+    "bytes": 78216616,
+    "git_blob_sha1": "a6c2c5a60f9abe3fba5a793cc4d9e1dee2e09209",
+    "rows": 6251,
+    "opened_by_this_stage": false
+  },
+  "author_sources": {
+    "code/utils/general_utils.py": {"bytes": 607, "git_blob_sha1": "bcd54fab833ae6dbcecd0dc562014fff59a96e15"},
+    "code/retriever/finqa_utils.py": {"bytes": 11738, "git_blob_sha1": "a501af935495f41adbcc21e3b673a216b8547261"},
+    "code/retriever/utils.py": {"bytes": 13173, "git_blob_sha1": "ddeeea7ccd9a6083723795728ff38ceeb5d32b44"},
+    "code/evaluate/evaluate.py": {"bytes": 14305, "git_blob_sha1": "4829a4ca58a5725fb3f7a46b3b23b7f7e848a512"}
+  },
+  "candidate_shape": "One ordered full document inventory. All text then all table rows. Physical zones pre/table/post separately recorded.",
+  "paired_source": {
+    "registered_max_gold_arity": 3,
+    "minimum_structural_pairs": 60,
+    "minimum_report_components": 40,
+    "maximum_pairs_per_component": 2,
+    "count_scope": "count-only structural feasibility before token/operand/permission admission"
+  }
+}

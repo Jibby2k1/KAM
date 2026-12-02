@@ -1,0 +1,18 @@
+# E429 FinQA untouched author test source
+
+Register this stage before retrieving benchmark rows. Corrected author release 0f16e2867befa6840783e58be38c9efb9229d742 requires one regular pinned test object with Git blob 59958c7c3bb3b21f4dff6bc912a0fe0ae710aee0 and 14,395,143 bytes. Require identity encoding, HTTP 200, exact length and correct Git length-framed blob with new SHA-256, no redirect. This is a separate research stage. E417 and E424 keep their original official-development role and do not consume this source. [Trees metadata](https://api.github.com/repos/czyssrs/FinQA/git/trees/0f16e2867befa6840783e58be38c9efb9229d742?recursive=1) · [FinQA paper](https://aclanthology.org/2021.emnlp-main.300/)
+
+## Full inventory and exposure audit
+
+Keep all 1,147 official test questions, gold identities, native candidate order, duplicated surfaces and exactly corrected author table rendering. Emit a label-blind carrier, a sealed official address file and a separate owner-grade program key. Apply the same complete origin and candidate geometry checks used for FinQA dev. If any official test support ID has malformed or out-of-index identity, stop qualification and produce a count-only receipt without guessing evidence or changing the official denominator. All fit and tuning labels and prior-dev source groups remain governed by their original roles.
+
+The exposure ledger groups every test, admitted train-fit/tuning and assessed official-dev item using full author identities, broader company/year report parent, complete normalized candidate inventory, and normalized question form. Tie group links transitively across roles. Build with two independent algorithms. Reserve all test groups touching any admitted fit/tuning item or earlier assessed dev question, including test-only paths to other contaminated groups. Keep all original test rows for a distinct ordinary total. Source-only reserve membership uses no owner test supports. Single rare malformed train components that stayed out of fitting and tuning are still inventoried in a stricter source-overlap sensitivity. The exact earlier tuned and fit role manifests determine exposure.
+
+The held transfer endpoint uses the complete subset of official test groups independent of original fit/tune and the assessed dev split, with a fixed minimum of 300 source questions across 80 components. The strict twin endpoint also requires at least 48 deterministic disjoint same-page pairs across 35 components, using the original E417 shape rules and cap of two per held component. If a floor misses, retain the ordinary author denominator and name the registered coverage gap before any benchmark. The full official score is tracked separately as a potentially shared-source sensitivity. Neither split is used to change training or the already frozen method comparison.
+
+## Evidence phases
+
+1. Authenticate immutable publisher bytes, run generated and independent source fixtures, and bind the blind carrier. Pin the full selection-free overlap census.
+2. Compile embeddings using the unchanged E419 FP32 E5 and length policy. Keep evaluation label access inside the owner process.
+3. Freeze E428 candidate method and controls from train-internal selection only, including the original E424 baseline. Register endpoints and release receipts before held scoring. No previously released official test metrics inform those decisions.
+4. Seal every scored candidate row before the independent owner grade joins original supports or opens answer evaluation. Publish standard exact support and author macro recall, paired cluster uncertainty and scope, plus decline or null results. The test-source receipt never substitutes for a scored endpoint.
