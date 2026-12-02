@@ -8,7 +8,7 @@ Kernel Adaptive Memory (KAM) studies how attention reads from the current contex
 
 [Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Active research plan](docs/research/RESEARCH_PLAN.md) · [Latest learning-dynamics results](reports/learning_dynamics_dec02/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
 
-[Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html)
+[Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html) · [Paper argument and evidence](reports/learning_geometry_dec03/PAPER_ARGUMENT.md)
 
 ## See how the method works
 

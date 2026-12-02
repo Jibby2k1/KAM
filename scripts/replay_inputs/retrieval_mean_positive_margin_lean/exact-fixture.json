@@ -1,0 +1,38 @@
+{
+  "direct_exact_checks": {
+    "exact_no_flip_step_checks": 331740,
+    "exact_tie_separation_checks": 132696,
+    "ordered_gold_other_pairs": 110580,
+    "positive_margin_shrink_checks": 18504,
+    "singleton_margin_increase_checks": 44940
+  },
+  "examples": {
+    "shared_logistic_unit_step": {
+      "exact_cross_contrast_inner_product": -1,
+      "initial_held_and_final": [
+        "1/5",
+        "-3/10"
+      ],
+      "initial_training_and_final": [
+        "0",
+        "1/2"
+      ]
+    },
+    "two_gold_direct": {
+      "change_per_unit_step": "-1/5",
+      "initial_log_margin": "ln(8)",
+      "probabilities": [
+        "4/5",
+        "1/10",
+        "1/10"
+      ]
+    }
+  },
+  "generated_only": true,
+  "shared_exact_checks": {
+    "negative": 18600,
+    "positive": 18600,
+    "zero": 9675
+  },
+  "study": "kam-mean-positive-margin-lean-v1"
+}

@@ -1,0 +1,17 @@
+import MultiPositiveMargin
+
+#print axioms KAM.MultiPositiveMargin.total_exp_positive
+#print axioms KAM.MultiPositiveMargin.coordinate_derivative
+#print axioms KAM.MultiPositiveMargin.direct_step_margin_change
+#print axioms KAM.MultiPositiveMargin.tied_margin_strictly_separates
+#print axioms KAM.MultiPositiveMargin.positive_margin_shrinks_iff
+#print axioms KAM.MultiPositiveMargin.singleton_gold_margin_increases
+#print axioms KAM.MultiPositiveMargin.two_class_probability_gap_le_half
+#print axioms KAM.MultiPositiveMargin.probability_gap_le_half
+#print axioms KAM.MultiPositiveMargin.direct_step_preserves_order_up_to_two
+#print axioms KAM.MultiPositiveMargin.two_gold_exact_shrink
+#print axioms KAM.MultiPositiveMargin.logistic_margin_derivative
+#print axioms KAM.MultiPositiveMargin.shared_margin_directional_derivative
+#print axioms KAM.MultiPositiveMargin.shared_step_held_margin_change
+#print axioms KAM.MultiPositiveMargin.shared_margin_increases_iff_alignment
+#print axioms KAM.MultiPositiveMargin.shared_unit_step_reverses_held
