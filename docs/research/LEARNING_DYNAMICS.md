@@ -3151,3 +3151,7 @@ The absolute fair one-view gap on a strict binary case is **one half** exactly w
 ## LD04/LD12-E267 · Check independent held capacity for matched science clues
 
 With every shared development component and all **96** previously reviewed facts excluded, **47** held groups admit a natural matched donor and **46** can simultaneously obtain distinct donors. The required floor is **96**. The label-free source gate stops before held reviews or model work. Keep the development-positive scope and seek a larger annotated science source for independent causal evidence. [Source exclusions and held capacity](../../scripts/replay_inputs/openbookqa_held_clue_capacity/README.md)
+
+## LD05/LD08/LD10-E061 · Verify the even and odd finite-logit quadratic decomposition
+
+Under frozen class probabilities, the mean normalized quadratic of two opposite perturbations is exactly the sum of the central-secant variance and the even midpoint variance. If every midpoint displacement is bounded by **t²B**, its radius-normalized variance is at most **t²B²**, with equality attained by two equally weighted opposite shifts. A common shift contributes zero, and a fixed nonuniform midpoint can yield a fourfold increase at half radius. The proof scopes the diagnostic to the quadratic term. [Ten new Lean statements and exact rational verification](../../scripts/replay_inputs/fisher_even_odd_lean/README.md)

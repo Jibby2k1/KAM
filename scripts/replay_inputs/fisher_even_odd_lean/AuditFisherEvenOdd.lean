@@ -1,0 +1,12 @@
+import FisherEvenOdd
+
+#print axioms KAM.FisherEvenOdd.center_common_shift
+#print axioms KAM.FisherEvenOdd.variance_common_shift
+#print axioms KAM.FisherEvenOdd.variance_as_second_moment_minus_mean
+#print axioms KAM.FisherEvenOdd.symmetric_quadratic_decomposition
+#print axioms KAM.FisherEvenOdd.symmetric_radius_decomposition
+#print axioms KAM.FisherEvenOdd.nonnegative_midpoint_floor
+#print axioms KAM.FisherEvenOdd.uniform_envelope_variance_bound
+#print axioms KAM.FisherEvenOdd.quadratic_midpoint_envelope
+#print axioms KAM.FisherEvenOdd.common_midpoint_contributes_zero
+#print axioms KAM.FisherEvenOdd.two_class_positive_probability_sharp
