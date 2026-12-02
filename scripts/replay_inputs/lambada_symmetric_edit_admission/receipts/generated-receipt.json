@@ -1,0 +1,2739 @@
+{
+  "e214_loaded_same_model_registry": true,
+  "elapsed_seconds": 122.19158074073493,
+  "generated_numeric_and_raw_parity_passed": true,
+  "generated_only": true,
+  "generated_reports": {
+    "0-untouched-pretrained": {
+      "load_seconds": 35.55459041893482,
+      "teacher_forcing": {
+        "final_norm_input": {
+          "earlier_prediction_bits_equal": true,
+          "edited_branch_early_comparisons": 16,
+          "later_base_changes": 8,
+          "numeric_gate_cross_reference": [
+            {
+              "base_gate": true,
+              "center_slot": "a",
+              "future_mutant_gate": true
+            },
+            {
+              "base_gate": true,
+              "center_slot": "b",
+              "future_mutant_gate": true
+            }
+          ]
+        },
+        "layer_07.ingress": {
+          "earlier_prediction_bits_equal": true,
+          "edited_branch_early_comparisons": 16,
+          "later_base_changes": 8,
+          "numeric_gate_cross_reference": [
+            {
+              "base_gate": true,
+              "center_slot": "a",
+              "future_mutant_gate": true
+            },
+            {
+              "base_gate": true,
+              "center_slot": "b",
+              "future_mutant_gate": true
+            }
+          ]
+        }
+      },
+      "unload_seconds": 0.14805074222385883,
+      "widths": {
+        "128": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.03538620411505568,
+                "largest_relative_displacement_drift_from_intended": 0.0023164489539501845,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.609375e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.05004364978041436,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.0026848199045434924,
+                "projected_interaction_coefficient_rms": 0.0019792895126898627,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010268203288880025,
+                  0.0010718176376138188,
+                  0.0010428412672459412
+                ],
+                "projected_realized_displacement": 0.035468174450562266,
+                "projected_residual_relative_to_raw": 0.05593393137772976,
+                "raw_interaction_coefficient_rms": 0.03538620411505568,
+                "relative_projection_and_sham_displacement_mismatch": 0.0005129673216148718,
+                "rotated_bf16_cast_max_abs": 0.060546875,
+                "rotated_bf16_cast_rms": 0.0024961935570388723,
+                "rotated_intended_edit_rms": 0.03538620411505568,
+                "rotated_interaction_coefficient_rms": 0.05005269653832115,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007069956302473638,
+                  0.0007329934899534232,
+                  0.0007296614607077959
+                ],
+                "rotated_realized_displacement": 0.03545002248421525,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.024246691613829724,
+                "largest_relative_displacement_drift_from_intended": 0.007638386163859776,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.5812499999999995e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.03429000012295598,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.0026830618191570075,
+                "projected_interaction_coefficient_rms": 0.0019848185968626628,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0009765331157523109,
+                  0.0010766922111795146,
+                  0.0010707160310701855
+                ],
+                "projected_realized_displacement": 0.024431897207572176,
+                "projected_residual_relative_to_raw": 0.0818593574939754,
+                "raw_interaction_coefficient_rms": 0.024246691613829724,
+                "relative_projection_and_sham_displacement_mismatch": 0.004047057900991522,
+                "rotated_bf16_cast_max_abs": 0.05712890625,
+                "rotated_bf16_cast_rms": 0.0024206205359155646,
+                "rotated_intended_edit_rms": 0.024246691613829724,
+                "rotated_interaction_coefficient_rms": 0.034303435302015496,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006817453508353609,
+                  0.000741844555637338,
+                  0.0006754189247560881
+                ],
+                "rotated_realized_displacement": 0.02433376944270352,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 2.580310944467783,
+            "target_predecessor_coordinates": 16
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0027745654487865198,
+                "largest_relative_displacement_drift_from_intended": 0.0007294855166439094,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.0546875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.003923828087365689,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.00390625,
+                "projected_bf16_cast_rms": 9.908008312950425e-05,
+                "projected_interaction_coefficient_rms": 7.377276515014267e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.5612485775001385e-05,
+                  3.8910648231484954e-05,
+                  3.9901808307172344e-05
+                ],
+                "projected_realized_displacement": 0.00277658945409639,
+                "projected_residual_relative_to_raw": 0.02658894393080827,
+                "raw_interaction_coefficient_rms": 0.0027745654487865198,
+                "relative_projection_and_sham_displacement_mismatch": 0.00020529407592283417,
+                "rotated_bf16_cast_max_abs": 0.001953125,
+                "rotated_bf16_cast_rms": 9.53716973152562e-05,
+                "rotated_intended_edit_rms": 0.0027745654487865198,
+                "rotated_interaction_coefficient_rms": 0.003924405444024934,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.124727078220644e-05,
+                  3.152547190275513e-05,
+                  3.1958516063527525e-05
+                ],
+                "rotated_realized_displacement": 0.002776019852246494,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.001717280314394108,
+                "largest_relative_displacement_drift_from_intended": 0.0016981438899558924,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.0371093749999998e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.00242860111101248,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.832219557756816e-05,
+                "projected_interaction_coefficient_rms": 7.335871473351866e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.579982534487883e-05,
+                  4.163335574883035e-05,
+                  3.5648131931523454e-05
+                ],
+                "projected_realized_displacement": 0.0017193707455190861,
+                "projected_residual_relative_to_raw": 0.042717961720420194,
+                "raw_interaction_coefficient_rms": 0.001717280314394108,
+                "relative_projection_and_sham_displacement_mismatch": 0.00048085215985435673,
+                "rotated_bf16_cast_max_abs": 0.00250244140625,
+                "rotated_bf16_cast_rms": 9.599492624633673e-05,
+                "rotated_intended_edit_rms": 0.001717280314394108,
+                "rotated_interaction_coefficient_rms": 0.0024305239510967348,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9213498317893012e-05,
+                  3.3464384610285105e-05,
+                  2.9593899156634822e-05
+                ],
+                "rotated_realized_displacement": 0.001720196503467338,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 2.5866542160511017,
+            "target_predecessor_coordinates": 16
+          }
+        },
+        "192": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.025956748276498316,
+                "largest_relative_displacement_drift_from_intended": 0.004953600175020589,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.70078125e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.03670838544772838,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002703419851095858,
+                "projected_interaction_coefficient_rms": 0.001972767122809327,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010902192817454476,
+                  0.0010302660151634692,
+                  0.0010801123210904449
+                ],
+                "projected_realized_displacement": 0.026085327629303743,
+                "projected_residual_relative_to_raw": 0.07600209016148238,
+                "raw_interaction_coefficient_rms": 0.025956748276498316,
+                "relative_projection_and_sham_displacement_mismatch": 0.0020596104805101823,
+                "rotated_bf16_cast_max_abs": 0.0458984375,
+                "rotated_bf16_cast_rms": 0.002267778997226538,
+                "rotated_intended_edit_rms": 0.025956748276498316,
+                "rotated_interaction_coefficient_rms": 0.036700313168616876,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006328488638377334,
+                  0.0006832795408288191,
+                  0.0006477795182119345
+                ],
+                "rotated_realized_displacement": 0.026031866838513502,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.02405675675777518,
+                "largest_relative_displacement_drift_from_intended": 0.004585598209152991,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.675e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.034021391673556264,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002495770048336319,
+                "projected_interaction_coefficient_rms": 0.0018598788319917922,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010313578400435073,
+                  0.0009682587392266538,
+                  0.0008766383998967422
+                ],
+                "projected_realized_displacement": 0.024167071378481664,
+                "projected_residual_relative_to_raw": 0.0773121186167656,
+                "raw_interaction_coefficient_rms": 0.02405675675777518,
+                "relative_projection_and_sham_displacement_mismatch": 0.0015279619058297842,
+                "rotated_bf16_cast_max_abs": 0.05078125,
+                "rotated_bf16_cast_rms": 0.0022823767557312077,
+                "rotated_intended_edit_rms": 0.02405675675777518,
+                "rotated_interaction_coefficient_rms": 0.034059505887953874,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006267564753256753,
+                  0.0007195336788576577,
+                  0.0006220872441606362
+                ],
+                "rotated_realized_displacement": 0.02413031357057797,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 3.955461159348488,
+            "target_predecessor_coordinates": 8
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0017689373668776033,
+                "largest_relative_displacement_drift_from_intended": 0.0014140922506186595,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.287109375e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.002501655215226858,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.935273706345219e-05,
+                "projected_interaction_coefficient_rms": 7.401904279035651e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.641166894950424e-05,
+                  3.998715162208093e-05,
+                  3.830621014748467e-05
+                ],
+                "projected_realized_displacement": 0.001771256118912595,
+                "projected_residual_relative_to_raw": 0.04184378948419718,
+                "raw_interaction_coefficient_rms": 0.0017689373668776033,
+                "relative_projection_and_sham_displacement_mismatch": 0.00010327589362998395,
+                "rotated_bf16_cast_max_abs": 0.0013427734375,
+                "rotated_bf16_cast_rms": 9.46512990180745e-05,
+                "rotated_intended_edit_rms": 0.0017689373668776033,
+                "rotated_interaction_coefficient_rms": 0.002502908538420761,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9758240585751843e-05,
+                  3.2794660034677255e-05,
+                  3.0516985611871544e-05
+                ],
+                "rotated_realized_displacement": 0.0017714388074999347,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0019133240156214524,
+                "largest_relative_displacement_drift_from_intended": 0.001179446340998888,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.2539062499999997e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0027058487721060096,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 0.00010018688414253987,
+                "projected_interaction_coefficient_rms": 7.356413676083093e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.891820242799512e-05,
+                  4.209684907746375e-05,
+                  3.659177987400043e-05
+                ],
+                "projected_realized_displacement": 0.001914804497716002,
+                "projected_residual_relative_to_raw": 0.03844834234045671,
+                "raw_interaction_coefficient_rms": 0.0019133240156214524,
+                "relative_projection_and_sham_displacement_mismatch": 0.00040567144324909544,
+                "rotated_bf16_cast_max_abs": 0.001708984375,
+                "rotated_bf16_cast_rms": 9.711847365844579e-05,
+                "rotated_intended_edit_rms": 0.0019133240156214524,
+                "rotated_interaction_coefficient_rms": 0.002706387765583779,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9389528670119603e-05,
+                  3.579462382922633e-05,
+                  2.9540430935150975e-05
+                ],
+                "rotated_realized_displacement": 0.0019155806786308224,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 3.9525088723748922,
+            "target_predecessor_coordinates": 8
+          }
+        },
+        "64": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0343164429249149,
+                "largest_relative_displacement_drift_from_intended": 0.0017063876483806584,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.675e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.04853077899681689,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002634947411360063,
+                "projected_interaction_coefficient_rms": 0.0019277665112132365,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0009251052404351389,
+                  0.0011129798140772642,
+                  0.001064011450339622
+                ],
+                "projected_realized_displacement": 0.03437266477819613,
+                "projected_residual_relative_to_raw": 0.0561761752356219,
+                "raw_interaction_coefficient_rms": 0.0343164429249149,
+                "relative_projection_and_sham_displacement_mismatch": 6.80519559475257e-05,
+                "rotated_bf16_cast_max_abs": 0.056640625,
+                "rotated_bf16_cast_rms": 0.0024254635112787907,
+                "rotated_intended_edit_rms": 0.0343164429249149,
+                "rotated_interaction_coefficient_rms": 0.04854314969596393,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006942142767377505,
+                  0.0007768448991611251,
+                  0.0007002938173195106
+                ],
+                "rotated_realized_displacement": 0.03437500007925833,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0282362446162139,
+                "largest_relative_displacement_drift_from_intended": 0.004061262238608381,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.4687499999999994e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.03993208008673398,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002563976685214903,
+                "projected_interaction_coefficient_rms": 0.0019298326061990318,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0009308957626326266,
+                  0.0010858348291777422,
+                  0.0008967264673432018
+                ],
+                "projected_realized_displacement": 0.02835091941023384,
+                "projected_residual_relative_to_raw": 0.06834593737337427,
+                "raw_interaction_coefficient_rms": 0.0282362446162139,
+                "relative_projection_and_sham_displacement_mismatch": 0.0009912533608758265,
+                "rotated_bf16_cast_max_abs": 0.056640625,
+                "rotated_bf16_cast_rms": 0.002462706699391983,
+                "rotated_intended_edit_rms": 0.0282362446162139,
+                "rotated_interaction_coefficient_rms": 0.039954724607446056,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006844663847504535,
+                  0.0007717122052647688,
+                  0.0006766886183105517
+                ],
+                "rotated_realized_displacement": 0.028322930137859505,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.5904216580092907,
+            "target_predecessor_coordinates": 8
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0023281778733603557,
+                "largest_relative_displacement_drift_from_intended": 0.0006047866831807635,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.15625e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0032925407241231656,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.917797279568037e-05,
+                "projected_interaction_coefficient_rms": 7.216401358716267e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.5823543780405665e-05,
+                  4.2045398102816244e-05,
+                  3.971754826574234e-05
+                ],
+                "projected_realized_displacement": 0.0023294970457903427,
+                "projected_residual_relative_to_raw": 0.030995919346576965,
+                "raw_interaction_coefficient_rms": 0.0023281778733603557,
+                "relative_projection_and_sham_displacement_mismatch": 3.8175151870658396e-05,
+                "rotated_bf16_cast_max_abs": 0.003173828125,
+                "rotated_bf16_cast_rms": 9.57705250419516e-05,
+                "rotated_intended_edit_rms": 0.0023281778733603557,
+                "rotated_interaction_coefficient_rms": 0.0032932427209794754,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.075818296705618e-05,
+                  3.608865949404101e-05,
+                  3.177635737230674e-05
+                ],
+                "rotated_realized_displacement": 0.00232958592433424,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0019806684242681637,
+                "largest_relative_displacement_drift_from_intended": 0.0012476548219941697,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.171875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0028010881481641842,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 9.737345549180857e-05,
+                "projected_interaction_coefficient_rms": 7.296519285450304e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.557568981238119e-05,
+                  4.067981211768158e-05,
+                  3.517376361101788e-05
+                ],
+                "projected_realized_displacement": 0.0019831396147784734,
+                "projected_residual_relative_to_raw": 0.03683867120841436,
+                "raw_interaction_coefficient_rms": 0.0019806684242681637,
+                "relative_projection_and_sham_displacement_mismatch": 0.00036331708730722974,
+                "rotated_bf16_cast_max_abs": 0.00189208984375,
+                "rotated_bf16_cast_rms": 9.512441141731744e-05,
+                "rotated_intended_edit_rms": 0.0019806684242681637,
+                "rotated_interaction_coefficient_rms": 0.0028018470223138163,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.0203084744792623e-05,
+                  3.488103442993578e-05,
+                  2.977480643061131e-05
+                ],
+                "rotated_realized_displacement": 0.001982420004095647,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.7602746859192848,
+            "target_predecessor_coordinates": 8
+          }
+        },
+        "96": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.029529314083017955,
+                "largest_relative_displacement_drift_from_intended": 0.0044436582027349136,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.85e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.04176075646377883,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002713193890526946,
+                "projected_interaction_coefficient_rms": 0.002036456130620751,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010145497548134073,
+                  0.0010590362186033073,
+                  0.0010312121985044432
+                ],
+                "projected_realized_displacement": 0.029660532261764093,
+                "projected_residual_relative_to_raw": 0.06896388195457269,
+                "raw_interaction_coefficient_rms": 0.029529314083017955,
+                "relative_projection_and_sham_displacement_mismatch": 0.0016441519023407823,
+                "rotated_bf16_cast_max_abs": 0.0615234375,
+                "rotated_bf16_cast_rms": 0.002453801305394815,
+                "rotated_intended_edit_rms": 0.029529314083017955,
+                "rotated_interaction_coefficient_rms": 0.04181439086177083,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006698583005529332,
+                  0.000714180249535116,
+                  0.000694382034552827
+                ],
+                "rotated_realized_displacement": 0.02961198158383968,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.027755505409362665,
+                "largest_relative_displacement_drift_from_intended": 0.004787577003736928,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 5.7005859374999995e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.039252212180440484,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.0026996945224928787,
+                "projected_interaction_coefficient_rms": 0.001977122559816371,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010585084981766695,
+                  0.0009809459791533031,
+                  0.0011387017359756467
+                ],
+                "projected_realized_displacement": 0.027888387028787626,
+                "projected_residual_relative_to_raw": 0.07123352757069362,
+                "raw_interaction_coefficient_rms": 0.027755505409362665,
+                "relative_projection_and_sham_displacement_mismatch": 0.0016950274975186294,
+                "rotated_bf16_cast_max_abs": 0.05810546875,
+                "rotated_bf16_cast_rms": 0.0024880675152124058,
+                "rotated_intended_edit_rms": 0.027755505409362665,
+                "rotated_interaction_coefficient_rms": 0.03926266384378404,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007136778635442945,
+                  0.0007513049192926184,
+                  0.000692326725405223
+                ],
+                "rotated_realized_displacement": 0.02784134068391123,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.9723773952573538,
+            "target_predecessor_coordinates": 16
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0022680841150487666,
+                "largest_relative_displacement_drift_from_intended": 0.001183688495682563,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.2236328125e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0032075553161049447,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 0.00010043242326290761,
+                "projected_interaction_coefficient_rms": 7.438240177507501e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.848700124095894e-05,
+                  4.0996033399979e-05,
+                  3.7309595676948514e-05
+                ],
+                "projected_realized_displacement": 0.00227076882012299,
+                "projected_residual_relative_to_raw": 0.032795257143042815,
+                "raw_interaction_coefficient_rms": 0.0022680841150487666,
+                "relative_projection_and_sham_displacement_mismatch": 0.00040985321687732275,
+                "rotated_bf16_cast_max_abs": 0.00244140625,
+                "rotated_bf16_cast_rms": 9.629873206029883e-05,
+                "rotated_intended_edit_rms": 0.0022680841150487666,
+                "rotated_interaction_coefficient_rms": 0.0032085802345880217,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.0910546072549924e-05,
+                  3.340473787183208e-05,
+                  3.0996111031662854e-05
+                ],
+                "rotated_realized_displacement": 0.002269839238552289,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0017083094343669754,
+                "largest_relative_displacement_drift_from_intended": 0.002074247188288063,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.171875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0024159143708116873,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 0.00010023405713015434,
+                "projected_interaction_coefficient_rms": 7.331066237277753e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.646736635438316e-05,
+                  4.293280294488093e-05,
+                  3.872103580364154e-05
+                ],
+                "projected_realized_displacement": 0.001711852890407937,
+                "projected_residual_relative_to_raw": 0.04291415881569679,
+                "raw_interaction_coefficient_rms": 0.0017083094343669754,
+                "relative_projection_and_sham_displacement_mismatch": 0.00039958228966710454,
+                "rotated_bf16_cast_max_abs": 0.001953125,
+                "rotated_bf16_cast_rms": 9.595989872951736e-05,
+                "rotated_intended_edit_rms": 0.0017083094343669754,
+                "rotated_interaction_coefficient_rms": 0.002416940636830325,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.967972112465222e-05,
+                  3.4636960834789484e-05,
+                  2.9569116616662098e-05
+                ],
+                "rotated_realized_displacement": 0.0017111702802126928,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 2.0271132923662663,
+            "target_predecessor_coordinates": 16
+          }
+        }
+      }
+    },
+    "731201-lower_lr_kl05-dot": {
+      "load_seconds": 4.337783966213465,
+      "teacher_forcing": {
+        "final_norm_input": {
+          "earlier_prediction_bits_equal": true,
+          "edited_branch_early_comparisons": 16,
+          "later_base_changes": 8,
+          "numeric_gate_cross_reference": [
+            {
+              "base_gate": true,
+              "center_slot": "a",
+              "future_mutant_gate": true
+            },
+            {
+              "base_gate": true,
+              "center_slot": "b",
+              "future_mutant_gate": true
+            }
+          ]
+        },
+        "layer_07.ingress": {
+          "earlier_prediction_bits_equal": true,
+          "edited_branch_early_comparisons": 16,
+          "later_base_changes": 8,
+          "numeric_gate_cross_reference": [
+            {
+              "base_gate": true,
+              "center_slot": "a",
+              "future_mutant_gate": true
+            },
+            {
+              "base_gate": true,
+              "center_slot": "b",
+              "future_mutant_gate": true
+            }
+          ]
+        }
+      },
+      "unload_seconds": 0.1476468425244093,
+      "widths": {
+        "128": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.042845743053012995,
+                "largest_relative_displacement_drift_from_intended": 0.002366452458596665,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.8e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0605930309155238,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.09375,
+                "projected_bf16_cast_rms": 0.003024493472743862,
+                "projected_interaction_coefficient_rms": 0.0021260273331758085,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0011470562718777389,
+                  0.0013372609923925464,
+                  0.0012343271416568747
+                ],
+                "projected_realized_displacement": 0.0429471354670012,
+                "projected_residual_relative_to_raw": 0.04962050326785737,
+                "raw_interaction_coefficient_rms": 0.042845743053012995,
+                "relative_projection_and_sham_displacement_mismatch": 0.0004613761815420877,
+                "rotated_bf16_cast_max_abs": 0.0625,
+                "rotated_bf16_cast_rms": 0.0028193510882844343,
+                "rotated_intended_edit_rms": 0.042845743053012995,
+                "rotated_interaction_coefficient_rms": 0.060595455579679006,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007971739799372565,
+                  0.0008328908168094657,
+                  0.0008034741984515943
+                ],
+                "rotated_realized_displacement": 0.042927367461676066,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.03031007879074675,
+                "largest_relative_displacement_drift_from_intended": 0.005073016008798289,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 7e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.042864924502471154,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.125,
+                "projected_bf16_cast_rms": 0.003055273374851191,
+                "projected_interaction_coefficient_rms": 0.0021942942376294316,
+                "projected_intercept_first_second_rms_drift": [
+                  0.001190251695379064,
+                  0.0012377327342041854,
+                  0.0012534300036729435
+                ],
+                "projected_realized_displacement": 0.030463842305680146,
+                "projected_residual_relative_to_raw": 0.07239487078797431,
+                "raw_interaction_coefficient_rms": 0.03031007879074675,
+                "relative_projection_and_sham_displacement_mismatch": 0.002313154694618414,
+                "rotated_bf16_cast_max_abs": 0.060546875,
+                "rotated_bf16_cast_rms": 0.0027584749742976845,
+                "rotated_intended_edit_rms": 0.03031007879074675,
+                "rotated_interaction_coefficient_rms": 0.04286606241146943,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007106626543817836,
+                  0.0008109729659420154,
+                  0.0007433446748873463
+                ],
+                "rotated_realized_displacement": 0.030393730404631076,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 2.60255360417068,
+            "target_predecessor_coordinates": 16
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0027745654487865198,
+                "largest_relative_displacement_drift_from_intended": 0.0007294855166439094,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.0546875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.003923828087365689,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.00390625,
+                "projected_bf16_cast_rms": 9.908008312950425e-05,
+                "projected_interaction_coefficient_rms": 7.377276515014267e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.5612485775001385e-05,
+                  3.8910648231484954e-05,
+                  3.9901808307172344e-05
+                ],
+                "projected_realized_displacement": 0.00277658945409639,
+                "projected_residual_relative_to_raw": 0.02658894393080827,
+                "raw_interaction_coefficient_rms": 0.0027745654487865198,
+                "relative_projection_and_sham_displacement_mismatch": 0.00020529407592283417,
+                "rotated_bf16_cast_max_abs": 0.001953125,
+                "rotated_bf16_cast_rms": 9.53716973152562e-05,
+                "rotated_intended_edit_rms": 0.0027745654487865198,
+                "rotated_interaction_coefficient_rms": 0.003924405444024934,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.124727078220644e-05,
+                  3.152547190275513e-05,
+                  3.1958516063527525e-05
+                ],
+                "rotated_realized_displacement": 0.002776019852246494,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.001717280314394108,
+                "largest_relative_displacement_drift_from_intended": 0.0016981438899558924,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.0371093749999998e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.00242860111101248,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.832219557756816e-05,
+                "projected_interaction_coefficient_rms": 7.335871473351866e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.579982534487883e-05,
+                  4.163335574883035e-05,
+                  3.5648131931523454e-05
+                ],
+                "projected_realized_displacement": 0.0017193707455190861,
+                "projected_residual_relative_to_raw": 0.042717961720420194,
+                "raw_interaction_coefficient_rms": 0.001717280314394108,
+                "relative_projection_and_sham_displacement_mismatch": 0.00048085215985435673,
+                "rotated_bf16_cast_max_abs": 0.00250244140625,
+                "rotated_bf16_cast_rms": 9.599492624633673e-05,
+                "rotated_intended_edit_rms": 0.001717280314394108,
+                "rotated_interaction_coefficient_rms": 0.0024305239510967348,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9213498317893012e-05,
+                  3.3464384610285105e-05,
+                  2.9593899156634822e-05
+                ],
+                "rotated_realized_displacement": 0.001720196503467338,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 2.600327828899026,
+            "target_predecessor_coordinates": 16
+          }
+        },
+        "192": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.033008671015994626,
+                "largest_relative_displacement_drift_from_intended": 0.0050240368095101585,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.549999999999999e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.04668131022673129,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.09375,
+                "projected_bf16_cast_rms": 0.0028909876890863637,
+                "projected_interaction_coefficient_rms": 0.0019794355931432874,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0011443093543611466,
+                  0.0012385582940519222,
+                  0.0012633978014873872
+                ],
+                "projected_realized_displacement": 0.033174507794211994,
+                "projected_residual_relative_to_raw": 0.05996713991254406,
+                "raw_interaction_coefficient_rms": 0.033008671015994626,
+                "relative_projection_and_sham_displacement_mismatch": 0.002962657030071833,
+                "rotated_bf16_cast_max_abs": 0.05322265625,
+                "rotated_bf16_cast_rms": 0.0025503597334726727,
+                "rotated_intended_edit_rms": 0.033008671015994626,
+                "rotated_interaction_coefficient_rms": 0.046697757092536624,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006637655981854638,
+                  0.0007221143664941281,
+                  0.000691510292659146
+                ],
+                "rotated_realized_displacement": 0.03307671442297313,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.027006419867589032,
+                "largest_relative_displacement_drift_from_intended": 0.004000396313257625,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.50625e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.03819284524788662,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002770328725852169,
+                "projected_interaction_coefficient_rms": 0.001952709646050376,
+                "projected_intercept_first_second_rms_drift": [
+                  0.001192964278551883,
+                  0.0011376725908606455,
+                  0.0010696651782717472
+                ],
+                "projected_realized_displacement": 0.027114456250061623,
+                "projected_residual_relative_to_raw": 0.07230538722364542,
+                "raw_interaction_coefficient_rms": 0.027006419867589032,
+                "relative_projection_and_sham_displacement_mismatch": 0.0013632701611268653,
+                "rotated_bf16_cast_max_abs": 0.0625,
+                "rotated_bf16_cast_rms": 0.002457119572094296,
+                "rotated_intended_edit_rms": 0.027006419867589032,
+                "rotated_interaction_coefficient_rms": 0.03824171917501318,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007074311606005794,
+                  0.0007729897535745592,
+                  0.0006781688785561425
+                ],
+                "rotated_realized_displacement": 0.027077639203697275,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 3.9852470085024834,
+            "target_predecessor_coordinates": 8
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0017689373668776033,
+                "largest_relative_displacement_drift_from_intended": 0.0014140922506186595,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.287109375e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.002501655215226858,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.935273706345219e-05,
+                "projected_interaction_coefficient_rms": 7.401904279035651e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.641166894950424e-05,
+                  3.998715162208093e-05,
+                  3.830621014748467e-05
+                ],
+                "projected_realized_displacement": 0.001771256118912595,
+                "projected_residual_relative_to_raw": 0.04184378948419718,
+                "raw_interaction_coefficient_rms": 0.0017689373668776033,
+                "relative_projection_and_sham_displacement_mismatch": 0.00010327589362998395,
+                "rotated_bf16_cast_max_abs": 0.0013427734375,
+                "rotated_bf16_cast_rms": 9.46512990180745e-05,
+                "rotated_intended_edit_rms": 0.0017689373668776033,
+                "rotated_interaction_coefficient_rms": 0.002502908538420761,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9758240585751843e-05,
+                  3.2794660034677255e-05,
+                  3.0516985611871544e-05
+                ],
+                "rotated_realized_displacement": 0.0017714388074999347,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0019133240156214524,
+                "largest_relative_displacement_drift_from_intended": 0.001179446340998888,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.2539062499999997e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0027058487721060096,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 0.00010018688414253987,
+                "projected_interaction_coefficient_rms": 7.356413676083093e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.891820242799512e-05,
+                  4.209684907746375e-05,
+                  3.659177987400043e-05
+                ],
+                "projected_realized_displacement": 0.001914804497716002,
+                "projected_residual_relative_to_raw": 0.03844834234045671,
+                "raw_interaction_coefficient_rms": 0.0019133240156214524,
+                "relative_projection_and_sham_displacement_mismatch": 0.00040567144324909544,
+                "rotated_bf16_cast_max_abs": 0.001708984375,
+                "rotated_bf16_cast_rms": 9.711847365844579e-05,
+                "rotated_intended_edit_rms": 0.0019133240156214524,
+                "rotated_interaction_coefficient_rms": 0.002706387765583779,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9389528670119603e-05,
+                  3.579462382922633e-05,
+                  2.9540430935150975e-05
+                ],
+                "rotated_realized_displacement": 0.0019155806786308224,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 3.982350727543235,
+            "target_predecessor_coordinates": 8
+          }
+        },
+        "64": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.042332471959513195,
+                "largest_relative_displacement_drift_from_intended": 0.0037011421662272357,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 7e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.05986715597392231,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.125,
+                "projected_bf16_cast_rms": 0.0031574708033392474,
+                "projected_interaction_coefficient_rms": 0.00213992073668158,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0011657353693680724,
+                  0.001525550159596703,
+                  0.0013054190414647383
+                ],
+                "projected_realized_displacement": 0.04248915045648318,
+                "projected_residual_relative_to_raw": 0.05055033730910403,
+                "raw_interaction_coefficient_rms": 0.042332471959513195,
+                "relative_projection_and_sham_displacement_mismatch": 0.0017239972629776836,
+                "rotated_bf16_cast_max_abs": 0.0615234375,
+                "rotated_bf16_cast_rms": 0.0028811644293294616,
+                "rotated_intended_edit_rms": 0.042332471959513195,
+                "rotated_interaction_coefficient_rms": 0.05983872376872165,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007925640826386524,
+                  0.0008346918857553207,
+                  0.0008092863620574321
+                ],
+                "rotated_realized_displacement": 0.0424161693906899,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.035035392205201445,
+                "largest_relative_displacement_drift_from_intended": 0.0032799938106910236,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.953515625e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.049547526819656504,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.125,
+                "projected_bf16_cast_rms": 0.003001078691072286,
+                "projected_interaction_coefficient_rms": 0.0022586061240926574,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0012037978758025702,
+                  0.0011938862617422812,
+                  0.0010152231057533856
+                ],
+                "projected_realized_displacement": 0.03515030807478964,
+                "projected_residual_relative_to_raw": 0.06446641472897052,
+                "raw_interaction_coefficient_rms": 0.035035392205201445,
+                "relative_projection_and_sham_displacement_mismatch": 0.0008757008094317064,
+                "rotated_bf16_cast_max_abs": 0.06640625,
+                "rotated_bf16_cast_rms": 0.0029080781434886304,
+                "rotated_intended_edit_rms": 0.035035392205201445,
+                "rotated_interaction_coefficient_rms": 0.04958788732403122,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.000788808367219162,
+                  0.000900908389131314,
+                  0.0007857498996684143
+                ],
+                "rotated_realized_displacement": 0.035119627553476786,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.5346246417611837,
+            "target_predecessor_coordinates": 8
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0023281778733603557,
+                "largest_relative_displacement_drift_from_intended": 0.0006047866831807635,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.15625e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0032925407241231656,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.917797279568037e-05,
+                "projected_interaction_coefficient_rms": 7.216401358716267e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.5823543780405665e-05,
+                  4.2045398102816244e-05,
+                  3.971754826574234e-05
+                ],
+                "projected_realized_displacement": 0.0023294970457903427,
+                "projected_residual_relative_to_raw": 0.030995919346576965,
+                "raw_interaction_coefficient_rms": 0.0023281778733603557,
+                "relative_projection_and_sham_displacement_mismatch": 3.8175151870658396e-05,
+                "rotated_bf16_cast_max_abs": 0.003173828125,
+                "rotated_bf16_cast_rms": 9.57705250419516e-05,
+                "rotated_intended_edit_rms": 0.0023281778733603557,
+                "rotated_interaction_coefficient_rms": 0.0032932427209794754,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.075818296705618e-05,
+                  3.608865949404101e-05,
+                  3.177635737230674e-05
+                ],
+                "rotated_realized_displacement": 0.00232958592433424,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0019806684242681637,
+                "largest_relative_displacement_drift_from_intended": 0.0012476548219941697,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.171875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0028010881481641842,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 9.737345549180857e-05,
+                "projected_interaction_coefficient_rms": 7.296519285450304e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.557568981238119e-05,
+                  4.067981211768158e-05,
+                  3.517376361101788e-05
+                ],
+                "projected_realized_displacement": 0.0019831396147784734,
+                "projected_residual_relative_to_raw": 0.03683867120841436,
+                "raw_interaction_coefficient_rms": 0.0019806684242681637,
+                "relative_projection_and_sham_displacement_mismatch": 0.00036331708730722974,
+                "rotated_bf16_cast_max_abs": 0.00189208984375,
+                "rotated_bf16_cast_rms": 9.512441141731744e-05,
+                "rotated_intended_edit_rms": 0.0019806684242681637,
+                "rotated_interaction_coefficient_rms": 0.0028018470223138163,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.0203084744792623e-05,
+                  3.488103442993578e-05,
+                  2.977480643061131e-05
+                ],
+                "rotated_realized_displacement": 0.001982420004095647,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.534014055505395,
+            "target_predecessor_coordinates": 8
+          }
+        },
+        "96": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.040900481942348375,
+                "largest_relative_displacement_drift_from_intended": 0.0022422378261243905,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 7e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.05784201627046494,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.0030246773925020035,
+                "projected_interaction_coefficient_rms": 0.002070575434882379,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0012318991655627808,
+                  0.0013119762588707454,
+                  0.0012737870462599368
+                ],
+                "projected_realized_displacement": 0.040992190550066226,
+                "projected_residual_relative_to_raw": 0.05062471972337579,
+                "raw_interaction_coefficient_rms": 0.040900481942348375,
+                "relative_projection_and_sham_displacement_mismatch": 0.00046993771655804827,
+                "rotated_bf16_cast_max_abs": 0.1015625,
+                "rotated_bf16_cast_rms": 0.0028162831181221776,
+                "rotated_intended_edit_rms": 0.040900481942348375,
+                "rotated_interaction_coefficient_rms": 0.05784877716122535,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0008020399036467766,
+                  0.0008797413715451058,
+                  0.0008099698125138345
+                ],
+                "rotated_realized_displacement": 0.040972969870976116,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.03312140283886994,
+                "largest_relative_displacement_drift_from_intended": 0.005753812399927344,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 7.051367187499999e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0468407370995526,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.09375,
+                "projected_bf16_cast_rms": 0.0030668668930875762,
+                "projected_interaction_coefficient_rms": 0.002136592654189527,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0011232871287722194,
+                  0.0013858181947306364,
+                  0.0012877803879032246
+                ],
+                "projected_realized_displacement": 0.03331197717722722,
+                "projected_residual_relative_to_raw": 0.0645079154582821,
+                "raw_interaction_coefficient_rms": 0.03312140283886994,
+                "relative_projection_and_sham_displacement_mismatch": 0.0030843153538559786,
+                "rotated_bf16_cast_max_abs": 0.0625,
+                "rotated_bf16_cast_rms": 0.0028287322050619154,
+                "rotated_intended_edit_rms": 0.03312140283886994,
+                "rotated_interaction_coefficient_rms": 0.04681711911171744,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007505736409413267,
+                  0.0008816465471459775,
+                  0.0007705651704883578
+                ],
+                "rotated_realized_displacement": 0.03320982032591004,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.957862250506878,
+            "target_predecessor_coordinates": 16
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0022680841150487666,
+                "largest_relative_displacement_drift_from_intended": 0.001183688495682563,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.2236328125e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0032075553161049447,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 0.00010043242326290761,
+                "projected_interaction_coefficient_rms": 7.438240177507501e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.848700124095894e-05,
+                  4.0996033399979e-05,
+                  3.7309595676948514e-05
+                ],
+                "projected_realized_displacement": 0.00227076882012299,
+                "projected_residual_relative_to_raw": 0.032795257143042815,
+                "raw_interaction_coefficient_rms": 0.0022680841150487666,
+                "relative_projection_and_sham_displacement_mismatch": 0.00040985321687732275,
+                "rotated_bf16_cast_max_abs": 0.00244140625,
+                "rotated_bf16_cast_rms": 9.629873206029883e-05,
+                "rotated_intended_edit_rms": 0.0022680841150487666,
+                "rotated_interaction_coefficient_rms": 0.0032085802345880217,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.0910546072549924e-05,
+                  3.340473787183208e-05,
+                  3.0996111031662854e-05
+                ],
+                "rotated_realized_displacement": 0.002269839238552289,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0017083094343669754,
+                "largest_relative_displacement_drift_from_intended": 0.002074247188288063,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.171875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0024159143708116873,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 0.00010023405713015434,
+                "projected_interaction_coefficient_rms": 7.331066237277753e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.646736635438316e-05,
+                  4.293280294488093e-05,
+                  3.872103580364154e-05
+                ],
+                "projected_realized_displacement": 0.001711852890407937,
+                "projected_residual_relative_to_raw": 0.04291415881569679,
+                "raw_interaction_coefficient_rms": 0.0017083094343669754,
+                "relative_projection_and_sham_displacement_mismatch": 0.00039958228966710454,
+                "rotated_bf16_cast_max_abs": 0.001953125,
+                "rotated_bf16_cast_rms": 9.595989872951736e-05,
+                "rotated_intended_edit_rms": 0.0017083094343669754,
+                "rotated_interaction_coefficient_rms": 0.002416940636830325,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.967972112465222e-05,
+                  3.4636960834789484e-05,
+                  2.9569116616662098e-05
+                ],
+                "rotated_realized_displacement": 0.0017111702802126928,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.9562402870506048,
+            "target_predecessor_coordinates": 16
+          }
+        }
+      }
+    },
+    "731201-lower_lr_kl05-kam": {
+      "load_seconds": 4.348248168826103,
+      "teacher_forcing": {
+        "final_norm_input": {
+          "earlier_prediction_bits_equal": true,
+          "edited_branch_early_comparisons": 16,
+          "later_base_changes": 8,
+          "numeric_gate_cross_reference": [
+            {
+              "base_gate": true,
+              "center_slot": "a",
+              "future_mutant_gate": true
+            },
+            {
+              "base_gate": true,
+              "center_slot": "b",
+              "future_mutant_gate": true
+            }
+          ]
+        },
+        "layer_07.ingress": {
+          "earlier_prediction_bits_equal": true,
+          "edited_branch_early_comparisons": 16,
+          "later_base_changes": 8,
+          "numeric_gate_cross_reference": [
+            {
+              "base_gate": true,
+              "center_slot": "a",
+              "future_mutant_gate": true
+            },
+            {
+              "base_gate": true,
+              "center_slot": "b",
+              "future_mutant_gate": true
+            }
+          ]
+        }
+      },
+      "unload_seconds": 0.14511915110051632,
+      "widths": {
+        "128": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.038591689035448275,
+                "largest_relative_displacement_drift_from_intended": 0.004550458752295872,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.7e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.05457689002909994,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.09375,
+                "projected_bf16_cast_rms": 0.0029460422541738684,
+                "projected_interaction_coefficient_rms": 0.002209385001976238,
+                "projected_intercept_first_second_rms_drift": [
+                  0.00107179458747796,
+                  0.0011699694379597165,
+                  0.001131463986573801
+                ],
+                "projected_realized_displacement": 0.03876729892458551,
+                "projected_residual_relative_to_raw": 0.057250279974706844,
+                "raw_interaction_coefficient_rms": 0.038591689035448275,
+                "relative_projection_and_sham_displacement_mismatch": 0.002097259146491266,
+                "rotated_bf16_cast_max_abs": 0.0625,
+                "rotated_bf16_cast_rms": 0.0027947919258243625,
+                "rotated_intended_edit_rms": 0.038591689035448275,
+                "rotated_interaction_coefficient_rms": 0.05459078917806346,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007810284927450192,
+                  0.0008183461482995672,
+                  0.0007677546202951593
+                ],
+                "rotated_realized_displacement": 0.03868636215177737,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.026528952529517834,
+                "largest_relative_displacement_drift_from_intended": 0.006855350081366847,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.551171874999999e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.037517604464902196,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.09375,
+                "projected_bf16_cast_rms": 0.0030107029227414255,
+                "projected_interaction_coefficient_rms": 0.0022559422818161567,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0011877079584759992,
+                  0.0012015713104080333,
+                  0.0010585994055935539
+                ],
+                "projected_realized_displacement": 0.02671081778639964,
+                "projected_residual_relative_to_raw": 0.085036990409103,
+                "raw_interaction_coefficient_rms": 0.026528952529517834,
+                "relative_projection_and_sham_displacement_mismatch": 0.002862034624380048,
+                "rotated_bf16_cast_max_abs": 0.0595703125,
+                "rotated_bf16_cast_rms": 0.0026405329372730544,
+                "rotated_intended_edit_rms": 0.026528952529517834,
+                "rotated_interaction_coefficient_rms": 0.037516503412991065,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007047847796112897,
+                  0.0007887053966123803,
+                  0.0007341518596760584
+                ],
+                "rotated_realized_displacement": 0.026634891005711626,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 2.616816995665431,
+            "target_predecessor_coordinates": 16
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0027745654487865198,
+                "largest_relative_displacement_drift_from_intended": 0.0007294855166439094,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.0546875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.003923828087365689,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.00390625,
+                "projected_bf16_cast_rms": 9.908008312950425e-05,
+                "projected_interaction_coefficient_rms": 7.377276515014267e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.5612485775001385e-05,
+                  3.8910648231484954e-05,
+                  3.9901808307172344e-05
+                ],
+                "projected_realized_displacement": 0.00277658945409639,
+                "projected_residual_relative_to_raw": 0.02658894393080827,
+                "raw_interaction_coefficient_rms": 0.0027745654487865198,
+                "relative_projection_and_sham_displacement_mismatch": 0.00020529407592283417,
+                "rotated_bf16_cast_max_abs": 0.001953125,
+                "rotated_bf16_cast_rms": 9.53716973152562e-05,
+                "rotated_intended_edit_rms": 0.0027745654487865198,
+                "rotated_interaction_coefficient_rms": 0.003924405444024934,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.124727078220644e-05,
+                  3.152547190275513e-05,
+                  3.1958516063527525e-05
+                ],
+                "rotated_realized_displacement": 0.002776019852246494,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.001717280314394108,
+                "largest_relative_displacement_drift_from_intended": 0.0016981438899558924,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.0371093749999998e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.00242860111101248,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.832219557756816e-05,
+                "projected_interaction_coefficient_rms": 7.335871473351866e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.579982534487883e-05,
+                  4.163335574883035e-05,
+                  3.5648131931523454e-05
+                ],
+                "projected_realized_displacement": 0.0017193707455190861,
+                "projected_residual_relative_to_raw": 0.042717961720420194,
+                "raw_interaction_coefficient_rms": 0.001717280314394108,
+                "relative_projection_and_sham_displacement_mismatch": 0.00048085215985435673,
+                "rotated_bf16_cast_max_abs": 0.00250244140625,
+                "rotated_bf16_cast_rms": 9.599492624633673e-05,
+                "rotated_intended_edit_rms": 0.001717280314394108,
+                "rotated_interaction_coefficient_rms": 0.0024305239510967348,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9213498317893012e-05,
+                  3.3464384610285105e-05,
+                  2.9593899156634822e-05
+                ],
+                "rotated_realized_displacement": 0.001720196503467338,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 2.616068109869957,
+            "target_predecessor_coordinates": 16
+          }
+        },
+        "192": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.027760405642459653,
+                "largest_relative_displacement_drift_from_intended": 0.006702674207180484,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.70078125e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.039259142042903435,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.0028475111814186657,
+                "projected_interaction_coefficient_rms": 0.0021500316726006477,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010265511208058778,
+                  0.001087215076731185,
+                  0.0011179623913258382
+                ],
+                "projected_realized_displacement": 0.027946474597340235,
+                "projected_residual_relative_to_raw": 0.07744957693673486,
+                "raw_interaction_coefficient_rms": 0.027760405642459653,
+                "relative_projection_and_sham_displacement_mismatch": 0.0038953320870111106,
+                "rotated_bf16_cast_max_abs": 0.05859375,
+                "rotated_bf16_cast_rms": 0.0025298603413008804,
+                "rotated_intended_edit_rms": 0.027760405642459653,
+                "rotated_interaction_coefficient_rms": 0.039241198807946125,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006946042174559143,
+                  0.0007614085294930247,
+                  0.0007249877263776573
+                ],
+                "rotated_realized_displacement": 0.027838338598492718,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.026265317463019227,
+                "largest_relative_displacement_drift_from_intended": 0.005874185331807544,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.5e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.03714476817630824,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002660810813669675,
+                "projected_interaction_coefficient_rms": 0.001947157965898063,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010443169125423288,
+                  0.0011231455465249979,
+                  0.0009676963932351499
+                ],
+                "projected_realized_displacement": 0.026419604805595763,
+                "projected_residual_relative_to_raw": 0.074134187360941,
+                "raw_interaction_coefficient_rms": 0.026265317463019227,
+                "relative_projection_and_sham_displacement_mismatch": 0.0025774460184856624,
+                "rotated_bf16_cast_max_abs": 0.060546875,
+                "rotated_bf16_cast_rms": 0.0025246154663877787,
+                "rotated_intended_edit_rms": 0.026265317463019227,
+                "rotated_interaction_coefficient_rms": 0.03721381108914955,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0006702000776435101,
+                  0.0007469941500043957,
+                  0.0006722526814894367
+                ],
+                "rotated_realized_displacement": 0.026351907367676442,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 3.9948930125683546,
+            "target_predecessor_coordinates": 8
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0017689373668776033,
+                "largest_relative_displacement_drift_from_intended": 0.0014140922506186595,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.287109375e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.002501655215226858,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.935273706345219e-05,
+                "projected_interaction_coefficient_rms": 7.401904279035651e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.641166894950424e-05,
+                  3.998715162208093e-05,
+                  3.830621014748467e-05
+                ],
+                "projected_realized_displacement": 0.001771256118912595,
+                "projected_residual_relative_to_raw": 0.04184378948419718,
+                "raw_interaction_coefficient_rms": 0.0017689373668776033,
+                "relative_projection_and_sham_displacement_mismatch": 0.00010327589362998395,
+                "rotated_bf16_cast_max_abs": 0.0013427734375,
+                "rotated_bf16_cast_rms": 9.46512990180745e-05,
+                "rotated_intended_edit_rms": 0.0017689373668776033,
+                "rotated_interaction_coefficient_rms": 0.002502908538420761,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9758240585751843e-05,
+                  3.2794660034677255e-05,
+                  3.0516985611871544e-05
+                ],
+                "rotated_realized_displacement": 0.0017714388074999347,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0019133240156214524,
+                "largest_relative_displacement_drift_from_intended": 0.001179446340998888,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.2539062499999997e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0027058487721060096,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 0.00010018688414253987,
+                "projected_interaction_coefficient_rms": 7.356413676083093e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.891820242799512e-05,
+                  4.209684907746375e-05,
+                  3.659177987400043e-05
+                ],
+                "projected_realized_displacement": 0.001914804497716002,
+                "projected_residual_relative_to_raw": 0.03844834234045671,
+                "raw_interaction_coefficient_rms": 0.0019133240156214524,
+                "relative_projection_and_sham_displacement_mismatch": 0.00040567144324909544,
+                "rotated_bf16_cast_max_abs": 0.001708984375,
+                "rotated_bf16_cast_rms": 9.711847365844579e-05,
+                "rotated_intended_edit_rms": 0.0019133240156214524,
+                "rotated_interaction_coefficient_rms": 0.002706387765583779,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.9389528670119603e-05,
+                  3.579462382922633e-05,
+                  2.9540430935150975e-05
+                ],
+                "rotated_realized_displacement": 0.0019155806786308224,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 3.994785964488983,
+            "target_predecessor_coordinates": 8
+          }
+        },
+        "64": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.04014611658286714,
+                "largest_relative_displacement_drift_from_intended": 0.0020828941426867566,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.76875e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.056775182547501024,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.09375,
+                "projected_bf16_cast_rms": 0.003012337776521441,
+                "projected_interaction_coefficient_rms": 0.002229680140785778,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010321533719652215,
+                  0.0013320981573118884,
+                  0.0011237790110474326
+                ],
+                "projected_realized_displacement": 0.04017033889677126,
+                "projected_residual_relative_to_raw": 0.05553912384485333,
+                "raw_interaction_coefficient_rms": 0.04014611658286714,
+                "relative_projection_and_sham_displacement_mismatch": 0.001479540295145262,
+                "rotated_bf16_cast_max_abs": 0.0606689453125,
+                "rotated_bf16_cast_rms": 0.0027953579150036354,
+                "rotated_intended_edit_rms": 0.04014611658286714,
+                "rotated_interaction_coefficient_rms": 0.05678224816220027,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007790354705668885,
+                  0.0008455811942014174,
+                  0.0007791047653344671
+                ],
+                "rotated_realized_displacement": 0.04022973669394921,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.03268463111456792,
+                "largest_relative_displacement_drift_from_intended": 0.004859137252483204,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.662499999999999e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0462230486033836,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.002994937816434054,
+                "projected_interaction_coefficient_rms": 0.0022543099014488625,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010722584408197561,
+                  0.0012929172796861052,
+                  0.001032650055205667
+                ],
+                "projected_realized_displacement": 0.03284345022320039,
+                "projected_residual_relative_to_raw": 0.06897155710728184,
+                "raw_interaction_coefficient_rms": 0.03268463111456792,
+                "relative_projection_and_sham_displacement_mismatch": 0.0015806518978654074,
+                "rotated_bf16_cast_max_abs": 0.0625,
+                "rotated_bf16_cast_rms": 0.0027776663976789317,
+                "rotated_intended_edit_rms": 0.03268463111456792,
+                "rotated_interaction_coefficient_rms": 0.04628796090643208,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007642501004146479,
+                  0.0009806810798693088,
+                  0.0007440672142564938
+                ],
+                "rotated_realized_displacement": 0.03279178719899812,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.5518532264977694,
+            "target_predecessor_coordinates": 8
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0023281778733603557,
+                "largest_relative_displacement_drift_from_intended": 0.0006047866831807635,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.15625e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0032925407241231656,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 9.917797279568037e-05,
+                "projected_interaction_coefficient_rms": 7.216401358716267e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.5823543780405665e-05,
+                  4.2045398102816244e-05,
+                  3.971754826574234e-05
+                ],
+                "projected_realized_displacement": 0.0023294970457903427,
+                "projected_residual_relative_to_raw": 0.030995919346576965,
+                "raw_interaction_coefficient_rms": 0.0023281778733603557,
+                "relative_projection_and_sham_displacement_mismatch": 3.8175151870658396e-05,
+                "rotated_bf16_cast_max_abs": 0.003173828125,
+                "rotated_bf16_cast_rms": 9.57705250419516e-05,
+                "rotated_intended_edit_rms": 0.0023281778733603557,
+                "rotated_interaction_coefficient_rms": 0.0032932427209794754,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.075818296705618e-05,
+                  3.608865949404101e-05,
+                  3.177635737230674e-05
+                ],
+                "rotated_realized_displacement": 0.00232958592433424,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0019806684242681637,
+                "largest_relative_displacement_drift_from_intended": 0.0012476548219941697,
+                "live_coordinate_count": 8,
+                "live_coordinates_meeting_projected_ratio": 8,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.171875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0028010881481641842,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 8,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 9.737345549180857e-05,
+                "projected_interaction_coefficient_rms": 7.296519285450304e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.557568981238119e-05,
+                  4.067981211768158e-05,
+                  3.517376361101788e-05
+                ],
+                "projected_realized_displacement": 0.0019831396147784734,
+                "projected_residual_relative_to_raw": 0.03683867120841436,
+                "raw_interaction_coefficient_rms": 0.0019806684242681637,
+                "relative_projection_and_sham_displacement_mismatch": 0.00036331708730722974,
+                "rotated_bf16_cast_max_abs": 0.00189208984375,
+                "rotated_bf16_cast_rms": 9.512441141731744e-05,
+                "rotated_intended_edit_rms": 0.0019806684242681637,
+                "rotated_interaction_coefficient_rms": 0.0028018470223138163,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.0203084744792623e-05,
+                  3.488103442993578e-05,
+                  2.977480643061131e-05
+                ],
+                "rotated_realized_displacement": 0.001982420004095647,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.5665050372481346,
+            "target_predecessor_coordinates": 8
+          }
+        },
+        "96": {
+          "final_norm_input": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.03417084080373982,
+                "largest_relative_displacement_drift_from_intended": 0.0027204598657544128,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.4e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.048324866502608706,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.0029482799860513715,
+                "projected_interaction_coefficient_rms": 0.0021151008562324603,
+                "projected_intercept_first_second_rms_drift": [
+                  0.001160663944281613,
+                  0.0012890843413443415,
+                  0.0010999200032098986
+                ],
+                "projected_realized_displacement": 0.034254855124166296,
+                "projected_residual_relative_to_raw": 0.0618978288646902,
+                "raw_interaction_coefficient_rms": 0.03417084080373982,
+                "relative_projection_and_sham_displacement_mismatch": 0.00026180451954817025,
+                "rotated_bf16_cast_max_abs": 0.056640625,
+                "rotated_bf16_cast_rms": 0.0027052857927148803,
+                "rotated_intended_edit_rms": 0.03417084080373982,
+                "rotated_interaction_coefficient_rms": 0.04834765076331892,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007456155409554081,
+                  0.0008251883450890137,
+                  0.000762564459309951
+                ],
+                "rotated_realized_displacement": 0.034263801204725476,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.03076354770778531,
+                "largest_relative_displacement_drift_from_intended": 0.0042686443329243914,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 6.201171875e-05,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.04350622641171271,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0625,
+                "projected_bf16_cast_rms": 0.0029450133288262243,
+                "projected_interaction_coefficient_rms": 0.002214291551431366,
+                "projected_intercept_first_second_rms_drift": [
+                  0.0010590394131007555,
+                  0.0012155269994550955,
+                  0.0010821026140430757
+                ],
+                "projected_realized_displacement": 0.0308948663513688,
+                "projected_residual_relative_to_raw": 0.07197776967937274,
+                "raw_interaction_coefficient_rms": 0.03076354770778531,
+                "relative_projection_and_sham_displacement_mismatch": 0.0012568887805616766,
+                "rotated_bf16_cast_max_abs": 0.060546875,
+                "rotated_bf16_cast_rms": 0.002697484202731081,
+                "rotated_intended_edit_rms": 0.03076354770778531,
+                "rotated_interaction_coefficient_rms": 0.04353840111533044,
+                "rotated_intercept_first_second_rms_drift": [
+                  0.0007364915084974166,
+                  0.0008277271089621939,
+                  0.0007280593219137773
+                ],
+                "rotated_realized_displacement": 0.03085619999340461,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.973797356709838,
+            "target_predecessor_coordinates": 16
+          },
+          "layer_07.ingress": {
+            "all_live_numeric_gates_passed": true,
+            "by_blind_center": {
+              "a": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0022680841150487666,
+                "largest_relative_displacement_drift_from_intended": 0.001183688495682563,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.2236328125e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0032075553161049447,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.0029296875,
+                "projected_bf16_cast_rms": 0.00010043242326290761,
+                "projected_interaction_coefficient_rms": 7.438240177507501e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.848700124095894e-05,
+                  4.0996033399979e-05,
+                  3.7309595676948514e-05
+                ],
+                "projected_realized_displacement": 0.00227076882012299,
+                "projected_residual_relative_to_raw": 0.032795257143042815,
+                "raw_interaction_coefficient_rms": 0.0022680841150487666,
+                "relative_projection_and_sham_displacement_mismatch": 0.00040985321687732275,
+                "rotated_bf16_cast_max_abs": 0.00244140625,
+                "rotated_bf16_cast_rms": 9.629873206029883e-05,
+                "rotated_intended_edit_rms": 0.0022680841150487666,
+                "rotated_interaction_coefficient_rms": 0.0032085802345880217,
+                "rotated_intercept_first_second_rms_drift": [
+                  3.0910546072549924e-05,
+                  3.340473787183208e-05,
+                  3.0996111031662854e-05
+                ],
+                "rotated_realized_displacement": 0.002269839238552289,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              },
+              "b": {
+                "changed_raw_logit_modes": {
+                  "projected": 4,
+                  "rotated": 4
+                },
+                "hidden_width": 4096,
+                "intended_edit_rms": 0.0017083094343669754,
+                "largest_relative_displacement_drift_from_intended": 0.002074247188288063,
+                "live_coordinate_count": 16,
+                "live_coordinates_meeting_projected_ratio": 16,
+                "live_numeric_checks": {
+                  "live": true,
+                  "marginal_preservation": true,
+                  "matched_realized_displacement": true,
+                  "realized_displacement": true,
+                  "suppression": true
+                },
+                "live_numerical_gate_passed": true,
+                "planned_effect_tolerance": 2.171875e-06,
+                "planned_marginal_max_abs_error": 0.0,
+                "planned_rotated_interaction_coefficient_rms": 0.0024159143708116873,
+                "pointwise_rounding_bound_max_abs_excess": 0.0,
+                "positions": 16,
+                "projected_bf16_cast_max_abs": 0.001953125,
+                "projected_bf16_cast_rms": 0.00010023405713015434,
+                "projected_interaction_coefficient_rms": 7.331066237277753e-05,
+                "projected_intercept_first_second_rms_drift": [
+                  3.646736635438316e-05,
+                  4.293280294488093e-05,
+                  3.872103580364154e-05
+                ],
+                "projected_realized_displacement": 0.001711852890407937,
+                "projected_residual_relative_to_raw": 0.04291415881569679,
+                "raw_interaction_coefficient_rms": 0.0017083094343669754,
+                "relative_projection_and_sham_displacement_mismatch": 0.00039958228966710454,
+                "rotated_bf16_cast_max_abs": 0.001953125,
+                "rotated_bf16_cast_rms": 9.595989872951736e-05,
+                "rotated_intended_edit_rms": 0.0017083094343669754,
+                "rotated_interaction_coefficient_rms": 0.002416940636830325,
+                "rotated_intercept_first_second_rms_drift": [
+                  2.967972112465222e-05,
+                  3.4636960834789484e-05,
+                  2.9569116616662098e-05
+                ],
+                "rotated_realized_displacement": 0.0017111702802126928,
+                "rotation_pair_max_abs_inner_product": 0.0,
+                "valid_quartet_modes": 4,
+                "zero_interaction_grid_is_exact_noop": false
+              }
+            },
+            "exact_non_target_bits_all_edits": true,
+            "no_hook_gather_and_scatter_noop_bits_equal_all_ten": true,
+            "synchronized_generated_boundary_s": 1.9727457724511623,
+            "target_predecessor_coordinates": 16
+          }
+        }
+      }
+    }
+  },
+  "lock_sha256": "1ab235e4a200ad93b7fc2d4c6587a20146c2c2cf0bb579d772fd37c68a57677b",
+  "native_fill": null,
+  "native_wire_available": false,
+  "peak_device_bytes": 16598958080,
+  "protocol_sha256": "02f1e34a11f7b35fcad4cfbdc6b790046fcbaaeef39c813e66274c9b1fe8f8c0",
+  "role_map_available": false,
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.14.0"
+  },
+  "study": "kam-e222-symmetric-factorial-edit-generated-v1"
+}

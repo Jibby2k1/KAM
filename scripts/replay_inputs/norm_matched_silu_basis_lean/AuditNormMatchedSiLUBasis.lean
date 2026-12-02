@@ -1,0 +1,9 @@
+import NormMatchedSiLUBasis
+
+#print axioms KAM.NormMatchedSiLUBasis.reflection_dot
+#print axioms KAM.NormMatchedSiLUBasis.squaredNorm_nonneg
+#print axioms KAM.NormMatchedSiLUBasis.matchNorm_exact
+#print axioms KAM.NormMatchedSiLUBasis.coordinate_permutation
+#print axioms KAM.NormMatchedSiLUBasis.horizontal_axis_preserved
+#print axioms KAM.NormMatchedSiLUBasis.vertical_axis_preserved
+#print axioms KAM.NormMatchedSiLUBasis.norm_matched_blend_switch

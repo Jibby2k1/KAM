@@ -2958,3 +2958,23 @@ The generated K4096 by N1024 run finds **three of six** queried descriptors with
 ## LD04/LD12-E221 · Qualify metadata for a separate literary evidence task
 
 The official LitBank catalog yields **49** distinct author components after a conservative name sensitivity and known reservations. PDNC yields **15** eligible components, below the held floor of 24. The combined frame includes 13 exact Gutenberg identifier overlaps. Some historical source metadata still lack author credits, and historical LAMBADA work IDs remain unresolved. These are conditional capacity results. Use the fixed LitBank roster to check exact quote-to-speaker support and same-shape sham geometry inside the new study. [Official bounded capture and independent component counts](../../scripts/replay_inputs/literary_native_evidence_source_preflight/README.md)
+
+## LD04/LD12-E223 · Require matched evidence geometry in the literary speaker task
+
+Official LitBank annotation coordinates match the shared token stream for **197/197** development quotations and **3,023/3,023** coreference mentions. All 197 marked speaker IDs resolve to the recorded cluster namespace. Only **2/12** reserved development author families, covering **3/197** quotations, admit a fixed local named witness, a distinct candidate foil and an equal-width same-distance nonoverlapping sham. The **8-family** gate stops this design before held source access or model use. A distal pronoun-stratum census lists 36 candidates before exact sham checks. A different native source or a separately registered distal design must establish its own controls. [Frozen source, span checks and generated geometry](../../scripts/replay_inputs/litbank_speaker_evidence_geometry/README.md)
+
+## LD00/LD10-E218 wide · Separate physical row reduction from algorithm selection
+
+At the prespecified fused output width N6144, all **three** queried configurations preserve every active BF16 bit across placements. Both independent defaults are also exact. The selected shared descriptor takes **61.20 / 61.21 µs** compact / wider prefix. The wider independent default takes approximately **145 µs**, versus **61.21 µs** compact. The first matched comparison isolates row count and is effectively equal. The second includes descriptor choice. Qualify the layer-zero checkpoint calculation before applying the generated result to a reader. [Wider GPU evidence](../../scripts/replay_inputs/lambada_vendor_shared_projection/README.md#fused-output-width-n6144)
+
+## LD04/LD05/LD13-E224 · Freeze the complete labeled WinoGrande source
+
+The official version 1.1 archive matches its prior size and checksum. The full **1,267-row validation** group qualifies across **821** registered components, with **192** separate training components for neutral calibration. The matched overlap and near-pair audit finds zero selected cross-role links. The A/B assignment uses visible length groups and remains balanced to within one per group. Compare same-task calibration, the previously frozen GAP offset and two-order pooling under the fixed WinoGrande prompt. [Source-side verification](../../scripts/replay_inputs/winogrande_order_source_preflight/README.md)
+
+## LD05/LD10-E222 · Check symmetric contrast removal on the registered GPU runtime
+
+Across three pinned checkpoint assignments and four B8 widths, the no-op matches raw logits and the future-token controls pass. The projection retains at most **8.50%** of the generated interaction at final RMSNorm input and **4.29%** at layer 7 ingress. The largest realized movement difference versus the rotated control is **0.405% / 0.0481%** respectively. This verifies the generated implementation and leaves the fixed-cohort loss comparison to its separate causal run. [CPU and HiPerGator numerical checks](../../scripts/replay_inputs/lambada_symmetric_edit_admission/README.md)
+
+## LD05/LD10-E053 · Separate head norm from basis dependence
+
+Matching the original query and key norms after coordinatewise SiLU leaves the possibility of a ranking reversal. In an exact two-key fixture, a common reflection preserves the raw dot score. Interpolation from identity to SiLU reverses the ranking in the reflected basis just above **15/19** while it keeps the original-basis ranking. Channel permutation remains equivariant. This supplies a controlled transfer diagnostic when comparing matched nonlinear and affine variants. [Exact Lean statements and rational fixture](../../scripts/replay_inputs/norm_matched_silu_basis_lean/README.md)

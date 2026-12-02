@@ -11,3 +11,7 @@ shasum -a 256 -c SHA256SUMS
 python3 -B source/verify_receipt.py --receipt receipts/experiment.jsonl --output /tmp/e218-recomputed.json
 cmp /tmp/e218-recomputed.json receipts/summary.json
 ```
+
+## Fused output width N6144
+
+The separate RTX PRO 6000 job **53753018** completes in **0:09**. All **three of three** returned shared descriptors are exact. The independent defaults also pass at this width. The selected shared descriptor gives **61.20 µs** compact, **61.21 µs** wider prefix and **61.23 µs** wider shifted. The width-only paired ratio is **0.999×**. The independently selected compact and wider shifted defaults take **61.21 µs** and **145.00 µs**. Both the shared compact and shared wider path are therefore close to the independent compact default. For this generated case the large advantage over the wider default comes from descriptor selection. The isolated Q/K/V fused geometry still needs a matched projection test on actual checkpoint weights. [Wider aggregate](receipts-n6144/summary.json) · [Generated counts and paired measurements](receipts-n6144/experiment.jsonl) · [Slurm](receipts-n6144/slurm-accounting.txt)

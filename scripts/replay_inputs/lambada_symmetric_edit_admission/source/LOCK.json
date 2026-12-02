@@ -1,0 +1,26 @@
+{
+  "study": "kam-e222-symmetric-factorial-edit-generated-v1",
+  "boundary_roles": ["layer_07.ingress", "final_norm_input"],
+  "grid_order": ["aa", "ab", "ba", "bb"],
+  "fp32_projection_parenthesization": "(x00+x11)-(x01+x10), divided by four",
+  "sham_adjacent_pair_rotation": "(-odd,even)",
+  "limits": {
+    "minimum_live_interaction_rms": 0.000001,
+    "max_projected_fraction": 0.25,
+    "max_displacement_drift_ratio": 0.20,
+    "max_displacement_mismatch_ratio": 0.10,
+    "max_marginal_and_anchor_drift_ratio": 0.25,
+    "arithmetic_scaled_atol": 0.000002,
+    "rotation_relative_atol": 0.000002
+  },
+  "gpu_generated_widths": [64,96,128,192],
+  "gpu_generated_target_widths": [1,2,2,1],
+  "generated_model_seed": 2220719,
+  "generated_coordinate_seed": 2221724,
+  "e214_stage_manifest_sha256": "efceabc2e7567993d47e582acecc8e943bbc4d1fdde90e6fd2dfeb8bc6c1013c",
+  "e214_study_lock_sha256": "2ff101385442ecb4d9448ffffda4befcacabfdbb4b3a53d85918b7590f930c9e",
+  "e052_proof_sha256": "83e193cd68cee8f4db7911830172f00eeee5b861ba64342caee2b175098654f8",
+  "e052_audit_sha256": "737a2f7b2b503b26359d7f81a5f253ec206964aa713343a81a22c0e129147062",
+  "native_fill_run": false,
+  "native_scoring_authorized": false
+}

@@ -1,0 +1,29 @@
+{
+  "study": "kam-e224-winogrande-source-v1",
+  "prospective_sha256": "d93f0d837ef43e5ba3094082d3dd73aedbc99b197ca3e3d8e52596e0d15f6fe7",
+  "publisher_paper_citation": "https://ojs.aaai.org/index.php/AAAI/article/view/6399",
+  "publisher_schema_ref": "https://raw.githubusercontent.com/allenai/winogrande/master/scripts/utils.py",
+  "publisher_builder_ref": "https://huggingface.co/datasets/allenai/winogrande/blob/5c1a7ad0681f8a26d932d00db8cf07373aab5729/winogrande.py",
+  "source": "https://storage.googleapis.com/ai2-mosaic/public/winogrande/winogrande_1.1.zip",
+  "archive_bytes": 3395492,
+  "archive_sha256": "3619ab104d8be2977b25c90ff420cb42d491707dcc75362a1e5d22bc082b7318",
+  "max_physical_bytes": 4000000,
+  "members": {
+    "calibration": {"data": "winogrande_1.1/train_l.jsonl", "scorer_labels": "winogrande_1.1/train_l-labels.lst", "rows": 10234, "inflated_byte_cap": 8000000},
+    "held": {"data": "winogrande_1.1/dev.jsonl", "scorer_labels": "winogrande_1.1/dev-labels.lst", "rows": 1267, "inflated_byte_cap": 1500000}
+  },
+  "required_native_fields": ["qID", "sentence", "option1", "option2", "answer"],
+  "official_group_field": null,
+  "calibration_components": 192,
+  "minimum_held_components": 400,
+  "minimum_skeleton_lexical_words_after_delexicalization": 6,
+  "visible_length_whitespace_bucket_width": 8,
+  "one_token_audit_window_each_side_of_blank": 4,
+  "domains": {
+    "component": "e224/source-component/v1",
+    "calibration_in_component": "e224/calibration-representative/v1",
+    "calibration_component_rank": "e224/calibration-component-rank/v1",
+    "orientation_rows": "e224/fixed-order-within-visible-length/v1",
+    "orientation_odd_buckets": "e224/odd-bucket-neutral-balance/v1"
+  }
+}

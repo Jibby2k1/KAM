@@ -1,0 +1,275 @@
+{
+  "candidate_counts": {
+    "both_shape_checks": 3,
+    "both_shape_pointer_launches": 3,
+    "strict_exact": 3,
+    "union": 3
+  },
+  "default_own_rank_one_matrix_pair": {
+    "attempted_launches": 27,
+    "checks_by_layout": [
+      {
+        "exact_sentinel_misses": 0,
+        "fp64_sentinel_misses": 0,
+        "name": "compact",
+        "nonfinite_active": 0,
+        "nonzero_dead": 0,
+        "repeat_bit_mismatches": 0
+      },
+      {
+        "exact_sentinel_misses": 0,
+        "fp64_sentinel_misses": 0,
+        "name": "wide_prefix",
+        "nonfinite_active": 0,
+        "nonzero_dead": 0,
+        "repeat_bit_mismatches": 0
+      },
+      {
+        "exact_sentinel_misses": 0,
+        "fp64_sentinel_misses": 0,
+        "name": "wide_shifted",
+        "nonfinite_active": 0,
+        "nonzero_dead": 0,
+        "repeat_bit_mismatches": 0
+      }
+    ],
+    "compact_prefix_bit_mismatches": 0,
+    "compact_shifted_bit_mismatches": 0,
+    "crop_fnv64_by_seed": [
+      [
+        "63fdb7c0ed448dc9",
+        "63fdb7c0ed448dc9",
+        "63fdb7c0ed448dc9"
+      ],
+      [
+        "9f0c4c14b7ee60d5",
+        "9f0c4c14b7ee60d5",
+        "9f0c4c14b7ee60d5"
+      ],
+      [
+        "20742f505d077897",
+        "20742f505d077897",
+        "20742f505d077897"
+      ]
+    ],
+    "launchable": true,
+    "prefix_shifted_bit_mismatches": 0,
+    "strict_exact": true
+  },
+  "elapsed_s": 1.358962517,
+  "exact_descriptor_ordinals": [
+    0,
+    1,
+    2
+  ],
+  "frozen_runtime_and_geometry": {
+    "compute_capability": [
+      12,
+      0
+    ],
+    "cublaslt_cudart": 12080,
+    "cublaslt_version": 120804,
+    "cuda_driver": 13020,
+    "cuda_runtime": 12080,
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "event": "header",
+    "heuristics_requested_per_m": 24,
+    "k": 4096,
+    "m": [
+      160,
+      256
+    ],
+    "n": 6144,
+    "only_generated_data": true,
+    "opaque_config_bytes": 64,
+    "repetitions_per_seed_layout": 3,
+    "seeds": [
+      2181909,
+      2181913,
+      2181917
+    ],
+    "study": "E218",
+    "workspace_bytes": 33554432
+  },
+  "jsonl_sha256": "6ca2f7e57b8bfa2c182e4ebd812f2e389a3d14a916a14ad0a0a6128ed5e21785",
+  "kernel_identity_established": false,
+  "matched_ratios": {
+    "same_width_shared_shifted_vs_prefix": {
+      "after_faster_blocks": 5,
+      "before_divided_by_after_each_block": [
+        0.9932590172605259,
+        0.9987070739910201,
+        1.0057508359675076,
+        0.9860521892451101,
+        0.9928123781238117,
+        0.9997382382118127,
+        0.9986727178755569,
+        1.0029417064971349,
+        1.0085796199566528,
+        1.0114521505801026,
+        1.000544730879478,
+        0.9976720379527079
+      ],
+      "median_ratio": 0.9992226561014164
+    },
+    "shape_defaults_compact_vs_native": {
+      "after_faster_blocks": 12,
+      "before_divided_by_after_each_block": [
+        2.373351872590658,
+        2.373571373725319,
+        2.365640937845058,
+        2.3668144339835413,
+        2.374614728313377,
+        2.3671887855866145,
+        2.3717926146689634,
+        2.382704127588044,
+        2.382906231103357,
+        2.3730883186440277,
+        2.3573073102144737,
+        2.3691504722674814
+      ],
+      "median_ratio": 2.3724404666564958
+    },
+    "shared_compact_vs_default_compact": {
+      "after_faster_blocks": 6,
+      "before_divided_by_after_each_block": [
+        0.9991404654169178,
+        1.0000215716214054,
+        0.9959599326768022,
+        1.0055931444231534,
+        0.9971024707272167,
+        1.0054090293410574,
+        0.998583810144903,
+        1.0000219566858528,
+        0.9931002636464025,
+        0.9945894612029201,
+        1.0083257080045003,
+        1.0099453641043346
+      ],
+      "median_ratio": 0.9995810185191616
+    },
+    "shared_compact_vs_default_wide_shifted": {
+      "after_faster_blocks": 12,
+      "before_divided_by_after_each_block": [
+        2.3713118945783433,
+        2.3736225755083717,
+        2.356083589193651,
+        2.380052368935615,
+        2.3677342126265066,
+        2.3799929791836747,
+        2.368433706029675,
+        2.3827564438740536,
+        2.3664648063533993,
+        2.360248632227107,
+        2.3769335625561934,
+        2.3927125363321378
+      ],
+      "median_ratio": 2.3724672350433575
+    },
+    "shared_compact_vs_shared_wide_prefix": {
+      "after_faster_blocks": 5,
+      "before_divided_by_after_each_block": [
+        0.99739978180527,
+        1.0013828375229865,
+        0.9959383978187274,
+        0.9900808144611131,
+        0.9900654052232324,
+        1.0035914166583824,
+        0.9999782474277175,
+        1.0084794432376591,
+        0.9972878102537898,
+        0.9960235292059879,
+        1.0060908766137004,
+        1.0089552703699474
+      ],
+      "median_ratio": 0.9986890146164937
+    }
+  },
+  "median_microseconds_per_gemm_by_route": {
+    "default_compact": 61.207331717,
+    "default_wide_prefix": 144.90266641,
+    "default_wide_shifted": 144.995336731,
+    "shared_compact": 61.19799862305,
+    "shared_wide_prefix": 61.2106670936,
+    "shared_wide_shifted": 61.2346654137
+  },
+  "role": "secondary",
+  "selected": {
+    "compact_check": {
+      "state": 0,
+      "status": 0,
+      "viable": true,
+      "waves": 0.510638296604,
+      "workspace_bytes": 0
+    },
+    "config": {
+      "cluster_shape": {
+        "bytes": 2,
+        "status": 0,
+        "value": 0
+      },
+      "custom_option": {
+        "bytes": 4,
+        "status": 0,
+        "value": 0
+      },
+      "id": {
+        "bytes": 4,
+        "status": 0,
+        "value": 21
+      },
+      "inner_shape": {
+        "bytes": 2,
+        "status": 0,
+        "value": 0
+      },
+      "numerical_impl_flags": {
+        "bytes": 8,
+        "hex": "0000000000020202",
+        "status": 0
+      },
+      "reduction_scheme": {
+        "bytes": 4,
+        "status": 0,
+        "value": 0
+      },
+      "split_k": {
+        "bytes": 4,
+        "status": 0,
+        "value": 1
+      },
+      "stages": {
+        "bytes": 4,
+        "status": 0,
+        "value": 10
+      },
+      "swizzle": {
+        "bytes": 4,
+        "status": 0,
+        "value": 0
+      },
+      "tile": {
+        "bytes": 4,
+        "status": 0,
+        "value": 20
+      }
+    },
+    "descriptor_fingerprint_fnv64": "ed5b2ec2cd3aa63e",
+    "event": "candidate_check",
+    "ordinal": 0,
+    "origin": [
+      "compact_rank_0",
+      "compact_rank_one_default"
+    ],
+    "wide_check": {
+      "state": 0,
+      "status": 0,
+      "viable": true,
+      "waves": 0.510638296604,
+      "workspace_bytes": 0
+    }
+  },
+  "status": "shared_exact",
+  "study": "E218",
+  "synthetic_only": true
+}
