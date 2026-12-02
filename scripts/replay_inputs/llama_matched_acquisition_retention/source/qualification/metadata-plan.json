@@ -1,0 +1,39 @@
+{
+  "study": "kam-e176-native-matched-acquisition-retention-v1",
+  "status": "metadata capacity only before any native materialization",
+  "pg19": {
+    "publisher": "DeepMind",
+    "catalog_url": "https://storage.googleapis.com/storage/v1/b/deepmind-gutenberg/o",
+    "publisher_split": "train",
+    "expected_catalog_count": 28602,
+    "catalog_pages_hard_cap": 32,
+    "metadata_total_bytes_hard_cap": 6000000,
+    "object_min_bytes": 150000,
+    "object_max_bytes": 400000,
+    "roles": {"fit": 128, "development": 32, "held": 96},
+    "reserved_candidates_per_role": 16,
+    "native_payload_hard_cap_bytes": 123000000,
+    "sampling_domain": "KAM/E176/PG19/fresh-author-book/v1",
+    "verified_prior_reservations": "Six E160 source manifests and all E160 catalog candidates",
+    "prior_source_bodies_or_anchor_tapes_read": false
+  },
+  "old": {
+    "wiki": {
+      "repo": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "path": "wikitext-103-raw-v1/validation-00000-of-00001.parquet",
+      "source_max_bytes": 2000000,
+      "article_development": 12,
+      "article_held": 24
+    },
+    "code": {
+      "repo": "code-search-net/code_search_net",
+      "revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+      "path": "python/validation-00000-of-00001.parquet",
+      "source_max_bytes": 70000000,
+      "repository_development": 12,
+      "repository_held": 32
+    },
+    "native_payload_hard_cap_bytes": 72000000
+  }
+}

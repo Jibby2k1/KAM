@@ -90,6 +90,7 @@
         <div class="axis-labels"><span>Earlier key · 10</span><span>Query’s own key · 20</span></div>
         <p class="choice" id="compaction-result" role="status">Position gap 2. Weights 20.0% and 80.0%. Read 18.00.</p>
       </div>
+      <p>On the GPU, changing the packed width changed the computed BF16 values as early as the first layer’s key projection, before attention. The original and packed layouts each repeat bit for bit under the same shape. This distinguishes equality of the mathematical read from equality of a particular numerical implementation. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lambada_compaction_drift_trace">Measured projection differences</a></p>
     </section>
     <footer>
       <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="./">← Start here</a><a rel="next" href="radial.html">Learning a distance →</a></nav>
