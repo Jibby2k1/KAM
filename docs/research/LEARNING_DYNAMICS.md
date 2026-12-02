@@ -3607,3 +3607,11 @@ Generated companion rows with the recorded original and regrouped lengths reprod
 ## LD00/LD13-E399 · Qualify the cached index-set decoder independently
 
 The pinned constrained set grammar agrees with the uncached generated reference on both adapted readers across all four width buckets. Its forced 65-forward B8 clock is 1.02–1.48 seconds on RTX. The TORQUE native source gate stays closed. [Canary clocks and eligibility](../../scripts/replay_inputs/torque_set_admission/README.md)
+
+## LD07/LD10-E404 · Trace hidden mean drift after fixed centering
+
+The fixed initial center loses its separation as the head inputs move. Across 19 opposed states in each new matched cohort, estimating the current center on an independent minibatch releases 17 per architecture. An orthogonal shift of the same length releases zero. The earlier five-seed trajectories reproduce the signature. [Fixed-state mean-shift assay](../../scripts/replay_inputs/head_center_drift/README.md)
+
+## LD00/LD10-E407 · Prove the padded batch capacity used by the geometry repair
+
+For F full-width active rows and S short active rows, the least masked B8 work is max(ceil((F+S)/8),ceil(F/7)). Lean checks the constructive row and dummy assignment, and separate exact replay verifies 2,025 minimal counts and 17,153 schedules. [Verified batch bound](../../scripts/replay_inputs/masked_b8_packing_lean/README.md)
