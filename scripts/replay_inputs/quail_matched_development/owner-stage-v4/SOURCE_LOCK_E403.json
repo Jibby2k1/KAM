@@ -1,0 +1,78 @@
+{
+  "study": "kam-e403-quail-native-development-v1",
+  "repository": "text-machine-lab/quail",
+  "commit": "e2b0705a2099f44b60fad0bad5a947913b181bbd",
+  "tree_metadata_url": "https://api.github.com/repos/text-machine-lab/quail/git/trees/e2b0705a2099f44b60fad0bad5a947913b181bbd?recursive=1",
+  "official_development": {
+    "questions": 2164,
+    "contexts": 120,
+    "genres": 4,
+    "temporal_types_verbatim": ["Temporal_order", "Event_duration"]
+  },
+  "objects": {
+    "author_blind": {
+      "path": "quail_v1.3/json/codalab-leaderboard/dev_questions.jsonl",
+      "git_blob_sha1": "f44b26a1df937e6e09f7083aaab7bef6cb23e238",
+      "bytes": 5186333,
+      "git_mode": "100755",
+      "role": "pre-inference-official-dev-questions"
+    },
+    "author_key": {
+      "path": "quail_v1.3/json/codalab-leaderboard/dev_key.json",
+      "git_blob_sha1": "82a7f081a323d5b91b7d3ccd01e88e1e22c391da",
+      "bytes": 42310,
+      "git_mode": "100755",
+      "role": "postseal-owner-only-dev-key"
+    },
+    "author_rich": {
+      "path": "quail_v1.3/json/dev.jsonl",
+      "git_blob_sha1": "1fb814ec3d307210398e12f769712986e5850e1e",
+      "bytes": 5310404,
+      "git_mode": "100755",
+      "role": "postseal-owner-only-dev-metadata-and-key-witness"
+    },
+    "license": {
+      "path": "LICENSE.md",
+      "git_blob_sha1": "50a9a13559e347ea4e9296a8f8e44a822ac3205e",
+      "bytes": 19128,
+      "spdx": "CC-BY-NC-SA-4.0"
+    },
+    "readme": {
+      "path": "README.md",
+      "git_blob_sha1": "92d3952786804cd5d12a46a0495ea7b1153ed920",
+      "bytes": 3952
+    }
+  },
+  "transport": {
+    "raw_base_url": "https://raw.githubusercontent.com/text-machine-lab/quail/e2b0705a2099f44b60fad0bad5a947913b181bbd/",
+    "status": 200,
+    "content_encoding": "identity",
+    "header_bytes_cap": 32768,
+    "attempts_per_exact_object": 1,
+    "blind_phase_body_cap": 5186333,
+    "owner_postseal_total_body_cap": 5352714,
+    "redirects": false,
+    "auth": false
+  },
+  "reader": {
+    "checkpoint_registry_sha256": "379f892c81f8141e230b9e8776c1a49478267e32a3de9a656c9ef4e04f126d52",
+    "slots": ["0-untouched-pretrained", "731201-lower_lr_kl05-kam", "731201-lower_lr_kl05-dot", "731211-lower_lr_kl05-kam", "731211-lower_lr_kl05-dot", "731221-lower_lr_kl05-kam", "731221-lower_lr_kl05-dot"],
+    "seed_roster": [731201, 731211, 731221],
+    "answer_token_ids": [362, 426, 356, 423],
+    "modes": ["full-native", "full-mirror", "hide-native", "hide-mirror"],
+    "batch_size": 8,
+    "widths": [64, 128, 256, 512, 1024, 2048],
+    "tokenizer_files": {
+      "config.json": "2430cee764b6530ff8673cf9ba8561e1d5a33152d503cd0de909ff5718261441",
+      "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+      "tokenizer.json": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+      "tokenizer_config.json": "f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94"
+    }
+  },
+  "bootstrap": {
+    "resample": "all 120 complete author context IDs with replacement",
+    "draws": 20000,
+    "seed": 40331,
+    "interval": "linear 2.5% and 97.5% percentiles"
+  }
+}

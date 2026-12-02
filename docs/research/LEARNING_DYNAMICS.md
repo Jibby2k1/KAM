@@ -3635,3 +3635,19 @@ Coordinate moment transport alone leaves an optimizer that uses a diagonal in a 
 ## LD07/LD10-E411 · Separate the affine head's decay effect
 
 Under E408's anchored bias coordinate, the shared nominal AdamW decay induces a center-dependent effective intercept forcing of 0.00003 times the current projection through the initial head. This is separate from the learned diagonal update and transport of mixed moments. Lean proves the pushback and the exact compensation. The isolated 240-step recurrence has a sharp coefficient 0.0071742493 multiplying the largest absolute projection on its path. That bound covers decay alone. A new matched training test should hold effective decay and rounding fixed before attributing an effect to preconditioning. [Six checked identities and exact replay](../../scripts/replay_inputs/affine_head_decay_lean/README.md)
+
+## LD04/LD05/LD13-E402 · Freeze four balanced answer orders for TimeDial
+
+The exact two-layout bridge passes for all seven readers. On the same panel, four-layout pooled KAM–dot accuracy is +0.75 [−0.06, +1.59] points, missing the registered +2 threshold. The relative benefit of full dialogue over options alone is +0.09 [−1.35, +1.56] points. Strict correctness in every order favors KAM over adapted dot and leaves untouched Llama first. [Results and original bridge](../../scripts/replay_inputs/timedial_balanced_layouts/README.md)
+
+## LD04/LD05/LD12/LD13-E403 · Evaluate all author QuAIL development questions
+
+Native accuracy is 73.66% untouched, 73.77% KAM and 73.81% dot. KAM–dot is −0.05 [−0.71, +0.64] points. Relative passage benefit is −1.17 [−2.27, −0.08] points. Neither author temporal category shows an established native accuracy lead. The exact key opened after the seven-reader seal and a source-schema repair leaves the denominator, original indices and scoring intact. [Benchmark, type census and paired checks](../../scripts/replay_inputs/quail_matched_development/README.md)
+
+## LD00/LD10/LD13-E405 · Complete the seven-reader DREAM repair
+
+Every RTX checkpoint meets combined archived fidelity and clock gates. The full and staged arms match 85,680 and 48,780 archived score triplets, and all 14,280 staged actions match. Paired ready-window reduction is 40.14% at the median across readers, with a range of 38.81–40.88%. The existing stopping policy makes three archived decisions that differ from full pooling. [Exact full-panel physical replay](../../scripts/replay_inputs/dream_mask_family_serving/README.md)
+
+## LD07/LD10-E408 · Train with a moving affine center
+
+The live center releases all ten remeasured late factor gradients from near opposition, compared with zero of 30 controls. The generated held joint factor criterion misses under both architectures versus every control. E410 and E411 define the invariant optimizer and independently matched decay needed to isolate the mechanisms. [Matched generated training and HPG receipts](../../scripts/replay_inputs/moving_affine_head/README.md)

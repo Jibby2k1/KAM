@@ -34,6 +34,9 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [DREAM author development](../../scripts/replay_inputs/dream_matched_development/README.md) | Original-order continuation accuracy ↑ | 75.39% | 76.55% | 75.65% | 2,040 |
 | [BoolQ author development](../../scripts/replay_inputs/boolq_matched_development/README.md) | Yes/no accuracy ↑ | 81.13% | 81.21% | 81.44% | 3,270 |
 | [TimeDial author challenge](../../scripts/replay_inputs/timedial_matched/README.md) | Exact top-two accuracy ↑ | 69.66% | 69.44% | 65.01% | 1,104 |
+| [TimeDial four balanced orders](../../scripts/replay_inputs/timedial_balanced_layouts/README.md) | Four-layout pooled exact top-two accuracy ↑ | 77.99% | 79.35% | 78.59% | 1,104 |
+| [QuAIL author development](../../scripts/replay_inputs/quail_matched_development/README.md) | Original-order choice accuracy ↑ | 73.66% | 73.77% | 73.81% | 2,164 |
+| [QuAIL author development](../../scripts/replay_inputs/quail_matched_development/README.md) | Original-order four-choice NLL ↓ | 0.8891 | 0.7989 | 0.7701 | 2,164 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Suffix continuation accuracy ↑ | 72.14% | 72.32% | 72.17% | 1,267 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Binary option NLL ↓ | 0.62305 | 0.57923 | 0.56996 | 1,267 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
@@ -170,6 +173,12 @@ All 1,104 challenge items have two correct choices out of four. The seven matche
 | Carrier turn only, first order | 66.21% | 65.79% | 60.48% |
 
 KAM minus dot is **+4.44 points [2.97, 5.95]** on the author metric with all three seeds favorable. The KAM-minus-dot difference in benefit from revealing the dialogue is **−0.88 [−2.88, +1.09] points**. The matched accuracy gate passes and the context-use gate misses. [Results, figure and replay](../../scripts/replay_inputs/timedial_matched/README.md)
+
+Pooling all four balanced TimeDial answer orders on the same panel reduces the KAM–dot lead to **+0.75 [−0.06, +1.59] points**, below the registered margin. The full-minus-options-only interaction is **+0.09 [−1.35, +1.56]**. Strict correctness in all four orders favors KAM over dot by 11.99 points, with untouched Llama at 50.91% versus KAM at 49.25%. [Exact bridge and same-panel results](../../scripts/replay_inputs/timedial_balanced_layouts/README.md)
+
+### QuAIL four-choice reading
+
+On all 2,164 author development questions, original-order accuracy is **73.66%, 73.77% and 73.81%** for untouched Llama, KAM and dot, respectively. The paired KAM-minus-dot delta is **−0.05 [−0.71, +0.64] points** over 119 exact-text components and three fixed fit pairs. The relative benefit of revealing the passage is **−1.17 [−2.27, −0.08] points**. The author temporal-order and duration slices both have native accuracy intervals crossing zero. [Full scores, subtype denominators and replay](../../scripts/replay_inputs/quail_matched_development/README.md)
 
 ### WinoGrande continuation and answer format
 
@@ -1182,3 +1191,5 @@ On the frozen DREAM six-layout workload, physical staged scoring reduces paired 
 In an independently confirmed temporal PyPI cohort, typed time and calendar recency each recover **52/52** endpoints and **13/13** matched pairs. BM25 recovers **40/52** and **5/13**. The shared-budget project-equal typed–BM25 difference is **+23.21 [12.50, 33.93] points** across seven projects. The missing-clock advantage is a separate generated check. [Temporal comparison](../../scripts/replay_inputs/pypi_typed_temporal/README.md)
 
 A same-batch DREAM control recovers **24,480/24,480** archived triplets for two RTX readers. Regrouping companion prompts reproduces all 96 mismatches in their earlier windowed baseline. The separate within-batch slot swap changes none. [Matched placement and full receipt](../../scripts/replay_inputs/dream_batch_fidelity/README.md)
+
+The family-preserving DREAM repair passes the exact gate on all seven readers. It reproduces **85,680 full and 48,780 staged score triplets** and every archived action. Median ready-window savings are **40.14%**, with **40.29%** median p95-window saving, under the frozen reference batch plan. Three staged winners already differ from full scoring in the archived policy. [Complete seven-reader physical replay](../../scripts/replay_inputs/dream_mask_family_serving/README.md)
