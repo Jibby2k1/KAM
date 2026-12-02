@@ -1,0 +1,28 @@
+import KnownnessThresholdSweep
+
+#print axioms KAM.KnownnessThresholdSweep.left_nonnegative
+#print axioms KAM.KnownnessThresholdSweep.rejects_absent_iff
+#print axioms KAM.KnownnessThresholdSweep.joint_iff_interval
+#print axioms KAM.KnownnessThresholdSweep.exact_joint_region
+#print axioms KAM.KnownnessThresholdSweep.left_solves_iff_feasible
+#print axioms KAM.KnownnessThresholdSweep.no_acceptance_at_known_equality
+#print axioms KAM.KnownnessThresholdSweep.threshold_exists_iff_feasible
+#print axioms KAM.KnownnessThresholdSweep.no_joint_of_wrong_rank
+#print axioms KAM.KnownnessThresholdSweep.no_joint_of_nonpositive_known
+#print axioms KAM.KnownnessThresholdSweep.no_joint_of_wrong_confidence_order
+#print axioms KAM.KnownnessThresholdSweep.classify_wrong_rank
+#print axioms KAM.KnownnessThresholdSweep.classify_nonpositive
+#print axioms KAM.KnownnessThresholdSweep.classify_conflict
+#print axioms KAM.KnownnessThresholdSweep.classify_admits
+#print axioms KAM.KnownnessThresholdSweep.mem_covered
+#print axioms KAM.KnownnessThresholdSweep.zero_mem_endpoints
+#print axioms KAM.KnownnessThresholdSweep.left_mem_endpoints
+#print axioms KAM.KnownnessThresholdSweep.endpoints_nonnegative
+#print axioms KAM.KnownnessThresholdSweep.endpoint_dominates_coverage
+#print axioms KAM.KnownnessThresholdSweep.endpoint_attains_maximum
+#print axioms KAM.KnownnessThresholdSweep.individually_feasible_upper_bound
+#print axioms KAM.KnownnessThresholdSweep.demo_first
+#print axioms KAM.KnownnessThresholdSweep.demo_second
+#print axioms KAM.KnownnessThresholdSweep.demo_two_individual
+#print axioms KAM.KnownnessThresholdSweep.demo_shared_at_most_one
+#print axioms KAM.KnownnessThresholdSweep.demo_shared_one_attained

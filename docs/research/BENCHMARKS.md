@@ -1006,6 +1006,8 @@ The independent L4 N1024 search returns **6/14** exact configurations. With its 
 
 With real frozen Llama layer-zero weights on generated carriers, fused width-40 Q/K/V takes **61.80–61.86 µs**, versus **59.72–59.79 µs** for compact stock. Its visible outputs match across widths within the fused path and differ from stock. The method misses the generated stock-replacement gate. [Matched checkpoint and runtime](../../scripts/replay_inputs/lambada_vendor_llama_qkv/README.md)
 
+On generated L4 optimizer inputs in the key-only TinyStories model, Inductor lowers median warm host time by **6.33%**. Forward and backward BF16 scores change, and the resulting weights differ after eight updates. Including the first compilation projects **54.86 s** versus **50.19 s** eager at 4,883 updates. [Compiler timing and failed fidelity gate](../../scripts/replay_inputs/tinystories_key_crossover_compile/README.md#generated-compiler-benchmark)
+
 ## Controlled binding diagnostics
 
 On generated complete-quartet binding, raw affine dot recovered **1,536/1,536** groups with cues split across query and key, and **0/1,536** with both cues on either side. Placing SiLU on the side with both cues recovered all corresponding groups. Affine cosine also recovered all key-side groups. At fixed affine cosine weights, its fresh key-normalization comparison scored **3,072/3,072** versus **0/3,072** when the candidate key denominators were shared. The frozen text-encoder comparison still gives below **0.2%** strict controlled binding across fitted heads. [Generated results and replay](LEARNING_DYNAMICS.md#ld05ld10-e072--move-the-required-product-cues-between-query-and-key) · [Natural-encoder comparison](NONLINEAR_QK_EVIDENCE_BINDING.md#five-seed-hipergator-results)
