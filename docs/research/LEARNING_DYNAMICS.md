@@ -3523,3 +3523,15 @@ Both source and deliberate clone edges map exactly on the host. The previous **1
 ## LD00/LD10/LD13-E373 · Isolate mixed-precision reduction in restricted choice scoring
 
 The same setting change leaves all tested full-output logits exact and removes over **99.6%** of restricted-projection mismatches on both L4 and RTX PRO 6000. **5/6,318** remain per restricted path and device. All generated decisions agree in both orders with the changed setting. Exact replacement remains closed. [Independent device audit](../../scripts/replay_inputs/choice_projection_reduction/E373_EVIDENCE.md)
+
+## LD04/LD05/LD13-E371 · Evaluate adaptive layout stopping on grouped DREAM
+
+The three disjoint primary roles fix the slope, margin budget and actions in order. The held replay saves **43.12%** of logical presentations, with **3/7,777** reader decisions that differ from full pooling and a **0.8954%** one-sided upper component mismatch bound. Bare-stem grouping identifies **69** cross-role components and limits the independence claim. The replay passes its frozen gates. Physical time and real-batch parity require a separate checked run. [Full decision and sensitivity](../../scripts/replay_inputs/dream_parity_stopping_replay/README.md)
+
+## LD04/LD05-E379 · Prove the optimum for whole counterfactual families
+
+For a fixed observation, a deterministic decoder must choose one address. Several families can all succeed exactly when each is internally consistent and every shared observation across families requests the same address. The largest compatible set therefore gives the exact complete-family count. The Lean counterexample reaches **99.901%** row accuracy and at most **1%** complete-family accuracy. [Proof, examples and exhaustive fixture](../../scripts/replay_inputs/complete_address_observability_lean/README.md)
+
+## LD06/LD12-E378/E381 · Verify RubyGems publication-cutoff capacity
+
+The initial transport stops on digest syntax. The separate format repair verifies **all eight responses, 446,165 bytes and 1,356 plain retained versions** with two parsers. The frozen matching rule yields **4 pairs** across three projects and both strata, below the minimum of **6**. Later source roles stayed closed. [Count-only commissioning and generated replay](../../scripts/replay_inputs/rubygems_temporal_commissioning/README.md)

@@ -148,6 +148,8 @@ The paired reduction-mode diagnostic preserves all 6,318 selected full-reference
 
 KAM scores **76.55%**, matched dot **75.65%**, and untouched Llama **75.39%** on all 2,040 questions in the author's development release. The paired original-order accuracy gain is **+0.90 [0.24, 1.57] points**, below the registered 2-point threshold. Hiding dialogue reduces all seven readers' accuracy by **39.90–41.57 points**. The paired option NLL difference is **+0.0046 [−0.0152, 0.0246]**, and length-normalized accuracy intervals include zero. [Full scores and sealed replay](../../scripts/replay_inputs/dream_matched_development/README.md)
 
+The separate six-layout score replay stops early on **87.05%** of 7,777 held reader decisions and uses **3.41 of 6** layouts on average. It differs from full pooling on **3** decisions in **2/701** source components. The one-sided exact 95% component upper bound is **0.8954%**. This is gold-free agreement, measured from frozen scores. [Grouped replay and dependence sensitivity](../../scripts/replay_inputs/dream_parity_stopping_replay/README.md)
+
 ### WinoGrande continuation and answer format
 
 The untouched reader reaches **58.33%** after pooling both answer orders on **192** labeled training calibration cases. The invariant lexical comparator reaches **51.56%**. The registered threshold is **60%**, so this prompt's full official validation run stays unscored. [Frozen source and exact calibration stop](../../scripts/replay_inputs/winogrande_letter_calibration_stop/README.md)

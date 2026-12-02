@@ -1,0 +1,216 @@
+{
+  "cutoff": {
+    "after": "timestamp-less-than-or-equal-to-anchor",
+    "before": "timestamp-strictly-less-than-anchor",
+    "cadence_boundary_exclusion_seconds": 1,
+    "cadence_thresholds_seconds": [
+      604800,
+      2592000,
+      7776000
+    ],
+    "clock": "per-row-created_at-UTC-integer-second",
+    "contiguous_history_claim": false,
+    "minimum_clean_separation_seconds": 2
+  },
+  "gate": {
+    "maximum_match_anchor_separation_seconds": 31536000,
+    "maximum_matching_edges_per_project": 4096,
+    "maximum_pairs_per_project": 2,
+    "minimum_matched_pairs": 6,
+    "minimum_project_strata": 2,
+    "minimum_projects": 3,
+    "minimum_utc_anchor_years": 2,
+    "same_cadence_bin_required": true
+  },
+  "probe": {
+    "max_major": 4,
+    "max_minor": 9,
+    "min_major": 1,
+    "min_minor": 0,
+    "patches": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      9,
+      10,
+      20,
+      50,
+      100
+    ],
+    "size": 400
+  },
+  "projection": {
+    "exclude": [
+      "opaque-preamble",
+      "packages",
+      "archives",
+      "other-requirements",
+      "dependencies",
+      "identities-of-people"
+    ],
+    "fields": [
+      "name",
+      "plain-version",
+      "created_at",
+      "ruby-requirement"
+    ],
+    "wire_audit_only": [
+      "whole-representation-sha256",
+      "response-size"
+    ]
+  },
+  "request": {
+    "accept": "text/plain",
+    "accept_encoding": "identity",
+    "attempts_per_role_round": 8,
+    "body_cap_bytes": 524288,
+    "body_cap_per_round_bytes": 4194304,
+    "chunk_framing_cap_bytes": 32768,
+    "confirmation_after_hours": [
+      24,
+      336
+    ],
+    "header_cap_bytes": 16384,
+    "method": "GET",
+    "minimum_start_spacing_seconds": 1,
+    "raw_body_retention": false,
+    "redirects": 0,
+    "registry": "https://index.rubygems.org",
+    "retries": 0,
+    "rounds_per_role_maximum": 2,
+    "simultaneous_connections": 1,
+    "timeout_seconds_per_attempt": 25,
+    "total_future_attempt_cap": 32,
+    "total_future_body_cap_bytes": 16777216
+  },
+  "roles": {
+    "commissioning": {
+      "end_utc_exclusive": "2023-01-01T00:00:00Z",
+      "members": [
+        {
+          "documentation": "https://guides.rubyonrails.org/getting_started.html",
+          "name": "rails",
+          "path": "/info/rails",
+          "project": "github.com/rails/rails",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://docs.rubocop.org/rubocop/",
+          "name": "rubocop",
+          "path": "/info/rubocop",
+          "project": "github.com/rubocop/rubocop",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://ruby.github.io/rake/",
+          "name": "rake",
+          "path": "/info/rake",
+          "project": "github.com/ruby/rake",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://cucumber.io/docs/installation/ruby/",
+          "name": "cucumber",
+          "path": "/info/cucumber",
+          "project": "github.com/cucumber/cucumber-ruby",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://shopify.github.io/liquid/",
+          "name": "liquid",
+          "path": "/info/liquid",
+          "project": "github.com/Shopify/liquid",
+          "stratum": "library"
+        },
+        {
+          "documentation": "https://prawnpdf.org/",
+          "name": "prawn",
+          "path": "/info/prawn",
+          "project": "github.com/prawnpdf/prawn",
+          "stratum": "library"
+        },
+        {
+          "documentation": "https://sequel.jeremyevans.net/",
+          "name": "sequel",
+          "path": "/info/sequel",
+          "project": "github.com/jeremyevans/sequel",
+          "stratum": "library"
+        },
+        {
+          "documentation": "https://lostisland.github.io/faraday/",
+          "name": "faraday",
+          "path": "/info/faraday",
+          "project": "github.com/lostisland/faraday",
+          "stratum": "library"
+        }
+      ],
+      "start_utc_inclusive": "2020-01-01T00:00:00Z"
+    },
+    "replication": {
+      "end_utc_exclusive": "2026-01-01T00:00:00Z",
+      "members": [
+        {
+          "documentation": "https://jekyllrb.com/docs/",
+          "name": "jekyll",
+          "path": "/info/jekyll",
+          "project": "github.com/jekyll/jekyll",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://sinatrarb.com/",
+          "name": "sinatra",
+          "path": "/info/sinatra",
+          "project": "github.com/sinatra/sinatra",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://sidekiq.org/",
+          "name": "sidekiq",
+          "path": "/info/sidekiq",
+          "project": "github.com/sidekiq/sidekiq",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://puma.io/",
+          "name": "puma",
+          "path": "/info/puma",
+          "project": "github.com/puma/puma",
+          "stratum": "application-tool"
+        },
+        {
+          "documentation": "https://nokogiri.org/",
+          "name": "nokogiri",
+          "path": "/info/nokogiri",
+          "project": "github.com/sparklemotion/nokogiri",
+          "stratum": "library"
+        },
+        {
+          "documentation": "https://github.com/redis/redis-rb",
+          "name": "redis",
+          "path": "/info/redis",
+          "project": "github.com/redis/redis-rb",
+          "stratum": "library"
+        },
+        {
+          "documentation": "https://rack.github.io/",
+          "name": "rack",
+          "path": "/info/rack",
+          "project": "github.com/rack/rack",
+          "stratum": "library"
+        },
+        {
+          "documentation": "https://github.com/ruby-i18n/i18n",
+          "name": "i18n",
+          "path": "/info/i18n",
+          "project": "github.com/ruby-i18n/i18n",
+          "stratum": "library"
+        }
+      ],
+      "start_utc_inclusive": "2023-01-01T00:00:00Z"
+    }
+  },
+  "scope": "documentation-and-generated-only-until-separate-owner-decision",
+  "study": "kam-e378-rubygems-compact-retained-ruby-v1"
+}
