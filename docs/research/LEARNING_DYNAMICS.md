@@ -3494,4 +3494,32 @@ The original generated Runtime path reports 16 physical copies and zero links un
 
 ## LD06/LD12-E353/E362/E367–E369 · Verify retained annual regulation editions
 
-The original eCFR documentation returns a redirect before any native reads. The separate annual GovInfo roster verifies **four exact 2021–2022 volume bodies** and commits **19,286,004 bytes**. Bounded range headers establish precise lengths after the initial HEAD omits the length field. The content census is a separate admission under the frozen matching rules. [Annual source evidence](../../scripts/replay_inputs/annual_cfr_source/README.md) · [Original eCFR scope](../../scripts/replay_inputs/ecfr_temporal_source/README.md)
+The original eCFR documentation returns a redirect before any native reads. The separate annual GovInfo roster verifies **four exact 2021–2022 volume bodies** and commits **19,286,004 bytes**. Bounded range headers establish precise lengths after the initial HEAD omits the length field. [Annual source evidence](../../scripts/replay_inputs/annual_cfr_source/README.md) · [Original eCFR scope](../../scripts/replay_inputs/ecfr_temporal_source/README.md)
+
+## LD06/LD12-E370 · Measure exact numeric-change capacity in annual CFR editions
+
+Two independent parsers agree on the four 2021–2022 commissioning volumes. Title 13 supplies **3 matched change/control pairs** and Title 16 supplies **0**, below the floor of **6 overall and 2 per title**. The two matched unit classes satisfy the class criterion. Replication volumes stay closed. [Count-only census and replay](../../scripts/replay_inputs/annual_cfr_source/census-e370/README.md)
+
+## LD06/LD12-E375 · Register a retained npm release declaration prospect
+
+The full npm metadata format documents per-version publication times and Node engine declarations. The prospect freezes exact before/at-publication cutoffs, stable and quiet controls, and independent eight-project rosters. Generated tests exercise the cutoff and parser rules. Source capacity remains unmeasured. [Documentation-only prospect and generated fixture](../../scripts/replay_inputs/npm_retained_release_metadata/README.md)
+
+## LD04/LD05/LD13-E361 · Score the entire author DREAM development split
+
+The seven frozen Llama readers score 2,040 native questions. The three paired KAM checkpoints gain **+0.90 [0.24, 1.57] points** over dot in author option order. This excludes the 2-point useful gain. The printed dialogue improves every frozen reader by approximately 40 points. This release covers the full dialogue intervention and standard choice accuracy. [Author-development scores and custody](../../scripts/replay_inputs/dream_matched_development/README.md)
+
+## LD01/LD07/LD10-E363/E374 · Trace the harm of suppressing cross-block gradients
+
+Thirty original-tape fits show that the bounded cross-gradient decrease raises mean late nMSE by **0.349 in K4 and 0.333 in widened dot** and nearly eliminates first-factor affine recovery in both. An independent generated replay separates tangent and radial edits at exact cloned AdamW states. Lean establishes the local geometric effects and exact counterexamples where shared-encoder or Adam updates change the decomposition. [Matched fits](../../scripts/replay_inputs/bounded_cross_gradient_training/README.md) · [Physical motion](../../scripts/replay_inputs/normalization_radial_tangent_readback/README.md) · [Lean audit](../../scripts/replay_inputs/normalization_radial_tangent_lean/README.md)
+
+## LD04/LD05/LD12-E364 · Deliver the native value from the correct alias address
+
+With the learned reader frozen, an externally supplied true address takes strict complete first-alias recovery from **0% to 99.00%** on the 384 fresh generated contexts. Externally supplying an unrequested address scores zero. The same-position opposite-bit donor moves the native answer reliably relative to the earlier sham. This separates correct-address delivery from downstream use in the studied grammar. [Causal native value comparison](../../scripts/replay_inputs/contextual_alias_value_oracle/README.md)
+
+## LD00/LD10/LD13-E372 · Check typed explicit graph template lineage
+
+Both source and deliberate clone edges map exactly on the host. The previous **16/16** explicit Driver copy joins reproduce. Zero of 16 captured device kernel activities match either typed template node set. Exact original-source attribution stops under the installed L4 CUPTI ABI. [Typed mappings and scoped stop](../../scripts/replay_inputs/cupti_explicit_template_identity/README.md)
+
+## LD00/LD10/LD13-E373 · Isolate mixed-precision reduction in restricted choice scoring
+
+The same setting change leaves all tested full-output logits exact and removes over **99.6%** of restricted-projection mismatches on both L4 and RTX PRO 6000. **5/6,318** remain per restricted path and device. All generated decisions agree in both orders with the changed setting. Exact replacement remains closed. [Independent device audit](../../scripts/replay_inputs/choice_projection_reduction/E373_EVIDENCE.md)

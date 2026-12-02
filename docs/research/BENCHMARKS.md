@@ -31,6 +31,7 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [HellaSwag](HELLASWAG_MATCHED.md#full-validation-scores) | Character-normalized accuracy ↑ | 75.81% | 77.00% | 77.83% | 10,042 |
 | [PIQA author validation](../../scripts/replay_inputs/piqa_matched_development/README.md) | Character-normalized continuation accuracy ↑ | 78.67% | 79.27% | 79.13% | 1,838 |
 | [Social IQa author validation](../../scripts/replay_inputs/social_iqa_matched_development/README.md) | Raw continuation accuracy ↑ | 48.62% | 48.60% | 47.73% | 1,954 |
+| [DREAM author development](../../scripts/replay_inputs/dream_matched_development/README.md) | Original-order continuation accuracy ↑ | 76.55% | 75.65% | 75.39% | 2,040 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Suffix continuation accuracy ↑ | 72.14% | 72.32% | 72.17% | 1,267 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Binary option NLL ↓ | 0.62305 | 0.57923 | 0.56996 | 1,267 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |
@@ -140,6 +141,12 @@ The complete author validation carries **+0.87 [−0.03, +1.79] points** for KAM
 The two balanced three-order subsets agree with the six-order decision on **95.09–96.57%** of questions across the seven readers. **Zero of fourteen** cells meet both the registered agreement and accuracy equivalence criteria. [Paired quality and exact arithmetic replay](../../scripts/replay_inputs/social_iqa_cyclic_quality/README.md)
 
 On generated hidden states, restricting the BF16 output head to the letter candidates reduces isolated synchronized projection wall time from **4,187.92 to 13.13 μs** on L4 and **694.51 to 9.29 μs** on RTX PRO 6000 at batch eight with three choices. The restricted kernels change candidate-logit bits on both devices and fail the exactness gate. The times cover the head and extraction. [Matched CUDA timings and numerical controls](../../scripts/replay_inputs/restricted_choice_projection/README.md)
+
+The paired reduction-mode diagnostic preserves all 6,318 selected full-reference logits with either accumulation setting. Disabling BF16 reduced-precision reduction removes over 99.6% of restricted-projection mismatches and leaves **5/6,318** on both paths and GPUs. All generated winners and tie sets agree in either order. The exact-bit gate still misses. [Cross-device numeric diagnostic](../../scripts/replay_inputs/choice_projection_reduction/E373_EVIDENCE.md)
+
+### DREAM dialogue comprehension
+
+KAM scores **76.55%**, matched dot **75.65%**, and untouched Llama **75.39%** on all 2,040 questions in the author's development release. The paired original-order accuracy gain is **+0.90 [0.24, 1.57] points**, below the registered 2-point threshold. Hiding dialogue reduces all seven readers' accuracy by **39.90–41.57 points**. The paired option NLL difference is **+0.0046 [−0.0152, 0.0246]**, and length-normalized accuracy intervals include zero. [Full scores and sealed replay](../../scripts/replay_inputs/dream_matched_development/README.md)
 
 ### WinoGrande continuation and answer format
 
@@ -1138,3 +1145,5 @@ On all **384** development questions, the paired original-order KAM–dot accura
 ### Controlled contextual evidence addresses
 
 At width 48, true-address supervision increases measured eligible-attention mass to about 16.26%, with matched sham at 15.73%. The best strict-equality mean reaches 1.20% and no paired fit passes all development thresholds. Both held widths remain closed. [Matched objectives, true and sham counts, and replay](../../scripts/replay_inputs/contextual_address_supervision/README.md)
+
+On 384 fresh generated first-alias contexts, supplying the true address for the native value head raises complete strict recovery from **0% to 99.00%**, with requested versus sham gain **[98.76, 99.23] points** across 20 frozen fits. The stock locator ranks the correct position strictly first on **16.32%** of rows. Same-position opposite-bit donors change the readout in the registered direction. [Address and value interventions](../../scripts/replay_inputs/contextual_alias_value_oracle/README.md)

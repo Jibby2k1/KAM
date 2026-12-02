@@ -4,6 +4,13 @@ The tested KAM variants show different results across evaluation tasks and opera
 
 ## December 2 decisions
 
+| Finding this window | Research decision |
+| --- | --- |
+| Suppressing the bounded cross-block auxiliary gradient nearly erases first-factor recovery and harms both matched architectures. Cloned AdamW reads separate radial and tangent movements at identical states. [Training](../../scripts/replay_inputs/bounded_cross_gradient_training/README.md) · [Cloned readback](../../scripts/replay_inputs/normalization_radial_tangent_readback/README.md) | Compare both isolated components, the full edit and scale-only over all five paired seeds. The direct raw-step theorem and the trained model's parameter update have different premises. |
+| The frozen native value and downstream readers recover 99% of complete first-alias contexts when given the correct location. Stock true-location rank-one rate is 16.32%. [Direct native value rescue](../../scripts/replay_inputs/contextual_alias_value_oracle/README.md) | Test the inferential visibility of alias identity before another decoder redesign. Preserve the correct-address oracle and the unrequested route as positive and negative controls. |
+| DREAM reproduces strong context use for all seven readers. The +0.90-point KAM estimate excludes the 2-point useful gain. [Author-development scores](../../scripts/replay_inputs/dream_matched_development/README.md) | Keep the standard benchmark result independent of the gold-free layout fidelity assessment. |
+| The fixed annual CFR cohort supplies three matched changes and misses its source floor. [Two-parser census](../../scripts/replay_inputs/annual_cfr_source/census-e370/README.md) | Preserve the unopened replication role. Require a different retained history to admit an independent temporal test. |
+
 | Finding | Research decision |
 | --- | --- |
 | Finite causal ridge improves with exact signed teacher features. Both compact and pre-head supervised probes miss recovery on probe-unseen scalar directions. [E303 diagnostic](../../scripts/replay_inputs/frozen_prefix_ridge_diagnostic/README.md) · [E308 probe](../../scripts/replay_inputs/frozen_teacher_feature_recovery/README.md) | Measure exactly which cue products the frozen features encode before widening the online update. Keep the two original generated held roles sealed. |

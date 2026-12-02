@@ -1,0 +1,190 @@
+{
+  "cutoff": {
+    "after": "anchor-publication-inclusive",
+    "before": "anchor-publication-minus-one-tick",
+    "equal_time": "abstain",
+    "missing_time": "package-clock-stop",
+    "selector": "greatest-retained-plain-stable-publication-time",
+    "tick_milliseconds": 1
+  },
+  "probe": {
+    "expected_combinations": 5859,
+    "include_prerelease": false,
+    "kind": "finite-stable-SemVer-syntax-grid",
+    "loose": false,
+    "max_major": 26,
+    "max_minor": 30,
+    "min_major": 6,
+    "min_minor": 0,
+    "node_semver_version": "7.8.5",
+    "patches": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      20,
+      50
+    ]
+  },
+  "projection": {
+    "audit_clocks": [
+      "time.created",
+      "time.modified",
+      "capture_utc"
+    ],
+    "clock": [
+      "time.<version>"
+    ],
+    "identity": [
+      "name",
+      "versions.<version>.name",
+      "versions.<version>.version"
+    ],
+    "requirement": [
+      "versions.<version>.engines.node"
+    ]
+  },
+  "registry": "https://registry.npmjs.org",
+  "request": {
+    "accept": "application/json",
+    "accept_encoding": "identity",
+    "application_body_cap_bytes": 8388608,
+    "body_cap_per_role_round_bytes": 67108864,
+    "credentials": false,
+    "headers_cap_bytes": 16384,
+    "max_all_application_body_bytes": 268435456,
+    "max_all_attempts_two_roles_two_rounds": 32,
+    "max_all_headers_and_body_bytes": 268959744,
+    "max_first_attempts_per_role": 8,
+    "method": "GET",
+    "raw_body_retention": false,
+    "redirects": 0,
+    "repeat_max_elapsed_seconds": 1209600,
+    "repeat_min_elapsed_seconds": 86400,
+    "retries": 0,
+    "simultaneous_connections": 1
+  },
+  "roles": {
+    "commissioning": {
+      "anchor_end_utc_inclusive": "2022-12-31T23:59:59.999Z",
+      "anchor_start_utc": "2021-01-01T00:00:00.000Z",
+      "members": [
+        {
+          "component": "github.com/eslint/eslint",
+          "official_project_document": "https://eslint.org/docs/latest/use/getting-started",
+          "package": "eslint",
+          "url": "https://registry.npmjs.org/eslint"
+        },
+        {
+          "component": "github.com/mochajs/mocha",
+          "official_project_document": "https://mochajs.org/",
+          "package": "mocha",
+          "url": "https://registry.npmjs.org/mocha"
+        },
+        {
+          "component": "github.com/webpack/webpack",
+          "official_project_document": "https://webpack.js.org/guides/getting-started/",
+          "package": "webpack",
+          "url": "https://registry.npmjs.org/webpack"
+        },
+        {
+          "component": "github.com/fastify/fastify",
+          "official_project_document": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+          "package": "fastify",
+          "url": "https://registry.npmjs.org/fastify"
+        },
+        {
+          "component": "github.com/knex/knex",
+          "official_project_document": "https://knexjs.org/guide/",
+          "package": "knex",
+          "url": "https://registry.npmjs.org/knex"
+        },
+        {
+          "component": "github.com/tj/commander.js",
+          "official_project_document": "https://github.com/tj/commander.js",
+          "package": "commander",
+          "url": "https://registry.npmjs.org/commander"
+        },
+        {
+          "component": "github.com/avajs/ava",
+          "official_project_document": "https://github.com/avajs/ava",
+          "package": "ava",
+          "url": "https://registry.npmjs.org/ava"
+        },
+        {
+          "component": "github.com/isaacs/rimraf",
+          "official_project_document": "https://github.com/isaacs/rimraf",
+          "package": "rimraf",
+          "url": "https://registry.npmjs.org/rimraf"
+        }
+      ]
+    },
+    "replication": {
+      "anchor_end_utc_inclusive": "2025-12-31T23:59:59.999Z",
+      "anchor_start_utc": "2023-04-01T00:00:00.000Z",
+      "members": [
+        {
+          "component": "github.com/prettier/prettier",
+          "official_project_document": "https://prettier.io/docs/install",
+          "package": "prettier",
+          "url": "https://registry.npmjs.org/prettier"
+        },
+        {
+          "component": "github.com/vitejs/vite",
+          "official_project_document": "https://vite.dev/guide/",
+          "package": "vite",
+          "url": "https://registry.npmjs.org/vite"
+        },
+        {
+          "component": "github.com/jestjs/jest",
+          "official_project_document": "https://jestjs.io/docs/getting-started",
+          "package": "jest",
+          "url": "https://registry.npmjs.org/jest"
+        },
+        {
+          "component": "github.com/nodejs/undici",
+          "official_project_document": "https://github.com/nodejs/undici",
+          "package": "undici",
+          "url": "https://registry.npmjs.org/undici"
+        },
+        {
+          "component": "github.com/yargs/yargs",
+          "official_project_document": "https://github.com/yargs/yargs",
+          "package": "yargs",
+          "url": "https://registry.npmjs.org/yargs"
+        },
+        {
+          "component": "github.com/puppeteer/puppeteer",
+          "official_project_document": "https://pptr.dev/guides/installation",
+          "package": "puppeteer",
+          "url": "https://registry.npmjs.org/puppeteer"
+        },
+        {
+          "component": "github.com/stylelint/stylelint",
+          "official_project_document": "https://stylelint.io/user-guide/get-started/",
+          "package": "stylelint",
+          "url": "https://registry.npmjs.org/stylelint"
+        },
+        {
+          "component": "github.com/node-fetch/node-fetch",
+          "official_project_document": "https://github.com/node-fetch/node-fetch",
+          "package": "node-fetch",
+          "url": "https://registry.npmjs.org/node-fetch"
+        }
+      ]
+    }
+  },
+  "scope": "source-prospect-only-no-registry-requests",
+  "source_gate": {
+    "maximum_pairs_per_project": 2,
+    "maximum_stable_donor_distance_days": 365,
+    "minimum_changed_anchor_UTC_quarters": 2,
+    "minimum_matched_pairs": 6,
+    "minimum_project_components": 4,
+    "replication_closed_until_commissioning_retained_projection_confirms": true
+  },
+  "study": "kam-e375-npm-retained-engine-declaration-source-v1"
+}
