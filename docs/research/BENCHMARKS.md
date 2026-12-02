@@ -1100,3 +1100,7 @@ In a generated anchor-certification benchmark, the angular rule certifies **97.5
 ### Explicit factor supervision in generated online adaptation
 
 The matched teacher objective lowers late development normalized MSE by 0.3474 for K4 and 0.2380 for widened dot versus each scalar-only arm. The joint gate additionally required direct teacher-coordinate R² and improvement over the frozen prior in four of the same five seeds. One seed passed in both architectures. Neither held law panel was generated. [Five seeds, matched objectives and gate replay](../../scripts/replay_inputs/factor_supervision_development/README.md)
+
+### QuaRTz source readiness
+
+The exact publisher objects qualify all 384 development questions for the ordinary gold-rule evaluation. Two independently implemented source audits agree on the label-blind projection, with 41 publisher-parent groups. Model scores are pending. Verified flip and exact-clean claims remain withheld. [Verified source and custody](../../scripts/replay_inputs/quartz_verified_source/README.md)

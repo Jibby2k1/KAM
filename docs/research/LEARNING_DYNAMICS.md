@@ -3391,3 +3391,7 @@ All 30 fixed-exposure L4 fits completed. Explicit factor supervision reaches the
 ## LD06/LD12-E331 · Map the frozen roster to current exact Wikidata identities
 
 All **16 development and 16 confirmation** Census places resolve uniquely with exact P774 and preserve all six complete cross-state town-name components per role. Four serial requests delivered 6,794 bytes and zero historical or population evidence. Zero mapped items conflict with prior reservations or with another selected code. A new stage must separately resolve item revision metadata at the planned historical cutoffs before any statement retrieval. [Identity scope and aggregate](../../scripts/replay_inputs/census_wikidata_identity/README.md)
+
+## LD04/LD12/LD13-E330/E335/E338 · Verify ordinary QuaRTz development source custody
+
+The previous zero-body checks were preserved. A documented exact CDN path used CloudFront-style names with additional publisher fields. After a separate scoped metadata and body review, the exact pinned publisher train and development SHA-256 values match **415,195** and **54,296** bytes. Two independent label-blind audits agree on 2,696 train ancestry rows and 384 eligible ordinary development rows. Exact parent grouping has **41** groups, maximum ten, with no training parent crossings. The exact-clean and release-flip claims remain withheld and the official test split stays unopened. [Transport, Parquet and concordant source decisions](../../scripts/replay_inputs/quartz_verified_source/README.md)
