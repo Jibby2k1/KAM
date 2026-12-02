@@ -2918,3 +2918,23 @@ The independent L4 replay verifies both fixed-order implementations in all **27*
 ## LD00/LD10-E049 · Verify arithmetic order as a separate premise
 
 A fixed reduction tree gives equal outputs for two placements when the leaf inputs match, even with nonassociative arithmetic. A second theorem gives the same condition through a fixed list of partitions and a deterministic final reduction. Exact additive arithmetic gives the familiar flattened sum. An independent nearest-even rounding witness returns **0** or **1** for two parenthesizations of **256, 1, −256**. CUDA evidence still needs to verify the observed operator, layout and timing. [Nine checked statements and 7,203 integer controls](../../scripts/replay_inputs/fixed_reduction_schedule_lean/README.md)
+
+## LD00/LD10-E210 · Compare fixed partitions with an ordered epilogue
+
+On RTX PRO 6000 the four-part projection preserves cross-width bits in all **27** generated cases and keeps the predeclared FP32-reference guard. Compact Q/K/V takes **101.48–101.65 µs** compared with **65.47–65.67 µs** for original-width stock. The native-width variant is faster than the previous single fixed reduction and uses **24 MiB** of FP32 partials. Compact uses **15 MiB**, costs more than its single-reduction reference and misses the timing admission gate. An independent diagnostic localized the first smoke stop to a sign bit on an exact zero. Only that one comparison was repaired. [CUDA fixture, timings and scheduler receipts](../../scripts/replay_inputs/lambada_fixed_partition_projection/README.md)
+
+## LD00/LD10-E212 · Identify the observed stock projection kernel changes
+
+With the same visible coordinates, the compact and original stock BF16 K/V projections use different GEMM tiles and different split-K reduction inputs. Disabling reduced-precision reductions changes both reductions to FP32 input and leaves the **64×64 versus 128×64** tile difference in place. The three untouched fixture views still differ in **136 K** and **727 V** coordinates. Both policy settings preserve the Q comparison. The trace identifies launched symbols, leaving exact vendor algorithm matching as a separate generated test. [CUDA profile replay and independent verifier](../../scripts/replay_inputs/lambada_vendor_projection_dispatch/README.md)
+
+## LD06/LD12-E217 · Check exact occupational title overlaps and owner components
+
+Two independent ordinary transfers authenticate the same O*NET 30.3 tables after a distinct conditional request stopped before reading a body. Exact publisher titles supply **131/117** role-separated known/absent lexical controls. Ambiguous aliases supply **11/4** owner components against **8/8** required, with more than **98%** of eligible ambiguous cues in one component in each role. Preserve the ambiguity stop and qualify a separate exact-singleton task. [Original metadata and transport stop](../../scripts/replay_inputs/onet_alternate_title_identity_stop/README.md) · [Complete source and independent graph replay](../../scripts/replay_inputs/onet_complete_alias_owner_graph/README.md)
+
+## LD06/LD12-E050 · Verify the whole-owner split condition
+
+A split keeps every recorded alias whole exactly when the split is constant on each shared-owner component. Distinct-component evaluation cannot have more independent cases than the number of eligible components. Restricting the bank can turn a globally ambiguous title into a unique visible match or move a genuine owner's title outside the bank. The exact interpretation depends on the archive and visible scope. [Eight checked statements and enumeration](../../scripts/replay_inputs/alias_whole_owner_split_lean/README.md)
+
+## LD06/LD12-E219 · Qualify a separate exact knownness comparison
+
+Calibration and held each supply **96** matched pairs of exact unique publisher titles across **11** disjoint major occupation families per role. Every pair keeps the same eight bank rows across five repeated and controlled views. The typed lookup recovers all **960** decisions. The lexical abstention baseline selects its most conservative fixed threshold on calibration and gives **0/96** known, **96/96** absent and **0/96** strict paired on held. Absence is scoped to the eight visible rows. A frozen reader can now test exact bank interpretation independently of the failed ambiguity transfer. [Roster gate and separated replay](../../scripts/replay_inputs/onet_singleton_known_absence/README.md)

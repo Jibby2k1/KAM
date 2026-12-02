@@ -1,0 +1,3 @@
+# Limit metadata preflight to the two dedicated schemas
+
+The first redundant local GET of the full publisher archive reached its 96 KiB HTML cap while reading metadata only. It did not reach any schema or text download. The archive and prior-version license have been independently checked in the official publisher documentation. Continue using only the two never-probed dedicated 30.3 schema documents and one bodyless HEAD of each exact linked text file. The original archive GET is not retried. No title data, occupation rows or full archive ZIP will be acquired. [Release and date](https://www.onetcenter.org/db_releases.html) · [License control for earlier versions](https://www.onetcenter.org/license_db.html#previous-versions)

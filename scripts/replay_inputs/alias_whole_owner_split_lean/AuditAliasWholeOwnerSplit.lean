@@ -1,0 +1,10 @@
+import AliasWholeOwnerSplit
+
+#print axioms KAM.AliasWholeOwnerSplit.owners_connected
+#print axioms KAM.AliasWholeOwnerSplit.coLocated_iff_component_constant
+#print axioms KAM.AliasWholeOwnerSplit.independent_case_count_bound
+#print axioms KAM.AliasWholeOwnerSplit.visible_owner_congr
+#print axioms KAM.AliasWholeOwnerSplit.whole_owners_preserved
+#print axioms KAM.AliasWholeOwnerSplit.archive_absence_implies_bank_absence
+#print axioms KAM.AliasWholeOwnerSplit.known_alias_can_be_absent
+#print axioms KAM.AliasWholeOwnerSplit.hiding_an_owner_can_create_uniqueness

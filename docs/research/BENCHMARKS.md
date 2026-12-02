@@ -45,6 +45,8 @@ On a fresh **256**-passage cohort, keep the earlier exact word and the same six-
 
 Reusing those 256 passages for a crossover, the same six **real tokens** score **23.05%** in the sham slots and **65.63%** in their original slots for untouched Llama. The `real content × real slots` word-loss interaction is **1.39007 [1.09272, 1.69970]** nats with the actual center. Absolute scores for both center states and all three model families are available. This estimates position and content effects within the reused cohort. [Crossed scores, source-capacity stop and exact original-row replay](../../scripts/replay_inputs/lambada_neighbor_crossover/README.md)
 
+On those same 256 cases, additive counterfactual logits predict **40.23%** joint-view exact accuracy versus **65.63%** for the actual untouched joint logits. The observed **1.39007** nats-per-word interaction divides into **−0.12754 [−0.17989, −0.08227]** from softmax normalization with the additive logits and **+1.51761 [1.23515, 1.80616]** from the actual-logit residual. This measures a within-model interaction on the reused crossover. [Exact replay, word-loss decomposition and paired intervals](../../scripts/replay_inputs/lambada_interaction_decomposition/README.md)
+
 ### Annotated-candidate coreference on GAP
 
 On **384** held publisher test snippets, the reader chooses between the two supplied candidate mentions. Pooled accuracy combines the two mirrored letter margins. Both-order exact requires two correct individual choices.
@@ -962,6 +964,12 @@ On real Llama states from QASPER and Natural Questions, the fully bounded INT8 r
 On eight frozen QASPER papers, a fused INT8 certificate with quantization and route construction took **267–458 µs** on RTX PRO 6000 and **1,401–2,293 µs** on L4. Flash with packing took **165–375 µs** and **618–1,401 µs** on those devices. The certificate gave zero false acceptances on 49,152 audited rows and certified **6.88–16.89%** of all rows at 95% retained mass. The timing covers a certificate before value reads or fallback. [Matched hardware timings](QUANTIZED_MASS_CERTIFICATE.md#fused-int8-timing-on-hipergator)
 
 On **786,432 query-head rows per corpus**, the best half-width coordinate scan certified **0.24%** of true 95%-mass QASPER rows and **0.42%** on Natural Questions. Estimated physical-tile score work fell only **1.48%** and **1.16%**. Both implementation gates missed. [Partial-score audit](QUANTIZED_MASS_CERTIFICATE.md#partial-score-results-on-real-llama-states)
+
+### Position-preserving masked prefill
+
+On generated LAMBADA carriers, compact BF16 prefill with restricted intermediate reductions changes **9/270** greedy decisions versus stock original-width prefill. Maximum absolute word NLL change is **0.27442** nats. The complete reader misses the fidelity gate before whole-reader timing. [Generated quality gate](../../scripts/replay_inputs/lambada_compaction_reduction_gate/README.md)
+
+All three fixed projection variants match their respective cross-width BF16 outputs in **27/27** fixture cases on RTX PRO 6000. Compact fused single-reduction and four-part projection take **88.90–89.03 µs** and **101.48–101.65 µs** versus **65.47–65.67 µs** for original-width stock. The independent L4 compact fused path takes **480.77–493.76 µs** versus **315.14–323.14 µs** for original-width stock. These measurements cover layer-zero Q/K/V. [RTX projection timing](../../scripts/replay_inputs/lambada_fixed_partition_projection/README.md) · [L4 replication](../../scripts/replay_inputs/lambada_fixed_order_projection_l4/README.md) · [Stock CUDA dispatch trace](../../scripts/replay_inputs/lambada_vendor_projection_dispatch/README.md)
 
 ## Controlled binding diagnostics
 
