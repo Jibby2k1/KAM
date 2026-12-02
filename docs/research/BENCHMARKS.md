@@ -1283,3 +1283,15 @@ The source replay seals **772** unused original-train MASH-QA components in a ne
 ## Full-matrix retrieval objective throughput
 
 On the generated 5,600-query FP64 ragged workload, grouping all equal-length-bucket rows into one GPU batch reduces the synchronized RTX objective-and-gradient call **46.83 → 5.41 ms**, **8.66×** on the paired median and faster in **12/12** rounds. Scoped allocation falls **2.046 → 1.105 GB**. The 32-row bucketed layout improves CPU time **203.68 → 142.79 ms** and is slightly slower on RTX. The grouped calculation preserves loss and stays within **6.72×10⁻¹⁶** relative gradient error for the full-width workload. [Fit callback and hardware receipts](../../scripts/replay_inputs/retrieval_ragged_fp64_throughput/README.md)
+
+## One-query centering on fresh MASH-QA evidence
+
+Over **772** unused source components, conditional centering improves strict reversal **9.43% → 14.40%**, **+4.974 [3.24, 6.79] points** over frozen rank 16, with all five fits favorable. The estimate falls one component-by-fit trial short of the exact +5-point criterion. Improvements are **+5.08 [3.50, 6.71]** against a global center and **+4.59 [3.03, 6.19]** against a donor center. Complete@5 rises **17.81% → 19.17%**, and joint@5 moves **2.05% → 2.59%**. [Full matched scores and preregistered decision](../../scripts/replay_inputs/mashqa_one_query_center/README.md)
+
+The correction preserves every exact directional difference. It restores **266** of 1,645 theoretically repairable failures and loses **74** of 364 original strict successes. Another 1,851 original failures have a wrong direction beyond the reach of a shared score offset. [Exact transitions](../../scripts/replay_inputs/mashqa_one_query_center_transitions/RESULT.md)
+
+## Whole-optimizer throughput and table-source scope
+
+With CPU affinity and one host BLAS thread, the grouped RTX solver moves **197.22 → 30.06 ms** at 5,600 generated queries, **6.54×** paired, with identical four-call trajectories and independently checked terminal bounds. The earlier unbound full-solver timing misses its variability gate. [Both full optimizer runs](../../scripts/replay_inputs/retrieval_ragged_fp64_throughput/README.md)
+
+The repaired HiTab annotation screen finds at most **28** eligible table IDs with exact computed opposing evidence and **16** strong pairs versus the **200/60** planning floors. The MASH-QA shared-positive experiment separately reaches **207** informative tuning components by fully expanding only the original train-derived tuning sources after the capped role found 50. [Repaired HiTab source](../../scripts/replay_inputs/hitab_repaired_annotation_capacity/README.md) · [MASH-QA tuning capacity](../../scripts/replay_inputs/mashqa_shared_mass_reweight_capacity/README.md)

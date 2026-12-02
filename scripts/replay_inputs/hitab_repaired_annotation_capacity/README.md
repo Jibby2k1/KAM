@@ -1,0 +1,7 @@
+# Exact arithmetic evidence capacity in the repaired HiTab release
+
+The publisher’s October 2025 repaired test annotation yields **1,584 questions over 538 table IDs**. Restricting to statistical report sources gives a loose 218-table ceiling for two distinct questions. Requiring each endpoint to have a fully linked original computation whose exact output reproduces its repaired answer leaves at most **28** qualifying tables. **16** have at least two exclusive operands on both sides. These counts miss the registered 200/60 planning floors before any duplicate-report exclusions or candidate-table join.
+
+Among StatCan and NSF questions, **74** computed expressions disagree with the repaired target under the strict execution rules. Result cells and direct references stay distinct from operand evidence. The stage keeps original table content outside the count. The exact schema allowed 1,583 ordinary question strings. The original parser stopped on a single StatCan question wrapped in a one-element string list. A separate local sensitivity unwraps it and preserves the same formula rules and source hashes.
+
+[Publisher repair notes](https://github.com/microsoft/HiTab/blob/d179602662b490249baf068a76fbe4137029126e/data/quality_check.md) · [Original paper](https://aclanthology.org/2022.acl-long.78/) · [Single-object transfer](receipts/transport.safe.json) · [Original schema stop](receipts/owner-capacity-v2-stop.safe.json) · [Exact annotation census](receipts/owner-capacity-schema-v3.safe.json)

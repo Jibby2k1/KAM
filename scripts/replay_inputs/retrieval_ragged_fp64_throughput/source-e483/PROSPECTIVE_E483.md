@@ -1,0 +1,5 @@
+# E483 · Reduce host solver timing variance
+
+Repeat the exact seven-call and four-call E478 shapes and gates without changing the learner, starting state, objective, GPU lane, solve function, line search, iteration limit, certificate, generated corpus, order, number of pairs or measurement bracket. Increase control of the host scheduler and BLAS overhead by reserving the same four host CPUs, binding the process to its allocated cores and limiting NumPy and SciPy BLAS to one thread. The measured GPU device remains one Joel RTX PRO 6000. Both lanes in this follow-up share that fixed host configuration.
+
+The earlier E478 runs retain their correct terminal parity and missed variability gate. Record all new E478 terminal and timing outputs separately. The same at-least-1.5 paired speed, five-of-six win and MAD ≤0.10 criteria apply. Do not combine individual tours across runs. This tests one software and allocation configuration, without independently identifying which host scheduler or BLAS change matters.

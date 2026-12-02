@@ -168,6 +168,11 @@
         <img src="media/mashqa-shared-bias.png" width="1962" height="882" loading="lazy" style="width:100%;height:auto" alt="On 411 held MASH-QA evidence pairs, the paired midpoint raises strict ranking from 11.58 to 54.06 percent for rank 16 and from 7.06 to 51.34 percent for the hybrid. Wrong direction remains in 45.94 percent of the learned trials.">
         <figcaption>The learned scorer’s original strict gain over hybrid is +4.53 points, below the preset +5-point threshold. The midpoint chart uses both questions to distinguish repairable common preferences from scores with the wrong direction. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_paired_midpoint/README.md">Exact diagnostics and separate verification</a></figcaption>
       </figure>
+      <p>With one question at a time, train a predictor that estimates the common score from the sentence inventory. On 772 untouched MASH-QA pairs, this raises strict reversal from <strong>9.43% to 14.40%</strong> and complete support at five from <strong>17.81% to 19.17%</strong>. All five fits improve. The strict gain is <strong>+4.974 points</strong>, one paired trial short of the preset +5-point target. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/mashqa_one_query_center/README.md">Matched one-query experiment</a></p>
+      <details>
+        <summary>Work out how much of the estimated center to subtract</summary>
+        <p>Let <var>α</var> be the subtraction strength. Each rank comparison becomes a linear inequality in <var>α</var>. Suppose a required reversal has margin <var>3α</var> − 1. It passes for <var>α</var> &gt; 1/3. Suppose an original shortlist member leads an outsider by 2 − <var>3α</var> and wins their tie by row order. Keeping it requires <var>α</var> ≤ 2/3. Together these two constraints give (1/3, 2/3]. Repeating this calculation for all comparisons gives the exact interval for strict reversal and an unchanged shortlist. Complete evidence can survive beyond that interval if only background rows change places. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retrieval_center_dose_interval_lean/README.md">Lean proof and exact fixture</a></p>
+      </details>
     </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>

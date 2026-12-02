@@ -1,6 +1,8 @@
 # KAM learning dynamics
 
-The November 30 learning-dynamics plan starts here after the [verified aligned-prefill milestone](GOVREPORT_ALIGNED_PREFILL.md#exact-scoring-on-the-32-reserved-reports). The aim is to measure when useful computations form, what the persistent bank contributes, and whether its geometry changes learning efficiency at matched exposure.
+The November 30 learning-dynamics plan starts here after the [verified aligned-prefill milestone](GOVREPORT_ALIGNED_PREFILL.md#exact-scoring-on-the-32-reserved-reports). The aim is to measure when useful computations form, what the persistent bank contributes, and which parts of its geometry determine the learned ranking at matched exposure.
+
+The current priority is to identify the representation and mechanism behind each effect. Start with exact score and margin decompositions, then intervene on one field while holding the other fixed. Test predictions on generated controls and fresh author evidence. Record system measurements alongside their original experiments. [Current retrieval geometry program](LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md#current-research-priority)
 
 ## LD00 · Baseline and instrumentation audit
 

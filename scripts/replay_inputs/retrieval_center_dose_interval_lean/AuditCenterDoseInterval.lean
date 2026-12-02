@@ -1,0 +1,21 @@
+import CenterDoseInterval
+
+#print axioms KAM.CenterDoseInterval.rising_half_line
+#print axioms KAM.CenterDoseInterval.falling_half_line
+#print axioms KAM.CenterDoseInterval.zero_slope_everywhere
+#print axioms KAM.CenterDoseInterval.threshold_tie_policy
+#print axioms KAM.CenterDoseInterval.finite_intersection_interval
+#print axioms KAM.CenterDoseInterval.nonempty_interval_iff
+#print axioms KAM.CenterDoseInterval.feasible_doses_order_convex
+#print axioms KAM.CenterDoseInterval.score_comparison_affine
+#print axioms KAM.CenterDoseInterval.stable_comparison_affine
+#print axioms KAM.CenterDoseInterval.stable_top_affine
+#print axioms KAM.CenterDoseInterval.stable_top_finite_roster
+#print axioms KAM.CenterDoseInterval.preserved_cut_keeps_gold
+#print axioms KAM.CenterDoseInterval.shared_bias_direction_invariant
+#print axioms KAM.CenterDoseInterval.example_strict_iff
+#print axioms KAM.CenterDoseInterval.example_strict_fixed_interval
+#print axioms KAM.CenterDoseInterval.example_zero_complete_not_strict
+#print axioms KAM.CenterDoseInterval.example_half_dose_both_complete
+#print axioms KAM.CenterDoseInterval.example_later_complete_after_fixed_set_failure
+#print axioms KAM.CenterDoseInterval.example_full_dose_drops_shared
