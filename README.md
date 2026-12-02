@@ -24,6 +24,7 @@ Move the query, narrow the bandwidth, or change the learned metric in the [atten
 | Mathematical evaluation | How do answer requirements and competing context change the measured scores? | [Full MATH-500](docs/research/FULL_MATH500.md) · [GSM8K grading intervention](docs/research/GSM8K_FORMAT_EFFECTS.md) · [TabMWP table noise](docs/research/TABMWP_ARCHIVE_NOISE.md) |
 | Multi-hop retrieval | Can a one-pass pair scorer distinguish useful title mentions from linked distractors? | [HotpotQA study](reports/nonlinear_retrieval_natural/SUPPORT_LINKS.md) · [Matched MuSiQue adapter study](docs/research/PRETRAINED_ENDPOINT_CHOICE.md) |
 | Retrieval systems | How do corpus retrieval and serving choices affect latency and evidence recall? | [Corpus and serving findings](docs/research/RESULTS.md#corpus-retrieval-and-serving) |
+| Training systems | Can a faster expert backward preserve the original optimization trajectory? | [Two-GPU exactness](scripts/replay_inputs/expert_fixed_order_backward/README.md) · [1,024-update widened-dot timing](scripts/replay_inputs/expert_fixed_order_long/README.md) |
 | Revision memory | Can a router resolve ambiguous aliases and abstain on unseen identities? | [Revision-memory findings](docs/research/RESULTS.md#revision-memory) |
 
 The [dataset breadth and temporal memory report](reports/nonlinear_retrieval_natural/DATASET_BREADTH_2026-11-26.md) compares frozen transfer across domains, archived revisions, controlled noise, and the KAM decoder’s length generalization.

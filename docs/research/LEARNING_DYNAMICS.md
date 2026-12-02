@@ -3155,3 +3155,15 @@ With every shared development component and all **96** previously reviewed facts
 ## LD05/LD08/LD10-E061 · Verify the even and odd finite-logit quadratic decomposition
 
 Under frozen class probabilities, the mean normalized quadratic of two opposite perturbations is exactly the sum of the central-secant variance and the even midpoint variance. If every midpoint displacement is bounded by **t²B**, its radius-normalized variance is at most **t²B²**, with equality attained by two equally weighted opposite shifts. A common shift contributes zero, and a fixed nonuniform midpoint can yield a fourfold increase at half radius. The proof scopes the diagnostic to the quadratic term. [Ten new Lean statements and exact rational verification](../../scripts/replay_inputs/fisher_even_odd_lean/README.md)
+
+## LD00/LD10-E265 · Measure exact K1 optimizer updates against widened dot
+
+Three new seeds complete **1,024** graph updates per arm at both widths. Matched K1 checks preserve every inspected parameter, gradient, route, logit and optimizer bit. The fixed backward saves **26.92–32.84%** of stock K1 wall time at width 48 and **35.52–41.79%** at width 80. Its same-node time is still **1.439× / 1.384×** widened dot at the two widths. The separate local and HPG audits agree exactly. [Paired clocks, matched labels and exact checks](../../scripts/replay_inputs/expert_fixed_order_long/README.md)
+
+## LD00/LD10-E271 · Vary expert shape and routing concentration
+
+All **48** generated operator cells match stock and an ordered FP32 CPU oracle bit for bit. **29/48** meet the 10% speed criterion. The fixed fold saves at least **33%** on the tested hot layouts. Some diverse shapes slow down by as much as **54.47%**. Keep shape and route-occupancy comparisons explicit when choosing an execution path. [Exact tensor grid and timings](../../scripts/replay_inputs/expert_operator_shape_sweep/README.md)
+
+## LD05/LD08/LD10-E269 · Isolate final-logit and first-layer output rounding
+
+On the fixed WikiText development subset, rounding final logits in the common FP32 scaffold recovers **72.9% / 63.9%** of the shaping direction's mean native central Fisher gap at the two radii. It passes the signed two-radius criterion in **two of three** seeds for shaping and only **one** for the random direction. First-layer attention-output rounding alone passes neither direction. The joint two-direction gate misses, and the half-angle native midpoint term retains a large residual. [Matched factorial levels and exact E262 replay](../../scripts/replay_inputs/wikitext_fisher_downstream_rounding/README.md)

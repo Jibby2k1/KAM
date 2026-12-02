@@ -1,0 +1,9 @@
+# Localize part of the finite Fisher inflation to final-logit rounding
+
+Reuse the 16 sealed development windows, 16 query sites per window, three fixed first-layer checkpoints, two directions and two earlier angular radii. First reauthenticate the native BF16 Flash and FP32 E262 results. The factorial then quantizes the actual layer-zero attention output, the actual output-head logits, or both, with all four lanes using the same widened FP32 scaffold and the same rounded key endpoints.
+
+For the shaping direction, final-logit rounding gives centered Fisher **0.015650 / 0.026519** at radii 0.05 / 0.025, compared with **0.009077 / 0.009364** on the unmodified FP32 scaffold and **0.018090 / 0.036212** on native BF16. The final-logit-only point means account for **72.9% / 63.9%** of the native central gap on the shaping direction. Both final-logit arms pass the signed **50%** recovery gate at both radii in two of three seeds for shaping. They pass in only one seed for the random direction. Attention-output rounding alone passes in neither direction. No intervention meets the registered joint two-direction rule.
+
+At radius 0.025, quantizing final logits restores the shaping direction's even midpoint term from **0.0000385** to **0.023781**, while native BF16 gives **0.075744**. The decomposition leaves a substantial residual and includes exact finite quadratic and higher-order KL terms separately. A common-FP32 covariance readout, seed results and signed NLL effects are retained in the aggregate. This is a partial localization on the fixed development data.
+
+**HPG receipt.** UF DSI L4 job `53770731` completed in **14 seconds**, exit `0:0`. The application took **8.12 seconds**. [Full aggregate and decisions](aggregate.json) · [Frozen factorial protocol](source/PROSPECTIVE_E269.md) · [Earlier precision controls](../wikitext_key_fisher_precision/README.md) · [Checksums](SHA256SUMS)

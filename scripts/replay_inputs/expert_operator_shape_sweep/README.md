@@ -1,0 +1,7 @@
+# Sweep exact expert gradients across value shapes
+
+The frozen point grid varies bank size, value feature width, flattened route slots and routing concentration. It runs the exact E258 fixed-order Triton fold on one L4, PyTorch 2.8.0 and CUDA 12.8. Every cell compares the complete stock forward and first-order adjoint to the candidate and an independent CPU FP32 oracle. All **48** cells match bit for bit, including features near the vendor implementation boundary at 32, ordered cancellation, signed zeros and a surviving smallest subnormal.
+
+Timing includes the complete gather and gradient, including sorting and support-boundary setup. With diverse routes, the candidate slows down by as much as **54.47%** in some tested shapes. With a fixed hot support, all 24 cells speed up by at least **33.64%**. Overall **29/48** meet the 10% per-cell speed criterion. On the registered 32-row bank and 20,480-slot workload, all four widths above 32 save **48.6–50.6%** for diverse routes and **75.2–76.2%** for the hot layout. Those four geometries are the scope for a prospective independent fixed-shape dispatch test.
+
+The application ran **6.90 seconds** in UF DSI L4 job `53770203`, which completed in **12 seconds**, exit `0:0`. Timing is for isolated operators and uses generated input. The original E258 training result has a separate scope. [All cells, exactness, and paired clocks](aggregate.json) · [Frozen protocol](source/PROTOCOL_E271.md) · [Parent train-source archive](../expert_fixed_order_backward/README.md) · [Checksums](SHA256SUMS)
