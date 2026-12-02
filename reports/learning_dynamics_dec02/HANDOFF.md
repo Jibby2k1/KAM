@@ -134,7 +134,7 @@ The [claim ledger](../../docs/research/LEARNING_DYNAMICS_CLAIMS.md) carries the 
 
 ## Cutoff inventory
 
-The run cutoff is December 2, 2026 at 10:00 AM Eastern (15:00 UTC). A fresh HPG sign-in restored result collection after the earlier session closed. The following registered runs were verified after reconnection. This research reserved no new Bala GPUs.
+The run cutoff is December 2, 2026 at 10:00 AM Eastern (15:00 UTC). A fresh HPG sign-in restored result collection after the earlier session closed. The following registered runs were verified after reconnection. At the 14:53 UTC queue check, none of these jobs remained pending or running. The research reserved no new Bala GPUs. Two pre-existing Bala L4 jobs were still running and were left in place.
 
 | Study | HPG records | Verified disposition |
 | --- | --- | --- |
