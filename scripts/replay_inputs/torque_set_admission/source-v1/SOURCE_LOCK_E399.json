@@ -1,0 +1,90 @@
+{
+  "authority": {
+    "dev": {
+      "bytes": 2250044,
+      "git_blob_sha1": "d7ac85423dd40df7c5bfeb637f801a275746858b",
+      "mode": "100644",
+      "path": "data/dev.json",
+      "role": "official-dev",
+      "url": "https://raw.githubusercontent.com/qiangning/TORQUE-dataset/ab27019cc6a317fde3c879900499f02acce8b16d/data/dev.json"
+    },
+    "dev_qid_map": {
+      "bytes": 94563,
+      "git_blob_sha1": "64650b775f8dca9ed1155621260ba0f33ea27189",
+      "mode": "100755",
+      "path": "data/qid_map_dev.json",
+      "role": "optional-dev-only-identity-if-separately-authorized",
+      "url": "https://raw.githubusercontent.com/qiangning/TORQUE-dataset/ab27019cc6a317fde3c879900499f02acce8b16d/data/qid_map_dev.json"
+    },
+    "license": {
+      "bytes": 11357,
+      "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "spdx": "Apache-2.0",
+      "url": "https://raw.githubusercontent.com/qiangning/TORQUE-dataset/ab27019cc6a317fde3c879900499f02acce8b16d/LICENSE"
+    },
+    "readme": {
+      "bytes": 1439,
+      "git_blob_sha1": "1b1762ebdd0abeb7b64ea35cff541d534a2582b6",
+      "url": "https://raw.githubusercontent.com/qiangning/TORQUE-dataset/ab27019cc6a317fde3c879900499f02acce8b16d/README.md"
+    },
+    "unscoped_groups": {
+      "bytes": 2270387,
+      "contact_allowed": false,
+      "git_blob_sha1": "582df45edd4c200b9f64490117ee5a8f3fddec5a",
+      "path": "data/question_clustering.json"
+    }
+  },
+  "commit": "ab27019cc6a317fde3c879900499f02acce8b16d",
+  "e396_capacity_receipt_sha256": "e540d8a64bb13d1381b5a3014badff44f0950ac1483d275156fb482decbcdf80",
+  "metadata_url": "https://api.github.com/repos/qiangning/TORQUE-dataset/git/trees/ab27019cc6a317fde3c879900499f02acce8b16d?recursive=1",
+  "reader": {
+    "active_slots_cap": 2,
+    "batch_size": 8,
+    "checkpoint_registry_sha256": "379f892c81f8141e230b9e8776c1a49478267e32a3de9a656c9ef4e04f126d52",
+    "checkpoints": [
+      "0-untouched-pretrained",
+      "731201-lower_lr_kl05-kam",
+      "731201-lower_lr_kl05-dot",
+      "731211-lower_lr_kl05-kam",
+      "731211-lower_lr_kl05-dot",
+      "731221-lower_lr_kl05-kam",
+      "731221-lower_lr_kl05-dot"
+    ],
+    "decision_forward_cap_per_batch": 65,
+    "output_id_cap": 32,
+    "passage_cap": 512,
+    "prefill_widths": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "publisher_token_cap": 256,
+    "question_cap": 2048,
+    "seed_roster": [
+      731201,
+      731211,
+      731221
+    ],
+    "slot_seconds_cap": 1120,
+    "source_scope": "full official dev all passage tokens",
+    "tokenizer_files": {
+      "config.json": "2430cee764b6530ff8673cf9ba8561e1d5a33152d503cd0de909ff5718261441",
+      "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+      "tokenizer.json": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+      "tokenizer_config.json": "f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94"
+    },
+    "tokenizer_vocabulary": 128256
+  },
+  "repository": "qiangning/TORQUE-dataset",
+  "source_transport": {
+    "archive": false,
+    "body_bytes_exact": 2250044,
+    "content_encoding": "identity",
+    "credentials": false,
+    "get_attempts": 1,
+    "header_bytes_cap": 32768,
+    "redirects": false
+  },
+  "study": "kam-e399-torque-original-dev-native-event-sets-v1"
+}

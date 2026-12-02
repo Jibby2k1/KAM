@@ -3591,3 +3591,11 @@ The shared mean-head component explains the severe pair opposition in this gener
 ## LD00/LD10/LD13-E395 · Isolate companion-dependent DREAM score drift
 
 The original batch assignments reproduce all 24,480 archived triplets for two frozen RTX readers. Changing companion prompts reproduces all 96 archive-to-window mismatches at either target slot. Swapping only the target slot leaves 98 difference cases and 32 controls exact. The first observed target state changes appear in layers one and two. No accelerated exact path follows from this isolation. [Physical replay and receipts](../../scripts/replay_inputs/dream_batch_fidelity/README.md)
+
+## LD07/LD10-E400 · Test centered head coordinates at matched affine capacity
+
+All three head parameterizations have identical raw logits at initialization. Mean centering improves K4 factor-one loss by 0.05042 [0.02465, 0.08233] versus the zero offset and worsens factor-two loss by 0.05271 [0.02400, 0.08142]. Neither architecture improves both factors against the equal-capacity controls. [Fixed training and paired metrics](../../scripts/replay_inputs/affine_head_centering/README.md)
+
+## LD12/LD13-E399 · Qualify TORQUE event-set identities before scoring
+
+The exact author development file has 1,483 questions. The independently generated position lattice leaves 15 accepted event spans unrepresented, so native scoring remains closed under the registered full-denominator rule. The author-processed F1/EM is separate from the raw spans. [Source scope and generated decoder](../../scripts/replay_inputs/torque_set_admission/README.md)

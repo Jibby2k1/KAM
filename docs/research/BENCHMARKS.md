@@ -1,6 +1,6 @@
 # KAM benchmark scorecard
 
-December 1, 2026 · [November 30 research handoff](../../reports/evidence_sufficiency_nov30/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+December 2, 2026 · [November 30 research handoff](../../reports/evidence_sufficiency_nov30/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
@@ -31,8 +31,9 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [HellaSwag](HELLASWAG_MATCHED.md#full-validation-scores) | Character-normalized accuracy ↑ | 75.81% | 77.00% | 77.83% | 10,042 |
 | [PIQA author validation](../../scripts/replay_inputs/piqa_matched_development/README.md) | Character-normalized continuation accuracy ↑ | 78.67% | 79.27% | 79.13% | 1,838 |
 | [Social IQa author validation](../../scripts/replay_inputs/social_iqa_matched_development/README.md) | Raw continuation accuracy ↑ | 48.62% | 48.60% | 47.73% | 1,954 |
-| [DREAM author development](../../scripts/replay_inputs/dream_matched_development/README.md) | Original-order continuation accuracy ↑ | 76.55% | 75.65% | 75.39% | 2,040 |
-| [BoolQ author development](../../scripts/replay_inputs/boolq_matched_development/README.md) | Yes/no accuracy ↑ | 81.21% | 81.44% | 81.13% | 3,270 |
+| [DREAM author development](../../scripts/replay_inputs/dream_matched_development/README.md) | Original-order continuation accuracy ↑ | 75.39% | 76.55% | 75.65% | 2,040 |
+| [BoolQ author development](../../scripts/replay_inputs/boolq_matched_development/README.md) | Yes/no accuracy ↑ | 81.13% | 81.21% | 81.44% | 3,270 |
+| [TimeDial author challenge](../../scripts/replay_inputs/timedial_matched/README.md) | Exact top-two accuracy ↑ | 69.66% | 69.44% | 65.01% | 1,104 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Suffix continuation accuracy ↑ | 72.14% | 72.32% | 72.17% | 1,267 |
 | [WinoGrande official validation](../../scripts/replay_inputs/winogrande_continuation/README.md) | Binary option NLL ↓ | 0.62305 | 0.57923 | 0.56996 | 1,267 |
 | [LongBench v2](LONGBENCH_V2_MATCHED.md#complete-fixed-budget-results) | Four-order pooled 8K-capped accuracy ↑ | 32.21% | 30.35% | 30.75% | 503 |

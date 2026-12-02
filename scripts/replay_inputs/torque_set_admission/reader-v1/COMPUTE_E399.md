@@ -1,0 +1,5 @@
+# Cached constrained set decoder qualification
+
+This separate computational stage implements canonical indexed sets for the source prospect. It drives the exact cached Llama 3 8B Instruct next-logit helper from E314 through the verified E350 seven-checkpoint roster. The native source qualification is external. Source-free generated canaries accept no source bundle and never write per-item prediction records. The single-token empty alternative preserves the pinned canonical Llama tokenization.
+
+Each B8 width uses genuinely greedy cached and full-refeed decisions, same-shape cached replay, mechanically forced long and short answer sets, checked Hugging Face and dot-adapter histories, and two synchronized worst-case timing measurements following warmup. Reject genuine first-action or complete-path differences. Conditional full-native admission includes a 25% clock reserve and per-reader time bound. Only the sealed scope may be graded, with all terminal files checked before numeric answer content. In this native source stage, an independent exact source mapping gate has priority over a generated compute pass.
