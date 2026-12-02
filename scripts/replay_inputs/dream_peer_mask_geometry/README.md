@@ -1,0 +1,7 @@
+# E401 · Companion lengths reproduce DREAM numeric drift
+
+On the first frozen RTX PRO 6000 reader, replacing the companion text with independent generated tokens of the same respective lengths reproduces the exact three-letter logit triplets in **all 50** archive-to-window difference cases, at both companion geometries. Every target retains its exact bytes, physical width, padding positions and physical row slot. Pure slot swaps and peer token-content changes at fixed lengths alter zero compared scores. The 16 selected agreement controls remain exact.
+
+The first target difference appears at the input to the attention output projection, after the attention calculation. It occurs in layer one for 47 changed cases and layer two for three. Target Q/K/V projections previously seen at that position remain exact. This is measured attention-context arithmetic dependence on the companion mask geometry. It does not uniquely attribute the difference to a kernel. [Prospective 2×2 contrast](stage-v1/PROSPECTIVE_E401.md) · [Complete safe aggregate](slot-0.safe.json) · [Two-reader original-batch proof](../dream_batch_fidelity/README.md)
+
+A separate count of the original and windowed layouts identifies 54 changes in all-visible-versus-padded batch state among 12,240 triplets. The pinned Transformers SDPA path can switch implicit causal masking and native grouped-query attention when the entire batch is visible. The hardware report above observes the target change at the attention output boundary. Exact staged serving remains subject to a separate repair check.

@@ -3599,3 +3599,11 @@ All three head parameterizations have identical raw logits at initialization. Me
 ## LD12/LD13-E399 · Qualify TORQUE event-set identities before scoring
 
 The exact author development file has 1,483 questions. The independently generated position lattice leaves 15 accepted event spans unrepresented, so native scoring remains closed under the registered full-denominator rule. The author-processed F1/EM is separate from the raw spans. [Source scope and generated decoder](../../scripts/replay_inputs/torque_set_admission/README.md)
+
+## LD00/LD10-E401 · Test companion lengths at fixed prompt content and placement
+
+Generated companion rows with the recorded original and regrouped lengths reproduce all 50 selected changes in the first frozen RTX reader. The earliest final-query changes start at the attention context before output projection, 47 in layer one and three in layer two. [Separate geometry and content controls](../../scripts/replay_inputs/dream_peer_mask_geometry/README.md)
+
+## LD00/LD13-E399 · Qualify the cached index-set decoder independently
+
+The pinned constrained set grammar agrees with the uncached generated reference on both adapted readers across all four width buckets. Its forced 65-forward B8 clock is 1.02–1.48 seconds on RTX. The TORQUE native source gate stays closed. [Canary clocks and eligibility](../../scripts/replay_inputs/torque_set_admission/README.md)
