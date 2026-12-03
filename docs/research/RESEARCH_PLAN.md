@@ -1,6 +1,6 @@
 # KAM research plan
 
-The current priority is the mathematical and mechanistic study of retrieval. Use proofs and exact witnesses to distinguish representational capacity, what supervision determines, and what the trained computation uses. Treat optimization and generalization as questions about how that geometry is learned. The [scorecard](BENCHMARKS.md) retains the completed efficiency results and new controlled measurements.
+The current priority is representation, retrieval geometry and mechanistic interpretation. Use proofs and exact witnesses to distinguish representational capacity, what supervision determines, and what the trained computation uses. Study optimization through how a training objective identifies and reaches those features. The active experiments measure capability, causal use and transfer. The [scorecard](BENCHMARKS.md) retains the completed efficiency results.
 
 ## Current evidence and decision
 

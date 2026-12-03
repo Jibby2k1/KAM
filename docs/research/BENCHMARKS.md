@@ -1471,6 +1471,10 @@ Across **128** new mirrored generated families, the three fixed first-block site
 
 A label-free GPU audit finds effective dot queries that reconstruct the trained radial write in **460/768** views, including **315/552** with measurable KL and write differences. The same-key forward-KL refit matches **0/768** under the same full-coordinate tolerance. All matches reproduce independently in FP64. The other numerical attempts leave feasibility unresolved. [Operands, exact tolerances and per-site aggregate](../../scripts/replay_inputs/fixed_key_value_refit/RESULT.md)
 
+### Fixed-key write recovery under finite score budgets
+
+On the same **768** archived trained-head views, a finite score-oscillation certificate excludes **167** at **0.125 nats** and **4** at **0.25 nats**. Direct dot queries give **63**, **188** and **343** constructive matches at **1**, **2** and **4 nats**, respectively. Each remaining view at a given budget is unresolved. The budget is the range of centered logit changes around the same-key KL anchor. [Derivation, scope and pooled receipt](../../scripts/replay_inputs/fixed_key_logit_budget/RESULT.md)
+
 ### Dose-matched assessment of early KAM suffix sensitivity
 
 On **128** new mirrored families with three frozen sites, the native radial odd margin is **0.00138 [−0.00023, 0.00303] logits**. An explicitly label-assisted gradient direction in the same head's output span gives **0.05082 [0.04802, 0.05375]**, a gap of **0.04944 [0.04652, 0.05251]** at the same realized dose. Both test contrasts exclude the registered +0.10 headroom threshold. [Finite signed controls and HiPerGator receipts](../../scripts/replay_inputs/suffix_write_response/RESULT.md)

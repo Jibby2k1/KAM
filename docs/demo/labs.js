@@ -326,6 +326,34 @@ function initObservationLinks(lab) {
   lab.hidden = false;
 }
 
+function initWriteInterval(lab) {
+  const offset = lab.querySelector('#write-interval-offset');
+  const multiplier = lab.querySelector('#write-interval-multiplier');
+  const mass = lab.querySelector('#write-interval-mass');
+  const result = lab.querySelector('#write-interval-result');
+
+  function render() {
+    const oddsMultiplier = 2 ** Number(offset.value);
+    const heldOdds = 4 * oddsMultiplier;
+    const weight = heldOdds / (1 + heldOdds);
+    multiplier.textContent = oddsMultiplier.toFixed(2);
+    offset.setAttribute('aria-valuetext', multiplier.textContent);
+    mass.value = weight;
+    result.textContent = 'X wins in the held row. The training signs stay fixed. The head writes ' +
+      weight.toFixed(3) + '.';
+  }
+
+  for (const button of lab.querySelectorAll('[data-write-interval-offset]')) {
+    button.addEventListener('click', () => {
+      offset.value = button.dataset.writeIntervalOffset;
+      render();
+    });
+  }
+  offset.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 function initLexicalRoster(lab) {
   const concentrate = lab.querySelector('#lexical-outside-concentrate');
   const first = lab.querySelector('#lexical-outside-first');
@@ -825,6 +853,8 @@ const downstreamLab = document.getElementById('downstream-interaction-lab');
 if (downstreamLab) initDownstreamInteraction(downstreamLab);
 const observationLinks = document.getElementById('observation-links-lab');
 if (observationLinks) initObservationLinks(observationLinks);
+const writeInterval = document.querySelector('#write-interval-lab');
+if (writeInterval) initWriteInterval(writeInterval);
 const lexicalRoster = document.getElementById('lexical-roster-lab');
 if (lexicalRoster) initLexicalRoster(lexicalRoster);
 const causalPaths = document.getElementById('causal-paths-lab');
