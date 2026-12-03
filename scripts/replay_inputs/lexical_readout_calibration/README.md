@@ -8,4 +8,6 @@ This retrospective decomposition distinguishes preference for the factual code w
 
 E548 tests a fixed assistant prefill on 64 further generated families. With the same unrestricted criterion, both worlds score **0/64** with NLL **6.2711** and **6.5341**. The changed prompt and families give a fresh qualification result. They do not isolate the effect of the prefill. The planned downstream donor study remained closed.
 
+The later E551 breakdown finds **64/64** correct pairs under the fixed 13-code comparison, with every unrestricted winner outside the 28 exact one-token code spellings. [Sealed readout breakdown](../lexical_prefill_membership/README.md)
+
 HiPerGator jobs **53913260** (Joel RTX), **53913906** (CPU grading), **53915215** (CPU diagnostic), **53921909** (Joel RTX) and **53922749** (CPU grading) completed. The public receipts are aggregate only. [Fixed competence gate](PROSPECTIVE_E535.md) · [Diagnostic plan](PROSPECTIVE_E542.md) · [Gate receipt](calibration-decision.safe.json) · [Format receipt](format.safe.json) · [Fresh prefill plan](PROSPECTIVE_E548.md) · [Fresh prefill grade](assistant-prefill-decision.safe.json)

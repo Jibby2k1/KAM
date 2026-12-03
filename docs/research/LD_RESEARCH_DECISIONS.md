@@ -14,6 +14,8 @@ The connected generated training graph determines the held rank-one signs. Fixed
 
 The native Llama calibration stops before held scoring when equal-norm position-permuted shams cause larger loss than the authentic joint edit in both directions. A separate generated cue switch initially stops at the free-output gate despite correct restricted code order in all 64 pairs. For a donor that keeps the cue token unchanged, Lean proves layer-zero equality. Changing an earlier visible token can first affect the cue at layer one. These separate checks set the conditions for qualifying a learned donor and downstream readout. [Native calibration and stop](../../scripts/replay_inputs/llama_kv_native_calibration/README.md) · [Donor matching controls](../../scripts/replay_inputs/activation_donor_sham/README.md) · [Causal donor proof](../../scripts/replay_inputs/causal_donor_prefix_lean/README.md) · [Lexical readout calibration](../../scripts/replay_inputs/lexical_readout_calibration/README.md)
 
+The fresh assistant prefill also fails unrestricted first-token production. The fixed 13-code comparison is correct at all 128 endpoints, and every unrestricted winner lies outside all 28 admitted case variants. A new two-record design asks whether the paired code preference follows a requested record after the same two words swap their assignments. Its output metric and source qualification are separate from the stopped donor study. [Exact loss and roster-mass decomposition](../../scripts/replay_inputs/lexical_prefill_membership/README.md) · [Readout geometry](../../scripts/replay_inputs/lexical_roster_readout_lean/README.md)
+
 ## December 2 decisions
 
 | Finding this window | Research decision |

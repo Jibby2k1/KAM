@@ -326,6 +326,25 @@ function initObservationLinks(lab) {
   lab.hidden = false;
 }
 
+function initLexicalRoster(lab) {
+  const concentrate = lab.querySelector('#lexical-outside-concentrate');
+  const first = lab.querySelector('#lexical-outside-first');
+  const other = lab.querySelector('#lexical-outside-other');
+  const result = lab.querySelector('#lexical-roster-result');
+
+  function render() {
+    first.textContent = concentrate.checked ? '9/20' : '7/40';
+    other.textContent = concentrate.checked ? '1/12' : '7/40';
+    result.textContent = concentrate.checked
+      ? 'A still wins among the codes. Outside token 1 wins the full vocabulary. A’s loss is ln 5.'
+      : 'A wins both the code comparison and the full vocabulary. Its loss is ln 5.';
+  }
+
+  concentrate.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
 function initSupports(context) {
   function render() {
     const delta = Number(context.value);
@@ -760,6 +779,8 @@ const downstreamLab = document.getElementById('downstream-interaction-lab');
 if (downstreamLab) initDownstreamInteraction(downstreamLab);
 const observationLinks = document.getElementById('observation-links-lab');
 if (observationLinks) initObservationLinks(observationLinks);
+const lexicalRoster = document.getElementById('lexical-roster-lab');
+if (lexicalRoster) initLexicalRoster(lexicalRoster);
 const context = document.getElementById('context-delta');
 if (context) initSupports(context);
 const cohort = document.getElementById('cohort');

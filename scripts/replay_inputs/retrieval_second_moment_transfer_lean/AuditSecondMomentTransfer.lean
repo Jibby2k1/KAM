@@ -1,0 +1,24 @@
+import SecondMomentTransfer
+
+#print axioms KAM.SecondMomentTransfer.mean_gain_trace
+#print axioms KAM.SecondMomentTransfer.gap_trace
+#print axioms KAM.SecondMomentTransfer.trace_moment_energy
+#print axioms KAM.SecondMomentTransfer.moment_isHermitian
+#print axioms KAM.SecondMomentTransfer.unit_normalizes_energy
+#print axioms KAM.SecondMomentTransfer.equal_moments_cancel
+#print axioms KAM.SecondMomentTransfer.signed_factor_pairing
+#print axioms KAM.SecondMomentTransfer.signed_factor_rank
+#print axioms KAM.SecondMomentTransfer.signed_gram_trace_square
+#print axioms KAM.SecondMomentTransfer.signed_factor_bound
+#print axioms KAM.SecondMomentTransfer.design_mode_cancellation
+#print axioms KAM.SecondMomentTransfer.spectral_moment_pairing
+#print axioms KAM.SecondMomentTransfer.spectral_mass_sq_bound
+#print axioms KAM.SecondMomentTransfer.scalar_signed_envelope
+#print axioms KAM.SecondMomentTransfer.scalar_envelope_attained
+#print axioms KAM.SecondMomentTransfer.centered_signed_bound
+#print axioms KAM.SecondMomentTransfer.trace_zero_nuclear_bound
+#print axioms KAM.SecondMomentTransfer.diagonal_design_realizes
+#print axioms KAM.SecondMomentTransfer.eigenvalue_sum_eq_trace
+#print axioms KAM.SecondMomentTransfer.trace_square_eq_spectral_energy
+#print axioms KAM.SecondMomentTransfer.centered_matrix_bound
+#print axioms KAM.SecondMomentTransfer.equal_energy_moment_bound

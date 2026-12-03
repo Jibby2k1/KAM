@@ -142,6 +142,20 @@
       </div>
       <p>For a generated four-view task, biasing attention toward the true record positions raised strict accuracy by 72.5 points over a position-matched sham. The external bias supplies the correct addresses. The experiment leaves open whether a model can reliably find those addresses itself. Lean verifies the restricted first-layer score argument. Other rows can still carry useful alias information to later reads. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/first_attention_alias_rank_lean">Exact ranking proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_operand_access">Matched address intervention</a></p>
     </section>
+    <section id="lexical-roster">
+      <h2>Can the best code lose the next-token decision?</h2>
+      <p>Suppose the answer is token A and the declared codes are A and B. Give A probability 1/5 and B probability 1/10. The code roster holds 3/10 of the probability, so A gets two thirds of that roster and its full loss is ln 5.</p>
+      <div class="lab" id="lexical-roster-lab" hidden>
+        <label class="control" for="lexical-outside-concentrate"><input type="checkbox" id="lexical-outside-concentrate"> Concentrate probability on one outside token</label>
+        <table>
+          <caption>Probabilities in a six-token vocabulary</caption>
+          <thead><tr><th scope="col">A · true code</th><th scope="col">B · other code</th><th scope="col">Outside token 1</th><th scope="col">Each of the other three outside tokens</th></tr></thead>
+          <tbody><tr><td>1/5</td><td>1/10</td><td id="lexical-outside-first">7/40</td><td id="lexical-outside-other">7/40</td></tr></tbody>
+        </table>
+        <p class="choice" id="lexical-roster-result" role="status">A wins both the code comparison and the full vocabulary. Its loss is ln 5.</p>
+      </div>
+      <p>Spreading the outside probability evenly puts each competitor at 7/40. Moving some of that probability to one token can put it above A without changing either code probability or A’s loss. A diagnostic can report both the conditional code loss and the penalty for how much probability leaves the roster. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/lexical_roster_readout_lean">Exact loss and ranking proofs</a></p>
+    </section>
     <section id="causal-donor">
       <h2>When can a changed token reach a cue?</h2>
       <p>Hold the cue token and its position fixed. The first layer projects its own token embedding into a key and a value. A different earlier token can change what the cue reads, then change the cue’s key and value at the next layer. A later token is outside the cue’s causal mask at every depth.</p>
@@ -229,6 +243,7 @@
       <a href="#key-value-interaction">Interact with keys and values</a>
       <a href="#downstream-interaction">Follow the downstream readout</a>
       <a href="#alias-ranking">Find the address behind an alias</a>
+      <a href="#lexical-roster">Compare code and vocabulary winners</a>
       <a href="#causal-donor">Track a cue across layers</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>

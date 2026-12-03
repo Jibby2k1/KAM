@@ -1,0 +1,27 @@
+import LogRidgeSublevel
+import LogRidgeExit
+
+#print axioms KAM.LogRidgeSublevel.sublevel_convex
+#print axioms KAM.LogRidgeSublevel.vertex_exponential_upper
+#print axioms KAM.LogRidgeSublevel.edge_factor_squares_product
+#print axioms KAM.LogRidgeSublevel.vertex_exponential_lower
+#print axioms KAM.LogRidgeSublevel.lower_log_exponential
+#print axioms KAM.LogRidgeSublevel.upper_log_exponential
+#print axioms KAM.LogRidgeSublevel.sublevel_inside_log_box
+#print axioms KAM.LogRidgeSublevel.graph_loss_continuous
+#print axioms KAM.LogRidgeSublevel.feasible_closed
+#print axioms KAM.LogRidgeSublevel.sublevel_compact
+#print axioms KAM.LogRidgeSublevel.reduced_vertex_derivative
+#print axioms KAM.LogRidgeSublevel.reduced_vertex_second_derivative
+#print axioms KAM.LogRidgeSublevel.reduced_vertex_convex
+#print axioms KAM.LogRidgeSublevel.vertex_strong_jensen
+#print axioms KAM.LogRidgeSublevel.sublevel_strong_jensen
+#print axioms KAM.LogRidgeSublevel.remove_segment_fraction
+#print axioms KAM.LogRidgeSublevel.sublevel_objective_gap_controls_log_distance
+#print axioms KAM.LogRidgeExit.pair_loss_ray_derivative
+#print axioms KAM.LogRidgeExit.boundary_is_feasible
+#print axioms KAM.LogRidgeExit.boundary_partials_exact
+#print axioms KAM.LogRidgeExit.any_positive_plain_log_step_leaves_half_product
+#print axioms KAM.LogRidgeExit.boundary_loss_directional_derivative_exact
+#print axioms KAM.LogRidgeExit.negative_derivative_decreases_to_right
+#print axioms KAM.LogRidgeExit.log_gradient_can_descend_and_leave

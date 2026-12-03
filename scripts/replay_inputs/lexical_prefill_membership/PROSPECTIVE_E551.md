@@ -1,0 +1,7 @@
+# Explain the fixed assistant-prefill gate on the sealed E548 logits
+
+Replay the failed full-vocabulary result before interpreting secondary metrics. Use the frozen E541 candidate-word list. The canonical group consists of words whose single space-prefixed lowercase token decodes exactly. A separate one-token identity group adds the exact titlecase and uppercase variants when they are single tokens. The pinned tokenizer supplies exactly 13 canonical codes and 28 case tokens. Accept only the predeclared variant spellings. Use the original two-world answer tokens and identical 128 logits rows.
+
+For each world release aggregate counts for full exact and restricted canonical greedy answers, strict two-code preference, full top-token category, and identity-group prediction from summed one-token mass. Decompose full negative log likelihood into conditional canonical code loss and negative log mass assigned to the canonical roster. Compute a separate version for grouped identity. Compare the highest token outside the alias roster with the best token in the correct group. Report ties and both-world counts without releasing a row, token ID, or text.
+
+The diagnostics are retrospective even under this frozen definition. The E548 decision remains failed. The calculation opens no donors, activations, held or native data and runs no model. The exact source files verify the parent score and grade before any new diagnostic.
