@@ -37,3 +37,17 @@ cmp capacity.safe.json "$EMPTY_OWNER_OUTPUT/capacity.safe.json"
 ```
 
 Repeat `--reserve` for each of the 16 pinned manifests in the safe receipt. The package contains only source code, hashes and aggregate measurements. It contains no question or option strings, test identities, layouts, private keys or per-case outcomes.
+
+## Prepare a private reader and grading handoff
+
+After the development decision authorizes a held test, run the separate `materialize_held.py` command using the same arguments as `qualify_held.py` plus `--verified-capacity /absolute/path/to/capacity.safe.json`. Supply the same original private order key and a new empty owner output directory. The command requires the exact published capacity receipt and source code, replays the full source and reservation checks, then compares every search count and retained-profile summary. The original capacity receipt contains no case-level commitments. Fixed inputs, fixed code, the original private order key and the deterministic replay establish the output roster.
+
+The command releases the whole `handoff/` directory atomically. Its `handoff.safe.json` records the digest of each output. The `worker/` directory contains one file of aligned token arrays and another file of sender and receiver coordinates. Case handles are owner-keyed, world order stays opaque, and every world carries two mirrors in the fixed order. The `owner/` directory contains the separate world orientation sheet. It binds the same case handles and distinct source-family handles to the factual, changed and sham roles and the two expected labels. All files and directories use owner-only modes. Keep the orientation sheet in owner custody until worker scores are sealed.
+
+The held native scorer can call `load_worker(handoff_directory, expected_manifest_sha256)` from `materialize_held.py`. It authenticates the manifest and both worker sheets without opening the orientation directory. Each case supplies `id`, `width`, `preoption`, `receiver`, `evidence`, `background` and `worlds`. Enumerate the three `worlds` by index and score the two token arrays in each unchanged order. The owner grader checks the orientation file against its manifest hash, then uses `validate_orientation(orientation, case_ids)` before interpreting indexed scores. A held scorer needs its own stock-reference receipt; the old development runner pins a different source manifest.
+
+```sh
+python3.11 -B fixture_materialize.py "$TOKENIZER"
+```
+
+The generated fixture runs the actual SQLite qualifier and strict renderer on two invented table families, reproduces their handoff, rejects malformed geometry and answer orientation, and verifies worker access after detaching the grading directory. The preparation fixture opens no official test rows. The production materializer has not been run.
