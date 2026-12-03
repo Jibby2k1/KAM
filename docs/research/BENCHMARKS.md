@@ -458,6 +458,8 @@ At 1.05 million tokens per run, the four live-token Llama adapters were evaluate
 
 Top-four selection reduced PG-19 NLL by 0.00262 nats/token [−0.00339, −0.00187] and changed retrieval by +0.61 percentage points [−1.48, +2.86], averaging over activations. SiLU supplied no material gain at this budget. All arms used a dense equal-work diagnostic implementation. [Protocol, paired effects and ICML decision](LIVE_TOKEN_FACTORIAL.md)
 
+In a one-site replay of the top-four SiLU adapters, removal of the nonlinear query component changed strict HotpotQA retrieval by **+0.17 [−0.52, +0.87] points** at update 64 and **−0.52 [−1.22, 0.00] points** at update 256. The late-minus-early answer-margin effect was **−0.00559 [−0.01074, −0.00043] logits**. PG-19 loss changes had intervals spanning zero. [Native intervention and realized query geometry](LIVE_TOKEN_EVEN_INTERVENTION.md)
+
 After **4.19M additional PG-19 training tokens per fit**, the 8K held-out perplexity was **9.561 top-four** and **9.573 soft** over **147,968 targets in 86 books**. The paired difference of **−0.127% [−0.157%, −0.098%]** missed the 1% gate. Both policies improved more than 4.5% from their initial checkpoints. [Matched continuation and validation lock](LIVE_SELECTOR_TRAINING_SCALE.md#corrected-validation-and-sealed-test)
 
 On **5,153** LAMBADA OpenAI examples, these exact six live-selector checkpoints score **71.95% top-four** and **71.83% soft** final-word accuracy. The paired interval is **[−0.17, +0.39]** points, and the token perplexity comparison is **2.630 / 2.628**. Both policies depend on access to the earlier passage. [Native transfer, likelihood and capped-key access](../../scripts/replay_inputs/lambada_live_selector/README.md)
