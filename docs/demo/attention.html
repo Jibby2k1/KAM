@@ -260,6 +260,16 @@
         <figcaption>The raw half-dose and exact weighted stencil give almost the same pooled output. Both midpoint deficits are about 1.105 logits, with adjusted lower bounds above 0.988. This demonstrates nonaffinity of the evaluated finite response. Local curvature along the ideal ray or a specific layer attribution needs a separate experiment. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/menu_weighted_midpoint_assessment/RESULT.md">Physical measurements, matched geometry and exact replay</a></figcaption>
       </figure>
     </section>
+    <section id="residual-chord">
+      <h2>Follow the midpoint through the residual stream</h2>
+      <p>Take hidden endpoints 1 and 7. The next operation squares them, giving 1 and 49. Squaring their earlier midpoint gives 16, while averaging the later endpoints gives 25. If the rest of the model takes a square root, those two halfway states give 4 and 5. The output at the original endpoints is still 1 and 7.</p>
+      <p>Using the midpoint score minus the endpoint mean, the signed deviation is 0 before the square, 1 after the square, and 0 at the output. The signed changes are +1 and −1. A single endpoint-chord comparison can therefore miss opposing contributions along the path. At any cut, the observed effect also depends on what the remaining readout does with the hidden difference.</p>
+      <details>
+        <summary>Change which coordinates move together</summary>
+        <p>Give equal weights to (+1, +1) and (−1, −1) in one arm, and to (+1, −1) and (−1, +1) in the other. Each individual coordinate has exactly the same two values at the same frequencies in both arms. Any sum of two separate functions gives the same average in both arms, even when each function is nonlinear.</p>
+        <p>The product <var>x</var><var>y</var> gives +1 in the first arm and −1 in the second. Such a score difference detects joint dependence in the chosen coordinates. Agreement on one coupling pair leaves other interactions possible. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/residual_chord_coupling_lean/README.md">Lean identities, exact examples and the full-product converse</a></p>
+      </details>
+    </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
       <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>
@@ -347,6 +357,7 @@
       <a href="#relocated-menu">Move the menu and match dose</a>
       <a href="#crossed-recipients">Cross the write and recipient</a>
       <a href="#weighted-midpoint">The nonlinear donor response</a>
+      <a href="#residual-chord">Follow the residual midpoint</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

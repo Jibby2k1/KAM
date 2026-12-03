@@ -404,6 +404,20 @@
         <p>A positive lower end proves the held ranking for every exact minimizer of this convex objective on the disk. It can settle some held comparisons even when the stopping loss is still uncertain. It concerns the fixed score features and has no guarantee for a new data population. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/optimizer_ranking_cap_lean/README.md">Lean proof, gradient error bound and exact witnesses</a></p>
       </details>
     </section>
+    <section id="rival-directions">
+      <h2>How much did the training direction really change?</h2>
+      <p>Match each training question and every rival appearance across two versions of a quiz. One version puts a same-row rival beside the gold cell and the other puts a same-column rival there. The swap changes the initial descent in all 124 native fit gadgets. Adding their changes across the fit data gives a much smaller rotation.</p>
+      <p>Draw the row and column descent vectors as <var>c</var> + <var>h</var> and <var>c</var> − <var>h</var>. Their shared part is <var>c</var>. The part of <var>h</var> parallel to <var>c</var> changes the magnitudes. The perpendicular part tilts the arrows in opposite directions. In this fit it is 8.26% of the common norm. The two initial vectors have an angle of 9.51°.</p>
+      <figure>
+        <img src="media/imtqa-rival-directions.png" width="2160" height="954" loading="lazy" alt="Row and column rivals push in opposite directions on the specialist axis, with the mixed arm near zero. The full-dimensional saved fits sit 1.44, 1.23 and 1.29 degrees from their own initial descents.">
+        <figcaption>The specialist projection separates the training choices. Each complete fit remains near its own first step at the matched score radius. The protected test had already measured a lane interaction of −1.01 points with a 95% interval of [−4.92, +1.81]. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/imtqa_fit_directions/RESULT.md">Fit-only audit</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/imtqa_matched_observation_learning/RESULT.md">Held test</a></figcaption>
+      </figure>
+      <details>
+        <summary>Choose which comparisons pull in a specified direction</summary>
+        <p>Take four rival swaps whose signed projections are −4, −1, 2 and 3. Set the row assignment on the top two and the column assignment on the rest. The differential projection is (2 + 3) − (−4 − 1) = 10. The complementary schedule gives −10. Any exchange between the chosen and unchosen groups makes the positive projection smaller.</p>
+        <p>The argument applies to the initial descent. A shared curved training loss can move both fitted vectors toward a different direction. In a checked quadratic example, the initial contrast of +12 becomes −4 at the exact optima. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/balanced_rival_design_lean/README.md">Exact balanced-assignment theorem and reversal</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rival_training_angles_lean/README.md">Derive the angle and track its effect on a held margin</a></p>
+      </details>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
@@ -485,6 +499,7 @@
       <a href="#joint-rank">Coupling and rank</a>
       <a href="#repair-observations">Repair the observation design</a>
       <a href="#optimization-cap">Certify a ranking while fitting</a>
+      <a href="#rival-directions">Rival assignments and fit directions</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

@@ -1,0 +1,23 @@
+import BalancedRivalDesign
+
+#print axioms KAM.BalancedRivalDesign.signedScore_eq_twice_sub
+#print axioms KAM.BalancedRivalDesign.complement_signedScore
+#print axioms KAM.BalancedRivalDesign.top_maximizes
+#print axioms KAM.BalancedRivalDesign.top_ties_iff_all_exchanged_tie
+#print axioms KAM.BalancedRivalDesign.maximizer_iff_isTop
+#print axioms KAM.BalancedRivalDesign.top_exists
+#print axioms KAM.BalancedRivalDesign.strict_cut_unique
+#print axioms KAM.BalancedRivalDesign.unique_maximizer_iff_strict_cut
+#print axioms KAM.BalancedRivalDesign.balanced_top_zero_iff_constant
+#print axioms KAM.BalancedRivalDesign.balanced_top_pos_iff_nonconstant
+#print axioms KAM.BalancedRivalDesign.sorted_prefix_certificate
+#print axioms KAM.BalancedRivalDesign.matched_exposure_invariant
+#print axioms KAM.BalancedRivalDesign.schedule_eq_common_add_signed
+#print axioms KAM.BalancedRivalDesign.projected_schedule_eq_common_add_score
+#print axioms KAM.BalancedRivalDesign.complementary_schedule_exact_contrast
+#print axioms KAM.BalancedRivalDesign.removeCommon_orthogonal
+#print axioms KAM.BalancedRivalDesign.removeCommon_zero
+#print axioms KAM.BalancedRivalDesign.orthogonal_balanced_opposite_iff_nonconstant
+#print axioms KAM.BalancedRivalDesign.matched_balanced_design_exists
+#print axioms KAM.BalancedRivalDesign.quadratic_loss_at_line
+#print axioms KAM.BalancedRivalDesign.quadratic_fit_reverses_initial_projection

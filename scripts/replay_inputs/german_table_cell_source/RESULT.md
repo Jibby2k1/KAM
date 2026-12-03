@@ -1,0 +1,9 @@
+# German exact-cell source stops at full-bank qualification
+
+The authenticated German TableQA release includes **236** DESTATIS tables across **59** statistical series and **124** bank tables across **three** annual reports. The fixed census excludes the latter from government commissioning. The eligible government role contains **17** components, **61** tables and **269** questions. All 61 tables fail the registered untouched rectangular bank rule. Zero components meet either geometry floor. The procedure stops before model scoring, project capacity analysis or reading assessment-label semantics.
+
+The original parser matters. The author's OpenCSV 4.1 reader reproduces table-only intake for all 236 government tables. It recovers 39 tables rejected by a strict Python reader. Another 51 pass strict Python parsing but disagree with the author reader. The release uses an outer quoted scalar for annotation lines and a fixed inner seven-field record. The staged intake authenticates all **1,646** locators as **tables/basename**, exactly **1,644** strict inner records, and quarantines the linked components for two malformed government records. Those rows' text and labels remain closed. The procedure then applies the originally frozen geometry rules.
+
+This is a source qualification result for exact evidence geometry under an unchanged candidate bank. A relational or hierarchical interpretation of this corpus requires its own representation and evaluation protocol. The replay publishes code, metadata and aggregate receipts. Original tables and annotation records remain with the source.
+
+[Registered rule and replay](stage-v4/README.md) · [Parser concordance](receipts/concordance.v2.safe.json) · [Source decision](receipts/commissioning.v4.safe.json) · [Publisher report](https://aclanthology.org/2025.konvens-2.23/)

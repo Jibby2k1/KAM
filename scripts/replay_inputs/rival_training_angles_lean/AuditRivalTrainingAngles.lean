@@ -1,0 +1,8 @@
+import RivalTrainingAngles
+
+#print axioms KAM.RivalTrainingAngles.common_contrast_geometry
+#print axioms KAM.RivalTrainingAngles.normalized_direction_gap
+#print axioms KAM.RivalTrainingAngles.margin_change_from_angle
+#print axioms KAM.RivalTrainingAngles.support_point_distance
+#print axioms KAM.RivalTrainingAngles.smooth_objective_direction
+#print axioms KAM.RivalTrainingAngles.tangent_proxy_gap
