@@ -1,0 +1,112 @@
+{
+  "derived_stock_null_verified": true,
+  "descriptive": {
+    "T-KAM-F": {
+      "affine": {
+        "mean_movement_cost": 0.001514784136553815,
+        "mean_nll_gain": 0.0004265298230969712,
+        "mean_output_logit_oscillation": 0.42009596904487506,
+        "mean_target_correction": 0.001941313959650785
+      },
+      "nonlinear_residual": {
+        "mean_movement_cost": 0.0006018292265606988,
+        "mean_nll_gain": 0.00031461530446478956,
+        "mean_output_logit_oscillation": 0.0991777527112087,
+        "mean_target_correction": 0.0009164445310254886
+      }
+    },
+    "T-WIDE": {
+      "affine": {
+        "mean_movement_cost": 0.000009281610360556457,
+        "mean_nll_gain": 0.00006743951154106156,
+        "mean_output_logit_oscillation": 0.02504498266110507,
+        "mean_target_correction": 0.00007672112190161399
+      },
+      "nonlinear_residual": {
+        "mean_movement_cost": 0.000004351398485403714,
+        "mean_nll_gain": -0.000005192305650462401,
+        "mean_output_logit_oscillation": 0.027785910671809688,
+        "mean_target_correction": -8.409071650603458e-7
+      }
+    }
+  },
+  "identity_max_abs_residual_nats": 4.0245584642661925e-16,
+  "models": 6,
+  "original_decision_unchanged": true,
+  "original_primary": {
+    "affine_minus_residual_nll": {
+      "adjusted_interval": [
+        -0.0019536630852567296,
+        0.0018961654853233568
+      ],
+      "mean_gain_nats_per_byte": -0.00009227316791185288
+    },
+    "stock_minus_residual_nll": {
+      "adjusted_interval": [
+        -0.0007889331417777533,
+        0.0011168365210662346
+      ],
+      "mean_gain_nats_per_byte": 0.00015471149940716363
+    }
+  },
+  "paired_draws": 20000,
+  "paired_seed": 716119,
+  "parent_grade_sha256": "0244ce5374000d175e28e147cc90490ce02a1080b9d9fe9d5ee8709a0b9ddf00",
+  "parent_stage_sha256": "2542f87a0ab15fe5e10f7047159a4f3764bb84a4baec3b623dfd13354bfd63ba",
+  "pooled_only": true,
+  "protocol_sha256": "be4ff716b9d9aab46cdd94ecddefede0d149a3dbea0e2a9eba5ee5322fdef96d",
+  "secondary": {
+    "affine_movement_cost": {
+      "adjusted_interval": [
+        0.0004767040141177643,
+        0.001111676846125301
+      ],
+      "mean_nats_per_byte": 0.0007620328734571856
+    },
+    "affine_target_correction": {
+      "adjusted_interval": [
+        -0.0018400220019857958,
+        0.003732276747634117
+      ],
+      "mean_nats_per_byte": 0.0010090175407761995
+    },
+    "residual_minus_affine_movement_cost": {
+      "adjusted_interval": [
+        -0.0009361811435300502,
+        0.00015799681968450252
+      ],
+      "mean_nats_per_byte": -0.0004589425609341344
+    },
+    "residual_minus_affine_target_correction": {
+      "adjusted_interval": [
+        -0.002731538172681761,
+        0.001774237422296088
+      ],
+      "mean_nats_per_byte": -0.0005512157288459854
+    },
+    "residual_movement_cost": {
+      "adjusted_interval": [
+        0.00003081532324540821,
+        0.0008769714451279393
+      ],
+      "mean_nats_per_byte": 0.0003030903125230513
+    },
+    "residual_target_correction": {
+      "adjusted_interval": [
+        -0.0006267407570708062,
+        0.001838793703257436
+      ],
+      "mean_nats_per_byte": 0.0004578018119302141
+    }
+  },
+  "secondary_quantiles": [
+    0.004166666666666667,
+    0.9958333333333333
+  ],
+  "slurm_job_id": "53987801",
+  "stage_sha256": "1bf00a7728a6eac656f1ef8b67c6c1cc188f6d0fe838e4e5c6772a512c16b70c",
+  "status": "pooled-finite-loss-decomposition",
+  "stories": 128,
+  "study": "kam-e727-finite-output-loss-v1",
+  "original_aggregate_sha256": "9d61efd69cc74c3fc23a8d5758cd9ba2f4c30e8aab818345416ff238adbb6fe8"
+}

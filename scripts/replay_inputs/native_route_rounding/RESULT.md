@@ -8,4 +8,6 @@ Issue the native IDs only at that cell and recompute their weights from the curr
 
 The intervention addresses one retrospective outlier under one model and one source role. It corroborates support membership as the route of amplification in that case. Other model and data claims need a separate test. The original E716 forced-MATH comparison still stopped its fidelity check and the later ordinary-native comparison uses an independently bitwise-verified path.
 
+A sharp mathematical check matches the mechanism. Given independent score intervals, membership is robust exactly when every selected lower endpoint beats every rival upper endpoint, with an equality boundary determined by the tie policy. At a one-support exchange between two tied scores, if common support logits and payloads stay fixed, the two writes differ by the exchanged support's normalized mass times its payload contrast. The compiled proofs also show both fixed-route branches can have distinct limits at the same tie. [Lean interval and tied-value proof](formal/README.md)
+
 Joel RTX PRO 6000 job **53986553** completed. The first launcher, **53985862**, stopped before reading inputs because its validation worker path variable was missing. No adaptation or held inputs or next-byte labels were opened. [Prospective replay](PROSPECTIVE_E725.md) · [Pooled receipt](assessment.safe.json)

@@ -1490,3 +1490,8 @@ At **4×** native write norm the head-span projected gradient gives **0.21462 [0
 ### Coherent-text score-to-write crossover
 
 At the frozen first contextual head in six TinyStories decoders, the controlled anisotropic score clears the KL floor on **667/768** model–story views. **640/768** clear both KL and write floors, and **222/768** clear all three including the terminal-logit floor. The two affine-value controls produce exact terminal equality. [Held role, thresholds, and pooled byte-likelihood measurements](../../scripts/replay_inputs/coherent_text_write_geometry/RESULT.md)
+
+
+### Held next-byte learning and frozen score transfer
+
+The six matched byte-model endpoints use train-only selections on 256 TinyStories stories. On 128 fresh TinyStories stories, nonlinear versus affine improves NLL by **−0.000092 [−0.001954, +0.001896]** nats per byte and versus stock by **+0.000155 [−0.000789, +0.001117]**. On 128 project-held WikiText-103 training-shard articles the frozen contrasts are **−0.003549 [−0.014162, +0.005539]** and **−0.005576 [−0.015215, +0.001923]**. All physical cells complete, and neither role meets the appropriate joint practical gate. Scores are for one next-byte target per held source group. [TinyStories accuracy and physical receipts](../../scripts/replay_inputs/learned_text_score_direction/RESULT.md) · [WikiText accuracy, stock controls and receipts](../../scripts/replay_inputs/frozen_wikitext_score_transfer/RESULT.md)

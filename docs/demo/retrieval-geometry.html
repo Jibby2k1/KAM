@@ -157,6 +157,20 @@
       <p>The movement cost is the forward KL from the old prediction to the new one. It applies for either outcome. If the outcomes truly occur equally often, the average target correction is zero and the edit makes average log loss worse by exactly that cost. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finite_output_loss/README.md">Finite identity and checked sign criterion</a></p>
     </section>
 
+    <aside class="note">
+      <p>In the frozen decoder experiment, the TinyStories nonlinear edit's target correction averaged +0.00046 nats per byte and its movement cost was 0.00030. On WikiText the corresponding averages were −0.00251 and 0.00306. Both correction intervals cross zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finite_output_loss/RESULT.md">All matched loss components</a></p>
+    </aside>
+
+    <section id="held-text-transfer">
+      <h2>Can training use the extra score direction?</h2>
+      <p>Split a quadratic score into two parts. A query change can reproduce the first part with the same keys. The second lies outside that score span. Give each part the same initial score scale and tune one multiplier on the same 256 TinyStories stories. Then freeze the multipliers.</p>
+      <p>On 128 fresh stories, the nonlinear edit changes next-byte loss by about 0.00015 nats in its favor against stock. On 128 fresh human-written Wikipedia excerpts it changes loss by about 0.00558 nats against it. Both intervals cross zero, and neither corpus passes the comparison against both stock and the affine direction.</p>
+      <figure>
+        <a href="media/learned-score-transfer.png"><img src="media/learned-score-transfer.png" width="3892" height="1350" loading="lazy" alt="Paired NLL intervals cross zero on both corpora. WikiText point estimates are negative, with broader intervals than TinyStories."></a>
+        <figcaption>The held comparison uses one scored byte per source group. WikiText uses a project-held subset of the publisher training split. <a href="https://github.com/Jibby2k1/KAM/blob/main/reports/learning_geometry_dec03/MANUSCRIPT.md#4-which-comparisons-does-a-learner-recover">Matched protocols and all effects</a></figcaption>
+      </figure>
+    </section>
+
     <section id="learning-the-write">
       <h2>Which comparisons teach the write?</h2>
       <p>Give every key in group X the same unknown score offset. Comparisons within that group cancel the offset. A comparison with a key from group Y places one threshold on it. The nearest observed thresholds below and above the offset bound the total probability on X.</p>
@@ -554,6 +568,7 @@
       <a href="#signs">What signs determine</a>
       <a href="#observation-links">Which pairs connect the data</a>
       <a href="#output-loss">When a prediction edit helps</a>
+      <a href="#held-text-transfer">Held text and transfer</a>
       <a href="#learning-the-write">Which signs teach the write?</a>
       <a href="#design">Choosing training pairs</a>
       <a href="#direction">Precision in a direction</a>

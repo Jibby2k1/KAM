@@ -1,0 +1,15 @@
+import LatticeKeyWrite
+
+#print axioms KAM.LatticeKeyWrite.exp_nat_times_query
+#print axioms KAM.LatticeKeyWrite.softmax_write_polynomial
+#print axioms KAM.LatticeKeyWrite.denominator_pos
+#print axioms KAM.LatticeKeyWrite.write_threshold_iff
+#print axioms KAM.LatticeKeyWrite.pairwise_score_budget_iff
+#print axioms KAM.LatticeKeyWrite.interior_denom_pos
+#print axioms KAM.LatticeKeyWrite.weighted_three_key_global_bound
+#print axioms KAM.LatticeKeyWrite.weighted_three_key_global_attained
+#print axioms KAM.LatticeKeyWrite.weighted_three_key_budget_bound
+#print axioms KAM.LatticeKeyWrite.bounded_factor_forces_budget_floor
+#print axioms KAM.LatticeKeyWrite.weighted_three_key_budget_attained
+#print axioms KAM.LatticeKeyWrite.explicit_target_separation
+#print axioms KAM.LatticeKeyWrite.explicit_target_reached_without_budget

@@ -1,0 +1,131 @@
+{
+  "articles": 128,
+  "descriptive_architecture": {
+    "T-KAM-F": {
+      "affine": {
+        "mean_movement_cost": 0.006514940066272387,
+        "mean_nll_gain": -0.004148768650030531,
+        "mean_output_logit_oscillation": 0.44639235593300935,
+        "mean_target_correction": 0.0023661714162418576
+      },
+      "nonlinear_residual": {
+        "mean_movement_cost": 0.006110883074914229,
+        "mean_nll_gain": -0.01120306546624309,
+        "mean_output_logit_oscillation": 0.1364631043979898,
+        "mean_target_correction": -0.005092182391328837
+      }
+    },
+    "T-WIDE": {
+      "affine": {
+        "mean_movement_cost": 0.000011643200534112362,
+        "mean_nll_gain": 0.00009539416889351685,
+        "mean_output_logit_oscillation": 0.025090855080634356,
+        "mean_target_correction": 0.0001070373694276202
+      },
+      "nonlinear_residual": {
+        "mean_movement_cost": 0.0000116389511933536,
+        "mean_nll_gain": 0.00005193303434791278,
+        "mean_output_logit_oscillation": 0.024204105376459967,
+        "mean_target_correction": 0.00006357198554126644
+      }
+    }
+  },
+  "e716_adaptation_selection_sha256": "6fceb4e85d9cbe3cd03a77184daabf1e3aca956108802f095c7d44e464925a97",
+  "e720_decision_unchanged": true,
+  "e720_grade_sha256": "fb810873c623ac89776d0ad631637d4d3b3213355560a6a11c66e74b3d946554",
+  "e720_grading_source_sha256": "0f8daca3e3ddab3092381e0a9dcbe56b17879af44846f6bb97ad644170f55e5e",
+  "e720_original_decision": {
+    "all_twelve_component_coverage_passed": true,
+    "both_adjusted_lower_bounds_exceed_practical_floor": false,
+    "registered_practical_transfer": false,
+    "status": "practical_frozen_coefficient_transfer_not_supported",
+    "stock_competence_passed": true
+  },
+  "e720_physical_stage_sha256": "a353f69343304f28a5655625520bc9a31a098b7309dd0538e85d32716ecd668e",
+  "e720_qualification_sha256": "3441015caaf73f6d2a747d7d373fbcd645053b4d9a5120b3e65fd463a6923202",
+  "e720_score_sha256": "08dfd577c32bb6ad5b4cb0256f1a77c9e9ef780e5968320db7814e6dfce5dbe6",
+  "e720_worker_sha256": "85275c09dd045cc325e8a887717bb34244b846f7269990f0e32b8c4eb89cc361",
+  "e727_decompose_source_sha256": "9ed240e6a029907acab88a66fb645cf0afdc406a05466a70f2289a106c9ecaa8",
+  "exact_stock_null_verified": true,
+  "fixed_models": 6,
+  "identity_max_abs_residual_nats": 1.7763568394002505e-15,
+  "maximum_primary_replay_discrepancy_nats": 3.469446951953614e-18,
+  "only_pooled_values": true,
+  "original_primary": {
+    "affine_minus_residual_nll": {
+      "adjusted_interval": [
+        -0.014161607901134592,
+        0.005538687929234632
+      ],
+      "mean_gain_nats_per_byte": -0.003548878975379081
+    },
+    "stock_minus_residual_nll": {
+      "adjusted_interval": [
+        -0.015214515829520636,
+        0.001922596688893379
+      ],
+      "mean_gain_nats_per_byte": -0.005575566215947589
+    }
+  },
+  "paired_article_draws": 20000,
+  "paired_article_seed": 720119,
+  "private_rows_released": false,
+  "protocol_sha256": "384f6ba9e21cf88ad82ca1f35875a407781eef57e6b6b468b31817eab87b1c16",
+  "quantile_method": "inverted_cdf",
+  "role": "project-held",
+  "same_fixed_models_equal_weight": true,
+  "secondary": {
+    "affine_movement_cost": {
+      "adjusted_interval": [
+        0.0019910714878398723,
+        0.00495022490752248
+      ],
+      "mean_nats_per_byte": 0.0032632916334032493
+    },
+    "affine_target_correction": {
+      "adjusted_interval": [
+        -0.009415582858414961,
+        0.0126364650292543
+      ],
+      "mean_nats_per_byte": 0.0012366043928347381
+    },
+    "residual_minus_affine_movement_cost": {
+      "adjusted_interval": [
+        -0.0037237181637793998,
+        0.00588249589638841
+      ],
+      "mean_nats_per_byte": -0.0002020306203494572
+    },
+    "residual_minus_affine_target_correction": {
+      "adjusted_interval": [
+        -0.013944313212639855,
+        0.0053340419741587765
+      ],
+      "mean_nats_per_byte": -0.0037509095957285227
+    },
+    "residual_movement_cost": {
+      "adjusted_interval": [
+        0.0003117158209255726,
+        0.009078608742167583
+      ],
+      "mean_nats_per_byte": 0.0030612610130537916
+    },
+    "residual_target_correction": {
+      "adjusted_interval": [
+        -0.009729486544620886,
+        0.004674605845655789
+      ],
+      "mean_nats_per_byte": -0.002514305202893785
+    }
+  },
+  "secondary_adjusted_quantiles": [
+    0.004166666666666667,
+    0.9958333333333333
+  ],
+  "source_stage_sha256": "5ad3a06b1fe4c850b5604171906f6f66a47d47d80219a8416c0beafb94ff70b6",
+  "status": "complete-pooled-finite-loss-decomposition",
+  "study": "kam-e733-wikitext-finite-output-loss-v1",
+  "verified_all_inputs_before_owner_key": true,
+  "original_aggregate_sha256": "7376545d59c79c857b6b3c3a6342cb9d0b5af21405832eba0dfe2e78a2b34c01",
+  "slurm_job_id": "53987803"
+}
