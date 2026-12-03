@@ -1,0 +1,7 @@
+# Complementary fixed-cap dose comparison
+
+The 48-question primary comparison realized the same score edits at both issue levels because the finite per-slot cap bound in every view. Keep that comparison as registered. Before reading any results on the other 48 questions, use the remaining fixed hash slice from the same 96-question project holdout. Verify exact reconstruction of the original token pack and export only aggregate receipts. This is a follow-up on untouched groups from the same MuSiQue source. [Primary result](../held_fisher/RESULT.md)
+
+Keep the layer, head, metric, stock predictive Fisher weighting, question construction and subspace widths fixed. Use the original bounded signed probe to choose the directions within the two score subspaces. For each question, set \(d_* = \min(1/8, 0.5/\max_{i,a}|h_{i,a}|)\), where \(h_{i,a}\) is the centered direction in arm \(a\) and each has unit stock-weighted RMS. Physically issue both signs of \(d_*/2\) and \(d_*\) on all three arms. Report the paired non-affine versus affine and the non-affine versus energy contrasts at both levels and their paired dose interactions.
+
+Report odd Fisher motion as well as the dose-normalized slope. Check for equality of the represented BF16 head writes and for equality of terminal logits across doses and signs. Those checks distinguish an algebraically different score edit from a physically distinguishable intervention. The comparison remains label-free.
