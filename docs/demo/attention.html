@@ -191,6 +191,12 @@
         <p>Five live equal-logit keys give each row weight 1/5 at the sink. Keep the source and its marker fixed at <var>u</var> = <var>h</var> = 1/5 and change the value at the relay from 1 to <var>r</var>, giving <var>v</var> = <var>r</var>/5. Substitution gives the score 3[<var>θ</var> + (1 − <var>θ</var>)<var>r</var>]/5. With <var>r</var> = 0 the drop is 3(1 − <var>θ</var>)/5. It is positive at θ = 0, zero at θ = 1 and negative at θ = 2.</p>
       </details>
       <p>The direct cut leaves effective indirect dependence in the edited circuit. Identifying what a relay contributes under the original mask requires a different intervention, such as changing its content while preserving the read mask. This exact example concerns a two-layer mathematical circuit. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/relay_intervention_identifiability_lean">Lean proof and rational replay</a></p>
+      <p>In a frozen Llama experiment, a complete exit cut makes the outputs exactly equal across all 128 paired source swaps. Cutting only the source reads into the final row leaves 19.98 logits of oriented evidence, compared with 20.96 under the original mask. The indirect signal survives in the edited computation. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/two_record_mask_assessment">All seven interventions and exact checks</a></p>
+      <details>
+        <summary>How much would a relay need to remember?</summary>
+        <p>Suppose a prompt puts two distinct codes into two drawers and the later query can ask for either drawer. If the decoder sees the two code names, a single bit tells it how to assign them. If the decoder sees only the query, a complete assignment needs one message state for each ordered pair of distinct names. With four code names, the exact counts are two states with the visible menu and twelve without it. A test with a visible menu can establish the use of an assignment signal. The code identities may reach the decoder separately.</p>
+        <p>For any shared decoder input, connect two worlds when their required outputs differ. Two connected worlds need different message symbols. A coloring of the graph is also sufficient, because the color and decoder input determine one common output. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/prequery_relay_side_information_lean">Lean characterization and exact examples</a></p>
+      </details>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
@@ -273,6 +279,7 @@
       <a href="#alias-ranking">Find the address behind an alias</a>
       <a href="#lexical-roster">Compare code and vocabulary winners</a>
       <a href="#causal-donor">Track a cue across layers</a>
+      <a href="#relay-identifiability">Identify what a relay carries</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

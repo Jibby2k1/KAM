@@ -245,6 +245,16 @@
         <p>Now restrict the scorer to one question at a time. A shared full matrix still reverses all 772 pairs on the original raw scores when constructed using all their labels. Its rank-64 truncation reverses 698. The full matrix keeps both top-five lists complete for 136 strict pairs. Adding support–background constraints produces another matrix that keeps all 772 reversals and completes 293 pairs. Only 501 pairs have at most five gold rows on both sides. To judge whether a model learned anything transferable, train it on separate labels and measure both exclusive ordering and full support against the entire candidate list. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/mashqa_raw_joint_certificate">Exact single-query certificate</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/mashqa_raw_complete_capacity">Joint strict and complete certificate</a></p>
       </details>
     </section>
+    <section id="conditionalqa-transfer">
+      <h2>Can the learned direction transfer to a different corpus?</h2>
+      <p>ConditionalQA provides 401 document pairs with opposed evidence. The directional MASH-QA residual gives 214 strict paired directions. Ordinary training gives 215, and training on swapped labels gives 214. Both matched intervals fall below the prespecified five-point gain. Each scorer ranks one query at a time on the complete original document.</p>
+      <figure>
+        <img src="media/conditionalqa-transfer-geometry.png" loading="lazy" style="width:100%;height:auto" alt="The intervals for both directional transfer effects cluster around zero. A residual constructed with target labels certifies strict raw reversal on all 401 pairs, and completes both top-five lists on 33.">
+        <figcaption>In the exact capacity panel, the constructed residual uses the ConditionalQA target labels. A rank-at-most-64 version certifies all 401 raw reversals, while the best frozen E495 arm gives 32. The full construction delivers complete evidence on both sides in 33 pairs. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/conditionalqa_transfer_geometry">Conventional metrics, intervals, and exact certificates</a></figcaption>
+      </figure>
+      <p>A follow-up keeps all 401 raw reversals and raises joint top-five completion from 33 to 164. It allows each support set to leave room for some background ahead of its weakest item. The complete candidate bank and original tie order determine the final exact check. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/conditionalqa_support_capacity">Evidence delivery with exact support exceptions</a></p>
+      <p>Could the frozen residual work if we simply increased its strength? Write each aligned margin as <var>a</var> + γ<var>b</var>. Its zero is the only place the strict comparison can change. Count all pair intervals exactly with γ ≥ 0. The best possible scale for the directional residual gives 221 paired directions, six ahead of the best fixed comparator. Using a richer direction and changing only its scalar strength are different hypotheses. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/conditionalqa_exact_dose">Exact scalar-dose ceilings</a></p>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
@@ -318,6 +328,7 @@
       <a href="#direction">Precision in a direction</a>
       <a href="#shared-bias">Common key bias</a>
       <a href="#score-fields">Center and direction interventions</a>
+      <a href="#conditionalqa-transfer">Test transfer on ConditionalQA</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

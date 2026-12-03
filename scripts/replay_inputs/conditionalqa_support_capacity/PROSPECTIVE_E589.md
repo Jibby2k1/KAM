@@ -1,0 +1,26 @@
+# E589 · ConditionalQA fixed-panel support delivery capacity
+
+The source is the literal author-training, project-held 401 twins already used in E581 and E583. E583's full raw-endpoint proposal is strictly correct in 401/401, jointly complete at stable top five in 33/401, with 241/401 twins whose separate supports each fit five slots. E583's rank-at-most-64 raw certificate has 8/401 jointly complete, a historical comparison only. E589 asks how many additional complete pairs can a single unrestricted full residual construct on this same roster while retaining every strict raw win and every already complete pair.
+
+## Fixed parents and custody
+
+Authenticate the E583 aggregate SHA-256 `95492dbc8f790e29100b69580fad995abf53dee025bcb9ad20cf2355669c422e`, E583 stage `8bef006653e2b97ad88b5dae8be935e039030be5a343265fefd87a52a277de09`, E581 final grade `7dfdbd16f8ca4f8eecbb862a6117ffc150380022715f047821b52a466724f740`, E581 blind rank `39e92c77bb12bf59cb176fc31b6d24dcc3973b54d5c3066db1474984b4081e53`, E581 stage `e9705d9ff444a83ec85cad1c187d897993b8a12ca719d07920d46764da770be9`, and exact E514 source manifest `a90efc75f06feb8724d91a5042ca65cf0dd77e2f27a0737ba474c94b54dc0547`. Use the E583 source rejoin with original candidate ordinals and exact binary32 E5 coordinates. Verify matched feature custody and completed predictive grade before consuming support labels. No original publisher test data.
+
+Replay the E583 raw endpoint proposal, exact dense/PCG branch, caps and dyadic quantization. Match its full exact certificate field for field. The historical receipt does not commit to a quantized residual matrix. Replay equality is exact at the certificate level, with the newly regenerated matrix separately committed in E589. Stop if the exact certificate does not replay.
+
+## Fixed construction budget
+
+Use E514's full residual objective, stock raw constraints on all 802 endpoints, raw weight 4, ridge 2^-18 anchored to the regenerated exact residual, and the following sequential deterministic proposal schedules. Include all cardinality-eligible twins. In support objectives skip endpoints of width at most five, for which every support is already present. Normalize positive and negative weights equally within each included endpoint and total support weight to one.
+
+1. Frontier. Use all gold candidates and the first eight incumbent-ranked non-gold candidates, or all remaining negatives when fewer. Up to 128 objective calls or 150 seconds.
+2. Slack-aware. For each eligible endpoint, reserve its first (5−gold count) incumbent-ranked non-golds as its fixed exempt ordinals. Use all other non-golds and all gold in the objective. Up to 192 calls or 150 seconds. Start at the finite frontier proposal, else the incumbent. Both objectives anchor on the incumbent.
+
+Use the same E514 L-BFGS settings and finite-best-iterate rule. No predictive score enters an objective or proposal selection. For each proposal, try exact dyadic blends from the incumbent at weights 1, 1/2, 1/4, 1/8, 1/16, and 1/32, in that order. Each phase has one quantized proposal, no extra jitter, retries or tuning. Exact evaluation has a joint 180-second trial clock and a separate 140-second winner replay clock. Keep the incumbent on ties or any bounded partial certification without sufficient winner replay. An outer 900-second, 4 GiB execution limit and two BLAS threads apply. Preserve E583 caps on feature width, candidate occurrences and raw constraints. Optimizer method/status and resource counts remain diagnostic.
+
+## Exact metrics and decision
+
+Strict raw compares each exclusive role to every opposite exclusive role in its own query. Stable complete@5 ranks the entire original bank by descending exact score and ascending original ordinal. It is equivalent to gold count at most five and at most (5−gold count) non-golds stably before the worst gold. All gold strictly above all non-golds is sufficient when gold fits. All gold strictly above non-exempt non-golds with no more than the permitted number of exemptions is also sufficient. Neither is necessary. The objectives optimize surrogate margins, including the frontier with unscanned negatives, and cannot certify delivery.
+
+A trial is eligible for selection only if all 401 raw strict pairs pass and each of the 33 incumbent complete pairs remains complete individually. Use the first exact strict improvement in count as a provisional incumbent and retain only strict improvements from later trials. Replay the selected wire directly from source coordinates. Independently check a stable complete full sort against the blocker calculation and independently compare the aggregate E583 raw/complete fields and exact raw minimum. If no trial survives or certifies an improvement, publish the exact incumbent and bounded no-improvement result. Return aggregate counts of exact complete, raw, joint, strict all-gold domination and retained incumbent delivery, without rows, arrays, keys, ranks or pair identities.
+
+Capacity is known-label offline existence of one constructed matrix, with no generalization, new held prediction, optimizer convergence, minimum rank or capacity upper claim beyond 241 fixed cardinality-eligible twins. The two phases are a bounded search and can miss feasible matrices. Historical E581 and E583 are unchanged.
