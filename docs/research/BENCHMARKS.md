@@ -1482,3 +1482,7 @@ The original decoder's selected write and all 192 task logits agree with native 
 ### Expanded write-dose sensitivity on fresh mirrored families
 
 At **4×** native write norm the head-span projected gradient gives **0.21462 [0.19709, 0.23689] logits** of matched signed odd response, versus **0.01892 [0.00956, 0.03126]** for the radial direction. The gradient response crosses the practical +0.10 floor and scales proportionally between 1× and 4× within the registered margin. The radial 4× interval stays inside ±0.10. [Four-dose receipts and all adjusted decisions](../../scripts/replay_inputs/suffix_dose_response/RESULT.md)
+
+### Coherent-text score-to-write crossover
+
+At the frozen first contextual head in six TinyStories decoders, the controlled anisotropic score clears the KL floor on **667/768** model–story views. **640/768** clear both KL and write floors, and **222/768** clear all three including the terminal-logit floor. The two affine-value controls produce exact terminal equality. [Held role, thresholds, and pooled byte-likelihood measurements](../../scripts/replay_inputs/coherent_text_write_geometry/RESULT.md)

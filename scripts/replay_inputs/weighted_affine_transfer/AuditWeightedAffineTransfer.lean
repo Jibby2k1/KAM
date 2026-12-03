@@ -1,0 +1,21 @@
+import WeightedBank
+import NormalizedDirection
+
+#print axioms KAM.WeightedAffineTransfer.orthogonal_residual_is_contractive
+#print axioms KAM.WeightedAffineTransfer.projection_gap_max_bound
+#print axioms KAM.WeightedAffineTransfer.projection_gap_at_most_one
+#print axioms KAM.WeightedAffineTransfer.same_coefficient_residual
+#print axioms KAM.WeightedAffineTransfer.conditioned_directional_leak
+#print axioms KAM.WeightedAffineTransfer.conditioned_projection_gap
+#print axioms KAM.WeightedAffineTransfer.conditioned_projection_gap_sum
+#print axioms KAM.WeightedAffineTransfer.design_residual_difference
+#print axioms KAM.WeightedAffineTransfer.conditioned_residual_difference
+#print axioms KAM.WeightedAffineTransfer.design_residual_energy_difference
+#print axioms KAM.WeightedAffineTransfer.design_value_transmission_difference
+#print axioms KAM.WeightedAffineTransfer.weighted_affine_design_coordinate
+#print axioms KAM.WeightedAffineTransfer.weighted_row_energy
+#print axioms KAM.WeightedAffineTransfer.weighted_value_on_weighted_row
+#print axioms KAM.WeightedAffineTransfer.weighted_affine_residual_coordinate
+#print axioms KAM.WeightedAffineTransfer.unit_direction_difference_identity
+#print axioms KAM.WeightedAffineTransfer.unit_direction_stability
+#print axioms KAM.WeightedAffineTransfer.normalized_design_residual_difference
