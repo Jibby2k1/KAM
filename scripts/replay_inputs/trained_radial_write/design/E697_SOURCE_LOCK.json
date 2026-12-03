@@ -1,0 +1,62 @@
+{
+  "study": "kam-e697-trained-radial-write-v1",
+  "e695_checkpoint_public_receipt_sha256": "1c710289331733923a7dd9f07bc5d64f18708832659751887331ab6c0d78cde2",
+  "e696_review_sha256": "c3a6b9e701025cfe606795bdf42e350e64014f38305139af96c6c1385b482a37",
+  "frozen_fits": [
+    [791513, "488b29b41d79f79feb3bc7a6388a9060816962699aa9cc95c79309ecc1c6a4aa"],
+    [791543, "559b06e2633f55e86d7bdfec0eacf32161ed0cccf59faa17a62d08bf03413f4a"],
+    [791553, "19cf8438d98f03daebaa4f3588724e7e81f0042ba73b0b4b1a6a8f903942a899"]
+  ],
+  "source_files": {
+    "scripts/run_kam_bitemporal_noise.py": "59cd3a5d97b2c496d2e351de98028813c0764993563a254a4badc2e136e4e9f3",
+    "scripts/run_kam_bitemporal_decoder.py": "800695ec8bdb184359028eba44f217887df3ad3e0f2e3ddcd1a8b3733d0361df",
+    "scripts/run_kam_typed_clock_guard.py": "4e58e0a2cd9707c1b552ccbd9aca4f7886d411b15ed0e266b2949d4b8584a7e5",
+    "scripts/run_kam_temporal_clock_encoding.py": "5add8c6b655238871bc4172d322539aeb1bb85565dfc4fe520c9f7dc4867dceb",
+    "scripts/kam_address_local_clock.py": "eb5788ea9c9a516b516b027e4f9c9ea5c6f684a7a4f00f6494aa230f4b4f4e62",
+    "scripts/benchmark_kam_guarded_fp32_sdpa.py": "6cd3e23e7deb331513c905cd7962a529e394ce05455a95ba59c6965b5488d2ab",
+    "scripts/benchmark_kam_typed_guard_cropping.py": "83e2c7adf1b762b62d260d79aa372c42780364358735788b54a48038085bf6db",
+    "scripts/run_kam_final_row_attention.py": "a6c7d4f1e02122b989aaf97875132a56829218588b4fe0f5692c738c60e3c92e",
+    "scripts/run_kam_temporal_correction_curriculum.py": "96eacefbab06f51045aaad18d5d89669600a768c69b2cb05d258c93d85009ab7",
+    "scripts/run_kam_packed_clock_inference.py": "d73c529443f1e54cf35d6eb00667d86d4cbd64b77c08ab427e4eda760ccc6459",
+    "scripts/kam_archive_projection.py": "f158e6c09bb7979aa8a0f57929dc1a3f93cd75ba8da309ed56c4a9f60b4a586e",
+    "kam/attention.py": "21a5537645ae22ca3a32073ce2a393641e6aee151d159ce9a842608897c1c040",
+    "kam/model.py": "eabc2e48978a491786c2d74b9f54aadd807ba55a1e7e677cd8ad479d0eddaa85"
+  },
+  "historical_seed_rules": {
+    "reserved_interval_inclusive_for_documented_ancestry": [0, 10000000],
+    "fit_or_refit_depths": [16, 48],
+    "fit_scene_offset": 681133,
+    "fit_physical_order_offset": 772709,
+    "fit_example_sampling_offset": 575019,
+    "published_guard_depths": [128, 512, 1024],
+    "published_guard_scene_offset": 127830,
+    "published_guard_order_offset": 121575,
+    "published_guard_future_marker_offset": 110639,
+    "archived_holdout_depths": [16, 48, 128, 512, 1024],
+    "archived_holdout_scene_offset": 761419,
+    "archived_holdout_physical_order_offset": 64013,
+    "other_documented_relatives": [
+      "final-row scene seed+982433+depth and order seed+74166",
+      "temporal-correction scene seed+652051+depth and order seed+245137+depth",
+      "packed-clock scene seed+depth and order seed+depth+1031",
+      "decoder synthetic seed+1724359, order seed+15308, alternate seed+86770, validation seed+398858",
+      "old depth settings are bounded by 1024 in the cited run family"
+    ]
+  },
+  "roles": {
+    "commissioning": {"families": 32, "scene_seed": 69710437, "order_seed": 69710443},
+    "assessment": {"families": 128, "scene_seed": 69720441, "order_seed": 69720457},
+    "fixture": {"families": 8, "scene_seed": 69700401, "order_seed": 69700403}
+  },
+  "depth": 128,
+  "sequence": 257,
+  "input_width": 237,
+  "batch": 16,
+  "profile": "mixed",
+  "world_order": ["original", "winning-fact-payload-plus-71-mod-128"],
+  "label_order": ["entity-0-to-63", "payload-local-0-to-127"],
+  "fixed_context_block_zero_based": 1,
+  "fixed_head_zero_based": 0,
+  "minimum_covisible_positions_including_query": 32,
+  "raw_identical_across_model_and_arms": true
+}
