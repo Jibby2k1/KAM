@@ -14,6 +14,8 @@ A radial score on four keys preserves all dot rankings and ties while requiring 
 
 On shifted 8K 2Wiki, forcing the known evidence address in one late layer and copying its values from full Flash moved the average answer margin slightly. Strict accuracy stayed near 18%, with full Flash at 25.26%. [Oracle address and value swap](ORACLE_ADDRESS_VALUE_PATH.md#matched-hpg-results)
 
+On fresh WikiSQL fact swaps, full Flash followed 77.78% of the short selected-row prompts and 70.83% of the original full tables. Both 8K newline-padded views scored zero under the same strict paired rule. [Flash competence and option-order controls](WIKISQL_GOLD_FLASH.md#gold-evidence-and-the-8k-layout)
+
 ## Recent controlled and cross-domain results
 
 [Relative signed-log clocks](../../reports/nonlinear_retrieval_natural/TEMPORAL_RELATIVE_CLOCK.md) raised independent Dallas revision accuracy from 42.44% to 57.56% and preserved all 3,504 outcomes when publication units were tripled. [Token-matched deeper training](../../reports/nonlinear_retrieval_natural/TEMPORAL_LONG_EXPOSURE.md) reduced deep correction accuracy, with partial recovery by delaying long examples.
