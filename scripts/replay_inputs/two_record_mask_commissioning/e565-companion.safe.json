@@ -1,0 +1,140 @@
+{
+  "authenticated_both_raw_scores_before_keys": true,
+  "companion_score_seal_sha256": "90d6c11fed42c0d531e38e002980ac4839c28dd892558c87abe0d4279cc3fa84",
+  "factual_aggregate_sha256": "7f523895a3b334382d1d88d9bb88f8ccd8a0b9032041d579a05e31274678512b",
+  "factual_score_seal_sha256": "55b0fd801b2cdf6952a1bc50700ec4927a59069b513a7f7f877fcf26c63bb16e",
+  "held_or_native_opened": false,
+  "historical_decision_replayed_exactly": true,
+  "new_confirmatory_threshold": null,
+  "one_query_token_and_complementary_truth_worlds": 128,
+  "pack_sha256": "8b7730ec06019d26702712f039ff86a89ce5f33e7ffb2430a53014d6b525bbf3",
+  "protocol_sha256": "479fbb36e49ee956850f7dcbb13d9f89f2fd0dc7f51aa77aabd0aaec07e24a1f",
+  "stage_sha256": "41bbaf8361de1e7c7f2de106bb757d6c9993c58e130d248ea06f382688ec64a8",
+  "statistics": {
+    "families": 64,
+    "probability_and_unrestricted_descriptive": {
+      "factual": {
+        "per_world": [
+          {
+            "mean_conditional_two_code_nll": 0.0005687149238805811,
+            "mean_full_nll": 6.259512938357599,
+            "mean_two_code_roster_mass": 0.003003563339506109,
+            "unrestricted_exact": 0
+          },
+          {
+            "mean_conditional_two_code_nll": 0.0007665928390865329,
+            "mean_full_nll": 6.14473101538371,
+            "mean_two_code_roster_mass": 0.0036006522564093184,
+            "unrestricted_exact": 0
+          }
+        ],
+        "unrestricted_both_exact": 0
+      },
+      "unrestricted_both_queries_both_worlds": 0,
+      "wrong-drawer": {
+        "per_world": [
+          {
+            "mean_conditional_two_code_nll": 0.0006933115529939582,
+            "mean_full_nll": 6.037209944681717,
+            "mean_two_code_roster_mass": 0.0042008346131115855,
+            "unrestricted_exact": 0
+          },
+          {
+            "mean_conditional_two_code_nll": 0.0006050058522962254,
+            "mean_full_nll": 6.252384028517755,
+            "mean_two_code_roster_mass": 0.0033763531704785223,
+            "unrestricted_exact": 0
+          }
+        ],
+        "unrestricted_both_exact": 0
+      }
+    },
+    "strict_candidate": {
+      "all_four_by_balance_cell_of_eight": {
+        "000": 8,
+        "001": 8,
+        "010": 8,
+        "011": 8,
+        "100": 8,
+        "101": 8,
+        "110": 8,
+        "111": 8
+      },
+      "both_queries_both_worlds": 64,
+      "companion_both_worlds": 64,
+      "companion_only_family_success": 0,
+      "each_panel_world_ties": {
+        "factual": [
+          0,
+          0
+        ],
+        "wrong-drawer": [
+          0,
+          0
+        ]
+      },
+      "factual_both_worlds": 64,
+      "factual_only_family_success": 0,
+      "family_minimum_margin_logits": {
+        "max": 9.5625,
+        "mean": 7.171875,
+        "median": 7.46875,
+        "min": 3.625
+      },
+      "neither_query_family_success": 0,
+      "worlds": [
+        {
+          "aligned_query_contrast_logits": {
+            "max": 24.03125,
+            "mean": 19.12109375,
+            "median": 19.515625,
+            "min": 11.8125
+          },
+          "correct_reversal": 64,
+          "factual_margin_logits": {
+            "max": 12.5,
+            "mean": 9.662109375,
+            "median": 10.09375,
+            "min": 4.25
+          },
+          "tie_in_at_least_one": 0,
+          "unchanged_winner": 0,
+          "world": 0,
+          "wrong_drawer_margin_logits": {
+            "max": 13.5625,
+            "mean": 9.458984375,
+            "median": 9.71875,
+            "min": 4.0625
+          },
+          "wrong_reversal": 0
+        },
+        {
+          "aligned_query_contrast_logits": {
+            "max": 25.796875,
+            "mean": 19.37890625,
+            "median": 19.265625,
+            "min": 12.75
+          },
+          "correct_reversal": 64,
+          "factual_margin_logits": {
+            "max": 14.140625,
+            "mean": 9.548095703125,
+            "median": 10.15625,
+            "min": 3.6875
+          },
+          "tie_in_at_least_one": 0,
+          "unchanged_winner": 0,
+          "world": 1,
+          "wrong_drawer_margin_logits": {
+            "max": 12.6875,
+            "mean": 9.830810546875,
+            "median": 10.0,
+            "min": 3.625
+          },
+          "wrong_reversal": 0
+        }
+      ]
+    }
+  },
+  "study": "kam-e565-two-record-wrong-drawer-v1"
+}

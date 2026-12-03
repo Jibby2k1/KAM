@@ -1,0 +1,7 @@
+# ConditionalQA project-held original author training
+
+The exact publisher training source contains 2,338 questions on 436 documents. After excluding the entire original development footprint and following the prespecified document and scenario links, 422 conservative source components remain. Exactly **401** have a strict same-document pair with opposing original evidence, and **374** have at least two exclusive prose elements on both sides. The source census meets both frozen floors of 200 and 60. Among the strong winners, 300 have nonadjacent evidence on both sides and 135 span different sections on both sides.
+
+All 59 original development documents and 285 development questions stay outside the held role. There were zero raw or exact/derived scenario links directly across roles in this release. The official test question file was unopened. The evidence annotations were ambiguous in 169 original training entries. The author’s scenario-edit lineage and exact historical ShARC overlap remain unresolved, and the graph does not establish checkpoint pretraining independence.
+
+The [blind materializer](../conditionalqa_blind_materialization/README.md) retained all 401 pairs, 802 endpoints and 81,558 original candidate occurrences with fixed ordinals. Development support uses a [separate 49-pair role](../conditionalqa_dev_materialization/README.md). These are source and custody measurements. [Exact census](project-held-source.safe.json) · [Source and replay](README.md) · [Publisher terms and attribution](https://haitian-sun.github.io/conditionalqa/)

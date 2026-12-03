@@ -1,0 +1,16 @@
+import FractionalRidgeTangent
+import FractionalQuotaCertificate
+
+#print axioms KAM.FractionalRidgeTangent.precision_symmetric
+#print axioms KAM.FractionalRidgeTangent.precision_quad
+#print axioms KAM.FractionalRidgeTangent.nonnegative_design_precision
+#print axioms KAM.FractionalRidgeTangent.total_trial_affine
+#print axioms KAM.FractionalRidgeTangent.residual_trial_gap
+#print axioms KAM.FractionalRidgeTangent.arbitrary_trial_gain_upper
+#print axioms KAM.FractionalRidgeTangent.exact_tangent_upper
+#print axioms KAM.FractionalQuotaCertificate.fractional_top_quota_upper
+#print axioms KAM.FractionalQuotaCertificate.fractional_top_quota_attained
+#print axioms KAM.FractionalQuotaCertificate.fractional_global_gain_upper
+#print axioms KAM.FractionalQuotaCertificate.certificate_gap_decomposition
+#print axioms KAM.FractionalQuotaCertificate.exact_solve_ceiling_is_tangent
+#print axioms KAM.FractionalQuotaCertificate.zero_gap_gives_global_fractional_optimum

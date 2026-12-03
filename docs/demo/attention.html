@@ -172,6 +172,26 @@
       </div>
       <p>Each allowed read can carry information from an earlier layer. When no allowed path connects the changed input to the final row, the exact final value stays fixed. One remaining path can carry the value in this example. A particular learned model can also ignore or cancel a reachable path. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/layerwise_causal_support_lean">Lean reachability and uniform attention witness</a></p>
     </section>
+    <section id="relay-identifiability">
+      <h2>Does a surviving relay explain the original prediction?</h2>
+      <p>Two circuits can make the same predictions under all seven attention masks and still use the relay differently under the original mask. Start with a source value <var>s</var> = 1. Let <var>u</var> be the direct source signal, <var>v</var> the relay signal and <var>h</var> a marker carried by the source. Use the single readout 3<var>v</var> + 15<var>θh</var>(<var>u</var> − <var>v</var>).</p>
+      <p>The interaction term vanishes for the original mask and the four shams because the two signal coordinates agree. It also vanishes for both active cuts because the source marker cannot reach the final row. Every observed mask score stays fixed as θ changes.</p>
+      <div class="lab" id="relay-identifiability-lab" hidden>
+        <label class="control" for="relay-theta">Interaction strength θ <output id="relay-theta-value" for="relay-theta">0</output>
+          <input type="range" id="relay-theta" min="0" max="2" step=".25" value="0"></label>
+        <table>
+          <caption>Scores across the seven mask settings</caption>
+          <thead><tr><th scope="col">Original mask</th><th scope="col">Full source cut</th><th scope="col">Direct source cut</th><th scope="col">Each of four shams</th></tr></thead>
+          <tbody><tr><td>3/5</td><td>0</td><td>3/4</td><td>3/4</td></tr></tbody>
+        </table>
+        <p class="choice" id="relay-content-effect" role="status">Keeping the original mask and zeroing the relay lowers the score by 0.60.</p>
+      </div>
+      <details>
+        <summary>Work out the original-mask content intervention</summary>
+        <p>Five live equal-logit keys give each row weight 1/5 at the sink. Keep the source and its marker fixed at <var>u</var> = <var>h</var> = 1/5 and change the value at the relay from 1 to <var>r</var>, giving <var>v</var> = <var>r</var>/5. Substitution gives the score 3[<var>θ</var> + (1 − <var>θ</var>)<var>r</var>]/5. With <var>r</var> = 0 the drop is 3(1 − <var>θ</var>)/5. It is positive at θ = 0, zero at θ = 1 and negative at θ = 2.</p>
+      </details>
+      <p>The direct cut leaves effective indirect dependence in the edited circuit. Identifying what a relay contributes under the original mask requires a different intervention, such as changing its content while preserving the read mask. This exact example concerns a two-layer mathematical circuit. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/relay_intervention_identifiability_lean">Lean proof and rational replay</a></p>
+    </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
       <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>

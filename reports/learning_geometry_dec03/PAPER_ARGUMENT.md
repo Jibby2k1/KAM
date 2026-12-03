@@ -143,3 +143,12 @@ Greedy constrained decoding first recovers legal responses but abstains on 639 o
 A submission-level result needs a direct basic question with defensible benchmarks, documented negative evidence, independent units, and one meaningful improvement or a stable general failure prediction. The [ICML 2027 call](https://icml.cc/Conferences/2027/CallForPapers) gives the submission rules and timeline.
 
 System measurements and exact numerical checks for computing the training objective stay available in the scorecard. [Grouped FP64 objective and full solver](../../scripts/replay_inputs/retrieval_ragged_fp64_throughput/README.md)
+
+
+## A falsifiable mechanism and its limit
+
+The two-record swap controls inventory and drawer identity. The companion changes the requested drawer with each record context fixed. Both results qualify the restricted preference in the untouched model. Independent commissioning verifies the same endpoint under the exact physical calculation. Full source isolation is graphically sufficient for equality and was verified on the technical families. A surviving oriented margin after the direct cut tests effective indirect dependence in the edited computation. The nonidentifiability theorem prevents extrapolating its measured size to the source's contribution through a chosen relay under the original mask. [Matched model controls](../../scripts/replay_inputs/two_record_mask_commissioning/README.md) · [Exact counterexample and derivation](../../scripts/replay_inputs/relay_intervention_identifiability_lean/README.md)
+
+## Independent transfer and what the model could express
+
+The 401-pair ConditionalQA project-held source uses separate government-policy documents and independently authored questions, with distinct support inventories from MASH-QA. Its complete-bank ranker comparison uses frozen MASH residuals and a separate 49-pair lexical calibration role. A later common matrix built using the target labels answers a capacity question for the same feature space. Evidence of an architectural advantage would still require an inference-time strategy that learns and transfers the relevant field. [Source boundaries](../../scripts/replay_inputs/conditionalqa_project_held_source/RESULT.md) · [Blind carrier](../../scripts/replay_inputs/conditionalqa_blind_materialization/README.md)

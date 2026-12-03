@@ -368,6 +368,29 @@ function initCausalPaths(lab) {
   lab.hidden = false;
 }
 
+function initRelayIdentifiability(lab) {
+  const slider = lab.querySelector('#relay-theta');
+  const value = lab.querySelector('#relay-theta-value');
+  const result = lab.querySelector('#relay-content-effect');
+
+  function render() {
+    const theta = Number(slider.value);
+    const reduction = 0.6 * (1 - theta);
+    value.value = theta.toString();
+    slider.setAttribute('aria-valuetext', value.value);
+    if (reduction === 0) {
+      result.textContent = 'Keeping the original mask and zeroing the relay leaves the score unchanged.';
+      return;
+    }
+    const verb = reduction > 0 ? 'lowers' : 'raises';
+    result.textContent = `Keeping the original mask and zeroing the relay ${verb} the score by ${Math.abs(reduction).toFixed(2)}.`;
+  }
+
+  slider.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
 function initSupports(context) {
   function render() {
     const delta = Number(context.value);
@@ -806,6 +829,8 @@ const lexicalRoster = document.getElementById('lexical-roster-lab');
 if (lexicalRoster) initLexicalRoster(lexicalRoster);
 const causalPaths = document.getElementById('causal-paths-lab');
 if (causalPaths) initCausalPaths(causalPaths);
+const relayIdentifiability = document.getElementById('relay-identifiability-lab');
+if (relayIdentifiability) initRelayIdentifiability(relayIdentifiability);
 const context = document.getElementById('context-delta');
 if (context) initSupports(context);
 const cohort = document.getElementById('cohort');

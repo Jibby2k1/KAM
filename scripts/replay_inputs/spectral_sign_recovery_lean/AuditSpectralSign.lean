@@ -1,0 +1,12 @@
+import SpectralSignRecovery
+import FourOffsetWitness
+
+#print axioms KAM.SpectralSignRecovery.abs_preserves_squared_norm
+#print axioms KAM.SpectralSignRecovery.nonnegative_energy_abs
+#print axioms KAM.SpectralSignRecovery.mixed_sign_strictly_improves
+#print axioms KAM.SpectralSignRecovery.maximizer_has_weakly_common_sign
+#print axioms KAM.SpectralSignRecovery.nonnegative_eigenstate_strictly_positive
+#print axioms KAM.SpectralSignRecovery.maximizing_eigenstate_has_strict_common_sign
+#print axioms KAM.SpectralSignRecovery.right_orientation_from_positive_column
+#print axioms KAM.FourOffsetWitness.all_left_gram_cubes_strict
+#print axioms KAM.FourOffsetWitness.all_right_gram_cubes_strict
