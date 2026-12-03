@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
+  <title>KAM results in plain English</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="labs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<div class="book">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-heading">
+      <div><a class="brand" href="./">Kernel Adaptive Memory</a><p>Raul Valle</p></div>
+      <button id="course-menu" type="button" aria-controls="course-navigation" aria-expanded="false" hidden>Contents</button>
+    </div>
+    <div id="course-navigation">
+      <nav aria-label="Chapters">
+        <strong>Course contents</strong>
+        <ol>
+          <li><a href="./">Start here</a></li>
+          <li><a href="attention.html">1. Attention as a weighted average</a></li>
+          <li><a href="radial.html">2. Learning a distance</a></li>
+          <li><a href="supports.html">3. Reading a persistent memory</a></li>
+          <li><a href="revision.html">4. Looking up a revision</a></li>
+          <li><a href="evidence.html">5. Reading the experiments</a></li>
+          <li><a href="retrieval-geometry.html">6. Learning the geometry of retrieval</a></li>
+          <li><a href="results.html" aria-current="page">7. KAM results in plain English</a></li>
+        </ol>
+      </nav>
+      <div class="sidebar-links">
+        <a href="https://www.raulv.dev/projects/kernel-adaptive-memory.html">Research project</a>
+        <a href="https://github.com/Jibby2k1/KAM">Source on GitHub</a>
+        <a href="https://www.raulv.dev/">Raul Valle’s home page</a>
+      </div>
+      <label class="theme">Theme
+        <select id="theme">
+          <option value="auto">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header id="summary">
+      <h1>KAM results in plain English</h1>
+      <p class="lead">KAM gives attention a different way to decide how much to read from each piece of context. We can prove that this changes what a head is capable of passing to the next layer. On benchmarks, the effect depends on the task.</p>
+    </header>
+
+    <section id="tradeoffs" aria-labelledby="tradeoffs-title">
+      <h2 id="tradeoffs-title">Pros and cons</h2>
+      <div class="result-tradeoffs">
+        <div class="result-tradeoff">
+          <h3>Where KAM helps</h3>
+          <ul>
+            <li><strong>A more flexible read.</strong> With the stored keys and values fixed, KAM can give the next layer a mixture that ordinary dot attention cannot produce under the stated conditions. A version of that gap survived small changes to keys, values, and output mixing on 12 measured Llama head banks. <a href="radial.html#write-gap-stability">Worked proof and Llama check</a></li>
+            <li><strong>A gain on one real reading task.</strong> On 1,688 ROPES development questions, exact answer match was 54.78% for KAM, 46.54% for matched dot attention, and 34.95% for untouched Llama. The estimated KAM advantage over dot was 8.23 points, with a paired range of 0.44 to 16.43 points. <a href="evidence.html#ropes-paired-scores">ROPES study</a></li>
+          </ul>
+        </div>
+        <div class="result-tradeoff">
+          <h3>Where KAM falls short</h3>
+          <ul>
+            <li><strong>Gains vary by task.</strong> KAM leads the matched dot model on MMLU and trails it on GPQA Diamond in this Llama comparison. HumanEval and MATH-500 still have enough uncertainty to leave the ordering open. <a href="#matched-benchmarks">Matched scores</a></li>
+            <li><strong>Answer gains can be small.</strong> On held MuSiQue, a one-head fit of KAM's extra scoring feature fell short of the study's threshold for better answer predictions. In a separate trial, each of four attention settings found both supporting passages in 7 of 192 views. All four had zero exact-match short answers, limiting what this setup can show about a stronger reader. <a href="https://github.com/Jibby2k1/KAM/blob/main/reports/learning_geometry_dec03/HANDOFF.md#independent-llama-replication">Held MuSiQue results</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
+      <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
+      <p>These three columns share the same Llama 3 8B Instruct base. Untouched Llama has no added adapter. KAM and dot attention each add a small trainable component with the same parameter count and training data. Their scores are averages over three matched training seeds.</p>
+      <table class="score-table result-scores">
+        <caption>Selected tests on the matched Llama base. Higher is better.</caption>
+        <thead>
+          <tr><th scope="col">Benchmark</th><th scope="col">Untouched</th><th scope="col">KAM</th><th scope="col">Dot</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">HumanEval <small>code passes tests</small></th><td>47.56%</td><td>52.03%</td><td>50.00%</td></tr>
+          <tr><th scope="row">MBPP <small>code passes tests</small></th><td>49.20%</td><td>48.33%</td><td>48.93%</td></tr>
+          <tr><th scope="row">GPQA Diamond <small>graduate science</small></th><td>29.80%</td><td>27.95%</td><td>30.81%</td></tr>
+          <tr><th scope="row">MMLU <small>broad knowledge</small></th><td>61.19%</td><td>61.40%</td><td>60.57%</td></tr>
+          <tr><th scope="row">GSM8K <small>grade-school math</small></th><td>62.55%</td><td>73.36%</td><td>71.49%</td></tr>
+          <tr><th scope="row">MATH-500 <small>competition math</small></th><td>29.40%</td><td>27.67%</td><td>28.13%</td></tr>
+        </tbody>
+      </table>
+      <p>HumanEval, MBPP, and MATH-500 leave room for either fitted model to lead. The GSM8K scores depend on how the prompt asks for the final answer. On MATH-500 with the smaller SmolLM2 base, KAM scores 23.53% and both dot and untouched SmolLM2 score 22.80%. The measured difference is small enough to leave the ordering open there too. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#matched-llama-3-benchmark-results">Full benchmark scorecard</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FULL_MATH500.md#results">Llama and SmolLM2 math comparison</a></p>
+      <p>Long-text prediction is mixed too. KAM had slightly lower perplexity on government reports, and dot attention had lower perplexity on WikiText. Lower perplexity means the model gives more probability to the text that actually follows. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GOVREPORT_PERPLEXITY.md#complete-200-report-results">GovReport</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results">WikiText</a></p>
+    </section>
+
+    <section id="same-order" aria-labelledby="same-order-title">
+      <h2 id="same-order-title">Same ranking, different read</h2>
+      <p>Imagine two passages that contribute the numbers 1 and 0. The first ranks higher in both reads. Giving it less weight still changes the information sent onward.</p>
+      <div class="equation" aria-label="Two weighted reads with the same ranking">
+        <span>75% × 1 + 25% × 0 = <strong>0.75</strong></span>
+        <span>55% × 1 + 45% × 0 = <strong>0.55</strong></span>
+      </div>
+      <p>This two-passage example explains why weights matter. In the checked four-key example, the radial score preserves the entire ranking while reaching a read that no dot query on those same keys can reach. A better answer still depends on whether later layers use that difference to support the right prediction. <a href="radial.html#functional-reach">Four-key derivation and interactive examples</a></p>
+    </section>
+
+    <section id="takeaway" aria-labelledby="takeaway-title">
+      <h2 id="takeaway-title">What the evidence supports</h2>
+      <p>The strongest paper claim is about <strong>what an attention head can express with its memory held fixed</strong>. The results trace that extra flexibility through real model computations. On broad benchmarks, the case for replacing dot attention rests on showing repeatable gains on the intended task. <a href="https://github.com/Jibby2k1/KAM/blob/main/reports/learning_geometry_dec03/MANUSCRIPT.md">Research manuscript</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/reports/learning_geometry_dec03/llama-geometry-milestone.pdf">Geometry and held-gain figure</a></p>
+    </section>
+
+    <footer>
+      <nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="retrieval-geometry.html">Learning the geometry of retrieval</a></nav>
+    </footer>
+  </main>
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#tradeoffs">Pros and cons</a>
+      <a href="#matched-benchmarks">Matched benchmarks</a>
+      <a href="#same-order">Same ranking, different read</a>
+      <a href="#takeaway">What the evidence supports</a>
+    </nav>
+  </aside>
+</div>
+</body>
+</html>

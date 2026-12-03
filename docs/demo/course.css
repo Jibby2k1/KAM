@@ -72,6 +72,16 @@ section { border-top: 1px solid var(--line); margin-top: 2.65rem; padding-top: 1
 .score-table caption { text-align: left; color: var(--muted); margin-bottom: .4rem; }
 .score-table th, .score-table td { text-align: right; padding: .5rem .35rem; border-bottom: 1px solid var(--line); }
 .score-table th:first-child { text-align: left; }
+.result-tradeoffs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.result-tradeoff { padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .35rem; }
+.result-tradeoff h3 { margin-top: 0; }
+.result-tradeoff ul { margin: .7rem 0 0; padding-left: 1.15rem; }
+.result-tradeoff li + li { margin-top: .85rem; }
+.result-scores small { display: block; font-weight: normal; color: var(--muted); }
 .risk-meter { width: clamp(4rem, 18vw, 10rem); }
 .callout h2 { font-size: 1rem; margin: 0; }
 .callout ul { margin: .45rem 0 0; padding-left: 1.2rem; }
