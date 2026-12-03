@@ -1,0 +1,331 @@
+{
+  "adapter_sha256_by_seed": {
+    "731201": "b77731adf8af396e224e9ea54d04a17210d9cc9e9ad22ffdf431ff255db5ff16",
+    "731211": "769708984aa8ae1254383f9980c2abf12c7553ef0752cadb27d6025da8d5f091",
+    "731221": "9304721ba330aa5b91d65abdede8da76bd63080a8f922c2acf7b95fb1acae984"
+  },
+  "arm_by_seed": {
+    "dense_value_oracle": [
+      {
+        "binary_nll": 0.9673434629384482,
+        "both_orders_correct": 0.2578125,
+        "signed_margin": -0.018310546875
+      },
+      {
+        "binary_nll": 0.9181730178113809,
+        "both_orders_correct": 0.1875,
+        "signed_margin": 0.4091796875
+      },
+      {
+        "binary_nll": 0.775131307151284,
+        "both_orders_correct": 0.09375,
+        "signed_margin": -0.076416015625
+      }
+    ],
+    "dense_value_sham_same_route": [
+      {
+        "binary_nll": 0.9665608526792542,
+        "both_orders_correct": 0.2578125,
+        "signed_margin": -0.0184326171875
+      },
+      {
+        "binary_nll": 0.922275118686313,
+        "both_orders_correct": 0.1875,
+        "signed_margin": 0.40185546875
+      },
+      {
+        "binary_nll": 0.7772858934964304,
+        "both_orders_correct": 0.109375,
+        "signed_margin": -0.07958984375
+      }
+    ],
+    "flash": [
+      {
+        "binary_nll": 0.8914559330372982,
+        "both_orders_correct": 0.2734375,
+        "signed_margin": 0.1318359375
+      },
+      {
+        "binary_nll": 0.5939561460094674,
+        "both_orders_correct": 0.46875,
+        "signed_margin": 0.84033203125
+      },
+      {
+        "binary_nll": 0.7436061754112163,
+        "both_orders_correct": 0.015625,
+        "signed_margin": -0.011474609375
+      }
+    ],
+    "oracle": [
+      {
+        "binary_nll": 0.9670099764779707,
+        "both_orders_correct": 0.25,
+        "signed_margin": -0.0189208984375
+      },
+      {
+        "binary_nll": 0.9220750219568405,
+        "both_orders_correct": 0.1875,
+        "signed_margin": 0.400634765625
+      },
+      {
+        "binary_nll": 0.7770981029062718,
+        "both_orders_correct": 0.1015625,
+        "signed_margin": -0.079345703125
+      }
+    ],
+    "protected": [
+      {
+        "binary_nll": 0.9653740675529823,
+        "both_orders_correct": 0.2578125,
+        "signed_margin": -0.01904296875
+      },
+      {
+        "binary_nll": 0.9248298506983358,
+        "both_orders_correct": 0.1953125,
+        "signed_margin": 0.39990234375
+      },
+      {
+        "binary_nll": 0.7762913373600783,
+        "both_orders_correct": 0.09375,
+        "signed_margin": -0.075927734375
+      }
+    ],
+    "sham": [
+      {
+        "binary_nll": 0.9673933456747228,
+        "both_orders_correct": 0.2578125,
+        "signed_margin": -0.0189208984375
+      },
+      {
+        "binary_nll": 0.9183215497077852,
+        "both_orders_correct": 0.1953125,
+        "signed_margin": 0.40625
+      },
+      {
+        "binary_nll": 0.7778619556086841,
+        "both_orders_correct": 0.078125,
+        "signed_margin": -0.08056640625
+      }
+    ]
+  },
+  "arm_means": {
+    "dense_value_oracle": {
+      "binary_nll": 0.8868825959670387,
+      "both_orders_correct": 0.1796875,
+      "signed_margin": 0.10481770833333333
+    },
+    "dense_value_sham_same_route": {
+      "binary_nll": 0.8887072882873336,
+      "both_orders_correct": 0.18489583333333334,
+      "signed_margin": 0.10127766927083333
+    },
+    "flash": {
+      "binary_nll": 0.7430060848193268,
+      "both_orders_correct": 0.2526041666666667,
+      "signed_margin": 0.3202311197916667
+    },
+    "oracle": {
+      "binary_nll": 0.8887277004470283,
+      "both_orders_correct": 0.1796875,
+      "signed_margin": 0.10078938802083333
+    },
+    "protected": {
+      "binary_nll": 0.8888317518704655,
+      "both_orders_correct": 0.18229166666666666,
+      "signed_margin": 0.10164388020833333
+    },
+    "sham": {
+      "binary_nll": 0.8878589503303987,
+      "both_orders_correct": 0.17708333333333334,
+      "signed_margin": 0.10225423177083333
+    }
+  },
+  "cohort": "held",
+  "common_families": 128,
+  "common_questions": 128,
+  "contrasts": {
+    "gold_address_over_sham": {
+      "mean": {
+        "binary_nll": 0.0008687501166303589,
+        "both_orders_correct": 0.0026041666666666665,
+        "signed_margin": -0.0014648437499999993
+      },
+      "paired_95_interval": {
+        "binary_nll": [
+          -0.0012329657832768955,
+          0.003078321928175333
+        ],
+        "both_orders_correct": [
+          -0.0078125,
+          0.013020833333333332
+        ],
+        "signed_margin": [
+          -0.005289713541666668,
+          0.0021972656249999996
+        ]
+      },
+      "per_seed_exact_gain": [
+        -0.0078125,
+        -0.0078125,
+        0.0234375
+      ]
+    },
+    "gold_address_over_stock": {
+      "mean": {
+        "binary_nll": -0.00010405142343774708,
+        "both_orders_correct": -0.0026041666666666665,
+        "signed_margin": -0.0008544921875
+      },
+      "paired_95_interval": {
+        "binary_nll": [
+          -0.0032952529419555928,
+          0.0030074061467876565
+        ],
+        "both_orders_correct": [
+          -0.013020833333333332,
+          0.005208333333333333
+        ],
+        "signed_margin": [
+          -0.005696614583333332,
+          0.003987630208333334
+        ]
+      },
+      "per_seed_exact_gain": [
+        -0.0078125,
+        -0.0078125,
+        0.0078125
+      ]
+    },
+    "gold_value_over_oracle_address": {
+      "mean": {
+        "binary_nll": -0.001845104479990062,
+        "both_orders_correct": 0.0,
+        "signed_margin": 0.004028320312499999
+      },
+      "paired_95_interval": {
+        "binary_nll": [
+          -0.003816469600183425,
+          4.2430303648103906e-05
+        ],
+        "both_orders_correct": [
+          -0.0078125,
+          0.0078125
+        ],
+        "signed_margin": [
+          0.0007324218749999996,
+          0.007324218750000002
+        ]
+      },
+      "per_seed_exact_gain": [
+        0.0078125,
+        0.0,
+        -0.0078125
+      ]
+    },
+    "gold_value_over_value_sham": {
+      "mean": {
+        "binary_nll": -0.0018246923202950912,
+        "both_orders_correct": -0.005208333333333333,
+        "signed_margin": 0.0035400390625000004
+      },
+      "paired_95_interval": {
+        "binary_nll": [
+          -0.003839834314854408,
+          0.0001411178576294515
+        ],
+        "both_orders_correct": [
+          -0.015624999999999998,
+          0.005208333333333333
+        ],
+        "signed_margin": [
+          0.0002431233723958336,
+          0.006835937499999997
+        ]
+      },
+      "per_seed_exact_gain": [
+        0.0,
+        0.0,
+        -0.015625
+      ]
+    }
+  },
+  "eligible_by_seed": [
+    128,
+    128,
+    128
+  ],
+  "gate": {
+    "minimum_both_gain": 0.05,
+    "minimum_common_questions": 80,
+    "minimum_flash_both": 0.5,
+    "minimum_positive_seeds": 2,
+    "require_both_contrasts": true
+  },
+  "input_sha256": "53d38a3a3982933ef61d095b17031f1edde5023ead7639f03019b1b406b0249a",
+  "intervals": "20,000 paired source-family resamples with the three measured seeds fixed",
+  "jobs": [
+    "54022981",
+    "54022982",
+    "54022338"
+  ],
+  "layer": 24,
+  "mean_intervention_diagnostics": {
+    "dense_value_oracle": {
+      "changed_head_writes": 53.046875,
+      "gold_hits_before": 13.3125,
+      "gold_insertions": 50.6875,
+      "head_write_delta_l2_max": 0.006544604328341066,
+      "head_write_delta_l2_mean": 0.0008709133256448459,
+      "head_write_delta_linf_max": 0.0027627150217692056,
+      "head_writes_evaluated": 64.0,
+      "matched_foil_insertions": 50.6875,
+      "matched_value_head_rows": 53.567708333333336,
+      "paired_value_blocks": 53.567708333333336,
+      "unmatched_value_head_rows": 10.432291666666666
+    },
+    "dense_value_sham_same_route": {
+      "changed_head_writes": 52.958333333333336,
+      "gold_hits_before": 13.3125,
+      "gold_insertions": 50.6875,
+      "head_write_delta_l2_max": 0.08524606149657832,
+      "head_write_delta_l2_mean": 0.00368420728326609,
+      "head_write_delta_linf_max": 0.022359137733777363,
+      "head_writes_evaluated": 64.0,
+      "matched_foil_insertions": 50.6875,
+      "matched_value_head_rows": 53.567708333333336,
+      "paired_value_blocks": 53.567708333333336,
+      "unmatched_value_head_rows": 10.432291666666666
+    },
+    "oracle": {
+      "changed_head_writes": 50.6875,
+      "gold_hits_before": 13.3125,
+      "gold_insertions": 50.6875,
+      "head_write_delta_l2_max": 0.9969734766058364,
+      "head_write_delta_l2_mean": 0.053101673240688235,
+      "head_write_delta_linf_max": 0.3341773748397827,
+      "head_writes_evaluated": 64.0,
+      "matched_foil_insertions": 50.6875
+    },
+    "sham": {
+      "changed_head_writes": 50.6875,
+      "gold_hits_before": 13.3125,
+      "gold_insertions": 50.6875,
+      "head_write_delta_l2_max": 1.005710776703875,
+      "head_write_delta_l2_mean": 0.05268326356139178,
+      "head_write_delta_linf_max": 0.3337840661406517,
+      "head_writes_evaluated": 64.0,
+      "matched_foil_insertions": 50.6875
+    }
+  },
+  "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "outcomes": "mirrored two-choice accuracy, signed logit margin, and two-option gold NLL",
+  "planned_per_seed": 128,
+  "seeds": [
+    731201,
+    731211,
+    731221
+  ],
+  "seeds_positive_against_both_value_controls": [],
+  "study": "kam-oracle-address-value-path-v1",
+  "value_gate_pass": false
+}

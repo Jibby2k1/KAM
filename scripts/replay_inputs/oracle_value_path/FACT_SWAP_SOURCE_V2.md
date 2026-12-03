@@ -1,0 +1,9 @@
+# Fresh-source recovery with additional witnessed relations
+
+The original source qualification is terminal and remains unchanged. The recovery uses the same pinned 2Wiki publisher-train bytes, same previously assessed 8K development inventory, same three retained cohort commitments, same tokenizer and same eligibility thresholds. This stage scores no model.
+
+First count v1 template families with zero, one, or at least two remaining candidate chains before finding new partners. This count applies the enlarged stage's full prior document inventory and the original family-to-role hash. A surviving chain does not establish that two chains can produce a valid single-fact edit.
+
+The new literal rules add explicit kinship, authorship and production links to the earlier position. Terminal additions include causal death phrases, burial, schooling, employment, awards, explicitly named citizenship, kinship, country, founders and founding dates. Each accepted chain still needs the two native author triples and the exact witnessed phrases in the two annotated support sentences. The counterfactual replaces only the earlier entity with a separately witnessed alternate, keeps both endpoint passages and the original question fixed, and still requires exact equal token widths and a same-answer punctuation sham in source background. The new grammar gives a source-derived counterfactual, with no claim that its changed world is an original publisher item.
+
+The outcome is aggregate eligibility toward 32 train, 12 development and 48 held pairs, with at least two template families per role. A shortfall leaves all usable wire and key files absent. The held roles remain document- and template-disjoint under the stated prior inventories. See [original scope](FACT_SWAP_SOURCE.md) and [literal rules](qualify_fact_swaps_v2.py).

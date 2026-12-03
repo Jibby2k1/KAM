@@ -612,6 +612,8 @@ On **128 questions from 64 disjoint QuALITY articles**, frozen single-forward sl
 
 At fixed 8K shortlist support, moving five points of probability mass to the known bridge instead of an equal-size neighbor group changed the route-trained mean gold margin by **−0.00033 logits** [−0.00846, +0.00781]. The same comparison moved mirrored accuracy **44.79% → 46.88%**, a paired +2.08 points [0.00, +4.69]. Every archived no-edit score and audited route matched exactly. [Matched within-shortlist intervention](GROUPED_READ_MASS.md#matched-hpg-results)
 
+On **128 archived shifted 8K 2Wiki questions across three frozen Llama fits**, strict both-orders accuracy was **18.23%** for protected, **17.97%** with the bridge block supplied, **17.97%** after also copying its Flash values, **18.49%** after a matched background value swap, and **25.26%** with full Flash. The bridge values improved the mean gold margin by **+0.00354 logits [0.00024, 0.00684]** over the background swap. The paired accuracy effect was **−0.52 points [−1.56, +0.52]** and the value-correction criterion failed. [Oracle controls, score definitions, and HPG receipts](ORACLE_ADDRESS_VALUE_PATH.md#matched-hpg-results)
+
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
 
 The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects these experiments to the systems results and formal specifications.

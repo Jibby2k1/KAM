@@ -65,6 +65,7 @@
           <ul>
             <li><strong>Gains vary by task.</strong> KAM leads the matched dot model on MMLU and trails it on GPQA Diamond in this Llama comparison. HumanEval and MATH-500 still have enough uncertainty to leave the ordering open. <a href="#matched-benchmarks">Matched scores</a></li>
             <li><strong>Answer gains can be small.</strong> On held MuSiQue, a one-head fit of KAM's extra scoring feature fell short of the study's threshold for better answer predictions. In a separate trial, each of four attention settings found both supporting passages in 7 of 192 views. All four had zero exact-match short answers, limiting what this setup can show about a stronger reader. <a href="https://github.com/Jibby2k1/KAM/blob/main/reports/learning_geometry_dec03/HANDOFF.md#independent-llama-replication">Held MuSiQue results</a></li>
+            <li><strong>Finding the right block can leave answers unchanged.</strong> On 128 long 2Wiki questions, supplying the right evidence block in one late layer scored 17.97% when both answer orders had to be correct. Copying the block's values from full attention also scored 17.97%. Full attention across the model reached 25.26%. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ORACLE_ADDRESS_VALUE_PATH.md#matched-hpg-results">Oracle address and value-swap study</a></li>
           </ul>
         </div>
       </div>
