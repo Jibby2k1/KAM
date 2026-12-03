@@ -1,0 +1,37 @@
+import FixedKeyAttainability
+import FixedKeyExamples
+
+#print axioms KAM.FixedKeyWrite.vector_write_tilt_derivative
+#print axioms KAM.FixedKeyWrite.covariance_value_centered
+#print axioms KAM.FixedKeyWrite.covariance_tilt_derivative
+#print axioms KAM.FixedKeyWrite.value_center_norm_bound
+#print axioms KAM.FixedKeyWrite.scalar_center_abs_bound
+#print axioms KAM.FixedKeyWrite.third_centered_bound
+#print axioms KAM.FixedKeyWrite.third_dot_bound
+#print axioms KAM.FixedKeyWrite.composed_centered_derivative_id
+#print axioms KAM.FixedKeyWrite.differentiable_recovery_requires_right_inverse
+#print axioms KAM.FixedKeyWrite.residual_lipschitz_from_derivative
+#print axioms KAM.FixedKeyWrite.derivative_bound_from_hessian
+#print axioms KAM.FixedKeyWrite.quadratic_from_derivative
+#print axioms KAM.FixedKeyWrite.step_maps_registered_ball
+#print axioms KAM.FixedKeyWrite.step_is_half_contraction
+#print axioms KAM.FixedKeyWrite.constructive_local_surjectivity
+#print axioms KAM.FixedKeyWrite.bilinear_bound_to_operator
+#print axioms KAM.FixedKeyWrite.local_writes_along_right_inverse
+#print axioms KAM.FixedKeyWrite.softmax_at_exponent_coordinate
+#print axioms KAM.FixedKeyWrite.odd_write_factorization
+#print axioms KAM.FixedKeyWrite.even_write_factorization
+#print axioms KAM.FixedKeyWrite.odd_write_derivative_zero
+#print axioms KAM.FixedKeyWrite.even_write_derivative_zero
+#print axioms KAM.FixedKeyWrite.odd_write_strict_sign
+#print axioms KAM.FixedKeyWrite.even_write_nonnegative
+#print axioms KAM.FixedKeyWrite.even_write_positive_off_origin
+#print axioms KAM.FixedKeyWrite.odd_write_local_two_sided_interval
+#print axioms KAM.FixedKeyWrite.probability_normalized_positive
+#print axioms KAM.FixedKeyWrite.softmax_probability_has_fderiv
+#print axioms KAM.FixedKeyWrite.jacobian_evaluates_covariance
+#print axioms KAM.FixedKeyWrite.fixed_key_write_has_fderiv
+#print axioms KAM.FixedKeyWrite.reanchor_linear_softmax
+#print axioms KAM.FixedKeyWrite.fixed_key_covariance_direction_has_derivative
+#print axioms KAM.FixedKeyWrite.right_jacobian_lipschitz
+#print axioms KAM.FixedKeyWrite.fixed_key_attainable_writes
