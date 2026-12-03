@@ -16,13 +16,12 @@ model=$base/kam_llama3_factorial_v1
 (cd "$work" && sha256sum -c --quiet "$stage/EVALUATOR.sha256")
 export PYTHONPATH="$stage:$work:$model:$model/runtime:$model/repo"
 python -B fixture_even_intervention.py
-python -B -c 'import eval_kam_live_token_factorial, run_even_development'
+args=(--root "$model" --work "$work" --stage "$stage" --archive "$stage/outcomes.json.gz")
 if [[ $mode == canary ]]; then
-    exit 0
+    exec python -B run_even_development.py "${args[@]}" --admit-only
 fi
 [[ $mode == held ]]
 seeds=(731201 731211 731221)
 index=${SLURM_ARRAY_TASK_ID:?Missing array index}
 [[ $index =~ ^[0-2]$ ]]
-exec python -B run_even_development.py --root "$model" \
-    --work "$work" --stage "$stage" --archive "$stage/outcomes.json.gz" --seed "${seeds[index]}"
+exec python -B run_even_development.py "${args[@]}" --seed "${seeds[index]}"

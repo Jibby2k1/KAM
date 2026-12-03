@@ -59,6 +59,28 @@ class Dose:
         return {"observations": self.calls, "coordinates": out}
 
 
+def admitted_weights(work, archive, seed, age, device):
+    import torch
+
+    from kam_adapter_preservation import digest
+
+    tag = f"{seed}-{ARM}"
+    original = archive[f"eval-{tag}"]
+    training = archive[f"train-{tag}"]
+    prior = original["checkpoints"][str(age)]
+    path = work / f"adapter-{tag}-{age}.pt"
+    fit, = [item for item in training["history"] if item["step"] == age]
+    if digest(path) != prior["adapter_sha256"] or fit["adapter_sha256"] != prior["adapter_sha256"]:
+        raise ValueError("checkpoint file differs from the archived fit and score")
+    saved = torch.load(path, map_location=device, weights_only=True)
+    # Training serialized layer tuples as JSON arrays in the public outcomes.
+    actual_identity = json.dumps(saved["identity"], sort_keys=True, allow_nan=False)
+    expected_identity = json.dumps(training["identity"], sort_keys=True, allow_nan=False)
+    if actual_identity != expected_identity or saved["step"] != age:
+        raise ValueError("checkpoint metadata differs from the registered fit")
+    return saved["adapter"], prior
+
+
 def run(args):
     import torch
 
@@ -71,14 +93,19 @@ def run(args):
         raise ValueError("the new diagnostic stage must be owner-only")
     if digest(args.archive) != ARCHIVE_SHA256:
         raise ValueError("historic outcome archive commitment differs")
-    if torch.cuda.get_device_name() != GPU:
-        raise ValueError("native development comparison requires the original RTX PRO 6000")
     with gzip.open(args.archive, "rt") as handle:
         archive = json.load(handle)
+    if args.admit_only:
+        for seed in SEEDS:
+            for age in AGES:
+                admitted_weights(args.work, archive, seed, age, "cpu")
+        print("All six archived checkpoints match both source file pins and serialized metadata", flush=True)
+        return
+    if torch.cuda.get_device_name() != GPU:
+        raise ValueError("native development comparison requires the original RTX PRO 6000")
 
     tag = f"{args.seed}-{ARM}"
     original = archive[f"eval-{tag}"]
-    training = archive[f"train-{tag}"]
     manifest_path, data_path = args.work / "input-manifest.json", args.work / "inputs.json"
     manifest = json.loads(manifest_path.read_text())
     model_id, revision, _ = model_identity(args.root)
@@ -95,15 +122,8 @@ def run(args):
     results = {}
     try:
         for age in AGES:
-            prior = original["checkpoints"][str(age)]
-            path = args.work / f"adapter-{tag}-{age}.pt"
-            fit, = [item for item in training["history"] if item["step"] == age]
-            if digest(path) != prior["adapter_sha256"] or fit["adapter_sha256"] != prior["adapter_sha256"]:
-                raise ValueError("checkpoint file differs from the archived fit and score")
-            saved = torch.load(path, map_location="cuda", weights_only=True)
-            if saved["identity"] != training["identity"] or saved["step"] != age:
-                raise ValueError("checkpoint metadata differs from the registered fit")
-            stack.modules.load_state_dict(saved["adapter"], strict=True)
+            adapter_state, prior = admitted_weights(args.work, archive, args.seed, age, "cuda")
+            stack.modules.load_state_dict(adapter_state, strict=True)
             reference = {key: prior[key] for key in ("pg19", "retrieval")}
             initial = fingerprint(stack.modules.state_dict())
             output = {}
@@ -135,8 +155,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "work", "stage", "archive"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--seed", type=int, choices=SEEDS, required=True)
-    run(parser.parse_args())
+    parser.add_argument("--seed", type=int, choices=SEEDS)
+    parser.add_argument("--admit-only", action="store_true")
+    args = parser.parse_args()
+    if not args.admit_only and args.seed is None:
+        parser.error("--seed is required for native scoring")
+    run(args)
 
 
 if __name__ == "__main__":
