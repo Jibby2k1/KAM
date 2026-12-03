@@ -1,0 +1,5 @@
+# A matched training test for one-query evidence retrieval
+
+The prospective study fixes reference product RMS at 0.016480919 before fitting. It separates a changed objective on the same exclusive evidence, additional annotated support for delivery, and the effect of training coverage under fixed marginals. It includes a cold candidate-role control and a converged unrestricted optimizer requirement. The generated check recovers 32/32 strict and complete pairs with identifying cross exposure, 16/32 with cold labels and 0/32 with diagonal-only exposure. These outcomes exercise the design and do not count as a native fit.
+
+The preregistered native target is a five-point raw-strict gain and a three-point complete-pair gain over ordinary, together with positive corrected comparisons to the cold control. The proposed independent assessment requires 200 strict and 60 strong components. It awaits actual fit admission and an untouched qualifying roster. [Source and generated checks](E616_SOURCE_SAFE.tar.gz) · [Reference energy evidence](../score_reference_energy/RESULT.md) · [Candidate source commissioning](../feverous_evidence_census/RESULT.md)

@@ -1,0 +1,19 @@
+# The block-16 post-query relay in the two-drawer task
+
+The frozen Llama reader sees two drawer records, two visible candidate codes and a request for one drawer. Across paired worlds, the code identities stay present and their drawer assignment reverses. Each family includes both requested drawers. At the input of block 16, a donor interchange replaces a predeclared group of rows with the same rows from the opposite assignment. The readout and source cue rows stay fixed at this block. The same donor writes are tested with all causal reads available and with only the final-row direct cue keys removed at every layer. [Registered comparison](protocol/PARENT_PROSPECTIVE_E600.md)
+
+The outcome is a two-code margin. For each query, sum the correct-minus-rival score over both worlds. The reported interchange effect is half the decrease in that sum under the donor write, averaged across both queries and all families. Each active arm has a block-local and a global-signed sham with matched represented per-row dose. Positive effects indicate movement toward the donor assignment on this constrained comparison.
+
+Commissioning passed all 64 families in the stock readout against the required 48. The independent 128-family assessment then ran all 20 arms. The unedited model reaches 128/128 on all four displayed two-code views under each mask and zero exact unrestricted all-four families. All 512 earlier represented histories match bitwise across masks, and both sham dose checks cover 28,160 row-host writes. The first-eight physical suite checks independent baseline, repeat, native-recording, same-world, earlier-prefix and pristine-reload parity. [Commissioning](receipts/commissioning-grade.safe.json) · [Technical receipt](receipts/assessment-technical.safe.json) · [Assessment](receipts/assessment-grade.safe.json)
+
+| Simultaneous write at input to block 16 | Original mask | Direct cue cut |
+| --- | ---: | ---: |
+| Pre-query rows 23–38 | 0.093 [0.083, 0.104] | 0.096 [0.085, 0.107] |
+| Post-query rows 39–56 | 10.206 [9.926, 10.490] | 15.136 [14.772, 15.507] |
+| Earlier rows 0–56 excluding source cues 12 and 22 | 10.831 [10.539, 11.124] | 16.143 [15.801, 16.485] |
+
+Intervals in the table are paired descriptive 95% intervals in logits. The preregistered whole-group decision also requires a one-logit effect, a positive corrected directional effect for both queries, and positive lower bounds against both shams. All pass in both masks. The two original-mask sham effects are 0.835 and 0.743 logits. The direct-cut increase is **5.312 logits** with a corrected one-sided lower bound of **5.146**. The whole active write obtains all-four donor-following in 1/128 under the original mask and 93/128 after the cut. Its continuous margin effect and complete binary reversal therefore give different views of the same edit.
+
+The post-query group alone produces a substantial effect under both masks. Pre-query group effects are small at the tested depth. These are controlled group-level interchange effects for an unchanged model and a generated task with a visible code menu. Individual sites, interactions among rows, code identity storage and unrestricted production remain open. Group effects can interact, so subtracting the pre- or post-query effect does not allocate a causal share. A separate prospective partition can test six-row blocks and their combinations. [Earlier pre-query nomination](../prequery_relay_nomination/README.md) · [Exact group-interaction example](../distributed_relay_coalitions_lean/README.md)
+
+HiPerGator jobs **53943485** and **53944673** completed on one RTX PRO 6000 each. The registered physical-source manifest was SHA-256 5f47d0287a42ca861b1e608726d7bc2186cb6373d7c8ad2009d5316dfb0861a5. Compact score receipts can be checked independently against the reported decisions. [Commissioning score receipt](receipts/commissioning-score.safe.json) · [Assessment score receipt](receipts/assessment-score.safe.json)

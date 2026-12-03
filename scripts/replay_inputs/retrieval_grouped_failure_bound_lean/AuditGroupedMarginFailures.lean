@@ -1,0 +1,13 @@
+import GroupedMarginFailures
+
+#print axioms KAM.GroupedMarginFailures.mismatch_enclosed
+#print axioms KAM.GroupedMarginFailures.total_lower
+#print axioms KAM.GroupedMarginFailures.selected_sum_le_threshold
+#print axioms KAM.GroupedMarginFailures.threshold_envelope_attains
+#print axioms KAM.GroupedMarginFailures.feasible_weighted_group
+#print axioms KAM.GroupedMarginFailures.positive_group_forces_failure
+#print axioms KAM.GroupedMarginFailures.forced_set_capacity
+#print axioms KAM.GroupedMarginFailures.strictly_more_failures
+#print axioms KAM.GroupedMarginFailures.multiple_trials_force
+#print axioms KAM.GroupedMarginFailures.add_disjoint_obstructions
+#print axioms KAM.GroupedMarginFailures.two_dyad_energy

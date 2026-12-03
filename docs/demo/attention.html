@@ -197,6 +197,13 @@
         <p>Suppose a prompt puts two distinct codes into two drawers and the later query can ask for either drawer. If the decoder sees the two code names, a single bit tells it how to assign them. If the decoder sees only the query, a complete assignment needs one message state for each ordered pair of distinct names. With four code names, the exact counts are two states with the visible menu and twelve without it. A test with a visible menu can establish the use of an assignment signal. The code identities may reach the decoder separately.</p>
         <p>For any shared decoder input, connect two worlds when their required outputs differ. Two connected worlds need different message symbols. A coloring of the graph is also sufficient, because the color and decoder input determine one common output. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/prequery_relay_side_information_lean">Lean characterization and exact examples</a></p>
       </details>
+      <h3 id="grouped-relay">Change several rows without changing the original mask</h3>
+      <p>Keep two drawer codes visible and swap which drawer receives each code. Run both versions of the same request. At the input to block 16, take rows from the world with the opposite assignment and place them in the host. Leave the host's own readout and the two cue rows unchanged. A donor from the opposite world should reduce the margin for the host's correct code. Averaging across the two worlds cancels a fixed preference for one code.</p>
+      <figure>
+        <img src="media/grouped-llama-relay.png" width="1955" height="943" loading="lazy" alt="Pre-query rows have a small donor effect under either mask. Post-query rows give a 10.21 logit shift under the original mask and 15.14 with the direct cue cut. The larger earlier group gives 10.83 and 16.14.">
+        <figcaption>Two sham writes match the represented row displacement. Under the original mask the full group's active shift is 10.83 logits, and the sham shifts are 0.83 and 0.74. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/grouped_llama_relay/RESULT.md">All arms, controls, and paired intervals</a></figcaption>
+      </figure>
+      <p>The post-query rows alone are enough to change the two-code margin substantially in this experiment. An earlier row can look unimportant in isolation while the block containing it has an effect. A separate experiment asks whether one of the post-query bands is sufficient and whether bands interact under the same mask.</p>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
@@ -280,6 +287,7 @@
       <a href="#lexical-roster">Compare code and vocabulary winners</a>
       <a href="#causal-donor">Track a cue across layers</a>
       <a href="#relay-identifiability">Identify what a relay carries</a>
+      <a href="#grouped-relay">Intervene on a group of relay rows</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

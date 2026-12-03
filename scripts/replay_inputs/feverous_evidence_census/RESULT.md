@@ -1,0 +1,5 @@
+# FEVEROUS validation source capacity
+
+The pinned author challenges edition has 7,890 annotated development records. The source screen finds up to **1,313 strict / 578 strong** normalized page groups with at least one complete recorded alternative per endpoint. After excluding all known rival positives, **1,209 / 493** remain. The protocol requires **40 / 12** before inspecting a candidate bank. Of the conservative strong groups, 464 have no recorded singleton alternative and only 40 qualify through solely prose support. The additional capacity comes from the heterogeneous evidence design. [Publisher source and element schema](https://fever.ai/dataset/feverous.html)
+
+The counts use FEVEROUS evidence element IDs. Automatically associated context fields do not create positives. The file has no model predictions or Wikipedia page bodies. The next stage needs exact full-bank reconstruction, stable source text and role independence, especially because the official blind test is unlabeled. The publisher development file supports qualification only. [Frozen procedure](PROSPECTIVE_E622.md) · [Aggregate and input fingerprints](receipts/validation-census.safe.json)
