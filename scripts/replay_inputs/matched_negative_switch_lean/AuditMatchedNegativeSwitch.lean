@@ -1,0 +1,22 @@
+import MatchedNegativeSwitch
+
+#print axioms KAM.MatchedNegativeSwitch.pairing_dyads
+#print axioms KAM.MatchedNegativeSwitch.objective_directional
+#print axioms KAM.MatchedNegativeSwitch.zero_loss
+#print axioms KAM.MatchedNegativeSwitch.rival_marginal
+#print axioms KAM.MatchedNegativeSwitch.matched_responsibility_switch
+#print axioms KAM.MatchedNegativeSwitch.zero_offset_switch
+#print axioms KAM.MatchedNegativeSwitch.two_switch
+#print axioms KAM.MatchedNegativeSwitch.two_switch_rank
+#print axioms KAM.MatchedNegativeSwitch.held_switch_iff
+#print axioms KAM.MatchedNegativeSwitch.anchor_cancellation
+#print axioms KAM.MatchedNegativeSwitch.force_rank_sub_one
+#print axioms KAM.MatchedNegativeSwitch.block_anchor_cancellation
+#print axioms KAM.MatchedNegativeSwitch.force_rank_block_bound
+#print axioms KAM.MatchedNegativeSwitch.unequal_responsibility_coordinate
+#print axioms KAM.MatchedNegativeSwitch.responsibility_derivative
+#print axioms KAM.MatchedNegativeSwitch.responsibility_lipschitz
+#print axioms KAM.MatchedNegativeSwitch.offset_correction_bound
+#print axioms KAM.MatchedNegativeSwitch.opposite_held_gradients
+#print axioms KAM.MatchedNegativeSwitch.unequal_offsets_determinant
+#print axioms KAM.MatchedNegativeSwitch.unequal_offsets_rank_two

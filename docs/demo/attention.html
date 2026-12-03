@@ -236,6 +236,22 @@
         <p>An independently certified Lipschitz bound and a set of known scores place sharp limits on the missing comparison. Even a normalized linear readout can give opposite changes for the same tangent displacement at two destinations. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/dose_direction_response_lean/README.md">Sharp bound and exact normalization example</a></p>
       </details>
     </section>
+    <section id="crossed-recipients">
+      <h2>Apply the same direction to two recipients</h2>
+      <p>A displacement has a source and a destination. Instead of writing the menu displacement only into a menu recipient, apply both the menu and neutral displacements to each of the two recipients. Keep the absolute band and nearly the same represented norm in all four cells.</p>
+      <table class="score-table">
+        <caption>Mean donor shifts in logits on 128 generated families</caption>
+        <thead><tr><th scope="col">Recipient</th><th scope="col">Menu direction</th><th scope="col">Neutral direction</th><th scope="col">Direction difference</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Menu</th><td>0.292</td><td>0.011</td><td>0.281</td></tr>
+          <tr><th scope="row">Neutral</th><td>0.000</td><td>0.006</td><td>−0.005</td></tr>
+        </tbody>
+      </table>
+      <p>Subtract across columns within each row. Their mean is 0.138 logits. Subtract across rows within each column to measure the recipient effect, then average those contrasts to get 0.149. Adding both effects gives the contrast that would be seen by measuring just the two diagonal cells. The menu direction works most clearly in the menu recipient on this tested task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/crossed_recipient_assessment/RESULT.md">Matched dose, uncertainty and replay</a></p>
+      <h3 id="representable-midpoint">What does a half-dose write measure when the midpoint rounds?</h3>
+      <p>Suppose the machine can store 0, 1 and 3. The midpoint of 0 and 3 is 1.5. Taking 1 three quarters of the time and 3 one quarter of the time gives that midpoint exactly in expectation. The average squared change from 1.5 is 0.75. The equal-weight pair 0 and 3 also averages to 1.5 and has squared change 2.25.</p>
+      <p>An affine readout returns the same average under either pair. For the curved readout <var>f</var>(<var>x</var>) = <var>x</var>², the near-midpoint weighted pair gives 3 and the exact nominal midpoint gives 2.25. Linear rounding bias cancels with exact weights. A curved readout can still respond to the jitter around the midpoint, even when the tested ray itself is affine. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/weighted_midpoint_geometry_lean/README.md">Sharp expected-jitter and readout bounds</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/balanced_midpoint_geometry_lean/README.md">Exact BF16 transverse example</a></p>
+    </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
       <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>
@@ -321,6 +337,7 @@
       <a href="#grouped-relay">Intervene on a group of relay rows</a>
       <a href="#localized-relay">Locate the visible-code band</a>
       <a href="#relocated-menu">Move the menu and match dose</a>
+      <a href="#crossed-recipients">Cross the write and recipient</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

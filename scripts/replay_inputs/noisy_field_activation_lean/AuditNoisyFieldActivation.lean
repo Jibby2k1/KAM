@@ -1,0 +1,23 @@
+import NoisyFieldActivation
+
+#print axioms KAM.NoisyFieldActivation.observed_derivative
+#print axioms KAM.NoisyFieldActivation.slot_derivative
+#print axioms KAM.NoisyFieldActivation.multiplicity_at_most_two
+#print axioms KAM.NoisyFieldActivation.floor_from_logits
+#print axioms KAM.NoisyFieldActivation.field_deficit
+#print axioms KAM.NoisyFieldActivation.stationary_field
+#print axioms KAM.NoisyFieldActivation.gain_decomposition
+#print axioms KAM.NoisyFieldActivation.witness_gain
+#print axioms KAM.NoisyFieldActivation.recorded_stationary_of_minima
+#print axioms KAM.NoisyFieldActivation.recorded_objective_perturb_split
+#print axioms KAM.NoisyFieldActivation.recorded_stationary_of_global_minimum
+#print axioms KAM.NoisyFieldActivation.penalty_le_mass
+#print axioms KAM.NoisyFieldActivation.ridge_field_exact_penalty
+#print axioms KAM.NoisyFieldActivation.ridge_field_lower
+#print axioms KAM.NoisyFieldActivation.step_field_lower
+#print axioms KAM.NoisyFieldActivation.held_margin_lower
+#print axioms KAM.NoisyFieldActivation.repeated_alias_penalty_sharp
+#print axioms KAM.NoisyFieldActivation.rare_corruption_reverses
+#print axioms KAM.NoisyFieldActivation.rare_corruption_reverses_held
+#print axioms KAM.NoisyFieldActivation.common_appearance_is_uninformative
+#print axioms KAM.NoisyFieldActivation.arbitrarily_small_corruption_fraction

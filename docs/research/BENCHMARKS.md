@@ -1415,3 +1415,16 @@ The MASH-QA observation replay certifies that selecting 60 score differences fro
 ### SQUALL development source capacity
 
 The pinned author development roster gives **2,246** original question and SQL joins across **336** tables. The structural gate retains **6** candidate components including **2** nonliteral column cases against the required **48/12**. This stops before semantic review and model evaluation. [Source census and exclusion audit](../../scripts/replay_inputs/squall_field_source/RESULT.md)
+
+
+### Cross the donor direction and recipient state
+
+On **128** fresh Llama families, the menu-source advantage at a shared low dose is **0.281 logits** in a menu recipient and **−0.005** in a neutral recipient. The balanced direction effect is **0.138 [0.128, 0.148]** and recipient-state effect **0.149 [0.139, 0.159]**. The adjusted upper limit for the pooled direction is **0.1515**, below the registered one-logit magnitude. Of **14,336** row groups, **14,328** satisfy all positive matching checks and the remainder stay in the denominator with simultaneous no-ops. [All factorial effects and controls](../../scripts/replay_inputs/crossed_recipient_assessment/RESULT.md)
+
+### Resolve the selected score differences in observable units
+
+On the same MASH-QA fit features, the exact product-reference noise amplification of the E651 selected chart lies between **0.126** and **0.6623**. A direct fixed grid with **12 fractional bits** per selected residual contrast gives error at most **0.00062623** in product-reference RMS, or **3.80%** of the registered score dose. This is a fixed-chart recovery certificate for scalar residual observations. [Geometry and all resolutions](../../scripts/replay_inputs/product_chart_resolution/RESULT.md)
+
+### Correct header attachment on IM-TQA development
+
+On **177** original Mandarin development questions, frozen multilingual E5 beats both same-row and same-column rivals on **17 bare / 151 correct / 7 reassigned** cases. BM25 gives **1 / 141 / 1**. Complete@5 on each full bank is **4 / 169 / 42** for E5 and **13 / 167 / 26** for BM25. The equal-table E5 estimate is **+80.63 [65.78, 89.86] pp** for correct versus reassigned, resampling 27 project-defined dependence components. The three banks preserve physical gold cells and candidate counts. Publisher-annotated headings are supplied by the renderer, and this is a development comparison. [Exact checks, all lanes, and controls](../../scripts/replay_inputs/imtqa_header_attachment/RESULT.md)

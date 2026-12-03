@@ -1,0 +1,20 @@
+import SmoothWeightedMidpoint
+
+#print axioms WeightedMidpoint.affine_mean
+#print axioms WeightedMidpoint.scalar_variance_split
+#print axioms WeightedMidpoint.scalar_variance_minimum
+#print axioms WeightedMidpoint.scalar_variance_equality
+#print axioms WeightedMidpoint.coordinate_variance_minimum
+#print axioms WeightedMidpoint.coordinate_variance_equality
+#print axioms WeightedMidpoint.shared_threshold
+#print axioms WeightedMidpoint.bracket_mean_from_marginal
+#print axioms WeightedMidpoint.binary_subset
+#print axioms WeightedMidpoint.binary_common_weights
+#print axioms WeightedMidpoint.distinct_marginals_support
+#print axioms WeightedMidpoint.universal_dyadic_support_lower
+#print axioms WeightedMidpoint.uniform_weight_grid
+#print axioms WeightedMidpoint.quarter_bracket_example
+#print axioms WeightedMidpoint.one_sided_taylor
+#print axioms WeightedMidpoint.weighted_taylor_bound
+#print axioms WeightedMidpoint.weighted_fderiv_bound
+#print axioms WeightedMidpoint.weighted_quadratic_sharp

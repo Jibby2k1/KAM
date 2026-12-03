@@ -1,0 +1,19 @@
+import BalancedMidpoint
+
+#print axioms BalancedMidpoint.affine_balanced_chord
+#print axioms BalancedMidpoint.affine_singleton_chord
+#print axioms BalancedMidpoint.scalar_second_derivative_bound
+#print axioms BalancedMidpoint.scalar_lipschitz_derivative_bound
+#print axioms BalancedMidpoint.chord_difference
+#print axioms BalancedMidpoint.transverse_chord_error
+#print axioms BalancedMidpoint.transverse_chord_error_lipschitz
+#print axioms BalancedMidpoint.transverse_chord_error_fderiv
+#print axioms BalancedMidpoint.complement_geometry
+#print axioms BalancedMidpoint.nominal_sign
+#print axioms BalancedMidpoint.combined_envelope
+#print axioms BalancedMidpoint.weighted_envelope
+#print axioms BalancedMidpoint.sharp_quadratic
+#print axioms BalancedMidpoint.example_balanced_geometry
+#print axioms BalancedMidpoint.example_nominal_ray_affine
+#print axioms BalancedMidpoint.example_transverse_only
+#print axioms BalancedMidpoint.example_affine_singleton_error
