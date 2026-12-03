@@ -18,6 +18,8 @@ On fresh WikiSQL fact swaps, full Flash followed 77.78% of the short selected-ro
 
 On those same pairs, copying the final-query residual after block 25 gained **13.89 points** over an equal-norm same-position sham. Evidence-cell patches tied their controls. The learned value maps retain 90% of their squared strength in 2–5 of 64 directions across the three adapters' four block positions. [Residual interventions and measured geometry](WIKISQL_RESIDUAL_PATCH.md)
 
+The four live-token variants kept changing after the earliest stored checkpoint. Their value maps moved **71.9–73.3%** of the step-64 norm by step 256. Held PG-19 loss rose in all four, and strict HotpotQA recovery fell in three. The SiLU query branch devoted **6.3–7.0%** of its squared response to its nonlinear component on a fixed synthetic probe. [Learning curves from 48 verified checkpoints](LIVE_TOKEN_OPERATOR_TRAJECTORY.md)
+
 ## Recent controlled and cross-domain results
 
 [Relative signed-log clocks](../../reports/nonlinear_retrieval_natural/TEMPORAL_RELATIVE_CLOCK.md) raised independent Dallas revision accuracy from 42.44% to 57.56% and preserved all 3,504 outcomes when publication units were tripled. [Token-matched deeper training](../../reports/nonlinear_retrieval_natural/TEMPORAL_LONG_EXPOSURE.md) reduced deep correction accuracy, with partial recovery by delaying long examples.

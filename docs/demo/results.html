@@ -111,6 +111,20 @@
         <a href="media/wikisql-learned-value-rank.png"><img src="media/wikisql-learned-value-rank.png" width="1728" height="1170" loading="lazy" alt="Four panels show before and after value map strength by number of singular directions. The first two to five directions account for at least 90 percent across the trained maps. The median map displacement is largest at block 8 and smallest at block 32."></a>
         <figcaption>The curves show how much of the learned map’s squared strength the leading directions carry. <a href="media/wikisql-learned-value-rank.pdf">Download the figure</a></figcaption>
       </figure>
+
+      <h3 id="operator-movement">What moved during training?</h3>
+      <p>For each head we compare the same learned map before and after the last training phase. The maps that write values into the model’s state moved about <strong>4.4 times as far</strong> as the maps that score keys in the median comparison. This tells us where the adapter changed most. Whether a small set of those directions actually controls the answer is an intervention question.</p>
+      <figure>
+        <a href="media/wikisql-operator-plane.png"><img src="media/wikisql-operator-plane.png" width="1815" height="1353" loading="lazy" alt="Two panels compare movements of 48 learned score operators and 48 value-to-residual operators. Median displacement relative to each map’s original norm is 0.096 for score maps and 0.420 for value maps."></a>
+        <figcaption>Each line starts at the original map. Horizontal motion follows the original direction and vertical motion moves away from it. Each pair has its own exact two-dimensional view. <a href="media/wikisql-operator-plane.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_CIRCUIT_GEOMETRY.md">Geometry, circuit experiments, and related research</a></figcaption>
+      </figure>
+
+      <h3 id="learning-trajectory">Did the changing maps keep improving the model?</h3>
+      <p>We looked inside 48 saved checkpoints from twelve matched runs. The value maps kept moving from the first saved point to the last. Held-out book prediction got slightly worse in all four variants, and both-order HotpotQA retrieval slipped in three. On a fixed synthetic probe, about 6–7% of the learned SiLU query branch’s squared response came from its nonlinear component.</p>
+      <figure>
+        <a href="media/live-token-operator-trajectory.png"><img src="media/live-token-operator-trajectory.png" width="2288" height="1712" loading="lazy" alt="Four panels show value map movement growing to about 72 percent, the SiLU query branch holding about 6 to 7 percent nonlinear energy on a synthetic probe, increasing book prediction loss, and mixed HotpotQA retrieval changes across four saved steps."></a>
+        <figcaption>The same three paired seeds and four saved training ages appear in each panel. <a href="media/live-token-operator-trajectory.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_TOKEN_OPERATOR_TRAJECTORY.md">Read the checkpoint analysis</a></figcaption>
+      </figure>
     </section>
 
     <section id="same-order" aria-labelledby="same-order-title">

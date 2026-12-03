@@ -24,7 +24,7 @@ We verified identical initialization and batch exposure within seed. Each fit ha
 
 Top-four selection reduced PG-19 NLL by 0.00262 nats/token [−0.00339, −0.00187], averaging across activations. The three seed-level changes were −0.00054, −0.00191 and −0.00541. The implied perplexity reduction was about 0.26%. The corresponding retrieval effect was +0.61 points [−1.48, +2.86]. SiLU changed NLL by +0.00003 [−0.00005, +0.00011] and retrieval by +0.61 points [0.00, +1.30]. The top-four SiLU arm had the highest retrieval mean and led soft linear by +1.22 points [−0.69, +3.30]. All intervals resample evaluation units with training seeds held fixed. The 36 questions that exceeded the 512-token fit length in either order had the same 75.93% mean retrieval score with soft linear, top-four linear and top-four SiLU. [All checkpoints, strata, paired estimates and training times](../../results/general_benchmarks_live_token/summary.json) · [Numeric outcomes](../../results/general_benchmarks_live_token/outcomes.json.gz)
 
-All four arms scored better on both held-out measures at step 64 than at their own step 256. Treat that observation as a diagnostic for validation-based stopping on a new run. Preserve step 256 as the primary result.
+All four arms had lower held-out PG-19 loss at step 64 than at step 256. Three had higher strict HotpotQA retrieval at step 64. Top-four SiLU rose slightly, from 67.71% to 68.06%. These retrospective trajectories motivate testing validation-based stopping on a new run. Step 256 is the original primary result. [Verified checkpoint replay and learning curves](LIVE_TOKEN_OPERATOR_TRAJECTORY.md)
 
 ## ICML decision
 

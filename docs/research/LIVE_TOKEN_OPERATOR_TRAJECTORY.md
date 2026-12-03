@@ -1,0 +1,26 @@
+# What kept changing after the early live-token checkpoint?
+
+The learned value maps continued to move between updates 64 and 256 in all four matched adapter arms. The average endpoint displacement was **71.9–73.3% of the step-64 norm**, depending on the arm. Held-out PG-19 loss was higher at 256 in every arm, and strict HotpotQA retrieval was lower in three. The magnitude of continuing parameter motion therefore gives a different picture from the held scores. [Original matched training and benchmark comparison](LIVE_TOKEN_FACTORIAL.md)
+
+## The four checkpoint ages
+
+![Matched learning curves for value-map movement, nonlinear query energy, PG-19 loss and strict HotpotQA retrieval](../demo/media/live-token-operator-trajectory.png)
+
+Each point averages three paired fits with the same data and order, frozen Llama 3 8B backbone, trainable parameter count and training work. For value movement we average across each fit's four heads in four adapter layers. We compose the head's value input and output maps through the adapter's shared down and up projections in double precision. The horizontal axis spans 262,144 to 1,048,576 training target tokens per fit. All 48 preserved weights matched both the original training and held-evaluation archive commitments. [Methods and study scope](../../scripts/replay_inputs/live_token_operator_trajectory/PROTOCOL.md) · [Aggregate receipt](../../scripts/replay_inputs/live_token_operator_trajectory/trajectory.safe.json)
+
+| Adapter | Value-map movement at 256 | PG-19 NLL at 64 → 256 | HotpotQA strict accuracy at 64 → 256 |
+| --- | ---: | ---: | ---: |
+| Soft linear | 73.28% | 2.61123 → 2.61464 | 69.62% → 66.84% |
+| Soft SiLU | 73.27% | 2.61125 → 2.61468 | 69.79% → 67.71% |
+| Top-four linear | 71.88% | 2.60965 → 2.61203 | 68.92% → 67.71% |
+| Top-four SiLU | 72.08% | 2.60942 → 2.61205 | 67.71% → 68.06% |
+
+At steps 128 and 192 the value-map displacement was already 56.6–57.1% and 68.8–69.8%, respectively. The distance from the earliest checkpoint rose throughout the sampled window in all four arm averages. Four sampled ages and a scheduled learning-rate decay give limited evidence about a longer-run limit. PG-19 covers 24 frozen books. HotpotQA requires the correct endpoint in both answer orders on 192 questions.
+
+## How much nonlinear query structure appeared?
+
+For this bias-free query branch, negating the input exposes an exact decomposition. Half the difference of the two responses is a linear map. Half the sum captures the even component that SiLU can introduce. If the scalar entering SiLU is $a$, these are $a/2$ and $a\tanh(a/2)/2$ before the learned output projection. In a fixed, isotropic probe of the adapter coordinates, the even component contributed **6.3–7.0%** of the branch's squared output across the SiLU arm averages and four checkpoint ages. Its RMS size roughly doubled from 64 to 256 as the branch grew, while its fraction remained in that range.
+
+This probe measures the learned query branch, before it is added to the stock query and scored against keys. Its radius uses the typical step-64 down-map norm and it uses synthetic directions. It leaves the size and importance of the nonlinear contribution on real inputs open. The similar value-map trajectories and small held differences between SiLU and linear show why the next intervention should remove the even component while preserving the same trained odd map, keys, values and prompt. Equal-dose sham edits and a fresh family split can then test whether curvature changes which evidence is used. [Original fixed-seed contrasts and intervals](LIVE_TOKEN_FACTORIAL.md#results-at-the-matched-final-checkpoint)
+
+HPG CPU job **54048556** verifies all 48 checkpoints and completes in 17 seconds. The runner's generated tests compare the factored and dense operator norms and the analytic odd/even components against the actual SiLU implementation. No GPU reservations were needed for this replay. [CPU analysis](../../scripts/replay_inputs/live_token_operator_trajectory/trajectory.py) · [Vector figure](../demo/media/live-token-operator-trajectory.pdf)
