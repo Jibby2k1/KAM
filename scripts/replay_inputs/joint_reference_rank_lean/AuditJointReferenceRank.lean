@@ -1,0 +1,11 @@
+import JointReferenceRank
+open KAM.JointReferenceRank
+#print axioms margin_eq_grid_sum
+#print axioms squared_grid_eq
+#print axioms rank_one_diag_squared_bound
+#print axioms off_sum_squared_bound
+#print axioms rank_one_joint_margin_bound
+#print axioms constant_diagonal_has_zero_off
+#print axioms constant_diagonal_margin_energy
+#print axioms product_grid_bound_and_attainment
+#print axioms exact_joint_rank_gap

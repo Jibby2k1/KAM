@@ -278,6 +278,34 @@
       <h3>What a fixed norm budget rules out</h3>
       <p>Keep the original E5 coordinates and give each required comparison a nonnegative weight. Any residual that makes them all correct must also clear their weighted sum. Completing a square bounds how much correction a residual with a given norm can supply. On the 401 ConditionalQA pairs, the norm required to clear all 13,140 comparisons exceeds 2.95, even when ties are allowed. The largest frozen norm is 1.26. Add a raw margin floor of 0.1 and the necessary norm exceeds 23.21. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditionalqa_minimum_norm/RESULT.md">Weighted norm derivation and bounds</a></p>
       <p>The complete constraint solver places the sign-only minimum between 2.956 and 3.058 to the displayed precision. A raw margin floor of 0.10 requires about 23.635–23.874. The exact upper witnesses use target labels. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditionalqa_buffered_norm/RESULT.md">Verified norm intervals</a></p>
+      <h3 id="joint-rank">Why the pairing of queries and keys changes what rank can do</h3>
+      <p>Imagine four query directions and four directions of key differences. Draw one of each to measure how much a scorer update changes its logits. The rows and columns each have a uniform marginal distribution. One experiment draws them independently. Another visits off-diagonal pairs 257 times as often as matched pairs. Both experiments still visit every pair.</p>
+      <p>Ask how much the update can move a held comparison that adds all 16 entries. With independent sampling, a constant rank-one matrix is optimal. With the coupled sampling, putting one half on each diagonal entry gives squared score energy 1 after dropping the common probability normalizer. Its held margin is 2. A rank-one matrix at the same energy can have squared margin at most 67/64.</p>
+      <details>
+        <summary>Derive the gap from sums of matrix entries</summary>
+        <p>Write the margin as <var>D</var> + <var>O</var>, the sums of diagonal and off-diagonal entries. For a rank-one matrix <var>xy</var><sup>T</sup>, <var>D</var> is the dot product of the two factors. Its square is at most the entire squared matrix norm. The square of <var>O</var> is at most the number of off-diagonal entries times their sum of squares. Coupling makes those entries expensive, so their contribution cannot replace the four diagonal entries.</p>
+        <p>Without a rank limit, weighted Cauchy–Schwarz favors entries proportional to one over their sampling weights. With <var>n</var> directions and off-diagonal weight <var>L</var>, the optimal squared margin at unit energy is <var>n</var> + <var>n</var>(<var>n</var> − 1)/<var>L</var>. The rank-one bound is 1 + <var>n</var>(<var>n</var> − 1)/(<var>L</var> − 1). <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/joint_reference_rank_lean">Lean bounds and a generated two-key-bank replay</a></p>
+      </details>
+      <div class="lab" id="joint-rank-lab" hidden>
+        <label for="joint-rank-width">Directions on each side
+          <select id="joint-rank-width">
+            <option value="2">2</option>
+            <option value="4" selected>4</option>
+            <option value="8">8</option>
+            <option value="16">16</option>
+          </select>
+        </label>
+        <label for="joint-rank-weight">Off-diagonal sampling weight <output id="joint-rank-weight-label" for="joint-rank-weight">257</output></label>
+        <input id="joint-rank-weight" type="range" min="0" max="12" step="1" value="8">
+        <table>
+          <thead><tr><th scope="col">Reference</th><th scope="col">Largest rank-one margin as a share of the unrestricted maximum</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Independent pairs</th><td>100%</td></tr>
+            <tr><th scope="row">Coupled pairs</th><td id="joint-rank-bound">At most 50.9%</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="joint-rank-summary" role="status">With more weight on off-diagonal pairs, a change to several diagonal entries becomes harder to reproduce at rank one.</p>
+      </div>
       <h3>How close is a complete shortlist to losing evidence?</h3>
       <p>Suppose three keys carry probabilities (0.80, 0.15, 0.05) and the second is required in the top two. The cheapest way to bring it to the cutoff is to pool the last two at 0.10 each. The 0.80 key is untouched. The cost is 0.15 log(0.15/0.10) + 0.05 log(0.05/0.10), about 0.026 nats of forward KL.</p>
       <p>For a larger bank, take the strongest <var>k</var> rivals. Lower the required item's probability and raise selected rivals that lie below the same level until the moved mass balances. At the tie, the fixed rule can still retain the required item. A tiny extra shift makes every selected rival strictly higher, approaching the same KL threshold. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/topk_forward_kl_radius_lean">Exact pooling and tie proofs</a></p>
@@ -361,6 +389,7 @@
       <a href="#score-fields">Center and direction interventions</a>
       <a href="#conditionalqa-transfer">Test transfer on ConditionalQA</a>
       <a href="#observable-geometry">Observable score geometry</a>
+      <a href="#joint-rank">Coupling and rank</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

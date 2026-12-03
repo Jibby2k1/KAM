@@ -203,7 +203,18 @@
         <img src="media/grouped-llama-relay.png" width="1955" height="943" loading="lazy" alt="Pre-query rows have a small donor effect under either mask. Post-query rows give a 10.21 logit shift under the original mask and 15.14 with the direct cue cut. The larger earlier group gives 10.83 and 16.14.">
         <figcaption>Two sham writes match the represented row displacement. Under the original mask the full group's active shift is 10.83 logits, and the sham shifts are 0.83 and 0.74. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/grouped_llama_relay/RESULT.md">All arms, controls, and paired intervals</a></figcaption>
       </figure>
-      <p>The post-query rows alone are enough to change the two-code margin substantially in this experiment. An earlier row can look unimportant in isolation while the block containing it has an effect. A separate experiment asks whether one of the post-query bands is sufficient and whether bands interact under the same mask.</p>
+      <p>The post-query rows alone substantially change the two-code margin in this experiment. An earlier row can look unimportant in isolation while the group containing it has an effect.</p>
+      <h3 id="localized-relay">Find which post-query rows carry the effect</h3>
+      <p>In a fresh locker prompt, split the rows before the readout into three equal groups. A contains the query and the lead-in to the menu. B contains the two visible code choices and the turn boundary. C contains the assistant header and answer prefill. Write each group alone, each pair and all three, leaving other rows in the host state.</p>
+      <figure>
+        <img src="media/localized-llama-relay.png" width="1914" height="902" loading="lazy" alt="Swapping the six menu rows shifts the two-code margin 5.40 logits. Swapping the other twelve shifts it 0.14. Swapping all eighteen shifts it 5.71 under the original mask and 12.00 after the direct cue cut.">
+        <figcaption>All single groups and the menu band's complement were tested under the original mask. Error bars give paired descriptive intervals. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/localized_llama_relay/RESULT.md">All writes and adjusted comparisons</a></figcaption>
+      </figure>
+      <details>
+        <summary>Work out what the two localization comparisons measure</summary>
+        <p>All 18 rows give 5.71 logits of shift. The menu group alone gives 5.40, just 0.31 below that. The two other groups together give 0.14. Adding the menu group after those other groups are already changed gives 5.71 − 0.14 = 5.57. Both comparisons place the menu write close to the total in the tested contexts.</p>
+        <p>This identifies a six-row intervention on the model's two-code preference. It leaves open whether the effect follows the code words when they move within the prompt. The full post-query write also grows after the direct cue cut. The separate bands were only written under the original mask.</p>
+      </details>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
@@ -288,6 +299,7 @@
       <a href="#causal-donor">Track a cue across layers</a>
       <a href="#relay-identifiability">Identify what a relay carries</a>
       <a href="#grouped-relay">Intervene on a group of relay rows</a>
+      <a href="#localized-relay">Locate the visible-code band</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

@@ -1,0 +1,12 @@
+import OverlappingGroupCertificates
+
+#print axioms KAM.OverlappingGroupCertificates.weighted_row_sum
+#print axioms KAM.OverlappingGroupCertificates.gap_identity
+#print axioms KAM.OverlappingGroupCertificates.slot_gap_nonnegative
+#print axioms KAM.OverlappingGroupCertificates.fractional_cover_bound
+#print axioms KAM.OverlappingGroupCertificates.overloaded_slots_tight
+#print axioms KAM.OverlappingGroupCertificates.indicator_pairing
+#print axioms KAM.OverlappingGroupCertificates.integral_cover_bound
+#print axioms KAM.OverlappingGroupCertificates.rounded_failure_count
+#print axioms KAM.OverlappingGroupCertificates.exclude_failure_budget
+#print axioms KAM.OverlappingGroupCertificates.reusable_rounded_union

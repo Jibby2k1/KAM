@@ -318,3 +318,33 @@ function initializeRetrievalGauge() {
 if (typeof document !== "undefined" && document.getElementById("gauge-stretch")) {
   initializeRetrievalGauge();
 }
+
+function retrievalJointRankBound(width, offWeight) {
+  const offCount = width * (width - 1);
+  const jointOptimumSq = width + offCount / offWeight;
+  const rankOneBoundSq = Math.min(jointOptimumSq, 1 + offCount / (offWeight - 1));
+  return Math.sqrt(rankOneBoundSq / jointOptimumSq);
+}
+
+function initializeRetrievalJointRank(lab) {
+  const width = document.getElementById("joint-rank-width");
+  const weight = document.getElementById("joint-rank-weight");
+  const weightLabel = document.getElementById("joint-rank-weight-label");
+  const bound = document.getElementById("joint-rank-bound");
+
+  function render() {
+    const offWeight = 1 + 2 ** Number(weight.value);
+    const ratio = retrievalJointRankBound(Number(width.value), offWeight);
+    weightLabel.textContent = String(offWeight);
+    bound.textContent = "At most " + (100 * ratio).toFixed(1) + "%";
+  }
+
+  width.addEventListener("change", render);
+  weight.addEventListener("input", render);
+  render();
+  lab.hidden = false;
+}
+
+if (typeof document !== "undefined" && document.getElementById("joint-rank-lab")) {
+  initializeRetrievalJointRank(document.getElementById("joint-rank-lab"));
+}
