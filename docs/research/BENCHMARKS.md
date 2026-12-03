@@ -1456,3 +1456,7 @@ The separate six-cut study completed **64** commissioning families and **768** e
 ### Trained KAM head probability and write intervention
 
 Across three fixed trained radial and dot pairs on 128 independent mirrored bitemporal families, the tested radial head's query-refit KL is **0.00000277**, **0.0001084**, and **0.0000278** nats by seed. The whole-roster native minus refit full payload margin is **−0.0000155 logits**. No radial view satisfies the combined geometry gate. Stock joint strict counts are **128, 88, 107 / 128** versus **123, 126, 125 / 128** for the separately trained dot checkpoints, and one radial seed misses the stock floor of 103. The planned common-family causal decision stays on hold. [Native, same-key, energy-drop, sham and affine controls](../../scripts/replay_inputs/trained_radial_write/RESULT.md)
+
+### Trained KAM all-head geometry
+
+A read-only audit completes **6,144/6,144** held head-by-input views across the same three trained KAM checkpoints. At the final block, **0/3,072** meet the KL reference and **0/3,072** meet the analytical write reference. At the first block, **1,022/3,072** meet both numeric references. The two groups have the same source panels and probability-fit rule. The upcoming causal comparison fixes first-block heads using only the original 32 commissioning families and evaluates them on fresh inputs. [Weighted energy, absorption and write diagnostics](../../scripts/replay_inputs/radial_head_geometry/RESULT.md)

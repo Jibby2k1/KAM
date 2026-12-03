@@ -303,6 +303,7 @@
         <a href="media/llama-crossed-menu-gap.png"><img src="media/llama-crossed-menu-gap.png" width="1872" height="846" loading="lazy" alt="On 128 held families, the BF16 total midpoint deficit is 1.430 logits. The displayed-code rows contribute 1.384 logits, the other rows about zero, and the interaction 0.048. FP32 estimates are nearly identical."></a>
         <figcaption>In the frozen Llama experiment, center the two rows displaying the codes and the other five menu rows independently. The code rows' marginal response explains most of the gap. The endpoint interaction is positive and small. Bars show paired 95% intervals across the 128 families. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/crossed_menu_chord/RESULT.md">Held comparison and exact decisions</a></figcaption>
       </figure>
+      <p>The dominant displayed-code term can itself combine two row bends and a code-to-code interaction. Keep the other five rows fixed at the host, center or donor and vary the code rows separately. Average the resulting deficits with weights ¼, ½ and ¼ to recover the original code term. Measuring only the middle slice can give the opposite sign for the code-code interaction. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nested_menu_decomposition/README.md">Checked nested comparison and exact counterexample</a></p>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
