@@ -58,6 +58,11 @@ For \(U(q)=\mathbb E_{p(q)}[V]\), its Jacobian is \(J=\operatorname{Cov}_{p(q)}(
 
 ## 3. When the score difference reaches a trained computation
 
+![Early and final head geometry, matched-dose suffix sensitivity, and fresh physical write recovery](../../docs/demo/media/score-to-write-mechanism.png)
+
+*The panels report different cohorts. A counts the archived held views with sufficient early or final geometry. B measures same-dose odd response on an independent matched role. C checks physical reconstruction and terminal agreement on a fresh role.* [Vector figure](score-to-write-mechanism.pdf) · [Reproduction](plot_score_to_write.py)
+
+
 The first held physical test uses one fixed final-block head across three archived radial/dot training pairs and 128 fresh generated mirrored families. It holds the prepared keys and all other head probabilities fixed at the intervention, then continues the native suffix. The radial mean forward refit KL by seed is \(2.77\times10^{-6},1.08\times10^{-4},2.78\times10^{-5}\) nats. All-roster native-minus-refit and native-minus-sham contrasts are \(-1.55\times10^{-5}\) and \(-1.33\times10^{-5}\) logits. These are descriptive. Zero families pass the registered common geometry gate and one radial seed misses stock competence. The practical downstream effect remains unestimated. [Frozen test and matched controls](../../scripts/replay_inputs/trained_radial_write/RESULT.md)
 
 A label-free layer audit reuses those carriers and completes 6,144 trained head-by-input views. The KL floor is 0.001 nats and the analytical write-dose floor is 1% of commissioning stock RMS. First-block counts are 2,290/3,072 at the KL floor and 1,022/3,072 at the write floor, all of which also clear the KL floor. The corresponding final-block counts are zero. The audited final head's median key-energy RMS spans 0.035 to 0.064 logits. Its residual/raw energy shares are 2.9%, 20.2% and 9.0%, and the three normalized value couplings are 0.035, 0.064 and 0.061. These reused inputs and heads make the counts descriptive. They locate a stronger earlier candidate without assuming that a wider local probability difference changes the answer. [Layerwise geometry and selected-site audit](../../scripts/replay_inputs/radial_head_geometry/RESULT.md)

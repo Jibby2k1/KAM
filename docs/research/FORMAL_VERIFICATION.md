@@ -171,6 +171,22 @@ The shortlist mask and accumulation theorems model the operations in the Triton 
 
 For the bias-free SiLU construction, define \(\psi(t)=\operatorname{SiLU}(t)+\operatorname{SiLU}(-t)\). Lean verifies that \(\psi\) is even and strictly increasing on nonnegative inputs, then compares \(\psi(x+y)\) and \(\psi(x-y)\). Their difference has the sign of \(xy\) because \((x+y)^2-(x-y)^2=4xy\). This gives an explicit capacity result for the two-coordinate representation. Testing whether a learned text encoder supplies comparable coordinates requires natural evaluation.
 
+
+## Proofs behind the current paper
+
+The main paper distinguishes the score, the probability row, the value write and the final prediction. These are machine-checked claims within stated mathematical models. Each linked proof bundle includes the Lean source, its assumptions and an independent generated replay where applicable.
+
+| Question | Checked result | Scope |
+| --- | --- | --- |
+| Can identical rankings have different writes? | The four-key radial row has the same dot order and ties and lies outside the exact same-key dot write region. | Original prepared keys, fixed values and positive rows. [Sharp region](../../scripts/replay_inputs/fixed_key_functional_reach/RESULT.md) |
+| How much difference survives the value map? | Key-moment matching cancels every affine key payload. The remaining diameter times total variation bounds the write difference, and finite Pinsker supplies its KL bound. | The transmission bound uses exact moments, and the entropy step uses strictly positive finite rows. [Moment and Pinsker proofs](../../scripts/replay_inputs/finite_moment_write_bound/README.md) |
+| Can a different query reach the same write? | A bounded right inverse of the value–key covariance gives an explicit local attainment radius. A separate directional theorem can exclude a target within a specified query ball. | A small sufficient radius or an unsuccessful numerical search leaves global feasibility open. [Local reach](../../scripts/replay_inputs/fixed_key_local_write/README.md) · [Bounded-query exclusion](../../scripts/replay_inputs/bounded_fixed_key_write/README.md) |
+| Which rankings determine a write? | Cross-group signs give exact offset bounds. The feasible writes and their sharp diameter follow from the group-mass interval. Conditional means minimize squared error when a prior is given, and the interval midpoint minimizes worst-case squared error without a prior. | The basic offset model freezes two groups and their within-group values. [Signs and write interval](../../scripts/replay_inputs/radial_sign_identifiability/formal/README.md) · [Prediction risk](../../scripts/replay_inputs/observation_write_risk/README.md) |
+| What does a signed intervention measure? | A Lipschitz derivative yields explicit central odd linearization and even-bend bounds. Exact recentering accounts for asymmetry in represented endpoints. | The bound is local to the preserved recipient and declared segment. An axis panel can miss nonlinear response off its axes. [Suffix response and counterexamples](../../scripts/replay_inputs/suffix_write_response/formal/README.md) |
+
+The trained-head analyses use independent held comparisons for claims about learned representations. Their controlled results and nulls remain visible in the paper. [Working manuscript](../../reports/learning_geometry_dec03/MANUSCRIPT.md)
+
+
 ## How the specifications map to the implementation
 
 | Implementation path | Verified specification |
