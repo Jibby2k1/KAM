@@ -1,0 +1,7 @@
+# ConditionalQA development evidence qualification
+
+The publisher development questions cover 59 original GOV.UK document URLs. Exactly **49** distinct components supply opposing native tagged evidence at a fixed whole-document inventory, and **45** supply at least two exclusive elements on both endpoints. Both development floors of 24 and 8 pass. Of the 45 selected strong pairs, 38 pass the nonadjacent-element check and 17 pass the distinct-section check.
+
+All 59 author document carriers join exactly. Of 285 development endpoints, 241 qualify, 14 are author-unanswerable and 30 have ambiguous locations for at least one exactly matching tagged evidence. The census keeps element occurrence, repeated wording and scenario controls explicit. It selects one pair per conservative source component and releases aggregate counts only. The native assessment role, cross-project lineage and any model performance remain separate.
+
+The source is ConditionalQA v1.0, using the author-declared data terms and frozen GOV.UK attribution. The author test and the original train question file were outside this census. The shared carrier physically stores those documents alongside the development documents. Only the development documents' contents were decoded. [Publisher task and data attribution](https://haitian-sun.github.io/conditionalqa/) · [Authentication and protocol](README.md) · [Exact aggregate receipt](development-source.safe.json)

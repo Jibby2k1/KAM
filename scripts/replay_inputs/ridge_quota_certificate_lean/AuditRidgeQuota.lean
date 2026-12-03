@@ -1,0 +1,19 @@
+import RidgeQuotaSpectral
+import RidgeQuotaSelection
+
+#print axioms KAM.RidgeQuotaSpectral.principal_preserves_norm
+#print axioms KAM.RidgeQuotaSpectral.principal_preserves_quad
+#print axioms KAM.RidgeQuotaSpectral.principal_inherits_bounds
+#print axioms KAM.RidgeQuotaSpectral.shifted_quad
+#print axioms KAM.RidgeQuotaSpectral.variational_square
+#print axioms KAM.RidgeQuotaSpectral.inverse_quadratic_sandwich
+#print axioms KAM.RidgeQuotaSpectral.trace_as_row_sum
+#print axioms KAM.RidgeQuotaSpectral.selected_trace_sandwich
+#print axioms KAM.RidgeQuotaSpectral.trace_gain_le_full_pool
+#print axioms KAM.RidgeQuotaSpectral.constant_diagonal_exact
+#print axioms KAM.RidgeQuotaSpectral.identical_gram_inverse_exact
+#print axioms KAM.RidgeQuotaSelection.top_quota_mass_bounds_all
+#print axioms KAM.RidgeQuotaSelection.quota_upper_certificate
+#print axioms KAM.RidgeQuotaSelection.top_quota_sets_realize_mass
+#print axioms KAM.RidgeQuotaSelection.top_quota_selection_lower
+#print axioms KAM.RidgeQuotaSelection.improvement_below_target
