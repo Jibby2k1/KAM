@@ -1405,3 +1405,97 @@ if (aliasValueLab) {
   showAliasRead();
   aliasValueLab.querySelector('#alias-value-controls').hidden = false;
 }
+
+const scalarProjectionLab = document.getElementById('scalar-projection-lab');
+if (scalarProjectionLab) {
+  const slider = scalarProjectionLab.querySelector('input');
+  const output = scalarProjectionLab.querySelector('output');
+  const status = scalarProjectionLab.querySelector('[aria-live]');
+  const canvas = scalarProjectionLab.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const teal = '#75efd0';
+  const missing = '#ffb19a';
+  const muted = '#a8bbd1';
+  const x = b => 150 + 99 * b;
+  const y = s => 239 - 147 * s;
+  const scale = value => 485 + 110 * value;
+  const path = (points, color, width = 1) => {
+    ctx.beginPath();
+    for (const [index, [left, top]] of points.entries()) {
+      if (index === 0) ctx.moveTo(left, top);
+      else ctx.lineTo(left, top);
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  };
+  const point = (left, top, color) => {
+    ctx.beginPath();
+    ctx.arc(left, top, 5, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  };
+  const label = (value, left, top, color = muted) => {
+    ctx.fillStyle = color;
+    ctx.fillText(value, left, top);
+  };
+  const glyph = value => (Math.abs(value) < 0.0005 ? 0 : value).toFixed(3).replace('-', '−');
+
+  function showScalarProjection() {
+    const degrees = Number(slider.value);
+    const angle = degrees * Math.PI / 180;
+    const horizontal = Math.sin(angle);
+    const vertical = Math.cos(angle);
+    const min = Math.min(vertical, -horizontal, horizontal);
+    const max = Math.max(vertical, -horizontal, horizontal);
+    const endpoint = degrees === 0 || degrees === 180;
+    output.value = degrees + '°';
+    slider.setAttribute('aria-valuetext', degrees + ' degrees');
+    status.textContent = 'Scalar interval [' + glyph(min) + ', ' + glyph(max) + ']. '
+      + (endpoint ? 'Zero is an endpoint reached in the limit.' : 'Some finite query has scalar payoff zero.')
+      + ' The joint write (0, 0) stays outside the teal region.';
+
+    ctx.fillStyle = '#0e192c';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = '16px system-ui';
+    label('Joint write (s, b)', 49, 46, '#f2f6fb');
+    label('Scalar payoff', 375, 46, '#f2f6fb');
+    label('s', 157, 80);
+    label('b', 257, 244);
+    path([[x(-1), y(0)], [x(0), y(1)], [x(1), y(0)], [x(-1), y(0)]], '#7086a1');
+    path([[x(0), y(0)], [x(0), y(1)]], '#334864');
+
+    ctx.beginPath();
+    ctx.moveTo(x(-1), y(0));
+    ctx.lineTo(x(0), y(1));
+    ctx.lineTo(x(1), y(0));
+    for (let tick = 100; tick >= -100; tick -= 1) {
+      const b = tick / 100;
+      ctx.lineTo(x(b), y((1 - b * b) / 2));
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(117,239,208,.23)';
+    ctx.fill();
+    ctx.strokeStyle = teal;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    path([[x(0), y(0)], [x(0) + 44 * horizontal, y(0) - 44 * vertical]], '#f2f6fb', 2);
+    point(x(0), y(0), missing);
+    label('Missing (0, 0)', 95, 283, missing);
+
+    path([[scale(-1), 156], [scale(1), 156]], '#7086a1', 2);
+    path([[scale(min), 156], [scale(max), 156]], teal, 8);
+    for (const tick of [-1, 0, 1]) {
+      path([[scale(tick), 166], [scale(tick), 174]], muted);
+      label(String(tick).replace('-', '−'), scale(tick) - (tick < 0 ? 7 : 5), 196);
+    }
+    point(scale(0), 156, missing);
+    label('Projection of (0, 0)', 409, 224, missing);
+  }
+
+  if (ctx) {
+    slider.addEventListener('input', showScalarProjection);
+    showScalarProjection();
+    scalarProjectionLab.hidden = false;
+  }
+}

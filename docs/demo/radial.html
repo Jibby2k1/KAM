@@ -134,6 +134,18 @@
         <a href="media/fixed-dot-reachable-writes.png"><img src="media/fixed-dot-reachable-writes.png" width="1464" height="596" loading="lazy" alt="The feasible value writes lie above the parabola s=(1 minus b squared)/2 and inside the triangular value hull. A radial point at b=0.547 and s=0.282 falls below the parabola, and the nearest dot point is at b=0.576 and s=0.334."></a>
         <figcaption>A radial example with the original dot winner and ties writes outside the fixed-key dot region. The dotted line bounds all positive-row writes. The curved boundary belongs to the dot region. Changing the keys to value coordinates is a separate way to preserve the write. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fixed_key_functional_reach/RESULT.md">Exact region, nearest viable write and Lean proofs</a></figcaption>
       </figure>
+      <details>
+        <summary>Can every scalar check miss the same joint gap?</summary>
+        <p>Use the same four keys and test only the projection <var>s</var> cos θ + <var>b</var> sin θ. Every scalar projection fills the payoff interval in closure. Yet (0, 0), midway between the two vertical payloads, is outside the joint write region. Its distance from that region in the sum of absolute coordinates is 1/2.</p>
+        <div class="lab" id="scalar-projection-lab" hidden>
+          <label class="control" for="scalar-projection-angle">Projection angle <output for="scalar-projection-angle">45°</output>
+            <input id="scalar-projection-angle" type="range" min="0" max="180" step="1" value="45">
+          </label>
+          <canvas width="630" height="302" aria-label="Joint dot write region and the full interval reached by scalar projection"></canvas>
+          <p class="choice" aria-live="polite"></p>
+        </div>
+        <p>A scalar payoff can approach either extremum by concentrating on an exposed key. Continuity along a finite query segment fills all intermediate payoffs. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/scalar_joint_write_coverage/README.md">Checked interval criterion and joint counterexample</a></p>
+      </details>
       <p>In a trained KAM decoder, the same-key refit at one fixed head gave a much smaller effect. Across three fitted pairs, its mean forward KL was below 0.00011 nats in every radial checkpoint, and no held family qualified for the planned downstream decision. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/trained_radial_write/RESULT.md">Held results and the fixed practical gate</a></p>
       <figure>
         <a href="media/radial-layer-geometry.png"><img src="media/radial-layer-geometry.png" width="1619" height="897" loading="lazy" alt="All three training seeds show smaller radial refit KL and value differences in the final block than in the most responsive first-block heads, with outlines indicating sites independently chosen on commissioning data."></a>
@@ -157,6 +169,7 @@
         <a href="media/finite-affine-write-budgets.png"><img src="media/finite-affine-write-budgets.png" width="3870" height="1417" loading="lazy" alt="Same-budget tangent and finite affine fits match fewer than four percent of views. Fourfold budget matches 71 percent on TinyStories and 66 percent on WikiText."></a>
         <figcaption>Both the value write and the centered terminal logits must match. The original nonlinear edit and all keys and values are held fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finite_affine_write_shadow/RESULT.md">Pooled counts and physical checks</a></figcaption>
       </figure>
+      <p>The fourfold result repeated on 128 new WikiText articles. The fit matched 513 of 768 views, or 66.80%, compared with 25 at the original budget. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fresh_wikitext_write_geometry/RESULT.md">Independent article replication</a></p>
       <p>A fresh signed comparison holds the write size fixed. The radial direction moves the fixed-rival margin by about 0.0014 logits. The most responsive local direction chosen with the target label moves it by about 0.0508. Both remain below the 0.10-logit practical threshold at this dose. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/suffix_write_response/RESULT.md">How the two directions were matched and measured</a></p>
       <p>The direct fit also works through the original FP32 decoder on a fresh task roster. It recovers the write and all 192 logits within the stated tolerance on 452 of 768 views. The closest-by-KL dot row recovers zero at that tolerance. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/represented_direct_write/RESULT.md">Fresh physical write replay</a></p>
       <figure>

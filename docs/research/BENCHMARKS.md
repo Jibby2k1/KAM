@@ -1510,3 +1510,8 @@ On 128 project-held WikiText articles in the three routed checkpoints, keeping t
 ### Direct finite write fit and a larger affine score budget
 
 On the already frozen TinyStories validation and project-held WikiText roles, a finite affine fit at the original score budget recovers both the post-OV write and terminal logits within tolerance on **10/384** and **26/768** views. The original tangent control gives **3/384** and **2/768**. A fourfold budget yields **273/384** and **504/768** same-key matches. [Exact issue, budgets, full errors and comparative intervals](../../scripts/replay_inputs/finite_affine_write_shadow/RESULT.md)
+
+
+### Independent WikiText affine-write replication
+
+On **128 new article components**, the fourfold finite affine score budget achieves joint write-and-logit reproduction in **513/768** views, **66.80% [63.28%, 70.31%]**. The onefold finite fit gives **25/768** and tangent fit **3/768**. Fourfold improves **63.54 [60.16, 66.93] points** over onefold. Both registered lower gates pass. The role is label-free and held from the original WikiText article groups. [Source audit and native replication](../../scripts/replay_inputs/fresh_wikitext_write_geometry/RESULT.md)

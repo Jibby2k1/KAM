@@ -1,0 +1,22 @@
+import ScalarClosure
+import AntipodalGap
+
+set_option format.width 200
+
+#print axioms KAM.ScalarJointCoverage.fixed_write_continuous
+#print axioms KAM.ScalarJointCoverage.exposed_payload_in_write_closure
+#print axioms KAM.ScalarJointCoverage.scalar_write_in_payoff_interval
+#print axioms KAM.ScalarJointCoverage.scalar_upper_endpoint_iff
+#print axioms KAM.ScalarJointCoverage.scalar_lower_endpoint_iff
+#print axioms KAM.ScalarJointCoverage.finite_intermediate_value
+#print axioms KAM.ScalarJointCoverage.scalar_closure_full_interval_iff
+#print axioms KAM.ScalarJointCoverage.antipodal_every_group_exposed
+#print axioms KAM.ScalarJointCoverage.antipodal_all_payoffs_in_joint_closure
+#print axioms KAM.ScalarJointCoverage.antipodal_every_scalar_projection_full
+#print axioms KAM.ScalarJointCoverage.antipodal_equal_pair_products
+#print axioms KAM.ScalarJointCoverage.antipodal_joint_coordinates
+#print axioms KAM.ScalarJointCoverage.antipodal_joint_gap_identity
+#print axioms KAM.ScalarJointCoverage.antipodal_joint_closure_l1_floor
+#print axioms KAM.ScalarJointCoverage.antipodal_midpoint_floor_attained_at_zero
+#print axioms KAM.ScalarJointCoverage.antipodal_midpoint_in_convex_hull
+#print axioms KAM.ScalarJointCoverage.antipodal_midpoint_outside_joint_closure
