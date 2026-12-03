@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+from audit_fit_source_binding import audit, score_profile
 from fit_loss_grid import ARMS, GRID, ROLES, STOCK, TAPE_SCHEMA, fingerprint, selected_mask, tape_write
 from merge_fit_tapes import merge
 
@@ -80,6 +81,26 @@ with TemporaryDirectory(prefix="kam-fit-workflow-fixture-") as temporary:
     subprocess.run([*command, "--selection-pin", fingerprint(lock_file), "--out", str(output)], check=True)
     measured = json.loads(output.read_text())
     assert measured["passes_both"]
+    qualification = r / "qualification.safe.json"
+    qualification.write_text(json.dumps({
+        "qualified": True, "cross_role_support_vs_any": True, "fit_qualified": 6,
+        "fit_private_sha256": inputs["fit"][1],
+        "retained_roles": {role: {"n": 6, "private_sha256": inputs[role][1]} for role in ROLES[1:]},
+    }))
+    source_paths = [inputs[role][0] for role in ROLES]
+    tape_paths = [paths[role] for role in ROLES]
+    audited = audit(qualification, source_paths, tape_paths, lock_file)
+    assert audited["selection_replayed"] and audited["roles"]["held"]["measured_cells"] == 6
+    profile = score_profile(np.array([[.1, .1, .0625, 0., .0625, .1, .1],
+                                      [.25, .125, .0625, 0., .0625, .125, .25]]))
+    assert profile["questions_with_equal_adjacent_levels"] == [0, 1]
+    source_paths[1] = source_paths[0]
+    try:
+        audit(qualification, source_paths, tape_paths, lock_file)
+    except ValueError as error:
+        assert "development source binding mismatch" in str(error)
+    else:
+        raise AssertionError("the audit accepted the wrong development source")
     np.testing.assert_allclose(measured["target_correction"], [.05, .12, .07], atol=1e-12)
     np.testing.assert_allclose(measured["prediction_kl"], [.03] * 3, atol=1e-12)
     np.testing.assert_allclose(measured["key_energy_comparisons"]["affine"]["paired_interval"],
