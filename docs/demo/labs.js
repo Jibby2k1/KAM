@@ -1536,9 +1536,10 @@ if (rareKeyDoseLab) {
     const x = Number(slider.value);
     const stock = 1 / (1 + x ** 4);
     const edited = 1 / (1 + x ** 4 * Math.exp(-x - 1 / x ** 3));
+    const editedPercent = edited > .9999995 ? 'over 99.9999%' : (100 * edited).toFixed(4) + '%';
     output.value = String(x);
     status.textContent = 'Score RMS ' + (1 / x).toFixed(4) + '. Rare-key probability grows from '
-      + (100 * stock).toPrecision(4) + '% to ' + (100 * edited).toFixed(4) + '%.';
+      + (100 * stock).toPrecision(4) + '% to ' + editedPercent + '.';
   }
 
   slider.addEventListener('input', showRareKeyDose);

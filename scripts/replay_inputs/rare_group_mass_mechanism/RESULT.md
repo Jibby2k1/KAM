@@ -11,4 +11,6 @@ For each fixed WikiText input and checkpoint, define the rare group as keys whos
 
 The primary reduction in mean odd terminal slope is **78.93% [66.63%, 86.76%]**, above the registered 25% lower threshold. The median falls from 0.1226 to 0.1048. The mean over the two signs' larger rare mass falls from 5.80% to 0.48% after the hold. This isolates a group-probability mechanism for the extreme fitted-dose responses on the same blinded article groups. Both the rare-group definition and the matching procedure are fixed in the protocol. The measured endpoint is paired logit movement conditional on the six checkpoints. [Fourteen checked group identities](formal/README.md) · [Clipping at matched RMS](../rare_key_clipping/RESULT.md)
 
+At the attention row, the hold also has an exact information-geometric meaning. It removes the Bernoulli forward KL of the group membership indicator and preserves both conditional contributions to the original forward KL. The signed log-loss effect for a chosen key follows that key's group. These statements concern the local attention probabilities. [Fifteen checked KL and slot-loss identities](information/README.md)
+
 HiPerGator job **53995117** completed on Joel. [Prespecified comparison](PROSPECTIVE_E769.md) · [Exact pooled receipt](assessment.safe.json)

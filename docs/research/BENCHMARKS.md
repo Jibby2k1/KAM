@@ -1527,3 +1527,7 @@ The independent-source TinyStories validation check reproduces the near-stock or
 ### Finite rare-key mechanism
 
 With stock memory membership fixed on the WikiText geometry role, clipping at matched RMS decreases mean odd terminal motion from **0.7925** to **0.1565**. Pinning the small-probability keys' total mass while preserving both edited conditional rows decreases it to **0.1670**, a **78.93% [66.63%, 86.76%]** reduction. These are label-free causal motion measurements on reused inputs. [Clipping](../../scripts/replay_inputs/rare_key_clipping/RESULT.md) · [Group-mass intervention](../../scripts/replay_inputs/rare_group_mass_mechanism/RESULT.md)
+
+Holding an equal amount of stock mass selected from the high-probability end leaves mean odd motion at **0.79162**. The paired high-minus-rare mass-hold difference is **0.625 [0.328, 1.095]**. [Matched-mass control](../../scripts/replay_inputs/equal_stock_mass_control/RESULT.md)
+
+The rare-mass hold reduces mean terminal forward KL from **0.00399755** to **0.00000894** nats, **99.78% [96.80%, 99.93%]**. The five largest views account for **95.5%** of the original mean. The metric captures predictive redistribution relative to stock on this label-free role. [Predictive motion](../../scripts/replay_inputs/rare_group_predictive_motion/RESULT.md)

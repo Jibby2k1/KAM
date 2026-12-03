@@ -1,0 +1,5 @@
+# E777 · Predictive movement under the rare-group hold
+
+The rare-key mass intervention reduces centered-logit motion. Measure whether it also reduces movement under the frozen prediction distribution. Reissue the E769 ordinary energy edit and its rare-group-mass-held control, with the same checkpoint roster, article groups, dose signs, and locked memory membership. Target labels remain absent.
+
+For each sign compute forward KL from the stock terminal distribution to the edited terminal distribution. Verify against the centered log-partition identity. Average the two signs. Report total variation, top-token flips, and concentration of the largest five KL contributions as descriptive. The primary comparison is the relative reduction in mean forward KL under the mass hold, conditional on six models with paired whole-article 95% resampling. A lower bound above 25% supports a large reduction in predictive redistribution. This analysis concerns the cost of moving a prediction and leaves target correction for a held likelihood study.
