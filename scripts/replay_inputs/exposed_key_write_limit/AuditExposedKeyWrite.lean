@@ -1,0 +1,27 @@
+import ThreeKeyControl
+
+#print axioms KAM.ExposedKeyWrite.positive_normalizer
+#print axioms KAM.ExposedKeyWrite.positive_probability
+#print axioms KAM.ExposedKeyWrite.sum_probability
+#print axioms KAM.ExposedKeyWrite.maximizing_score_mass_floor
+#print axioms KAM.ExposedKeyWrite.grouped_normalizer
+#print axioms KAM.ExposedKeyWrite.duplicate_key_value_compression
+#print axioms KAM.ExposedKeyWrite.exposed_scalar_write_upper
+#print axioms KAM.ExposedKeyWrite.exposed_deficit_strict
+#print axioms KAM.ExposedKeyWrite.scalarized_write
+#print axioms KAM.ExposedKeyWrite.exposed_value_write_upper
+#print axioms KAM.ExposedKeyWrite.deleting_redundant_key
+#print axioms KAM.ExposedKeyWrite.irredundant_key_hull_cover
+#print axioms KAM.ExposedKeyWrite.hull_cover_contains_linear_score_maximizer
+#print axioms KAM.ExposedKeyWrite.strictly_exposed_key_is_in_every_hull_cover
+#print axioms KAM.ExposedKeyWrite.hull_cover_global_exposed_value_bound
+#print axioms KAM.ExposedKeyWrite.hull_cover_excludes_unexposed_value_extreme
+#print axioms KAM.ExposedKeyWrite.exposed_ray_other_mass
+#print axioms KAM.ExposedKeyWrite.exposed_ray_write_error
+#print axioms KAM.ExposedKeyWrite.exposed_ray_write_tendsto
+#print axioms KAM.ExposedKeyWrite.strict_exposure_has_positive_margin
+#print axioms KAM.ExposedKeyWrite.strict_exposure_write_limit
+#print axioms KAM.ExposedKeyWrite.strictly_exposed_linear_query_ray_limit
+#print axioms KAM.ExposedKeyWrite.three_key_write_formula
+#print axioms KAM.ExposedKeyWrite.three_key_sharp_global_write_limit
+#print axioms KAM.ExposedKeyWrite.three_key_positive_row_exceeds_bare_dot

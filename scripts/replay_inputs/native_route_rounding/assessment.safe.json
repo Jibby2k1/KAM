@@ -1,0 +1,126 @@
+{
+  "adaptation_or_held_opened": false,
+  "architecture": "T-KAM-F",
+  "bare_capture_and_noop_bitwise_all_64": true,
+  "checkpoint_sha256": "8a9c79282c3fd728fdd7d9ea4d288301645c695ef00a275880569c6c4ab315d7",
+  "first_outlier_membership_difference": {
+    "differently_selected_supports_per_side": 1,
+    "math_cut_gap": 4.76837158203125e-07,
+    "math_worst_leaving_minus_best_entering": 4.76837158203125e-07,
+    "memory_block": 2,
+    "native_cut_certified_robust_to_measured_raw_delta": false,
+    "native_cut_gap": 2.384185791015625e-06,
+    "native_worst_entering_minus_best_leaving": 2.384185791015625e-06,
+    "physical_byte_position": 106,
+    "raw_score_max_abs_cross_backend": 5.7220458984375e-06
+  },
+  "first_outlier_ordered_difference": {
+    "differently_selected_supports_per_side": 1,
+    "math_cut_gap": 4.76837158203125e-07,
+    "math_worst_leaving_minus_best_entering": 4.76837158203125e-07,
+    "memory_block": 2,
+    "native_cut_certified_robust_to_measured_raw_delta": false,
+    "native_cut_gap": 2.384185791015625e-06,
+    "native_worst_entering_minus_best_leaving": 2.384185791015625e-06,
+    "physical_byte_position": 106,
+    "raw_score_max_abs_cross_backend": 5.7220458984375e-06
+  },
+  "first_outlier_raw_score_bit_difference": {
+    "differently_selected_supports_per_side": 0,
+    "math_cut_gap": 0.20301580429077148,
+    "memory_block": 0,
+    "native_cut_certified_robust_to_measured_raw_delta": true,
+    "native_cut_gap": 0.2030162811279297,
+    "physical_byte_position": 0,
+    "raw_score_max_abs_cross_backend": 1.430511474609375e-06
+  },
+  "labels_opened": false,
+  "model_state_unchanged_bitwise": true,
+  "original_aggregate_sha256": "62422b6291a047f050ebfa9325d089f8319b9f6931c784c1ebcd7b34ebbb13f8",
+  "outlier_route_replay": {
+    "declared_cells": 1,
+    "first_declared_byte_at_that_block": 106,
+    "first_declared_memory_block": 2,
+    "fixed_math_background": {
+      "after": {
+        "changed_top1_positions": 0,
+        "max_abs_full_logit_error": 1.049041748046875e-05,
+        "max_abs_terminal_logit_error": 5.245208740234375e-06,
+        "rms_full_logit_error": 2.13719147229131e-06
+      },
+      "before": {
+        "changed_top1_positions": 0,
+        "max_abs_full_logit_error": 0.10596847534179688,
+        "max_abs_terminal_logit_error": 5.245208740234375e-06,
+        "rms_full_logit_error": 0.0033077252211243095
+      },
+      "conditional_math_endogenous_discordant_cells_outside_plan": 0,
+      "declared_different_cells_issued": 1,
+      "returns_to_existing_bridge_tolerance": true
+    },
+    "live_math_background": {
+      "after": {
+        "changed_top1_positions": 0,
+        "max_abs_full_logit_error": 1.049041748046875e-05,
+        "max_abs_terminal_logit_error": 5.245208740234375e-06,
+        "rms_full_logit_error": 2.13719147229131e-06
+      },
+      "before": {
+        "changed_top1_positions": 0,
+        "max_abs_full_logit_error": 0.10596847534179688,
+        "max_abs_terminal_logit_error": 5.245208740234375e-06,
+        "rms_full_logit_error": 0.0033077252211243095
+      },
+      "conditional_math_endogenous_discordant_cells_outside_plan": 0,
+      "declared_different_cells_issued": 1,
+      "returns_to_existing_bridge_tolerance": true
+    },
+    "status": "same_score_conditional_route_replay_complete"
+  },
+  "outlier_signature_reproduced": true,
+  "parent_stage_sha256": "bb46f07d75a802603fe25f5f7fc072df6dbc3cd83805f05570415be659387031",
+  "raw_arrays_exported": false,
+  "role": "validation",
+  "route_cells_by_block": [
+    {
+      "block": 0,
+      "cells": 8192,
+      "math_exact_boundary_ties": 0,
+      "membership_difference": 0,
+      "native_exact_boundary_ties": 0,
+      "order_only_difference": 0,
+      "ordered_id_difference": 0
+    },
+    {
+      "block": 1,
+      "cells": 8192,
+      "math_exact_boundary_ties": 0,
+      "membership_difference": 0,
+      "native_exact_boundary_ties": 0,
+      "order_only_difference": 0,
+      "ordered_id_difference": 0
+    },
+    {
+      "block": 2,
+      "cells": 8192,
+      "math_exact_boundary_ties": 0,
+      "membership_difference": 1,
+      "native_exact_boundary_ties": 0,
+      "order_only_difference": 0,
+      "ordered_id_difference": 1
+    }
+  ],
+  "seed": 71002,
+  "slurm_job_id": "53986553",
+  "source_qualification_sha256": "1760b2025838566459e12ce6cfca5e3f31a1cd5bf0ece86beb317539eb1e6b3a",
+  "source_stage_sha256": "ad11f8c3d3d96b37b2a8ec62eb204231d3ba9cf995b9651b76dfe78412ef089d",
+  "source_worker_sha256": "5ad4ad6aec64a1f5e848f22a9333dc1869c0a9502d5ff3b408dbc77661752a80",
+  "status": "complete-label-free-route-diagnostic",
+  "study": "kam-e725-native-route-rounding-v1",
+  "views": 64,
+  "whole_view_bridge": {
+    "maximum_below_or_equal_to_2e_4": 1.9073486328125e-05,
+    "maximum_logit_gap": 0.10596847534179688,
+    "views_above_2e_4": 1
+  }
+}

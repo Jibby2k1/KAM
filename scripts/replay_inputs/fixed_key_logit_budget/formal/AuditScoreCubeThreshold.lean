@@ -1,0 +1,21 @@
+import TwoKeyControl
+
+#print axioms KAM.ScoreCubeThreshold.signed_cube_corner_membership
+#print axioms KAM.ScoreCubeThreshold.signed_cube_maximum
+#print axioms KAM.ScoreCubeThreshold.signed_cube_positive_negative_formula
+#print axioms KAM.ScoreCubeThreshold.factor_mass_positive
+#print axioms KAM.ScoreCubeThreshold.factor_write_signed_threshold_identity
+#print axioms KAM.ScoreCubeThreshold.factor_cube_strict_threshold_iff
+#print axioms KAM.ScoreCubeThreshold.factor_cube_threshold_zero_attains
+#print axioms KAM.ScoreCubeThreshold.softmax_relative_factor_identity
+#print axioms KAM.ScoreCubeThreshold.logit_interval_relative_factors
+#print axioms KAM.ScoreCubeThreshold.logit_oscillation_relative_factors
+#print axioms KAM.ScoreCubeThreshold.softmax_oscillation_strict_exclusion
+#print axioms KAM.ScoreCubeThreshold.factor_cube_has_free_logit_lift
+#print axioms KAM.ScoreCubeThreshold.free_score_oscillation_strict_iff
+#print axioms KAM.ScoreCubeThreshold.exponential_threshold_branch_formula
+#print axioms KAM.ScoreCubeThreshold.coordinate_write_tolerance_implies_witness_threshold
+#print axioms KAM.ScoreCubeThreshold.witness_commutes_with_softmax_write
+#print axioms KAM.ScoreCubeThreshold.softmax_oscillation_excludes_coordinate_match
+#print axioms KAM.ScoreCubeThreshold.two_key_score_budget_at_boundary
+#print axioms KAM.ScoreCubeThreshold.identical_key_write_stays_constant

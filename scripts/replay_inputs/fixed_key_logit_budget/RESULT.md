@@ -14,6 +14,8 @@ A positive denominator reduces the comparison to a numerator. Its maximum over t
 
 A strictly negative certified upper bound excludes every same-key dot query inside the budget. The relaxation includes all dot realizations and can also include logit shifts outside their score span. Its converse requires a realizable multiplier. Each constructive match was checked separately on its full write and its actual oscillation.
 
+Lean verifies the signed corner maximum, the strict normalized threshold and zero boundary, and the conversion from coordinate-wise write tolerance to the scalar witness. A two-key example demonstrates sharpness under free logits and the additional restriction from identical keys. [Proof and exact controls](formal/README.md)
+
 ## Archived assessment
 
 | Budget, nats | Excluded, all | Matched, all | Unresolved, all | Excluded, geometry-qualified | Matched, geometry-qualified |
