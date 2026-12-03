@@ -984,6 +984,34 @@ function initAdditiveLogits(lab) {
 const additiveLogitLab = document.getElementById('additive-logit-lab');
 if (additiveLogitLab) initAdditiveLogits(additiveLogitLab);
 
+function initHiddenMass(lab) {
+  const slider = lab.querySelector('#hidden-mass-dose');
+  const dose = lab.querySelector('#hidden-mass-dose-value');
+  const cells = lab.querySelectorAll('[data-hidden-mass-weight]');
+  const status = lab.querySelector('#hidden-mass-summary');
+
+  function render() {
+    const numerator = Number(slider.value);
+    const t = numerator / 60;
+    const weights = [20 + numerator, 20 - 2 * numerator, 20 + numerator];
+    dose.textContent = t.toFixed(3);
+    slider.setAttribute('aria-valuetext', t.toFixed(3));
+    cells.forEach((cell, index) => {
+      cell.textContent = (weights[index] / 60).toFixed(3);
+    });
+    const winners = numerator < 0 ? 'The middle weight is largest.'
+      : numerator > 0 ? 'The two outside weights tie for largest.' : 'The weights tie.';
+    status.textContent = winners + ' The written value is ' + ((weights[1] + 2 * weights[2]) / 60).toFixed(2) + '.';
+  }
+
+  slider.addEventListener('input', render);
+  render();
+  lab.hidden = false;
+}
+
+const hiddenMassLab = document.getElementById('hidden-mass-lab');
+if (hiddenMassLab) initHiddenMass(hiddenMassLab);
+
 function initAntipodalWrite(lab) {
   const query = lab.querySelector('#antipodal-query');
   const axis = lab.querySelector('#antipodal-axis');

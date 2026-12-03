@@ -1,0 +1,29 @@
+import RadialRefitTangent
+
+#print axioms KAM.RadialRefitTangent.mean_center
+#print axioms KAM.RadialRefitTangent.score_span_centered
+#print axioms KAM.RadialRefitTangent.energy_nonneg
+#print axioms KAM.RadialRefitTangent.energy_zero_iff
+#print axioms KAM.RadialRefitTangent.covariance_diagonal_null_iff
+#print axioms KAM.RadialRefitTangent.centered_value_read_tangent
+#print axioms KAM.RadialRefitTangent.moment_constraints_iff_projection
+#print axioms KAM.RadialRefitTangent.projection_unique
+#print axioms KAM.RadialRefitTangent.matched_velocity_unique_same_span
+#print axioms KAM.RadialRefitTangent.probability_tangent_difference
+#print axioms KAM.RadialRefitTangent.probability_tangent_zero_total
+#print axioms KAM.RadialRefitTangent.fixed_values_read_tangent
+#print axioms KAM.RadialRefitTangent.projection_value_visibility
+#print axioms KAM.RadialRefitTangent.projection_pythagorean
+#print axioms KAM.RadialRefitTangent.score_read_attains_residual_energy
+#print axioms KAM.RadialRefitTangent.fisher_tangent_energy
+#print axioms KAM.RadialRefitTangent.projection_exists_unique
+#print axioms KAM.RadialRefitTangent.weighted_cauchy_schwarz_sq
+#print axioms KAM.RadialRefitTangent.residual_value_sensitivity
+#print axioms KAM.RadialRefitTangent.zero_residual_iff_in_score_space
+#print axioms KAM.RadialRefitTangent.best_unit_signed_value
+#print axioms KAM.RadialRefitTangent.independent_centered_keys_positive
+#print axioms KAM.RadialRefitTangent.normalized_tilt_has_derivative
+#print axioms KAM.RadialRefitTangent.fixed_value_path_has_derivative
+#print axioms KAM.RadialRefitTangent.differentiable_moment_refit_projects
+#print axioms KAM.RadialRefitTangent.exact_affine_values_preserved
+#print axioms KAM.RadialRefitTangent.raw_score_read_attains_energy

@@ -117,6 +117,26 @@
       </div>
       <p>All three readouts are strictly increasing over the four input values and the extra point. The local difference still contributes positively, but the curved readout can create a larger interaction of the opposite sign. This is why a four-run change in token loss can disagree with a local attention interaction. In a frozen model, the extra replay needs the full state at the chosen cut and the same downstream computation. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/kv_readout_composition_lean">Lean decomposition and quantitative bound</a></p>
     </section>
+    <section id="hidden-attention-mass">
+      <h2>Can the largest weight move while the written value stays fixed?</h2>
+      <p>Assign values 0, 1 and 2 to three positions and start with the weights (⅓, ⅓, ⅓). Move the weights by (<var>t</var>, −2<var>t</var>, <var>t</var>). Their sum stays at one. The weighted read stays at one because the change is 0 × <var>t</var> + 1 × (−2<var>t</var>) + 2 × <var>t</var> = 0.</p>
+      <p>Nonnegative weights require −⅓ ≤ <var>t</var> ≤ ⅙. The largest symmetric interval about the starting point is [−⅙, ⅙]. On this interval the weight on the middle key can move by up to ⅓ in either direction. The longest allowable one-sided move can increase its weight by ⅔. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_attention_mass/README.md">Checked general bound and sharp simplex radius</a></p>
+      <div class="lab" id="hidden-mass-lab" hidden>
+        <label class="control" for="hidden-mass-dose">Change to each outside weight <output id="hidden-mass-dose-value" for="hidden-mass-dose">0.00</output>
+          <input id="hidden-mass-dose" type="range" min="-20" max="10" value="0" step="1" aria-describedby="hidden-mass-summary">
+        </label>
+        <table aria-label="Weights that write the same value">
+          <thead><tr><th scope="col">Value</th><th scope="col">Attention weight</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td data-hidden-mass-weight>⅓</td></tr>
+            <tr><th scope="row">1</th><td data-hidden-mass-weight>⅓</td></tr>
+            <tr><th scope="row">2</th><td data-hidden-mass-weight>⅓</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="hidden-mass-summary" aria-live="polite">The weights tie. The written value is 1.00.</p>
+      </div>
+      <p>The same distinction appears with actual softmax rows. Over values (0, 1, 2), weights (3, 74, 63)/140 favor the middle position. The scalar dot query log 2 gives (1, 2, 4)/7 and favors the last position. Both write 10/7. On a fixed value bank, the affine dimension of the values is the minimum free shared dot width that can reproduce all positive-row writes. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/value_span_moment/README.md">Exact winner switch and general write geometry</a></p>
+    </section>
     <section id="alias-ranking">
       <h2>Find the address behind an alias</h2>
       <p>Two records contain values at fixed positions. A separate legend says that Cedar names the first record and Ash names the second. The query asks for Cedar. If you swap the two names in the legend, the correct record changes while the query row, record tokens and their positions keep the same local inputs.</p>
@@ -358,6 +378,7 @@
       <a href="#weight-lab">Blend two readings</a>
       <a href="#key-value-interaction">Interact with keys and values</a>
       <a href="#downstream-interaction">Follow the downstream readout</a>
+      <a href="#hidden-attention-mass">Move weights while preserving the write</a>
       <a href="#alias-ranking">Find the address behind an alias</a>
       <a href="#lexical-roster">Compare code and vocabulary winners</a>
       <a href="#causal-donor">Track a cue across layers</a>

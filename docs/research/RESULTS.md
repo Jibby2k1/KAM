@@ -8,6 +8,10 @@ The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, mat
 
 [November 27 research handoff](../../reports/nonlinear_retrieval_natural/OVERNIGHT_2026-11-27.md) consolidates the frozen 1,024-question HotpotQA comparison, cross-domain evidence and temporal controls, and HPG hardware measurements.
 
+## Representation geometry and evidence use
+
+A radial score on four keys preserves all dot rankings and ties while requiring one more coordinate to match the full probabilities. The exact value read can conceal this discrepancy or expose it, depending on the payload. A separate matched example switches the winning key while holding the write fixed. The general theory bounds the hidden change of a chosen attention-mass statistic and gives the local written effect of a fixed-key moment refit. These are exact and generated-head results. [Rank and order](../../scripts/replay_inputs/radial_probability_width/RESULT.md) · [Value visibility](../../scripts/replay_inputs/antipodal_value_visibility/README.md) · [Hidden mass](../../scripts/replay_inputs/hidden_attention_mass/README.md) · [Moment-refit tangent](../../scripts/replay_inputs/radial_refit_tangent/RESULT.md)
+
 ## Recent controlled and cross-domain results
 
 [Relative signed-log clocks](../../reports/nonlinear_retrieval_natural/TEMPORAL_RELATIVE_CLOCK.md) raised independent Dallas revision accuracy from 42.44% to 57.56% and preserved all 3,504 outcomes when publication units were tripled. [Token-matched deeper training](../../reports/nonlinear_retrieval_natural/TEMPORAL_LONG_EXPOSURE.md) reduced deep correction accuracy, with partial recovery by delaying long examples.
