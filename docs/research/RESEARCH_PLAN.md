@@ -1,6 +1,6 @@
 # KAM research plan
 
-This plan advances the matched KAM and dot residual comparison, the natural retrieval studies, and the temporal-memory experiments. Each study has a frozen comparison, a stated decision, and a reproducible result. Updated benchmark scores go in the [scorecard](BENCHMARKS.md). Reports record the measurements that justify a change in direction.
+The current priority is the mathematical and mechanistic study of retrieval. Use proofs and exact witnesses to distinguish representational capacity, what supervision determines, and what the trained computation uses. Treat optimization and generalization as questions about how that geometry is learned. The [scorecard](BENCHMARKS.md) retains the completed efficiency results and new controlled measurements.
 
 ## Current evidence and decision
 
@@ -11,6 +11,8 @@ The current program asks which evidence relationships KAM can represent, which r
 1. **Separate orders, probabilities and writes.** Hold queries, keys and masks fixed. Compare strict preference, centered log-odds rank and the weighted vector written by the head. Include a key-energy control, explicit dot augmentation, and a value bank whose weighted average can hide a distribution difference. Use exact arithmetic and Lean for the finite claims. Check whether each diagnostic survives row constants, common positive rescaling and the stated changes of coordinates.
 2. **Separate capacity from learning.** On frozen features, construct an exact feasible scorer or a certificate of infeasibility. Test which held directions are forced or reversible under the observed comparisons. Compare train-only fits with matched candidate exposure and inspect the fitted direction under the actual objective. A native follow-up must preserve the candidate bank and make the opposing evidence externally verifiable.
 3. **Separate a decodable address from a used address.** Fix the recipient state and cross independently controlled writes. Measure the value or residual contrast at a complete boundary, then the final prediction. Use same-site shams and exact null cases to test recipient and numerical confounds. Treat a path found by interchange as a claim about that intervention and population.
+
+The fresh early-head intervention now excludes a +0.10-logit practical benefit even though the native radial score changes the write enough to admit all three seeds. The immediate tests are whether a same-key query can reproduce the full write directly, and whether an independently defined direction of the same realized dose can change the answer margin at that cut. Together they distinguish local write capacity, the effect of the observed direction, and downstream sensitivity. Continue proofs and matched training designs that predict which observations reveal useful score directions. [Held decision](../../scripts/replay_inputs/early_radial_write/RESULT.md)
 
 An ICML paper should organize these tests around one predictive mechanism. A controlled witness establishes a possibility or impossibility within its assumptions. An independent source tests whether that explanation predicts real errors. The main contribution needs both a precise claim and at least one empirical check that could have refuted it.
 

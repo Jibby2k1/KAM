@@ -1,0 +1,712 @@
+{
+  "admission": {
+    "all_families_per_seed": 128,
+    "common_label_free_geometry_families": 22,
+    "families_by_number_of_eligible_seeds": {
+      "0": 3,
+      "1": 31,
+      "2": 72,
+      "3": 22
+    },
+    "label_free_geometry_both_world_families_by_seed": {
+      "791513": 96,
+      "791543": 87,
+      "791553": 58
+    },
+    "label_free_geometry_views_by_seed": {
+      "791513": 203,
+      "791543": 187,
+      "791553": 132
+    },
+    "only_subset_of_seeds_geometry_families": 103,
+    "own_geometry_gate_passed": true,
+    "predefined_own_geometry_floor_per_seed": 48,
+    "radial_native_stock_both_world_joint_families": {
+      "791513": {
+        "all128": 127,
+        "own_geometry": 95
+      },
+      "791543": {
+        "all128": 84,
+        "own_geometry": 58
+      },
+      "791553": {
+        "all128": 104,
+        "own_geometry": 49
+      }
+    },
+    "stock_correctness_used_for_admission": false
+  },
+  "checkpoint_scope": "three fixed radial/dot checkpoint pairs",
+  "decision": "practical_effect_excluded",
+  "hold_reason": null,
+  "inference": {
+    "draws": 20000,
+    "draws_completed": 20000,
+    "each_simultaneous_interval_quantiles": [
+      0.0125,
+      0.9875
+    ],
+    "fixed_family_pcg64_seed": 703119,
+    "identical_draws_for_all_seeds_and_arms": true,
+    "resampled_family_count": 128,
+    "seed_specific_eligible_family_denominators": true,
+    "status": "complete",
+    "zero_denominator_draws_by_seed": {
+      "791513": 0,
+      "791543": 0,
+      "791553": 0
+    },
+    "zero_seed_denominator_draws": 0
+  },
+  "lifted_check": {
+    "dot": {
+      "bitwise_exact_full_logit_views": 105,
+      "maximum_full_logit_error": 0.0000057220458984375,
+      "views": 768
+    },
+    "radial": {
+      "bitwise_exact_full_logit_views": 0,
+      "maximum_full_logit_error": 0.0000057220458984375,
+      "views": 768
+    }
+  },
+  "practical_floor_logits": 0.1,
+  "primary_radial_payload_margin": {
+    "D1_native_minus_refit": {
+      "all128_descriptive_mean": 0.002871906889292101,
+      "all128_descriptive_mean_by_seed": {
+        "791513": 0.004036657512187958,
+        "791543": 0.0007874255534261465,
+        "791553": 0.003791637602262199
+      },
+      "own_geometry_effect": {
+        "equal_seed_mean": 0.0031771434906342024,
+        "per_seed_mean": {
+          "791513": 0.004464159409205119,
+          "791543": 0.0001027118200543283,
+          "791553": 0.004964559242643159
+        },
+        "simultaneous_95_family_interval_fixed_seeds": [
+          0.00047661775986125387,
+          0.00714801859698044
+        ]
+      },
+      "scope_status": "practical_floor_excluded"
+    },
+    "D2_native_minus_sham": {
+      "all128_descriptive_mean": 0.0014348955592140555,
+      "all128_descriptive_mean_by_seed": {
+        "791513": 0.0002934839576482773,
+        "791543": 0.0002851220779120922,
+        "791553": 0.003726080642081797
+      },
+      "own_geometry_effect": {
+        "equal_seed_mean": 0.0017937329308740024,
+        "per_seed_mean": {
+          "791513": -0.000471264123916626,
+          "791543": -0.00019442726825845652,
+          "791553": 0.00604689018479709
+        },
+        "simultaneous_95_family_interval_fixed_seeds": [
+          -0.0013503299354627625,
+          0.005921865480273258
+        ]
+      },
+      "scope_status": "practical_floor_excluded"
+    }
+  },
+  "sham_fallback_policy": {
+    "all_roster_uses_registered_invalid_sham_refit_fallback": true,
+    "own_geometry_includes_only_families_with_two_valid_matched_shams": true,
+    "radial_full_logit_bitwise_sham_refit_equal_views_by_seed": {
+      "791513": {
+        "all128": 0,
+        "geometry_admissible_single_view": 0,
+        "outside_own_geometry": 0
+      },
+      "791543": {
+        "all128": 0,
+        "geometry_admissible_single_view": 0,
+        "outside_own_geometry": 0
+      },
+      "791553": {
+        "all128": 0,
+        "geometry_admissible_single_view": 0,
+        "outside_own_geometry": 0
+      }
+    },
+    "refit_sham_score_bit_equality_is_not_a_fallback_label": true
+  },
+  "source_aggregate_sha256": "82895aa8f694bf088ad49723092d7ff20187962c47c35e94123150a03f78426f",
+  "status": "complete-aggregates",
+  "technical_physical_seal_sha256": "e9d3e10cecbc5dd5de67e7014db70fa306253a300baaf44932e9155175104c0f",
+  "pooled_task_metrics": {
+    "791513": {
+      "dot": {
+        "lifted": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.644973046146333,
+            "mean_two_world_code_margin": 14.174991207801213,
+            "paired_full_payload_strict_families": 122,
+            "paired_joint_strict_families": 122,
+            "paired_two_world_code_strict_following_families": 127
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.620834765334924,
+            "mean_two_world_code_margin": 14.318363584393714,
+            "paired_full_payload_strict_families": 93,
+            "paired_joint_strict_families": 93,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "native": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.644973035901785,
+            "mean_two_world_code_margin": 14.174991175903415,
+            "paired_full_payload_strict_families": 122,
+            "paired_joint_strict_families": 122,
+            "paired_two_world_code_strict_following_families": 127
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.620834742983182,
+            "mean_two_world_code_margin": 14.318363555057052,
+            "paired_full_payload_strict_families": 93,
+            "paired_joint_strict_families": 93,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "no_energy": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.644973035901785,
+            "mean_two_world_code_margin": 14.174991175903415,
+            "paired_full_payload_strict_families": 122,
+            "paired_joint_strict_families": 122,
+            "paired_two_world_code_strict_following_families": 127
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.620834742983182,
+            "mean_two_world_code_margin": 14.318363555057052,
+            "paired_full_payload_strict_families": 93,
+            "paired_joint_strict_families": 93,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "refit": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.644973063841462,
+            "mean_two_world_code_margin": 14.17499120291177,
+            "paired_full_payload_strict_families": 122,
+            "paired_joint_strict_families": 122,
+            "paired_two_world_code_strict_following_families": 127
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.620834757884343,
+            "mean_two_world_code_margin": 14.31836355785102,
+            "paired_full_payload_strict_families": 93,
+            "paired_joint_strict_families": 93,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "sham": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.644973063841462,
+            "mean_two_world_code_margin": 14.17499120291177,
+            "paired_full_payload_strict_families": 122,
+            "paired_joint_strict_families": 122,
+            "paired_two_world_code_strict_following_families": 127
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.620834757884343,
+            "mean_two_world_code_margin": 14.31836355785102,
+            "paired_full_payload_strict_families": 93,
+            "paired_joint_strict_families": 93,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        }
+      },
+      "radial": {
+        "lifted": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.860186122357845,
+            "mean_two_world_code_margin": 14.49257958328235,
+            "paired_full_payload_strict_families": 127,
+            "paired_joint_strict_families": 127,
+            "paired_two_world_code_strict_following_families": 128
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.818794305125873,
+            "mean_two_world_code_margin": 14.811994381248951,
+            "paired_full_payload_strict_families": 95,
+            "paired_joint_strict_families": 95,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "native": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.860186170786619,
+            "mean_two_world_code_margin": 14.492579588055378,
+            "paired_full_payload_strict_families": 127,
+            "paired_joint_strict_families": 127,
+            "paired_two_world_code_strict_following_families": 128
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.818794317543507,
+            "mean_two_world_code_margin": 14.811994316366812,
+            "paired_full_payload_strict_families": 95,
+            "paired_joint_strict_families": 95,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "no_energy": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.836959954351187,
+            "mean_two_world_code_margin": 14.466252180489391,
+            "paired_full_payload_strict_families": 127,
+            "paired_joint_strict_families": 127,
+            "paired_two_world_code_strict_following_families": 128
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.79224490125974,
+            "mean_two_world_code_margin": 14.78376837198933,
+            "paired_full_payload_strict_families": 95,
+            "paired_joint_strict_families": 95,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "refit": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.856149513274431,
+            "mean_two_world_code_margin": 14.489126844826387,
+            "paired_full_payload_strict_families": 127,
+            "paired_joint_strict_families": 127,
+            "paired_two_world_code_strict_following_families": 128
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.814330158134301,
+            "mean_two_world_code_margin": 14.808482210695123,
+            "paired_full_payload_strict_families": 95,
+            "paired_joint_strict_families": 95,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        },
+        "sham": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.859892686828971,
+            "mean_two_world_code_margin": 14.493512602814008,
+            "paired_full_payload_strict_families": 127,
+            "paired_joint_strict_families": 127,
+            "paired_two_world_code_strict_following_families": 128
+          },
+          "own_radial_label_free_geometry": {
+            "families": 96,
+            "mean_full_payload_margin": 7.819265581667423,
+            "mean_two_world_code_margin": 14.814064460146861,
+            "paired_full_payload_strict_families": 95,
+            "paired_joint_strict_families": 95,
+            "paired_two_world_code_strict_following_families": 96
+          }
+        }
+      }
+    },
+    "791543": {
+      "dot": {
+        "lifted": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.593723441939801,
+            "mean_two_world_code_margin": 15.276100583592779,
+            "paired_full_payload_strict_families": 116,
+            "paired_joint_strict_families": 116,
+            "paired_two_world_code_strict_following_families": 126
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 7.415283567603978,
+            "mean_two_world_code_margin": 15.243608952403582,
+            "paired_full_payload_strict_families": 77,
+            "paired_joint_strict_families": 77,
+            "paired_two_world_code_strict_following_families": 86
+          }
+        },
+        "native": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.593723519938067,
+            "mean_two_world_code_margin": 15.276100622068043,
+            "paired_full_payload_strict_families": 116,
+            "paired_joint_strict_families": 116,
+            "paired_two_world_code_strict_following_families": 126
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 7.415283542939986,
+            "mean_two_world_code_margin": 15.243608917719845,
+            "paired_full_payload_strict_families": 77,
+            "paired_joint_strict_families": 77,
+            "paired_two_world_code_strict_following_families": 86
+          }
+        },
+        "no_energy": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.593723519938067,
+            "mean_two_world_code_margin": 15.276100622068043,
+            "paired_full_payload_strict_families": 116,
+            "paired_joint_strict_families": 116,
+            "paired_two_world_code_strict_following_families": 126
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 7.415283542939986,
+            "mean_two_world_code_margin": 15.243608917719845,
+            "paired_full_payload_strict_families": 77,
+            "paired_joint_strict_families": 77,
+            "paired_two_world_code_strict_following_families": 86
+          }
+        },
+        "refit": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.593723490135744,
+            "mean_two_world_code_margin": 15.276100603325176,
+            "paired_full_payload_strict_families": 116,
+            "paired_joint_strict_families": 116,
+            "paired_two_world_code_strict_following_families": 126
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 7.415283542939986,
+            "mean_two_world_code_margin": 15.243608919090066,
+            "paired_full_payload_strict_families": 77,
+            "paired_joint_strict_families": 77,
+            "paired_two_world_code_strict_following_families": 86
+          }
+        },
+        "sham": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 7.593723490135744,
+            "mean_two_world_code_margin": 15.276100603325176,
+            "paired_full_payload_strict_families": 116,
+            "paired_joint_strict_families": 116,
+            "paired_two_world_code_strict_following_families": 126
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 7.415283542939986,
+            "mean_two_world_code_margin": 15.243608919090066,
+            "paired_full_payload_strict_families": 77,
+            "paired_joint_strict_families": 77,
+            "paired_two_world_code_strict_following_families": 86
+          }
+        }
+      },
+      "radial": {
+        "lifted": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 2.1920597158605233,
+            "mean_two_world_code_margin": 11.316828384413384,
+            "paired_full_payload_strict_families": 84,
+            "paired_joint_strict_families": 84,
+            "paired_two_world_code_strict_following_families": 107
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 2.305187264906949,
+            "mean_two_world_code_margin": 11.557802508445992,
+            "paired_full_payload_strict_families": 58,
+            "paired_joint_strict_families": 58,
+            "paired_two_world_code_strict_following_families": 75
+          }
+        },
+        "native": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 2.1920596703421324,
+            "mean_two_world_code_margin": 11.316828412789619,
+            "paired_full_payload_strict_families": 84,
+            "paired_joint_strict_families": 84,
+            "paired_two_world_code_strict_following_families": 107
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 2.3051871576870995,
+            "mean_two_world_code_margin": 11.557802534266107,
+            "paired_full_payload_strict_families": 58,
+            "paired_joint_strict_families": 58,
+            "paired_two_world_code_strict_following_families": 75
+          }
+        },
+        "no_energy": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 2.1926517547108233,
+            "mean_two_world_code_margin": 11.328665443623322,
+            "paired_full_payload_strict_families": 84,
+            "paired_joint_strict_families": 84,
+            "paired_two_world_code_strict_following_families": 107
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 2.3108244082708467,
+            "mean_two_world_code_margin": 11.576588477275665,
+            "paired_full_payload_strict_families": 58,
+            "paired_joint_strict_families": 58,
+            "paired_two_world_code_strict_following_families": 75
+          }
+        },
+        "refit": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 2.1912722447887063,
+            "mean_two_world_code_margin": 11.318190226331353,
+            "paired_full_payload_strict_families": 84,
+            "paired_joint_strict_families": 84,
+            "paired_two_world_code_strict_following_families": 107
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 2.305084445867045,
+            "mean_two_world_code_margin": 11.560737334705632,
+            "paired_full_payload_strict_families": 58,
+            "paired_joint_strict_families": 58,
+            "paired_two_world_code_strict_following_families": 75
+          }
+        },
+        "sham": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 2.1917745482642204,
+            "mean_two_world_code_margin": 11.317387088391115,
+            "paired_full_payload_strict_families": 84,
+            "paired_joint_strict_families": 84,
+            "paired_two_world_code_strict_following_families": 107
+          },
+          "own_radial_label_free_geometry": {
+            "families": 87,
+            "mean_full_payload_margin": 2.305381584955358,
+            "mean_two_world_code_margin": 11.56002908467647,
+            "paired_full_payload_strict_families": 58,
+            "paired_joint_strict_families": 58,
+            "paired_two_world_code_strict_following_families": 75
+          }
+        }
+      }
+    },
+    "791553": {
+      "dot": {
+        "lifted": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 6.981829001946608,
+            "mean_two_world_code_margin": 14.437701119859412,
+            "paired_full_payload_strict_families": 111,
+            "paired_joint_strict_families": 111,
+            "paired_two_world_code_strict_following_families": 124
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 7.380761577972565,
+            "mean_two_world_code_margin": 14.684684845378044,
+            "paired_full_payload_strict_families": 51,
+            "paired_joint_strict_families": 51,
+            "paired_two_world_code_strict_following_families": 56
+          }
+        },
+        "native": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 6.981829113938147,
+            "mean_two_world_code_margin": 14.437701209208171,
+            "paired_full_payload_strict_families": 111,
+            "paired_joint_strict_families": 111,
+            "paired_two_world_code_strict_following_families": 124
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 7.380761755244999,
+            "mean_two_world_code_margin": 14.684685053608927,
+            "paired_full_payload_strict_families": 51,
+            "paired_joint_strict_families": 51,
+            "paired_two_world_code_strict_following_families": 56
+          }
+        },
+        "no_energy": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 6.981829113938147,
+            "mean_two_world_code_margin": 14.437701209208171,
+            "paired_full_payload_strict_families": 111,
+            "paired_joint_strict_families": 111,
+            "paired_two_world_code_strict_following_families": 124
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 7.380761755244999,
+            "mean_two_world_code_margin": 14.684685053608927,
+            "paired_full_payload_strict_families": 51,
+            "paired_joint_strict_families": 51,
+            "paired_two_world_code_strict_following_families": 56
+          }
+        },
+        "refit": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 6.981829178199405,
+            "mean_two_world_code_margin": 14.437701255657885,
+            "paired_full_payload_strict_families": 111,
+            "paired_joint_strict_families": 111,
+            "paired_two_world_code_strict_following_families": 124
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 7.3807618025176485,
+            "mean_two_world_code_margin": 14.68468510267999,
+            "paired_full_payload_strict_families": 51,
+            "paired_joint_strict_families": 51,
+            "paired_two_world_code_strict_following_families": 56
+          }
+        },
+        "sham": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 6.981829178199405,
+            "mean_two_world_code_margin": 14.437701255657885,
+            "paired_full_payload_strict_families": 111,
+            "paired_joint_strict_families": 111,
+            "paired_two_world_code_strict_following_families": 124
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 7.3807618025176485,
+            "mean_two_world_code_margin": 14.68468510267999,
+            "paired_full_payload_strict_families": 51,
+            "paired_joint_strict_families": 51,
+            "paired_two_world_code_strict_following_families": 56
+          }
+        }
+      },
+      "radial": {
+        "lifted": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 5.1036112398141995,
+            "mean_two_world_code_margin": 12.517614302632865,
+            "paired_full_payload_strict_families": 104,
+            "paired_joint_strict_families": 104,
+            "paired_two_world_code_strict_following_families": 116
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 5.641162653935367,
+            "mean_two_world_code_margin": 12.896920750559918,
+            "paired_full_payload_strict_families": 49,
+            "paired_joint_strict_families": 49,
+            "paired_two_world_code_strict_following_families": 54
+          }
+        },
+        "native": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 5.10361132689286,
+            "mean_two_world_code_margin": 12.517614320444409,
+            "paired_full_payload_strict_families": 104,
+            "paired_joint_strict_families": 104,
+            "paired_two_world_code_strict_following_families": 116
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 5.641162761840327,
+            "mean_two_world_code_margin": 12.896920773939327,
+            "paired_full_payload_strict_families": 49,
+            "paired_joint_strict_families": 49,
+            "paired_two_world_code_strict_following_families": 54
+          }
+        },
+        "no_energy": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 5.103987623937428,
+            "mean_two_world_code_margin": 12.533013388427207,
+            "paired_full_payload_strict_families": 103,
+            "paired_joint_strict_families": 103,
+            "paired_two_world_code_strict_following_families": 116
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 5.646677955471236,
+            "mean_two_world_code_margin": 12.91708138328174,
+            "paired_full_payload_strict_families": 48,
+            "paired_joint_strict_families": 48,
+            "paired_two_world_code_strict_following_families": 54
+          }
+        },
+        "refit": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 5.099819689290598,
+            "mean_two_world_code_margin": 12.51345908647636,
+            "paired_full_payload_strict_families": 104,
+            "paired_joint_strict_families": 104,
+            "paired_two_world_code_strict_following_families": 116
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 5.636198202597684,
+            "mean_two_world_code_margin": 12.89241483492841,
+            "paired_full_payload_strict_families": 49,
+            "paired_joint_strict_families": 49,
+            "paired_two_world_code_strict_following_families": 54
+          }
+        },
+        "sham": {
+          "all_families": {
+            "families": 128,
+            "mean_full_payload_margin": 5.099885246250778,
+            "mean_two_world_code_margin": 12.512465085324948,
+            "paired_full_payload_strict_families": 104,
+            "paired_joint_strict_families": 104,
+            "paired_two_world_code_strict_following_families": 116
+          },
+          "own_radial_label_free_geometry": {
+            "families": 58,
+            "mean_full_payload_margin": 5.63511587165553,
+            "mean_two_world_code_margin": 12.8912095590334,
+            "paired_full_payload_strict_families": 49,
+            "paired_joint_strict_families": 49,
+            "paired_two_world_code_strict_following_families": 54
+          }
+        }
+      }
+    }
+  },
+  "receipts": {
+    "commissioning_gpu": "53976567",
+    "assessment_gpu": "53976817",
+    "assessment_cpu_grade": "53977074",
+    "assessment_worker_sha256": "a43fa627ae1dae23d74755b1b08c8b18aee5e7808c7f5fb8754f7e53de7d8049",
+    "program_sha256": "da44a9b1a752a2c9346660e62854b84d12a3552433a9a43b7723cde924c15b48",
+    "gpu_resource": "one RTX PRO 6000 on Joel, zero Bala GPUs"
+  }
+}
