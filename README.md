@@ -8,7 +8,7 @@ Kernel Adaptive Memory (KAM) studies how attention reads from the current contex
 
 [Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Active research plan](docs/research/RESEARCH_PLAN.md) · [Latest learning-dynamics results](reports/learning_dynamics_dec02/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
 
-[Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html) · [Working manuscript](reports/learning_geometry_dec03/MANUSCRIPT.md) · [Detailed paper evidence](reports/learning_geometry_dec03/PAPER_ARGUMENT.md)
+[Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Working manuscript](reports/learning_geometry_dec03/MANUSCRIPT.md) · [Research handoff](reports/learning_geometry_dec03/HANDOFF.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html)
 
 The current research studies how retrieval scores become useful writes. A radial score can preserve every ranking and still write a vector outside the exact same-key dot region. On three trained KAM checkpoints, a fresh early-head intervention finds a real local write difference and excludes a practical +0.10-logit benefit on the held generated task. Separate matched-training experiments ask which query–key comparisons a learner needs to identify the right ordering on new pairs. [Fixed-key reach theorem](scripts/replay_inputs/fixed_key_functional_reach/RESULT.md) · [Held trained-head result](scripts/replay_inputs/early_radial_write/RESULT.md) · [Matched observations](scripts/replay_inputs/retrieval_pair_coverage/CPU_RESULT.md)
 

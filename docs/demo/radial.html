@@ -199,6 +199,22 @@
         <p>The first-order effect of the query is the covariance between the value vector and the key coordinates under the current probabilities. Use three keys and values at (0, 0), (1, 0) and (0, 1), with uniform weights. The covariance has eigenvalues 1/3 and 1/9. A small query change can therefore move the write in any local direction.</p>
         <p>A checked bound uses this same covariance and the key and value diameters. In this triangle, a write change of Euclidean length at most 3/1840 is guaranteed by the general local argument. A zero derivative deserves a separate check. One exact four-key write behaves like a signed cubic near zero and still reaches both sides. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fixed_key_local_write/README.md">Derivation, quantitative reach and zero-rank examples</a></p>
       </details>
+      <details id="rare-key-dose">
+        <summary>Can a small score RMS move almost all the attention?</summary>
+        <p>Use two keys. Give the rare key stock probability 1/(1 + <var>x</var>⁴), then add <var>x</var> to its score and subtract 1/<var>x</var>³ from the other score. The stock-weighted mean edit is zero and its RMS is 1/<var>x</var>. The rare key's new odds are exp(<var>x</var> + 1/<var>x</var>³)/<var>x</var>⁴.</p>
+        <div class="lab" id="rare-key-dose-lab" hidden>
+          <label class="control" for="rare-key-dose-x">Change <var>x</var> <output for="rare-key-dose-x">16</output>
+            <input id="rare-key-dose-x" type="range" min="1" max="32" step="1" value="16">
+          </label>
+          <p class="choice" aria-live="polite"></p>
+        </div>
+        <p>As <var>x</var> increases, the stock-weighted RMS falls. The exponential grows faster than the fourth power, so the edited rare-key probability approaches one. The example keeps attention scores free and varies the stock row. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rare_key_score_tail/README.md">Checked two-key construction</a></p>
+        <p>On frozen WikiText inputs, restoring the low-stock-probability keys' total mass while keeping the relative weights inside each group reduces mean odd logit motion by 79%. This test fixes downstream memory membership and uses no answer labels. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rare_group_mass_mechanism/RESULT.md">Group-mass intervention and checked identity</a></p>
+        <figure>
+          <a href="media/rare-key-motion.png"><img src="media/rare-key-motion.png" width="2856" height="1008" loading="lazy" alt="Clipping and holding rare-group mass both reduce average terminal motion. The largest five views account for 42.1 percent of original odd motion, 4.6 percent after clipping and 5.7 percent after holding the rare group's mass."></a>
+          <figcaption>Both edits suppress the large responses. Clipping leaves the local write tangent almost unchanged. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rare_key_clipping/RESULT.md">Matched RMS comparison</a></figcaption>
+        </figure>
+      </details>
     </section>
     <section id="key-interpolation">
       <h2>Change a key’s direction while keeping its length</h2>

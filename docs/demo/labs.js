@@ -1525,3 +1525,23 @@ if (equalHeadEnvelopeLab) {
   showHeadEnvelope();
   equalHeadEnvelopeLab.hidden = false;
 }
+
+const rareKeyDoseLab = document.getElementById('rare-key-dose-lab');
+if (rareKeyDoseLab) {
+  const slider = rareKeyDoseLab.querySelector('input');
+  const output = rareKeyDoseLab.querySelector('output');
+  const status = rareKeyDoseLab.querySelector('[aria-live]');
+
+  function showRareKeyDose() {
+    const x = Number(slider.value);
+    const stock = 1 / (1 + x ** 4);
+    const edited = 1 / (1 + x ** 4 * Math.exp(-x - 1 / x ** 3));
+    output.value = String(x);
+    status.textContent = 'Score RMS ' + (1 / x).toFixed(4) + '. Rare-key probability grows from '
+      + (100 * stock).toPrecision(4) + '% to ' + (100 * edited).toFixed(4) + '%.';
+  }
+
+  slider.addEventListener('input', showRareKeyDose);
+  showRareKeyDose();
+  rareKeyDoseLab.hidden = false;
+}

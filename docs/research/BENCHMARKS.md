@@ -1521,3 +1521,9 @@ On **128 new article components**, the fourfold finite affine score budget achie
 On the same 128 articles and six frozen checkpoints, the original key-energy residual supplies **36.88% [36.15%, 37.60%]** of the best stock-weighted non-affine write tangent. At native score RMS **1/16**, the strongest non-affine direction gives **3.07× [2.70, 3.49]** its centered-logit slope. The top affine direction gives the largest mean near-stock motion. [Matched score geometry and exact controls](../../scripts/replay_inputs/native_score_operator_geometry/RESULT.md)
 
 At the fitted dose, with downstream memory membership fixed to stock, the original energy direction gives mean odd terminal motion **0.313 [0.021, 0.759]** above the principal non-affine score direction. Its largest five views account for **42.1%** of the motion. The live-minus-locked interaction is **−0.043 [−0.091, 0.0002]**. [Fitted-dose crossover](../../scripts/replay_inputs/score_operator_route_mechanism/RESULT.md)
+
+The independent-source TinyStories validation check reproduces the near-stock ordering. Key-energy supplies **36.80% [35.69%, 37.92%]** of the best non-affine tangent, and the principal non-affine edit gives **2.80× [2.44, 3.28]** the energy direction's terminal slope at RMS 1/16. [Cross-source role and registered gates](../../scripts/replay_inputs/tiny_score_operator_replication/RESULT.md)
+
+### Finite rare-key mechanism
+
+With stock memory membership fixed on the WikiText geometry role, clipping at matched RMS decreases mean odd terminal motion from **0.7925** to **0.1565**. Pinning the small-probability keys' total mass while preserving both edited conditional rows decreases it to **0.1670**, a **78.93% [66.63%, 86.76%]** reduction. These are label-free causal motion measurements on reused inputs. [Clipping](../../scripts/replay_inputs/rare_key_clipping/RESULT.md) · [Group-mass intervention](../../scripts/replay_inputs/rare_group_mass_mechanism/RESULT.md)

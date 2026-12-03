@@ -1,0 +1,8 @@
+import ScoreWriteMode
+
+#print axioms KAM.ScoreWriteGram.weighted_pair_le_norm_product
+#print axioms KAM.ScoreWriteGram.rayleigh_bounds_score_to_write
+#print axioms KAM.ScoreWriteGram.gram_eigenvector_yields_unit_score_mode
+#print axioms KAM.ScoreWriteGram.score_mode_is_centered
+#print axioms KAM.ScoreWriteGram.score_mode_stays_orthogonal
+#print axioms KAM.ScoreWriteGram.principal_score_mode_sharp
