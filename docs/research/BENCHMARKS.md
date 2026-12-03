@@ -1474,3 +1474,11 @@ A label-free GPU audit finds effective dot queries that reconstruct the trained 
 ### Dose-matched assessment of early KAM suffix sensitivity
 
 On **128** new mirrored families with three frozen sites, the native radial odd margin is **0.00138 [−0.00023, 0.00303] logits**. An explicitly label-assisted gradient direction in the same head's output span gives **0.05082 [0.04802, 0.05375]**, a gap of **0.04944 [0.04652, 0.05251]** at the same realized dose. Both test contrasts exclude the registered +0.10 headroom threshold. [Finite signed controls and HiPerGator receipts](../../scripts/replay_inputs/suffix_write_response/RESULT.md)
+
+### Original-FP32 recovery on fresh mirrored families
+
+The original decoder's selected write and all 192 task logits agree with native within tolerance on **452/768** held views and **177/384** both-world model–family pairs after direct same-key fitting. The KL refit recovers zero at the same thresholds. The paired family improvement is **46.09 [41.41, 50.78] points**. The maximum admitted logit discrepancy is **0.00000620**. [Scope, counts and HiPerGator receipts](../../scripts/replay_inputs/represented_direct_write/RESULT.md)
+
+### Expanded write-dose sensitivity on fresh mirrored families
+
+At **4×** native write norm the head-span projected gradient gives **0.21462 [0.19709, 0.23689] logits** of matched signed odd response, versus **0.01892 [0.00956, 0.03126]** for the radial direction. The gradient response crosses the practical +0.10 floor and scales proportionally between 1× and 4× within the registered margin. The radial 4× interval stays inside ±0.10. [Four-dose receipts and all adjusted decisions](../../scripts/replay_inputs/suffix_dose_response/RESULT.md)
