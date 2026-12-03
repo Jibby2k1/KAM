@@ -1,0 +1,8 @@
+import WitnessHull
+
+#print axioms KAM.WitnessHull.uniform_witness_gap_extends
+#print axioms KAM.WitnessHull.unit_witness_gap_le_hull_distance
+#print axioms KAM.WitnessHull.witness_achieves_hull_distance
+#print axioms KAM.WitnessHull.uniform_linear_exclusion_iff_hull_distance
+#print axioms KAM.WitnessHull.hull_membership_precludes_positive_linear_gap
+#print axioms KAM.WitnessHull.antipodal_identity_implies_euclidean_gap

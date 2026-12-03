@@ -1,0 +1,8 @@
+import EqualHeadEnvelope
+
+#print axioms KAM.EqualHeadEnvelope.one_head_exact_image
+#print axioms KAM.EqualHeadEnvelope.one_head_exact_closure
+#print axioms KAM.EqualHeadEnvelope.two_equal_heads_exact_closure
+#print axioms KAM.EqualHeadEnvelope.two_equal_heads_exact_image
+#print axioms KAM.EqualHeadEnvelope.equalTwoFloor_lipschitz
+#print axioms KAM.EqualHeadEnvelope.two_equal_heads_vertical_gap

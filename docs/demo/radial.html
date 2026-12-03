@@ -146,6 +146,24 @@
         </div>
         <p>A scalar payoff can approach either extremum by concentrating on an exposed key. Continuity along a finite query segment fills all intermediate payoffs. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/scalar_joint_write_coverage/README.md">Checked interval criterion and joint counterexample</a></p>
       </details>
+      <details id="joint-head-pooling">
+        <summary>What changes when several heads write together?</summary>
+        <p>Give each head its own query into the same four keys and average their writes. If a target has zero horizontal-key mass, every head must approach one of the two vertical keys. Two equally weighted heads can reach signed means −1, 0 and 1 along that edge. The target (0, 1/2) still has a sharp gap of 1/4.</p>
+        <figure>
+          <a href="media/fixed-head-write-envelope.png"><img src="media/fixed-head-write-envelope.png" width="2904" height="1008" loading="lazy" alt="The joint write closures for one, two and four equally pooled heads show one, two and four arcs over the baseline. Sharp distances to missing edge targets shrink from one half to one quarter and one eighth."></a>
+          <figcaption>With <var>k</var> equal heads, the worst edge gap is 1/(2<var>k</var>). If two heads can vary their pooling weight, they can cover the full edge in closure. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/weighted_head_write_face/ENVELOPE.md">Worked derivation and Lean results</a></figcaption>
+        </figure>
+        <div class="lab" id="equal-head-envelope-lab" hidden>
+          <label class="control" for="equal-head-count">Equal heads <output for="equal-head-count">2</output>
+            <input id="equal-head-count" type="range" min="1" max="8" step="1" value="2">
+          </label>
+          <label class="control" for="equal-head-mean">Target signed mean <output for="equal-head-mean">0.50</output>
+            <input id="equal-head-mean" type="range" min="-1" max="1" step="0.01" value="0.5">
+          </label>
+          <p class="choice" aria-live="polite"></p>
+        </div>
+        <p>At a fixed average signed mean, minimizing horizontal-key mass puts all but at most one head at an extreme. The remaining head splits its write. This example uses a shared value basis and scalar pooling, with independent queries.</p>
+      </details>
       <p>In a trained KAM decoder, the same-key refit at one fixed head gave a much smaller effect. Across three fitted pairs, its mean forward KL was below 0.00011 nats in every radial checkpoint, and no held family qualified for the planned downstream decision. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/trained_radial_write/RESULT.md">Held results and the fixed practical gate</a></p>
       <figure>
         <a href="media/radial-layer-geometry.png"><img src="media/radial-layer-geometry.png" width="1619" height="897" loading="lazy" alt="All three training seeds show smaller radial refit KL and value differences in the final block than in the most responsive first-block heads, with outlines indicating sites independently chosen on commissioning data."></a>

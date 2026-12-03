@@ -1,0 +1,11 @@
+import WeightedHeadFace
+
+#print axioms KAM.WeightedHeadFace.jointWrite_near_signed_corner
+#print axioms KAM.WeightedHeadFace.mixedWrite_near_corner
+#print axioms KAM.WeightedHeadFace.mixedClosure_near_corner
+#print axioms KAM.WeightedHeadFace.independent_limits_in_mixedClosure
+#print axioms KAM.WeightedHeadFace.mixedClosure_on_edge_iff
+#print axioms KAM.WeightedHeadFace.two_equal_heads_edge
+#print axioms KAM.WeightedHeadFace.two_equal_heads_gap_floor
+#print axioms KAM.WeightedHeadFace.two_equal_heads_gap_attained
+#print axioms KAM.WeightedHeadFace.two_mixtures_cover_edge_with_varying_weights

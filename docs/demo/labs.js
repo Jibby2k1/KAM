@@ -1499,3 +1499,29 @@ if (scalarProjectionLab) {
     scalarProjectionLab.hidden = false;
   }
 }
+
+const equalHeadEnvelopeLab = document.getElementById('equal-head-envelope-lab');
+if (equalHeadEnvelopeLab) {
+  const headCount = equalHeadEnvelopeLab.querySelector('#equal-head-count');
+  const targetMean = equalHeadEnvelopeLab.querySelector('#equal-head-mean');
+  const headLabel = equalHeadEnvelopeLab.querySelector('[for="equal-head-count"] output');
+  const meanLabel = equalHeadEnvelopeLab.querySelector('[for="equal-head-mean"] output');
+  const status = equalHeadEnvelopeLab.querySelector('[aria-live]');
+
+  function showHeadEnvelope() {
+    const count = Number(headCount.value);
+    const mean = Number(targetMean.value);
+    const ticks = Math.round(mean * 100);
+    const fraction = (count * (100 + ticks) % 200) / 200;
+    const gap = 2 * fraction * (1 - fraction) / count;
+    headLabel.value = String(count);
+    meanLabel.value = mean.toFixed(2).replace('-', '−');
+    status.textContent = 'Minimum horizontal-key mass at this mean is ' + gap.toFixed(4)
+      + '. The same value is the distance from the edge target to the joint write region.';
+  }
+
+  headCount.addEventListener('input', showHeadEnvelope);
+  targetMean.addEventListener('input', showHeadEnvelope);
+  showHeadEnvelope();
+  equalHeadEnvelopeLab.hidden = false;
+}

@@ -1515,3 +1515,9 @@ On the already frozen TinyStories validation and project-held WikiText roles, a 
 ### Independent WikiText affine-write replication
 
 On **128 new article components**, the fourfold finite affine score budget achieves joint write-and-logit reproduction in **513/768** views, **66.80% [63.28%, 70.31%]**. The onefold finite fit gives **25/768** and tangent fit **3/768**. Fourfold improves **63.54 [60.16, 66.93] points** over onefold. Both registered lower gates pass. The role is label-free and held from the original WikiText article groups. [Source audit and native replication](../../scripts/replay_inputs/fresh_wikitext_write_geometry/RESULT.md)
+
+### Which score directions move the native decoder?
+
+On the same 128 articles and six frozen checkpoints, the original key-energy residual supplies **36.88% [36.15%, 37.60%]** of the best stock-weighted non-affine write tangent. At native score RMS **1/16**, the strongest non-affine direction gives **3.07× [2.70, 3.49]** its centered-logit slope. The top affine direction gives the largest mean near-stock motion. [Matched score geometry and exact controls](../../scripts/replay_inputs/native_score_operator_geometry/RESULT.md)
+
+At the fitted dose, with downstream memory membership fixed to stock, the original energy direction gives mean odd terminal motion **0.313 [0.021, 0.759]** above the principal non-affine score direction. Its largest five views account for **42.1%** of the motion. The live-minus-locked interaction is **−0.043 [−0.091, 0.0002]**. [Fitted-dose crossover](../../scripts/replay_inputs/score_operator_route_mechanism/RESULT.md)
