@@ -443,6 +443,24 @@
       </details>
       <p>Across 24 generated paired conditions, rotating the same curvature spectrum flips the raw selector's fitted sign in every condition from tight to wide. In the wide rotated case, sorting in the inverse-curvature direction raises strict same-axis held success from 4 to 164 of 192 bank evaluations. On a transverse direction, the same comparison reverses from 192 to zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rival_curvature_transfer/RESULT.md">Exact schedule replay and all held role results</a></p>
     </section>
+    <section id="logistic-curvature">
+      <h2>What if the initial gradient and curvature both match?</h2>
+      <p>Take two convex logistic training objectives. At the origin they have the same descent (2, 1) and the same local curvature. Each has a pair of training comparisons whose effects on the first step cancel. Give those two comparisons four times the feature scale and one sixteenth the weight. Their curvature at the origin stays the same, while their effect farther away saturates earlier.</p>
+      <figure>
+        <img src="media/logistic-origin-curvature.png" width="1980" height="990" loading="lazy" alt="Both score charts have the same initial descent arrow and local quadratic prediction. The exact fit at anchor scale one has held margin negative 0.094. At scale four the fit has positive 0.444.">
+        <figcaption>The dashed line marks a tied held ranking. The global convex fits lie on opposite sides of that line despite identical first and second derivatives at the origin. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/logistic_curvature_identification_lean/README.md">Lean construction and exact fitted intervals</a></figcaption>
+      </figure>
+      <details>
+        <summary>When do local directions certify a held change?</summary>
+        <p>Fix an affine held score and compare two stationary logistic fits sharing the same zero-anchor feature magnitudes. Along the segment between them, capture how much training curvature can weaken. If every training margin stays between −<var>B</var> and +<var>B</var>, the second derivative stays between ρ = sech²(<var>B</var>/2) and 1 times its maximum at zero.</p>
+        <p>Scale the held score direction and training force by the inverse square root of the origin curvature. A positive contrast is guaranteed when the cosine between the scaled directions is greater than (1 − ρ)/(1 + ρ). For ρ = ½ the cosine must exceed one third. A tight weight budget adds a boundary force to the calculation. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/logistic_secant_ranking_lean/README.md">Sharp interval, checked derivation and boundary example</a></p>
+      </details>
+    </section>
+    <section id="two-role-schedule">
+      <h2>Find training comparisons that help two roles</h2>
+      <p>Suppose one schedule changes the two held margins by (4, −1), while another changes them by (−1, 4). Either one hurts a role. If both objectives have the same curvature and their optima lie inside the weight budget, equally weighting the training schedules gives (1.5, 1.5). The average applies to the coefficient fits and their affine score changes.</p>
+      <p>In the exact generated test with rotated curvature, the best pure schedule improves both declared roles in 6 of 12 fit panels. Allowing two query–rival assignments to split their exposure improves both roles in all 12. On the separate aligned banks, the stricter test that both banks return the right evidence in both mirrored queries improves from 44 to 75 of 192 evaluations. Reverse the second role and the choice of best schedule changes. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/two_role_schedule/RESULT.md">Two-role proof, spillover and held results</a></p>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
@@ -526,6 +544,8 @@
       <a href="#optimization-cap">Certify a ranking while fitting</a>
       <a href="#rival-directions">Rival assignments and fit directions</a>
       <a href="#curvature-and-rivals">Curvature and ranking reversals</a>
+      <a href="#logistic-curvature">When initial curvature agrees</a>
+      <a href="#two-role-schedule">Training for two roles</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

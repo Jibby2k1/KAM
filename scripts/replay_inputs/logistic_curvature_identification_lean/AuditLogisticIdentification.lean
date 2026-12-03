@@ -1,0 +1,35 @@
+import LogisticIdentification
+
+#print axioms KAM.LogisticIdentification.soft_reflection
+#print axioms KAM.LogisticIdentification.centered_soft_log_pair
+#print axioms KAM.LogisticIdentification.centered_soft_even
+#print axioms KAM.LogisticIdentification.centered_sign_decomposition
+#print axioms KAM.LogisticIdentification.finite_shared_potential
+#print axioms KAM.LogisticIdentification.matched_rectangle_soft_difference
+#print axioms KAM.LogisticIdentification.soft_derivative
+#print axioms KAM.LogisticIdentification.soft_nonneg
+#print axioms KAM.LogisticIdentification.kernel_strictMono
+#print axioms KAM.LogisticIdentification.kernel_zero
+#print axioms KAM.LogisticIdentification.kernel_lt_one
+#print axioms KAM.LogisticIdentification.kernel_derivative_at_zero
+#print axioms KAM.LogisticIdentification.anchor_log_pair
+#print axioms KAM.LogisticIdentification.normalized_anchor_log_pair
+#print axioms KAM.LogisticIdentification.logistic_fit_reflection
+#print axioms KAM.LogisticIdentification.loss_at_least_ridge
+#print axioms KAM.LogisticIdentification.anchorGrad_monotone
+#print axioms KAM.LogisticIdentification.initial_gradient
+#print axioms KAM.LogisticIdentification.anchor_derivative
+#print axioms KAM.LogisticIdentification.loss_partial_x
+#print axioms KAM.LogisticIdentification.loss_partial_y
+#print axioms KAM.LogisticIdentification.initial_hessian
+#print axioms KAM.LogisticIdentification.stationary_one_sign
+#print axioms KAM.LogisticIdentification.stationary_four_sign
+#print axioms KAM.LogisticIdentification.continuous_loss
+#print axioms KAM.LogisticIdentification.global_fit_exists
+#print axioms KAM.LogisticIdentification.global_fit_stationary
+#print axioms KAM.LogisticIdentification.stationary_unique
+#print axioms KAM.LogisticIdentification.unique_global_fit
+#print axioms KAM.LogisticIdentification.complement_fit_iff
+#print axioms KAM.LogisticIdentification.normalization_preserves_fit_and_origin
+#print axioms KAM.LogisticIdentification.normalized_partials
+#print axioms KAM.LogisticIdentification.identical_jet_opposite_fit

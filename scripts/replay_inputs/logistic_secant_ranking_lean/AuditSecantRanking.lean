@@ -1,0 +1,33 @@
+import LogisticCoefficients
+
+#print axioms KAM.SecantRanking.off_diagonal_interval
+#print axioms KAM.SecantRanking.rank_one_image
+#print axioms KAM.SecantRanking.rank_one_symmetric
+#print axioms KAM.SecantRanking.rank_one_bounded
+#print axioms KAM.SecantRanking.off_diagonal_upper_attained
+#print axioms KAM.SecantRanking.off_diagonal_lower_attained
+#print axioms KAM.SecantRanking.inverse_symmetric
+#print axioms KAM.SecantRanking.inverse_quadratic_bounds
+#print axioms KAM.SecantRanking.inverse_correction
+#print axioms KAM.SecantRanking.fitted_role_interval
+#print axioms KAM.SecantRanking.certified_positive_role
+#print axioms KAM.SecantRanking.certified_negative_role
+#print axioms KAM.SecantRanking.whiten_bilinear
+#print axioms KAM.SecantRanking.whiten_relative_bracket
+#print axioms KAM.SecantRanking.whitened_fit_readout
+#print axioms KAM.SecantRanking.active_normal_difference
+#print axioms KAM.SecantRanking.ratio_quotient
+#print axioms KAM.SecantRanking.ratio_even
+#print axioms KAM.SecantRanking.ratio_positive
+#print axioms KAM.SecantRanking.ratio_le_one
+#print axioms KAM.SecantRanking.ratio_antitone_nonnegative
+#print axioms KAM.SecantRanking.bounded_margin_ratio
+#print axioms KAM.SecantRanking.centered_slope_derivative
+#print axioms KAM.SecantRanking.centered_loss_derivative
+#print axioms KAM.SecantRanking.slope_secant
+#print axioms KAM.SecantRanking.potential_directional_derivative
+#print axioms KAM.SecantRanking.finite_operator_symmetric
+#print axioms KAM.SecantRanking.finite_operator_bracket
+#print axioms KAM.SecantRanking.finite_secant_operator
+#print axioms KAM.SecantRanking.stationary_field
+#print axioms KAM.SecantRanking.interior_schedules_secant
