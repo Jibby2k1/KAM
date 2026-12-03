@@ -1466,3 +1466,7 @@ A read-only audit completes **6,144/6,144** held head-by-input views across the 
 ### Fresh early-head test of the native radial write
 
 Across **128** new mirrored generated families, the three fixed first-block sites admit **96**, **87** and **58** two-world families under the actual geometry and matched-sham checks. The native write's full-payload margin improves **0.00318 [0.00048, 0.00715] logits** over the same-key dot refit and **0.00179 [−0.00135, 0.00592] logits** over the dose-matched sham. Both intervals exclude the registered **+0.10-logit** practical effect. Native, refit and sham retain the same strict paired accuracy counts. [All-arm measurements and HiPerGator receipts](../../scripts/replay_inputs/early_radial_write/RESULT.md)
+
+### Direct fixed-key recovery of the native value write
+
+A label-free GPU audit finds effective dot queries that reconstruct the trained radial write in **460/768** views, including **315/552** with measurable KL and write differences. The same-key forward-KL refit matches **0/768** under the same full-coordinate tolerance. All matches reproduce independently in FP64. The other numerical attempts leave feasibility unresolved. [Operands, exact tolerances and per-site aggregate](../../scripts/replay_inputs/fixed_key_value_refit/RESULT.md)

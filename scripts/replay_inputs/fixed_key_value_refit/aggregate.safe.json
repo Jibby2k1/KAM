@@ -1,0 +1,1067 @@
+{
+  "device_type": "cuda",
+  "edited_causal_suffix_evaluated": false,
+  "model_job_id": "53978550",
+  "native_carriers_read_source_local_only": true,
+  "new_role_or_source_examples": false,
+  "numeric_sha256": "e437105d34bfb9338d00d6ae5194fa63a945463272abf580b085ec2a2f1c90b5",
+  "numpy_version": "2.3.2",
+  "original_aggregate_sha256": "e046633739ce0f96832f8230e09210e0a9aaef142265063173350f78f63ad7f8",
+  "outward_radius_arithmetic": "exact-binary64-integer-contractions-directed-exponential-enclosures",
+  "physical_batch_size": 16,
+  "physical_sequence_length": 257,
+  "prospective_sha256": "68603e6fdb23e8e5152a3e3afe60a44a637bec9f31291e958e63e12816e9572b",
+  "raw_geometry_or_per_row_outputs_emitted": false,
+  "relative_bias_kind": "none-exact",
+  "represented_fp32_intervention_issued": false,
+  "rows_executed": 960,
+  "sites": [
+    {
+      "block": 0,
+      "commissioning_joint_family_count_matches_e701": true,
+      "commissioning_post_ov_native_rms_reference": 0.2765472309703426,
+      "head": 0,
+      "roles": {
+        "assessment": {
+          "all_families_both_worlds_baseline_attained": 0,
+          "all_families_both_worlds_value_attained": 43,
+          "all_views": {
+            "audit_status_counts": {
+              "complete": 256
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 47,
+            "both_methods_compared_views": 256,
+            "final_cross_rank_counts": {
+              "16": 256
+            },
+            "fit_attained_views": 125,
+            "fit_post_ov_at_one_percent_views": 125,
+            "fit_status_counts": {
+              "attained": 125,
+              "iteration-budget-unresolved": 131
+            },
+            "independent_reissue_pass_views": 125,
+            "initial_cross_rank_counts": {
+              "16": 256
+            },
+            "key_affine_rank_counts": {
+              "16": 256
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.062082059382681846,
+                "mean": 0.01540399327723204,
+                "median": 0.013801005363793934,
+                "n": 256,
+                "p90": 0.024125510324657994
+              },
+              "e702_radius_lower_l2": {
+                "max": 1.0826122487342695e-9,
+                "mean": 1.3179779717897259e-10,
+                "median": 5.894730089650921e-11,
+                "n": 256,
+                "p90": 3.699136114450417e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.08138568390483995,
+                "mean": 0.037186419933588136,
+                "median": 0.03547385982370676,
+                "n": 256,
+                "p90": 0.05321856764242526
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.030781846702263162,
+                "mean": 0.01430004374550375,
+                "median": 0.013671427022231633,
+                "n": 256,
+                "p90": 0.020223928887082313
+              },
+              "value_fit_forward_kl": {
+                "max": 1.3814601302045404,
+                "mean": 0.09445368158636425,
+                "median": 0.053531433878043516,
+                "n": 256,
+                "p90": 0.21247079235615787
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.027978294334243405,
+                "mean": 0.004337054572773372,
+                "median": 0.00012091743617376075,
+                "n": 256,
+                "p90": 0.013344008330257447
+              }
+            },
+            "new_match_views": 125,
+            "numerically_attained_without_sufficient_radius_views": 125,
+            "radius_certified_views": 256,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 256
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 256
+          },
+          "e701_dose_floor_views": 209,
+          "e701_joint_qualified_families": 95,
+          "e701_joint_qualified_views": {
+            "audit_status_counts": {
+              "complete": 209
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 0,
+            "both_methods_compared_views": 209,
+            "final_cross_rank_counts": {
+              "16": 209
+            },
+            "fit_attained_views": 93,
+            "fit_post_ov_at_one_percent_views": 93,
+            "fit_status_counts": {
+              "attained": 93,
+              "iteration-budget-unresolved": 116
+            },
+            "independent_reissue_pass_views": 93,
+            "initial_cross_rank_counts": {
+              "16": 209
+            },
+            "key_affine_rank_counts": {
+              "16": 209
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.062082059382681846,
+                "mean": 0.016668547164492682,
+                "median": 0.014600717803128983,
+                "n": 209,
+                "p90": 0.025216233020756974
+              },
+              "e702_radius_lower_l2": {
+                "max": 1.0826122487342695e-9,
+                "mean": 1.4012662748357936e-10,
+                "median": 6.448576535193337e-11,
+                "n": 209,
+                "p90": 4.1039186176663034e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.08138568390483995,
+                "mean": 0.04042921048533334,
+                "median": 0.03915647471971374,
+                "n": 209,
+                "p90": 0.055467263674786424
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.030781846702263162,
+                "mean": 0.015587035523896564,
+                "median": 0.0149614651826022,
+                "n": 209,
+                "p90": 0.02061369431713517
+              },
+              "value_fit_forward_kl": {
+                "max": 1.3814601302045404,
+                "mean": 0.10164080524699957,
+                "median": 0.05722839751492792,
+                "n": 209,
+                "p90": 0.21945870922211788
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.027978294334243405,
+                "mean": 0.004929213009543401,
+                "median": 0.0016300997997891853,
+                "n": 209,
+                "p90": 0.014159675967823842
+              }
+            },
+            "new_match_views": 93,
+            "numerically_attained_without_sufficient_radius_views": 93,
+            "radius_certified_views": 209,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 209
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 209
+          },
+          "e701_kl_floor_views": 256,
+          "families": 128,
+          "jointly_qualified_families_both_worlds_baseline_attained": 0,
+          "jointly_qualified_families_both_worlds_value_attained": 29,
+          "native_output_projection_max_absolute_check": 6.799852083627655e-7
+        },
+        "commissioning": {
+          "all_families_both_worlds_baseline_attained": 0,
+          "all_families_both_worlds_value_attained": 14,
+          "all_views": {
+            "audit_status_counts": {
+              "complete": 64
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 9,
+            "both_methods_compared_views": 64,
+            "final_cross_rank_counts": {
+              "16": 64
+            },
+            "fit_attained_views": 36,
+            "fit_post_ov_at_one_percent_views": 36,
+            "fit_status_counts": {
+              "attained": 36,
+              "iteration-budget-unresolved": 28
+            },
+            "independent_reissue_pass_views": 36,
+            "initial_cross_rank_counts": {
+              "16": 64
+            },
+            "key_affine_rank_counts": {
+              "16": 64
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.03722509493098437,
+                "mean": 0.014380606674205328,
+                "median": 0.013942566597050496,
+                "n": 64,
+                "p90": 0.02074610384237832
+              },
+              "e702_radius_lower_l2": {
+                "max": 5.041377392618008e-10,
+                "mean": 1.2027375746796733e-10,
+                "median": 6.288621052771864e-11,
+                "n": 64,
+                "p90": 3.4464546921416635e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.06736566249404469,
+                "mean": 0.03713802282591253,
+                "median": 0.038267931935929145,
+                "n": 64,
+                "p90": 0.049195646777957826
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.027125653855393138,
+                "mean": 0.014381021021185929,
+                "median": 0.014553528352011617,
+                "n": 64,
+                "p90": 0.01883858552194156
+              },
+              "value_fit_forward_kl": {
+                "max": 0.3869685237717155,
+                "mean": 0.10188682647236119,
+                "median": 0.07166931010038968,
+                "n": 64,
+                "p90": 0.21661764381034196
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.017472796778601758,
+                "mean": 0.003722587121401795,
+                "median": 9.4011258572899e-10,
+                "n": 64,
+                "p90": 0.013088180852235752
+              }
+            },
+            "new_match_views": 36,
+            "numerically_attained_without_sufficient_radius_views": 36,
+            "radius_certified_views": 64,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 64
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 64
+          },
+          "e701_dose_floor_views": 55,
+          "e701_joint_qualified_families": 27,
+          "e701_joint_qualified_views": {
+            "audit_status_counts": {
+              "complete": 55
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 0,
+            "both_methods_compared_views": 55,
+            "final_cross_rank_counts": {
+              "16": 55
+            },
+            "fit_attained_views": 30,
+            "fit_post_ov_at_one_percent_views": 30,
+            "fit_status_counts": {
+              "attained": 30,
+              "iteration-budget-unresolved": 25
+            },
+            "independent_reissue_pass_views": 30,
+            "initial_cross_rank_counts": {
+              "16": 55
+            },
+            "key_affine_rank_counts": {
+              "16": 55
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.03722509493098437,
+                "mean": 0.015222952500443416,
+                "median": 0.014519885039265958,
+                "n": 55,
+                "p90": 0.020924994634328963
+              },
+              "e702_radius_lower_l2": {
+                "max": 5.041377392618008e-10,
+                "mean": 1.1208710340887459e-10,
+                "median": 5.697351587615039e-11,
+                "n": 55,
+                "p90": 3.387433270870733e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.06736566249404469,
+                "mean": 0.040055592519209565,
+                "median": 0.03920866110950374,
+                "n": 55,
+                "p90": 0.04926795342247298
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.027125653855393138,
+                "mean": 0.015495994916718048,
+                "median": 0.014900137793288035,
+                "n": 55,
+                "p90": 0.01914821377477982
+              },
+              "value_fit_forward_kl": {
+                "max": 0.3869685237717155,
+                "mean": 0.10890967863193488,
+                "median": 0.07729779471227316,
+                "n": 55,
+                "p90": 0.2250043568682525
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.017472796778601758,
+                "mean": 0.004129538184744198,
+                "median": 4.776950807341541e-9,
+                "n": 55,
+                "p90": 0.01370529505388601
+              }
+            },
+            "new_match_views": 30,
+            "numerically_attained_without_sufficient_radius_views": 30,
+            "radius_certified_views": 55,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 55
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 55
+          },
+          "e701_kl_floor_views": 64,
+          "families": 32,
+          "jointly_qualified_families_both_worlds_baseline_attained": 0,
+          "jointly_qualified_families_both_worlds_value_attained": 12,
+          "native_output_projection_max_absolute_check": 5.582688462624219e-7
+        }
+      },
+      "seed": 791513
+    },
+    {
+      "block": 0,
+      "commissioning_joint_family_count_matches_e701": true,
+      "commissioning_post_ov_native_rms_reference": 0.16740646726626673,
+      "head": 1,
+      "roles": {
+        "assessment": {
+          "all_families_both_worlds_baseline_attained": 0,
+          "all_families_both_worlds_value_attained": 74,
+          "all_views": {
+            "audit_status_counts": {
+              "complete": 256
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 68,
+            "both_methods_compared_views": 256,
+            "final_cross_rank_counts": {
+              "16": 256
+            },
+            "fit_attained_views": 174,
+            "fit_post_ov_at_one_percent_views": 174,
+            "fit_status_counts": {
+              "attained": 174,
+              "iteration-budget-unresolved": 82
+            },
+            "independent_reissue_pass_views": 174,
+            "initial_cross_rank_counts": {
+              "16": 256
+            },
+            "key_affine_rank_counts": {
+              "16": 256
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.011634359907615454,
+                "mean": 0.005196039178280391,
+                "median": 0.004967481831912142,
+                "n": 256,
+                "p90": 0.007407396040146291
+              },
+              "e702_radius_lower_l2": {
+                "max": 9.981070360013047e-10,
+                "mean": 1.4387963187706612e-10,
+                "median": 7.658187268984065e-11,
+                "n": 256,
+                "p90": 3.536739525230323e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.05075750528559675,
+                "mean": 0.021031205741946033,
+                "median": 0.01976130203512667,
+                "n": 256,
+                "p90": 0.029234022570203584
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.031028639674706086,
+                "mean": 0.013053039771396541,
+                "median": 0.012452809376368619,
+                "n": 256,
+                "p90": 0.018783257953770754
+              },
+              "value_fit_forward_kl": {
+                "max": 0.5842348774238052,
+                "mean": 0.04175058480839096,
+                "median": 0.02610877210463317,
+                "n": 256,
+                "p90": 0.08867179077768222
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.021975349319911845,
+                "mean": 0.0020506108104310777,
+                "median": 4.1949220498802425e-10,
+                "n": 256,
+                "p90": 0.008043269997996245
+              }
+            },
+            "new_match_views": 174,
+            "numerically_attained_without_sufficient_radius_views": 174,
+            "radius_certified_views": 256,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 256
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 256
+          },
+          "e701_dose_floor_views": 188,
+          "e701_joint_qualified_families": 87,
+          "e701_joint_qualified_views": {
+            "audit_status_counts": {
+              "complete": 188
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 0,
+            "both_methods_compared_views": 188,
+            "final_cross_rank_counts": {
+              "16": 188
+            },
+            "fit_attained_views": 120,
+            "fit_post_ov_at_one_percent_views": 120,
+            "fit_status_counts": {
+              "attained": 120,
+              "iteration-budget-unresolved": 68
+            },
+            "independent_reissue_pass_views": 120,
+            "initial_cross_rank_counts": {
+              "16": 188
+            },
+            "key_affine_rank_counts": {
+              "16": 188
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.011634359907615454,
+                "mean": 0.00572609655298456,
+                "median": 0.005436780143775719,
+                "n": 188,
+                "p90": 0.008109760709362198
+              },
+              "e702_radius_lower_l2": {
+                "max": 9.981070360013047e-10,
+                "mean": 1.554906880043492e-10,
+                "median": 8.064570937445558e-11,
+                "n": 188,
+                "p90": 3.9932513242269225e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.05075750528559675,
+                "mean": 0.023657708928028383,
+                "median": 0.022252302672017818,
+                "n": 188,
+                "p90": 0.029963931339031084
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.031028639674706086,
+                "mean": 0.014827509141111748,
+                "median": 0.014018810057759297,
+                "n": 188,
+                "p90": 0.019624066113963428
+              },
+              "value_fit_forward_kl": {
+                "max": 0.5842348774238052,
+                "mean": 0.04748288623638169,
+                "median": 0.03005712093802065,
+                "n": 188,
+                "p90": 0.09969390070634965
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.021975349319911845,
+                "mean": 0.002525750229607517,
+                "median": 8.963312179621588e-10,
+                "n": 188,
+                "p90": 0.009166275459275319
+              }
+            },
+            "new_match_views": 120,
+            "numerically_attained_without_sufficient_radius_views": 120,
+            "radius_certified_views": 188,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 188
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 188
+          },
+          "e701_kl_floor_views": 256,
+          "families": 128,
+          "jointly_qualified_families_both_worlds_baseline_attained": 0,
+          "jointly_qualified_families_both_worlds_value_attained": 48,
+          "native_output_projection_max_absolute_check": 6.590616812296446e-7
+        },
+        "commissioning": {
+          "all_families_both_worlds_baseline_attained": 0,
+          "all_families_both_worlds_value_attained": 19,
+          "all_views": {
+            "audit_status_counts": {
+              "complete": 64
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 20,
+            "both_methods_compared_views": 64,
+            "final_cross_rank_counts": {
+              "16": 64
+            },
+            "fit_attained_views": 45,
+            "fit_post_ov_at_one_percent_views": 45,
+            "fit_status_counts": {
+              "attained": 45,
+              "iteration-budget-unresolved": 19
+            },
+            "independent_reissue_pass_views": 45,
+            "initial_cross_rank_counts": {
+              "16": 64
+            },
+            "key_affine_rank_counts": {
+              "16": 64
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.009069718010629033,
+                "mean": 0.004918121172021354,
+                "median": 0.005037307776054193,
+                "n": 64,
+                "p90": 0.007330329842658777
+              },
+              "e702_radius_lower_l2": {
+                "max": 5.932605314769956e-10,
+                "mean": 1.1166639358945116e-10,
+                "median": 6.049685205446062e-11,
+                "n": 64,
+                "p90": 2.591843911096286e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.04138221175056534,
+                "mean": 0.019770590920042543,
+                "median": 0.01873593334330661,
+                "n": 64,
+                "p90": 0.028369462047370092
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.024933585000875478,
+                "mean": 0.01255454351719885,
+                "median": 0.011163798220529472,
+                "n": 64,
+                "p90": 0.019641231630236754
+              },
+              "value_fit_forward_kl": {
+                "max": 0.17499784003765165,
+                "mean": 0.04125283234968911,
+                "median": 0.02973590243122228,
+                "n": 64,
+                "p90": 0.09009036269339901
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.022414913398396137,
+                "mean": 0.002061817912892551,
+                "median": 4.45377657436721e-10,
+                "n": 64,
+                "p90": 0.008066329560974207
+              }
+            },
+            "new_match_views": 45,
+            "numerically_attained_without_sufficient_radius_views": 45,
+            "radius_certified_views": 64,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 64
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 64
+          },
+          "e701_dose_floor_views": 44,
+          "e701_joint_qualified_families": 21,
+          "e701_joint_qualified_views": {
+            "audit_status_counts": {
+              "complete": 44
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 0,
+            "both_methods_compared_views": 44,
+            "final_cross_rank_counts": {
+              "16": 44
+            },
+            "fit_attained_views": 30,
+            "fit_post_ov_at_one_percent_views": 30,
+            "fit_status_counts": {
+              "attained": 30,
+              "iteration-budget-unresolved": 14
+            },
+            "independent_reissue_pass_views": 30,
+            "initial_cross_rank_counts": {
+              "16": 44
+            },
+            "key_affine_rank_counts": {
+              "16": 44
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.009069718010629033,
+                "mean": 0.005440845646338466,
+                "median": 0.005293919622305649,
+                "n": 44,
+                "p90": 0.007448993993894143
+              },
+              "e702_radius_lower_l2": {
+                "max": 5.932605314769956e-10,
+                "mean": 1.0072930018634505e-10,
+                "median": 6.78431923480918e-11,
+                "n": 44,
+                "p90": 1.9826251755153885e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.04138221175056534,
+                "mean": 0.02288308818198209,
+                "median": 0.021505923098610134,
+                "n": 44,
+                "p90": 0.030969541676148186
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.024933585000875478,
+                "mean": 0.014750856320146137,
+                "median": 0.013944458530606857,
+                "n": 44,
+                "p90": 0.02150190171976295
+              },
+              "value_fit_forward_kl": {
+                "max": 0.17499784003765165,
+                "mean": 0.04575246586025125,
+                "median": 0.030873195029731335,
+                "n": 44,
+                "p90": 0.08904531662225545
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.022414913398396137,
+                "mean": 0.002247144181883676,
+                "median": 2.89506056574597e-10,
+                "n": 44,
+                "p90": 0.00812658565379261
+              }
+            },
+            "new_match_views": 30,
+            "numerically_attained_without_sufficient_radius_views": 30,
+            "radius_certified_views": 44,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 44
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 44
+          },
+          "e701_kl_floor_views": 64,
+          "families": 32,
+          "jointly_qualified_families_both_worlds_baseline_attained": 0,
+          "jointly_qualified_families_both_worlds_value_attained": 13,
+          "native_output_projection_max_absolute_check": 4.4533538190449917e-7
+        }
+      },
+      "seed": 791543
+    },
+    {
+      "block": 0,
+      "commissioning_joint_family_count_matches_e701": true,
+      "commissioning_post_ov_native_rms_reference": 0.19254266300255335,
+      "head": 2,
+      "roles": {
+        "assessment": {
+          "all_families_both_worlds_baseline_attained": 0,
+          "all_families_both_worlds_value_attained": 67,
+          "all_views": {
+            "audit_status_counts": {
+              "complete": 256
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 101,
+            "both_methods_compared_views": 256,
+            "final_cross_rank_counts": {
+              "16": 256
+            },
+            "fit_attained_views": 161,
+            "fit_post_ov_at_one_percent_views": 161,
+            "fit_status_counts": {
+              "attained": 161,
+              "iteration-budget-unresolved": 95
+            },
+            "independent_reissue_pass_views": 161,
+            "initial_cross_rank_counts": {
+              "16": 256
+            },
+            "key_affine_rank_counts": {
+              "16": 256
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.010883217767344544,
+                "mean": 0.005695582734259693,
+                "median": 0.005566542746216563,
+                "n": 256,
+                "p90": 0.007690665746552879
+              },
+              "e702_radius_lower_l2": {
+                "max": 1.6327535002725447e-9,
+                "mean": 2.571372129528644e-10,
+                "median": 1.5502794636213835e-10,
+                "n": 256,
+                "p90": 5.9652772489532e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.03893549541830621,
+                "mean": 0.020574116838454705,
+                "median": 0.019743102221225228,
+                "n": 256,
+                "p90": 0.026815908086488885
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.0229761264848896,
+                "mean": 0.011358591481044497,
+                "median": 0.0107715261400641,
+                "n": 256,
+                "p90": 0.014861344708838056
+              },
+              "value_fit_forward_kl": {
+                "max": 0.36217858517488843,
+                "mean": 0.060757998908549514,
+                "median": 0.034809552203467084,
+                "n": 256,
+                "p90": 0.14685679065997453
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.014679174335852623,
+                "mean": 0.00235496092940269,
+                "median": 9.26701440271635e-10,
+                "n": 256,
+                "p90": 0.008437287737830633
+              }
+            },
+            "new_match_views": 161,
+            "numerically_attained_without_sufficient_radius_views": 161,
+            "radius_certified_views": 256,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 256
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 256
+          },
+          "e701_dose_floor_views": 155,
+          "e701_joint_qualified_families": 68,
+          "e701_joint_qualified_views": {
+            "audit_status_counts": {
+              "complete": 155
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 0,
+            "both_methods_compared_views": 155,
+            "final_cross_rank_counts": {
+              "16": 155
+            },
+            "fit_attained_views": 102,
+            "fit_post_ov_at_one_percent_views": 102,
+            "fit_status_counts": {
+              "attained": 102,
+              "iteration-budget-unresolved": 53
+            },
+            "independent_reissue_pass_views": 102,
+            "initial_cross_rank_counts": {
+              "16": 155
+            },
+            "key_affine_rank_counts": {
+              "16": 155
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.010883217767344544,
+                "mean": 0.006287280987773695,
+                "median": 0.00605769705276678,
+                "n": 155,
+                "p90": 0.008507165835518173
+              },
+              "e702_radius_lower_l2": {
+                "max": 1.6327535002725447e-9,
+                "mean": 2.7411784173790794e-10,
+                "median": 1.4253861185042807e-10,
+                "n": 155,
+                "p90": 7.350542829036533e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.03893549541830621,
+                "mean": 0.02382483157462212,
+                "median": 0.02326612783446821,
+                "n": 155,
+                "p90": 0.029981218137003062
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.0229761264848896,
+                "mean": 0.01320523868954523,
+                "median": 0.012923252731741658,
+                "n": 155,
+                "p90": 0.016324105480689934
+              },
+              "value_fit_forward_kl": {
+                "max": 0.36217858517488843,
+                "mean": 0.07647194949408247,
+                "median": 0.04890713084306435,
+                "n": 155,
+                "p90": 0.1706707919314863
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.014679174335852623,
+                "mean": 0.0023514328722794996,
+                "median": 9.450327304356077e-10,
+                "n": 155,
+                "p90": 0.008665311724521937
+              }
+            },
+            "new_match_views": 102,
+            "numerically_attained_without_sufficient_radius_views": 102,
+            "radius_certified_views": 155,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 155
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 155
+          },
+          "e701_kl_floor_views": 256,
+          "families": 128,
+          "jointly_qualified_families_both_worlds_baseline_attained": 0,
+          "jointly_qualified_families_both_worlds_value_attained": 40,
+          "native_output_projection_max_absolute_check": 7.531474430777507e-7
+        },
+        "commissioning": {
+          "all_families_both_worlds_baseline_attained": 0,
+          "all_families_both_worlds_value_attained": 14,
+          "all_views": {
+            "audit_status_counts": {
+              "complete": 64
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 26,
+            "both_methods_compared_views": 64,
+            "final_cross_rank_counts": {
+              "16": 64
+            },
+            "fit_attained_views": 39,
+            "fit_post_ov_at_one_percent_views": 39,
+            "fit_status_counts": {
+              "attained": 39,
+              "iteration-budget-unresolved": 25
+            },
+            "independent_reissue_pass_views": 39,
+            "initial_cross_rank_counts": {
+              "16": 64
+            },
+            "key_affine_rank_counts": {
+              "16": 64
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.009620572990172849,
+                "mean": 0.0057046853575892665,
+                "median": 0.00569645708717385,
+                "n": 64,
+                "p90": 0.007764813777020878
+              },
+              "e702_radius_lower_l2": {
+                "max": 9.304855475873219e-10,
+                "mean": 2.5946075975625544e-10,
+                "median": 2.1376820650597877e-10,
+                "n": 64,
+                "p90": 6.029773494232029e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.036274592627412366,
+                "mean": 0.02038638889307063,
+                "median": 0.01890241808216043,
+                "n": 64,
+                "p90": 0.029671070945685763
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.023958904846034242,
+                "mean": 0.01118704062580938,
+                "median": 0.010723939434811897,
+                "n": 64,
+                "p90": 0.015320980915221138
+              },
+              "value_fit_forward_kl": {
+                "max": 0.4271040983708662,
+                "mean": 0.05744080467939135,
+                "median": 0.034492905358886015,
+                "n": 64,
+                "p90": 0.11646637365111398
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.015177873323276575,
+                "mean": 0.002150784196627185,
+                "median": 9.727125316019181e-10,
+                "n": 64,
+                "p90": 0.008328749852636905
+              }
+            },
+            "new_match_views": 39,
+            "numerically_attained_without_sufficient_radius_views": 39,
+            "radius_certified_views": 64,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 64
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 64
+          },
+          "e701_dose_floor_views": 38,
+          "e701_joint_qualified_families": 16,
+          "e701_joint_qualified_views": {
+            "audit_status_counts": {
+              "complete": 38
+            },
+            "baseline_attained_views": 0,
+            "baseline_post_ov_at_one_percent_views": 0,
+            "both_methods_compared_views": 38,
+            "final_cross_rank_counts": {
+              "16": 38
+            },
+            "fit_attained_views": 23,
+            "fit_post_ov_at_one_percent_views": 23,
+            "fit_status_counts": {
+              "attained": 23,
+              "iteration-budget-unresolved": 15
+            },
+            "independent_reissue_pass_views": 23,
+            "initial_cross_rank_counts": {
+              "16": 38
+            },
+            "key_affine_rank_counts": {
+              "16": 38
+            },
+            "lost_match_views": 0,
+            "metrics": {
+              "baseline_forward_kl": {
+                "max": 0.009620572990172849,
+                "mean": 0.006149604213825956,
+                "median": 0.006094600609581046,
+                "n": 38,
+                "p90": 0.008131912833683062
+              },
+              "e702_radius_lower_l2": {
+                "max": 9.304855475873219e-10,
+                "mean": 2.4257968822439097e-10,
+                "median": 2.1376820650597877e-10,
+                "n": 38,
+                "p90": 5.019186244070504e-10
+              },
+              "e702_target_distance_upper_l2": {
+                "max": 0.036274592627412366,
+                "mean": 0.024253133002817062,
+                "median": 0.024236826508575005,
+                "n": 38,
+                "p90": 0.03109788107296852
+              },
+              "kl_fit_post_ov_rms_over_commission": {
+                "max": 0.023958904846034242,
+                "mean": 0.013572457039332745,
+                "median": 0.013239887371998296,
+                "n": 38,
+                "p90": 0.016616320304434065
+              },
+              "value_fit_forward_kl": {
+                "max": 0.23223354240384897,
+                "mean": 0.05997822342081529,
+                "median": 0.035546213546442954,
+                "n": 38,
+                "p90": 0.16059195055063677
+              },
+              "value_fit_post_ov_rms_over_commission": {
+                "max": 0.015177873323276575,
+                "mean": 0.002927016765414339,
+                "median": 3.36045028126402e-9,
+                "n": 38,
+                "p90": 0.009262084816064664
+              }
+            },
+            "new_match_views": 23,
+            "numerically_attained_without_sufficient_radius_views": 23,
+            "radius_certified_views": 38,
+            "radius_status_counts": {
+              "outward-certified-e702-radius": 38
+            },
+            "radius_sufficient_views": 0,
+            "radius_sufficient_without_numeric_match_views": 0,
+            "retained_match_views": 0,
+            "views": 38
+          },
+          "e701_kl_floor_views": 64,
+          "families": 32,
+          "jointly_qualified_families_both_worlds_baseline_attained": 0,
+          "jointly_qualified_families_both_worlds_value_attained": 6,
+          "native_output_projection_max_absolute_check": 7.063201241663819e-7
+        }
+      },
+      "seed": 791553
+    }
+  ],
+  "stage_sha256": "96aebb1a129992fff3374cb32881f6dfbfb4f4e3237f71509b054f26d670b44d",
+  "status": "source-local-pooled-descriptive",
+  "study": "kam-e704-fixed-key-value-refit-v1",
+  "task_labels_opened": false,
+  "torch_version": "2.8.0+cu128",
+  "wall_seconds": 24.62518424168229
+}

@@ -1,0 +1,17 @@
+import FinitePinsker
+
+#print axioms KAM.FiniteMomentWrite.variation_nonnegative
+#print axioms KAM.FiniteMomentWrite.signed_parts_equal_variation
+#print axioms KAM.FiniteMomentWrite.affine_moment_cancellation
+#print axioms KAM.FiniteMomentWrite.affine_payloads_identical
+#print axioms KAM.FiniteMomentWrite.equal_mass_product_coupling
+#print axioms KAM.FiniteMomentWrite.diameter_transmission_bound
+#print axioms KAM.FiniteMomentWrite.moment_residual_transmission
+#print axioms KAM.FiniteMomentWrite.two_site_sharpness
+#print axioms KAM.FiniteMomentWrite.binary_gap_slope_derivative
+#print axioms KAM.FiniteMomentWrite.binary_pinsker
+#print axioms KAM.FiniteMomentWrite.finite_log_sum_bound
+#print axioms KAM.FiniteMomentWrite.finite_forward_KL_nonnegative
+#print axioms KAM.FiniteMomentWrite.finite_pinsker_squared
+#print axioms KAM.FiniteMomentWrite.finite_pinsker
+#print axioms KAM.FiniteMomentWrite.moment_residual_KL_transmission

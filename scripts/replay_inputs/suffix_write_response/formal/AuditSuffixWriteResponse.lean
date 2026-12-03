@@ -1,0 +1,29 @@
+import ExactExamples
+import RepresentedPair
+
+#print axioms KAM.SuffixWriteResponse.reconstruct_signed_writes
+#print axioms KAM.SuffixWriteResponse.odd_bend_from_endpoint_remainders
+#print axioms KAM.SuffixWriteResponse.symmetric_slope_certificate
+#print axioms KAM.SuffixWriteResponse.cubic_odd_certificate
+#print axioms KAM.SuffixWriteResponse.same_recipient_derivative_lipschitz
+#print axioms KAM.SuffixWriteResponse.synthesis_norm_square
+#print axioms KAM.SuffixWriteResponse.synthesis_in_span
+#print axioms KAM.SuffixWriteResponse.projected_response_on_span
+#print axioms KAM.SuffixWriteResponse.projected_norm_pythagorean
+#print axioms KAM.SuffixWriteResponse.projected_norm_le_full
+#print axioms KAM.SuffixWriteResponse.best_unit_response_in_span
+#print axioms KAM.SuffixWriteResponse.uniform_coordinate_error_bound
+#print axioms KAM.SuffixWriteResponse.equal_dose_probe_projection_error
+#print axioms KAM.SuffixWriteResponse.equal_dose_full_norm_lower_certificate
+#print axioms KAM.SuffixWriteResponse.equal_dose_probes_with_segment_derivative
+#print axioms KAM.SuffixWriteResponse.represented_pair_recentering
+#print axioms KAM.SuffixWriteResponse.represented_odd_to_nominal_bound
+#print axioms KAM.SuffixWriteResponse.plane_norm_sq
+#print axioms KAM.SuffixWriteResponse.plane_inner
+#print axioms KAM.SuffixWriteResponse.exact_radial_attention_dose
+#print axioms KAM.SuffixWriteResponse.weak_genuine_radial_and_strong_equal_dose_probe
+#print axioms KAM.SuffixWriteResponse.even_and_odd_axis_blindness
+#print axioms KAM.SuffixWriteResponse.off_axis_at_equal_norm_survives
+#print axioms KAM.SuffixWriteResponse.axis_blind_examples_also_have_zero_derivative
+#print axioms KAM.SuffixWriteResponse.complete_plane_axes
+#print axioms KAM.SuffixWriteResponse.one_axis_projection_can_miss_the_entire_gradient
