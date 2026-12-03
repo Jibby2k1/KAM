@@ -1495,3 +1495,13 @@ At the frozen first contextual head in six TinyStories decoders, the controlled 
 ### Held next-byte learning and frozen score transfer
 
 The six matched byte-model endpoints use train-only selections on 256 TinyStories stories. On 128 fresh TinyStories stories, nonlinear versus affine improves NLL by **−0.000092 [−0.001954, +0.001896]** nats per byte and versus stock by **+0.000155 [−0.000789, +0.001117]**. On 128 project-held WikiText-103 training-shard articles the frozen contrasts are **−0.003549 [−0.014162, +0.005539]** and **−0.005576 [−0.015215, +0.001923]**. All physical cells complete, and neither role meets the appropriate joint practical gate. Scores are for one next-byte target per held source group. [TinyStories accuracy and physical receipts](../../scripts/replay_inputs/learned_text_score_direction/RESULT.md) · [WikiText accuracy, stock controls and receipts](../../scripts/replay_inputs/frozen_wikitext_score_transfer/RESULT.md)
+
+
+### Same-key matched affine write tangent
+
+The unrestricted retained score chart reproduces the nonlinear write tangent numerically across **384** prior TinyStories validation views. The matched unit RMS budget excludes a 10% tangent match on **143**, while **106** have a verified 5% match. Physically issuing the fitted affine direction reproduces both the post-OV write and centered terminal logits within the 10% relative tolerance on **83/384** at +1/16, and **3/384** at the adaptation coefficient. The original affine direction gives zero at those doses. [Paired dose results and exact numerical certificates](../../scripts/replay_inputs/affine_write_shadow/RESULT.md)
+
+
+### Controlled effect of changing memory membership
+
+On 128 project-held WikiText articles in the three routed checkpoints, keeping the stock support set decreases the nonlinear edit's NLL by **0.002814 [0.000423, 0.005613]** nats per byte. The residual-minus-affine membership effect is **+0.000308 [−0.004027, +0.004782]** and the joint mechanism floor is unmet. The three no-memory controls have exact live/locked predictions. [TinyStories reference, complete membership counts and ordinary-native fidelity](../../scripts/replay_inputs/native_membership_likelihood/RESULT.md)

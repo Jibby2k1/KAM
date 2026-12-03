@@ -1,0 +1,23 @@
+import FourSlot
+import TrustBall
+
+set_option format.width 200
+
+#print axioms KAM.WriteShadowTangent.four_slot_centered_and_orthogonal
+#print axioms KAM.WriteShadowTangent.four_slot_equal_rms
+#print axioms KAM.WriteShadowTangent.four_slot_equal_covariance
+#print axioms KAM.WriteShadowTangent.four_slot_write_closed_forms
+#print axioms KAM.WriteShadowTangent.four_slot_write_tangent_h
+#print axioms KAM.WriteShadowTangent.four_slot_write_tangent_g
+#print axioms KAM.WriteShadowTangent.four_slot_exact_gap
+#print axioms KAM.WriteShadowTangent.exponential_pair_excess_square
+#print axioms KAM.WriteShadowTangent.four_slot_positive_gap
+#print axioms KAM.WriteShadowTangent.four_slot_gap_zero_iff
+#print axioms KAM.WriteShadowTangent.four_slot_gap_ratio
+#print axioms KAM.WriteShadowTangent.four_slot_gap_quadratic_limit
+#print axioms KAM.WriteShadowTangent.trust_ball_dual_witness
+#print axioms KAM.WriteShadowTangent.trust_ball_primal_dual_gap
+#print axioms KAM.WriteShadowTangent.trust_ball_optimum_bracket
+#print axioms KAM.WriteShadowTangent.adjoint_trust_ball_optimum_bracket
+#print axioms KAM.WriteShadowTangent.finite_write_mismatch_bracket
+#print axioms KAM.WriteShadowTangent.adjoint_finite_write_exclusion

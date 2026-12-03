@@ -1,0 +1,568 @@
+{
+  "study": "kam-e735-native-route-membership-v1",
+  "role": "TinyStories",
+  "protocol_sha256": "4846f912f32866e77519e311cc22460d3377b8fbe24d60fe518ed0d0c36545fa",
+  "stage_sha256": "67f6581be4330f06b194799c26a501f82b0c53f4aa5615f8332b0deab96083ba",
+  "original_decision_unchanged": true,
+  "original_live_logits_bitwise": true,
+  "owner_ndarray_interface_adapter_sha256": "de535c1b15fa5dafacc3c92a1935b946971faf671ca66fb5232e5198c3ad04cd",
+  "physical_sha256": "86e7b8f20b3cf4b34787f54e6e97e6f13c3afca035ed1b20b9e4d9f6aef16815",
+  "parent_grade_sha256": "0244ce5374000d175e28e147cc90490ce02a1080b9d9fe9d5ee8709a0b9ddf00",
+  "parent_physical_sha256": "d0b664cb29155e30b76f5950922baefbc074009383ea8e43e799afb96dbe96b1",
+  "pooled_only": true,
+  "slurm_job_id": "53988971",
+  "original_aggregate_sha256": "c2d1ad4b60e5d871008ffbfd20361c7fe00812a96f3817cfb48be759ec56a60d",
+  "kam_full_roster_paired_effects": {
+    "residual_live_minus_locked_nll": {
+      "adjusted_interval": [
+        -0.0005417743248331806,
+        0.0010482585686622317
+      ],
+      "mean_nats_per_byte": 0.00021455190660474218
+    },
+    "residual_minus_affine_membership_effect_nll": {
+      "adjusted_interval": [
+        -0.00023076945361754134,
+        0.002100856972924543
+      ],
+      "mean_nats_per_byte": 0.0008833370093082503
+    }
+  },
+  "by_architecture": {
+    "T-KAM-F": {
+      "all_equal_model_effects_nats_per_byte": {
+        "affine_live_minus_locked_nll": -0.000668785102703508,
+        "residual_live_minus_locked_nll": 0.0002145519066047422,
+        "residual_minus_affine_membership_effect_nll": 0.0008833370093082503
+      },
+      "all_equal_model_nll_nats_per_byte": {
+        "affine_live": 0.6578099525788442,
+        "affine_locked": 0.6584787376815479,
+        "residual_live": 0.6579218670974765,
+        "residual_locked": 0.6577073151908718,
+        "stock": 0.6582364824019412
+      },
+      "all_equal_model_terminal_movement": {
+        "affine_live_to_affine_locked": {
+          "centered_logit_linf": 0.056451232401390904,
+          "centered_logit_rms": 0.01331326511786537,
+          "predictive_kl_reference_to_destination_nats": 0.000130224005884978,
+          "stock_fisher_logit_rms": 0.00792764389609741
+        },
+        "residual_live_to_residual_locked": {
+          "centered_logit_linf": 0.013227119118785899,
+          "centered_logit_rms": 0.0029538572526257856,
+          "predictive_kl_reference_to_destination_nats": 0.00003197660994798848,
+          "stock_fisher_logit_rms": 0.001914873338189239
+        },
+        "stock_to_affine_live": {
+          "centered_logit_linf": 0.29718521300020484,
+          "centered_logit_rms": 0.06775586142390481,
+          "predictive_kl_reference_to_destination_nats": 0.001514784136553815,
+          "stock_fisher_logit_rms": 0.03017124718925807
+        },
+        "stock_to_affine_locked": {
+          "centered_logit_linf": 0.2785601125549893,
+          "centered_logit_rms": 0.06386763003301058,
+          "predictive_kl_reference_to_destination_nats": 0.0013365935600087222,
+          "stock_fisher_logit_rms": 0.02739966188821565
+        },
+        "stock_to_residual_live": {
+          "centered_logit_linf": 0.06592303315166721,
+          "centered_logit_rms": 0.014556231446102639,
+          "predictive_kl_reference_to_destination_nats": 0.0006018292265606988,
+          "stock_fisher_logit_rms": 0.007408881361172448
+        },
+        "stock_to_residual_locked": {
+          "centered_logit_linf": 0.059782387647923464,
+          "centered_logit_rms": 0.013326024234691333,
+          "predictive_kl_reference_to_destination_nats": 0.0005138341147134668,
+          "stock_fisher_logit_rms": 0.006268998957414173
+        }
+      },
+      "families_per_model": 128,
+      "fixed_models": 3,
+      "primary_positive_seed_counts": {
+        "residual_live_minus_locked_nll": 2,
+        "residual_minus_affine_membership_effect_nll": 3
+      },
+      "selected_descriptive_equal_model": {
+        "affine_live_membership_changed": {
+          "model_view_occurrences": 202,
+          "nll_effects_nats_per_byte": {
+            "affine_live_minus_locked_nll": -0.0018485205235103126,
+            "residual_live_minus_locked_nll": 0.0003156851671768125,
+            "residual_minus_affine_membership_effect_nll": 0.0021642056906871253
+          },
+          "nll_nats_per_byte": {
+            "affine_live": 0.6911435533244625,
+            "affine_locked": 0.6929920738479728,
+            "residual_live": 0.6926467703765892,
+            "residual_locked": 0.6923310852094123,
+            "stock": 0.6925600102704946
+          },
+          "views_per_fixed_model": [
+            40,
+            113,
+            49
+          ]
+        },
+        "either_live_membership_changed": {
+          "model_view_occurrences": 202,
+          "nll_effects_nats_per_byte": {
+            "affine_live_minus_locked_nll": -0.0018485205235103126,
+            "residual_live_minus_locked_nll": 0.0003156851671768125,
+            "residual_minus_affine_membership_effect_nll": 0.0021642056906871253
+          },
+          "nll_nats_per_byte": {
+            "affine_live": 0.6911435533244625,
+            "affine_locked": 0.6929920738479728,
+            "residual_live": 0.6926467703765892,
+            "residual_locked": 0.6923310852094123,
+            "stock": 0.6925600102704946
+          },
+          "views_per_fixed_model": [
+            40,
+            113,
+            49
+          ]
+        },
+        "residual_live_membership_changed": {
+          "model_view_occurrences": 50,
+          "nll_effects_nats_per_byte": {
+            "affine_live_minus_locked_nll": -0.002475113369735086,
+            "residual_live_minus_locked_nll": -0.00123491682021073,
+            "residual_minus_affine_membership_effect_nll": 0.001240196549524356
+          },
+          "nll_nats_per_byte": {
+            "affine_live": 0.8779097454127646,
+            "affine_locked": 0.8803848587824996,
+            "residual_live": 0.8798109980634283,
+            "residual_locked": 0.881045914883639,
+            "stock": 0.8808170265276462
+          },
+          "views_per_fixed_model": [
+            8,
+            40,
+            2
+          ]
+        }
+      },
+      "total_route_census_by_edit": {
+        "affine": {
+          "live_membership_banks": 306,
+          "live_membership_changed_views": 202,
+          "live_order_only_banks": 213,
+          "live_order_only_changed_views": 175,
+          "locked_issued_stock_equal_banks": 1152,
+          "locked_proposed_membership_banks": 304,
+          "locked_proposed_membership_changed_views": 202,
+          "locked_proposed_order_only_banks": 213,
+          "locked_proposed_order_only_changed_views": 175,
+          "logit_words_changed_live_to_locked_views": 202,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 63,
+          "live_membership_changed_views": 50,
+          "live_order_only_banks": 64,
+          "live_order_only_changed_views": 55,
+          "locked_issued_stock_equal_banks": 1152,
+          "locked_proposed_membership_banks": 59,
+          "locked_proposed_membership_changed_views": 50,
+          "locked_proposed_order_only_banks": 67,
+          "locked_proposed_order_only_changed_views": 57,
+          "logit_words_changed_live_to_locked_views": 50,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      }
+    },
+    "T-WIDE": {
+      "all_equal_model_effects_nats_per_byte": {
+        "affine_live_minus_locked_nll": 0,
+        "residual_live_minus_locked_nll": 0,
+        "residual_minus_affine_membership_effect_nll": 0
+      },
+      "all_equal_model_nll_nats_per_byte": {
+        "affine_live": 0.5423061894349941,
+        "affine_locked": 0.5423061894349941,
+        "residual_live": 0.5423788212521856,
+        "residual_locked": 0.5423788212521856,
+        "stock": 0.5423736289465352
+      },
+      "all_equal_model_terminal_movement": {
+        "affine_live_to_affine_locked": {
+          "centered_logit_linf": 0,
+          "centered_logit_rms": 0,
+          "predictive_kl_reference_to_destination_nats": 0,
+          "stock_fisher_logit_rms": 0
+        },
+        "residual_live_to_residual_locked": {
+          "centered_logit_linf": 0,
+          "centered_logit_rms": 0,
+          "predictive_kl_reference_to_destination_nats": 0,
+          "stock_fisher_logit_rms": 0
+        },
+        "stock_to_affine_live": {
+          "centered_logit_linf": 0.017371359362518508,
+          "centered_logit_rms": 0.004031682985947186,
+          "predictive_kl_reference_to_destination_nats": 0.000009281610360556459,
+          "stock_fisher_logit_rms": 0.002004985762857806
+        },
+        "stock_to_affine_locked": {
+          "centered_logit_linf": 0.017371359362518508,
+          "centered_logit_rms": 0.004031682985947186,
+          "predictive_kl_reference_to_destination_nats": 0.000009281610360556459,
+          "stock_fisher_logit_rms": 0.002004985762857806
+        },
+        "stock_to_residual_live": {
+          "centered_logit_linf": 0.01915452010682846,
+          "centered_logit_rms": 0.0045615087111776234,
+          "predictive_kl_reference_to_destination_nats": 0.000004351398485403714,
+          "stock_fisher_logit_rms": 0.001841913497789273
+        },
+        "stock_to_residual_locked": {
+          "centered_logit_linf": 0.01915452010682846,
+          "centered_logit_rms": 0.0045615087111776234,
+          "predictive_kl_reference_to_destination_nats": 0.000004351398485403714,
+          "stock_fisher_logit_rms": 0.001841913497789273
+        }
+      },
+      "families_per_model": 128,
+      "fixed_models": 3,
+      "primary_positive_seed_counts": {
+        "residual_live_minus_locked_nll": 0,
+        "residual_minus_affine_membership_effect_nll": 0
+      },
+      "selected_descriptive_equal_model": {
+        "affine_live_membership_changed": {
+          "model_view_occurrences": 0,
+          "nll_effects_nats_per_byte": {
+            "affine_live_minus_locked_nll": null,
+            "residual_live_minus_locked_nll": null,
+            "residual_minus_affine_membership_effect_nll": null
+          },
+          "nll_nats_per_byte": {
+            "affine_live": null,
+            "affine_locked": null,
+            "residual_live": null,
+            "residual_locked": null,
+            "stock": null
+          },
+          "views_per_fixed_model": [
+            0,
+            0,
+            0
+          ]
+        },
+        "either_live_membership_changed": {
+          "model_view_occurrences": 0,
+          "nll_effects_nats_per_byte": {
+            "affine_live_minus_locked_nll": null,
+            "residual_live_minus_locked_nll": null,
+            "residual_minus_affine_membership_effect_nll": null
+          },
+          "nll_nats_per_byte": {
+            "affine_live": null,
+            "affine_locked": null,
+            "residual_live": null,
+            "residual_locked": null,
+            "stock": null
+          },
+          "views_per_fixed_model": [
+            0,
+            0,
+            0
+          ]
+        },
+        "residual_live_membership_changed": {
+          "model_view_occurrences": 0,
+          "nll_effects_nats_per_byte": {
+            "affine_live_minus_locked_nll": null,
+            "residual_live_minus_locked_nll": null,
+            "residual_minus_affine_membership_effect_nll": null
+          },
+          "nll_nats_per_byte": {
+            "affine_live": null,
+            "affine_locked": null,
+            "residual_live": null,
+            "residual_locked": null,
+            "stock": null
+          },
+          "views_per_fixed_model": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "total_route_census_by_edit": {
+        "affine": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      }
+    }
+  },
+  "decision": {
+    "registered_first_lower_threshold_nats": 0.001,
+    "registered_interaction_lower_threshold_nats": 0,
+    "tiny_stories_reference_descriptive": true,
+    "wiki_text_interaction_lower_passed": null,
+    "wiki_text_registered_mechanism_supported": null,
+    "wiki_text_residual_lower_passed": null
+  },
+  "technical": {
+    "all_issued_locked_memberships_stock_equal": true,
+    "all_shared_live_stock_membership_noops_word_exact": true,
+    "twide_live_locked_word_exact": true
+  },
+  "inference": {
+    "draws": 20000,
+    "empirical_quantiles": [
+      0.0125,
+      0.9875
+    ],
+    "fixed_seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "model_fixed_equal_weight": true,
+    "primary_uses_all_source_families": true,
+    "quantile_method": "inverted_cdf",
+    "reference_package": "T-KAM-F",
+    "same_whole_family_draws": true,
+    "seed": 735120,
+    "selected_views_descriptive_only": true
+  },
+  "arm_order": [
+    "stock",
+    "affine_live",
+    "affine_locked",
+    "residual_live",
+    "residual_locked"
+  ],
+  "route_counts_by_model": {
+    "71001:T-KAM-F": {
+      "any_edit_switches_membership_views": 40,
+      "both_edits_switch_membership_views": 8,
+      "by_edit": {
+        "affine": {
+          "live_membership_banks": 47,
+          "live_membership_changed_views": 40,
+          "live_order_only_banks": 52,
+          "live_order_only_changed_views": 44,
+          "locked_issued_stock_equal_banks": 384,
+          "locked_proposed_membership_banks": 45,
+          "locked_proposed_membership_changed_views": 40,
+          "locked_proposed_order_only_banks": 52,
+          "locked_proposed_order_only_changed_views": 44,
+          "logit_words_changed_live_to_locked_views": 40,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 9,
+          "live_membership_changed_views": 8,
+          "live_order_only_banks": 12,
+          "live_order_only_changed_views": 12,
+          "locked_issued_stock_equal_banks": 384,
+          "locked_proposed_membership_banks": 8,
+          "locked_proposed_membership_changed_views": 8,
+          "locked_proposed_order_only_banks": 11,
+          "locked_proposed_order_only_changed_views": 11,
+          "logit_words_changed_live_to_locked_views": 8,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      },
+      "persistent_banks": 3
+    },
+    "71001:T-WIDE": {
+      "any_edit_switches_membership_views": 0,
+      "both_edits_switch_membership_views": 0,
+      "by_edit": {
+        "affine": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      },
+      "persistent_banks": 0
+    },
+    "71002:T-KAM-F": {
+      "any_edit_switches_membership_views": 113,
+      "both_edits_switch_membership_views": 40,
+      "by_edit": {
+        "affine": {
+          "live_membership_banks": 198,
+          "live_membership_changed_views": 113,
+          "live_order_only_banks": 97,
+          "live_order_only_changed_views": 74,
+          "locked_issued_stock_equal_banks": 384,
+          "locked_proposed_membership_banks": 200,
+          "locked_proposed_membership_changed_views": 113,
+          "locked_proposed_order_only_banks": 96,
+          "locked_proposed_order_only_changed_views": 75,
+          "logit_words_changed_live_to_locked_views": 113,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 52,
+          "live_membership_changed_views": 40,
+          "live_order_only_banks": 52,
+          "live_order_only_changed_views": 43,
+          "locked_issued_stock_equal_banks": 384,
+          "locked_proposed_membership_banks": 49,
+          "locked_proposed_membership_changed_views": 40,
+          "locked_proposed_order_only_banks": 56,
+          "locked_proposed_order_only_changed_views": 46,
+          "logit_words_changed_live_to_locked_views": 40,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      },
+      "persistent_banks": 3
+    },
+    "71002:T-WIDE": {
+      "any_edit_switches_membership_views": 0,
+      "both_edits_switch_membership_views": 0,
+      "by_edit": {
+        "affine": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      },
+      "persistent_banks": 0
+    },
+    "71003:T-KAM-F": {
+      "any_edit_switches_membership_views": 49,
+      "both_edits_switch_membership_views": 2,
+      "by_edit": {
+        "affine": {
+          "live_membership_banks": 61,
+          "live_membership_changed_views": 49,
+          "live_order_only_banks": 64,
+          "live_order_only_changed_views": 57,
+          "locked_issued_stock_equal_banks": 384,
+          "locked_proposed_membership_banks": 59,
+          "locked_proposed_membership_changed_views": 49,
+          "locked_proposed_order_only_banks": 65,
+          "locked_proposed_order_only_changed_views": 56,
+          "logit_words_changed_live_to_locked_views": 49,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 2,
+          "live_membership_changed_views": 2,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 384,
+          "locked_proposed_membership_banks": 2,
+          "locked_proposed_membership_changed_views": 2,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 2,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      },
+      "persistent_banks": 3
+    },
+    "71003:T-WIDE": {
+      "any_edit_switches_membership_views": 0,
+      "both_edits_switch_membership_views": 0,
+      "by_edit": {
+        "affine": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        },
+        "residual": {
+          "live_membership_banks": 0,
+          "live_membership_changed_views": 0,
+          "live_order_only_banks": 0,
+          "live_order_only_changed_views": 0,
+          "locked_issued_stock_equal_banks": 0,
+          "locked_proposed_membership_banks": 0,
+          "locked_proposed_membership_changed_views": 0,
+          "locked_proposed_order_only_banks": 0,
+          "locked_proposed_order_only_changed_views": 0,
+          "logit_words_changed_live_to_locked_views": 0,
+          "logit_words_changed_with_shared_stock_membership_views": 0
+        }
+      },
+      "persistent_banks": 0
+    }
+  }
+}
