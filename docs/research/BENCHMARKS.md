@@ -1505,3 +1505,8 @@ The unrestricted retained score chart reproduces the nonlinear write tangent num
 ### Controlled effect of changing memory membership
 
 On 128 project-held WikiText articles in the three routed checkpoints, keeping the stock support set decreases the nonlinear edit's NLL by **0.002814 [0.000423, 0.005613]** nats per byte. The residual-minus-affine membership effect is **+0.000308 [−0.004027, +0.004782]** and the joint mechanism floor is unmet. The three no-memory controls have exact live/locked predictions. [TinyStories reference, complete membership counts and ordinary-native fidelity](../../scripts/replay_inputs/native_membership_likelihood/RESULT.md)
+
+
+### Direct finite write fit and a larger affine score budget
+
+On the already frozen TinyStories validation and project-held WikiText roles, a finite affine fit at the original score budget recovers both the post-OV write and terminal logits within tolerance on **10/384** and **26/768** views. The original tangent control gives **3/384** and **2/768**. A fourfold budget yields **273/384** and **504/768** same-key matches. [Exact issue, budgets, full errors and comparative intervals](../../scripts/replay_inputs/finite_affine_write_shadow/RESULT.md)
