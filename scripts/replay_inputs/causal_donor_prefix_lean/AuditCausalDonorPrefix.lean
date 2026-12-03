@@ -1,0 +1,20 @@
+import CausalDonorPrefix
+import TwoTokenDonor
+
+#print axioms KAM.CausalDonorPrefix.row_local_key_value
+#print axioms KAM.CausalDonorPrefix.same_visible_prefix_inputs
+#print axioms KAM.CausalDonorPrefix.prefix_preserved_by_layer
+#print axioms KAM.CausalDonorPrefix.prefix_preserved_through_depth
+#print axioms KAM.CausalDonorPrefix.token_prefix_forces_every_layer_key_value
+#print axioms KAM.CausalDonorPrefix.later_single_edit_cannot_change_cue_key_value
+#print axioms KAM.CausalDonorPrefix.cue_token_alone_forces_layer_zero_key_value
+#print axioms KAM.CausalDonorPrefix.distinct_key_value_requires_some_prefix_change
+#print axioms KAM.CausalDonorPrefix.distinct_layer_zero_key_value_requires_cue_token_change
+#print axioms KAM.TwoTokenDonor.exact_two_visible_rows
+#print axioms KAM.TwoTokenDonor.shared_nonzero_logits
+#print axioms KAM.TwoTokenDonor.shared_softmax_weight_is_half
+#print axioms KAM.TwoTokenDonor.exact_softmax_value
+#print axioms KAM.TwoTokenDonor.cue_residual_after_first_attention
+#print axioms KAM.TwoTokenDonor.layer_zero_cue_key_value_exact
+#print axioms KAM.TwoTokenDonor.layer_one_cue_key_value_exact
+#print axioms KAM.TwoTokenDonor.earlier_only_edit_changes_both_layer_one_projections

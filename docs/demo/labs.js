@@ -311,7 +311,7 @@ function initObservationLinks(lab) {
   function render() {
     const bridge = flipped.checked ? '−1' : '+1';
     const held = flipped.checked ? '+1' : '−1';
-    if (topology.value === 'joined') {
+    if (topology.checked) {
       bridgeCell.textContent = bridge;
       result.textContent = `The path product (+1) × (−1) × (${bridge}) forces the held label ${held}.`;
     } else {

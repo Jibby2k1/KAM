@@ -120,12 +120,7 @@
       <p>Give each query and key a hidden sign. The label of an observed pair is the product of its two signs. Multiplying labels along an alternating path cancels every interior sign because its square is one. The product determines the label between the path's endpoints.</p>
       <p>Suppose the labels for (query 1, key 1) and (query 2, key 1) are +1 and −1. If the observed label for (query 2, key 3) is +1, the path product gives −1 for the unobserved pair (query 1, key 3). With no path to key 3, flipping every hidden sign in its connected group changes the held answer while preserving all observed labels.</p>
       <div class="lab" id="observation-links-lab" hidden>
-        <label class="control" for="observation-topology">Training comparisons
-          <select id="observation-topology">
-            <option value="separate">Two separate groups</option>
-            <option value="joined">Groups joined by observed comparisons</option>
-          </select>
-        </label>
+        <label class="control" for="observation-topology"><input type="checkbox" id="observation-topology"> Include the cross-group training comparison</label>
         <label class="control" for="observation-world"><input type="checkbox" id="observation-world"> Flip all hidden signs in the second group</label>
         <table>
           <thead><tr><th scope="col">Comparison</th><th scope="col">Label available for training</th></tr></thead>
@@ -144,6 +139,11 @@
         <figcaption>Left, held accuracy at the recorded training ages. Right, final objective and paired-seed 95% intervals. The dashed line marks the exact global objective.</figcaption>
       </figure>
       <p>A second trial matches the actual movement. Take the component of each proposed direction perpendicular to the original factor, then turn toward it by the same angle. Both starts now preserve factor length and move the same distance. Across 24 new paired seeds, the aligned arm finishes at <strong>86.21%</strong> and the permuted arm at <strong>51.60%</strong>. The difference grows by 24.70 points after the initial turn. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/paired_connectivity_equal_displacement">Matched-angle replay and Lean proof</a></p>
+      <details>
+        <summary>Work out where the loss becomes convex</summary>
+        <p>Once the signs are aligned, write the factors as exp(<var>z</var><sub>i</sub>) and exp(<var>z</var><sub>j</sub>). Their product is <var>p</var> = exp(<var>s</var>), where <var>s</var> = <var>z</var><sub>i</sub> + <var>z</var><sub>j</sub>. The edge loss ½(<var>p</var> − 1)² has second derivative <var>p</var>(2<var>p</var> − 1) in <var>s</var>. At a product of ¼ the curvature is −⅛. At ¾ it is +⅜.</p>
+        <p>If every observed product is at least ½, every edge term is convex on the resulting region and positive ridge makes the full loss strictly convex in the log coordinates. In the saved fits, all 48 connected full-chart runs reach the region by the first recorded update at 50. The weak aligned arm reaches it in 21 of 48 fits by update 200. The record samples the optimizer’s path. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/log_positive_rank_one_lean">Convexity and curvature proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/half_product_membership/RESULT_E544.md">Exact replay of saved states</a></p>
+      </details>
     </section>
     <section id="design" aria-labelledby="design-heading">
       <h2 id="design-heading">Choose which pairs get labeled</h2>

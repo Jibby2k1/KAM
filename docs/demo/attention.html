@@ -142,6 +142,14 @@
       </div>
       <p>For a generated four-view task, biasing attention toward the true record positions raised strict accuracy by 72.5 points over a position-matched sham. The external bias supplies the correct addresses. The experiment leaves open whether a model can reliably find those addresses itself. Lean verifies the restricted first-layer score argument. Other rows can still carry useful alias information to later reads. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/first_attention_alias_rank_lean">Exact ranking proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/contextual_operand_access">Matched address intervention</a></p>
     </section>
+    <section id="causal-donor">
+      <h2>When can a changed token reach a cue?</h2>
+      <p>Hold the cue token and its position fixed. The first layer projects its own token embedding into a key and a value. A different earlier token can change what the cue reads, then change the cue’s key and value at the next layer. A later token is outside the cue’s causal mask at every depth.</p>
+      <details>
+        <summary>Calculate two layers with two tokens</summary>
+        <p>Embed each scalar token <var>a</var> as (1, <var>a</var>), use query (1, 0), key (1, <var>a</var>) and scalar value <var>a</var>. Give the cue token value 0. Both allowed dot scores from the cue are 1, so its attention averages both values. Changing the earlier token from 0 to 2 leaves the cue’s first key and value fixed. Adding the read to its second coordinate changes the next cue state from (1, 0) to (1, 1), so its next key and value change. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/causal_donor_prefix_lean">Exact prefix theorem and softmax example</a></p>
+      </details>
+    </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
       <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>
@@ -221,6 +229,7 @@
       <a href="#key-value-interaction">Interact with keys and values</a>
       <a href="#downstream-interaction">Follow the downstream readout</a>
       <a href="#alias-ranking">Find the address behind an alias</a>
+      <a href="#causal-donor">Track a cue across layers</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

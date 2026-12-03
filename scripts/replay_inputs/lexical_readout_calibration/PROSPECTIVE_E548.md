@@ -1,0 +1,7 @@
+# Untouched Llama competence with a fresh assistant prefill
+
+Run the E541 generated source's exact factual calibration only. Fresh families use a neutral identifier before the cue and a fixed assistant prefill. Both factual prompts in such a family differ at exactly one lexical cue position, and retain their own true code. Every prompt has 56 tokens with explicit BOS, registry at position 6, cue at 14 and readout at 55. All positions are zero-based. No data from the earlier E532 factual or held families enter this evaluation.
+
+Use the same registered untouched Llama 3 8B Instruct model, BF16 causal SDPA, fixed B8 and reference grader as E535. The GPU worker receives only the two-role 128-row prompt payload. Run both factual worlds separately in manifest order, stock forward with no hooks, output constraints, adapters, shams or edits. Seal exact full-vocabulary BF16 logits in bit-preserving float32 storage. Independently authenticate that seal on HPG before adding the generated calibration-only keys. The original evaluation split remains outside the worker and grade roots.
+
+Retain the same minimum 52/64 exact unrestricted first tokens and mean NLL at most one nat in each world, with 48/64 exact on both. A pass authorizes consideration of another prospective activation study at layer 1 or later. It supplies no adjudication of mechanism or performance on native text. E535's prior failure remains intact. The joint change in prompt, exact prefix, generated roster and shape makes between-study contrasts descriptive.

@@ -1,0 +1,9 @@
+# Frozen Llama competence on the one-token cue control
+
+Use E532's exact generated calibration panel of 64 clean and alternate prompt pairs. Both use the registered unmodified physical prompt of 43 tokens with explicit beginning-of-sequence token. Only the two factual worlds run. The third-world and lexical-preserving donors remain unused. No held or native text and no intervention enter this benchmark.
+
+Use the same immutable Meta-Llama-3-8B-Instruct model and RTX runtime attested by E214 and E500. A direct stock decoder forward uses BF16, SDPA, `use_cache=False`, full causal attention, original absolute position IDs 0–42 and a live 2-D mask. No adapter, patch, output constraint or answer list is installed. Score each world's first continuation from the final hidden state with the stock `lm_head`. Batches are size eight, with manifest order within each world. One GPU allocation for at most 12 minutes is sufficient.
+
+The GPU worker sees the generated calibration prompt file only. Freeze all exact 128 vocabulary rows as binary32 storage of BF16 output and emit a manifest and digest before any key is available to the grade process. This is a new non-native calculation. The 128 E532 evaluation families do not appear anywhere in the staged worker input. The owner grading process authenticates the source and raw-logits seal, then opens only the 64-pair calibration key file and runs E532's exact reference. The registered thresholds are at least 52/64 unrestricted correct tokens and mean NLL at most one nat in each world, with at least 48 families correct in both. Publish only aggregates and commitments.
+
+Passing establishes competence on the generated one-word source. An activation control requires a separate registration, withheld split and independently admitted donor. A failed factual canary stops this source at unedited model behavior.
