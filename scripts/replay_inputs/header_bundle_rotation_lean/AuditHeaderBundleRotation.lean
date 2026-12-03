@@ -1,0 +1,13 @@
+import HeaderBundleRotation
+
+#print axioms KAM.HeaderBundleRotation.change_upper_bound
+#print axioms KAM.HeaderBundleRotation.block_count
+#print axioms KAM.HeaderBundleRotation.rotation_fixed_iff_tail
+#print axioms KAM.HeaderBundleRotation.rotation_fixed_block_count
+#print axioms KAM.HeaderBundleRotation.rotation_attains_upper_bound
+#print axioms KAM.HeaderBundleRotation.rotation_is_optimal
+#print axioms KAM.HeaderBundleRotation.score_fiber_preserved
+#print axioms KAM.HeaderBundleRotation.score_reindex_exact
+#print axioms KAM.HeaderBundleRotation.within_stratum_reuses_donor_score
+#print axioms KAM.HeaderBundleRotation.within_stratum_score_multiset
+#print axioms KAM.HeaderBundleRotation.five_slot_witness

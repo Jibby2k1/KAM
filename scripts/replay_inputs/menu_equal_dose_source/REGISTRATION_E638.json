@@ -1,0 +1,43 @@
+{
+  "study": "kam-e638-menu-equal-dose-v1",
+  "status": "prospective-generated-only",
+  "e632_assessment_safe_sha256": "409567af5fa5263877eacec4ccc6c8565bba7d020bb3ffd0a93e71b3816c24be",
+  "e632_stage_sha256": "507fdea8fef6a54175bc4e3831b72594c2915f01e1015ed06b0eed1d821386a0",
+  "inherited_e631_registration_sha256": "119559671fbdc27e49ee80a7136a7814ad82efe902cef1de2b3c247aa72d26ee",
+  "fresh_family_domain": "kam-e638-family-source-v1",
+  "sham_domain": "kam-e638-position-sham-v1",
+  "role_source_authorized": false,
+  "roles": {
+    "commissioning": {
+      "families": 64,
+      "prefix_inclusive": [610, 649],
+      "families_per_stratum": 8,
+      "code_roster": ["zebra", "otter", "badger", "fox", "deer", "penguin", "jaguar", "dolphin", "crow", "hawk", "duck", "swan", "ant", "bee", "frog", "crab", "snail", "trout", "bass", "elk"]
+    },
+    "assessment": {
+      "families": 128,
+      "prefix_inclusive": [650, 709],
+      "families_per_stratum": 16,
+      "code_roster": ["book", "door", "clock", "bottle", "plate", "spoon", "fork", "cup", "lamp", "desk", "sofa", "curtain", "mirror", "pillow", "blanket", "quilt", "towel", "soap", "bucket", "bell"]
+    }
+  },
+  "paired_dose": {
+    "scale_grid_denominator": 65536,
+    "proposal_multipliers_over_1000": [995, 997, 993, 1000, 990, 1002, 988],
+    "target_percents_of_common_raw_norm": [100, 97, 94, 90],
+    "target": "first six-ray-admissible target from the fixed schedule under the exact minimum raw active norm at the same absolute row, family and view",
+    "maximum_realized_norm_ratio": [101, 100],
+    "minimum_directional_cosine": [49, 50],
+    "minimum_positive_pair_fraction_each_absolute_coordinate": [95, 100],
+    "minimum_positive_pair_fraction_each_source_stratum": [90, 100]
+  },
+  "decision": {
+    "bootstrap_draws": 65536,
+    "bootstrap_seed": 638109,
+    "adjusted_lower_tail": [1, 160],
+    "registered_contrasts": ["C", "g_A", "g_B", "C:factual", "C:alternate", "C-C_global", "C-C_block", "1-C"],
+    "practical_point_logits": 1,
+    "minimum_commissioning_stock_strict": 48,
+    "minimum_assessment_stock_strict": 96
+  }
+}

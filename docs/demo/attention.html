@@ -213,8 +213,18 @@
       <details>
         <summary>Work out what the two localization comparisons measure</summary>
         <p>All 18 rows give 5.71 logits of shift. The menu group alone gives 5.40, just 0.31 below that. The two other groups together give 0.14. Adding the menu group after those other groups are already changed gives 5.71 − 0.14 = 5.57. Both comparisons place the menu write close to the total in the tested contexts.</p>
-        <p>This identifies a six-row intervention on the model's two-code preference. It leaves open whether the effect follows the code words when they move within the prompt. The full post-query write also grows after the direct cue cut. The separate bands were only written under the original mask.</p>
+        <p>This identifies a six-row intervention on the model's two-code preference. The next experiment moves the code menu to test whether the effect follows it. The full post-query write also grows after the direct cue cut. The separate bands were only written under the original mask.</p>
       </details>
+    </section>
+    <section id="relocated-menu">
+      <h2>Does the donor effect move with the menu?</h2>
+      <p>Move a seven-token code menu from an early band to a later band by swapping it with an equal-width neutral instruction. The drawer records, query and final read stay in their original positions. In each layout, write one band at the input to block 16 using the same positions from the opposite code-assignment world. In each world, subtract the other code’s logit from the host’s correct code logit. Average the drop in this margin across both host worlds to get the shift toward the donor.</p>
+      <p>Subtract the neutral-band shift from the menu-band shift in each layout. In a worked example, early and late writes move the margin by 4 and 1 logits with the early menu, then by 1 and 4 with the late menu. Both menu-minus-neutral differences are 3. If the early write gives 4 and the late write gives 1 in both layouts, those differences become +3 and −3. Averaging gives 3 for an effect that follows the menu and zero for a fixed early-position preference. Taking half the difference instead measures the mean early-position advantage.</p>
+      <figure>
+        <a href="media/llama-menu-crossover.png"><img src="media/llama-menu-crossover.png" width="1716" height="924" loading="lazy" alt="With the menu early, the early and late writes shift the margin 7.32 and 0.01 logits. With the menu late, they shift it 0.03 and 8.85 logits."></a>
+        <figcaption>On 128 fresh locker families the averaged menu contrast is 8.06 logits, with a corrected lower bound of 7.77. Both menu writes beat both shams matched to the realized displacement of that write. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/menu_position_crossover/RESULT.md">All arms, paired intervals and numerical checks</a></figcaption>
+      </figure>
+      <p>The neutral writes move each residual row by about 0.53 on average. The menu writes move it by about 2.4. The result shows menu tracking for these full donor writes and this two-code readout. An equal-dose test keeps the write norm nearly fixed across layouts at each absolute position. Its first source check stopped before any Llama inference because seven commissioning code words broke the fixed token width. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/menu_equal_dose_source/RESULT.md">Frozen dose protocol and source result</a></p>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
