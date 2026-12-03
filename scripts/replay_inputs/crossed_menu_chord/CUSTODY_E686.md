@@ -1,0 +1,7 @@
+# E686 source-local grading amendment
+
+This companion applies only to the new E686 crossed-group study. It was fixed before any role realization and changes custody alone. The scientific representation, thresholds, inference tests and disjoint cohorts are those in PROSPECTIVE_E686.md. E686 has no dependency on E680 scores, prompts or labels.
+
+Both model output and independent score reduction remain within the authorized HiPerGator research workspace. The worker stage accepts only sealed token inputs and the source receipt. It cannot access an owner truth file. The owner-side reconstruction code does not emit a truth file when it compiles worker inputs. After the corresponding immutable exact score packet, complete technical receipt and scope checks pass, a separate score grader independently regenerates the applicable generated truth in memory from the source seal. After grading it emits an aggregate-only receipt. The commissioning grade authorizes or closes held materialization as specified. The separate held role stays unopened during commissioning. No role or checkpoint can be selected from the held grade.
+
+A result may be reported using the verified aggregate receipt, containing pooled statistics, uncertainty, technical counts, Slurm metadata and commitments. The original model score words remain in their private compute-side output directory. No per-view or per-family score, prompt row, hidden array, truth key or target identity is included in the aggregate. Verify exact public shape before reporting the result.

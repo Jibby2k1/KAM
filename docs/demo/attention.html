@@ -299,6 +299,10 @@
         <p>Start from the product of the two endpoint marginals, then replace each marginal with its centered version. There are two orders. Average the two effects for each group, and the two averaged effects add to the change from endpoint product to centered product. Add the aligned-endpoint correction and the change from product-centered to the actually issued stencil. These four terms sum exactly to the original gap.</p>
         <p>If the actual stencil has the full center marginals used in the product, the last term isolates changes in how the groups move together. Matching each group’s mean alone leaves its spread free. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/chord_group_decomposition_lean/README.md">Twelve checked identities and exact controls</a></p>
       </details>
+      <figure>
+        <a href="media/llama-crossed-menu-gap.png"><img src="media/llama-crossed-menu-gap.png" width="1872" height="846" loading="lazy" alt="On 128 held families, the BF16 total midpoint deficit is 1.430 logits. The displayed-code rows contribute 1.384 logits, the other rows about zero, and the interaction 0.048. FP32 estimates are nearly identical."></a>
+        <figcaption>In the frozen Llama experiment, center the two rows displaying the codes and the other five menu rows independently. The code rows' marginal response explains most of the gap. The endpoint interaction is positive and small. Bars show paired 95% intervals across the 128 families. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/crossed_menu_chord/RESULT.md">Held comparison and exact decisions</a></figcaption>
+      </figure>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
