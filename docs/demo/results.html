@@ -134,6 +134,13 @@
         <figcaption>The same three paired seeds and four saved training ages appear in each panel. <a href="media/live-token-operator-trajectory.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_TOKEN_OPERATOR_TRAJECTORY.md">Read the checkpoint analysis</a></figcaption>
       </figure>
       <p>Removing the nonlinear query component at one layer changed HotpotQA retrieval by less than one point at both tested training ages. A second edit of nearly the same size moved the query in a different direction after rounding, especially in the earlier checkpoint. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_TOKEN_EVEN_INTERVENTION.md">Read the intervention and dose checks</a></p>
+
+      <h3 id="learning-to-bind">When does the query have to learn an interaction?</h3>
+      <p>In this generated test, the correct choice depends on multiplying two factors. When both factors reach the query, the nonlinear heads learn to combine them and the quadratic head learns faster than SiLU. Splitting the factors between the query and key lets the dot product combine them directly. All three heads then reach full held accuracy.</p>
+      <figure>
+        <a href="media/query-curvature-learning-trajectories.png"><img src="media/query-curvature-learning-trajectories.png" width="2112" height="1210" loading="lazy" alt="Two panels show complete-quartet accuracy over training on generated held cue combinations. With both factors in the query, quadratic rises sooner than SiLU and affine stays at zero. With one factor in the key, all three curves approach 100 percent."></a>
+        <figcaption>The plot uses six matched starts and unseen combinations of factor magnitudes. <a href="media/query-curvature-learning-trajectories.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/README.md">Read the learning curves and Lean proof</a></figcaption>
+      </figure>
     </section>
 
     <section id="same-order" aria-labelledby="same-order-title">

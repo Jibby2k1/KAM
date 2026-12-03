@@ -1,0 +1,100 @@
+{
+  "excluded_non_climate_rows": 254,
+  "largest_climate_component_rows": 329,
+  "model_executed": false,
+  "original_conflict_sidecar_rows": 89,
+  "prior_history_joined": false,
+  "public_raw_rows_emitted": false,
+  "publisher_commit": "71864ed8d3913b879e9032755458cd411084c6b5",
+  "release_answer_type_counts": {
+    "Conflict": 269,
+    "Neutral": 178,
+    "Support": 408
+  },
+  "release_rows": 855,
+  "required_each": 24,
+  "required_total": 72,
+  "roles": [
+    "development",
+    "calibration",
+    "assessment"
+  ],
+  "roles_assigned": false,
+  "semantic_qualification_run": false,
+  "sidecar_climate_claims": 57,
+  "sidecar_paragraph_lists_different_from_final_embedded_source": 5,
+  "source_members": {
+    "original_conflict_sidecar": {
+      "bytes": 1240750,
+      "git_blob_sha1": "6f3eff36909ded724aaf84778537d21651a6b279",
+      "member": "raw_data/healthver_climate-fever_conflcits_with_questions_and_answers.json",
+      "sha256": "1c40051d2b4ae03dab6672773d9851e8087c84c1273f10a835b99fe553855c3b"
+    },
+    "published_release": {
+      "bytes": 25734414,
+      "git_blob_sha1": "64c8bbd71d4fbc767e3b37bd6f6fe99c541e70ab",
+      "member": "data/v1.0/ContraQA.json",
+      "sha256": "49829eae8af04be047bbad8fbfa3ad2dbb3bde026ef3d26c6c0768bf82b7ae60"
+    }
+  },
+  "stages": {
+    "climate_all": {
+      "components": 65,
+      "rows": 601,
+      "topics": 178,
+      "wh": 178,
+      "wh_components": 65
+    },
+    "climate_conflict": {
+      "components": 16,
+      "rows": 182,
+      "topics": 57,
+      "wh": 57,
+      "wh_components": 16
+    },
+    "linked_exclusive_both": {
+      "components": 6,
+      "rows": 35,
+      "topics": 13,
+      "wh": 9,
+      "wh_components": 4
+    },
+    "located_disjoint_and_unlinked_control": {
+      "components": 2,
+      "rows": 4,
+      "topics": 2,
+      "wh": 1,
+      "wh_components": 1
+    },
+    "located_exclusive_both": {
+      "components": 2,
+      "rows": 7,
+      "topics": 3,
+      "wh": 2,
+      "wh_components": 2
+    },
+    "stable_reference_mapping": {
+      "components": 8,
+      "rows": 46,
+      "topics": 17,
+      "wh": 10,
+      "wh_components": 4
+    },
+    "two_conflicting_answers": {
+      "components": 16,
+      "rows": 161,
+      "topics": 57,
+      "wh": 36,
+      "wh_components": 8
+    }
+  },
+  "status": "source-capacity-miss",
+  "study": "kam-natconfqa-climate-conflict-source-v1",
+  "two_answer_reference_numbering_outcomes": {
+    "both_bases_agree": 4,
+    "both_bases_disagree_at_passage_level": 96,
+    "no_single_legal_base": 19,
+    "one_only": 15,
+    "zero_only": 27
+  }
+}
