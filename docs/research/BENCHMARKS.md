@@ -1451,6 +1451,8 @@ On **128** generated families, a complete menu write changes the two-code margin
 
 A fresh crossed intervention on **128** families gives a midpoint deficit of **1.430 [1.348, 1.510] logits**. Centering the two displayed-code rows contributes **1.384 [1.307, 1.459]**. The endpoint interaction between those two rows as a group and the other five menu rows contributes **0.048 [0.043, 0.054]**. The registered marginal-dominance and positive-interaction gates pass, including the three FP32 equivalence checks. This is a controlled change in the two-code margin of a frozen Llama suffix. [All terms, matched controls and HPG receipts](../../scripts/replay_inputs/crossed_menu_chord/RESULT.md)
 
+A fresh 96-family three-group intervention separates the two displayed-code rows. Their individual bends sum to **0.785 [0.737, 0.833] logits**, and their within-group interaction adds **0.443 [0.422, 0.464]**. This admits marginal bending dominance and a practical positive interaction at the same frozen Llama cut. [Nested result and 30 registered tests](../../scripts/replay_inputs/nested_code_rows/RESULT.md)
+
 The separate six-cut study completed **64** commissioning families and **768** exact stencil groups. It stopped before scoring held families under its fixed workload rule. [Terminal decision and scope](../../scripts/replay_inputs/llama_six_cut_commissioning/RESULT.md)
 
 ### Trained KAM head probability and write intervention
