@@ -14,7 +14,7 @@ A radial score on four keys preserves all dot rankings and ties while requiring 
 
 On shifted 8K 2Wiki, forcing the known evidence address in one late layer and copying its values from full Flash moved the average answer margin slightly. Strict accuracy stayed near 18%, with full Flash at 25.26%. [Oracle address and value swap](ORACLE_ADDRESS_VALUE_PATH.md#matched-hpg-results)
 
-On fresh WikiSQL fact swaps, full Flash followed 77.78% of the short selected-row prompts and 70.83% of the original full tables. Both 8K newline-padded views scored zero under the same strict paired rule. [Flash competence and option-order controls](WIKISQL_GOLD_FLASH.md#gold-evidence-and-the-8k-layout)
+On fresh WikiSQL fact swaps, full Flash followed 77.78% of the short selected-row prompts and 70.83% of the original full tables. Both 8K newline-padded views scored zero under the same strict paired rule. After qualifying a compact layout for the entire cohort, Flash followed 73.61%, and the supplied evidence address and its Flash value swap each reached 60.42%. [Flash competence and option-order controls](WIKISQL_GOLD_FLASH.md#gold-evidence-and-the-8k-layout) · [Full matched oracle results](WIKISQL_GOLD_FLASH.md#matched-oracle-results-on-all-48-pairs)
 
 ## Recent controlled and cross-domain results
 

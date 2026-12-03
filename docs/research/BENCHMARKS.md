@@ -616,6 +616,8 @@ On **128 archived shifted 8K 2Wiki questions across three frozen Llama fits**, s
 
 On **48 fresh WikiSQL fact swaps across the same three fits**, full Flash followed **77.78%** of short gold-row pairs and **70.83%** of original whole-table pairs, requiring both orders of both worlds. Both newline-padded 8K views scored **0/144**. Canceling the option-position term recovered only **7/144** 8K gold-row pairs. [Flash competence, layout controls, and option-order analysis](WIKISQL_GOLD_FLASH.md#gold-evidence-and-the-8k-layout)
 
+On a compact layout admitting matched controls on all **48 WikiSQL cases**, full Flash followed **106/144 (73.61%)** fact swaps, stock protected **86/144 (59.72%)**, and the oracle address **87/144 (60.42%)**, tied with the background address. Swapping the answer cell's block values from Flash left the count at **87/144** and changed the signed margin by **−0.00301 logits [−0.00534, −0.00068]** versus the oracle address alone. The intervention uses one late layer and the terminal query. [Full matched control and sham results](WIKISQL_GOLD_FLASH.md#matched-oracle-results-on-all-48-pairs)
+
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
 
 The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects these experiments to the systems results and formal specifications.
