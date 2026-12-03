@@ -624,6 +624,8 @@ On the same 48 WikiSQL pairs and three frozen fits, transplanting the final-quer
 
 Crossing the fact with the donor's answer order at the same late site moved the signed recipient margin **+3.915** when orders matched and **−3.907** when they opposed. With opposite order the protected recipient followed the actual Flash donor choice in **1,146/1,152** presentations. All 48 questions and three frozen fits repeated the registered stock and same-world margins exactly. [Donor-order comparison and paired intervals](WIKISQL_CIRCUIT_GEOMETRY.md#does-the-transplanted-state-carry-a-fact-or-a-choice)
 
+Before the answer choices, the largest Flash-to-protected single-position gain above the geometric sham was **+0.01064 [0.00269, 0.01860] logits** after block 9 on the same questions and fits. It fell below the registered +0.20-logit criterion. Protected fact-change vectors were **1.33–1.85×** as long as Flash's across depths, with cosines **0.365–0.478**. [Pre-option control and activation geometry](WIKISQL_PREOPTION_PATCH.md)
+
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
 
 The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects these experiments to the systems results and formal specifications.
