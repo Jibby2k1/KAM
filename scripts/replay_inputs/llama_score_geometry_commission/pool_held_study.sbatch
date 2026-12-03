@@ -37,6 +37,9 @@ case "$mode" in
         ln "$pending/held-fit.safe.json" held-fit.safe.json
         ;;
     natural)
+        model=/blue/bala1s/$USER/kam_llama3_factorial_v1
+        prior=/blue/bala1s/$USER/kam_e230_vendor_llama_qkv_20261202_v1/result/e230-qkv-53756278
+        export PYTHONPATH="$prior/ancestor:$model:$model/runtime:$model/repo/scripts:$model/repo"
         for index in {0..11}; do
             part="held-natural-$index.private.json"
             receipt="held-natural-$index.safe.json"

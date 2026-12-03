@@ -4,4 +4,10 @@ The earlier Llama replay evaluated the real-arithmetic Lean inequalities with or
 
 The checker shifts the logits by their exact maximum. It encloses a positive Taylor series through degree 24 after halving the argument to at most one half, bounds the tail by a geometric series and uses outward squaring and inversion. It computes the key diameter exactly and rounds the square roots of gradient and query norms upward. The resulting certificate concerns the represented keys, values, metric, scale and one output projection, with the original query fixed as the radial target.
 
+## Result on frozen Llama banks
+
+HPG job **54014716** replayed the original four generated sequences in layers 0, 16 and 30. It certified positive direct gaps on **12/12** rounded banks at each of the 0.1%, 0.2%, 0.5% and 1% query radii. At 1%, the mean lower bound was at least 0.73065 and the smallest at least 0.04934 in projected-write Euclidean distance. The checker returned zero lower bounds on all 12 banks at 10%, so their separation at that radius is unresolved.
+
+The lower bounds cover all dot queries in each declared ball on the represented rounded bank. An FP64 candidate direction proposes each witness, and the rational computation renormalizes it before certification. The scope is a fixed radial target and a single output block under the declared rounding. [Aggregate HPG receipt](assessment.safe.json)
+
 Run `python3 outward_write_gap.py` and `python3 check_generated.py` in this directory for the local fixtures. They include 304 comparisons against high-precision exponent evaluations and 2,400 sampled dot queries on generated banks. For the captured-head replay, stage the three Python files `certify_captured_banks.py`, `outward_write_gap.py` and `../robust_capture_sharp.py` with `../native_fisher.py`, `../score_geometry.py` and `certify_captured_banks.sbatch` in the same owner-only HiPerGator directory. Generate the SHA-256 manifest as `SOURCE.sha256` there before submitting. The job replays the previously specified generated inputs and returns only aggregate counts, lower bounds and a commitment to the represented operands.

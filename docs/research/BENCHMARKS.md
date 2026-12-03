@@ -1,6 +1,6 @@
 # KAM benchmark scorecard
 
-December 2, 2026 · [November 30 research handoff](../../reports/evidence_sufficiency_nov30/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+December 3, 2026 · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
@@ -1538,4 +1538,28 @@ Untouched Llama-3-8B-Instruct replays the prepared-key radial score and its dot-
 
 On 48 held MuSiQue questions with labels excluded from the worker, the tied score formulations again give identical terminal logits. The paired terminal Fisher contrasts are **−0.0205 [−0.1220, +0.0882]** for non-affine versus affine and **+0.0162 [−0.0857, +0.1222]** for non-affine versus key energy. The finite score cap binds in all 48 views at both requested levels, yielding one effective dose with mean RMS **0.03689**. [Held Fisher replay](../../scripts/replay_inputs/llama_score_geometry_commission/held_fisher/RESULT.md)
 
-The original stability envelope stays positive on **12/12** generated Llama attention banks after rounding the keys, values and output projection at query radius 0.1% of the stock query norm. The mean remaining lower bound is **0.63160** in post-projection Euclidean distance. At 1%, the original transport bound stays positive on **0/12**, sharp transport on **4/12**, and the direct quadratic bound recomputed on the rounded banks on **12/12**. All three FP64 diagnostics leave every case unresolved at 10%. [Sharp Lean bound](../../scripts/replay_inputs/robust_write_gap/sharp/README.md) · [Matched replay and scope](../../scripts/replay_inputs/llama_score_geometry_commission/trained_bank_stability/sharper/RESULT.md)
+The complementary 48-question MuSiQue role realizes RMS **0.01722** and **0.03444** with distinct BF16 writes and logits for every same-sign cross-dose comparison. The mean normalized slope falls in all three arms, while the pointwise paired intervals for raw odd movement changes and both direction-by-dose interactions include zero. [Complementary Fisher check](../../scripts/replay_inputs/llama_score_geometry_commission/relative_fisher/RESULT.md)
+
+On 12 generated Llama attention banks with rounded keys, values and head-output projection, the direct outward replay certifies positive write gaps on **12/12** at a query radius of 1% of the stock norm. The minimum positive lower bound is **0.04934** in post-projection Euclidean distance. At 10% the direct certificate is unresolved on all banks. The corresponding sharp transport assessment is positive on **4/12** at 1% in ordinary FP64. [Sharp Lean bound](../../scripts/replay_inputs/robust_write_gap/sharp/README.md) · [Outward replay and scope](../../scripts/replay_inputs/llama_score_geometry_commission/trained_bank_stability/sharper/outward/README.md)
+
+### Frozen Llama on project-held MuSiQue
+
+All four arms use the same 96 questions and two mirrored candidate orders. Support exact requires both gold paragraphs among the two highest marginal paragraph scores. Short answers are measured separately. NLL averages target tokens within questions and then weights the questions equally.
+
+| Natural intervention | Support exact | Answer EM | Answer token F1 (%) | Answer NLL |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 3.65% | 0.00% | 22.318 | 2.33957 |
+| Finite energy edit | 3.65% | 0.00% | 22.506 | 2.33546 |
+| Rare-group mass held | 3.65% | 0.00% | 21.900 | 2.33605 |
+| Equal-stock high-group mass held | 3.65% | 0.00% | 22.456 | 2.33504 |
+
+The registered equal-stock minus rare-hold contrast is **+0.557 [−0.027,+1.295] F1 points** and **−0.00101 [−0.00460,+0.00234]** nats per answer token at 95% pointwise paired coverage. The support and EM contrasts are zero within the measured cohort. The low-stock-support and lexical-foil strata contain **4** and **21** questions. [All natural contrasts and HPG receipt](../../scripts/replay_inputs/llama_score_geometry_commission/held_natural/RESULT.md)
+
+| Cross-source fitted arm | Held answer NLL |
+| --- | ---: |
+| Stock | 2.33957 |
+| Matched affine | 2.33597 |
+| Key-energy residual | 2.33934 |
+| Explicit untied energy | 2.33819 |
+
+The residual's held gain versus affine is **−0.003366 [−0.007310,+0.000602]** and versus stock is **+0.000228 [−0.000954,+0.001423]** with paired 97.5% intervals. Both upper bounds fall below the prespecified **+0.01** nats-per-answer-token practical threshold. The three fits resample the same 64 2Wiki groups on one frozen Llama head. [Sealed choices, matched effects and decision](../../scripts/replay_inputs/llama_score_geometry_commission/held_fit/RESULT.md)
