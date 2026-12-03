@@ -1,0 +1,22 @@
+import ScalarControl
+
+#print axioms KAM.BoundedFixedKeyWrite.score_variance_nonnegative
+#print axioms KAM.BoundedFixedKeyWrite.score_variance_bound_centered
+#print axioms KAM.BoundedFixedKeyWrite.score_variance_bound_interval
+#print axioms KAM.BoundedFixedKeyWrite.score_variance_bound_range
+#print axioms KAM.BoundedFixedKeyWrite.scalar_diagonal_hessian_bound
+#print axioms KAM.BoundedFixedKeyWrite.segment_taylor_upper
+#print axioms KAM.BoundedFixedKeyWrite.softmax_segment_variance_upper
+#print axioms KAM.BoundedFixedKeyWrite.softmax_segment_range_upper
+#print axioms KAM.BoundedFixedKeyWrite.sharp_linear_ball_support
+#print axioms KAM.BoundedFixedKeyWrite.separating_functional_distance
+#print axioms KAM.BoundedFixedKeyWrite.jacobian_is_score_gradient
+#print axioms KAM.BoundedFixedKeyWrite.scalarized_fixed_key_write
+#print axioms KAM.BoundedFixedKeyWrite.scalarized_dot_write_has_derivative
+#print axioms KAM.BoundedFixedKeyWrite.fixed_key_ball_projected_upper
+#print axioms KAM.BoundedFixedKeyWrite.fixed_key_ball_distance_lower
+#print axioms KAM.BoundedFixedKeyWrite.two_point_write_formula
+#print axioms KAM.BoundedFixedKeyWrite.two_point_sharp_bounded_exclusion
+#print axioms KAM.BoundedFixedKeyWrite.two_point_unrestricted_attainability
+#print axioms KAM.BoundedFixedKeyWrite.two_point_ball_certificate_matches_constants
+#print axioms KAM.BoundedFixedKeyWrite.two_point_ball_certificate_separates

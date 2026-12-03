@@ -1,0 +1,30 @@
+import FixedWinnerControl
+
+#print axioms KAM.ObservationWriteRisk.finite_cell_loss_decomposition
+#print axioms KAM.ObservationWriteRisk.finite_cell_mean_minimizes
+#print axioms KAM.ObservationWriteRisk.finite_positive_cell_mean_unique
+#print axioms KAM.ObservationWriteRisk.observation_loss_decomposition
+#print axioms KAM.ObservationWriteRisk.squared_risk_nonnegative
+#print axioms KAM.ObservationWriteRisk.squared_risk_zero_iff
+#print axioms KAM.ObservationWriteRisk.conditional_mean_minimizes_risk
+#print axioms KAM.ObservationWriteRisk.conditional_mean_minimizer_on_support
+#print axioms KAM.ObservationWriteRisk.total_variance_by_observation
+#print axioms KAM.ObservationWriteRisk.indistinguishable_targets_force_positive_risk
+#print axioms KAM.ObservationWriteRisk.observation_exact_prediction_iff
+#print axioms KAM.ObservationWriteRisk.independent_randomization_cannot_improve
+#print axioms KAM.ObservationWriteRisk.observation_refinement_gain
+#print axioms KAM.ObservationWriteRisk.observation_refinement_strict_iff
+#print axioms KAM.ObservationWriteRisk.two_target_max_loss_lower
+#print axioms KAM.ObservationWriteRisk.two_target_midpoint_attains
+#print axioms KAM.ObservationWriteRisk.same_observation_two_world_minimax
+#print axioms KAM.ObservationWriteRisk.closed_interval_worst_case_exact
+#print axioms KAM.ObservationWriteRisk.open_interval_worst_case_exact
+#print axioms KAM.ObservationWriteRisk.open_interval_minimax
+#print axioms KAM.ObservationWriteRisk.open_interval_minimax_unique_midpoint
+#print axioms KAM.ObservationWriteRisk.open_interval_midpoint_no_endpoint_maximum
+#print axioms KAM.ObservationWriteRisk.fixed_winner_world_attestation
+#print axioms KAM.ObservationWriteRisk.fixed_winner_pair_loss
+#print axioms KAM.ObservationWriteRisk.fixed_winner_pair_optimal_mean_and_risk
+#print axioms KAM.ObservationWriteRisk.fixed_winner_pair_minimax_risk
+#print axioms KAM.ObservationWriteRisk.fixed_winner_exact_open_write_interval
+#print axioms KAM.ObservationWriteRisk.fixed_winner_open_minimax_risk
