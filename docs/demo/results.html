@@ -96,6 +96,23 @@
       <p>Long-text prediction is mixed too. KAM had slightly lower perplexity on government reports, and dot attention had lower perplexity on WikiText. Lower perplexity means the model gives more probability to the text that actually follows. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GOVREPORT_PERPLEXITY.md#complete-200-report-results">GovReport</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results">WikiText</a></p>
     </section>
 
+    <section id="inside-reader" aria-labelledby="inside-reader-title">
+      <h2 id="inside-reader-title">What changes inside the reader?</h2>
+      <p>At each token, the model carries a vector from one block to the next. We ran the same WikiSQL examples with full Flash and protected attention, then copied selected Flash vectors into the protected run. An equal-size edit turned sideways gives us a comparison for how much the direction matters.</p>
+      <p>Copying the answer-query state after block 25 recovered <strong>107 of 144</strong> paired answers, versus <strong>87</strong> for the equal-size edit. Full Flash recovered 106. Copying the evidence-cell state tied its control at each tested block. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_RESIDUAL_PATCH.md#what-recovered-answers">Read the matched patch results</a></p>
+      <figure id="wikisql-residual-patch-figure">
+        <a href="media/wikisql-residual-patch.png"><img src="media/wikisql-residual-patch.png" width="1800" height="1404" loading="lazy" alt="Intervals compare Flash residual swaps with equal-size controls at the evidence cell and answer query after three decoder blocks. The final query after block 25 gains 13.9 percentage points with a simultaneous 95 percent interval above zero. The evidence-cell changes align closely with Flash, while the answer-query changes project less strongly in the Flash direction."></a>
+        <figcaption>The top panel tests which state changes the answer. The lower panels measure how the states move when the fact changes. <a href="media/wikisql-residual-patch.pdf">Download the figure</a></figcaption>
+      </figure>
+
+      <h3 id="learned-maps">Which directions do the learned maps emphasize?</h3>
+      <p>Two to five of the 64 available directions carry 90% of the adapter’s squared value-map strength. The score maps spread that share across 11–12 of 16 directions per head. Training changed the value maps while keeping the number of dominant directions the same in each fit. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_RESIDUAL_PATCH.md#geometry-of-the-learned-adapter-maps">Read the checkpoint measurements</a></p>
+      <figure>
+        <a href="media/wikisql-learned-value-rank.png"><img src="media/wikisql-learned-value-rank.png" width="1728" height="1170" loading="lazy" alt="Four panels show before and after value map strength by number of singular directions. The first two to five directions account for at least 90 percent across the trained maps. The median map displacement is largest at block 8 and smallest at block 32."></a>
+        <figcaption>The curves show how much of the learned map’s squared strength the leading directions carry. <a href="media/wikisql-learned-value-rank.pdf">Download the figure</a></figcaption>
+      </figure>
+    </section>
+
     <section id="same-order" aria-labelledby="same-order-title">
       <h2 id="same-order-title">Same ranking, different read</h2>
       <p>Imagine two passages that contribute the numbers 1 and 0. The first ranks higher in both reads. Giving it less weight still changes the information sent onward.</p>
@@ -120,6 +137,7 @@
       <strong>On this page</strong>
       <a href="#tradeoffs">Pros and cons</a>
       <a href="#matched-benchmarks">Matched benchmarks</a>
+      <a href="#inside-reader">Inside the reader</a>
       <a href="#same-order">Same ranking, different read</a>
       <a href="#takeaway">What the evidence supports</a>
     </nav>

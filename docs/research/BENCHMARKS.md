@@ -618,6 +618,8 @@ On **48 fresh WikiSQL fact swaps across the same three fits**, full Flash follow
 
 On a compact layout admitting matched controls on all **48 WikiSQL cases**, full Flash followed **106/144 (73.61%)** fact swaps, stock protected **86/144 (59.72%)**, and the oracle address **87/144 (60.42%)**, tied with the background address. Swapping the answer cell's block values from Flash left the count at **87/144** and changed the signed margin by **−0.00301 logits [−0.00534, −0.00068]** versus the oracle address alone. The intervention uses one late layer and the terminal query. [Full matched control and sham results](WIKISQL_GOLD_FLASH.md#matched-oracle-results-on-all-48-pairs)
 
+On the same 48 WikiSQL pairs and three frozen fits, transplanting the final-query Flash residual after decoder block 25 reached **107/144**, versus **87/144** for an equal-norm, same-position sham. The **+13.89-point** effect had simultaneous 95% interval **[+4.17, +23.61]** across six matched contrasts. Evidence-cell patches tied their shams at all three depths. [Patch effects and geometry](WIKISQL_RESIDUAL_PATCH.md#what-recovered-answers)
+
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
 
 The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects these experiments to the systems results and formal specifications.

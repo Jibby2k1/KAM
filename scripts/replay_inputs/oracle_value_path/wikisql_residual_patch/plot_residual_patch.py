@@ -185,7 +185,7 @@ def save(figure, outputs, title):
         figure.savefig(path, metadata=metadata, dpi=180)
 
 
-PATCH_PROTOCOL = "kam-wikisql-flash-residual-patch-v1"
+PATCH_PROTOCOL = "kam-wikisql-strict-short-residual-patch-v1"
 SPECTRUM_SCHEMA = "kam-wikisql-residual-parameter-geometry-v1"
 POSITIONS = {
     "cell": ("Answer-cell row", BLUE, "o"),
