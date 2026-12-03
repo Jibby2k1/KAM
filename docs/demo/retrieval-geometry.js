@@ -284,3 +284,37 @@ function initializeRetrievalScoreFields() {
 if (typeof document !== "undefined" && document.getElementById("retrieval-fields-extra")) {
   initializeRetrievalScoreFields();
 }
+
+function retrievalGaugeExample(exponent) {
+  const queryTangent = 2 ** exponent;
+  const keySlopes = [0, 1, 1].map(value => value / queryTangent);
+  const scoreSlopes = keySlopes.map(slope => slope * queryTangent);
+  const mean = scoreSlopes.reduce((sum, value) => sum + value, 0) / scoreSlopes.length;
+  const fisher = scoreSlopes.reduce((sum, value) => sum + (value - mean) ** 2, 0) / scoreSlopes.length;
+  return { queryTangent, scoreSlopes, fisher };
+}
+
+function initializeRetrievalGauge() {
+  const stretch = document.getElementById("gauge-stretch");
+  const scale = document.getElementById("gauge-scale");
+  const query = document.getElementById("gauge-query");
+  const key = document.getElementById("gauge-key");
+  const score = document.getElementById("gauge-score");
+  const fisher = document.getElementById("gauge-fisher");
+
+  function render() {
+    const { queryTangent, scoreSlopes, fisher: curvature } = retrievalGaugeExample(Number(stretch.value));
+    scale.textContent = "×" + queryTangent;
+    query.textContent = String(queryTangent ** 2);
+    key.textContent = queryTangent === 1 ? "1" : "1/" + queryTangent;
+    score.textContent = "(" + scoreSlopes.join(", ") + ")";
+    fisher.textContent = "2/9 ≈ " + curvature.toFixed(3);
+  }
+
+  stretch.addEventListener("input", render);
+  render();
+}
+
+if (typeof document !== "undefined" && document.getElementById("gauge-stretch")) {
+  initializeRetrievalGauge();
+}

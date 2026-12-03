@@ -255,6 +255,29 @@
       <p>A follow-up keeps all 401 raw reversals and raises joint top-five completion from 33 to 164. It allows each support set to leave room for some background ahead of its weakest item. The complete candidate bank and original tie order determine the final exact check. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/conditionalqa_support_capacity">Evidence delivery with exact support exceptions</a></p>
       <p>Could the frozen residual work if we simply increased its strength? Write each aligned margin as <var>a</var> + γ<var>b</var>. Its zero is the only place the strict comparison can change. Count all pair intervals exactly with γ ≥ 0. The best possible scale for the directional residual gives 221 paired directions, six ahead of the best fixed comparator. Using a richer direction and changing only its scalar strength are different hypotheses. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/conditionalqa_exact_dose">Exact scalar-dose ceilings</a></p>
     </section>
+    <section id="observable-geometry">
+      <h2>Measure what the scores can see</h2>
+      <p>Stretch one query coordinate by a positive factor λ and divide the same coordinate of each key by λ. The product contributed by that coordinate stays fixed and the other coordinates stay as they were. Every score and ranking survives, while query lengths and covariance eigenvalues can move.</p>
+      <p>To measure sensitivity, choose a direction in the original input. Compute the slope of each key score and take its variance under the current softmax probabilities. A common slope has zero variance because it changes every score equally. After a dual coordinate change, each slope stays fixed. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/observable_retrieval_geometry_lean">Checked observable geometry and finite KL bound</a></p>
+      <div class="lab">
+        <label for="gauge-stretch">Stretch the first coordinate <output id="gauge-scale" for="gauge-stretch">×1</output></label>
+        <input id="gauge-stretch" type="range" min="0" max="12" step="1" value="0">
+        <p>Three keys start at the same score. The input direction changes the first query coordinate by one and gives the three score slopes (0, 1, 1). Each key has probability 1/3.</p>
+        <table>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Value after stretching</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Squared query tangent length</th><td id="gauge-query">1</td></tr>
+            <tr><th scope="row">First coordinate of each nonzero key</th><td id="gauge-key">1</td></tr>
+            <tr><th scope="row">Score slopes</th><td id="gauge-score">(0, 1, 1)</td></tr>
+            <tr><th scope="row">Observable Fisher curvature</th><td id="gauge-fisher">2/9 ≈ 0.222</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The slopes have mean 2/3 and mean square 2/3, so their variance is 2/3 − 4/9 = 2/9. At the largest stretch the squared query tangent length is 16,777,216 and the variance is still 2/9.</p>
+      <p>The same coordinate stretch changes the directional ConditionalQA scorer’s query covariance effective rank from 179.10 to 1.00034. Across all three frozen arms it preserves the tested scores, ranks, derivatives and Fisher values bit for bit. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditionalqa_score_gauge/RESULT.md">Frozen score replay</a></p>
+      <h3>What a fixed norm budget rules out</h3>
+      <p>Keep the original E5 coordinates and give each required comparison a nonnegative weight. Any residual that makes them all correct must also clear their weighted sum. Completing a square bounds how much correction a residual with a given norm can supply. On the 401 ConditionalQA pairs, the norm required to clear all 13,140 comparisons exceeds 2.95, even when ties are allowed. The largest frozen norm is 1.26. Add a raw margin floor of 0.1 and the necessary norm exceeds 23.21. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditionalqa_minimum_norm/RESULT.md">Weighted norm derivation and bounds</a></p>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
@@ -329,6 +352,7 @@
       <a href="#shared-bias">Common key bias</a>
       <a href="#score-fields">Center and direction interventions</a>
       <a href="#conditionalqa-transfer">Test transfer on ConditionalQA</a>
+      <a href="#observable-geometry">Observable score geometry</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>
