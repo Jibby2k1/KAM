@@ -215,6 +215,12 @@
           <figcaption>Both edits suppress the large responses. Clipping leaves the local write tangent almost unchanged. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rare_key_clipping/RESULT.md">Matched RMS comparison</a></figcaption>
         </figure>
       </details>
+      <details id="write-gap-stability">
+        <summary>How much can a head write move when its scores change?</summary>
+        <p>Start with weights (2/3, 1/3). Add log 4 to the second score, multiplying its unnormalized weight by four. The new weights are (1/3, 2/3). The total absolute change in the weights is 2/3. With values −1 and 1, the write moves from −1/3 to 1/3, also a change of 2/3.</p>
+        <p>For any aligned bank, let ω be the largest score change minus the smallest. The probability row moves by at most 2 tanh(ω/4) in total absolute distance. The example reaches this bound at ω = log 4. Multiply the bound by the old values’ radius about a common center and add the largest change to an individual value to bound the write change. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/robust_write_gap/sharp/README.md">Derivation and checked proof</a></p>
+        <p>On 12 single-head banks from generated Llama inputs, the sharp transport calculation stays positive on four banks at a query radius of 1% of the stock query norm after rounding the operands. A query-ball bound recomputed on each rounded bank stays positive on all 12. Both leave the gaps unresolved at 10%. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/llama_score_geometry_commission/trained_bank_stability/sharper/RESULT.md">Numerical scope and pooled results</a></p>
+      </details>
     </section>
     <section id="key-interpolation">
       <h2>Change a key’s direction while keeping its length</h2>
