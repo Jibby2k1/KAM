@@ -1,0 +1,21 @@
+import FieldAssignmentGeometry
+
+#print axioms KAM.FieldAssignmentGeometry.cartesian_partition
+#print axioms KAM.FieldAssignmentGeometry.cartesian_nll
+#print axioms KAM.FieldAssignmentGeometry.binary_nll
+#print axioms KAM.FieldAssignmentGeometry.binary_nll_derivative
+#print axioms KAM.FieldAssignmentGeometry.two_by_two_nll
+#print axioms KAM.FieldAssignmentGeometry.diagonal_slice_derivative
+#print axioms KAM.FieldAssignmentGeometry.cross_slice_derivative
+#print axioms KAM.FieldAssignmentGeometry.stationary_of_coordinate_minima
+#print axioms KAM.FieldAssignmentGeometry.stationary_exposed_diagonal_pos
+#print axioms KAM.FieldAssignmentGeometry.stationary_off_diagonal
+#print axioms KAM.FieldAssignmentGeometry.stationary_unexposed_row_zero
+#print axioms KAM.FieldAssignmentGeometry.stationary_strict_transfer
+#print axioms KAM.FieldAssignmentGeometry.missing_alias_reciprocal_and_tie
+#print axioms KAM.FieldAssignmentGeometry.unobserved_exchange_preserves_fit_logits
+#print axioms KAM.FieldAssignmentGeometry.exchange_transpose_strict_top
+#print axioms KAM.FieldAssignmentGeometry.exchange_strictly_reverses_held_pair
+#print axioms KAM.FieldAssignmentGeometry.symmetrized_score_ties_transpose
+#print axioms KAM.FieldAssignmentGeometry.connected_cycle_stationary_witness
+#print axioms KAM.FieldAssignmentGeometry.connected_cycle_transfer_and_nonidentification

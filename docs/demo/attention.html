@@ -225,6 +225,12 @@
         <figcaption>On 128 fresh locker families the averaged menu contrast is 8.06 logits, with a corrected lower bound of 7.77. Both menu writes beat both shams matched to the realized displacement of that write. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/menu_position_crossover/RESULT.md">All arms, paired intervals and numerical checks</a></figcaption>
       </figure>
       <p>The neutral writes move each residual row by about 0.53 on average. The menu writes move it by about 2.4. The result shows menu tracking for these full donor writes and this two-code readout. An equal-dose test keeps the write norm nearly fixed across layouts at each absolute position. Its first source check stopped before any Llama inference because seven commissioning code words broke the fixed token width. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/menu_equal_dose_source/RESULT.md">Frozen dose protocol and source result</a></p>
+      <details>
+        <summary>Work out why equal dose leaves two effects</summary>
+        <p>In one absolute band take two recipients and two write directions, menu and neutral. Put the recipients in rows and directions in columns. Suppose the menu-on-menu write shifts the score by 6 and neutral-on-neutral by 2. The difference is 4.</p>
+        <p>If the other two writes score 3 and 1, the average menu-direction advantage within a fixed recipient is [(6 − 3) + (1 − 2)]/2 = 1. The average menu-recipient advantage within a fixed direction is [(6 − 1) + (3 − 2)]/2 = 3. If the first crossed write scores 7 instead of 3, the direction advantage becomes −1 and the recipient advantage becomes 5. Either sum gives the same observed diagonal difference of 4. Matching the write norms leaves both explanations possible.</p>
+        <p>An independently certified Lipschitz bound and a set of known scores place sharp limits on the missing comparison. Even a normalized linear readout can give opposite changes for the same tangent displacement at two destinations. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/dose_direction_response_lean/README.md">Sharp bound and exact normalization example</a></p>
+      </details>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
@@ -310,6 +316,7 @@
       <a href="#relay-identifiability">Identify what a relay carries</a>
       <a href="#grouped-relay">Intervene on a group of relay rows</a>
       <a href="#localized-relay">Locate the visible-code band</a>
+      <a href="#relocated-menu">Move the menu and match dose</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

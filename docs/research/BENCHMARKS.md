@@ -1391,3 +1391,16 @@ Visible row and column headings raise the native FEVEROUS author-development cap
 Across those **263** held claim pairs, **frozen E5** gives strict reciprocal ordering on **13 bare, 14 reassigned, and 14 correctly headed** pairs. Correct headings gain **+0.38 [−1.90, +3.04] pp** over bare and **0.00 [−1.14, +1.14] pp** over reassignment, missing the respective **+5** and **+3 pp** strict thresholds. Both complete-at-five safeguards pass. Both complete at 25 rises from **122 bare / 133 reassigned** to **137 correctly headed**, a descriptive gain of **+5.70 [+1.52, +9.89] pp** over bare and **+1.52 [+0.38, +3.04] pp** over reassignment. BM25 gets **17 / 20 / 22** strict and **137 / 137 / 140** complete at 25 in the same arm order. The matched reassignment preserves the exact contextual score multiset per query. [Full results, intervals and token-atom ceilings](../../scripts/replay_inputs/contextual_feverous_retrieval/RESULT.md)
 
 On official WikiSQL development, exact agreement of the author SELECT and WHERE annotations with the original SQLite cells qualifies **4,779** projected-answer endpoints across **8,421** questions. The source yields **458 strict / 2 strong** independent components against the **24 / 8** gate. The strong gate misses and model evaluation stays closed. [Source rules and count receipt](../../scripts/replay_inputs/wikisql_structured_source/RESULT.md)
+
+
+### Ordered field assignment on held Cartesian banks
+
+The two matched convex fits see the same complete banks with the same 1,089 trainable coefficients. Their score maps respectively assign alias matches by field or average both assignments. A family passes strict top one only when both queries win across both layouts.
+
+| Generated held role | Families | Ordered strict top one | Symmetric strict top one | Ordered strict reciprocal |
+| --- | ---: | ---: | ---: | ---: |
+| Familiar aliases, unseen 2×2 pair | 1,280 | 1,280 | 0 | 1,280 |
+| Familiar aliases, unseen 4×4 inventory | 256 | 256 | 0 | 256 |
+| One entirely unexposed alias | 256 | 0 | 0 | 256 |
+
+Changing just two unobserved coefficients per panel keeps **16,384/16,384** fitting logits bitwise identical and reverses **32/32** designated held views. The ordered fit reached maximum independent gradient norm **7.28 × 10⁻¹³**. These are exact generated-bank comparisons over the two declared score maps. [Numerical fit and control replay](../../scripts/replay_inputs/field_assignment_learning/RESULT.md) · [Verified loss factorization and ranking](../../scripts/replay_inputs/field_assignment_geometry_lean/README.md)

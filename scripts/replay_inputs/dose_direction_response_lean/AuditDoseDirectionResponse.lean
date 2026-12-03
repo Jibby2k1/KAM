@@ -1,0 +1,15 @@
+import DoseDirectionResponse
+
+#print axioms KAM.DoseDirectionResponse.diagonal_difference_sum
+#print axioms KAM.DoseDirectionResponse.direction_recovers_from_cross_difference
+#print axioms KAM.DoseDirectionResponse.diagonal_alone_no_direction_constraint
+#print axioms KAM.DoseDirectionResponse.point_interval_iff
+#print axioms KAM.DoseDirectionResponse.upper_lipschitz
+#print axioms KAM.DoseDirectionResponse.upper_matches_anchors
+#print axioms KAM.DoseDirectionResponse.nonempty_cone_interval
+#print axioms KAM.DoseDirectionResponse.two_point_extension
+#print axioms KAM.DoseDirectionResponse.sharp_cross_difference
+#print axioms KAM.DoseDirectionResponse.sharp_direction_main_effect
+#print axioms KAM.DoseDirectionResponse.scalar_dose_mismatch
+#print axioms KAM.DoseDirectionResponse.rms_tangent_secant_exact
+#print axioms KAM.DoseDirectionResponse.equal_tangent_rms_opposite

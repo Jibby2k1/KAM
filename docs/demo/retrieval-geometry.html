@@ -265,6 +265,33 @@
       </figure>
       <p>Strict asks every required exclusive cell to beat every opposing exclusive for its claim. Completion asks whether the shortlist contains a whole evidence alternative for both claims. Two claims can pass completion with both sets of cells high in their lists. The representation can support opposite strict orders even when the frozen scorer rarely produces them.</p>
     </section>
+    <section id="field-binding">
+      <h2>Why does assigning each name to a field matter?</h2>
+      <p>Give the rows and columns the same three names. The query asks for the Cedar row and the Ash column. Assign two points for each named field that matches. The intended cell gets four points, any cell matching one field gets two, and the transposed cell gets zero.</p>
+      <div class="lab" id="field-binding-lab" hidden>
+        <div class="controls">
+          <label><input id="field-binding-query" type="checkbox"> Exchange the two requested fields</label>
+          <label><input id="field-binding-symmetric" type="checkbox"> Average both field assignments</label>
+          <label><input id="field-binding-exposed" type="checkbox" checked> Include Ash in fitting</label>
+        </div>
+        <table class="score-table">
+          <caption>Score for each row and column</caption>
+          <thead><tr><th scope="col">Row</th><th scope="col">Cedar</th><th scope="col">Ash</th><th scope="col">Elm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cedar</th><td data-binding-cell>2</td><td data-binding-cell>4 · target · top</td><td data-binding-cell>2</td></tr>
+            <tr><th scope="row">Ash</th><td data-binding-cell>0</td><td data-binding-cell>2</td><td data-binding-cell>0</td></tr>
+            <tr><th scope="row">Elm</th><td data-binding-cell>0</td><td data-binding-cell>2</td><td data-binding-cell>0</td></tr>
+          </tbody>
+        </table>
+        <p id="field-binding-summary" role="status" class="choice">The target beats its transposed rival. The target is uniquely first.</p>
+      </div>
+      <p>Averaging the two assignments gives the target and its transpose the same score for every setting of the shared weight matrix. Keeping the fields ordered restores the distinction. If Ash has no training examples and its score weights are zero, every cell in the requested Cedar row ties. The target can still beat its transpose. This makes whole-bank top rank a stronger check than success against the one transposed rival.</p>
+      <details>
+        <summary>Derive how a complete table splits the fitting loss</summary>
+        <p>Write the score as <var>a</var><sub>r</sub> + <var>b</var><sub>c</sub>. A complete table includes every pair (<var>r</var>, <var>c</var>). Its normalization sums e<sup><var>a</var><sub>r</sub></sup>e<sup><var>b</var><sub>c</sub></sup> over those pairs. The sum is the product of the row sum and column sum. Taking logs turns the full cell loss into a sum of two field losses. The ridge penalty gives entries that never affect fitting a unique choice of zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/field_assignment_geometry_lean/README.md">Lean proof and exact stationary examples</a></p>
+        <p>The fitted ordered scorer gets both queries first in both layouts on 1,280 new 2×2 tables and 256 new 4×4 tables with familiar aliases. Averaging the field assignments gives zero strict successes. A two-entry change that preserves every fitted logit exactly can reverse held answers. The controlled study separates how ridge fills in unseen comparisons from what those training logits identify. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/field_assignment_learning/RESULT.md">Matched fits, held banks and replay</a></p>
+      </details>
+    </section>
     <section id="observable-geometry">
       <h2>Measure what the scores can see</h2>
       <p>Stretch one query coordinate by a positive factor λ and divide the same coordinate of each key by λ. The product contributed by that coordinate stays fixed and the other coordinates stay as they were. Every score and ranking survives, while query lengths and covariance eigenvalues can move.</p>
@@ -402,6 +429,8 @@
       <a href="#shared-bias">Common key bias</a>
       <a href="#score-fields">Center and direction interventions</a>
       <a href="#conditionalqa-transfer">Test transfer on ConditionalQA</a>
+      <a href="#table-context">Table context</a>
+      <a href="#field-binding">Learning field assignments</a>
       <a href="#observable-geometry">Observable score geometry</a>
       <a href="#joint-rank">Coupling and rank</a>
       <a href="#value">Address and value</a>

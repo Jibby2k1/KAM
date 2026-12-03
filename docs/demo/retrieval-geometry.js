@@ -348,3 +348,58 @@ function initializeRetrievalJointRank(lab) {
 if (typeof document !== "undefined" && document.getElementById("joint-rank-lab")) {
   initializeRetrievalJointRank(document.getElementById("joint-rank-lab"));
 }
+
+function fieldAssignmentExample(reversed, symmetric, bothExposed) {
+  const rowQuery = reversed ? 1 : 0;
+  const columnQuery = reversed ? 0 : 1;
+  const scores = [];
+  const match = (query, key) => query === key && (bothExposed || query !== 1) ? 2 : 0;
+
+  for (let row = 0; row < 3; row += 1) {
+    for (let column = 0; column < 3; column += 1) {
+      const ordered = match(rowQuery, row) + match(columnQuery, column);
+      const exchanged = match(rowQuery, column) + match(columnQuery, row);
+      scores.push(symmetric ? (ordered + exchanged) / 2 : ordered);
+    }
+  }
+
+  return {
+    scores,
+    target: 3 * rowQuery + columnQuery,
+    reciprocal: 3 * columnQuery + rowQuery,
+    maximum: Math.max(...scores),
+  };
+}
+
+function initializeFieldAssignment(lab) {
+  const reversed = document.getElementById("field-binding-query");
+  const symmetric = document.getElementById("field-binding-symmetric");
+  const exposed = document.getElementById("field-binding-exposed");
+  const summary = document.getElementById("field-binding-summary");
+  const cells = Array.from(lab.querySelectorAll("[data-binding-cell]"));
+
+  function render() {
+    const result = fieldAssignmentExample(reversed.checked, symmetric.checked, exposed.checked);
+    const topCount = result.scores.filter(score => score === result.maximum).length;
+    cells.forEach((cell, index) => {
+      const top = result.scores[index] === result.maximum;
+      const marks = [index === result.target ? "target" : "", top ? "top" : ""].filter(Boolean);
+      cell.textContent = [result.scores[index], ...marks].join(" · ");
+      cell.classList.toggle("winner", top);
+    });
+    const target = result.scores[result.target];
+    const reciprocal = result.scores[result.reciprocal];
+    const order = target === reciprocal ? "ties" : "beats";
+    const finish = target < result.maximum ? "A different cell ranks higher."
+      : topCount === 1 ? "The target is uniquely first." : "The target shares first place among " + topCount + " cells.";
+    summary.textContent = "The target " + order + " its transposed rival. " + finish;
+  }
+
+  [reversed, symmetric, exposed].forEach(input => input.addEventListener("change", render));
+  render();
+  lab.hidden = false;
+}
+
+if (typeof document !== "undefined" && document.getElementById("field-binding-lab")) {
+  initializeFieldAssignment(document.getElementById("field-binding-lab"));
+}
