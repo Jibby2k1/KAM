@@ -53,6 +53,7 @@
           <li>Compute an attention read by hand and predict how a learned metric changes it.</li>
           <li>Trace the two reads in a KAM block and distinguish a persistent support from a context token.</li>
           <li>Use an exact rule for historical revisions and interpret what the retrieval experiments measure.</li>
+          <li>Distinguish which key ranks first, what attention writes, and how that write can change a prediction.</li>
         </ul>
       </div>
       <p>Prerequisites are vectors, squared distance, and averages. For a longer refresher, see the companion course’s <a href="https://www.raulv.dev/e3nn-course/part5_beyond/05b_attention_from_scratch.html">attention from scratch</a> chapter.</p>
@@ -65,7 +66,7 @@
         <li id="supports"><a href="supports.html">Reading a persistent memory</a><p>Follow a token through two residual updates and see how context changes which support it reads.</p></li>
         <li id="revision"><a href="revision.html">Looking up a revision</a><p>Derive the exact as-of rule and see how publication and arrival change the answer.</p></li>
         <li id="evidence"><a href="evidence.html">Reading the experiments</a><p>Reconstruct a held-out retrieval result from candidate coverage and conditional recovery.</p></li>
-        <li id="retrieval-geometry"><a href="retrieval-geometry.html">Learning the geometry of retrieval</a><p>Separate what the retriever can see, which comparisons its score can satisfy, and which interactions the training data teach.</p></li>
+        <li id="retrieval-geometry"><a href="retrieval-geometry.html">Learning the geometry of retrieval</a><p>Separate what the retriever can see, which comparisons its score can satisfy, what training teaches, and how the reader uses the result.</p></li>
       </ol>
       <p><a id="geometry-lab" href="radial.html#geometry-lab">Attention geometry lab</a> ·
         <a id="explainer" href="radial.html#explainer">Captioned explainer</a> ·

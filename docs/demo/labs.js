@@ -984,6 +984,47 @@ function initAdditiveLogits(lab) {
 const additiveLogitLab = document.getElementById('additive-logit-lab');
 if (additiveLogitLab) initAdditiveLogits(additiveLogitLab);
 
+function initAntipodalWrite(lab) {
+  const query = lab.querySelector('#antipodal-query');
+  const axis = lab.querySelector('#antipodal-axis');
+  const radialCells = lab.querySelectorAll('[data-radial]');
+  const dotCells = lab.querySelectorAll('[data-dot]');
+  const readout = lab.querySelector('#antipodal-read');
+  const anchoredRows = [
+    [0, -2, -1.5, -1.5],
+    [0, 2, 0.5, 0.5],
+    [0, 0, 1.5, -2.5],
+  ];
+
+  function render() {
+    const weights = anchoredRows[Number(query.value)].map(Math.exp);
+    const normalizer = weights.reduce((sum, weight) => sum + weight, 0);
+    const radial = weights.map(weight => weight / normalizer);
+    const x = radial[0] - radial[1];
+    const y = radial[2] - radial[3];
+    const radialXMass = radial[0] + radial[1];
+    const dotXMass = (1 + x * x - y * y) / 2;
+    const dotYMass = 1 - dotXMass;
+    const dot = [(dotXMass + x) / 2, (dotXMass - x) / 2, (dotYMass + y) / 2, (dotYMass - y) / 2];
+    const signedRead = [x, y].map(value => value.toFixed(3)).join(', ');
+    radialCells.forEach((cell, index) => { cell.textContent = radial[index].toFixed(3); });
+    dotCells.forEach((cell, index) => { cell.textContent = dot[index].toFixed(3); });
+    if (axis.checked) {
+      readout.textContent = `Radial writes (${signedRead}, ${radialXMass.toFixed(3)}). Dot writes (${signedRead}, ${dotXMass.toFixed(3)}).`;
+    } else {
+      readout.textContent = `Both heads write (${signedRead}).`;
+    }
+  }
+
+  query.addEventListener('change', render);
+  axis.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
+const antipodalWriteLab = document.getElementById('antipodal-write-lab');
+if (antipodalWriteLab) initAntipodalWrite(antipodalWriteLab);
+
 function initKeyInterpolation(lab) {
   const slider = lab.querySelector('#key-interpolation-mix');
   const fraction = lab.querySelector('#key-interpolation-value');

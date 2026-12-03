@@ -88,6 +88,45 @@
         </video>
       </div>
     </section>
+    <section id="probability-rank">
+      <h2>Can all the rankings agree while the probabilities differ?</h2>
+      <p>Use four unit keys <var>x</var>+, <var>x</var>−, <var>y</var>+ and <var>y</var>− at the ends of the coordinate axes. Give the two axes metric weights 1 and 2. Subtract the score of <var>x</var>+ from the other three scores. The resulting row gives the exact log probability ratios to <var>x</var>+.</p>
+      <table aria-label="Anchored log-odds under radial attention">
+        <thead><tr><th scope="col">Query</th><th scope="col"><var>x</var>−</th><th scope="col"><var>y</var>+</th><th scope="col"><var>y</var>−</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><var>x</var>+</th><td>−2</td><td>−3/2</td><td>−3/2</td></tr>
+          <tr><th scope="row"><var>x</var>−</th><td>2</td><td>1/2</td><td>1/2</td></tr>
+          <tr><th scope="row"><var>y</var>+</th><td>0</td><td>3/2</td><td>−5/2</td></tr>
+        </tbody>
+      </table>
+      <p>This matrix has determinant −8. Two-coordinate dot products can produce at most two independent columns, even with freely chosen query and key vectors. A dot representation of the full probability table therefore needs a third coordinate. The original two-coordinate dot score on these axes still agrees with every key ranking and tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/radial_probability_width/formal/README.md">Checked rank and ordering proofs</a></p>
+    </section>
+    <section id="value-read">
+      <h2>Which value feature reveals the difference?</h2>
+      <p>Keep the original four keys fixed and refit the dot query to match the radial probabilities as closely as possible under forward KL. The optimal dot row copies the radial row’s signed means <var>a</var> = <var>p</var><sub>x+</sub> − <var>p</var><sub>x−</sub> and <var>b</var> = <var>p</var><sub>y+</sub> − <var>p</var><sub>y−</sub>. It puts total mass (1 + <var>a</var>² − <var>b</var>²)/2 on the two x keys. Use the axis coordinates as the values and the two heads write the same vector (<var>a</var>, <var>b</var>).</p>
+      <p>Give each x key a third value coordinate of 1 and each y key a 0. This extra coordinate reads out the total x-axis mass. The difference now appears in the written vector even though the keys, scores and rankings are the same as before the value edit. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/antipodal_attention_fit/README.md">Exact fitted probabilities and KL proof</a></p>
+      <div class="lab" id="antipodal-write-lab" hidden>
+        <h3>Interactive lab · Reveal a feature in the values</h3>
+        <label for="antipodal-query">Query</label>
+        <select id="antipodal-query">
+          <option value="0" selected>x positive</option>
+          <option value="1">x negative</option>
+          <option value="2">y positive</option>
+        </select>
+        <p><label><input id="antipodal-axis" type="checkbox"> Read a third coordinate marking the x axis</label></p>
+        <table aria-label="The two attention probabilities on the four fixed keys">
+          <thead><tr><th scope="col">Key</th><th scope="col">Radial</th><th scope="col">Best fixed-key dot</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><var>x</var>+</th><td data-radial></td><td data-dot></td></tr>
+            <tr><th scope="row"><var>x</var>−</th><td data-radial></td><td data-dot></td></tr>
+            <tr><th scope="row"><var>y</var>+</th><td data-radial></td><td data-dot></td></tr>
+            <tr><th scope="row"><var>y</var>−</th><td data-radial></td><td data-dot></td></tr>
+          </tbody>
+        </table>
+        <p class="choice" id="antipodal-read" aria-live="polite"></p>
+      </div>
+      <noscript><p>For the positive x query both heads write approximately (0.547, 0). Adding the third value coordinate exposes an x-axis mass of about 0.718 for radial and 0.649 for the best dot fit.</p></noscript>
+    </section>
     <section id="key-interpolation">
       <h2>Change a key’s direction while keeping its length</h2>
       <p>With query (1, 0), first compare keys A = (1, 0) and B = (0.6, 0.8). Both are unit vectors. Their dot scores are 1 and 0.6, so A leads by 0.4. Give A the endpoint (0, 1) and B the endpoint (1, 0). Move each key a fraction <var>t</var> toward its endpoint, then scale it back to unit length.</p>
@@ -121,6 +160,8 @@
       <a href="#derive">Equal-score contours</a>
       <a href="#geometry-lab">Attention geometry lab</a>
       <a href="#explainer">30-second explainer</a>
+      <a href="#probability-rank">Rankings and probabilities</a>
+      <a href="#value-read">Which differences reach the write?</a>
       <a href="#key-interpolation">Guard key interpolation</a>
     </nav>
   </aside>

@@ -32,6 +32,12 @@ The final term cancels across candidates at fixed q. The candidate energy surviv
 
 Equal signed margin also has a robust interpretation. With a fixed unit-norm score vector, a feature-difference perturbation of norm below its signed margin cannot reverse that comparison. An empirical positive margin under a known contrast gives a local certificate. It leaves errors from observation loss, shifted candidates and learned encoders to measurements.
 
+### Which distinctions can reach a head's write?
+
+At a fixed visible reference key, the log odds of a radial score factor into lifted queries \([q,1]\) and the key differences with one energy coordinate. Lean checks the exact full-rank criterion. A three-query, four-key anisotropic unit example achieves rank three even though diagonal dot gives every same order and tie. All freely re-embedded width-two dot rows miss some joint probabilities. The direct dot score with an added key-energy coordinate reproduces the table. The probability gap pertains to the common visible rectangle and the fixed relative bias. [Checked rank and ordering](../../scripts/replay_inputs/radial_probability_width/RESULT.md)
+
+Now freeze the four original keys. The best dot queries under forward KL reproduce both signed coordinate means, despite a strictly positive unmatchable KL. If the values are the key coordinates, the two heads have equal reads on every example. Giving the two horizontal keys a third value of one and the vertical keys zero exposes the remaining axis-mass discrepancy. A value feature can therefore hide or expose a verified probability difference. [Exact fixed-key fit](../../scripts/replay_inputs/antipodal_attention_fit/README.md) · [Interactive write](https://www.raulv.dev/KAM/radial.html#value-read)
+
 ## 4. What does the training exposure determine?
 
 Representability and identifiability from supervision ask different questions. Suppose queries and keys split into two types. Fit only on matching types and flip both encoded factors of type two. Every observed inner product is identical, while every cross-type inner product changes sign. A comparison between two other-type keys flips if its margin is nonzero. The paired worlds present exactly the same fit and validation data and assign opposite held targets. Averaging strict correctness across the two worlds gives an upper bound of one half for any prediction rule with the same available information. This counterexample keeps factor width fixed.
