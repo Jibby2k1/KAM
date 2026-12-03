@@ -4,7 +4,7 @@ This study freezes the original Llama 3 8B Instruct checkpoint and edits one hea
 
 ## Score geometry and write stability
 
-The commissioning receipt checks exact stock outputs, prefix invariance and equivalence of the radial and dot-plus-key-energy scores. The first rank-48 MuSiQue hash slice supplies the label-free primary Fisher comparison. The other rank-48 slice supplies the separate half-and-full common-dose test. The perturbation study replays the exact original and rounded banks on generated sequences with the same checkpoint. Each report specifies the assumptions of the measurements and exposes the matching pooled receipt. [Commissioning](RESULT.md) · [Primary Fisher comparison](held_fisher/RESULT.md) · [Follow-up dose protocol](relative_fisher/PROTOCOL.md) · [Perturbation replay](trained_bank_stability/sharper/RESULT.md)
+The commissioning receipt checks exact stock outputs, prefix invariance and equivalence of the radial and dot-plus-key-energy scores. The first 48 MuSiQue questions in fixed hash order supply the label-free primary Fisher comparison. The other 48 supply the separate test at half and full of the common dose. The perturbation study replays the original and rounded banks on generated sequences with the same checkpoint. Each report specifies the assumptions of the measurements and includes the matching pooled receipt. [Commissioning](RESULT.md) · [Primary Fisher comparison](held_fisher/RESULT.md) · [Follow-up dose protocol](relative_fisher/PROTOCOL.md) · [Perturbation replay](trained_bank_stability/sharper/RESULT.md)
 
 ## Natural and fitted comparisons
 
