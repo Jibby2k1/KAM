@@ -620,6 +620,8 @@ On a compact layout admitting matched controls on all **48 WikiSQL cases**, full
 
 On the same 48 WikiSQL pairs and three frozen fits, transplanting the final-query Flash residual after decoder block 25 reached **107/144**, versus **87/144** for an equal-norm, same-position sham. The **+13.89-point** effect had simultaneous 95% interval **[+4.17, +23.61]** across six matched contrasts. Evidence-cell patches tied their shams at all three depths. [Patch effects and geometry](WIKISQL_RESIDUAL_PATCH.md#what-recovered-answers)
 
+Crossing the fact with the donor's answer order at the same late site moved the signed recipient margin **+3.915** when orders matched and **−3.907** when they opposed. With opposite order the protected recipient followed the actual Flash donor choice in **1,146/1,152** presentations. All 48 questions and three frozen fits repeated the registered stock and same-world margins exactly. [Donor-order comparison and paired intervals](WIKISQL_CIRCUIT_GEOMETRY.md#does-the-transplanted-state-carry-a-fact-or-a-choice)
+
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
 
 The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects these experiments to the systems results and formal specifications.

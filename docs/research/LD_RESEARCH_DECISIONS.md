@@ -2,6 +2,16 @@
 
 The tested KAM variants show different results across evaluation tasks and input conditions. The current architecture question is which relationships the representation can express and how those relationships drive evidence selection and value use on new inputs. Keep the matched controls, original benchmark metrics and exact mathematical limits visible. [Matched benchmark scorecard](BENCHMARKS.md#matched-llama-3-benchmark-results) · [Work-package ledger](LEARNING_DYNAMICS_CLAIMS.md)
 
+## Learning geometry and causal specialization
+
+| Evidence | Next decision |
+| --- | --- |
+| The late WikiSQL residual follows the actual Flash donor choice in **99.48%** of opposite-order presentations. Its effect reverses with the donor order. [Donor crossing and operator geometry](WIKISQL_CIRCUIT_GEOMETRY.md#does-the-transplanted-state-carry-a-fact-or-a-choice) | Trace the evidence representation before the options are available and test whether it can drive a later choice using the recipient's options. Use matched restoration and removal before attributing the behavior to a small circuit. |
+| All four live-token value maps keep moving after step 64, while book loss worsens. The isolated SiLU branch has **6.3–7.0%** even energy on a fixed synthetic probe. [Checkpoint curves](LIVE_TOKEN_OPERATOR_TRAJECTORY.md) | Hold the learned odd query map fixed and remove or amplify the even component on natural inputs. Track the same causal effect through training, then test family-disjoint transfer before making an architectural claim. [Development intervention](../../scripts/replay_inputs/live_token_even_intervention/PROTOCOL.md) |
+| The E002 matched refits end at different tensor values from the original TimeDial readers. [Terminal checkpoint audit](../../scripts/replay_inputs/timedial_learning_trajectory/RESULT.md) | Keep the original endpoint result on its own scoring contract. Treat any full trajectory reanalysis as an independent refit with a freshly measured terminal comparison. |
+
+Align activation trajectories within each fit and check geometry that an intervention can use. Start with linear or low-dimensional structure and test neighborhoods on held-out inputs. Reserve claims about loops or connected components for a task that predicts those structures and verify them using the original distances. Compare early, middle and late checkpoints using fixed exposure and learning schedules. Assess an apparent plateau using held behavior, gradients and function changes under longer matched training before attributing it to convergence.
+
 ## Current representation priorities
 
 1. Separate the shared score's capacity from what the observed training comparisons teach. One full residual certifies raw single-query evidence reversal on all 772 pairs when supplied the target labels. Test whether the span of the supervised query–key comparisons explains the gap to a train-only fit. A new 1,340-component fit census makes a matched-count coverage test possible once a separate assessment source qualifies. [Train-only comparison](../../scripts/replay_inputs/mashqa_native_direction_capacity/README.md) · [Raw certificate](../../scripts/replay_inputs/mashqa_raw_joint_certificate/README.md) · [Fit source census](../../scripts/replay_inputs/mashqa_broader_fit_capacity/README.md)

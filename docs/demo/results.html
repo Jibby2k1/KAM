@@ -105,6 +105,13 @@
         <figcaption>The top panel tests which state changes the answer. The lower panels measure how the states move when the fact changes. <a href="media/wikisql-residual-patch.pdf">Download the figure</a></figcaption>
       </figure>
 
+      <h3 id="donor-order">What did the late state carry?</h3>
+      <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
+      <figure>
+        <a href="media/wikisql-donor-order.png"><img src="media/wikisql-donor-order.png" width="1892" height="1144" loading="lazy" alt="Changing the donor fact shifts the answer logit margin by about plus 3.91 with the same answer order and minus 3.91 with opposite answer order. The recipient agrees with the actual Flash donor choice in 99.5 percent of opposite-order presentations."></a>
+        <figcaption>The intervals resample the 48 questions across the three fixed fits. <a href="media/wikisql-donor-order.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_CIRCUIT_GEOMETRY.md#does-the-transplanted-state-carry-a-fact-or-a-choice">Read the donor-order test</a></figcaption>
+      </figure>
+
       <h3 id="learned-maps">Which directions do the learned maps emphasize?</h3>
       <p>Two to five of the 64 available directions carry 90% of the adapter’s squared value-map strength. The score maps spread that share across 11–12 of 16 directions per head. Training changed the value maps while keeping the number of dominant directions the same in each fit. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_RESIDUAL_PATCH.md#geometry-of-the-learned-adapter-maps">Read the checkpoint measurements</a></p>
       <figure>

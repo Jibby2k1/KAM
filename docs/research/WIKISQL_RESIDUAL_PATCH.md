@@ -20,6 +20,8 @@ The untouched protected computation followed **86/144** fact swaps and full Flas
 
 Every count is out of 144 question–seed pairs. Same-width background transplants yielded 85, 87 and 87 at the three sites. All 5,184 rotated sham comparisons matched the actual issued dose within 1% after BF16 casting. The mid-layer result has a positive point estimate and a simultaneous interval spanning zero. The late state was sufficient to bring the reader's aggregate score back to the full-Flash level. That state can carry information gathered by earlier layers and from other tokens.
 
+A later donor-order crossing found that this transplant almost always carried the donor's realized A/B choice across opposite option orders. That narrows what the late rescue establishes about evidence use. [Donor-order intervention](WIKISQL_CIRCUIT_GEOMETRY.md#does-the-transplanted-state-carry-a-fact-or-a-choice)
+
 ## How the fact edit moves the hidden state
 
 At the evidence cell, protected and Flash fact-change directions align closely after every measured block, with cosine **0.984–0.991**. At the final query, their alignment is **0.605**, **0.821** and **0.868**. The protected final-query change has **91–95%** of the Flash change's norm. Its component along the Flash direction reaches only **57%**, **76%** and **79%** of the Flash reference across the three depths. Similar change sizes can therefore coexist with substantially different directions at the answer position. The comparison pools same-case, same-fit dot products and energies. [Geometric panels and controls](../demo/media/wikisql-residual-patch.pdf)
