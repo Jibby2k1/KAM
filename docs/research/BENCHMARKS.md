@@ -1312,6 +1312,8 @@ On **64** generated lexical cue-switch pairs, untouched Llama 3 8B Instruct gets
 
 On those new assistant-prefill pairs, the correct code ranks first under the same 13-code criterion in **64/64** complete pairs and under the 28-token grouped case criterion in **64/64**. Every unrestricted winner is outside that larger roster, and the 13 canonical tokens receive a mean **0.6505% / 0.8348%** of full probability in the two worlds. The roster mass contributes **6.270590 / 6.532883** nats to the unrestricted loss. [Exact grade replay and aggregate decomposition](../../scripts/replay_inputs/lexical_prefill_membership/README.md)
 
+On a new generated source with two records, both code words stay visible and swap their assignments. Untouched Llama ranks the correct code above the other in **64/64** complete pairs, passing the fixed 48-pair floor. The eight balanced cells each give 8/8. The fixed truth-orientation shuffle gives 32/64. Unrestricted first-token accuracy is 0 in each world. [Fixed-inventory source, decision and HiPerGator jobs](../../scripts/replay_inputs/two_record_lookup_competence/README.md)
+
 The native key-and-value LAMBADA pilot reproduces historical baseline encodings bitwise on 64 calibration passages. At layers 0–7, authentic restoration improves word NLL by **1.364 nats** against its unedited host and authentic disruption worsens it by **1.189**. The shams damage predictions in both directions and all three layer bands fail the registered sham-relative gate. The separate 192-passage assessment remains closed. [Calibration table and HPG job receipts](../../scripts/replay_inputs/llama_kv_native_calibration/README.md)
 
 ## Whole-optimizer throughput and table-source scope

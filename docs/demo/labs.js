@@ -345,6 +345,29 @@ function initLexicalRoster(lab) {
   lab.hidden = false;
 }
 
+function initCausalPaths(lab) {
+  const direct = lab.querySelector('#causal-cut-direct');
+  const relay = lab.querySelector('#causal-cut-relay');
+  const result = lab.querySelector('#causal-paths-result');
+
+  function render() {
+    if (direct.checked && relay.checked) {
+      result.textContent = 'Both routes are hidden. The final row is 0.';
+    } else if (direct.checked) {
+      result.textContent = 'The relay through row 1 still carries the source value. The final row is 1.';
+    } else if (relay.checked) {
+      result.textContent = 'The direct read from row 0 still carries the source value. The final row is 1.';
+    } else {
+      result.textContent = 'Two reads carry the source value. The final row is 1.';
+    }
+  }
+
+  direct.addEventListener('change', render);
+  relay.addEventListener('change', render);
+  render();
+  lab.hidden = false;
+}
+
 function initSupports(context) {
   function render() {
     const delta = Number(context.value);
@@ -781,6 +804,8 @@ const observationLinks = document.getElementById('observation-links-lab');
 if (observationLinks) initObservationLinks(observationLinks);
 const lexicalRoster = document.getElementById('lexical-roster-lab');
 if (lexicalRoster) initLexicalRoster(lexicalRoster);
+const causalPaths = document.getElementById('causal-paths-lab');
+if (causalPaths) initCausalPaths(causalPaths);
 const context = document.getElementById('context-delta');
 if (context) initSupports(context);
 const cohort = document.getElementById('cohort');

@@ -163,6 +163,14 @@
         <summary>Calculate two layers with two tokens</summary>
         <p>Embed each scalar token <var>a</var> as (1, <var>a</var>), use query (1, 0), key (1, <var>a</var>) and scalar value <var>a</var>. Give the cue token value 0. Both allowed dot scores from the cue are 1, so its attention averages both values. Changing the earlier token from 0 to 2 leaves the cue’s first key and value fixed. Adding the read to its second coordinate changes the next cue state from (1, 0) to (1, 1), so its next key and value change. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/causal_donor_prefix_lean">Exact prefix theorem and softmax example</a></p>
       </details>
+      <h3 id="causal-paths">Can the cue travel through another row?</h3>
+      <p>Start with three row values (1, 0, 0). The first layer carries the source value at row 0 and copies it to row 1 through a one-key read, giving (1, 1, 0). The final row averages whichever of those two incoming values it can see. Its own residual is 0.</p>
+      <div class="lab" id="causal-paths-lab" hidden>
+        <label class="control" for="causal-cut-direct"><input type="checkbox" id="causal-cut-direct"> Hide the final direct read from row 0</label>
+        <label class="control" for="causal-cut-relay"><input type="checkbox" id="causal-cut-relay"> Hide the final relay read from row 1</label>
+        <p class="choice" id="causal-paths-result" role="status">Two reads carry the source value. The final row is 1.</p>
+      </div>
+      <p>Each allowed read can carry information from an earlier layer. When no allowed path connects the changed input to the final row, the exact final value stays fixed. One remaining path can carry the value in this example. A particular learned model can also ignore or cancel a reachable path. <a href="https://github.com/Jibby2k1/KAM/tree/main/scripts/replay_inputs/layerwise_causal_support_lean">Lean reachability and uniform attention witness</a></p>
     </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>

@@ -1,0 +1,16 @@
+import WeightedRidgeStability
+
+#print axioms KAM.WeightedRidgeStability.degree_incidence
+#print axioms KAM.WeightedRidgeStability.weighted_square_completion
+#print axioms KAM.WeightedRidgeStability.baseline_attains
+#print axioms KAM.WeightedRidgeStability.gap_nonnegative
+#print axioms KAM.WeightedRidgeStability.edge_half_threshold
+#print axioms KAM.WeightedRidgeStability.baseline_minimizes
+#print axioms KAM.WeightedRidgeStability.norm_budget
+#print axioms KAM.WeightedRidgeStability.loss_comparison
+#print axioms KAM.WeightedRidgeStability.weighted_vertex_abs_bound
+#print axioms KAM.WeightedRidgeStability.square_root_stability
+#print axioms KAM.WeightedRidgeStability.quadratic_gap_budget
+#print axioms KAM.WeightedRidgeStability.perturbation_preserves_half_products
+#print axioms KAM.WeightedRidgeStability.signed_degree_weighted_optimum
+#print axioms KAM.WeightedRidgeStability.signed_half_product_certificate

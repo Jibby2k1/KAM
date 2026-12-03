@@ -1,0 +1,32 @@
+{
+  "study": "kam-e556-two-record-counterfactual-pilot-v1",
+  "freeze_phase": "before-pilot-tokenization-and-any-output",
+  "tokenizer": {"tokenizer.json":"c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78","tokenizer_config.json":"f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94","tokenizers_version":"0.22.2","bos":128000,"vocab":128256},
+  "template": {
+    "user_header": "<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\n",
+    "lead": "Drawer records:\n",
+    "record": "The keeper assigned code {code} to drawer {drawer}.\n",
+    "question": "Question: Which code did the keeper assign to drawer {drawer}?\n",
+    "menu": "Choose one code: {first} or {second}.",
+    "assistant_prefill": "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nThe matching code is",
+    "continuation": " "
+  },
+  "codes": ["acorn","apple","beach","bread","cabin","cedar","cloud","crane","field","grass","lemon","maple","ocean","paper","peach","river","stone","train","water","wheat"],
+  "family_count": 64,
+  "drawers": [869,933],
+  "hash": {
+    "family": "sha256 ASCII kam-e556-family-v1|<ordinal>",
+    "cell_assignment": "sort slots by sha256 ASCII kam-e556-cell-v1|<ordinal>, then ordinal, and assign consecutive blocks of eight to cells",
+    "code_order": "sort words by sha256 ASCII kam-e556-code-v1|<ordinal>|<word>, then word; try pairs in lexicographic order of priority-list indices",
+    "world_orientation": "within each cell sort by sha256 ASCII kam-e556-orient-v1|<ordinal>, then ordinal; first four orientation 0",
+    "shuffle": "within each cell and orientation sort by sha256 ASCII kam-e556-shuffle-v1|<ordinal>, then ordinal; first two flip truth in both worlds for the shuffle audit"
+  },
+  "cell_axis_order": ["requested_drawer","presentation_order","menu_order"],
+  "cell_order": "lexicographic binary triples; 8 families each; world orientations balanced 4/4 per cell",
+  "worlds": [0,1],
+  "panels": ["factual","wrong-drawer"],
+  "geometry": "all rows same original token width and sites including two code positions, two menu positions, two distinct record drawer positions, one query drawer position and final prefill; each field uses one token; only two code positions swap within a pair; matched alternative query differs only at its one drawer coordinate",
+  "primary": {"scope":"factual 64 pairs","criterion":"true minus other raw candidate logit strictly positive in both worlds","families_at_least":48,"exact_ties":"failure","full_vocab_metrics":"descriptive only"},
+  "use_e532_e541_families": false,
+  "any_model_execution_or_assessment_authorized": false
+}

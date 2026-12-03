@@ -1,0 +1,28 @@
+import LayerwiseCausalSupport
+
+
+#print axioms KAM.LayerwiseCausalSupport.advance_agree_on_edges
+#print axioms KAM.LayerwiseCausalSupport.run_agree_on_ancestors
+#print axioms KAM.LayerwiseCausalSupport.singleton_unreachable_equal
+#print axioms KAM.LayerwiseCausalSupport.reach_mono
+#print axioms KAM.LayerwiseCausalSupport.causal_reach_order
+#print axioms KAM.LayerwiseCausalSupport.cell_replacement_locality
+#print axioms KAM.LayerwiseCausalSupport.cut_carry_subgraph
+#print axioms KAM.LayerwiseCausalSupport.self_key_survives_carry_cut
+#print axioms KAM.LayerwiseCausalSupport.cut_key_subgraph
+#print axioms KAM.LayerwiseCausalSupport.carry_survives_self_key_cut
+#print axioms KAM.LayerwiseCausalSupport.cut_carry_unchanged_elsewhere
+#print axioms KAM.LayerwiseCausalSupport.cut_key_unchanged_elsewhere
+#print axioms KAM.LayerwiseCausalSupport.carry_cut_locality
+#print axioms KAM.LayerwiseCausalSupport.key_cut_locality
+#print axioms KAM.LayerwiseCausalSupport.constant_logit_softmax_weight
+#print axioms KAM.LayerwiseCausalSupport.edge_weight_nonnegative
+#print axioms KAM.LayerwiseCausalSupport.edge_weight_positive_iff
+#print axioms KAM.LayerwiseCausalSupport.advance_uniform_eq_transport
+#print axioms KAM.LayerwiseCausalSupport.uniform_pulse_nonnegative
+#print axioms KAM.LayerwiseCausalSupport.uniform_pulse_positive_iff_reaches
+#print axioms KAM.LayerwiseCausalSupport.uniform_zero_run
+#print axioms KAM.LayerwiseCausalSupport.uniform_edit_detectable_iff_reaches
+#print axioms KAM.LayerwiseCausalSupport.structural_support_iff_detectable
+#print axioms KAM.LayerwiseCausalSupport.Relay.final_direct_cut_retains_relay
+#print axioms KAM.LayerwiseCausalSupport.Relay.final_direct_cut_still_detectable
