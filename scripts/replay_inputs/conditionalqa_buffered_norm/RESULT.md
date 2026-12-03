@@ -1,0 +1,12 @@
+# A tight fixed-coordinate norm bracket for ConditionalQA
+
+The registered full-constraint solver tests the same 401 pairs, 802 endpoints and 13,140 directed comparisons on the frozen E5 vectors. It solves a sequence of positive buffered margin targets numerically and keeps nine distinct proposals. It verifies each proposed binary dyadic matrix against every original candidate comparison. The source check independently distinguishes the 6,436 signed key rows from their 13,140 expanded constraints. An independent exact outward contraction certifies squared norm lower bounds from nonnegative dual directions. The recovered matrices use the target labels throughout. [Source and fixed protocol](README.md) · [Working-set reference](../conditionalqa_working_set_norm/RESULT.md)
+
+| Required raw gap | Necessary norm above | Feasible norm at most | Upper over lower |
+| ---: | ---: | ---: | ---: |
+| 0 | 2.955835825125 | 3.057697414688 | 1.03446× |
+| 0.10 | 23.634743823018 | 23.874449950765 | 1.01014× |
+
+Both upper endpoints come directly from dyadic residuals, with no mixture or rescaling. Their minimum gaps exceed zero and 0.10 respectively. The upper at zero verifies strict correctness for every exclusive comparison. Because a strict feasible solution exists, the zero-floor weak minimum equals the infimum over strict solutions. Both fixed brackets meet the 5% relative criterion despite the open exact optimum. The margin of 0.10 is in the original unscaled geometry. At the archived multiplier 20 it corresponds to a two-unit score gap.
+
+The largest frozen residual norm is 1.264387. The verified zero-floor lower is at least 2.33 times this value in the fixed E5 coordinates. Raising the requested uniform margin to 0.10 costs above 7.72 times the sign-only infimum using the conservative interval endpoints. This is a cost of robust simultaneous ordering in this frozen linear model class. It does not quantify the number of comparisons a well-chosen small residual could satisfy. The norm is tied to the original representation and identity backbone. The result leaves a rank-limited optimum, an invariant reference-score norm and transfer to untouched assessment problems as distinct questions. [Independent public arithmetic](verify_aggregate_e612.py) · [Complete aggregate](receipts/verified-buffered-brackets.safe.json) · [Frozen norms and transfer](../conditionalqa_norm_rank/RESULT.md)

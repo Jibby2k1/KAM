@@ -1,0 +1,18 @@
+import ReferenceScoreEnergy
+
+#print axioms KAM.ReferenceScoreEnergy.frob_trace
+#print axioms KAM.ReferenceScoreEnergy.gram_product_energy
+#print axioms KAM.ReferenceScoreEnergy.product_energy_eq_weighted_frob
+#print axioms KAM.ReferenceScoreEnergy.weighted_product_moments
+#print axioms KAM.ReferenceScoreEnergy.gauge_preserves_scores
+#print axioms KAM.ReferenceScoreEnergy.gauge_preserves_product_energy
+#print axioms KAM.ReferenceScoreEnergy.zero_energy_iff_support
+#print axioms KAM.ReferenceScoreEnergy.score_grid_dual_pairing
+#print axioms KAM.ReferenceScoreEnergy.zero_grid_iff_covered_block
+#print axioms KAM.ReferenceScoreEnergy.spectral_pairing
+#print axioms KAM.ReferenceScoreEnergy.spectral_dual_sq_le
+#print axioms KAM.ReferenceScoreEnergy.spectral_dual_bound
+#print axioms KAM.ReferenceScoreEnergy.spectral_zero_dual
+#print axioms KAM.ReferenceScoreEnergy.spectral_dual_attained
+#print axioms KAM.ReferenceScoreEnergy.spectral_uncovered_all_scores
+#print axioms KAM.ReferenceScoreEnergy.signed_margin_necessary
