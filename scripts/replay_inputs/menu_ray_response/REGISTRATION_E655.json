@@ -1,0 +1,13 @@
+{
+  "study":"kam-e655-menu-donor-ray-v1",
+  "status":"prospective-with-generated-arithmetic-only",
+  "previous_aggregate_sha256":"56d992cbaf3534f5c0f78b0663a2eb3175f054b63531f8a276cd7f6319c51981",
+  "e649_prospect_sha256":"f132538826b78044edee82345edcebe6bf37e31b13b9ec91aeb72694cf15f2d3",
+  "roles":{"commissioning":64,"assessment":128,"strata":8,"authorized_or_materialized":false},
+  "geometry":{"layer_input":16,"absolute_bands":[[45,51],[52,58]],"width":68,"readout":67,"batch":8,"backend":"forced-SDPA-MATH-BF16","tf32":false,"cache":false},
+  "ray":{"mesh_numerators":[0,1,2,3,4],"mesh_denominator":4,"exact_dyadic_bf16_nearest_even":true,"max_point_error_over_unit_edit":[1,20],"minimum_ray_fraction_each_band_occupancy":[95,100],"minimum_each_stratum_occupancy":[90,100]},
+  "balanced":{"menu_occupied_only":true,"equal_exact_midpoint":true,"max_jitter_over_unit_edit":[1,16],"min_share_each_band":[95,100],"min_share_each_stratum":[90,100]},
+  "statistics":{"primary":"W=A(1)/2-A(1/2)","balanced":"J=A(1)/2-(B_++B_-)/2","bootstrap":"stratified paired whole family","seed":655109,"draws":65536,"adjusted_lower_q":[1,180],"minimum_endpoint_point_logits":1,"practical_midpoint_abs":[1,2],"equivalence_logits":[1,4]},
+  "physical_b8":{"commissioning_hard_cap":384,"assessment_main":2816,"assessment_technical":128,"assessment_hard_cap":3072},
+  "optional_smooth_shadow_requires_new_authorization":true
+}

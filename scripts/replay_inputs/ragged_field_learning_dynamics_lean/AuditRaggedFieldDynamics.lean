@@ -1,0 +1,19 @@
+import RaggedFieldDynamics
+
+#print axioms KAM.RaggedFieldDynamics.diagonal_history
+#print axioms KAM.RaggedFieldDynamics.cross_history
+#print axioms KAM.RaggedFieldDynamics.first_hit_update
+#print axioms KAM.RaggedFieldDynamics.activation_persists
+#print axioms KAM.RaggedFieldDynamics.zero_row_before_first_hit
+#print axioms KAM.RaggedFieldDynamics.candidate_comparison
+#print axioms KAM.RaggedFieldDynamics.held_bank_hitting_iff
+#print axioms KAM.RaggedFieldDynamics.held_success_persists
+#print axioms KAM.RaggedFieldDynamics.inactive_step_row_scales
+#print axioms KAM.RaggedFieldDynamics.zero_retention_forgets
+#print axioms KAM.RaggedFieldDynamics.negative_retention_can_reverse
+#print axioms KAM.RaggedFieldDynamics.loss_gradient_has_history_law
+#print axioms KAM.RaggedFieldDynamics.gd_recurrence_is_exact_coordinate_step
+#print axioms KAM.RaggedFieldDynamics.gd_held_bank_hitting_iff
+#print axioms KAM.RaggedFieldDynamics.toy_appearances_and_counts_match
+#print axioms KAM.RaggedFieldDynamics.toy_appearance_vs_discrimination
+#print axioms KAM.RaggedFieldDynamics.toy_inactive_batch_boundary

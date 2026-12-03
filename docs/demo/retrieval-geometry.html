@@ -292,6 +292,16 @@
         <p>The fitted ordered scorer gets both queries first in both layouts on 1,280 new 2×2 tables and 256 new 4×4 tables with familiar aliases. Averaging the field assignments gives zero strict successes. A two-entry change that preserves every fitted logit exactly can reverse held answers. The controlled study separates how ridge fills in unseen comparisons from what those training logits identify. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/field_assignment_learning/RESULT.md">Matched fits, held banks and replay</a></p>
       </details>
     </section>
+    <section id="ragged-fields">
+      <h2>Which observations teach an address?</h2>
+      <p>Train on a query for the Cedar row and Ash column. Its first bank contains (Cedar, Ash) and (Cedar, Cedar). Increasing the Cedar row match raises both scores equally, so it changes no probability. Increasing the Ash column match raises only the target. Cedar appears in the query, but this bank teaches only the Ash match.</p>
+      <p>Now test a bank containing (Cedar, Ash), (Cedar, Cedar), and (Ash, Ash). The last candidate has the requested column. It ties the target if the Cedar row weights are zero. Add a training bank that includes (Ash, Ash) as a rival. The loss then rewards matching Cedar in the row. Each held rival differs from the target in a field that training has taught. A physical duplicate of the target's visible address would still tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/ragged_field_ridge_lean/README.md">Checked gradient and exact tie criterion</a></p>
+      <p>Under the exact ridge and plain-gradient update, add the first training batch that makes the row different. Its data gradient raises the Cedar match at the next step. With a positive ridge retention factor, later batches cannot erase that sign. The same held rival now loses for every later step of the assumed update. The gap can still shrink. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/ragged_field_learning_dynamics_lean/README.md">Checked learning trajectory</a></p>
+      <details>
+        <summary>Work out how a missing cell couples the two fields</summary>
+        <p>Give the three cells weights 2, 1 and 1. The missing cell is (Ash, Cedar). The probability of the Ash row is 1/4 and the probability of the Cedar column is 1/4. Their joint probability is zero. The covariance is 0 − (1/4)(1/4) = −1/16, which is the mixed log-partition derivative for increasing those two scores. These fitting directions interact when a cell is missing, even when a ridge solution can rank the correct cell strictly. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nonrectangular_field_geometry_lean/README.md">Exact curvature proof and marginal-mode examples</a></p>
+      </details>
+    </section>
     <section id="observable-geometry">
       <h2>Measure what the scores can see</h2>
       <p>Stretch one query coordinate by a positive factor λ and divide the same coordinate of each key by λ. The product contributed by that coordinate stays fixed and the other coordinates stay as they were. Every score and ranking survives, while query lengths and covariance eigenvalues can move.</p>
@@ -354,6 +364,11 @@
         <img src="media/conditionalqa-topk-radius.png" width="2691" height="1081" loading="lazy" alt="Complete support falls from 71 to 28 directional endpoints at the archived score scale and a forward KL budget of two to the minus ten. Half and double logits give 7 and 47 at that budget while retaining 71 rank-complete endpoints.">
         <figcaption>The directional shortlist stays the same under positive score rescaling. Its complete-support guarantees change with probability scale. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditionalqa_topk_radius/RESULT.md">Paired counts and archived-score scope</a></figcaption>
       </figure>
+    </section>
+    <section id="repair-observations">
+      <h2>Can new comparisons repair what the old fit leaves open?</h2>
+      <p>The MASH-QA rank-six construction gives a fixed chart with 60 independent score changes the old within-bank comparisons barely see. Move each complete bank to a different pair of questions. Every bank and question still appears once at the original level. The new scores pair observations the old fit kept apart.</p>
+      <p>Select 60 exact-score comparisons by their geometry. On the stored chart their minimum gain is at least 1.741 × 10⁻⁹, compared with an upper bound of 5.125 × 10⁻¹⁴ for all original comparisons. With fewer than 60 new scalar observations, some nonzero direction remains invisible to the new measurements. Along that direction the combined gain is bounded by the old map. This gives an exact numerical identification result for this chart. Its absolute gain also shows why robustness to noise needs a separate test. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fit_joint_observation/RESULT.md">Bank design, minimum count and certificate</a></p>
     </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
@@ -431,8 +446,10 @@
       <a href="#conditionalqa-transfer">Test transfer on ConditionalQA</a>
       <a href="#table-context">Table context</a>
       <a href="#field-binding">Learning field assignments</a>
+      <a href="#ragged-fields">Which comparisons teach a field</a>
       <a href="#observable-geometry">Observable score geometry</a>
       <a href="#joint-rank">Coupling and rank</a>
+      <a href="#repair-observations">Repair the observation design</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

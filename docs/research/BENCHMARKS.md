@@ -1404,3 +1404,14 @@ The two matched convex fits see the same complete banks with the same 1,089 trai
 | One entirely unexposed alias | 256 | 0 | 0 | 256 |
 
 Changing just two unobserved coefficients per panel keeps **16,384/16,384** fitting logits bitwise identical and reverses **32/32** designated held views. The ordered fit reached maximum independent gradient norm **7.28 × 10⁻¹³**. These are exact generated-bank comparisons over the two declared score maps. [Numerical fit and control replay](../../scripts/replay_inputs/field_assignment_learning/RESULT.md) · [Verified loss factorization and ranking](../../scripts/replay_inputs/field_assignment_geometry_lean/README.md)
+
+
+### Match the Llama donor write norms
+
+At the same absolute coordinate, all **14,336** fresh paired groups meet the common BF16 dose, direction and eligibility requirements. The active menu advantage is **0.233 [0.217, 0.249]** logits with adjusted lower bound **0.212**. Both matched shams are below **0.016**. The registered test excludes a one-logit effect at this dose. [All four matched cells and HiPerGator receipts](../../scripts/replay_inputs/menu_equal_dose_assessment/RESULT.md)
+
+The MASH-QA observation replay certifies that selecting 60 score differences from a single matched bank permutation identifies the stored near-null chart. The selected map has minimum gain at least **1.741 × 10⁻⁹**. The original map has certified upper bound **5.125 × 10⁻¹⁴**. An equally sized canonical subset yields no positive certificate. These are fit-feature geometry measurements with no labels or trained heads. [Cross-bank intervention](../../scripts/replay_inputs/fit_joint_observation/RESULT.md)
+
+### SQUALL development source capacity
+
+The pinned author development roster gives **2,246** original question and SQL joins across **336** tables. The structural gate retains **6** candidate components including **2** nonliteral column cases against the required **48/12**. This stops before semantic review and model evaluation. [Source census and exclusion audit](../../scripts/replay_inputs/squall_field_source/RESULT.md)

@@ -1,0 +1,19 @@
+import NonrectangularFieldGeometry
+
+#print axioms KAM.NonrectangularFieldGeometry.partition_pos
+#print axioms KAM.NonrectangularFieldGeometry.normalized_marginals
+#print axioms KAM.NonrectangularFieldGeometry.missing_active_covariance
+#print axioms KAM.NonrectangularFieldGeometry.rectangle_gives_independence
+#print axioms KAM.NonrectangularFieldGeometry.independence_iff_rectangle
+#print axioms KAM.NonrectangularFieldGeometry.zero_cross_covariance_iff_rectangle
+#print axioms KAM.NonrectangularFieldGeometry.field_argmax_exact_if_admissible
+#print axioms KAM.NonrectangularFieldGeometry.two_tilt_expansion
+#print axioms KAM.NonrectangularFieldGeometry.row_log_tilt_derivative
+#print axioms KAM.NonrectangularFieldGeometry.row_slope_col_derivative
+#print axioms KAM.NonrectangularFieldGeometry.mixed_log_curvature_eq_covariance
+#print axioms KAM.NonrectangularFieldGeometry.missing_active_mixed_curvature_neg
+#print axioms KAM.NonrectangularFieldGeometry.zero_mixed_at_one_point_iff_rectangle
+#print axioms KAM.NonrectangularFieldGeometry.zero_mixed_everywhere_iff_rectangle
+#print axioms KAM.NonrectangularFieldGeometry.weight_is_exp_of_additive_logs
+#print axioms KAM.NonrectangularFieldGeometry.unique_marginal_modes_can_be_missing
+#print axioms KAM.NonrectangularFieldGeometry.unique_marginal_modes_can_be_inferior

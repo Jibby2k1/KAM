@@ -1,0 +1,26 @@
+import RaggedFieldRidge
+
+#print axioms KAM.RaggedFieldRidge.multiplicity_nonneg
+#print axioms KAM.RaggedFieldRidge.gold_cross_multiplicity_zero
+#print axioms KAM.RaggedFieldRidge.positive_multiplicity_iff_use
+#print axioms KAM.RaggedFieldRidge.diagonal_multiplicity_drop
+#print axioms KAM.RaggedFieldRidge.normalizer_pos
+#print axioms KAM.RaggedFieldRidge.probability_pos
+#print axioms KAM.RaggedFieldRidge.probability_sum_one
+#print axioms KAM.RaggedFieldRidge.score_perturb
+#print axioms KAM.RaggedFieldRidge.loss_coordinate_derivative
+#print axioms KAM.RaggedFieldRidge.training_coordinate_derivative
+#print axioms KAM.RaggedFieldRidge.stationary_of_coordinate_minima
+#print axioms KAM.RaggedFieldRidge.objective_perturb_split
+#print axioms KAM.RaggedFieldRidge.stationary_of_global_minimum
+#print axioms KAM.RaggedFieldRidge.stationary_diagonal_sign
+#print axioms KAM.RaggedFieldRidge.stationary_cross_sign
+#print axioms KAM.RaggedFieldRidge.stationary_unactivated_row_zero
+#print axioms KAM.RaggedFieldRidge.stationary_field_comparison
+#print axioms KAM.RaggedFieldRidge.stationary_pair_comparison
+#print axioms KAM.RaggedFieldRidge.both_active_strict_on_any_bank
+#print axioms KAM.RaggedFieldRidge.strict_bank_iff_activation_separates
+#print axioms KAM.RaggedFieldRidge.stationary_tie_iff
+#print axioms KAM.RaggedFieldRidge.strict_physical_bank_iff_activation_separates
+#print axioms KAM.RaggedFieldRidge.toy_occurrence_is_not_activation
+#print axioms KAM.RaggedFieldRidge.toy_ragged_tie_rescue_and_transfer
