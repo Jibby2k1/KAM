@@ -1531,3 +1531,7 @@ With stock memory membership fixed on the WikiText geometry role, clipping at ma
 Holding an equal amount of stock mass selected from the high-probability end leaves mean odd motion at **0.79162**. The paired high-minus-rare mass-hold difference is **0.625 [0.328, 1.095]**. [Matched-mass control](../../scripts/replay_inputs/equal_stock_mass_control/RESULT.md)
 
 The rare-mass hold reduces mean terminal forward KL from **0.00399755** to **0.00000894** nats, **99.78% [96.80%, 99.93%]**. The five largest views account for **95.5%** of the original mean. The metric captures predictive redistribution relative to stock on this label-free role. [Predictive motion](../../scripts/replay_inputs/rare_group_predictive_motion/RESULT.md)
+
+### Independent backbone commissioning on generated inputs
+
+Untouched Llama-3-8B-Instruct replays the prepared-key radial score and its dot-plus-key-energy expansion with identical terminal logits on two generated 256-token inputs. At layer 16, matched signed score edits at RMS 1/16 give mean terminal Fisher slopes of **0.1982** for the affine mode, **0.1446** for the non-affine mode, and **0.1428** for the key-energy residual. The two-view commissioning assay has no task labels. The apparent affine and non-affine ordering changes between probe and physical issue doses. [Exact checks and HPG receipts](../../scripts/replay_inputs/llama_score_geometry_commission/RESULT.md)
