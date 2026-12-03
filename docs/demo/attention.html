@@ -270,6 +270,16 @@
         <p>The product <var>x</var><var>y</var> gives +1 in the first arm and −1 in the second. Such a score difference detects joint dependence in the chosen coordinates. Agreement on one coupling pair leaves other interactions possible. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/residual_chord_coupling_lean/README.md">Lean identities, exact examples and the full-product converse</a></p>
       </details>
     </section>
+    <section id="crossed-midpoint">
+      <h2>Separate a joint change from bending within a group</h2>
+      <p>Suppose a write changes two groups from (−1, −1) to (+1, +1). Two readouts, <var>x</var>² and <var>xy</var>, both score those endpoints 1. Both score the point midpoint 0. The same one-logit gap can come entirely from changing the spread within one group or entirely from changing how the two groups move together.</p>
+      <p>Now evaluate (+1, −1) and (−1, +1). Squaring the first input still gives 1 in both cases. The product gives −1 in both. Subtract the mean of all four endpoint views from the mean of the two aligned views. The difference is zero for the square and 1 for the product. The mixed corners make these explanations distinguishable.</p>
+      <details>
+        <summary>Account for the actual centered stencil</summary>
+        <p>Start from the product of the two endpoint marginals, then replace each marginal with its centered version. There are two orders. Average the two effects for each group, and the two averaged effects add to the change from endpoint product to centered product. Add the aligned-endpoint correction and the change from product-centered to the actually issued stencil. These four terms sum exactly to the original gap.</p>
+        <p>If the actual stencil has the full center marginals used in the product, the last term isolates changes in how the groups move together. Matching each group’s mean alone leaves its spread free. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/chord_group_decomposition_lean/README.md">Twelve checked identities and exact controls</a></p>
+      </details>
+    </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
       <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>
@@ -358,6 +368,7 @@
       <a href="#crossed-recipients">Cross the write and recipient</a>
       <a href="#weighted-midpoint">The nonlinear donor response</a>
       <a href="#residual-chord">Follow the residual midpoint</a>
+      <a href="#crossed-midpoint">Separate a joint change</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

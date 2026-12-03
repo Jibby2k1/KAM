@@ -418,6 +418,31 @@
         <p>The argument applies to the initial descent. A shared curved training loss can move both fitted vectors toward a different direction. In a checked quadratic example, the initial contrast of +12 becomes −4 at the exact optima. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/balanced_rival_design_lean/README.md">Exact balanced-assignment theorem and reversal</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rival_training_angles_lean/README.md">Derive the angle and track its effect on a held margin</a></p>
       </details>
     </section>
+    <section id="curvature-and-rivals">
+      <h2>Can training curvature reverse a ranking?</h2>
+      <p>Imagine a score with two weights, <var>x</var> and <var>y</var>. The held comparison needs <var>y</var> to be positive. The first training step points up and right along (2, 1). The fit has to stay in a disk.</p>
+      <p>Start with one principal direction four times as curved as the other. Rotate those directions and keep the curvatures 1 and 4 fixed. The first step still points in the same direction. A tight disk pins the fit near that direction. A wider disk lets the new curvature move the optimum below zero.</p>
+      <div class="lab" id="rival-curvature-lab" hidden>
+        <div class="controls">
+          <label class="control" for="rival-curvature-orientation">Curvature directions
+            <select id="rival-curvature-orientation">
+              <option value="rotated">Rotated</option>
+              <option value="aligned">Aligned to the score axes</option>
+            </select>
+          </label>
+          <label class="control" for="rival-curvature-radius">Weight disk radius <output id="rival-curvature-radius-value" for="rival-curvature-radius">0.40</output>
+            <input id="rival-curvature-radius" type="range" min="20" max="150" value="40" step="1">
+          </label>
+        </div>
+        <canvas width="520" height="252" role="img" aria-label="Initial training direction and fitted weight point in a disk above or below the held tie line"></canvas>
+        <p class="choice" id="rival-curvature-result" role="status"></p>
+      </div>
+      <details>
+        <summary>Find the exact radius where the score ties</summary>
+        <p>At an active boundary, add a nonnegative multiplier λ to both diagonal entries of the curvature matrix. In the rotated case the first diagonal entry is 52/25 and the off-diagonal entry is 36/25. Solving the two-by-two system makes the numerator of <var>y</var> equal to 52/25 + λ − 2 × 36/25. This is zero at λ = 4/5. At that point <var>x</var> is 25/36, so the disk radius is 25/36.</p>
+      </details>
+      <p>Across 24 generated paired conditions, rotating the same curvature spectrum flips the raw selector's fitted sign in every condition from tight to wide. In the wide rotated case, sorting in the inverse-curvature direction raises strict same-axis held success from 4 to 164 of 192 bank evaluations. On a transverse direction, the same comparison reverses from 192 to zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/rival_curvature_transfer/RESULT.md">Exact schedule replay and all held role results</a></p>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
@@ -500,6 +525,7 @@
       <a href="#repair-observations">Repair the observation design</a>
       <a href="#optimization-cap">Certify a ranking while fitting</a>
       <a href="#rival-directions">Rival assignments and fit directions</a>
+      <a href="#curvature-and-rivals">Curvature and ranking reversals</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

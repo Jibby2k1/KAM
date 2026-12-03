@@ -1437,6 +1437,12 @@ The independent fit-only replay finds **9.509°** between the row and column ini
 
 Independent exact-role source checks stopped before scoring. German TableQA qualifies **0/61** eligible government fit tables under the original rectangular full-bank rule. TAT-QA development has **0/24** required both-axis components and **0/8** required diagonal components under the exact direct-lookup rules. [German source qualification](../../scripts/replay_inputs/german_table_cell_source/RESULT.md) · [TAT-QA source qualification](../../scripts/replay_inputs/tatqa_cell_source/RESULT.md)
 
+### Exact fitting geometry on generated matched rival banks
+
+With the same curvature eigenvalues, rotating the principal directions reverses the raw-gradient fit sign from tight to wide in **24/24** generated settings. No sign reverses under the aligned control. In the wide rotated case, inverse-curvature selection gets **164/192** strict reciprocal successes on aligned held bank evaluations against **4/192** for raw-gradient selection. On transverse banks, the same comparison gives **0/192** against **192/192**. Each lane has 96 distinct banks crossed with two common-descent settings. These are complete banks and a convex quadratic fit in a fixed two-dimensional score chart. [Exact schedule enumeration and all held roles](../../scripts/replay_inputs/rival_curvature_transfer/RESULT.md)
+
 ### Nonlinear effect of a fixed Llama donor displacement
 
 On **128** generated families, a complete menu write changes the two-code margin by **8.877 [8.573, 9.178] logits**. The raw half-dose and exact weighted midpoint lie **1.10476** and **1.10477** logits below the affine chord, with adjusted one-sided lower bounds **0.98837** and **0.98856**. All registered cross-layout geometry and stock gates pass. The result concerns the represented finite response under this mask and readout. [Full dose curve, exact outputs and HPG receipts](../../scripts/replay_inputs/menu_weighted_midpoint_assessment/RESULT.md)
+
+The separate six-cut study completed **64** commissioning families and **768** exact stencil groups. It stopped before scoring held families under its fixed workload rule. [Terminal decision and scope](../../scripts/replay_inputs/llama_six_cut_commissioning/RESULT.md)

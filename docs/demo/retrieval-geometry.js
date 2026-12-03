@@ -519,3 +519,98 @@ function initializeOptimizationCap(lab) {
 if (typeof document !== "undefined" && document.getElementById("optimization-cap-lab")) {
   initializeOptimizationCap(document.getElementById("optimization-cap-lab"));
 }
+
+function rivalCurvatureFit(curvature, radius) {
+  const [a, b, c] = curvature === "rotated" ? [52 / 25, 36 / 25, 73 / 25] : [1, 0, 4];
+  function solve(multiplier) {
+    const d = (a + multiplier) * (c + multiplier) - b * b;
+    return [(2 * (c + multiplier) - b) / d, (a + multiplier - 2 * b) / d];
+  }
+
+  const interior = solve(0);
+  if (Math.hypot(...interior) <= radius) return { point: interior, bound: false };
+
+  let lower = 0;
+  let upper = Math.sqrt(5) / radius;
+  for (let step = 0; step < 48; step++) {
+    const midpoint = (lower + upper) / 2;
+    if (Math.hypot(...solve(midpoint)) > radius) lower = midpoint;
+    else upper = midpoint;
+  }
+  return { point: solve(upper), bound: true };
+}
+
+function initializeRivalCurvature(lab) {
+  const choice = lab.querySelector("#rival-curvature-orientation");
+  const radiusInput = lab.querySelector("#rival-curvature-radius");
+  const radiusValue = lab.querySelector("#rival-curvature-radius-value");
+  const result = lab.querySelector("#rival-curvature-result");
+  const canvas = lab.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+
+  function draw(radius, point) {
+    if (!ctx) return;
+    const cx = 237;
+    const cy = 128;
+    const scale = 66;
+    const [x, y] = point;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.arc(cx, cy, scale * radius, 0, 2 * Math.PI);
+    ctx.fillStyle = "#263b53";
+    ctx.fill();
+    ctx.strokeStyle = "#8399af";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    function line(ex, ey, color, width, bx = cx, by = cy) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+    }
+
+    line(350, cy, "#97a9be", 1.5, 108, cy);
+    line(cx, 16, "#97a9be", 1.5, cx, 240);
+    line(cx + 2 * scale, cy - scale, "#a8c0d6", 2);
+    line(cx + x * scale, cy - y * scale, "#81e8c9", 3.5);
+    ctx.beginPath();
+    ctx.arc(cx + x * scale, cy - y * scale, 4.5, 0, 2 * Math.PI);
+    ctx.fillStyle = "#81e8c9";
+    ctx.fill();
+
+    ctx.font = "15px system-ui";
+    ctx.fillStyle = "#a8c0d6";
+    ctx.fillText("Initial descent", cx + 2 * scale + 8, cy - scale + 4);
+    ctx.fillStyle = "#81e8c9";
+    const fittedLabelY = y >= 0 ? cy + 18 : cy - y * scale + 5;
+    ctx.fillText("Fitted weight", cx + Math.max(x, 0) * scale + 10, fittedLabelY);
+    ctx.fillStyle = "#d7e6f1";
+    ctx.fillText("Tie at height zero", 360, cy - 6);
+    ctx.fillStyle = "#a8c0d6";
+    ctx.fillText("Feasible weight disk", 16, 232);
+  }
+
+  function render() {
+    const radius = Number(radiusInput.value) / 100;
+    const fit = rivalCurvatureFit(choice.value, radius);
+    const [x, y] = fit.point;
+    radiusValue.value = radius.toFixed(2);
+    const margin = Math.abs(y) < 0.0005 ? 0 : y;
+    const ranking = margin > 0 ? "The target wins." : margin < 0 ? "The rival wins." : "The two scores tie.";
+    result.textContent = "Fitted margin " + (margin > 0 ? "+" : "") + margin.toFixed(3) + ". " +
+      ranking + " The optimum lies " + (fit.bound ? "on the disk boundary." : "inside the disk.");
+    draw(radius, [x, y]);
+  }
+
+  choice.addEventListener("change", render);
+  radiusInput.addEventListener("input", render);
+  render();
+  lab.hidden = false;
+}
+
+if (typeof document !== "undefined" && document.getElementById("rival-curvature-lab")) {
+  initializeRivalCurvature(document.getElementById("rival-curvature-lab"));
+}

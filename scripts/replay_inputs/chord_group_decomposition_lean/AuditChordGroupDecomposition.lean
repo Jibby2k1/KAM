@@ -1,0 +1,14 @@
+import ChordGroupDecomposition
+
+#print axioms KAM.ChordGroupDecomposition.coupling_correction
+#print axioms KAM.ChordGroupDecomposition.interaction_removes_single_group
+#print axioms KAM.ChordGroupDecomposition.anchored_interaction_zero_iff_separable
+#print axioms KAM.ChordGroupDecomposition.diagonals_allow_any_interaction
+#print axioms KAM.ChordGroupDecomposition.centering_total
+#print axioms KAM.ChordGroupDecomposition.centering_separable
+#print axioms KAM.ChordGroupDecomposition.centering_order_sensitivity
+#print axioms KAM.ChordGroupDecomposition.exact_diagonal_decomposition
+#print axioms KAM.ChordGroupDecomposition.symmetric_centering_unique
+#print axioms KAM.ChordGroupDecomposition.interaction_error
+#print axioms KAM.ChordGroupDecomposition.interaction_error_attained
+#print axioms KAM.ChordGroupDecomposition.same_diagonal_different_mechanisms
