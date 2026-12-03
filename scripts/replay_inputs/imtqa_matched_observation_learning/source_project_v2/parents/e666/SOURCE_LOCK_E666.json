@@ -1,0 +1,33 @@
+{
+  "study": "kam-e666-imtqa-native-observation-source-v1",
+  "publisher_commit": "de356ea6777cb527d2a44444bf7b8cf77262a7ce",
+  "publisher_data_tree_sha1": "503d9c9678a9547075d621d540936872ed512294",
+  "publisher_raw_base": "https://raw.githubusercontent.com/SpursGoZmy/IM-TQA/de356ea6777cb527d2a44444bf7b8cf77262a7ce/data/",
+  "license": {"path": "LICENSE", "bytes": 3435, "git_blob_sha1": "7bd1ab007cc4cae736d77bbbf2788f2d8b9d7222", "name": "C-UDA-1.0"},
+  "e658_stage_sha256": "915568cb30715982878debc456b825255afaf5bd5c64696d154ea60f99f7be63",
+  "e658_development_census_sha256": "abb9031e535376cacfd0210bba370ada6f6123faf4730dd35a1ec47c21a4c331",
+  "e658_owner_dev_manifest_sha256": "9f7809adb7dee64b55317058f96d2bb49a4ab5999861a65db1de33b13e4c904c",
+  "e660_stop_sha256": "c8a06088370077e08b1188f6e4ba7d20cc5a81ac275890b030ec9b5667aa76ca",
+  "e665_source_stage_sha256": "6812e86bcf27282e4e1aa0cdc9e065b65808bed2115bef3fef7467f1f7a3656f",
+  "published_objects": {
+    "train_questions.json": {"bytes": 1551937, "git_blob_sha1": "0146ae3dca2ea9a56b8d91e49953017353b208b9", "rows": 3909, "role": "official-train", "new_capture": true},
+    "train_tables.json": {"bytes": 2447071, "git_blob_sha1": "c2e5cf77566031493f6c74085338ae563c9503d9", "sha256": "0d69436baebb4381230239d07b54a7366d19c0b32f87f36240e705193bab71e9", "rows": 936, "role": "official-train", "new_capture": false},
+    "dev_questions.json": {"bytes": 188843, "git_blob_sha1": "45132076d34ec48eb53f046b3643618de0572f57", "sha256": "cf8fbd111c225e1776d13d3a11709ee18350fcfd6511f41c49467acda80b4ef2", "rows": 464, "role": "official-development-reserved", "new_capture": false},
+    "dev_tables.json": {"bytes": 230899, "git_blob_sha1": "2358e0d5a23ce75998f8379ba643807899f42811", "sha256": "1c423ba0ae5b4f7130bb8c31218073a6dbef66f697002580179730631ac6df69", "rows": 111, "role": "official-development-reserved", "new_capture": false},
+    "test_questions.json": {"bytes": 248378, "git_blob_sha1": "00c4e89e78a38bb16468cbd65ecebd7fb05929bf", "rows": 627, "role": "official-test", "new_capture": true},
+    "test_tables.json": {"bytes": 459365, "git_blob_sha1": "09b60b6321954271db5761e04ee0c84f942bfb92", "rows": 153, "role": "official-test", "new_capture": true}
+  },
+  "published_table_type_counts": {
+    "official-train": {"vertical": 224, "horizontal": 230, "hierarchical": 231, "complex": 251},
+    "official-development-reserved": {"vertical": 31, "horizontal": 34, "hierarchical": 35, "complex": 11},
+    "official-test": {"vertical": 45, "horizontal": 36, "hierarchical": 34, "complex": 38}
+  },
+  "fit_tune_assignment_domain": "kam-e666-project-train-components-v1",
+  "gadget_choice_domain": "kam-e666-native-rectangle-match-v1",
+  "mixed_choice_domain": "kam-e666-mixed-whole-gadget-v1",
+  "minimum": {
+    "fit": {"gadgets": 64, "tables": 40, "components": 12},
+    "tune": {"gadgets": 24, "tables": 16, "components": 8},
+    "assessment": {"endpoints": 128, "tables": 40, "components": 12}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "study": "kam-e665-imtqa-mandarin-dev-attachment-v1",
+  "scope": "exploratory-official-development",
+  "e658_stage_sha256": "915568cb30715982878debc456b825255afaf5bd5c64696d154ea60f99f7be63",
+  "e658_census_sha256": "abb9031e535376cacfd0210bba370ada6f6123faf4730dd35a1ec47c21a4c331",
+  "e658_capture_sha256": "9f7809adb7dee64b55317058f96d2bb49a4ab5999861a65db1de33b13e4c904c",
+  "e660_stop_sha256": "c8a06088370077e08b1188f6e4ba7d20cc5a81ac275890b030ec9b5667aa76ca",
+  "publisher_commit": "de356ea6777cb527d2a44444bf7b8cf77262a7ce",
+  "endpoints": 177,
+  "tables": 72,
+  "candidate_occurrences_per_arm": 4433,
+  "minimum_engaged_endpoints": 89,
+  "minimum_engaged_tables": 36,
+  "bootstrap": {"draws": 20000, "table_seed": 665017, "component_seed": 665019},
+  "encoder": {
+    "repository": "intfloat/multilingual-e5-small",
+    "revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+    "dimension": 384,
+    "assets": {
+      "config.json": {"bytes": 655, "git_blob_sha1": "60a2a84020f1d74cc53ea9e8c4e91cf4af6c2b68"},
+      "model.safetensors": {"bytes": 470641600, "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"},
+      "sentencepiece.bpe.model": {"bytes": 5069051, "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"},
+      "special_tokens_map.json": {"bytes": 167, "git_blob_sha1": "e0b1d18ecd0ae4ff1d47bd297d910c0cf83e504b"},
+      "tokenizer.json": {"bytes": 17082730, "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"},
+      "tokenizer_config.json": {"bytes": 443, "git_blob_sha1": "059214673d9d6d2ee319411e2ffec8c024b816d5"}
+    },
+    "cpu_threads": 4,
+    "batch_size": 16,
+    "padded_widths": [32, 64, 128, 256, 512],
+    "packages": {"torch": "2.10.0", "transformers": "5.14.0", "tokenizers": "0.22.2", "safetensors": "0.8.0"}
+  }
+}

@@ -252,6 +252,14 @@
       <p>Suppose the machine can store 0, 1 and 3. The midpoint of 0 and 3 is 1.5. Taking 1 three quarters of the time and 3 one quarter of the time gives that midpoint exactly in expectation. The average squared change from 1.5 is 0.75. The equal-weight pair 0 and 3 also averages to 1.5 and has squared change 2.25.</p>
       <p>An affine readout returns the same average under either pair. For the curved readout <var>f</var>(<var>x</var>) = <var>x</var>², the near-midpoint weighted pair gives 3 and the exact nominal midpoint gives 2.25. Linear rounding bias cancels with exact weights. A curved readout can still respond to the jitter around the midpoint, even when the tested ray itself is affine. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/weighted_midpoint_geometry_lean/README.md">Sharp expected-jitter and readout bounds</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/balanced_midpoint_geometry_lean/README.md">Exact BF16 transverse example</a></p>
     </section>
+    <section id="weighted-midpoint">
+      <h2>Does half a write produce half the effect?</h2>
+      <p>Keep the same two-code task, edit band and donor direction. Divide the unedited-to-donor displacement into four steps. An affine readout would put half the full logit shift at the halfway state. With finite-precision states, use neighboring representable values with exact weights whose average equals the desired midpoint. An affine continuation must give the same weighted score as the midpoint of its endpoint scores.</p>
+      <figure>
+        <a href="media/llama-weighted-midpoint.png"><img src="media/llama-weighted-midpoint.png" width="1648" height="896" loading="lazy" alt="On 128 generated Llama families the menu edit yields donor shifts of 0.965, 3.334, 6.528 and 8.877 logits at quarter, half, three-quarter and full dose. Neutral shifts stay near zero. The weighted midpoint is 1.105 logits below the affine line."></a>
+        <figcaption>The raw half-dose and exact weighted stencil give almost the same pooled output. Both midpoint deficits are about 1.105 logits, with adjusted lower bounds above 0.988. This demonstrates nonaffinity of the evaluated finite response. Local curvature along the ideal ray or a specific layer attribution needs a separate experiment. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/menu_weighted_midpoint_assessment/RESULT.md">Physical measurements, matched geometry and exact replay</a></figcaption>
+      </figure>
+    </section>
     <section id="causal-compaction">
       <h2>Remove a masked row while keeping its position gap</h2>
       <p>Take a query at position 2. Mask position 1, so the query reads positions 0 and 2. Give a key at distance <var>d</var> the score −<var>d</var> ln 2. The two score exponentials are ¼ and 1. With values 10 and 20, normalizing and averaging gives ⅕ × 10 + ⅘ × 20 = <strong>18</strong>.</p>
@@ -338,6 +346,7 @@
       <a href="#localized-relay">Locate the visible-code band</a>
       <a href="#relocated-menu">Move the menu and match dose</a>
       <a href="#crossed-recipients">Cross the write and recipient</a>
+      <a href="#weighted-midpoint">The nonlinear donor response</a>
       <a href="#causal-compaction">Remove a masked row</a>
       <a href="#expert-gradient-order">Keep the sum order</a>
       <a href="#terminal-loss-gradient">Trace the terminal loss</a>

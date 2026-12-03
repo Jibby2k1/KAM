@@ -1,0 +1,110 @@
+{
+  "exact_mixed_role_reservation": true,
+  "generated_capacity_example": {
+    "any_owner_rows_or_keys_emitted": false,
+    "coarse_position_group_intersections_descriptive": {
+      "official-development-reserved:official-test": 0,
+      "official-train:official-development-reserved": 0,
+      "official-train:official-test": 0
+    },
+    "complete_capacity_passed": true,
+    "complete_original_questions": 13,
+    "complete_original_tables": 8,
+    "independent_graph_replay_and_cross_role_exact_key_exclusion": true,
+    "native_materialized_for_model": false,
+    "original_rows_in_each_admitted_role_before_eligibility": {
+      "assessment": {
+        "eligible_endpoints": 2,
+        "original_rows": 2,
+        "tables": 2
+      },
+      "fit": {
+        "eligible_endpoints": 6,
+        "original_rows": 6,
+        "tables": 3
+      },
+      "tune": {
+        "eligible_endpoints": 4,
+        "original_rows": 4,
+        "tables": 2
+      }
+    },
+    "preeligibility_component_exclusion_reasons_nonexclusive": {
+      "development-reserved": 1,
+      "excluded-distinct-components": 1
+    },
+    "project_component_table_size_histogram": {
+      "1": 8
+    },
+    "project_graph_components": 8,
+    "publisher_group_memberships_attested": false,
+    "role_capacities": {
+      "assessment": {
+        "complete_candidate_occurrences": 63,
+        "components": 2,
+        "endpoints": 2,
+        "tables": 2
+      },
+      "fit": {
+        "complete_query_candidate_occurrences_per_arm": 48,
+        "components": 2,
+        "gadgets": 2,
+        "labeled_observations_per_arm": 4,
+        "mixed_column_gadgets": 1,
+        "mixed_row_gadgets": 1,
+        "odd_gadgets_omitted_all_arms": 1,
+        "tables": 2,
+        "whole_query_gold_negative_exposures_exactly_match": true
+      },
+      "tune": {
+        "complete_query_candidate_occurrences_per_arm": 78,
+        "components": 2,
+        "gadgets": 2,
+        "labeled_observations_per_arm": 4,
+        "mixed_column_gadgets": 1,
+        "mixed_row_gadgets": 1,
+        "odd_gadgets_omitted_all_arms": 0,
+        "tables": 2,
+        "whole_query_gold_negative_exposures_exactly_match": true
+      }
+    },
+    "scientific_source_floors": {
+      "assessment": {
+        "components": true,
+        "endpoints": true,
+        "tables": true
+      },
+      "fit": {
+        "components": true,
+        "gadgets": true,
+        "tables": true
+      },
+      "tune": {
+        "components": true,
+        "gadgets": true,
+        "tables": true
+      }
+    },
+    "shared_graph_key_counts": {},
+    "source_role_geometry_annotations": {
+      "official-development-reserved": {
+        "idempotent_within_role_repeats": 0,
+        "multi_role_cells": 0
+      },
+      "official-test": {
+        "idempotent_within_role_repeats": 0,
+        "multi_role_cells": 0
+      },
+      "official-train": {
+        "idempotent_within_role_repeats": 0,
+        "multi_role_cells": 0
+      }
+    },
+    "status": "source-capacity-census"
+  },
+  "history_and_capture_stops_replayed": true,
+  "invalid_role_quarantine_connects_layout": true,
+  "native_geometry_rectangle_edges_rechecked": true,
+  "original_rows_or_labels_opened": false,
+  "status": "generated-source-fixture-pass"
+}

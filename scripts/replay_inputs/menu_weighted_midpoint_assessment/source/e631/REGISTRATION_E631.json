@@ -1,0 +1,229 @@
+{
+  "admission": {
+    "application_wall_seconds": 1800,
+    "assessment_extra_capture_b8": 256,
+    "assessment_plan_b8_max": 2176,
+    "assessment_score_b8": 1792,
+    "assessment_technical_b8_max": 128,
+    "assessment_total_b8_cap": 2304,
+    "commissioning_total_b8_cap": 384,
+    "cuda_reserved_cap_gib": 96,
+    "physical_wall_minutes": 40
+  },
+  "ancestor_static_method_sha256": {
+    "lexical_key_value_control_e532/stage-v1/REGISTRATION_E532.json": "9ce0b9055c63186168ca38c4fd56e253c0d37ef9e276f7e816ab0adbaf144244",
+    "lexical_kv_source_e541/stage-v1/E541_TEMPLATE_LOCK.json": "53e4b2c58bf1c35ee40ea85299ccd9ba1bba64d65f2422b78e5b4c95bfb9047a",
+    "multirow_mask_relay_prospect_e600/stage-v1/REGISTRATION_E600.json": "f607d814f5536a97fbc6aa05d7a2ab2ff659dfa5ca5b8cb2bbe19e1c6ff82c42",
+    "postquery_relay_worker_e623/stage-v1/E623_STAGE.sha256": "b10ced9103f57030af541302404d99046487f2759df09d0a8900b917c4dd3e9b",
+    "postquery_relay_worker_e623/stage-v1/e619/REGISTRATION_E619.json": "27e0af205188ad7691d23c188c806687d0d2f2b876dab7b07fc556f69afe0e51",
+    "prequery_relay_source_e587/SOURCE_LOCK_E587.json": "b54b593fd8d6230f5ab4bf5ea3e8e741c110191fa755720935fce88e85add08b",
+    "two_record_causal_mask_e562/stage-v1/REGISTRATION_E562.json": "6d7418ee5e42d35ce76db51a0315ce879fb995848d6e776690d29e4deb291de0",
+    "two_record_lookup_e556/stage-v1/REGISTRATION_E556.json": "aeeddbcdefc240178d373973fdfa5e5d37f7af15b9323343fa29458108635979"
+  },
+  "architecture": {
+    "attention": "forced-MATH-BF16",
+    "batch": 8,
+    "cache": false,
+    "context_positions_preserved": true,
+    "eval_mode": true,
+    "inherits_stock_e623_runtime": true,
+    "no_direct_cue_cut": true,
+    "tf32": false,
+    "zero_based_prelayer": 16
+  },
+  "arms": [
+    "baseline",
+    "early-active",
+    "early-global-signed",
+    "early-64-block",
+    "late-active",
+    "late-global-signed",
+    "late-64-block"
+  ],
+  "authorizations": {
+    "actual_role_materialization_or_scoring": false,
+    "preflight": "generated-out-of-roster-tokenizer-only"
+  },
+  "balance_axes": [
+    "requested-logical-drawer",
+    "record-order",
+    "record-to-code-orientation"
+  ],
+  "e623_safe_assessment_sha256": "18e91c7162d556434b010439afaa4eb7e0972d6c449a1fddc7986d790427411d",
+  "fixture": {
+    "aliases": [
+      "4207",
+      "7317"
+    ],
+    "codes": [
+      "pearl",
+      "stone"
+    ],
+    "no_registered_family_generation": true
+  },
+  "geometry": {
+    "assistant_eot": 59,
+    "assistant_header": [
+      59,
+      63
+    ],
+    "drawer_constant_tail": "7",
+    "earlier_band": [
+      45,
+      52
+    ],
+    "later_band": [
+      52,
+      59
+    ],
+    "local_menu_codes": [
+      3,
+      5
+    ],
+    "query_drawer_token_pair": [
+      42,
+      43
+    ],
+    "readout": 67,
+    "record_codes": [
+      13,
+      24
+    ],
+    "record_drawer_token_pairs": [
+      [
+        17,
+        18
+      ],
+      [
+        28,
+        29
+      ]
+    ],
+    "varying_query_token": 42,
+    "width": 68
+  },
+  "guards": {
+    "min_point_logits": 1,
+    "position_content_equivalence_logits": 1,
+    "realized_bf16_per_row_dose_ratio": [
+      [
+        95,
+        100
+      ],
+      [
+        105,
+        100
+      ]
+    ],
+    "strict_menu_margin_only": true
+  },
+  "layout_order": [
+    "menu-early",
+    "menu-late"
+  ],
+  "menu_mirrors": [
+    "base",
+    "reversed"
+  ],
+  "query_order": [
+    "factual",
+    "alternate"
+  ],
+  "randomness": {
+    "assessment_draws": 65536,
+    "bootstrap_seed": 631109,
+    "familywise_alpha_fraction": [
+      1,
+      20
+    ],
+    "role_hash_domain": "kam-e631-family-source-v1",
+    "scope_sham_hash_domain": "kam-e631-position-sham-v1",
+    "simultaneous_one_sided_bounds": 17
+  },
+  "roles": {
+    "assessment": {
+      "codes": [
+        "sugar",
+        "salt",
+        "pepper",
+        "butter",
+        "coffee",
+        "tea",
+        "rice",
+        "pasta",
+        "orange",
+        "cherry",
+        "garlic",
+        "onion",
+        "berry",
+        "barley",
+        "cereal",
+        "mustard",
+        "syrup",
+        "yogurt",
+        "bacon",
+        "cheese"
+      ],
+      "families": 128,
+      "families_per_cell": 16,
+      "prefix_inclusive": [
+        150,
+        209
+      ],
+      "strict_both_layout_all_eight_per_layout_min": 96
+    },
+    "commissioning": {
+      "codes": [
+        "nickel",
+        "brass",
+        "steel",
+        "iron",
+        "zinc",
+        "linen",
+        "wool",
+        "silk",
+        "rubber",
+        "plastic",
+        "crystal",
+        "clay",
+        "canvas",
+        "ceramic",
+        "timber",
+        "leather",
+        "hemp",
+        "foam",
+        "aluminum",
+        "graphite"
+      ],
+      "families": 64,
+      "families_per_cell": 8,
+      "prefix_inclusive": [
+        110,
+        149
+      ],
+      "strict_both_layout_all_eight_per_layout_min": 48
+    }
+  },
+  "study": "kam-e631-menu-position-crossover-v1",
+  "template": {
+    "continuation": " ",
+    "header": "<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\n",
+    "lead": "Cabinet log:\n",
+    "menu": "Options: choose {first} or {second}.\n",
+    "neutral": "Note: please use plain text.\n",
+    "prefill": "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nThe requested code is",
+    "question": "Question: Which code did the keeper enter for drawer {drawer}?\n",
+    "record": "The keeper entered code {code} for drawer {drawer}.\n"
+  },
+  "tokenizer": {
+    "bos": 128000,
+    "tokenizer.json": "c05a3c2174e9edd5be19dc5a0748c42a9037bec2811ce062728bfd71f8702d78",
+    "tokenizer_config.json": "f5ab4e87761aa98ebf26583956c4a1b74e2bbbff61ab13d5879e68106ff4dc94",
+    "tokenizers_version": "0.22.2",
+    "vocab": 128256
+  },
+  "world_order": [
+    0,
+    1
+  ]
+}

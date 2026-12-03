@@ -272,7 +272,8 @@
         <a href="media/imtqa-header-roles.png"><img src="media/imtqa-header-roles.png" width="1767" height="736" loading="lazy" alt="On 177 Mandarin development questions, frozen multilingual E5 beats both rival lanes on 17 bare, 7 reassigned and 151 correctly headed questions. BM25 with the same banks gets 1, 1 and 141. Stable first place rises to 150 for E5 and 44 for BM25 with correctly attached headers."></a>
         <figcaption>The physical cells, original Mandarin questions and candidate counts stay fixed. Correct headings come from publisher annotations. The reassignment keeps the table’s heading inventory and field roles while moving their attachment. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/imtqa_header_attachment/RESULT.md">All lanes, paired intervals and exact controls</a></figcaption>
       </figure>
-      <p>FEVEROUS asks for opposing evidence order on two claims, while IM-TQA asks for a single target cell. Both frozen scorers use the supplied structure on IM-TQA development. The result leaves discovery of the headers and learning from a controlled change in training comparisons open.</p>
+      <p>FEVEROUS asks for opposing evidence order on two claims, while IM-TQA asks for a single target cell. Both frozen scorers use the supplied structure on IM-TQA development. A separate learning test holds that structure fixed and changes which rivals each training question sees.</p>
+      <p>On 152 original test questions, the two learned specialists give a lane interaction of −1.01 points with a paired interval of −4.92 to +1.81. The frozen anchor puts the gold cell first on 91 questions. The fitted arms reach 86–90. One specialist raises its matching lane’s mean worst margin while four fewer targets strictly beat every rival. The mean can rise while the lower tail crosses in the wrong direction. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/imtqa_matched_observation_learning/RESULT.md">Matched schedules, held rankings and fit certificates</a></p>
     </section>
     <section id="field-binding">
       <h2>Why does assigning each name to a field matter?</h2>
@@ -381,6 +382,28 @@
       <p>Select 60 exact-score comparisons by their geometry. On the stored chart their minimum gain is at least 1.741 × 10⁻⁹, compared with an upper bound of 5.125 × 10⁻¹⁴ for all original comparisons. With fewer than 60 new scalar observations, some nonzero direction remains invisible to the new measurements. Along that direction the combined gain is bounded by the old map. This gives an exact numerical identification result for this chart. The gain here is in coefficient units. A separate analysis measures the recovered perturbation in product-reference score units. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fit_joint_observation/RESULT.md">Bank design, minimum count and certificate</a></p>
       <p>Quantize each of the 60 selected residual differences to a fixed grid with step 2⁻¹². The maximum error in one difference is half a step. The certified inverse maps the complete vector of possible errors to at most 0.000627 product-reference RMS, 3.80% of the registered score-change dose. This comparison measures recovery in score units and assumes direct residual differences. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/product_chart_resolution/RESULT.md">Verified product-scale error bounds</a></p>
     </section>
+    <section id="optimization-cap">
+      <h2>Can an unfinished fit already certify a ranking?</h2>
+      <p>Suppose the weight vector must stay in a unit disk. At the current fit, draw the tangent to the convex training loss. A minimizer cannot sit where that tangent exceeds the current loss. If the tangent rules out first coordinates below 0.60, every minimizer lies in the cap on the right.</p>
+      <p>Now give a held comparison a fixed starting margin of −0.50 and add the projection of the weight vector along the arrow. For a horizontal arrow, the whole cap gives margins from 0.10 to 0.50. Turn the arrow vertically and the same fit certificate allows margins from −1.30 to 0.30.</p>
+      <div class="lab" id="optimization-cap-lab" hidden>
+        <div class="controls">
+          <label class="control" for="optimization-cut">Smallest feasible first coordinate <output id="optimization-cut-value" for="optimization-cut">0.60</output>
+            <input id="optimization-cut" type="range" min="0" max="100" value="60" step="1">
+          </label>
+          <label class="control" for="optimization-angle">Held comparison angle <output id="optimization-angle-value" for="optimization-angle">0°</output>
+            <input id="optimization-angle" type="range" min="0" max="180" value="0" step="1">
+          </label>
+        </div>
+        <canvas id="optimization-cap-canvas" width="640" height="286" role="img" aria-label="Weight disk, tangent cap and the resulting interval of held comparison scores"></canvas>
+        <p id="optimization-cap-result" class="choice" role="status">The held margin is in [0.10, 0.50]. The target beats its rival at every feasible minimizer.</p>
+      </div>
+      <details>
+        <summary>Derive the sharp interval from the tangent cut</summary>
+        <p>Consider the largest projection along a unit direction <var>a</var>. If the point <var>a</var> itself lies inside the cap, it already gives the largest projection, 1. Otherwise the maximizing point sits on the cut. At first coordinate <var>t</var> you can move up or down by √(1 − <var>t</var>²), which gives the largest remaining projection. Repeat with −<var>a</var> for the other end.</p>
+        <p>A positive lower end proves the held ranking for every exact minimizer of this convex objective on the disk. It can settle some held comparisons even when the stopping loss is still uncertain. It concerns the fixed score features and has no guarantee for a new data population. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/optimizer_ranking_cap_lean/README.md">Lean proof, gradient error bound and exact witnesses</a></p>
+      </details>
+    </section>
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
@@ -461,6 +484,7 @@
       <a href="#observable-geometry">Observable score geometry</a>
       <a href="#joint-rank">Coupling and rank</a>
       <a href="#repair-observations">Repair the observation design</a>
+      <a href="#optimization-cap">Certify a ranking while fitting</a>
       <a href="#value">Address and value</a>
     </nav>
   </aside>

@@ -403,3 +403,119 @@ function initializeFieldAssignment(lab) {
 if (typeof document !== "undefined" && document.getElementById("field-binding-lab")) {
   initializeFieldAssignment(document.getElementById("field-binding-lab"));
 }
+
+function retrievalCapUpper(horizontal, vertical, threshold) {
+  if (horizontal >= threshold) return 1;
+  return horizontal * threshold + Math.abs(vertical) * Math.sqrt(1 - threshold ** 2);
+}
+
+function retrievalCapMargins(threshold, radians) {
+  const horizontal = Math.cos(radians);
+  const vertical = Math.sin(radians);
+  return [
+    -0.5 - retrievalCapUpper(-horizontal, -vertical, threshold),
+    -0.5 + retrievalCapUpper(horizontal, vertical, threshold),
+  ];
+}
+
+function initializeOptimizationCap(lab) {
+  const cut = document.getElementById("optimization-cut");
+  const angle = document.getElementById("optimization-angle");
+  const cutValue = document.getElementById("optimization-cut-value");
+  const angleValue = document.getElementById("optimization-angle-value");
+  const result = document.getElementById("optimization-cap-result");
+  const canvas = document.getElementById("optimization-cap-canvas");
+  const ctx = canvas.getContext("2d");
+
+  function line(x1, y1, x2, y2, color, width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function draw(threshold, radians, lower, upper) {
+    const centerX = 165;
+    const centerY = 144;
+    const radius = 98;
+    const cutX = centerX + radius * threshold;
+    const drawBall = () => {
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+    };
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#d7e6f1";
+    ctx.font = "16px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("Feasible weights", centerX, 25);
+    ctx.fillText("Held margin", 457, 25);
+
+    drawBall();
+    ctx.fillStyle = "#182941";
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = "#296a65";
+    ctx.fillRect(cutX, centerY - radius, radius * (1 - threshold), 2 * radius);
+    ctx.restore();
+    drawBall();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#7389a6";
+    ctx.stroke();
+    const edgeHeight = radius * Math.sqrt(1 - threshold ** 2);
+    line(cutX, centerY - edgeHeight, cutX, centerY + edgeHeight, "#81e8c9", 2);
+
+    const dx = Math.cos(radians);
+    const dy = -Math.sin(radians);
+    const tipX = centerX + radius * 0.77 * dx;
+    const tipY = centerY + radius * 0.77 * dy;
+    line(centerX, centerY, tipX, tipY, "#ffbc95", 3);
+    line(tipX, tipY, tipX - 11 * dx + 5 * dy, tipY - 11 * dy - 5 * dx, "#ffbc95", 3);
+    line(tipX, tipY, tipX - 11 * dx - 5 * dy, tipY - 11 * dy + 5 * dx, "#ffbc95", 3);
+
+    const scoreX = value => 324 + (value + 1.5) * 132;
+    line(scoreX(-1.5), 164, scoreX(0.5), 164, "#7389a6", 3);
+    line(scoreX(0), 81, scoreX(0), 179, "#ffbc95", 1);
+    line(scoreX(lower), 124, scoreX(upper), 124, "#81e8c9", 5);
+    for (const point of [lower, upper]) {
+      ctx.fillStyle = "#81e8c9";
+      ctx.beginPath();
+      ctx.arc(scoreX(point), 124, 5, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#d7e6f1";
+    ctx.font = "15px system-ui";
+    for (const [value, label] of [[-1.5, "−1.5"], [0, "0"], [0.5, "+0.5"]]) {
+      ctx.fillText(label, scoreX(value), 195);
+    }
+    ctx.fillStyle = "#81e8c9";
+    ctx.fillText("Cap after using the training tangent", 457, 239);
+    ctx.fillStyle = "#a7bbce";
+    ctx.fillText("Disk before using the training tangent", 457, 261);
+  }
+
+  function render() {
+    const threshold = Number(cut.value) / 100;
+    const degrees = Number(angle.value);
+    const radians = degrees * Math.PI / 180;
+    const [lower, upper] = retrievalCapMargins(threshold, radians)
+      .map(value => Math.abs(value) < 1e-12 ? 0 : value);
+    cutValue.value = threshold.toFixed(2);
+    angleValue.value = degrees + "°";
+    const rankMessage = lower > 0 ? "The target beats its rival at every feasible minimizer."
+      : upper < 0 ? "The rival beats the target at every feasible minimizer."
+      : "The interval includes a tie. The cut alone cannot certify a strict order.";
+    result.textContent = "The held margin is in [" + lower.toFixed(2) + ", " + upper.toFixed(2) + "]. " + rankMessage;
+    if (ctx) draw(threshold, radians, lower, upper);
+  }
+
+  [cut, angle].forEach(input => input.addEventListener("input", render));
+  render();
+  lab.hidden = false;
+}
+
+if (typeof document !== "undefined" && document.getElementById("optimization-cap-lab")) {
+  initializeOptimizationCap(document.getElementById("optimization-cap-lab"));
+}

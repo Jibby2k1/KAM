@@ -1428,3 +1428,11 @@ On the same MASH-QA fit features, the exact product-reference noise amplificatio
 ### Correct header attachment on IM-TQA development
 
 On **177** original Mandarin development questions, frozen multilingual E5 beats both same-row and same-column rivals on **17 bare / 151 correct / 7 reassigned** cases. BM25 gives **1 / 141 / 1**. Complete@5 on each full bank is **4 / 169 / 42** for E5 and **13 / 167 / 26** for BM25. The equal-table E5 estimate is **+80.63 [65.78, 89.86] pp** for correct versus reassigned, resampling 27 project-defined dependence components. The three banks preserve physical gold cells and candidate counts. Publisher-annotated headings are supplied by the renderer, and this is a development comparison. [Exact checks, all lanes, and controls](../../scripts/replay_inputs/imtqa_header_attachment/RESULT.md)
+
+### Matched native rival supervision on IM-TQA test
+
+On **152** original Mandarin test questions, the registered same-row versus same-column training interaction is **−1.01 [−4.92, +1.81] pp** at the equal-table estimand, below the +10-point gate. Frozen E5 / row-rival / column-rival / mixed reach **91 / 90 / 87 / 86** stable top one and **96 / 97 / 93 / 92** strict both lanes. The three frozen-feature fits share centered training score RMS and achieve certified objective gaps below **1.24 × 10⁻¹³**. All 6,706 complete-bank candidate occurrences are retained. [Full ranking outcomes, intervals and independent replay](../../scripts/replay_inputs/imtqa_matched_observation_learning/RESULT.md)
+
+### Nonlinear effect of a fixed Llama donor displacement
+
+On **128** generated families, a complete menu write changes the two-code margin by **8.877 [8.573, 9.178] logits**. The raw half-dose and exact weighted midpoint lie **1.10476** and **1.10477** logits below the affine chord, with adjusted one-sided lower bounds **0.98837** and **0.98856**. All registered cross-layout geometry and stock gates pass. The result concerns the represented finite response under this mask and readout. [Full dose curve, exact outputs and HPG receipts](../../scripts/replay_inputs/menu_weighted_midpoint_assessment/RESULT.md)

@@ -1,0 +1,148 @@
+{
+  "all_case_rows_and_keys_stayed_local": true,
+  "any_owner_rows_or_keys_emitted": false,
+  "coarse_position_group_intersections_descriptive": {
+    "official-development-reserved:official-test": 1,
+    "official-train:official-development-reserved": 2,
+    "official-train:official-test": 7
+  },
+  "complete_capacity_passed": true,
+  "complete_original_questions": 5000,
+  "complete_original_tables": 1200,
+  "e658_e660_admission_changed": false,
+  "history_scopes_audited": 3,
+  "history_sha256": "d8be03e5deee27dc792d6c1fdcd73f9a03dc7c04a47190fcb813fe0284bf5cd5",
+  "independent_graph_replay_and_cross_role_exact_key_exclusion": true,
+  "inherited_e658_census_sha256": "abb9031e535376cacfd0210bba370ada6f6123faf4730dd35a1ec47c21a4c331",
+  "inherited_e660_source_stop_sha256": "c8a06088370077e08b1188f6e4ba7d20cc5a81ac275890b030ec9b5667aa76ca",
+  "model_executed": false,
+  "native_materialized_for_model": false,
+  "new_capture_manifest_sha256": "0cd6568bed6a2da278aa4ddd23c42dc145486f9d50207804153718955b370c76",
+  "original_rows_in_each_admitted_role_before_eligibility": {
+    "assessment": {
+      "eligible_endpoints": 152,
+      "original_rows": 491,
+      "tables": 119
+    },
+    "fit": {
+      "eligible_endpoints": 821,
+      "original_rows": 2531,
+      "tables": 607
+    },
+    "tune": {
+      "eligible_endpoints": 248,
+      "original_rows": 923,
+      "tables": 211
+    }
+  },
+  "preeligibility_component_exclusion_reasons_nonexclusive": {
+    "development-reserved": 38,
+    "excluded-distinct-components": 56,
+    "mixed-official-train-test": 9,
+    "unusable-role-annotations": 13
+  },
+  "project_component_table_size_histogram": {
+    "1": 424,
+    "2": 69,
+    "3": 23,
+    "4": 14,
+    "5": 9,
+    "6": 11,
+    "7": 5,
+    "8": 4,
+    "9": 1,
+    "10": 1,
+    "11": 2,
+    "12": 2,
+    "13": 4,
+    "20": 1,
+    "22": 1,
+    "40": 1,
+    "48": 1,
+    "88": 1
+  },
+  "project_graph_components": 574,
+  "publisher_group_memberships_attested": false,
+  "role_capacities": {
+    "assessment": {
+      "complete_candidate_occurrences": 6706,
+      "components": 52,
+      "endpoints": 152,
+      "tables": 74
+    },
+    "fit": {
+      "complete_query_candidate_occurrences_per_arm": 10082,
+      "components": 84,
+      "gadgets": 124,
+      "labeled_observations_per_arm": 248,
+      "mixed_column_gadgets": 62,
+      "mixed_row_gadgets": 62,
+      "odd_gadgets_omitted_all_arms": 1,
+      "tables": 119,
+      "whole_query_gold_negative_exposures_exactly_match": true
+    },
+    "tune": {
+      "complete_query_candidate_occurrences_per_arm": 2350,
+      "components": 15,
+      "gadgets": 34,
+      "labeled_observations_per_arm": 68,
+      "mixed_column_gadgets": 17,
+      "mixed_row_gadgets": 17,
+      "odd_gadgets_omitted_all_arms": 1,
+      "tables": 34,
+      "whole_query_gold_negative_exposures_exactly_match": true
+    }
+  },
+  "scientific_source_floors": {
+    "assessment": {
+      "components": true,
+      "endpoints": true,
+      "tables": true
+    },
+    "fit": {
+      "components": true,
+      "gadgets": true,
+      "tables": true
+    },
+    "tune": {
+      "components": true,
+      "gadgets": true,
+      "tables": true
+    }
+  },
+  "shared_graph_key_counts": {
+    "complete-bank-literal": 9,
+    "complete-bank-normalized": 8,
+    "complete-layout-content": 9,
+    "question-normalized": 81,
+    "type-role-merge-geometry": 170
+  },
+  "source_role_geometry_annotations": {
+    "official-development-reserved": {
+      "idempotent_within_role_repeats": 1,
+      "multi_role_cells": 0
+    },
+    "official-test": {
+      "idempotent_within_role_repeats": 1,
+      "multi_role_cells": 2,
+      "tables_with_unusable_role_annotations": 2
+    },
+    "official-train": {
+      "idempotent_within_role_repeats": 13,
+      "multi_role_cells": 20,
+      "tables_with_unusable_role_annotations": 11,
+      "unresolved_role_id": 2
+    }
+  },
+  "source_sha256_by_fixed_object": {
+    "dev_questions.json": "cf8fbd111c225e1776d13d3a11709ee18350fcfd6511f41c49467acda80b4ef2",
+    "dev_tables.json": "1c423ba0ae5b4f7130bb8c31218073a6dbef66f697002580179730631ac6df69",
+    "test_questions.json": "9450f9a9cf35a524683a8f95ad72199719a3248a11000a13c482d0bc50dc9c60",
+    "test_tables.json": "ac47f11fc1a09e9425002dd4ad94287d83f1292f6fb08628eaaba9d44d85df2a",
+    "train_questions.json": "58d79bc8a0d3bcaf8660121c69568eed8a1a5b7dd1dcba9ff75b47fecec35d35",
+    "train_tables.json": "0d69436baebb4381230239d07b54a7366d19c0b32f87f36240e705193bab71e9"
+  },
+  "stage_sha256": "96b82937624ac59125cdc02ee50038c9fc3dd93d231077e008c2ff6ae0ca12e8",
+  "status": "source-capacity-census",
+  "study": "kam-e666-imtqa-native-observation-source-v1"
+}
