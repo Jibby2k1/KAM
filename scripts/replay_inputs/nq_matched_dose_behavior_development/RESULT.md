@@ -13,6 +13,8 @@ Specificity subtracts the effect of transplanting an equal-width editorial bank 
 
 At the larger dose, the late residual's specificity is **+0.00835 [0.00230, 0.01516]** for linear and **+0.00666 [0.00065, 0.01317]** for SiLU. The respective adapter estimates are **+0.00232 [−0.00286, +0.00815]** and **−0.00295 [−0.00744, +0.00122]**. These are individual pointwise intervals for each direction. A difference between directions has its own paired uncertainty.
 
+A retrospective paired reduction gives the late high-dose residual minus adapter specificity as **+0.00961 [0.00197, 0.01838]** for SiLU and **+0.00603 [0.00087, 0.01184]** for linear. It uses the original edit tapes and keeps both directions paired in the same bootstrap draw. [Paired direction comparison](../nq_matched_dose_direction_contrast/RESULT.md)
+
 ## What size did the comparison actually test?
 
 Each article–fit uses two targets shared across the residual and adapter, both source banks, both recipient worlds, both query maps and both training ages. The larger target's per-fit medians are **0.144–0.187 RMS row L2**. The smaller medians are **0.072–0.094**. On the same engineering captures, median full residual rays are **10.477–10.508** and median full adapter rays **0.313–0.344**. The corresponding ratios of full residual median to larger target median are **56–73×** across the three fits. The matched RMS experiment therefore samples short moves along the residual ray.
