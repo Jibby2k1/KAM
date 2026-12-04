@@ -734,6 +734,26 @@
         <p class="choice" data-direction-status role="status">The best write in the plane gains 0.60. The chosen write gains 0.30.</p>
       </div>
       <p>The Natural Questions experiment measured the slope at a frozen reader and used the known answer to define <var>g</var>. The projected gradient establishes what is locally possible at that site. A trained method must choose a useful write from the input it sees. <a href="results.html#nq-frozen-suffix-metric">Read the frozen-reader result</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/formal/PROOF_NOTE.md">Checked derivation and matched controls</a></p>
+      <h3 id="normalization-dose">What if a write grows faster than its effect?</h3>
+      <p>Start with a two-coordinate state (1, 0). Add an edit <var>t</var> in the second coordinate. A reader that simply takes the second coordinate gains <var>t</var>. If it first scales the whole state to a fixed length, it reads <var>t</var>/√(1 + <var>t</var><sup>2</sup>). At <var>t</var> = 1, the state is (1, 1), so the normalized read is 1/√2 ≈ 0.71.</p>
+      <div class="lab" data-rms-dose>
+        <div data-rms-dose-controls hidden>
+          <label class="control" for="rms-dose">Edit size <output for="rms-dose" data-rms-dose-value>1.00</output>
+            <input id="rms-dose" type="range" min="0" max="4" step="0.05" value="1">
+          </label>
+        </div>
+        <table class="score-table">
+          <caption>Worked example of a write perpendicular to the starting state</caption>
+          <thead><tr><th scope="col">Reader</th><th scope="col">Score gain</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Linear prediction at stock</th><td data-rms-linear>1.00</td></tr>
+            <tr><th scope="row">Read after normalization</th><td data-rms-normalized>0.71</td></tr>
+          </tbody>
+        </table>
+        <p><label for="rms-retained-dose">Fraction of starting slope retained</label> <meter id="rms-retained-dose" data-rms-retained min="0" max="1" value="0.70710678">70.7%</meter></p>
+        <p class="choice" data-rms-dose-status role="status">The reader keeps 70.7% of the starting slope.</p>
+      </div>
+      <p>This construction shows why a good small-edit prediction can overstate a larger effect. The Natural Questions dose sweep measures that gap in a real reader. <a href="results.html#nq-write-dose-geometry">See the measured dose response</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/stored_words/final_rms/formal/VERIFICATION.md">Checked normalization derivation</a></p>
       <details>
         <summary>Why an important direction can still be hard to learn</summary>
         <p>Suppose a shared coefficient sees two read features +1 and −1. Both examples want to change the first output coordinate by the same amount. The two coefficient gradients cancel when they are added. A second output coordinate can have weaker individual gradients, yet a stronger shared update if its gradients agree once multiplied by the read features.</p>
@@ -781,6 +801,7 @@
       <a href="#two-role-schedule">Training for two roles</a>
       <a href="#value">Address and value</a>
       <a href="#value-direction">Write space and direction</a>
+      <a href="#normalization-dose">Finite writes and normalization</a>
     </nav>
   </aside>
 </div>

@@ -120,9 +120,40 @@
     controls.hidden = false;
   }
 
-  if (typeof module === "object" && module.exports) module.exports = {geometry};
+  function rmsDoseReadout(dose) {
+    const retained = 1 / Math.hypot(1, dose);
+    return {linear: dose, normalized: dose * retained, retained};
+  }
+
+  function mountRmsDose(lab) {
+    const controls = lab.querySelector("[data-rms-dose-controls]");
+    const input = controls.querySelector("input");
+    const doseOutput = lab.querySelector("[data-rms-dose-value]");
+    const linearOutput = lab.querySelector("[data-rms-linear]");
+    const normalizedOutput = lab.querySelector("[data-rms-normalized]");
+    const retained = lab.querySelector("[data-rms-retained]");
+    const status = lab.querySelector("[data-rms-dose-status]");
+
+    function render() {
+      const dose = Number(input.value);
+      const result = rmsDoseReadout(dose);
+      doseOutput.textContent = format(dose);
+      linearOutput.textContent = format(result.linear);
+      normalizedOutput.textContent = format(result.normalized);
+      retained.value = result.retained;
+      status.textContent = "The reader keeps " + (100 * result.retained).toFixed(1) + "% of the starting slope.";
+    }
+
+    input.addEventListener("input", render);
+    render();
+    controls.hidden = false;
+  }
+
+  if (typeof module === "object" && module.exports) module.exports = {geometry, rmsDoseReadout};
   if (typeof document !== "undefined") {
     const lab = document.querySelector("[data-write-direction]");
     if (lab) mount(lab);
+    const rmsDose = document.querySelector("[data-rms-dose]");
+    if (rmsDose) mountRmsDose(rmsDose);
   }
 })();
