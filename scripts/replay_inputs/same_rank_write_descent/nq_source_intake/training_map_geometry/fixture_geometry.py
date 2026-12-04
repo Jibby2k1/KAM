@@ -7,7 +7,7 @@ import unittest
 import torch
 
 from measure_trajectory import read_private
-from trajectory_geometry import AGES, angle, distances, maps, radius_to_connect, route_geometry
+from trajectory_geometry import AGES, angle, distances, maps, pairwise_distances, radius_to_connect, route_geometry
 
 
 class TrajectoryGeometryFixture(unittest.TestCase):
@@ -35,13 +35,19 @@ class TrajectoryGeometryFixture(unittest.TestCase):
         separate = route_geometry(original, orthogonal)
         self.assertEqual(separate["same_age"]["32"]["direction_angle_degrees"], 90)
         self.assertAlmostEqual(separate["normalized_closed_distance_graph"]["separation_window_width"], math.sqrt(2))
+        matrix = separate["normalized_closed_distance_graph"]["normalized_frobenius_distance"]
+        self.assertEqual(len(matrix), 8)
+        self.assertEqual(matrix[0][0], 0)
+        self.assertAlmostEqual(matrix[0][3], 0)
+        self.assertAlmostEqual(matrix[0][7], math.sqrt(2))
+        self.assertEqual(matrix[0][7], matrix[7][0])
         rescaled = route_geometry(original, {age: point * 2 for age, point in original.items()})
         self.assertGreater(rescaled["same_age"]["32"]["frobenius_distance"], 0)
         self.assertAlmostEqual(rescaled["normalized_closed_distance_graph"]["separation_window_width"], 0)
 
     def test_radius_and_degenerate_checkpoints(self):
         points = [torch.tensor([position], dtype=torch.float64) for position in (1, 0, 3, 7)]
-        self.assertEqual(radius_to_connect(points), 4)
+        self.assertEqual(radius_to_connect(pairwise_distances(points)), 4)
         original = maps(self.basis, self.coefficients, width=4, rank=2)
         with_zero = original | {4: original[0]}
         result = route_geometry(original, with_zero)

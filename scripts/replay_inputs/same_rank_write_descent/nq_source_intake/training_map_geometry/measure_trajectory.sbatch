@@ -7,7 +7,7 @@ is_pin() { [[ "$1" =~ ^[a-f0-9]{64}$ ]]; }
 [[ $# == 4 && "${SLURM_JOB_PARTITION:?}" == hpg-default &&
    "${SLURM_JOB_ACCOUNT:?}" == uf-dsi && -z "${SLURM_JOB_GPUS:-}" ]]
 is_pin "$1" && is_pin "$2" && [[ "$3" =~ ^[1-9][0-9]*$ ]] && is_pin "$4"
-stage="/blue/uf-dsi/$USER/kam_nq_write_native_training_map_geometry_v1"
+stage="/blue/uf-dsi/$USER/kam_nq_write_native_training_map_geometry_v2"
 [[ "$SLURM_SUBMIT_DIR" == "$stage" && -d "$stage" && -O "$stage" &&
    ! -L "$stage" && "$(stat -c '%a' "$stage")" =~ ^2?700$ ]]
 cd "$stage"

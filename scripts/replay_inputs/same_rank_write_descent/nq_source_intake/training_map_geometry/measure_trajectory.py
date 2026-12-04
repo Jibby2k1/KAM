@@ -18,7 +18,7 @@ from trajectory_geometry import BASES, ROUTES, SEEDS, from_tensors, require
 HEX = re.compile(r"[a-f0-9]{64}", re.ASCII)
 JOB = re.compile(r"[1-9][0-9]*", re.ASCII)
 TRAIN_SEAL = "kam-nq-native-learning-development-seal-v1"
-MEASURE = "kam-nq-native-training-map-geometry-v1"
+MEASURE = "kam-nq-native-training-map-geometry-v2"
 
 
 def unique_fields(pairs):
@@ -118,7 +118,7 @@ def main():
             and os.getenv("SLURM_JOB_ACCOUNT") == "uf-dsi" and not os.getenv("SLURM_JOB_GPUS"),
             "run requires an owner CPU job and exact study pins")
     base = Path("/blue/uf-dsi") / os.environ["USER"]
-    require(args.root == base / "kam_nq_write_native_training_map_geometry_v1", "unexpected geometry stage")
+    require(args.root == base / "kam_nq_write_native_training_map_geometry_v2", "unexpected geometry stage")
     sealed_root = base / "kam_nq_write_native_development_results_v1"
     result_root = args.root / "results"
     for folder in (args.root, result_root, sealed_root):

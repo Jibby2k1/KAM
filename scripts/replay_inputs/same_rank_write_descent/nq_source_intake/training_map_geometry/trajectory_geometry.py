@@ -66,18 +66,26 @@ def distances(trajectory):
             "endpoint_over_sampled_path": endpoint / path_length if path_length > 0 else None}
 
 
-def radius_to_connect(points):
+def pairwise_distances(points):
+    table = [[0.0] * len(points) for _ in points]
+    for left, right in combinations(range(len(points)), 2):
+        distance = norm(points[left] - points[right])
+        table[left][right] = table[right][left] = distance
+    return table
+
+
+def radius_to_connect(table):
     """Largest edge selected by Prim, equal to the first connected graph radius."""
-    distances = [math.inf] * len(points)
+    distances = [math.inf] * len(table)
     distances[0] = 0.0
-    remaining = set(range(len(points)))
+    remaining = set(range(len(table)))
     radius = 0.0
-    for _ in points:
+    for _ in table:
         current = min(remaining, key=lambda i: (distances[i], i))
         remaining.remove(current)
         radius = max(radius, distances[current])
         for other in remaining:
-            distances[other] = min(distances[other], norm(points[current] - points[other]))
+            distances[other] = min(distances[other], table[current][other])
     return radius
 
 
@@ -90,11 +98,16 @@ def route_geometry(odd, silu):
         connectivity = None
     else:
         unit_odd, unit_silu = [[point / norm(point) for point in group] for group in points]
-        by_route = [radius_to_connect(group) for group in (unit_odd, unit_silu)]
-        first_cross = min(norm(a - b) for a in unit_odd for b in unit_silu)
-        group_radius = max(by_route)
-        connectivity = {"within_odd": by_route[0], "within_silu": by_route[1], "first_cross": first_cross,
-                        "separation_window_width": max(0.0, first_cross - group_radius)}
+        distances = pairwise_distances([*unit_odd, *unit_silu])
+        count = len(unit_odd)
+        within_odd = radius_to_connect([row[:count] for row in distances[:count]])
+        within_silu = radius_to_connect([row[count:] for row in distances[count:]])
+        first_cross = min(min(row[count:]) for row in distances[:count])
+        group_radius = max(within_odd, within_silu)
+        connectivity = {"within_odd": within_odd, "within_silu": within_silu, "first_cross": first_cross,
+                        "separation_window_width": max(0.0, first_cross - group_radius),
+                        "vertex_order": [f"{route}-{age}" for route in ROUTES for age in AGES[1:]],
+                        "normalized_frobenius_distance": distances}
     return {"same_age": paired, "normalized_closed_distance_graph": connectivity}
 
 
