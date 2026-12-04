@@ -16,6 +16,8 @@ In the frozen full Flash reader, direct table evidence has a reproducible effect
 
 On 96 fresh Natural Questions articles, transplanting the annotated witness states after block 16 moves the answer likelihood by **+0.790 [0.595, 0.986] nats per token**. Both matched architecture contrasts are inconclusive. This follows a development intervention in which swapping the last question token carried little of the evidence response. [Fresh result and figure](https://www.raulv.dev/KAM/results.html#nq-fresh-source-span) · [Paired method and uncertainty](scripts/replay_inputs/nq_source_span_confirm/RESULT.md)
 
+Untouched Llama passes the same witness-transport test on those articles at **+0.829 [0.624, 1.033] nats per token**. The fitted adapters' contributions relative to pretrained Llama remain unresolved. [Pretrained control and figure](https://www.raulv.dev/KAM/results.html#nq-base-source-span)
+
 ## See how the method works
 
 [<img src="docs/demo/media/attention-preview.gif" width="540" alt="The query moves between four keys while their attention weights change.">](https://www.raulv.dev/KAM/radial.html#geometry-lab)
