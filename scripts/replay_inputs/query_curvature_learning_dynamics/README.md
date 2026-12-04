@@ -29,6 +29,8 @@ A second prospective training comparison varies only the amplitude of the even c
 
 A checkpoint audit evaluates the learned functions in the original cue geometry. All four colocated heads align closely with the local product by the final update. The SiLU finite interaction weakens as nuisance variance grows, with similar relative effects at both gain settings. [Function geometry and trajectory plots](GEOMETRY_RESULTS.md)
 
+A separate matched comparison gives relatively more weight to the weakest corner of each quartet during training. Under doubled nuisance, the two nonlinear heads gain less than the prespecified two-point learning-curve target. [Joint margin objective and result](JOINT_MARGIN_RESULTS.md)
+
 Run the exact generated comparison with Python 3.11, NumPy 2.4.6, PyTorch 2.10.0 and a fresh checkpoint directory. The result retains the full paired curves and all 504 checkpoint digests.
 
 ```sh

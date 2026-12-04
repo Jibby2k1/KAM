@@ -284,6 +284,12 @@
           <var>t</var> − max(<var>c</var> + |<var>r</var> + <var>s</var>|, −<var>c</var> + |<var>r</var> − <var>s</var>|).
           A positive average can still leave a wrong corner. Raise <var>t</var> to the threshold to see the tie, then move one step higher.</p>
       </div>
+      <h3 id="joint-margin-training">Does training on the weakest corner help?</h3>
+      <p>We trained on the same four views with a loss that gives more weight to the weakest answer. Under stronger nuisance, learning-curve area improved by <strong>1.69 points for SiLU</strong> and <strong>1.29 for quadratic</strong>. Both estimates fell below the 2-point target we set before training.</p>
+      <figure>
+        <a href="media/query-joint-margin.png"><img src="media/query-joint-margin.png" width="2496" height="1128" loading="lazy" alt="The two nonlinear query heads learn slightly faster with the joint margin objective under doubled nuisance. Both simultaneous intervals are positive, and both point estimates remain below the registered two-point target."></a>
+        <figcaption>The experiment compares 12 matched starts per head on generated cue combinations. <a href="media/query-joint-margin.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/JOINT_MARGIN_RESULTS.md">Read the matched training results</a></figcaption>
+      </figure>
     </section>
 
     <section id="same-order" aria-labelledby="same-order-title">
