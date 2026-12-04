@@ -1,0 +1,73 @@
+{
+  "study": "kam-census-pl2020-tract-three-payload-source-v1",
+  "publisher": "United States Census Bureau",
+  "release": "2020 Census P.L. 94-171 legacy state files, 2021-08-12",
+  "release_documentation_url": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/summary-files.2020.html",
+  "state_technical_documentation_url": "https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/complete-tech-docs/summary-file/2020Census_PL94_171Redistricting_StatesTechDoc_English.pdf",
+  "publisher_variable_url": "https://api.census.gov/data/2020/dec/pl/variables/P1_001N.html",
+  "metadata_only": true,
+  "max_combined_compressed_bytes": 167772160,
+  "exact_combined_compressed_bytes": 151242010,
+  "schema": {
+    "publisher_url": "https://www2.census.gov/programs-surveys/decennial/rdo/about/2020-census-program/Phase3/SupportMaterials/2020_PLSummaryFile_FieldNames.xlsx",
+    "publisher_bytes": 49911,
+    "publisher_sha256": "18f5b1c9baa87796a3018e7e46fb9d96e50beef07a914db48df085942d2f4353",
+    "delimiter": "|",
+    "character_iteration": "000",
+    "file_id": "PLST",
+    "summary_level": "140",
+    "geographic_variant": "00",
+    "geographic_component": "00",
+    "unit": "persons",
+    "geo_header": {"worksheet": "sheet3.xml", "fields": 97, "indices_zero_based": {"FILEID": 0, "STUSAB": 1, "SUMLEV": 2, "GEOVAR": 3, "GEOCOMP": 4, "CHARITER": 5, "CIFSN": 6, "LOGRECNO": 7, "GEOID": 8, "GEOCODE": 9, "STATE": 12, "COUNTY": 14, "TRACT": 32, "POP100": 90}},
+    "segment_01": {"worksheet": "sheet5.xml", "fields": 149, "indices_zero_based": {"FILEID": 0, "STUSAB": 1, "CHARITER": 2, "CIFSN": 3, "LOGRECNO": 4, "P0010001": 5}}
+  },
+  "states": {
+    "Ohio": {
+      "role": "development_source_capacity_only",
+      "state_fips": "39",
+      "state_abbreviation": "OH",
+      "county_metadata_ceiling": 88,
+      "required_foil_county_families": 24,
+      "index_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Ohio/",
+      "archive_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Ohio/oh2020.pl.zip",
+      "archive_name": "oh2020.pl.zip",
+      "archive_bytes": 51648259,
+      "last_modified": "Thu, 12 Aug 2021 17:19:56 GMT",
+      "directory_bytes": 334,
+      "directory_offset": 51647903,
+      "directory_sha256": "ceba462b801a4a664c7e17f1be1967b503ca5983269bdf2285079477e0caed1e",
+      "eocd_sha256": "6ed0f75588fde83f8a5c3db6cd74e30fe0ef7129a6e0c6868a5a36597895d204",
+      "opened_members": {"geo_header": "ohgeo2020.pl", "segment_01": "oh000012020.pl"},
+      "members": [
+        {"name":"oh000012020.pl","compressed_bytes":15322488,"expanded_bytes":154597051,"compression_method":8,"crc32":"ea2b5925","flags":0,"local_header_offset":0},
+        {"name":"oh000022020.pl","compressed_bytes":15211073,"expanded_bytes":157635633,"compression_method":8,"crc32":"764a98dc","flags":0,"local_header_offset":15322560},
+        {"name":"oh000032020.pl","compressed_bytes":1608784,"expanded_bytes":20574279,"compression_method":8,"crc32":"08e04d45","flags":0,"local_header_offset":30533705},
+        {"name":"ohgeo2020.pl","compressed_bytes":19505272,"expanded_bytes":174893316,"compression_method":8,"crc32":"b6199ee7","flags":0,"local_header_offset":32142561}
+      ]
+    },
+    "Texas": {
+      "role": "held_candidate_source_capacity_only",
+      "state_fips": "48",
+      "state_abbreviation": "TX",
+      "county_metadata_ceiling": 254,
+      "required_foil_county_families": 96,
+      "index_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Texas/",
+      "archive_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Texas/tx2020.pl.zip",
+      "archive_name": "tx2020.pl.zip",
+      "archive_bytes": 99593751,
+      "last_modified": "Thu, 12 Aug 2021 17:20:44 GMT",
+      "directory_bytes": 334,
+      "directory_offset": 99593395,
+      "directory_sha256": "df04be414813bdc6758f281e7b66ee755784bf61d638b6537b98547e9dec32f4",
+      "eocd_sha256": "00f8777f9a851adfb8ccb430d84e5bdbac3f70686c4ec12f77342f522a7835fc",
+      "opened_members": {"geo_header": "txgeo2020.pl", "segment_01": "tx000012020.pl"},
+      "members": [
+        {"name":"tx000012020.pl","compressed_bytes":29730365,"expanded_bytes":306404146,"compression_method":8,"crc32":"cf89a70e","flags":0,"local_header_offset":0},
+        {"name":"tx000022020.pl","compressed_bytes":29535562,"expanded_bytes":312450134,"compression_method":8,"crc32":"7f14b4a5","flags":0,"local_header_offset":29730437},
+        {"name":"tx000032020.pl","compressed_bytes":2977052,"expanded_bytes":40905907,"compression_method":8,"crc32":"77cca3b0","flags":0,"local_header_offset":59266071},
+        {"name":"txgeo2020.pl","compressed_bytes":37350130,"expanded_bytes":362246311,"compression_method":8,"crc32":"714a08ad","flags":0,"local_header_offset":62243195}
+      ]
+    }
+  }
+}
