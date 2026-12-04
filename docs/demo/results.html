@@ -429,6 +429,12 @@
         <a href="media/nq-upstream-cuts.png"><img src="media/nq-upstream-cuts.png" width="2296" height="898" loading="lazy" alt="All four decoder group estimates are negative with intervals crossing zero. The summed attention interval lies below zero, while the summed MLP interval crosses zero."></a>
         <figcaption>Replayed at the same stock-normalized direction over layers 17 to 32. <a href="media/nq-upstream-cuts.pdf">Download vector figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/stored_words/final_rms/upstream_cuts/RESULT.md">See the checked decomposition</a>.</figcaption>
       </figure>
+      <h3 id="nq-initial-write-geometry">Why can different write spaces learn in nearly the same direction?</h3>
+      <p>On the articles used to design the write spaces, the first singular direction holds <strong>90%–92%</strong> of the initial complementary gradient energy. Shuffling which feature goes with each gradient row changes the average angle between the fitted spaces by about <strong>47°</strong>. The shuffled space still captures <strong>97.5%–98.4%</strong> of that energy.</p>
+      <figure class="course-figure">
+        <a href="media/nq-initial-write-geometry.png"><img src="media/nq-initial-write-geometry.png" width="2296" height="898" loading="lazy" alt="One singular direction carries nearly all of the initial gradient energy in all six native runs. The shuffled basis captures more of the energy than the marginal basis even at larger mean principal angles from the paired span."></a>
+        <figcaption>The average angle counts every direction equally. The gradient gives its largest directions much more weight. <a href="media/nq-initial-write-geometry.pdf">Download vector figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/same_rank_write_descent/nq_source_intake/initial_geometry/RESULT.md">Read the bound and experiment</a>.</figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
