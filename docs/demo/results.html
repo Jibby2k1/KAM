@@ -239,6 +239,12 @@
         <a href="media/live-token-operator-trajectory.png"><img src="media/live-token-operator-trajectory.png" width="2288" height="1712" loading="lazy" alt="Four panels show value map movement growing to about 72 percent, the SiLU query branch holding about 6 to 7 percent nonlinear energy on a synthetic probe, increasing book prediction loss, and mixed HotpotQA retrieval changes across four saved steps."></a>
         <figcaption>The same three paired seeds and four saved training ages appear in each panel. <a href="media/live-token-operator-trajectory.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_TOKEN_OPERATOR_TRAJECTORY.md">Read the checkpoint analysis</a></figcaption>
       </figure>
+      <h3 id="training-fit-trajectory">Do the two queries learn the training examples at the same pace?</h3>
+      <p>Score the same early training windows at all four saved updates. Both variants get better on those windows in all three seeds, lowering cross-entropy by about 0.05 nats per token from update 64 to 256. Their earlier held book loss rises slightly over the same interval. The fit-loss check picks update 128 for both variants in every seed.</p>
+      <figure>
+        <a href="media/live-token-fit-probe.png"><img src="media/live-token-fit-probe.png" width="2645" height="1840" loading="lazy" alt="For both variants in all three seeds, fixed training-window cross-entropy falls from update 64 through 256. Distance from untouched Llama generally grows. Both variants select update 128 in each fit-loss comparison."></a>
+        <figcaption>The left trajectories show change in training cross-entropy. The right trajectories show forward KL from untouched Llama. The checkpoint check uses a second set of training windows. <a href="media/live-token-fit-probe.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_fit_loss/RESULT.md">Read the fit-loss and domain results</a></figcaption>
+      </figure>
       <p>Removing the nonlinear query component at one layer changed HotpotQA retrieval by less than one point at both tested training ages. A second edit of nearly the same size moved the query in a different direction after rounding, especially in the earlier checkpoint. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_TOKEN_EVEN_INTERVENTION.md">Read the intervention and dose checks</a></p>
 
       <h3 id="native-shortlist-geometry">Did the query pick different tokens?</h3>
@@ -246,6 +252,12 @@
       <figure>
         <a href="media/live-token-even-route.png"><img src="media/live-token-even-route.png" width="2112" height="1078" loading="lazy" alt="Final-query top-four membership changed on roughly one to two percent of presentations pooled across heads. The plot shows each head and linked versus unlinked distractor questions at two saved ages."></a>
         <figcaption>The vertical marks span three fixed fits. <a href="media/live-token-even-route.pdf">Download the figure</a></figcaption>
+      </figure>
+      <h3 id="native-weight-trajectory">What changed while the selected tokens stayed fixed?</h3>
+      <p>On the same HotpotQA questions, the final state moved more late in training, even on examples where all four shortlists kept their tokens. The average change in weight on annotated evidence was about 0.0015 percentage points on stable heads, including heads that had zero weight on the evidence.</p>
+      <figure>
+        <a href="media/hotpot-native-weight.png"><img src="media/hotpot-native-weight.png" width="2300" height="1587" loading="lazy" alt="The shortlist is stable on about 98 to 99 percent of head views. Annotated evidence appears in fewer stock shortlists late in training. Absolute evidence weight changes are small, while the final residual moves farther even when all head shortlists are unchanged."></a>
+        <figcaption>The four panels separate token selection, evidence availability, weight, and the resulting state change. The marks span the three fixed fits. <a href="media/hotpot-native-weight.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/WEIGHT_OBSERVATION_RESULT.md">Read the measured changes and eligibility limit</a></figcaption>
       </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>

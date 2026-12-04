@@ -126,9 +126,9 @@ def match_annotation(match):
     ages = f"Linear {candidate[ARMS[0]]}  ·  SiLU {candidate[ARMS[1]]}"
     if status == "checkpoint_grid_miss":
         return "Saved ages missed the match", ages, "Choosing batches failed the match rule"
-    interval = match["verify_paired_batch_95"]
-    delta = match["verify_linear_minus_silu_ce"]
-    estimate = f"ΔCE {delta:+.3f}  [{interval[0]:+.3f}, {interval[1]:+.3f}]".replace("-", "−")
+    delta, lower, upper = (1000 * value for value in (match["verify_linear_minus_silu_ce"],
+                                                       *match["verify_paired_batch_95"]))
+    estimate = f"ΔCE {delta:+.3f}  [{lower:+.3f}, {upper:+.3f}]".replace("-", "−")
     if status == "independent_role_miss":
         return "Verification missed the match", ages, estimate
     detail = "different updates" if match["unequal_exposure"] else "same update"
@@ -184,7 +184,7 @@ def render(fits, output, stamp):
                      fontsize=9.1, fontweight="bold", linespacing=1.32, va="center")
         fig.add_artist(Line2D((.059, .960), (.207, .207), transform=fig.transFigure, color=GRID, linewidth=1))
         fig.text(.059, .179, "Equal-fit checkpoint check", color=INK, fontsize=12.4, fontweight="bold")
-        fig.text(.059, .152, "Verified when the paired 95% interval lies within ±0.010 nats per token on separate batches.",
+        fig.text(.059, .152, "Verified when the paired 95% interval lies within ±10 milli-nats per token on separate batches.",
                  color=MUTED, fontsize=9.35)
         for x, seed in zip((.059, .359, .66), SEEDS, strict=True):
             status, age_text, effect = match_annotation(fits[str(seed)]["equal_fit_match"])
@@ -192,7 +192,7 @@ def render(fits, output, stamp):
             fig.text(x, .095, age_text, color=MUTED, fontsize=9.1)
             if effect is not None:
                 fig.text(x, .073, effect, color=MUTED, fontsize=9.05)
-        fig.text(.059, .033, "ΔCE in the checkpoint check is linear minus SiLU. Lines connect only the four observed updates.",
+        fig.text(.059, .033, "ΔCE is linear minus SiLU, in milli-nats per token. Lines connect only the four observed updates.",
                  color=MUTED, fontsize=8.6)
         provenance = f"Registered reducer receipt SHA-256 {stamp}"
         fig.savefig(output_name[0], dpi=230, metadata={"Software": "KAM scientific figures", "Description": provenance})

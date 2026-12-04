@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import MaxNLocator, PercentFormatter, ScalarFormatter
+from matplotlib.ticker import MaxNLocator, PercentFormatter
 
 from reduce_weight_observation import AGES, COHORTS, SEEDS, STUDY
 
@@ -106,14 +106,11 @@ def render(data, prefix):
         format_axes(c, "C  Gold mass shift on stable heads", "Mean absolute shift (pp)", note="Includes heads with zero gold mass")
         zero_axis(c, trajectory(c, data, "gold_abs_mass_shift_stable", scale=100.))
 
-        format_axes(d, "D  Change in the final residual", "Mean L₂ displacement", note="All views (solid) · All four heads stable (dashed)")
-        values = trajectory(d, data, "residual_l2_all_heads_stable", primary=False)
-        values.extend(trajectory(d, data, "residual_l2_all"))
+        format_axes(d, "D  Change in the final residual", "Mean L₂ displacement (×10⁻³)",
+                    note="All views (solid) · All four heads stable (dashed)")
+        values = trajectory(d, data, "residual_l2_all_heads_stable", primary=False, scale=1000.)
+        values.extend(trajectory(d, data, "residual_l2_all", scale=1000.))
         zero_axis(d, values)
-        residual_format = ScalarFormatter(useMathText=True)
-        residual_format.set_powerlimits((-2, 3))
-        d.yaxis.set_major_formatter(residual_format)
-        d.yaxis.get_offset_text().set_color(MUTED)
         for axis in (c, d):
             axis.set_xlabel("Training update", color=MUTED, fontsize=9.3, labelpad=7)
 
