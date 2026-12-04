@@ -35,7 +35,7 @@ The local fixture uses only invented token batches. It checks that the stock pas
 
 ## Release the aggregate in owner custody
 
-After all three GPU jobs have succeeded, hash the three intervention tapes into `held-score-receipts.sha256` with paths relative to the held stage. Prepare an owner-only copy of the exact handoff in a separate location and add its authenticated orientation sheet there. Keep the GPU handoff directory unchanged. The paired stock reference is already hash-bound by each intervention tape. Pin `held_grade.sbatch` and `replay/scripts/replay_inputs/wikisql_held_edge_source/reduce_held_edge.py` in `GRADER.sha256`.
+After all three GPU jobs have succeeded, hash the three intervention tapes into `held-score-receipts.sha256` with paths relative to the held stage. Prepare an owner-only copy of the exact handoff in a separate location and add its authenticated orientation sheet there. Keep the GPU handoff directory unchanged. The paired stock reference is already hash-bound by each intervention tape. Copy the frozen `HELD_PROTOCOL.md` beside `replay/scripts/replay_inputs/wikisql_held_edge_source/reduce_held_edge.py` for the grader’s independent protocol pin. Include that copy, `held_grade.sbatch` and the reducer in `GRADER.sha256`.
 
 ```sh
 sbatch "${HPG_CPU_ARGS[@]}" "$STAGE/held_grade.sbatch" \
