@@ -140,6 +140,12 @@
         <a href="media/wikisql-layer-band-development.png"><img src="media/wikisql-layer-band-development.png" width="2520" height="1080" loading="lazy" alt="Across four groups of layers, only blocks 9 through 16 show positive simultaneous bounds for both removal and retention effects. Stock answers 106 strict swaps, the band cut answers seven, and retention answers 77."></a>
         <figcaption>The intervals resample the 48 development table families and adjust across all eight comparisons. <a href="media/wikisql-layer-band-development.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_LAYER_BAND_DEVELOPMENT.md">Read the development result</a></figcaption>
       </figure>
+      <h3 id="wikisql-held-layer-band">Does the band matter on new tables?</h3>
+      <p>On 48 additional WikiSQL table families, cutting blocks 9–16 dropped the reader from <strong>90 to 8 correct fact swaps out of 144</strong>. The rotated cut kept 102. Keeping those reads and cutting the complement restored 66. Both intervention effects replicated, and the retained reader still trailed stock by 16.7 points.</p>
+      <figure>
+        <a href="media/wikisql-held-layer-band.png"><img src="media/wikisql-held-layer-band.png" width="2265" height="1710" loading="lazy" alt="Development and independent test show similar WikiSQL cuts and partial recovery for blocks 9 through 16. The independent cut loses 1.89 logits and retention gains 1.50 over rotated controls, with positive simultaneous intervals."></a>
+        <figcaption>The band was selected on development and evaluated on separate tables. <a href="media/wikisql-held-layer-band.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_HELD_LAYER_BAND.md">Read the independent replication</a></figcaption>
+      </figure>
 
       <h3 id="learned-maps">Which directions do the learned maps emphasize?</h3>
       <p>Two to five of the 64 available directions carry 90% of the adapter’s squared value-map strength. The score maps spread that share across 11–12 of 16 directions per head. Training changed the value maps while keeping the number of dominant directions the same in each fit. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_RESIDUAL_PATCH.md#geometry-of-the-learned-adapter-maps">Read the checkpoint measurements</a></p>

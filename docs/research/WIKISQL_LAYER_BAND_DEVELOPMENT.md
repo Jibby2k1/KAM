@@ -20,3 +20,5 @@ The native canary and the full three-fit replay authenticated the stock, same-va
 HPG canary `54077970`, three GPU tasks from array `54077971`, and CPU owner job `54079024` completed. The owner graded the 48 already registered development families only after authenticating all three worker outputs. The independent source step qualified a further 48 families with zero exact overlap after rechecking historical and prior-test exclusions. No new Bala GPU reservations were used. [Independent qualification receipt](../../scripts/replay_inputs/wikisql_held_edge_source/qualification-band-confirmation.safe.json)
 
 The original sender includes the first block in every case. A separate development comparison keeps that block intact while varying the evidence and background senders, then estimates the first block's own contribution. [Exact causal-distance matching](ATTENTION_SOURCE_MATCHING.md)
+
+The selected band passed both comparisons on 48 additional publisher-test families. Retention still fell below stock on both registered measures. [Independent band replication](WIKISQL_HELD_LAYER_BAND.md)
