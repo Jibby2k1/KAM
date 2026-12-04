@@ -1,0 +1,14 @@
+# Independent 2Wiki bounds the evidence-rank gain from SiLU
+
+On **148 independent unlinked components**, the SiLU change from update 64 to 256 minus the matched linear change in evidence–null rank is **−0.028 percentage points [−0.067, +0.012]**. The interval includes zero and excludes the registered positive target of **+0.25 points**. The two arms both rank annotated text slightly higher over the four ages. Their actual evidence top-four incidence falls about three points, and the final two-order answer accuracy is identical at **76.35%**. This repeats the distinction between local rank and shortlist entry on an independently assembled source. [Registered protocol and decisions](TWOWIKI_NATIVE_PROTOCOL.md) · [Complete aggregate](2wiki-native-forward.safe.json)
+
+| Scope | Linear rank, 64 → 256 | SiLU rank, 64 → 256 | SiLU change minus linear change, points [95% interval] |
+| --- | ---: | ---: | ---: |
+| 148 unlinked, primary | 50.457% → 50.979% | 50.419% → 50.913% | −0.028 [−0.067, +0.012] |
+| 19 linked, descriptive | 48.757% → 49.074% | 48.707% → 48.876% | −0.148 [−0.276, −0.031] |
+
+The three unlinked fit-level interactions are **−0.129, +0.004 and +0.041 points**. The linked estimate is concentrated in the first fit. The linked denominator and descriptive scope limit any comparison between link strata. Unlinked evidence top-four incidence is **14.020% → 10.994%** for linear and **14.048% → 10.966%** for SiLU. Final strict accuracy is **339/444** for each arm, with a paired interval of **[−1.126, +1.126] points** for the difference. These are two-option evidence recovery presentations. Rank, shortlist entry and both-order correctness measure different parts of the computation. The direct comparison is conditional on three frozen fits and the admitted 2Wiki source. It does not establish whether the highlighted sentence controls the causal readout. [Live ranking invariance and selection proof](RANK_CERTIFICATE.md)
+
+Two owner-side panel builds agree exactly. Three HiPerGator RTX PRO 6000 GPU jobs `54127061`, `54126969` and `54126970` complete on UF-DSI and Joel allocations in **2:29–2:30**. The observer passes the bitwise off/on option comparisons at both widths and all eight snapshots in each fit. Owner CPU grader `54127505` checks 24 native score tapes and **8,016** observed view–snapshot cells before opening grading orientation. The final aggregate SHA-256 is `ae45847fd24f12c396390204a1c257378770b1afe4c8f3425d5dd1f064626229`. The separate execution receipt is `d80ee33e6a0a42edec43393f809130f274a442b4f28b044b91016e332a62228d`. Raw data and per-view metrics remain owner-side on HiPerGator. [Execution receipt](2wiki-native-owner-execution.safe.json)
+
+[GPU and grading implementation](TWOWIKI_NATIVE_IMPLEMENTATION.md) · [Owner panel custody](TWOWIKI_PANEL_CUSTODY.md) · [Course figure](../../../docs/demo/media/twowiki-native-result.pdf)

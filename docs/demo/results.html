@@ -339,6 +339,12 @@
         <a href="media/hotpot-null-calibration.png"><img src="media/hotpot-null-calibration.png" width="2916" height="1092" loading="lazy" alt="Both evidence ranks approach 50 percent while the top-four incidence of evidence and matched null tokens falls. Every uncertainty interval for the SiLU versus linear change overlaps zero."></a>
         <figcaption>Each interval pairs complete question families across three fixed fits. <a href="media/hotpot-null-calibration.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/DEVELOPMENT_NULL_RESULT.md">Read the HotpotQA matched controls</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/TWOWIKI_RENDER_RESULT.md">Read the 2Wiki source audit</a></figcaption>
       </figure>
+      <h3 id="twowiki-independent-evidence">Does the evidence rank improve on independent 2Wiki questions?</h3>
+      <p>For 148 unlinked cases, linear and SiLU both rank the annotated sentence slightly higher with training. Their difference in rank changes is <strong>−0.028 points</strong>, with a 95% interval from −0.067 to +0.012. This excludes the planned +0.25-point gain. Both finish at <strong>76.35%</strong> correct in both option orders.</p>
+      <figure>
+        <a href="media/twowiki-native-result.png"><img src="media/twowiki-native-result.png" width="2640" height="1694" loading="lazy" alt="Both linear and SiLU improve evidence rank while appearing in fewer top-four shortlists. The unlinked change contrast lies close to zero and far below the prespecified gain. Final strict accuracy ties."></a>
+        <figcaption>Linked cases have a separate descriptive interval. <a href="media/twowiki-native-result.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/TWOWIKI_NATIVE_RESULT.md">Read the independent native result</a></figcaption>
+      </figure>
       <div class="lab" id="evidence-rank-lab" role="region" aria-labelledby="evidence-rank-title">
         <h4 id="evidence-rank-title">Can evidence beat the foil and stay outside the shortlist?</h4>
         <p>Raise one evidence score while keeping the foil and four other scores fixed. The evidence beats the foil as soon as its score is positive. It enters the top four only after it passes 1.8 in this example.</p>
@@ -473,6 +479,14 @@
 
       <h3 id="covariance-learning-parameterization">Does learning the matcher’s features help?</h3>
       <p>On another twelve paired runs, training the factors gives an early advantage of <strong>10.32 points</strong> over a retrained readout with frozen features and <strong>4.89 points</strong> over training a direct matrix. All three have access to the same scoring functions. By the last label budget, all score above 98% at the selected learning rate. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_covariance_parameterization/RESULT.md">Read the matched fit and held controls</a></p>
+
+      <h3 id="covariance-matcher-direction">Does the trained matcher win because its score is larger?</h3>
+      <p>Give the frozen matcher the same score-matrix norm as the trained one. The trained matcher still leads by <strong>8.62–9.87 points</strong> across the early budgets at the two tested learning rates. Its lead over the direct matrix shrinks more when their norms are equalized.</p>
+      <figure>
+        <a href="media/clause-norm-direction.png"><img src="media/clause-norm-direction.png" width="2640" height="1562" loading="lazy" alt="Norm borrowing leaves most of the early gap against the frozen dictionary. Against the direct matrix it explains more of the gap at the lower tested learning rate. The lower plots show convergence in angle toward the known teacher direction."></a>
+        <figcaption>All directions come from fixed generated-task checkpoints. <a href="media/clause-norm-direction.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_covariance_parameterization/GAIN_DIRECTION_RESULT.md">Read the magnitude and direction comparison</a></figcaption>
+      </figure>
+      <p>For a text-based follow-up, MAVEN-Arg provides cases where marking a different event in the same article changes which entity the publisher annotated as correct. The training-source audit found 83 eligible groups, 31 of which defeat both local mention heuristics. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/maven_clause_binding/SOURCE_RESULT.md">Read the source audit and witness plan</a></p>
 
       <h3 id="matched-fit-loss">How much of that gain came from fitting faster?</h3>
       <p>The early SiLU gain survives at the same training loss. At the next tested level, matching training loss reduces the gain from <strong>+10.50 to +0.13 points</strong>. With doubled nuisance variation, stronger nonlinear components consistently incur higher held prediction loss at matched fit loss.</p>
