@@ -1,0 +1,7 @@
+# Owner-side source and history replay
+
+The exact registered [T-REx sample](SOURCE_LOCK.json) was acquired without decoding its member. HiPerGator job **54234309** recorded SHA-256 **d38a0d1d6f6d2dbbedd1c99ef2c59e6474cb71641b97e4c8662997c61b53a528** after verifying the publisher MD5 and exact bytes. The earlier job stopped before acquisition because the owner directory inherited a setgid bit. Both the registered archive and the new result directory use mode 0700 for directories and mode 0600 for files.
+
+The census source stage authenticates the package, full archive, all three old code authorities, original Natural Questions manifests, and exact supplemental history. The seal job opens only the authenticated ZIP metadata. The later census requires that independent seal and the same archive and code. The census compares native document identities and previously committed legacy identities before sealing each source component. These are separate fingerprint encodings. Legacy hits inherit the same transitive exclusions as native hits. [Original source-only prospect](PROSPECT.md) · [Historical identity replay](HISTORY_BRIDGE.md)
+
+The archived owner ledger binds supported Natural Questions, HotpotQA and 2Wiki records. Missing author records, remaining named domains, editions and pretraining exposure retain their stated coverage limits. The census makes no triad assignment, human entailment judgment or model call. Fetch only the authenticated source aggregate after completion.

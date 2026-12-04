@@ -14,6 +14,7 @@ from tempfile import NamedTemporaryFile
 from zipfile import BadZipFile, ZipFile
 import zlib
 
+from historical_alias_bridge import BridgeError, load_bridge
 from trex_census import CensusStop, ROLES, STUDY, census, is_digest, load_projection, require
 
 
@@ -272,12 +273,14 @@ def execute(args):
     book = _static_book()
     authority = {"prospect_sha256": PROSPECT_SHA256, "source_lock_sha256": SOURCE_LOCK_SHA256,
                  "code_sha256": {name: sha256((ROOT / name).read_bytes()).hexdigest()
-                                 for name in ("run_trex_census.py", "trex_census.py")}}
+                                 for name in ("run_trex_census.py", "trex_census.py", "historical_alias_bridge.py")}}
     registered = book["admitted_sample"]
     require(args.archive.name == registered["archive_name"], "unexpected_original_archive_basename")
     if args.command == "census":
         sealed = _bound_owner_json(args.seal, args.seal_sha256, 8192)
         history = _histories(args.history)
+        bridge = load_bridge(legacy_code_dir=args.legacy_code_dir, nq_manifest_dir=args.nq_manifests,
+                             ledger_path=args.legacy_history_ledger, ledger_sha256=args.legacy_history_ledger_sha256)
     with owner_file(args.archive, registered["archive_bytes"]) as stream:
         metadata, offset = _authenticate(stream, registered)
         envelope = {**metadata, **authority}
@@ -285,7 +288,7 @@ def execute(args):
             require(sealed == envelope, "source_seal_envelope_drift")
             member, = registered["members"]
             limits = book["limits"]
-            result = census(documents(expanded_chunks(stream, offset, member)), history,
+            result = census(documents(expanded_chunks(stream, offset, member)), history, legacy_bridge=bridge,
                             document_count=member["expected_document_envelopes"],
                             triad_min=limits["minimum_structural_triads"],
                             predicate_min=limits["minimum_predicates_with_eight_triads_each"])
@@ -306,10 +309,14 @@ def main():
     run.add_argument("--seal", type=Path, required=True)
     run.add_argument("--seal-sha256", required=True)
     run.add_argument("--history", action="append", nargs=3, default=[], metavar=("ROLE", "OWNER_JSON", "SHA256"))
+    run.add_argument("--legacy-code-dir", type=Path, required=True)
+    run.add_argument("--nq-manifests", type=Path, required=True)
+    run.add_argument("--legacy-history-ledger", type=Path, required=True)
+    run.add_argument("--legacy-history-ledger-sha256", required=True)
     args = parser.parse_args()
     try:
         print(execute(args), flush=True)
-    except CensusStop as exc:
+    except (CensusStop, BridgeError) as exc:
         raise SystemExit(f"T-REx source audit stopped ({exc})") from None
     except (BadZipFile, OSError, UnicodeError, ValueError, struct.error, zlib.error, RecursionError):
         raise SystemExit("T-REx source audit stopped (authenticated_decode_or_io)") from None

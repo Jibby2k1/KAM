@@ -134,6 +134,19 @@ class TestCensus(unittest.TestCase):
         self.assertEqual(result["candidate_components"], 2)
         self.assertEqual(result["named_history_coverage"]["nq"]["namespaces"]["article_title"]["status"], "partial")
 
+    def test_legacy_hits_withhold_whole_native_component(self):
+        primary = candidate(1)
+        old = invented("Q9", [("Q101", "P36", "Q201", "PayloadQ201")])
+        old["triples"][0]["annotator"] = "NoSubject-Triple-aligner"
+        bridge = SimpleNamespace(
+            match=lambda title, _body, evidence: {("nq", "article_title")} if title == old["title"] and evidence else set(),
+            coverage=lambda: {"opaque_fixture_coverage": True},
+        )
+        result = core.census([primary, old, candidate(2), candidate(3)], {}, legacy_bridge=bridge, document_count=4)
+        self.assertEqual(result["excluded_history_documents"], 2)
+        self.assertEqual(result["direct_history_by_role_and_namespace"]["nq"]["article_title"], 1)
+        self.assertEqual(result["legacy_history_coverage"], {"opaque_fixture_coverage": True})
+
     def test_payload_collision_does_not_make_a_fake_triad(self):
         result = qualification([candidate(1, label="Same answer"), candidate(2, label="SAME ANSWER"), candidate(3)])
         self.assertEqual(result["components_excluded_by_display_collision"], 2)
@@ -182,10 +195,12 @@ class TestCensus(unittest.TestCase):
             out = owner / "census.safe.json"
             book = {"admitted_sample": registered, "limits": {"minimum_structural_triads": 24,
                                                                "minimum_predicates_with_eight_triads_each": 2}}
-            with patch.object(driver, "_static_book", return_value=book):
+            bridge = SimpleNamespace(match=lambda *_: set(), coverage=lambda: {})
+            with patch.object(driver, "_static_book", return_value=book), patch.object(driver, "load_bridge", return_value=bridge):
                 seal_pin = driver.execute(SimpleNamespace(command="seal", archive=archive, output=seal_path))
                 args = SimpleNamespace(command="census", archive=archive, output=out, seal=seal_path,
-                                       seal_sha256="0" * 64, history=[])
+                                       seal_sha256="0" * 64, history=[], legacy_code_dir=owner, nq_manifests=owner,
+                                       legacy_history_ledger=owner / "invented", legacy_history_ledger_sha256="d" * 64)
                 with self.assertRaisesRegex(core.CensusStop, "owner_commitment_mismatch"):
                     driver.execute(args)
                 self.assertFalse(out.exists())

@@ -205,7 +205,8 @@ def _safe_coverage(histories):
             for role in ROLES}
 
 
-def census(documents, histories, *, document_count=10000, triad_min=24, predicate_min=2, per_predicate=8):
+def census(documents, histories, *, legacy_bridge=None, document_count=10000, triad_min=24,
+           predicate_min=2, per_predicate=8):
     """Assemble source closure and count one fixed candidate per unreserved root."""
     require(type(histories) is dict and set(histories) <= set(ROLES), "named_history_roster")
     groups, triple_rows, document_ids, previous = _Components(), [], [], {}
@@ -232,6 +233,7 @@ def census(documents, histories, *, document_count=10000, triad_min=24, predicat
         triple_rows.extend(triples)
         aliases = {("entity_qid", identity_key("entity_qid", identity)),
                    ("article_title", identity_key("article_title", title)), ("body_exact", identity_key("body_exact", text))}
+        explicit_evidence = set()
         for triple in triples:
             # Auxiliary type statements are not provenance links to the carrier
             # of another fact that happens to mention the same payload entity.
@@ -243,10 +245,13 @@ def census(documents, histories, *, document_count=10000, triad_min=24, predicat
                 lo, hi = sentences[triple.sentence]
                 evidence = text[lo:hi]
                 if normalize(evidence):
+                    explicit_evidence.add(evidence)
                     aliases.add(("evidence_sentence_exact", identity_key("evidence_sentence_exact", evidence)))
         for alias in aliases:
             groups.join(ordinal, previous.setdefault(alias, ordinal))
             direct_hits[ordinal].update((role, alias[0]) for role in historical.get(alias, ()))
+        if legacy_bridge is not None:
+            direct_hits[ordinal].update(legacy_bridge.match(title, text, explicit_evidence))
     require(len(document_ids) == document_count, "native_document_count")
 
     root_of = tuple(groups.root(index) for index in range(document_count))
@@ -296,7 +301,8 @@ def census(documents, histories, *, document_count=10000, triad_min=24, predicat
             "source_components": len(set(root_of)), "direct_history_documents": sum(bool(hits) for hits in direct_hits.values()),
             "excluded_history_components": len(exposed), "excluded_history_documents": sum(root in exposed for root in root_of),
             "direct_history_by_role_and_namespace": hits_by_role, "named_history_coverage": coverage,
-            "all_named_identity_projections_marked_complete": complete_history, "first_exclusion_counts": dict(first),
+            "all_named_identity_projections_marked_complete": complete_history,
+            "legacy_history_coverage": legacy_bridge.coverage() if legacy_bridge is not None else None, "first_exclusion_counts": dict(first),
             "overlapping_exclusion_counts": dict(overlapping), "candidate_rows_before_component_selection": complete_rows,
             "candidate_components": len(winners), "components_excluded_by_display_collision": removed_display_collisions,
             "typed_buckets_before_display_filter": len(buckets), "structural_triads_by_predicate": dict(by_predicate),
