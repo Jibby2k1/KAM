@@ -314,6 +314,12 @@
         <a href="media/nq-upstream-stock.png"><img src="media/nq-upstream-stock.png" width="2650" height="1262" loading="lazy" alt="All fitted conditions and untouched Llama are sensitive to evidence removal on Natural Questions. Thirty-one of 52 articles clear the minimum dose, and 11 meet every physical matching condition against a required 24."></a>
         <figcaption>The left panel measures the whole model’s response to a text edit. The right panel shows how often a separate edit of one internal state could be matched. <a href="media/nq-upstream-stock.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_upstream_development/RESULT.md">Read the Natural Questions study</a></figcaption>
       </figure>
+      <h3 id="nq-centered-tangent">Can we keep the direction of a tiny edit?</h3>
+      <p>Take one step along the evidence direction and one back. Repeat along a comparison direction. The four ideal steps have the same length and are perpendicular to the original state. In the model’s low-precision arithmetic, <strong>20 articles</strong> still meet the size and radial checks across all checkpoints. <strong>None</strong> keeps the required directions and midpoints.</p>
+      <figure>
+        <a href="media/nq-centered-tangent.png"><img src="media/nq-centered-tangent.png" width="2950" height="1162" loading="lazy" alt="Independent donor rays can have equal lengths and unequal angles to the intact state. A tangent plane provides four centered equal-length edits in two directions, shown before rounding."></a>
+        <figcaption>This drawing shows the exact geometry before rounding. The realized BF16 steps were checked independently. <a href="media/nq-centered-tangent.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_centered_tangent/RESULT.md">Read the HiPerGator check and Lean proofs</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
