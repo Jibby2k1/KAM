@@ -1447,6 +1447,8 @@ Across those **263** held claim pairs, **frozen E5** gives strict reciprocal ord
 
 On official WikiSQL development, exact agreement of the author SELECT and WHERE annotations with the original SQLite cells qualifies **4,779** projected-answer endpoints across **8,421** questions. The source yields **458 strict / 2 strong** independent components against the **24 / 8** gate. The strong gate misses and model evaluation stays closed. [Source rules and count receipt](../../scripts/replay_inputs/wikisql_structured_source/RESULT.md)
 
+The held SemEval directional source qualifies at most **four Cause–Effect** and **one Component–Whole** opposite-direction pairs against **12 per relation**. Under the conservative transitive source rule, **2,599/2,717** official test rows connect to training through normalized spans or text. This closes the matched crossed-role study at source qualification. [Exact capacity, source scope and replay](../../scripts/replay_inputs/semeval_crossed_role_capacity/RESULT.md)
+
 
 ### Ordered field assignment on held Cartesian banks
 

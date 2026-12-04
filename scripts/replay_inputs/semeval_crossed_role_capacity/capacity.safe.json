@@ -1,0 +1,139 @@
+{
+  "all_rows_near_multiset_crosscheck_exact": true,
+  "archive_bytes": 1964087,
+  "archive_sha256": "3bfd3ed634d844c9f95d1e4a1bb042b1c6d498ed7b4182dcadecde9bb95a8e71",
+  "branch": "close_source_below_12_per_type",
+  "coalesced_components": 585,
+  "code_sha256": {
+    "crossed_capacity.py": "198568a35b5d8d36572a1c5abc11b2ceba0f64f824d6bd32d49a9d5085fcb4f9",
+    "legacy/capacity.py": "83b26956f0cfea880b2866378fc53059c112452b54b3fc88c238b52595cd71b5"
+  },
+  "directed_labels_stripped_to_official_undirected_key_exact": true,
+  "directed_tagged_text_and_official_ids_exact": true,
+  "encoder_pretraining_overlap_known": false,
+  "families": {
+    "Cause-Effect": {
+      "attrition": {
+        "connected_to_train": {
+          "components": 6,
+          "rows_by_direction": {
+            "e1,e2": 125,
+            "e2,e1": 185
+          }
+        },
+        "eligible": {
+          "components": 18,
+          "rows_by_direction": {
+            "e1,e2": 9,
+            "e2,e1": 9
+          }
+        },
+        "held_mixed_annotation_direction": {
+          "components": 0,
+          "rows_by_direction": {
+            "e1,e2": 0,
+            "e2,e1": 0
+          }
+        },
+        "held_mixed_relation": {
+          "components": 0,
+          "rows_by_direction": {
+            "e1,e2": 0,
+            "e2,e1": 0
+          }
+        }
+      },
+      "eligible_components_by_direction": {
+        "e1,e2": 9,
+        "e2,e1": 9
+      },
+      "exact_maximum_pairs": 4,
+      "independent_vertex_cover_bound": 4,
+      "matchable_component_edges": 17,
+      "test_rows_by_direction": {
+        "e1,e2": 134,
+        "e2,e1": 194
+      }
+    },
+    "Component-Whole": {
+      "attrition": {
+        "connected_to_train": {
+          "components": 7,
+          "rows_by_direction": {
+            "e1,e2": 161,
+            "e2,e1": 144
+          }
+        },
+        "eligible": {
+          "components": 6,
+          "rows_by_direction": {
+            "e1,e2": 1,
+            "e2,e1": 5
+          }
+        },
+        "held_mixed_annotation_direction": {
+          "components": 0,
+          "rows_by_direction": {
+            "e1,e2": 0,
+            "e2,e1": 0
+          }
+        },
+        "held_mixed_relation": {
+          "components": 1,
+          "rows_by_direction": {
+            "e1,e2": 0,
+            "e2,e1": 1
+          }
+        }
+      },
+      "eligible_components_by_direction": {
+        "e1,e2": 1,
+        "e2,e1": 5
+      },
+      "exact_maximum_pairs": 1,
+      "independent_vertex_cover_bound": 1,
+      "matchable_component_edges": 2,
+      "test_rows_by_direction": {
+        "e1,e2": 162,
+        "e2,e1": 150
+      }
+    }
+  },
+  "group_join_counts": {
+    "endpoint": 13830,
+    "full": 44,
+    "masked": 18,
+    "masked_near": 23
+  },
+  "largest_component_rows": 9987,
+  "model_scored": false,
+  "networkx_version": "3.6.1",
+  "non_target_held_bridge_rows": 2077,
+  "non_target_train_bridge_rows": 6056,
+  "old_capacity_sha256": "3676bb5d8c8591c27317f1571fab4b5ccd77cb415460b75456ee8576b2c8f6df",
+  "old_roster_commitment_sha256": "491ccf8b23f28f6f687e86c349294888b440274ab51265d32ed570181d2e38f3",
+  "old_roster_reserved_rows": 96,
+  "original_document_ids_available": false,
+  "protocol_sha256": "69f31a127e638f6fbc29121e27ab50263de4db97b4689f78bebaf7cf843bb513",
+  "receipt_only_project_overlap": {
+    "fewrel_exact_rows_joined": false,
+    "fewrel_role_transfer_commitment_sha256": "336b5a9c81e21d47dd402732e9a6cafe4f00453a3e04f1ea99768c4e06d793bf",
+    "note": "Published FewRel file-level commitments have no row projection in this census. Resolve any authorized project projections before a new model comparison."
+  },
+  "reserved_legacy_train_rows": 891,
+  "same_relation_opposite_direction_components_excluded": true,
+  "scope": "official-source capacity before semantic review or model work",
+  "semantic_review_performed": false,
+  "source_member_sha256": {
+    "SemEval2010_task8_all_data/SemEval2010_task8_testing/TEST_FILE.txt": "2f3cba5056d40a1dcecadd6eb2db0a809a85da1e916d07690695dde98bc92da8",
+    "SemEval2010_task8_all_data/SemEval2010_task8_testing_keys/TEST_FILE_FULL.TXT": "9ec7a35d5582b4da0fb72aa55a6121bc414ade573459e1dcf68bf189f8c18ae8",
+    "SemEval2010_task8_all_data/SemEval2010_task8_testing_keys/TEST_FILE_KEY.TXT": "c12e14456604480b2bcfe7f7a4b5806c14177b1dec0bcabb77e0d1baeab92169",
+    "SemEval2010_task8_all_data/SemEval2010_task8_training/TRAIN_FILE.TXT": "c22fee88957d245a4b1650c6743eb8c594dcdeffc6a2aa1fa6cced059eebf0e3"
+  },
+  "study": "kam-semeval-crossed-role-capacity-v1",
+  "test_rows": 2717,
+  "train_rows": 8000,
+  "train_test_components": 41,
+  "train_test_connected_held_rows": 2599,
+  "witness_sha256": "8603277e5932659f7f3ac996e3f66b5142dfd0027b78e364503c23f426f8068b"
+}
