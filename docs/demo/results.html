@@ -365,6 +365,12 @@
         <a href="media/nq-crossed-source-components.png"><img src="media/nq-crossed-source-components.png" width="2295" height="2460" loading="lazy" alt="The incoming residual has positive witness transport and specificity in three fits. The local adapter averages near zero with wide simultaneous intervals. Median witness displacement is 10.43 for the residual and 0.459 for the adapter."></a>
         <figcaption>Both components are crossed at the same rows in the same 96 articles. The residual can already include earlier adapter writes. <a href="media/nq-crossed-source-components.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_source_span_component/RESULT.md">Read the fixed-host controls and uncertainty</a></figcaption>
       </figure>
+      <h3 id="nq-equal-dose-development">What happens when both source edits are the same size?</h3>
+      <p>Across 16 Natural Questions development articles, the larger matched dose puts the late SiLU adapter <strong>−0.0053 [−0.0138, +0.0019]</strong> nats per answer token relative to linear on evidence specificity. The residual shows small positive effects in both late models. The larger matched target is 56–73 times smaller than the median full residual move across the three fits.</p>
+      <figure>
+        <a href="media/nq-matched-dose-development.png"><img src="media/nq-matched-dose-development.png" width="2106" height="855" loading="lazy" alt="Matched edit targets lie between 0.07 and 0.19 RMS versus about 10.5 for the full residual. At the high dose the late SiLU versus linear adapter interval crosses zero."></a>
+        <figcaption>Specificity subtracts the change caused by an equal-width editorial passage. These are finite edits on development articles. The intervals are pointwise at 95%. <a href="media/nq-matched-dose-development.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_matched_dose_behavior_development/RESULT.md">Read the full comparison</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
