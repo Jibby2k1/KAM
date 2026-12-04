@@ -815,6 +815,13 @@
         <span>55% × 1 + 45% × 0 = <strong>0.55</strong></span>
       </div>
       <p>This two-passage example explains why weights matter. In the checked four-key example, the radial score preserves the entire ranking while reaching a read that no dot query on those same keys can reach. A better answer still depends on whether later layers use that difference to support the right prediction. <a href="radial.html#functional-reach">Four-key derivation and interactive examples</a></p>
+      <h3 id="centered-linear-mass-tilt">Can we choose exactly how much the read changes?</h3>
+      <p>With a fixed evidence bank, start from the model’s attention weights and a feature of each item. Subtract the feature’s current weighted mean, then multiply each weight by one plus the centered feature times a dose. As long as every multiplier stays positive, the new weights add to one. Adding the logarithm of each multiplier to its score makes softmax give exactly those weights.</p>
+      <p>The change in the read equals the dose times the weighted covariance between the feature and the values. The two extreme feature values determine how much score range the edit needs. With only two feature values, an affine score edit can already reproduce those two score shifts.</p>
+      <figure>
+        <a href="media/centered-linear-mass-tilt.png"><img src="media/centered-linear-mass-tilt.png" width="1953" height="882" loading="lazy" alt="Three items shift their weights toward the largest feature value at dose one half. The mean readout rises linearly with dose, up to the boundary where the smallest item loses all its weight."></a>
+        <figcaption>In this worked example the weighted mean rises from 1.25 to 1.844 at dose 0.5. The model calculation ends at the fixed-bank readout. <a href="media/centered-linear-mass-tilt.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/centered_linear_mass_tilt/formal/README.md">Derivation and Lean verification</a></figcaption>
+      </figure>
     </section>
 
     <section id="takeaway" aria-labelledby="takeaway-title">
