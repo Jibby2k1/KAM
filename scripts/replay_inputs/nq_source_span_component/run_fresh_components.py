@@ -310,10 +310,9 @@ def native_model(args, context, state):
     try:
         stack.modules.eval()
         require(fingerprint(stack.modules.state_dict()) == fits.fits[arm]["identity"]["initial_sha256"], "matched initialization differs")
-        state_dict, pin = weights[arm, age]
-        require(pin == expected, "loaded checkpoint authority differs")
+        state_dict, state_pin = weights[arm, age]
         stack.modules.load_state_dict(state_dict, strict=True)
-        require(fingerprint(stack.modules.state_dict()) == pin, "direct model state words differ from the fit authority")
+        require(fingerprint(stack.modules.state_dict()) == state_pin, "direct model state words differ from the fit authority")
         yield model, stack, mixed_precision
     finally:
         stack.close()

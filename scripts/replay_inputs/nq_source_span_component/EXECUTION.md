@@ -12,6 +12,8 @@ Use a new owner-only code and output directory for a single experiment. Copy fla
 
 Run `fixture_source_components.py`, `fixture_component_case.py`, `fixture_fresh_components.py` and `fixture_component_reducer.py` with `python -B -W error` and the original native and source-span modules on `PYTHONPATH`. The latter three cover the complete 24-forward case, both role barriers and the all-state aggregate, with injected custody and arithmetic failures. The source-bank hook itself verifies the issued BF16 words and unchanged other rows. Native CUDA exactness, the real role gates and the transport effects are established by their corresponding HPG phases.
 
+The engineering retry separately checks the serialized checkpoint file digest against the fit authority and the loaded tensor fingerprint against its computed native state fingerprint. The first array stopped before the case loop by comparing these two distinct quantities. The replacement stage retains the same sealed branch, checkpoints, article roles and experimental logic.
+
 ## Launch after the fresh grade
 
 The batch entry accepts these common arguments, followed by the phase-specific arguments.

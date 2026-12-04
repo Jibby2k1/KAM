@@ -2,6 +2,7 @@
 from copy import deepcopy
 from hashlib import file_digest
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -117,6 +118,70 @@ class Tests(unittest.TestCase):
         self.directory = TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.fixture = Fixture(Path(self.directory.name))
+
+    def test_native_checkpoint_file_commitment_and_tensor_fingerprint_are_independent(self):
+        f = self.fixture
+        seed, arm, age = f.state
+        file_pin = worker.checkpoint(f.context, f.state)
+        tensor_pin = "c" * 64
+        initial_pin = "1" * 64
+        fitted_state = {"adapter_words": tensor_pin}
+        fitted_identity = {"initial_sha256": initial_pin}
+        fits = SimpleNamespace(fits={arm: {"identity": fitted_identity}})
+        file_pins = {arm: {str(age): file_pin}}
+        model = SimpleNamespace(training=False)
+        close_calls = []
+
+        class Stack:
+            def __init__(self, model, seed, arm):
+                self.modules = self
+                self.state = {"initial_words": initial_pin}
+
+            def eval(self):
+                pass
+
+            def state_dict(self):
+                return self.state
+
+            def load_state_dict(self, state, *, strict):
+                assert strict and state is fitted_state
+                self.state = state
+
+            def close(self):
+                close_calls.append(True)
+
+        def fingerprint(state):
+            return next(iter(state.values()))
+
+        banks = {(arm, age): (fitted_state, tensor_pin)}
+        modules = {
+            "run_native_forward": SimpleNamespace(approved_imports=lambda stage: None,
+                                                   native_precision=lambda: native.REFERENCE_PRECISION,
+                                                   read_reference_fits=lambda *args: fits),
+            "kam_adapter_preservation": SimpleNamespace(layers_for=lambda model: native.LAYERS,
+                                                         load_registered_model=lambda root: (model, None)),
+            "kam_live_token_factorial": SimpleNamespace(LiveTokenStack=Stack, fingerprint=fingerprint),
+            "kam_pretrained_adapters": SimpleNamespace(mixed_precision=object()),
+            "run_fit_probe": SimpleNamespace(admit_weights=lambda *args: (banks, file_pins),
+                                              verify_registered_model=lambda *args: (
+                                                  native.MODEL, native.REVISION, native.REFERENCE_PRECISION["gpu"])),
+        }
+        args = SimpleNamespace(stage=f.new, work=f.new, root=f.new)
+        with (patch.dict(sys.modules, modules), patch.object(worker.torch.cuda, "is_available", return_value=True),
+              patch.object(worker.torch.cuda, "device_count", return_value=1)):
+            self.assertNotEqual(file_pin, tensor_pin)
+            with worker.native_model(args, f.context, f.state) as (loaded_model, stack, _):
+                self.assertIs(loaded_model, model)
+                self.assertEqual(fingerprint(stack.modules.state_dict()), tensor_pin)
+            banks[arm, age] = (fitted_state, "d" * 64)
+            with self.assertRaisesRegex(ValueError, "direct model state words differ"):
+                with worker.native_model(args, f.context, f.state):
+                    self.fail("wrong tensor digest reached native evaluation")
+            file_pins[arm][str(age)] = "b" * 64
+            with self.assertRaisesRegex(ValueError, "fitted checkpoint bytes differ"):
+                with worker.native_model(args, f.context, f.state):
+                    self.fail("wrong file digest reached native evaluation")
+        self.assertEqual(close_calls, [True, True])
 
     def test_confirmation_previous_tape_authenticated_before_role_receipt_or_raw(self):
         f = self.fixture
