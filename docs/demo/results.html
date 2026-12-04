@@ -834,6 +834,12 @@
         <a href="media/three-level-log-tilt.png"><img src="media/three-level-log-tilt.png" width="1720" height="943" loading="lazy" alt="The exact logarithm and best affine line disagree at all three feature levels. The line overshoots the two endpoints and undershoots the middle by the same 0.1554 score units."></a>
         <figcaption>The bound is exact for a line on this one feature. Additional key directions can change which score shifts are attainable. <a href="media/three-level-log-tilt.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/centered_linear_mass_tilt/three_level/README.md">Derivation and Lean verification</a></figcaption>
       </figure>
+      <h3 id="three-payload-write-gap">When do different weights carry different information?</h3>
+      <p>Attention reads a weighted average of its values. If all three values lie on one line, different weights can give the same average. Moving the third value off the line makes all three weights recoverable from the average. In the example below, lifting the third value by one unit separates the two reads by exactly 1/32.</p>
+      <figure>
+        <a href="media/three-payload-write-gap.png"><img src="media/three-payload-write-gap.png" width="1953" height="981" loading="lazy" alt="Two distributions read the same point when the three payloads sit in a line. Raising the third payload separates the reads by one thirty-second of the lift distance."></a>
+        <figcaption>The checked bound for three fixed keys combines the score gap with the target weights and the shape of the value triangle. <a href="media/three-payload-write-gap.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/centered_linear_mass_tilt/readout/README.md">Read the conditional write bound</a></figcaption>
+      </figure>
     </section>
 
     <section id="takeaway" aria-labelledby="takeaway-title">
