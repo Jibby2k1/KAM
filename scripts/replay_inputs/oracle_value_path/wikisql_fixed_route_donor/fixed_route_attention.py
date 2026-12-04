@@ -157,8 +157,10 @@ def flatten_attention(words):
     return words.reshape(*words.shape[:2], -1).contiguous()
 
 
-def attention_type(parent, *, head_layout=HEAD_LAYOUT, layers=LAYERS):
-    """Wrap the existing Flash registry hook without changing its native call or shape."""
+def attention_type(parent, *, head_layout=HEAD_LAYOUT, layers=LAYERS, directional_control=directional_sham):
+    """Wrap native Flash, with an optional post-projection directional control."""
+    if not callable(directional_control):
+        raise TypeError("the directional control must be callable")
     selected = set(layers)
     if not selected or tuple(sorted(selected)) != tuple(layers):
         raise ValueError("expected ordered unique donor layers")
@@ -322,7 +324,7 @@ def attention_type(parent, *, head_layout=HEAD_LAYOUT, layers=LAYERS):
 
             donor = project(pending.donor)
             if self._mode == SHAM:
-                edit, counts = directional_sham(base, donor, layer=layer, receiver=receiver)
+                edit, counts = directional_control(base, donor, layer=layer, receiver=receiver)
                 audit |= counts
             else:
                 if not bool(torch.isfinite(base).all() and torch.isfinite(donor).all()):
