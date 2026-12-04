@@ -68,6 +68,8 @@ In three routed checkpoints, retaining the stock top four supports on WikiText r
 
 On the independent Llama head, the paired residual NLL gain is **−0.003366 [−0.007310,+0.000602]** over affine and **+0.000228 [−0.000954,+0.001423]** over stock. The unit is nats per answer token with equal question weights. Both 97.5% upper bounds fall below the registered **+0.01** practical gain criterion. The residual has 0.000252 nats less movement cost than affine and 0.003617 nats less target correction, yielding the net loss in gain. The three paired fits resample the source documents of one frozen head. The scaling gate fails. [Sealed choices and held results](../../scripts/replay_inputs/llama_score_geometry_commission/held_fit/RESULT.md)
 
+The separate ROPES full-reader comparison uses all 974 published author contrast pairs. The earlier development gain of **+8.23** exact-match points becomes **+1.16 [−1.64,+3.87]** on the originals in this set and **+1.10 [−0.90,+3.11]** on the edits. The observed KAM–dot difference changes by **−0.07 points** after editing. The edited result misses the registered +5-point superiority gate. The contrast set includes 820 pairs connected to prior project sources. [Scores, controls and source scope](../../scripts/replay_inputs/ropes_authored_context_contrast/STANDARD_RESULT.md)
+
 ## Formal and empirical boundaries
 
 - The observed limitation is relative to prepared keys, declared masks, values and budget. Changing the key table can restore write capacity. [Free-key value-span result](../../scripts/replay_inputs/value_span_moment/README.md)

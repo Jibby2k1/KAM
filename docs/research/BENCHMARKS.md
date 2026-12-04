@@ -1,6 +1,6 @@
 # KAM benchmark scorecard
 
-December 3, 2026 · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+December 4, 2026 · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
@@ -20,6 +20,9 @@ KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit
 | [DROP scalar subset](../../scripts/replay_inputs/drop_scalar_benchmark/README.md#published-scores) | Raw-continuation official EM / F1 ↑ | 0.00% / 7.34 | 0.26% / 9.21 | 0.26% / 10.62 | 256 |
 | [DROP number-only fresh](../../scripts/replay_inputs/drop_format_prompt_budget/README.md) | Number-only official EM / F1 ↑ | 49.22% / 58.52 | 48.70% / 59.22 | 47.92% / 57.27 | 128 |
 | [ROPES official development](../../scripts/replay_inputs/ropes_standard_development/README.md) | Author EM / word F1 ↑ | 34.95% / 49.22 | 54.78% / 66.45 | 46.54% / 59.19 | 1,688 |
+| [ROPES author contrasts, original](#ropes-author-contrast-pairs) | Author EM / word F1 ↑ | 15.30% / 34.37 | 21.42% / 39.58 | 20.26% / 38.96 | 974 |
+| [ROPES author contrasts, edited](#ropes-author-contrast-pairs) | Author EM / word F1 ↑ | 12.32% / 26.49 | 16.19% / 29.96 | 15.09% / 29.26 | 974 |
+| [ROPES author contrasts, both versions](#ropes-author-contrast-pairs) | Both exactly correct ↑ | 3.80% | 6.67% | 6.33% | 974 pairs |
 | [QuaRTz official development](../../scripts/replay_inputs/quartz_matched_development/README.md) | Author choice accuracy, supplied rule ↑ | 82.03% | 79.95% | 75.78% | 384 |
 | [WikiText-103](WIKITEXT_FULL_PERPLEXITY.md#full-publisher-test-results) | 8K token perplexity ↓ | 7.201 | 6.569 | 6.491 | 289,075 |
 | [WikiText-103, article resets](WIKITEXT_PERPLEXITY_GEOMETRY.md#matched-8k-results) | 8K token perplexity ↓ | 7.289 | 6.671 | 6.523 | 289,014 |
@@ -51,7 +54,11 @@ The GSM8K marked score is sensitive to the answer format. On the same 128 fresh 
 
 ### Native ROPES short answers
 
-Across all **1,688** original author development questions, KAM exceeds dot by **+8.23 [0.44, 16.43] EM points** and **+7.27 [0.30, 13.94] word F1 points**. The paired 95% intervals resample 51 complete source components and the three checkpoint pairs. The smallest paired seed gain is **+0.24 EM / +0.56 F1** points. The 447-question exact-source-clean cohort is descriptive. Use the full development result as the ordinary benchmark. The official test stayed closed. [Metrics and reproducibility](../../scripts/replay_inputs/ropes_standard_development/README.md)
+Across all **1,688** original author development questions, KAM exceeds dot by **+8.23 [0.44, 16.43] EM points** and **+7.27 [0.30, 13.94] word F1 points**. The paired 95% intervals resample 51 complete source components and the three checkpoint pairs. The smallest paired seed gain is **+0.24 EM / +0.56 F1** points. The 447-question exact-source-clean cohort is descriptive. This benchmark used the complete development split. [Metrics and reproducibility](../../scripts/replay_inputs/ropes_standard_development/README.md)
+
+### ROPES author contrast pairs
+
+On **974 publisher-selected pairs** with both original and edited prompts, the same frozen adapters give an edited EM gain of **+1.10 [−0.90, +3.11] points**. The corresponding original gain is **+1.16 [−1.64, +3.87]**. The KAM–dot gap changes by **−0.07 [−2.05, +2.00]** after the edits. The estimated retention passes the predefined −5-point bound, while the edited result misses the +5-point superiority criterion and is positive in two of three fits. The both-correct gap is **+0.34 [−1.04, +1.64]** points. The full-set comparison includes 820 pairs linked to exact project history. The remaining 154 give **−0.87 points** of edited EM descriptively. [Full paired scores and source scope](../../scripts/replay_inputs/ropes_authored_context_contrast/STANDARD_RESULT.md) · [Course figure](https://www.raulv.dev/KAM/evidence.html#ropes-author-contrasts)
 
 ### ROPES field visibility
 

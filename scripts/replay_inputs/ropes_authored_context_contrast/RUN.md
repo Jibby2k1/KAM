@@ -24,3 +24,11 @@ sbatch --partition=hpg-default --account=uf-dsi --qos=uf-dsi --cpus-per-task=1 -
   "$STAGE/grade_standard_contrast.sbatch" "$STAGE" "$ARRAY" joel.harley grade \
   "$OUTPUT_MANIFEST_SHA" "$SOURCE_RECEIPT_SHA"
 ```
+
+Render the published figure from the aggregate receipt and its digest. [Result and reader receipts](STANDARD_RESULT.md)
+
+```sh
+python -B plot_standard_contrast.py --receipt ropes-standard-contrast.safe.json \
+  --receipt-sha256 235bfe3d868492bf5c551824505dd83c43d856c12f5f617b00fd27b04656ced9 \
+  --output ropes-author-contrast
+```
