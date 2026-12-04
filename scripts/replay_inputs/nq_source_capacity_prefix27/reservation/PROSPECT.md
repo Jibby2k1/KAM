@@ -1,0 +1,13 @@
+# Reserve Natural Questions families for one independent write comparison
+
+Reserve a single role of 48 shorter and 48 longer annotated Natural Questions components from the verified prefix-27 publisher training source. This is a source-only role. A separate preregistration must choose the single ordinary-input or controlled-write comparison that uses it. Do not use this role to select a learned write direction, decide a training schedule, tune the study's thresholds or make an already scored engineering experiment confirmatory. [Exact previous source census](../RESULT.md)
+
+## Frozen membership decision
+
+Reuse the exact 27 immutable publisher members, original compressed byte ceiling and exact recorded tokenizer. No download, official development shard, unrestricted external query or alternate text projector enters this run. Replay the original full prefix-27 safe receipt and final prefix-24 subtree byte for byte. Authenticate both exact consumed roles and keep every enlarged connected component touching either role reserved in full. Indirect bridges, including ineligible rows, count. Use the existing one eligible representative per expanded component across both width bands, under the original source geometry.
+
+Before processing publisher rows, fix the new independent role domain, the rank expression in the source and a protected 32-byte HMAC key. Use canonical hashes of expanded component identity and the prospectively fixed rank domain for ordering. The owner key pseudonymizes the selected components and does not affect the ranking. Check the old capacities of 67 shorter and 96 longer, and require at least 48 per band. Select the first 48 qualified independent components in each band or stop. This leaves 19 shorter and 48 longer capacity candidates under the original geometry. All selected components stay reserved even if a later model or intervention cannot score them. No replacement, post-score filtering or alternative membership is authorized.
+
+## Result boundary
+
+The source projector internally reconstructs annotation-derived geometry to reproduce the original source census. Do not persist raw source or rendered data. The protected role stores opaque HMAC case and component commitments, each reference's publisher member and one-based row ordinal, width band and geometry digest. Public results contain only exact source and role hashes, the registered counts, known scope and Boolean release restrictions. The materialization, native write eligibility, scoring and grading steps remain closed. A new source or technical gate can keep this role unused. The registered role overlap scope applies to known project histories and does not establish absence from general model training. [Reconstruction and custody](EXECUTION.md)
