@@ -1,0 +1,35 @@
+{
+  "protocol": "kam-noaa-ghcnd-precipitation-binding-source-v1",
+  "archive": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/",
+  "data_doi": "10.7289/V5D21VHZ",
+  "methods_doi": "10.1175/JTECH-D-11-00103.1",
+  "pilot_id": "noaa-domestic-wban-2025-original20",
+  "pilot_year": 2025,
+  "pilot_station_ids": [
+    "USW00014739", "USW00094728", "USW00013743", "USW00013874", "USW00012839",
+    "USW00014922", "USW00094846", "USW00013960", "USW00023183", "USW00023062",
+    "USW00024233", "USW00024229", "USW00023234", "USW00023174", "USW00022521",
+    "USW00026451", "USW00093814", "USW00013904", "USW00012960", "USW00014839"
+  ],
+  "fetch_workers": 3,
+  "connection_timeout_seconds": 20,
+  "station_bytes_maximum": 8388608,
+  "registry_bytes_maximum": 16777216,
+  "source_document_bytes_maximum": 131072,
+  "min_days_between_dates": 14,
+  "facility_family_radius_km": 75,
+  "source_codes": ["W", "1", "7"],
+  "zero_raw_tenths_mm": 0,
+  "wet_raw_tenths_mm_at_least": 10,
+  "salt": "kam-noaa-source-only-2025-pilot-v1",
+  "future_role_plan": {
+    "development_dates_inclusive": ["2025-01-01", "2025-12-31"],
+    "independent_dates_inclusive": ["2026-03-01", "2026-10-31"],
+    "development_maximum_longitude": -94,
+    "independent_minimum_longitude": -84,
+    "independent_maximum_longitude": -66,
+    "exclude_pilot_station_families": true,
+    "separate_filler_families_before_reading_values": true,
+    "independent_role_opened": false
+  }
+}
