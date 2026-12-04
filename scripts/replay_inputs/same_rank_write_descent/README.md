@@ -9,3 +9,5 @@ Use a Python environment with PyTorch and Transformers. From the repository root
     PYTHONPATH=scripts:. python -BWerror scripts/replay_inputs/same_rank_write_descent/fixture_same_rank_core.py --public-adapter
 
 The deployed BF16 computation, ordinary reader behavior and cross-family training effect require independently registered tests. [Current matched frozen-reader directions](../nq_value_direction/PROSPECT.md)
+
+The first-order decrease on another family equals the training step size times the inner product of the two projected gradients. A separate checked bound describes how much the projected gradient can shift before local transfer ceases to be guaranteed. The generated study also decomposes the measured change in held error into alignment with the stock residual and the energy of the learned correction. [Transfer proof and exact decomposition](transfer/VERIFICATION.md)
