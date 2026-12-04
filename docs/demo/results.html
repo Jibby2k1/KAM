@@ -113,6 +113,13 @@
       </figure>
       <p>Before the options appear, the best same-position state swap moved the answer margin by about <strong>0.011 logits</strong> above its matched control. The fact edit still moved the hidden states. Under protected attention, the movement was larger and pointed in a different direction from Flash. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_PREOPTION_PATCH.md">See the three-depth activation geometry and controls</a></p>
 
+      <h3 id="direct-evidence-reads">What happens when we cut direct reads from the table?</h3>
+      <p>We removed the table evidence’s direct contribution to the answer suffix in every layer. Full Flash fell from <strong>106 to 5 correct fact swaps out of 144</strong>. The rotated control kept 101 correct. The protected reader stayed at 86 correct when given the Flash contribution. The Flash removal test passed its development criterion and moves to independent table families. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_EDGE_BUNDLE.md">Read the matched controls and the attention-mass proof</a></p>
+      <figure>
+        <a href="media/wikisql-edge-bundle.png"><img src="media/wikisql-edge-bundle.png" width="1870" height="1210" loading="lazy" alt="Removal of direct Flash evidence reads reduces the correct-answer margin by 1.755 logits compared with a rotated edit. Protected restoration gains 0.133 logits with an interval spanning zero."></a>
+        <figcaption>The compared edits propagate through the same reader after each intervention. <a href="media/wikisql-edge-bundle.pdf">Download the figure</a></figcaption>
+      </figure>
+
       <h3 id="learned-maps">Which directions do the learned maps emphasize?</h3>
       <p>Two to five of the 64 available directions carry 90% of the adapter’s squared value-map strength. The score maps spread that share across 11–12 of 16 directions per head. Training changed the value maps while keeping the number of dominant directions the same in each fit. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_RESIDUAL_PATCH.md#geometry-of-the-learned-adapter-maps">Read the checkpoint measurements</a></p>
       <figure>
@@ -135,11 +142,23 @@
       </figure>
       <p>Removing the nonlinear query component at one layer changed HotpotQA retrieval by less than one point at both tested training ages. A second edit of nearly the same size moved the query in a different direction after rounding, especially in the earlier checkpoint. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_TOKEN_EVEN_INTERVENTION.md">Read the intervention and dose checks</a></p>
 
+      <h3 id="native-shortlist-geometry">Did the query pick different tokens?</h3>
+      <p>Removing the nonlinear part replaced one key in <strong>1.13% of final-query shortlists</strong> early in training and <strong>1.71%</strong> later. The score changes grew 3.69-fold. At this site, most of that movement occurred without changing which four keys were retained. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LIVE_TOKEN_EVEN_ROUTE.md">Read the exact native shortlist comparison</a></p>
+      <figure>
+        <a href="media/live-token-even-route.png"><img src="media/live-token-even-route.png" width="2112" height="1078" loading="lazy" alt="Final-query top-four membership changed on roughly one to two percent of presentations pooled across heads. The plot shows each head and linked versus unlinked distractor questions at two saved ages."></a>
+        <figcaption>The vertical marks span three fixed fits. <a href="media/live-token-even-route.pdf">Download the figure</a></figcaption>
+      </figure>
+
       <h3 id="learning-to-bind">When does the query have to learn an interaction?</h3>
       <p>In this generated test, the correct choice depends on multiplying two factors. When both factors reach the query, the nonlinear heads learn to combine them and the quadratic head learns faster than SiLU. Splitting the factors between the query and key lets the dot product combine them directly. All three heads then reach full held accuracy.</p>
       <figure>
         <a href="media/query-curvature-learning-trajectories.png"><img src="media/query-curvature-learning-trajectories.png" width="2112" height="1210" loading="lazy" alt="Two panels show complete-quartet accuracy over training on generated held cue combinations. With both factors in the query, quadratic rises sooner than SiLU and affine stays at zero. With one factor in the key, all three curves approach 100 percent."></a>
         <figcaption>The plot uses six matched starts and unseen combinations of factor magnitudes. <a href="media/query-curvature-learning-trajectories.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/README.md">Read the learning curves and Lean proof</a></figcaption>
+      </figure>
+      <p>At the trained SiLU weights, the measured interaction was about <strong>37% as strong</strong> as when the same weights used a quadratic activation. The two factors still interacted in the intended direction on the fitted examples. The plot traces that difference across training and shows when a single SiLU unit can reverse direction under a large nuisance shift.</p>
+      <figure>
+        <a href="media/query-shift-curvature.png"><img src="media/query-shift-curvature.png" width="2088" height="792" loading="lazy" alt="A heat map shows the sign threshold for the finite SiLU interaction. Learning curves show the fit unit and head interactions weakening relative to the quadratic reference through 256 updates."></a>
+        <figcaption>This checkpoint replay measures the interaction at fixed weights. <a href="media/query-shift-curvature.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/SHIFT_CURVATURE.md">Read the four-corner derivation</a></figcaption>
       </figure>
     </section>
 

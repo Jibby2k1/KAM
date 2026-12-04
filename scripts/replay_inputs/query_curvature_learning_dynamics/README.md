@@ -23,6 +23,8 @@ The exact construction uses four hidden rows and supplies a witness for the quad
 
 Lean also verifies the mixed contrast of the entire quadratic readout. With output weights $b_j$ and inward factor weights $w_{qj},w_{kj}$, the centered four-view score contrast is exactly $uv\sum_j b_j w_{qj}w_{kj}$. A nuisance offset shared across the quartet cancels from this contrast. The proof covers the mixed contrast, the shared odd map, the affine impossibility, and the split dot witness. Lean 4.23.0 compiled all eight statements with warnings treated as errors and the available Mathlib cache. [Proof](QueryCurvature.lean) · [Axiom audit](lean-audit.txt)
 
+A follow-up replays the fixed SiLU weights through the same quadratic activation. It derives how a single unit’s finite contrast depends on the nuisance shift and measures how much of the quadratic contrast the SiLU checkpoints preserve. [Four-corner derivation and replay](SHIFT_CURVATURE.md)
+
 Run the exact generated comparison with Python 3.11, NumPy 2.4.6, PyTorch 2.10.0 and a fresh checkpoint directory. The result retains the full paired curves and all 504 checkpoint digests.
 
 ```sh

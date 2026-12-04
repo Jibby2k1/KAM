@@ -1,0 +1,95 @@
+{
+  "bf16_reference": "analytic float64 with the same BF16-rounded input operands",
+  "cpu_backend": "PyTorch math SDPA with GQA and fixed explicit causal masks",
+  "key_value_shape": [
+    2,
+    8,
+    48,
+    128
+  ],
+  "mass_probe_channels": [
+    "sender",
+    "complement"
+  ],
+  "measurements": {
+    "bfloat16": {
+      "complete_factorial_rows": 2367,
+      "max_abs_conditional_mean_error": 0.02035984848484862,
+      "max_abs_factorial_cell_error": {
+        "00": 0.012064037442233388,
+        "01": 0.01511251160230076,
+        "10": 0.012064037442233388,
+        "11": 0.012064037442233388
+      },
+      "max_abs_factorial_interaction_error": 0.0046839450390241955,
+      "max_abs_interaction_vs_product_identity": 4.649058915617843e-16,
+      "max_abs_mass_error": 0.0019523026055567883,
+      "max_abs_mass_error_full_causal": 0.0019532253681917577,
+      "max_abs_mass_sum_error_on_protected_nonempty_rows": 0.001953125,
+      "max_abs_protected_stock_reconstruction_error": 0.0169468663674035,
+      "max_abs_reference_interaction": 1.7177769107657368,
+      "supported_rows": {
+        "full_causal": {
+          "all_keys_invisible": 0,
+          "complement_zero": 64,
+          "sender_zero": 0
+        },
+        "protected": {
+          "all_keys_invisible": 1,
+          "complement_zero": 353,
+          "sender_zero": 353
+        }
+      },
+      "unchanged_causal_mask_rows": 1712
+    },
+    "float64": {
+      "complete_factorial_rows": 2367,
+      "max_abs_conditional_mean_error": 3.6637359812630166e-15,
+      "max_abs_factorial_cell_error": {
+        "00": 3.552713678800501e-15,
+        "01": 3.552713678800501e-15,
+        "10": 3.552713678800501e-15,
+        "11": 3.552713678800501e-15
+      },
+      "max_abs_factorial_interaction_error": 3.3306690738754696e-15,
+      "max_abs_interaction_vs_product_identity": 4.748993105964544e-16,
+      "max_abs_mass_error": 7.771561172376096e-16,
+      "max_abs_mass_error_full_causal": 7.771561172376096e-16,
+      "max_abs_mass_sum_error_on_protected_nonempty_rows": 6.661338147750939e-16,
+      "max_abs_protected_stock_reconstruction_error": 8.881784197001252e-16,
+      "max_abs_reference_interaction": 1.7181503863832646,
+      "supported_rows": {
+        "full_causal": {
+          "all_keys_invisible": 0,
+          "complement_zero": 64,
+          "sender_zero": 0
+        },
+        "protected": {
+          "all_keys_invisible": 1,
+          "complement_zero": 353,
+          "sender_zero": 353
+        }
+      },
+      "unchanged_causal_mask_rows": 1712
+    }
+  },
+  "native_gpu_or_model_run": false,
+  "query_shape": [
+    2,
+    32,
+    48,
+    128
+  ],
+  "seed": 731201,
+  "sender_positions": [
+    0,
+    5,
+    6,
+    11,
+    19
+  ],
+  "study": "kam-wikisql-edge-factorial-cpu-fixture-v1",
+  "threads": 1,
+  "torch_version": "2.10.0",
+  "total_query_head_rows": 3072
+}

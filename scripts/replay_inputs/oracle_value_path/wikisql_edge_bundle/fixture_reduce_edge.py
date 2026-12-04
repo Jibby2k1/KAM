@@ -26,12 +26,13 @@ def raw_margins(gold, labels):
 
 
 def arm_audit(arm):
+    changed_heads = [[32, 16] * 10, [0, 1] * 10]
     if arm.endswith("_sham"):
-        return {"selected_rows": 20, "changed_rows": [20, 20], "raw_l2": [1., 1.], "issued_l2": [1., 1.02],
+        return {"selected_rows": 20, "changed_rows": changed_heads, "raw_l2": [1., 1.], "issued_l2": [1., 1.02],
                 "within_one_percent_raw_norm": [True, False], "within_one_percent_result_norm": [True, False],
                 "result_norm_compatible_in_real_geometry": [True, True], "cosine_to_flash_delta": [0., None],
                 "donor_result_norm": [2., 2.], "sham_result_norm": [2., 2.04]}
-    return {"selected_rows": 20, "changed_rows": [20, 20], "raw_l2": [1.2, 2.], "issued_l2": [1.2, 2.],
+    return {"selected_rows": 20, "changed_rows": changed_heads, "raw_l2": [1.2, 2.], "issued_l2": [1.2, 2.],
             "within_one_percent_raw_norm": [True, True]}
 
 
@@ -85,14 +86,19 @@ def main():
     assert "private-label" not in json.dumps(result) and "private-family" not in json.dumps(result)
     assert all(math.isfinite(value) for value in (half, audit["by_layer"]["0"]["local_issued_to_target_ratio"]["median"]))
 
-    invalid = deepcopy(inputs)
-    invalid[0]["records"][0]["worlds"]["factual"]["audit"]["flash_sham"][0]["within_one_percent_raw_norm"] = [True, True]
-    try:
-        reducer.summarize(invalid, hashes, labels, IDENTITY, BOUNDARY)
-    except ValueError as error:
-        assert "displacement norm flags" in str(error)
-    else:
-        raise AssertionError("the reducer accepted a falsified norm flag")
+    for field, update, message in (
+        ("within_one_percent_raw_norm", [True, True], "displacement norm flags"),
+        ("changed_rows", [20, 20], "registered receiver extent"),
+        ("changed_rows", [[0] * 20, [1] * 20], "changed-head counts"),
+    ):
+        invalid = deepcopy(inputs)
+        invalid[0]["records"][0]["worlds"]["factual"]["audit"]["flash_sham"][0][field] = update
+        try:
+            reducer.summarize(invalid, hashes, labels, IDENTITY, BOUNDARY)
+        except ValueError as error:
+            assert message in str(error)
+        else:
+            raise AssertionError("the reducer accepted an inconsistent native dose")
     print("Generated matched margins, shared family intervals, exact strict counts and norm audit passed.")
 
 

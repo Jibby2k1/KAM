@@ -39,6 +39,7 @@ DRAWS = 20_000
 BOOTSTRAP_SEED = 738139
 TARGET = .20
 PAIR_COUNT = 2
+QUERY_HEADS = 32
 REFERENCE_HASHES = ("flash_reference_sha256", "protected_reference_sha256", "adapter_sha256")
 
 
@@ -61,12 +62,19 @@ def boolean_pair(values):
 
 
 def dose(row, receivers, sham):
-    require(row["selected_rows"] == receivers and len(row["changed_rows"]) == PAIR_COUNT
-            and all(type(count) is int and 0 <= count <= receivers for count in row["changed_rows"]),
+    # patch_audit was shared with 3D residual edits. On native [B,T,H,D]
+    # attention output, its historical field counts changed heads per row.
+    changed_heads = row["changed_rows"]
+    require(row["selected_rows"] == receivers and len(changed_heads) == PAIR_COUNT
+            and all(type(counts) is list and len(counts) == receivers
+                    and all(type(count) is int and 0 <= count <= QUERY_HEADS for count in counts)
+                    for counts in changed_heads),
             "a native attention dose changed its registered receiver extent")
     raw = numeric_pair(row["raw_l2"])
     issued = numeric_pair(row["issued_l2"])
     require(all(norm >= 0 for norm in (*raw, *issued)), "native displacement norms cannot be negative")
+    require(all((norm > 0) == any(counts) for norm, counts in zip(issued, changed_heads, strict=True)),
+            "represented attention dose disagrees with its changed-head counts")
     within = boolean_pair(row["within_one_percent_raw_norm"])
     require(within == [abs(a - b) <= CONTROL_NORM_RTOL * b for a, b in zip(issued, raw, strict=True)],
             "represented displacement norm flags differ from the recorded BF16 doses")
