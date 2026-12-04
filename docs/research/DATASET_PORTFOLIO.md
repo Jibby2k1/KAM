@@ -108,3 +108,7 @@ The ReCoRD fixed-carrier follow-up finds 132 mechanically eligible development g
 
 
 The second official WikiText-103 raw training shard supplies a distinct byte-model source after global aligned-window duplicate removal. It yields **160,000** training windows and two disjoint **256-article** evaluation panels. The method records the original failed exact-window source separately. [Independent source and generated readiness](../../scripts/replay_inputs/wikitext_key_direction_source/README.md)
+
+### T-REx original sample
+
+The source-only census checks 10,000 publisher articles and 94,168 alignments for exact three-payload relation binding. No candidate reaches the complete structural screen. Twenty alignments survive the pre-history filters, below the 24-triad advance even before accounting for history, distinct objects or shared types. The census produces no reader scores or experimental role. [Source capacity and exclusions](../../scripts/replay_inputs/trex_original_sample_capacity/RESULT.md)
