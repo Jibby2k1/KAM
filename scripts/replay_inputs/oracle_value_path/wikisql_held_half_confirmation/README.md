@@ -4,7 +4,7 @@ The development screen selected 9–12. This test repeats 9–16 alongside the n
 
 The source owner runs `half_confirmation_source.py` with the original archive, tokenizer, historical reservation flags and original inspected-prefix capsule. Supply the positive original nomination, the half screen and the independent parent receipt, a fresh 32-byte owner key and a new output directory. The source program rebuilds the original graph and seals the entire partition. Its output separates worker inputs and exact receiver geometry from owner orientation. [Original qualification argument list and custody](../../wikisql_held_edge_source/README.md) · [Source-only receipt](qualification.safe.json)
 
-In the HPG worker stage, preserve the `replay/scripts/replay_inputs` source layout. Include the worker, source admission code, prospect, first-party population and partition code, and the original three source modules. Pin these with the three public selection receipts, blinded handoff and `run_held_half.sbatch` in `SOURCE.sha256`.
+In the HPG worker stage, preserve the `replay/scripts/replay_inputs` source layout. Include the worker, source admission code, prospect, first-party population and partition code, and the original three source modules. Include the inherited fallback qualifier, reservations, layout and verify modules, structured source parser, pre-option boundary and edge-read modules in their original relative directories. Pin these with the three public selection receipts, blinded handoff and `run_held_half.sbatch` in `SOURCE.sha256`.
 
 ```sh
 sbatch "${HPG_GPU_CANARY_ARGS[@]}" "$STAGE/run_held_half.sbatch" "$STAGE" canary "$HANDOFF_SHA" "$PREFIX_SHA"
