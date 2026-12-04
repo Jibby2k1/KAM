@@ -16,6 +16,10 @@ $$\sum_i (x_i-\bar x)^\top M\big((y_i-\bar y)-(y'_i-\bar y)\big).$$
 
 The pair-sensitive family is one common bilinear form contracting the centered cross-covariance difference. For fixed feature dimensions $d_x,d_y$, the matrix has $d_xd_y$ potentially independent coefficients. The phrase "unique term" refers to the dependence on clause positions. The interaction matrix remains arbitrary. There is no forced scaling across different $n$ because the hypotheses concern one fixed length.
 
+## Relationship to prior work
+
+Maron et al. characterize general permutation-invariant graph layers. Their two-dimensional invariant space for an edge-value matrix is the same diagonal versus off-diagonal orbit distinction. Lin, RoyChowdhury and Maji already pool products of corresponding local features. Our setting adds a same-bag candidate comparison, where centering and the common all-pairs term drop out. The paired length experiments measure the consequences of representing this feature explicitly. [Invariant and equivariant graph networks](https://arxiv.org/abs/1812.09902) · [Bilinear pooling](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Lin_Bilinear_CNN_Models_ICCV_2015_paper.html) · [Length transfer](RESULT.md)
+
 ## Implication for a controlled intervention
 
 Preserve the extracted feature bags and the stock answer margin, then change only the documented partner map inside the bilinear branch. The unnormalized score of the original assignment minus that of a swap of slots $i,j$ is exactly $(x_i-x_j)^\top M(y_{\pi(i)}-y_{\pi(j)})$. A joint relabel of both sides preserves the original gap. Together these give an intervention and an exact control with the same raw feature bags. In a native reader, qualify competence before intervention, verify that the branch alone changed, and measure whether the predicted direction survives the downstream readout. This theorem covers fixed, globally bilinear readouts with shared feature coordinates. Nonlinear contextual scoring, position-specific inputs, or re-encoding after a text edit can change the class being studied.

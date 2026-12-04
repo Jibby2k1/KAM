@@ -471,6 +471,9 @@
       </figure>
       <p>In the separate two-clause study, averaging both orderings improves early contextual SiLU accuracy from 96.19% to 97.88%, closing about 83% of its gap to the product under stronger noise. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_pair_covariance/MIRROR_DIAGNOSTIC_RESULT.md">Read the order replay and checked threshold</a></p>
 
+      <h3 id="covariance-learning-parameterization">Does learning the matcher’s features help?</h3>
+      <p>On another twelve paired runs, training the factors gives an early advantage of <strong>10.32 points</strong> over a retrained readout with frozen features and <strong>4.89 points</strong> over training a direct matrix. All three have access to the same scoring functions. By the last label budget, all score above 98% at the selected learning rate. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_covariance_parameterization/RESULT.md">Read the matched fit and held controls</a></p>
+
       <h3 id="matched-fit-loss">How much of that gain came from fitting faster?</h3>
       <p>The early SiLU gain survives at the same training loss. At the next tested level, matching training loss reduces the gain from <strong>+10.50 to +0.13 points</strong>. With doubled nuisance variation, stronger nonlinear components consistently incur higher held prediction loss at matched fit loss.</p>
       <figure>
