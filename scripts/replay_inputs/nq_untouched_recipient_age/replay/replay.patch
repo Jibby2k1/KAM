@@ -1,0 +1,42 @@
+--- run_recipient_age.py
++++ run_recipient_age.py
+@@ -14,0 +15 @@
++from replay_wire import exact_replay_rows
+@@ -27,0 +29 @@
++ORIGINAL_STAGE = "0f399155990d0bceeacad524fa4873deb6fcb4c0b5fba86412f2e8dba4ec3920"
+@@ -204,0 +207,6 @@
++def original_physical_root():
++    root = Path(setting("ORIGINAL_OUTPUT"))
++    native.owner_dir(root)
++    return root
++
++
+@@ -227 +235,2 @@
+-        safe_sha, sealed, roster = read_seal(root, pin)
++        physical_root = original_physical_root()
++        safe_sha, sealed, roster = read_seal(physical_root, ORIGINAL_STAGE)
+@@ -229 +238 @@
+-        expected = native.read_json(root / f"physical-{args.seed}" / "geometry.private.json",
++        expected = native.read_json(physical_root / f"physical-{args.seed}" / "geometry.private.json",
+@@ -241 +250 @@
+-        require(native.canon(rows) == native.canon(expected["rows"]),
++        require(exact_replay_rows(native.canon, rows, expected["rows"]),
+@@ -268 +277 @@
+-    safe_sha, _, roster = read_seal(root, pin)
++    safe_sha, _, roster = read_seal(original_physical_root(), ORIGINAL_STAGE)
+--- recipient_age.sbatch
++++ recipient_age.sbatch
+@@ -17,2 +17,2 @@
+-  physical|score) phase=score ;;
+-  seal|grade) phase=grade ;;
++  score) phase=score ;;
++  grade) phase=grade ;;
+@@ -54 +54 @@
+-[[ "$recipient" == "$base/kam_nq_untouched_recipient_age_v1" && -d "$recipient" && -O "$recipient" && ! -L "$recipient" ]]
++[[ "$recipient" == "$base/kam_nq_untouched_recipient_age_replay_v1" && -d "$recipient" && -O "$recipient" && ! -L "$recipient" ]]
+@@ -93 +93,2 @@
+-export KAM_NQ_RECIPIENT_OUTPUT="$base/kam_nq_untouched_recipient_age_results_v1"
++export KAM_NQ_RECIPIENT_ORIGINAL_OUTPUT="$base/kam_nq_untouched_recipient_age_results_v1"
++export KAM_NQ_RECIPIENT_OUTPUT="$base/kam_nq_untouched_recipient_age_replay_results_v1"
+@@ -109,0 +111 @@
++    python -B -W error "$recipient/fixture_replay_wire.py"
