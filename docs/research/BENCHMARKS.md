@@ -1733,3 +1733,7 @@ The residual's held gain versus affine is **−0.003366 [−0.007310,+0.000602]*
 ### Ohio Census controlled fact binding
 
 Untouched Llama-3-8B-Instruct reaches **569/864 (65.86%)** strict constrained option accuracy on 24 geometry-balanced engineering families. The factual and controlled assignments score **101/144** and **468/720**. The unrestricted exact first token is correct on **0/864**, and **0/24** complete families pass all 36 views. Every wrong constrained decision with a unique maximum chooses A. The registered engineering reference misses. [Exact metrics, figure and HPG receipts](../../scripts/replay_inputs/census_tract_population_source/ohio_engineering/RESULT.md)
+
+### Natural Questions matched write directions
+
+On 16 development articles and three fixed late SiLU fits, the frozen Llama witness-bank score improves **+0.5020 [0.2190, 0.7850]** nats per supplied answer token for the full answer-informed write versus the in-span answer-informed write, and **+0.3394 [0.1819, 0.4969]** for the in-span answer-informed write versus the projected adapter write. The intervals are simultaneous and pair the same articles. Both answer-free projected-residual comparisons miss the registered threshold. FP32 finite responses agree with BF16 and diverge from the stock derivative on the answer-informed directions. This causal diagnostic uses supplied answer likelihood. [Design, aggregate and receipts](../../scripts/replay_inputs/nq_value_direction/stored_words/RESULT.md)

@@ -404,6 +404,12 @@
       </figure>
       <p>Two edits of opposite sign help distinguish the local slope from effects that emerge farther from stock. BF16 rounding can move the center of those edits. Lean verifies a bound that accounts for the shifted center separately from the curvature of the smooth reader. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_suffix_reader_metric/finite_error/README.md">Read the finite-edit derivation</a></p>
       <p><a href="retrieval-geometry.html#value-direction">Try the geometry of write space and direction</a> with an equal-sized write.</p>
+      <h3 id="nq-value-direction-selector">Can a different direction make the same write space useful?</h3>
+      <p>On the same 16 development articles, an answer-informed edit inside the adapter's write space gains <strong>0.339</strong> nats per supplied answer token. The fitted write at the same size has a mean near zero. Allowing the answer-informed edit to point anywhere raises the gain to <strong>0.841</strong>, below the <strong>1.863</strong> predicted by the slope at the starting point. FP32 and BF16 agree closely on the finite effect.</p>
+      <figure>
+        <a href="media/nq-value-direction-selector.png"><img src="media/nq-value-direction-selector.png" width="2340" height="837" loading="lazy" alt="Left, the finite reader response falls short of the slope prediction, especially for the unrestricted answer-informed write. Right, both input-only contrasts have simultaneous intervals crossing zero and means below the positive materiality threshold."></a>
+        <figcaption>Each direction is tested at a matched size. Both input-only comparisons miss the registered test. The answer-informed edits diagnose the reader's sensitivity and use the supplied answer to pick their direction. <a href="media/nq-value-direction-selector.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/stored_words/RESULT.md">Read the measurements and checks</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
