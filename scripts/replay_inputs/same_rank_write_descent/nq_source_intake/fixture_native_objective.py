@@ -6,7 +6,8 @@ from unittest import TestCase, main
 import torch
 from torch import nn
 
-from native_objective import b1_target_logits, capture_write_derivative, mean_teacher_kl, view_loss
+from native_objective import b1_target_logits, capture_write_derivative, coefficient_step, mean_teacher_kl, view_loss
+from same_rank_core import SameRankUp
 
 
 class GeneratedSuffix(nn.Module):
@@ -83,6 +84,33 @@ class Objective(TestCase):
             mean_teacher_kl(changed, invalid)
         with self.assertRaisesRegex(ValueError, "needs fixed untouched scores"):
             view_loss("R", changed, self.targets)
+
+    def test_full_group_gradient_is_matched_and_partial_failures_preserve_coefficients(self):
+        teacher = self.read()
+        up = SameRankUp.from_linear(self.reader.model.up, torch.eye(6, dtype=torch.float64)[:, :4])
+        self.reader.model.up = up
+
+        def predict(view):
+            prompt = {"I": self.prompt, "S": torch.tensor([2, 4, 3]), "R": torch.tensor([2, 5, 3])}[view]
+            return b1_target_logits(self.reader, prompt, self.targets)
+
+        losses = [view_loss(name, predict(name), self.targets, teacher if name == "R" else None)
+                  for name in ("I", "S", "R")]
+        expected, = torch.autograd.grad(0.5 * sum(losses), (up.coefficient,))
+
+        def incomplete(view):
+            if view == "R":
+                raise ValueError("failed view")
+            return predict(view)
+
+        with self.assertRaisesRegex(ValueError, "failed view"):
+            coefficient_step(up, incomplete, self.targets, teacher, rate=0.01, max_grad_norm=1e6)
+        self.assertEqual(int(up.coefficient.count_nonzero()), 0)
+        self.assertIsNone(up.coefficient.grad)
+        result = coefficient_step(up, predict, self.targets, teacher, rate=0.01, max_grad_norm=1e6)
+        self.assertEqual(set(result["loss_by_view"]), {"I", "S", "R"})
+        torch.testing.assert_close(up.coefficient, -0.01 * expected, rtol=1e-6, atol=1e-8)
+        self.assertTrue(all(p.grad is None for p in self.reader.parameters()))
 
 
 if __name__ == "__main__":

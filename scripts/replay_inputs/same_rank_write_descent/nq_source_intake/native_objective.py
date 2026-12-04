@@ -105,3 +105,27 @@ def capture_write_derivative(up, read_logits, objective):
             and bool(torch.isfinite(features).all()), "nonfinite or misaligned write covector rows")
     positions = torch.arange(features.shape[0], dtype=torch.long, device=features.device)
     return WriteDerivative(float(value.detach()), positions, features, covectors)
+
+
+def coefficient_step(up, predict, targets, teacher, *, rate, max_grad_norm):
+    """Take one scalar SGD step after collecting all three per-view gradients."""
+    from same_rank_core import scalar_sgd_step
+
+    parameter = up.coefficient
+    require(parameter.grad is None and parameter.requires_grad and parameter.dtype == torch.float32,
+            "expected a clean FP32 coefficient parameter")
+    values = {}
+    gradient = torch.zeros_like(parameter)
+    with torch.enable_grad():
+        for name in VIEWS:
+            logits = predict(name)
+            loss = view_loss(name, logits, targets, teacher if name == "R" else None)
+            require(loss.requires_grad and bool(torch.isfinite(loss)), "invalid case objective before update")
+            derivative, = torch.autograd.grad(loss, (parameter,))
+            require(derivative.dtype == torch.float32 and bool(torch.isfinite(derivative).all()),
+                    "invalid coefficient derivative before update")
+            gradient.add_(derivative.detach(), alpha=0.5)
+            values[name] = float(loss.detach())
+    parameter.grad = gradient
+    step = scalar_sgd_step(up, rate=rate, max_grad_norm=max_grad_norm)
+    return step | {"loss_by_view": values}
