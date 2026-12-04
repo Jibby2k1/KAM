@@ -1,0 +1,5 @@
+# Capture both additive components in the existing native runtime
+
+The study source manifest is **2b324d895212b6c226a6836b2b17ee31b21be2e36290dbc3a6842c309644d105**. Eleven generated tests pass locally and in the native HiPerGator environment. They cover exact rounding, two host orientations, native up-projection dtypes, BF16-erased differences, and observers that leave every original outgoing word unchanged. [Frozen measurements](PROSPECT.md)
+
+The GPU array **54218583** assigns seeds 731201, 731211 and 731221 to a single non-Bala RTX PRO 6000 per task. Every worker stops before block 17 and replays the original binary64 physical acceptance for its four checkpoint states. Only after exact replay does it emit scalar fit and width summaries. Each seed writes one owner-only cross-geometry-seed-SEED.safe.json and logs its digest. Authenticate the raw terminal job, one-GPU allocation and the observed digest before interpretation. [Original physical and behavioral stages](../nq_matched_dose_behavior_development/RESULT.md)
