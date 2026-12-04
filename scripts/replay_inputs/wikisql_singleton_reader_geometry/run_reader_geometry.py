@@ -28,8 +28,8 @@ class ExactTokenizer:
         seal.signed_bytes(config, TOKENIZER_CONFIG, 2_000_000)
         self.tokenizer = Tokenizer.from_file(str(path))
 
-    def __call__(self, text, *, add_special_tokens, truncation, return_offsets_mapping):
-        seal.require(not add_special_tokens and not truncation and return_offsets_mapping,
+    def __call__(self, text, *, add_special_tokens, truncation, return_attention_mask, return_offsets_mapping):
+        seal.require(not add_special_tokens and not truncation and not return_attention_mask and return_offsets_mapping,
                      "the-fixed-template-supplies-all-special-tokens")
         encoded = self.tokenizer.encode(text, add_special_tokens=False)
         return {"input_ids": encoded.ids, "offset_mapping": encoded.offsets}
