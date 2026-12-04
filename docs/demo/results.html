@@ -686,6 +686,13 @@
 
       <p>A follow-up separates two ways the learned features contributed. Their directions turned toward the known rule, adding <strong>+4.11</strong> enrichment. The relative weights of the features changed, adding <strong>+2.34</strong>. The larger share was 63.7%, below the preset two-thirds dominance cutoff. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_checkpoint_tangent/factor_orientation/RESULT.md">See the four matched readouts</a></p>
 
+      <h3 id="clause-adamw-trajectory">Did the model actually move in the direction the gradient predicts?</h3>
+      <p>We replayed the original training steps. From 128 to 512 labels, the cosine between the raw gradient's predicted matrix change and the actual AdamW change is <strong>0.734</strong> with trainable factors and <strong>0.474</strong> with frozen factors. For the trained factors it falls to <strong>0.282</strong> late in training.</p>
+      <figure>
+        <a href="media/clause-adamw-trajectory.png"><img src="media/clause-adamw-trajectory.png" width="2070" height="855" loading="lazy" alt="Across 12 fits, agreement between the raw gradient prediction and actual AdamW motion falls late. Applying the local differential to the actual parameter step predicts that motion with cosine close to one."></a>
+        <figcaption>The local differential stays near a cosine of one when given the actual optimizer step. This separates the local geometry of the model from the direction AdamW takes through it. <a href="media/clause-adamw-trajectory.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_checkpoint_tangent/adamw_replay/RESULT.md">Read the exact training replay</a></figcaption>
+      </figure>
+
       <h3 id="covariance-matcher-direction">Does the trained matcher win because its score is larger?</h3>
       <p>Give the frozen matcher the same score-matrix norm as the trained one. The trained matcher still leads by <strong>8.62–9.87 points</strong> across the early budgets at the two tested learning rates. Its lead over the direct matrix shrinks more when their norms are equalized.</p>
       <figure>
