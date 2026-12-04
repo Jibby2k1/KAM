@@ -7,6 +7,7 @@
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
   <script src="labs.js" defer></script>
+  <script src="silu-contrast.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -114,10 +115,15 @@
       <p>Before the options appear, the best same-position state swap moved the answer margin by about <strong>0.011 logits</strong> above its matched control. The fact edit still moved the hidden states. Under protected attention, the movement was larger and pointed in a different direction from Flash. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_PREOPTION_PATCH.md">See the three-depth activation geometry and controls</a></p>
 
       <h3 id="direct-evidence-reads">What happens when we cut direct reads from the table?</h3>
-      <p>We removed the table evidence’s direct contribution to the answer suffix in every layer. Full Flash fell from <strong>106 to 5 correct fact swaps out of 144</strong>. The rotated control kept 101 correct. The protected reader stayed at 86 correct when given the Flash contribution. The Flash removal test passed its development criterion and moves to independent table families. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_EDGE_BUNDLE.md">Read the matched controls and the attention-mass proof</a></p>
+      <p>We removed the table evidence’s direct contribution to the answer suffix in every layer. Full Flash fell from <strong>106 to 5 correct fact swaps out of 144</strong>. The rotated control kept 101 correct. The protected reader stayed at 86 correct when given the Flash contribution. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_EDGE_BUNDLE.md">Read the matched controls and the attention-mass proof</a></p>
       <figure>
         <a href="media/wikisql-edge-bundle.png"><img src="media/wikisql-edge-bundle.png" width="1870" height="1210" loading="lazy" alt="Removal of direct Flash evidence reads reduces the correct-answer margin by 1.755 logits compared with a rotated edit. Protected restoration gains 0.133 logits with an interval spanning zero."></a>
         <figcaption>The compared edits propagate through the same reader after each intervention. <a href="media/wikisql-edge-bundle.pdf">Download the figure</a></figcaption>
+      </figure>
+      <p>On 48 independent table families, full Flash fell from <strong>91 to 3 correct fact swaps out of 144</strong>. The rotated control kept 93 correct. This tells us the combined direct reads matter. The next test measures which layers carry the effect. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_HELD_FLASH_EDGES.md">Read the held replication</a></p>
+      <figure>
+        <a href="media/wikisql-held-flash-edges.png"><img src="media/wikisql-held-flash-edges.png" width="2376" height="1034" loading="lazy" alt="On development and independent test tables, the evidence removal arm loses about two logits versus rotation and nearly all of its strict fact following. Background and rotated controls retain most strict answers."></a>
+        <figcaption>Each panel uses 48 distinct source families scored across the same three fits. <a href="media/wikisql-held-flash-edges.pdf">Download the figure</a></figcaption>
       </figure>
 
       <h3 id="learned-maps">Which directions do the learned maps emphasize?</h3>
@@ -160,6 +166,35 @@
         <a href="media/query-shift-curvature.png"><img src="media/query-shift-curvature.png" width="2088" height="792" loading="lazy" alt="A heat map shows the sign threshold for the finite SiLU interaction. Learning curves show the fit unit and head interactions weakening relative to the quadratic reference through 256 updates."></a>
         <figcaption>This checkpoint replay measures the interaction at fixed weights. <a href="media/query-shift-curvature.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/SHIFT_CURVATURE.md">Read the four-corner derivation</a></figcaption>
       </figure>
+      <div class="lab silu-lab" id="silu-contrast-lab" aria-labelledby="silu-contrast-title" hidden>
+        <h4 id="silu-contrast-title">Move the four inputs to one SiLU unit</h4>
+        <p>At each corner, add or subtract the cue offsets <var>p</var> and <var>q</var> from the common shift <var>z</var>. Add twice SiLU at the two matching-sign corners, subtract it at the other two, and divide by four. This contrast <var>C</var> cancels the linear part. Dividing by <var>pq</var> gives a common scale where the quadratic reference is 1.</p>
+        <div class="controls silu-controls">
+          <label class="control" for="silu-factor-p"><span>Cue offset <var>p</var></span><span data-silu-value="p" aria-hidden="true">0.75</span>
+            <input id="silu-factor-p" type="range" min="0.10" max="2.50" step="0.05" value="0.75">
+          </label>
+          <label class="control" for="silu-factor-q"><span>Cue offset <var>q</var></span><span data-silu-value="q" aria-hidden="true">1.00</span>
+            <input id="silu-factor-q" type="range" min="0.10" max="2.50" step="0.05" value="1.00">
+          </label>
+          <label class="control" for="silu-shift"><span>Absolute shift |<var>z</var>|</span><span data-silu-value="z" aria-hidden="true">2.00</span>
+            <input id="silu-shift" type="range" min="0" max="8" step="0.05" value="2.00">
+          </label>
+        </div>
+        <table class="silu-corners">
+          <caption>Preactivation at each corner</caption>
+          <thead><tr><td></td><th scope="col">+<var>q</var></th><th scope="col">−<var>q</var></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">+<var>p</var></th><td><span><var>z</var> + <var>p</var> + <var>q</var></span><strong data-silu-corner="0">3.75</strong></td><td><span><var>z</var> + <var>p</var> − <var>q</var></span><strong data-silu-corner="1">1.75</strong></td></tr>
+            <tr><th scope="row">−<var>p</var></th><td><span><var>z</var> − <var>p</var> + <var>q</var></span><strong data-silu-corner="2">2.25</strong></td><td><span><var>z</var> − <var>p</var> − <var>q</var></span><strong data-silu-corner="3">0.25</strong></td></tr>
+          </tbody>
+        </table>
+        <figure class="silu-figure">
+          <canvas id="silu-contrast-plot" width="640" height="255" role="img" aria-label="Normalized interaction against absolute shift for the selected cue offsets. The quadratic reference is a horizontal line at one.">The normalized SiLU interaction crosses zero as absolute shift increases.</canvas>
+          <figcaption class="silu-legend"><span><i aria-hidden="true"></i>Twice SiLU</span><span><i aria-hidden="true"></i>Quadratic reference</span></figcaption>
+        </figure>
+        <p id="silu-contrast-reading" role="status"></p>
+        <p>Here <var>z</var> is nonnegative because the four-corner contrast is even in the shift. The sign change belongs to this single-unit calculation. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/SHIFT_CURVATURE.md#the-finite-contrast-changes-sign-exactly-once-with-absolute-shift">Derivation and sign boundary</a></p>
+      </div>
       <h3 id="curvature-amplitude">Does more nonlinear interaction help the query learn?</h3>
       <p>On generated examples with both cues in the query, doubling only SiLU’s nonlinear part improved held learning-curve area by <strong>10.88 points</strong>. The twelve paired fits all improved. Splitting the cues between query and key reversed the effect. The dot product can already combine the split cues, and the stronger query nonlinearity slowed acquisition under the tested optimizer.</p>
       <figure>

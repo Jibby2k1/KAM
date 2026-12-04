@@ -26,6 +26,8 @@ The larger western 2025 capacity audit passed with 14 diagnostic contexts and 14
 
 All 18 original value response packets also replay exactly offline against the pinned metadata and source receipts. The release tools keep the anonymous evidence and queries separate from the grading sheet. [Verified source release design](MATERIALIZATION.md) · [Frozen reader development protocol](READER_DEVELOPMENT.md)
 
+The frozen native reader failed the development competence gate and selected the same letter under every option reversal. [Development reader results](READER_DEVELOPMENT_RESULTS.md)
+
 ```sh
 shasum -a 256 -c PROSPECT.sha256
 python3.11 -B fixture.py
