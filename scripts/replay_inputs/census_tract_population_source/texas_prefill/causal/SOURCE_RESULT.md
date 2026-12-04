@@ -1,0 +1,7 @@
+# Disjoint Texas roles meet the causal geometry checks
+
+The source-only intake excluded all 48 Texas counties from the fixed-prefix stock evaluation. The remaining **108** structurally qualified counties support every printed query position under the registered source-row and answer-format checks. It enrolled **24** discovery counties and reserved a disjoint **24** confirmation counties, with six per printed row in each role. [Exact safe receipt](issuance-54259736.safe.json) · [Prospective source rules](PROSPECT.md)
+
+The discovery wire commits **864** views, **864** target-changing assignment edges and **432** equal-target edges. Each edge has both endpoints at the same menu order. It carries exact whole-row and value token ranges so that a model-intervention worker can keep the surrounding problem fixed. Confirmation holds only source pointers and a geometry digest. No corresponding model input is available from the current source stage.
+
+HiPerGator CPU job **54259736** completed in **1 minute 49 seconds**, with aggregate SHA-256 **dd67805f771d5ad6c423ff8b665906793b70b56c1b4f114a3387e2ba3b934c0a**. This is eligibility and enrollment evidence. No prediction, activation state or intervention result was opened. The first job stopped on an exact documentation pin before opening any source. The replacement preserves the prospect and nomination key. [Technical restart](STARTUP_RECOVERY.md) · [Causal experiment design](EXPERIMENT_DESIGN.md)
