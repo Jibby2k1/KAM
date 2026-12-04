@@ -16,3 +16,5 @@ The two fixed display axes, mean evidence rank and half the shallow-minus-deep d
 ## The signed direction of a proposed move matters
 
 A forecast improves by twice the proposed correction’s inner product with the old error minus the squared size of the correction. This identifies two ways to increase error. A correction can point away from the later state, or it can point towards it and travel too far. The published rotation errors alone leave that split unresolved. The checked example fits a two-point training reflection exactly and preserves the held pair distance. Its held squared error still rises from \(1/32\) to \(17/32\). [Lean proof and arithmetic example](formal/held_gain/VERIFICATION.md)
+
+The exact error decomposition finds a positive directional component and full-size overshoot in all 48 late same-arm and opposite-arm comparisons. [Measured direction and size](residual_cost/RESULT.md)

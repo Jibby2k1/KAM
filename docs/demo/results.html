@@ -488,6 +488,12 @@
         <a href="media/held-coordinate-alignment.png"><img src="media/held-coordinate-alignment.png" width="2160" height="2205" loading="lazy" alt="Held coordinate error falls over training. Applying a fitted same-arm or opposite-arm rotation raises late squared error for both query maps on both datasets. All late fixed-cell ranges stay below zero improvement."></a>
         <figcaption>The matched rotations beat every shuffled correspondence, while the identity model gives lower late prediction error in all 24 fixed comparisons. <a href="media/held-coordinate-alignment.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_coordinate_alignment/RESULT.md">Read the controls and worked method</a></figcaption>
       </figure>
+      <h3 id="profile-alignment-overshoot">Did those rotations point in a helpful direction?</h3>
+      <p>All 48 late comparisons had a component toward the held target. The full moves overshot. A straight move in each measured direction reaches the original error again at <strong>40% to 87%</strong> of the full move. Those break-even points use the later checkpoints that the forecasts were trying to predict.</p>
+      <figure>
+        <a href="media/held-alignment-overshoot.png"><img src="media/held-alignment-overshoot.png" width="2160" height="1575" loading="lazy" alt="Across HotpotQA and 2Wiki, all retrospective break-even fractions lie between zero and the full fitted move. Both the same-arm and opposite-arm moves initially help in aggregate and overshoot at full size."></a>
+        <figcaption>Each range spans the six fixed fit-and-fold cells for one query design. <a href="retrieval-geometry.html#held-alignment-gain">Try the geometric example</a> · <a href="media/held-alignment-overshoot.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_coordinate_alignment/residual_cost/RESULT.md">Read the exact replay</a></figcaption>
+      </figure>
       <h3 id="profile-stability-behavior">Do earlier geometric changes predict later answer improvements?</h3>
       <p>On 148 unlinked 2Wiki questions, earlier group settling reduces prediction error for later answer-margin changes by <strong>0.57%</strong>. The interval runs from <strong>−0.28% to +1.44%</strong>, below the planned 2% improvement. Both prediction models use earlier answer margins, evidence ranks and shortlist hits. The augmented model also sees how quickly the group connections settle.</p>
       <figure>
