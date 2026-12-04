@@ -134,6 +134,12 @@
         <a href="media/layer-band-identification.png"><img src="media/layer-band-identification.png" width="1632" height="1440" loading="lazy" alt="Two toy circuits give identical intervention margins. In the first, the fact travels on a separate path and the band controls its gain. In the second, the band carries the signed fact to the reader."></a>
         <figcaption>Both circuits respond the same way to cutting and restoring the band. A fact swap at the band can distinguish them. <a href="media/layer-band-identification.pdf">Download the figure</a></figcaption>
       </figure>
+      <h3 id="wikisql-layer-band">Which group of layers matters most in development?</h3>
+      <p>Cutting the table reads in blocks <strong>9–16</strong> left only <strong>7 of 144</strong> correct fact swaps. A same-size edit in a different direction preserved 105. Keeping those reads and cutting the rest recovered 77. These layers are the only group to pass both development tests. A new set of tables is reserved for confirmation.</p>
+      <figure>
+        <a href="media/wikisql-layer-band-development.png"><img src="media/wikisql-layer-band-development.png" width="2520" height="1080" loading="lazy" alt="Across four groups of layers, only blocks 9 through 16 show positive simultaneous bounds for both removal and retention effects. Stock answers 106 strict swaps, the band cut answers seven, and retention answers 77."></a>
+        <figcaption>The intervals resample the 48 development table families and adjust across all eight comparisons. <a href="media/wikisql-layer-band-development.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_LAYER_BAND_DEVELOPMENT.md">Read the development result</a></figcaption>
+      </figure>
 
       <h3 id="learned-maps">Which directions do the learned maps emphasize?</h3>
       <p>Two to five of the 64 available directions carry 90% of the adapter’s squared value-map strength. The score maps spread that share across 11–12 of 16 directions per head. Training changed the value maps while keeping the number of dominant directions the same in each fit. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_RESIDUAL_PATCH.md#geometry-of-the-learned-adapter-maps">Read the checkpoint measurements</a></p>
@@ -229,7 +235,7 @@
         <figcaption>The shaded areas span 12 matched fits per arm. <a href="media/query-curvature-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/GEOMETRY_RESULTS.md">Read the checkpoint geometry analysis</a></figcaption>
       </figure>
       <h3 id="when-a-cue-interaction-fails">Why can the right interaction still leave a wrong answer?</h3>
-      <p>In a four-view language test, Llama&rsquo;s scores responded to the two cues together. Every family still contained at least one wrong answer across the two option orders. The example below separates the interaction from the score effects that can outweigh it. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QUARTET_MARGIN.md">Read the worked derivation</a></p>
+      <p>In a four-view language test, Llama&rsquo;s scores had the right interaction sign in all 24 families. Simpler score effects still pulled some answers in the wrong direction. The exact threshold below shows when the interaction wins in every corner. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QUARTET_MARGIN.md">Read the worked derivation</a></p>
       <div class="lab quartet-lab" id="quartet-margin-lab" role="region" aria-labelledby="quartet-margin-title">
         <h4 id="quartet-margin-title">Change the interaction and check all four corners</h4>
         <p>The cue signs <var>a</var> and <var>b</var> are each +1 or −1, and the correct ranking has sign −<var>ab</var>.
