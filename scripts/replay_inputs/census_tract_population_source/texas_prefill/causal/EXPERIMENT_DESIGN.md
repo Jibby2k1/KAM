@@ -22,6 +22,8 @@ Let \(m=z_{\rm donor}-z_{\rm host}\) on the literal option letters. Compute the 
 
 Report each term, the residual-context interaction, joint strict and unrestricted target following, and the complete mirrored pair count. The intervention answers a conditional causal question at the fixed cut. More than one path may carry the value. Replacing one row can be individually sufficient while other paths preserve some of the original preference.
 
+For the two conditional row effects \(d_0,d_1\), their mean \(d\) exceeds half the absolute interaction \(|d_1-d_0|/2\) exactly when both move toward the donor. Strict label switching requires checking the actual signs and all three choices separately. A positive mean can conceal a reversed effect in one of the crossed contexts. [Checked decomposition and counterexample](formal/VERIFICATION.md)
+
 Register block 16 and target-row versus dose-matched changed nontarget row as the primary localization. Keep blocks 8 and 24 and the causal equal-target control as fixed comparisons in discovery. Select a sparse head or projected source subspace only on discovery counties. Require the target-specific effect and both-direction agreement to be stable across printed positions before committing a single confirmation localization. If discovery fails, keep confirmation sealed. Any later model-family comparison uses the same relevant circuit tests and exact held data under a separate fixed design.
 
 ## Visual and geometric outputs
