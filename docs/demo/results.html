@@ -126,6 +126,13 @@
         <figcaption>Each panel uses 48 distinct source families scored across the same three fits. <a href="media/wikisql-held-flash-edges.pdf">Download the figure</a></figcaption>
       </figure>
 
+      <h3 id="where-the-fact-lives">Where does the fact reach the answer?</h3>
+      <p>A layer can carry the fact or control how a later layer uses a fact delivered by another route. We checked an exact example in Lean where cutting and restoring the reads produces the same answers in both mechanisms. To tell them apart in the model, we can bring in values from a different fact while keeping the recipient&rsquo;s attention scores fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_LAYER_BAND_IDENTIFICATION.md">Work through the example</a></p>
+      <figure>
+        <a href="media/layer-band-identification.png"><img src="media/layer-band-identification.png" width="1632" height="1440" loading="lazy" alt="Two toy circuits give identical intervention margins. In the first, the fact travels on a separate path and the band controls its gain. In the second, the band carries the signed fact to the reader."></a>
+        <figcaption>Both circuits respond the same way to cutting and restoring the band. A fact swap at the band can distinguish them. <a href="media/layer-band-identification.pdf">Download the figure</a></figcaption>
+      </figure>
+
       <h3 id="learned-maps">Which directions do the learned maps emphasize?</h3>
       <p>Two to five of the 64 available directions carry 90% of the adapter’s squared value-map strength. The score maps spread that share across 11–12 of 16 directions per head. Training changed the value maps while keeping the number of dominant directions the same in each fit. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_RESIDUAL_PATCH.md#geometry-of-the-learned-adapter-maps">Read the checkpoint measurements</a></p>
       <figure>
@@ -206,6 +213,12 @@
       <figure>
         <a href="media/query-amplitude-fit-loss.png"><img src="media/query-amplitude-fit-loss.png" width="2673" height="1232" loading="lazy" alt="At matched training loss, the larger even-component gain shrinks or reverses as training progresses. With doubled nuisance variation, the larger component incurs higher held loss."></a>
         <figcaption>The matched-loss analysis evaluates parameter states between saved checkpoints. <a href="media/query-amplitude-fit-loss.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/MATCHED_FIT_LOSS.md">Read the thresholds and paired results</a></figcaption>
+      </figure>
+      <h3 id="common-product-geometry">Do different starts learn the same interaction?</h3>
+      <p>We measured how changing one cue affected the effect of the other. By 256 updates, all four kinds of heads aligned closely with the ideal product near the origin. With larger unrelated input variation, both SiLU heads kept about <strong>91.5% of their interaction strength</strong>. The quadratic heads kept 100% on this probe because the unrelated terms cancel in the four-corner average.</p>
+      <figure>
+        <a href="media/query-curvature-geometry.png"><img src="media/query-curvature-geometry.png" width="2684" height="1100" loading="lazy" alt="All four generated query heads approach the local product direction during training. At the final step and the largest nuisance scale, the SiLU heads keep about 91.5 percent of their interaction while quadratic heads keep 100 percent."></a>
+        <figcaption>The shaded areas span 12 matched fits per arm. <a href="media/query-curvature-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/GEOMETRY_RESULTS.md">Read the checkpoint geometry analysis</a></figcaption>
       </figure>
     </section>
 

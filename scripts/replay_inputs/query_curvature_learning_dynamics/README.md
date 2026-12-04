@@ -27,6 +27,8 @@ A follow-up replays the fixed SiLU weights through the same quadratic activation
 
 A second prospective training comparison varies only the amplitude of the even component on twelve new paired seeds. Stronger curvature accelerates acquisition when both factors enter the query and slows it when the factors are split. [Amplitude protocol and results](GAIN_RESULTS.md)
 
+A checkpoint audit evaluates the learned functions in the original cue geometry. All four colocated heads align closely with the local product by the final update. The SiLU finite interaction weakens as nuisance variance grows, with similar relative effects at both gain settings. [Function geometry and trajectory plots](GEOMETRY_RESULTS.md)
+
 Run the exact generated comparison with Python 3.11, NumPy 2.4.6, PyTorch 2.10.0 and a fresh checkpoint directory. The result retains the full paired curves and all 504 checkpoint digests.
 
 ```sh
