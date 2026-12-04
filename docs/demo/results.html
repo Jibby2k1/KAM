@@ -176,6 +176,12 @@
         <a href="media/wikisql-held-layer-band.png"><img src="media/wikisql-held-layer-band.png" width="2265" height="1710" loading="lazy" alt="Development and independent test show similar WikiSQL cuts and partial recovery for blocks 9 through 16. The independent cut loses 1.89 logits and retention gains 1.50 over rotated controls, with positive simultaneous intervals."></a>
         <figcaption>The band was selected on development and evaluated on separate tables. <a href="media/wikisql-held-layer-band.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_HELD_LAYER_BAND.md">Read the independent replication</a></figcaption>
       </figure>
+      <h3 id="wikisql-held-half-confirmation">How much work do four of those blocks do?</h3>
+      <p>On 48 further table families, cutting the evidence reads in blocks 9–12 left <strong>20 of 144</strong> correct fact swaps. A rotated cut kept 101. Keeping just those four blocks recovered <strong>56</strong> correct swaps. Keeping all eight recovered <strong>70</strong>, against <strong>105</strong> under stock full Flash.</p>
+      <figure>
+        <a href="media/wikisql-held-half-confirmation.png"><img src="media/wikisql-held-half-confirmation.png" width="2460" height="1800" loading="lazy" alt="Both bands show positive matched effects when evidence is cut or retained. Stock Flash gets 105 of 144 strict swaps, removal in all layers gets 8, retention in blocks 9 through 12 gets 56, and retention in blocks 9 through 16 gets 70."></a>
+        <figcaption>The narrower band accounts for part of the evidence effect. The stock reader still recovers 49 more swaps than the four-block retained reader. <a href="media/wikisql-held-half-confirmation.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_HELD_HALF_BAND.md">Read the fresh confirmation</a></figcaption>
+      </figure>
 
       <h3 id="wikisql-band-source-specificity">Is it the first block or the table evidence?</h3>
       <p>The first block attracts attention. Cutting its reads in blocks 9–16 left <strong>106 of 144</strong> correct fact swaps, the same as stock. Cutting the table evidence outside that block left <strong>5 of 144</strong>. A background cut matched by token count and distance kept 93 of 141 on the families that had a match. The median local change was larger for the first-block cut than for the evidence cut.</p>
