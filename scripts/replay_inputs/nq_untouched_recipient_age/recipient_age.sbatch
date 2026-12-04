@@ -1,0 +1,132 @@
+#!/bin/bash
+#SBATCH --job-name=nq-recipient-age
+set -euo pipefail
+umask 077
+unset PYTHONHOME PYTHONOPTIMIZE PYTHONPATH
+is_pin() { [[ "$1" =~ ^[a-f0-9]{64}$ ]]; }
+is_job() { [[ "$1" =~ ^[1-9][0-9]*$ ]]; }
+
+[[ $# -ge 2 ]]
+mode=$1
+recipient_pin=$2
+dose_pin=c47612bf934a27ce429ab213e92e2116f667ecb9d000f58a85a6a76db38d4f57
+shift 2
+is_pin "$recipient_pin"
+is_job "${SLURM_JOB_ID:?}"
+case "$mode" in
+  physical|score) phase=score ;;
+  seal|grade) phase=grade ;;
+  *) exit 64 ;;
+esac
+if [[ "$mode" == score || "$mode" == grade ]]; then
+  [[ $# -ge 2 ]]
+  export KAM_NQ_RECIPIENT_PHYSICAL_JOB=$1 KAM_NQ_RECIPIENT_PHYSICAL_SHA256=$2
+  is_job "$1" && is_pin "$2"
+  shift 2
+fi
+
+recipient=$SLURM_SUBMIT_DIR
+base=/blue/uf-dsi/$USER
+cross=$base/kam_nq_cross_checkpoint_geometry_v1
+cross_pin=2b324d895212b6c226a6836b2b17ee31b21be2e36290dbc3a6842c309644d105
+dose=$base/kam_nq_matched_dose_behavior_development_v1
+archive=/blue/bala1s/$USER
+component=$base/kam_nq_source_span_component_focal_v2
+component_pin=b41ad65431e98ebcc7c01411457f8f6b0ba7721362c5d198831f7ff5b93c1263
+previous=$base/kam_nq_source_span_confirm_native_v2
+owner=$base/kam_nq_source_span_confirm_source_v1
+stock=$base/kam_nq_upstream_native_v1
+span=$base/kam_nq_source_span_transport_v1
+legacy_grade=$base/kam_nq_source_span_grade_v1
+branch=$component/branch-54165225.safe.json
+crossed=$component/component-confirmation-result-54174704.safe.json
+source_prospect=$base/kam_nq_publisher_train_hf_v1/hf/HF_TRAIN_SOURCE_PROSPECT.md
+source=$owner/sealed-54151946/source-capacity.safe.json
+engineering=$owner/engineering-materialization-54160040
+legacy_dose=$base/kam_nq_source_matched_dose_v1
+legacy_root=$base/kam_nq_source_matched_dose_results_v1
+prior_dose=$legacy_root/dose-engineering-54179009.safe.json
+blend=$base/kam_nq_source_matched_dose_blend_v1
+blend_results=$base/kam_nq_source_matched_dose_blend_results_v1
+blend_grade=$blend_results/blend-engineering-54181063.safe.json
+outputs=$base/kam_nq_matched_dose_behavior_results_v1
+
+[[ "$recipient" == "$base/kam_nq_untouched_recipient_age_v1" && -d "$recipient" && -O "$recipient" && ! -L "$recipient" ]]
+(cd "$recipient" && printf '%s  SOURCE.sha256\n' "$recipient_pin" | sha256sum --strict --quiet -c && sha256sum --strict --quiet -c SOURCE.sha256)
+[[ "$cross" == "$base/kam_nq_cross_checkpoint_geometry_v1" && -d "$cross" && -O "$cross" && ! -L "$cross" ]]
+(cd "$cross" && printf '%s  SOURCE.sha256\n' "$cross_pin" | sha256sum --strict --quiet -c && sha256sum --strict --quiet -c SOURCE.sha256)
+[[ "${SLURM_JOB_ACCOUNT:?}" != bala1s ]]
+cd "$dose"
+printf '%s  %s\n' "$dose_pin" SOURCE.sha256 \
+  f7346eaa1121be2c44dda14b996a77ddf58022c08cae6cd80affebda8868e2dd "$dose/PROTOCOL.md" \
+  7b4aa271ea0334b145300c245d3a772a8c3874b6978126eda35667ee5545bfdf "$blend/SOURCE.sha256" \
+  5b8d5ff027b652d23b6cef19ce48ef092a14789acdeed262e74b15f849c334a6 "$blend_grade" \
+  5d1c2fbbd60482dc120c52a1080787eae013b9e2f3cdaaba239eecb2f33593f9 "$blend/PROTOCOL.md" \
+  41642a5d5fa6cedd1cf43d114d4a4090fa185d1a19b503213a1bdff2315244d1 "$legacy_dose/PROTOCOL.md" \
+  c6808f5ef45db3165b0a009e41f8faef3a5829bd8f0fda619a6268b0695c94ac "$legacy_dose/SOURCE.sha256" \
+  f52ee970e49deaa0638e98820d45c3a3ec16c1a8cd22da5975fa9a1a05104581 "$prior_dose" \
+  "$component_pin" "$component/SOURCE.sha256" \
+  7051c19547a0347515943f655486806ac26a247722dfd46915f75cfa5604c42b "$previous/SOURCE.sha256" \
+  c9ca2ec6a7776df2390e0eeca3abe625faf60149b5edd4c3eab53f7728943db8 "$stock/SOURCE.sha256" \
+  3e4ec371b2f2133d766938c3ff80b450ab439c76d1746ee2c08c9142b669e68b "$stock/score/OWNER.sha256" \
+  9b7411f2fddfd5b0af893684d74a67eae67813e5388c434aae33f30f2aac1246 "$stock/ARCHIVED_NATIVE.sha256" \
+  1823e22074c037b2a0dc0b6bdde616d1af8dfbe570ba409b0c6b28b97215e491 "$span/SOURCE.sha256" \
+  c94c349212110305d02e002bfb50a89b7fbbb569067ff67f70e2e9c341937ac4 "$legacy_grade/SOURCE.sha256" \
+  73921a3badf5c316480c08930a9011a661c5b6f6e3dd2375f2108a1933aca97d "$branch" \
+  812816c563c8aa5073065ab31638759f6741886254c166584dc1f17f045e3261 "$source" \
+  5ffb65178de9b49927c1e3f5c89a99538c91d299f5ae5628888841f18bb8616d "$engineering/materialization.safe.json" \
+  df861528b8b3947a9b558e1244d24a01bd9a3b9578d9e044a8a4e80cf986c98a "$crossed" |
+  sha256sum --strict --quiet -c
+sha256sum --strict --quiet -c SOURCE.sha256
+for dir in "$blend" "$legacy_dose" "$component" "$previous" "$stock" "$span" "$legacy_grade"; do
+  (cd "$dir" && sha256sum --strict --quiet -c SOURCE.sha256)
+done
+(cd "$stock" && sha256sum --strict --quiet -c ARCHIVED_NATIVE.sha256)
+(cd "$stock/score" && sha256sum --strict --quiet -c OWNER.sha256)
+
+module load pytorch/2.8.0
+source "$base/venvs/kam/bin/activate"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
+export KAM_NQ_RECIPIENT_STAGE="$recipient" KAM_NQ_RECIPIENT_STAGE_SHA256="$recipient_pin" KAM_NQ_RECIPIENT_PHASE="$mode"
+export KAM_NQ_RECIPIENT_CROSS_RESULTS="$base/kam_nq_cross_checkpoint_geometry_results_v1"
+export KAM_NQ_RECIPIENT_OUTPUT="$base/kam_nq_untouched_recipient_age_results_v1"
+export PYTHONPATH="$recipient:$cross:$dose:$blend:$legacy_dose:$component:$previous:$span:$legacy_grade:$stock:$stock/score:$stock/archived-native/scripts:$stock/archived-native"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+
+common=(--stage "$stock" --component-stage "$component" --component-source-sha256 "$component_pin"
+  --output-root "$outputs" --branch "$branch" --branch-sha256 73921a3badf5c316480c08930a9011a661c5b6f6e3dd2375f2108a1933aca97d
+  --component-prospect "$component/PROSPECT.md" --fresh-result "$previous/confirmation-result-54165225.safe.json"
+  --fresh-protocol "$previous/PROTOCOL.md" --source-protocol "$source_prospect" --source-receipt "$source"
+  --fit-authority "$stock/fit-authority.json" --engineering-dir "$engineering"
+  --root "$archive/kam_llama3_factorial_v1" --work "$archive/kam_live_token_factorial_nov28_v1"
+  --protocol "$legacy_dose/PROTOCOL.md" --blend-protocol "$blend/PROTOCOL.md" --legacy-root "$legacy_root"
+  --behavior-protocol "$dose/PROTOCOL.md" --blend-result "$blend_grade" --blend-root "$blend_results"
+  --prior-dose-grade "$prior_dose" --component-grade "$crossed" --dose-stage-sha256 "$dose_pin"
+  --job-id "$SLURM_JOB_ID" --phase "$phase")
+
+case "$phase" in
+  score)
+    [[ $# == 0 && "${SLURM_JOB_PARTITION:?}" == hpg-rtx6000 ]]
+    index=$SLURM_ARRAY_TASK_ID
+    [[ "$index" =~ ^[012]$ ]]
+    seeds=(731201 731211 731221)
+    exec python -B "$recipient/run_recipient_age.py" "${common[@]}" --seed "${seeds[index]}"
+    ;;
+  grade)
+    [[ $# == 12 && "${SLURM_JOB_PARTITION:?}" == hpg-default && -z "${SLURM_JOB_GPUS:-}" ]]
+    states=()
+    while [[ $# -gt 0 ]]; do
+      [[ "$1" =~ ^7312(01|11|21)$ ]]
+      is_job "$2" && is_pin "$3" && is_pin "$4"
+      sacct -X -n -P -j "$2" -o JobIDRaw,State,ExitCode,Account,Partition,AllocTRES |
+        awk -F '|' -v job="$2" '
+          $1==job && $2=="COMPLETED" && $3=="0:0" && $4!="" && $4!="bala1s" && $5=="hpg-rtx6000" &&
+          $6 ~ /(^|,)gres\/gpu=1(,|$)/ { n++ } END { exit(n != 1) }'
+      states+=(--state "$1" "$2" "$3" "$4")
+      shift 4
+    done
+    exec python -B "$recipient/run_recipient_age.py" "${common[@]}" "${states[@]}"
+    ;;
+  *) exit 64 ;;
+esac
