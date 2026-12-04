@@ -1,0 +1,9 @@
+# Replay both source-dose formulas on one native capture
+
+Build the new stage from the files listed in SOURCE.sha256. Its top-level source manifest hash is **7b4aa271ea0334b145300c245d3a772a8c3874b6978126eda35667ee5545bfdf**. The batch wrapper authenticates the separate original phase's code, the old matched-dose grade, the original crossed result and the unchanged engineering-only source roles. [Frozen comparison](PROTOCOL.md) · [Original native output format](../nq_source_matched_dose/EXECUTION.md)
+
+Submit the capture phase with indices 0, 1 and 2 on one RTX PRO 6000 per task in an eligible non-Bala account. Each seed captures the same two host prefixes from each original state. It replays the FP32 admission and its original roster before testing the endpoint-preserving formula. Both methods run on the same represented endpoint banks in memory. The complete legacy acceptance records must compare exactly. The safe descriptive floating summaries also record whether they reproduce byte-for-byte.
+
+After exact Slurm completion, verify each newly staged execution receipt associated with its raw child job ID. Each new result directory is blend-seed-SEED. Hash the private and safe geometry files under owner custody. The grade phase accepts the same five fields per seed as the original CPU reducer. The grade summarizes paired decision transitions and keeps all article handles, geometry and token material owner-side. Collect only the exact blend-engineering-JOB.safe.json with the CPU job's recorded digest.
+
+The generated fixture stably reproduces both algebraically small and large diagnosed endpoint cases, exact endpoint words and the earliest nearest point on the complete 262,145-point grid for its two test directions. [Checked optimization rule](../nq_source_matched_dose/formal/VERIFICATION.md)
