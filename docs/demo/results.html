@@ -423,6 +423,12 @@
         <a href="media/nq-final-rms-bend.png"><img src="media/nq-final-rms-bend.png" width="2296" height="898" loading="lazy" alt="The observed gold-logit response and the pre-normalization readout both fall from about 1.6 to below 0.5. The final scale-change curve remains close to zero. Right, its simultaneous interval crosses zero."></a>
         <figcaption>The curves use the same 16 development articles and three fixed fits at all four relative edit sizes. <a href="media/nq-final-rms-bend.pdf">Download vector figure</a> · <a href="retrieval-geometry.html#normalization-dose">Try the mathematical normalization example</a>.</figcaption>
       </figure>
+      <h4 id="nq-upstream-cuts">Which writes carry the measured change?</h4>
+      <p>Reading every layer through the same answer direction, the combined attention writes contribute <strong>−0.89</strong> units of the bend and the MLP writes contribute <strong>−0.27</strong>. Only the summed attention interval excludes zero among the six measured terms. The two branches operate on the same evolving residual, so a causal test needs a separate intervention.</p>
+      <figure class="course-figure">
+        <a href="media/nq-upstream-cuts.png"><img src="media/nq-upstream-cuts.png" width="2296" height="898" loading="lazy" alt="All four decoder group estimates are negative with intervals crossing zero. The summed attention interval lies below zero, while the summed MLP interval crosses zero."></a>
+        <figcaption>Replayed at the same stock-normalized direction over layers 17 to 32. <a href="media/nq-upstream-cuts.pdf">Download vector figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/stored_words/final_rms/upstream_cuts/RESULT.md">See the checked decomposition</a>.</figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
