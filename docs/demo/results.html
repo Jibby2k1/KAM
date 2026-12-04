@@ -15,6 +15,7 @@
   <script src="shortlist-weight.js" defer></script>
   <script src="head-cancellation.js" defer></script>
   <script src="evidence-rank.js" defer></script>
+  <script src="clause-pairing.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -437,6 +438,38 @@
         <a href="media/clause-length-transfer.png"><img src="media/clause-length-transfer.png" width="2530" height="1210" loading="lazy" alt="Covariance reaches nearly 100 percent before contextual self-attention. Its unseen-length advantages at the early average and the largest label budget pass the registered checks."></a>
         <figcaption>Both learners receive the same labeled pairs and updates. Each pair has the same clause features with different partners. <a href="media/clause-length-transfer.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_length_transfer/RESULT.md">Read the matched learning curves</a></figcaption>
       </figure>
+
+      <div class="lab" id="clause-pairing-lab" data-clause-pairing role="region" aria-labelledby="clause-pairing-title">
+        <h4 id="clause-pairing-title">Keep the same cues and change their partners</h4>
+        <p>The two feature lists always sum to 1 and 2. Swapping partners changes which numbers are multiplied. Rotating whole pairs keeps every product.</p>
+        <div class="binding-presets" data-pairing-controls hidden>
+          <button type="button" data-pairing-swap>Swap the first and last partners</button>
+          <button type="button" data-pairing-rotate>Rotate whole pairs</button>
+          <button type="button" data-pairing-reset>Reset</button>
+        </div>
+        <table class="score-table">
+          <caption>Features paired within three clauses</caption>
+          <thead><tr><th scope="col">Clause</th><th scope="col">Left feature</th><th scope="col">Right feature</th><th scope="col">Product</th></tr></thead>
+          <tbody>
+            <tr data-pairing-row><th scope="row">1</th><td>−1</td><td>−2</td><td>2</td></tr>
+            <tr data-pairing-row><th scope="row">2</th><td>0</td><td>1</td><td>0</td></tr>
+            <tr data-pairing-row><th scope="row">3</th><td>2</td><td>3</td><td>6</td></tr>
+          </tbody>
+        </table>
+        <p data-pairing-status role="status" aria-atomic="true">Population covariance 22/9. Change from the original is 0.</p>
+        <details>
+          <summary>Work out the fixed term</summary>
+          <p>Covariance is the mean of the three products minus the product of the feature means. Those means stay at 1/3 and 2/3. With the original products, the calculation is 8/3 − 2/9 = 22/9. Swapping the first and last partners gives −7/3 − 2/9 = −23/9.</p>
+          <p>At a fixed length, for a score bilinear in the features and invariant under a common relabeling, the product of the two feature sums cancels across candidates with the same feature bags. The surviving score difference is proportional to the centered paired difference. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_length_transfer/PERMUTATION_COVARIANCE.md">Read the derivation and checked proof</a></p>
+        </details>
+      </div>
+      <h3 id="clause-learned-geometry">How does the learned matcher change?</h3>
+      <p>The effective matcher starts with no direction. Across 12 fits its mean alignment with the generated rule is <strong>0.69 at 128 labels</strong> and <strong>0.9996 at 8,192</strong>. Removing the nuisance directions using the known rule raises early accuracy. Exchanging the learned features for their initial versions at fixed output weights lowers final accuracy from 99.96% to 76.79%. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_length_transfer/EFFECTIVE_MATCHER_RESULT.md">Read the checkpoint measurements and controls</a></p>
+      <figure>
+        <a href="media/clause-effective-matcher.png"><img src="media/clause-effective-matcher.png" width="3240" height="2160" loading="lazy" alt="The learned matrix quickly aligns with the generated teacher. The teacher contribution grows faster than nuisance. Restoring original factors with the learned readout fixed lowers strict accuracy."></a>
+        <figcaption>Teacher-only scores use the known generated rule. The factor exchange leaves the fitted readout fixed at each checkpoint. <a href="media/clause-effective-matcher.pdf">Download the figure</a></figcaption>
+      </figure>
+      <p>In the separate two-clause study, averaging both orderings improves early contextual SiLU accuracy from 96.19% to 97.88%, closing about 83% of its gap to the product under stronger noise. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_pair_covariance/MIRROR_DIAGNOSTIC_RESULT.md">Read the order replay and checked threshold</a></p>
 
       <h3 id="matched-fit-loss">How much of that gain came from fitting faster?</h3>
       <p>The early SiLU gain survives at the same training loss. At the next tested level, matching training loss reduces the gain from <strong>+10.50 to +0.13 points</strong>. With doubled nuisance variation, stronger nonlinear components consistently incur higher held prediction loss at matched fit loss.</p>
