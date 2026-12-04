@@ -1,0 +1,5 @@
+# The original Ohio reader starts a prose response
+
+Every unrestricted first token of the 864 original Ohio prompts begins a word. **483** begin with the token “The” and **381** fall in the other-word category. Neither bare nor space-prefixed A/B/C appears as the native top token. The exact single-token format and the reader's ordinary response shape therefore disagree. First-token classification does not show whether a longer answer would give the correct count. [Original full-cohort grade](../RESULT.md)
+
+This post hoc classification works from the existing untouched-reader tape and exact archived tokenizer. HiPerGator CPU job **54250678** completes without a new model forward or access to any owner answer label. It releases only the fixed category counts, with digest **3838296a6edda4337b8eaa9e08cb144d333005c2b33ea5dcabfe9c99c816294e**. The original cutoff is unchanged and Texas stays sealed. [Safe categories](first-token-classes-54250678.safe.json) · [New outcome-disjoint format protocol](../numerical_response/NUMERICAL_RESPONSE_PROSPECT.md)
