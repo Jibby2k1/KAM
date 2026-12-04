@@ -410,6 +410,7 @@
         <a href="media/nq-value-direction-selector.png"><img src="media/nq-value-direction-selector.png" width="2340" height="837" loading="lazy" alt="Left, the finite reader response falls short of the slope prediction, especially for the unrestricted answer-informed write. Right, both input-only contrasts have simultaneous intervals crossing zero and means below the positive materiality threshold."></a>
         <figcaption>Each direction is tested at a matched size. Both input-only comparisons miss the registered test. The answer-informed edits diagnose the reader's sensitivity and use the supplied answer to pick their direction. <a href="media/nq-value-direction-selector.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/stored_words/RESULT.md">Read the measurements and checks</a></figcaption>
       </figure>
+      <p>Even if a token’s score before normalization moves in a straight line, its probability can bend as the model compares it with all the alternatives. The checked binary example gives the exact conditions for that effect. The model measurement still needs to trace the token scores and their normalization separately. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/stored_words/ray_formal/VERIFICATION.md">Worked derivation and Lean verification</a></p>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
@@ -871,6 +872,12 @@
       <figure>
         <a href="media/census-ohio-choices.png"><img src="media/census-ohio-choices.png" width="2319" height="894" loading="lazy" alt="All 288 true A choices select A. Every non-tied mistake on true B or C choices also selects A. Across printed target rows, constrained accuracy ranges from 46.3 to 89.4 percent."></a>
         <figcaption>The target letter is equally common across the same six menu orders. The ordered target rows compare different groups of counties. <a href="media/census-ohio-choices.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/census_tract_population_source/ohio_engineering/RESULT.md">Read the study, exact metrics and matched controls</a></figcaption>
+      </figure>
+      <h3 id="census-ohio-answer-format">Can the start of the answer reveal correct binding?</h3>
+      <p>On 24 fresh Ohio counties, starting the assistant reply with <strong>Answer:</strong> lets the same untouched model choose correctly on <strong>864 of 864</strong> views, including all <strong>720</strong> reassigned examples. The two letter formats show the model identical tables, questions and options. Starting with a blank reply yields <strong>553 of 864</strong> correct when the scorer restricts it to the offered letters. A separate digits-only prompt yields zero complete, correct integers.</p>
+      <figure>
+        <a href="media/census-ohio-answer-format.png"><img src="media/census-ohio-answer-format.png" width="2376" height="818" loading="lazy" alt="The Answer prefix gives 864 exact first tokens and all 24 complete families. The bare format scores 553 among strict menu choices and zero exact first tokens. The digits-only request produces no exact integer completions."></a>
+        <figcaption>Each county appears in six fact assignments and six menu orders. A family counts as complete when all 36 responses are correct. <a href="media/census-ohio-answer-format.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/census_tract_population_source/ohio_engineering/numerical_response/stock/RESULT.md">Read the full response-format comparison</a></figcaption>
       </figure>
     </section>
 

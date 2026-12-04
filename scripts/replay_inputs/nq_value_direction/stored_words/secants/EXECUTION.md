@@ -1,0 +1,11 @@
+# Replaying the stored-word secant diagnostic
+
+The separate root on an authorized HPG owner account is `kam_nq_stored_fp32_secants_v1`; its output root is `kam_nq_stored_fp32_secants_results_v1`. Both are private mode 0700 directories, separate from all predecessor data. Stage the protocol, wrapper and the three Python modules together, optionally including the generated fixture. Create a new `SOURCE.sha256` excluding itself. Supply its independently recorded SHA-256 and the prospective `PROSPECT.md` SHA-256 to every task. The wrapper binds the original stored-word stage and the exact previously commissioned runtime environments without copying predecessor private tensors or outcomes. No wrapper command here has been run on HPG.
+
+The generated fixture uses only Python, NumPy, Torch, and the existing `frozen_suffix.py` and `reader_metric_statistics.py` available on the original FP32 reader stage's `PYTHONPATH`. From the new scratch root run `PYTHONPATH=/path/to/original/reader-metric python -BWerror fixture_secants.py` and `bash -n secants.sbatch`.
+
+## Slurm interface
+
+From the new stage submit a single-GPU non-Bala RTX PRO 6000 task per index `0,1,2` or an equivalent three-element array using `secants.sbatch score SOURCE_SHA256 PROSPECT_SHA256`. Indices bind seeds 731201, 731211 and 731221. Each task performs 2,688 signed suffix forwards plus 32 stock suffix forwards, the latter in addition to the native prefix captures. It issues no new BF16 active edit or backward pass. Estimate wall time from the first legitimate allocation before promising a run budget.
+
+Each GPU task writes `secant-SEED/{execution.safe.json,secants.private.json}` in the new output root on completion. Independently record both file digests and the raw Slurm task job ID, then supply the three `(SEED RAW_JOB EXECUTION_SHA256 TAPE_SHA256)` tuples to `secants.sbatch grade SOURCE_SHA256 PROSPECT_SHA256 …` under `hpg-default`, with zero GPUs. The wrapper checks exact raw GPU task accounting for each receipt. The CPU stage binds the three complete worker receipts to the original engineering scope and writes only `secant-aggregate-RAW_JOB.safe.json`; private scalar files stay in the owner root. The submission wrapper takes an external stage pin and an external prospect pin and refuses Bala.
