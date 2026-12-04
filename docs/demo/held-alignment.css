@@ -1,0 +1,46 @@
+.held-alignment-lab[hidden], .held-alignment-lab figure[hidden] { display: none; }
+.held-alignment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(13rem, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.held-alignment-layout.without-figure { grid-template-columns: 1fr; }
+.held-alignment-lab figure { min-width: 0; margin: 0; }
+.held-alignment-lab canvas { max-height: 24rem; object-fit: contain; }
+.held-alignment-key {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .9rem;
+  row-gap: .15rem;
+  margin-top: .5rem;
+}
+.held-alignment-key span::before {
+  display: inline-block;
+  width: .9rem;
+  margin: 0 .3rem .2rem 0;
+  border-bottom: 2px solid currentColor;
+  content: "";
+}
+.held-alignment-key [data-vector="target"] { color: var(--ink); }
+.held-alignment-key [data-vector="move"] { font-weight: 650; }
+.held-alignment-key [data-vector="move"]::before { border-bottom-style: double; border-bottom-width: 3px; }
+.held-alignment-key [data-vector="residual"]::before { border-bottom-style: dashed; }
+.held-alignment-controls { display: grid; gap: .6rem; }
+.held-alignment-controls output, .held-alignment-values dd { font-variant-numeric: tabular-nums; font-weight: 650; }
+.held-alignment-presets { display: flex; flex-wrap: wrap; gap: .4rem; }
+.held-alignment-presets button { min-height: 2.5rem; }
+.held-alignment-values {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  margin: .1rem 0 0;
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+}
+.held-alignment-values dt { color: var(--muted); font-size: .88rem; }
+.held-alignment-values dd { margin: 0; font-size: 1.2rem; }
+.held-alignment-controls .choice { margin-bottom: 0; }
+@media (max-width: 820px) {
+  .held-alignment-layout { grid-template-columns: 1fr; }
+}

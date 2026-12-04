@@ -7,9 +7,11 @@
   <title>Learning the Geometry of Retrieval · Kernel Adaptive Memory</title>
   <link rel="stylesheet" href="course.css">
   <link rel="stylesheet" href="crossed-edit.css">
+  <link rel="stylesheet" href="held-alignment.css">
   <script src="labs.js" defer></script>
   <script src="retrieval-geometry.js" defer></script>
   <script src="crossed-edit.js" defer></script>
+  <script src="held-alignment.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to course</a>
@@ -163,6 +165,47 @@
     <aside class="note">
       <p>In the frozen decoder experiment, the TinyStories nonlinear edit's target correction averaged +0.00046 nats per byte and its movement cost was 0.00030. On WikiText the corresponding averages were −0.00251 and 0.00306. Both correction intervals cross zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finite_output_loss/RESULT.md">All matched loss components</a></p>
     </aside>
+
+    <section id="held-alignment-gain" aria-labelledby="held-alignment-heading">
+      <h2 id="held-alignment-heading">When does a geometric correction help?</h2>
+      <p>Place the original forecast at the origin. The target is one unit to its right, so the original squared error is 1. A proposed move <var>d</var> puts the forecast at the tip of the move. The new error is the squared distance from that tip to the target <var>e</var>.</p>
+      <div class="equation"><span>Gain = 1 − ‖<var>e</var> − <var>d</var>‖² = 2⟨<var>e</var>, <var>d</var>⟩ − ‖<var>d</var>‖²</span></div>
+      <p>Any move ending inside the disk of radius 1 around the target reduces the error. If the move points partly toward the target, it still has to be short enough. For a positive move length <var>r</var> and angle <var>θ</var> from the target, the gain is positive exactly when <var>r</var> &lt; 2 cos <var>θ</var>.</p>
+      <div class="lab held-alignment-lab" data-held-alignment hidden>
+        <div class="held-alignment-layout">
+          <figure data-alignment-figure>
+            <canvas width="480" height="440" role="img" aria-label="Vectors from the original forecast to the target and corrected forecast, with the disk of helpful corrected forecasts." aria-describedby="held-alignment-status"></canvas>
+            <figcaption class="held-alignment-key">
+              <span data-vector="target">Target <var>e</var></span>
+              <span data-vector="move">Move <var>d</var></span>
+              <span data-vector="residual">Residual <var>e</var> − <var>d</var></span>
+            </figcaption>
+          </figure>
+          <div class="held-alignment-controls">
+            <label class="control" for="held-alignment-angle">Angle from target <output id="held-alignment-angle-value" for="held-alignment-angle">60°</output>
+              <input id="held-alignment-angle" type="range" min="-180" max="180" step="1" value="60">
+            </label>
+            <label class="control" for="held-alignment-length">Move length <output id="held-alignment-length-value" for="held-alignment-length">0.50</output>
+              <input id="held-alignment-length" type="range" min="0" max="2.5" step="0.05" value="0.5">
+            </label>
+            <div class="held-alignment-presets" role="group" aria-label="Example moves">
+              <button type="button" data-alignment-example="helpful">Helpful</button>
+              <button type="button" data-alignment-example="wrong">Wrong direction</button>
+              <button type="button" data-alignment-example="overshoot">Overshoot</button>
+            </div>
+            <dl class="held-alignment-values">
+              <div><dt>Gain</dt><dd data-alignment-gain>+0.250</dd></div>
+              <div><dt>New squared error</dt><dd data-alignment-error>0.750</dd></div>
+            </dl>
+            <p id="held-alignment-status" class="choice" role="status" aria-atomic="true">The move ends inside the disk, so the squared error falls from 1 to 0.750.</p>
+          </div>
+        </div>
+      </div>
+      <noscript>
+        <p>Try a move of length 0.5 at 60°. Its component toward the target is 0.25. The gain is 2 × 0.25 − 0.5² = 0.25, leaving squared error 0.75. Turning the same move directly away from the target gives squared error 2.25. Moving 2.5 units directly toward the target overshoots and also gives squared error 2.25.</p>
+      </noscript>
+      <p>The same expansion applies to each held question in an alignment experiment. Sum the gains across questions to compare the fitted map with the original forecast. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_coordinate_alignment/formal/held_gain/VERIFICATION.md">Lean proof and worked held example</a></p>
+    </section>
 
     <section id="crossed-edits" aria-labelledby="crossed-edits-heading">
       <h2 id="crossed-edits-heading">What makes two edits interact?</h2>
@@ -606,6 +649,7 @@
       <a href="#signs">What signs determine</a>
       <a href="#observation-links">Which pairs connect the data</a>
       <a href="#output-loss">When a prediction edit helps</a>
+      <a href="#held-alignment-gain">When a geometric correction helps</a>
       <a href="#crossed-edits">What makes edits interact?</a>
       <a href="#held-text-transfer">Held text and transfer</a>
       <a href="#learning-the-write">Which signs teach the write?</a>
