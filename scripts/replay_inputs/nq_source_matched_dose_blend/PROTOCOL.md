@@ -1,0 +1,17 @@
+# Recheck matched source doses with an endpoint-preserving blend
+
+The original FP32 ray check retained 7 of 16 Natural Questions engineering articles. Every failed article–fit first hit the exact reconstruction test for an outgoing endpoint. Across all fits, 16 of 1,536 full rays were left unresolved by that arithmetic. The following geometry-only comparison keeps the registered research question and changes the representation of interpolation. [Original decision and exact scope](../nq_source_matched_dose/RESULT.md)
+
+## Freeze the same represented inputs
+
+Authenticate the exact former feasibility result f52ee970e49deaa0638e98820d45c3a3ec16c1a8cd22da5975fa9a1a05104581 and original engineering protocol 41642a5d5fa6cedd1cf43d114d4a4090fa185d1a19b503213a1bdff2315244d1. Keep the same 16 engineering articles in the same order, all three fits and four linear/SiLU by age states, witness and editorial banks, and both stock hosts. Use reverified exact native BF16 outgoing residuals and unchanged isolated X/U endpoints at block 16. The original confirmation inputs and per-article answer scores remain unopened in this run. Run the existing passive capture route and stop before later layers and the answer head.
+
+## Two interpolation recipes on the same captured rays
+
+Replicate the original FP32 rule on the same geometry. Authenticate the old original seed receipts by digest. Verify the complete role order and frozen admission decisions against the resulting legacy replay. Compare the endpoint-preserving rule on those same captured rows.
+
+For a BF16 stock coordinate h and isolated BF16 endpoint e, use a = n divided by 2^18 for integers n from 0 through 2^18. Convert h and e exactly to binary64. Compute the two products (1 − a)h and ae separately in binary64, add their results in binary64, and convert the sum to BF16. Preserve the exact captured endpoint words at zero and one, including signed zeros. A finite BF16 significand has at most eight bits and each fixed grid weight uses at most nineteen significant bits. Individual products therefore fit in a binary64 significand. Their exponent range fits within normal binary64. Before the sum rounds, the products define the exact real affine blend. Rounded addition and the final monotone conversion preserve coordinate order along the ray under this arithmetic. Independently check finite outputs, range and ordered realized norms during the search. The legacy FP32 reconstruction failure remains a diagnostic in the follow-up.
+
+Search the same dyadic grid for the nearest realized Frobenius displacement and select the smallest parameter on ties. Use FP64 for distance from the actual issued BF16 words. Targets remain 3/4 and 3/8 of the minimum full RMS dose over the same 32 rays for each article–fit. Require distinct low/high movements, nonzero finite words, realized dose within 7.5% of its target and cosine to the donor direction at least 0.95. All checks keep the original denominators. Report both methods' matched per-fit and per-width counts, paired transitions, newly attainable plateau behavior, and any remaining physical or numerical failures.
+
+The sole advance rule stays **12/16 jointly feasible and at least 6/8 per width**, across all three fits. Use no behavioral response, checkpoint adjustment, mask reselection or new held member. A pass permits a separately registered causal scoring design. A miss leaves the common-dose geometry closed under this fixed design. It can motivate a different question about signed local readout sensitivity.
