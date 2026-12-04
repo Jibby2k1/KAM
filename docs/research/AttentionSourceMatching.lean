@@ -98,6 +98,14 @@ theorem uncrossing (x y u v : R) (hxy : x ≤ y) (huv : u ≤ v) :
   rw [uncrossing_gap x y u v hxy huv]
   exact mul_nonneg (by norm_num) (le_max_left _ _)
 
+/-- A common absolute-distance limit stays valid after uncrossing. -/
+theorem uncrossing_preserves_caliper (x y u v cap : R) (hxy : x ≤ y) (huv : u ≤ v)
+    (hxv : |x - v| ≤ cap) (hyu : |y - u| ≤ cap) : |x - u| ≤ cap ∧ |y - v| ≤ cap := by
+  obtain ⟨xl, _⟩ := abs_le.mp hxv
+  obtain ⟨_, yu⟩ := abs_le.mp hyu
+  exact ⟨abs_le.mpr ⟨xl.trans (sub_le_sub_left huv x), (sub_le_sub_right hxy u).trans yu⟩,
+    abs_le.mpr ⟨xl.trans (sub_le_sub_right hxy v), (sub_le_sub_left huv y).trans yu⟩⟩
+
 end Ordered
 
 #print axioms causal_distance_cancel
@@ -105,5 +113,6 @@ end Ordered
 #print axioms distance_cost_receiver_invariant
 #print axioms uncrossing_gap
 #print axioms uncrossing
+#print axioms uncrossing_preserves_caliper
 
 end KAM.AttentionSourceMatching
