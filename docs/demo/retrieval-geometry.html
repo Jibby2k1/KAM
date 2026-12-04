@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="course.css">
   <link rel="stylesheet" href="crossed-edit.css">
   <link rel="stylesheet" href="held-alignment.css">
+  <link rel="stylesheet" href="value-association.css">
   <script src="labs.js" defer></script>
   <script src="retrieval-geometry.js" defer></script>
   <script src="crossed-edit.js" defer></script>
   <script src="held-alignment.js" defer></script>
+  <script src="value-association.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to course</a>
@@ -583,6 +585,43 @@
     <section id="value">
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
+      <h3 id="value-association-heading">Which value belongs to which key?</h3>
+      <p>Give two key slots factors +1 and −1 and the same weight, ½. Start with payloads +1 and −1 in that order. Swapping the payloads leaves their weighted mean at zero. It changes the answer to “What value belongs to the positive key?”</p>
+      <div class="lab value-association-lab" data-value-association aria-labelledby="value-association-heading">
+        <div class="value-association-controls" data-association-controls hidden>
+          <label class="value-association-toggle"><input type="checkbox" data-association-swap aria-controls="value-association-bank"> Swap payloads</label>
+          <label class="value-association-reader">Read key
+            <select data-association-key aria-controls="value-association-bank">
+              <option value="1">+1</option>
+              <option value="-1">−1</option>
+            </select>
+          </label>
+        </div>
+        <table id="value-association-bank">
+          <caption>Fixed keys and weights</caption>
+          <thead><tr><th scope="col">Key</th><th scope="col">Weight</th><th scope="col">Payload</th></tr></thead>
+          <tbody>
+            <tr data-association-slot="1" data-selected><th scope="row">+1</th><td>½</td><td data-association-payload="1">+1</td></tr>
+            <tr data-association-slot="-1"><th scope="row">−1</th><td>½</td><td data-association-payload="-1">−1</td></tr>
+          </tbody>
+        </table>
+        <dl class="value-association-results">
+          <div>
+            <dt>Pooled mean</dt>
+            <dd><strong data-association-result="mean">0</strong><small data-association-arithmetic="mean">½(+1) + ½(−1)</small></dd>
+          </div>
+          <div>
+            <dt>Payload at key <span data-association-selected>+1</span></dt>
+            <dd><strong data-association-result="payload">+1</strong></dd>
+          </div>
+          <div>
+            <dt>Signed key–value moment</dt>
+            <dd><strong data-association-result="moment">+1</strong><small data-association-arithmetic="moment">½(+1)(+1) + ½(−1)(−1)</small></dd>
+          </div>
+        </dl>
+        <p class="value-association-status" data-association-status role="status" aria-atomic="true"></p>
+      </div>
+      <p>Here either scalar can feed a one-coefficient readout. The raw mean supplies the same zero to both worlds. The paired product multiplies each key by its own payload before pooling, so the moment goes from +1 to −1. For these two slots, multiplying the moment by the selected key gives that slot’s payload. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_conditioned_value/formal/VERIFICATION.md">Lean proof and exact swap example</a></p>
       <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
       <p>Two questions can share exactly the same page while requiring different evidence. Suppose the first needs {shared, x} and the second {shared, y}. A fixed ordering can put all three in both outputs. It cannot score x above y for the first question and y above x for the second. Measure the two strict preferences alongside complete support. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_twin_support_lean/README.md">Checked twin ranking and shortlist proof</a></p>
       <details>
