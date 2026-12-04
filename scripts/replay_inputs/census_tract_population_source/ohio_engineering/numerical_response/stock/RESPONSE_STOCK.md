@@ -24,5 +24,6 @@ The generated check uses CPU mock logits and exact inherited source hooks withou
 
 ~~~sh
 python -BWerror fixture_response_stock.py \
-  --stock-helper "$PINNED_OHIO_STOCK_PY" --native-helper "$PINNED_WIKISQL_SINGLETON_PY"
+  --stock-helper "$PINNED_OHIO_STOCK_PY" --native-helper "$PINNED_WIKISQL_SINGLETON_PY" \
+  --protocol "$NUMERICAL_PROSPECT"
 ~~~

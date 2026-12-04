@@ -15,7 +15,7 @@ Use the same protected owner runtime as issuance and the untouched reader. Verif
 ```sh
 export PYTHONPATH="$OLD_OHIO_ROLE_CODE:$FORMAT_SOURCE:$ENVIRONMENT_PYTHONPATH"
 python -BWerror fixture_reduce_numerical_formats.py
-python -BWerror fixture_grade_numerical_formats.py
+python -BWerror fixture_grade_numerical_formats.py --protocol "$FORMAT_PROSPECT"
 python -B grade_numerical_formats.py \
   --role-dir "$SEALED_NEW_ROLE" --issuance-sha256 "$ISSUANCE_SHA" \
   --role-stage-manifest "$ROLE_STAGE_MANIFEST" --role-stage-sha256 "$ROLE_STAGE_SHA" \

@@ -151,7 +151,7 @@ class ResponseTests(TestCase):
             blinded.mkdir(mode=0o700)
             args = SimpleNamespace(wire=blinded/"wire.private.json",issuance=root/"issue.safe.json",
                 protocol=root/"PROSPECT.md",stage_manifest=root/"SOURCE.sha256",output_dir=root/"out")
-            args.protocol_sha256 = pinned(args.protocol,Path(__file__).with_name("NUMERICAL_RESPONSE_PROSPECT.md").read_bytes())
+            args.protocol_sha256 = pinned(args.protocol,self.protocol_path.read_bytes())
             args.stage_sha256 = pinned(args.stage_manifest,b"fixture only")
             args.wire_sha256 = pinned(args.wire,canonical(wire(True)))
             issue = issuance(args,True)
@@ -185,6 +185,8 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--stock-helper",required=True,type=Path)
     cli.add_argument("--native-helper",required=True,type=Path)
+    cli.add_argument("--protocol",required=True,type=Path)
     arguments = cli.parse_args()
     ResponseTests.stock_path,ResponseTests.native_path = arguments.stock_helper,arguments.native_helper
+    ResponseTests.protocol_path = arguments.protocol
     main(argv=["fixture_response_stock.py"])

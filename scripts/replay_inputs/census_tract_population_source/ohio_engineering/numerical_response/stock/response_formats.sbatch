@@ -55,7 +55,8 @@ case "$mode" in
   stock)
     [[ $# == 1 && "${SLURM_JOB_PARTITION:?}" == hpg-rtx6000 && "${SLURM_JOB_ACCOUNT:?}" != bala1s ]]
     is_pin "$1"
-    python -BWerror fixture_response_stock.py --stock-helper "$stock_helper" --native-helper "$native_helper" >&2
+    python -BWerror fixture_response_stock.py --stock-helper "$stock_helper" --native-helper "$native_helper" \
+      --protocol "$role_stage/NUMERICAL_RESPONSE_PROSPECT.md" >&2
     exec python -B response_stock.py --wire "$role_dir/worker/wire.private.json" --wire-sha256 "$1" \
       --issuance "$role_dir/issuance.safe.json" --issuance-sha256 "$issue_pin" \
       --protocol "$role_stage/NUMERICAL_RESPONSE_PROSPECT.md" --protocol-sha256 "$protocol" \
@@ -72,7 +73,7 @@ case "$mode" in
         $1==job && $2=="COMPLETED" && $3=="0:0" && $4!="" && $4!="bala1s" && $5=="hpg-rtx6000" &&
         $6 ~ /(^|,)gres\/gpu=1(,|$)/ { n++ } END { exit(n != 1) }'
     python -BWerror fixture_reduce_numerical_formats.py >&2
-    python -BWerror fixture_grade_numerical_formats.py >&2
+    python -BWerror fixture_grade_numerical_formats.py --protocol "$role_stage/NUMERICAL_RESPONSE_PROSPECT.md" >&2
     exec python -B grade_numerical_formats.py --role-dir "$role_dir" --issuance-sha256 "$issue_pin" \
       --stock-dir "$results/response-stock-$1" --worker-receipt-sha256 "$2" --job "$1" \
       --role-stage-manifest "$role_stage/SOURCE.sha256" --role-stage-sha256 "$role_pin" \

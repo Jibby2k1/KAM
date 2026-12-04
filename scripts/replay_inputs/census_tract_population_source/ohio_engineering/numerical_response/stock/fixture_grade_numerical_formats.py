@@ -1,5 +1,6 @@
 """Invented end-to-end owner custody and worker ABI checks."""
 
+from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -96,7 +97,7 @@ class OwnerCustody(TestCase):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             args = SimpleNamespace(role_dir=root/"role", stock_dir=root/"stock", protocol_sha256=owner.PROSPECT_SHA256,
-                                   protocol=Path(__file__).with_name("NUMERICAL_RESPONSE_PROSPECT.md"),
+                                   protocol=self.protocol_path,
                                    role_stage_manifest=root/"role-manifest", worker_stage_manifest=root/"worker-manifest",
                                    native_helper_sha256=owner.prior.NATIVE_HELPER_SHA256, job="31",
                                    old_issuance=root/"old-issue", old_grade=root/"old-grade",
@@ -123,4 +124,7 @@ class OwnerCustody(TestCase):
 
 
 if __name__ == "__main__":
-    main()
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--protocol",required=True,type=Path)
+    OwnerCustody.protocol_path = cli.parse_args().protocol
+    main(argv=["fixture_grade_numerical_formats.py"])
