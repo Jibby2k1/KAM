@@ -1,0 +1,31 @@
+# Does a frozen reader follow the values assigned to the right tract?
+
+Use the sealed 2020 Ohio Census tables to build one development role of 24 county families. The first assignment in each family is the original publisher association. Five counterfactual assignments permute only the three displayed counts. The question asks for the value in the displayed table. These are controlled reassignments of authentic numbers. They are distinct from historical changes or naturally authored counterfactuals. [Source qualification and exact counts](../amendment/RESULT.md)
+
+## What stays fixed
+
+Authenticate the original Census source and field projection, exact acquisition receipt and final source-only result before reading a record. Both archive bytes are checked. Decode only the Ohio geography and tabulation members. Preserve the exact original geography selectors, joined records, and two agreeing population fields. Text in unused fields remains opaque. Keep Texas record members, Texas prompts and all held outcomes closed. A previous Census phase used place IDs, whose namespace and geography differ. This is the first candidate tract role in the known project record. The history ledger captures the limits of the claimed source separation. [Original publisher roles and sources](../PROSPECT.md) · [Known project scope](ROLE_AUTHORITY.json)
+
+Nominate one family per Ohio county by a single committed 32-byte key. Each family uses three distinct positive counts with the same number of digits, and one different positive count from a fourth tract of the same county. Use the original qualified complete tract key. The fourth row keeps its native value and never enters the answer menu or becomes the queried row. Search at most eight candidate tuples per county and check each at all four possible printed target locations. Fill exactly six target locations per position through deterministic geometry-only county matching. If complete independent balance fails, stop without scoring or trying a new key. A county contributes at most once. Record exhausted or capped counties and geometry failures as aggregate counts.
+
+## Exact register and controls
+
+Render a single ASCII table with four fixed identifier rows and ask for one exact 11-digit identifier. Use an ordinary language instruction and single-letter answers. Keep six independent A/B/C menu orders at all six table assignments, making 36 presentations per family and 864 overall. The two assignment orbits each move every count through every logical carrier. The order inside each orbit holds one label per distinct count. Corresponding assignments in even and odd orbits keep the correct answer and exchange the other two displayed counts. The native label is recomputed independently by parsing the exact displayed association. The source fields, answer option ID, assignment index, position and family map are owner-side labels. Workers receive only the blinded prompts as tokens.
+
+Use the authenticated Meta-Llama-3-8B-Instruct tokenizer and its genuine chat wrapper, original BOS and assistant prefix. The canonical user body has no trailing newline because the publisher template trims it. Compare exact token prefix and offsets across assignments and orders, preserve the separate last complete question token, whole changed value spans, unaffected tokens, layout and the unchanged foil. Check the real single-token continuations A, B, and C. Cap the prompt at 160 tokens without truncation or padding. The exact generated-only tokenizer replay includes UTF-8, numeric boundaries and the full orbit construction. It opens no Census data and runs no model.
+
+At a fixed menu order, an options-only or question-plus-options chooser sees identical words across counterfactual assignments with different labels. A fixed letter or fixed displayed option index fails the complete family criterion. A fixed printed-row lookup can pass at most six complete families at balanced target positions. A lookup that returns the factual count regardless of displayed assignments can match at most two of six assignments and cannot pass any complete family. An unrestricted top-token measure guards against counting a preferred option when the reader would emit a different token. These are shortcut checks in this task design. They leave model pretraining and general task skill open.
+
+## Reader and development reference
+
+Use the previously authenticated, untouched Meta-Llama-3-8B-Instruct checkpoint, one fixed BF16 Flash execution, a complete unpadded length at batch one, and native logits at the final assistant-start position. Do not tune the query, layout, answer encoding or model on the outcomes. Replay a shortest and a longest blinded prompt exactly. Seal the worker score tape before the owner reads orientations. The model worker receives neither owner labels nor unrestricted source record files. An independent CPU reducer validates all 864 token decisions and 24 fixed family memberships.
+
+Report strict A/B/C choice, any ties, unrestricted exact first token, and both together. Report all 36 correct at family level, each six-order assignment, the two orbits, each payload paired across both orbits, answer letters and each of the four printed target positions. Give factual and five counterfactual results separate denominators. The engineering reference asks for all of the following.
+
+- At least 17 of 24 complete families with all 36 ordered views strictly correct.
+- At least 17 of 24 families with all six menu orders strictly correct in each of the six fixed assignments.
+- At least 17 of 24 families with all twelve views strictly correct for each of the three logical payloads across both orbits.
+- At least 648 of 864 views both strictly correct among A/B/C and correct as the unrestricted top token.
+- At least 94 of 144 strictly correct in each answer-letter by orbit cell.
+
+Publish factual and assigned scores even if this development reference misses. Ohio is engineering evidence only. Texas model roles, independent generalization and a prospective value-bank rotation need separate registration and their own qualification gates. One unchanged foil per family is sufficient for this comparison and cannot serve as a matched three-bank editorial rotation.
