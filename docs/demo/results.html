@@ -213,6 +213,13 @@
         <figcaption>The margin uses all 48 development families. The strict switch test uses the 31 families solved by stock in both worlds and both orders in every fit. <a href="media/wikisql-calibrated-donor-effect.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_fixed_route_donor/CALIBRATED_EFFECT_RESULT.md">Read the donor comparison and matching checks</a></figcaption>
       </figure>
 
+      <h3 id="wikisql-donor-crossing">How close did the borrowed evidence come?</h3>
+      <p>The swap moved both answer orders toward the donor more often than the control. In the stock-competent comparisons, neither arm produced a winning donor answer in any individual order. The harder order was still about <strong>3 logits short</strong> on average after the swap.</p>
+      <figure>
+        <a href="media/wikisql-calibrated-crossing.png"><img src="media/wikisql-calibrated-crossing.png" width="2700" height="1220" loading="lazy" alt="Both answers moved toward the donor and stayed below the threshold more often after the true exchange than the control. The average deficit in the harder order remains about three logits in both directions."></a>
+        <figcaption>Each direction has 93 comparisons across the same 31 families and three fixed fits. The gap measures the two output margins after the exchange. <a href="media/wikisql-calibrated-crossing.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_fixed_route_donor/CROSSING_RESULT.md">Read the direction and gap analysis</a></figcaption>
+      </figure>
+
       <h3 id="wikisql-band-source-specificity">Is it the first block or the table evidence?</h3>
       <p>The first block attracts attention. Cutting its reads in blocks 9–16 left <strong>106 of 144</strong> correct fact swaps, the same as stock. Cutting the table evidence outside that block left <strong>5 of 144</strong>. A background cut matched by token count and distance kept 93 of 141 on the families that had a match. The median local change was larger for the first-block cut than for the evidence cut.</p>
       <figure>

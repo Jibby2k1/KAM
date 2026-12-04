@@ -185,7 +185,7 @@ def fidelity_summary(dose, counts_by_seed):
                 for name, row in dose["pooled"]["method_strata"].items()}}
 
 
-def reduce(args):
+def reduce(args, *, score=metrics.score):
     band.require(band.file_pin(args.effect_protocol) == EFFECT_PROTOCOL_PIN,
                  "the exact prospective calibrated donor effect protocol is required")
     band.require(band.file_pin(Path(prior.__file__)) == PRIOR_GRADER_PIN and band.file_pin(Path(metrics.__file__)) == SCORER_PIN,
@@ -229,7 +229,7 @@ def reduce(args):
     # Answer roles and letters are unavailable even to the owner scorer until
     # all current copies reproduce the complete safe-only dose census.
     role, signs = prior.read_orientation(args, source, cases, eligibility)
-    result = metrics.score(true, sham, role, signs, eligible, stock, technical_fidelity_pass=True)
+    result = score(true, sham, role, signs, eligible, stock, technical_fidelity_pass=True)
     return {"study": STUDY, "scope": "original development families only", "nominee": "9-16", **result,
             "held_input_opened": False, "answer_orientation_opened_after_exact_three_fit_dose_replay": True,
             "native_exact_flags_attested_by_worker": dict.fromkeys(prior.FLAGS, True), "fidelity": fidelity_report,
@@ -245,9 +245,8 @@ def reduce(args):
             "original_owner_grader_sha256": PRIOR_GRADER_PIN, "metric_implementation_sha256": SCORER_PIN}
 
 
-def main():
-    os.umask(0o077)
-    parser = ArgumentParser(description=__doc__)
+def argument_parser(description=__doc__):
+    parser = ArgumentParser(description=description)
     for name in ("stage", "tape-manifest", "geometry-stage", "overlay-stage", "layout-stage", "archived-band-stage", "protocol",
                  "development-receipt", "edge-development-receipt", "held-band-receipt", "effect-protocol", "dose-fidelity-receipt",
                  "canary", "out"):
@@ -256,7 +255,12 @@ def main():
         parser.add_argument(f"--{name}-sha256", required=True)
     parser.add_argument("--job-ids", nargs=len(SEEDS), required=True, help="exact Slurm task IDs in 731201/731211/731221 order")
     parser.add_argument("--canary-job-id", help="independently recorded effect canary job ID")
-    args = parser.parse_args()
+    return parser
+
+
+def main():
+    os.umask(0o077)
+    args = argument_parser().parse_args()
     geometry.owner_path(args.out.parent, directory=True)
     band.require(not args.out.exists() and not args.out.is_symlink(), "the calibrated donor aggregate needs a fresh owner output")
     result = reduce(args)
