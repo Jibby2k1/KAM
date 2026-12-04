@@ -1,0 +1,7 @@
+# Eighty-five native WikiSQL pairs preserve exact token geometry
+
+Of **143** original source-qualified components, **85** support the registered matched layout with both native questions, two answer orders, and two table worlds. **46/73** same-question-shell pairs and **39/70** complementary pairs qualify. This clears the total floor of **72** and both minimum stratum counts. [Frozen token geometry](PROTOCOL.md) · [Exact aggregate](token-geometry.safe.json)
+
+The remaining **58** first fail because the swapped cell strings occupy unequal numbers of native tokens. Their token positions also drift. With the retained 85, the change is confined to the two verified answer spans and both row-end slots stay fixed. All retained views preserve the exact A/B label suffix and original template. The source count was replayed byte-for-byte before tokenization. The original publisher-test members and model outputs stayed outside the run.
+
+This provides capacity for a later balanced 24-component engineering role and leaves **61** possible qualified components untouched by that draw. This source run assigned no role and evaluated no model. Its aggregate SHA-256 is 197a7d85e183c18e8aa581c4558fd2a918007ba09e275e09f3f223768fc96f78. The first layout wrapper stopped at the engine interface because it omitted one tokenizer keyword. The rerun used the exact pinned tokenizer and original rendering rules after correcting and testing that call. [Owner execution](EXECUTION.md)
