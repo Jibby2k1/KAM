@@ -18,7 +18,7 @@ base=/blue/uf-dsi/$USER
 stage=$SLURM_SUBMIT_DIR
 role_stage=$base/kam_census_ohio_role_v1
 role=$base/kam_census_ohio_role_results_v1/ohio-role-$source_job
-results=$base/kam_census_ohio_stock_results_v1
+results=$base/kam_census_ohio_stock_results_v2
 model=/blue/bala1s/$USER/kam_llama3_factorial_v1
 helper=$base/kam_wikisql_singleton_reader_stock_stage_v1/run_stock.py
 helper_pin=5e00d599ebce5a02c0c017c7323ff08f1a320635f3079af80de0a204160550a4
@@ -27,17 +27,22 @@ cd "$stage"
 printf '%s  %s\n' "$pin" SOURCE.sha256 "$issue_pin" "$role/issuance.safe.json" \
   "$protocol" "$role_stage/PROSPECT.md" "$helper_pin" "$helper" | sha256sum --strict --quiet -c
 sha256sum --strict --quiet -c SOURCE.sha256
+(
+  cd "$role_stage"
+  printf '%s  %s\n' dc05bb9fae635743fde1ec1db9700dda9e6415257ede7525faa24433d8a3da9d SOURCE.sha256 | sha256sum --strict --quiet -c
+  sha256sum --strict --quiet -c SOURCE.sha256
+)
 
 module load pytorch/2.8.0
 source "$base/venvs/kam/bin/activate"
-export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH="$stage"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH="$stage:$role_stage"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 case "$mode" in
   stock)
     [[ $# == 1 && "${SLURM_JOB_PARTITION:?}" == hpg-rtx6000 && "${SLURM_JOB_ACCOUNT:?}" != bala1s ]]
     is_pin "$1"
-    python -BWerror fixture_census_ohio_stock.py --native-helper "$helper" >&2
+    python -BWerror fixture_census_ohio_stock.py --native-helper "$helper" --protocol "$role_stage/PROSPECT.md" >&2
     exec python -B census_ohio_stock.py --wire "$role/worker/wire.private.json" --wire-sha256 "$1" \
       --issuance "$role/issuance.safe.json" --issuance-sha256 "$issue_pin" \
       --protocol "$role_stage/PROSPECT.md" --protocol-sha256 "$protocol" \

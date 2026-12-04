@@ -114,7 +114,7 @@ class StockTests(TestCase):
                                    stage_manifest=root/"SOURCE.sha256", protocol=root/"protocol.md", output_dir=root/"out")
             args.wire_sha256 = pin(args.wire, encoded(wire()))
             args.stage_sha256 = pin(args.stage_manifest, b"invented test stage only")
-            args.protocol_sha256 = pin(args.protocol, Path(__file__).with_name("PROSPECT.md").read_bytes())
+            args.protocol_sha256 = pin(args.protocol, self.protocol.read_bytes())
             issue = synthetic_issuance(args)
             args.issuance_sha256 = pin(args.issuance, encoded(issue))
             self.assertEqual(len(stock.admit(args)), stock.VIEWS)
@@ -163,5 +163,7 @@ if __name__ == "__main__":
     from argparse import ArgumentParser
     parser = ArgumentParser()
     parser.add_argument("--native-helper", type=Path, required=True)
-    StockTests.helper = parser.parse_args().native_helper
+    parser.add_argument("--protocol", type=Path, required=True)
+    args = parser.parse_args()
+    StockTests.helper, StockTests.protocol = args.native_helper, args.protocol
     main(argv=["fixture_census_ohio_stock.py"])

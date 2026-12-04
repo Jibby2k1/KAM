@@ -16,7 +16,7 @@ The report also includes each orbit's three-assignment conjunction at each order
 
 ## Run in owner custody
 
-Provide the worker's job and hashes from independently retained receipts. The role directory contains `issuance.safe.json`, `worker/wire.private.json` and the separate `owner/orientation.private.json`. The completed stock directory contains `stock-worker.safe.json` and `stock-scores.private.json`. Private directories and files retain 0700 or 2700 and 0600 respectively. The output path must be fresh in an owner-only directory. Keep all individual files at their authorized locations.
+Put the exact Ohio role stage on Python's search path for the generated fixture. Provide the worker’s job and hashes from independently retained receipts. The role directory contains `issuance.safe.json`, `worker/wire.private.json` and the separate `owner/orientation.private.json`. The completed stock directory contains `stock-worker.safe.json` and `stock-scores.private.json`. Private directories and files retain 0700 or 2700 and 0600 respectively. The output path must be fresh in an owner-only directory. Keep all individual files at their authorized locations.
 
 ```sh
 python -BWerror fixture_grade_ohio_stock.py

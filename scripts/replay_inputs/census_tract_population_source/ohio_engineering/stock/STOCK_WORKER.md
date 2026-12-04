@@ -21,5 +21,5 @@ Outputs are `stock-scores.private.json` with native score rows `{id,choice_logit
 The CPU mock fixture loads the pinned helper source without loading models. It tests an 864-row invented wire, signed BF16-word promotion and full-vocabulary repeats including non-menu drift, preservation of order and ties, no owner orientation in inputs, frozen source pins and exact output receipt binding.
 
 ~~~sh
-python -BWerror fixture_census_ohio_stock.py --native-helper "$PINNED_WIKISQL_STOCK_HELPER"
+python -BWerror fixture_census_ohio_stock.py --native-helper "$PINNED_WIKISQL_STOCK_HELPER" --protocol "$OHIO_PROSPECT"
 ~~~
