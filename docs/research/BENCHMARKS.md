@@ -1729,3 +1729,7 @@ The registered equal-stock minus rare-hold contrast is **+0.557 [−0.027,+1.295
 | Explicit untied energy | 2.33819 |
 
 The residual's held gain versus affine is **−0.003366 [−0.007310,+0.000602]** and versus stock is **+0.000228 [−0.000954,+0.001423]** with paired 97.5% intervals. Both upper bounds fall below the prespecified **+0.01** nats-per-answer-token practical threshold. The three fits resample the same 64 2Wiki groups on one frozen Llama head. [Sealed choices, matched effects and decision](../../scripts/replay_inputs/llama_score_geometry_commission/held_fit/RESULT.md)
+
+### Ohio Census controlled fact binding
+
+Untouched Llama-3-8B-Instruct reaches **569/864 (65.86%)** strict constrained option accuracy on 24 geometry-balanced engineering families. The factual and controlled assignments score **101/144** and **468/720**. The unrestricted exact first token is correct on **0/864**, and **0/24** complete families pass all 36 views. Every wrong constrained decision with a unique maximum chooses A. The registered engineering reference misses. [Exact metrics, figure and HPG receipts](../../scripts/replay_inputs/census_tract_population_source/ohio_engineering/RESULT.md)
