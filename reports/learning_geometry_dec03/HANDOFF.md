@@ -4,6 +4,19 @@ December 3, 2026 research handoff
 
 [Working manuscript](MANUSCRIPT.md) · [Confirmatory study](CONFIRMATORY_PLAN.md) · [Extended evidence](EXTENDED_EVIDENCE.md) · [Benchmark scorecard](../../docs/research/BENCHMARKS.md) · [Lean proof index](../../docs/research/FORMAL_VERIFICATION.md) · [Interactive course](https://www.raulv.dev/KAM/radial.html#functional-reach)
 
+## December 4 Natural Questions checkpoint
+
+These 52 archived development articles let us separate the model's response to evidence from what one internal intervention can transport.
+
+| Question | Measured result |
+| --- | --- |
+| Does the model notice witness removal? | The verified answer loses **1.609 [1.266, 1.987] nats per token** with the matched adapters and **1.780 [1.355, 2.237]** with untouched Llama. All 52 paired article contrasts are positive. [Stock sensitivity](../../scripts/replay_inputs/nq_upstream_development/RESULT.md) |
+| Can a very small edit keep its intended direction? | Exact real-valued edits match by construction. The BF16 grid excludes all **2,376** measured signed directions at the original dose. The largest attainable cosine ceiling is **0.93096** against a required **0.95**. [Checked geometry](../../scripts/replay_inputs/nq_tangent_lattice/RESULT.md) |
+| Does one learned direction distinguish evidence from ordinary text edits? | Four directions estimated on other articles and fits retain **82.18%** of the evidence contrast and **80.99%** of the editorial contrast. The signed specificity score is **−0.393 [−0.521, −0.300]**. [Cross-fit geometry](../../scripts/replay_inputs/nq_shared_evidence/RESULT.md) |
+| Does the earlier question token transport the response? | The pre-add state contributes **+0.00322 [+0.00002, +0.00642]** and the adapter write **−0.00030 [−0.00350, +0.00290]** nats per token at the last question token after block 16. Both intervals are inside the registered ±0.05 equivalence margin. [Crossed causal comparison](../../scripts/replay_inputs/nq_component_cube/RESULT.md) |
+
+The next intervention swaps the original witness and sham spans. At the embedding cut, swapping both must reproduce the other host's scores exactly. At block 16, the same operation measures how much evidence response stays with those source positions. A fresh publisher-train source has a separate registration. [Source-span protocol](../../scripts/replay_inputs/nq_source_span_transport/PROTOCOL.md) · [Independent source](../../scripts/replay_inputs/nq_publisher_train_source/hf/HF_TRAIN_SOURCE_PROSPECT.md)
+
 ## Paper claim
 
 With the original keys and values fixed, a radial score can preserve every order and tie while producing a write no dot query produces. In the exact four-key construction, the gap is **0.068399 in \(L^1\)**. A probability refit matches key moments, so affine value dependence cancels the difference exactly. Residual value variation controls transmission. Trained models exhibit each step of this mechanism, with finite score constraints and downstream sensitivity deciding which differences matter.

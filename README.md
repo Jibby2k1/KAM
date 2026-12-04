@@ -14,6 +14,8 @@ The current research studies how retrieval scores become useful writes. A radial
 
 In the frozen full Flash reader, direct table evidence has a reproducible effect in blocks 9–12 on fresh WikiSQL families. Keeping those four blocks recovers part of the effect. A separate worked example shows how attention can change what reaches the reader while the same four tokens stay selected. [Held WikiSQL figure and controls](docs/research/WIKISQL_HELD_HALF_BAND.md) · [Interactive shortlist example](https://www.raulv.dev/KAM/results.html#shortlist-weight-lab)
 
+On Natural Questions, the matched adapters and untouched Llama respond to removing the annotated witness. Swapping the last question token's backbone state or adapter write at block 16 carries little of that response. The next test swaps the evidence spans themselves. [Plain-English result and figure](https://www.raulv.dev/KAM/results.html#nq-component-cube) · [Paired study](scripts/replay_inputs/nq_component_cube/RESULT.md)
+
 ## See how the method works
 
 [<img src="docs/demo/media/attention-preview.gif" width="540" alt="The query moves between four keys while their attention weights change.">](https://www.raulv.dev/KAM/radial.html#geometry-lab)
