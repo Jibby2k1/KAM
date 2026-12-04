@@ -822,6 +822,12 @@
         <a href="media/centered-linear-mass-tilt.png"><img src="media/centered-linear-mass-tilt.png" width="1953" height="882" loading="lazy" alt="Three items shift their weights toward the largest feature value at dose one half. The mean readout rises linearly with dose, up to the boundary where the smallest item loses all its weight."></a>
         <figcaption>In this worked example the weighted mean rises from 1.25 to 1.844 at dose 0.5. The model calculation ends at the fixed-bank readout. <a href="media/centered-linear-mass-tilt.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/centered_linear_mass_tilt/formal/README.md">Derivation and Lean verification</a></figcaption>
       </figure>
+      <h3 id="three-level-log-tilt">When does one straight line run out of room?</h3>
+      <p>A line can always pass through two score shifts. At three distinct feature levels, the middle log shift sits above the chord connecting the other two. The best line raises that chord by half the gap. In the same example its largest error is 0.1554 score units, even after choosing a common offset.</p>
+      <figure>
+        <a href="media/three-level-log-tilt.png"><img src="media/three-level-log-tilt.png" width="1720" height="943" loading="lazy" alt="The exact logarithm and best affine line disagree at all three feature levels. The line overshoots the two endpoints and undershoots the middle by the same 0.1554 score units."></a>
+        <figcaption>The bound is exact for a line on this one feature. Additional key directions can change which score shifts are attainable. <a href="media/three-level-log-tilt.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/centered_linear_mass_tilt/three_level/README.md">Derivation and Lean verification</a></figcaption>
+      </figure>
     </section>
 
     <section id="takeaway" aria-labelledby="takeaway-title">
