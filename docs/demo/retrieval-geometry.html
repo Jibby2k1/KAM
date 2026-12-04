@@ -249,6 +249,7 @@
     </section>
     <section id="score-fields" aria-labelledby="score-fields-heading">
       <h2 id="score-fields-heading">What changes when the model trains?</h2>
+      <p>The score profile of a question can move while its nearest neighbors stay in place. Try the geometry demonstration and see the same training pattern on HotpotQA and 2Wiki. <a href="results.html#held-profile-geometry-lab">Explore moving profiles</a> · <a href="results.html#twowiki-neighbor-recurrence">See the independent result</a></p>
       <p>For each key, take the mean of the two question scores as the center and half their difference as the direction. Add the direction to the center to recover the first score. Subtract it to recover the second. To prefer one key in the first question and its rival in the second, the directed gap must be greater than the absolute center contrast.</p>
       <p>Mix the direction from one fitted scorer with the center from the other. In the example, the original and edited center thresholds for the first comparison are 0 and 2. The corresponding direction gaps are 1 and 3. That gives three passes, because only 1 is too small for 2. Add a second comparison with those two pairs reversed to see what changes.</p>
       <div class="lab">
