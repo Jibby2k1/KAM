@@ -26,6 +26,8 @@ The exact score ceiling is **0 of 64,128 selected slots** in 167 2Wiki families 
 
 Both fitted models keep about **70%** of their eight score-profile neighbors at the first checkpoint transition and **93%** at the last. The correspondence reference is **5.86%**. SiLU minus linear adjusts to **+0.064 points** and misses the five-point gate and the fit/subsample sign conditions. The four observed checkpoints support relative neighborhood stabilization in both designs. [Figure, protocol and Lean checks](../../scripts/replay_inputs/hotpot_neighbor_recurrence/RESULT.md)
 
+The same score profiles still move at the last checkpoint transition by **0.00881–0.00909 AUC units RMS**. Distances among held families are reproduced with **1.23–1.40%** relative error after fitting a common scale on other families. The effect holds in all six fit-and-model pairs. Both arms approach a more stable relative geometry over the measured intervals. [Held-family motion and distance test](../../scripts/replay_inputs/hotpot_neighbor_recurrence/metric_strain/RESULT.md) · [Independent 2Wiki replication protocol](../../scripts/replay_inputs/twowiki_neighbor_replication/PROTOCOL.md)
+
 ## Paper claim
 
 With the original keys and values fixed, a radial score can preserve every order and tie while producing a write no dot query produces. In the exact four-key construction, the gap is **0.068399 in \(L^1\)**. A probability refit matches key moments, so affine value dependence cancels the difference exactly. Residual value variation controls transmission. Trained models exhibit each step of this mechanism, with finite score constraints and downstream sensitivity deciding which differences matter.
