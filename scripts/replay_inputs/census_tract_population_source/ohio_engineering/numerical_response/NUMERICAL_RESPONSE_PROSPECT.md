@@ -1,0 +1,35 @@
+# Can response format recover structured tract binding?
+
+The first Ohio engineering read returned 569/864 strict menu choices, zero correct first A/B/C responses, and 0/24 complete families. This motivates a single outcome-disjoint Ohio format diagnostic. The earlier result leaves the role of response format unresolved. All later rows remain controlled assignments of authentic published integers. Texas, independent confirmation and causal edits stay closed.
+
+## Fresh source role
+
+Use the exact authorized 2020 Census source and Ohio-only typed projection. The old enrollment receipt is `0c6e7f14e516e5d70957490e8108b5f69070ac2657bfd478f68fd019a8199d92`, with independent grade `aae97d84356be484c727ac5603b754b7c01b80279fec1c852946f650fd85f36e` and owner enrollment sheet `450565be6c0a59a94d9f9422151b947b67248719f4cd110e845eb7e774fe85bc`. Extract all 24 prior enrolled county components from the protected owner sheet, regardless of score. Do not reopen prior private score or prediction tapes. Add any independently authenticated overlapping roles. The old run inspected format geometry in all source-eligible counties. The unissued counties are outcome-unseen but have been screened for geometry. At most 63 of the 87 structurally qualified Ohio counties remain before applying new exclusions.
+
+Use a fresh independently committed 32-byte key, the existing at-most-eight-candidate county policy and six families at each of four target positions. Nominate 24 families using only the original A/B/C geometry. Check both new formats on those exact families, preserving all 36 views per family. No county or case replacement is permitted to rescue an arm. A direct comparison with changed source positions or tokens fails in full. A prefill technical failure closes that entire arm and preserves a technically qualified original/direct pair. Seal membership and all technical decisions before scoring. Failure to enroll 24 fresh families closes this diagnostic.
+
+## Fixed inputs and response formats
+
+One unit is one whole county family. Use the same table with four printed GEOIDs, the same queried row, one factual and five manipulated assignments, and one unchanged foil. All six menu orders remain in all three formats. Render each family once and assign its HMAC view handles before opening predictions. Keep owner labels separate from worker tokens. Use the same approved chat vocabulary and untouched Llama reader across modes.
+
+| Arm | Instruction or assistant prefill | Exact output convention |
+| --- | --- | --- |
+| Original A/B/C | Original user body and empty assistant start | Bare A/B/C token IDs `32,33,34`, strict menu score and unrestricted first token |
+| Assistant-prefilled A/B/C | Entire original user body unchanged. Append exactly `Answer:` at assistant start. | One token ` A`, ` B` or ` C`, IDs `362,426,356`. Report menu choice and first token conditional on the forced prefix. |
+| Direct decimal | Replace only the first instruction with `Read the supplied table and answer with only the correct population as digits.` | A complete canonical positive ASCII decimal integer equal to the corresponding displayed count. |
+
+The literal `Answer:` keeps the full original prompt prefix and appends `[16533,25]`. Bare A/B/C after the colon retokenizes that prefix. The prefill arm explicitly allows exactly the one-token space-prefixed letters. It changes both the first-token convention and the start of the assistant response. The direct first line has the same 14-token width as the original under the approved delimiter and wrapper. Every aligned pair must preserve identical bytes after the first instruction and identical token IDs and positions from the table header through the assistant start. The direct arm retains the labelled menu, so this measures numerical extraction with candidates supplied. The experiment does not omit the candidate inventory or trim purported answers.
+
+For direct decimal, take only emitted suffix IDs after the issued prompt. Use unrestricted greedy argmax, breaking ties by lowest token ID, without filtering allowed outputs. Use the same unpadded BF16 Flash B1 readout as stock, with a fresh uncached prefill of the issued prompt plus its own generated suffix at each step. Stop at the first EOS `128001` or EOT `128009`, with a cap of ten new tokens including termination. The cap permits nine one-digit tokens and one terminal. Require termination and exactly one canonical positive integer matching `[1-9][0-9]{0,8}` in ASCII. Use the actual tokenizer to decode with special-token skipping disabled. Reject no-terminal prefixes, cap hits without a terminal, empty replies, leading zeros, signs, comma or point, extra whitespace including newlines, words, `Answer:` prefixes, non-ASCII digits, special tokens inside replies, multiple numbers and tokens after the first terminal. A valid number that differs from the required count is wrong. Maximum raw workload is 10,368 native steps for the 24-family complete three-format role before repeatability checks. A separately registered worker and execution review must precede native scoring.
+
+## Descriptive interpretation
+
+Report strict menu preference, unrestricted first-token conformity and exact correctness separately for the two letter arms. For direct decimal report the rates of termination, canonical integer output and exact answer, with format failures in the full denominator. Preserve view pairing, complete-all-36 families, six-order blocks, three payloads paired across both orbits, original versus controlled assignments, answer order and printed target position. If an interval is used, resample whole counties with fixed target-location strata. An improvement in first-token conformity without a change in strict menu binding would support a response-shape effect. A direct arm that emits valid numbers but follows factual counts instead of displayed manipulated counts fails the experimental binding comparison. Differences across the three conditions do not identify a unique mechanism or license an architecture claim. This role does not open Texas.
+
+## Scratch replay and caller
+
+The fixture uses the exact archived Llama tokenizer on invented rows. It tests physical source parity, the forced-prefix token boundary, exact numeric suffix grading, owner reservations and every comparator sharing the same cases. No stock model runs, source files, receipts with private content, or data writes are part of this core. In a separate production owner runner, call `admit_prior_reservations` with the original commitments, `nominate_fresh` with newly projected Ohio rows and the independent key, and `assemble_formats` with the exact new balanced selection. The latter returns in-memory private worker and owner documents and an aggregate seal. Its `rows` preserve the same opaque IDs across formats. Native generation, issuing to compute, and external publication remain separate actions.
+
+~~~sh
+PYTHONPATH="$OHIO_ROLE_SOURCE_DIR:$LOCAL_TOKENIZER_PYDEPS:$CENSUS_SOURCE_DIR:$CENSUS_SOURCE_DIR/amendment" python -BWerror fixture_numerical_formats.py --model-root "$ARCHIVED_LLAMA_ROOT"
+~~~
