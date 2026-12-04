@@ -1453,6 +1453,8 @@ On official WikiSQL development, exact agreement of the author SELECT and WHERE 
 
 The held SemEval directional source qualifies at most **four Cause–Effect** and **one Component–Whole** opposite-direction pairs against **12 per relation**. Under the conservative transitive source rule, **2,599/2,717** official test rows connect to training through normalized spans or text. This closes the matched crossed-role study at source qualification. [Exact capacity, source scope and replay](../../scripts/replay_inputs/semeval_crossed_role_capacity/RESULT.md)
 
+The authored ROPES contrast release yields **one calibration and two held** fixed-question situation components against **24 and 72**. Only **21** independent components survive the historical reservations across all edit types. The registered transfer comparison closes at source qualification. [Authored contrast capacity and scope](../../scripts/replay_inputs/ropes_authored_context_contrast/RESULT.md)
+
 
 ### Ordered field assignment on held Cartesian banks
 
