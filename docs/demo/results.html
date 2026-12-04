@@ -332,6 +332,12 @@
         <a href="media/hotpot-forward-development.png"><img src="media/hotpot-forward-development.png" width="2691" height="1564" loading="lazy" alt="Across linked and unlinked archived HotpotQA questions, both models maintain similar gold–foil rank while top-four evidence hits fall. Their strict accuracy curves remain close."></a>
         <figcaption>The curves use the same 188 archived families with exact span masks, in both answer orders. The final accuracy comparison also includes the four families without complete spans. <a href="media/hotpot-forward-development.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/DEVELOPMENT_RESULT.md">Read the matched trajectories</a></figcaption>
       </figure>
+      <h3 id="hotpot-same-article-control">Does evidence beat a nearby sentence?</h3>
+      <p>Across 138 archived families, the annotated sentence and a similar unannotated sentence from its own article finish near a <strong>50% pair rank</strong> in both models. Evidence reaches the actual top four about three points less often by the last update. With the linked status held fixed, the change is similar for linear and SiLU.</p>
+      <figure>
+        <a href="media/hotpot-null-calibration.png"><img src="media/hotpot-null-calibration.png" width="2916" height="1092" loading="lazy" alt="Both evidence ranks approach 50 percent while the top-four incidence of evidence and matched null tokens falls. Every uncertainty interval for the SiLU versus linear change overlaps zero."></a>
+        <figcaption>Each interval pairs complete question families across three fixed fits. <a href="media/hotpot-null-calibration.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/DEVELOPMENT_NULL_RESULT.md">Read the HotpotQA matched controls</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/TWOWIKI_RENDER_RESULT.md">Read the 2Wiki source audit</a></figcaption>
+      </figure>
       <div class="lab" id="evidence-rank-lab" role="region" aria-labelledby="evidence-rank-title">
         <h4 id="evidence-rank-title">Can evidence beat the foil and stay outside the shortlist?</h4>
         <p>Raise one evidence score while keeping the foil and four other scores fixed. The evidence beats the foil as soon as its score is positive. It enters the top four only after it passes 1.8 in this example.</p>
@@ -423,6 +429,13 @@
       <figure>
         <a href="media/clause-pair-generated.png"><img src="media/clause-pair-generated.png" width="3090" height="1890" loading="lazy" alt="The product and square branches make fewer early errors under the generated nuisance shift. By the final checkpoint, contextual SiLU makes slightly fewer errors."></a>
         <figcaption>Exchanging only the partners in the fitted product drops accuracy to 0.22%. The square and product have matching counts at every checkpoint. <a href="media/clause-pair-generated.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_pair_covariance/GENERATED_RESULT.md">Read the comparison and checked geometry</a></figcaption>
+      </figure>
+
+      <h3 id="clause-length-transfer">Can the scorer bind more clauses than it saw during training?</h3>
+      <p>We train on examples with 3, 4 and 6 clauses, then test on 8, 12 and 16. On generated examples whose labels follow covariance, the explicit covariance scorer gains <strong>17.88 percentage points</strong> over matched contextual self-attention across the first three label budgets. At 8,192 labels it scores <strong>99.97% versus 92.76%</strong> on unseen lengths.</p>
+      <figure>
+        <a href="media/clause-length-transfer.png"><img src="media/clause-length-transfer.png" width="2530" height="1210" loading="lazy" alt="Covariance reaches nearly 100 percent before contextual self-attention. Its unseen-length advantages at the early average and the largest label budget pass the registered checks."></a>
+        <figcaption>Both learners receive the same labeled pairs and updates. Each pair has the same clause features with different partners. <a href="media/clause-length-transfer.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_length_transfer/RESULT.md">Read the matched learning curves</a></figcaption>
       </figure>
 
       <h3 id="matched-fit-loss">How much of that gain came from fitting faster?</h3>
