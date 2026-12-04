@@ -20,6 +20,12 @@ These 52 archived development articles let us separate the model's response to e
 
 On 12 paired generated fits, mean grouping reaches **100%** strict accuracy after 16 updates. Physical top-four reaches **42.33%** and sum grouping **0%**. All three hit **100%** by 256, so the prespecified terminal criterion is unmet. The count-neutral rule gives the same logits and identical AdamW steps across exact copy inventories. Its scores change when different sources are grouped together. [Worked geometry, trajectory and uncertainty](../../scripts/replay_inputs/distinct_source_topk/RESULT.md)
 
+The exact score ceiling is **0 of 64,128 selected slots** in 167 2Wiki families across both orders, four sites, four heads and three fits. This rules out the generated exact-copy occupancy mechanism at these final-query reads. The mathematical extension covers near copies when their provenance and the cutoff margin are known. [Native audit](../../scripts/replay_inputs/twowiki_native_duplicate_ceiling/RESULT.md) · [Variable-size inventory coupling](../../scripts/replay_inputs/distinct_source_topk/formal/inventory_coupling/DERIVATION.md)
+
+## Evidence neighborhoods across training
+
+Both fitted models keep about **70%** of their eight score-profile neighbors at the first checkpoint transition and **93%** at the last. The correspondence reference is **5.86%**. SiLU minus linear adjusts to **+0.064 points** and misses the five-point gate and the fit/subsample sign conditions. The four observed checkpoints support relative neighborhood stabilization in both designs. [Figure, protocol and Lean checks](../../scripts/replay_inputs/hotpot_neighbor_recurrence/RESULT.md)
+
 ## Paper claim
 
 With the original keys and values fixed, a radial score can preserve every order and tie while producing a write no dot query produces. In the exact four-key construction, the gap is **0.068399 in \(L^1\)**. A probability refit matches key moments, so affine value dependence cancels the difference exactly. Residual value variation controls transmission. Trained models exhibit each step of this mechanism, with finite score constraints and downstream sensitivity deciding which differences matter.
