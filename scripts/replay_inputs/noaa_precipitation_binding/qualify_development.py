@@ -254,7 +254,7 @@ def read_daily(raw, stations, cfg):
     return source, counts
 
 
-def aggregate_capacity(roster, values, cfg):
+def aggregate_capacity(roster, values, cfg, *, on_selected=None):
     by_cell = {(block, lane): [] for block, _ in blocks(cfg) for lane in LANES}
     minimum = cfg["minimum_station_usable_endpoint_dates"]
     for block, lane, station in roster:
@@ -269,7 +269,12 @@ def aggregate_capacity(roster, values, cfg):
             pairs = sorted(combinations(members, 2), key=lambda pair: tie_key(run_cfg, "block-station-pair", *pair))
             ranked = [(a, b, same_source_days(values[a], values[b], cfg)) for a, b in pairs]
             tally = Counter({"qualified_stations": len(members), "contexts": 0, "noncheckerboard": 0, "checkerboard": 0})
-            for _, _, cells in greedy_lane(lane, ranked, dict(zip(members, members, strict=True)), run_cfg, used_dates):
+            callback = None
+            if on_selected is not None:
+                def callback(stations, chosen):
+                    on_selected(block, lane, stations, chosen)
+            for _, _, cells in greedy_lane(lane, ranked, dict(zip(members, members, strict=True)), run_cfg,
+                                            used_dates, on_selected=callback):
                 check = is_checkerboard(cells)
                 tally.update({"contexts": 1, "checkerboard": int(check), "noncheckerboard": int(not check)})
                 if lane == "diagnostic" and isolated_axis_oracle(cells) != (2, 2):

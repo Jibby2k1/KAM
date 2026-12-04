@@ -196,7 +196,7 @@ def allocate(families, conf):
     return {station: lane[family] for station, family in families.items()}
 
 
-def greedy_lane(lane, ordered, families, conf, used_days):
+def greedy_lane(lane, ordered, families, conf, used_days, *, on_selected=None):
     used_families = set()
     spacing = conf["min_days_between_dates"]
     for a, b, candidates in ordered:
@@ -209,6 +209,8 @@ def greedy_lane(lane, ordered, families, conf, used_days):
             first, second, _ = chosen
             used_families.update((families[a], families[b]))
             used_days.update((first, second))
+            if on_selected is not None:
+                on_selected((a, b), chosen)
             yield chosen
 
 
