@@ -1,0 +1,57 @@
+.donor-lab fieldset {
+  border: 0;
+  padding: 0;
+  margin: 1.1rem 0;
+}
+
+.donor-lab legend {
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.donor-lab fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin-right: 1.3rem;
+  min-height: 2rem;
+}
+
+.donor-lab .donor-axis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 1.15rem 0 1.5rem;
+  padding: 0;
+}
+
+.donor-axis li {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  gap: .2rem;
+  margin: 0;
+  padding: .35rem 0;
+  border-bottom: 2px solid currentColor;
+  opacity: .6;
+}
+
+.donor-axis li[aria-current] {
+  opacity: 1;
+}
+
+.donor-axis li[aria-current] strong {
+  outline: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.donor-axis strong {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  line-height: 1.9rem;
+}
+
+.donor-table {
+  width: 100%;
+}

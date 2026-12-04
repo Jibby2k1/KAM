@@ -10,6 +10,8 @@
   <script src="silu-contrast.js" defer></script>
   <link rel="stylesheet" href="quartet-margin.css">
   <script src="quartet-margin.js" defer></script>
+  <link rel="stylesheet" href="donor-readout.css">
+  <script src="donor-readout.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -134,6 +136,33 @@
         <a href="media/layer-band-identification.png"><img src="media/layer-band-identification.png" width="1632" height="1440" loading="lazy" alt="Two toy circuits give identical intervention margins. In the first, the fact travels on a separate path and the band controls its gain. In the second, the band carries the signed fact to the reader."></a>
         <figcaption>Both circuits respond the same way to cutting and restoring the band. Exchanging the values read by the band tests what its write can redirect. <a href="media/layer-band-identification.pdf">Download the figure</a></figcaption>
       </figure>
+      <div class="lab donor-lab" id="three-donor-lab" role="region" aria-labelledby="three-donor-title">
+        <h4 id="three-donor-title">Give the same reader two different donor facts</h4>
+        <p>This example holds the recipient’s own answer at A. Choose B and then C. Both donors disagree with A, so a reader that sees only the compatibility bit receives the same input. A reader given a scalar code can choose the donor’s answer.</p>
+        <fieldset data-donor-controls hidden>
+          <legend>Donor answer</legend>
+          <label><input type="radio" name="donor-answer" value="A"> A</label>
+          <label><input type="radio" name="donor-answer" value="B" checked> B</label>
+          <label><input type="radio" name="donor-answer" value="C"> C</label>
+        </fieldset>
+        <ol class="donor-axis" aria-label="Scalar code for each answer">
+          <li data-donor-point="B" aria-current="true"><strong>B</strong><span>−1</span></li>
+          <li data-donor-point="A"><strong>A</strong><span>0</span></li>
+          <li data-donor-point="C"><strong>C</strong><span>+1</span></li>
+        </ol>
+        <table class="score-table donor-table">
+          <caption>The two readers when the donor changes</caption>
+          <thead><tr><th scope="col">Reader</th><th scope="col">Receives</th><th scope="col">Chooses</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Compatibility bit</th><td data-donor-bit>0</td><td data-donor-gate>B</td></tr>
+            <tr><th scope="row">Scalar readout</th><td data-donor-value>−1</td><td data-donor-decoder>B</td></tr>
+          </tbody>
+        </table>
+        <p data-donor-status aria-live="polite">Donor B gives the gate bit 0. Both readers choose B.</p>
+        <noscript><p>Donor C also gives the gate bit 0. The gate still chooses B, and the scalar readout chooses C.</p></noscript>
+        <p>Each scalar score is <var>2c<sub>j</sub>z − c<sub>j</sub><sup>2</sup></var>. At the donor’s code <var>z = c<sub>i</sub></var>, its score exceeds any rival by <var>(c<sub>i</sub> − c<sub>j</sub>)<sup>2</sup></var>. The worked example tests a specified gate and leaves room for richer signals. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DonorReadoutDimension.lean">Read the checked derivation</a></p>
+      </div>
+
       <h3 id="wikisql-layer-band">Which group of layers matters most in development?</h3>
       <p>Cutting the table reads in blocks <strong>9–16</strong> left only <strong>7 of 144</strong> correct fact swaps. A same-size edit in a different direction preserved 105. Keeping those reads and cutting the rest recovered 77. These layers are the only group to pass both development tests. A new set of tables is reserved for confirmation.</p>
       <figure>
