@@ -22,6 +22,8 @@ date-only rule gives two correct cells out of four on each checkerboard and
 why a single visible payload can undermine an evidence removal.
 [Model comparison design](TRANSFER_DESIGN.md) · [Lean proof and worked example](../natural_checkerboard_lean/README.md)
 
+The larger western 2025 capacity audit passed with 14 diagnostic contexts and 14 natural noncheckerboard fillers from 56 facilities and 56 dates. The independent role remains closed. [Western development result and source replay](DEVELOPMENT_RESULTS.md)
+
 ```sh
 shasum -a 256 -c PROSPECT.sha256
 python3.11 -B fixture.py

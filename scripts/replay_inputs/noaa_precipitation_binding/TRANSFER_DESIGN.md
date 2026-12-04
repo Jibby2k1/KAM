@@ -8,6 +8,8 @@ Use the typed station/date lookup as an exact grader and a reference for the ava
 
 Mask all four target payloads and their copies in the removal lane. A single visible corner discloses the other category labels if a reader infers the alternating relation. The model sees one query per forward pass, with the same two evidence packets and no indicator of the scoring quartet for fixed-key comparisons. Restore an exact target observation or a same-category, matched-format distractor scoped to a different station or date. Use the preregistered nonalternating fillers to audit side channels. [Why masking a single cell leaks](../natural_checkerboard_lean/README.md) · [Prospect and filler assignment](PROSPECTIVE.md)
 
+Keep the two binary answer keys separate from the IDs of the evidence packets. Packet assignment in the removal test must be independent of weather category. Otherwise seeing the scope membership of a category-labeled packet reveals the hidden answer. The affine obstruction concerns the four strict comparisons of fixed outcome keys. It applies to routing among evidence packets only if the independently assigned correct packet also alternates across the two cues. A row-only or date-only routing result measures ordinary scope retrieval.
+
 ## Measure the query and key views separately
 
 | View | Construction | What a matched affine comparator can do |
