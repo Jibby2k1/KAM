@@ -12,4 +12,6 @@ All **2,811** allowlisted training files from **237** papers matched the exact a
 
 This phase verifies the native format of the exact training edition. It leaves candidate capacity unmeasured. Paper and earlier project linkages, paper-level rights, exact singleton witnesses and independently drawn triads remain separate admission steps. An aggregate-only grammar diagnostic can determine whether the repeated shapes are recognized author encodings or malformed annotations with no unique interpretation.
 
+The completed grammar diagnostic localizes **63** of the 69 graph dictionary stops to positions of the known author evidence field. [Grammar result and authoritative example](grammar_diagnostic/RESULT.md)
+
 HiPerGator CPU jobs **54240917** and **54241456** independently completed acquisition and syntax. The protected snapshot is bound by SHA-256 **8c6744012514e0abcb01799c0a709fdea9a14c98d52126fc00515b4fb85a6a6d**. Paper text, notation and source identities remained in owner custody. The run used no models or held source members. [Reproduction and attribution](EXECUTION.md)
