@@ -308,6 +308,12 @@
         <a href="media/2wiki-native-write-opportunity.png"><img src="media/2wiki-native-write-opportunity.png" width="2535" height="1194" loading="lazy" alt="Only six of 148 families retain both target spans across all three fits, and zero support the complete matched intervention."></a>
         <figcaption>Most families drop out before the rounded edit is measured, because the shortlists rarely hold both spans in all required states. <a href="media/2wiki-native-write-opportunity.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_write_opportunity/RESULT.md">Read the physical opportunity result</a></figcaption>
       </figure>
+      <h3 id="nq-upstream-stock">Does the model use the witness, and can we locate the effect?</h3>
+      <p>On all <strong>52 Natural Questions development articles</strong>, removing the annotated witness lowers the likelihood of the supplied answer compared with a sham edit. Untouched Llama responds too. To test the adapter directly at an earlier question token, we need two edits of comparable size and angle. Only <strong>11 of 52</strong> meet those conditions across all checkpoints and fits. We needed 24 to score their effects on answers.</p>
+      <figure>
+        <a href="media/nq-upstream-stock.png"><img src="media/nq-upstream-stock.png" width="2650" height="1262" loading="lazy" alt="All fitted conditions and untouched Llama are sensitive to evidence removal on Natural Questions. Thirty-one of 52 articles clear the minimum dose, and 11 meet every physical matching condition against a required 24."></a>
+        <figcaption>The left panel measures the whole model’s response to a text edit. The right panel shows how often a separate edit of one internal state could be matched. <a href="media/nq-upstream-stock.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_upstream_development/RESULT.md">Read the Natural Questions study</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
