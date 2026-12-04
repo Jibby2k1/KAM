@@ -435,6 +435,12 @@
         <a href="media/nq-initial-write-geometry.png"><img src="media/nq-initial-write-geometry.png" width="2296" height="898" loading="lazy" alt="One singular direction carries nearly all of the initial gradient energy in all six native runs. The shuffled basis captures more of the energy than the marginal basis even at larger mean principal angles from the paired span."></a>
         <figcaption>The average angle counts every direction equally. The gradient gives its largest directions much more weight. <a href="media/nq-initial-write-geometry.pdf">Download vector figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/same_rank_write_descent/nq_source_intake/initial_geometry/RESULT.md">Read the bound and experiment</a>.</figcaption>
       </figure>
+      <h4 id="nq-trained-write-paths">Do the two routes learn different directions?</h4>
+      <p>After 32 exposures, the fitted odd and SiLU write directions are within <strong>6.7°</strong> of each other across all paired runs. For the paired basis shown here, they are within <strong>3.7°</strong>. Individual trajectories still turn during training.</p>
+      <figure class="course-figure">
+        <a href="media/nq-trained-write-paths.png"><img src="media/nq-trained-write-paths.png" width="2296" height="898" loading="lazy" alt="In each of the three seeds, the odd and SiLU paths nearly overlap at each of four labeled exposures. The progression through training is larger than the matched route difference in the plotted paired basis."></a>
+        <figcaption>The two-dimensional views use the measured distances between the normalized write maps. The connection test in the full space found no radius separating complete routes in any of the twelve graphs. <a href="media/nq-trained-write-paths.pdf">Download vector figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/same_rank_write_descent/nq_source_intake/training_map_geometry/RESULT.md">Read the distance and graph tests</a>.</figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
