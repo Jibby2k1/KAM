@@ -1,0 +1,9 @@
+# Run the terminal RMS decomposition
+
+Use separate owner-only stage `kam_nq_final_rms_bend_v1` and output `kam_nq_final_rms_bend_results_v1` on HPG. Stage the sources listed in `SOURCE.sha256`. Preserve predecessor stage `kam_nq_stored_fp32_secants_v1` and its outputs in place. The new wrapper verifies both new pins and every inherited stage it uses. Nothing here authorizes a job before prospect registration.
+
+Run `PYTHONPATH=/path/to/secant-stage:/path/to/original/reader-metric python -BWerror fixture_final_rms_bend.py` and `bash -n rms_bend.sbatch`. The fixture uses no archived article or model. The shipped fixture tests the absolute stock and endpoint scoring path, the two analytical component extremes, fail-closed effect drift, and fixed paired bootstrap mathematics. Runtime bitwise parity with the GPU predecessors requires the registered non-Bala environment.
+
+On the RTX 6000 partition submit `rms_bend.sbatch score SOURCE_SHA256 PROSPECT_SHA256` after registration, one GPU per array index `0,1,2`. The wrapper binds each index to its exact fixed seed and rejects Bala. The GPU forward count per fit is 1,536 signed suffix passes plus 32 stock passes and their original prefix captures. No backward pass or extra model is used.
+
+Each successful fit writes `rms-SEED/{execution.safe.json,rms.private.json}` in the separate output root. Authenticate file digests and complete raw accounting before invoking `rms_bend.sbatch grade SOURCE_SHA256 PROSPECT_SHA256 …` on `hpg-default` without GPUs, with three ordered `(SEED RAW_GPU_JOB EXECUTION_SHA256 TAPE_SHA256)` tuples. The reducer must recover the previous aggregate's gold-logit means and publishes `rms-aggregate-RAW_CPU_JOB.safe.json`. Private row data remain in place. Outputs must be treated as a repeated development diagnostic.
