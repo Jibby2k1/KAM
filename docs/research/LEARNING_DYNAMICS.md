@@ -3679,3 +3679,7 @@ Both readers reproduce every triplet and action at the same archived mask family
 ## E415–E416 · Learning the geometry of retrieval
 
 The first-principles note separates observation limits, shared score feasibility, training identifiability, downstream value and system cost. Three independent proof packages verify finite Bayes and selective coverage envelopes, an exact convex-hull margin alternative, and bipartite score ambiguity. In the five-seed generated pair-coverage study, rank-three strict held cross-pair recovery is 98.02% with coverage and exactly 50.00% across indistinguishable blocked worlds, with a paired gain of 48.02 [47.19, 48.75] points. The experiment holds fit candidate count and marginal exposures fixed. [Research note](LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Matched study](../../scripts/replay_inputs/retrieval_pair_coverage/CPU_RESULT.md)
+
+### Geometry of the learned adapter output span
+
+At block 16 the update-64 to update-256 output-span affinity is **0.75233 for linear and 0.75238 for SiLU**. At the final checkpoint the matched-seed maps have affinity **0.98608** and the mean across distinct fits within map is **0.19088**. These checkpoint-only results quantify the 64-dimensional output geometry separately from native evidence movements. [Archived checkpoint replay and figure](../../scripts/replay_inputs/adapter_up_subspace_trajectory/RESULT.md)
