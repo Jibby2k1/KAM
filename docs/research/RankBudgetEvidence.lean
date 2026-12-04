@@ -127,10 +127,70 @@ theorem perfect_foil_rank_allows_missed_top_four :
       (∀ b ∈ keep, score 0 < score b ∧ score 1 < score b) := by
   norm_num [rankCredit, twiceCredit, twiceLoss]
 
+section ArticleOffsets
+
+variable {I : Type*}
+
+/-- A common strictly increasing score transformation preserves all within-article pair credits. -/
+theorem rankCredit_strictMono {S T : Type*} [LinearOrder S] [LinearOrder T]
+    (evidence null : Finset I) (score : I → S) (transform : S → T) (monotone : StrictMono transform) :
+    rankCredit evidence null (fun i => transform (score i)) = rankCredit evidence null score := by
+  simp [rankCredit, twiceCredit, twiceLoss, monotone.lt_iff_lt, monotone.injective.eq_iff]
+
+/-- Moving all article scores by δ is equivalent to moving the foil threshold by −δ. -/
+theorem twiceCredit_integer_shift (x threshold δ : ℤ) :
+    twiceCredit (x + δ) threshold = twiceCredit x (threshold - δ) := by
+  have less : threshold < x + δ ↔ threshold - δ < x := by omega
+  have eq : threshold = x + δ ↔ threshold - δ = x := by omega
+  simp [twiceCredit, twiceLoss, less, eq]
+
+def thresholdRank (keys : Finset I) (score : I → ℤ) (threshold : ℤ) : ℚ :=
+  (∑ i ∈ keys, (twiceCredit (score i) threshold : ℚ)) / (2 * (keys.card : ℚ))
+
+/-- Evidence-to-foil AUC minus null-to-the-same-foil AUC. -/
+def crossArticleContrast (evidence null foil : Finset I) (article other : I → ℤ) : ℚ :=
+  (∑ f ∈ foil, (thresholdRank evidence article (other f) - thresholdRank null article (other f))) /
+    (foil.card : ℚ)
+
+/-- Threshold-wise dominance of evidence is sufficient for nonnegative contrast under every article offset. -/
+theorem crossArticleContrast_nonnegative_of_dominance
+    (evidence null foil : Finset I) (article other : I → ℤ)
+    (dominance : ∀ threshold, thresholdRank null article threshold ≤ thresholdRank evidence article threshold)
+    (δ : ℤ) :
+    0 ≤ crossArticleContrast evidence null foil (fun i => article i + δ) other := by
+  unfold crossArticleContrast
+  apply div_nonneg
+  · apply Finset.sum_nonneg
+    intro f _
+    apply sub_nonneg.mpr
+    simpa only [thresholdRank, twiceCredit_integer_shift] using dominance (other f - δ)
+  · positivity
+
+/-- A pure article-wide shift reverses the cross-article contrast while leaving the direct rank fixed. -/
+theorem same_article_control_offset_reversal :
+    let evidence : Finset ℕ := {0, 1}
+    let null : Finset ℕ := {2, 3}
+    let foil : Finset ℕ := {4}
+    let score : ℕ → ℤ := fun key => if key = 0 then 0 else if key = 1 then 6 else if key = 2 then 2 else 4
+    let early := fun i => score i - 1
+    let late := fun i => score i - 5
+    crossArticleContrast evidence null foil early (fun _ => 0) = -(1 / 2 : ℚ) ∧
+      crossArticleContrast evidence null foil late (fun _ => 0) = (1 / 2 : ℚ) ∧
+      rankCredit evidence null early = 4 ∧ rankCredit evidence null late = 4 := by
+  norm_num [crossArticleContrast, thresholdRank, rankCredit, twiceCredit, twiceLoss]
+  decide
+
+end ArticleOffsets
+
 #print axioms rankCredit_add_loss
 #print axioms omitted_evidence_rank_loss
 #print axioms omitted_evidence_strict_rank_loss
 #print axioms all_background_credit_forces_hit
 #print axioms perfect_foil_rank_allows_missed_top_four
+
+#print axioms rankCredit_strictMono
+#print axioms twiceCredit_integer_shift
+#print axioms crossArticleContrast_nonnegative_of_dominance
+#print axioms same_article_control_offset_reversal
 
 end KAM.RankBudgetEvidence
