@@ -1,0 +1,19 @@
+# Shared natural evidence direction analysis lock
+
+The only primary is the leave-one-fit-out and held-family signed score at update 256, averaged equally over all 52 articles, two arms and three fixed recipient fits. One score is the held evidence-direction cosine minus the absolute same-article editorial cosine with the trained evidence axis. The archive development gate needs all of the following.
+
+- Pooled signed score at least +0.05 cosine units.
+- Lower bound of the paired article-resampling 95% interval strictly positive.
+- Positive endpoint estimate in each of the three fits.
+- Strictly above the score of the architecture-matched mean random direction.
+- Strictly above the same score computed with the trained editorial axis.
+
+Output axes use 64-dimensional actual up spans and common residual coordinates. A missing projected article pair or recipient axis contributes zero to the fixed denominator, with complete pair and coverage estimates shown separately. Variable effective dimension is the numerical matrix rank using a strict cutoff of 4,096 times binary64 epsilon times the leading singular value. Evidence and editorial projections per article require projected norm strictly greater than the same tolerance times the unprojected norm. A learned or random projected signed axis requires norm strictly above that tolerance. Record unscaled donor-axis retention, raw BF16 contrast norms, raw evidence–editorial cosine and effective-versus-FP32 span diagnostics. The stored BF16 words and matrices must reproduce the declared binary32-to-BF16 ties-to-even cast exactly. Comparing or projecting actual native writes does not reconstruct their pre-round values.
+
+Use four folds within each of the 2K–4K inclusive and 4K–8,128 width bands. Hash the ASCII domain kam:nq:shared-evidence:fold:v1: followed by the sorted opaque article identifier, sort the hashes inside each band and take zero-based rank modulo four. Every held family is excluded from every donor fit for the corresponding fold. Bootstrap 20,000 draws with NumPy PCG64 seed 901253, sampling within each fixed fold and width band and keeping whole families across all states together. Refit centroids in each draw. Compute linear-interpolated percentile endpoints at 0.025 and 0.975. This interval conditions on the chosen three fits.
+
+Haar controls use 256 PCG64 draws with seed 901254. Draw normal frames, use QR with positive diagonal, and generate solely in the donor’s actual up span. Average equal-weight corresponding donor directions after projection to the recipient span, then normalize. A zero-width donor remains a zero contribution. Independent family signs for the descriptive sign control use 256 draws and PCG64 seed 901255, with the same sign in each donor fit. Neither control assumes signs are exchangeable under the original editorial construction. Same-fit transfer and the age-by-SiLU interaction are secondary.
+
+Ranks four and eight use a pooled donor-evidence SVD on unit per-article rows across the training fits and then reorthogonalize in the recipient span. Suppress a rank where the training spectrum cannot support it, where the singular gap at the rank boundary is at most the fixed SVD tolerance, or where recipient projection loses numerical rank. Report evidence and editorial energy and exact coverage separately. Higher-rank Haar comparison is descriptive and requires enough recipient and individual donor dimensions for the specified rank. Invalid projected draws are disclosed through their counts, with no reduction of the nominated rank.
+
+The analytics reject any capsule with extra fields. Its only metadata are opaque IDs, native widths, the three fixed fits and the registered arm, age and world order. No answer scores, per-article write outputs, or checkpoint loading belong to this analytics process. Use a one-thread BLAS invocation for reproducibility.

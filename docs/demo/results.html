@@ -320,6 +320,12 @@
         <a href="media/nq-centered-tangent.png"><img src="media/nq-centered-tangent.png" width="2950" height="1162" loading="lazy" alt="Independent donor rays can have equal lengths and unequal angles to the intact state. A tangent plane provides four centered equal-length edits in two directions, shown before rounding."></a>
         <figcaption>This drawing shows the exact geometry before rounding. The realized BF16 steps were checked independently. <a href="media/nq-centered-tangent.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_centered_tangent/RESULT.md">Read the HiPerGator check and Lean proofs</a></figcaption>
       </figure>
+      <h3 id="nq-shared-evidence">Does a common direction carry the evidence?</h3>
+      <p>Learn four directions from other articles and other fits. They capture <strong>82% of evidence-edit energy</strong> and <strong>81% of ordinary-edit energy</strong> on the held articles. The edits share a small part of the model’s representation. A direction fitted to point toward evidence responds more strongly to ordinary edits than to the evidence changes it was meant to track.</p>
+      <figure>
+        <a href="media/nq-shared-evidence.png"><img src="media/nq-shared-evidence.png" width="2595" height="1260" loading="lazy" alt="The signed evidence specificity score is negative in all three held fits. The top four and eight learned directions capture similar energy for evidence and editorial contrasts."></a>
+        <figcaption>The signed score subtracts the magnitude of the editorial response from the evidence response. The energy plot ignores direction signs. <a href="media/nq-shared-evidence.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_shared_evidence/RESULT.md">Read the cross-fit study</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
