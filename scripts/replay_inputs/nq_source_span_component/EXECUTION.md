@@ -2,6 +2,8 @@
 
 The implementation is ready for generated-input checks. The fresh source-span comparison still determines whether to run any new native work and which model states are eligible. The registered prospect fixes the branches, inputs and comparisons. The tested CPU runs use invented states and articles. [Registered prospect](PROSPECT.md)
 
+A separate Lean proof bounds how much of a crossed interaction can come from a displaced fourth corner of the native add. It gives an exact identity for affine readouts and a lower bound on downstream interaction when the closing sensitivity is independently bounded. [Verified derivation](formal/crossed_edit/DERIVATION.md)
+
 The state worker opens the engineering role first and checks all 16 article pairs. A separate CPU job seals the complete selected engineering roster. The confirmation worker verifies that seal, the archived 12-state roster and its own original whole-span score tape before opening the confirmation materialization. The 96 confirmation articles and checkpoint identities stay fixed. The grade verifies every new state receipt and all private tape digests before decoding any score. It exports paired estimates, simultaneous intervals, both mirror directions, and physical dose distributions. Article identities, score rows and raw states stay in the owner archive. [Per-case controls](run_component_case.py) · [State worker](run_fresh_components.py) · [Tape checks](component_tapes.py) · [Grade](reduce_fresh_components.py) · [Prespecified statistics](component_statistics.py)
 
 ## Verify the local stage

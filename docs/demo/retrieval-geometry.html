@@ -6,8 +6,10 @@
   <meta name="description" content="Learning the Geometry of Retrieval · Kernel Adaptive Memory. Worked derivations, interactive labs, and research results.">
   <title>Learning the Geometry of Retrieval · Kernel Adaptive Memory</title>
   <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="crossed-edit.css">
   <script src="labs.js" defer></script>
   <script src="retrieval-geometry.js" defer></script>
+  <script src="crossed-edit.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to course</a>
@@ -161,6 +163,40 @@
     <aside class="note">
       <p>In the frozen decoder experiment, the TinyStories nonlinear edit's target correction averaged +0.00046 nats per byte and its movement cost was 0.00030. On WikiText the corresponding averages were −0.00251 and 0.00306. Both correction intervals cross zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finite_output_loss/RESULT.md">All matched loss components</a></p>
     </aside>
+
+    <section id="crossed-edits" aria-labelledby="crossed-edits-heading">
+      <h2 id="crossed-edits-heading">What makes two edits interact?</h2>
+      <p>In this worked toy example, the starting state <var>x</var><sub>00</sub> is (0, 0). The edits alone reach <var>x</var><sub>10</sub> = (1, 0) and <var>x</var><sub>01</sub> = (0, 1). Exact addition puts the joint edit at (1, 1). The represented joint state <var>x</var><sub>11</sub> is (1 + <var>ε</var>, 1). Its horizontal displacement <var>ε</var> is the defect.</p>
+      <p>Use the reader <var>f</var>(<var>x</var>, <var>y</var>) = <var>x</var> + <var>y</var> + <var>κxy</var>. The crossed contrast subtracts the two single-edit scores from the joint score and adds back the starting score. At the ideal joint point this gives <var>κ</var>. On the top edge <var>y</var> = 1, the slope along <var>x</var> is 1 + <var>κ</var>, so moving the joint point adds (1 + <var>κ</var>)<var>ε</var>.</p>
+      <div class="lab crossed-edit-lab" data-crossed-edit>
+        <div class="crossed-edit-layout">
+          <figure data-crossed-picture hidden>
+            <canvas width="560" height="350" aria-hidden="true"></canvas>
+            <figcaption>The open marker shows the ideal joint point. The filled marker shows the represented joint point <span data-crossed-position>(1.25, 1)</span>.</figcaption>
+          </figure>
+          <div class="crossed-edit-controls" data-crossed-controls hidden>
+            <label class="control" for="crossed-edit-defect"><span>Represented defect <var>ε</var></span> <span data-crossed-slider="defect" aria-hidden="true">+0.25</span>
+              <input id="crossed-edit-defect" type="range" min="-0.75" max="0.75" step="0.05" value="0.25">
+            </label>
+            <label class="control" for="crossed-edit-interaction"><span>Reader interaction <var>κ</var></span> <span data-crossed-slider="interaction" aria-hidden="true">+0.5</span>
+              <input id="crossed-edit-interaction" type="range" min="-1.5" max="1.5" step="0.05" value="0.5">
+            </label>
+            <div class="binding-presets">
+              <button type="button" data-crossed-example="affine">Affine reader</button>
+              <button type="button" data-crossed-example="exact">Exact addition</button>
+            </div>
+          </div>
+        </div>
+        <dl class="crossed-edit-terms">
+          <div><dt>Ideal interaction <var>κ</var></dt><dd data-crossed-term="ideal">+0.5</dd></div>
+          <div><dt>Closing term (1 + <var>κ</var>)<var>ε</var></dt><dd data-crossed-term="closing">+0.375</dd></div>
+          <div><dt>Observed contrast</dt><dd data-crossed-term="observed">+0.875</dd></div>
+        </dl>
+        <p class="choice" data-crossed-summary role="status" aria-atomic="true" hidden></p>
+        <noscript><p>For <var>κ</var> = 0 and <var>ε</var> = 0.25, the affine reader has observed contrast +0.25. With exact addition (<var>ε</var> = 0) and <var>κ</var> = 0.5, the contrast is +0.5.</p></noscript>
+      </div>
+      <p>For a native reader, bounding the interaction requires a separate bound on the score change between the ideal and represented joint states. If this bound is smaller than the observed contrast’s magnitude, the ideal interaction has the observed sign. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_source_span_component/formal/crossed_edit/DERIVATION.md">Checked decomposition and sensitivity bound</a></p>
+    </section>
 
     <section id="held-text-transfer">
       <h2>Can training use the extra score direction?</h2>
@@ -570,6 +606,7 @@
       <a href="#signs">What signs determine</a>
       <a href="#observation-links">Which pairs connect the data</a>
       <a href="#output-loss">When a prediction edit helps</a>
+      <a href="#crossed-edits">What makes edits interact?</a>
       <a href="#held-text-transfer">Held text and transfer</a>
       <a href="#learning-the-write">Which signs teach the write?</a>
       <a href="#design">Choosing training pairs</a>
