@@ -96,6 +96,8 @@ def header_checks(path, original, lock):
     rejects(lambda: seal.member_seals(path, fixture_lock), "tar-double-end-marker")
     fixture_lock = write_archive(path, original[:-1] + b"!")
     rejects(lambda: seal.member_seals(path, fixture_lock), "tar-nonzero-trailer")
+    fixture_lock = write_archive(path, b"!" + original[1:])
+    rejects(lambda: seal.member_seals(path, fixture_lock), "malformed-tar-header")
     write_archive(path, original)
     for bad, failure in (({"member_header_max": 2}, "tar-header-budget"),
                          ({"member_max_bytes": 1}, "bad-member-type-or-size"),

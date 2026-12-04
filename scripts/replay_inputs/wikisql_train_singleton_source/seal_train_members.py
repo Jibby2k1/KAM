@@ -110,7 +110,10 @@ def member_seals(archive, lock):
                 break
             headers += 1
             require(headers <= lock["member_header_max"], "tar-header-budget")
-            item = tarfile.TarInfo.frombuf(header, "utf-8", "strict")
+            try:
+                item = tarfile.TarInfo.frombuf(header, "utf-8", "strict")
+            except (tarfile.HeaderError, UnicodeError):
+                raise SealStop("malformed-tar-header") from None
             name = item.name.removeprefix("./")
             if item.isdir():
                 name = name.removesuffix("/")
