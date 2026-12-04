@@ -418,6 +418,13 @@
         <a href="media/query-curvature-amplitude.png"><img src="media/query-curvature-amplitude.png" width="2255" height="1177" loading="lazy" alt="The sign of the held learning-curve effect reverses when the cues are split between query and key. The colocated learning curves rise earlier for the two stronger interactions."></a>
         <figcaption>The two registered query-only effects use simultaneous 95% intervals. <a href="media/query-curvature-amplitude.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/GAIN_RESULTS.md">Read the matched experiment</a></figcaption>
       </figure>
+      <h3 id="clause-pair-correction">Can the score tell whether two cues occur together?</h3>
+      <p>A candidate may contain the right entity and the right predicate in separate clauses. The clause-pair product uses their correspondence. In the generated shifted test it does better early. At the final update, the matched contextual SiLU scores <strong>99.98%</strong> and the product scores <strong>99.77%</strong>.</p>
+      <figure>
+        <a href="media/clause-pair-generated.png"><img src="media/clause-pair-generated.png" width="3090" height="1890" loading="lazy" alt="The product and square branches make fewer early errors under the generated nuisance shift. By the final checkpoint, contextual SiLU makes slightly fewer errors."></a>
+        <figcaption>Exchanging only the partners in the fitted product drops accuracy to 0.22%. The square and product have matching counts at every checkpoint. <a href="media/clause-pair-generated.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_pair_covariance/GENERATED_RESULT.md">Read the comparison and checked geometry</a></figcaption>
+      </figure>
+
       <h3 id="matched-fit-loss">How much of that gain came from fitting faster?</h3>
       <p>The early SiLU gain survives at the same training loss. At the next tested level, matching training loss reduces the gain from <strong>+10.50 to +0.13 points</strong>. With doubled nuisance variation, stronger nonlinear components consistently incur higher held prediction loss at matched fit loss.</p>
       <figure>
