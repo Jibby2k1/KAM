@@ -214,6 +214,13 @@
         <figcaption>Across 6,561 replacement masks in each comparison, no control matched the original write sizes closely enough. The head-specific answer experiment stayed closed. <a href="media/wikisql-head-pair-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_head_specialization/GEOMETRY_RESULT.md">Read the profiles and matching checks</a></figcaption>
       </figure>
 
+      <h3 id="wikisql-head-origin">Were the strongest WikiSQL heads created by training?</h3>
+      <p>Untouched Llama already puts its strongest evidence writes at all eight parent head locations. The continuation grows the total projected write energy while reducing the strongest pair’s share from <strong>43.15% to 40.54%</strong>.</p>
+      <figure>
+        <a href="media/wikisql-head-origin.png"><img src="media/wikisql-head-origin.png" width="2805" height="1695" loading="lazy" alt="Each of three matched fits decreases in the strongest pair's share of projected energy after continuation. Untouched Llama already has the same strongest locations as all three parents."></a>
+        <figcaption>The lines compare the same 48 table families before and after continuation. Untouched Llama is a single shared baseline. <a href="media/wikisql-head-origin.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_head_specialization/HEAD_ORIGIN_RESULT.md">Read the checkpoint comparison</a></figcaption>
+      </figure>
+
       <h3 id="wikisql-calibrated-donor">Can borrowed evidence change which answer wins?</h3>
       <p>Keep the reader’s attention addresses fixed and replace the evidence values with those from a different fact. In the development tables, that shifted the answer margin by <strong>+0.088 logits</strong> over the matched-direction control, below the 0.20 target. Among the 93 family–fit comparisons where stock answered both facts correctly, neither direction produced a switch in both answer orders.</p>
       <figure>
@@ -319,6 +326,12 @@
           <p>The original top four remain strictly ahead of the other two when <var>0.03 − 1.24 &lt; t &lt; 0.70 − 0.38</var>. At the lower boundary, F ties C. At the upper boundary, E ties D. The demo keeps the earlier row at a tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/StableGroupScoreShift.lean">Checked score and weight derivation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/STABLE_SUPPORT_CAUSAL_PLAN.md">HotpotQA test design</a></p>
         </details>
       </div>
+      <h3 id="hotpot-training-evidence-rank">Did SiLU learn to rank the evidence higher?</h3>
+      <p>Across the four saved updates, linear and SiLU both put the measured evidence in the top four about <strong>3.3 points less often</strong> by the end. Rank against the matched foil barely moved. Final strict answer accuracy differs by 0.35 points in SiLU’s favor, with uncertainty spanning zero.</p>
+      <figure>
+        <a href="media/hotpot-forward-development.png"><img src="media/hotpot-forward-development.png" width="2691" height="1564" loading="lazy" alt="Across linked and unlinked archived HotpotQA questions, both models maintain similar gold–foil rank while top-four evidence hits fall. Their strict accuracy curves remain close."></a>
+        <figcaption>The curves use the same 188 archived families with exact span masks, in both answer orders. The final accuracy comparison also includes the four families without complete spans. <a href="media/hotpot-forward-development.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/DEVELOPMENT_RESULT.md">Read the matched trajectories</a></figcaption>
+      </figure>
       <div class="lab" id="evidence-rank-lab" role="region" aria-labelledby="evidence-rank-title">
         <h4 id="evidence-rank-title">Can evidence beat the foil and stay outside the shortlist?</h4>
         <p>Raise one evidence score while keeping the foil and four other scores fixed. The evidence beats the foil as soon as its score is positive. It enters the top four only after it passes 1.8 in this example.</p>
