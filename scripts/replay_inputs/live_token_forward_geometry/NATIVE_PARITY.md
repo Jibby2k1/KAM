@@ -1,0 +1,5 @@
+# Passive score capture preserves archived answer logits
+
+On the original HiPerGator RTX PRO 6000 deployment, observing each final pre-top-four score row preserved the exact two option-logit words in **16 of 16** paired executions. The two models are the top-four linear and SiLU arms from the same seed, at updates 64 and 256. The canary covers both answer orders of two archived development families spanning widths **224–842**. It checks all four adapter layers in each execution, for **64** verified adapter calls. The prior signed B-minus-A margins, selected score words, and checkpoint fingerprints also reproduce exactly. [Canary receipt](forward-geometry-canary-731201.safe.json) · [Observer source](native_scores.py)
+
+HiPerGator job `54115323` finished in 38 seconds using PyTorch 2.8.0 and CUDA 12.8. It emitted technical checks only and acquired no new held cases. The aggregate SHA-256 is `70f2b83ba7b9fafb0e770b9ab26c6bad58a76883804bc875c4436c707bf1d49a`. The canary verifies readout fidelity. The three-fit, four-age development replay is a separate measurement. [Development protocol](DEVELOPMENT_PROTOCOL.md) · [Canary runner](run_native_canary.py)
