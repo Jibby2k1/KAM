@@ -586,11 +586,15 @@
       <h2>Check what happens after picking the key</h2>
       <p>A key intervention changes the weights. A value intervention changes the vectors being averaged. At a fixed query their interaction is the dot product of the two changes across positions. <a href="attention.html#key-value-interaction">Work through the four local reads</a>.</p>
       <h3 id="value-association-heading">Which value belongs to which key?</h3>
-      <p>Give two key slots factors +1 and −1 and the same weight, ½. Start with payloads +1 and −1 in that order. Swapping the payloads leaves their weighted mean at zero. It changes the answer to “What value belongs to the positive key?”</p>
+      <p>Fix the keys at +1 and −1. Give them weights <var>p</var> and 1 − <var>p</var>, and start with payloads +1 and −1. Swap the payloads to see what the pooled value and the paired moments retain.</p>
       <div class="lab value-association-lab" data-value-association aria-labelledby="value-association-heading">
         <div class="value-association-controls" data-association-controls hidden>
+          <label class="value-association-weight" for="value-association-weight">Weight on key +1
+            <output id="value-association-weight-value" for="value-association-weight">50%</output>
+            <input id="value-association-weight" type="range" min="0" max="100" step="1" value="50" aria-controls="value-association-bank">
+          </label>
           <label class="value-association-toggle"><input type="checkbox" data-association-swap aria-controls="value-association-bank"> Swap payloads</label>
-          <label class="value-association-reader">Read key
+          <label class="value-association-reader">Inspect key
             <select data-association-key aria-controls="value-association-bank">
               <option value="1">+1</option>
               <option value="-1">−1</option>
@@ -598,30 +602,35 @@
           </label>
         </div>
         <table id="value-association-bank">
-          <caption>Fixed keys and weights</caption>
+          <caption>Two fixed key slots</caption>
           <thead><tr><th scope="col">Key</th><th scope="col">Weight</th><th scope="col">Payload</th></tr></thead>
           <tbody>
-            <tr data-association-slot="1" data-selected><th scope="row">+1</th><td>½</td><td data-association-payload="1">+1</td></tr>
-            <tr data-association-slot="-1"><th scope="row">−1</th><td>½</td><td data-association-payload="-1">−1</td></tr>
+            <tr data-association-slot="1" data-selected><th scope="row">+1</th><td data-association-weight="1">50%</td><td data-association-payload="1">+1</td></tr>
+            <tr data-association-slot="-1"><th scope="row">−1</th><td data-association-weight="-1">50%</td><td data-association-payload="-1">−1</td></tr>
           </tbody>
         </table>
         <dl class="value-association-results">
           <div>
-            <dt>Pooled mean</dt>
-            <dd><strong data-association-result="mean">0</strong><small data-association-arithmetic="mean">½(+1) + ½(−1)</small></dd>
+            <dt>Pooled payload</dt>
+            <dd><strong data-association-result="mean">0</strong><small data-association-arithmetic="mean">0.50(+1) + 0.50(−1)</small></dd>
           </div>
           <div>
             <dt>Payload at key <span data-association-selected>+1</span></dt>
             <dd><strong data-association-result="payload">+1</strong></dd>
           </div>
           <div>
-            <dt>Signed key–value moment</dt>
-            <dd><strong data-association-result="moment">+1</strong><small data-association-arithmetic="moment">½(+1)(+1) + ½(−1)(−1)</small></dd>
+            <dt>Raw key–value moment</dt>
+            <dd><strong data-association-result="moment">+1</strong><small data-association-arithmetic="moment">0.50(+1)(+1) + 0.50(−1)(−1)</small></dd>
+          </div>
+          <div>
+            <dt>Centered key–value moment</dt>
+            <dd><strong data-association-result="centered">+1</strong><small data-association-arithmetic="centered">+1 − (0)(0)</small></dd>
           </div>
         </dl>
-        <p class="value-association-status" data-association-status role="status" aria-atomic="true"></p>
+        <p class="value-association-status" data-association-explanation>At equal weights, the pooled payload stays zero when the payloads swap.</p>
+        <p class="value-association-live" data-association-status role="status" aria-atomic="true"></p>
       </div>
-      <p>Here either scalar can feed a one-coefficient readout. The raw mean supplies the same zero to both worlds. The paired product multiplies each key by its own payload before pooling, so the moment goes from +1 to −1. For these two slots, multiplying the moment by the selected key gives that slot’s payload. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_conditioned_value/formal/VERIFICATION.md">Lean proof and exact swap example</a></p>
+      <p>Subtract the pooled key times the pooled payload from the raw paired moment. The centered moment is <var>p</var>(1 − <var>p</var>)(<var>k</var><sub>+</sub> − <var>k</var><sub>−</sub>)(<var>v</var><sub>+</sub> − <var>v</var><sub>−</sub>). With 75% on the positive key, the original pooled payload is +0.5, the raw moment is +1 and the centered moment is +0.75. Swapping reverses all three signs. Unequal weights let the pooled payload detect this swap because the heavier slot now holds the opposite value. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_conditioned_value/formal/weighted/VERIFICATION.md">Weighted Lean proof and exact swap</a></p>
       <p>In one generated alias study, the frozen reader solved 5,697 of 5,760 complete families when given the exact address, compared with zero for the wrong-address control and the learned bilinear readout. The controlled address edit distinguishes a usable value path from learning to pick the right record on that task. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_alias_address/README.md">Matched address and value experiment</a></p>
       <p>Two questions can share exactly the same page while requiring different evidence. Suppose the first needs {shared, x} and the second {shared, y}. A fixed ordering can put all three in both outputs. It cannot score x above y for the first question and y above x for the second. Measure the two strict preferences alongside complete support. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_twin_support_lean/README.md">Checked twin ranking and shortlist proof</a></p>
       <details>
