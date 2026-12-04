@@ -61,7 +61,8 @@ def authenticate(args):
         type(row) is dict and set(row) == {"bytes", "sha256"} and type(row["bytes"]) is int
         and 0 < row["bytes"] <= lock["member_max_bytes"] and seal.SHA.fullmatch(row["sha256"])
         for row in selected.values()), "unexpected-member-allowlist")
-    transport_lock = {**lock, "development_members": sorted(selected), "excluded_member_names": sorted(complete - selected)}
+    transport_lock = {**lock, "development_members": sorted(require_members),
+                      "excluded_member_names": sorted(complete - require_members)}
     return transport_lock, selected
 
 
@@ -94,7 +95,7 @@ def run(args):
     os.umask(0o077)
     lock, allowed = authenticate(args)
     owner_archive(args)
-    historical_test, historic_components, historical_roles, history_pins = historical_test.load_historical_test(
+    test_rows, historic_components, historical_roles, history_pins = historical_test.load_historical_test(
         PUBLISHER, args.old_table_bundle, args.old_half_qualification,
         first_receipt=args.old_first_capacity, second_receipt=args.old_second_capacity, count_protocol=args.protocol)
     with TemporaryDirectory(prefix=".train-source-count-", dir=args.output.parent) as directory:
@@ -115,7 +116,7 @@ def run(args):
         dev_role = source_graph.Role(DEV_NAME, "complete", (seal.E641_RECEIPT_SHA,), EXPECTED_DEV_TABLES,
                                      tuple(row.ref for row in development), dict.fromkeys(source_graph.KINDS, "complete"))
         roles = [dev_role, *historical_roles]
-        graph = source_graph.audit(current, [*development, *historical_test], historic_components, roles,
+        graph = source_graph.audit(current, [*development, *test_rows], historic_components, roles,
                                    required_roles=frozenset(role.name for role in roles), candidate_refs=candidates,
                                    lineage={"count-protocol-sha256": PROTOCOL, "member-seal-sha256": MEMBER_SEAL,
                                             "original-development-sha256": seal.E641_RECEIPT_SHA, **history_pins},
