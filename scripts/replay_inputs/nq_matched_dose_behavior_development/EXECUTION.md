@@ -1,0 +1,7 @@
+# Replay the matched-dose intervention
+
+Build the stage from the files in SOURCE.sha256. The source manifest hash is **c47612bf934a27ce429ab213e92e2116f667ecb9d000f58a85a6a76db38d4f57**. Both generated CPU fixtures passed in the local environment and the pinned HiPerGator Python environment. They exercise the native hook boundary, same-row controls, represented RMS, paired contrasts and unequal teacher-forced canary lengths. [Prespecified engineering comparison](PROTOCOL.md)
+
+The GPU wrapper verifies the original crossed and physical stages, the completed binary64 feasibility grade, the originally registered model and the separate engineering authority. The first scoring array is **54189766** with one non-Bala RTX PRO 6000 per fit. The three indices stand for seeds 731201, 731211 and 731221. Each worker reproduces the previous physical decisions for all four arm-age states before running the likelihood measurement. The native stock banks must also replay exactly before each edit.
+
+After the three GPU jobs finish, verify each digest against the final stdout commitment. Hash the protected score file independently and bind its digest to the exact raw job, seed and execution receipt. Submit the CPU grade with four fields per fit in the order seed, GPU job, execution digest and score digest. The grade runs on the same protected HiPerGator role and writes an aggregate receipt with the original fits and bootstrap settings. The original held role, per-article scores and activation words remain protected.
