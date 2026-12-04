@@ -1,0 +1,19 @@
+# Test whether the fitted write improves evidence use on distinct articles
+
+Compare the complete same-rank Natural Questions fit trajectories across three fixed pretrained adapter seeds, two fixed query routes and four basis constructions. Authenticate all six successful basis receipts and all 24 complete fitted trajectories before opening the separately sealed targets of the 16 developmental articles. Keep their model scores and the 96-article independent confirmation role closed to all choices in the training phase. [Training protocol](TRAINING_PROTOCOL.md)
+
+## Fixed evaluation
+
+Run the same native untouched reader and one block-16 adapter with each sealed coefficient state at 0, 4, 8, 16 and 32 training exposures. Score the three exact input views for every article, with no training address or additional context. Offered target tokens only enter by the usual causal teacher-forcing rule. Use unpadded native BF16 Flash batch one. Average target-token negative log probability inside each article and view. Preserve all four update trajectories in both query routes. Each of a seed's routes has its own stock at age zero. Within that route, the age-zero native scores must agree exactly across all four candidate bases. Score untouched Llama on the same intact, editorial-sham, and witness-removed prompts as a separate descriptive anchor. A missing or failed case closes the paired grade unless a preregistered technical correction replays the same counts.
+
+## Comparisons
+
+For each architecture and basis, ask how much its age-zero evidence-present NLL decreases, averaging intact and editorial-sham views. The primary early contrast is the mean gain at ages 8 and 16 for the paired basis minus the marginal basis, with the paired basis minus the shuffled-pair basis as the required directional control. Top-four odd is the focal route. Measure the same contrasts under SiLU, and the corresponding SiLU-minus-odd interactions, without choosing a route from the effects.
+
+Report terminal evidence-present gain against both controls, terminal change in evidence sensitivity \(L(R)-L(S)\), and removed-witness loss change. For each development article those are paired differences-in-differences from the candidate's own age-zero reference. A positive gain that increases witness removal sensitivity only by worsening R does not pass the evidence interpretation. For the focal route, require both early means to be at least **+0.02 nats per supplied answer token** with paired simultaneous lower limits above zero, all three fit differences positive in each early contrast, both terminal evidence-present and sensitivity lower limits above zero, and both upper limits on worsened removed loss below **+0.01**.
+
+Report the same criteria for SiLU as a registered secondary result. A meaningful positive architecture interaction requires the estimated paired-versus-marginal gain to increase by at least +0.02 with its simultaneous lower limit above zero. A simultaneous interval entirely within ±0.01 is the stated practical equivalence result. The measured interactions concern these matched fixed routes and the current training objective.
+
+## Uncertainty and release
+
+Carry every seed, stage, basis, route, and input view for each whole article in each resample. Average the three fixed fits within an article, and use 20,000 whole-article draws within the known 8+8 width bands, seed 914057. The simultaneous interval uses the maximum of centered bootstrap errors divided by each contrast's bootstrap standard deviation. The family contains both early and all terminal gain, sensitivity and removed-loss contrasts in both routes, plus the two early architecture interactions. Report per-seed and width means as diagnostics. The calibration permits an exploratory decision about whether to commit a single independent comparison. It does not by itself establish a held natural advantage or authorize access to the separate 96-article role.
