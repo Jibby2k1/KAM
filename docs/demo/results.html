@@ -206,6 +206,13 @@
         <p>This example uses invented vectors. The held WikiSQL result above measures what happens when evidence reads are cut or kept across four blocks on new tables. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/PairedHeadGeometry.lean">Checked proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_head_specialization/PAIR_GEOMETRY_DIAGNOSTIC.md">Prospective pair diagnostic</a></p>
       </div>
 
+      <h3 id="wikisql-calibrated-donor">Can borrowed evidence change which answer wins?</h3>
+      <p>Keep the reader’s attention addresses fixed and replace the evidence values with those from a different fact. In the development tables, that shifted the answer margin by <strong>+0.088 logits</strong> over the matched-direction control, below the 0.20 target. Among the 93 family–fit comparisons where stock answered both facts correctly, neither direction produced a switch in both answer orders.</p>
+      <figure>
+        <a href="media/wikisql-calibrated-donor-effect.png"><img src="media/wikisql-calibrated-donor-effect.png" width="2460" height="1710" loading="lazy" alt="The joint margin moved 0.088 logits toward the donor, with an interval below the 0.20 target. Both strict switch counts stayed zero in 93 paired family–fit comparisons per direction."></a>
+        <figcaption>The margin uses all 48 development families. The strict switch test uses the 31 families solved by stock in both worlds and both orders in every fit. <a href="media/wikisql-calibrated-donor-effect.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_fixed_route_donor/CALIBRATED_EFFECT_RESULT.md">Read the donor comparison and matching checks</a></figcaption>
+      </figure>
+
       <h3 id="wikisql-band-source-specificity">Is it the first block or the table evidence?</h3>
       <p>The first block attracts attention. Cutting its reads in blocks 9–16 left <strong>106 of 144</strong> correct fact swaps, the same as stock. Cutting the table evidence outside that block left <strong>5 of 144</strong>. A background cut matched by token count and distance kept 93 of 141 on the families that had a match. The median local change was larger for the first-block cut than for the evidence cut.</p>
       <figure>

@@ -7,14 +7,15 @@ fail() {
     exit 1
 }
 
-if [[ $# != 4 ]]; then
-    echo 'Usage: grade_calibrated_effect.sbatch STAGE ARRAY_ID CANARY_JOB_ID EXPECTED_MANIFEST_SHA' >&2
+if [[ $# != 4 && $# != 5 ]]; then
+    echo 'Usage: grade_calibrated_effect.sbatch STAGE ARRAY_ID CANARY_JOB_ID EXPECTED_MANIFEST_SHA [FIDELITY_REDUCER_DIR]' >&2
     exit 2
 fi
 stage=$1
 worker_array=$2
 canary_job=$3
 manifest_sha=$4
+fidelity_reducer_dir=${5:-}
 [[ "$worker_array" =~ ^[1-9][0-9]*$ && "$canary_job" =~ ^[1-9][0-9]*$ && "$worker_array" != "$canary_job" ]]
 [[ "$manifest_sha" =~ ^[0-9a-f]{64}$ ]]
 cd -- "$stage"
@@ -78,7 +79,14 @@ done <<< "$accounting"
 [[ "$canary_completed" == 1 ]] || fail 'Exactly one completed calibrated canary is required.'
 
 new_code=$stage/code/wikisql_fixed_route_donor
-export PYTHONPATH="$new_code:$geometry/code/wikisql_band_source_specificity:$band"
+fidelity_reducer_dir=${fidelity_reducer_dir:-$new_code}
+original_code=$original/code/wikisql_fixed_route_donor
+printf '%s  %s\n' \
+    a5da25592e85aecb8f92896becd8cb227d3975e99edfc04957a63d8e344012e9 "$fidelity_reducer_dir/reduce_calibrated_fidelity.py" \
+    5ca3b7df81ea6594a54aa7bb39c11e7087af4448012ff44d226038611a218acb "$original_code/reduce_donor_exchange.py" \
+    1cbf6e8baf0c6c80c3ff9af534329b756136ec3dbe8858a5bb389b6ae9f7e910 "$original_code/reduce_donor_metrics.py" \
+    | sha256sum -c --quiet || fail 'A required pinned donor grading module differs.'
+export PYTHONPATH="$new_code:$fidelity_reducer_dir:$original_code:$geometry/code/wikisql_band_source_specificity:$band"
 module load pytorch/2.8.0
 source "$runtime/venvs/kam/bin/activate"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
