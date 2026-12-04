@@ -634,6 +634,9 @@ In the 48-family development band screen, blocks **9–16** are the only nominee
 
 Blocks **9–16** replicate on **48 additional independent WikiSQL families**. Stock gets **90/144**, band cut **8/144**, rotated cut **102/144**, band retained **66/144**, and rotated add-back **6/144**. The two simultaneous effects are **1.891 [1.582, 2.199]** and **1.499 [1.190, 1.807] logits**. Retention misses both near-stock bounds. [Held band replication](WIKISQL_HELD_LAYER_BAND.md)
 
+
+On the original WikiSQL development families, cutting only first-block reads in blocks **9–16** keeps **106/144** strict fact swaps, equal to stock. Cutting the remaining table evidence leaves **5/144**. On 47 count- and distance-matched families, the non-anchor cut loses **1.835 [1.488, 2.188] logits** beyond the nearest-background cut. The stock mass tolerance admits zero optional background matches. [Source specificity and figure](WIKISQL_BAND_SOURCE_SPECIFICITY.md)
+
 Across the three frozen WikiSQL fits, each operator&rsquo;s own top-five output directions capture **89–96%** of squared continuation movement. An independent fit&rsquo;s directions capture **13–30%**, exceeding the same donor&rsquo;s parent plane for every fitted pair at all four blocks. This is a geometric measurement of the adapter weights. [Cross-fit geometry](WIKISQL_CROSS_FIT_OPERATORS.md)
 
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
