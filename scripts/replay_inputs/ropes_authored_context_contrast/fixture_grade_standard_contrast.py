@@ -34,15 +34,22 @@ def invented_gold():
     return {"study": grader.STUDY, "protocol_sha256": grader.PROTOCOL_PIN, "rows": rows}
 
 
-def invented_models(args, config, models, adapters, source, gold, *, bad_repeat=False):
+def invented_models(args, config, models, adapters, source, gold, *, amended=False, fault=None):
     clocks = {"b8": [.1, .12], "b4": [.07, .08]}
+    amendment = {"batch_amendment_sha256": grader.BATCH_AMENDMENT_PIN} if amended else {}
+    parity = grader.AMENDED_PARITY_FIELDS if amended else grader.PARITY_FIELDS
+    physical = grader.AMENDED_PHYSICAL_GEOMETRY if amended else {}
+    if amended:
+        clocks.pop("b4")
+    overwrite = args.manifest.exists()
     artifacts = {}
     for index, key in enumerate(models):
         folder = args.work / key
-        folder.mkdir(mode=0o700, exist_ok=bad_repeat)
+        folder.mkdir(mode=0o700, exist_ok=overwrite)
+        last = index == len(models) - 1
         job = str(54050000 + index)
-        binding = grader.BINDING | {"source_receipt_sha256": args.source_pin, "model_key": key}
-        timing = binding | dict.fromkeys(grader.PARITY_FIELDS, True) | {
+        binding = grader.BINDING | {"source_receipt_sha256": args.source_pin, "model_key": key} | amendment
+        timing = binding | physical | dict.fromkeys(parity, True) | {
             "actual_cache_parity": {"cases": 2, "same_argmax": 2, "mean_abs": .003, "max_abs": .01},
             "native_wire_opened_before_admission": False, "native_geometry": source["geometry"],
             "forced_physical_width": source["geometry"]["max_native_prompt_tokens"],
@@ -50,7 +57,17 @@ def invented_models(args, config, models, adapters, source, gold, *, bad_repeat=
             "memory": {"peak_allocated_bytes": 62, "peak_reserved_bytes": 80},
             "go": True, "effective_eos_ids": [128001, 128009],
         }
-        timing_pin = seal(folder / "timing-admission.json", timing, replace=bad_repeat)
+        if fault == "tail_admission" and last:
+            timing["generated_tail_b8_duplicate_parity"] = False
+        if fault == "old_timing" and last:
+            timing.pop("batch_amendment_sha256")
+        if fault == "physical_shape" and last:
+            timing["physical_batches"] -= 1
+        if fault == "forecast_without_repeats" and last:
+            runtime = config["runtime"]
+            timing["projection_s"] = (timing["load_wall_s"] + runtime["projection_slack"] *
+                                      244 * max(clocks["b8"]) + runtime["closeout_seconds"])
+        timing_pin = seal(folder / "timing-admission.json", timing, replace=overwrite)
         predictions = []
         for row in gold["rows"]:
             ordinal = row["ordinal"]
@@ -71,20 +88,28 @@ def invented_models(args, config, models, adapters, source, gold, *, bad_repeat=
             "timing_admission_sha256": timing_pin, "gpu": config["runtime"]["gpu"],
             "eos_ids": timing["effective_eos_ids"], "native_batch_seconds": [.1] * 244,
             "first_native_batch_repeated_exactly": True,
-            "tail_native_batch_repeated_exactly": not (bad_repeat and index == len(models) - 1),
+            "tail_native_batch_repeated_exactly": not (fault == "repeat" and last),
             "application_s": 100., "memory": timing["memory"], "rows": predictions,
         }
-        output_pin = seal(folder / "predictions.json", result, replace=bad_repeat)
+        if amended:
+            result["tail_native_duplicates_exact"] = not (fault == "native_duplicates" and last)
+        if fault == "old_prediction" and last:
+            result.pop("batch_amendment_sha256")
+        if fault == "duplicate_scored_ordinals" and last:
+            result["rows"] = [*predictions, *predictions[-4:]]
+        output_pin = seal(folder / "predictions.json", result, replace=overwrite)
         terminal = binding | {"status": "complete", "rows": 1948, "gold_accessed": False,
                               "output_sha256": output_pin, "timing_admission_sha256": timing_pin}
-        terminal_pin = seal(folder / "terminal.json", terminal, replace=bad_repeat)
+        if fault == "old_terminal" and last:
+            terminal.pop("batch_amendment_sha256")
+        terminal_pin = seal(folder / "terminal.json", terminal, replace=overwrite)
         artifacts[key] = {"job_id": job, "terminal_sha256": terminal_pin, "predictions_sha256": output_pin,
                           "timing_admission_sha256": timing_pin}
     args.job = [f"{key}={entry['job_id']}" for key, entry in artifacts.items()]
     args.manifest_pin = seal(args.manifest, {
         "study": grader.STUDY, "protocol_sha256": grader.PROTOCOL_PIN,
         "source_receipt_sha256": args.source_pin, "models": artifacts,
-    }, replace=bad_repeat)
+    } | amendment, replace=overwrite)
 
 
 def reject(callback, text):
@@ -121,7 +146,8 @@ def exercise(e314_stage, author):
     with TemporaryDirectory(prefix="kam-ropes-generated-owner-fixture-") as temp:
         root = Path(temp)
         args = SimpleNamespace(e314_stage=e314_stage, author=author, work=root / "work", manifest=root / "manifest.json",
-                               source=root / "source.json", gold=root / "gold.json", out=root / "output.json")
+                               source=root / "source.json", gold=root / "gold.json", out=root / "output.json",
+                               batch_amendment=None)
         args.work.mkdir(mode=0o700)
         cfg, models, adapters, _ = grader.load_e314(e314_stage)
         gold = invented_gold()
@@ -170,9 +196,45 @@ def exercise(e314_stage, author):
         with patch.object(grader, "read_bytes", watch):
             reject(lambda: grader.grade(args, expected_source_pin=args.source_pin), "SHA-256 authentication")
         assert not opened
-        invented_models(args, cfg, models, adapters, source, gold, bad_repeat=True)
+        invented_models(args, cfg, models, adapters, source, gold, fault="repeat")
         with patch.object(grader, "read_bytes", watch):
             reject(lambda: grader.grade(args, expected_source_pin=args.source_pin), "native repeats")
+        assert not opened
+
+        # An old manifest, or one old terminal in an otherwise freshly sealed
+        # repair, must be rejected before author code or gold is opened.
+        amendment = Path(grader.__file__).with_name("BATCH_AMENDMENT.md")
+        args.batch_amendment = root / "changed_amendment.md"
+        args.batch_amendment.write_bytes(amendment.read_bytes() + b"\n")
+        with patch.object(grader, "read_bytes", watch):
+            reject(lambda: grader.grade(args, expected_source_pin=args.source_pin), "SHA-256 authentication")
+        args.batch_amendment = amendment
+        with patch.object(grader, "read_bytes", watch):
+            reject(lambda: grader.grade(args, expected_source_pin=args.source_pin), "manifest scope")
+        for fault, message in (
+            ("old_terminal", "terminal receipt"),
+            ("old_timing", "timing admission"),
+            ("old_prediction", "native repeats"),
+            ("tail_admission", "timing admission"),
+            ("physical_shape", "timing admission"),
+            ("forecast_without_repeats", "omitted a native batch"),
+            ("native_duplicates", "native repeats"),
+            ("duplicate_scored_ordinals", "full interleaved native denominator"),
+        ):
+            invented_models(args, cfg, models, adapters, source, gold, amended=True, fault=fault)
+            with patch.object(grader, "read_bytes", watch):
+                reject(lambda: grader.grade(args, expected_source_pin=args.source_pin), message)
+        assert not opened
+        invented_models(args, cfg, models, adapters, source, gold, amended=True)
+        repaired = grader.grade(args, expected_source_pin=args.source_pin)
+        assert repaired["results"] == result["results"]
+        assert repaired["native_geometry"] == result["native_geometry"] == source["geometry"]
+        assert repaired["batch_amendment_sha256"] == grader.BATCH_AMENDMENT_PIN
+        assert repaired["physical_batch_geometry"] == {"physical_batch_size": 8, "physical_batches": 244,
+            "scored_rows": 1948, "scored_tail_rows": 4, "tail_native_duplicates_exact_in_all_seven_fits": True}
+        args.batch_amendment = None
+        with patch.object(grader, "read_bytes", watch):
+            reject(lambda: grader.grade(args, expected_source_pin=args.source_pin), "manifest scope")
         assert not opened
 
 
@@ -183,7 +245,7 @@ def main():
     args = parser.parse_args()
     small_bootstrap()
     exercise(args.e314_stage, args.author)
-    print("Generated ROPES 974-pair owner grading, exact author scoring, custody fences and paired bootstrap passed.")
+    print("Generated ROPES v1/v2 owner grading, exact author scoring, version fences and paired bootstrap passed.")
 
 
 if __name__ == "__main__":

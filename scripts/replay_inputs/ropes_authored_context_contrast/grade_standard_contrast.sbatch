@@ -15,6 +15,7 @@ case "$account" in uf-dsi|uf-sps|joel.harley) ;; *) exit 2 ;; esac
 cd "$stage"
 [[ -O . && $(stat -c %a .) == 700 ]]
 sha256sum -c --quiet SOURCE.sha256 OWNER.sha256
+[[ $(sha256sum BATCH_AMENDMENT.md | cut -d ' ' -f1) == db14702d937b600e7702c9bfd6e151494e90393a1d5371bfc7f3851ac708f83e ]]
 
 runtime=/blue/uf-dsi/$USER
 archive=$runtime/kam_e314_ropes_dev_20261202_v1
@@ -72,6 +73,7 @@ import sys
 work, source, manifest = map(Path, sys.argv[1:4])
 study = "kam-ropes-author-contrast-standard-v1"
 protocol = "d504dd2898d18707935b3196c992be3e772604f6b538aa9f2a38f4f5392f225e"
+amendment = "db14702d937b600e7702c9bfd6e151494e90393a1d5371bfc7f3851ac708f83e"
 
 def seal(path):
     if path.is_symlink() or not path.is_file():
@@ -87,7 +89,8 @@ for binding in sys.argv[4:]:
                                     for name in ("terminal", "predictions", "timing-admission")}}
 if len(models) != 7 or len({model["job_id"] for model in models.values()}) != 7:
     raise ValueError("seven distinct worker jobs are required")
-result = {"study": study, "protocol_sha256": protocol, "source_receipt_sha256": source_sha, "models": models}
+result = {"study": study, "protocol_sha256": protocol, "batch_amendment_sha256": amendment,
+          "source_receipt_sha256": source_sha, "models": models}
 with manifest.open("x") as handle:
     handle.write(json.dumps(result, sort_keys=True, separators=(",", ":")) + "\n")
     handle.flush()
@@ -105,7 +108,7 @@ PY
         python -B grade_standard_contrast.py --e314-stage "$e314" --work "$work" \
             --source "$source_receipt" --source-pin "$source_sha" --gold "$stage/owner/gold.json" \
             --author "$evaluator" --out "$stage/ropes-standard-contrast.safe.json" \
-            --manifest "$manifest" --manifest-pin "$manifest_sha" "${flags[@]}"
+            --manifest "$manifest" --manifest-pin "$manifest_sha" --batch-amendment "$stage/BATCH_AMENDMENT.md" "${flags[@]}"
         sha256sum "$stage/ropes-standard-contrast.safe.json"
         ;;
     *) exit 2 ;;

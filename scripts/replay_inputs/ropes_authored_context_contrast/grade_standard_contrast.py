@@ -16,6 +16,7 @@ import numpy as np
 
 STUDY = "kam-ropes-author-contrast-standard-v1"
 PROTOCOL_PIN = "d504dd2898d18707935b3196c992be3e772604f6b538aa9f2a38f4f5392f225e"
+BATCH_AMENDMENT_PIN = "db14702d937b600e7702c9bfd6e151494e90393a1d5371bfc7f3851ac708f83e"
 FROZEN_SOURCE_PIN = "287db3a19fec1cd381a2292eacce027ccd327971b0ceb51f60a2748e90287baf"
 SOURCE_CENSUS_PIN = "2c51b5f9d4320c7f8b3d0776b7f3c3166f88fed6d1fdd888a89e19ef82397a4b"
 E314_ARCHIVE = "4fdc6244658b2bf46eeccf437492925badbe3de0ed2196cd10d3205f0dffcd48"
@@ -37,6 +38,11 @@ MODEL_METRICS = ("original_em", "original_word_f1", "edited_em", "edited_word_f1
 EFFECT_METRICS = (*MODEL_METRICS, "edited_minus_original_em_gain")
 PARITY_FIELDS = ("generated_b8_repeat_parity", "generated_b4_repeat_parity", "generated_b8_singleton_parity",
                  "generated_b4_singleton_parity", "generated_b8_b4_parity")
+AMENDED_PARITY_FIELDS = (
+    "generated_b8_repeat_parity", "generated_b8_singleton_parity", "generated_tail_b8_duplicate_parity",
+    "generated_tail_b8_reference_parity", "generated_tail_b8_singleton_parity", "generated_tail_b8_repeat_parity",
+)
+AMENDED_PHYSICAL_GEOMETRY = {"physical_batch_size": 8, "physical_batches": 244}
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 JOB_ID = re.compile(r"[1-9][0-9]*\Z")
 BINDING = {"study": STUDY, "protocol_sha256": PROTOCOL_PIN, "e314_lock_sha256": E314_LOCK}
@@ -189,10 +195,10 @@ def scheduler_jobs(supplied, models):
     return result
 
 
-def commitments(path, pin, jobs, source_pin):
+def commitments(path, pin, jobs, source_pin, amendment):
     record = decode(signed_bytes(path, pin))
-    require(set(record) == {"study", "protocol_sha256", "source_receipt_sha256", "models"}
-            and match(record, {"study": STUDY, "protocol_sha256": PROTOCOL_PIN, "source_receipt_sha256": source_pin})
+    expected = {"study": STUDY, "protocol_sha256": PROTOCOL_PIN, "source_receipt_sha256": source_pin} | amendment
+    require(set(record) == set(expected) | {"models"} and match(record, expected)
             and set(record["models"]) == set(jobs), "external digest manifest scope or model roster differs")
     for key, item in record["models"].items():
         names = {"terminal_sha256", "predictions_sha256", "timing_admission_sha256"}
@@ -218,11 +224,15 @@ def eos_valid(eos):
 
 
 def verify_timing(doc, binding, source, config):
+    amended = "batch_amendment_sha256" in binding
+    parity = AMENDED_PARITY_FIELDS if amended else PARITY_FIELDS
+    physical = AMENDED_PHYSICAL_GEOMETRY if amended else {}
     fields = {"actual_cache_parity", "native_wire_opened_before_admission", "native_geometry",
               "forced_physical_width", "warmed_forced_64_batch_s", "load_wall_s", "projection_s", "memory", "go",
-              "effective_eos_ids", *PARITY_FIELDS}
-    require(set(doc) == set(binding) | fields and match(doc, binding)
-            and all(doc[key] is True for key in PARITY_FIELDS)
+              "effective_eos_ids", *parity}
+    expected = binding | physical
+    require(set(doc) == set(expected) | fields and match(doc, expected)
+            and all(doc[key] is True for key in parity)
             and doc["go"] is True and doc["native_wire_opened_before_admission"] is False
             and doc["native_geometry"] == source["geometry"] and type(doc["forced_physical_width"]) is int
             and doc["forced_physical_width"] == source["geometry"]["max_native_prompt_tokens"]
@@ -235,9 +245,13 @@ def verify_timing(doc, binding, source, config):
             and all(type(cache[name]) in (int, float) and math.isfinite(cache[name]) for name in ("mean_abs", "max_abs"))
             and 0 <= cache["mean_abs"] < .2 and cache["mean_abs"] <= cache["max_abs"], "actual cached reader probe differs")
     times = doc["warmed_forced_64_batch_s"]
-    require(set(times) == {"b8", "b4"} and all(type(lane) is list and len(lane) == 2 and all(map(positive, lane))
-            for lane in times.values()), "the worst-width timing probes must cover both physical batch sizes")
-    elapsed_floor = doc["load_wall_s"] + 1.3 * (244 * max(times["b8"]) + 2 * max(times["b4"])) + 60
+    runs = {"b8": physical["physical_batches"] + 2} if amended else {"b8": 244, "b4": 2}
+    require(set(times) == set(runs) and all(type(lane) is list and len(lane) == 2 and all(map(positive, lane))
+            for lane in times.values()), "the worst-width timing probes differ from the registered physical batches")
+    runtime = config["runtime"]
+    elapsed_floor = doc["load_wall_s"] + runtime["projection_slack"] * math.fsum(
+        count * max(times[size]) for size, count in runs.items()
+    ) + runtime["closeout_seconds"]
     require(doc["projection_s"] + 1e-9 >= elapsed_floor, "timing projection omitted a native batch, repeat or closeout")
 
 
@@ -253,7 +267,7 @@ def prediction_rows(rows, count, budget):
     return rows
 
 
-def checked_outputs(work, entries, source, source_pin, config, adapters):
+def checked_outputs(work, entries, source, source_pin, config, adapters, amendment):
     owner_directory(work)
     files = {"terminal_sha256": "terminal.json", "predictions_sha256": "predictions.json",
              "timing_admission_sha256": "timing-admission.json"}
@@ -270,7 +284,7 @@ def checked_outputs(work, entries, source, source_pin, config, adapters):
     for key, data in sealed.items():
         terminal, prediction, timing = (decode(data[name]) for name in files)
         pin = entries[key]["timing_admission_sha256"]
-        binding = BINDING | {"source_receipt_sha256": source_pin, "model_key": key}
+        binding = BINDING | {"source_receipt_sha256": source_pin, "model_key": key} | amendment
         terminal_expected = binding | {"status": "complete", "rows": source["geometry"]["rows"],
                                        "gold_accessed": False, "output_sha256": entries[key]["predictions_sha256"],
                                        "timing_admission_sha256": pin}
@@ -285,13 +299,15 @@ def checked_outputs(work, entries, source, source_pin, config, adapters):
                                "timing_admission_sha256": pin, "gpu": config["runtime"]["gpu"],
                                "first_native_batch_repeated_exactly": True, "tail_native_batch_repeated_exactly": True,
                                "eos_ids": timing["effective_eos_ids"]}
+        if amendment:
+            predicted["tail_native_duplicates_exact"] = True
         require(set(prediction) == set(predicted) | {"rows", "native_batch_seconds", "application_s", "memory"}
                 and match(prediction, predicted) and positive(prediction["application_s"], APPLICATION_CAP)
                 and memory_valid(prediction["memory"], config), "prediction identity, native repeats or runtime differs")
         clocks = prediction["native_batch_seconds"]
         require(type(clocks) is list and len(clocks) == source["geometry"]["batches"] and all(map(positive, clocks))
                 and math.fsum(clocks) <= prediction["application_s"] + 1e-9,
-                "native B8/B4 decode clocks do not fit the reader application scope")
+                "native decode clocks do not fit the reader application scope")
         output[key] = prediction_rows(prediction["rows"], source["geometry"]["rows"], config["max_new_tokens"])
     return output
 
@@ -474,15 +490,20 @@ def report(old, author, outputs, gold):
 def grade(args, *, expected_source_pin=FROZEN_SOURCE_PIN):
     require(args.source_pin == expected_source_pin, "source receipt is outside the independently reproduced freeze")
     signed_bytes(Path(__file__).with_name("STANDARD_EVALUATION.md"), PROTOCOL_PIN)
+    amendment = {}
+    amendment_path = getattr(args, "batch_amendment", None)
+    if amendment_path is not None:
+        signed_bytes(amendment_path, BATCH_AMENDMENT_PIN)
+        amendment["batch_amendment_sha256"] = BATCH_AMENDMENT_PIN
     config, models, adapters, old = load_e314(args.e314_stage)
     source = source_receipt(args.source, args.source_pin, config)
     jobs = scheduler_jobs(args.job, models)
-    receipts = commitments(args.manifest, args.manifest_pin, jobs, args.source_pin)
-    predictions = checked_outputs(args.work, receipts, source, args.source_pin, config, adapters)
+    receipts = commitments(args.manifest, args.manifest_pin, jobs, args.source_pin, amendment)
+    predictions = checked_outputs(args.work, receipts, source, args.source_pin, config, adapters, amendment)
     author = pinned_author(args.author, config)
     gold = gold_rows(decode(signed_bytes(args.gold, source["gold_sha256"], private=True)))
     results = report(old, author, predictions, gold)
-    return BINDING | {
+    result = BINDING | amendment | {
         "status": "complete", "e314_archive_sha256": E314_ARCHIVE, "e314_stage_manifest_sha256": E314_MANIFEST,
         "source_receipt_sha256": args.source_pin, "source_census_sha256": SOURCE_CENSUS_PIN,
         "blind_wire_sha256": source["blind_wire_sha256"], "gold_sha256": source["gold_sha256"],
@@ -499,6 +520,12 @@ def grade(args, *, expected_source_pin=FROZEN_SOURCE_PIN):
                       "interval": "paired percentile 95%"},
         "results": results,
     }
+    if amendment:
+        result["physical_batch_geometry"] = AMENDED_PHYSICAL_GEOMETRY | {
+            "scored_rows": source["geometry"]["rows"], "scored_tail_rows": source["geometry"]["tail_batch_size"],
+            "tail_native_duplicates_exact_in_all_seven_fits": True,
+        }
+    return result
 
 
 def main():
@@ -508,6 +535,7 @@ def main():
         parser.add_argument("--" + key, required=True, type=Path)
     for key in ("source-pin", "manifest-pin"):
         parser.add_argument("--" + key, required=True)
+    parser.add_argument("--batch-amendment", type=Path, help="Require the exact physical B8 repair for all seven fits")
     parser.add_argument("--job", action="append", required=True, help="Externally verified MODEL_KEY=SLURM_JOB_ID")
     args = parser.parse_args()
     require(not args.out.exists() and not args.out.is_symlink(), "grader requires a fresh output file")
