@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from hashlib import sha256
+from itertools import product
 import json
 from math import isclose
 from pathlib import Path
@@ -11,7 +12,7 @@ from tempfile import TemporaryDirectory
 from plot_weight_observation import render
 from reduce_weight_observation import (
     AGES, ARMS, ENDPOINTS, FIDELITY, HEAD_EVENTS, HEAD_MEANS, NATIVE_GPU, OLD_PHASE_PINS,
-    ROW_EVENTS, ROW_MEANS, SEEDS, SHARED, STUDY, json_from_pin, reduce,
+    ROW_EVENTS, ROW_MEANS, SEEDS, SHARED, STUDY, both_order_ceiling, json_from_pin, reduce, two_of_three_ceiling,
 )
 
 
@@ -111,7 +112,21 @@ def reject(callback, reason):
         raise AssertionError("invalid observation was admitted")
 
 
+def check_opportunity_ceiling():
+    for caps in product(range(4), repeat=3):
+        choices = [[bits for bits in range(8) if bits.bit_count() <= cap] for cap in caps]
+        maximum = max(((a & b) | (a & c) | (b & c)).bit_count() for a, b, c in product(*choices))
+        assert two_of_three_ceiling(caps, 3) == maximum
+    # Three singleton observations in one head cannot cover both orders by themselves.
+    cohort = {"questions": 3, "heads": {str(head): {"stable": {"counts": {}}} for head in range(4)}}
+    cohort["heads"]["0"]["stable"]["counts"] = {"gold_edited_mixed": 3, "gold_stock_mixed": 3}
+    assert both_order_ceiling(cohort) == 0
+    cohort["heads"]["1"]["stable"]["counts"] = {"gold_edited_mixed": 2, "gold_stock_mixed": 2}
+    assert both_order_ceiling(cohort) == 2
+
+
 def main():
+    check_opportunity_ceiling()
     canary = fake_receipt(SEEDS[0], canary=True)
     fits = {seed: fake_receipt(seed) for seed in SEEDS}
     pins = {seed: sha256(json.dumps(fits[seed], sort_keys=True).encode()).hexdigest() for seed in SEEDS}
@@ -127,6 +142,9 @@ def main():
         measured["gold_abs_mass_shift_stable"]["values_by_seed"],
     ))
     assert good["arms"]["top4-linear"]["256"]["all"]["residual_l2_all"]["mean"] == 0
+    ceiling = good["causal_opportunity_ceiling"]
+    assert ceiling["age"] == 256 and ceiling["joint_upper_bound"] == sum(
+        counts["two_of_three_cap"] for counts in ceiling["by_cohort"].values())
     broken = deepcopy(canary)
     broken["arms"]["top4-linear"]["64"]["adapter_sha256"] = "3" * 64
     reject(lambda: reduce(broken, canary_pin, fits, pins), "different checkpoints")

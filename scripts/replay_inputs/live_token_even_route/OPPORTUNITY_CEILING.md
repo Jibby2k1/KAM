@@ -1,0 +1,9 @@
+# Bound HotpotQA intervention eligibility from the existing counts
+
+Before running a new joint feasibility pass, count the most development families that could have a stable mixed gold/complement head in both mirrored presentations at update 256 in at least two SiLU fits. This is a necessary condition for the registered 48-family gate. The actual gate also needs a represented final-residual change and a separate match and power assessment. [Registered gate](STABLE_SUPPORT_CAUSAL_PLAN.md)
+
+Within one fit and one linked or unlinked cohort, let $M_h$ count stable mixed-gold presentations for head $h$. Let $B_h$ count families with a stable support on that head in both mirrors. In a cohort of $N$ families, the per-fit upper bound is the minimum of $N$, $\lfloor\sum_h M_h/2\rfloor$, and the four bounds $\min(B_h,\lfloor M_h/2\rfloor)+\sum_{g\ne h} M_g$. The second term charges two different mirror presentations to each family. Each of the four remaining bounds counts families supported by that head in both mirrors separately from families using another head in at least one mirror. This permits different heads across the two mirrors.
+
+Given the resulting per-fit caps $U_1,U_2,U_3$, at most $\min(N,\lfloor\sum_i U_i/2\rfloor,\sum_i U_i-\max_i U_i)$ families can qualify in two or more fits. Each such family requires two fit memberships in total and at least one from outside the largest-cap fit. Add the two disjoint cohort bounds. A sum below 48 closes this site before another GPU pass. A higher sum leaves the registered joint family count unresolved.
+
+The cap uses only stable mixed support. A projected write from multiple heads can cancel, and the observed all-head odd restoration differs from a selective intervention. Those projection aggregates therefore cannot remove opportunities from this upper bound. The role has no new answer outcomes.

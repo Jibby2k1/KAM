@@ -260,6 +260,37 @@ def fit_summary(values):
             "mean": min(high, max(low, fmean(finite))) if finite else None, "min": low, "max": high}
 
 
+def both_order_ceiling(cohort):
+    mixed, stable_both = [], []
+    for head in HEADS:
+        stable = cohort["heads"][head]["stable"]
+        count = stable["counts"].get("gold_edited_mixed", 0)
+        require(count == stable["counts"].get("gold_stock_mixed", 0),
+                "unchanged support has different mixed-gold counts")
+        mixed.append(count)
+        stable_both.append(stable.get("questions_with_both_orders", 0))
+    total = sum(mixed)
+    by_head = [min(both, count // 2) + total - count for count, both in zip(mixed, stable_both, strict=True)]
+    return min(cohort["questions"], total // 2, *by_head)
+
+
+def two_of_three_ceiling(caps, population):
+    total = sum(caps)
+    return min(population, total // 2, total - max(caps))
+
+
+def opportunity_ceiling(runs):
+    by_cohort = {}
+    for cohort in ("linked", "unlinked"):
+        caps = [both_order_ceiling(runs[seed]["top4-silu"]["256"]["cohorts"][cohort]) for seed in SEEDS]
+        by_cohort[cohort] = {"both_order_caps_in_seed_order": caps,
+                             "two_of_three_cap": two_of_three_ceiling(caps, COHORTS[cohort])}
+    joint = sum(row["two_of_three_cap"] for row in by_cohort.values())
+    return {"rule": "stable mixed-gold support, both orders, at least two fixed fits",
+            "age": 256, "gain_or_dose_checked": False, "by_cohort": by_cohort,
+            "joint_upper_bound": joint, "required_families": 48, "closed_by_upper_bound": joint < 48}
+
+
 def reduce(canary, canary_pin, fit_receipts, receipt_pins):
     require(set(fit_receipts) == set(receipt_pins) == set(SEEDS), "exactly three independently sealed fits are required")
     require(all(type(pin) is str and HEX.fullmatch(pin) for pin in (canary_pin, *receipt_pins.values()))
@@ -297,6 +328,7 @@ def reduce(canary, canary_pin, fit_receipts, receipt_pins):
         "head_rates": "Count over all four heads and both presentations per question within each fit.",
         "stable_mass_unit": "Average the available head-level question means within each fit.",
         "residual_unit": "Question means of the native residual difference in L2 units.",
+        "causal_opportunity_ceiling": opportunity_ceiling(runs),
         "arms": measurements,
     }
 
