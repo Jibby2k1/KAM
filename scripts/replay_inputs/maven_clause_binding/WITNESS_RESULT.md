@@ -18,6 +18,8 @@ For Llama, 24/48 entity choices are correct on the hard presentations and 26/48 
 
 The earlier census established that the publisher labels contain enough structural examples in the sampled training data. This run tests the ability of two fixed reviewers to resolve those labels from the specified marked prompt and return auditable evidence. A different prompt, human annotation or a separately qualified source would require its own prospective test. The aggregate provides no KAM-versus-dot comparison. [Source census](SOURCE_RESULT.md)
 
+A descriptive replay finds a strong preference for the first displayed option and little response to changing the marked event at fixed option order. [Answer-order and marker audit](OPTION_AUDIT.md)
+
 ## Reproduction
 
 The two owner-side materializations produced identical manifests, blinded request tapes and grading-key commitments. The Llama and SmolLM2 CPU checks admitted all 96 presentations for each reviewer without truncating any article. Their maximum prompt lengths were 1,006 and 1,058 tokens. The GPU jobs used the pinned base checkpoints and deterministic BF16 decoding on separate non-Bala accounts. Each ran without access to the grading key in its worker inputs. The separate grader authenticated both sealed tapes before opening the owner key. [Source and worker package](witness/README.md)
