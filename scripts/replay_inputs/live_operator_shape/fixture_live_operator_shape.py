@@ -86,9 +86,11 @@ def test_repeated_angles_and_scaling():
 def test_checkpoint_and_decision():
     with TemporaryDirectory() as temporary:
         path = Path(temporary) / "adapter-example.pt"
-        identity = {"arm": "invented", "seed": 7}
+        identity = {"arm": "invented", "seed": 7, "layers": [7, 15, 23, 31]}
+        checkpoint_identity = dict(identity, layers=tuple(identity["layers"]))
+        assert checkpoint_identity != identity
         tensor = torch.eye(2, dtype=torch.float32)
-        record = {"adapter": {"0.down.weight": tensor}, "identity": identity, "step": 64}
+        record = {"adapter": {"0.down.weight": tensor}, "identity": checkpoint_identity, "step": 64}
         torch.save(record, path)
         raw = path.read_bytes()
         pin = shape.digest(raw)
@@ -97,9 +99,16 @@ def test_checkpoint_and_decision():
             return shape.load_state(path, checkpoint_pin, age, identity, shapes={"down": (2, 2)}, layers=(7,))
 
         assert torch.equal(load()["0.down.weight"], tensor)
-        rejects(lambda: load(age=128), "metadata")
+        rejects(lambda: load(age=128), "envelope or age")
         path.write_bytes(raw + b"unregistered")
         rejects(load, "registered bytes")
+        for altered in (dict(checkpoint_identity, layers=(7, 15, 31, 23)),
+                        dict(checkpoint_identity, arm="different"),
+                        dict(checkpoint_identity, seed=True)):
+            torch.save(dict(record, identity=altered), path)
+            rejects(lambda: load(shape.digest(path.read_bytes())), "immutable fit identity")
+        torch.save(dict(record, extra=True), path)
+        rejects(lambda: load(shape.digest(path.read_bytes())), "envelope or age")
         record["adapter"]["0.down.weight"] = tensor.double()
         torch.save(record, path)
         rejects(lambda: load(shape.digest(path.read_bytes())), "operand")

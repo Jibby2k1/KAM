@@ -90,7 +90,11 @@ def registered_fits(work, authority_path):
 def load_state(path, pin, age, identity, *, shapes=SHAPES, layers=LAYERS):
     archive = torch.load(BytesIO(pinned(path, pin)), map_location="cpu", weights_only=True)
     require(isinstance(archive, dict) and set(archive) == {"identity", "adapter", "step"}
-            and type(archive["step"]) is int and archive["step"] == age and archive["identity"] == identity,
+            and type(archive["step"]) is int and archive["step"] == age and isinstance(archive["identity"], dict),
+            "checkpoint metadata differs from the immutable fit envelope or age")
+    # Torch preserves the original layers tuple; the authenticated JSON receipt uses an array.
+    wire = dict(sort_keys=True, separators=(",", ":"), allow_nan=False)
+    require(json.dumps(archive["identity"], **wire) == json.dumps(identity, **wire),
             "checkpoint metadata differs from the immutable fit identity")
     state = archive["adapter"]
     names = {f"{slot}.{name}.weight": shape for slot in range(len(layers)) for name, shape in shapes.items()}
