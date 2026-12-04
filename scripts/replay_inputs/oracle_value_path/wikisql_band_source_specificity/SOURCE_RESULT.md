@@ -1,0 +1,7 @@
+# Distance-matched background is available for 47 of 48 families
+
+On the frozen WikiSQL development layouts, **47/48** families have an equal-count background with every assigned token within 128 positions of its evidence counterpart. Forty-three families have all eight retained candidates and four have one. One family has enough eligible background tokens by count and no assignment within the distance limit. Keep that family in the anchor-only denominator. [Frozen source geometry](source-geometry.safe.json) · [Registration](PROTOCOL.md)
+
+Across the nearest matches, **3,000 of 3,925** assigned sender positions are within 64 tokens. Three families have some non-anchor evidence overlapping a token in the same-answer edit because the original evidence uses whole blocks. The background pool excludes all exact edited positions. The primary later comparison uses the factual and answer-changing worlds. The same-answer edit remains a separately reported control.
+
+The first CPU launch `54088336` stopped before reconstruction because a pinned dependency was missing from its stage. The fresh replay included that exact file and finished as HPG job `54088922`. It used the same protocol and source bytes and produced safe receipt `4eaef35d5a7f9e58d333c2d6bed7111e8a1409009abacdda47ba38ff7ebe8c8e`. The geometry stage measures source feasibility. Stock attention mass and edited outcomes come from later phases. [Reproduction](README.md)

@@ -28,3 +28,5 @@ python3.11 -B fixture_select_mass_match.py
 ```
 
 The fixtures cover exact top-eight assignments, the generated grouped-query mass calculation, pinned stock authority and match-limit behavior. Local fixture imports need the existing band development, edge bundle and held Flash directories on `PYTHONPATH`.
+
+The [source result](SOURCE_RESULT.md) reports how many families have a fixed distance comparator. After the stock match is sealed, stage `edit_source.py` and `edit_source.sbatch` under `EDIT.sha256`. Launch the three edited fits with the geometry digest and the independent digest of `mass-selection/mass-match.safe.json`. Stage `reduce_specificity.py` and `reduce_specificity.sbatch` under `REDUCER.sha256`. The CPU wrapper seals all three raw tapes and then reads source orientation from the original development owner layout. The final aggregate keeps distance and mass cohorts and all failures visible.
