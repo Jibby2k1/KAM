@@ -1,0 +1,5 @@
+# New Texas counties meet the layer-8 replication source gate
+
+The owner-side intake reconciles all **96** prior county reservations before reading the complementary population fields. Across the excluded counties, it skips **5,395** tract population records. In the complement, **1,501** tract records reach projection and **60** counties pass both the structural and fixed-tokenizer checks at every printed target position. It enrolls **24** new counties with six per row and leaves **36** unissued. [Frozen source rules](SOURCE_PROSPECT.md) · [Exact safe aggregate](issuance-54265381.safe.json)
+
+CPU job **54265381** completed in **1m20s**, with exact safe aggregate SHA-256 **240159d9d52c94a86af084c68abe0810d8e7fc156d3536234269f1009080e970** and blind wire SHA-256 **d1ae275c263552f21deb4a300fb500511f9bb5422d341410b39fb28f52e8b082**. The first layer-16 confirmation cohort retains its original reservation. Model scoring and the new owner orientation are separate. [Exact native protocol](native/PROSPECT.md) · [Custody and execution](native/EXECUTION.md)
