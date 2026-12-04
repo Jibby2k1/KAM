@@ -14,6 +14,7 @@
   <script src="crossed-edit.js" defer></script>
   <script src="held-alignment.js" defer></script>
   <script src="value-association.js" defer></script>
+  <script src="value-direction.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to course</a>
@@ -692,6 +693,48 @@
       <p>In one FinQA reader experiment, the correct arithmetic program was in the menu for all three matched views in 229 of 230 cases. Requiring a nonempty program raised exact grounded triplets from 3 to 30. A valid expression and a correct answer still require selecting the right operands. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/finqa_operand_forced_reader/README.md">Controlled operand edits and result</a></p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md">Research note, proofs and matched experiments</a></p>
     </section>
+    <section id="value-direction" aria-labelledby="value-direction-heading">
+      <h2 id="value-direction-heading">Can the adapter write in a direction the reader uses?</h2>
+      <p>Freeze the parts of the model that come after an evidence write. A small movement <var>u</var> changes the reader’s score by about <var>g</var> · <var>u</var>, where <var>g</var> is the reader’s gradient at that state. A low-rank adapter can only propose movements inside its write space. Two things can limit the response. The write space can miss much of <var>g</var>, and the adapter can still choose a weak direction inside that space.</p>
+      <details>
+        <summary>Work out an example with a unit-sized write</summary>
+        <p>Let the reader gradient be <var>g</var> = (3/5, 0, 4/5), and let the adapter write only along the first two coordinates. The full gradient has length 1. Its projection onto the write plane is (3/5, 0, 0). A unit write pointing straight toward that projection gains 0.60. Turn the write 60° within the plane and its first coordinate becomes ½, so its gain is 0.30.</p>
+        <p>The missing 0.70 splits into 0.40 from the restriction to the plane and 0.30 from the chosen direction. In general, if the plane retains fraction <var>ρ</var> of the gradient norm and the write makes angle <var>θ</var> with the projection, the normalized gain is <var>ρ</var> cos <var>θ</var>. If the projection is zero, every direction in the plane has zero first-order gain.</p>
+      </details>
+      <div class="lab" data-write-direction>
+        <div data-direction-controls hidden>
+          <div class="controls">
+            <label class="control" for="write-span-fraction">Gradient fraction in the write plane <output for="write-span-fraction" data-direction-value="retained">0.60</output>
+              <input id="write-span-fraction" type="range" min="0" max="1" step="0.01" value="0.60">
+            </label>
+            <label class="control" for="write-ray-angle">Write angle inside the plane <output for="write-ray-angle" data-direction-value="angle">60°</output>
+              <input id="write-ray-angle" type="range" min="0" max="180" step="1" value="60">
+            </label>
+          </div>
+          <button type="button" data-direction-example>Use the worked example</button>
+        </div>
+        <div class="write-direction-views">
+          <figure data-direction-view="side" hidden>
+            <figcaption><strong>Side view</strong> The solid arrow shows the reader gradient. The dashed arrows show its components along and perpendicular to the write plane.</figcaption>
+            <canvas width="372" height="235" role="img" aria-label="Side view of the reader gradient and its projection into the write plane"></canvas>
+          </figure>
+          <figure data-direction-view="plane" hidden>
+            <figcaption><strong>Inside the write plane</strong> The dashed arrow shows the projected gradient. Turn the solid write arrow to change how much of that gradient the write uses.</figcaption>
+            <canvas width="372" height="235" role="img" aria-label="View in the write plane showing the angle from the projected gradient to the chosen write"></canvas>
+          </figure>
+        </div>
+        <table class="score-table">
+          <caption>First-order gains and losses relative to a unit write along the full gradient</caption>
+          <thead><tr><th scope="col">Write</th><th scope="col">Gain</th><th scope="col">Space loss</th><th scope="col">Direction loss</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Best in the plane</th><td data-direction-value="span">0.60</td><td data-direction-value="space">0.40</td><td>0.00</td></tr>
+            <tr><th scope="row">Chosen in-plane direction</th><td data-direction-value="gain">0.30</td><td data-direction-value="space">0.40</td><td data-direction-value="direction">0.30</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" data-direction-status role="status">The best write in the plane gains 0.60. The chosen write gains 0.30.</p>
+      </div>
+      <p>The Natural Questions experiment measured the slope at a frozen reader and used the known answer to define <var>g</var>. The projected gradient establishes what is locally possible at that site. A trained method must choose a useful write from the input it sees. <a href="results.html#nq-frozen-suffix-metric">Read the frozen-reader result</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/formal/PROOF_NOTE.md">Checked derivation and matched controls</a></p>
+    </section>
     <footer><nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="evidence.html">← Reading the experiments</a><a rel="next" href="results.html">KAM results in plain English</a></nav></footer>
   </main>
   <aside class="on-page">
@@ -726,6 +769,7 @@
       <a href="#logistic-curvature">When initial curvature agrees</a>
       <a href="#two-role-schedule">Training for two roles</a>
       <a href="#value">Address and value</a>
+      <a href="#value-direction">Write space and direction</a>
     </nav>
   </aside>
 </div>

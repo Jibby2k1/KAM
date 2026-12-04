@@ -397,6 +397,7 @@
         <figcaption>The two numerical paths use the same issued source words. The trained adapter’s output span captures about 19% of the reader’s witness-gradient norm, and its actual edit aligns weakly with that gradient. <a href="media/nq-frozen-suffix-metric.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_suffix_reader_metric/RESULT.md">Read the full experiment and uncertainty</a></figcaption>
       </figure>
       <p>Two edits of opposite sign help distinguish the local slope from effects that emerge farther from stock. BF16 rounding can move the center of those edits. Lean verifies a bound that accounts for the shifted center separately from the curvature of the smooth reader. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_suffix_reader_metric/finite_error/README.md">Read the finite-edit derivation</a></p>
+      <p><a href="retrieval-geometry.html#value-direction">Try the geometry of write space and direction</a> with an equal-sized write.</p>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>

@@ -268,3 +268,12 @@ footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line);
 .head-cancellation-key i { width: 1.25rem; border-top: 3px solid var(--link); }
 .head-cancellation-key span:nth-child(2) i { border-top: 3px dashed #c87748; }
 .head-cancellation-key span:nth-child(3) i { border-top: 5px solid var(--success); }
+
+.write-direction-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .85rem;
+}
+.write-direction-views figure { margin: .9rem 0 .55rem; }
+.write-direction-views canvas { margin-top: .35rem; }
+.write-direction-views figcaption strong { display: block; color: var(--ink); }
