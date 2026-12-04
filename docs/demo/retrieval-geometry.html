@@ -205,6 +205,7 @@
         <p>Try a move of length 0.5 at 60°. Its component toward the target is 0.25. The gain is 2 × 0.25 − 0.5² = 0.25, leaving squared error 0.75. Turning the same move directly away from the target gives squared error 2.25. Moving 2.5 units directly toward the target overshoots and also gives squared error 2.25.</p>
       </noscript>
       <p>The same expansion applies to each held question in an alignment experiment. Sum the gains across questions to compare the fitted map with the original forecast. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_coordinate_alignment/formal/held_gain/VERIFICATION.md">Lean proof and worked held example</a></p>
+      <p>A straight correction can shrink distances between questions. In a checked two-dimensional example, that shrinkage cuts squared error from ½ to ¼, and the identity is already optimal among all distance-preserving maps about the fitted center. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_coordinate_alignment/formal/orthogonal_damping/VERIFICATION.md">Work through the geometry-preserving comparison</a></p>
     </section>
 
     <section id="crossed-edits" aria-labelledby="crossed-edits-heading">
