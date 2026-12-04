@@ -16,6 +16,10 @@ These 52 archived development articles let us separate the model's response to e
 | Does the earlier question token transport the response? | The pre-add state contributes **+0.00322 [+0.00002, +0.00642]** and the adapter write **−0.00030 [−0.00350, +0.00290]** nats per token at the last question token after block 16. Both intervals are inside the registered ±0.05 equivalence margin. [Crossed causal comparison](../../scripts/replay_inputs/nq_component_cube/RESULT.md) |
 | Do the original witness states carry the answer response? | After block 16, the witness swap gives **+0.906 [0.660, 1.152]** nats per answer token and exceeds the editorial swap by **+0.971 [0.725, 1.217]**, both with simultaneous intervals. The editorial point estimate is **−0.065**. All **312** embedding union controls reproduced the opposite prompt exactly. A matched study on independent articles will compare linear and SiLU at updates 64 and 256. [Source-span result](../../scripts/replay_inputs/nq_source_span_transport/RESULT.md) · [Independent protocol](../../scripts/replay_inputs/nq_source_span_confirm/PROTOCOL.md) |
 
+## Exact-source top-four control
+
+On 12 paired generated fits, mean grouping reaches **100%** strict accuracy after 16 updates. Physical top-four reaches **42.33%** and sum grouping **0%**. All three hit **100%** by 256, so the prespecified terminal criterion is unmet. The count-neutral rule gives the same logits and identical AdamW steps across exact copy inventories. Its scores change when different sources are grouped together. [Worked geometry, trajectory and uncertainty](../../scripts/replay_inputs/distinct_source_topk/RESULT.md)
+
 ## Paper claim
 
 With the original keys and values fixed, a radial score can preserve every order and tie while producing a write no dot query produces. In the exact four-key construction, the gap is **0.068399 in \(L^1\)**. A probability refit matches key moments, so affine value dependence cancels the difference exactly. Residual value variation controls transmission. Trained models exhibit each step of this mechanism, with finite score constraints and downstream sensitivity deciding which differences matter.

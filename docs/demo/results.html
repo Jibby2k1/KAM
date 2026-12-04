@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="donor-readout.css">
   <script src="donor-readout.js" defer></script>
   <script src="shortlist-weight.js" defer></script>
+  <script src="replica-budget.js" defer></script>
   <script src="head-cancellation.js" defer></script>
   <script src="evidence-rank.js" defer></script>
   <script src="clause-pairing.js" defer></script>
@@ -375,6 +376,39 @@
           <summary>Work out the two boundaries</summary>
           <p>On the original four tokens, let <var>a</var> be the sum of exponentiated evidence scores and <var>b</var> the sum for background. A shift <var>t</var> changes the evidence share to <var>e<sup>t</sup>a/(e<sup>t</sup>a + b)</var>. The relative weights inside each group stay the same.</p>
           <p>The original top four remain strictly ahead of the other two when <var>0.03 − 1.24 &lt; t &lt; 0.70 − 0.38</var>. At the lower boundary, F ties C. At the upper boundary, E ties D. The demo keeps the earlier row at a tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/StableGroupScoreShift.lean">Checked score and weight derivation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/STABLE_SUPPORT_CAUSAL_PLAN.md">HotpotQA test design</a></p>
+        </details>
+      </div>
+      <h3 id="distinct-source-topk">What if four slots contain copies of one source?</h3>
+      <p>Repeated copies can take several places in a four-slot memory. Each copy also gets its own vote. In a generated task, using four distinct sources with the mean mass of each source reaches <strong>100% after 16 updates</strong>. Ordinary top-four reaches <strong>42.33%</strong>. By update 256 all three policies reach 100%. The new rule changes how quickly they learn and makes its predictions invariant to exact copy counts.</p>
+      <figure>
+        <a href="media/distinct-source-topk.png"><img src="media/distinct-source-topk.png" width="3930" height="1470" loading="lazy" alt="Count normalization leads early and all policies reach 100 percent by the final update. Identical-score reroutes have zero prediction divergence with count normalization. Using a coarse document tag instead of the exact source identity brings back prediction differences."></a>
+        <figcaption>The experiment fixes the scorer, generated source families, and physical slot budget. The early curve explains a mechanism. The registered final comparison shows no accuracy difference in the tested families. <a href="media/distinct-source-topk.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/distinct_source_topk/RESULT.md">Read the exact comparison</a></figcaption>
+      </figure>
+      <div class="lab" id="replica-budget-lab" data-replica-budget role="region" aria-labelledby="replica-budget-title">
+        <h4 id="replica-budget-title">Can copies of one foil outweigh the target?</h4>
+        <p>Each source returns its own label. Keep the scores fixed and copy one foil. The target has exponentiated score 2.5, the foil has 1 per copy, and three other sources have 0.5, 0.25, and 0.125.</p>
+        <div data-replica-controls hidden>
+          <label class="control" for="replica-copy-count"><span id="replica-copy-label">Number of foil copies</span><output for="replica-copy-count" data-replica-count aria-hidden="true">3</output>
+            <input id="replica-copy-count" type="range" min="1" max="6" step="1" value="3" aria-labelledby="replica-copy-label">
+          </label>
+        </div>
+        <noscript><p>The table shows the three-copy preset used in the worked example.</p></noscript>
+        <table class="score-table">
+          <caption>Weights after the top-four read</caption>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Target</th><th scope="col">Foil</th><th scope="col">Winner</th></tr></thead>
+          <tbody>
+            <tr data-replica-policy="slot"><th scope="row">Physical slots</th><td data-replica-target>45.5%</td><td data-replica-foil>54.5%</td><td><strong data-replica-winner>Foil</strong></td></tr>
+            <tr data-replica-policy="sum"><th scope="row">Distinct, sum</th><td data-replica-target>40.0%</td><td data-replica-foil>48.0%</td><td><strong data-replica-winner>Foil</strong></td></tr>
+            <tr data-replica-policy="mean"><th scope="row">Distinct, mean</th><td data-replica-target>58.8%</td><td data-replica-foil>23.5%</td><td><strong data-replica-winner>Target</strong></td></tr>
+          </tbody>
+        </table>
+        <p data-replica-status aria-live="polite" aria-atomic="true">At 3 foil copies, physical slots and distinct sum favor the foil. Distinct mean favors the target. Physical top four keeps 3 foil slots.</p>
+        <p>With the physical shortlist held fixed, raising the target score raises its weight. Its local slope is <output data-replica-gradient>0.248</output>.</p>
+        <details>
+          <summary>Work out the flip at three copies</summary>
+          <p>With three copies, physical top four keeps the target and all three foil slots. The foil has combined mass 3, greater than the target&rsquo;s 2.5. Its weight is 3/(2.5 + 3). More copies leave the same target and three foil slots in the read.</p>
+          <p>Distinct selection spends one place on the foil. Summing its three masses still gives 3, so it wins. Taking their mean gives 1 regardless of the number of exact copies, so the target wins. Both group policies also keep the two strongest background sources, so the target and foil weights can add to less than 100%.</p>
+          <p>At a fixed physical shortlist the target slope is <var>w</var>(1 − <var>w</var>), where <var>w</var> is its own weight. It is positive here because the higher-scoring target stays selected. If a higher-scoring foil instead occupied all four slots with identical values, the entire read would be constant in the selected scores, giving zero local score gradient. This example uses known exact copies of one source. Separate sources that agree remain separate.</p>
         </details>
       </div>
       <h3 id="hotpot-training-evidence-rank">Did SiLU learn to rank the evidence higher?</h3>
