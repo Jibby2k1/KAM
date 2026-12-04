@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="donor-readout.css">
   <script src="donor-readout.js" defer></script>
   <script src="shortlist-weight.js" defer></script>
+  <script src="head-cancellation.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -184,6 +185,26 @@
         <a href="media/wikisql-held-half-confirmation.png"><img src="media/wikisql-held-half-confirmation.png" width="2460" height="1800" loading="lazy" alt="Both bands show positive matched effects when evidence is cut or retained. Stock Flash gets 105 of 144 strict swaps, removal in all layers gets 8, retention in blocks 9 through 12 gets 56, and retention in blocks 9 through 16 gets 70."></a>
         <figcaption>The narrower band accounts for part of the evidence effect. The stock reader still recovers 49 more swaps than the four-block retained reader. <a href="media/wikisql-held-half-confirmation.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_HELD_HALF_BAND.md">Read the fresh confirmation</a></figcaption>
       </figure>
+      <div class="lab head-cancellation-lab" id="head-cancellation-lab" role="region" aria-labelledby="head-cancellation-title">
+        <h4 id="head-cancellation-title">When do two large head writes cancel?</h4>
+        <p>Give each projected write norm 2. Their individual squared norms sum to <strong>8</strong>. At angle <var>θ</var>, the squared norm of the sum is <var>8 + 8 cos θ</var>. For angles from 0° to 180°, the sum has norm <var>4 cos(θ/2)</var>.</p>
+        <div data-head-cancellation-interactive hidden>
+          <label class="control" for="head-cancellation-angle">Angle between writes <output for="head-cancellation-angle" data-head-cancellation-angle aria-hidden="true">120°</output>
+            <input id="head-cancellation-angle" type="range" min="0" max="180" step="1" value="120">
+          </label>
+          <figure class="head-cancellation-figure" data-head-cancellation-figure>
+            <canvas width="580" height="260" aria-hidden="true"></canvas>
+            <figcaption class="head-cancellation-key">
+              <span><i aria-hidden="true"></i>First write</span>
+              <span><i aria-hidden="true"></i>Second write, head to tail</span>
+              <span><i aria-hidden="true"></i>Combined write</span>
+            </figcaption>
+          </figure>
+          <p class="choice" data-head-cancellation-status aria-live="polite">The combined norm is 2.00, equal to the weaker aligned pair’s norm of 2.</p>
+        </div>
+        <p>At 180°, the writes are <var>(2, 0)</var> and <var>(−2, 0)</var>. Their sum is <var>(0, 0)</var>, with norm <strong>0</strong>. Two weaker aligned writes of <var>(1, 0)</var> each sum to <var>(2, 0)</var>, with norm <strong>2</strong>.</p>
+        <p>This example uses invented vectors. The held WikiSQL result above measures what happens when evidence reads are cut or kept across four blocks on new tables. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/PairedHeadGeometry.lean">Checked proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_head_specialization/PAIR_GEOMETRY_DIAGNOSTIC.md">Prospective pair diagnostic</a></p>
+      </div>
 
       <h3 id="wikisql-band-source-specificity">Is it the first block or the table evidence?</h3>
       <p>The first block attracts attention. Cutting its reads in blocks 9–16 left <strong>106 of 144</strong> correct fact swaps, the same as stock. Cutting the table evidence outside that block left <strong>5 of 144</strong>. A background cut matched by token count and distance kept 93 of 141 on the families that had a match. The median local change was larger for the first-block cut than for the evidence cut.</p>

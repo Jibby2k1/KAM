@@ -6,6 +6,8 @@ Use Python 3.11 with NumPy and PyTorch for the generated layout, metric and redu
 
 On HiPerGator, place the protocol, authority, launcher, layout module, worker and the two native fixtures in an owner-only deployment directory and seal their `SOURCE.sha256`. The CPU stage validates all three fit exposure histories and binds the two fixed probe roles. The GPU canary replays the role endpoints with the original model and all eight adapter states and emits only fidelity. After the canary passes, run one GPU worker per fit seed.
 
+The launcher uses `EVALUATOR.sha256` from the earlier HotpotQA observation stage to authenticate the archived source. Rebuild the manifest by hashing `eval_kam_live_token_factorial.py`, `kam_live_token_factorial.py` and `prepare_kam_live_transfer.py` in that order from the repository’s `scripts` directory. The manifest SHA-256 is `a69a38ee8a28c7df25ce3278573da085a13f1397a0979054b82d82aa511821b2`. [Existing native stage](../live_token_even_route/weight_observation.sbatch)
+
 ```sh
 layout=$(sbatch --parsable --partition=hpg-default --account=uf-dsi --qos=uf-dsi \
   --cpus-per-task=4 --mem=12G --time=00:06:00 fit_probe.sbatch "$STAGE" layout)
