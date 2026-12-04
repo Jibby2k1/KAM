@@ -36,7 +36,7 @@ verify_manifest() {
 }
 cd "$stage"
 printf '%s  %s\n' "$2" PROSPECT.md "$3" "$key" "$4" issue_causal_source.sbatch \
-  3da92c6f59e460a9f58c731491f7a99aae4ca91aa4a3bb0c8cf8f64e6f286fdb EXPERIMENT_DESIGN.md \
+  11d2510141e2702ac2ef3ca897cfd336c2ee37d5d2eac1556364af6d23d1f0d2 EXPERIMENT_DESIGN.md \
   91fd308a0b648bb97255aaf4f1f976683c93b685dbacdf778d375f080ea16689 "$acquisition" \
   98fe38accbbb875d705fa4f4d2461269131e7a4a659f3d61fd9ac83492821319 "$capacity" \
   eecb0b2f41534de3bf7ab848167b496892d3c6c0c447cf980d0740289b9625d6 "$prior_role/issuance.safe.json" \
