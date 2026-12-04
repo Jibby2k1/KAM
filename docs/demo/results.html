@@ -166,6 +166,12 @@
         <a href="media/query-curvature-amplitude.png"><img src="media/query-curvature-amplitude.png" width="2255" height="1177" loading="lazy" alt="The sign of the held learning-curve effect reverses when the cues are split between query and key. The colocated learning curves rise earlier for the two stronger interactions."></a>
         <figcaption>The two registered query-only effects use simultaneous 95% intervals. <a href="media/query-curvature-amplitude.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/GAIN_RESULTS.md">Read the matched experiment</a></figcaption>
       </figure>
+      <h3 id="matched-fit-loss">How much of that gain came from fitting faster?</h3>
+      <p>The early SiLU gain survives at the same training loss. At the next tested level, matching training loss reduces the gain from <strong>+10.50 to +0.13 points</strong>. With doubled nuisance variation, stronger nonlinear components consistently incur higher held prediction loss at matched fit loss.</p>
+      <figure>
+        <a href="media/query-amplitude-fit-loss.png"><img src="media/query-amplitude-fit-loss.png" width="2673" height="1232" loading="lazy" alt="At matched training loss, the larger even-component gain shrinks or reverses as training progresses. With doubled nuisance variation, the larger component incurs higher held loss."></a>
+        <figcaption>The matched-loss analysis evaluates parameter states between saved checkpoints. <a href="media/query-amplitude-fit-loss.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/MATCHED_FIT_LOSS.md">Read the thresholds and paired results</a></figcaption>
+      </figure>
     </section>
 
     <section id="same-order" aria-labelledby="same-order-title">

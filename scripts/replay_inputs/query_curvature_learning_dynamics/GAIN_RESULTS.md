@@ -26,6 +26,8 @@ The colocated intervals are simultaneous across the two registered primary contr
 
 Each test lane uses 192 quartets per seed, with unseen pairings of magnitudes observed individually during fit. Table margins are raw gold-oriented logits. Earlier acquisition and final accuracy can give different rankings, as the ordinary and half-amplitude quadratic results show. The split key provides a factor multiplicatively, and the same increase in query curvature lowers learning-curve area there. The controlled intervention changes the even scale while keeping the odd map, 104 parameters, starting function, training tape and optimizer settings matched. It also changes the realized gradients and the feature distribution as weights learn. This establishes placement-dependent amplitude sensitivity in the generated head under this optimizer. Explanations for the original SiLU–quadratic gap and transfer to learned natural cues remain open.
 
+A later diagnostic matches fit loss on interpolated parameter states. It retains an early colocated SiLU improvement and measures a higher held loss under stronger nuisance for both larger components. [Matched fit-loss reanalysis](MATCHED_FIT_LOSS.md)
+
 The fitting process saved 1,344 model and optimizer checkpoints across 96 fits before sealing fitting and development metrics. The held process authenticated the lock and every checkpoint before constructing either held nuisance panel. The underlying generator and score reversal checks are shared with the first experiment. [Runner](run_gain.py)
 
 ```sh
