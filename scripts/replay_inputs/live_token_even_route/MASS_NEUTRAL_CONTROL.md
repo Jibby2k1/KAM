@@ -11,3 +11,17 @@ Positive weights restrict admissible scale. For the chosen direction \(h\), a po
 The norm comparison concerns the displacement. The norm of the resulting residual also depends on its inner product with the original residual. A control can match one while missing the other. Check both on issued BF16 residuals and measure the realized angle and actual group-mass drift. Rounding can destroy orthogonality or map an intended nonzero change to a no-op. A failure of these physical checks leaves the ideal construction as a feasibility result. [Example of dose rounding in a native task](../oracle_value_path/wikisql_fixed_route_donor/NATIVE_FIDELITY.md)
 
 Lean checks the orthogonal construction, norm scaling and a sufficient positivity radius for both signs. The FP64 fixture tests 192 generated projected banks and explicit cases where the selected ray or value rank fails. [Checked derivation](../../../docs/research/WithinGroupMatchedWrite.lean) · [Generated fixture](fixture_mass_neutral_control.py)
+
+## When the two norms cannot both match
+
+Suppose the allowed written controls lie on a line with unit direction \(u\). Write \(b\) for the original residual, \(d\) for the real edit and \(s=\|d\|\) for its size. Matching the displacement restricts the control to \(+su\) and \(-su\). In the squared result-norm comparison the original residual norm and matched displacement norm cancel, leaving only the inner product with \(b\). The best absolute mismatch is exactly
+
+\[
+2\big|s\,|\langle b,u\rangle|-|\langle b,d\rangle|\big|.
+\]
+
+The two norms match when this expression is zero and the required sign preserves positive probabilities. A positivity constraint can only raise the minimum. For relative result-norm tolerance \(\epsilon\) and an exact displacement match, the squared mismatch must be at most \(\epsilon(2+\epsilon)\|b+d\|^2\). A lower bound above that threshold excludes both signs before rounding. For example, take \(b=d=(1,0)\) and allow vertical controls. Both control displacements have length one, just like \(d\). Their result vectors have squared norm 2, while the real edit lands at squared norm 4. [Sharp Lean bound, relative tolerance, and exact example](../../../docs/research/MatchedWriteLine.lean)
+
+![Two circles show the positions that match each norm. The allowed vertical controls intersect the displacement circle at two points inside the result-norm circle.](../../../docs/demo/media/matched-write-line.png)
+
+[Vector figure](../../../docs/demo/media/matched-write-line.pdf) · [Figure reproduction](plot_matched_write_line.py)

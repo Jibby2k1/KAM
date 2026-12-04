@@ -256,6 +256,14 @@
           <p>The original top four remain strictly ahead of the other two when <var>0.03 − 1.24 &lt; t &lt; 0.70 − 0.38</var>. At the lower boundary, F ties C. At the upper boundary, E ties D. The demo keeps the earlier row at a tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/StableGroupScoreShift.lean">Checked score and weight derivation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/STABLE_SUPPORT_CAUSAL_PLAN.md">HotpotQA test design</a></p>
         </details>
       </div>
+      <details class="lab" id="matched-write-line">
+        <summary>Why a control of the same size can land closer to the origin</summary>
+        <p>Start at (1, 0) and move one unit right. The new state sits two units from the origin. A vertical move of the same size reaches (1, 1) or (1, −1), each √2 units from the origin. The two circles show the distances a directional control must match.</p>
+        <figure>
+          <a href="media/matched-write-line.png"><img src="media/matched-write-line.png" width="1980" height="1650" loading="lazy" alt="The circles intersect at the target state (2, 0). The two same-length vertical control moves finish at (1, 1) and (1, minus 1), inside the dashed circle of equal result norm."></a>
+          <figcaption>The difference in squared result norms is exactly two for either allowed vertical move. <a href="media/matched-write-line.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MatchedWriteLine.lean">Read the exact bound</a></figcaption>
+        </figure>
+      </details>
 
       <h3 id="learning-to-bind">When does the query have to learn an interaction?</h3>
       <p>In this generated test, the correct choice depends on multiplying two factors. When both factors reach the query, the nonlinear heads learn to combine them and the quadratic head learns faster than SiLU. Splitting the factors between the query and key lets the dot product combine them directly. All three heads then reach full held accuracy.</p>
