@@ -50,4 +50,6 @@ The held native scorer can call `load_worker(handoff_directory, expected_manifes
 python3.11 -B fixture_materialize.py "$TOKENIZER"
 ```
 
-The generated fixture runs the actual SQLite qualifier and strict renderer on two invented table families, reproduces their handoff, rejects malformed geometry and answer orientation, and verifies worker access after detaching the grading directory. The preparation fixture opens no official test rows. The production materializer has not been run.
+The generated fixture runs the actual SQLite qualifier and strict renderer on two invented table families, reproduces their handoff, rejects malformed geometry and answer orientation, and verifies worker access after detaching the grading directory.
+
+The Flash removal arm passed the predeclared development criterion. The production handoff was then materialized under the newly frozen held protocol. The native worker reads indexed worlds and the scorer grades in separate owner custody. [Held protocol](HELD_PROTOCOL.md) · [Native and owner replay instructions](RUN_HELD_FLASH.md)

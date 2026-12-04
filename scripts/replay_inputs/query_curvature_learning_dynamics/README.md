@@ -25,6 +25,8 @@ Lean also verifies the mixed contrast of the entire quadratic readout. With outp
 
 A follow-up replays the fixed SiLU weights through the same quadratic activation. It derives how a single unit’s finite contrast depends on the nuisance shift and measures how much of the quadratic contrast the SiLU checkpoints preserve. [Four-corner derivation and replay](SHIFT_CURVATURE.md)
 
+A second prospective training comparison varies only the amplitude of the even component on twelve new paired seeds. Stronger curvature accelerates acquisition when both factors enter the query and slows it when the factors are split. [Amplitude protocol and results](GAIN_RESULTS.md)
+
 Run the exact generated comparison with Python 3.11, NumPy 2.4.6, PyTorch 2.10.0 and a fresh checkpoint directory. The result retains the full paired curves and all 504 checkpoint digests.
 
 ```sh
