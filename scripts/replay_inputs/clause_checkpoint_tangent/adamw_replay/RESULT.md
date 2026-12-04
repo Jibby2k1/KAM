@@ -13,6 +13,8 @@ At 128–512 labels, the full model's realized updates have mean cosine **0.934*
 
 Both independent replays regenerate all 12 training panel digests, replay **9,216 optimizer steps** and reproduce **144 checkpoint files byte for byte**, with exact tensor shapes, strides and FP32 words. Only the original generated training role enters the replay. The estimates inform training geometry, while held prediction and natural-task transfer require their own comparisons. [Earlier checkpoint-only result](../RESULT.md)
 
+A follow-up reconstructs the exact native parameter writes and separates their first-order contribution along the known teacher. In the full arm its observed diagonal acting on the current gradient accounts for **0.5090** of **0.6202**. First-moment substitution adds **0.1117**. These terms refer to the fixed optimizer state at each replayed step. [Optimizer step decomposition](step_decomposition/RESULT.md)
+
 ## Reproduce the replay
 
 Validate the generated controls in fixture_replay_adamw.py. Run replay_adamw.py with the frozen prospect, original parameterization runner, original generator, selected-rates receipt and one retained main-fit archive. It reads the exact checkpoints and trains on CPU using the original deterministic batches. Run again against the second archive. The decoded safe aggregate has digest **ac04006e43ead4dd265e3b64604bf56d2afeb61813c5607745b69c4f421b1b72**. The replay runtime uses Torch 2.10.0 with one thread per process.

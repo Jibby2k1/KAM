@@ -706,6 +706,13 @@
         <figcaption>The local differential stays near a cosine of one when given the actual optimizer step. This separates the local geometry of the model from the direction AdamW takes through it. <a href="media/clause-adamw-trajectory.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_checkpoint_tangent/adamw_replay/RESULT.md">Read the exact training replay</a></figcaption>
       </figure>
 
+      <h3 id="clause-adamw-step-components">Which parts of AdamW point toward the known rule?</h3>
+      <p>For trained factors, the early raw gradient projects <strong>0.0275</strong> onto the known teacher at the original learning rate. Applying AdamW’s observed coordinate scales raises the projection to <strong>0.5090</strong>. Replacing the current gradient with its bias-corrected first moment adds <strong>0.1117</strong>. These terms describe the original optimizer steps.</p>
+      <figure>
+        <a href="media/clause-adamw-step-components.png"><img src="media/clause-adamw-step-components.png" width="2124" height="972" loading="lazy" alt="Observed diagonal scaling increases early teacher projection much more in the trained factors than in the two controls. The stress test shows most steps have a robust positive projection across a narrow range of coordinate weights."></a>
+        <figcaption>Both archive replays recover the exact original steps. The comparison holds the observed denominator fixed and asks how each term contributes to the movement at that checkpoint. <a href="media/clause-adamw-step-components.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clause_checkpoint_tangent/adamw_replay/step_decomposition/RESULT.md">Read the decomposition and controls</a></figcaption>
+      </figure>
+
       <h3 id="clause-factor-direction-fork">Do the direction changes improve learning?</h3>
       <p>Starting from the same checkpoint and optimizer state, allowing the features to turn adds <strong>10.81 [10.45, 11.16] percentage points</strong> at 512 labels. Keeping direction changes and holding norms beats the opposite policy by <strong>9.40 [9.05, 9.76] points</strong>. These are simultaneous 95% intervals on fresh generated clause problems.</p>
       <figure>
