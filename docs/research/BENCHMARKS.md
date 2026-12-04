@@ -630,6 +630,8 @@ Removing direct table-to-suffix reads across all 32 layers reduced full Flash st
 
 On **48 independent WikiSQL test families**, the same direct cut reduced full Flash strict fact following **91/144 → 3/144**, compared with **93/144** under rotation and **87/144** under equal-count background removal. The registered margin loss was **1.884 [1.581, 2.189] logits**, positive in all three frozen fits. The interval resamples whole source families. [Held replication, controls and fidelity](WIKISQL_HELD_FLASH_EDGES.md)
 
+Across the three frozen WikiSQL fits, each operator&rsquo;s own top-five output directions capture **89–96%** of squared continuation movement. An independent fit&rsquo;s directions capture **13–30%**, exceeding the same donor&rsquo;s parent plane for every fitted pair at all four blocks. This is a geometric measurement of the adapter weights. [Cross-fit geometry](WIKISQL_CROSS_FIT_OPERATORS.md)
+
 Matching two genuine bridge choices and supervising the route with the question alone added **0.17 points [−0.03, +0.43]** of 8K native MuSiQue route preference. Protected 8K mirrored accuracy fell **52.34% → 50.00%** on native MuSiQue, and its lower bound missed the −5-point preservation gate. Perplexity changed **11.9143 → 11.9318**. [Question-only matched comparison](QUESTION_CONDITIONED_ROUTE_TRAINING.md#matched-hpg-results)
 
 The [November 29 handoff](../../reports/evidence_loss_nov29/HANDOFF.md) connects these experiments to the systems results and formal specifications.

@@ -1,0 +1,1373 @@
+{
+  "design": {
+    "capture_denominator": "Recipient\u2019s whole represented delta squared Frobenius norm.",
+    "delta_frobenius_resolution_relative_to_larger_checkpoint": 1e-10,
+    "numerical_rank_relative_to_largest_singular_value": 1e-10,
+    "operator": "Whole single-token OV in frozen outer RMS-normalized residual coordinates.",
+    "owner_data_read": "Authenticated parent and endpoint adapters and training receipts only.",
+    "paired_scope": "Fixed fits and layers. Ordered pairs share maps; summaries are descriptive.",
+    "seed_order": [
+      731201,
+      731211,
+      731221
+    ],
+    "signed_delta": "Endpoint minus its own parent within seed and layer.",
+    "tie_relative_gap_at_top_five_boundary": 1e-10,
+    "top_dimension": 5,
+    "top_five_scope": "Numerical rank below five or tied boundary leaves the corresponding span undefined.",
+    "uniform_independent_five_plane_capture_reference": 0.001220703125,
+    "zero_based_layers": [
+      7,
+      15,
+      23,
+      31
+    ]
+  },
+  "layers": [
+    {
+      "decoder_block": 8,
+      "fits": [
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.1316953596857649,
+          "delta_frobenius_resolution": 2.6247743777630635e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.5780874309426027,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.03803196452829103,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.26247743777630633,
+          "parent_frobenius": 0.22781218313470078,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.024806161814608544,
+            "status": "full_top_five"
+          },
+          "seed": 731201
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.14217676761582881,
+          "delta_frobenius_resolution": 2.767907990824774e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.5859889254626032,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.030327610195145557,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.2767907990824774,
+          "parent_frobenius": 0.24262705562837858,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.07816503042457494,
+            "status": "full_top_five"
+          },
+          "seed": 731211
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.11839463838469927,
+          "delta_frobenius_resolution": 2.599340298126002e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.515401312673579,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.02654398134594401,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.25993402981260016,
+          "parent_frobenius": 0.22971349795471432,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.021108533624676015,
+            "status": "full_top_five"
+          },
+          "seed": 731221
+        }
+      ],
+      "layer": 7,
+      "ordered_pairs": [
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.013275659802622537,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.03369803893852518
+              },
+              "donor_delta_capture": 0.03975749860929607,
+              "donor_parent_capture": 0.02648183880667353
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.06676195100300986,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1904849144639644
+              },
+              "donor_delta_capture": 0.12219222449336373,
+              "donor_parent_capture": 0.055430273490353864
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.9153323364197332,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.04854146414671763
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": -0.001552878351311203,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.028429381892565265
+              },
+              "donor_delta_capture": 0.03267172493737101,
+              "donor_parent_capture": 0.034224603288682216
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.0487755477259548,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.17273523837497767
+              },
+              "donor_delta_capture": 0.10648554402972121,
+              "donor_parent_capture": 0.057709996303766414
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.849726420007872,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.04693088893286755
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.014146884214388783,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.033698038938525174
+              },
+              "donor_delta_capture": 0.034959760430273906,
+              "donor_parent_capture": 0.020812876215885123
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.06894311256907992,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1904849144639644
+              },
+              "donor_delta_capture": 0.17523980727081875,
+              "donor_parent_capture": 0.10629669470173883
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.8986842140473973,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.048541464146717644
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.009033308399224949,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.03135253971569262
+              },
+              "donor_delta_capture": 0.03655531190890714,
+              "donor_parent_capture": 0.02752200350968219
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.03825203436846409,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.18584042653979818
+              },
+              "donor_delta_capture": 0.09854150837305402,
+              "donor_parent_capture": 0.06028947400458993
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.849726420007872,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.031723956966863275
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.005343041829007529,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.028429381892565275
+              },
+              "donor_delta_capture": 0.029357645949221294,
+              "donor_parent_capture": 0.024014604120213764
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.052476877254262866,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1727352383749777
+              },
+              "donor_delta_capture": 0.1624318284464503,
+              "donor_parent_capture": 0.10995495119218743
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.8986842140473973,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.046930888932867544
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.004404853863205244,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.0313525397156926
+              },
+              "donor_delta_capture": 0.026157997711447743,
+              "donor_parent_capture": 0.0217531438482425
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.033015147391075576,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.185840426539798
+              },
+              "donor_delta_capture": 0.09370328072625411,
+              "donor_parent_capture": 0.060688133335178536
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.9153323364197332,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.03172395696686327
+        }
+      ],
+      "summary": {
+        "axes": {
+          "input": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.014146884214388783,
+              "mean": 0.00744181162618964,
+              "median": 0.007188175114116239,
+              "minimum": -0.001552878351311203,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.03369803893852518,
+              "mean": 0.031159986848927686,
+              "median": 0.031352539715692615,
+              "minimum": 0.028429381892565265,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.03975749860929607,
+              "mean": 0.03324332325775286,
+              "median": 0.03381574268382246,
+              "minimum": 0.026157997711447743,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.034224603288682216,
+              "mean": 0.02580151163156322,
+              "median": 0.025248221463443646,
+              "minimum": 0.020812876215885123,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.03324332325775286,
+              "mean_delta_minus_parent_capture": 0.00744181162618964,
+              "mean_parent_capture": 0.02580151163156322,
+              "total_ordered_pairs": 6
+            }
+          },
+          "output": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.06894311256907992,
+              "mean": 0.051370778385307854,
+              "median": 0.05062621249010883,
+              "minimum": 0.033015147391075576,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.1904849144639644,
+              "mean": 0.18302019312624673,
+              "median": 0.1858404265397981,
+              "minimum": 0.17273523837497767,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.17523980727081875,
+              "mean": 0.12643236555661036,
+              "median": 0.11433888426154247,
+              "minimum": 0.09370328072625411,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.10995495119218743,
+              "mean": 0.0750615871713025,
+              "median": 0.06048880366988423,
+              "minimum": 0.055430273490353864,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.12643236555661036,
+              "mean_delta_minus_parent_capture": 0.051370778385307854,
+              "mean_parent_capture": 0.0750615871713025,
+              "total_ordered_pairs": 6
+            }
+          }
+        },
+        "recipient_delta_own_top_five_ceiling": {
+          "defined": 6,
+          "maximum": 0.9153323364197332,
+          "mean": 0.8879143234916675,
+          "median": 0.8986842140473973,
+          "minimum": 0.849726420007872,
+          "rows": 6
+        },
+        "signed_frobenius_delta_cosine": {
+          "defined": 6,
+          "maximum": 0.048541464146717644,
+          "mean": 0.04239877001548282,
+          "median": 0.04693088893286755,
+          "minimum": 0.03172395696686327,
+          "rows": 6
+        }
+      }
+    },
+    {
+      "decoder_block": 16,
+      "fits": [
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.14578598902077158,
+          "delta_frobenius_resolution": 3.314478027805598e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.5008994152544551,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.06439903355112463,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.3314478027805598,
+          "parent_frobenius": 0.29104843124385127,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.006982867151160016,
+            "status": "full_top_five"
+          },
+          "seed": 731201
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.11597265778770777,
+          "delta_frobenius_resolution": 3.2053411315525136e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.3857810193806113,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.02283106218636892,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.3205341131552513,
+          "parent_frobenius": 0.3006178426660468,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.05180879989076605,
+            "status": "full_top_five"
+          },
+          "seed": 731211
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.13462533980458216,
+          "delta_frobenius_resolution": 3.442907274052306e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.4266449922153757,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.05822759925737504,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.3442907274052306,
+          "parent_frobenius": 0.3155441696515252,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.03618754044633243,
+            "status": "full_top_five"
+          },
+          "seed": 731221
+        }
+      ],
+      "layer": 15,
+      "ordered_pairs": [
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.02353503018108459,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.06205491589030619
+              },
+              "donor_delta_capture": 0.07237284263909939,
+              "donor_parent_capture": 0.0488378124580148
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.12268818870421666,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.23155693976670086
+              },
+              "donor_delta_capture": 0.22762016997623197,
+              "donor_parent_capture": 0.1049319812720153
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.9309587579233833,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.08782353482835935
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.02144571062181691,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.08206971458084382
+              },
+              "donor_delta_capture": 0.08415432235962383,
+              "donor_parent_capture": 0.06270861173780692
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.0849077067309175,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.3251206933756463
+              },
+              "donor_delta_capture": 0.19814953499269558,
+              "donor_parent_capture": 0.11324182826177807
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.9177675820162765,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.09805691772605293
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.00593740928516668,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.06205491589030619
+              },
+              "donor_delta_capture": 0.05459424036659001,
+              "donor_parent_capture": 0.04865683108142333
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.11234267690785449,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.231556939766701
+              },
+              "donor_delta_capture": 0.220178554658463,
+              "donor_parent_capture": 0.10783587775060852
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.9322017898278784,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.08782353482835935
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": -0.0007456831994276936,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.05107440143766834
+              },
+              "donor_delta_capture": 0.06893779669678199,
+              "donor_parent_capture": 0.06968347989620968
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.05556028751106121,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.21401460285849533
+              },
+              "donor_delta_capture": 0.16695347050666468,
+              "donor_parent_capture": 0.11139318299560347
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.9177675820162765,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.059983762570926864
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.02244918569693824,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.08206971458084386
+              },
+              "donor_delta_capture": 0.07914143994574495,
+              "donor_parent_capture": 0.05669225424880671
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.098640651170105,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.32512069337564625
+              },
+              "donor_delta_capture": 0.20171106302877567,
+              "donor_parent_capture": 0.10307041185867068
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.9322017898278784,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.09805691772605292
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.0052335096350577676,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.051074401437668324
+              },
+              "donor_delta_capture": 0.07000098488219741,
+              "donor_parent_capture": 0.06476747524713965
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.07873826636040566,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.21401460285849533
+              },
+              "donor_delta_capture": 0.18295188968306778,
+              "donor_parent_capture": 0.10421362332266211
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.9309587579233833,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.059983762570926843
+        }
+      ],
+      "summary": {
+        "axes": {
+          "input": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.02353503018108459,
+              "mean": 0.012975860370106082,
+              "median": 0.013691559953491795,
+              "minimum": -0.0007456831994276936,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.08206971458084386,
+              "mean": 0.06506634396960612,
+              "median": 0.06205491589030619,
+              "minimum": 0.051074401437668324,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.08415432235962383,
+              "mean": 0.07153360448167292,
+              "median": 0.0711869137606484,
+              "minimum": 0.05459424036659001,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.06968347989620968,
+              "mean": 0.05855774411156685,
+              "median": 0.059700432993306816,
+              "minimum": 0.04865683108142333,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.07153360448167292,
+              "mean_delta_minus_parent_capture": 0.012975860370106082,
+              "mean_parent_capture": 0.05855774411156685,
+              "total_ordered_pairs": 6
+            }
+          },
+          "output": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.12268818870421666,
+              "mean": 0.0921462962307601,
+              "median": 0.09177417895051125,
+              "minimum": 0.05556028751106121,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.3251206933756463,
+              "mean": 0.2568974120002808,
+              "median": 0.23155693976670094,
+              "minimum": 0.21401460285849533,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.22762016997623197,
+              "mean": 0.19959411380764977,
+              "median": 0.1999302990107356,
+              "minimum": 0.16695347050666468,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.11324182826177807,
+              "mean": 0.10744781757688969,
+              "median": 0.10638392951131191,
+              "minimum": 0.10307041185867068,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.19959411380764977,
+              "mean_delta_minus_parent_capture": 0.0921462962307601,
+              "mean_parent_capture": 0.10744781757688969,
+              "total_ordered_pairs": 6
+            }
+          }
+        },
+        "recipient_delta_own_top_five_ceiling": {
+          "defined": 6,
+          "maximum": 0.9322017898278784,
+          "mean": 0.926976043255846,
+          "median": 0.9309587579233833,
+          "minimum": 0.9177675820162765,
+          "rows": 6
+        },
+        "signed_frobenius_delta_cosine": {
+          "defined": 6,
+          "maximum": 0.09805691772605293,
+          "mean": 0.08195473837511304,
+          "median": 0.08782353482835935,
+          "minimum": 0.059983762570926843,
+          "rows": 6
+        }
+      }
+    },
+    {
+      "decoder_block": 24,
+      "fits": [
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.16599288203845297,
+          "delta_frobenius_resolution": 4.207675473852349e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.40837024026366964,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.08708107315974803,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.42076754738523486,
+          "parent_frobenius": 0.40647644140591016,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.02477856822743089,
+            "status": "full_top_five"
+          },
+          "seed": 731201
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.14033781172899407,
+          "delta_frobenius_resolution": 4.249805838051264e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.33583527990079554,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.08815397299946856,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.4249805838051264,
+          "parent_frobenius": 0.4178769180249595,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.013828817018747505,
+            "status": "full_top_five"
+          },
+          "seed": 731211
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.16582696514648726,
+          "delta_frobenius_resolution": 4.2829869480384835e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.4146485045226074,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.011624347456986879,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.4282986948038483,
+          "parent_frobenius": 0.39992177311095567,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.04227028349790884,
+            "status": "full_top_five"
+          },
+          "seed": 731221
+        }
+      ],
+      "layer": 23,
+      "ordered_pairs": [
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.030497852409455767,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1706423006590036
+              },
+              "donor_delta_capture": 0.153096954727933,
+              "donor_parent_capture": 0.12259910231847723
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.130071566624425,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.3724096883781203
+              },
+              "donor_delta_capture": 0.27874871428300907,
+              "donor_parent_capture": 0.14867714765858406
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.9585216409442575,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.18997561810647898
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.020754401641262618,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1082831040738316
+              },
+              "donor_delta_capture": 0.1317449069813549,
+              "donor_parent_capture": 0.11099050534009229
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.16969353428126646,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.34321096114504296
+              },
+              "donor_delta_capture": 0.29616887708591993,
+              "donor_parent_capture": 0.12647534280465347
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.9550003706961463,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.1449947235988705
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.04747431799698745,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1706423006590036
+              },
+              "donor_delta_capture": 0.1791014912213166,
+              "donor_parent_capture": 0.13162717322432915
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.1233206259465971,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.37240968837812033
+              },
+              "donor_delta_capture": 0.2812368905803625,
+              "donor_parent_capture": 0.1579162646337654
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.9559832393191044,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.18997561810647895
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.031784116042966465,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.09852374422184902
+              },
+              "donor_delta_capture": 0.13325354550449467,
+              "donor_parent_capture": 0.1014694294615282
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.10989084903155963,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.30392105703936967
+              },
+              "donor_delta_capture": 0.23997332813604735,
+              "donor_parent_capture": 0.13008247910448772
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.9550003706961463,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.10568097906687998
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.01607688023558286,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.10828310407383164
+              },
+              "donor_delta_capture": 0.13154249419478445,
+              "donor_parent_capture": 0.11546561395920159
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.12712509882144316,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.3432109611450428
+              },
+              "donor_delta_capture": 0.28150340231217946,
+              "donor_parent_capture": 0.1543783034907363
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.9559832393191044,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.1449947235988705
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.004406817152094136,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.09852374422184904
+              },
+              "donor_delta_capture": 0.11204287168749158,
+              "donor_parent_capture": 0.10763605453539744
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.10254419080324123,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.30392105703936967
+              },
+              "donor_delta_capture": 0.2496146907987877,
+              "donor_parent_capture": 0.14707049999554647
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.9585216409442575,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.10568097906687998
+        }
+      ],
+      "summary": {
+        "axes": {
+          "input": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.04747431799698745,
+              "mean": 0.025165730913058217,
+              "median": 0.025626127025359192,
+              "minimum": 0.004406817152094136,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.1706423006590036,
+              "mean": 0.12581638298489475,
+              "median": 0.10828310407383163,
+              "minimum": 0.09852374422184902,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.1791014912213166,
+              "mean": 0.1401303773862292,
+              "median": 0.1324992262429248,
+              "minimum": 0.11204287168749158,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.13162717322432915,
+              "mean": 0.11496464647317098,
+              "median": 0.11322805964964694,
+              "minimum": 0.1014694294615282,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.1401303773862292,
+              "mean_delta_minus_parent_capture": 0.025165730913058217,
+              "mean_parent_capture": 0.11496464647317098,
+              "total_ordered_pairs": 6
+            }
+          },
+          "output": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.16969353428126646,
+              "mean": 0.1271076442514221,
+              "median": 0.12522286238402014,
+              "minimum": 0.10254419080324123,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.37240968837812033,
+              "mean": 0.3398472355208443,
+              "median": 0.3432109611450429,
+              "minimum": 0.30392105703936967,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.29616887708591993,
+              "mean": 0.27120765053271767,
+              "median": 0.2799928024316858,
+              "minimum": 0.23997332813604735,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.1579162646337654,
+              "mean": 0.14410000628129557,
+              "median": 0.14787382382706526,
+              "minimum": 0.12647534280465347,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.27120765053271767,
+              "mean_delta_minus_parent_capture": 0.1271076442514221,
+              "mean_parent_capture": 0.14410000628129557,
+              "total_ordered_pairs": 6
+            }
+          }
+        },
+        "recipient_delta_own_top_five_ceiling": {
+          "defined": 6,
+          "maximum": 0.9585216409442575,
+          "mean": 0.9565017503198361,
+          "median": 0.9559832393191044,
+          "minimum": 0.9550003706961463,
+          "rows": 6
+        },
+        "signed_frobenius_delta_cosine": {
+          "defined": 6,
+          "maximum": 0.18997561810647898,
+          "mean": 0.14688377359074314,
+          "median": 0.1449947235988705,
+          "minimum": 0.10568097906687998,
+          "rows": 6
+        }
+      }
+    },
+    {
+      "decoder_block": 32,
+      "fits": [
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.1314578936510915,
+          "delta_frobenius_resolution": 4.486029330449498e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.293038417646546,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.033269980517512614,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.43539504841070403,
+          "parent_frobenius": 0.4486029330449498,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.018120561091185802,
+            "status": "full_top_five"
+          },
+          "seed": 731201
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.10490080580836844,
+          "delta_frobenius_resolution": 3.819861388028144e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.27461940408921337,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.005381329591216982,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.37264988691508744,
+          "parent_frobenius": 0.3819861388028144,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.02448505744036339,
+            "status": "full_top_five"
+          },
+          "seed": 731211
+        },
+        {
+          "delta_direction_defined": true,
+          "delta_frobenius": 0.11776236809704577,
+          "delta_frobenius_resolution": 3.916699549511689e-11,
+          "delta_numerical_rank": 128,
+          "delta_relative_to_parent": 0.3006673517036243,
+          "delta_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.032949955713797566,
+            "status": "full_top_five"
+          },
+          "endpoint_frobenius": 0.37669969990256474,
+          "parent_frobenius": 0.39166995495116885,
+          "parent_numerical_rank": 64,
+          "parent_top_five": {
+            "dimension": 5,
+            "relative_boundary_gap": 0.02577746052465099,
+            "status": "full_top_five"
+          },
+          "seed": 731221
+        }
+      ],
+      "layer": 31,
+      "ordered_pairs": [
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.006469535561431428,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.06590387967554881
+              },
+              "donor_delta_capture": 0.10386015293332988,
+              "donor_parent_capture": 0.09739061737189846
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.05124310918858019,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.2314258040582408
+              },
+              "donor_delta_capture": 0.28114618698234484,
+              "donor_parent_capture": 0.22990307779376465
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.9027760155688856,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.11706514954758311
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.03040370135012395,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.09629268169597113
+              },
+              "donor_delta_capture": 0.1319232998407287,
+              "donor_parent_capture": 0.10151959849060475
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.0657187048095964,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.29128070905167036
+              },
+              "donor_delta_capture": 0.3357999794487206,
+              "donor_parent_capture": 0.2700812746391242
+            }
+          },
+          "donor_seed": 731201,
+          "recipient_delta_own_top_five_ceiling": 0.8889087848012236,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.14969881986985895
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": -0.0038352665049375817,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.06590387967554881
+              },
+              "donor_delta_capture": 0.10525101352709422,
+              "donor_parent_capture": 0.1090862800320318
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.058446598265571637,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.23142580405824073
+              },
+              "donor_delta_capture": 0.25500948349121916,
+              "donor_parent_capture": 0.19656288522564752
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.9234099939339837,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.11706514954758306
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.07312146792157152,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1296060904855015
+              },
+              "donor_delta_capture": 0.17430866493643177,
+              "donor_parent_capture": 0.10118719701486024
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.05463464885111491,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.2847629130723682
+              },
+              "donor_delta_capture": 0.32924171514700434,
+              "donor_parent_capture": 0.27460706629588943
+            }
+          },
+          "donor_seed": 731211,
+          "recipient_delta_own_top_five_ceiling": 0.8889087848012236,
+          "recipient_seed": 731221,
+          "signed_frobenius_delta_cosine": 0.21708497842392013
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.02113099010059985,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.09629268169597108
+              },
+              "donor_delta_capture": 0.1367278565805476,
+              "donor_parent_capture": 0.11559686647994774
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.0726231452369614,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.2912807090516703
+              },
+              "donor_delta_capture": 0.2711027108931198,
+              "donor_parent_capture": 0.19847956565615843
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.9234099939339837,
+          "recipient_seed": 731201,
+          "signed_frobenius_delta_cosine": 0.14969881986985895
+        },
+        {
+          "axes": {
+            "input": {
+              "delta_minus_parent_capture": 0.08590383564163127,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.1296060904855016
+              },
+              "donor_delta_capture": 0.18962613076135212,
+              "donor_parent_capture": 0.10372229511972085
+            },
+            "output": {
+              "delta_minus_parent_capture": 0.08133615245432407,
+              "delta_principal_angles": {
+                "compared_dimensions": 5,
+                "mean_squared_overlap": 0.2847629130723682
+              },
+              "donor_delta_capture": 0.3084949219099825,
+              "donor_parent_capture": 0.22715876945565844
+            }
+          },
+          "donor_seed": 731221,
+          "recipient_delta_own_top_five_ceiling": 0.9027760155688856,
+          "recipient_seed": 731211,
+          "signed_frobenius_delta_cosine": 0.2170849784239201
+        }
+      ],
+      "summary": {
+        "axes": {
+          "input": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.08590383564163127,
+              "mean": 0.035532377345070074,
+              "median": 0.0257673457253619,
+              "minimum": -0.0038352665049375817,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.1296060904855016,
+              "mean": 0.09726755061900716,
+              "median": 0.0962926816959711,
+              "minimum": 0.06590387967554881,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.18962613076135212,
+              "mean": 0.14028285309658073,
+              "median": 0.13432557821063815,
+              "minimum": 0.10386015293332988,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.11559686647994774,
+              "mean": 0.10475047575151064,
+              "median": 0.1026209468051628,
+              "minimum": 0.09739061737189846,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.14028285309658073,
+              "mean_delta_minus_parent_capture": 0.035532377345070074,
+              "mean_parent_capture": 0.10475047575151064,
+              "total_ordered_pairs": 6
+            }
+          },
+          "output": {
+            "delta_minus_parent_capture": {
+              "defined": 6,
+              "maximum": 0.08133615245432407,
+              "mean": 0.0640003931343581,
+              "median": 0.06208265153758402,
+              "minimum": 0.05124310918858019,
+              "rows": 6
+            },
+            "delta_principal_mean_squared_overlap": {
+              "defined": 6,
+              "maximum": 0.29128070905167036,
+              "mean": 0.2691564753940931,
+              "median": 0.2847629130723682,
+              "minimum": 0.23142580405824073,
+              "rows": 6
+            },
+            "donor_delta_capture": {
+              "defined": 6,
+              "maximum": 0.3357999794487206,
+              "mean": 0.2967991663120652,
+              "median": 0.2948205544461637,
+              "minimum": 0.25500948349121916,
+              "rows": 6
+            },
+            "donor_parent_capture": {
+              "defined": 6,
+              "maximum": 0.27460706629588943,
+              "mean": 0.2327987731777071,
+              "median": 0.22853092362471156,
+              "minimum": 0.19656288522564752,
+              "rows": 6
+            },
+            "primary_complete_pairs": {
+              "defined_pairs": 6,
+              "mean_delta_capture": 0.2967991663120652,
+              "mean_delta_minus_parent_capture": 0.0640003931343581,
+              "mean_parent_capture": 0.2327987731777071,
+              "total_ordered_pairs": 6
+            }
+          }
+        },
+        "recipient_delta_own_top_five_ceiling": {
+          "defined": 6,
+          "maximum": 0.9234099939339837,
+          "mean": 0.9050315981013644,
+          "median": 0.9027760155688856,
+          "minimum": 0.8889087848012236,
+          "rows": 6
+        },
+        "signed_frobenius_delta_cosine": {
+          "defined": 6,
+          "maximum": 0.21708497842392013,
+          "mean": 0.16128298261378737,
+          "median": 0.14969881986985895,
+          "minimum": 0.11706514954758306,
+          "rows": 6
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "analyzer_sha256": "8329eb55fde95b0a7ef19dcdf6f332532880f72db4b6de1bb2f14af7b852008d",
+    "parameter_geometry_cpu_sha256": "1285c7d34d12f707f1b8413740dd490befb05bfc93c988fcec3fcf0c0798a19f",
+    "parameter_geometry_sha256": "1fd4d72d11e5c82c59286ea7bdc886e11f6eb3cd4b02e555d2a0b38f9be8637c",
+    "protocol_commit": "f4cbd01e",
+    "protocol_sha256": "7ad5f3b047f0fb581bb5a368c2e273a13c03a6e229d24910db6d1e115830352f",
+    "pytorch": "2.8.0+cu128",
+    "seed_checkpoint_pins": {
+      "731201": {
+        "endpoint_file": "b77731adf8af396e224e9ea54d04a17210d9cc9e9ad22ffdf431ff255db5ff16",
+        "endpoint_parameters": "c690cff9fc9865648bd5970b7b6e49c3bc332e4cb25873776fecfbecf27cf45f",
+        "parent_file": "7583054f8ca37b2235ec6e74ee3ee07e4e505f5cefc038aa94d8fbc57bcd2a67",
+        "parent_parameters": "05a320c24946830b65665fd4bdee2555c538c0422af43bb5c71eab141640102c"
+      },
+      "731211": {
+        "endpoint_file": "769708984aa8ae1254383f9980c2abf12c7553ef0752cadb27d6025da8d5f091",
+        "endpoint_parameters": "1093b34e8a342f4fd21a505d49314654a48f1389284c32c1a08bc49b4cf001ac",
+        "parent_file": "8ee3b7f2d0ddf3e9869596a7eb08b620a66c2db897b1a766d27092fbdd313d4b",
+        "parent_parameters": "150ceb975b0d92280728c13d5b97bb490b87407741603ba9a26ef0c3bb11e6f6"
+      },
+      "731221": {
+        "endpoint_file": "9304721ba330aa5b91d65abdede8da76bd63080a8f922c2acf7b95fb1acae984",
+        "endpoint_parameters": "66420ee813c715513416131e806122fbaf45ab22314757e0477789972583c3be",
+        "parent_file": "4968a8d202f11293c2b7667b0c03b34394c40da817fbc841d96e1c7648cf1e19",
+        "parent_parameters": "aa81d173e73083dcf521c1411e8357cfc78906371bfb2f204cf698f78ca0c492"
+      }
+    }
+  },
+  "study": "kam-wikisql-cross-fit-ov-geometry-v1"
+}

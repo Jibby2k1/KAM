@@ -146,6 +146,12 @@
         <a href="media/wikisql-operator-plane.png"><img src="media/wikisql-operator-plane.png" width="1815" height="1353" loading="lazy" alt="Two panels compare movements of 48 learned score operators and 48 value-to-residual operators. Median displacement relative to each map’s original norm is 0.096 for score maps and 0.420 for value maps."></a>
         <figcaption>Each line starts at the original map. Horizontal motion follows the original direction and vertical motion moves away from it. Each pair has its own exact two-dimensional view. <a href="media/wikisql-operator-plane.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_CIRCUIT_GEOMETRY.md">Geometry, circuit experiments, and related research</a></figcaption>
       </figure>
+      <h3 id="cross-fit-write-geometry">Do different fits learn the same write directions?</h3>
+      <p>A WikiSQL fit&rsquo;s five strongest directions explain <strong>89–96%</strong> of its own learned write update. Directions borrowed from another fit explain <strong>13–30%</strong>, still more than directions borrowed from that fit before its extra training. A write can have just a few dominant directions in each run while sharing only part of that geometry across runs.</p>
+      <figure>
+        <a href="media/wikisql-cross-fit-operator.png"><img src="media/wikisql-cross-fit-operator.png" width="2130" height="1680" loading="lazy" alt="Five directions in each WikiSQL fit explain most of that fit’s own output update. Cross-fit learned directions explain less, and still improve on the same donor’s pre-continuation directions in each block."></a>
+        <figcaption>Markers show means, and whiskers show ranges across the fixed fits or fit pairs. <a href="media/wikisql-cross-fit-operator.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_CROSS_FIT_OPERATORS.md">Read the cross-fit analysis</a></figcaption>
+      </figure>
 
       <h3 id="learning-trajectory">Did the changing maps keep improving the model?</h3>
       <p>We looked inside 48 saved checkpoints from twelve matched runs. The value maps kept moving from the first saved point to the last. Held-out book prediction got slightly worse in all four variants, and both-order HotpotQA retrieval slipped in three. On a fixed synthetic probe, about 6–7% of the learned SiLU query branch’s squared response came from its nonlinear component.</p>

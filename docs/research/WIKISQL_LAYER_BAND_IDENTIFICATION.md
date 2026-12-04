@@ -27,4 +27,4 @@ Write $m_{bc}$ for the margin when $b$ indicates whether registered reads are en
 
 To test whether a selected band carries the fact, exchange sender values between matched factual and changed worlds at fixed recipient queries and keys. The donor fact should predict the answer change after reversing the recipient's answer order. Use same-fact donors and matched rotated edits, then repeat on untouched table families before attributing the effect to a head or a small set of heads. The present proof supplies two exact synthetic mechanisms and leaves the native reader's mechanism as an empirical question.
 
-Lean 4.23.0 with Mathlib `37df177aaa770670452312393d4e84aaad56e7b6` compiled all nine theorems with warnings treated as errors. The audit reported `propext`, `Classical.choice` and `Quot.sound`. [Recorded compiler audit](layer-band-identification-lean-audit.txt)
+Lean 4.23.0 with the cached Mathlib build from recorded clone `37df177aaa770670452312393d4e84aaad56e7b6` compiled all nine theorems with warnings treated as errors. The audit reported `propext`, `Classical.choice` and `Quot.sound`. [Recorded compiler audit](layer-band-identification-lean-audit.txt)
