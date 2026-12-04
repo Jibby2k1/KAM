@@ -12,6 +12,7 @@
   <script src="quartet-margin.js" defer></script>
   <link rel="stylesheet" href="donor-readout.css">
   <script src="donor-readout.js" defer></script>
+  <script src="shortlist-weight.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -217,6 +218,38 @@
         <a href="media/live-token-even-route.png"><img src="media/live-token-even-route.png" width="2112" height="1078" loading="lazy" alt="Final-query top-four membership changed on roughly one to two percent of presentations pooled across heads. The plot shows each head and linked versus unlinked distractor questions at two saved ages."></a>
         <figcaption>The vertical marks span three fixed fits. <a href="media/live-token-even-route.pdf">Download the figure</a></figcaption>
       </figure>
+      <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
+        <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
+        <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
+        <div data-shortlist-controls hidden>
+          <label class="control" for="shortlist-weight-shift">Evidence score shift <output for="shortlist-weight-shift" data-shortlist-shift>0.00</output>
+            <input id="shortlist-weight-shift" type="range" min="-2" max="2" step="0.01" value="0">
+          </label>
+          <div class="binding-presets">
+            <button type="button" data-shortlist-preset="0">Reset</button>
+            <button type="button" data-shortlist-preset="0.32">Show the tie</button>
+            <button type="button" data-shortlist-preset="0.6">Cross the boundary</button>
+          </div>
+        </div>
+        <table class="score-table">
+          <caption>Attention scores and live top-four weights in a toy head</caption>
+          <thead><tr><th scope="col">Token</th><th scope="col">Score</th><th scope="col">Live weight</th></tr></thead>
+          <tbody>
+            <tr class="winner" data-shortlist-token="A"><th scope="row">A · evidence</th><td>2.20</td><td>46.4%</td></tr>
+            <tr class="winner" data-shortlist-token="B"><th scope="row">B · background</th><td>1.60</td><td>25.5%</td></tr>
+            <tr class="winner" data-shortlist-token="C"><th scope="row">C · evidence</th><td>1.24</td><td>17.8%</td></tr>
+            <tr class="winner" data-shortlist-token="D"><th scope="row">D · background</th><td>0.70</td><td>10.4%</td></tr>
+            <tr data-shortlist-token="E"><th scope="row">E · evidence</th><td>0.38</td><td>Excluded</td></tr>
+            <tr data-shortlist-token="F"><th scope="row">F · background</th><td>0.03</td><td>Excluded</td></tr>
+          </tbody>
+        </table>
+        <p data-shortlist-status aria-live="polite">The live and original shortlists contain A, B, C and D. Evidence gets about 64% of their weight.</p>
+        <details>
+          <summary>Work out the two boundaries</summary>
+          <p>On the original four tokens, let <var>a</var> be the sum of exponentiated evidence scores and <var>b</var> the sum for background. A shift <var>t</var> changes the evidence share to <var>e<sup>t</sup>a/(e<sup>t</sup>a + b)</var>. The relative weights inside each group stay the same.</p>
+          <p>The original top four remain strictly ahead of the other two when <var>0.03 − 1.24 &lt; t &lt; 0.70 − 0.38</var>. At the lower boundary, F ties C. At the upper boundary, E ties D. The demo keeps the earlier row at a tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/StableGroupScoreShift.lean">Checked score and weight derivation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/STABLE_SUPPORT_CAUSAL_PLAN.md">HotpotQA test design</a></p>
+        </details>
+      </div>
 
       <h3 id="learning-to-bind">When does the query have to learn an interaction?</h3>
       <p>In this generated test, the correct choice depends on multiplying two factors. When both factors reach the query, the nonlinear heads learn to combine them and the quadratic head learns faster than SiLU. Splitting the factors between the query and key lets the dot product combine them directly. All three heads then reach full held accuracy.</p>
