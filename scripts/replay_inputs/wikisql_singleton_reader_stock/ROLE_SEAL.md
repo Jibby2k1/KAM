@@ -1,0 +1,23 @@
+# Seal the frozen WikiSQL reader engineering role
+
+`seal_engineering(cases_and_outcomes, *, geometry_bytes, protocol_bytes, key)` is the owner-only in-memory entry point. Each input is the original projected source candidate together with its exact pinned renderer `QualifiedPair` or caught `RenderStop`. The caller authenticates the source projection and tokenizer first. Keep all 143 outcomes in their original source associations. The function verifies the exact registered protocol and token-geometry receipt, recomputes the full aggregate including overlapping failure reasons, and checks all 85 qualified table and neutral joins before sampling.
+
+Use a dedicated fresh 32-byte selector key, stored by the owner at mode `0600` for exact independent replay. The component commitment and draw rank use the registered HMAC and SHA-256 byte messages, with binary digest bytes and a zero separator. The sequence of four qualifying cases per stratum assigned to each shard is the frozen rank order. View IDs use separate keyed domains for table and shared neutral views. Each shard is sorted by view ID. The 61 qualified unissued components contribute only to the source roster commitment and count. Their prompts and references are absent from both the worker shard and the owner label key.
+
+The return value is `RoleSeal(shards=(bytes0, bytes1, bytes2), owner_key=bytes, safe=bytes)`. The function performs no I/O, job submission, or inference. The authorized owner wrapper controls filesystem custody and publishes these exact bytes atomically. The supplied selector key stays out of all returned files.
+
+## Wire files and labels
+
+- `shard-0.json`, `shard-1.json`, and `shard-2.json` each have exactly `study`, `protocol_sha256`, `shard_index`, `option_token_ids`, and `rows`. The study is `kam-wikisql-singleton-stock-worker-wire-v1`. The token IDs are `[32,33]`. The 96 rows per shard contain only `case_id`, `id` and `input_ids`. There are eight opaque families per shard and no plaintext prompt, source coordinates or grading metadata. Tokens carry the native prompt seen by the model. Blinding covers the owner-side assignments, labels and orientation.
+- `owner-key.private.json` has exactly `study`, `protocol_sha256`, `geometry_receipt_sha256`, `option_token_ids`, and `cases`. The study is `kam-wikisql-singleton-stock-owner-key-v1`. Each case contains `case_id`, `component_commitment`, `shard_index`, `stratum`, and `views`. The stratum is `same_question_shell` or `complement`. Each owner view contains `id`, `kind`, `question_index`, `option_order`, `worlds`, and `gold_token_by_world`. A `table` view has one world and its expected token. A `shared_neutral` view has one worker `id` mapped to both `original` and `swapped` with opposite expected tokens. Thus a scorer uses the same native forward for both signed neutral margins.
+- `role.safe.json` has study `kam-wikisql-singleton-stock-engineering-seal-v1`. It binds `protocol_sha256`, `geometry_receipt_sha256`, `train_capacity_sha256`, `tokenizer_sha256`, and `tokenizer_config_sha256`. The aggregate fields are `authoritative_geometry_replayed`, `qualified_source_components`, `qualified_source_components_by_stratum`, `qualified_keyed_roster_sha256`, `assigned_components`, `assigned_by_stratum`, `unissued_qualified_components`, `table_views`, and `shared_neutral_views`. The digest fields include `owner_draw_secret_sha256`, `owner_key_sha256`, `owner_key_bytes`, and `shards`. Each shard entry contains `shard_index`, `filename`, `sha256`, `bytes`, `components`, and `views`. The remaining flags are `official_test_members_decoded`, `unissued_prompts_exported`, `model_scored`, and `worker_contains_owner_orientation`, all false.
+
+All JSON uses sorted compact ASCII encoding and a trailing newline. Transfer the three exact wires and safe digest metadata to the independent worker stage. Release the owner orientation only to the authorized CPU grader after all three native result commitments and exact terminal accounting. None of these source claims establishes reader competence.
+
+## Generated test
+
+```sh
+PYTHONPATH="$e641_stage:$paired_reader_render_stage" python3.11 -B -W error fixture_seal_reader_role.py
+```
+
+The fixture reproduces the 143/85 shape with invented token records, independently validates the HMAC messages and 12-per-stratum draw, checks stable replay after input permutation, confirms each wire's bound digest and exact schema, and rejects bad public pins, duplicated source components, malformed labels and changed aggregate before the draw. The exact public protocol and geometry aggregate were authenticated separately without opening any candidate.

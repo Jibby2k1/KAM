@@ -1,0 +1,23 @@
+# Does an equal-size source edit distinguish the two paths?
+
+The repaired interpolation made both matched source-bank doses feasible on all 16 Natural Questions engineering articles. Use that same original engineering role for the first behavioral measurement, after authenticating the exact blend aggregate **5b8d5ff027b652d23b6cef19ce48ef092a14789acdeed262e74b15f849c334a6**. This is a development comparison with three fixed paired fits. It characterizes the new intervention on those articles before a separate held role is designed. [Verified physical capacity](../nq_source_matched_dose_blend/RESULT.md) · [Native-scale crossed result](../nq_source_span_component/RESULT.md)
+
+## Held-fixed source, doses and states
+
+Preserve the exact source IDs, R/S worlds, witness W and equal-width editorial C, gold answer positions and the 8/8 width bands. Use the unchanged, archived native BF16 architecture and hardware at decoder block 16. Use both query maps, updates 64 and 256, and seeds 731201, 731211 and 731221. The original 96-article role and its answer tapes remain unopened by this development run.
+
+Before scoring, recapture the exact outgoing native BF16 stock and isolated X/U endpoints in all four states in one fit. Preserve order and decode the independently sealed geometry receipt for that fit. Recompute the original binary64 targets at 3/8 and 3/4 of the smallest full RMS across all 32 rays in each article–fit. Verify every pre-scoring physical admission exactly against the sealed result. The targets stay identical within article and fit across both banks, hosts, directions and four checkpoints. Store only protected stage commitments and quantities needed to reproduce the issued edits. An inability to reproduce an admitted geometry stops the engineering run.
+
+For each model state, run the two original stock worlds without a KV cache and preserve their exact prompt and answer-token shapes. Verify their passive endpoints bit-for-bit against the preflight capture. At the registered adapter output, transplant only the selected binary64-blended BF16 bank into its original host rows, then run the unchanged suffix. The edit is issued after the host's Q/K/V, top-four choice and native write. Preserve every other output row and native stride, mask, dtype and answer token. Each state/article receives all 16 combinations of banks W,C, hosts R,S, directions X,U and doses low,high. Independently issue a native self-copy of the full W+C bank in each host and compare full answer-likelihood words exactly. Repeat unhooked stock at the fixed width extrema as another precision control. Any mismatch fails technically with the original membership and intervention identity fixed.
+
+## Directional estimands
+
+Let Y be the ordinary signed mean log likelihood of the same supplied answer tokens, in nats per answer token. For a component, bank and dose, compute the oriented difference from the two ordinary stocks.
+
+    T = (((Y edit − Y stock) in R) − ((Y edit − Y stock) in S)) / 2
+
+Each edit moves its named direction toward the other world's endpoint. This gives the same R-to-S orientation in both host contributions. Specificity is the witness T minus the editorial T. The residual and adapter tests are separate perturbations from the same stock. The equal-size setup fixes the represented dose while allowing both radial and directional differences.
+
+The primary development contrast is the **high-dose late SiLU-minus-linear adapter specificity**. The high-dose difference of the two 64-to-256 learning changes is secondary. Include the matched same-dose residual path, high-dose witness and editorial terms, and the corresponding low-dose readout. Use equal weights over the three fixed fits and the two original width bands. Report per-fit and per-width values. Resample whole articles within width with paired draws across all states for descriptive pointwise 95% bootstrap intervals, 20,000 PCG64 draws, seed **270411**. The 16-group estimates guide independent held design and give no architecture acceptance decision. Use the same named units, controls and folds in release.
+
+Both donor and recipient in the matched architecture contrast come from the same fitted arm. A subsequent common-recipient transplant is needed to attribute a contrast strictly to donor direction. Earlier adapters can contribute to the incoming residual. Preserve all 16 groups for completed results and publish only aggregate metrics, meaningful uncertainty and technical receipts. Controlled scoring uses the original offered answer. The held protocol must establish a separate power and role decision before any confirmation outputs open.
