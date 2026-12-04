@@ -320,6 +320,12 @@
         <a href="media/nq-centered-tangent.png"><img src="media/nq-centered-tangent.png" width="2950" height="1162" loading="lazy" alt="Independent donor rays can have equal lengths and unequal angles to the intact state. A tangent plane provides four centered equal-length edits in two directions, shown before rounding."></a>
         <figcaption>This drawing shows the exact geometry before rounding. The realized BF16 steps were checked independently. <a href="media/nq-centered-tangent.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_centered_tangent/RESULT.md">Read the HiPerGator check and Lean proofs</a></figcaption>
       </figure>
+      <h3 id="nq-bf16-direction-bound">Could a different small edit keep its direction?</h3>
+      <p>Moving each coordinate to its next BF16 value uses part of the permitted edit size. Nearly any one coordinate can move. Moving enough coordinates in the correct proportions is harder. Even if we can choose any BF16 state within the size limit, all <strong>2,376 tested directions</strong> fall short of the required alignment.</p>
+      <figure>
+        <a href="media/nq-tangent-lattice.png"><img src="media/nq-tangent-lattice.png" width="2295" height="1149" loading="lazy" alt="For both signs of the evidence and comparison directions, the highest conservative cosine ceiling is about 0.931, below the required 0.95."></a>
+        <figcaption>Every mark represents a ceiling on attainable cosine. The plot summarizes ceilings across the 594 evaluated states. <a href="media/nq-tangent-lattice.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_tangent_lattice/RESULT.md">Read the mathematical bound and HiPerGator result</a></figcaption>
+      </figure>
       <h3 id="nq-shared-evidence">Does a common direction carry the evidence?</h3>
       <p>Learn four directions from other articles and other fits. They capture <strong>82% of evidence-edit energy</strong> and <strong>81% of ordinary-edit energy</strong> on the held articles. The edits share a small part of the model’s representation. A direction fitted to point toward evidence responds more strongly to ordinary edits than to the evidence changes it was meant to track.</p>
       <figure>
