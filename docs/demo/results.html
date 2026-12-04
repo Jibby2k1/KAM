@@ -14,6 +14,7 @@
   <script src="donor-readout.js" defer></script>
   <script src="shortlist-weight.js" defer></script>
   <script src="head-cancellation.js" defer></script>
+  <script src="evidence-rank.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -316,6 +317,37 @@
           <summary>Work out the two boundaries</summary>
           <p>On the original four tokens, let <var>a</var> be the sum of exponentiated evidence scores and <var>b</var> the sum for background. A shift <var>t</var> changes the evidence share to <var>e<sup>t</sup>a/(e<sup>t</sup>a + b)</var>. The relative weights inside each group stay the same.</p>
           <p>The original top four remain strictly ahead of the other two when <var>0.03 − 1.24 &lt; t &lt; 0.70 − 0.38</var>. At the lower boundary, F ties C. At the upper boundary, E ties D. The demo keeps the earlier row at a tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/StableGroupScoreShift.lean">Checked score and weight derivation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/STABLE_SUPPORT_CAUSAL_PLAN.md">HotpotQA test design</a></p>
+        </details>
+      </div>
+      <div class="lab" id="evidence-rank-lab" role="region" aria-labelledby="evidence-rank-title">
+        <h4 id="evidence-rank-title">Can evidence beat the foil and stay outside the shortlist?</h4>
+        <p>Raise one evidence score while keeping the foil and four other scores fixed. The evidence beats the foil as soon as its score is positive. It enters the top four only after it passes 1.8 in this example.</p>
+        <div data-rank-controls hidden>
+          <label class="control" for="evidence-rank-score">Evidence score <output for="evidence-rank-score" data-rank-value>1.0</output>
+            <input id="evidence-rank-score" type="range" min="-0.5" max="3.0" step="0.1" value="1.0">
+          </label>
+          <div class="binding-presets">
+            <button type="button" data-rank-preset="1.0">Reset</button>
+            <button type="button" data-rank-preset="1.8">Tie at the cutoff</button>
+            <button type="button" data-rank-preset="1.9">Enter the shortlist</button>
+          </div>
+        </div>
+        <table class="score-table">
+          <caption>Scores at one query in a toy attention head</caption>
+          <thead><tr><th scope="col">Token</th><th scope="col">Score</th><th scope="col">Top four</th></tr></thead>
+          <tbody>
+            <tr data-rank-token="E"><th scope="row">E · evidence</th><td data-rank-evidence-score>1.0</td><td>Outside</td></tr>
+            <tr data-rank-token="F"><th scope="row">F · foil</th><td>0.0</td><td>Outside</td></tr>
+            <tr class="winner" data-rank-token="B1"><th scope="row">B1 · background</th><td>2.4</td><td>Selected</td></tr>
+            <tr class="winner" data-rank-token="B2"><th scope="row">B2 · background</th><td>2.2</td><td>Selected</td></tr>
+            <tr class="winner" data-rank-token="B3"><th scope="row">B3 · background</th><td>2.0</td><td>Selected</td></tr>
+            <tr class="winner" data-rank-token="B4"><th scope="row">B4 · background</th><td>1.8</td><td>Selected</td></tr>
+          </tbody>
+        </table>
+        <p class="choice" data-rank-status aria-live="polite">Evidence rank against the foil is 100%. Against all five other keys it is 20%. Evidence stays outside the top four.</p>
+        <details>
+          <summary>Work out the rank when there is a tie</summary>
+          <p>At 1.8, the evidence beats F, ties B4 and loses to B1 through B3. A tie earns half credit, so the full-background rank is <var>(1 + 0.5) / 5 = 30%</var>. The toy shortlist keeps B4 at the tie. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_forward_geometry/RANK_CERTIFICATE.md">Derivation and checked proof</a></p>
         </details>
       </div>
       <details class="lab" id="matched-write-line">
