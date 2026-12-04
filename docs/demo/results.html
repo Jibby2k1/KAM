@@ -206,6 +206,13 @@
         <p>This example uses invented vectors. The held WikiSQL result above measures what happens when evidence reads are cut or kept across four blocks on new tables. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/PairedHeadGeometry.lean">Checked proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_head_specialization/PAIR_GEOMETRY_DIAGNOSTIC.md">Prospective pair diagnostic</a></p>
       </div>
 
+      <h3 id="wikisql-head-pair-geometry">Do the strongest evidence writes recur across fits?</h3>
+      <p>Seven of the eight nominated head locations recur across all three fits. Picking the two largest individual writes also gives the largest combined write in 10 of 12 comparisons. The selections come from the same 48 development tables and a shared starting model.</p>
+      <figure>
+        <a href="media/wikisql-head-pair-geometry.png"><img src="media/wikisql-head-pair-geometry.png" width="2805" height="1470" loading="lazy" alt="The chosen head pairs reach at least 98 percent of the largest combined projected norm in each fit and block. The average norm of a sum is smaller than the sum of its parts."></a>
+        <figcaption>Across 6,561 replacement masks in each comparison, no control matched the original write sizes closely enough. The head-specific answer experiment stayed closed. <a href="media/wikisql-head-pair-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/oracle_value_path/wikisql_head_specialization/GEOMETRY_RESULT.md">Read the profiles and matching checks</a></figcaption>
+      </figure>
+
       <h3 id="wikisql-calibrated-donor">Can borrowed evidence change which answer wins?</h3>
       <p>Keep the reader’s attention addresses fixed and replace the evidence values with those from a different fact. In the development tables, that shifted the answer margin by <strong>+0.088 logits</strong> over the matched-direction control, below the 0.20 target. Among the 93 family–fit comparisons where stock answered both facts correctly, neither direction produced a switch in both answer orders.</p>
       <figure>
