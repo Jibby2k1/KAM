@@ -6,7 +6,7 @@ import json
 
 import numpy as np
 
-from select_head_masks import FIT_IDS, evaluate_recipient, match_controls, select_masks
+from select_head_masks import FIT_IDS, describe_pair_geometry, evaluate_recipient, match_controls, select_masks
 
 
 def profile(first=0, second=4):
@@ -113,8 +113,32 @@ def check_own_and_transfer():
     assert comparisons[str(FIT_IDS[1])][str(FIT_IDS[0])]["passed"]
 
 
+def check_pair_cancellation():
+    values = np.zeros((4, 32))
+    values[:, (0, 4, 8)] = [4., -4., 3.]
+    post = np.abs(values[:, :, None] + values[:, None, :])
+    heads = np.arange(32)
+    post[:, heads, heads] = np.abs(values)
+    first = {**profile(), "projected_energy": values**2, "post_norm": post}
+    profiles = {seed: first for seed in FIT_IDS}
+    selection = select_masks(profiles)
+    diagnostic = describe_pair_geometry(profiles, selection)
+    assert diagnostic["candidate_pairs_per_block"] == 448
+    block = diagnostic["by_fit"][str(FIT_IDS[0])][0]
+    nominated, best = block["nominated"], block["largest_combined_norm"]
+    assert nominated["pair"] == [0, 4] and nominated["sum_head_projected_energy"] == 32
+    assert nominated["mean_projected_pair_norm"] == 0 and nominated["fraction_of_max_combined_norm"] == 0
+    assert nominated["normalized_triangle_deficit"] == 1 and nominated["mean_inner_product_lower_bound"] == -16
+    assert best["pair"] == [0, 8] and best["sum_head_projected_energy"] == 25
+    assert best["mean_projected_pair_norm"] == 7 and best["descending_combined_norm_rank"] == 1
+    assert best["normalized_triangle_deficit"] == 0 and best["mean_inner_product_lower_bound"] == 12
+    post[0, 0, 4] = post[0, 4, 0] = 9
+    throws(lambda: describe_pair_geometry(profiles, selection))
+
+
 if __name__ == "__main__":
     check_scalar_census()
     check_boundary_and_insufficient()
     check_own_and_transfer()
-    print("Generated eight-head rank, exact sibling, recipient balance and frozen held replay checks passed.")
+    check_pair_cancellation()
+    print("Generated rank, exact sibling, recipient balance, held replay and projected-pair geometry checks passed.")

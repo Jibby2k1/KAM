@@ -14,4 +14,6 @@ sbatch "${gpu[@]}" --account=uf-sps --qos=uf-sps --time=00:12:00 \
 
 Use the original evidence and model authority bundles recorded by the launcher. Before selecting masks, record independent SHA-256 checksums for the canary and all three safe stock reports and verify their corresponding Slurm allocations. Run `reduce_head_geometry.py` with those paths, digest pins and job IDs. Its candidate masks and balance checks describe development geometry. Use the separate causal protocol to test any selected mask on fresh tables.
 
-The generated fixtures check exact untouched query-head words under grouped-query attention, projected pair norms against explicit output projection, and all 6,561 same-group sibling masks against an independent enumeration. [Read splice](head_cut.py) · [Geometry worker](run_head_geometry.py) · [Deterministic selector](select_head_masks.py)
+Add `--pair-geometry-out FILE` for the descriptive comparison between the nominated pairs and those with the largest joint projected write. The original selection uses the same rule and produces the same receipt. [Frozen pair diagnostic](PAIR_GEOMETRY_DIAGNOSTIC.md)
+
+The generated fixtures check exact untouched query-head words under grouped-query attention, projected pair norms against explicit output projection, all 6,561 same-group sibling masks against an independent enumeration, and a constructed pair whose strongest individual writes cancel. [Read splice](head_cut.py) · [Geometry worker](run_head_geometry.py) · [Deterministic selector](select_head_masks.py)

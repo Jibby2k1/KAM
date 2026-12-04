@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
 
-from select_head_masks import select_masks
+from select_head_masks import describe_pair_geometry, select_masks
 
 
 STUDY = "kam-wikisql-development-block9-12-head-geometry-v1"
@@ -57,6 +57,13 @@ def admit(report, seed, job, development, *, canary):
         raise ValueError("report does not match the sealed study, phase, fit, authority, or Slurm job")
 
 
+def write_receipt(out, receipt):
+    with NamedTemporaryFile(prefix=".head-selection-", dir=out.parent) as handle:
+        handle.write(json.dumps(receipt, sort_keys=True, allow_nan=False, separators=(",", ":")).encode() + b"\n")
+        handle.flush()
+        os.link(handle.name, out)
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -64,7 +71,12 @@ def main():
     parser.add_argument("--canary", nargs=3, required=True, metavar=("FILE", "SHA", "JOB"))
     parser.add_argument("--fit", nargs=4, action="append", required=True, metavar=("SEED", "FILE", "SHA", "JOB"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--pair-geometry-out", type=Path)
     args = parser.parse_args()
+    outputs = [args.out] if args.pair_geometry_out is None else [args.out, args.pair_geometry_out]
+    if len({path.resolve() for path in outputs}) != len(outputs) or any(
+            path.exists() or path.is_symlink() for path in outputs):
+        parser.error("receipts require distinct new output paths")
 
     development = authenticated(args.development, PINS["development_receipt_sha256"])
     canary_path, canary_sha, canary_job = args.canary
@@ -88,10 +100,12 @@ def main():
     receipt = {"study": "kam-wikisql-development-head-mask-selection-v1", **PINS,
                "canary": {"job_id": canary_job, "sha256": canary_sha}, "fit_receipts": commitments,
                "scope": "stock development geometry only", "selection": select_masks(profiles)}
-    with NamedTemporaryFile(prefix=".head-selection-", dir=args.out.parent) as handle:
-        handle.write(json.dumps(receipt, sort_keys=True, allow_nan=False, separators=(",", ":")).encode() + b"\n")
-        handle.flush()
-        os.link(handle.name, args.out)
+    if args.pair_geometry_out is not None:
+        diagnostic = {"study": "kam-wikisql-development-projected-pair-geometry-v1", **PINS,
+                      "fit_receipts": commitments, "selection_sha256": receipt["selection"]["selection_sha256"],
+                      **describe_pair_geometry(profiles, receipt["selection"])}
+        write_receipt(args.pair_geometry_out, diagnostic)
+    write_receipt(args.out, receipt)
 
 
 if __name__ == "__main__":

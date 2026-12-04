@@ -204,6 +204,49 @@ def _overlap(left, right):
     }
 
 
+def describe_pair_geometry(profiles, selection):
+    """Compare nominated and largest combined writes in the authenticated stock profiles."""
+    pairs = tuple((a, b) for a, b in combinations(range(QUERY_HEADS), 2) if _group(a) != _group(b))
+    left, right = np.asarray(pairs).T
+    by_fit = {}
+    for fit in FIT_IDS:
+        profile = _validated_profile(profiles[fit])
+        candidate = _validate_mask(selection["candidate_masks"][str(fit)]["mask"])
+        blocks = []
+        for index, (block, nominated) in enumerate(zip(LAYERS, candidate, strict=True)):
+            energy = profile["projected_energy"][index]
+            pair_norm = profile["post_norm"][index]
+            singleton = pair_norm.diagonal()
+            combined = pair_norm[left, right]
+            singleton_total = singleton[left] + singleton[right]
+            singleton_gap = np.abs(singleton[left] - singleton[right])
+            scale = max(float(singleton_total.max()), float(combined.max()), np.finfo(float).tiny)
+            if (np.any(combined > singleton_total + 1e-12 * scale)
+                    or np.any(combined < singleton_gap - 1e-12 * scale)
+                    or np.any(singleton > np.sqrt(energy) + 1e-12 * scale)
+                    or np.any(combined > np.sqrt(energy[left]) + np.sqrt(energy[right]) + 1e-12 * scale)):
+                raise ValueError("aggregated projected pair norms violate triangle or Jensen bounds")
+            combined_max = float(combined.max())
+            best = pairs[int(np.argmax(combined))]
+
+            def describe(pair):
+                a, b = pair
+                mean = float(pair_norm[a, b])
+                sum_magnitudes = float(singleton[a] + singleton[b])
+                sum_energies = float(energy[a] + energy[b])
+                return {"pair": list(pair), "head_mean_projected_norm": [float(singleton[h]) for h in pair],
+                        "sum_head_projected_energy": sum_energies, "mean_projected_pair_norm": mean,
+                        "descending_combined_norm_rank": 1 + int(np.count_nonzero(combined > mean)),
+                        "fraction_of_max_combined_norm": mean / combined_max if combined_max else None,
+                        "normalized_triangle_deficit": 1. - mean / sum_magnitudes if sum_magnitudes else None,
+                        "mean_inner_product_lower_bound": (mean ** 2 - sum_energies) / 2.}
+
+            blocks.append({"block": block, "nominated": describe(nominated),
+                           "largest_combined_norm": describe(best)})
+        by_fit[str(fit)] = blocks
+    return {"candidate_pairs_per_block": len(pairs), "by_fit": by_fit}
+
+
 def select_masks(profiles):
     """Seal all three own and six ordered transfer matches into a safe receipt."""
     if not isinstance(profiles, Mapping) or set(profiles) != set(FIT_IDS) or any(type(key) is not int for key in profiles):
