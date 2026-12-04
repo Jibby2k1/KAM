@@ -372,6 +372,12 @@
         <figcaption>Specificity subtracts the change caused by an equal-width editorial passage. These are finite edits on development articles. The intervals are pointwise at 95%. <a href="media/nq-matched-dose-development.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_matched_dose_behavior_development/RESULT.md">Read the full comparison</a></figcaption>
       </figure>
       <p>In a follow-up that pairs both edits within each article, the incoming residual has a specificity advantage of <strong>+0.0096 [0.0020, 0.0184]</strong> over the local adapter at the larger dose in late SiLU. The late linear estimate is +0.0060. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_matched_dose_direction_contrast/RESULT.md">Read the paired direction comparison</a></p>
+      <h3 id="nq-cross-checkpoint-alignment">Does changing the query map change the learned write?</h3>
+      <p>The linear and SiLU writes point in similar directions at update 256. Their cosine is at least 0.95 in both recipient worlds for <strong>all 48 article–fit pairs</strong>. Training from update 64 to 256 changes the directions more. The mean cosine is about 0.54 and the write size roughly doubles in both arms.</p>
+      <figure>
+        <a href="media/nq-cross-checkpoint-alignment.png"><img src="media/nq-cross-checkpoint-alignment.png" width="2070" height="810" loading="lazy" alt="Switching between linear and SiLU query maps keeps direction agreement near 0.98 and write size ratio near one. Training from 64 to 256 reduces direction agreement to about 0.54 and doubles the write size."></a>
+        <figcaption>Editorial rows show similar changes across training ages. The native capture stops before the answer head. <a href="media/nq-cross-checkpoint-alignment.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_cross_checkpoint_geometry/RESULT.md">Read the rounding and residual controls</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
