@@ -266,6 +266,12 @@
         <a href="media/hotpot-native-weight.png"><img src="media/hotpot-native-weight.png" width="2300" height="1587" loading="lazy" alt="The shortlist is stable on about 98 to 99 percent of head views. Annotated evidence appears in fewer stock shortlists late in training. Absolute evidence weight changes are small, while the final residual moves farther even when all head shortlists are unchanged."></a>
         <figcaption>The four panels separate token selection, evidence availability, weight, and the resulting state change. The marks span the three fixed fits. <a href="media/hotpot-native-weight.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/WEIGHT_OBSERVATION_RESULT.md">Read the measured changes and eligibility limit</a></figcaption>
       </figure>
+      <h3 id="hotpot-joint-opportunity">Could the same shortlist carry a measurable evidence edit?</h3>
+      <p>Only <strong>one of 192 questions</strong> supported the edit in both answer orders and at least two fits. That question was unlinked. An edit qualified when restoring the original evidence weight changed the final represented state. The study needed 48 questions to advance to answer testing.</p>
+      <figure>
+        <a href="media/hotpot-joint-opportunity.png"><img src="media/hotpot-joint-opportunity.png" width="2700" height="1187" loading="lazy" alt="The earlier structural ceiling was 55 questions. The measurements reduce the best possible overlap across fits to 9, and the observed joint count is 1 against a required 48."></a>
+        <figcaption>Each fit had between two and ten questions that passed both orders. Even the most favorable overlap between these fit-level counts gives at most nine qualifying families. <a href="media/hotpot-joint-opportunity.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_even_route/JOINT_OPPORTUNITY_RESULT.md">Read the exact replay</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>

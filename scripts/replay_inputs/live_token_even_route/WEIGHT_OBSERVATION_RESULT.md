@@ -15,4 +15,6 @@ Each point averages the same three fitted seeds, with 192 questions and both ans
 
 The published aggregates permit at most **25 linked and 30 unlinked** families with stable mixed-gold support in both orders in at least two fits. This total of **55** lies above the required **48**. The represented residual change is an additional condition. An exact, answer-closed replay is required because the aggregate also leaves the intersection across mirrors and fits unknown. [Derivation of the ceiling](OPPORTUNITY_CEILING.md) · [Joint eligibility protocol](JOINT_OPPORTUNITY_PROTOCOL.md)
 
+The completed joint replay found **one unlinked family of 192** eligible in both answer orders in at least two fits. The site closes under the original 48-family rule. [Exact counts and residual criteria](JOINT_OPPORTUNITY_RESULT.md)
+
 The HiPerGator fidelity canary was `54101196`. The three UF-SPS jobs were `54102877`, `54103255` and `54101197` in seed order. All reproduce the archived stock margin words and the independent stock and odd anchors where available. The pooled SHA-256 is `29dd7a84e2724aa4c473ba95feaa9ce3e27f60a98acc1c9de070ac42fb20b34e`. [Aggregate receipt](hotpot-weight-observation.safe.json) · [Analysis code](reduce_weight_observation.py) · [Vector figure](../../../docs/demo/media/hotpot-native-weight.pdf)
