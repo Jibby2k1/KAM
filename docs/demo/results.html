@@ -14,6 +14,7 @@
   <script src="donor-readout.js" defer></script>
   <script src="shortlist-weight.js" defer></script>
   <script src="replica-budget.js" defer></script>
+  <script src="held-profile-geometry.js" defer></script>
   <script src="head-cancellation.js" defer></script>
   <script src="evidence-rank.js" defer></script>
   <script src="clause-pairing.js" defer></script>
@@ -424,12 +425,50 @@
         <a href="media/hotpot-metric-strain.png"><img src="media/hotpot-metric-strain.png" width="3450" height="1545" loading="lazy" alt="Across the three intervals score-profile movement falls from 0.046 to about 0.009 AUC units. Held distance residual falls from about 7 to 1.3 percent with very similar linear and SiLU profiles."></a>
         <figcaption>The measured movement decreases in both readers. The last interval preserves distances approximately even though the scores on named head coordinates continue to change. <a href="media/hotpot-metric-strain.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hotpot_neighbor_recurrence/metric_strain/RESULT.md">Read the held-family geometry test</a></figcaption>
       </figure>
+      <div class="lab" id="held-profile-geometry-lab" data-held-profile-geometry role="region" aria-labelledby="held-profile-geometry-title">
+        <h4 id="held-profile-geometry-title">Moving points can keep their neighbors</h4>
+        <p>Imagine ten questions, each described by two invented scores. Move the points together or stretch one direction more than the other. The readout compares how far the points move, which neighbors stay, and how well one scale predicts distances.</p>
+        <div data-held-profile-controls hidden>
+          <div class="binding-presets" role="group" aria-label="Type of point motion">
+            <button type="button" data-held-profile-mode="common" aria-pressed="true">Move together</button>
+            <button type="button" data-held-profile-mode="stretch" aria-pressed="false">Stretch unevenly</button>
+          </div>
+          <label class="control" for="held-profile-amount"><span id="held-profile-amount-label">Amount of motion</span><output for="held-profile-amount" data-held-profile-amount aria-hidden="true">100%</output>
+            <input id="held-profile-amount" type="range" min="0" max="100" step="1" value="100" aria-labelledby="held-profile-amount-label" aria-valuetext="100 percent">
+          </label>
+        </div>
+        <noscript><p>The table shows the full common move used in the worked example.</p></noscript>
+        <div data-held-profile-layout>
+          <figure data-held-profile-picture hidden>
+            <canvas width="560" height="330" aria-hidden="true">The table gives the measurements for this diagram.</canvas>
+            <figcaption>Rings mark the starting points. Filled marks show where they move. Circles fit the scale and squares check it.</figcaption>
+          </figure>
+          <table class="score-table">
+            <caption>Measurements for the selected motion</caption>
+            <thead><tr><th scope="col">Measurement</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Absolute profile motion (RMS)</th><td data-held-profile-motion>0.88</td></tr>
+              <tr><th scope="row">Two nearest neighbors retained</th><td data-held-profile-retention>100%</td></tr>
+              <tr><th scope="row">Distance scale fitted on five points</th><td data-held-profile-scale>1.18×</td></tr>
+              <tr><th scope="row">Relative strain on the other five</th><td data-held-profile-strain>0.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-held-profile-status aria-live="polite" aria-atomic="true">At 100% common motion, the points move 0.88 RMS units, retain 100% of neighbors, and have 0.0% held distance strain.</p>
+        <details>
+          <summary>Work out why the two tests differ</summary>
+          <p>The preset turns the cloud, shifts it, and multiplies every distance by 1.18. Rotation and translation preserve distances, and the common scale preserves their order. The points move 0.88 RMS units while keeping every neighbor.</p>
+          <p>Fit one multiplier to the ten pair distances among the five circle points. Apply it to the ten old distances among the five squares, and compare with their new distances. Relative strain is the RMS prediction error divided by the RMS new distance. A common move gives zero strain up to rounding. At full uneven stretch, 70% of neighbors stay, but held strain is 30.6%.</p>
+          <p>This is an invented two-coordinate example. The HotpotQA study uses 32 evidence-score coordinates and swaps the fit and check halves so every family serves both roles.</p>
+        </details>
+      </div>
       <h3 id="twowiki-neighbor-recurrence">Does the same learning pattern transfer to 2Wiki?</h3>
       <p>Yes, on the <strong>148 independent unlinked 2Wiki questions</strong>. Both readers start near 68% neighbor retention and end near 93%. The adjusted increase is <strong>25.33 points for linear</strong> and <strong>24.79 points for SiLU</strong>. Both curves strengthen in every fit. This repeats the geometric pattern on another dataset using the same paired models.</p>
       <figure>
         <a href="media/twowiki-neighbor-recurrence.png"><img src="media/twowiki-neighbor-recurrence.png" width="2850" height="1425" loading="lazy" alt="On independent 2Wiki questions, both score geometries retain more neighbors later in training. The adjusted linear increase is 25.33 points and the SiLU increase is 24.79, both above the 10-point replication threshold."></a>
         <figcaption>Both arms exceed the ten-point recurrence criterion and move in the same direction in all 256 paired subsets. The source labels and original checkpoints stay fixed. <a href="media/twowiki-neighbor-recurrence.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/twowiki_neighbor_replication/RESULT.md">Read the independent result</a></figcaption>
       </figure>
+      <p>The profiles also move on 2Wiki even as their relative distances hold. In the last checkpoint interval, one scale predicts held pair distances to <strong>1.22–1.63% relative error</strong> across both query designs. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/twowiki_neighbor_replication/metric_strain/RESULT.md">See the independent distance test</a></p>
       <h3 id="hotpot-training-evidence-rank">Did SiLU learn to rank the evidence higher?</h3>
       <p>Across the four saved updates, linear and SiLU both put the measured evidence in the top four about <strong>3.3 points less often</strong> by the end. Rank against the matched foil barely moved. Final strict answer accuracy differs by 0.35 points in SiLU’s favor, with uncertainty spanning zero.</p>
       <figure>

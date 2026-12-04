@@ -1,0 +1,7 @@
+# All six original matched step-256 restarts pass CPU validation
+
+Each retained top-four linear and SiLU restart matches its independently pinned step-256 adapter snapshot bit for bit. All six saved AdamW states satisfy the expected 24-parameter registration, FP32 step and moment shapes, finite values and exact terminal learning-rate word. The matched training exposure records agree for each arm pair. [Exact aggregate](restart-admission.safe.json) · [Pinned fit authority](../live_token_fit_loss/fit-authority.json)
+
+The original public fit receipt authenticates adapter weights and training identity. The new audit commits the optimizer-state bytes available now. Independent historical optimizer-word identity would require a digest from the earlier training run. The original restart format leaves RNG state unrecorded. Native next-step repeatability requires an independent GPU check. The CPU audit loads checkpoints and executes read-only validation. [Read-only verifier](verify_live_token_restart.py) · [Invented corruption tests](fixture_verify_live_token_restart.py)
+
+HiPerGator CPU job **54147037** completed in **10 seconds**. The archive contains the same original checkpoints and no updated fitted weights. The aggregate SHA-256 is **cc63c226ff619c072d121e84674e1fe2bd9137404e16f7dfd8fc41b63d2ccde8**. [CPU batch](commission.sbatch) · [Original live-token study](../../../docs/research/LIVE_TOKEN_FACTORIAL.md)

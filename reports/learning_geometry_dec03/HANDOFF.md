@@ -30,6 +30,8 @@ The same score profiles still move at the last checkpoint transition by **0.0088
 
 The independent 2Wiki recurrence increases **25.33 points** for linear and **24.79** for SiLU, adjusted for correspondence. All fits and paired subsets support an increase. The cross-source property is shared by the two query designs. [Independent result](../../scripts/replay_inputs/twowiki_neighbor_replication/RESULT.md)
 
+The same metric test also transfers. On 2Wiki every fixed cell still moves, roughly **0.010 AUC units RMS**, while its held distances differ by **1.22–1.63%** after fitting a single scale on different questions. [Independent metric result](../../scripts/replay_inputs/twowiki_neighbor_replication/metric_strain/RESULT.md)
+
 ## Paper claim
 
 With the original keys and values fixed, a radial score can preserve every order and tie while producing a write no dot query produces. In the exact four-key construction, the gap is **0.068399 in \(L^1\)**. A probability refit matches key moments, so affine value dependence cancels the difference exactly. Residual value variation controls transmission. Trained models exhibit each step of this mechanism, with finite score constraints and downstream sensitivity deciding which differences matter.
