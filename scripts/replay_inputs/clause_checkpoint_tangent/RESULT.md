@@ -22,6 +22,8 @@ Rescaling one member of a factor pair and inversely rescaling the other leaves t
 
 The exact AdamW replay finds average cosine **0.734** between the local Euclidean prediction and the actual factorized update over 128–512 labels. Applying the same local differential to the actual AdamW parameter step gives **0.9998**. The first comparison depends on the optimizer direction, while the second checks the accuracy of the local approximation once that direction is supplied. [Training-trajectory replay](adamw_replay/RESULT.md)
 
+A subsequent intervention holds either factor angles or factor norms fixed during training. Permitting direction changes increases strict accuracy by **10.81 [10.45, 11.16] points** at 512 labels on fresh generated families. This establishes an early effect of the update policy in the registered coordinates. [Training fork](factor_direction_fork/RESULT.md)
+
 ## Replay
 
 Use the archived generated main fit, the parent generator in clause_length_transfer, the parameterization runner and its selected-rates receipt. The frozen prospect and code authenticate the inputs and all checkpoint files. First run the analytic/autodiff, initialization, direct identity, orthogonal basis and reciprocal factor-scale fixtures in fixture_tangent.py. Then run checkpoint_tangent.py with the prospect, generator, runner, selection, each independently retained archive and a new output path. The selected generated artifacts use Torch 2.10.0. Pass the decoded aggregate to plot_tangent.py to render the figure. The uncompressed receipt digest is **dd839f2fa27e0b8928d87e11d84a2d09bb923e742d3e0fa4908b4e669a25cebe**.
