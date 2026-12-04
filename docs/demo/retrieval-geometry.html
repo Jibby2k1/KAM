@@ -734,6 +734,11 @@
         <p class="choice" data-direction-status role="status">The best write in the plane gains 0.60. The chosen write gains 0.30.</p>
       </div>
       <p>The Natural Questions experiment measured the slope at a frozen reader and used the known answer to define <var>g</var>. The projected gradient establishes what is locally possible at that site. A trained method must choose a useful write from the input it sees. <a href="results.html#nq-frozen-suffix-metric">Read the frozen-reader result</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nq_value_direction/formal/PROOF_NOTE.md">Checked derivation and matched controls</a></p>
+      <details>
+        <summary>Why an important direction can still be hard to learn</summary>
+        <p>Suppose a shared coefficient sees two read features +1 and −1. Both examples want to change the first output coordinate by the same amount. The two coefficient gradients cancel when they are added. A second output coordinate can have weaker individual gradients, yet a stronger shared update if its gradients agree once multiplied by the read features.</p>
+        <p>To predict the first learning step, multiply each output gradient by the feature that produced it, then add those products. Counting the largest output gradients alone can favor a direction the shared coefficient cannot use. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/same_rank_write_descent/formal/VERIFICATION.md">Checked shared-update derivation and example</a></p>
+      </details>
     </section>
     <footer><nav class="pagination" aria-label="Adjacent chapters"><a rel="prev" href="evidence.html">← Reading the experiments</a><a rel="next" href="results.html">KAM results in plain English</a></nav></footer>
   </main>
