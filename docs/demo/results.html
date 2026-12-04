@@ -482,6 +482,12 @@
         <figcaption>Thin ranges span the six fixed fit-and-fold cells for each source and query map. The small final advantage for SiLU on HotpotQA reverses on 2Wiki. <a href="media/held-profile-h0.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_component_stability/RESULT.md">Read the measured result and methods</a></figcaption>
       </figure>
       <p>Counting disagreements between named pairs at every cutoff gives an area equal to the average shift in their connection thresholds. The bounds certify less late disagreement in 20 of 24 matched cells. Flipping every rank around 0.5 preserves all groups while reversing which span ranks higher. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_component_stability/formal/partition_area/VERIFICATION.md">See the checked identities</a></p>
+      <h3 id="profile-coordinate-alignment">Can a shared rotation predict late checkpoint motion?</h3>
+      <p>Allowing the 32 evidence-score coordinates to rotate increases error in every late held comparison. A rotation fitted on other questions raises squared error by <strong>10.12% on HotpotQA</strong> and <strong>12.21% on 2Wiki</strong> on average. Both versions use the same fitted shift and scale.</p>
+      <figure>
+        <a href="media/held-coordinate-alignment.png"><img src="media/held-coordinate-alignment.png" width="2160" height="2205" loading="lazy" alt="Held coordinate error falls over training. Applying a fitted same-arm or opposite-arm rotation raises late squared error for both query maps on both datasets. All late fixed-cell ranges stay below zero improvement."></a>
+        <figcaption>The matched rotations beat every shuffled correspondence, while the identity model gives lower late prediction error in all 24 fixed comparisons. <a href="media/held-coordinate-alignment.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/profile_coordinate_alignment/RESULT.md">Read the controls and worked method</a></figcaption>
+      </figure>
       <h3 id="hotpot-training-evidence-rank">Did SiLU learn to rank the evidence higher?</h3>
       <p>Across the four saved updates, linear and SiLU both put the measured evidence in the top four about <strong>3.3 points less often</strong> by the end. Rank against the matched foil barely moved. Final strict answer accuracy differs by 0.35 points in SiLU’s favor, with uncertainty spanning zero.</p>
       <figure>
