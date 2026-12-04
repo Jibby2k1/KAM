@@ -1,0 +1,19 @@
+.quartet-lab h4 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
+.quartet-lab p:last-child { margin-bottom: 0; }
+.quartet-lab[data-interactive="true"] .quartet-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: .8rem 1.4rem;
+}
+.quartet-lab fieldset { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+.quartet-lab legend, .quartet-margins caption { margin-bottom: .35rem; font-weight: 650; }
+.quartet-lab input[type="range"] { min-height: 1.5rem; }
+.quartet-lab button { margin-top: .6rem; }
+.quartet-margins { table-layout: fixed; margin-bottom: .7rem; }
+.quartet-margins caption { text-align: left; }
+.quartet-margins th, .quartet-margins td { padding: .35rem .25rem; text-align: center; }
+.quartet-margins td strong, .quartet-margins td small { display: block; }
+.quartet-margins td[data-quartet-state="correct"] { color: var(--success); background: var(--selected); }
+.quartet-margins td[data-quartet-state="tie"] { background: var(--note); }
+.quartet-lab [role="status"] { margin: .65rem 0; font-weight: 650; }

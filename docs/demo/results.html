@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="course.css">
   <script src="labs.js" defer></script>
   <script src="silu-contrast.js" defer></script>
+  <link rel="stylesheet" href="quartet-margin.css">
+  <script src="quartet-margin.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -226,6 +228,50 @@
         <a href="media/query-curvature-geometry.png"><img src="media/query-curvature-geometry.png" width="2684" height="1100" loading="lazy" alt="All four generated query heads approach the local product direction during training. At the final step and the largest nuisance scale, the SiLU heads keep about 91.5 percent of their interaction while quadratic heads keep 100 percent."></a>
         <figcaption>The shaded areas span 12 matched fits per arm. <a href="media/query-curvature-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/query_curvature_learning_dynamics/GEOMETRY_RESULTS.md">Read the checkpoint geometry analysis</a></figcaption>
       </figure>
+      <h3 id="when-a-cue-interaction-fails">Why can the right interaction still leave a wrong answer?</h3>
+      <p>In a four-view language test, Llama&rsquo;s scores responded to the two cues together. Every family still contained at least one wrong answer across the two option orders. The example below separates the interaction from the score effects that can outweigh it. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QUARTET_MARGIN.md">Read the worked derivation</a></p>
+      <div class="lab quartet-lab" id="quartet-margin-lab" role="region" aria-labelledby="quartet-margin-title">
+        <h4 id="quartet-margin-title">Change the interaction and check all four corners</h4>
+        <p>The cue signs <var>a</var> and <var>b</var> are each +1 or −1, and the correct ranking has sign −<var>ab</var>.
+          Multiply the raw score <var>c</var> + <var>ra</var> + <var>sb</var> − <var>tab</var> by −<var>ab</var>
+          to get the gold-oriented margin. Positive margins are correct. A zero margin is a tie and counts as a miss.</p>
+        <div class="quartet-layout">
+          <fieldset data-quartet-controls hidden>
+            <legend>Score coefficients</legend>
+            <div class="controls">
+              <label class="control" for="quartet-bias"><span>Response bias <var>c</var></span><span data-quartet-reading aria-hidden="true">0</span>
+                <input id="quartet-bias" type="range" min="-2" max="2" step="0.25" value="0">
+              </label>
+              <label class="control" for="quartet-first"><span>First-cue effect <var>r</var></span><span data-quartet-reading aria-hidden="true">0.75</span>
+                <input id="quartet-first" type="range" min="-2" max="2" step="0.25" value="0.75">
+              </label>
+              <label class="control" for="quartet-second"><span>Second-cue effect <var>s</var></span><span data-quartet-reading aria-hidden="true">0.75</span>
+                <input id="quartet-second" type="range" min="-2" max="2" step="0.25" value="0.75">
+              </label>
+              <label class="control" for="quartet-interaction"><span>Interaction <var>t</var></span><span data-quartet-reading aria-hidden="true">1</span>
+                <input id="quartet-interaction" type="range" min="-2" max="6.25" step="0.25" value="1">
+              </label>
+            </div>
+            <button type="button" data-quartet-reset>Reset to proof example</button>
+          </fieldset>
+          <div>
+            <table class="quartet-margins">
+              <caption>Gold-oriented margins</caption>
+              <thead>
+                <tr><td></td><th scope="col"><var>b</var> = +1</th><th scope="col"><var>b</var> = −1</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><var>a</var> = +1</th><td data-quartet-state="miss"><strong>−0.5</strong><small>Incorrect</small></td><td data-quartet-state="correct"><strong>+1</strong><small>Correct</small></td></tr>
+                <tr><th scope="row"><var>a</var> = −1</th><td data-quartet-state="correct"><strong>+1</strong><small>Correct</small></td><td data-quartet-state="correct"><strong>+2.5</strong><small>Correct</small></td></tr>
+              </tbody>
+            </table>
+            <p data-quartet-status role="status" aria-atomic="true">3/4 corners correct. All four require t &gt; 1.5.</p>
+          </div>
+        </div>
+        <p>The average of the four margins is <var>t</var>. The weakest margin is
+          <var>t</var> − max(<var>c</var> + |<var>r</var> + <var>s</var>|, −<var>c</var> + |<var>r</var> − <var>s</var>|).
+          A positive average can still leave a wrong corner. Raise <var>t</var> to the threshold to see the tie, then move one step higher.</p>
+      </div>
     </section>
 
     <section id="same-order" aria-labelledby="same-order-title">
