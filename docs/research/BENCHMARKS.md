@@ -35,6 +35,10 @@ Five paired seeds across four held-ID folds compare 1,150-parameter readers on 2
 
 On **545 shock pairs from 16 held quarters**, the adaptive signed gate reaches **0.66192** nats per pair, compared with **0.67007** for a fixed cap, **0.85679** for the uncapped gate, and **0.69600** for a matched GRU. The gain against GRU is **0.03409 [0.00094, 0.07614]**, meeting the primary criterion. The gain against the fixed cap is **0.00815 [−0.00262, +0.02025]**. Across **1,898 ordinary revisions**, the uncapped model has the lowest loss (**0.81267** versus **0.86537** for adaptive). [Five-seed comparison, shock definitions and calibration plots](../../scripts/replay_inputs/adaptive_residential_revisions/RESULT.md)
 
+### Dev-selected shock-only cap on fresh business investment revisions
+
+Development selects the 95th-percentile cutoff, **13.12–14.11** annualized growth points across folds. On **397 shock pairs**, the conditional cap scores **0.60741** nats per pair, versus **0.57737** always-adaptive, **0.57688** fixed-cap, **0.58240** GRU, and **0.70872** uncapped. The gate fails to retain always-adaptive shock performance **−0.03003 [−0.16824, +0.07916]**. It meets the ordinary-revision preservation criterion against uncapped with a gain of **0.00073 [−0.00522, +0.00698]**. The gate clips 43% of the held shock pairs and zero ordinary pairs. [Development seal, matched results and calibration](../../scripts/replay_inputs/shock_only_business_revisions/RESULT.md)
+
 ### Tropical cyclone forecast revisions with held-out model families
 
 On **1,378 pairs from 28 later storms**, a retrospective NHC early-guidance comparison gives **0.67209** nats per pair with audit errors masked and **0.66954** with errors visible. The gain **0.00254 [−0.00964, +0.01517]** misses the registered threshold. Swapping matched histories moves probability forecasts by **3.55 percentage points** on average. Earlier operational advisory centers supply history features, and later best tracks supply the targets. [Forecast cases, scope, reproducibility and Lean](../../scripts/replay_inputs/nhc_track_revision_trust/RESULT.md)
