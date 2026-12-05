@@ -133,9 +133,18 @@
       </figure>
       <p>Training on assignment spans brought the reader from 81.49% with article labels alone to 100% across all eight variants of each held pair. On rewritten notes, keeping the same order gave 58.59%. Swapping the two role statements without changing either assignment gave 0%. The reader uses visible article names and depends on the order of the role words. The curves show what it learned within that controlled setup.</p>
     </section>
+    <section id="order-flexible">
+      <h2>Can the reader follow the same evidence in either order?</h2>
+      <p>Imagine a note that names two articles, then uses <em>former</em> and <em>latter</em> to assign roles. A reader that assumes both lists have the same order can lose track of a role when the statements trade places. The new reader scores both possible mappings. In the middle plot, each point compares their scores. The diagonal marks a tie, with the two choices on opposite sides.</p>
+      <figure>
+        <a href="media/order-flexible-binding.png"><img src="media/order-flexible-binding.png" width="2100" height="900" loading="lazy" alt="Training curves compare readers with one or two available mappings. The learned scores move away from a diagonal tie, and removing reference features reduces perfect recovery to zero."></a>
+        <figcaption>Eight matched fits on 512 held article pairs. <a href="media/order-flexible-binding.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/order_flexible_binding/RESULT.md">Read the controls and Lean proofs</a></figcaption>
+      </figure>
+      <p>With both mappings available the reader solved every held cue variant in both clause orders. The one-mapping reader averaged 19.34%. Swapping the reference words changed the flexible reader’s choices as the edited note intended. The test supplies an explicit reference dictionary, and the learner sees other ordinal wording during training. With only named-clause training, both readers scored 0% on the ordinal test. The flexible reader’s reference weights grew only when the training notes used explicit reference words.</p>
+    </section>
   </main>
   <aside class="on-page" aria-label="On this page"><nav><strong>On this page</strong>
-    <a href="#atlas">Factor-space slices</a><a href="#regions">Connected regions</a><a href="#weights">Hidden directions</a><a href="#experiment-result">Matched experiment</a><a href="#english-geometry">English-text geometry</a><a href="#factored-english">Separate role and rule</a>
+    <a href="#atlas">Factor-space slices</a><a href="#regions">Connected regions</a><a href="#weights">Hidden directions</a><a href="#experiment-result">Matched experiment</a><a href="#english-geometry">English-text geometry</a><a href="#factored-english">Separate role and rule</a><a href="#order-flexible">Follow either clause order</a>
   </nav></aside>
 </div>
 </body>
