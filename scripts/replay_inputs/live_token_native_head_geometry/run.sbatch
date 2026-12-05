@@ -5,7 +5,8 @@ unset PYTHONHOME PYTHONOPTIMIZE
 
 [[ $# == 2 && $2 =~ ^[0-9a-f]{64}$ && -n ${SLURM_JOB_ID:-} ]]
 cd -- "$1"
-[[ -O . && $(stat -c %a .) == 700 && -f SOURCE.sha256 && ! -L SOURCE.sha256 ]]
+[[ -O . && -f SOURCE.sha256 && ! -L SOURCE.sha256 ]]
+(( (8#$(stat -c %a .) & 0777) == 0700 ))
 printf '%s  %s\n' "$2" SOURCE.sha256 | sha256sum --strict --quiet -c
 sha256sum --strict --quiet -c SOURCE.sha256
 
