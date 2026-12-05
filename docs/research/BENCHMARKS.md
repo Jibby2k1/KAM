@@ -1752,6 +1752,8 @@ Completing the eight exact states on the same **24-county** role makes the promp
 
 On **24 independent Georgia counties**, the prompt–bridge interaction was **+2.619 [1.739, 3.500]** with the stock colon and **−1.136 [−2.016, −0.255]** with the edited colon. The adjusted change was **−3.658 [−4.539, −2.777]**. The three-region edit switched **444/864** pairs, versus **0/864** for the other-row control. [Independent Georgia replication](../../scripts/replay_inputs/census_tract_population_source/georgia_cube_replication/RESULT.md)
 
+In a within-county crossover on the same **24 Georgia tables**, moving the target to row one raised the adjusted third-order interaction by **4.789 [4.262, 5.312] logits** relative to that county's mean over the three later positions. The stock reader remains correct on all **3,456** rotated inputs. [Crossover and independent grade](../../scripts/replay_inputs/census_tract_population_source/georgia_position_crossover/RESULT.md)
+
 On the same Ohio format-development views, the empty prompt scores **846/864** strict choices within the space-prefixed letters with mean total inventory probability **\(2.38\times10^{-10}\)**. The fixed prefix raises those figures to **864/864** and **0.99999925**, with a gain of **+0.16409 [0.13848, 0.19650] nats** in conditional correct-letter log probability. Both prompt states and letter inventories were crossed, with exact replay of every previously observed native score and top token. [Conditional and unconditional metrics and readout geometry](../../scripts/replay_inputs/census_tract_population_source/ohio_engineering/numerical_response/readout_geometry/RESULT.md)
 
 ### Natural Questions matched write directions

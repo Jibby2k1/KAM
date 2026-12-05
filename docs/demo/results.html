@@ -986,6 +986,12 @@
         <a href="media/georgia-cube-replication.png"><img src="media/georgia-cube-replication.png" width="1500" height="705" loading="lazy" alt="Texas and Georgia both show a positive prompt and bridge interaction with the stock colon and a negative interaction with the edited colon."></a>
         <figcaption>Intervals compare the eight registered effects within each source. <a href="media/georgia-cube-replication.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/census_tract_population_source/georgia_cube_replication/RESULT.md">Read the Georgia results and exact receipts</a></figcaption>
       </figure>
+      <h4 id="georgia-position-crossover">What changes when the same evidence moves to the first row?</h4>
+      <p>We rotated each of 24 Georgia tables so the evidence appeared in each row in turn. The reader stayed correct on all 3,456 unedited prompts. The first row made the interaction between the evidence, the bridge, and the answer-prefix colon <strong>4.79 logits less negative</strong> than the same evidence at the other positions. The paired 95% interval was <strong>[4.26, 5.31]</strong>.</p>
+      <figure class="course-figure">
+        <a href="media/georgia-position-crossover.png"><img src="media/georgia-position-crossover.png" width="1575" height="720" loading="lazy" alt="The within-county interaction is close to zero in the first row and negative at each later row. The paired shift is positive with an interval far from zero."></a>
+        <figcaption>The dark curve follows each county through all four rotations. The dashed curve compares different counties by their original row. <a href="media/georgia-position-crossover.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/census_tract_population_source/georgia_position_crossover/RESULT.md">Read the crossover methods and verified results</a></figcaption>
+      </figure>
       <h3 id="census-ohio-readout-geometry">Does the model know which letter to choose before it is ready to say one?</h3>
       <p>With an empty reply, Llama already ranks the correct space-prefixed letter first on <strong>846 of 864</strong> Ohio views. It assigns the entire three-letter set about <strong>two ten-billionths</strong> of its probability. The <strong>Answer:</strong> prefix brings that mass close to one and raises the correct ranking to <strong>864 of 864</strong>.</p>
       <figure>
