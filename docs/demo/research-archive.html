@@ -91,6 +91,11 @@
         <a href="media/table-retrieval-learning.png"><img src="media/table-retrieval-learning.png" width="2006" height="1377" loading="lazy" alt="Two training panels show near-overlapping both-correct and both-wrong lines. A target-versus-sham edit yields near-zero margins, and some heads assign more mass to the correct value position."></a>
         <figcaption>Solid and dashed lines in the top panels show both answers correct and both answers wrong, respectively. The two panels use different scales. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/paired_table_retrieval/RESULT.md">Three-seed scores and intervention audit</a></figcaption>
       </figure>
+      <p>Replaying examples from training still gave near-chance loss. Forcing the correct record into the frozen first-block attention read strongly helped one identity-KAM fit and hurt another.</p>
+      <figure>
+        <a href="media/table-forced-address.png"><img src="media/table-forced-address.png" width="1904" height="816" loading="lazy" alt="Seed-level accuracy differences under gold versus sham address forcing vary across layers and model fits."></a>
+        <figcaption>Filled dots are the three individual fits. Open diamonds are their means. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/paired_table_retrieval/ADDRESS_RESULT.md">Address forcing and exact tape replay</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

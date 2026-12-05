@@ -33,6 +33,10 @@ The registered target-restoration contrast is **algebraically identical** to the
 
 [The exact constructive dot read](THEOREM.md) solves the same logical lookup when handed separated field representations. The learned null says that none of these end-to-end models acquired that address and readout reliably under the tested training recipe. It leaves open whether training exposure, representation of the records, or value transport is the binding constraint.
 
+## In-role and forced-address follow-up
+
+Exact training-tape replay remains near binary chance, so the held result cannot be explained solely by unseen conjunctions. An independent gold-address intervention strongly helps one seed and harms another with the same identity KAM architecture. [Tape replay, seed-resolved intervention and figure](ADDRESS_RESULT.md)
+
 ## Reproduction
 
 The [generator](panel.py), [model and intervention runner](fit.py), [runner source seal](SOURCE.sha256), [panel audit](audit_panels.py) and [score and figure verifier](report.py) are included. The [aggregate receipt](summary.safe.json) gives per-seed intervals, both-wrong rates, headwise target masses, effective ranks, and bank-off endpoint values. HPG fixture 54305514, fit tasks 54305515_0–2, and held tasks 54305516_0–2 finished with exit code 0:0. The 18 fits and held scoring used UF DSI L4 jobs without new Bala reservations.
