@@ -1,0 +1,9 @@
+# Native bridge-cue preflight on HotpotQA
+
+The source geometry passed the screening criterion with **117** usable families from the locked 192-family parent roster. **4 were linked** and **113 were unlinked**. The historical exposure gate stays open, so the CPU issued only the aggregate preflight and authorized no model scoring. [Registered natural-mix design](SOURCE_PLAN.md) · [Bridge-cue intervention](../PROTOCOL.md)
+
+The replay reproduced **1,227** original candidate rows. **1,219** rendered successfully, and exact shared identities condensed them into **1,145** connected components. The recovered history reserved **468** components before selection. Exact archived KAM training text reserved another **4** components. The sampled-token audit found zero exact matches to the selected full evidence or foil strings in the reconstructed fit windows. Five remaining components had no valid rendering. The other **668** supplied the deterministic top 192 parent members. [Publisher context join](../history_join/RESULT.md)
+
+The renderer requires a unique visible bridge title in an author support sentence and a same-token-width non-support sham from the same article. On the parent roster of eight linked and 184 unlinked rows, 75 cases miss these requirements. Thirty-eight of the misses have no same-width sham. Final historical reservations can change the parent roster because selection precedes the redaction test. These counts characterize this particular preflight, with weak linked-stratum capacity.
+
+HPG CPU job **54296011** completed in **78 seconds**. Its sole output is the [checked safe receipt](source-preflight-54296011.safe.json), SHA-256 `dae7ae782901f7b6f642f8fbf02d63e96a1e3da76706b2561e94d2aa0d9a49c8`. It contains no question or article strings, keyed lookup sets, inference tapes or owner orientation.
