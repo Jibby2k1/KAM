@@ -12,7 +12,7 @@ Freezing the flexible weights and replacing the two ordinal words with synonyms 
 
 ## Does the reference weight emerge without ordinal examples?
 
-The three-form fit differed from the written protocol by including the explicit ordinal training form. After observing that result, we reran the two forms listed in the original protocol, keeping the held roster and the fixed dictionary. Both readers then scored 0% on the held ordinal notes and 100% on the named-clause notes. The flexible scorer's mean reference match and conflict weights began at +0.0069 and +0.0007. They ended at +1.8285 and −1.8792 with ordinal examples, compared with +0.0065 and +0.0007 with local-only training. Exposing the feature to ordinal supervision was important in this setting. [Sensitivity check plan](FIT_FORMS.md) · [Held aggregate](named-only.held.safe.json.gz)
+The three-form fit differed from the written protocol by including the explicit ordinal training form. After observing that result, we reran the two forms listed in the original protocol, keeping the held roster and the fixed dictionary. Both readers then scored 0% on the held ordinal notes and 100% on the named-clause notes. The flexible scorer's mean reference match and conflict weights began at +0.0069 and +0.0007. They ended at +1.8285 and −1.8792 with ordinal examples, compared with +0.0065 and +0.0007 with local-only training. Exposing the feature to ordinal supervision was important in this setting. [Sensitivity check plan](FIT_FORMS.md) · [Held aggregate](named-only.held.safe.json.gz) · [Reference weight trajectories](../../../docs/demo/media/order-flexible-weights.png) · [Figure data](reference-weights.safe.json)
 
 ## Verification
 
