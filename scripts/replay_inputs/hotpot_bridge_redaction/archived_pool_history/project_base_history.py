@@ -44,10 +44,10 @@ def base_membership(root, reference):
 def add_article(title,body,membership,bits,keys):
     sentences=SENTENCE_BREAK.split(body)
     words=cohort.words(body)
-    require(bool(words),"an authenticated scored article is empty")
     article=cohort.keys_for(None,None,((title,sentences),))
     article.add(cohort.token("display",cohort.words(title+" "+body)))
-    article.add(cohort.token("body",words))
+    if words:
+        article.add(cohort.token("body",words))
     for role,flag in bits.items():
         if membership&flag:
             keys[role].update(article)
