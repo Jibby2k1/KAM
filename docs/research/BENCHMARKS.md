@@ -37,6 +37,12 @@ In **36 raw-token variable-gap fits**, a supervised recurrent front end raises e
 
 Across **27 fits** with **16.78M targets each**, a recurrent widened-dot front gives **2.5859 bits/byte** versus **2.6297** with the 16-lag input bottleneck and **2.5813** with the full-width six-lag mixer. The five-byte count reference gives **1.9595 bits/byte**. Recomputing the recurrent contribution from the last 16 bytes changes held loss by **−0.000018 [−0.000116,+0.000080] nats/byte** on the diagnostic sample. The test contains 1.27 million held byte targets across 61 articles. [Fixed native comparison and cue edits](../../scripts/replay_inputs/wiki_recurrent_byte_pretraining/RESULT.md)
 
+### WikiText cue-weighted byte prediction
+
+Across **54 matched fits** and **996 fresh repeated-word targets from 128 articles**, the widened-dot GRU trained with the cue visible lowers clean target-word loss by **0.02145 [0.01561, 0.02730] nats per target byte** relative to the cue-erased objective. The recurrent advantage beyond the six-byte front is **+0.00468 [−0.00133, +0.01069]** and misses the seed interval gate. The GRU state swap at the target changes loss by about one millionth of a nat per byte. Ordinary held loss rises **+0.09598 [0.07934, 0.11262]** versus the zero-weight control. On the same lexical cohort a prefix-only word cache scores **0.73262** clean and **1.55766** when the older word is removed. [Matched objectives, figure, intervals, and receipts](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/RESULT.md)
+
+In a frozen replay on the same cohort, the GRU’s relative state displacement fell to **0.00000213** at 24 bytes from the edited source. The two-path cue attribution assigned **17.366** millinats per target byte to raw embeddings and **9.990** to front-end features. Restoring only later features changed the cue loss by **−0.138** millinats per byte. [Full-state traces and matched causal replay](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/state_geometry/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

@@ -31,6 +31,7 @@
           <li><a href="#local-token-binding">Combining neighboring tokens</a></li>
           <li><a href="#variable-gap-memory">Memory across gaps</a></li>
           <li><a href="#wiki-recurrent-byte">Recurrent state in WikiText</a></li>
+          <li><a href="#wiki-auxiliary-cue">Learning to use earlier words</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -235,6 +236,19 @@
       <figure>
         <a href="media/wiki-recurrent-byte-geometry.png"><img src="media/wiki-recurrent-byte-geometry.png" width="2052" height="828" loading="lazy" alt="Changes to earlier words have very small effects on the recurrent contribution. Restricting its history to the previous 16 or 32 bytes produces changes near zero in held prediction loss."></a>
         <figcaption>Restricting the GRU's state to 16 or 32 bytes barely changes held loss, while the attention layers still see the whole input. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_recurrent_byte_pretraining/RESULT.md">Matched results, interventions, and Lean proof</a></figcaption>
+      </figure>
+    </section>
+    <section id="wiki-auxiliary-cue">
+      <h2>Extra training on earlier clues increased their use</h2>
+      <p>Two models predict the same word. One sees an earlier occurrence of it during training. The other sees that earlier occurrence replaced. Both still train on the same ordinary text. At test time we edit either the matching word or a nearby unrelated word. The difference in loss shows how much the model learned to depend on the old clue.</p>
+      <figure>
+        <a href="media/wiki-auxiliary-cue-learning.png"><img src="media/wiki-auxiliary-cue-learning.png" width="2125" height="1508" loading="lazy" alt="Cue sensitivity rises during training with the earlier word visible. The recurrent advantage is uncertain across seeds. Swapping the GRU contribution at the answer barely moves loss, while the explicit word cache uses much more of the available signal."></a>
+        <figcaption>The older word becomes more useful to the trained model. A six-byte mixer with the same full attention layers learns most of the effect too. The lower panels compare a direct GRU state swap with the size of the available signal.</figcaption>
+      </figure>
+      <p>On 996 repeated words from fresh WikiText articles, the cue-visible model predicts the clean word better than the cue-erased model. At the chosen weight its ordinary next-byte loss rises from 1.792 to 1.888. Substituting the GRU contribution at the target barely changes the prediction. A prefix-only word cache still uses substantially more of the available clue. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/RESULT.md">Paired losses, causal swaps and checked mathematics</a></p>
+      <figure>
+        <a href="media/wiki-auxiliary-state-geometry.png"><img src="media/wiki-auxiliary-state-geometry.png" width="2346" height="925" loading="lazy" alt="The GRU's full hidden-state response to an edit fades over a few dozen bytes. Swapping source embeddings reproduces a much stronger prediction effect than restoring the later recurrent writes."></a>
+        <figcaption>The left panel follows the full 28-dimensional state after an older word changes. The right panel swaps its paths into attention. The cue can affect earlier positions that attention still sees, even when the GRU contribution near the answer carries almost none of the edit. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/state_geometry/RESULT.md">Full trace, interventions and Lean proofs</a></figcaption>
       </figure>
     </section>
     <section id="representations">
