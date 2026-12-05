@@ -10,7 +10,7 @@ import numpy as np
 from scipy.ndimage import generate_binary_structure, label
 import torch
 
-from run import ARMS, LANES, SEEDS, Head, WIDTH, HIDDEN, basis, rng, serialize, tensor_digest
+from run import ARMS, LANES, MASKS, SEEDS, Head, WIDTH, HIDDEN, basis, rng, serialize, tensor_digest
 
 
 AGES = (0, 16, 64, 128, 256, 512)
@@ -110,17 +110,18 @@ def anchor_merges(field, grid, sign):
     return {f"{i}-{j}": value for (i, j), value in merges.items()}
 
 
-def model_direction(model, chart, native):
-    queries, _ = native
+def model_direction(model, chart, native, arm):
+    queries, multiplier = native
     w = model.inward.cpu().numpy() @ chart.T
     norms = np.linalg.norm(w, axis=1)
     directions = np.concatenate((w[:, :3], np.linalg.norm(w[:, 3:], axis=1, keepdims=True)), axis=1)/norms[:, None]
     contribution = float(model.outward.norm())
-    individual = (queries @ model.inward.T).square().mean(dim=0).sqrt()*model.outward.abs()
+    features = (model.terms(queries) @ MASKS[ARMS.index(arm)])*multiplier[:, None]
+    individual = features.square().mean(dim=0).sqrt()*model.outward.abs()
     order = torch.argsort(individual, descending=True, stable=True)
     return {"direction_cosines": directions[order.numpy()].tolist(),
             "output_weights": model.outward[order].tolist(), "output_weight_norm": contribution,
-            "readout_weighted_linear_rms": individual[order].tolist()}
+            "unit_score_rms": individual[order].tolist()}
 
 
 @torch.no_grad()
@@ -156,14 +157,14 @@ def run(checkpoints, fit_sha, output, atlas_path):
                                 summary["merges"] = {str(sign): anchor_merges(field, grid, sign) for sign in (1, -1)}
                             observations[name] = summary
                             if seed == SEEDS[0] and width == 33 and name == "zero":
-                                # Render a separate visual sampling of the same score, with common amplitude in one view.
+                                # Store sampled scores for the viewer in units of the RMS of this field.
                                 indices = [0, 4, 8, 12, 16, 20, 24, 28, 32]
                                 subset = field[::2, ::2][:, :, indices].transpose(2, 1, 0)
                                 scale = summary["rms"]
                                 png_grid = np.clip(subset / max(scale, 1e-9), -2, 2)
                                 atlas[f"{lane}:{arm}:{age}"] = {
                                     "scale": scale, "score": np.rint(40*png_grid).astype(np.int8).tolist(),
-                                    "direction": model_direction(model, chart, native), "topology": summary["thresholds"],
+                                    "direction": model_direction(model, chart, native, arm), "topology": summary["thresholds"],
                                 }
                         rows[age] = observations
                     measured["fits"][key] = rows
