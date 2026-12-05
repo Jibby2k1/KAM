@@ -472,6 +472,12 @@
         <a href="media/nq-finite-dose.png"><img src="media/nq-finite-dose.png" width="3960" height="2460" loading="lazy" alt="Both routes have smaller absolute gold answer loss disturbance and higher removal sensitivity for the protected edit. Confidence intervals miss the evidence-present preservation threshold. Full vocabulary divergence is larger for protected than sham for both edit signs."></a>
         <figcaption>Answer loss measures probability of the supplied answer. The full-distribution comparison also measures how probability moves among the other tokens. <a href="media/nq-finite-dose.pdf">Download vector figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/same_rank_write_descent/nq_source_intake/nuisance_weight_dose/EVALUATION_RESULT.md">Read the independent evaluation</a>.</figcaption>
       </figure>
+      <h4 id="nq-gold-conditional-kl">Which part of the prediction shifts more?</h4>
+      <p>The replay separates the correct token’s probability from the way the model distributes the remaining probability among other tokens. In the SiLU route, the protected edit’s extra shift is larger among the other tokens under the simultaneous test. The same ordering remains unresolved for the odd-correction route.</p>
+      <figure class="course-figure">
+        <a href="media/nq-gold-conditional-kl.png"><img src="media/nq-gold-conditional-kl.png" width="1500" height="705" loading="lazy" alt="Both routes show a whole-vocabulary divergence increase. The difference between the other-token and gold-token contributions clears zero only for SiLU."></a>
+        <figcaption>All original whole-distribution measurements were reproduced exactly before the two contributions were computed. <a href="media/nq-gold-conditional-kl.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/same_rank_write_descent/nq_source_intake/nuisance_weight_dose/gold_conditional_kl/RESULT.md">Read the decomposition and Lean verification</a></figcaption>
+      </figure>
       <div class="lab" id="shortlist-weight-lab" role="region" aria-labelledby="shortlist-weight-title">
         <h4 id="shortlist-weight-title">How much can the same four tokens change their read?</h4>
         <p>Give every evidence token the same score boost. At first the top four stay put and more weight goes to their evidence. At +0.32, token E catches D. Raise the boost further and E enters the live shortlist. The original four still have a well-defined weight calculation.</p>
@@ -973,6 +979,12 @@
       <figure class="course-figure">
         <a href="media/texas-cube.png"><img src="media/texas-cube.png" width="3810" height="1980" loading="lazy" alt="The prompt and bridge have a positive interaction with the stock colon and a negative interaction with the edited colon. After the colon and prompt are edited together, both answers switch in 348 of 864 pairs. All three regions together switch 518 pairs."></a>
         <figcaption>Eight states on the same 24 counties separate the region effects. The source cohort and frozen reader set the scope of this causal comparison. <a href="media/texas-cube.pdf">Download vector figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/census_tract_population_source/texas_prefill/causal/propagation_cube/RESULT.md">Read the exact outcomes and controls</a>.</figcaption>
+      </figure>
+      <h4 id="georgia-cube-replication">Does the same interaction appear on a second source?</h4>
+      <p>It does on 24 independent Georgia counties. The prompt–bridge interaction falls from <strong>+2.619</strong> logits with the stock colon to <strong>−1.136</strong> with the edited colon. The drop survives subtracting the other-row control. Copying the three edited regions changes both answers in <strong>444 of 864</strong> pairs, while the control changes none.</p>
+      <figure class="course-figure">
+        <a href="media/georgia-cube-replication.png"><img src="media/georgia-cube-replication.png" width="1500" height="705" loading="lazy" alt="Texas and Georgia both show a positive prompt and bridge interaction with the stock colon and a negative interaction with the edited colon."></a>
+        <figcaption>Intervals compare the eight registered effects within each source. <a href="media/georgia-cube-replication.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/census_tract_population_source/georgia_cube_replication/RESULT.md">Read the Georgia results and exact receipts</a></figcaption>
       </figure>
       <h3 id="census-ohio-readout-geometry">Does the model know which letter to choose before it is ready to say one?</h3>
       <p>With an empty reply, Llama already ranks the correct space-prefixed letter first on <strong>846 of 864</strong> Ohio views. It assigns the entire three-letter set about <strong>two ten-billionths</strong> of its probability. The <strong>Answer:</strong> prefix brings that mass close to one and raises the correct ranking to <strong>864 of 864</strong>.</p>
