@@ -28,6 +28,7 @@
           <li><a href="research-archive.html" aria-current="page">Research archive</a></li>
           <li><a href="#pretraining">Pretraining trajectories</a></li>
           <li><a href="#raw-label-support">Finding the right record</a></li>
+          <li><a href="#local-token-binding">Combining neighboring tokens</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -194,6 +195,16 @@
           </div>
         </div>
       </div>
+    </section>
+    <section id="local-token-binding">
+      <h2>Combining neighboring tokens makes the record visible</h2>
+      <p>We gave the raw decoder a small learned projection of the two tokens immediately before each input token. At a value token, those two tokens contain the record’s fields. The same projection applied to farther-away tokens serves as the control. Both models start with identical outputs and train on the same examples.</p>
+      <p>With position supervision, dot attention rises from 25% to nearly 100% exact lookup. Both KAM variants also learn the task. The diagonal in the lower-left grid shows that attention follows the correct record when we move it. Removing the learned contribution at the correct record collapses paired-answer accuracy, while removing it at a wrong record leaves accuracy near 99%. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/local_token_binding/RESULT.md">Matched results, shifts, and causal checks</a></p>
+      <figure>
+        <a href="media/local-token-binding.png"><img src="media/local-token-binding.png" width="2164" height="1554" loading="lazy" alt="Adjacent-token mixing raises held retrieval and paired answers toward 100%, creates a strong diagonal when records move, and loses accuracy when its contribution is removed at the query or correct record. The distant-token control does not improve."></a>
+        <figcaption>The top curves use the same raw-dot architecture and fixed field holdout. The lower panels show separate record moves and state-removal results.</figcaption>
+      </figure>
+      <p>The earlier raw decoder learned a different rule. It matched the table majority on every unbalanced input, even as the query changed. Almost all of its improvement in attention loss came from telling value tokens apart from filler. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/raw_label_support/COUNT_RESULT.md">Count-preserving swaps and the Lean-checked loss decomposition</a></p>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

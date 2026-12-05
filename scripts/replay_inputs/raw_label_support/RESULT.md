@@ -26,6 +26,8 @@ Move every intact three-token record through each physical slot, keeping the fil
 
 For any distribution over slots held fixed across an orbit, the mean mass assigned to the true slot is one-quarter of the total slot mass. A deterministic fixed-slot pointer therefore has exactly one correct rotation. Under a different restricted model, a head that ties the gold row with its one-field neighbor can place at most half its probability on the gold row. Lean verifies these statements with warnings treated as errors. They provide exact reference points for interpreting the measured routing. [Orbit method](ORBIT_PROTOCOL.md) · [Lean source](RecordOrbit.lean) · [Axiom audit](lean-verification.txt)
 
+The later frozen scoring check separates candidate detection from the exact choice inside candidates and tests count-preserving value swaps. Every fit trained on independent labels agrees exactly with the majority predictor on each unbalanced input. [Count controls and Lean log-loss identity](COUNT_RESULT.md)
+
 ## Interpretation and reproduction
 
 On this generated task, recognizing candidate value tokens, selecting a record from its fields, and decoding a retrieved value separate under intervention. Better label support made the tested reader usable. The end-to-end bottleneck was selecting the record, even with direct position supervision. The earlier parsed reader received separate field and payload states and solved the same patterns under independent labels. Its different architecture prevents attributing the whole gap to any one implementation detail of the parser. The current results cover finite exposure, these model recipes, and generated field combinations.
