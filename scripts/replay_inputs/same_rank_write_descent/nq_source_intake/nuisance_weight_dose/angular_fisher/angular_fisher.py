@@ -74,3 +74,34 @@ def same_angle_minimum(fisher, alignment):
                                alignment * perpendicular * fisher[1:, 0])
     direction = np.r_[alignment, perpendicular * quadratic.coordinates]
     return direction, float(direction @ fisher @ direction), quadratic
+
+
+def choose_in_nominal_span(ideal_gram, chord_fisher):
+    """Return coefficients in the saved full/protected/sham directions.
+
+    The Fisher matrix is a represented secant estimate assigned to those
+    nominal axes. The resulting candidate still needs physical verification.
+    """
+    ideal_gram = np.asarray(ideal_gram, dtype=np.float64)
+    chord_fisher = np.asarray(chord_fisher, dtype=np.float64)
+    for matrix in (ideal_gram, chord_fisher):
+        if (matrix.shape != (3, 3) or not np.isfinite(matrix).all()
+                or not np.array_equal(matrix, matrix.T)):
+            raise ValueError("expected symmetric finite three-coordinate Grams")
+    if not np.allclose(np.diag(ideal_gram), 1., rtol=0., atol=1e-10):
+        raise ValueError("the saved directions must have unit norm")
+    if not np.isclose(ideal_gram[0, 1], ideal_gram[0, 2], rtol=0., atol=1e-10):
+        raise ValueError("the saved protected and sham directions must match alignment")
+    ideal_spectrum = np.linalg.eigvalsh(ideal_gram)
+    if ideal_spectrum[0] <= 1e-8 * ideal_spectrum[-1]:
+        raise ValueError("the nominal span does not identify three stable axes")
+    transform = np.linalg.cholesky(ideal_gram).T
+    inverse = np.linalg.solve(transform, np.eye(3))
+    fisher = inverse.T @ chord_fisher @ inverse
+    fisher = (fisher + fisher.T) / 2.
+    scale = np.max(np.abs(fisher))
+    if scale == 0. or np.linalg.eigvalsh(fisher)[0] < -1e-10 * scale:
+        raise ValueError("expected nonzero predictive energy and a positive semidefinite Gram")
+    coordinates, cost, certificate = same_angle_minimum(fisher, ideal_gram[0, 1])
+    coefficients = inverse @ coordinates
+    return coefficients, cost, certificate

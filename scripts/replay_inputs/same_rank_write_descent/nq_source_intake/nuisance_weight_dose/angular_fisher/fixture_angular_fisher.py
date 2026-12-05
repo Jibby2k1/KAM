@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from angular_fisher import circle_minimum, same_angle_minimum
+from angular_fisher import choose_in_nominal_span, circle_minimum, same_angle_minimum
 
 
 class Fixture(unittest.TestCase):
@@ -32,6 +32,24 @@ class Fixture(unittest.TestCase):
             self.assertLessEqual(cost-grid_score, 1e-11)
             self.assertLess(audit.numerical_gap_bound, 1e-11)
             self.assertLess(grid_score-cost, 1e-6)
+
+    def test_nominal_direction_coordinates(self):
+        alignment = .3
+        cross = np.sqrt(1. - alignment**2)
+        rays = np.array([[1., alignment, alignment], [0., cross, .6 * cross], [0., 0., .8 * cross]])
+        cost_matrix = np.diag([5., 3., 1.])
+        gram = rays.T @ rays
+        fisher = rays.T @ cost_matrix @ rays
+        coefficients, cost, _ = choose_in_nominal_span(gram, fisher)
+        direction = rays @ coefficients
+        self.assertAlmostEqual(np.linalg.norm(direction), 1.)
+        self.assertAlmostEqual(direction[0], alignment)
+        self.assertAlmostEqual(cost, direction @ cost_matrix @ direction)
+        self.assertLessEqual(cost, min(fisher[1, 1], fisher[2, 2]))
+        with self.assertRaisesRegex(ValueError, "stable axes"):
+            choose_in_nominal_span(np.ones((3, 3)), fisher)
+        with self.assertRaisesRegex(ValueError, "nonzero predictive energy"):
+            choose_in_nominal_span(gram, np.zeros((3, 3)))
 
     def test_near_repeated_and_indefinite(self):
         problem = np.array([[0., -1e6], [-1e6, 0.]])
