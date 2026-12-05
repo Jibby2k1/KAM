@@ -112,9 +112,21 @@
         <figcaption>Eight paired fits on unseen combinations of factor magnitudes. <a href="media/three-factor-learning.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/three_factor_query_binding/RESULT.md">Methods, measured connectivity and Lean proofs</a></figcaption>
       </figure>
     </section>
+    <section id="english-geometry">
+      <h2>What changes with English text?</h2>
+      <p>On 512 held article pairs, the final instruction moved the frozen text embeddings in a consistent direction. Both left and right answers occur in each cloud of the plot. None of the four matched heads got all eight worded cue combinations right for any held family.</p>
+      <figure>
+        <a href="media/english-cue-geometry.png"><img src="media/english-cue-geometry.png" width="2100" height="900" loading="lazy" alt="Two clusters of English text embeddings follow the last instruction. The full embedding encodes mostly changes in individual cues, and complete held accuracy stays zero across eight paired fits."></a>
+        <figcaption>Lines on the left change one cue at a time. The geometry in the middle uses all 384 encoder coordinates. <a href="media/english-cue-geometry.pdf">Download the figure</a></figcaption>
+      </figure>
+      <figure>
+        <a href="media/english-cue-readout.png"><img src="media/english-cue-readout.png" width="1380" height="960" loading="lazy" alt="A heatmap of signed model scores across eight language prompts. The target signs alternate with all three cues, while the learned heads have small margins without that pattern."></a>
+        <figcaption>The score map uses the final checkpoint for each head and aligns answers by candidate identity. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/natural_e5_three_factor_binding/RESULT.md">Read the experiment and neighborhood analysis</a></figcaption>
+      </figure>
+    </section>
   </main>
   <aside class="on-page" aria-label="On this page"><nav><strong>On this page</strong>
-    <a href="#atlas">Factor-space slices</a><a href="#regions">Connected regions</a><a href="#weights">Hidden directions</a><a href="#experiment-result">Matched experiment</a>
+    <a href="#atlas">Factor-space slices</a><a href="#regions">Connected regions</a><a href="#weights">Hidden directions</a><a href="#experiment-result">Matched experiment</a><a href="#english-geometry">English-text geometry</a>
   </nav></aside>
 </div>
 </body>
