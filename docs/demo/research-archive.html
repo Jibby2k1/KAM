@@ -250,6 +250,12 @@
         <a href="media/wiki-auxiliary-state-geometry.png"><img src="media/wiki-auxiliary-state-geometry.png" width="2346" height="925" loading="lazy" alt="The GRU's full hidden-state response to an edit fades over a few dozen bytes. Swapping source embeddings reproduces a much stronger prediction effect than restoring the later recurrent writes."></a>
         <figcaption>The left panel follows the full 28-dimensional state after an older word changes. The right panel swaps its paths into attention. The cue can affect earlier positions that attention still sees, even when the GRU contribution near the answer carries almost none of the edit. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/state_geometry/RESULT.md">Full trace, interventions and Lean proofs</a></figcaption>
       </figure>
+      <h3 id="wiki-ordinary-cache">When does a visible older word help ordinary prediction?</h3>
+      <p>In ordinary text, a matching older word is often irrelevant. Calibrating the weight on prefix features lowers loss from 1.35876 to 1.35303 nats per byte across 262,144 fresh bytes. Rotating each proposed letter destroys that gain. The comparison uses a five-byte count predictor and a separate, literal word cache.</p>
+      <figure>
+        <a href="media/wiki-ordinary-cache.png"><img src="media/wiki-ordinary-cache.png" width="2281" height="908" loading="lazy" alt="A prefix-calibrated word cache reduces next-byte loss on two test sets. A cache with rotated proposals increases loss. The largest benefit comes from the four and a half percent of fresh targets with the correct byte in cache."></a>
+        <figcaption>A gain on rare useful suggestions pays for a smaller loss when the cache misses. All bytes count in the score. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/ordinary_cache/RESULT.md">All-byte result, source split and Lean bounds</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

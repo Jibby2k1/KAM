@@ -43,6 +43,8 @@ Across **54 matched fits** and **996 fresh repeated-word targets from 128 articl
 
 In a frozen replay on the same cohort, the GRU’s relative state displacement fell to **0.00000213** at 24 bytes from the edited source. The two-path cue attribution assigned **17.366** millinats per target byte to raw embeddings and **9.990** to front-end features. Restoring only later features changed the cue loss by **−0.138** millinats per byte. [Full-state traces and matched causal replay](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/state_geometry/RESULT.md)
 
+On **262,144 ordinary bytes from 128 further WikiText articles**, prefix-calibrated word memory improves five-byte counts from **1.35876** to **1.35303 nats/byte**, a gain of **0.00573 [0.00466, 0.00683]**. Rotating the proposed letters with gate weights fixed gives **1.37317**. This is a separate calibrated count-reference experiment. [Matched all-byte results and Lean bounds](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/ordinary_cache/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)
