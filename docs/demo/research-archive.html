@@ -105,6 +105,14 @@
         <figcaption>The old and new values come from WikiFactDiff. The memory receives the typed values directly, and the copy edits and weights are controlled. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wikifactdiff_payload_veto/RESULT.md">Held scores, protocol and formal proof</a></figcaption>
       </figure>
     </section>
+    <section id="clark-selective-value">
+      <h2>Does the reader know why a value belongs?</h2>
+      <p>Suppose two articles both mention the old and new employers. Counting mentions alone leaves the answer ambiguous. Reading the nearby words helps, and the local reader gets both versions right on <strong>18 of 31</strong> held revisions versus <strong>12 of 31</strong> with unique mentions. It also confidently reports the same value for three facts that changed.</p>
+      <figure>
+        <a href="media/clark-selective-value.png"><img src="media/clark-selective-value.png" width="2052" height="747" loading="lazy" alt="The local-context rule correctly reads more revision pairs and gives the same value for three actual changes. Removing the annotated passage lowers correct certifications for both rules."></a>
+        <figcaption>The comparison supplies two candidate values. The right panel removes either the annotated evidence or the same number of unrelated tokens. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clark_selective_value/RESULT.md">Held scores, study design, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
