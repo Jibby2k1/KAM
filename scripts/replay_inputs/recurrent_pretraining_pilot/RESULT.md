@@ -23,6 +23,12 @@ The selected sequence actually switches at transition 24. Its three paths come f
 
 Resetting the GRU at the halfway point adds **0.00196** expected nats/token averaged over the remaining suffix, with positive point estimates in all three fits. This removes earlier context from that GRU’s recurrence. A small mean suffix effect is compatible with a short-lived influence. The comparison has no matched sham for the reset and does not establish that the GRU learned the sufficient statistic for the switch.
 
+## Does the state encode whether the rule has switched?
+
+A post hoc linear probe uses two newly drawn 128-episode cohorts for calibration and evaluation. The control predicts the Bayesian switch probability from position and current symbol. The ridge probe adds the part of the activation left after removing calibration-group means for those two variables. Neither recurrent nor attention states improve held mean squared error over the control in this comparison. The GRU probe’s gain is **−0.00164 [−0.00285, −0.00046]**. This is evidence about the measured linear decoder. Other features or a different readout could behave differently.
+
+On the new holdout, resetting the GRU adds **+0.00046 [−0.00075, +0.00175]** expected nats/token over the remaining suffix. This second estimate is smaller than the original panel’s point estimate. The GRU gains in next-token prediction therefore do not establish that it has learned the Bayesian switch state or depends strongly on long history in this pilot. [Matched position-and-symbol probe and reset data](probe.safe.json)
+
 ## Reproduce
 
 Run from the repository root with Python, NumPy and PyTorch:
@@ -30,5 +36,6 @@ Run from the repository root with Python, NumPy and PyTorch:
     mkdir -p /tmp/kam-pilot
     PYTHONPATH=. python scripts/replay_inputs/recurrent_pretraining_pilot/run.py /tmp/kam-pilot/results.json
     python scripts/replay_inputs/recurrent_pretraining_pilot/plot.py /tmp/kam-pilot/results.json /tmp/kam-pilot/figure
+    PYTHONPATH=. python scripts/replay_inputs/recurrent_pretraining_pilot/probe.py /tmp/kam-pilot/snapshots /tmp/kam-pilot/probe.json
 
 Two separate runs reproduced all numerical results and projected coordinates exactly after excluding wall time. [Result data and source fingerprints](results.safe.json) · [Existing switching source](../../../kam/data/markov_switching.py) · [Vector figure](../../../docs/demo/media/recurrent-pretraining-pilot.pdf)

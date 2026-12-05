@@ -42,7 +42,7 @@
     </header>
     <section id="pretraining">
       <h2>Pretraining when the source can change</h2>
-      <p>We trained KAM, widened dot attention and a GRU from scratch on the same next-token sequences. Partway through most sequences, the rule generating the next token changes without warning. The GRU had lower held loss than the widened dot control on both tested distributions. An exact prefix-only Bayesian predictor gives a reference for how far all three learners are from this source’s predictive structure.</p>
+      <p>We trained KAM, widened dot attention and a GRU from scratch on the same next-token sequences. Partway through most sequences, the rule generating the next token changes without warning. The GRU had lower held loss than the widened dot control on both tested distributions. An exact prefix-only Bayesian predictor gives a reference for how far all three learners are from this source’s predictive structure. A separate probe failed to recover the Bayesian switch probability from the frozen hidden states better than a position-and-symbol control.</p>
       <figure>
         <a href="media/recurrent-pretraining-pilot.png"><img src="media/recurrent-pretraining-pilot.png" width="2040" height="1343" loading="lazy" alt="Held loss curves for three trained models, plus different hidden-state trajectories on the same switching sequence."></a>
         <figcaption>The bottom panels show one actual held sequence from the first paired fit. The projections use separate axes for each model. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/recurrent_pretraining_pilot/RESULT.md">Methods and scores</a> · <a href="media/recurrent-pretraining-pilot.pdf">Vector figure</a></figcaption>
