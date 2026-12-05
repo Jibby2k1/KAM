@@ -13,6 +13,7 @@
   <script src="raw-label-routing.js" defer></script>
   <script src="joint-source-reliability.js" defer></script>
   <script src="record-copy-lab.js" defer></script>
+  <script src="cache-belief.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -154,6 +155,24 @@
       <figure>
         <a href="media/openstax-recurrent-cache.png"><img src="media/openstax-recurrent-cache.png" width="2450" height="778" loading="lazy" alt="Long lexical memory lowers loss in both books. The middle panel separates the larger memory effects from the smaller recurrent effect after refitting, and the right panel traces the gate over observed bytes."></a>
         <figcaption>In the traced window, the gate gives the cache more weight after several helpful predictions. Shown traces come from the original fit, and the center panel includes the converged comparison. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/openstax_recurrent_cache/RESULT.md">Held results, worked explanation, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
+    <section id="openstax-bayes-switch">
+      <h2>Update trust after each observed byte</h2>
+      <p>A Bayesian gate compares what local counts and a cache-heavy predictor expected. After seeing a byte, it puts more trust in the predictor that gave the byte more probability. A switching rule keeps either predictor available as the text changes.</p>
+      <div id="cache-belief-lab" class="lab" hidden>
+        <label class="control">Probability from local counts <output data-value="local">10.0%</output>
+          <input name="local-byte" type="range" min="1" max="100" value="10">
+        </label>
+        <label class="control">Probability from the raw cache <output data-value="cache">50.0%</output>
+          <input name="cache-byte" type="range" min="1" max="100" value="50">
+        </label>
+        <p>The gate assigned the byte <strong data-value="predicted">18.6%</strong> probability. After observing it, the cache-heavy predictor has <strong data-value="posterior">61.5%</strong> trust. The next prediction assigns <strong data-value="next">42.7%</strong> to the raw cache when one is available.</p>
+      </div>
+      <p>The frozen rule beat both converged learned gates in three new books. It improved on the recurrent gate by <strong>0.009 to 0.010 nats per byte</strong>. Turning off switching raised loss even though the Bayesian observation update was still active.</p>
+      <figure>
+        <a href="media/openstax-bayes-switch.png"><img src="media/openstax-bayes-switch.png" width="2485" height="796" loading="lazy" alt="The Bayesian rule improves on both learned gates in three books. Disabling switching or permuting distant values raises loss. Cache trust changes during a held writing window."></a>
+        <figcaption>The line on the right shows the weight the gate would assign to an available cache before each byte is revealed. The dotted line is the initial weight used when trust is fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/openstax_bayes_switch/RESULT.md">Held scores, worked derivation, and Lean proofs</a></figcaption>
       </figure>
     </section>
     <section id="tinystories-pretraining">
