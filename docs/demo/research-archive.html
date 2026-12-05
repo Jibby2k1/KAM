@@ -185,6 +185,15 @@
         <figcaption>The left panel shows chapter-paired intervals. The right panel follows the largest trust gap over held windows and three seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/gutenberg_bayes_switch/RESULT.md">Held results, derivation, and Lean audit</a></figcaption>
       </figure>
     </section>
+    <section id="conditioned-cache-trust">
+      <h2>Does learning when to switch improve cache trust?</h2>
+      <p>When earlier matches propose the same next byte, the fitted gate gives the cache more trust. Rotating those signals worsens predictions. On 48 court opinions, the new switch still has nearly the same next-byte loss as frozen Bayes. A recurrent rule that scales the log odds directly gives the lowest loss with the same prediction experts.</p>
+      <p>The fitted recurrent rule still forgets its starting point. Under common evidence and prefix features, each step retains at most <strong>89.9%</strong> of the previous gap in log odds. Stability and predictive performance can be measured separately.</p>
+      <figure>
+        <a href="media/conditioned-cache-trust.png"><img src="media/conditioned-cache-trust.png" width="2502" height="743" loading="lazy" alt="Learning curves on textbooks, paired held-opinion comparisons, and a larger trust probability when cache candidates agree."></a>
+        <figcaption>The center panel shows gains for the learned Bayesian switch. Positive values favor the switch. The right panel separates where the rule moves trust, how far it moves, and the actual predictive trust. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditioned_cache_trust/RESULT.md">Held results, worked example, and Lean checks</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

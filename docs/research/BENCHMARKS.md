@@ -109,6 +109,10 @@ The frozen Bayesian gate improves on the converged recurrent gate by **0.01023 [
 
 On **1,395,328 next bytes** from 207 chapters outside OpenStax, the frozen rule improves on the converged recurrent gate by **0.00833 [0.00776, 0.00890]** in Austen, **0.00898 [0.00821, 0.00974]** in Melville, and **0.00858 [0.00758, 0.00970]** in Douglass, in nats per byte. It also clears the 0.005 threshold over the stateless comparator in all three works. In a shared-text stress replay starting from 1% versus 99% trust, the largest log-odds separation at byte 64 is **0.000106**. This experiment holds both prediction experts fixed. [Held scores, transition derivation, Lean audit, and figure](../../scripts/replay_inputs/gutenberg_bayes_switch/RESULT.md)
 
+### Prefix-conditioned cache trust on official judicial prose
+
+Across **382,976 held bytes** in 48 case-disjoint opinions, a conditionally learned Bayesian transition changes loss versus frozen Bayes by **+0.00004 [−0.00024, +0.00031]** and **−0.00012 [−0.00039, +0.00013]** nats/byte in gain units. Both miss the registered advance criterion. Rotating covariates raises loss by **0.00354** and **0.00326**. A matched eight-parameter log-odds recurrence scores best, at **1.49547** and **1.52547** nats/byte, while the fitted recurrence remains contractive across the full prefix-feature cube. [Held scores, trajectories, source receipts, and Lean checks](../../scripts/replay_inputs/conditioned_cache_trust/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
