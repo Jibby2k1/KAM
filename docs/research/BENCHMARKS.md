@@ -4,6 +4,11 @@ December 4, 2026 · [Research handoff](../../reports/learning_geometry_dec03/HAN
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### From-scratch switching-source pilot
+
+At **73,728 matched next-token targets per fit**, a nearly parameter-matched GRU lowers expected NLL against widened dot by **−0.01443 [−0.01929, −0.00993] nats/token** on fresh length-48 sequences and **−0.06810 [−0.08211, −0.05516]** on the length-96 prior-and-boundary shift. Learned-bank KAM and widened dot remain close. All models are trained from scratch on a generated source. [Scores, state trajectories, and reproduction](../../scripts/replay_inputs/recurrent_pretraining_pilot/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visual archive of completed KAM pretraining, representation, and causal experiments.">
+  <title>KAM research archive</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="research-archive.css">
+  <script src="labs.js" defer></script>
+  <script src="pretraining-state.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the research archive</a>
+<div class="book atlas-book">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-heading">
+      <div><a class="brand" href="./">Kernel Adaptive Memory</a><p>Raul Valle</p></div>
+      <button id="course-menu" type="button" aria-controls="course-navigation" aria-expanded="false" hidden>Contents</button>
+    </div>
+    <div id="course-navigation">
+      <nav aria-label="Archive">
+        <ol>
+          <li><a href="./">Course contents</a></li>
+          <li><a href="radial.html">Learning a distance</a></li>
+          <li><a href="research-archive.html" aria-current="page">Research archive</a></li>
+          <li><a href="#pretraining">Pretraining trajectories</a></li>
+          <li><a href="#representations">What the models represent</a></li>
+          <li><a href="#interventions">What changes the answer</a></li>
+          <li><a href="results.html">Full results</a></li>
+        </ol>
+      </nav>
+      <label class="theme">Theme
+        <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header>
+      <h1>KAM research archive</h1>
+      <p class="lead">Follow the learning curves, inspect how states move, and see which interventions change the model’s answer. Each figure links to a completed comparison and its methods.</p>
+    </header>
+    <section id="pretraining">
+      <h2>Pretraining when the source can change</h2>
+      <p>We trained KAM, widened dot attention and a GRU from scratch on the same next-token sequences. Partway through most sequences, the rule generating the next token changes without warning. The GRU had lower held loss than the widened dot control on both tested distributions. An exact prefix-only Bayesian predictor gives a reference for how far all three learners are from this source’s predictive structure.</p>
+      <figure>
+        <a href="media/recurrent-pretraining-pilot.png"><img src="media/recurrent-pretraining-pilot.png" width="2040" height="1343" loading="lazy" alt="Held loss curves for three trained models, plus different hidden-state trajectories on the same switching sequence."></a>
+        <figcaption>The bottom panels show one actual held sequence from the first paired fit. The projections use separate axes for each model. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/recurrent_pretraining_pilot/RESULT.md">Methods and scores</a> · <a href="media/recurrent-pretraining-pilot.pdf">Vector figure</a></figcaption>
+      </figure>
+      <div id="pretraining-state" class="lab" hidden>
+        <label class="control">Observed transitions <output>0</output>
+          <input type="range" min="0" max="47" value="0" step="1">
+        </label>
+        <div class="state-panels">
+          <figure><figcaption>Widened dot</figcaption><canvas width="260" height="218" role="img" aria-label="Widened dot hidden state trajectory"></canvas></figure>
+          <figure><figcaption>KAM</figcaption><canvas width="260" height="218" role="img" aria-label="KAM hidden state trajectory"></canvas></figure>
+          <figure><figcaption>GRU</figcaption><canvas width="260" height="218" role="img" aria-label="GRU hidden state trajectory"></canvas></figure>
+        </div>
+        <p role="status"></p>
+        <p>Each line follows one model as it reads the same sequence. Orange marks the current step. The plots show two dimensions of each model’s state. Apparent crossings in these views can come from projection.</p>
+      </div>
+    </section>
+    <section id="representations">
+      <h2>What the models represent</h2>
+      <div class="archive-cards">
+        <article>
+          <a href="three-factor-geometry.html#atlas"><img src="media/three-factor-learning.png" width="2100" height="900" loading="lazy" alt="Matched curves for learning a three-factor score"></a>
+          <h3><a href="three-factor-geometry.html#atlas">See a learned decision surface</a></h3>
+          <p>Move through training, slice the input cube, and see which regions join as the score threshold changes.</p>
+        </article>
+        <article>
+          <a href="three-factor-geometry.html#english-checkpoint-geometry"><img src="media/english-checkpoint-geometry.png" width="2261" height="1258" loading="lazy" alt="Input embeddings and learned movements of English prompts"></a>
+          <h3><a href="three-factor-geometry.html#english-checkpoint-geometry">Follow actual English embeddings</a></h3>
+          <p>Compare the frozen inputs, the change learned by each head, and which article the final score favors.</p>
+        </article>
+        <article>
+          <a href="results.html#native-write-geometry"><img src="media/native-write-geometry.png" width="2040" height="1377" loading="lazy" alt="Native Llama write density and per-layer agreement through training"></a>
+          <h3><a href="results.html#native-write-geometry">Watch what Llama writes into its state</a></h3>
+          <p>Walk through four checkpoints and compare the linear and SiLU adapters on the same questions.</p>
+        </article>
+        <article>
+          <a href="results.html#terminal-readout-geometry"><img src="media/terminal-readout-geometry.png" width="1870" height="1258" loading="lazy" alt="Write energy along the answer direction and the effect of removing that direction"></a>
+          <h3><a href="results.html#terminal-readout-geometry">Separate representation from prediction</a></h3>
+          <p>Only about 0.024% of the squared late-round write difference lies along the measured answer direction.</p>
+        </article>
+      </div>
+    </section>
+    <section id="interventions">
+      <h2>What changes the answer</h2>
+      <div class="archive-cards">
+        <article>
+          <a href="results.html#terminal-write-cross"><img src="media/terminal-write-cross.png" width="2040" height="1300" loading="lazy" alt="Matched physical crossings of the two final adapter writes"></a>
+          <h3><a href="results.html#terminal-write-cross">Exchange the last write</a></h3>
+          <p>Use the original reader with the other adapter’s write. The two readers nearly agree on the resulting answer margins.</p>
+        </article>
+        <article>
+          <a href="results.html#nq-crossed-source-components"><img src="media/nq-crossed-source-components.png" loading="lazy" alt="Incoming residual and local adapter contributions to evidence transport"></a>
+          <h3><a href="results.html#nq-crossed-source-components">Trace the effect of source evidence</a></h3>
+          <p>In Natural Questions, the earlier residual carries the measured effect of the annotated evidence more strongly than the local adapter write.</p>
+        </article>
+      </div>
+    </section>
+    <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md">Benchmark scorecard</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MECHANISM_ASSESSMENT.md">What the nonlinear score helps with</a></p>
+  </main>
+</div>
+</body>
+</html>

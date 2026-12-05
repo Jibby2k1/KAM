@@ -1,0 +1,25 @@
+.archive-cards,
+.state-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+.archive-cards article {
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  padding: .85rem;
+}
+.archive-cards h3 {
+  margin: .75rem 0 .3rem;
+  font-size: 1.04rem;
+}
+.archive-cards p { margin-bottom: 0; }
+.archive-cards img {
+  aspect-ratio: 1.9;
+  object-fit: contain;
+  background: white;
+}
+.state-panels { gap: .65rem; }
+.state-panels figure { margin: 0; }
+.state-panels canvas { background: #f5f8fa; }
+#pretraining-state[hidden] { display: none; }

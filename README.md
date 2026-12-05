@@ -2,11 +2,11 @@
 
 [![Kernel Adaptive Memory. A query, four keys, and a learned metric illustrated by elliptical contours.](docs/demo/media/kam-cover.png)](https://www.raulv.dev/KAM/)
 
-[**Start the first-principles course**](https://www.raulv.dev/KAM/) · [**KAM results in plain English**](https://www.raulv.dev/KAM/results.html) · [**Watch the 30-second explainer**](https://www.raulv.dev/KAM/radial.html#explainer) · [Benchmark scorecard](docs/research/BENCHMARKS.md) · [Results and evidence](docs/research/RESULTS.md) · [Formal verification](docs/research/FORMAL_VERIFICATION.md)
+[**Start the first-principles course**](https://www.raulv.dev/KAM/) · [**Visual research archive**](https://www.raulv.dev/KAM/research-archive.html) · [**KAM results in plain English**](https://www.raulv.dev/KAM/results.html) · [**Watch the 30-second explainer**](https://www.raulv.dev/KAM/radial.html#explainer) · [Benchmark scorecard](docs/research/BENCHMARKS.md) · [Results and evidence](docs/research/RESULTS.md) · [Formal verification](docs/research/FORMAL_VERIFICATION.md)
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
-[Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Active research plan](docs/research/RESEARCH_PLAN.md) · [Latest learning-dynamics results](reports/learning_dynamics_dec02/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
+[Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Latest learning-dynamics results](reports/learning_dynamics_dec02/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
 
 [Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Working manuscript](reports/learning_geometry_dec03/MANUSCRIPT.md) · [Research handoff](reports/learning_geometry_dec03/HANDOFF.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html) · [Interactive checkpoint geometry](https://www.raulv.dev/KAM/three-factor-geometry.html#english-checkpoint-geometry)
 
