@@ -1,6 +1,6 @@
 # KAM benchmark scorecard
 
-December 4, 2026 · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+December 5, 2026 · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
@@ -18,6 +18,8 @@ With hidden source reliability and audit evidence, the signed-product reader rea
 On **3,072 further paired histories** with frozen checkpoints, the gap favors the signed gate by **0.00631 [0.00423, 0.00840]** nats with clean audits and favors the GRU by **0.00743 [0.00315, 0.01172]** with randomized audit signs. The exact oracle knows the audit error rate. [Audit-noise transfer, controls and figure](../../scripts/replay_inputs/hidden_source_reliability/verification_shift/RESULT.md)
 
 The quality-aware re-fits have **498 matched parameters** and condition on the audit error rate. Across the 15% and 30% held error levels, the raw-minus-scaled signed contrast is **−0.00015 [−0.00026, −0.00003]** nats. At chance audit quality, erasing the audits changes forecasts by exactly zero in the scaled arm and by **0.721 percentage points** on average in the raw signed arm. [Audit quality, failure case and invariant](../../scripts/replay_inputs/hidden_source_reliability/quality/RESULT.md)
+
+When the auditor’s error rate is hidden, **581-parameter matched readers** barely improve on a 0.25 auditor Brier reference on held same-event reviews. The explicit quality head scores **0.24602**, the signed-tally head **0.24592**, a separately fitted agreement counter **0.16617**, and the exact oracle **0.16212**. Copied errors worsen the counter to **0.27572**. Training with the counter misses the registered factual gain over the signed-tally control, and the oracle gains only **0.000068 nats per fact** from knowing the true auditor type on fresh same-event histories. [Five paired fits, calibration and counter interventions](../../scripts/replay_inputs/hidden_source_reliability/latent_auditor/RESULT.md)
 
 ### From-scratch TinyStories byte prediction
 

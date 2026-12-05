@@ -298,6 +298,12 @@
         <a href="media/known-audit-quality.png"><img src="media/known-audit-quality.png" width="2226" height="920" loading="lazy" alt="The raw and scaled signed readers have similar learning curves at 15 and 30 percent audit error. Erasing chance audits changes forecasts for the raw signed reader and GRU, but leaves the scaled signed reader unchanged."></a>
         <figcaption>The two panels distinguish average forecasting accuracy from an exact guarantee about the evidence channel. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/quality/RESULT.md">Matched fits, erasure test, and Lean identity</a></figcaption>
       </figure>
+      <h3 id="latent-auditor-quality">Can the model tell when the auditor is reliable?</h3>
+      <p>Two independent checks of the same event give the reader a new clue. An accurate auditor’s checks agree more often. The exact filter and a counter fitted to observed agreements use this clue, while the trained quality head stays close to guessing. On fresh generated revisions, adding the counter during training barely changes next-fact loss against the signed reader. Even telling the exact filter the auditor’s true type saves just <strong>0.000068 nats</strong> per next-fact prediction in the repeated-review lane.</p>
+      <figure>
+        <a href="media/latent-auditor-learning.png"><img src="media/latent-auditor-learning.png" width="2244" height="1481" loading="lazy" alt="The learned readers improve next-fact prediction over six checkpoints while their auditor Brier scores barely change. The fitted agreement counter approaches the exact filter under independent reviews and miscalibrates under copied errors. Training with the counter yields little factual gain."></a>
+        <figcaption>The top row follows two skills during learning. The bottom row changes the audit law and tests whether putting a better estimate into the signed reader improves its forecasts. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/latent_auditor/RESULT.md">Paired results, held interventions, and Lean proofs</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

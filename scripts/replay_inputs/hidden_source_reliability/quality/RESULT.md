@@ -18,3 +18,5 @@ If the uncorrupted source match probability is $r$ and an audit sign flips with 
 ## Reproduction
 
 HiPerGator fixture **54318842**, fit array **54318843**, and held array **54318844** completed on UF DSI L4 with exit 0:0. No Bala GPUs were used. The independently trained CPU replay reproduces all final paired gaps to within **0.000003 nats** and matches the held panel hash. The source package uses the same reader and generated data family as the parent study. From this folder set `PYTHONPATH=..:../verification_shift` to run `quality.py` using the standard fixture, fit, and held stages and an empty checkpoint directory. Run `python -B report.py rows.safe.json.gz summary.safe.json` and `python -B plot.py summary.safe.json known-audit-quality.png` to replay the public outputs. [Fit and held archive](rows.safe.json.gz) · [CPU replay](cpu-summary.safe.json)
+
+The follow-up hides the audit error rate and compares inferred quality under independent and copied reviews. [Hidden auditor results](../latent_auditor/RESULT.md)
