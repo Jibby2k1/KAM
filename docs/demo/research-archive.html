@@ -206,6 +206,14 @@
       </figure>
       <p>The earlier raw decoder learned a different rule. It matched the table majority on every unbalanced input, even as the query changed. Almost all of its improvement in attention loss came from telling value tokens apart from filler. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/raw_label_support/COUNT_RESULT.md">Count-preserving swaps and the Lean-checked loss decomposition</a></p>
     </section>
+    <section id="local-layout-shift">
+      <h2>The learned lookup depends on field order and spacing</h2>
+      <p>Putting one filler token between the record fields drops paired-answer accuracy from 99.9% to 26.3%. Reversing the fields only in the records drops it to 17.9%. Reversing the fields on both sides retains 92.2%. All four conditions retain 100% paired accuracy when we supply the correct value to read. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/local_token_binding/LAYOUT_RESULT.md">Layout-paired results and controls</a></p>
+      <figure>
+        <a href="media/local-token-layout-shift.png"><img src="media/local-token-layout-shift.png" width="1837" height="831" loading="lazy" alt="Exact lookup and paired accuracy are high in the original format and when both sides reverse. Either changing only records or spacing record fields drops accuracy while forced correct reads remain perfect."></a>
+        <figcaption>Each transformation keeps the correct value and its position fixed. The bars show the same three trained models evaluated on the same tables.</figcaption>
+      </figure>
+    </section>
     <section id="representations">
       <h2>What the models represent</h2>
       <h3 id="silu-score-geometry">What SiLU changes in a retrieval score</h3>

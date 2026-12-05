@@ -29,6 +29,8 @@ Across **54 raw-token lookup fits** with the same payload intervention, held 64-
 
 An equal-parameter **adjacent-token mixer** lifts supervised raw-dot lookup from **24.96% to 99.73%** exact retrieval and **30.19% to 99.97%** both-correct versus distant taps. Both KAM variants recover nearly exact paired answers under the same correction. A separate generated layout confirms the gain. Removing the learned contribution at the correct value yields **22.82%** both-correct versus **99.20%** when removed at the matched wrong value. [Held curves, record-move geometry and read-path interventions](../../scripts/replay_inputs/local_token_binding/RESULT.md)
 
+On a separate 64-token layout draw, the frozen adjacent-dot model answers **99.92%** of both-world pairs in the original format, **17.85%** after reversing record fields only, **92.20%** after reversing records and query together, and **26.32%** after inserting one gap. Forcing the correct value retains **100%** in every format. [Same-table format interventions](../../scripts/replay_inputs/local_token_binding/LAYOUT_RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

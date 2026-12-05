@@ -31,6 +31,8 @@ Erasing just the learned adjacent-token contribution from the final query marker
 
 The strong discriminating signal came from changing the information available in a token’s local state. Plain dot-product scoring was sufficient for this task once the model could form that state. The actual learned projection is quite small. This makes it a direct architecture experiment in representation and learning, with generalization evidence on new generated layouts, an additional record-count shift, and causal state removal. Treat broader pretraining as a separate endpoint.
 
+A frozen follow-up changes the order and spacing of the fields while preserving each record’s answer. It identifies a strong dependence on the relative placement of the two fields. [Format transfer, forced gold reads, and figures](LAYOUT_RESULT.md)
+
 ## Reproduction
 
 Use the pinned package tree from `644062e1`, the original helper files from sibling [raw_label_support](../raw_label_support), and the new files listed in `SOURCE.sha256` at the root of a fresh run directory. Check the hash manifest before running. Run `python -B local_bind.py fixture NEW_OUTPUT 881431 local` and repeat with a fresh output path and `delayed` for the second CPU fixture. The symbolic lookup, initial-logit equality and causality tests are part of the fixture.
