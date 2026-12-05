@@ -24,8 +24,8 @@ GRADE="kam-georgia-cube-position-owner-grade-v1"
 WORKER_STAGE="61b512d99d491f8dcd0d735750b7cb678a62deabaa8f0f9eae8a5399c45e7209"
 
 
-def terminal(job,account,partition,gpu):
-    rows=subprocess.check_output(["sacct","-j",job,"-nPX","-o","JobIDRaw,Account,Partition,State,ExitCode,AllocTRES"],
+def terminal(selector,job,account,partition,gpu):
+    rows=subprocess.check_output(["sacct","-j",selector,"-nPX","-o","JobIDRaw,Account,Partition,State,ExitCode,AllocTRES"],
                                  text=True).splitlines()
     require(len(rows)==1,"one exact Slurm allocation is required")
     row=rows[0].split("|")
@@ -83,11 +83,11 @@ def run(args):
         cases_by_shift[shift]=cases
         records[shift]={}
         cohorts=blind.split_cases(cases)
-        for shard,chosen in enumerate(cohorts):
+        for shard,chosen in sorted(cohorts.items()):
             registry=by_slot[shift,shard]
             raw,account=registry["job_id"],registry["account"]
             require(account in {"uf-dsi","joel.harley"},"crossover must use non-Bala allocations")
-            terminal(raw,account,"hpg-rtx6000",True)
+            terminal(f"{registry['array_job_id']}_{shard}",raw,account,"hpg-rtx6000",True)
             expected={"phase":WORKER,"job_id":raw,"account":account,"array_job_id":registry["array_job_id"],
                       "shift":shift,"shard_index":shard,"stage_sha256":WORKER_STAGE,"wire_sha256":pin,
                       "audit_sha256":SOURCE,"original_wire_sha256":OLD}
