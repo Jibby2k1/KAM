@@ -194,6 +194,15 @@
         <figcaption>The center panel shows gains for the learned Bayesian switch. Positive values favor the switch. The right panel separates where the rule moves trust, how far it moves, and the actual predictive trust. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditioned_cache_trust/RESULT.md">Held results, worked example, and Lean checks</a></figcaption>
       </figure>
     </section>
+    <section id="learned-memory-read">
+      <h2>Can a better score find the useful cache record?</h2>
+      <p>The models score the same earlier records. The interaction model can change what a long suffix match is worth depending on the record’s age. It beats an equally sized model that changes the two effects separately. The improvement over the smoothed lexical score is only <strong>0.0004 nats per byte</strong> on held Federal Reserve minutes.</p>
+      <p>Giving all the cache weight to an available correct byte after seeing the answer would save about <strong>0.20 nats per byte</strong> at the original trust. The existing candidate lists contain useful evidence that these scoring features barely unlock.</p>
+      <figure>
+        <a href="media/learned-memory-read.png"><img src="media/learned-memory-read.png" width="2415" height="752" loading="lazy" alt="Optimization settles for both score maps. Smoothing is much more helpful than either fitted residual. The fitted score difference changes across suffix length and recency."></a>
+        <figcaption>The right panel fixes candidate frequency and bigram probability and varies suffix length and recency. The color shows how much the two fitted scores differ. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_memory_read/RESULT.md">Held scores, worked derivation, and Lean checks</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
