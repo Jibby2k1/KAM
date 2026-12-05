@@ -65,6 +65,10 @@ On **216 cycles from 28 held storms**, the model-lineage covariance reference sc
 
 Separately, **11 of 36** AVeriTeC training claims screened for same-question cross-host evidence had enough recoverable text for both sources. The coverage gate required 24 before adjudication and predictor fitting. Different hosts alone do not establish distinct evidence origins. [Outcome-blind archive coverage](../../scripts/replay_inputs/averitec_archive_lineage/RESULT.md)
 
+### Duplicate-record memory on held book text and WikiText
+
+On **409,600 raw PG-19 targets from 100 books**, the grouped and flat caches give **2.82781** and **2.82784** nats per byte on untouched text, versus **2.97901** for the memory-free decoder. On **34,705 conflict targets**, repeating one existing record to 16 instances gives a grouped gain of **0.04603 [0.03961, 0.05299]** against flat memory. The group rule exactly restores the clean prediction at frozen weights. On historical WikiText, the clean grouped score **2.07029** improves over memory-free **2.10559**, while a recent-context count baseline trained on the same bytes reaches **1.48009**. All nine neural fits match 45,905 parameters and 2,097,152 targets. [L4 and CPU replay, source conditions, Lean, and interventions](../../scripts/replay_inputs/duplicate_record_text_memory/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

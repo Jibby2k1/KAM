@@ -12,6 +12,7 @@
   <script src="record-affinity.js" defer></script>
   <script src="raw-label-routing.js" defer></script>
   <script src="joint-source-reliability.js" defer></script>
+  <script src="record-copy-lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -69,6 +70,22 @@
         <p role="status"></p>
         <p>Each line follows one model as it reads the same sequence. Orange marks the current step. The plots show two dimensions of each model’s state. Apparent crossings in these views can come from projection.</p>
       </div>
+    </section>
+    <section id="duplicate-record-text-memory">
+      <h2>When one memory record is copied</h2>
+      <p>Imagine a memory with two equally scored records. One favors byte A and the other favors byte B. Four copies of the first record move the flat cache toward A. Grouping the copies restores the original 50/50 split. Four distinct earlier records would still count separately.</p>
+      <div id="record-copy-lab" class="lab" hidden>
+        <label class="control">Instances of the record favoring A <output data-copy-count>4</output>
+          <input name="copies" type="range" min="1" max="16" step="1" value="4">
+        </label>
+        <p><label>Flat cache share for A <meter data-flat min="0" max="1" value="0.8">80%</meter></label> <span data-flat-share aria-live="polite">80%</span></p>
+        <p><label>Grouped cache share for A <meter min="0" max="1" value="0.5">50%</meter></label> 50%</p>
+      </div>
+      <p>On untouched PG-19 book text, both cache models reach about <strong>2.828 nats per byte</strong>, compared with <strong>2.979</strong> for the memory-free comparison. When the cache proposes different bytes and one record is repeated to 16 instances, grouping improves held loss by <strong>0.04603 [0.03961, 0.05299]</strong> nats per byte versus flat memory. The input text is identical between doses.</p>
+      <figure>
+        <a href="media/duplicate-record-text-memory.png"><img src="media/duplicate-record-text-memory.png" width="2260" height="1440" loading="lazy" alt="Both caches improve untouched text prediction. Repeating one record progressively shifts the flat cache probability and increases its average loss when candidate bytes disagree. Grouped memory remains invariant."></a>
+        <figcaption>At the same trained weights, grouping exact copies recovers the original prediction. The unchanged cache also improves over the memory-free model, and both effects have separate controls. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/duplicate_record_text_memory/RESULT.md">Held book results, model comparison, and formal proof</a></figcaption>
+      </figure>
     </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
