@@ -11,3 +11,5 @@ python -B "$root/plot.py" "$root/aggregate.safe.json" /tmp/live-token-mirror-tra
 ```
 
 The output publishes pooled metrics only. The [analysis and figure](../../../docs/research/LIVE_TOKEN_MIRROR_TRAJECTORY.md) explain the study scope and the separate causal follow-up.
+
+The Lean file verifies the exact weakest-margin formula, the strict threshold, the two monotonicity facts, and the sum and signs of the two contributions. It compiles with Lean and Mathlib v4.23.0 using `lake env lean -DwarningAsError=true MirrorThreshold.lean` from a Mathlib-enabled project. The axiom audit uses only standard Mathlib axioms.
