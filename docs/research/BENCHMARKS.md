@@ -89,6 +89,10 @@ On **221 held December revision pairs**, the additive head reads both answers co
 
 On **127 held pairs**, both values occur in one native paragraph. Joint year-and-QA scoring gets both dates right on **63/127**, versus **46/127** for frozen QA, **59/127** for local years, and **64/127** for independent pooling. Joint improves on frozen QA by **13.39 [7.03, 20.31] percentage points** and misses the registered advantage over local years. Independent pooling changes one decision at the same cutoff. Removing years rather than matched unrelated words reduces correct joint reads by **42.22 [32.45, 52.25] points** across 90 eligible pairs. [Held scores, score geometry, and Lean proofs](../../scripts/replay_inputs/timeqa_mention_binding/RESULT.md)
 
+### Whole-article repeated mentions on TimeQA
+
+On **381** held pairs, joint date-and-meaning pooling reads both values on **202/381**, versus **197/381** for independent pooling and **203/381** for independent pooling at the joint cutoff. On **56** pairs with separate dated mentions, joint gives **47/56**, independent **46/56**, and local years **49/56**. Joint minus independent is **+1.79 [−3.70, +8.77] percentage points**, missing the frozen criterion. Date-feature swaps change **11/190** eligible joint decisions and have no demonstrated accuracy cost. [Full scores, causal comparison, and Lean geometry](../../scripts/replay_inputs/timeqa_whole_article/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

@@ -130,6 +130,14 @@
         <figcaption>The right panel plots the two parts of each candidate’s score. A positive margin favors the annotated answer. The dashed lines mark where the reader abstains. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/timeqa_mention_binding/RESULT.md">Held results, worked example, and Lean proofs</a></figcaption>
       </figure>
     </section>
+    <section id="timeqa-whole-article">
+      <h2>What changes when a date moves between mentions?</h2>
+      <p>An article can repeat a person’s name in several places. Keeping a date with the mention it came from changes the scores on <strong>414 of 762</strong> questions, yet changes only <strong>19 decisions</strong> at the same cutoff. On 56 pairs with separate dated mentions, the joint reader gets both dates right on 47 pairs. Independent pooling gets 46 and the local-year rule gets 49.</p>
+      <figure>
+        <a href="media/timeqa-whole-article.png"><img src="media/timeqa-whole-article.png" width="2415" height="796" loading="lazy" alt="Both pooling rules recover a similar fraction of held pairs. In the margin plot, most points remain near the diagonal after a date-feature swap."></a>
+        <figcaption>The right panel compares the score margin before and after moving date features between two mentions. The dashed lines mark the boundaries of the abstention region. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/timeqa_whole_article/RESULT.md">Held results, worked example, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
