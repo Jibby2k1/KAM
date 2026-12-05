@@ -50,7 +50,8 @@ def measure_geometry(q, k, gold):
     np.testing.assert_allclose(np.square(q).sum()/8,np.square(coefficients).sum(),rtol=1e-12)
     score_terms = np.einsum("gcd,gd->gc",coefficients,k[:,0]-k[:,1])*(1-2*gold[:,:1])
     margins = np.einsum("gvd,gd->gv",q,k[:,0]-k[:,1])*(1-2*gold)
-    np.testing.assert_allclose(score_terms[:,-1],margins.mean(1),atol=1e-15,rtol=1e-11)
+    readout_scale = np.linalg.norm(q,axis=2).max(1)*np.linalg.norm(k[:,0]-k[:,1],axis=1)
+    assert np.all(abs(score_terms[:,-1]-margins.mean(1)) <= 1e-13*np.maximum(1.,readout_scale))
     terms = []
     for idx, coord in enumerate(CELLS.tolist()):
         if idx == 0:
