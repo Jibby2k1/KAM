@@ -1,6 +1,6 @@
 # Native bridge-cue preflight on HotpotQA
 
-The source geometry passed the screening criterion with **117** usable families from the locked 192-family parent roster. **4 were linked** and **113 were unlinked**. The historical exposure gate stays open, so the CPU issued only the aggregate preflight and authorized no model scoring. [Registered natural-mix design](SOURCE_PLAN.md) · [Bridge-cue intervention](../PROTOCOL.md)
+The source geometry passed the screening criterion with **117** usable families from the locked 192-family parent roster. **4 were linked** and **113 were unlinked**. Historical exposure verification is still incomplete, so the CPU issued only the aggregate preflight and authorized no model scoring. [Registered natural-mix design](SOURCE_PLAN.md) · [Bridge-cue intervention](../PROTOCOL.md)
 
 The replay reproduced **1,227** original candidate rows. **1,219** rendered successfully, and exact shared identities condensed them into **1,145** connected components. The recovered history reserved **468** components before selection. Exact archived KAM training text reserved another **4** components. The sampled-token audit found zero exact matches to the selected full evidence or foil strings in the reconstructed fit windows. Five remaining components had no valid rendering. The other **668** supplied the deterministic top 192 parent members. [Publisher context join](../history_join/RESULT.md)
 

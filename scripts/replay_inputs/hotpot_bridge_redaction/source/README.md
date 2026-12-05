@@ -15,3 +15,5 @@ On HiPerGator, keep the previously authenticated native census and expanded titl
 ## Recovered historical scope
 
 Two local executions of the cached binding and latent input projector produced byte-identical private projections and aggregate receipts. The seven authenticated HotpotQA input panels cover **4,080 distinct publisher question IDs** and produce **34,424** normalized exclusion keys. The keys include complete displayed strings for 400 latent candidates. The publisher join now recovers every historical question and adds exact whole-context reservations. Directly displayed excerpts still require separate verification before held release. [Publisher context join](../history_join/RESULT.md) · [Native source preflight](PREFLIGHT_RESULT.md) [Aggregate receipt](binding-history.safe.json) · [Projection implementation](project_binding_history.py)
+
+The original dense features archive also recovers **2,560 of 2,560** ordered lists against its exact digests. A separate publisher cross-check authenticates **151,064** distinct articles. [Exact finite ranking replay](../finite_rank_history/RESULT.md)
