@@ -304,6 +304,12 @@
         <a href="media/latent-auditor-learning.png"><img src="media/latent-auditor-learning.png" width="2244" height="1481" loading="lazy" alt="The learned readers improve next-fact prediction over six checkpoints while their auditor Brier scores barely change. The fitted agreement counter approaches the exact filter under independent reviews and miscalibrates under copied errors. Training with the counter yields little factual gain."></a>
         <figcaption>The top row follows two skills during learning. The bottom row changes the audit law and tests whether putting a better estimate into the signed reader improves its forecasts. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/latent_auditor/RESULT.md">Paired results, held interventions, and Lean proofs</a></figcaption>
       </figure>
+      <h3 id="real-revision-source-trust">Does trust transfer to real forecast revisions?</h3>
+      <p>Two survey rounds give each source a chance to revise its forecast for the same GDP release. On <strong>63 held-out anonymous survey IDs across 28 quarters</strong>, both models listen to past forecast errors. Neither reliably improves with that information. The matched GRU scores <strong>0.67470</strong> nats per pair against <strong>0.78709</strong> for the signed gate, with the largest gaps during the 2020 contraction and rebound.</p>
+      <figure>
+        <a href="media/real-revision-trust.png"><img src="media/real-revision-trust.png" width="2268" height="1485" loading="lazy" alt="The held GRU loss falls with training and the signed gate loss rises. The highest signed losses relative to the GRU occur in 2020. Both models move their forecasts when source error histories are swapped, and the signed output coefficient accounts for a smaller part of that move."></a>
+        <figcaption>The bottom row holds the current quotes fixed. Both models favor a source with much better past errors when it gets its own track record back. The historical probability reference gains nearly zero from adding that track record. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_gdp_source_trust/RESULT.md">Held quarters, source citations, and checked midpoint rule</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>
