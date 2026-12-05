@@ -385,6 +385,13 @@
         <a href="media/ecb-source-history.png"><img src="media/ecb-source-history.png" width="2375" height="760" loading="lazy" alt="The 50/50 forecast has the lowest log loss. Both fitted models are overconfident in their high-confidence bins. Earlier forecast errors raise log loss in all five held target years."></a>
         <figcaption>Ranking and probability calibration tell different stories. A forecast that is 90% confident and only 60% correct has higher log loss than a 50/50 forecast. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/ecb_inflation_revision_trust/RESULT.md">Chronology, source splits, and matched history exchange</a></figcaption>
       </figure>
+      <h3 id="natural-source-lineage">Do shared-error models help on native forecasts?</h3>
+      <p>A storm center predicted by four runs of one model and four runs of a second model can vary for two reasons. Individual runs vary within each family, and family averages can disagree. We fitted separate scales for these two sources of spread. On <strong>216 cases from 28 storms</strong>, the lineage-aware result was <strong>10.61014</strong> nats per case versus <strong>10.60865</strong> for the pooled control. Both use exactly the same center forecast.</p>
+      <figure>
+        <a href="media/ensemble-lineage.png"><img src="media/ensemble-lineage.png" width="2250" height="864" loading="lazy" alt="Across unseen family pairings, the aggregate log-score gain crosses zero. Both nominal 80 percent regions cover about 88 percent of verifying centers. Changing the assigned family labels has an uncertain effect."></a>
+        <figcaption>The grouped model can respond to which forecasts share a family. The held accuracy of its probabilities stays close to the pooled control. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nhc_ensemble_lineage/RESULT.md">Density comparison, frozen label exchange, and Lean</a></figcaption>
+      </figure>
+      <p>For web evidence, the archive coverage was less favorable. Of 36 sampled AVeriTeC training claims with sources on different hosts answering the same question, 11 had enough recoverable text for both sources. That fell below the intake gate for checking whether two outlets repeated one report. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/averitec_archive_lineage/RESULT.md">Archived source coverage and replay</a></p>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>
