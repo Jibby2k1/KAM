@@ -27,6 +27,10 @@ On **3,342 pairs from 63 held-out survey IDs over 28 target quarters**, a 1,150-
 
 The frozen GDP readout test lowers held log loss from **0.78709** to **0.67243** by clipping the signed pathway’s revision to one annualized growth point. The gain is **0.11467 [−0.00264, +0.29749]** with four-quarter blocks. The matched GRU remains at **0.67470**. [Frozen interventions and quarter calibration](../../scripts/replay_inputs/native_gdp_source_trust/FROZEN_RESULT.md)
 
+### Training a capped signed gate on fresh consumption revisions
+
+Five paired seeds across four held-ID folds compare 1,150-parameter readers on 2,563 real consumption forecast pairs. On the **1,051 large-revision pairs across 25 quarters**, the capped gate reaches **0.72875** nats per pair, the uncapped gate **0.86233**, and the matched GRU **0.73730**. The capped gains over uncapped and GRU are **0.13358 [−0.05586, +0.45868]** and **0.00854 [−0.00316, +0.02206]**, respectively. The preregistered criteria remain unmet. The cap lowers shock-quarter confidence on errors, while the uncapped gate has lower mean loss on large revisions outside 2020 Q2–Q3. [Calibration trajectories, paired results and replay](../../scripts/replay_inputs/capped_consumption_revisions/RESULT.md)
+
 ### Tropical cyclone forecast revisions with held-out model families
 
 On **1,378 pairs from 28 later storms**, a retrospective NHC early-guidance comparison gives **0.67209** nats per pair with audit errors masked and **0.66954** with errors visible. The gain **0.00254 [−0.00964, +0.01517]** misses the registered threshold. Swapping matched histories moves probability forecasts by **3.55 percentage points** on average. Earlier operational advisory centers supply history features, and later best tracks supply the targets. [Forecast cases, scope, reproducibility and Lean](../../scripts/replay_inputs/nhc_track_revision_trust/RESULT.md)
