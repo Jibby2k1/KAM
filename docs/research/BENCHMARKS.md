@@ -73,6 +73,10 @@ On **409,600 raw PG-19 targets from 100 books**, the grouped and flat caches giv
 
 Across **167 held NEWS-COPY panels**, adding an alternate OCR version of a distractor gives **0.24800** nats per panel for learned complete-link grouping, **0.29992** for normalized edit similarity, and **0.22608** for the annotated-origin oracle. The learned gain over edit similarity is **0.05192 [0.03456, 0.07048]**. On the matched addition of a genuinely distinct report, learned grouping falsely merges **31/167** panels and raises loss **0.00974 [0.00101, 0.01930]** versus flat, failing the safety gate. Applying the frozen learned cutoff to PAWS-Wiki links **3,734/4,464** non-paraphrases. [Held routing, semantic shift, and Lean group checks](../../scripts/replay_inputs/near_copy_link_safety/RESULT.md)
 
+### Changed values on WikiFactDiff
+
+On **1,763 subject- and relation-held WikiFactDiff changes**, the frozen SiLU surface gate accepts **1,730/1,763** alternate-wording stale copies and falsely groups **145/1,763** actual changes. It fails the 1% false-merge limit. Supplied origin and typed value keep all changes distinct and make the controlled read exactly invariant in **5,289** stale-copy interventions. Loss on alternate-wording copies is **0.51083** nats for typed grouping, **0.55535** for SiLU and **0.69315** with no grouping. The old and new values come from package annotations. Copy variants and read weights are controlled. [Frozen protocol, held scores, figure and Lean proofs](../../scripts/replay_inputs/wikifactdiff_payload_veto/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

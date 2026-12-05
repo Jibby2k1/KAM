@@ -1,0 +1,662 @@
+{
+  "cutoffs": {
+    "edit": 1.0,
+    "logistic": 0.9178892515442159,
+    "silu": 0.240932043604993
+  },
+  "decisions": {
+    "edit": false,
+    "logistic": false,
+    "silu": false,
+    "typed": true
+  },
+  "dev_pairs": {
+    "edit": {
+      "exact": 1330
+    },
+    "logistic": {
+      "alternate": 1330,
+      "change": 7,
+      "format": 1330
+    },
+    "silu": {
+      "alternate": 1174,
+      "change": 13,
+      "exact": 1330,
+      "format": 1330
+    }
+  },
+  "fit": {
+    "logistic": {
+      "converged": true,
+      "iterations": 45,
+      "loss": 0.39878162162399644,
+      "parameters": 6,
+      "seed": 0
+    },
+    "silu": [
+      {
+        "converged": true,
+        "iterations": 265,
+        "loss": 0.01943389203238137,
+        "parameters": 57,
+        "seed": 13
+      },
+      {
+        "converged": true,
+        "iterations": 272,
+        "loss": 0.019434951061324646,
+        "parameters": 57,
+        "seed": 37
+      },
+      {
+        "converged": true,
+        "iterations": 143,
+        "loss": 0.02014694984874319,
+        "parameters": 57,
+        "seed": 79
+      }
+    ]
+  },
+  "read": {
+    "edit": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.18232155679395456,
+          0.18232155679395456
+        ],
+        "delta_vs_clean_nll": 0.18232155679395456,
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "clean": {
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.18232155679395456,
+          0.18232155679395456
+        ],
+        "delta_vs_clean_nll": 0.18232155679395456,
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      }
+    },
+    "exact": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.18232155679395456,
+          0.18232155679395456
+        ],
+        "delta_vs_clean_nll": 0.18232155679395456,
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "clean": {
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.18232155679395456,
+          0.18232155679395456
+        ],
+        "delta_vs_clean_nll": 0.18232155679395456,
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      }
+    },
+    "flat": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.18232155679395456,
+          0.18232155679395456
+        ],
+        "delta_vs_clean_nll": 0.18232155679395456,
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "clean": {
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.18232155679395456,
+          0.18232155679395456
+        ],
+        "delta_vs_clean_nll": 0.18232155679395456,
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.18232155679395456,
+          0.18232155679395456
+        ],
+        "delta_vs_clean_nll": 0.18232155679395456,
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      }
+    },
+    "latest": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.75,
+        "n": 1763,
+        "nll": 0.28768207245178085
+      },
+      "clean": {
+        "mean_probability": 0.75,
+        "n": 1763,
+        "nll": 0.28768207245178085
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.75,
+        "n": 1763,
+        "nll": 0.28768207245178085
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.75,
+        "n": 1763,
+        "nll": 0.28768207245178085
+      }
+    },
+    "logistic": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.13413485388713897,
+          0.141700931582241
+        ],
+        "delta_vs_clean_nll": 0.13797289788180178,
+        "mean_probability": 0.5225893363584799,
+        "n": 1763,
+        "nll": 0.653555635438219
+      },
+      "clean": {
+        "mean_probability": 0.5973908111174134,
+        "n": 1763,
+        "nll": 0.515582737556417
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.18490247580307367,
+          0.18695754430497605
+        ],
+        "delta_vs_clean_nll": 0.18588649955204817,
+        "mean_probability": 0.4963840045377198,
+        "n": 1763,
+        "nll": 0.7014692371084653
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.005384860119630616,
+          0.009790654762964757
+        ],
+        "delta_vs_clean_nll": 0.007506168651606312,
+        "mean_probability": 0.5941293250141803,
+        "n": 1763,
+        "nll": 0.5230889062080234
+      }
+    },
+    "origin": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.2876820724517811,
+          0.2876820724517811
+        ],
+        "delta_vs_clean_nll": 0.2876820724517811,
+        "mean_probability": 0.37499999999999994,
+        "n": 1763,
+        "nll": 0.9808292530117265
+      },
+      "clean": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.2876820724517811,
+          0.2876820724517811
+        ],
+        "delta_vs_clean_nll": 0.2876820724517811,
+        "mean_probability": 0.37499999999999994,
+        "n": 1763,
+        "nll": 0.9808292530117265
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.2876820724517811,
+          0.2876820724517811
+        ],
+        "delta_vs_clean_nll": 0.2876820724517811,
+        "mean_probability": 0.37499999999999994,
+        "n": 1763,
+        "nll": 0.9808292530117265
+      }
+    },
+    "silu": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.025386309682166625,
+          0.03386727415858562
+        ],
+        "delta_vs_clean_nll": 0.02952579713494863,
+        "mean_probability": 0.5786868973340894,
+        "n": 1763,
+        "nll": 0.555346670892501
+      },
+      "clean": {
+        "mean_probability": 0.5917753828701077,
+        "n": 1763,
+        "nll": 0.5258208737575524
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.019907664684695004,
+          0.027250655756918568
+        ],
+        "delta_vs_clean_nll": 0.023660749010498156,
+        "mean_probability": 0.5814946114577423,
+        "n": 1763,
+        "nll": 0.5494816227680505
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.019907664684695004,
+          0.027250655756918568
+        ],
+        "delta_vs_clean_nll": 0.023660749010498156,
+        "mean_probability": 0.5814946114577423,
+        "n": 1763,
+        "nll": 0.5494816227680505
+      }
+    },
+    "typed": {
+      "alternate": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "clean": {
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "early": {
+        "mean_probability": 0.5,
+        "n": 1763,
+        "nll": 0.6931471805599454
+      },
+      "exact": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      },
+      "format": {
+        "delta_vs_clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_clean_nll": 0.0,
+        "mean_probability": 0.5999999999999999,
+        "n": 1763,
+        "nll": 0.5108256237659905
+      }
+    }
+  },
+  "same_typed_value_distinct_subjects": {
+    "distinct_origin_pairs": 6372,
+    "value_types": 578
+  },
+  "source_sha256": "f570626179f1955b4e3fcbbd2bdf2eb3ecb9ef13c855d92fdeb02fbc9e0dec58",
+  "splits": {
+    "dev": {
+      "count": 1330,
+      "keys_sha256": "d64af962c51f6d2c528189fb9c8bb22c34d02f7f6e54d9b32a2e2f9a90b0b3d6",
+      "panels": {
+        "alternate": 1330,
+        "change": 1330,
+        "exact": 1330,
+        "format": 1330
+      },
+      "relations": {
+        "P1128": 145,
+        "P35": 20,
+        "P3872": 1046,
+        "P8477": 119
+      },
+      "subjects": 1324
+    },
+    "test": {
+      "count": 1763,
+      "keys_sha256": "1a6a4d7ed04c6302324472768101a41e781456a51f9cec1629e34b49d428fb9d",
+      "panels": {
+        "alternate": 1763,
+        "change": 1763,
+        "exact": 1763,
+        "format": 1763
+      },
+      "relations": {
+        "P1087": 1419,
+        "P1113": 59,
+        "P1346": 43,
+        "P2046": 55,
+        "P2295": 47,
+        "P6": 140
+      },
+      "subjects": 1763
+    },
+    "train": {
+      "count": 24290,
+      "keys_sha256": "be3a781d772528af4478a6addb516c0e8d96e9778202c38198eb2b3050483954",
+      "panels": {
+        "alternate": 24290,
+        "change": 24290,
+        "exact": 24290,
+        "format": 24290
+      },
+      "relations": {
+        "P1082": 24102,
+        "P1083": 7,
+        "P1092": 4,
+        "P1098": 1,
+        "P1174": 3,
+        "P1454": 2,
+        "P1539": 41,
+        "P1540": 42,
+        "P1705": 1,
+        "P1971": 2,
+        "P2048": 2,
+        "P2131": 1,
+        "P2139": 50,
+        "P2226": 9,
+        "P2583": 2,
+        "P3156": 1,
+        "P3744": 4,
+        "P4010": 1,
+        "P555": 5,
+        "P564": 5,
+        "P8476": 5
+      },
+      "subjects": 24203
+    }
+  },
+  "test_by_relation": {
+    "P1087": {
+      "edit": {
+        "alternate": 0,
+        "change": 0,
+        "exact": 1419,
+        "format": 0
+      },
+      "logistic": {
+        "alternate": 181,
+        "change": 0,
+        "exact": 0,
+        "format": 1419
+      },
+      "silu": {
+        "alternate": 1413,
+        "change": 0,
+        "exact": 1419,
+        "format": 1419
+      },
+      "typed": {
+        "alternate": 1419,
+        "change": 0,
+        "exact": 1419,
+        "format": 1419
+      }
+    },
+    "P1113": {
+      "edit": {
+        "alternate": 0,
+        "change": 0,
+        "exact": 59,
+        "format": 0
+      },
+      "logistic": {
+        "alternate": 58,
+        "change": 0,
+        "exact": 0,
+        "format": 59
+      },
+      "silu": {
+        "alternate": 59,
+        "change": 0,
+        "exact": 59,
+        "format": 59
+      },
+      "typed": {
+        "alternate": 59,
+        "change": 0,
+        "exact": 59,
+        "format": 59
+      }
+    },
+    "P1346": {
+      "edit": {
+        "alternate": 0,
+        "change": 0,
+        "exact": 43,
+        "format": 0
+      },
+      "logistic": {
+        "alternate": 39,
+        "change": 15,
+        "exact": 0,
+        "format": 43
+      },
+      "silu": {
+        "alternate": 42,
+        "change": 21,
+        "exact": 43,
+        "format": 43
+      },
+      "typed": {
+        "alternate": 43,
+        "change": 0,
+        "exact": 43,
+        "format": 43
+      }
+    },
+    "P2046": {
+      "edit": {
+        "alternate": 0,
+        "change": 0,
+        "exact": 55,
+        "format": 0
+      },
+      "logistic": {
+        "alternate": 53,
+        "change": 2,
+        "exact": 0,
+        "format": 55
+      },
+      "silu": {
+        "alternate": 53,
+        "change": 24,
+        "exact": 55,
+        "format": 55
+      },
+      "typed": {
+        "alternate": 55,
+        "change": 0,
+        "exact": 55,
+        "format": 55
+      }
+    },
+    "P2295": {
+      "edit": {
+        "alternate": 0,
+        "change": 0,
+        "exact": 47,
+        "format": 0
+      },
+      "logistic": {
+        "alternate": 31,
+        "change": 0,
+        "exact": 0,
+        "format": 47
+      },
+      "silu": {
+        "alternate": 38,
+        "change": 0,
+        "exact": 47,
+        "format": 47
+      },
+      "typed": {
+        "alternate": 47,
+        "change": 0,
+        "exact": 47,
+        "format": 47
+      }
+    },
+    "P6": {
+      "edit": {
+        "alternate": 0,
+        "change": 0,
+        "exact": 140,
+        "format": 0
+      },
+      "logistic": {
+        "alternate": 139,
+        "change": 29,
+        "exact": 0,
+        "format": 140
+      },
+      "silu": {
+        "alternate": 125,
+        "change": 100,
+        "exact": 140,
+        "format": 140
+      },
+      "typed": {
+        "alternate": 140,
+        "change": 0,
+        "exact": 140,
+        "format": 140
+      }
+    }
+  },
+  "test_pairs": {
+    "edit": {
+      "alternate": 0,
+      "change": 0,
+      "exact": 1763,
+      "format": 0
+    },
+    "logistic": {
+      "alternate": 501,
+      "change": 46,
+      "exact": 0,
+      "format": 1763
+    },
+    "silu": {
+      "alternate": 1730,
+      "change": 145,
+      "exact": 1763,
+      "format": 1763
+    },
+    "typed": {
+      "alternate": 1763,
+      "change": 0,
+      "exact": 1763,
+      "format": 1763
+    }
+  },
+  "typed_copy_checks": 5289,
+  "typed_copy_invariance": true
+}
