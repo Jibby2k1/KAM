@@ -33,6 +33,7 @@
           <li><a href="#wiki-recurrent-byte">Recurrent state in WikiText</a></li>
           <li><a href="#wiki-auxiliary-cue">Learning to use earlier words</a></li>
           <li><a href="#reliability-filter">Revising a belief</a></li>
+          <li><a href="#hidden-source-trust">Learning which source to trust</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -276,6 +277,14 @@
       <figure>
         <a href="media/reliability-filter-learning.png"><img src="media/reliability-filter-learning.png" width="2254" height="1499" loading="lazy" alt="The product gate learns close to the exact two-state filter, including beyond the training range. Holding a contrary report fixed while changing its reliability reproduces the exact belief update. Removing signed reliability terms eliminates the effect."></a>
         <figcaption>The upper right changes only the reliability of a contrary report. The lower left repeats that edit on 1,024 held histories and follows its effect as further reports arrive. After removing the signed-reliability terms, the two forecasts are identical. Keeping the terms recovers nearly the full response. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/reliability_filter_learning/RESULT.md">Methods, paired uncertainty, CPU replay, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
+    <section id="hidden-source-trust">
+      <h2>Learning which source to trust</h2>
+      <p>Here the model learns from two sources whose reliability is hidden. A verified audit can support or dispute a source’s public badge. On held combinations of revision rate and audit frequency, the signed-product gate reduces excess log loss by <strong>0.00568 [0.00374, 0.00762]</strong> nats per prediction against a GRU with the same parameter count. The advantage is larger on steps where audits dispute the badge.</p>
+      <figure>
+        <a href="media/hidden-source-trust.png"><img src="media/hidden-source-trust.png" width="2254" height="1499" loading="lazy" alt="Across six checkpoints, the signed gate improves next-state prediction and its learned trust approaches the oracle's marginal reliability. A matched audit edit moves its final forecast further than the oracle does, while the GRU responds less."></a>
+        <figcaption>At the last checkpoint, changing one audit moves the signed gate’s forecast 8.19 percentage points toward the same contrary report. The exact oracle moves 4.49 points. Swapping just the selected source’s trust weight transfers the immediate effect at fixed weights. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/RESULT.md">Held results, paired edit, and Lean limits</a></figcaption>
       </figure>
     </section>
     <section id="representations">
