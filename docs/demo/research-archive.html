@@ -92,6 +92,12 @@
         <a href="media/silu-score-geometry.png"><img src="media/silu-score-geometry.png" width="1802" height="1071" loading="lazy" alt="Two opposite queries lie on the key-score tie line before SiLU. After SiLU, both query directions have moved into the region that prefers the positive key, at the same radius."></a>
         <figcaption>The lower plot follows a query of fixed length through a full turn and shows which of two keys scores higher. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SILU_SCORE_GEOMETRY.md">Derivation and Lean verification</a></figcaption>
       </figure>
+      <h3 id="table-dot-bound">How dot attention can use two clues together</h3>
+      <p>One field can narrow a table lookup to two rows with opposite answers. A dot score gives the row matching both fields a higher score. When softmax combines the four signed values, the read margin factors into one term per field. Either field by itself gives a tie.</p>
+      <figure>
+        <a href="media/table-dot-bound.png"><img src="media/table-dot-bound.png" width="1802" height="748" loading="lazy" alt="A heat map and exact function traces show a positive read margin when both match weights are positive, and zero when either is zero."></a>
+        <figcaption>The result assumes that separate query and key coordinates already represent the two fields. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/paired_table_retrieval/THEOREM.md">Derivation and Lean verification</a></figcaption>
+      </figure>
       <div class="archive-cards">
         <article>
           <a href="three-factor-geometry.html#atlas"><img src="media/three-factor-learning.png" width="2100" height="900" loading="lazy" alt="Matched curves for learning a three-factor score"></a>
