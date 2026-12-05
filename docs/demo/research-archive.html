@@ -262,6 +262,12 @@
         <a href="media/wiki-neural-cache-transfer.png"><img src="media/wiki-neural-cache-transfer.png" width="2272" height="920" loading="lazy" alt="Across three training ages, a literal word cache helps all six frozen models, with larger gains at earlier ages. At the final widened-dot checkpoint the transferred count gate matches the recalibrated gate, and rotating the proposed letters raises held loss."></a>
         <figcaption>The gain declines as the underlying models train. The right panel keeps the final model fixed and changes how much it trusts the cache or which letters the cache suggests. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/neural_cache/RESULT.md">All checkpoint comparisons and controls</a></figcaption>
       </figure>
+      <h3 id="wiki-joint-cache">Joint training helps early and the fixed gate catches up</h3>
+      <p>When the predictor and its memory gate train together, the predictor learns faster early on. The effect is visible even if we switch the cache off at evaluation. By the final checkpoint, applying the fixed gate to the ordinarily trained model gives almost the same loss. The test scores every byte on 128 further articles.</p>
+      <figure>
+        <a href="media/wiki-joint-cache-learning.png"><img src="media/wiki-joint-cache-learning.png" width="3091" height="953" loading="lazy" alt="The early gain over a fixed memory gate fades by update 4,096 for dot and both KAM variants. The learned gate trusts the cache much more when a long partial word narrows the choices to one."></a>
+        <figcaption>The right panel shows the weights the model learned to assign to memory. The gate gives essentially zero weight at word starts and reaches 75% when a long partial word leaves a single proposal. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/joint_fit/RESULT.md">All 27 fits, causal controls, and the final decision</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

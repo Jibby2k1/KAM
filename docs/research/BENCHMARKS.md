@@ -47,6 +47,8 @@ On **262,144 ordinary bytes from 128 further WikiText articles**, prefix-calibra
 
 Replaying the same ordinary-byte panel on frozen models, the count-trained gate improves the final six-byte widened dot from **1.78262** to **1.76893 nats/byte**, a mean gain of **0.01370 [0.01338, 0.01401]** across three seeds. Identity KAM and SiLU KAM gain **0.01395** and **0.01381** in the same front. The gate and neural scoring weights are fixed during held evaluation. [Frozen transfer and rotated-memory control](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/neural_cache/RESULT.md)
 
+With joint training on the same 16.78M byte labels and a further 128-component WikiText holdout, widened dot with the real cache reaches **1.76940 nats/byte**, compared with **1.78563** for ordinary training and **1.77093** when the ordinary model is given the fixed count gate. Joint training gives **+0.02829 [0.00853, 0.04806]** of gain against the fixed gate at 64 updates and **+0.00153 [−0.00464, +0.00769]** at the registered final age. [Three score maps, sealed source and full trajectories](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/joint_fit/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

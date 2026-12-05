@@ -19,8 +19,8 @@ copy_pinned() {
     done
 }
 
-mkdir "$stage_root"/{fit,train_source,held_source,cache_reference,state_geometry,ordinary_cache,neural_cache}
-for part in train_source held_source cache_reference state_geometry ordinary_cache neural_cache; do
+mkdir "$stage_root"/{fit,train_source,held_source,cache_reference,state_geometry,ordinary_cache,neural_cache,joint_source,joint_fit}
+for part in train_source held_source cache_reference state_geometry ordinary_cache neural_cache joint_source joint_fit; do
     cp "$study/$part"/{*.py,worker.sbatch,SOURCE.sha256} "$stage_root/$part/"
 done
 cp "$study/held_source/plans.json" "$stage_root/held_source/"
@@ -30,6 +30,8 @@ cp "$study/cache_reference/CACHE_PROTOCOL.md" "$stage_root/cache_reference/"
 cp "$study/state_geometry/PROTOCOL.md" "$stage_root/state_geometry/"
 cp "$study/ordinary_cache/PROTOCOL.md" "$stage_root/ordinary_cache/"
 cp "$study/neural_cache/PROTOCOL.md" "$stage_root/neural_cache/"
+cp "$study/joint_source/PROTOCOL.md" "$stage_root/joint_source/"
+cp "$study/joint_fit/PROTOCOL.md" "$stage_root/joint_fit/"
 cp "$study"/{fit_aux.py,worker.sbatch,SOURCE.sha256,FIT_PROTOCOL.md} "$stage_root/fit/"
 git -C "$repository" archive "$build_commit" kam | tar -xf - -C "$stage_root/fit"
 copy_pinned "$prior" "$stage_root/fit" byte_model.py cue_score.py driver.py
@@ -41,8 +43,10 @@ done
 copy_pinned "$prior" "$stage_root/cache_reference" count_model.py
 copy_pinned "$prior" "$stage_root/ordinary_cache" count_model.py
 cp "$study/held_source/"{plans.json,qualify.py} "$stage_root/ordinary_cache/"
+cp "$study/held_source/plans.json" "$stage_root/joint_source/"
+copy_pinned "$source" "$stage_root/joint_source" SOURCE_LOCK_E243.json
 cp "$study/cache_reference/cache_ref.py" "$stage_root/ordinary_cache/"
 
-for part in fit train_source held_source cache_reference state_geometry ordinary_cache neural_cache; do
+for part in fit train_source held_source cache_reference state_geometry ordinary_cache neural_cache joint_source joint_fit; do
     (cd "$stage_root/$part" && shasum -a 256 -c SOURCE.sha256)
 done
