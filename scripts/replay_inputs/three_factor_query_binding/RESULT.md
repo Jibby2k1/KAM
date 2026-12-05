@@ -29,7 +29,7 @@ These are connected components on a sampled three-coordinate slice with the othe
 
 ## Replay
 
-The two independent CPU fits commit the same checkpoint ledger and the same held and geometry bytes. Run the earlier [fixture](fixture.py), then the fit and held commands below in a fresh protected directory. None of the source families or results depends on a live HiPerGator session.
+The two independent CPU fits commit the same checkpoint ledger and the same held and geometry bytes. The published ledger was constructed with PyTorch 2.10.0. The replay uses NumPy 2.x for its learning-curve integral. An independent PyTorch 2.15.0 and NumPy 2.5.5 replay has a different ledger hash, with identical paired strict-area differences and paired NLL-area differences within 0.000001 nats. Run the earlier [fixture](fixture.py), then the fit and held commands below in a fresh protected directory. None of the source families or results depends on a live HiPerGator session.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
