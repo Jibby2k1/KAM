@@ -124,9 +124,18 @@
         <figcaption>The score map uses the final checkpoint for each head and aligns answers by candidate identity. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/natural_e5_three_factor_binding/RESULT.md">Read the experiment and neighborhood analysis</a></figcaption>
       </figure>
     </section>
+    <section id="factored-english">
+      <h2>What if the reader learns the role and the rule separately?</h2>
+      <p>The request names a role. The note assigns that role to one article. The final instruction says whether to keep the matched article or switch. The middle panel shows the reader’s two scores. When the scores have the same sign, their product selects the first article. Each arrow shows how an average article score changed during training.</p>
+      <figure>
+        <a href="media/factored-english-binding.png"><img src="media/factored-english-binding.png" width="2100" height="900" loading="lazy" alt="Learning curves reach 100 percent with assignment-span labels and 81 percent with endpoint labels. Training drives article scores away from the zero axes in the middle panel. Reversing the order of role statements drops both readers to zero complete-family accuracy."></a>
+        <figcaption>Eight matched training runs on 512 held HotpotQA article pairs. <a href="media/factored-english-binding.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/factored_english_binding/RESULT.md">Read the methods, controls and Lean proofs</a></figcaption>
+      </figure>
+      <p>Training on assignment spans brought the reader from 81.49% with article labels alone to 100% across all eight variants of each held pair. On rewritten notes, keeping the same order gave 58.59%. Swapping the two role statements without changing either assignment gave 0%. The reader uses visible article names and depends on the order of the role words. The curves show what it learned within that controlled setup.</p>
+    </section>
   </main>
   <aside class="on-page" aria-label="On this page"><nav><strong>On this page</strong>
-    <a href="#atlas">Factor-space slices</a><a href="#regions">Connected regions</a><a href="#weights">Hidden directions</a><a href="#experiment-result">Matched experiment</a><a href="#english-geometry">English-text geometry</a>
+    <a href="#atlas">Factor-space slices</a><a href="#regions">Connected regions</a><a href="#weights">Hidden directions</a><a href="#experiment-result">Matched experiment</a><a href="#english-geometry">English-text geometry</a><a href="#factored-english">Separate role and rule</a>
   </nav></aside>
 </div>
 </body>
