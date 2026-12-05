@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visualize the data, learned retrieval scores, and hidden directions in a matched three-factor experiment.">
+  <title>Inside a learned retrieval score · Kernel Adaptive Memory</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="three-factor-geometry.css">
+  <script src="labs.js" defer></script>
+  <script src="three-factor-geometry.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the experiment</a>
+<div class="book atlas-book">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-heading">
+      <div><a class="brand" href="./">Kernel Adaptive Memory</a><p>Raul Valle</p></div>
+      <button id="course-menu" type="button" aria-controls="course-navigation" aria-expanded="false" hidden>Contents</button>
+    </div>
+    <div id="course-navigation">
+      <nav aria-label="Course">
+        <ol>
+          <li><a href="./">Start here</a></li>
+          <li><a href="radial.html">Learning a distance</a></li>
+          <li><a href="retrieval-geometry.html">Learning the geometry of retrieval</a></li>
+          <li><a href="results.html">KAM results in plain English</a></li>
+          <li><a href="three-factor-geometry.html" aria-current="page">Inside a learned retrieval score</a></li>
+        </ol>
+      </nav>
+      <label class="theme">Theme
+        <select id="theme">
+          <option value="auto">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header>
+      <h1>Inside a learned retrieval score</h1>
+      <p class="lead">The correct candidate depends on the signs of three factors, multiplied together. Watch how a score head learns to separate those cases, then inspect the directions it uses.</p>
+    </header>
+    <section id="atlas" aria-labelledby="atlas-title">
+      <h2 id="atlas-title">Slice through factor space</h2>
+      <p id="atlas-status" role="status">Loading saved checkpoints.</p>
+      <div id="atlas-controls" class="atlas-controls" hidden>
+        <label>Factor placement
+          <select id="factor-placement">
+            <option value="colocated">All three factors in query</option>
+            <option value="split">Third factor in key</option>
+          </select>
+        </label>
+        <label>Score head
+          <select id="factor-head">
+            <option value="affine">Affine</option>
+            <option value="silu">Ordinary SiLU</option>
+            <option value="shifted_odd" selected>SiLU with odd correction</option>
+            <option value="cubic">SiLU with cubic control</option>
+          </select>
+        </label>
+        <label>Training updates <output id="factor-age-text" for="factor-age">512</output>
+          <input id="factor-age" type="range" min="0" max="5" value="5" step="1">
+        </label>
+        <label>Third factor <output id="factor-slice-text" for="factor-slice">1.35</output>
+          <input id="factor-slice" type="range" min="0" max="8" value="7" step="1">
+        </label>
+        <button id="factor-play" type="button">Play training</button>
+      </div>
+      <div class="atlas-plots">
+        <figure>
+          <figcaption>Data · correct candidate</figcaption>
+          <canvas id="factor-truth" width="600" height="585" role="img" aria-label="Generated correct-candidate regions">The sign of the product of the three factors gives the correct candidate.</canvas>
+        </figure>
+        <figure>
+          <figcaption>Model · learned score</figcaption>
+          <canvas id="factor-score" width="600" height="585" role="img" aria-label="Learned score on the same factor grid">The model’s candidate score is shown over the same grid.</canvas>
+        </figure>
+      </div>
+      <p class="atlas-key"><span class="atlas-positive">Candidate +</span><span class="atlas-negative">Candidate −</span><span class="atlas-neutral">Tie or near zero</span></p>
+      <p>These panels use two factor axes and the same value of the third. The model slice comes from the first paired seed, 731571, with the nuisance coordinates set to zero. Color strength scales with that field’s RMS. The score scale below shows its magnitude before this normalization.</p>
+      <noscript><p>The static figure below gives the matched learning curves. Enable JavaScript to change checkpoints and slices.</p></noscript>
+    </section>
+    <section id="regions">
+      <h2>Which regions stay separate?</h2>
+      <p>The reference has four separate regions for each candidate sign in the full three-dimensional cube. We check whether the model chooses the correct sign at the center of each region and whether those centers belong to separate connected components.</p>
+      <label class="atlas-threshold">Score threshold
+        <select id="factor-cut">
+          <option value="0.0">Strict sign</option>
+          <option value="0.05">0.05 of score RMS</option>
+          <option value="0.2">0.20 of score RMS</option>
+        </select>
+      </label>
+      <p id="factor-connectivity" class="callout" aria-live="polite">Connectivity is measured on a 33 × 33 × 33 grid with face neighbors.</p>
+      <p>A center can be missing, or two centers for the same candidate can connect through a bridge. These counts use the entire sampled cube. A single slice can make separate regions look joined or hide a bridge elsewhere.</p>
+    </section>
+    <section id="weights">
+      <h2>Which directions do the hidden units use?</h2>
+      <p>Each row is one learned inward weight vector. The first three columns are its signed direction cosines with the data axes. The fourth is the fraction of the vector’s length in the other nine directions. Rows with larger contributions to the score come first.</p>
+      <table class="score-table atlas-table">
+        <caption id="factor-weight-caption">Saved hidden directions</caption>
+        <thead><tr><th scope="col">Unit</th><th scope="col">Factor 1</th><th scope="col">Factor 2</th><th scope="col">Factor 3</th><th scope="col">Other</th><th scope="col">Unit score RMS</th></tr></thead>
+        <tbody id="factor-weights"></tbody>
+      </table>
+    </section>
+    <section id="experiment-result">
+      <h2>What changes when the factors move?</h2>
+      <p>With all three factors in the query, subtracting the score at the reflected input leaves only the odd part. Ordinary one-layer, bias-free SiLU has a linear odd part, so it misses the required three-factor pattern. The added odd feature lets the trained head bend that reflected score. With the third factor in the key, the query already needs only a two-factor interaction.</p>
+      <figure>
+        <a href="media/three-factor-learning.png"><img src="media/three-factor-learning.png" width="2100" height="900" loading="lazy" alt="Matched curves show retrieval acquisition with three factors in the query and with one factor in the key. A third panel shows the effect of removing or isolating the odd addition."></a>
+        <figcaption>Eight paired fits on unseen combinations of factor magnitudes. <a href="media/three-factor-learning.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/three_factor_query_binding/RESULT.md">Methods, measured connectivity and Lean proofs</a></figcaption>
+      </figure>
+    </section>
+  </main>
+  <aside class="on-page" aria-label="On this page"><nav><strong>On this page</strong>
+    <a href="#atlas">Factor-space slices</a><a href="#regions">Connected regions</a><a href="#weights">Hidden directions</a><a href="#experiment-result">Matched experiment</a>
+  </nav></aside>
+</div>
+</body>
+</html>
