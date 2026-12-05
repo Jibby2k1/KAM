@@ -10,4 +10,4 @@ The causal cache scores the same targets with a validation-selected mixture of s
 
 [Mathematical scope and Lean](MATHEMATICS.md)
 
-For stage reconstruction, run `bash assemble_stage.sh /path/to/new-stage`. It assembles the exact source helpers from the pinned repository tree and checks the six staged manifests. Original workers record the HPG environments and sealed inputs. Reproducing the exported figures or statistical verification needs only the aggregate receipts.
+For stage reconstruction, run `bash assemble_stage.sh /path/to/new-stage`. It assembles the exact source helpers from the pinned repository tree and checks the seven staged manifests. Original workers record the HPG environments and sealed inputs. Reproducing the exported figures or statistical verification needs only the aggregate receipts.

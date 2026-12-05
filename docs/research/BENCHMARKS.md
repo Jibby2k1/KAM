@@ -45,6 +45,8 @@ In a frozen replay on the same cohort, the GRU’s relative state displacement f
 
 On **262,144 ordinary bytes from 128 further WikiText articles**, prefix-calibrated word memory improves five-byte counts from **1.35876** to **1.35303 nats/byte**, a gain of **0.00573 [0.00466, 0.00683]**. Rotating the proposed letters with gate weights fixed gives **1.37317**. This is a separate calibrated count-reference experiment. [Matched all-byte results and Lean bounds](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/ordinary_cache/RESULT.md)
 
+Replaying the same ordinary-byte panel on frozen models, the count-trained gate improves the final six-byte widened dot from **1.78262** to **1.76893 nats/byte**, a mean gain of **0.01370 [0.01338, 0.01401]** across three seeds. Identity KAM and SiLU KAM gain **0.01395** and **0.01381** in the same front. The gate and neural scoring weights are fixed during held evaluation. [Frozen transfer and rotated-memory control](../../scripts/replay_inputs/wiki_auxiliary_cue_learning/neural_cache/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

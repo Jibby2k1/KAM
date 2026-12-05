@@ -256,6 +256,12 @@
         <a href="media/wiki-ordinary-cache.png"><img src="media/wiki-ordinary-cache.png" width="2281" height="908" loading="lazy" alt="A prefix-calibrated word cache reduces next-byte loss on two test sets. A cache with rotated proposals increases loss. The largest benefit comes from the four and a half percent of fresh targets with the correct byte in cache."></a>
         <figcaption>A gain on rare useful suggestions pays for a smaller loss when the cache misses. All bytes count in the score. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/ordinary_cache/RESULT.md">All-byte result, source split and Lean bounds</a></figcaption>
       </figure>
+      <h3 id="wiki-neural-cache">The same gate helps dot and KAM</h3>
+      <p>The gate learned on the count model transfers directly to the final neural models. The widened-dot model improves by 0.01370 nats per byte on the same ordinary-text panel. Identity KAM and SiLU KAM show similar gains. All neural weights stay frozen.</p>
+      <figure>
+        <a href="media/wiki-neural-cache-transfer.png"><img src="media/wiki-neural-cache-transfer.png" width="2272" height="920" loading="lazy" alt="Across three training ages, a literal word cache helps all six frozen models, with larger gains at earlier ages. At the final widened-dot checkpoint the transferred count gate matches the recalibrated gate, and rotating the proposed letters raises held loss."></a>
+        <figcaption>The gain declines as the underlying models train. The right panel keeps the final model fixed and changes how much it trusts the cache or which letters the cache suggests. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/neural_cache/RESULT.md">All checkpoint comparisons and controls</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

@@ -28,7 +28,7 @@ The word cache mixes five-byte counts with literal older words recovered from th
 
 The measured change is a shift toward older literal cues during the observed training schedule. Calling that shift better pretraining would require held ordinary loss to improve as well. The decisive architectural comparison is whether a carried state or a separately addressable write supplies the useful information under matched objectives. The swap at the target tests one of those paths. [Loss decomposition and Lean proofs](MATHEMATICS.md) · [Full-state traces and a source-versus-later replay](state_geometry/RESULT.md)
 
-On an unselected, disjoint group of ordinary articles, a prefix-calibrated version of the same cache lowered full-byte loss against the count baseline. [Ordinary-byte result and proof](ordinary_cache/RESULT.md)
+On an unselected, disjoint group of ordinary articles, a prefix-calibrated version of the same cache lowered full-byte loss against the count baseline. [Ordinary-byte result and proof](ordinary_cache/RESULT.md) · [Transfer to frozen dot and KAM models](neural_cache/RESULT.md)
 
 ## Verification and reproduction
 
