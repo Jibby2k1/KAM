@@ -334,6 +334,12 @@
         <a href="media/shock-only-cap-calibration.png"><img src="media/shock-only-cap-calibration.png" width="2380" height="1462" loading="lazy" alt="Calibration and training curves for five models on shock and ordinary revisions. The shock-only gate falls behind always-adaptive on shock log loss. On ordinary revisions it stays near the uncapped gate."></a>
         <figcaption>The decision cutoff was selected on development and the shock evaluation slice uses a separate size threshold fixed from training. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/shock_only_business_revisions/RESULT.md">Cutoff selection, uncertainty, and readout interventions</a></figcaption>
       </figure>
+      <h3 id="soft-federal-cap">Does a soft gate improve on the hard cutoff?</h3>
+      <p>On federal-spending forecast revisions, development chose the same revision-size anchor for the soft and hard gates. On held shocks, they score <strong>0.68236</strong> and <strong>0.68056</strong> nats per pair, respectively. The soft gate assigns an average 89% weight to the capped update on shocks and 13% on ordinary revisions.</p>
+      <figure>
+        <a href="media/soft-cap-calibration.png"><img src="media/soft-cap-calibration.png" width="2380" height="1462" loading="lazy" alt="Six models are compared across five training checkpoints. The soft and hard gates finish close in shock log loss. On ordinary revisions, every arm becomes overconfident and the soft gate assigns little weight to clipping."></a>
+        <figcaption>The figures separate held shock and ordinary revisions. The paired gain over the hard gate spans zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/soft_cap_federal_revisions/RESULT.md">Selection, paired intervals, and frozen blend interventions</a></figcaption>
+      </figure>
       <h3 id="nhc-track-revision-trust">Which revised hurricane track forecast should we trust?</h3>
       <p>Two storm models can revise their predicted position for the same future time. On <strong>1,378 forecast pairs from 28 held storms</strong>, adding each model’s earlier errors gains <strong>0.00254 [−0.00964, +0.01517]</strong> nats per pair in a calibrated historical reference. Swapping equally available histories moves the forecast by 3.55 percentage points on average.</p>
       <figure>

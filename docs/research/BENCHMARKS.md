@@ -39,6 +39,10 @@ On **545 shock pairs from 16 held quarters**, the adaptive signed gate reaches *
 
 Development selects the 95th-percentile cutoff, **13.12–14.11** annualized growth points across folds. On **397 shock pairs**, the conditional cap scores **0.60741** nats per pair, versus **0.57737** always-adaptive, **0.57688** fixed-cap, **0.58240** GRU, and **0.70872** uncapped. The gate fails to retain always-adaptive shock performance **−0.03003 [−0.16824, +0.07916]**. It meets the ordinary-revision preservation criterion against uncapped with a gain of **0.00073 [−0.00522, +0.00698]**. The gate clips 43% of the held shock pairs and zero ordinary pairs. [Development seal, matched results and calibration](../../scripts/replay_inputs/shock_only_business_revisions/RESULT.md)
 
+### Soft versus hard gating on fresh federal-spending revisions
+
+On **490 shock pairs across 23 held quarters**, the dev-tuned soft gate scores **0.68236** nats per pair, versus **0.68056** hard, **0.68955** always-adaptive, **0.69632** fixed-cap, **0.80446** uncapped, and **0.72940** GRU. The soft-minus-hard loss advantage is **−0.00180 [−0.01779, +0.01322]** and the gain against always-adaptive is **+0.00719 [−0.00997, +0.02844]**. Both miss the prespecified improvement criterion. On ordinary revisions the soft gate scores **0.71388** versus **0.70977** uncapped and misses the preservation criterion. [Development selection, matched controls and calibration](../../scripts/replay_inputs/soft_cap_federal_revisions/RESULT.md)
+
 ### Tropical cyclone forecast revisions with held-out model families
 
 On **1,378 pairs from 28 later storms**, a retrospective NHC early-guidance comparison gives **0.67209** nats per pair with audit errors masked and **0.66954** with errors visible. The gain **0.00254 [−0.00964, +0.01517]** misses the registered threshold. Swapping matched histories moves probability forecasts by **3.55 percentage points** on average. Earlier operational advisory centers supply history features, and later best tracks supply the targets. [Forecast cases, scope, reproducibility and Lean](../../scripts/replay_inputs/nhc_track_revision_trust/RESULT.md)
