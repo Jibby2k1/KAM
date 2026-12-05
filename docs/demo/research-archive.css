@@ -23,3 +23,14 @@
 .state-panels figure { margin: 0; }
 .state-panels canvas { background: #f5f8fa; }
 #pretraining-state[hidden] { display: none; }
+
+.routing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.1rem;
+}
+.routing-controls label { display: grid; gap: .25rem; }
+.routing-table { min-width: 0; overflow-x: auto; }
+.routing-table td {
+  background: color-mix(in srgb, #318f80 var(--attention, 0%), var(--panel));
+}

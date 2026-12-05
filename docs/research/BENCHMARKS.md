@@ -25,6 +25,8 @@ With a typed record parser and address supervision, additive dot, SiLU, and prod
 
 With the same typed parser and only answer loss, **12.5% uniform-label anchors** and **100% independent training labels** both recover **100%** correct first-row and paired-answer behavior on the held four- and nine-record panels in all nine score-by-seed fits. A **12.5% independent replacement** recovers exact lookup in **five of nine** fits. [Matched payload distributions, trajectory, and signed reader diagnosis](../../scripts/replay_inputs/label_distribution_retrieval/RESULT.md)
 
+Across **54 raw-token lookup fits** with the same payload intervention, held 64-token checkerboard accuracy stays at **49.67–50.30%** per world. Position-supervised heads put **99.5–99.8%** of final-layer attention on the four value tokens by update 64 and select the correct one about **25%** of the time. With independent labels, forcing the correct value read yields **100%** paired accuracy versus **33.30%** for the matched wrong read. [Matched results, head maps and Lean check](../../scripts/replay_inputs/raw_label_support/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

@@ -10,6 +10,7 @@
   <script src="labs.js" defer></script>
   <script src="pretraining-state.js" defer></script>
   <script src="record-affinity.js" defer></script>
+  <script src="raw-label-routing.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -26,6 +27,7 @@
           <li><a href="radial.html">Learning a distance</a></li>
           <li><a href="research-archive.html" aria-current="page">Research archive</a></li>
           <li><a href="#pretraining">Pretraining trajectories</a></li>
+          <li><a href="#raw-label-support">Finding the right record</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -142,6 +144,56 @@
         <a href="media/label-recovery.png"><img src="media/label-recovery.png" width="1938" height="1275" loading="lazy" alt="Fresh training finds the correct row sooner, but models retaining shortcut-trained weights eventually reach exact retrieval."></a>
         <figcaption>Each condition uses the same new data. The comparisons isolate which learned weights are retained. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/label_distribution_retrieval/RECOVERY_RESULT.md">Recovery results, resets and checkpoints</a></figcaption>
       </figure>
+    </section>
+    <section id="raw-label-support">
+      <h2>The model learns what a value looks like</h2>
+      <p>Four records appear inside a stream of raw tokens. Each has two fields and a value. Across 54 fits, we changed the values used in training and sometimes told the model where the correct value was. By update 64, supervised final-layer heads put more than 99% of their attention on the four value tokens. They still picked the matching value only one time in four.</p>
+      <p>The model could read the right answer when we supplied the correct attention target. That intervention moved accuracy from about 50% to 100% in the independent-label fits. The test separates finding a record from interpreting its value. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/raw_label_support/RESULT.md">Three-seed results, code and proof</a></p>
+      <figure>
+        <a href="media/raw-label-learning.png"><img src="media/raw-label-learning.png" width="2109" height="1461" loading="lazy" alt="Dot attention quickly reaches chance among four slots. Answer accuracy stays close to 50% on balanced tables. Forcing the gold read reaches 100% on balanced and unbalanced tables."></a>
+        <figcaption>On the unbalanced test, the model reaches the same 80% accuracy as a rule that always predicts the table majority.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/raw-label-routing.png"><img src="media/raw-label-routing.png" width="2295" height="1258" loading="lazy" alt="Five checkpoints show attention on physical slots and head-by-head attention on token roles. Later layers shift attention to value tokens without favoring the token matching both fields."></a>
+        <figcaption>We moved every record through all four slots. If attention followed the matching record, the upper grids would develop a dark diagonal.</figcaption>
+      </figure>
+      <div id="raw-routing" class="lab" hidden>
+        <h3>Explore the attention maps</h3>
+        <div class="routing-controls">
+          <label>Model <select name="arm">
+            <option value="dot">Widened dot</option><option value="kam">Identity KAM</option><option value="live_qk">SiLU Q/K KAM</option>
+          </select></label>
+          <label>Training labels <select name="labels">
+            <option value="historical">Historical</option><option value="anchor">Uniform anchors</option><option value="iid_full" selected>Independent</option>
+          </select></label>
+          <label>Loss <select name="loss">
+            <option value="answer">Answer only</option><option value="pointer" selected>Answer and position</option>
+          </select></label>
+          <label>Fit <select name="seed">
+            <option value="mean">Three-seed mean</option><option value="881431">Seed 881431</option><option value="881449">Seed 881449</option><option value="881461">Seed 881461</option>
+          </select></label>
+        </div>
+        <label class="control">Updates <output>64</output>
+          <input name="age" type="range" min="0" max="4" value="1" step="1">
+        </label>
+        <p role="status"></p>
+        <div class="state-panels">
+          <div class="routing-table">
+            <table id="raw-slot-grid" class="score-table">
+              <caption>Final-layer attention among value tokens. Rows give the matching slot. Columns give the attended slot.</caption>
+              <thead><tr><th scope="col">Match</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="routing-table">
+            <table id="raw-role-grid" class="score-table">
+              <caption>Full attention by layer and head. Column labels describe which query fields match the record.</caption>
+              <thead><tr><th scope="col">Head</th><th scope="col">Both</th><th scope="col">1 only</th><th scope="col">2 only</th><th scope="col">Neither</th><th scope="col">Other tokens</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>
