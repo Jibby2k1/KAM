@@ -1,0 +1,7 @@
+# The first common BF16 weight dose passes every physical check
+
+The independent CPU calibration admitted all **36** signed weight matrices at the first registered Frobenius radius, **0.05**. It matches three candidate directions, both signs, and all six seed–route combinations. Actual issued norms range from **0.05000656 to 0.05001647**. Cosines to the corresponding ideal FP64 directions range from **0.9997447 to 0.9997556**. The largest difference between the signed protected and sham projections on the present training gradient is **0.0001074** per nominal unit dose, below the fixed **0.02** tolerance. [Registered physical gates](PROSPECT.md) · [Exact safe aggregate](physics-54273233.safe.json)
+
+HiPerGator CPU job **54273233** completed in **19s**. It verified all six native construction receipts, archived up-weight fingerprints, and corresponding owner-private direction tape digests. The safe aggregate SHA-256 is **644f9c5ee94f28d8f6ba810d17812b2352b10db1e0e1539978a584b771fcc096**. The issued native weight tape SHA-256 is **e0ff94b28ef386fcd44aeed39c79026bbf4ae8b51c57c543211a4f54ca4f646d**. The 36 matrices remain in owner custody. No source example, reader forward, or answer score enters the radius selection.
+
+The next stage verifies exact native use of those words on the separate engineering role, then evaluates the fixed intervention on 24 new articles. [Frozen evaluation decision](EVALUATION_PROSPECT.md)
