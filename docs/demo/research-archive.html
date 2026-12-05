@@ -322,6 +322,12 @@
         <a href="media/capped-consumption-calibration.png"><img src="media/capped-consumption-calibration.png" width="2231" height="1478" loading="lazy" alt="Over five checkpoints, loss rises most for the uncapped signed gate. All models become overconfident on large revisions. The capped trajectory stays close to the matched GRU."></a>
         <figcaption>The large-revision slice contains 1,051 forecast pairs across 25 held quarters. Average confidence when wrong closely tracks the matched GRU by the final checkpoint. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/capped_consumption_revisions/RESULT.md">Paired intervals, source split and training protocol</a></figcaption>
       </figure>
+      <h3 id="adaptive-residential-cap">Can volatility and disagreement set the cap?</h3>
+      <p>On fresh residential investment forecasts, the adaptive cap scores <strong>0.66192</strong> nats per pair on shock revisions. It clears the comparison with the GRU. The gain over the fixed cap is small and uncertain, and the uncapped model has the lowest ordinary-revision loss.</p>
+      <figure>
+        <a href="media/adaptive-cap-calibration.png"><img src="media/adaptive-cap-calibration.png" width="2380" height="1462" loading="lazy" alt="Loss and calibration across five checkpoints for four models on shock and ordinary residential investment revisions. Both caps reduce the shock calibration gap, while all four models become overconfident on ordinary revisions."></a>
+        <figcaption>Shock revisions meet a size cutoff set on the training quarters. The calibration gap is mean top-choice confidence minus accuracy. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/adaptive_residential_revisions/RESULT.md">Paired comparisons, input timing and replay</a></figcaption>
+      </figure>
       <h3 id="nhc-track-revision-trust">Which revised hurricane track forecast should we trust?</h3>
       <p>Two storm models can revise their predicted position for the same future time. On <strong>1,378 forecast pairs from 28 held storms</strong>, adding each model’s earlier errors gains <strong>0.00254 [−0.00964, +0.01517]</strong> nats per pair in a calibrated historical reference. Swapping equally available histories moves the forecast by 3.55 percentage points on average.</p>
       <figure>
