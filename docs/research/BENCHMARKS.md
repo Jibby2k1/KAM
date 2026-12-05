@@ -43,6 +43,10 @@ Development selects the 95th-percentile cutoff, **13.12–14.11** annualized gro
 
 On **490 shock pairs across 23 held quarters**, the dev-tuned soft gate scores **0.68236** nats per pair, versus **0.68056** hard, **0.68955** always-adaptive, **0.69632** fixed-cap, **0.80446** uncapped, and **0.72940** GRU. The soft-minus-hard loss advantage is **−0.00180 [−0.01779, +0.01322]** and the gain against always-adaptive is **+0.00719 [−0.00997, +0.02844]**. Both miss the prespecified improvement criterion. On ordinary revisions the soft gate scores **0.71388** versus **0.70977** uncapped and misses the preservation criterion. [Development selection, matched controls and calibration](../../scripts/replay_inputs/soft_cap_federal_revisions/RESULT.md)
 
+### Learned blend on fresh state and local spending revisions
+
+On **716 shock pairs from 24 held quarters**, learned blending scores **0.55621** nats per pair versus **0.55308** hard, **0.57138** fixed-form soft and **0.50294** matched GRU. The paired shock gains over hard and fixed-form soft are **−0.00313 [−0.01090, +0.00437]** and **+0.01517 [−0.00539, +0.03976]**. Neither meets the primary criterion. At fixed learned weights, restoring the initial blend changes shock loss by about **0.00014** nats per pair. On ordinary revisions, learned scores **0.78017** versus **0.74207** GRU. [Development controls, coefficient trajectories and calibration plots](../../scripts/replay_inputs/learned_blend_local_revisions/RESULT.md)
+
 ### Tropical cyclone forecast revisions with held-out model families
 
 On **1,378 pairs from 28 later storms**, a retrospective NHC early-guidance comparison gives **0.67209** nats per pair with audit errors masked and **0.66954** with errors visible. The gain **0.00254 [−0.00964, +0.01517]** misses the registered threshold. Swapping matched histories moves probability forecasts by **3.55 percentage points** on average. Earlier operational advisory centers supply history features, and later best tracks supply the targets. [Forecast cases, scope, reproducibility and Lean](../../scripts/replay_inputs/nhc_track_revision_trust/RESULT.md)

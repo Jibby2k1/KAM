@@ -340,6 +340,16 @@
         <a href="media/soft-cap-calibration.png"><img src="media/soft-cap-calibration.png" width="2380" height="1462" loading="lazy" alt="Six models are compared across five training checkpoints. The soft and hard gates finish close in shock log loss. On ordinary revisions, every arm becomes overconfident and the soft gate assigns little weight to clipping."></a>
         <figcaption>The figures separate held shock and ordinary revisions. The paired gain over the hard gate spans zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/soft_cap_federal_revisions/RESULT.md">Selection, paired intervals, and frozen blend interventions</a></figcaption>
       </figure>
+      <h3 id="learned-blend-local-revisions">What changes when the blend is learned?</h3>
+      <p>On state and local spending forecasts, the learned blend scores <strong>0.55621</strong> nats per pair on held shocks, compared with <strong>0.55308</strong> for hard routing, <strong>0.57138</strong> for the fixed-form soft gate, and <strong>0.50294</strong> for the matched GRU. The learned gate’s shock weight on the capped update falls from about 90% to 88% during training.</p>
+      <figure>
+        <a href="media/learned-blend-calibration.png"><img src="media/learned-blend-calibration.png" width="2380" height="1462" loading="lazy" alt="Loss and calibration traces for seven readers. The GRU finishes with the lowest log loss on shock and ordinary revisions."></a>
+        <figcaption>The learned blend’s shock calibration gap finishes near zero. The ordinary calibration gap grows as training progresses. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_blend_local_revisions/RESULT.md">Matched comparison and paired uncertainty</a></figcaption>
+      </figure>
+      <figure>
+        <a href="media/learned-blend-routing.png"><img src="media/learned-blend-routing.png" width="2082" height="813" loading="lazy" alt="Learned capped weights stay near their initial values. The revision-size and volatility slopes show the largest changes."></a>
+        <figcaption>Dotted lines give the development-selected fixed-form soft reference. Restoring the starting rule at trained weights changes shock loss by about 0.00014 nats per pair.</figcaption>
+      </figure>
       <h3 id="nhc-track-revision-trust">Which revised hurricane track forecast should we trust?</h3>
       <p>Two storm models can revise their predicted position for the same future time. On <strong>1,378 forecast pairs from 28 held storms</strong>, adding each model’s earlier errors gains <strong>0.00254 [−0.00964, +0.01517]</strong> nats per pair in a calibrated historical reference. Swapping equally available histories moves the forecast by 3.55 percentage points on average.</p>
       <figure>
