@@ -17,12 +17,12 @@ def plot(report,out):
     fig.subplots_adjust(left=.225,right=.96,top=.72,bottom=.20,wspace=.52)
     order=("reserved_components","training_overlap_components","no_rendered_member_components","admitted_components_before_cap")
     shades=(GRAY,GRAY,GRAY,TEAL)
-    count=[report["component_filter"][key] for key in order]
+    count=[report["component_filter"].get(key,0) for key in order]
     pos=np.arange(len(count))
     components.barh(pos,count,color=shades,height=.63)
     components.set_yticks(pos,["Known history","Archived fit overlap","No valid rendering","Available before cap"])
     components.invert_yaxis()
-    components.set_xlim(0,800)
+    components.set_xlim(0,max(800,max(count)*1.14))
     components.set_xlabel("Connected components")
     components.set_title("Why source groups were removed",loc="left",fontweight="bold")
     for i,v in enumerate(count):

@@ -7,3 +7,9 @@ Write only safe aggregate cardinals and exact commitments for the eight roles. K
 ## Verified inventory
 
 Two replays of the thirteen committed archives reproduced the [aggregate](base-pools.safe.json), SHA-256 `727b7213077c9f1452389ca79de3a26aca355e1575a215f617443ea4df6a1a19`. The records authenticate **14,592** base pools over **13,568** distinct query IDs and **656,096** distinct index ordinals. The dense and hybrid arms account for the repeated query IDs. This inventory checks typed ordinal membership and retains no candidate or query IDs in the aggregate. It leaves article-body verification, expansion candidates and ancillary reader pools to their own source joins.
+
+## Exact article-source join
+
+The HPG owner-side pass verified all **656,096** archived article ordinals against the original publisher Parquet and the immutable title/body index. The archived sentence splitter recovered **1,870,348** sentence occurrences. Each of the eight roles has an independent reservation file and digest, with **371,729–1,353,233** keys per role. These projections cover only the base pools described above.
+
+CPU job **54296899** completed in **122 seconds**. The [aggregate](base-projections.safe.json) has SHA-256 `7b2e3754d69cb5719ee75bfb36e6e240de7710b74c119479a3334b1d37a5d516`. The article texts and reservation sets stayed on HPG. [Impact on the native source preflight](../source/PREFLIGHT_RESULT.md#adding-eight-verified-base-pool-roles)
