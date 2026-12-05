@@ -60,6 +60,14 @@
         <p>Each line follows one model as it reads the same sequence. Orange marks the current step. The plots show two dimensions of each model’s state. Apparent crossings in these views can come from projection.</p>
       </div>
     </section>
+    <section id="tinystories-pretraining">
+      <h2>What four small models learned from the same stories</h2>
+      <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
+      <figure>
+        <a href="media/tiny-pretraining-score-maps.png"><img src="media/tiny-pretraining-score-maps.png" width="1980" height="1278" loading="lazy" alt="Four panels compare next-byte loss, activation dimension, similarity to the final state, and the decay of the prefix-swap effect. GRU predicts better and loses sensitivity to the substituted prefix sooner."></a>
+        <figcaption>The top panels show how prediction and activation dimension change over five training checkpoints. The lower right uses a log scale to show how quickly each model stops reacting to the substituted prefix. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md">Paired scores, controls and reproduction</a></figcaption>
+      </figure>
+    </section>
     <section id="representations">
       <h2>What the models represent</h2>
       <h3 id="silu-score-geometry">What SiLU changes in a retrieval score</h3>
