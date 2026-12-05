@@ -17,6 +17,8 @@ With hidden source reliability and audit evidence, the signed-product reader rea
 
 On **3,072 further paired histories** with frozen checkpoints, the gap favors the signed gate by **0.00631 [0.00423, 0.00840]** nats with clean audits and favors the GRU by **0.00743 [0.00315, 0.01172]** with randomized audit signs. The exact oracle knows the audit error rate. [Audit-noise transfer, controls and figure](../../scripts/replay_inputs/hidden_source_reliability/verification_shift/RESULT.md)
 
+The quality-aware re-fits have **498 matched parameters** and condition on the audit error rate. Across the 15% and 30% held error levels, the raw-minus-scaled signed contrast is **−0.00015 [−0.00026, −0.00003]** nats. At chance audit quality, erasing the audits changes forecasts by exactly zero in the scaled arm and by **0.721 percentage points** on average in the raw signed arm. [Audit quality, failure case and invariant](../../scripts/replay_inputs/hidden_source_reliability/quality/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

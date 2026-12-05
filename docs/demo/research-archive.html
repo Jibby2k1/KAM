@@ -292,6 +292,12 @@
         <a href="media/verification-audit-noise.png"><img src="media/verification-audit-noise.png" width="2217" height="929" loading="lazy" alt="Forecast regret rises for the signed gate as audit signs are corrupted. The five-seed paired ranking reverses between clean audits and randomized audits."></a>
         <figcaption>Positive values on the right favor the signed gate. At 50% error the correct filter ignores audit signs, while the frozen signed gate still responds to them. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/verification_shift/RESULT.md">Paired shift, uncertainty, and CPU replay</a></figcaption>
       </figure>
+      <h3 id="known-audit-quality">Can the model learn to ignore bad audits?</h3>
+      <p>We trained again with both clean and noisy audits and gave each reader the audit error rate. Both signed readers keep their advantage over the matched GRU. Scaling the audit features guarantees that chance audits have zero effect. It yields little change in average loss compared with the raw signed reader.</p>
+      <figure>
+        <a href="media/known-audit-quality.png"><img src="media/known-audit-quality.png" width="2226" height="920" loading="lazy" alt="The raw and scaled signed readers have similar learning curves at 15 and 30 percent audit error. Erasing chance audits changes forecasts for the raw signed reader and GRU, but leaves the scaled signed reader unchanged."></a>
+        <figcaption>The two panels distinguish average forecasting accuracy from an exact guarantee about the evidence channel. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/quality/RESULT.md">Matched fits, erasure test, and Lean identity</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

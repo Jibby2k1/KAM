@@ -10,9 +10,11 @@ The signed source gate wins when verification is reliable. Its advantage turns i
 | 0.50 | 0.01961 | 0.01217 | −0.00743 [−0.01172, −0.00315] |
 | All audits withheld | 0.01090 | 0.01111 | +0.00021 [−0.00093, 0.00136] |
 
-Regret is the excess expected log loss over the exact filter for that role. Both frozen models see identical emitted observations. The oracle also knows the observation law, including the error rate. The 0.30 interval nearly touches zero and the four levels do not estimate a precise crossover. The withheld condition preserves all underlying histories and removes only audit observations. [Full intervals, per-seed and held-history uncertainty](summary.safe.json)
+Regret is the excess expected log loss over the exact filter for that role. Both frozen models see identical emitted observations. The oracle also knows the observation law, including the error rate. The 0.30 interval nearly touches zero. The four tested levels leave the exact crossover unresolved. The withheld condition preserves all underlying histories and removes only audit observations. [Full intervals, per-seed and held-history uncertainty](summary.safe.json)
 
 When half of the signs are flipped independently, their conditional likelihood becomes constant. Withholding them has exactly the same Bayes prediction on these histories. Feeding the random signs to the signed gate costs **0.00871** nats per prediction relative to withholding them. The GRU's corresponding penalty is **0.00106**. A deliberately misspecified oracle that treats the signs as clean pays **0.01344** nats. Even exact filtering can amplify misleading information when its observation model is wrong. This stress test diagnoses frozen behavior under an altered evidence channel. The learned readers had no indication of the new error rate.
+
+The [quality-aware follow-up](../quality/RESULT.md) supplies the error rate and trains all readers on mixed audit quality. The signed readers then lead at the held error levels, and the explicit scaling rule guarantees invariance at chance.
 
 ## Reproduction
 
