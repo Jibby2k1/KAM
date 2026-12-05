@@ -53,3 +53,19 @@
 }
 .route-map { grid-column: 1 / -1; margin: 0; }
 .route-map canvas { width: min(100%, 620px); height: auto; border: 1px solid var(--line); }
+
+.checkpoint-plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .8rem;
+}
+
+.checkpoint-plots figure {
+  margin: 0;
+}
+
+.checkpoint-plots canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}

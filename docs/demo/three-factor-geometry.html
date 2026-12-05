@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="three-factor-geometry.css">
   <script src="labs.js" defer></script>
   <script src="three-factor-geometry.js" defer></script>
+  <script src="english-checkpoint-geometry.js" defer></script>
   <script src="english-route-composition.js" type="module"></script>
 </head>
 <body>
@@ -42,6 +43,7 @@
     <header>
       <h1>Inside a learned retrieval score</h1>
       <p class="lead">The correct candidate depends on the signs of three factors, multiplied together. Watch how a score head learns to separate those cases, then inspect the directions it uses.</p>
+      <p><a href="#english-checkpoint-geometry">Jump to the English checkpoint visualizer</a> · <a href="results.html#wikisql-head-pair-geometry">See layer and head geometry in the Llama adapter</a></p>
     </header>
     <section id="atlas" aria-labelledby="atlas-title">
       <h2 id="atlas-title">Slice through factor space</h2>
@@ -123,6 +125,35 @@
       <figure>
         <a href="media/english-cue-readout.png"><img src="media/english-cue-readout.png" width="1380" height="960" loading="lazy" alt="A heatmap of signed model scores across eight language prompts. The target signs alternate with all three cues, while the learned heads have small margins without that pattern."></a>
         <figcaption>The score map uses the final checkpoint for each head and aligns answers by candidate identity. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/natural_e5_three_factor_binding/RESULT.md">Read the experiment and neighborhood analysis</a></figcaption>
+      </figure>
+    </section>
+    <section id="english-checkpoint-geometry">
+      <h2>Watch the English retrieval head learn</h2>
+      <p>Start with a frozen text embedding. The head adds a learned vector to it, then compares the resulting vector with the two article keys. Move through the saved checkpoints to see what the head adds and whether it pushes the score toward the right article.</p>
+      <div class="atlas-controls" hidden>
+        <label>Score head
+          <select>
+            <option value="affine">Affine</option>
+            <option value="silu">Ordinary SiLU</option>
+            <option value="shifted_odd" selected>SiLU with odd correction</option>
+            <option value="cubic">SiLU with cubic control</option>
+          </select>
+        </label>
+        <label>Training updates <output>256</output>
+          <input type="range" min="0" max="7" value="7" step="1">
+        </label>
+      </div>
+      <div class="checkpoint-plots">
+        <figure><figcaption>Frozen input</figcaption><canvas width="320" height="260" role="img" aria-label="Projected frozen prompt centroids">Eight frozen input centroids.</canvas></figure>
+        <figure><figcaption>Learned change</figcaption><canvas width="320" height="260" role="img" aria-label="Projected learned residual centroids at the selected checkpoint">Eight learned update centroids.</canvas></figure>
+        <figure><figcaption>Correct-candidate margin</figcaption><canvas width="320" height="260" role="img" aria-label="Average signed candidate margin for each prompt state">Values above zero favor the correct article.</canvas></figure>
+        <figure><figcaption>How the views connect</figcaption><canvas width="320" height="260" role="img" aria-label="Average component count as the connection radius grows">Frozen and learned connectivity curves.</canvas></figure>
+      </div>
+      <p role="status">Loading English checkpoints.</p>
+      <p>Each dot averages one cue state over 512 held article pairs. A line changes one cue. Teal and orange distinguish the two cue parities. The two projections use different fixed axes learned from training inputs and training residuals. The middle axes and scale stay fixed across updates and heads. The scores use all 48 coordinates.</p>
+      <figure>
+        <a href="media/english-checkpoint-geometry.png"><img src="media/english-checkpoint-geometry.png" width="2261" height="1258" loading="lazy" alt="Frozen English prompts cluster into two groups. The learned update grows between steps 1 and 256, with weak final margins. Connectivity is traced before and after learning."></a>
+        <figcaption>For the connectivity plot, connect two views of the same article pair whenever their distance falls below the radius on the horizontal axis. As the radius grows, components merge. Distances use all 48 coordinates and are rescaled by the within-family RMS radius. <a href="media/english-checkpoint-geometry.pdf">Download figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/natural_e5_three_factor_binding/CHECKPOINT_GEOMETRY.md">Methods and numerical findings</a></figcaption>
       </figure>
     </section>
     <section id="factored-english">
