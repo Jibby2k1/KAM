@@ -117,6 +117,10 @@ Across **382,976 held bytes** in 48 case-disjoint opinions, a conditionally lear
 
 On **131,072 held next bytes** from 16 meetings, score interactions gain **0.00040 [−0.00001, 0.00075]** and **0.00041 [0.00025, 0.00056]** nats/byte over smoothed fixed lexical scoring. Compared with a matched separable residual, the gains are **0.00086** and **0.00097**, below the registered practical criterion. Safety smoothing alone saves **0.00804** and **0.00575**. At fixed Bayesian trust, a hindsight oracle using the very same candidates has **0.1991** and **0.2019** nats/byte of immediate headroom. [Held results, prior-state restoration, score geometry, and Lean](../../scripts/replay_inputs/learned_memory_read/RESULT.md)
 
+### Matched contextual memory reads on Federalist essays
+
+On **128,512 held next bytes** from 16 essays, a **1,025-parameter** SiLU reader gains **−0.000010 [−0.000069, +0.000059]** and **+0.000075 [−0.000012, +0.000167]** nats/byte over the longer lexical control. Its gain versus the matched identity reader stays within **0.000003** in both author panels. Held row-centered residual scores correlate at **0.996** between SiLU and identity. Shuffling outer contexts raises SiLU loss slightly, and a hindsight oracle with identical candidates and fixed trust saves **0.210** and **0.220** nats/byte. [Held loss, training curves, score geometry, and Lean checks](../../scripts/replay_inputs/contextual_memory_read/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

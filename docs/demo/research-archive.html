@@ -203,6 +203,15 @@
         <figcaption>The right panel fixes candidate frequency and bigram probability and varies suffix length and recency. The color shows how much the two fitted scores differ. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_memory_read/RESULT.md">Held scores, worked derivation, and Lean checks</a></figcaption>
       </figure>
     </section>
+    <section id="contextual-memory-read">
+      <h2>When do nonlinear encoders change the memory read?</h2>
+      <p>Three small readers compare bytes farther back in the query and in earlier records. Each reader sees the same candidate list. On held Hamilton and Madison essays, SiLU made almost the same predictions as identity, and their changes to candidate scores had a correlation of <strong>0.996</strong>. Signed square changed the scores more, with no clear held benefit.</p>
+      <p>Near zero, SiLU behaves like multiplication by one half. Normalization removes that common factor, so the two encoders can produce similar directions. The right panel measures the resulting similarity directly on the held scores.</p>
+      <figure>
+        <a href="media/contextual-memory-read.png"><img src="media/contextual-memory-read.png" width="2432" height="770" loading="lazy" alt="Development gains peak early. Held effects are very small over longer lexical matching. A correlation matrix shows close similarity between SiLU and identity."></a>
+        <figcaption>The center panel shows essay-paired contrasts. The right panel subtracts each candidate row’s mean score because that offset leaves its predicted weights unchanged. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_memory_read/RESULT.md">Held results, derivation, and Lean checks</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
