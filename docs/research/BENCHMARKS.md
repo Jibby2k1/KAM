@@ -23,6 +23,8 @@ On disjoint field combinations at width 64, per-world accuracy is **49.67–50.3
 
 With a typed record parser and address supervision, additive dot, SiLU, and product scoring all reach **100%** first-row lookup and paired accuracy on the four- and nine-record held panels in each of three fits. Without address supervision, the same score families reach **99.77–100%** paired checkerboard accuracy with only **33.33%** correct first-row selection averaged across seeds. In two seeds the models read and reverse a one-field neighbor. [Exhaustive label intervention and verified routing/readout accounting](../../scripts/replay_inputs/record_retrieval/RESULT.md)
 
+With the same typed parser and only answer loss, **12.5% uniform-label anchors** and **100% independent training labels** both recover **100%** correct first-row and paired-answer behavior on the held four- and nine-record panels in all nine score-by-seed fits. A **12.5% independent replacement** recovers exact lookup in **five of nine** fits. [Matched payload distributions, trajectory, and signed reader diagnosis](../../scripts/replay_inputs/label_distribution_retrieval/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

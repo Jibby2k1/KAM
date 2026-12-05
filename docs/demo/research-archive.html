@@ -126,6 +126,18 @@
         <p>Red means positive similarity and blue means negative similarity. The diagonal compares each query symbol with the same record symbol. The matrices come from seed 881449.</p>
       </div>
     </section>
+    <section id="label-distribution-retrieval">
+      <h2>Better labels can teach the model where to look</h2>
+      <p>We kept the table layout, questions, and model fixed and changed only the values used during training. With uniform labels on one in eight tables, every fit learned to retrieve the correct record. Those examples teach the reader how to interpret a value even though they offer no clue about which row to choose.</p>
+      <figure>
+        <a href="media/label-distribution-learning.png"><img src="media/label-distribution-learning.png" width="1989" height="1343" loading="lazy" alt="Learning curves show that uniform-label anchors and full independent labeling lead to exact retrieval, while the historical regime and some smaller random-label replacements retain reversed readers."></a>
+        <figcaption>The top panels show additive dot attention averaged over three fits. The lower left tracks each fitted reader's value direction. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/label_distribution_retrieval/RESULT.md">Five training regimes and paired results</a></figcaption>
+      </figure>
+      <figure>
+        <a href="media/label-support-bound.png"><img src="media/label-support-bound.png" width="1836" height="739" loading="lazy" alt="An exact heat map shows the range of target weights where a reversed reader can exploit balanced labels. The range disappears under independent labels."></a>
+        <figcaption>In the uniform balanced model, independent labels shrink the range where reading the other rows and reversing their values carries a positive signal. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/label_distribution_retrieval/LABEL_MATH.md">Derivation and Lean proof</a></figcaption>
+      </figure>
+    </section>
     <section id="representations">
       <h2>What the models represent</h2>
       <h3 id="silu-score-geometry">What SiLU changes in a retrieval score</h3>
