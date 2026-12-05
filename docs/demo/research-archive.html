@@ -29,6 +29,7 @@
           <li><a href="#pretraining">Pretraining trajectories</a></li>
           <li><a href="#raw-label-support">Finding the right record</a></li>
           <li><a href="#local-token-binding">Combining neighboring tokens</a></li>
+          <li><a href="#variable-gap-memory">Memory across gaps</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -213,6 +214,15 @@
         <a href="media/local-token-layout-shift.png"><img src="media/local-token-layout-shift.png" width="1837" height="831" loading="lazy" alt="Exact lookup and paired accuracy are high in the original format and when both sides reverse. Either changing only records or spacing record fields drops accuracy while forced correct reads remain perfect."></a>
         <figcaption>Each transformation keeps the correct value and its position fixed. The bars show the same three trained models evaluated on the same tables.</figcaption>
       </figure>
+    </section>
+    <section id="variable-gap-memory">
+      <h2>Recurrence learned to carry a field across a gap</h2>
+      <p>Both models learned to find the right record at familiar distances. We then moved an older field farther from its value while keeping the question and answer fixed. A six-token mixer found the right value on 21.5% of inputs. A comparably sized GRU reached 79.5% with the same training examples and a shared attention decoder.</p>
+      <figure>
+        <a href="media/variable-gap-memory.png"><img src="media/variable-gap-memory.png" width="2134" height="1545" loading="lazy" alt="The fixed mixer learns familiar gaps sooner. Recurrent exact retrieval rises on longer gaps by the last checkpoint. The recurrent state retains an older field edit, and moving that state to the query changes the selected record."></a>
+        <figcaption>The upper panels follow three paired fits. The lower left measures the model’s state change after editing one field. The lower right tests where that changed state affects the answer.</figcaption>
+      </figure>
+      <p>When both query and record gaps were longer, replacing just the recurrent contribution at the query made 84.0% of pairs give both donor answers. Putting the same vector at a nearby filler gave 10.8%. The match is a learned behavior on generated data. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/variable_gap_binding/RESULT.md">Causal tests, paired uncertainty, and Lean proofs</a></p>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

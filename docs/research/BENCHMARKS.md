@@ -31,6 +31,8 @@ An equal-parameter **adjacent-token mixer** lifts supervised raw-dot lookup from
 
 On a separate 64-token layout draw, the frozen adjacent-dot model answers **99.92%** of both-world pairs in the original format, **17.85%** after reversing record fields only, **92.20%** after reversing records and query together, and **26.32%** after inserting one gap. Forcing the correct value retains **100%** in every format. [Same-table format interventions](../../scripts/replay_inputs/local_token_binding/LAYOUT_RESULT.md)
 
+In **36 raw-token variable-gap fits**, a supervised recurrent front end raises exact retrieval on older record fields outside the trained gap range from **21.51% to 79.52%**, **+58.02 [44.50, 71.54]** points relative to the six-token mixer. Both-answer accuracy rises from **33.25% to 86.05%**. Records, answers, and evaluation width stay fixed. [Learning curves, state traces and necessity/sufficiency interventions](../../scripts/replay_inputs/variable_gap_binding/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)
