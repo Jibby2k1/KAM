@@ -2,10 +2,10 @@
 set -euo pipefail
 umask 077
 unset PYTHONHOME PYTHONOPTIMIZE PYTHONPATH
-[[ $# == 2 && "${SLURM_JOB_PARTITION:?}" == hpg-default && "${SLURM_JOB_ACCOUNT:?}" == uf-dsi ]]
+[[ $# == 5 && "${SLURM_JOB_PARTITION:?}" == hpg-default && "${SLURM_JOB_ACCOUNT:?}" == uf-dsi ]]
 [[ -z "${SLURM_JOB_GPUS:-}" && "${SLURM_JOB_ID:?}" =~ ^[1-9][0-9]*$ ]]
 owner_pin=$1
-registry_pin=$2
+arrays=("$2" "$3" "$4" "$5")
 base=/blue/uf-dsi/$USER
 stage=${SLURM_SUBMIT_DIR:?}
 [[ "$stage" == "$base"/kam_georgia_position_grade_v1.* ]]
@@ -47,7 +47,6 @@ check_manifest "$worker" SOURCE.sha256 61b512d99d491f8dcd0d735750b7cb678a62deaba
 check_manifest "$georgia_owner" SOURCE.sha256 b37abe9bf4d83f67120cf354df581dc06aca37691ac4112d4f6537120491ef13
 check_file "$georgia_owner/dependencies/reduce_cube.py" 5df46390d38571aef413768f004f9110adb7e67743523f50cedcbf25db1771c3
 check_file "$wire" dcd512116cfc44a25b6369dbc9a0f4f348eb47d1c2aa7f0a2440e72117749dce
-check_file "$registry" "$registry_pin"
 check_manifest "$prior_owner" SOURCE.sha256 "$prior_owner_pin"
 check_manifest "$partition_owner" SOURCE.sha256 "$partition_owner_pin"
 check_manifest "$prior_native" SOURCE.sha256 f81eabbc93f279fe855a14647e25d464b840dff491453dde6f9063d92461264b
@@ -73,6 +72,8 @@ export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export PYTHONPATH="$stage:$worker:$georgia_owner:$georgia_owner/dependencies:$partition_owner:$prior_owner:$propagation:$prior_native:$dose:$span:$up:$replication_source:$causal_source:$previous_texas:$ohio_formats:$ohio_stock:$ohio:$projection:$source"
 python -BWerror fixture_positions.py >&2
+registry_pin=$(python -BWerror assemble_positions.py --worker "$worker" --output "$registry" --arrays "${arrays[@]}")
+check_file "$registry" "$registry_pin"
 exec python -BWerror grade_positions.py --wire "$wire" --registry "$registry" \
     --registry-sha "$registry_pin" --worker "$worker" --orientation "$orientation" --model-root "$model" \
     --out "$stage/results/position-grade-$SLURM_JOB_ID.safe.json"
