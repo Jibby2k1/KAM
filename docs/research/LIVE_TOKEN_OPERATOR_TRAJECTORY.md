@@ -17,6 +17,8 @@ Each point averages three paired fits with the same data and order, frozen Llama
 
 At steps 128 and 192 the value-map displacement was already 56.6–57.1% and 68.8–69.8%, respectively. The distance from the earliest checkpoint rose throughout the sampled window in all four arm averages. Four sampled ages and a scheduled learning-rate decay give limited evidence about a longer-run limit. PG-19 covers 24 frozen books. HotpotQA requires the correct endpoint in both answer orders on 192 questions.
 
+The same saved margins separate the average preference for the annotated answer from its sensitivity to A/B presentation. The adapters’ **24.13–25.35-point** strict gain over untouched Llama at update 256 comes with only a **0.35–0.69-point** change when both logit differences are aligned and averaged before deciding. The mean margin and the order half-gap both continued to fall after update 64. [Exact margin decomposition and checkpoint figure](LIVE_TOKEN_MIRROR_TRAJECTORY.md)
+
 ## How much nonlinear query structure appeared?
 
 For this bias-free query branch, negating the input exposes an exact decomposition. Half the difference of the two responses is a linear map. Half the sum captures the even component that SiLU can introduce. If the scalar entering SiLU is $a$, these are $a/2$ and $a\tanh(a/2)/2$ before the learned output projection. In a fixed, isotropic probe of the adapter coordinates, the even component contributed **6.3–7.0%** of the branch's squared output across the SiLU arm averages and four checkpoint ages. Its RMS size roughly doubled from 64 to 256 as the branch grew, while its fraction remained in that range.
