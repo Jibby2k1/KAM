@@ -32,7 +32,7 @@ HEX=re.compile(r"[0-9a-f]{64}")
 
 def selected_cases(fixture,shard):
     groups=fixture["rows"]
-    require(set(groups)=={"fit","test"} and [len(groups[k]) for k in ("fit","test")]==[1536,1024],
+    require(set(groups)=={"training","test"} and [len(groups[k]) for k in ("training","test")]==[1536,1024],
             "original held and fit question cardinalities differ")
     cases=[{"split":name,"id":row["id"],"question":row["question"]}
            for name,part in groups.items() for row in part]
