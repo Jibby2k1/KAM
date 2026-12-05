@@ -10,7 +10,7 @@ PYTHONPATH="$root/live_token_even_route:$root/live_token_forward_geometry${PYTHO
   python -BWerror "$root/hotpot_bridge_redaction/fixture.py" "$REGISTERED_LLAMA_TOKENIZER"
 ```
 
-The generated tests use invented questions and option scores. They cover source ambiguity, both genuine tokenizer orders, equal-dose auditing, corrupted edits, partial checkpoint grids, and a large presentation bias. This package provides the renderer, reducer, and label-blind native worker. The grader authenticates three independently pinned scheduler receipts and every checkpoint tape before opening orientation. Fresh source qualification and input issuance remain separate stages. The current package contains no model scores.
+The generated tests use invented questions and option scores. They cover source ambiguity, both genuine tokenizer orders, equal-dose auditing, corrupted edits, partial checkpoint grids, and a large presentation bias. This package provides the renderer, reducer, and label-blind native worker. The grader authenticates three independently pinned scheduler receipts and every checkpoint tape before opening orientation. Fresh source qualification and input issuance use the [separate natural-mix source intake](source/SOURCE_PLAN.md). The current package contains no model scores.
 
 The [Lean proof](CrossedReadout.lean) verifies exact cancellation of an additive order effect shared by bridge and sham. It also proves that condition-specific order effects enter the estimate. The tests and protocol rely on those scope distinctions.
 
