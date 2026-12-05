@@ -310,6 +310,18 @@
         <a href="media/real-revision-trust.png"><img src="media/real-revision-trust.png" width="2268" height="1485" loading="lazy" alt="The held GRU loss falls with training and the signed gate loss rises. The highest signed losses relative to the GRU occur in 2020. Both models move their forecasts when source error histories are swapped, and the signed output coefficient accounts for a smaller part of that move."></a>
         <figcaption>The bottom row holds the current quotes fixed. Both models favor a source with much better past errors when it gets its own track record back. The historical probability reference gains nearly zero from adding that track record. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_gdp_source_trust/RESULT.md">Held quarters, source citations, and checked midpoint rule</a></figcaption>
       </figure>
+      <h3 id="bounded-gdp-revision">Why large revisions hurt the signed gate</h3>
+      <p>A bounded coefficient can still give a large update when the revision itself is large. On the frozen GDP checkpoints, capping the signed term’s revision input brought log loss from <strong>0.78709</strong> to <strong>0.67243</strong> nats per pair. The matched GRU scored <strong>0.67470</strong>. The gain over the original gate has a wide interval.</p>
+      <figure>
+        <a href="media/frozen-gdp.png"><img src="media/frozen-gdp.png" width="1734" height="1666" loading="lazy" alt="Capping the signed term sharply reduces loss and confidence when wrong in 2020 Q2 and Q3. The original and capped curves separate during training."></a>
+        <figcaption>The cap was selected on earlier validation quarters. At update 128 the original signed reader scores 0.89600 nats per pair and the capped replay scores 0.67003. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_gdp_source_trust/FROZEN_RESULT.md">Quarter calibration and frozen comparisons</a></figcaption>
+      </figure>
+      <h3 id="nhc-track-revision-trust">Which revised hurricane track forecast should we trust?</h3>
+      <p>Two storm models can revise their predicted position for the same future time. On <strong>1,378 forecast pairs from 28 held storms</strong>, adding each model’s earlier errors gains <strong>0.00254 [−0.00964, +0.01517]</strong> nats per pair in a calibrated historical reference. Swapping equally available histories moves the forecast by 3.55 percentage points on average.</p>
+      <figure>
+        <a href="media/nhc-revision-provenance.png"><img src="media/nhc-revision-provenance.png" width="2380" height="796" loading="lazy" alt="Calibration curves remain close overall. Confidence intervals for provenance gains cross zero in both basins and both held family groups. Swapping histories moves some predictions substantially."></a>
+        <figcaption>Earlier operational advisory centers supply the past error signal. Post-storm best-track centers supply the later outcomes. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nhc_track_revision_trust/RESULT.md">Disjoint source comparison, archive pins, and Lean geometry</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

@@ -1,0 +1,7 @@
+# Frozen GDP signed-slot diagnostic
+
+The original GDP test has already been examined. This is an explanatory replay on its fixed twenty fold/seed checkpoints and the original held population. Use masks and input ordering from the original receipts. Keep the selected outcome and historical records fixed.
+
+Decompose the trained logit into the free and bounded-coefficient contributions. Check the original full and erased outputs byte-for-byte. Compare full removal, multiplying each coefficient by its signed input clipped to ±0.25, ±0.5, ±1 or ±2, and uniform scaling of the complete logit by 0.125, 0.25, 0.5, 0.75 or 1. Select one clipping and one scaling control independently on the original development targets, using only mean quarter-weighted loss across seeds. Compare with the matched GRU, including its temperature control. Report the fixed interventions even if development selects a different one.
+
+Report log loss, Brier, confidence on incorrect classifications, and the paired four-observed-quarter block interval. Break out 2020 Q2/Q3 versus the other quarters and revision sizes under 0.5, 0.5–2 and at least 2 annualized growth points, using the larger absolute revision in the pair. Regime results are descriptive. Keep source history masking across the original independently trained networks separate from coefficient removal in the frozen networks. No model is trained on the held data.

@@ -25,6 +25,12 @@ When the auditor’s error rate is hidden, **581-parameter matched readers** bar
 
 On **3,342 pairs from 63 held-out survey IDs over 28 target quarters**, a 1,150-parameter GRU earns **0.67470** nats per pair against **0.78709** for the matched signed gate. The GRU advantage is **0.11240 [0.00831, 0.27856]** with quarter-block uncertainty, and **0.02867** descriptively when omitting 2020 Q2 and Q3. Adding dated source error histories yields **−0.00056 [−0.00193, +0.00057]** nats of gain in the empirical historical probability reference. Both trained models respond to swapping the error histories without a reliable held loss improvement from keeping the right history. [Transfer benchmark, five seeds, and provenance interventions](../../scripts/replay_inputs/native_gdp_source_trust/RESULT.md)
 
+The frozen GDP readout test lowers held log loss from **0.78709** to **0.67243** by clipping the signed pathway’s revision to one annualized growth point. The gain is **0.11467 [−0.00264, +0.29749]** with four-quarter blocks. The matched GRU remains at **0.67470**. [Frozen interventions and quarter calibration](../../scripts/replay_inputs/native_gdp_source_trust/FROZEN_RESULT.md)
+
+### Tropical cyclone forecast revisions with held-out model families
+
+On **1,378 pairs from 28 later storms**, a retrospective NHC early-guidance comparison gives **0.67209** nats per pair with audit errors masked and **0.66954** with errors visible. The gain **0.00254 [−0.00964, +0.01517]** misses the registered threshold. Swapping matched histories moves probability forecasts by **3.55 percentage points** on average. Earlier operational advisory centers supply history features, and later best tracks supply the targets. [Forecast cases, scope, reproducibility and Lean](../../scripts/replay_inputs/nhc_track_revision_trust/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
