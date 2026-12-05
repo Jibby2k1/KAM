@@ -34,3 +34,8 @@ HPG CPU job **54048556** verifies all 48 checkpoints and completes in 17 seconds
 ## Does later shape motion leave the early plane?
 
 A separate checkpoint-only replay normalizes the whole value map and asks whether the update-192 to update-256 movement lies in the plane of the first two measured maps. About **96.5%** of squared movement is outside that plane in both top-four arms. The registered SiLU-minus-linear difference in outside-plane length is **+0.00000394**, well below the +0.05 target. [Paired result and projection figure](../../scripts/replay_inputs/live_operator_shape/RESULT.md)
+
+
+## Native score geometry across all adapter heads
+
+A replay of the 2Wiki score archives measures how the four adapter layers rank annotated evidence against matched background. On 148 unlinked families, all four heads at layer 23 improve by similar amounts in the two arms, averaging **+2.06 points** for linear and **+2.02** for SiLU. The full 16-coordinate rank profiles connect at shorter distances after training in both arms. [Native geometry, paired site maps and Lean checks](../../scripts/replay_inputs/live_token_native_head_geometry/RESULT.md)
