@@ -84,6 +84,14 @@
         <figcaption>The two KAM curves nearly overlap. Error bands resample passages while holding the three fits fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/lambada_byte_cue_transfer/RESULT.md">Methods and paired scores</a></figcaption>
       </figure>
     </section>
+    <section id="paired-table-retrieval">
+      <h2>Changing an answer versus following the evidence</h2>
+      <p>We trained six small models on tables where the same recent question can have either answer. On unseen field combinations the models sometimes changed their prediction when the table changed, but correct changes and backwards changes were almost equally common. The two variants that apply SiLU to both score inputs act on different parts of the network.</p>
+      <figure>
+        <a href="media/table-retrieval-learning.png"><img src="media/table-retrieval-learning.png" width="2006" height="1377" loading="lazy" alt="Two training panels show near-overlapping both-correct and both-wrong lines. A target-versus-sham edit yields near-zero margins, and some heads assign more mass to the correct value position."></a>
+        <figcaption>Solid and dashed lines in the top panels show both answers correct and both answers wrong, respectively. The two panels use different scales. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/paired_table_retrieval/RESULT.md">Three-seed scores and intervention audit</a></figcaption>
+      </figure>
+    </section>
     <section id="representations">
       <h2>What the models represent</h2>
       <h3 id="silu-score-geometry">What SiLU changes in a retrieval score</h3>

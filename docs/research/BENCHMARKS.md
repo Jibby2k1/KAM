@@ -17,6 +17,10 @@ Using the same TinyStories bytes, a **three-byte count predictor** reaches **1.2
 
 On **210 matched LAMBADA lexical-cue passages**, the frozen TinyStories fits at 1,024 updates give whole-window two-choice accuracy of **46.67%** (dot), **47.62%** (identity KAM), **47.30%** (SiLU KAM), and **54.92%** (GRU). No architecture clears the full-versus-local competence or distance-matched cue gate. This is a byte-level transfer subset and a separate protocol from the full publisher-token Llama evaluation. [Fixed local control and cue/sham interventions](../../scripts/replay_inputs/lambada_byte_cue_transfer/RESULT.md)
 
+### Verified opposite-answer table lookup
+
+On disjoint field combinations at width 64, per-world accuracy is **49.67–50.30%** across the six matched small-model arms. Contextual Q/K SiLU changes both-correct versus identity KAM by **−1.07 [−46.09, +43.94] points**. Both-wrong rates rise alongside both-correct rates. At the longer width, contextual Q/K achieves **5.44% both correct and 5.44% both wrong**. [Learning curves, matched target edits and formal paired accounting](../../scripts/replay_inputs/paired_table_retrieval/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)
