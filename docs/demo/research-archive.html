@@ -68,6 +68,14 @@
         <figcaption>The top panels show how prediction and activation dimension change over five training checkpoints. The lower right uses a log scale to show how quickly each model stops reacting to the substituted prefix. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md">Paired scores, controls and reproduction</a></figcaption>
       </figure>
     </section>
+    <section id="tinystories-local-context">
+      <h2>How much history did the models need?</h2>
+      <p>Byte counts with three preceding bytes predicted the next byte better than the trained GRU. The frozen GRU had nearly the same next-byte loss with eight recent bytes. For the attention models, cutting history to eight bytes actually lowered average test loss on this sample.</p>
+      <figure>
+        <a href="media/tiny-local-context.png"><img src="media/tiny-local-context.png" width="2278" height="799" loading="lazy" alt="Byte-count loss falls below the GRU at three bytes. The trained GRU is near its full-context loss at eight bytes, and the attention models change from losing to gaining when history is cut as training progresses."></a>
+        <figcaption>The shaded strip marks changes of at most 0.01 nats per byte from full-context loss. The count model shares training bytes with the learned models and uses a different storage budget. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/tinystories_local_context/RESULT.md">Methods, uncertainty and four checkpoint ages</a></figcaption>
+      </figure>
+    </section>
     <section id="representations">
       <h2>What the models represent</h2>
       <h3 id="silu-score-geometry">What SiLU changes in a retrieval score</h3>

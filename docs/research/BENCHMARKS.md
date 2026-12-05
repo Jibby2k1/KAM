@@ -13,6 +13,8 @@ At **73,728 matched next-token targets per fit**, a nearly parameter-matched GRU
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
 
+Using the same TinyStories bytes, a **three-byte count predictor** reaches **1.27656 nats/byte**, ahead of the GRU at **1.44386**, and the validation-selected seven-byte predictor reaches **0.93024**. Restricting the frozen GRU to eight recent bytes changes its final-64-target loss by **+0.00772 nats/byte** with a seed range of **+0.00443 to +0.00952**. The count method uses a different storage and compute budget. [Exact-context intervention, checkpoint trajectories and aggregate scores](../../scripts/replay_inputs/tinystories_local_context/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)
