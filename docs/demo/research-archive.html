@@ -147,6 +147,15 @@
         <figcaption>The right panel includes a label-aware reference that chooses its weight after seeing the answer. It measures opportunity within the tested choices. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/timeqa_native_byte/RESULT.md">Held scores, worked derivation, and Lean proofs</a></figcaption>
       </figure>
     </section>
+    <section id="openstax-recurrent-cache">
+      <h2>Can past prediction errors tell a cache when to help?</h2>
+      <p>On two held textbooks, a long lexical cache improves on local byte counts. Shortening the cache hurts, and shuffling the bytes attached to distant records hurts even though the text stays the same.</p>
+      <p>A recurrent gate tracks how helpful the cache was on bytes it has already read. Erasing that memory raises loss. After both adaptive gates converge, the recurrent gate improves on the stateless gate by about <strong>0.002 nats per byte</strong> in each book, below the prespecified 0.005 threshold.</p>
+      <figure>
+        <a href="media/openstax-recurrent-cache.png"><img src="media/openstax-recurrent-cache.png" width="2450" height="778" loading="lazy" alt="Long lexical memory lowers loss in both books. The middle panel separates the larger memory effects from the smaller recurrent effect after refitting, and the right panel traces the gate over observed bytes."></a>
+        <figcaption>In the traced window, the gate gives the cache more weight after several helpful predictions. Shown traces come from the original fit, and the center panel includes the converged comparison. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/openstax_recurrent_cache/RESULT.md">Held results, worked explanation, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

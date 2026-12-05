@@ -97,6 +97,10 @@ On **381** held pairs, joint date-and-meaning pooling reads both values on **202
 
 On **368,384** held TimeQA text bytes, the 37,600-parameter decoder has **2.53172** nats/byte, the lexical cache **1.94924**, the date cache **1.94939**, and matched-exposure five-byte counts **1.55162**. Date versus lexical gain is **−0.00015 [−0.00023, −0.00007]**. Every learned date coefficient is zero, and doubling true date-aligned mass under frozen weights raises NLL on **30,347** date-conflict targets. These are full-vocabulary byte scores on held articles. [Training curves, controls, and Lean proofs](../../scripts/replay_inputs/timeqa_native_byte/RESULT.md)
 
+### Lexical memory and recurrent confidence on OpenStax
+
+On **139,264** American Government and **262,144** U.S. History bytes, counts plus long lexical memory gain **0.07549 [0.06905, 0.08178]** and **0.09021 [0.08119, 0.09952] nats/byte** over counts alone. Both beat the short cache and their distant-record sham. The initial recurrent advantage over stateless calibration clears 0.005, while converged refits reduce it to **0.00199 [0.00122, 0.00276]** and **0.00207 [0.00127, 0.00290]**. Erasing the refitted state still worsens predictions. [Held results, gates, and optimizer audit](../../scripts/replay_inputs/openstax_recurrent_cache/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
