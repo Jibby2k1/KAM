@@ -1,6 +1,6 @@
 # Texas propagation owner grade
 
-The grader belongs on HiPerGator in a protected CPU owner stage distinct from the blind native worker stage. Its protocol pin is `023d105c55c99d89c266ca2f998c2a952d7e3e785b81ee65c6d2c213cfe6fa2b`. The complete native input stage pin is `a77910fefc6c848a6ba8b9b95c35c953adb27724657c68f1771dd7a292f4df81`. Use the registered `uf-dsi` allocation on `hpg-default` without GPU. The old native role and earlier confirmation cohorts remain outside this grade.
+The grader belongs on HiPerGator in a protected CPU owner stage distinct from the blind native worker stage. Its protocol pin is `023d105c55c99d89c266ca2f998c2a952d7e3e785b81ee65c6d2c213cfe6fa2b`. The complete native input stage pin is `45646fe62638078444d519113c95a4b24a8dc6be7afc5a8f024e8aac285f0b0d`. Use the registered `uf-dsi` allocation on `hpg-default` without GPU. The old native role and earlier confirmation cohorts remain outside this grade.
 
 Run the invented independent fixture with `python -BWerror fixture_grade_propagation.py`. It constructs 24 invented counties, verifies three complete receipt and tape packages, checks exact represented BF16 scores and zero-site collapse, exercises the stock/early gates and verifies the paired six-estimate decision. A separately inspected compatibility check ran the native worker's own invented 1,160-forward CPU case and admitted all its emitted geometry and scalar scores through this independent verifier. No role rows or real scores were used in local checks.
 

@@ -71,7 +71,8 @@ class Decoder(nn.Module):
         assert tail is self.block16.tail
         self.seen = state.clone()
         colon, menu, rest = state[0, [-1, MENU, REST], 0]
-        output = state.clone()
+        # Keep noncontiguous words at the intervention, then model a contiguous final normalizer.
+        output = state.contiguous().clone()
         output[0, -1] = torch.stack((colon + 2 * menu + rest + colon * menu, 2 * colon - menu, rest, colon * 0))
         return SimpleNamespace(last_hidden_state=output, past_key_values=None)
 
@@ -99,6 +100,7 @@ class Reader:
     def stock_with_final(self, transport, words):
         def take(_, inputs):
             assert len(inputs) == 1 and inputs[0].shape == (1, HIDDEN) and inputs[0].dtype == torch.bfloat16
+            assert inputs[0].is_contiguous()
             self.saved_final = inputs[0].clone()
 
         handle = self.model.lm_head.register_forward_pre_hook(take)

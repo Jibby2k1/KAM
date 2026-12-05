@@ -10,8 +10,8 @@ array_job=$2
 array_account=$3
 native_stage=$4
 shift 4
-owner_pin=a10a49899a44da5cdc9364cfe931dc46ed8a03b18f8d86c1c4a74a764a957903
-native_stage_pin=a77910fefc6c848a6ba8b9b95c35c953adb27724657c68f1771dd7a292f4df81
+owner_pin=2109f06eec7a046bf7f44e2480688935bceb20f0704c50ec1df920571dd236eb
+native_stage_pin=45646fe62638078444d519113c95a4b24a8dc6be7afc5a8f024e8aac285f0b0d
 protocol=023d105c55c99d89c266ca2f998c2a952d7e3e785b81ee65c6d2c213cfe6fa2b
 wire_pin=59bdaa07e3dd30cf78b2830b47da1fc4be1da98e3a5b65da337a6d90ade2d222
 issuance_pin=887d6a9acaeae1a6791d8b98c3daea79545d2ad19fdacf162c44deac05e8bb99
@@ -44,7 +44,7 @@ done
 
 base=/blue/uf-dsi/$USER
 stage=${SLURM_SUBMIT_DIR:?}
-[[ "$stage" == "$base/kam_texas_propagation_owner_grade_v1" && "$native_stage" == "$base"/kam_texas_propagation_native_v1.* ]]
+[[ "$stage" == "$base/kam_texas_propagation_owner_grade_v2" && "$native_stage" == "$base"/kam_texas_propagation_native_v1.* ]]
 for directory in "$stage" "$stage/logs" "$stage/results" "$native_stage" "$native_stage/results"; do
     owner_directory "$directory"
 done
