@@ -1,0 +1,3 @@
+# Count baseline at the same observed byte exposure
+
+Count byte continuations within the same frozen 129-byte training windows. Consider fixed suffix orders zero through five with the same recursive smoothing weight 16 and a half-count unigram prior. Select the order only by full validation NLL, then report its score on the frozen held windows. All byte histories stop at the training window boundary. This reference observes the same 16,777,216 prediction targets and uses a different model class and compute budget. Keep the selected order and the static score even if learned models trail it. On the matched word panel, an order-five predictor is exactly invariant to both old edits at the target positions.

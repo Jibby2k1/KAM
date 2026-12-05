@@ -30,6 +30,7 @@
           <li><a href="#raw-label-support">Finding the right record</a></li>
           <li><a href="#local-token-binding">Combining neighboring tokens</a></li>
           <li><a href="#variable-gap-memory">Memory across gaps</a></li>
+          <li><a href="#wiki-recurrent-byte">Recurrent state in WikiText</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -223,6 +224,18 @@
         <figcaption>The upper panels follow three paired fits. The lower left measures the model’s state change after editing one field. The lower right tests where that changed state affects the answer.</figcaption>
       </figure>
       <p>When both query and record gaps were longer, replacing just the recurrent contribution at the query made 84.0% of pairs give both donor answers. Putting the same vector at a nearby filler gave 10.8%. The match is a learned behavior on generated data. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/variable_gap_binding/RESULT.md">Causal tests, paired uncertainty, and Lean proofs</a></p>
+    </section>
+    <section id="wiki-recurrent-byte">
+      <h2>On WikiText, the recurrent model learned mainly from recent bytes</h2>
+      <p>We trained 27 models from scratch on the same WikiText byte windows. The GRU beat the 16-token mixer with a compressed input, while the six-token full-width mixer matched it. A five-byte count predictor scored best on held articles. The lower panels compare edits to a repeated word with edits to another word at a similar distance, then show the effect of swapping the GRU’s state at the target.</p>
+      <figure>
+        <a href="media/wiki-recurrent-byte-learning.png"><img src="media/wiki-recurrent-byte-learning.png" width="2146" height="1535" loading="lazy" alt="Held WikiText curves compare three front ends with a count model. The six-token mixer and GRU finish close. Older-word edits change likelihood slightly; swapping the recurrent state has a very small effect."></a>
+        <figcaption>The upper panels show held byte loss over training. The bottom panels use different vertical units. The right shows changes in millionths of a nat per target byte.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/wiki-recurrent-byte-geometry.png"><img src="media/wiki-recurrent-byte-geometry.png" width="2052" height="828" loading="lazy" alt="Changes to earlier words have very small effects on the recurrent contribution. Restricting its history to the previous 16 or 32 bytes produces changes near zero in held prediction loss."></a>
+        <figcaption>Restricting the GRU's state to 16 or 32 bytes barely changes held loss, while the attention layers still see the whole input. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_recurrent_byte_pretraining/RESULT.md">Matched results, interventions, and Lean proof</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>

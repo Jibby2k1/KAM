@@ -1,0 +1,3 @@
+# Inventory older lexical repetitions in the actual fitted byte windows
+
+Count within-window ASCII words of length 5–12 in the exact sealed WikiText training reservoir. A qualifying target has a unique earlier case-insensitive occurrence in the same window, 16–112 bytes before its start, with the earlier word ending at least 17 bytes before the target. Ignore words touching the window boundary and require the prediction target to have at least 32 preceding in-window bytes. Count both target starts and all their target bytes. Compare against total observed targets. This is a finite availability census of an exact lexical cue proxy. It uses no model outputs and does not estimate causal usefulness or bound the prevalence of all long-range dependencies.

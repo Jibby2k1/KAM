@@ -33,6 +33,10 @@ On a separate 64-token layout draw, the frozen adjacent-dot model answers **99.9
 
 In **36 raw-token variable-gap fits**, a supervised recurrent front end raises exact retrieval on older record fields outside the trained gap range from **21.51% to 79.52%**, **+58.02 [44.50, 71.54]** points relative to the six-token mixer. Both-answer accuracy rises from **33.25% to 86.05%**. Records, answers, and evaluation width stay fixed. [Learning curves, state traces and necessity/sufficiency interventions](../../scripts/replay_inputs/variable_gap_binding/RESULT.md)
 
+### From-scratch WikiText byte prediction
+
+Across **27 fits** with **16.78M targets each**, a recurrent widened-dot front gives **2.5859 bits/byte** versus **2.6297** with the 16-lag input bottleneck and **2.5813** with the full-width six-lag mixer. The five-byte count reference gives **1.9595 bits/byte**. Recomputing the recurrent contribution from the last 16 bytes changes held loss by **−0.000018 [−0.000116,+0.000080] nats/byte** on the diagnostic sample. The test contains 1.27 million held byte targets across 61 articles. [Fixed native comparison and cue edits](../../scripts/replay_inputs/wiki_recurrent_byte_pretraining/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)
