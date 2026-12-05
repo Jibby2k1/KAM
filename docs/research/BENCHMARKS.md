@@ -51,6 +51,10 @@ On **716 shock pairs from 24 held quarters**, learned blending scores **0.55621*
 
 On **1,378 pairs from 28 later storms**, a retrospective NHC early-guidance comparison gives **0.67209** nats per pair with audit errors masked and **0.66954** with errors visible. The gain **0.00254 [−0.00964, +0.01517]** misses the registered threshold. Swapping matched histories moves probability forecasts by **3.55 percentage points** on average. Earlier operational advisory centers supply history features, and later best tracks supply the targets. [Forecast cases, scope, reproducibility and Lean](../../scripts/replay_inputs/nhc_track_revision_trust/RESULT.md)
 
+### ECB inflation forecast revisions with held-out respondents
+
+On **2,564 pairs across 20 target months**, current and earlier forecast geometry yields **0.78527** nats per pair. Adding previously published forecast errors raises loss to **0.79468**. The gain is **−0.00941 [−0.01506, −0.00375]** over five target-year blocks. Both models rank the closer forecast on about 59% of pairs, while the 50/50 probability reference scores **0.69315**. Exchanging matched error histories moves predicted probabilities by **2.43 percentage points** on 789 pairs, with uncertain loss change. [Independent source and calendar splits, calibration and replay](../../scripts/replay_inputs/ecb_inflation_revision_trust/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
