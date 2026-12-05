@@ -113,6 +113,14 @@
         <figcaption>The comparison supplies two candidate values. The right panel removes either the annotated evidence or the same number of unrelated tokens. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/clark_selective_value/RESULT.md">Held scores, study design, and Lean proofs</a></figcaption>
       </figure>
     </section>
+    <section id="growover-selective-read">
+      <h2>A more flexible score did not improve the held read</h2>
+      <p>We gave the reader the old and new possible answers, then added an index that mentioned both. The additive head got both versions right on <strong>212 of 221</strong> dated GrowOVER pairs. Frozen QA got 169. SiLU fit the training examples better and changed which features mattered for which answer, but it did not outperform the additive head on the held pairs. The strongest rule on the unmodified evidence was to select a uniquely mentioned candidate.</p>
+      <figure>
+        <a href="media/growover-selective-read.png"><img src="media/growover-selective-read.png" width="2345" height="787" loading="lazy" alt="The additive and SiLU scores have similar held coverage. SiLU sensitivity is spread over more directions and its training loss is lower."></a>
+        <figcaption>The left panel shows held coverage and acceptance after evidence removal. Dots are the three fits. The center panel shows how many directions explain changes in candidate scores. The right panel follows training loss through the registered optimizer budget. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/growover_selective_read/RESULT.md">Comparison, geometry, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

@@ -81,6 +81,10 @@ On **1,763 subject- and relation-held WikiFactDiff changes**, the frozen SiLU su
 
 With two candidate values supplied, the local-context reader gets both values right on **18/31** held revision pairs versus **12/31** for unique literal mentions. It incorrectly certifies equality on **3/31** changed pairs versus **0/31** and fails the frozen merge condition. In a matched removal test over **62** articles, correct local-context certifications fall from **47/62** with an unrelated span removed to **25/62** with the annotated evidence removed. The paired difference is **35.48 [22.58, 48.39] percentage points**. The retrospective split holds subjects, relations, article hashes, and publisher hostnames out of calibration. [Protocol, held scores, and proofs](../../scripts/replay_inputs/clark_selective_value/RESULT.md)
 
+### Dated GrowOVER value reads
+
+On **221 held December revision pairs**, the additive head reads both answers correctly on **212/221** with constructed competing mentions, versus **169/221** for calibrated frozen QA. Matched SiLU changes paired coverage by **−0.75 [−2.41, +0.75] percentage points** and fails the merge gate. A longer converged refit gives **+0.45 [−1.21, +2.21]**. On unmodified witnesses, the unique-literal control leads at **208/221**. Only 13 native pairs include a competing mention. Inputs contain two known candidate values. [Held scores, optimization and score geometry](../../scripts/replay_inputs/growover_selective_read/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
