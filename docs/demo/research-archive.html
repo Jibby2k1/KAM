@@ -62,6 +62,12 @@
     </section>
     <section id="representations">
       <h2>What the models represent</h2>
+      <h3 id="silu-score-geometry">What SiLU changes in a retrieval score</h3>
+      <p>A bias-free dot score reverses every strict preference when the query points in the opposite direction. SiLU can rotate two opposite queries toward the same key, even when every vector keeps its original length. This is a two-dimensional mathematical example of an available ranking, with no learned weights.</p>
+      <figure>
+        <a href="media/silu-score-geometry.png"><img src="media/silu-score-geometry.png" width="1802" height="1071" loading="lazy" alt="Two opposite queries lie on the key-score tie line before SiLU. After SiLU, both query directions have moved into the region that prefers the positive key, at the same radius."></a>
+        <figcaption>The lower plot follows a query of fixed length through a full turn and shows which of two keys scores higher. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SILU_SCORE_GEOMETRY.md">Derivation and Lean verification</a></figcaption>
+      </figure>
       <div class="archive-cards">
         <article>
           <a href="three-factor-geometry.html#atlas"><img src="media/three-factor-learning.png" width="2100" height="900" loading="lazy" alt="Matched curves for learning a three-factor score"></a>
