@@ -201,7 +201,9 @@ def study(args):
     ones=weights_mask()
     signature={"study":STUDY,"manifest":MANIFEST,"script":sha(Path(__file__))}
     if args.phase=="fit":
-        forms=("fit_role_first","fit_name_first","fit_ordinal")
+        forms=("fit_role_first","fit_name_first")
+        if not args.named_only:
+            forms+=("fit_ordinal",)
         fit=panel(panels["train"],forms)
         dev=panel(panels["validation"],forms)
         records={}
@@ -223,12 +225,12 @@ def study(args):
                         loss(batch,weight,arm,ones).backward()
                         optimizer.step()
                 records[f"{seed}:{arm}"]=history
-        result={**signature,"records":records,"fields":FIELDS}
+        result={**signature,"records":records,"fields":FIELDS,"fit_forms":forms}
     else:
         lock=signed(args.lock,args.lock_sha)
         if any(lock.get(key)!=val for key,val in signature.items()):
             raise ValueError("Unregistered fit lock")
-        result={**signature,"fit_lock":args.lock_sha,"roles":{}}
+        result={**signature,"fit_lock":args.lock_sha,"fit_forms":lock["fit_forms"],"roles":{}}
         for role in ("hotpot-unseen-train","test"):
             forms=("held_ordinal","held_named")
             baseline=panel(panels[role],forms)
@@ -267,6 +269,7 @@ if __name__=="__main__":
     parser.add_argument("phase",choices=("fit","held"))
     for name in ("manifest","inputs","output"):
         parser.add_argument(name,type=Path)
+    parser.add_argument("--named-only", action="store_true", help="Train without the ordinal sentence form")
     parser.add_argument("--lock",type=Path)
     parser.add_argument("--lock-sha")
     study(parser.parse_args())

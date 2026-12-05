@@ -1,0 +1,5 @@
+# Is an ordinal example needed during training?
+
+The implementation frozen at 633e9586 included an additional fit form with “first” and “second”. The original written protocol listed only the two local forms. The additional fit tests whether a learned weight on the supplied ordinal features carries over to an unseen template and synonym. It leaves open whether those features help when the training text supplies no explicit ordinal examples.
+
+After observing the three-form results, register the following sensitivity check on the same rosters. Rerun the two paired models with exactly the two fit forms listed in the original written protocol. Keep the fixed feature dictionary, holdout definitions, fit seeds, update counts, and all other options. Compare strict held performance where role and name are separated by ordinal references and where they remain in a named clause. Log the two reference weights from the fit locks in the same coordinate system, including initialization. No model choices follow from the held results in this comparison.
