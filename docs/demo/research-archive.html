@@ -11,6 +11,7 @@
   <script src="pretraining-state.js" defer></script>
   <script src="record-affinity.js" defer></script>
   <script src="raw-label-routing.js" defer></script>
+  <script src="joint-source-reliability.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -355,6 +356,28 @@
       <figure>
         <a href="media/nhc-revision-provenance.png"><img src="media/nhc-revision-provenance.png" width="2380" height="796" loading="lazy" alt="Calibration curves remain close overall. Confidence intervals for provenance gains cross zero in both basins and both held family groups. Swapping histories moves some predictions substantially."></a>
         <figcaption>Earlier operational advisory centers supply the past error signal. Post-storm best-track centers supply the later outcomes. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/nhc_track_revision_trust/RESULT.md">Disjoint source comparison, archive pins, and Lean geometry</a></figcaption>
+      </figure>
+      <h3 id="joint-source-reliability">What if two sources share the same error?</h3>
+      <p>Two reports can agree because they share an upstream error. The joint reader stores both its belief about truth and how that belief depends on the common source. In the generated test, it reduces held expected log loss by <strong>0.01592 nats per step</strong> versus a matched reader that keeps both beliefs separately. The advantage survives an unseen badge pairing and a shift to longer, more persistent errors.</p>
+      <div id="joint-reliability-lab" class="lab" hidden>
+        <p>Start with a 50% probability of positive truth and a 50% probability of positive source orientation. Change how often the two signs agree, then vary how strongly an audit favors either orientation.</p>
+        <label class="control">Probability the signs agree <output data-agreement>100%</output>
+          <input name="agreement" type="range" min="0" max="100" value="100" step="1">
+        </label>
+        <label class="control">Probability the audit assigns to positive orientation <output data-audit>75%</output>
+          <input name="audit" type="range" min="0" max="100" value="75" step="1">
+        </label>
+        <table class="score-table">
+          <caption>Probability of positive truth after the orientation audit</caption>
+          <tbody>
+            <tr><th scope="row">Joint state</th><td data-joint aria-live="polite">75%</td></tr>
+            <tr><th scope="row">Two separate beliefs</th><td>50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <a href="media/joint-reliability-learning.png"><img src="media/joint-reliability-learning.png" width="2470" height="1349" loading="lazy" alt="The joint filter achieves lower held regret than the factorized filter and GRU. In one held episode, removing covariance changes predictions at audit steps and leaves no-audit steps unchanged."></a>
+        <figcaption>Shading marks audits about the shared source error. Dropping the truth–orientation dependence before the audit preserves both incoming beliefs and changes the resulting truth forecast. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_source_reliability/RESULT.md">Matched checkpoints, worked derivation, and Lean proofs</a></figcaption>
       </figure>
       <h3 id="ecb-inflation-revision-trust">Does past accuracy help with the next inflation revision?</h3>
       <p>On <strong>2,564 pairs across 20 ECB inflation target months</strong>, both scorecards pick the closer forecast about 59% of the time. Adding earlier forecast errors raises log loss from <strong>0.78527</strong> to <strong>0.79468</strong> nats per pair. The 50/50 reference scores <strong>0.69315</strong>.</p>
