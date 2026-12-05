@@ -138,6 +138,15 @@
         <figcaption>The right panel compares the score margin before and after moving date features between two mentions. The dashed lines mark the boundaries of the abstention region. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/timeqa_whole_article/RESULT.md">Held results, worked example, and Lean proofs</a></figcaption>
       </figure>
     </section>
+    <section id="timeqa-native-byte">
+      <h2>Do dates help predict the next byte?</h2>
+      <p>A lexical cache looks for earlier phrases that end the same way and uses the bytes that followed them. It lowers loss from <strong>2.532 to 1.949 nats per byte</strong> on fresh articles. Every fitted cache gives matching years zero extra weight. Five-byte counts, trained on the same amount of text, score <strong>1.552</strong>.</p>
+      <p>Doubling the weight of matching years only helps when the matching records have a better share of the correct byte. In the held cases where dates conflict, forced doubling increased loss. The result connects the earlier date-question experiments to the ordinary objective that the decoder actually trains on.</p>
+      <figure>
+        <a href="media/timeqa-native-byte.png"><img src="media/timeqa-native-byte.png" width="2310" height="770" loading="lazy" alt="Decoder training loss falls. On held articles, byte counts outperform the decoder and both caches. The date-dose plot shows higher loss when aligned date mass is doubled."></a>
+        <figcaption>The right panel includes a label-aware reference that chooses its weight after seeing the answer. It measures opportunity within the tested choices. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/timeqa_native_byte/RESULT.md">Held scores, worked derivation, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

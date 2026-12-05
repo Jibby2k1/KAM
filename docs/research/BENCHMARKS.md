@@ -93,6 +93,10 @@ On **127 held pairs**, both values occur in one native paragraph. Joint year-and
 
 On **381** held pairs, joint date-and-meaning pooling reads both values on **202/381**, versus **197/381** for independent pooling and **203/381** for independent pooling at the joint cutoff. On **56** pairs with separate dated mentions, joint gives **47/56**, independent **46/56**, and local years **49/56**. Joint minus independent is **+1.79 [−3.70, +8.77] percentage points**, missing the frozen criterion. Date-feature swaps change **11/190** eligible joint decisions and have no demonstrated accuracy cost. [Full scores, causal comparison, and Lean geometry](../../scripts/replay_inputs/timeqa_whole_article/RESULT.md)
 
+### Native next-byte prediction with a date-aware cache
+
+On **368,384** held TimeQA text bytes, the 37,600-parameter decoder has **2.53172** nats/byte, the lexical cache **1.94924**, the date cache **1.94939**, and matched-exposure five-byte counts **1.55162**. Date versus lexical gain is **−0.00015 [−0.00023, −0.00007]**. Every learned date coefficient is zero, and doubling true date-aligned mass under frozen weights raises NLL on **30,347** date-conflict targets. These are full-vocabulary byte scores on held articles. [Training curves, controls, and Lean proofs](../../scripts/replay_inputs/timeqa_native_byte/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
