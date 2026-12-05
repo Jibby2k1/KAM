@@ -21,6 +21,8 @@ On **210 matched LAMBADA lexical-cue passages**, the frozen TinyStories fits at 
 
 On disjoint field combinations at width 64, per-world accuracy is **49.67–50.30%** across the six matched small-model arms. Contextual Q/K SiLU changes both-correct versus identity KAM by **−1.07 [−46.09, +43.94] points**. Both-wrong rates rise alongside both-correct rates. At the longer width, contextual Q/K achieves **5.44% both correct and 5.44% both wrong**. [Learning curves, matched target edits and formal paired accounting](../../scripts/replay_inputs/paired_table_retrieval/RESULT.md)
 
+With a typed record parser and address supervision, additive dot, SiLU, and product scoring all reach **100%** first-row lookup and paired accuracy on the four- and nine-record held panels in each of three fits. Without address supervision, the same score families reach **99.77–100%** paired checkerboard accuracy with only **33.33%** correct first-row selection averaged across seeds. In two seeds the models read and reverse a one-field neighbor. [Exhaustive label intervention and verified routing/readout accounting](../../scripts/replay_inputs/record_retrieval/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

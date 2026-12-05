@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="research-archive.css">
   <script src="labs.js" defer></script>
   <script src="pretraining-state.js" defer></script>
+  <script src="record-affinity.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -96,6 +97,34 @@
         <a href="media/table-forced-address.png"><img src="media/table-forced-address.png" width="1904" height="816" loading="lazy" alt="Seed-level accuracy differences under gold versus sham address forcing vary across layers and model fits."></a>
         <figcaption>Filled dots are the three individual fits. Open diamonds are their means. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/paired_table_retrieval/ADDRESS_RESULT.md">Address forcing and exact tape replay</a></figcaption>
       </figure>
+    </section>
+    <section id="record-retrieval">
+      <h2>The right answer can come from the wrong record</h2>
+      <p>Once each table record had its own state, all six model variants answered almost every held checkerboard correctly. In two of three seeds, the answer-only models still selected the wrong record every time. They read a neighbor and reversed its value. Reassigning the labels while keeping the table and query fixed exposed the shortcut.</p>
+      <figure>
+        <a href="media/record-shortcut.png"><img src="media/record-shortcut.png" width="1887" height="816" loading="lazy" alt="One answer-only product reader puts almost all attention on the correct row and remains correct as labels change. The other two favor a one-field neighbor and fail uniformly labeled tables."></a>
+        <figcaption>Adding supervision on the chosen row produced exact lookup in all three seeds for each of the tested scores. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/record_retrieval/RESULT.md">Results, label interventions and Lean proofs</a></figcaption>
+      </figure>
+      <figure>
+        <a href="media/record-learning.png"><img src="media/record-learning.png" width="2006" height="1241" loading="lazy" alt="Address supervision improves the learning curve, and the learned field affinity maps develop a strong match diagonal."></a>
+        <figcaption>With address supervision, the model learns to find the row before it can consistently read the value. The field maps show one fit that used the shortcut without address supervision.</figcaption>
+      </figure>
+      <div id="record-affinity" class="lab" hidden>
+        <label>Score
+          <select><option value="dot">Additive dot</option><option value="silu">SiLU</option><option value="product">Product</option></select>
+        </label>
+        <label class="control">Training updates <output>0</output>
+          <input type="range" min="0" max="5" value="0" step="1">
+        </label>
+        <div class="state-panels">
+          <figure><figcaption>Answer only · field 1</figcaption><canvas width="210" height="210" role="img" aria-label="Query and record affinities for field 1 after answer-only training"></canvas></figure>
+          <figure><figcaption>Answer only · field 2</figcaption><canvas width="210" height="210" role="img" aria-label="Query and record affinities for field 2 after answer-only training"></canvas></figure>
+          <figure><figcaption>Address loss · field 1</figcaption><canvas width="210" height="210" role="img" aria-label="Query and record affinities for field 1 with address supervision"></canvas></figure>
+          <figure><figcaption>Address loss · field 2</figcaption><canvas width="210" height="210" role="img" aria-label="Query and record affinities for field 2 with address supervision"></canvas></figure>
+        </div>
+        <p role="status"></p>
+        <p>Red means positive similarity and blue means negative similarity. The diagonal compares each query symbol with the same record symbol. The matrices come from seed 881449.</p>
+      </div>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>
