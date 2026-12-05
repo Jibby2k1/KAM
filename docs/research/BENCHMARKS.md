@@ -105,6 +105,10 @@ On **139,264** American Government and **262,144** U.S. History bytes, counts pl
 
 The frozen Bayesian gate improves on the converged recurrent gate by **0.01023 [0.00938, 0.01114]** nats/byte in Economics, **0.00995 [0.00846, 0.01152]** in Philosophy and **0.00904 [0.00815, 0.00991]** in Writing. It also beats the converged stateless gate in each book and passes the registered transfer criterion across **540,672** held bytes. A fixed prior, Bayes without switching, and a matched far-value permutation all worsen loss. [Held counts, gate derivation, and Lean proofs](../../scripts/replay_inputs/openstax_bayes_switch/RESULT.md)
 
+### Frozen Bayesian cache trust on literary prose
+
+On **1,395,328 next bytes** from 207 chapters outside OpenStax, the frozen rule improves on the converged recurrent gate by **0.00833 [0.00776, 0.00890]** in Austen, **0.00898 [0.00821, 0.00974]** in Melville, and **0.00858 [0.00758, 0.00970]** in Douglass, in nats per byte. It also clears the 0.005 threshold over the stateless comparator in all three works. In a shared-text stress replay starting from 1% versus 99% trust, the largest log-odds separation at byte 64 is **0.000106**. This experiment holds both prediction experts fixed. [Held scores, transition derivation, Lean audit, and figure](../../scripts/replay_inputs/gutenberg_bayes_switch/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

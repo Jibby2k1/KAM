@@ -37,6 +37,7 @@
           <li><a href="#wiki-auxiliary-cue">Learning to use earlier words</a></li>
           <li><a href="#reliability-filter">Revising a belief</a></li>
           <li><a href="#hidden-source-trust">Learning which source to trust</a></li>
+          <li><a href="#gutenberg-bayes-switch">Forgetting initial cache trust</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -173,6 +174,15 @@
       <figure>
         <a href="media/openstax-bayes-switch.png"><img src="media/openstax-bayes-switch.png" width="2485" height="796" loading="lazy" alt="The Bayesian rule improves on both learned gates in three books. Disabling switching or permuting distant values raises loss. Cache trust changes during a held writing window."></a>
         <figcaption>The line on the right shows the weight the gate would assign to an available cache before each byte is revealed. The dotted line is the initial weight used when trust is fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/openstax_bayes_switch/RESULT.md">Held scores, worked derivation, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
+    <section id="gutenberg-bayes-switch">
+      <h2>How quickly does the cache forget its initial trust?</h2>
+      <p>The same rule selected on textbook data lowered next-byte loss by <strong>0.0083–0.0090 nats per byte</strong> over the learned recurrent gate in all three held works by Austen, Melville, and Douglass. The cache and local count model stayed fixed.</p>
+      <p>Imagine two readers starting with 1% and 99% trust in the cache. They see the same text. Each observed byte multiplies both sets of odds by the same evidence ratio. The transition then pulls the odds closer together. With the frozen transitions, each step shrinks the log-odds gap to at most <strong>87.3%</strong> of its previous size. That is a bound on remembering the initial guess about trust. The cache can still use much older text.</p>
+      <figure>
+        <a href="media/gutenberg-bayes-switch.png"><img src="media/gutenberg-bayes-switch.png" width="1944" height="765" loading="lazy" alt="All three books clear both adaptive comparisons. Initial trust differences decay below the dashed theoretical bound in every book."></a>
+        <figcaption>The left panel shows chapter-paired intervals. The right panel follows the largest trust gap over held windows and three seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/gutenberg_bayes_switch/RESULT.md">Held results, derivation, and Lean audit</a></figcaption>
       </figure>
     </section>
     <section id="tinystories-pretraining">
