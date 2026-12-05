@@ -28,8 +28,12 @@ Removing checkerboard skew while keeping a hard two-of-four label constraint sti
 
 The [independent-label construction](LABEL_MATH.md) gives the relevant constraint. With fixed value-independent addressing, independent labels remove signed correlations between off-target and target payloads. A reversed value reader has a logistic-loss floor of **log 2** when the target label varies fairly while other values are held fixed. The proof does not imply convergence to a correct router. It explains why full support changes the objective, whereas a small uniform-label anchor acts directly on value orientation while leaving many balanced examples intact. [Lean verification](LabelSupport.lean)
 
+## Previously learned shortcuts can be reversed
+
+On a separately locked new tape, both old shortcut fits retained the wrong address after 256 updates of independent labels, while fresh initialization already retrieved exactly. By 2,048 updates the same fitted weights recovered both exact address and answer on every panel without resetting the model. [Warm recovery and targeted reset controls](RECOVERY_RESULT.md)
+
 ## Reproduction
 
 The [payload intervention](regime.py) checks exact layout hashes after erasing values. The [fit and held scorer](fit_labels.py) reuses the earlier parsed record reader. The [plot and receipt verifier](report.py) reproduces the figure and compares the historical replay directly with the archived prior results. [Original record study](../record_retrieval/RESULT.md)
 
-L4 smoke **54307590**, fits **54307591_0–2** and held scoring **54307592_0–2** all exited 0:0 under UF DSI. No fit accessed held data until the last fit task completed. No additional Bala resources were reserved.
+L4 smoke **54307590**, fits **54307591_0–2** and held scoring **54307592_0–2** all exited 0:0 under UF DSI. The fit jobs read only training and development data. Held scoring waited for the final fit task. No additional Bala resources were reserved.

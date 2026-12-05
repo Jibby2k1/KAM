@@ -137,6 +137,11 @@
         <a href="media/label-support-bound.png"><img src="media/label-support-bound.png" width="1836" height="739" loading="lazy" alt="An exact heat map shows the range of target weights where a reversed reader can exploit balanced labels. The range disappears under independent labels."></a>
         <figcaption>In the uniform balanced model, independent labels shrink the range where reading the other rows and reversing their values carries a positive signal. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/label_distribution_retrieval/LABEL_MATH.md">Derivation and Lean proof</a></figcaption>
       </figure>
+      <p>Changing the labels also rescued models that had already learned the shortcut. At 256 updates the two retained shortcut fits still retrieved the wrong record, while the fresh fits were already exact. All four reset conditions reached exact retrieval by the 2,048-update checkpoint.</p>
+      <figure>
+        <a href="media/label-recovery.png"><img src="media/label-recovery.png" width="1938" height="1275" loading="lazy" alt="Fresh training finds the correct row sooner, but models retaining shortcut-trained weights eventually reach exact retrieval."></a>
+        <figcaption>Each condition uses the same new data. The comparisons isolate which learned weights are retained. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/label_distribution_retrieval/RECOVERY_RESULT.md">Recovery results, resets and checkpoints</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>
