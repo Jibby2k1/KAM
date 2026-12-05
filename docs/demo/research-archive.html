@@ -87,6 +87,15 @@
         <figcaption>At the same trained weights, grouping exact copies recovers the original prediction. The unchanged cache also improves over the memory-free model, and both effects have separate controls. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/duplicate_record_text_memory/RESULT.md">Held book results, model comparison, and formal proof</a></figcaption>
       </figure>
     </section>
+    <section id="near-copy-link-safety">
+      <h2>When similar records should count separately</h2>
+      <p>Two scans of one report can contain different OCR errors. A model that compares several kinds of text overlap recovers more of those copies than edit similarity alone. On <strong>167 held NEWS-COPY panels</strong>, it improves loss by <strong>0.05192 nats per panel</strong> when an extra copy is added. With an extra distinct report, it falsely merges <strong>31 of 167</strong> panels.</p>
+      <figure>
+        <a href="media/near-copy-tradeoff.png"><img src="media/near-copy-tradeoff.png" width="2223" height="1368" loading="lazy" alt="The trained link score separates most new copies from distinct reports. Learned grouping improves loss for a copy added, then raises loss when a distinct report is added. News-trained cutoffs link most PAWS pairs that have different meanings."></a>
+        <figcaption>In the scatter plot, each pair compares the original distractor with the added report. Some incorrect merges arise on other edges of the same three-record read. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/near_copy_link_safety/RESULT.md">Held results and proof</a></figcaption>
+      </figure>
+      <p>With two equally weighted records, an incorrect merge scales both weights by the same amount and leaves the forecast at 50/50. Introduce a third equally weighted record that stays separate. The two grouped records then receive 25% each, and the new record receives 50%. This exposes an error that the two-record check could not see.</p>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
