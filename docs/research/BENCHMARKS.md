@@ -15,6 +15,8 @@ A seven-parameter signed-product recurrence reaches **0.00022 nats** of regret p
 
 With hidden source reliability and audit evidence, the signed-product reader reaches **0.00955 nats** of excess next-state loss on held revision–audit combinations, versus **0.01523** for a 474-parameter matched GRU. The paired gap is **0.00568 [0.00374, 0.00762]**. On steps where audits dispute the public badge, the gap is **0.00996 [0.00443, 0.01550]**. [Five-seed comparison, learned trust trajectories, and causal audits](../../scripts/replay_inputs/hidden_source_reliability/RESULT.md)
 
+On **3,072 further paired histories** with frozen checkpoints, the gap favors the signed gate by **0.00631 [0.00423, 0.00840]** nats with clean audits and favors the GRU by **0.00743 [0.00315, 0.01172]** with randomized audit signs. The exact oracle knows the audit error rate. [Audit-noise transfer, controls and figure](../../scripts/replay_inputs/hidden_source_reliability/verification_shift/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

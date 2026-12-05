@@ -286,6 +286,12 @@
         <a href="media/hidden-source-trust.png"><img src="media/hidden-source-trust.png" width="2254" height="1499" loading="lazy" alt="Across six checkpoints, the signed gate improves next-state prediction and its learned trust approaches the oracle's marginal reliability. A matched audit edit moves its final forecast further than the oracle does, while the GRU responds less."></a>
         <figcaption>At the last checkpoint, changing one audit moves the signed gate’s forecast 8.19 percentage points toward the same contrary report. The exact oracle moves 4.49 points. Swapping just the selected source’s trust weight transfers the immediate effect at fixed weights. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/RESULT.md">Held results, paired edit, and Lean limits</a></figcaption>
       </figure>
+      <h3 id="verification-audit-noise">What if the audit itself is wrong?</h3>
+      <p>We froze both models and flipped some audit signs in the same held histories. The signed gate beats the GRU by 0.00631 nats per prediction with clean audits. When each audit sign is randomized, the GRU beats the signed gate by 0.00743. The oracle knows the new audit error rate.</p>
+      <figure>
+        <a href="media/verification-audit-noise.png"><img src="media/verification-audit-noise.png" width="2217" height="929" loading="lazy" alt="Forecast regret rises for the signed gate as audit signs are corrupted. The five-seed paired ranking reverses between clean audits and randomized audits."></a>
+        <figcaption>Positive values on the right favor the signed gate. At 50% error the correct filter ignores audit signs, while the frozen signed gate still responds to them. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hidden_source_reliability/verification_shift/RESULT.md">Paired shift, uncertainty, and CPU replay</a></figcaption>
+      </figure>
     </section>
     <section id="representations">
       <h2>What the models represent</h2>
