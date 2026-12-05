@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="three-factor-geometry.css">
   <script src="labs.js" defer></script>
   <script src="three-factor-geometry.js" defer></script>
+  <script src="english-route-composition.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the experiment</a>
@@ -153,6 +154,34 @@
         <a href="media/english-route-composition.png"><img src="media/english-route-composition.png" width="2100" height="1230" loading="lazy" alt="A linear query stays at zero complete held accuracy. SiLU reaches perfect performance by step 128 and a dot product with the rule in the key reaches it by step 8. Three score maps show how the SiLU boundary bends and how the split dot product separates the four quadrants."></a>
         <figcaption>Eight paired fits on 512 held HotpotQA article pairs with controlled notes. <a href="media/english-route-composition.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/english_route_composition/RESULT.md">Read the methods, uncertainty and Lean proofs</a></figcaption>
       </figure>
+      <div id="route-controls" class="atlas-controls" hidden>
+        <label>Score head
+          <select id="route-head">
+            <option value="affine">Affine query</option>
+            <option value="silu" selected>SiLU query</option>
+            <option value="quadratic">Quadratic query</option>
+            <option value="product">Explicit product</option>
+            <option value="key_dot">Rule in the key</option>
+          </select>
+        </label>
+        <label>Training update <output id="route-step-text" for="route-age">256</output>
+          <input id="route-age" type="range" min="0" max="9" step="1" value="9">
+        </label>
+        <label>Article evidence <output id="route-input-text" for="route-input">+1</output>
+          <input id="route-input" type="range" min="-2" max="2" step="0.05" value="1">
+        </label>
+        <label>Instruction
+          <select id="route-rule">
+            <option value="0.8">Keep the article</option>
+            <option value="-0.8">Switch articles</option>
+          </select>
+        </label>
+        <figure class="route-map">
+          <canvas id="route-canvas" width="620" height="358" role="img" aria-label="Learned field with a marker at the selected evidence and rule">The static figure shows the held comparison.</canvas>
+          <figcaption>Green favors Article 1 and orange favors Article 2. The circle marks the selected inputs for the saved fit.</figcaption>
+        </figure>
+      </div>
+      <p id="route-status" role="status"></p>
       <p>The SiLU reader went from 100% to 0% complete accuracy when we removed its curved component at frozen weights. The score maps explain a second result. A reader can succeed at both horizontal instruction lines and still connect decision regions between them. The dot product with the rule in the key separated the four regions more reliably on this sampled plane.</p>
     </section>
   </main>
