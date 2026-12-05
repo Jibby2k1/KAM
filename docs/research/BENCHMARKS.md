@@ -85,6 +85,10 @@ With two candidate values supplied, the local-context reader gets both values ri
 
 On **221 held December revision pairs**, the additive head reads both answers correctly on **212/221** with constructed competing mentions, versus **169/221** for calibrated frozen QA. Matched SiLU changes paired coverage by **−0.75 [−2.41, +0.75] percentage points** and fails the merge gate. A longer converged refit gives **+0.45 [−1.21, +2.21]**. On unmodified witnesses, the unique-literal control leads at **208/221**. Only 13 native pairs include a competing mention. Inputs contain two known candidate values. [Held scores, optimization and score geometry](../../scripts/replay_inputs/growover_selective_read/RESULT.md)
 
+### Same-paragraph time swaps on TimeQA
+
+On **127 held pairs**, both values occur in one native paragraph. Joint year-and-QA scoring gets both dates right on **63/127**, versus **46/127** for frozen QA, **59/127** for local years, and **64/127** for independent pooling. Joint improves on frozen QA by **13.39 [7.03, 20.31] percentage points** and misses the registered advantage over local years. Independent pooling changes one decision at the same cutoff. Removing years rather than matched unrelated words reduces correct joint reads by **42.22 [32.45, 52.25] points** across 90 eligible pairs. [Held scores, score geometry, and Lean proofs](../../scripts/replay_inputs/timeqa_mention_binding/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

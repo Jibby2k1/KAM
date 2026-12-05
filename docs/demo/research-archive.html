@@ -121,6 +121,15 @@
         <figcaption>The left panel shows held coverage and acceptance after evidence removal. Dots are the three fits. The center panel shows how many directions explain changes in candidate scores. The right panel follows training loss through the registered optimizer budget. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/growover_selective_read/RESULT.md">Comparison, geometry, and Lean proofs</a></figcaption>
       </figure>
     </section>
+    <section id="timeqa-mention-binding">
+      <h2>Can the same paragraph answer two dates?</h2>
+      <p>Each held TimeQA paragraph contains two valid answers for different dates. The passage stays fixed while we change the question’s time interval. A reader that combines local years and meaning scores gets both dates right on <strong>63 of 127</strong> pairs, up from 46 for frozen QA. A local-year rule gets 59.</p>
+      <p>Suppose one occurrence is the best match for the subject and another is the best match for the date. Taking the best of each can give more support than any single occurrence carries. On this holdout the two rules produced different scores 11 times and made a different decision once.</p>
+      <figure>
+        <a href="media/timeqa-mention-binding.png"><img src="media/timeqa-mention-binding.png" width="2450" height="787" loading="lazy" alt="The left panel compares both-date recovery. The middle shows accuracy dropping when dates are removed. The right shows semantic and date margins with a diagonal abstention band."></a>
+        <figcaption>The right panel plots the two parts of each candidate’s score. A positive margin favors the annotated answer. The dashed lines mark where the reader abstains. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/timeqa_mention_binding/RESULT.md">Held results, worked example, and Lean proofs</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
