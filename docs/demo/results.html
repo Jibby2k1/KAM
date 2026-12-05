@@ -15,6 +15,7 @@
   <script src="shortlist-weight.js" defer></script>
   <script src="replica-budget.js" defer></script>
   <script src="held-profile-geometry.js" defer></script>
+  <script src="native-write-geometry.js" defer></script>
   <script src="head-cancellation.js" defer></script>
   <script src="evidence-rank.js" defer></script>
   <script src="clause-pairing.js" defer></script>
@@ -278,6 +279,25 @@
       <figure>
         <a href="media/native-head-geometry.png"><img src="media/native-head-geometry.png" width="1980" height="1377" loading="lazy" alt="Density panels compare evidence rank profiles at steps 64 and 256. The head grids show similar changes in the linear and SiLU adapters. Both connectivity curves shift toward shorter distances."></a>
         <figcaption>Each bottom-row cell is one layer and head slot. Positive values mean evidence moved up relative to background tokens. <a href="media/native-head-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_native_head_geometry/RESULT.md">Read the methods, measured uncertainty, and Lean checks</a></figcaption>
+      </figure>
+      <h3 id="native-write-geometry">What does the adapter write into Llama’s state?</h3>
+      <p>The adapter reads a few tokens, transforms what it read, and adds the result to the model’s state. Here we record that addition as it actually ran at the last prompt token. At layer 31, agreement between the linear and SiLU write geometries fell from <strong>0.856 to 0.531</strong> during training. The two models still answered the same number of held unlinked questions correctly in both option orders.</p>
+      <div class="lab" id="native-write-explorer">
+        <div class="pullback-controls" hidden>
+          <label class="control">Training updates <output>64</output>
+            <input type="range" min="0" max="3" value="0" step="1">
+          </label>
+        </div>
+        <div class="write-direction-views">
+          <figure><figcaption>Linear queries</figcaption><canvas width="312" height="294" role="img" aria-label="Density of native linear adapter writes at the selected checkpoint">Native linear adapter write density.</canvas></figure>
+          <figure><figcaption>SiLU queries</figcaption><canvas width="312" height="294" role="img" aria-label="Density of native SiLU adapter writes at the selected checkpoint">Native SiLU adapter write density.</canvas></figure>
+        </div>
+        <p role="status">Loading write checkpoints.</p>
+        <p>Both plots use the same axes, fitted once at update 64. Darker squares contain more questions. Orange traces the mean write. Bins with fewer than five questions are blank.</p>
+      </div>
+      <figure>
+        <a href="media/native-write-geometry.png"><img src="media/native-write-geometry.png" width="2040" height="1377" loading="lazy" alt="Two-dimensional densities trace the layer-23 writes. The full-space agreement between the two variants drops most at layer 31."></a>
+        <figcaption>The distance measurements use all 4,096 coordinates. <a href="media/native-write-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_native_write_geometry/RESULT.md">Read the full-space geometry, controls, and Lean proofs</a></figcaption>
       </figure>
       <h3 id="live-token-mirror-trajectory">What improved in both-order retrieval?</h3>
       <p>Untouched Llama answered <strong>42.71%</strong> of questions correctly in both answer orders. The adapted readers reached <strong>66.84–68.06%</strong>. Averaging the two scores for each candidate gives <strong>89.58%</strong> for untouched Llama and <strong>89.93–90.28%</strong> for the adapters. The four adapters became much less sensitive to where the correct answer appeared, while their average margin for that answer fell.</p>
