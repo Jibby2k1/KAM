@@ -9,6 +9,10 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 
 At **73,728 matched next-token targets per fit**, a nearly parameter-matched GRU lowers expected NLL against widened dot by **−0.01443 [−0.01929, −0.00993] nats/token** on fresh length-48 sequences and **−0.06810 [−0.08211, −0.05516]** on the length-96 prior-and-boundary shift. Learned-bank KAM and widened dot remain close. All models are trained from scratch on a generated source. [Scores, state trajectories, and reproduction](../../scripts/replay_inputs/recurrent_pretraining_pilot/RESULT.md)
 
+### Reliability and state revision on a generated source
+
+A seven-parameter signed-product recurrence reaches **0.00022 nats** of regret per next-state prediction above the exact filter on unseen reliability-by-hazard combinations. The matched additive gate reaches **0.04429**, a paired gap of **0.04407 [0.04299, 0.04515]** and the scalar GRU reaches **0.01646**. Using unseen hazards and confidence profiles at twice the training sequence length, the signed product reaches **0.00120**. A controlled reliability edit and a frozen feature removal localize the response to the signed terms. [Five paired seeds, learning figure, CPU replay, and Lean proofs](../../scripts/replay_inputs/reliability_filter_learning/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

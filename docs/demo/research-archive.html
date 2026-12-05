@@ -32,6 +32,7 @@
           <li><a href="#variable-gap-memory">Memory across gaps</a></li>
           <li><a href="#wiki-recurrent-byte">Recurrent state in WikiText</a></li>
           <li><a href="#wiki-auxiliary-cue">Learning to use earlier words</a></li>
+          <li><a href="#reliability-filter">Revising a belief</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -267,6 +268,14 @@
       <figure>
         <a href="media/wiki-joint-cache-learning.png"><img src="media/wiki-joint-cache-learning.png" width="3091" height="953" loading="lazy" alt="The early gain over a fixed memory gate fades by update 4,096 for dot and both KAM variants. The learned gate trusts the cache much more when a long partial word narrows the choices to one."></a>
         <figcaption>The right panel shows the weights the model learned to assign to memory. The gate gives essentially zero weight at word starts and reaches 75% when a long partial word leaves a single proposal. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/wiki_auxiliary_cue_learning/joint_fit/RESULT.md">All 27 fits, causal controls, and the final decision</a></figcaption>
+      </figure>
+    </section>
+    <section id="reliability-filter">
+      <h2>What teaches a model to revise its belief?</h2>
+      <p>Two reports can say exactly the same thing and differ in how much we should trust them. In a generated two-state task, a recurrent gate learns this distinction when its features multiply the report’s direction by its reliability. The direction and reliability enter separately in the matched additive gate. On combinations of reliability and revision rate held out from training, the product gate lowers excess log loss by <strong>0.04407 [0.04299, 0.04515]</strong> nats per prediction across five paired seeds.</p>
+      <figure>
+        <a href="media/reliability-filter-learning.png"><img src="media/reliability-filter-learning.png" width="2254" height="1499" loading="lazy" alt="The product gate learns close to the exact two-state filter, including beyond the training range. Holding a contrary report fixed while changing its reliability reproduces the exact belief update. Removing signed reliability terms eliminates the effect."></a>
+        <figcaption>The upper right changes only the reliability of a contrary report. The lower left repeats that edit on 1,024 held histories and follows its effect as further reports arrive. After removing the signed-reliability terms, the two forecasts are identical. Keeping the terms recovers nearly the full response. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/reliability_filter_learning/RESULT.md">Methods, paired uncertainty, CPU replay, and Lean proofs</a></figcaption>
       </figure>
     </section>
     <section id="representations">
