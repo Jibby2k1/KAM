@@ -15,6 +15,8 @@ On **1,024 held stories** from the historical split, three paired fits at **4,19
 
 Using the same TinyStories bytes, a **three-byte count predictor** reaches **1.27656 nats/byte**, ahead of the GRU at **1.44386**, and the validation-selected seven-byte predictor reaches **0.93024**. Restricting the frozen GRU to eight recent bytes changes its final-64-target loss by **+0.00772 nats/byte** with a seed range of **+0.00443 to +0.00952**. The count method uses a different storage and compute budget. [Exact-context intervention, checkpoint trajectories and aggregate scores](../../scripts/replay_inputs/tinystories_local_context/RESULT.md)
 
+On **210 matched LAMBADA lexical-cue passages**, the frozen TinyStories fits at 1,024 updates give whole-window two-choice accuracy of **46.67%** (dot), **47.62%** (identity KAM), **47.30%** (SiLU KAM), and **54.92%** (GRU). No architecture clears the full-versus-local competence or distance-matched cue gate. This is a byte-level transfer subset and a separate protocol from the full publisher-token Llama evaluation. [Fixed local control and cue/sham interventions](../../scripts/replay_inputs/lambada_byte_cue_transfer/RESULT.md)
+
 ## Matched Llama 3 benchmark results
 
 KAM and dot use the same frozen Llama 3 8B Instruct backbone, the same three fit seeds and the same parameter count. All fitted cells here use learning rate 0.00008 and KL weight 0.5. The untouched column evaluates the shared base with the same scoring protocol in each row. [Checkpoint selection and identities](MATH_KL_TRANSFER.md)

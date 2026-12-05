@@ -76,6 +76,14 @@
         <figcaption>The shaded strip marks changes of at most 0.01 nats per byte from full-context loss. The count model shares training bytes with the learned models and uses a different storage budget. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/tinystories_local_context/RESULT.md">Methods, uncertainty and four checkpoint ages</a></figcaption>
       </figure>
     </section>
+    <section id="lambada-byte-cue-transfer">
+      <h2>Do the learned models use distant cues in other stories?</h2>
+      <p>We replaced a distant repeated word in 210 LAMBADA passages while leaving the final 32 bytes identical. A matched edit replaced a nearby unrelated word instead. At the final checkpoint, none of the four TinyStories models reliably benefited from older text or responded more strongly to the true cue than to the sham.</p>
+      <figure>
+        <a href="media/lambada-byte-cue-transfer.png"><img src="media/lambada-byte-cue-transfer.png" width="2295" height="773" loading="lazy" alt="Four checkpoint traces show near-chance final-word choice, small and unstable responses to distant cue edits, and similar full-window and 16-byte accuracy."></a>
+        <figcaption>The two KAM curves nearly overlap. Error bands resample passages while holding the three fits fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/lambada_byte_cue_transfer/RESULT.md">Methods and paired scores</a></figcaption>
+      </figure>
+    </section>
     <section id="representations">
       <h2>What the models represent</h2>
       <h3 id="silu-score-geometry">What SiLU changes in a retrieval score</h3>
