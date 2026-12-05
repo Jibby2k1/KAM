@@ -1,0 +1,5 @@
+# Join recovered document ordinals to the exact Wikipedia source
+
+Use only accepted hash-matching historical lists from the eight original cohorts. Authenticate each worker receipt and its private list commitment against the exact scheduler task and registered array offset. Build the union of recovered ordinal IDs. Verify that each ordinal was allowed in the original binary index mask. Check each title and body in the immutable lexical SQLite store against the same ordinal in the SHA-pinned publisher Parquet. The exact archived sentence splitter defines scored sentence boundaries.
+
+Use normal source-role keys for the archived questions, verified titles, full article bodies and sentences. Include raw-title and complete display aliases where different punctuation normalization affects the key. Count fit and held coverage separately, and report any unresolved ordered lists. No source row, ordinal, question text or per-question output leaves the approved HPG stage. No model call occurs in this CPU stage. If one ordinal fails a title or body comparison, fail the projection and preserve the output barrier.
