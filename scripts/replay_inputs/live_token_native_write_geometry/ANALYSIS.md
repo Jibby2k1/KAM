@@ -11,3 +11,6 @@ For display use layer 23 in the first fixed fit. Fit one two-axis chart on early
 The 64-coordinate head context is a separate view of what each head read before the shared output projection. Report per-head order-shift magnitudes and movement from step 64 in its own early-linear head scale. It remains a read diagnostic. The exact combined native write provides the primary output-side geometry.
 
 The vector midpoint and order half-difference give an exact squared-energy decomposition. Average squared movement across the two views equals the squared movement of the midpoint plus the squared movement of the half-difference. A shift shared by both views cancels from the half-difference. The analysis reports means of Euclidean lengths for interpretability, so those summary columns cannot be added as squared energies. [Checked coordinate and finite-vector statements](MirroredWrite.lean) · [Compiler audit](lean-axioms.txt)
+
+
+The first owner reduction showed that no late unlinked bin met the disclosure floor inside the original window. The visualization adds a wider 32-bin frame covering ±16 units on both original axes and an aggregate centroid. This is a display-only extension selected after reading the first aggregate. The original window and all previously specified statistics remain in the receipt.

@@ -19,6 +19,7 @@ ORIGINAL_EXECUTION = "d80ee33e6a0a42edec43393f809130f274a442b4f28b044b91016e332a
 DRAW_SEED = 753124
 DRAWS = 10_000
 BINS = np.linspace(-1.6, 1.6, 17)
+OVERVIEW_BINS = np.linspace(-16, 16, 33)
 
 
 def read_words(path, pin, n):
@@ -103,9 +104,8 @@ def cka(left, right):
     return float(np.vdot(left, right) / denom) if denom > 0 else None
 
 
-def density(row, origin, axes, unit):
-    points = (row - origin) @ axes / unit
-    grid = np.histogram2d(*points.T, bins=BINS)[0]
+def density(points, edges):
+    grid = np.histogram2d(*points.T, bins=edges)[0]
     return [[int(x) if x >= 5 else None for x in col] for col in grid]
 
 
@@ -160,7 +160,10 @@ def metrics(found, orientation, cohort):
                                         "context_order_half_gap": context_order.mean(0).tolist(),
                                         "median_merge": medians}
                     if seed == spec.SEEDS[0]:
-                        by_age[str(age)]["density_layer_23_min_five"] = density(values[keep, focus], origin, axes, unit)
+                        projected = (values[keep, focus] - origin) @ axes / unit
+                        by_age[str(age)]["density_layer_23_min_five"] = density(projected, BINS)
+                        by_age[str(age)]["overview_density_min_five"] = density(projected, OVERVIEW_BINS)
+                        by_age[str(age)]["projected_centroid"] = projected.mean(axis=0).tolist()
                 by_arm[arm] = by_age
             before, after = spec.AGES[0], spec.AGES[-1]
             linear, silu = spec.ARMS
@@ -179,7 +182,8 @@ def metrics(found, orientation, cohort):
                           "pointwise_95": np.moveaxis(np.quantile(sample, [.025, .975], axis=0), 0, -1).tolist(),
                           "by_fixed_fit": by_fit.mean(1).tolist()}}
     return {"cohorts": output, "display": {"layer": spec.LAYERS[focus], "seed": spec.SEEDS[0],
-                                           "edges": BINS.tolist(), "retained_input_variance": fraction}}
+                                           "edges": BINS.tolist(), "overview_edges": OVERVIEW_BINS.tolist(),
+                                           "retained_input_variance": fraction}}
 
 
 def main():
