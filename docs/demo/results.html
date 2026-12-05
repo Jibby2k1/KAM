@@ -299,6 +299,12 @@
         <a href="media/native-write-geometry.png"><img src="media/native-write-geometry.png" width="2040" height="1377" loading="lazy" alt="Two-dimensional densities trace the layer-23 writes. The full-space agreement between the two variants drops most at layer 31."></a>
         <figcaption>The distance measurements use all 4,096 coordinates. <a href="media/native-write-geometry.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_native_write_geometry/RESULT.md">Read the full-space geometry, controls, and Lean proofs</a></figcaption>
       </figure>
+      <h3 id="terminal-write-cross">Does the late write difference change the answer?</h3>
+      <p>We kept everything before Llama’s last adapter write fixed and exchanged the linear and SiLU writes. On 148 unlinked 2Wiki questions, the change in the write’s contribution from early to late training was <strong>+0.0011 logits</strong>, with a paired 95% interval of <strong>[−0.0027, +0.0049]</strong>. With the late linear recipient, 339 of 444 question–fit outcomes passed both orders with their own writes and 340 passed with the SiLU writes.</p>
+      <figure>
+        <a href="media/terminal-write-cross.png"><img src="media/terminal-write-cross.png" width="2040" height="1300" loading="lazy" alt="Exchanging the late linear and SiLU writes barely moves the answer margin. The paired interval for the change in the write effect spans zero."></a>
+        <figcaption>The terminal tests isolate the write from the preceding residual. <a href="media/terminal-write-cross.pdf">Download the figure</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/live_token_terminal_write_cross/RESULT.md">Read the four crossed conditions, native checks and Lean proofs</a></figcaption>
+      </figure>
       <h3 id="live-token-mirror-trajectory">What improved in both-order retrieval?</h3>
       <p>Untouched Llama answered <strong>42.71%</strong> of questions correctly in both answer orders. The adapted readers reached <strong>66.84–68.06%</strong>. Averaging the two scores for each candidate gives <strong>89.58%</strong> for untouched Llama and <strong>89.93–90.28%</strong> for the adapters. The four adapters became much less sensitive to where the correct answer appeared, while their average margin for that answer fell.</p>
       <figure>
