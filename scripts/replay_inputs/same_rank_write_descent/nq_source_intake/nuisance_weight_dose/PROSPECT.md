@@ -1,0 +1,15 @@
+# Fix a common representable BF16 weight dose before scoring
+
+Authenticate all six protected-basis direction jobs, their exact runtime and their exact three-matrix tapes. Recover the frozen archived up-weight for each paired seed and confirm the same BF16 words in both routes. This CPU phase reads saved up-weight parameters and basis directions. It opens no source inputs, targets, scores, or Llama backbone tensors and performs no model forward. [Direction construction](../nuisance_basis/PROSPECT.md)
+
+For each of six seed–route conditions and all three unit directions, form positive and negative represented BF16 endpoints at Frobenius scale \(0.80\) from the original BF16 up weight. The endpoint is the stock matrix plus the signed FP64 direction, followed by one BF16 cast. Reuse the verified \(2^{18}\)-interval FP64 endpoint-blend search and earliest-numerator tie rule. Choose a registered target radius from \(\{0.05,0.10,0.20,0.40\}\), in that order. The candidates bracket the earlier trained correction norms of about \(0.18\)–\(0.23\). The maximum candidate also provides an explicit finite stress case.
+
+A radius qualifies only when all 36 signed matrices pass. Each has positive realized norm within 5% of the common radius and cosine at least 0.98 to both its signed ideal direction and the BF16 endpoint ray. Within each six-matrix condition, the largest and smallest realized norms must differ by no more than 5% of the target. All six BF16 matrices in a condition must have distinct native words. For each sign, project the difference between the issued protected and matched sham matrices onto the full ideal unit descent direction. Its magnitude divided by the target radius must be at most 0.02. This validates the common ideal present-objective alignment after representation. It leaves realized alignment with the removed-view covectors and finite predictive behavior to their own separate questions.
+
+Select the smallest radius satisfying this complete gate. Report every attempted radius and the per-condition physical summaries, including angles, exact interpolation numerators and changed-word counts. If no candidate qualifies, keep the safe geometry receipt and issue no matrices. There is no source-based or outcome-based selection of the radius. Treat the result as a finite represented intervention with separate engineering replay and disjoint evaluation. [Registered future evaluation](EVALUATION_PROSPECT.md)
+
+## Execution
+
+Run under UF-DSI on hpg-default with two CPUs and 12 GiB, from the exact owner-only stage /blue/uf-dsi/$USER/kam_nq_evidence_specific_weight_dose_v1. The stage binds one owner-private authority/directions.safe.json registry containing all six raw job IDs, accounts and safe worker digests. Independently capture each digest from its Slurm stdout before writing the registry. The wrapper pins the source and prospect, old matched-dose tool manifests, exact training and derivative source packages, and this authority registry. No imported fixture consumes role data.
+
+    sbatch [UF-DSI CPU] weight_dose.sbatch SOURCE_SHA PROSPECT_SHA DIRECTION_REGISTRY_SHA
