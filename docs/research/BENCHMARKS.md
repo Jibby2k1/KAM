@@ -147,6 +147,10 @@ With no held fitting, a **3.125%** independent backoff reduces small-decoder los
 
 Across **141,824** held subwords, transplanting the approximate small-model gate pair into frozen DistilGPT-2 changes its 3.125% backoff benefit by **+0.00003** nats/subword on 2021 FOMC minutes and **+0.00017** on pooled books. Both miss the registered gate-only rescue. With the same gates and reads, the current-token decoder swap explains **0.00440** and **0.00523** nats/subword of the small-versus-stronger difference in backoff gain. The previous-token expert accounts for **0.00071** and **0.00102**. [Factorial, dose curves, and Lean proof](../../scripts/replay_inputs/gate_factorial/RESULT.md)
 
+### Adaptive backoff with a frozen stronger decoder
+
+On **44,544 held subwords**, neither prefix-only rule reaches its predeclared gain over a tuned constant and a support-only control. The learned gate changes loss versus hard retention by a gain of **−0.000129** on 2026 FOMC minutes and **+0.000174** on pooled books. A no-fit teacher optimizer gives **−0.001211** and **+0.000434**. Hard-retention perplexity is **28.1195** and **57.2033**. The supported learned fraction is nearly constant, while the sign of the teacher's high-slope bin effect reverses across the two cohorts. [Held results, calibration, and Lean proof](../../scripts/replay_inputs/adaptive_backoff/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

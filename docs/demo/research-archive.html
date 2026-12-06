@@ -285,6 +285,15 @@
         <figcaption>The dotted line marks the prespecified 3.125% fraction. The right panel pairs effects within held meetings or book blocks. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/gate_factorial/RESULT.md">Full comparison and checked derivative</a></figcaption>
       </figure>
     </section>
+    <section id="adaptive-memory-backoff">
+      <h2>Can the decoder tell when it should back off?</h2>
+      <p>The frozen decoder’s probabilities tell us how much it expects to benefit from an independent fallback. That estimate need not match what actually follows. On the 2026 minutes, the rows where the decoder expected the most help had the largest measured loss from backoff. The same high-score rows benefited in the held books.</p>
+      <p>Training a small gate on separate text led to almost the same fallback weight on every supported example. Neither rule beat the prespecified controls across both sources.</p>
+      <figure>
+        <a href="media/adaptive-backoff.png"><img src="media/adaptive-backoff.png" width="2590" height="805" loading="lazy" alt="Neither adaptive rule clears the held threshold against a tuned constant. The trained gate chooses nearly the same weight for all supported rows. The highest teacher-score bins favor a small fallback in books and oppose it in Federal Reserve minutes."></a>
+        <figcaption>Whiskers on the left are paired source intervals. In the middle they mark the tenth to ninetieth percentile of chosen doses. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/adaptive_backoff/RESULT.md">Held outcomes and the checked support calculation</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
