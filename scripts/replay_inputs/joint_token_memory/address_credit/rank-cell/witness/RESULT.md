@@ -24,6 +24,8 @@ Comparing models on jointly successful positions answers a narrower paired quest
 
 A candidate that beats two correct keys also beats any convex combination of them. The mixture can act as a witness even when the bank never stores it. For example, place two unit correct keys at ±30° and two wrong keys at ±75°, with the unit query pointing right and top-one selection. The best actual-witness certificate is 0.383 and their midpoint certifies 0.532. The infimum distance to a wrong winner is 0.793, the distance to the bisector at 52.5°. [Verified mixture lemma](KamVirtualWitness.lean) · [Axiom audit](KamVirtualWitness.audit)
 
+The [measured two-key mixture experiment](MIXTURE_RESULT.md) finds larger certificates on some held queries, with zero median gain in every arm.
+
 ## Evidence archive
 
 HiPerGator CPU array 54420108 completed all nine shards. The public [procedure](PROTOCOL.md) and [aggregate summary](summary.json) give the counts, paired intervals, and quantiles across all arms and checkpoints. The [plot script](plot.py) reproduces the figure from this summary. Per-query experiment records are preserved in the research archive.
