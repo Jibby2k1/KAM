@@ -386,3 +386,8 @@ The byte-scale source-context pretraining effect clears the same matched likelih
 ### Order retention does not automatically improve the matched pretraining pilot
 
 An order-sensitive scalar state can distinguish a swap that mean pooling erases. With independently matched byte decoders, chronological weighting improves slightly over matched shuffled decay weights. It fails the combined advancement rule and shows no resolved benefit after resampling both seeds and documents. Stopping source-prefix gradients changes duration and likelihood, with different signs across corpora. The causal order-reversal shams remain small. This separates representational capacity from learned predictive usefulness. [Ordered-state result and invariants](../../scripts/replay_inputs/joint_source_geometry/ordered/RESULT.md)
+
+
+### The source history gain is scale- and representation-dependent
+
+At 11.43 million parameters with a fixed subword tokenizer, the cache improves held likelihood over short and wide dense controls, while source context fails its predeclared improvement test against the matched query context. The direction of the trained decoder difference reverses from the byte-scale estimate. After varying training seeds the subword source-versus-query differences remain unresolved. The matched emitted-token geometry has an equally informative raw count baseline and a comparable initial neighborhood pattern. The trained representation contracts in effective dimension without a corresponding established gain in query-relevant geometry. [Matched subword, crossed components, and capability subsets](../../scripts/replay_inputs/subword_source_geometry/RESULT.md)

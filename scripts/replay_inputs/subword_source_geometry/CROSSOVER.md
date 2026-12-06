@@ -1,0 +1,3 @@
+# Subword decoder and head crossover after native result
+
+Keep the final checkpoint fixed and cross the query-trained and source-trained decoder and tied embedding with the query-trained and source-trained memory head. Use the already designated native, literature and regulatory tapes and their separate seals. Pair within seed. Report the decoder effect averaged across both heads, head effect averaged across both decoders, their interaction, and local-decoder differences with the cache disabled. Both axes together reproduce the diagonal likelihood comparison exactly. A swapped component can be off-manifold. This diagnostic addresses where the measured loss originates at evaluation and whether the byte-scale localization carries over.

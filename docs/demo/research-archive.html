@@ -643,6 +643,23 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_source_geometry/ordered/RESULT.md">Paired results, ordered shams, and recurrence proofs</a></p>
     </section>
 
+    <section id="subword-source-geometry">
+      <h2>Which gains survive subword pretraining?</h2>
+      <p>A lexical cache improves likelihood on held web text, books and Federal Register issues. Adding historical source context gives no resolved gain over the matched query reader across seeds. The decoder and shared embeddings carry nearly all of the difference in the checkpoint swap.</p>
+      <figure>
+        <a href="media/subword-pilot.png"><img src="media/subword-pilot.png" width="2088" height="1296" loading="lazy" alt="Cache models improve likelihood while historical context falls slightly behind query context. Context coefficients rise then return near zero, and final prefix embeddings overlap visually."></a>
+        <figcaption>The held loss comparison includes a count model and two dense baselines. Source and query context use the same parameter count and target exposures.</figcaption>
+      </figure>
+      <details>
+        <summary>Compare the embedding geometry with raw token counts</summary>
+        <figure>
+          <a href="media/subword-learning-geometry.png"><img src="media/subword-learning-geometry.png" width="2106" height="648" loading="lazy" alt="Prefix effective dimension falls during training and the cosine margin reverses. Matched-token neighbor agreement is close to the raw token histogram baseline throughout."></a>
+          <figcaption>The histogram baseline already reproduces nearly the same neighborhood agreement, even as learned effective dimension falls from about 70 to about 3.</figcaption>
+        </figure>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_source_geometry/RESULT.md">Likelihood, model swaps, and LAMBADA, HellaSwag and ARC-Easy scores</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

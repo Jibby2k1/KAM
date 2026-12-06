@@ -249,6 +249,9 @@ The frozen jointly trained score confirms on fresh nonfiction and later regulato
 
 A matched chronological recurrence passes neither the joint mean-plus-shuffled advancement rule nor a seed-sensitive robustness test in the six opened panels. At **1,048,576 target bytes per fit**, mean NLL saved versus shuffled lags ranges from **0.00108 to 0.00199 nats/byte**. All 18 seed-and-document sensitivity intervals contain zero, including the prefix-gradient control. [Ordered-state contrasts and Lean](../../scripts/replay_inputs/joint_source_geometry/ordered/RESULT.md)
 
+A matched **11.43M-parameter subword pilot** uses 2,097,152 target exposures over 1,048,576 distinct positions. The query cache scores **1.96645, 2.41390, and 1.69974 bits per UTF-8 byte** on host-held web, books and Federal Register. The source arm trails query by **0.00559, 0.00874, and 0.00257 nats/token** on average, with seed-aware intervals crossing zero. Fixed **512-example** LAMBADA, HellaSwag and ARC-Easy subsets yield **10.22%, 25.52%, and 26.37%** for the source arm and **10.29%, 25.26%, and 26.95%** for query. HellaSwag and ARC-Easy use character-normalized likelihood ranking. [Matched subword pretraining, controls, and all benchmark scores](../../scripts/replay_inputs/subword_source_geometry/RESULT.md)
+
+
 
 
 
