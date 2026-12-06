@@ -381,3 +381,8 @@ The subsequent 2×2 intervention puts the effect predominantly in the jointly tr
 
 
 The byte-scale source-context pretraining effect clears the same matched likelihood threshold on two disjoint authored-text roles using unchanged checkpoints. The frozen source-prefix shams remain unresolved. Training-time conditioning and test-time readout geometry therefore warrant separate claims. [Independent confirmation](../../scripts/replay_inputs/joint_source_geometry/fresh/RESULT.md)
+
+
+### Order retention does not automatically improve the matched pretraining pilot
+
+An order-sensitive scalar state can distinguish a swap that mean pooling erases. With independently matched byte decoders, chronological weighting improves slightly over matched shuffled decay weights. It fails the combined advancement rule and shows no resolved benefit after resampling both seeds and documents. Stopping source-prefix gradients changes duration and likelihood, with different signs across corpora. The causal order-reversal shams remain small. This separates representational capacity from learned predictive usefulness. [Ordered-state result and invariants](../../scripts/replay_inputs/joint_source_geometry/ordered/RESULT.md)

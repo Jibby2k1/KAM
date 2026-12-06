@@ -247,6 +247,9 @@ With **1,048,576 byte targets per arm**, the jointly trained source-context scor
 
 The frozen jointly trained score confirms on fresh nonfiction and later regulatory documents, saving **0.00606 [0.00537, 0.00666]** and **0.00483 [0.00414, 0.00553] nats/byte** over matched query context. All three seeds are positive in both **32,768-byte** cohorts. Absolute source byte perplexities are **10.96320** and **6.26811**, compared with **12.37514** and **9.85655** for the same-exposure count baseline. The source-prefix shams have unresolved effects on both contexts. [Independent confirmation](../../scripts/replay_inputs/joint_source_geometry/fresh/RESULT.md)
 
+A matched chronological recurrence passes neither the joint mean-plus-shuffled advancement rule nor a seed-sensitive robustness test in the six opened panels. At **1,048,576 target bytes per fit**, mean NLL saved versus shuffled lags ranges from **0.00108 to 0.00199 nats/byte**. All 18 seed-and-document sensitivity intervals contain zero, including the prefix-gradient control. [Ordered-state contrasts and Lean](../../scripts/replay_inputs/joint_source_geometry/ordered/RESULT.md)
+
+
 
 
 
