@@ -993,6 +993,12 @@
         <a href="media/nasa-block-restoration.png"><img src="media/nasa-block-restoration.png" width="1920" height="640" loading="lazy" alt="Restoring two blocks usually helps more than restoring one. Scores for the answer-aware oracle exceed the full model because it picks after seeing the target."></a>
         <figcaption>The dashed line marks intact full context. The oracle chooses after seeing the scored token, so its results above 100% are an optimistic reference. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#how-much-history-helps-when-only-one-or-two-blocks-are-restored">Recovery table, interactions, and Lean proof</a>.</figcaption>
       </figure>
+      <h3 id="nasa-causal-feedback">Can past predictions tell us which block to read next?</h3>
+      <p>With one restored block, feedback from previous tokens recovers 51% of the intact-context advantage. The most recent block recovers 38%. With two blocks, the advantage over the two most recent blocks is uncertain.</p>
+      <figure>
+        <a href="media/nasa-block-feedback.png"><img src="media/nasa-block-feedback.png" width="1440" height="608" loading="lazy" alt="Feedback beats fixed recency when one block is restored. The two-block interval crosses zero. Recent-token overlap is uncertain at both budgets."></a>
+        <figcaption>The feedback rule acts before seeing the current token. It gets each candidate's loss on earlier tokens, which requires extra model evaluations. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#can-earlier-prediction-feedback-replace-static-block-selection">Results, feedback recurrence, and Lean proof</a>.</figcaption>
+      </figure>
       <h3 id="contextual-key-value">Do earlier contextual states help the keys or values?</h3>
       <p>Static and contextual features were crossed separately on the two sides of the read. At quarter strength, all four fits had uncertain gains over the untouched model. Replacing keys, values or both in the fitted contextual reader also had uncertain effects.</p>
       <figure>

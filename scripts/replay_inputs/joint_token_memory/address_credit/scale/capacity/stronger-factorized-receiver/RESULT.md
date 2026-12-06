@@ -236,3 +236,18 @@ The most recent single block alone recovers 37.9% [31.1%, 45.1%]. This places th
 Averaged across all two-block combinations, the pair improves by 0.007545 nats/token less than the sum of separate improvements [0.001206, 0.014147]. This is an average under the fixed donor background, so individual pairs may interact in either direction. Lean verifies the sign interpretation, the pointwise oracle inequality and the minimum regret for a shared action when two indistinguishable cases prefer opposite actions.
 
 [Aggregate receipt](nasa-block-restoration.json) · [Protocol](NASA_BLOCK_RESTORE.md) · [Lean oracle and regret checks](RestorationOracle.lean) · [Axiom audit](RestorationOracle.audit)
+
+## Can earlier prediction feedback replace static block selection?
+
+HPG job 54453735 replays the same 6,144 targets and passes report-level parity with the previous restoration baselines. The feedback rule uses an eight-token half-life and chooses each action before observing its target. It requires the losses of every candidate on previous tokens, so it is causal in time and expensive in model calls.
+
+| Budget | Fixed most-recent fraction recovered | Feedback fraction recovered | Gain over fixed recency (nats/token) |
+| --- | ---: | ---: | ---: |
+| One block | 37.9% | 50.5% | +0.02677 [+0.00816, +0.04423] |
+| Two blocks | 65.7% | 71.0% | +0.01125 [−0.00594, +0.02813] |
+
+Feedback also beats recent-token overlap by 0.02787 [+0.01099, +0.03625] with one block and 0.02171 [+0.01139, +0.03162] with two. Overlap itself is unresolved against fixed recency at both budgets. The feedback rule changes actions on 14.9% of eligible one-block steps and 22.5% of two-block steps. These five-connected-group intervals describe a replay on already evaluated reports. They do not estimate transfer or the performance of a practical single-pass controller.
+
+For two feedback states receiving the same losses, their difference after (n) updates is the initial difference multiplied by (lambda^n), where (lambda) is the decay. A shift common to all contemporaneous losses also cancels from score differences. Lean checks these statements for the recurrence. The chosen action may still change near a tie even when the score change is small.
+
+[Aggregate receipt](nasa-block-feedback.json) · [Protocol](NASA_BLOCK_FEEDBACK.md) · [Lean feedback state](FeedbackState.lean) · [Axiom audit](FeedbackState.audit)
