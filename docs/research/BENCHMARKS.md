@@ -257,6 +257,8 @@ With fixed lexical addresses, the frozen **SmolLM2-135M contextual value write**
 
 An opened full-context teacher diagnostic uses the same per-token maximum loss increase of 0.15 nats for every output. A vocabulary-wide KL projection lowers loss relative to the uniform mixture by **0.03379** nats/token on web validation and **0.04075** on the earlier Federal Register sample. It has access to the whole causal context. [Opened comparison and proof](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_value_write/floor_write/RESULT.md).
 
+The frozen SmolLM2 **learned state projection** reports cropped, adaptive copy, ordered state, and full-context perplexity of **17.033, 16.709, 17.027, 14.788** on 65,536 tokens from 512 fresh web hosts and **12.604, 11.361, 12.601, 8.624** on 65,536 tokens from eight October–November 2026 Federal Register issues. On the same 512-item classic subsets, ordered state scores **44.53%** LAMBADA final-word exact, **40.23%** HellaSwag normalized accuracy and **57.36%** ARC-Easy normalized accuracy. Cropped SmolLM2 scores **45.12%**, **40.23%**, and **57.42%**, respectively. [All arms, benchmark denominators and paired likelihood](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/RESULT.md).
+
 
 
 

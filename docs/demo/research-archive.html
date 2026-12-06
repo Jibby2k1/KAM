@@ -690,6 +690,17 @@
       </details>
     </section>
 
+    <section id="learned-state-projection">
+      <h2>Predicting a hidden state and predicting the next token</h2>
+      <p>With the same frozen model and retrieved addresses, the time-ordered reader predicts the hidden update better than token identity on fresh web. Token identity still predicts the next token better. Adaptive copying leads both on fresh web and on later Federal Register issues.</p>
+      <figure>
+        <a href="media/learned-state-transfer.png"><img src="media/learned-state-transfer.png" width="2257" height="1387" loading="lazy" alt="Four panels compare state reconstruction over training, held likelihood, same-token swaps and time reversal, and alignment with the full-context state."></a>
+        <figcaption>Predictors learn the missing state most quickly in the first 128 updates. Each point at right is one paired fit. On fresh web, the best alignment does not yield the best likelihood. The donor swap preserves token identity and shows no beneficial change at the tested scale.</figcaption>
+      </figure>
+      <p>Changing a logit has more effect when the model gives that token substantial probability. Treating every hidden coordinate equally can reward directions with little useful effect on the output. The likelihood analysis separates alignment with the full-context distribution from the curvature cost of changing the cropped distribution.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/RESULT.md">Held perplexity, LAMBADA, HellaSwag, ARC-Easy, and Lean derivations</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
