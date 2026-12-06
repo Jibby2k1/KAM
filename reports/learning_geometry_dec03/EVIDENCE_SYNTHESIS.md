@@ -86,3 +86,8 @@ Joint uncertainty consistently supports better eligible retrieval across fresh w
 ### Training for nominal vote usefulness
 
 The nominal-vote utility objective did not clear the held prediction rule against the original or norm-matched shuffle on NumPy or PostgreSQL. At fixed norm, retrieval is lower than with original credit on both. This narrows the scope of the changed-hit finding. Predictive utility can differ from raw hit rate, but this specific training-only heuristic does not turn that observation into improved pretraining. [Held results and learning trajectories](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/utility-training/RESULT.md).
+
+
+### Transfer across dated Transport reports
+
+Correct labels improve intact next-token loss and eligible retrieval at both widths on two independent 2022/2026 Transport cohorts. The eight width-by-cohort control comparisons pass with paired seed-and-document uncertainty. The additional geometric read over dot resolves only in the narrower 2022 panel. This broadens the objective result beyond software manuals while retaining the same central causal limit. [Held chronology and comparisons](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/transport/RESULT.md).
