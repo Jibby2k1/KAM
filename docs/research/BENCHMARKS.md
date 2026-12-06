@@ -179,6 +179,10 @@ On **47,616 fresh subwords** after matched three-seed training, the frozen full-
 
 On the previously opened **47,616** transfer targets, the GPT-Neo-native refit gains **0.000514 [0.000194, 0.000899]** nats/subword on ECB accounts and **0.000332 [0.000190, 0.000493]** on pooled books. Both pass the practical gate. Moving the unchanged Distil coefficients to Neo features and probabilities gains **0.000176** and **0.000124**, below threshold. Under the original frozen Distil read, increasing the list from 12 to 24 slots gains **0.005001 [0.002362, 0.007793]** on ECB and **0.001694 [0.000686, 0.002792]** on books. [Full crossing, fixed-read coverage and Lean checks](../../scripts/replay_inputs/contextual_portability/RESULT.md)
 
+### Fresh scale transfer and crossed memory capacities
+
+On **86,016 fresh subwords**, widening just the current read from 12 to 24 slots improves DistilGPT-2 fixed-read likelihood by **0.046527 [0.035167, 0.057587]** nats/subword on RBA transcripts and **0.002602 [0.001850, 0.003377]** on pooled books. RBA perplexity moves from **48.40340 to 46.20292**. Whitespace contributes **89%** of the transcript gain, with a positive gain on speech prose. GPT-Neo reproduces current-only gains of **0.002376** and **0.002476**. Its frozen scale correction falls short of the transfer gate on both panels. [Crossed capacities, paired results, and Lean identity](../../scripts/replay_inputs/fresh_scale_capacity/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

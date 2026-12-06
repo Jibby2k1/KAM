@@ -373,6 +373,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_portability/RESULT.md">Checkpoint crossings, scale diagnostic, and mathematical checks</a></p>
     </section>
 
+    <section id="fresh-scale-capacity">
+      <h2>Which part of the memory should look at more records?</h2>
+      <p>Widening the current-token list improves prediction on fresh RBA transcripts and all three books. Most of the large DistilGPT-2 transcript gain comes from whitespace tokens, while speech prose also improves. On the same sources the frozen scale-only transfer falls short of its decision rule.</p>
+      <figure>
+        <a href="media/fresh-scale-capacity.png"><img src="media/fresh-scale-capacity.png" width="2700" height="810" loading="lazy" alt="The scale-only transfer has uncertain gains over raw coefficient transfer. Expanding the current-token list improves likelihood on transcripts and books. Whitespace accounts for most of the DistilGPT-2 transcript gain, while speech prose accounts for most of the smaller GPT-Neo transcript gain."></a>
+        <figcaption>The two memory branches share a nested history list and can use different capacities. Each likelihood comparison keeps the backbone's usual predictions fixed.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fresh_scale_capacity/RESULT.md">Frozen comparisons, transcript attribution and worked Lean derivation</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

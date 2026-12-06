@@ -37,6 +37,8 @@ Gains are nats per subword. The paired group bootstrap resamples meetings or int
 
 Coverage and likelihood differ because placing a record in a list changes how all other records are weighted. If the original correct-token mass is $h/w$, adding an incorrect option of weight $d$ changes it to $h/(w+d)$. For instance, two correct units out of three become two out of four after adding one incorrect unit. Lean checks the inclusion result for correct candidates and the dilution inequality. [Lean statements](Coverage.lean) · [Axiom and compiler report](lean-verification.txt)
 
+The next registered evaluation tested scale-only portability alongside an independent current-versus-retained capacity comparison. It found small scale gains and a stronger capacity effect under both backbones, with a substantial transcript formatting contribution. [Fresh scale and capacity report](../fresh_scale_capacity/RESULT.md)
+
 ## Replay
 
 Reconstruct the [matched-regime input packages](../regime_matched_successor/RESULT.md) and inherit their Python modules, including the contextual and history-dose directories. Resolve the official Neo files at the revision in the tokenizer receipt. The stage directory uses the original fit tape for tape-dev.npz, the regime development input for landmarks-dev.npz, and the three registered transfer tapes and inputs using the same naming pattern. The input receipt pins all eight arrays. For local scoring, keep these paths under the run directory's stage subdirectory. For GPU capture, place the same inputs directly under the run directory where the worker reads them. Check the lock against the shipped protocol and code. Use the inherited numerical environment and original Distil checkpoint for common lexical features.
