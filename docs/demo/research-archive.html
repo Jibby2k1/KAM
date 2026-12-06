@@ -313,6 +313,16 @@
         <figcaption>The center panel compares actual output matrices rather than their latent factors. The right panel separates the training comparison under a common read from changing the read on the frozen decoder. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/common_pretrained_identity/RESULT.md">Held scores, physical layer audit and Lean proof</a></figcaption>
       </figure>
     </section>
+    <section id="contrastive-memory-adaptation">
+      <h2>Training on the difference between two memory reads</h2>
+      <p>The same decoder learns from a cache that preserves record identity, a cache that independently combines tokens, or the difference between their losses. All three objectives anchor the decoder to its pretrained predictions with a KL penalty. The signed difference gets slightly better during training while the retained prediction gets worse on development. Selection keeps the frozen model in all three seeds.</p>
+      <figure>
+        <a href="media/contrastive-adaptation.png"><img src="media/contrastive-adaptation.png" width="2572" height="770" loading="lazy" alt="Development loss curves, gains on held UK minutes and books, and the norm of the gradient difference across checkpoints. The contrast is near zero on both held cohorts, and its gradient is about five percent as large as the independent gradient."></a>
+        <figcaption>The frozen and forced-final contrast fits score nearly identically. The two likelihood controls have similar learning curves and their result depends on the held source. Dotted lines mark the development guardrail and registered held gain.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contrastive_adaptation/RESULT.md">Held perplexity, derivation, Lean proof and reproduction</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
