@@ -167,6 +167,10 @@ On **74,816 previously opened subwords**, prefix geometry recovers a small fract
 
 On **61,952 fresh subwords**, contextual scoring changes prefix-only perplexity from **31.91278 to 31.89522** on 2023 Bank of England minutes. The paired gain is **+0.000551 [0.000266, 0.000865] nats/subword**. The edited-history control reaches **31.89250** and the pooled book gain is **−0.000038 [−0.000235, +0.000141]**. The registered transfer decision fails. At fixed weights, zeroing the layer-4 input costs **0.000587 [0.000287, 0.000932]** on minutes. [Frozen comparison, fixed-weight interventions, and Lean derivation](../../scripts/replay_inputs/contextual_successor/RESULT.md)
 
+### Fixed-weight context-length interventions
+
+On the already opened **61,952** contextual-transfer targets, masking the historical key to six tokens raises 2023 UK minutes perplexity from **31.89522 to 31.95294**. Masking both query and key yields **31.91393**. Replacing the older key text with another genre yields **31.89396**. The paired six-key cost on minutes is **0.001808 [0.001232, 0.002384] nats/subword**, while pooled books have **0.000208 [−0.000065, 0.000490]**. [Dose curve, crossed interventions and Lean identity](../../scripts/replay_inputs/contextual_successor/history_dose/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

@@ -343,6 +343,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_successor/RESULT.md">Fresh perplexity, causal edits, and a worked derivation</a></p>
     </section>
 
+    <section id="successor-history-length">
+      <h2>Does it need the older words?</h2>
+      <p>Masking everything except six tokens in the historical record hurts the frozen scorer on the UK minutes. Masking the query to the same length recovers much of the loss. Replacing older record text with text from another genre leaves the score much closer to the original.</p>
+      <figure>
+        <a href="media/history-dose.png"><img src="media/history-dose.png" width="2700" height="810" loading="lazy" alt="One-sided masking raises loss on UK minutes much more than on pooled books. Masking both sides reduces the loss on minutes. Both older-text replacements produce smaller movements in contextual cosine than masking."></a>
+        <figcaption>The last token occupies the same position in every input. The large movement at layer 4 shows why the masked-key result alone cannot establish what information the scorer uses.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_successor/history_dose/RESULT.md">Exact scores, paired uncertainty, and a worked two-vector example</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

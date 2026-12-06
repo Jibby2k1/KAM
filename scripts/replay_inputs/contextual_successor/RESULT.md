@@ -51,6 +51,8 @@ An answer-aware diagnostic varies the number of earlier tokens available to the 
 
 Values are oracle NLL gains in nats/subword under the same two-nat cap. The six-token signatures retain **95.5–100.0%** of the measured 32-token ceiling. This means they distinguish almost all record groups that matter to this hindsight calculation. The diagnostic uses the answer to choose a group every time, so the numbers do not establish that a learned six-token scorer can recognize those choices. [Verified oracle output](fresh/signature-ceiling.json)
 
+A later fixed-weight study shortened historical and query inputs separately and together, and replaced older historical text without changing the immediate prefix. Masking the historical side raised minutes loss, while a replacement with text from another genre had no resolved cost. [Context-length dose analysis](history_dose/RESULT.md)
+
 ## Reproduction
 
 The opened stage reuses the exact tapes, source text, frozen next-token probabilities and model checkpoint described in the [prior replay package](../conditional_successor/RESULT.md). Include that replay package and its documented dependencies on the Python module path, as well as the current directory. With the opened target groups and source roles reconstructed, run the following from this directory. Set the numerical thread counts from the prior replay instructions.
