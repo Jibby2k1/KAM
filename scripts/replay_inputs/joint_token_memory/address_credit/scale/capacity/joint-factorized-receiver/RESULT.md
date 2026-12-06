@@ -49,6 +49,21 @@ The score trace used the native BF16 dot implementation. After continuation, aro
 
 [Aggregate causal replay and score traces](archival-mechanism.json) · [Lean stability bound](ShortlistBoundary.lean)
 
+## Score precision accounts for most cutoff ties
+
+We repeated the ranking from the exact same projected query and key vectors while changing only the dot score precision. The native path uses a BF16 dot result. The replay produces FP32 dot scores from the same vectors. The 64 archived validation windows, masks, checkpoints, and candidate counts stay fixed.
+
+| Checkpoint | Band | BF16 cutoff ties | FP32 cutoff ties | Exact BF16–FP32 set agreement | Mean overlap |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Initialization | Nearby | 73.07% | 1.31% | 32.29% | 91.50% |
+| Initialization | Distant | 68.81% | 1.56% | 38.74% | 86.69% |
+| Final | Nearby | 73.79% | 1.31% | 31.44% | 91.06% |
+| Final | Distant | 69.59% | 1.51% | 37.44% | 86.45% |
+
+The native score quantization contributes the bulk of the observed exact cutoff ties. A precision change often moves one or a few slots, even when most slots agree. These are fixed-input ranking diagnostics across two widths, three seeds and both arms. The replay did not score the receiver with the new ranks or measure held loss, speed, or training changes.
+
+[Seed-level precision receipt](archival-precision.json) · [Replay source](trace_joint_precision.py)
+
 ## Reproduction
 
 The cluster fit array was 54444409, the paired checkpoint seal was 54444685, the held array was 54444686, the independent aggregate was 54444687, and the archived crossover was 54445169 on UF HiPerGator. The historical checkpoints and source tapes are required to rerun the underlying fits. The local recomputation and the cluster aggregate agree. The maximum difference across 333 floating-point fields was 1.39 × 10⁻¹⁷. This directory publishes the registered design, code, aggregate receipt, archived checkpoint summaries and independent audit program. When supplied the grouped local receipts and source manifests, the audit recomputes all four decisions without needing the original source text.

@@ -896,6 +896,12 @@
         <a href="media/joint-receiver-mechanism.png"><img src="media/joint-receiver-mechanism.png" width="1844" height="790" loading="lazy" alt="The recipient state explains nearly all of the readout interaction at both widths. Few exact shortlists survive training, though most individual nearby slots are retained."></a>
         <figcaption>The left panel reports a fixed-state intervention on archived validation. The right panel tracks the corresponding BF16 selector from initialization. Many queries start with tied scores at the cutoff. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md#swapping-the-shortlist-package">Patch controls, data and Lean bound</a>.</figcaption>
       </figure>
+      <h3 id="shortlist-score-precision">Why are so many scores tied at the cutoff?</h3>
+      <p>Computing the dot scores in FP32 from the same projected vectors reduces ties from roughly seven in ten queries to one or two in a hundred. Most individual slots agree across the two calculations, while many complete shortlists change by at least one slot.</p>
+      <figure>
+        <a href="media/joint-shortlist-precision.png"><img src="media/joint-shortlist-precision.png" width="1736" height="751" loading="lazy" alt="Boundary ties fall from roughly 69 to 74 percent in native BF16 to about 1 to 2 percent in FP32, at initialization and after training."></a>
+        <figcaption>Only dot score precision changes. The projected vectors, candidate pools, and checkpoints are fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md#score-precision-accounts-for-most-cutoff-ties">Agreement measures and code</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
