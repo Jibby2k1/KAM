@@ -26,6 +26,7 @@
   <script src="unit-direction-view.js" defer></script>
   <script src="connectivity-profile.js" defer></script>
   <script src="rank-cell.js" defer></script>
+  <script src="gate-mixture.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -787,6 +788,19 @@
       <figure>
         <a href="media/gate-address-credit.png"><img src="media/gate-address-credit.png" width="1720" height="1258" loading="lazy" alt="Learning curves split the held likelihood gain into the base and lexical mixture, memory gate, and selected vote. Quadrants show the relative frequency of gate and vote changes on eligible targets."></a>
         <figcaption>The gate often opens when the correct vote rises, and sometimes opens when the vote falls. The top panels average over all targets, with intervals paired over hosts and seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/gate-address/RESULT.md">See the complete replay, numerical example, and Lean proof</a>.</figcaption>
+      </figure>
+      <div class="lab" id="gate-mixture-lab" data-gate-mixture hidden>
+        <p>The lexical branch gives the correct token 2% probability. The geometric branch gives it 1% with a weak vote or 5% with a strong vote. Move the gate to see how each changes the final probability.</p>
+        <p><label for="gate-mixture-weight">Geometric gate weight</label> <output for="gate-mixture-weight" data-gate-weight>10%</output></p>
+        <input id="gate-mixture-weight" type="range" min="0" max="100" step="1" value="10">
+        <canvas width="640" height="260" style="width:100%;max-width:640px;height:260px" role="img" aria-label="Final token probability versus gate weight. The solid line rises with stronger memory and the dashed line falls with weaker memory."></canvas>
+        <p data-gate-result aria-live="polite"></p>
+      </div>
+      <h3 id="prefix-gate-reports">Can the prefix tell when a read will help?</h3>
+      <p>A simple rule uses the two branches’ agreement and the spread of their votes. It saves 0.003 nats per token over a global weight in both report genres for the correct-label model. The gate learned during pretraining has lower loss in every comparison.</p>
+      <figure>
+        <a href="media/prefix-gate-reports.png"><img src="media/prefix-gate-reports.png" width="1720" height="629" loading="lazy" alt="The prefix-only rule trails the trained gate for all models on GAO and USGS. Its clearest gain over a global weight is for the correct-label model."></a>
+        <figcaption>Each point compares the same frozen model on the same targets. The dotted line marks the required likelihood gain. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/prefix-gate/RESULT.md">See the paired results and exact sparse calculation</a>.</figcaption>
       </figure>
       <h3 id="address-gradient-routes">Which training signal changes the decoder?</h3>
       <p>During training, the address loss can update the decoder through the query state, through the token embeddings used as keys, or through both. Routing the signal through either path improves next-token prediction after training, even with the readers bypassed. The key path has the larger average effect and a clearer gain in recovering useful past tokens.</p>
