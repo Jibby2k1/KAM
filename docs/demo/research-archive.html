@@ -842,6 +842,12 @@
         <a href="media/frozen-score-geometry.png"><img src="media/frozen-score-geometry.png" width="1782" height="1155" loading="lazy" alt="Correct labels raise the median retrieval margin across checkpoints, while rotated labels shift it down and produce the most score drift."></a>
         <figcaption>A positive margin puts a correct record above the shortlist boundary. Score drift can move the margin either way.</figcaption>
       </figure>
+      <h3 id="support-preserving-read">What if retrieval only moves probability among selected tokens?</h3>
+      <p>The support-preserving read leaves the lexical probability of every unselected token untouched. This protects misses. On fresh web and UK energy text, the global read still predicts better at almost the same probability movement because its advantage on hits is larger.</p>
+      <figure>
+        <a href="media/support-held-results.png"><img src="media/support-held-results.png" width="1881" height="825" loading="lazy" alt="Both held cohorts favor global movement over the confined read at comparable movement. Confined movement beats lexical sharpening."></a>
+        <figcaption>The dashed line marks the registered gain threshold of 0.003 nats per token. The right panel shows actual movement on held text. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/support-preserving/RESULT.md">Held results, split checks and Lean proofs</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>

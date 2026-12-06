@@ -1,0 +1,7 @@
+# Independent text for the support-preserving receiver
+
+Keep the existing SmolLM2 checkpoint and trained address heads sealed. Only source metadata, tokenization, group identifiers and exact text overlap may influence this intake. Reserve 512 new web host groups, one 1,024-token window per host, in the pinned FineWeb-Edu shard and its existing test partition. Include the opened frozen-head web and Environment roles in the historical exclusion list as well as the eleven previously audited same-tokenizer roles.
+
+Separately require 12 official UK energy research reports with distinct content IDs and authoritative first publication and public update dates in 2026 through December 5. Survey up to 64 public search entries under the existing government report extraction and Open Government Licence rules. For this role use eligible official PDFs with explicit reuse notices, matching the earlier Transport and Environment report extraction. Retain eight independently selected windows per report. Exclude exact text overlap with every earlier same-tokenizer tape, and require distinct candidate/report groups. Screen model-blind candidates only. Preserve raw text and group IDs privately.
+
+Freeze selected windows, lexical candidate banks, provenance and screening digests before evaluating any model on these roles. An inadequate source quota stops its proposed evaluation. This source-disjoint split identifies transfer to different observed documents and web hosts. It does not assert absence from the checkpoint's original pretraining corpus.
