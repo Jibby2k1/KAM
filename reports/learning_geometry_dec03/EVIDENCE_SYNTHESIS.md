@@ -61,3 +61,8 @@ About 97.5% of rank-eight key PCA error is a common score offset at the final co
 ### Scope of the technical-source read advantage
 
 The geometric-read gain over dot is larger on held technical documents than on the large held FineWeb-Edu tape, across both model widths. The common-mix replay shows this difference persists after reweighting lexical hits, occurrence counts and dot-body probability bands to the same distribution. Most of the measured difference lies in the ratio of the two branches’ true-token probabilities, with a smaller contribution from gate weight. This is a fixed-checkpoint, held-target intervention. Its Lean threshold shows that a positive gate improves the correct probability precisely when the geometric branch beats the lexical branch. [Cross-source replay and checked example](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/source-read/RESULT.md).
+
+
+### Equal-share occurrence credit after training
+
+Matching auxiliary gradient strength at the score interface isolates the direction intervention at that interface. Equal sharing rotates query gradients but neither norm panel clears the registered likelihood gain. Test recovery also remains unresolved in both comparisons. The finding leaves the best within-token credit assignment open. A checked diagonal-Jacobian example illustrates why equality at the score interface cannot imply equality of parameter-gradient norms. [Training trajectories and Lean example](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-credit/matched-fit/RESULT.md).

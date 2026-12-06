@@ -868,6 +868,12 @@
         <a href="media/occurrence-gradient.png"><img src="media/occurrence-gradient.png" width="1926" height="1044" loading="lazy" alt="Over three checkpoints, the correct-label model allocates more credit to its highest-scoring correct occurrence than the two controls at the final checkpoint. Equal sharing changes its final query, key and embedding gradients."></a>
         <figcaption>The upper bars pair hosts and seeds. The lower bars show the range across three seeds, and the dotted line marks the direction threshold. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-credit/RESULT.md">Read the replay and checked projection identity</a>.</figcaption>
       </figure>
+      <h3 id="occurrence-credit-fit">Does equal training credit help repeated tokens?</h3>
+      <p>Spreading the update equally across repetitions changes the query gradient. We trained the two directions at matched score-gradient strengths. At the final checkpoint, neither comparison cleared the likelihood improvement criterion, and both retrieval intervals include zero.</p>
+      <figure>
+        <a href="media/occurrence-credit-fit.png"><img src="media/occurrence-credit-fit.png" width="1802" height="1258" loading="lazy" alt="Learning curves compare matched gradient directions under two score norms. Final likelihood and recovery uncertainty intervals include zero while query-gradient directions remain distinct."></a>
+        <figcaption>Upper bands pair host and seed samples. Lower bands show the range of gradient measurements across seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-credit/matched-fit/RESULT.md">Read the complete comparison and Lean example</a>.</figcaption>
+      </figure>
       <h3 id="occurrence-update-sensitivity">What happens when the gradient steps onto other text?</h3>
       <p>At the same update size, the original and equal-share credit directions both raise loss on separate passages at the larger tested step. The derivative points toward a gain, while the actual model reacts to the full step, with or without memory enabled.</p>
       <figure>
