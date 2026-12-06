@@ -17,6 +17,7 @@
   <script src="expert-gradient-lab.js" defer></script>
   <script src="retained-record-lab.js" defer></script>
   <script src="common-adapter-lab.js" defer></script>
+  <script src="fiber-pooling.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -42,6 +43,7 @@
           <li><a href="#hidden-source-trust">Learning which source to trust</a></li>
           <li><a href="#gutenberg-bayes-switch">Forgetting initial cache trust</a></li>
           <li><a href="#learned-width-selection">Choosing memory width</a></li>
+          <li><a href="#token-fiber-read">Scoring records and tokens</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -402,6 +404,29 @@
         <figcaption>The top-left intervals resample documents. The bottom-left plot uses the full distribution displacement. The bottom-right thresholds are set on development data.</figcaption>
       </figure>
       <p>Several records can predict the same token. Changing their relative weights can leave the next-token probability exactly the same. At width 24, those duplicate directions make up 37.3% of the score directions after ignoring the common score shift in the opened train and dev banks. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/width_selection/RESULT.md">Held results, derivation, and Lean checks</a></p>
+    </section>
+
+    <section id="token-fiber-read">
+      <h2>What can next-token loss learn about individual records?</h2>
+      <p>Both six-weight scoring heads improved held prediction over the fixed lexical cache when trained with ordinary next-token loss. Grouping by the token each record predicts gave nearly the same loss as scoring each record. Swapping the correct output token with a matched rival hurt the trained heads more than the fixed lexical read.</p>
+      <figure>
+        <a href="media/token-fiber.png"><img src="media/token-fiber.png" width="2160" height="1368" loading="lazy" alt="Both ordinary-likelihood fits improve the fixed reader on two backbones and two held sources. Their head-to-head differences stay close to zero. The matched successor swap costs the learned readers more than the fixed baseline."></a>
+        <figcaption>The first two panels report held document-paired likelihood. The lower panels show development trajectories and edited-token loss for matched swaps.</figcaption>
+      </figure>
+      <div id="fiber-pooling" class="lab" hidden>
+        <h3>Spread can change a token’s probability</h3>
+        <p>Token A has two equally weighted records with features +1 and −1. Token B has one record with feature 0. Both tokens start with equal total weight. Increasing the correction separates A’s record scores while leaving its mean feature at zero.</p>
+        <label class="control">Correction weight <output data-weight>0.00</output>
+          <input type="range" min="0" max="2" value="0" step="0.01">
+        </label>
+        <p>Score each record first <output data-record-value aria-live="polite">50.0%</output><br>
+          <meter min="0" max="1" value="0.5" data-record-bar aria-label="Probability of A when scoring records first"></meter>
+        </p>
+        <p>Pool features first <strong>50.0%</strong><br>
+          <meter min="0" max="1" value="0.5" aria-label="Probability of A when pooling features first"></meter>
+        </p>
+      </div>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/token_fiber_read/RESULT.md">Held probabilities, causal swaps, and worked Lean derivation</a></p>
     </section>
 
     <section id="tinystories-pretraining">

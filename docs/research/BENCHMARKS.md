@@ -191,6 +191,10 @@ On **7,316 aligned speech targets** across **seven fresh 2026 RBA conferences**,
 
 On **32,768 held subwords** from eight 2025 FOMC press conferences and eight new book titles, a prefix-only blend fails the registered gain over current width 24 on both frozen backbones. Gain in nats/subword is **−0.001312 [−0.002985, +0.000118]** for FOMC and **−0.001884 [−0.003578, −0.000467]** for books on DistilGPT-2. On GPT-Neo it is **−0.000486 [−0.000831, −0.000150]** and **−0.000348 [−0.000788, −0.000039]**. Fixed 24 beats fixed 12 in all four comparisons, while a target-aware width oracle improves over 24 by **0.002849–0.003761**. [Frozen protocol, perplexity, traces, and Lean checks](../../scripts/replay_inputs/width_selection/RESULT.md)
 
+### Ordinary token loss with record versus token-group scores
+
+On **23,040 targets** from seven fresh 2026 FOMC press conferences and eight new book titles, a six-parameter grouped read trained on ordinary likelihood improves over fixed width 24 by **0.000606 [0.000279, 0.000934]** and **0.000824 [0.000544, 0.001147]** nats/token for DistilGPT-2. GPT-Neo gains **0.000703 [0.000234, 0.001258]** and **0.000909 [0.000673, 0.001198]**. A same-size record scoring head yields almost identical gains. Every direct grouped-versus-record upper bound is below +0.000013, short of the registered +0.00025. Edited successor values explain part of the improvement under a fixed output-map intervention. [PPL, paired fits, causal edits, and Lean scope](../../scripts/replay_inputs/token_fiber_read/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
