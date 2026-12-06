@@ -719,6 +719,26 @@
         <figcaption>The center intervals resample sources and paired seeds. The right panel uses a previously scored web sample and changes only the addresses selected by the frozen model. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/transfer/RESULT.md">Read the scores, thresholds and causal controls</a>.</figcaption>
       </figure>
       <p>On that web sample, the portion of the query that differs from the average recovers more correct tokens than the full dot score or a same-size random removal. Its effect on fresh likelihood is an open question.</p>
+      <h3 id="address-credit">Teach the model about locations it did not choose</h3>
+      <p>Training can reward an earlier location that contains the right token even when the current shortlist excludes it. With this extra training signal, the same dot model recovers more eligible misses and reduces average perplexity on fresh books and regulatory issues. Wider lexical still leads on the issues.</p>
+      <figure>
+        <a href="media/address-credit-training.png"><img src="media/address-credit-training.png" width="2100" height="1312" loading="lazy" alt="Three paired training curves show the correct-label variant pulling ahead in novel retrieval."></a>
+        <figcaption>Thin lines show individual seeds. The right panels use previously scored text and paired 95% intervals.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/address-credit-fresh.png"><img src="media/address-credit-fresh.png" width="2082" height="770" loading="lazy" alt="On fresh books and issues, correct labels improve retrieval relative to all controls, while wider lexical leads in regulatory perplexity."></a>
+        <figcaption>Thick intervals resample sources. Thin intervals also resample training seeds. Positive values favor correct address supervision.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/RESULT.md">Read the source splits, loss decomposition, matched sham, and Lean proof</a>.</p>
+      <details>
+        <summary>Why removing the mean direction found more hits but hurt prediction</summary>
+        <p>On 6.70% of all targets, centering turned a miss into a hit. On 5.67%, it turned a hit into a miss. The new hits helped less per target than the lost hits hurt. The cropped decoder assigned lower probability to the correct token on the targets whose evidence was lost.</p>
+      <figure>
+        <a href="media/centered-selector-mechanism.png"><img src="media/centered-selector-mechanism.png" width="2082" height="770" loading="lazy" alt="The newfound correct addresses contribute a smaller likelihood improvement than the penalty from addresses that were lost."></a>
+        <figcaption>The contribution stays similar when the original write gate is held fixed.</figcaption>
+      </figure>
+        <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/centered/RESULT.md">Read the paired mechanism and worked probability argument</a>.</p>
+      </details>
       <h3 id="unit-direction-trajectories">How queries and keys move during learning</h3>
       <p>Each point is a query or a key from an actual text position. We give each vector length one, then view it in two directions chosen from the final checkpoint. The same axes stay fixed across checkpoints for each displayed model and fit.</p>
       <figure>

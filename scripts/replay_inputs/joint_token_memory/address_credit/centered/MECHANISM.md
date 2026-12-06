@@ -1,0 +1,5 @@
+# Paired attribution of the centered-selection validation result
+
+Reuse the fixed 128 development hosts and three dot checkpoints from the centered-selector fit. Compare no subtraction with full mean subtraction for selection only. Other centered variants remain in their original validation table. The coefficient of one is a mechanism diagnostic on the already scored validation roles. It is the largest-novel-coverage condition, unselected for a held likelihood claim.
+
+Use the original candidate vote prior to rate both lists, along with the same frozen decoder and learned gate. Partition every target into both shortlists containing the correct token, only the baseline, only centered, or neither. Report counts, log loss difference, the difference in total correct vote, original token probability, and analogous loss differences under the original gate on both lists. Decompose the total signed loss change by the four strata. Independently reproduce the original validation summaries to within 0.00001 nats/token or stop before interpretation. Using target values to define these retrospective strata is solely an analysis step.
