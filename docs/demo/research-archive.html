@@ -567,6 +567,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/utility/RESULT.md">Opened benchmark, worked derivative, and Lean verification</a></p>
     </section>
 
+    <section id="cache-utility-transfer">
+      <h2>Does the useful-value score generalize?</h2>
+      <p>A frozen score trained on next-byte prediction benefits new books and Federal Register issues. It lowers held byte perplexity from 9.886 to 9.739 in the books and from 5.862 to 5.824 in the Federal Register. The query-only version performs slightly worse on both.</p>
+      <figure>
+        <a href="media/utility-transfer.png"><img src="media/utility-transfer.png" width="1836" height="666" loading="lazy" alt="Native likelihood improves with the source-aware predictive score in both held corpora. The shifted Federal Register result worsens and the shifted book result remains positive."></a>
+        <figcaption>Intervals resample whole books or issues. Shifting some past values weakens the gain on books and reverses its sign on Federal Register text.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/utility/transfer/RESULT.md">Frozen evaluation, source audit, and causal checks</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

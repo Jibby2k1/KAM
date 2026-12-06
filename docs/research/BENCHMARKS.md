@@ -239,6 +239,9 @@ An all-byte repair certifies at most **0.15 nats** of added loss per outcome. At
 
 On the opened native WikiText and Senate panels, optimizing next-byte utility at fixed addresses improves the protected source-aware read by **0.00159 [0.00137, 0.00182]** and **0.00626 [0.00552, 0.00698] nats/byte** versus no reweighting, respectively. The same fit raises loss on the paired shifted banks. A label-aware bounded oracle on the native panels saves **0.03963** and **0.05124 nats/byte**. The six-feature authenticity and utility score directions have a negative centered cosine in all paired repeats. [Opened results, geometry, and Lean](../../scripts/replay_inputs/cache_probability_floor/utility/RESULT.md)
 
+The frozen utility head transfers to **eight new Gutenberg books** and **eight Federal Register issues** at **32,768 bytes per cohort**. It lowers protected byte perplexity from **9.88594 to 9.73927** and **5.86186 to 5.82426**, respectively. Protected NLL gains are **0.01495 [0.01316, 0.01657]** and **0.00644 [0.00548, 0.00731] nats/byte**. The +3 stress edit retains a positive effect on books and reverses it on Federal Register. The all-byte added-loss cap remains 0.15 nats. [Held evaluation and receipts](../../scripts/replay_inputs/cache_probability_floor/utility/transfer/RESULT.md)
+
+
 
 
 ### From-scratch TinyStories byte prediction
