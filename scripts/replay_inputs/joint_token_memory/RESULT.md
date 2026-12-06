@@ -26,3 +26,13 @@ A correct token outside the hard shortlist can receive a direct signal from a fu
 
 
 [Aggregation replay and proof checks](REPLAY.md) · [Scorecard](../../../docs/research/BENCHMARKS.md) · [Worked plots and explanation](https://www.raulv.dev/KAM/research-archive.html#joint-token-memory)
+
+## Geometry in the directions used for search
+
+On 32 previously scored FineWeb-Edu windows, measure 768 matching positions across five checkpoints and three seeds. Unit key covariance dimension drops from 28.37 to 1.32 for dot and to 3.26 for wider lexical. The covariance effective dimension reports how evenly variation is distributed across principal components. It is the squared sum of eigenvalues divided by the sum of their squares. For unit queries the corresponding final values are 2.13 and 2.45. A separately captured CPU trace reproduces the raw GPU dimensions to within 0.02240 across all four arms.
+
+The SiLU transform leaves unit key dimension near 1.34. The product head combines a linear directional term with a normalized squared-coordinate term. Its linear keys show effective dimension 1.34 and mean unit-vector length 0.241. The squared coordinates have dimension 7.26 and mean unit-vector length 0.880. Squaring maps a vector and its negative to the same coordinates, so this second term can share a strong common direction while spreading its remaining variation across more components.
+
+A low covariance dimension can coexist with points facing different directions. The norm of the mean unit key falls from 0.327 to 0.205 for dot, while it rises to 0.701 for wider lexical. The final dot-key PCA view has a distance correlation of 0.989 with the original coordinates but preserves only 13.2% of the ten nearest neighbors. The view supports a coarse geometric comparison. Clusters, loops and local connectivity require separate full-space tests. The public viewer fixes each final PCA plane across ages and offers all three paired seeds. The static view displays the second seed alongside averages.
+
+For unit vectors, the squared length of their mean equals the mean pairwise dot score when the average includes self pairs. A query direction also splits into a common vector and a residual. If the common vector separates two keys by more than the maximum residual shift in their pairwise score, their order is preserved. All three finite facts are checked in [Lean](AngularScoreGeometry.lean). [Checkpoint viewer](https://www.raulv.dev/KAM/research-archive.html#unit-direction-trajectories)

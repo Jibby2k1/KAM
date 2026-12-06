@@ -14,3 +14,15 @@ python plots/plot_rank.py replay/soft-mass-hard-rank.png
 ```
 
 The fit and scorer record how the archived receipts were produced. They use the tokenizer, bank, source tapes, and shared decoder of the earlier [subword source study](../subword_source_geometry/RESULT.md). The replay above uses compact receipts and does not rerun GPU training. To check the proofs in an environment with Lean and Mathlib 4.23.0, run the three Lean files with `-DwarningAsError=true`. Their `.audit` files record the standard axiom sets.
+
+To reproduce the normalized direction comparison and course data, unpack the twelve per-fit receipts into an empty directory. These aggregates come from the CPU BF16 capture stage of HPG 54411557 on the fixed previously scored windows.
+
+```sh
+mkdir angular-replay
+tar -xzf angular-receipts.tar.gz -C angular-replay
+python plots/plot_angular.py angular-replay angular-replay/summary.json angular-replay/trajectories.png
+cmp angular-replay/summary.json angular-summary.json
+python plots/export_directions.py angular-replay angular-replay/view.json
+```
+
+The left panels compare all four matched architectures. The point clouds and viewer compare the primary pair of wider lexical and dot checkpoints. The CPU capture compares the raw geometry against the original GPU summary before analyzing normalized directions. The separately archived AngularScoreGeometry proof checks the interpretation of the concentration and common-direction statistics.

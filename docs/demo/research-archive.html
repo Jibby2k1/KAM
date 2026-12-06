@@ -23,6 +23,7 @@
   <script src="membership-budget.js" defer></script>
   <script src="joint-source-crossover.js" defer></script>
   <script src="complementary-fusion.js" defer></script>
+  <script src="unit-direction-view.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -710,6 +711,25 @@
         <a href="media/joint-token-memory-opened.png"><img src="media/joint-token-memory-opened.png" width="1980" height="742" loading="lazy" alt="Dot provides slightly more novel hits, while wider lexical has higher total coverage and lower mean loss in three text domains."></a>
         <figcaption>The right panel uses paired 95% source-and-seed intervals. Positive values favor dot retrieval.</figcaption>
       </figure>
+      <h3 id="unit-direction-trajectories">How queries and keys move during learning</h3>
+      <p>Each point is a query or a key from an actual text position. We give each vector length one, then view it in two directions chosen from the final checkpoint. The same axes stay fixed across checkpoints for each displayed model and fit.</p>
+      <figure>
+        <a href="media/unit-direction-trajectories.png"><img src="media/unit-direction-trajectories.png" width="2380" height="1435" loading="lazy" alt="Unit query and key covariance dimensions fall during training, and the projected dot keys gather along two opposed ends in the displayed fit."></a>
+        <figcaption>The left panels average three seeds. The point clouds show seed 220531. Fine lines connect a subset of matching text positions across checkpoints.</figcaption>
+      </figure>
+      <p>Dot’s normalized key dimension drops from 28.37 to 1.32. Yet its final two-dimensional view preserves only 13% of the original ten-nearest-neighbor relationships, even with 0.989 distance correlation. The figure captures broad shape. Local groupings and loops need a full-space check.</p>
+      <div id="unit-direction-view" class="lab" hidden>
+        <p>Choose a model, a vector type, and a seed. Move through the saved checkpoints. Lines connect a subset of text positions to the previous checkpoint.</p>
+        <p>
+          <label>Model <select data-direction-arm><option value="dot">Dot</option><option value="wider_lexical">Wider lexical</option></select></label>
+          <label>Vectors <select data-direction-kind><option value="key">Keys</option><option value="query">Queries</option></select></label>
+          <label>Training seed <select data-direction-seed><option value="220517">220517</option><option value="220531" selected>220531</option><option value="220549">220549</option></select></label>
+        </p>
+        <p><label for="direction-step">Optimizer step</label> <output for="direction-step" data-direction-step-label>1,024</output></p>
+        <input id="direction-step" data-direction-step type="range" min="0" max="4" step="1" value="4">
+        <p data-direction-metrics aria-live="polite"></p>
+        <canvas width="660" height="460" style="max-width:100%;height:auto" role="img" aria-label="Checkpoint scatter plot in two fixed principal components"></canvas>
+      </div>
       <details>
         <summary>Worked example of correct weight and hard rank</summary>
         <p>Give four wrong candidates weight one each. Suppose two correct candidates have weights 1.10 and 0.01. They carry 1.11 out of 5.11 total weight, and the first ranks in the top four. Change the correct weights to 0.99 and 0.98. They now carry 1.97 out of 5.97 total weight, yet all four wrong candidates rank ahead of both.</p>
