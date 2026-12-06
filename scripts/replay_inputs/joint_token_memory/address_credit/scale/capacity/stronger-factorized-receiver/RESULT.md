@@ -276,3 +276,35 @@ Suppose the recent block loses 1.0 nats on the first token and 1.5 on the second
 Lean verifies that a difficulty shift cancels in a same-token difference. Delaying one observation adds the change in the reference itself and the change in the common shift. Sampling the two actions at different times can therefore reverse their apparent ordering even when their true difference is constant. This statement concerns a matched difference. Detecting that mechanism in deployed memory requires the corresponding controlled comparison.
 
 [Interactive worked example](https://www.raulv.dev/KAM/research-archive.html#matched-feedback-lab) · [Lean proof](MatchedFeedback.lean) · [Axiom audit](MatchedFeedback.audit)
+
+## Which feedback budgets transfer to House committee reports?
+
+HPG 54454651 locks 24 House committee reports and 12,288 scored tokens, with 12 reports in each half of 2026. The source audit compared 32,499 exact 32-token candidate prefixes against 8,913,168 earlier offsets, including the NASA tape, and found zero matches. HPG 54454652 replays the same one-block policies, observation budgets, eight-token half-life and exploration seeds, with no fitting or tuning on the new publication series.
+
+| Frozen feedback rule | Gain over fixed recency (nats/token) | Paired 95% interval |
+| --- | ---: | ---: |
+| Chosen block only | +0.003568 | [−0.024559, +0.030789] |
+| Chosen block with 10% exploration | −0.002477 | [−0.025520, +0.018601] |
+| Chosen block and one cycling probe | +0.033252 | [+0.010304, +0.055185] |
+| All six candidate losses | +0.064638 | [+0.040490, +0.090410] |
+
+Every policy predicts with one restored block. The one-probe rule beats fixed recency in both calendar halves by point estimate. Its difference from visible token overlap is −0.007024 [−0.021580, +0.004583]. Only full feedback beats overlap with a resolved effect, at +0.024362 [+0.015504, +0.034330]. Neither one-observation procedure passes the fixed recency criterion. The all-action rule replicates its gain against fixed recency on the independent source and preserves the computation cost of scoring every candidate.
+
+On intact text, native short and full losses are 1.814074 and 1.578811 nats/token. The ordinary likelihood denominator contains no edited views. Native full beats the wrong-report context by 0.227568 [0.190336, 0.265570]. Interventions resample 12 connected report pairs. The House report series is distinct from NASA audits and earlier federal collections, with GovInfo acting as a shared distributor for different publication types.
+
+[House transfer aggregate](crpt-feedback-transfer.json) · [Report provenance](crpt-feedback-sources.json) · [Frozen source and scoring protocol](CRPT_FEEDBACK_TRANSFER.md)
+
+## Does matching the two losses on the same token help?
+
+On the previously scored NASA panel, HPG 54454860 exactly replays fixed recency, rotating probe, token overlap and full-feedback outcomes. At each token both anchored variants choose one block, then observe the most recent block and one alternative for their post-target update. The same-token policy uses the two losses directly. The delayed policy uses the preceding most-recent loss as its reference, with the current one used at initialization. Both have the same two-observation budget.
+
+| NASA paired comparison | Gain (nats/token) | Connected-group 95% interval |
+| --- | ---: | ---: |
+| Same-token anchor over fixed recency | +0.013250 | [+0.000609, +0.023396] |
+| Same-token over delayed anchor | +0.021046 | [+0.010127, +0.028103] |
+| Same-token anchor over existing cycling probe | +0.022169 | [+0.005256, +0.036511] |
+| Same-token anchor over all-action feedback | −0.013516 | [−0.021302, −0.004760] |
+
+The measured contrast standard deviation is 0.715 for the same-token rule and 3.157 for the delayed rule. The policy trajectories differ, so this dispersion comparison is descriptive rather than a variance decomposition at fixed actions. Periodic additional exploration gives an unresolved advantage over recency at the same budget. The paired comparison supports a benefit from synchronous losses on the revisited NASA reports and leaves source transfer and actual inference cost open.
+
+[NASA matched-anchor aggregate](nasa-anchored-feedback.json) · [Protocol](NASA_ANCHORED_FEEDBACK.md) · [Lean proof and drift example](MatchedFeedback.lean)

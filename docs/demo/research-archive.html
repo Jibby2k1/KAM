@@ -1006,6 +1006,18 @@
         <a href="media/nasa-budgeted-feedback.png"><img src="media/nasa-budgeted-feedback.png" width="1488" height="592" loading="lazy" alt="One-observation feedback scores below recency. Two observations give an interval spanning zero. Six observations improve on recency."></a>
         <figcaption>Each policy predicts with one restored block. The difference is which previous losses it can observe. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#does-the-selection-gain-survive-with-fewer-feedback-observations">Feedback budgets, controls, and Lean statements</a>.</figcaption>
       </figure>
+      <h3 id="crpt-feedback-transfer">Does the feedback result carry to another collection?</h3>
+      <p>On 24 previously unseen House committee reports, feedback from all six choices again beats fixed recency. One extra probe also beats recency, although it has an uncertain difference from visible word overlap. The one-observation rules still have uncertain gains over recency.</p>
+      <figure>
+        <a href="media/crpt-feedback-transfer.png"><img src="media/crpt-feedback-transfer.png" width="1600" height="680" loading="lazy" alt="All-action feedback beats recency on both collections. The one-extra-probe rule beats recency on House reports only."></a>
+        <figcaption>Each rule predicts with one restored block. The number of observations is the number of previous losses the rule is allowed to see. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#which-feedback-budgets-transfer-to-house-committee-reports">Independent report scores and provenance</a>.</figcaption>
+      </figure>
+      <h3 id="nasa-anchored-feedback">Does it matter when we measure the two losses?</h3>
+      <p>On the NASA replay, comparing losses from the same token improves the prediction compared with using the previous token’s reference loss. Both rules observe two candidates per token. The matched comparison still trails feedback from all actions.</p>
+      <figure>
+        <a href="media/nasa-anchored-feedback.png"><img src="media/nasa-anchored-feedback.png" width="1440" height="608" loading="lazy" alt="The same-token anchor beats fixed recency and the previous-token anchor. The periodic-probe variant has an uncertain gain over recency."></a>
+        <figcaption>The bottom comparison directly tests same-token versus previous-token reference feedback. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#does-matching-the-two-losses-on-the-same-token-help">Matched controls and scoring details</a>.</figcaption>
+      </figure>
       <div class="lab" id="matched-feedback-lab" data-matched-feedback-lab>
         <h4>What if the next token is harder for both choices?</h4>
         <p>On the first token, the most recent block scores 1.0 nats of loss and the alternative scores 0.8. Increase the difficulty of the second token equally for both.</p>
