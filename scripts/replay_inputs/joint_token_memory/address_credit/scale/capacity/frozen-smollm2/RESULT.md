@@ -42,3 +42,15 @@ Changing the basis under the product term, while holding the dot scores fixed, c
 A separate validation experiment nominates 4, 8, or 16 coordinates on 32 hosts and retains only their contributions on 64 disjoint hosts. The full product term finds three to five more correct tokens than the dot component alone among 3,586 eligible positions per seed. Every nominated sparse retained set finds fewer than dot alone. The tested nomination rule did not locate a small sufficient set.
 
 [Held aggregate and paired intervals](summary.json) · [Validation learning curves data](validation-trajectories.json) · [Projection fidelity](address-projection.json) · [Basis and coordinate interventions](coordinate-summary.json) · [Fit and decision protocol](FIT.md)
+
+## Why more hits were worth less on Environment
+
+A post hoc replay reproduces the original next-token loss from the same heads and fixed receiver. In the correct-product versus product-NLL comparison on Environment, gained hits occurred on 6.54% of scored targets and contributed **+0.00447 nats/token**. Lost hits occurred on 2.60% and contributed **−0.00725**. Shared hits contributed **+0.00054**. Targets missed by both heads contribute zero to their difference, though the shared routing decision reduces probability relative to untouched lexical on average.
+
+The receiving probability before the geometric vote has geometric mean **0.102** on gained hits and **0.027** on lost hits. The newly retrieved tokens were already easier for the receiver. Transporting the same fixed vote of 0.25 on every hit leaves an Environment product NLL gap of **−0.00264 [−0.00490, −0.00033]**. The remaining contribution from actual vote allocation is **+0.00039 [−0.00085, +0.00170]**. This separation is conditional on the fixed-dose intervention and the opened data. The sign of the fixed-dose point estimate also stays negative at doses 0.10 and 0.50. The original held comparison retains its registered intervals.
+
+Lean verifies that increasing a target vote by the same amount yields a strictly smaller log-probability gain at a stronger receiving probability. This general fact explains why hit counts can misrepresent usefulness. The exact replay measures how that effect and the selected targets combine here. [Replay aggregate](replay-summary.json) · [Lean proof](ReceiverVoteValue.lean) · [Compiler and axiom audit](ReceiverVoteValue.audit)
+
+## Learned ranking margins
+
+On 64 fixed validation windows, correct-label training raises the median margin between the best correct score and the boundary distractor by **0.1965** for cosine and **0.1987** for the product head at the final step. Ordinary NLL raises it by **0.0520** and **0.0748**. Rotated supervision moves it down by **0.1409** in both heads while changing row-centered scores the most. These are fixed-step diagnostics. They retain later rotated checkpoints even when validation selected earlier ones. All 18 geometry receipts completed on HPG, with six independently recomputed on CPU. [Score trajectories and projection spectra](score-geometry.json)
