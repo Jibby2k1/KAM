@@ -103,3 +103,11 @@ This separate archived factorial freezes the pretrained Transformer and the resi
 Learning the selector recovers 2.25 and 2.44 percentage points more eligible targets on average for the factorized and mixture receivers, respectively. It raises next-token loss by 0.000254 and 0.000261 nats/token compared with the fixed selector. Both learned and fixed variants remain above the training-selected lexical-only reference in NLL on this slice. These are archived means, and the NLL penalty is not a result on fresh text. The score suggests that finding extra copies of the target does not guarantee better probabilities for ordinary prediction.
 
 [Adapted benchmark receipt](adapted-classic-summary.json) · [Selector ablation](archival-selector-ablation.json) · [Classic protocol](STRONGER_CLASSIC_ADAPTED.md) · [Archived selector protocol](STRONGER_SELECTOR_ABLATION.md) · [Empty-slot fallback proof](EmptyVisibleRead.lean)
+
+## Scaling the fixed logit update
+
+A second archived intervention keeps each trained shortlist and readout fixed while interpolating between untouched and adapter-adjusted vocabulary logits. Both sweep endpoints reproduce the earlier sealed scores. At one-eighth scale the factorized, mixture, and adapter-only arms improve by about 0.000302, 0.000302, and 0.000318 nats/token over their respective zero-update endpoints. Their full steps lose about 0.00580–0.00596 nats/token. The change in native vocabulary KL rises from roughly 0.000175 at one-eighth scale to 0.0099 at full scale.
+
+The smaller step reduces the measured overshoot on the archived slice. The best tested means for either memory arm remain above the training-selected lexical baseline in NLL. This is a five-scale replay of fixed directions with the selector held constant, and it leaves the fresh comparison and its checkpoint unchanged.
+
+[Replay protocol](STRONGER_LOGIT_RAY.md) · [Seed-level archived sweep](archival-logit-strength.json)

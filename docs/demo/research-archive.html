@@ -936,6 +936,12 @@
         <a href="media/stronger-capability-selector.png"><img src="media/stronger-capability-selector.png" width="1860" height="751" loading="lazy" alt="Paired classic accuracy changes overlap zero. Learning the selector increases mean eligible recovery by about two points while reducing mean likelihood."></a>
         <figcaption>The left panel uses fixed classic items with paired item-and-seed intervals. The right panel is a separate archived test, with circles for individual seeds and diamonds for means. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#adapted-classic-capability">Classic metrics and retrieval denominators</a>.</figcaption>
       </figure>
+      <h3 id="stronger-logit-strength">Does a smaller step help the trained model?</h3>
+      <p>On archived validation, an eighth of the trained logit update improves likelihood slightly with the shortlist held fixed. The full step raises loss. The best tested scaled receivers still trail the lexical-only cache.</p>
+      <figure>
+        <a href="media/stronger-logit-strength.png"><img src="media/stronger-logit-strength.png" width="1736" height="744" loading="lazy" alt="Small logit steps slightly improve likelihood and have low divergence from the original token distribution. The full step substantially raises loss."></a>
+        <figcaption>The curves compare the same trained direction at five fixed scales. Shading shows the range across seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#scaling-the-fixed-logit-update">Archived replication and scope</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
