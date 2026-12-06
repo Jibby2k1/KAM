@@ -1,0 +1,27 @@
+# Separate shortlist and token calibration transfer across two text sources
+
+A 16-parameter receiver improves ordinary next-token prediction with the same frozen SmolLM2-135M, lexical cache, scoring head and shortlist. Eight parameters adjust the probability that the target lies in the selected vocabulary. The other eight adjust token probabilities within that vocabulary. Conditional probabilities outside the shortlist are preserved. The improvement clears the registered criterion against both the original global read and an archived wider lexical read on both sources.
+
+## Held loss and perplexity
+
+The held partition has 65,536 scored tokens from 512 unused FineWeb-Edu hosts and 12,288 from twelve 2026 Work and Pensions reports. The report role uses official licensed HTML bodies. The same-tokenizer overlap audit screened 979,972 candidate prefixes against 7,658,016 historical offsets over 15 earlier roles and found zero matches. This audit checks independence from the listed study tapes.
+
+| Receiver | Web NLL | Web perplexity | Work and Pensions NLL | Work and Pensions perplexity |
+|---|---:|---:|---:|---:|
+| Full context | 2.682113 | 14.6159 | 2.404128 | 11.0688 |
+| Wide lexical | 2.798872 | 16.4261 | 2.677813 | 14.5532 |
+| Adaptive lexical | 2.802835 | 16.4913 | 2.712098 | 15.0608 |
+| Frozen global | 2.798663 | 16.4227 | 2.696722 | 14.8310 |
+| Membership only | 2.795852 | 16.3766 | 2.678296 | 14.5603 |
+| Conditional token only | 2.793814 | 16.3432 | 2.681238 | 14.6032 |
+| Combined | 2.791003 | 16.2974 | 2.662812 | 14.3366 |
+
+The combined read gains **0.007661 [0.006222, 0.009154]** nats per token over frozen global on web and **0.033909 [0.025489, 0.043225]** on reports. It gains **0.007869 [0.005712, 0.009915]** and **0.015001 [0.004522, 0.024937]** over wide lexical. Intervals pair the three seeds and resample entire web hosts or report families. All three seeds improve against both baselines in each role. All four point estimates exceed the registered 0.003 minimum.
+
+## What changed
+
+The target belongs to the same shortlist on **48.09%** of web positions and **57.20%** of report positions in every receiver arm. The membership correction accounts for **0.002811** nats/token on web and **0.018426** on reports. The conditional correction accounts for **0.004850** and **0.015483**. They add exactly to the combined gain over global. The ranking correction has the larger web point estimate. On reports the paired interval for the difference between the two single corrections includes zero.
+
+On archived validation, the shortlist event's ten-bin expected calibration error drops from 0.01627 to 0.00729. This is a description of the same validation data used for ridge selection. The held results above are the transfer test. Full-context prediction remains better by **0.108890** nats per token on web and **0.258684** on reports. This comparison improves a fixed receiver and does not establish a joint pretraining or general capability gain.
+
+[Paired aggregate and all arms](summary.json) · [Archival calibration reliability](archival-calibration-check.json) · [Frozen decision](FACTOR_HELD.md) · [Source qualification](FACTOR_SOURCE.md)

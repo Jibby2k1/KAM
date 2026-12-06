@@ -101,3 +101,7 @@ A fixed-receiver replay traces the Environment shortfall to which hits the head 
 ### Reallocating only selected-token probability
 
 A new frozen receiver preserves miss probabilities exactly. Its improvement on missed targets is outweighed by weaker performance on hits against the globally mixed receiver at matched probability movement, on both source-disjoint roles. The finite-support optimum gives a precise conditional calibration target, but the observed read should not replace the global baseline. [Held experiment and proofs](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/support-preserving/RESULT.md).
+
+### Separately learning shortlist probability and conditional token weights
+
+The combined sixteen-parameter calibration improves held NLL over global and wider lexical on two independently screened sources across all three seeds. The cosine shortlist and frozen decoder are fixed. The parameter-matched single heads locate the two additive contributions and the full-context gap remains substantial. [Paired transfer results](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/factorized-receiver/RESULT.md).
