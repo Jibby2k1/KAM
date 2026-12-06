@@ -33,3 +33,13 @@ Let $b$ be the original probability that the true token is in the shortlist. Add
 For example, with $b=0.46$ and no shift, a hit gives gradient −0.54 and a miss gives +0.46. Gradient descent raises the odds after the hit and lowers them after the miss. A correction to token ranking inside the set acts through a separate conditional term. This is a scalar derivative with the selected set and conditional probabilities fixed. Joint training can still couple the two losses through the shared decoder and selector.
 
 [Lean derivative proof](ShortlistOddsGradient.lean) · [Compiler and axiom audit](ShortlistOddsGradient.audit) · [Figure source](plot_shortlist_odds.py)
+
+## Geometry of the outside odds
+
+Take two outside tokens A and B, and group the remaining probability into a shortlist. The lexical distribution assigns probabilities (0.36, 0.24, 0.40) to the three categories. The other component assigns (0.10, 0.25, 0.65). Mixing with weight 0.25 on that component gives the common starting distribution (0.295, 0.2425, 0.4625), with A about 1.22 times as likely as B.
+
+To raise shortlist probability to 0.60, the factorized receiver multiplies both outside probabilities by 0.40/0.5375. Their ratio stays at 1.22. Raising the global mixture weight to 0.80 achieves the same shortlist mass and gives outside probabilities 0.152 and 0.248. The ratio falls to 0.61 and B overtakes A.
+
+In general, the comparison of odds at two gate weights can be cross-multiplied. The difference factors into the change in gate weight times the difference between the two endpoints' cross-products. Therefore a nonzero gate change preserves a given pair's odds exactly when the two endpoints agree on those odds. This is an inference-time result for a fixed decoder and shortlist. A separately trained decoder or a changed shortlist can alter the odds.
+
+[Lean proof](ComplementOdds.lean) · [Compiler and axiom audit](ComplementOdds.audit) · [Illustration source](plot_complement_odds.py)
