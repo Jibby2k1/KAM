@@ -812,6 +812,12 @@
         <a href="media/transport-chronology.png"><img src="media/transport-chronology.png" width="1955" height="680" loading="lazy" alt="Matched likelihood and retrieval gains are positive in both years and at both widths. The extra geometric read contribution is less consistent."></a>
         <figcaption>Each year contributes eight different report families. The figure shows paired intervals within each cohort. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/transport/RESULT.md">See counts, paired intervals, and chronology checks</a>.</figcaption>
       </figure>
+      <h3 id="address-score-symmetry">When does retrieval depend on the choice of axes?</h3>
+      <p>Two keys can make the same angle with a query yet receive different scores from the squared-coordinate head. A reflection through the query direction exchanges the keys. Cosine still ties. The squared-coordinate head now prefers the other key.</p>
+      <figure>
+        <a href="media/address-score-reflection.png"><img src="media/address-score-reflection.png" width="1782" height="858" loading="lazy" alt="Two vector diagrams show a common reflection leaving the query and both cosine scores fixed while reversing which key the squared-coordinate head prefers."></a>
+        <figcaption>The arrows show the same dot geometry in two orientations. The change in preference comes from squaring each coordinate before taking the second cosine. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/address-symmetry/SYMMETRY.md">Worked derivation and Lean proof</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
