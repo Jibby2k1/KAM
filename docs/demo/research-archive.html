@@ -930,6 +930,12 @@
         <a href="media/stronger-joint-subspaces.png"><img src="media/stronger-joint-subspaces.png" width="1782" height="837" loading="lazy" alt="Adapter output spans overlap by 98.7 percent across arms with the same seed and 21.5 percent for the same arm across seeds, above random at 1.6 percent."></a>
         <figcaption>Principal angles compare high-dimensional spans directly. Runs with the same seed also share initialization and example order. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#archived-final-state-geometry">Fixed-state replay and subspace definitions</a>.</figcaption>
       </figure>
+      <h3 id="stronger-capability-selector">Does better retrieval improve prediction?</h3>
+      <p>Learning the selector with native states fixed retrieves more of the eligible targets. Next-token loss rises slightly against the fixed selector on the archived slice. On the three fixed classic panels, the paired accuracy intervals against the untouched base include zero.</p>
+      <figure>
+        <a href="media/stronger-capability-selector.png"><img src="media/stronger-capability-selector.png" width="1860" height="751" loading="lazy" alt="Paired classic accuracy changes overlap zero. Learning the selector increases mean eligible recovery by about two points while reducing mean likelihood."></a>
+        <figcaption>The left panel uses fixed classic items with paired item-and-seed intervals. The right panel is a separate archived test, with circles for individual seeds and diamonds for means. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#adapted-classic-capability">Classic metrics and retrieval denominators</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>

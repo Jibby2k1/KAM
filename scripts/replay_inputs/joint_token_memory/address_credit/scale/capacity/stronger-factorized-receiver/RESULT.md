@@ -75,3 +75,31 @@ The final factorized adapter moves the native hidden state by 1.90% of its norm 
 The final 32-dimensional output spans have mean squared principal cosine 98.69% across arms with the same seed, 21.55% for the same arm across different seeds and 1.56% for the isotropic reference in 2,048 dimensions. Each arm retains around 83% overlap between its first and second saved epochs. This measures similarity of the allowed residual directions. Same-seed runs share initialization and training order, so the comparison does not separate those sources of alignment. The span comparison does not explain the loss change by itself.
 
 [Registered joint protocol](STRONGER_JOINT.md) · [Held aggregate](held-joint-summary.json) · [Archived causal and curvature measures](archival-joint-mechanism.json) · [Subspace statistics](adapter-output-subspaces.json)
+
+## Adapted classic capability
+
+All final paired continuation checkpoints are scored on the same 512 retokenized items per dataset as the untouched short baseline. The scorer reproduces the original untouched answer decisions and log likelihood per item. The variable-history reader masks padding, leaves unavailable slots empty, and verifies numerical parity with the original trained receiver on fully visible windows. Paired uncertainty resamples items and seeds. The retention interpretation is limited to these fixed panels and leaves smaller capability changes unresolved.
+
+| Metric | Untouched short | Factorized | Matched mixture | Adapter only |
+| --- | ---: | ---: | ---: | ---: |
+| LAMBADA exact | 69.92% | 70.12% | 70.12% | 69.99% |
+| HellaSwag summed | 51.37% | 50.91% | 50.85% | 50.78% |
+| HellaSwag character-normalized | 68.95% | 68.82% | 68.62% | 69.01% |
+| ARC-Easy summed | 77.73% | 77.02% | 76.89% | 76.76% |
+| ARC-Easy character-normalized | 70.12% | 70.31% | 70.38% | 70.12% |
+
+| Primary metric | Factorized change (percentage points) | Paired 95% interval |
+| --- | ---: | ---: |
+| LAMBADA exact | +0.195 | [-1.172, +1.562] |
+| HellaSwag summed | -0.456 | [-1.497, +0.456] |
+| ARC-Easy summed | -0.716 | [-1.758, +0.391] |
+
+All primary paired intervals include zero against untouched short context. Factorized and mixture also remain unresolved on the primary panels. The ARC-Easy summed comparison between the two trained receivers has a lower confidence endpoint equal to zero.
+
+## Selector learning with the native state fixed
+
+This separate archived factorial freezes the pretrained Transformer and the residual adapter in every arm. It trains or freezes the geometric selector with each receiver, using the same order and 262,144 targets per seed and arm. Evaluation uses the same 16,384 archived targets per seed as the joint-run diagnosis, with 7,233 opportunities missed by the lexical cache but reachable in the broader history.
+
+Learning the selector recovers 2.25 and 2.44 percentage points more eligible targets on average for the factorized and mixture receivers, respectively. It raises next-token loss by 0.000254 and 0.000261 nats/token compared with the fixed selector. Both learned and fixed variants remain above the training-selected lexical-only reference in NLL on this slice. These are archived means, and the NLL penalty is not a result on fresh text. The score suggests that finding extra copies of the target does not guarantee better probabilities for ordinary prediction.
+
+[Adapted benchmark receipt](adapted-classic-summary.json) · [Selector ablation](archival-selector-ablation.json) · [Classic protocol](STRONGER_CLASSIC_ADAPTED.md) · [Archived selector protocol](STRONGER_SELECTOR_ABLATION.md) · [Empty-slot fallback proof](EmptyVisibleRead.lean)
