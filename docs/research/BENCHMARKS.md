@@ -135,6 +135,10 @@ Across **63,744 GPT-2 subwords** from 83 held chapters in Wilde, Stoker, and Dan
 
 On **12,288** subwords from 16 Federal Reserve meeting minutes published after the pinned decoder revision, the same frozen filter decreases loss by **0.05000 [0.03501, 0.06501]** in 2024 and **0.03833 [0.02618, 0.05186]** in 2025. Perplexity moves from **28.69 to 27.29** and **29.12 to 28.03**. The gains over independently coupled records are **0.02940** and **0.02488** nats per subword. [Frozen transfer, meeting bootstrap and audits](../../scripts/replay_inputs/subword_span_filter/modern/RESULT.md)
 
+### Jointly trained retained-record memory on intact text
+
+Three paired 6.85M-parameter subword decoders per arm see **1,048,576 targets** each. On **107,520 held subwords**, retained record identity improves mean NLL over separately trained independent coupling by **0.04162**, **0.05207**, and **0.02066 nats/subword** on 2022 minutes, 2023 minutes, and pooled books. Perplexity moves from **456.62 to 438.01**, **376.68 to 357.57**, and **651.79 to 638.46**. The preregistered all-seed gate fails because one pooled-book seed loses **0.00036**. Replacing only identity at the retained checkpoint worsens NLL in every panel and seed. [Controls, perplexity, curves, and formal risk bound](../../scripts/replay_inputs/retained_joint/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

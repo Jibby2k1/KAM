@@ -258,6 +258,15 @@
         <figcaption>Points in the first two panels measure the benefit of keeping the record. Whiskers there give paired intervals across chapters. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_span_filter/RESULT.md">Held perplexity, derivation, and Lean proof</a></figcaption>
       </figure>
     </section>
+    <section id="retained-record-training">
+      <h2>Does the decoder learn to use retained records?</h2>
+      <p>We trained four small decoders with the same text and number of updates. The learned weight on the extra lookup first fell for both extensions. It later rose for the model that could keep a record together.</p>
+      <p>Keeping identity reduced average loss on intact Federal Reserve minutes and books. One book seed was fractionally worse, so the trained model missed the replication criterion. Switching only the record emission on that same fitted model still showed a benefit. Its other learned changes explain the reversal.</p>
+      <figure>
+        <a href="media/retained-joint.png"><img src="media/retained-joint.png" width="2590" height="805" loading="lazy" alt="Four loss curves improve. The retained-record rule later uses its old state more than the independent rule. Every held group has positive mean gains. One trained book seed is slightly negative, while all frozen identity comparisons are positive."></a>
+        <figcaption>The first two panels show development trajectories and their ranges across three seeds. The right panel shows held gains, with paired intervals across meetings or book blocks and small marks for individual seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retained_joint/RESULT.md">Matched scores, intervention and checked loss bound</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
