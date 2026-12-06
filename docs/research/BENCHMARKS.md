@@ -271,6 +271,8 @@ On **65,536 fresh book targets** and **65,536 fresh Federal Register targets**, 
 
 A separate **65,536-book-target** and **65,536-regulatory-target** transfer tests direct address supervision. Correct-label PPL is **697.04 and 361.23**, compared with NLL-only dot **720.82 and 365.70**, shifted-label sham **703.63 and 363.28**, and wider lexical **711.65 and 354.38**. The trained objective passes paired recovery and loss gates versus dot and sham. The book loss gain over the sham is unresolved when resampling both seeds and sources. [Scores, intervals, causal ablations and exact replay](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/RESULT.md).
 
+On two opened **98,304-target** panels, training on the shortlist boundary scores **874.89** PPL on books and **323.37** on regulations. Full-pool address labels score **845.15** and **316.06** on the same targets. Eligible recovery falls by **3.48** and **4.05** percentage points relative to full-pool labels. The shifted rank-loss control scores **869.26** and **322.39**. [See the frozen checkpoints, three paired seeds, and component breakdown](../../scripts/replay_inputs/joint_token_memory/address_credit/write-ceilings/RESULT.md).
+
 
 
 

@@ -770,6 +770,12 @@
         <a href="media/key-subspace-retrieval.png"><img src="media/key-subspace-retrieval.png" width="2030" height="1277" loading="lazy" alt="Two directions retain most key variance but little of the original distant shortlist. The recovery plots compare exact PCA interventions with each full model."></a>
         <figcaption>The lower dotted lines show full-model recovery. Dashed lines at upper right show matched random subspaces. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/subspace/RESULT.md">See the retained and removed directions and exact tie controls</a>.</figcaption>
       </figure>
+      <h3 id="memory-write-ceilings">Did the model miss the address or ignore the answer?</h3>
+      <p>On previously scored books and regulations, a reader told the right next token gets five to seven times as much additional likelihood improvement from looking beyond its shortlist as from perfecting the vote within it. A separate rank-boundary training loss improved recovery over unassisted dot but fell short of the earlier full-pool supervision on likelihood and recovery.</p>
+      <figure>
+        <a href="media/memory-write-ceilings.png"><img src="media/memory-write-ceilings.png" width="1837" height="1014" loading="lazy" alt="Target-aware likelihood ceilings across four models, two document genres, and all targets or lexical misses. Expanding the causal address pool helps more than perfect voting inside the current shortlist."></a>
+        <figcaption>Each stage sees the true token and builds on the stage before it. The gate points assume that the vote already has access to all causal positions. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/write-ceilings/RESULT.md">Read the paired outcomes, verified bounds and rank-loss comparison</a>.</figcaption>
+      </figure>
       <h3 id="full-key-connectivity">Do the key groups survive outside the picture?</h3>
       <p>Connect two keys whenever their distance is below a threshold. In the full 48-dimensional space, connecting 90% of trained dot keys takes about 6.5 times the typical merge distance. The matched wider lexical ratio is 1.34. The dot PCA picture makes that contrast appear much larger.</p>
       <figure>
