@@ -111,3 +111,23 @@ A second archived intervention keeps each trained shortlist and readout fixed wh
 The smaller step reduces the measured overshoot on the archived slice. The best tested means for either memory arm remain above the training-selected lexical baseline in NLL. This is a five-scale replay of fixed directions with the selector held constant, and it leaves the fresh comparison and its checkpoint unchanged.
 
 [Replay protocol](STRONGER_LOGIT_RAY.md) · [Seed-level archived sweep](archival-logit-strength.json)
+
+## Compressing the exact longer-context residual
+
+We measure what a low-dimensional state could carry if the exact difference between the frozen short and full hidden states were supplied. Both projection bases are fitted to 65,536 archival training positions and tested on a separate 16,384 positions from 113 archived validation hosts. There is no label supervision in the bases. Native short and full NLL are 2.233900 and 2.106451 on these same evaluation batches.
+
+| Rank | Recovered full-context advantage, Euclidean | Recovered advantage, weighted | Weighted gain over Euclidean (nats/token) | Paired host 95% interval |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 1.97% | 4.95% | +0.00381 | [+0.00081, +0.00703] |
+| 32 | 8.20% | 15.93% | +0.00986 | [+0.00534, +0.01422] |
+| 128 | 30.13% | 42.20% | +0.01539 | [+0.00904, +0.02242] |
+
+The weighted geometry retains less unweighted hidden residual energy. At rank 32 its share is 26.6%, versus 55.2% for ordinary PCA. It nevertheless recovers more of the next-token likelihood gap. Both methods use the true longer-context residual at evaluation, so the recovered fraction measures representation capacity with oracle access. A deployable memory must infer that residual using causal inputs.
+
+### Why use a weighted logit metric?
+
+For hidden error vector $e$ and frozen language-head rows $w_i$, the logit error is $z_i=w_i^\top e$. Let $p$ be the mean native token distribution on training examples and $\bar w=\sum_i p_i w_i$. The probability-weighted centered logit error is $\sum_i p_i((w_i-\bar w)^\top e)^2$. It equals the variance of $z$ under $p$ and is unchanged by adding a common offset to every logit. Lean verifies the variance identity, nonnegativity and common-offset invariance. This is a single metric at the train-average distribution, with a small isotropic ridge for invertibility.
+
+Consider hidden residual variances 1 and 4. Four vocabulary rows are $(1,0),(-1,0),(0,1),(0,-1)$ with probabilities $(0.45,0.45,0.05,0.05)$. Ordinary rank-one PCA keeps the second direction. In the probability-weighted logit metric the two variances become $0.90$ and $0.40$, so rank one keeps the first direction.
+
+[Paired compression statistics](archival-teacher-compression.json) · [Protocol](STRONGER_TEACHER_COMPRESSION.md) · [Lean weighted-metric proof](TeacherResidualMetric.lean) · [Axiom audit](TeacherResidualMetric.audit)
