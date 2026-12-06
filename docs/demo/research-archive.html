@@ -383,6 +383,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/fresh_scale_capacity/RESULT.md">Frozen comparisons, transcript attribution and worked Lean derivation</a></p>
     </section>
 
+    <section id="transcript-format-capacity">
+      <h2>Does the wider memory still help after line breaks disappear?</h2>
+      <p>Yes, on the same 7,316 spoken targets in seven fresh central-bank conferences. We kept the words fixed and retokenized the context after replacing line breaks with spaces. Reading 24 current records instead of 12 lowered average next-token loss for both frozen models. The added records found the correct token 219 more times, while some existing hits lost probability.</p>
+      <figure>
+        <a href="media/transcript-format.png"><img src="media/transcript-format.png" width="2700" height="810" loading="lazy" alt="The wider memory improves mean likelihood in each format for both backbones. Conference gains vary. New correct-token hits yield gains that exceed dilution losses on existing hits."></a>
+        <figcaption>Both models clear the registered test in flat text. Whiskers resample whole conferences, thin lines show individual conferences, and the last panel divides the gain by whether the correct token appears in the shortlist.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/transcript_format/RESULT.md">Paired results, probability derivation, and reproducibility receipts</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
