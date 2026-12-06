@@ -243,6 +243,9 @@ The frozen utility head transfers to **eight new Gutenberg books** and **eight F
 
 A learned fixed-dose reliability gate passes the mixed native/+3 gain criterion on three of four opened text panels and fails clean retention on three. Its equal-mix gains over the calibration-selected fixed blend are **0.00011** on WikiText, **0.00173** on Senate, **0.00490** on books and **0.00179 nats/byte** on Federal Register. Extra historical predictors do not consistently lead the matched query-only control. [Gate, endpoint oracle and Lean](../../scripts/replay_inputs/cache_probability_floor/reliability/RESULT.md)
 
+With **1,048,576 byte targets per arm**, the jointly trained source-context score improves over the equal-parameter query-context model by **0.00257 [0.00216, 0.00294]** on the publisher WikiText test, **0.00261** on second WikiText, **0.00668** on books and **0.00584 nats/byte** on Federal Register. The publisher-test byte perplexity is **6.949** for the source score and **4.579** for the earlier seven-byte count reference on the same tape. The four panels are opened diagnostics. [Training, geometry, and held control comparisons](../../scripts/replay_inputs/joint_source_geometry/RESULT.md)
+
+
 
 
 

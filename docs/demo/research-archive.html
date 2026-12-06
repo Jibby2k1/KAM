@@ -587,6 +587,23 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/reliability/RESULT.md">Four-corpus results and a verified two-outcome example</a></p>
     </section>
 
+    <section id="joint-source-geometry">
+      <h2>What changes when source context is learned during pretraining?</h2>
+      <p>The source-context reader improves next-byte prediction over an equal-sized reader that uses current query context on four previously opened text panels. Swapping the trained decoders and memory heads shows that the decoder and shared embeddings carry nearly all of the gain. The plots also show how the coefficient and prefix geometry change during training.</p>
+      <figure>
+        <a href="media/joint-source-geometry.png"><img src="media/joint-source-geometry.png" width="2034" height="1278" loading="lazy" alt="A small source-context likelihood gain accompanies a negative cosine coefficient. Correct and rival prefix embeddings substantially overlap in the projection. The full-dimensional check lies within the permutation band for the displayed seed."></a>
+        <figcaption>Final prefix vectors supply a common two-dimensional projection. Shaded bands show the expected neighbor agreement after switching correct and rival labels within query pairs.</figcaption>
+      </figure>
+      <details>
+        <summary>What does pooling erase?</summary>
+        <figure>
+          <a href="media/natural-order-audit.png"><img src="media/natural-order-audit.png" width="1764" height="639" loading="lazy" alt="Ordered context counts predict the next byte better than sorted context counts. Exact-key coverage falls strongly as the history gets wider."></a>
+          <figcaption>The same four bytes are much more predictive in their observed order. Longer exact keys become sparse, leaving room for an order-sensitive encoding that can generalize across similar histories.</figcaption>
+        </figure>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_source_geometry/RESULT.md">Matched training, causal checks, count controls, and Lean proofs</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
