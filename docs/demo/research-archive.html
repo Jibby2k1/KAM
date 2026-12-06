@@ -660,6 +660,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_source_geometry/RESULT.md">Likelihood, model swaps, and LAMBADA, HellaSwag and ARC-Easy scores</a></p>
     </section>
 
+    <section id="frozen-pretrained-source-utility">
+      <h2>How much can a pretrained model recover with a copy cache?</h2>
+      <p>With the same SmolLM2 backbone, lexical addresses and cache weight, historical source confidence fell short of the prespecified improvement on web text, books and later Federal Register issues. Full-context prediction led even when an oracle sent all the cache weight to a correct available token.</p>
+      <figure>
+        <a href="media/frozen-source-utility.png"><img src="media/frozen-source-utility.png" width="2250" height="720" loading="lazy" alt="Full context recovers consistently more than the fixed-dose cache oracle. The source-aware gain falls below the advancement threshold in all panels, while the source and query scores are strongly aligned."></a>
+        <figcaption>The panels show likelihood saved over cropped context, paired comparisons for source-aware scores, and cosine similarity across all centered candidate scores. The two readers learned similar ranking corrections. The oracle gap bounds what reweighting the same values can recover at the same cache weight.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_pretrained_source_utility/RESULT.md">Held likelihood, perplexity, value removal, and Lean proof</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

@@ -251,6 +251,8 @@ A matched chronological recurrence passes neither the joint mean-plus-shuffled a
 
 A matched **11.43M-parameter subword pilot** uses 2,097,152 target exposures over 1,048,576 distinct positions. The query cache scores **1.96645, 2.41390, and 1.69974 bits per UTF-8 byte** on host-held web, books and Federal Register. The source arm trails query by **0.00559, 0.00874, and 0.00257 nats/token** on average, with seed-aware intervals crossing zero. Fixed **512-example** LAMBADA, HellaSwag and ARC-Easy subsets yield **10.22%, 25.52%, and 26.37%** for the source arm and **10.29%, 25.26%, and 26.95%** for query. HellaSwag and ARC-Easy use character-normalized likelihood ranking. [Matched subword pretraining, controls, and all benchmark scores](../../scripts/replay_inputs/subword_source_geometry/RESULT.md)
 
+The frozen **SmolLM2-135M** comparison uses the same scored tokens across arms in each panel. Local, lexical, source-aware, fixed-dose oracle and full-context perplexity on 65,536 host-held FineWeb-Edu tokens are **15.624, 15.381, 15.373, 14.908 and 13.675**. The complete table includes 98,304 book and 98,304 Federal Register tokens. Historical confidence misses the 0.002 nats/token advancement margin against lexical and matched query readers in all three panels. [Perplexity, paired intervals and split checks](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_pretrained_source_utility/RESULT.md).
+
 
 
 
