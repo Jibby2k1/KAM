@@ -199,6 +199,10 @@ On **23,040 targets** from seven fresh 2026 FOMC press conferences and eight new
 
 On **1,272,448 held bytes in 61 WikiText articles**, every fit uses **2,097,152 paired training targets**. NLL across three seeds is **2.472178 nats/byte** for local dot, **2.457398** for fixed lexical, **2.455924** for learned record scoring, and **2.455904** for learned grouped scoring. Grouped minus record gain is **0.000019 [0.000004, 0.000034]**, below the **0.001** practical threshold. A five-byte context count control trained on the same windows reaches **1.480840 nats/byte**. Removing the cache at inference raises the grouped model's loss by **0.015349 [0.013295, 0.017568]**. The publisher test is historical. [Scores, equal-exposure controls and training curves](../../scripts/replay_inputs/byte_joint_memory/RESULT.md)
 
+### Distant lexical memory at a fixed 128-token input
+
+On **18,432 held next tokens** from ten 2026 Commons debates and eight books, a width-24 bank spanning 2,048 tokens improves over a width-24 local bank by **0.064525 [0.044533, 0.095672]** in debates and **0.068332 [0.045388, 0.092524]** in books for DistilGPT-2. GPT-Neo gains **0.056211 [0.040858, 0.081647]** and **0.048132 [0.031427, 0.065721]**. All four registered tests pass, including a shuffled distant-value comparison. Native 512-token attention scores better, and adding the same wider cache helps it by **0.012279–0.032872 nats/token**. [Perplexity, causal restore, runtime scope, and Lean](../../scripts/replay_inputs/distant_local_read/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

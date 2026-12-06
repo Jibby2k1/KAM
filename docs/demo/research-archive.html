@@ -18,6 +18,7 @@
   <script src="retained-record-lab.js" defer></script>
   <script src="common-adapter-lab.js" defer></script>
   <script src="fiber-pooling.js" defer></script>
+  <script src="distant-reserve.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -437,6 +438,26 @@
         <figcaption>Each neural arm trains on the same ordered bytes within a seed. The lower-left panel isolates the small gain from learning the fixed cache's score weights.</figcaption>
       </figure>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/byte_joint_memory/RESULT.md">Ordinary byte likelihood, cache removal, and training receipts</a></p>
+    </section>
+
+    <section id="distant-local-read">
+      <h2>Can memory help beyond the model’s input window?</h2>
+      <p>A model reading only 128 tokens predicts better when its 24 memory records can come from as far back as 2,048 tokens. The gain holds in fresh parliamentary debates and books for both frozen models. Giving attention 512 tokens lowers loss further, and distant memory improves that longer predictor too.</p>
+      <figure>
+        <a href="media/distant-read.png"><img src="media/distant-read.png" width="2124" height="1350" loading="lazy" alt="The full distant cache improves on the local cache for both backbones and source cohorts. Native 512-token attention improves over 128, and a distant cache improves on 512-token attention. Removing a correct distant value raises held loss, while the paired decoy edit leaves it unchanged."></a>
+        <figcaption>The two marker shapes identify the comparisons within each panel. D and B are debates and books. Intervals resample whole source documents.</figcaption>
+      </figure>
+      <div id="distant-reserve-lab" class="lab" hidden>
+        <h3>When is a distant record worth using?</h3>
+        <p>The decoder gives the correct token a 2% chance. The nearby cache gives it 10%. Move one quarter of cache weight to distant records and change how often those records point to the correct token.</p>
+        <label class="control">Correct-token share in the distant cache <output data-cache-share>10%</output>
+          <input type="range" min="0" max="1" step="0.01" value="0.10">
+        </label>
+        <p>Final probability <output data-prediction aria-live="polite">2.266%</output><br>
+          Change from the all-local cache <output data-shift>+0.000 percentage points</output>
+        </p>
+      </div>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/distant_local_read/RESULT.md">Held results, probability derivation, and streaming replay</a></p>
     </section>
 
     <section id="tinystories-pretraining">
