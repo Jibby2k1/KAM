@@ -41,3 +41,37 @@ Write $\mu=\sum_i p_i d_i$. The same change is the sum of the first-order term $
 For three tokens with original probabilities $(0.50,0.30,0.20)$, take the middle token as the target and the logit direction $(0,2,4)$. The first-order term is $-0.60t$. The loss is minimized at $t=\log(2.5)/4 \approx 0.229$, dropping by about $0.070$ nats. At $t=1$, the first-order term is $-0.600$ and the remainder is $+1.213$, yielding a rise of $0.613$ nats. The third token grows quickly enough to overtake the target.
 
 [Lean theorem](AdapterLogitCurvature.lean) · [Compiler and axiom audit](AdapterLogitCurvature.audit) · [Worked plot source](plot_adapter_curvature_example.py)
+
+## Fresh final-state continuation
+
+The factorized continuation misses the registered stronger-backbone criterion. Its loss advantage over untouched short context appears on the GAO reports, while the web cohort shows a loss. The mixture comparison remains unresolved on both cohorts. The lexical-only reference has lower loss than either learned receiver on both.
+
+The three paired seeds start from the same frozen SmolLM2-1.7B base. Both receivers update 327,696 parameters over 262,144 ordinary next-token targets. The adapter-only component control updates the identical final-state adapter, with 131,072 trainable parameters and no readout. The final checkpoint was selected in advance. The held cohorts have 65,536 scored targets from 512 FineWeb-Edu hosts and 12,288 targets from 12 U.S. Government Accountability Office reports. The overlap screen found zero matches among 630,126 candidate 32-token sequences against 8,261,760 offsets in same-tokenizer project history. Separate pretraining exposure in the released model remains unknown.
+
+The advancement rule requires at least 0.003 nats/token gain and a positive paired 95% lower bound against both matched mixture and untouched short in each source. Resampling preserves seed and group pairing. Positive values in the gain table favor factorized. An independent local implementation checks all loss and bootstrap fields against receipt lineages.
+
+| Held source | Factorized PPL | Mixture PPL | Lexical PPL | Adapter only PPL | Untouched short PPL | Full context PPL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| FineWeb-Edu | 9.7470 | 9.7462 | 9.6854 | 9.7605 | 9.7038 | 8.6241 |
+| GAO reports | 7.9451 | 7.9432 | 7.8979 | 8.0990 | 8.0534 | 6.2778 |
+
+| Held source | Control | Factorized gain (nats/token) | Paired 95% interval |
+| --- | --- | ---: | ---: |
+| FineWeb-Edu | Matched mixture | -0.000077 | [-0.000325, +0.000202] |
+| FineWeb-Edu | Untouched short | -0.004441 | [-0.006626, -0.002279] |
+| FineWeb-Edu | Lexical only | -0.006343 | [-0.007687, -0.005055] |
+| GAO reports | Matched mixture | -0.000248 | [-0.000834, +0.000323] |
+| GAO reports | Untouched short | +0.013537 | [+0.003146, +0.024393] |
+| GAO reports | Lexical only | -0.005958 | [-0.010171, -0.002230] |
+
+Against the matched mixture, the membership term loses 0.00242 nats/token on web and 0.00318 on GAO. Conditional token prediction gains 0.00235 and 0.00293, respectively. The differences nearly cancel. Among targets reachable by the causal memory and missed by the original lexical bank, recovery is 28.07% versus 28.44% on web and 31.73% versus 32.01% on GAO. Eligible denominators are 29,437 and 5,017 targets, respectively.
+
+## Archived final-state geometry
+
+Bypassing the final-state residual on the logits reduces archived validation loss by 0.00580–0.00596 nats/token across the three arm means. Bypassing it only on the selector query changes loss by at most 0.000009 nats/token in the arm means. These are fixed-checkpoint replays over 16,384 archived validation targets per seed.
+
+The final factorized adapter moves the native hidden state by 1.90% of its norm on average. The corresponding logit shift contributes −0.00400 nats/token at first order and +0.00987 from the curvature remainder, for a +0.00587 change in native token loss. The matched mixture and adapter-only controls show the same pattern. The logit decomposition is exact in real arithmetic and reproduces the observed numerical loss change within the reported floating-point tolerance.
+
+The final 32-dimensional output spans have mean squared principal cosine 98.69% across arms with the same seed, 21.55% for the same arm across different seeds and 1.56% for the isotropic reference in 2,048 dimensions. Each arm retains around 83% overlap between its first and second saved epochs. This measures similarity of the allowed residual directions. Same-seed runs share initialization and training order, so the comparison does not separate those sources of alignment. The span comparison does not explain the loss change by itself.
+
+[Registered joint protocol](STRONGER_JOINT.md) · [Held aggregate](held-joint-summary.json) · [Archived causal and curvature measures](archival-joint-mechanism.json) · [Subspace statistics](adapter-output-subspaces.json)

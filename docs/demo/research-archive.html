@@ -914,6 +914,22 @@
         <a href="media/adapter-logit-overshoot.png"><img src="media/adapter-logit-overshoot.png" width="1627" height="720" loading="lazy" alt="The first-order contribution falls with step size while curvature rises. The actual loss initially falls and then rises above its starting value."></a>
         <figcaption>The signed first-order term and the nonnegative log-partition remainder add to the exact loss change. This is a worked example. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#why-a-helpful-logit-direction-can-overshoot">Derivation and Lean proof</a>.</figcaption>
       </figure>
+      <h3 id="stronger-joint-transfer">Did joint adaptation help on fresh sources?</h3>
+      <p>The factorized receiver lowers loss against untouched short context on GAO reports and raises it on fresh web text. The matched mixture is statistically unresolved on both. A lexical-only receiver has lower loss on both sources, so the stronger-backbone result misses its registered criterion.</p>
+      <figure>
+        <a href="media/stronger-joint-held.png"><img src="media/stronger-joint-held.png" width="1813" height="736" loading="lazy" alt="The factorized receiver improves over untouched short on GAO reports, loses on web, and trails lexical on both. Membership losses offset conditional gains against mixture."></a>
+        <figcaption>Held source and seed pairs share their target denominators. The dashed line marks the registered minimum gain. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#fresh-final-state-continuation">Perplexity, comparisons and split evidence</a>.</figcaption>
+      </figure>
+      <h3 id="stronger-adapter-geometry">What moved during adaptation?</h3>
+      <p>The archived bypass places the late loss in the shared residual update to decoder logits. Its direction is initially helpful, and the measured curvature is larger than the first-order benefit at the final step.</p>
+      <figure>
+        <a href="media/stronger-joint-mechanism.png"><img src="media/stronger-joint-mechanism.png" width="1813" height="728" loading="lazy" alt="Bypassing the residual at the decoder helps all three arms. Bypassing at the selector has near-zero effect. Curvature outweighs the favorable first-order term."></a>
+        <figcaption>The left panel holds the selector fixed while bypassing the decoder update. The right panel measures the actual native loss change and its two additive terms on the archived validation slice.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/stronger-joint-subspaces.png"><img src="media/stronger-joint-subspaces.png" width="1782" height="837" loading="lazy" alt="Adapter output spans overlap by 98.7 percent across arms with the same seed and 21.5 percent for the same arm across seeds, above random at 1.6 percent."></a>
+        <figcaption>Principal angles compare high-dimensional spans directly. Runs with the same seed also share initialization and example order. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#archived-final-state-geometry">Fixed-state replay and subspace definitions</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
