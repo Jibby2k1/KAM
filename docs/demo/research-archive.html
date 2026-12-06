@@ -22,6 +22,7 @@
   <script src="support-preserving-lab.js" defer></script>
   <script src="membership-budget.js" defer></script>
   <script src="joint-source-crossover.js" defer></script>
+  <script src="complementary-fusion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -700,6 +701,28 @@
       <p>Changing a logit has more effect when the model gives that token substantial probability. Treating every hidden coordinate equally can reward directions with little useful effect on the output. The likelihood analysis separates alignment with the full-context distribution from the curvature cost of changing the cropped distribution.</p>
       <p>Training directly on the full model’s output probabilities helps on these previously scored texts. The biggest improvement comes from the simpler token-identity reader, and adaptive copying stays ahead. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/output_objective/RESULT.md">Matched output-training comparison</a></p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/RESULT.md">Held perplexity, LAMBADA, HellaSwag, ARC-Easy, and Lean derivations</a></p>
+    </section>
+
+    <section id="complementary-candidate-fusion">
+      <h2>When geometric retrieval improves a lexical cache</h2>
+      <p>Exact suffix matching finds earlier text with the same ending. The second reader uses the frozen language model’s state to find earlier contexts that looked similar before their next token appeared. A learned gate blends the two predictions. It lowers perplexity from 15.870 to 15.619 on new web hosts and from 11.065 to 10.485 on new Federal Register issues.</p>
+      <figure>
+        <a href="media/complementary-candidate-geometry.png"><img src="media/complementary-candidate-geometry.png" width="2214" height="1404" loading="lazy" alt="Four panels compare validation learning curves, gains on held web and regulatory text, correct-token coverage, and learned mixture weights."></a>
+        <figcaption>The wider suffix reader fills the same number of slots. Learned dot fusion still leads. The two dashed lines at lower left show the original lexical cache’s coverage. Candidate support categories at lower right are computed after scoring for analysis.</figcaption>
+      </figure>
+      <p>Replacing the learned candidate ratings costs more than making the gate constant. The gate still matters, and moving weight away from the correct geometric value worsens predictions even when the lexical expert stays fixed.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/complementary_fusion/RESULT.md">Paired likelihood, classical benchmarks, value intervention, and Lean proof</a></p>
+      <details id="complementary-blend">
+        <summary>Try blending two token predictions</summary>
+        <p>In this example the geometric bank finds an especially useful value on 12 out of 100 tokens. Move the blend weight to see the trade-off across all 100.</p>
+        <p><label for="geometric-share">Weight on the geometric prediction</label> <output for="geometric-share" data-blend-output="share">25%</output></p>
+        <input id="geometric-share" type="range" min="0" max="100" value="25">
+        <ul>
+          <li>When geometry finds the useful value, the true token’s probability changes from 3.20% to <output for="geometric-share" data-blend-output="found">4.28%</output>.</li>
+          <li>For the other tokens, it changes from 10.00% to <output for="geometric-share" data-blend-output="missed">9.68%</output>.</li>
+        </ul>
+        <p><strong>Average gain</strong> <output for="geometric-share" data-blend-output="gain" aria-live="polite">+0.0057 nats saved per token</output></p>
+      </details>
     </section>
 
     <section id="tinystories-pretraining">

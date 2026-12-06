@@ -261,6 +261,8 @@ The frozen SmolLM2 **learned state projection** reports cropped, adaptive copy, 
 
 On the same opened panels, exact output-KL training saves **0.00039** and **0.00186 nats/token** for the ordered head relative to state squared-error training. Adaptive copy retains lower loss on both domains. [Opened objective comparison](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/output_objective/RESULT.md).
 
+The **complementary geometric and lexical cache** lowers adaptive-lexical perplexity from **15.870 to 15.619** on 65,536 tokens from 512 fresh web hosts and from **11.065 to 10.485** on 65,536 tokens from eight fresh Federal Register issues. On matched 512-item classic subsets, learned dot fusion reaches **46.22%** LAMBADA final-word exact (**7.461** PPL), **40.43%** HellaSwag normalized accuracy, and **57.16%** ARC-Easy normalized accuracy. The corresponding adaptive lexical scores are **45.12%** (**8.172** PPL), **40.56%**, and **57.29%**. [Full metrics and causal ablations](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/complementary_fusion/RESULT.md).
+
 
 
 
