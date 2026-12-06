@@ -259,6 +259,8 @@ An opened full-context teacher diagnostic uses the same per-token maximum loss i
 
 The frozen SmolLM2 **learned state projection** reports cropped, adaptive copy, ordered state, and full-context perplexity of **17.033, 16.709, 17.027, 14.788** on 65,536 tokens from 512 fresh web hosts and **12.604, 11.361, 12.601, 8.624** on 65,536 tokens from eight October–November 2026 Federal Register issues. On the same 512-item classic subsets, ordered state scores **44.53%** LAMBADA final-word exact, **40.23%** HellaSwag normalized accuracy and **57.36%** ARC-Easy normalized accuracy. Cropped SmolLM2 scores **45.12%**, **40.23%**, and **57.42%**, respectively. [All arms, benchmark denominators and paired likelihood](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/RESULT.md).
 
+On the same opened panels, exact output-KL training saves **0.00039** and **0.00186 nats/token** for the ordered head relative to state squared-error training. Adaptive copy retains lower loss on both domains. [Opened objective comparison](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/output_objective/RESULT.md).
+
 
 
 

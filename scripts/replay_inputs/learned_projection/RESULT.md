@@ -54,3 +54,5 @@ The first derivative in the write dose at zero is (mathbb E_r[u]-mathbb E_p[u]),
 [Registered comparison](PROTOCOL.md) · [Web held aggregate](receipts/web-result.json) · [Temporal held aggregate](receipts/temporal-result.json) · [Classic probes](receipts/benchmark/result.json) · [Predictive geometry](receipts/predictive_geometry/result.json) · [HPG receipts](hpg-receipts.txt)
 
 Both held aggregates reproduced byte for byte on separate HiPerGator jobs. Feature capture, model fitting and scoring used RTX PRO 6000 GPUs outside Bala. [Replay steps](REPLAY.md).
+
+A [matched output-KL follow-up](output_objective/RESULT.md) improves the ordered reader slightly on opened data. Token identity benefits more and adaptive copying remains strongest.

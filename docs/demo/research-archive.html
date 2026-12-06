@@ -698,6 +698,7 @@
         <figcaption>Predictors learn the missing state most quickly in the first 128 updates. Each point at right is one paired fit. On fresh web, the best alignment does not yield the best likelihood. The donor swap preserves token identity and shows no beneficial change at the tested scale.</figcaption>
       </figure>
       <p>Changing a logit has more effect when the model gives that token substantial probability. Treating every hidden coordinate equally can reward directions with little useful effect on the output. The likelihood analysis separates alignment with the full-context distribution from the curvature cost of changing the cropped distribution.</p>
+      <p>Training directly on the full model’s output probabilities helps on these previously scored texts. The biggest improvement comes from the simpler token-identity reader, and adaptive copying stays ahead. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/output_objective/RESULT.md">Matched output-training comparison</a></p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/learned_projection/RESULT.md">Held perplexity, LAMBADA, HellaSwag, ARC-Easy, and Lean derivations</a></p>
     </section>
 
