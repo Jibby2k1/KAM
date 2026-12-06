@@ -168,3 +168,19 @@ Intervals resample hosts jointly. The last column divides the mean weighted leng
 For two token values (x,y) and fixed position tags (a,b), ((x+a+y+b)/2) is the same after swapping the tokens. A bound moment (ax+by) changes by ((a-b)(x-y)). Lean checks the additive invariance and the nonzero product contrast when both differences are nonzero. It also checks the finite-cell squared-error identity for a finer observation with zero-mean residual in each cell. These are statements about a fixed representation and squared error. The HPG comparison measures fitted predictors and next-token loss.
 
 [Aggregate receipt](archival-causal-order.json) · [Archived protocol excerpt](CAUSAL_MEMORY_IDENTIFIABILITY.md) · [Lean proof](CausalOrder.lean) · [Axiom audit](CausalOrder.audit) · [Interactive example](https://www.raulv.dev/KAM/research-archive.html#order-pooling-lab)
+
+## Does a paired teacher objective learn the direction?
+
+SmolLM2-1.7B is frozen. All three heads fit the same intact and reversed levels from 65,536 archival positions with the same 384 features and weighted rank-32 geometry. The correctly paired and different-host sham arms add the same penalty weight using different correspondence. HPG job 54452191 scored 16,384 archived validation targets across 113 hosts.
+
+| Ordinary comparison | Correctly paired gain at quarter strength (nats/token) | Correctly paired gain at full strength (nats/token) |
+| --- | ---: | ---: |
+| Level-only training | +0.000359 [+0.000006, +0.000703] | −0.000226 [−0.000686, +0.000233] |
+| Incorrectly paired training | +0.000406 [+0.000080, +0.000736] | +0.000034 [−0.000528, +0.000571] |
+| Untouched short context | +0.000489 [−0.000137, +0.001108] | −0.002619 [−0.003931, −0.001274] |
+
+The unseen rotation has 9,431 teacher-responsive positions. Correctly paired training changes mean cosine by +0.00163 [−0.00688, +0.00961] against level-only training and −0.00243 [−0.01120, +0.00648] against the incorrect pairs. On 8,342 responsive reversals, cosine changes are −0.00560 [−0.01448, +0.00255] and −0.00287 [−0.00999, +0.00396], respectively. The joint prespecified criterion fails. The quarter-strength likelihood differences between fitted heads are measured on unedited text. At this strength the gain over the untouched model remains unresolved.
+
+The two squared level errors, averaged, equal the midpoint error squared plus one quarter of the squared error in the difference. The registered additional quarter-weight doubles the weighting on difference error while preserving the midpoint term. Lean verifies this identity coordinatewise. The calculation describes the fitting objective and makes no empirical claim about generalization.
+
+[Aggregate receipt](archival-paired-teacher.json) · [Sealed protocol](PAIRED_RESIDUAL_TEACHER.md) · [Lean proof](PairedResidualLoss.lean) · [Axiom audit](PairedResidualLoss.audit)

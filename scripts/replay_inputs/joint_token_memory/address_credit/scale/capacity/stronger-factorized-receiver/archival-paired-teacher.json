@@ -1,0 +1,150 @@
+{
+  "checkpoint": "31a84f7f92cae3fb7f4b8f986c4f2a5a9f46fd94fb58bf4f2ded4c1103a0f5af",
+  "code": "9833230bd287ee44a7e7f1658c38e08661b74886135ec0923a9ffe5b0f143e35",
+  "comparisons": {
+    "incorrect/0.25 minus paired/0.25": {
+      "gain": 0.0004061249792833531,
+      "interval": [
+        7.990747260943403e-05,
+        0.0007357615200999048
+      ]
+    },
+    "incorrect/1.0 minus paired/1.0": {
+      "gain": 3.398974017712261e-05,
+      "interval": [
+        -0.0005278859715975775,
+        0.0005710301447982092
+      ]
+    },
+    "level/0.25 minus paired/0.25": {
+      "gain": 0.00035876898672808355,
+      "interval": [
+        6.447688423627437e-06,
+        0.0007028561139505973
+      ]
+    },
+    "level/1.0 minus paired/1.0": {
+      "gain": -0.00022574985714348197,
+      "interval": [
+        -0.0006856546410125113,
+        0.00023278479321523385
+      ]
+    },
+    "short/0.0 minus paired/0.25": {
+      "gain": 0.0004892478803411454,
+      "interval": [
+        -0.0001374242236154745,
+        0.0011075322318071393
+      ]
+    },
+    "short/0.0 minus paired/1.0": {
+      "gain": -0.002618893420758571,
+      "interval": [
+        -0.003930842303719818,
+        -0.001273805425486548
+      ]
+    }
+  },
+  "draws": 10000,
+  "groups": 113,
+  "interventions": {
+    "reverse": {
+      "contrasts": {
+        "paired minus incorrect": {
+          "gain": -0.0028723598962720706,
+          "interval": [
+            -0.00998648735537728,
+            0.003959882526574417
+          ]
+        },
+        "paired minus level": {
+          "gain": -0.0056038984354095074,
+          "interval": [
+            -0.014476201446440273,
+            0.002554148575593925
+          ]
+        }
+      },
+      "responsive": 8342,
+      "scores": {
+        "incorrect": {
+          "cosine": -0.008301950010485113,
+          "normalized_error": 1.000822094832884,
+          "relative_length": 0.032816323075379
+        },
+        "level": {
+          "cosine": -0.005570411471347676,
+          "normalized_error": 1.0007693120990828,
+          "relative_length": 0.03306858753677505
+        },
+        "paired": {
+          "cosine": -0.011174309906757184,
+          "normalized_error": 1.001005118208936,
+          "relative_length": 0.033344295344875124
+        }
+      },
+      "threshold": 0.5245341658592224
+    },
+    "rotate": {
+      "contrasts": {
+        "paired minus incorrect": {
+          "gain": -0.0024283106154708387,
+          "interval": [
+            -0.011200676348975563,
+            0.006475687560697753
+          ]
+        },
+        "paired minus level": {
+          "gain": 0.0016283003549954504,
+          "interval": [
+            -0.006881298375306648,
+            0.009607003013416474
+          ]
+        }
+      },
+      "responsive": 9431,
+      "scores": {
+        "incorrect": {
+          "cosine": 0.030838759729976226,
+          "normalized_error": 0.9997714866827431,
+          "relative_length": 0.024779628856245135
+        },
+        "level": {
+          "cosine": 0.026782148759509936,
+          "normalized_error": 0.9999291509861311,
+          "relative_length": 0.024946679886980055
+        },
+        "paired": {
+          "cosine": 0.02841044911450539,
+          "normalized_error": 0.9998217779182519,
+          "relative_length": 0.025097069424668585
+        }
+      },
+      "threshold": 0.6855902075767517
+    }
+  },
+  "nll": {
+    "full/0.0": 2.1064509878994553,
+    "incorrect/0.25": 2.233817028297929,
+    "incorrect/1.0": 2.2365530343599227,
+    "level/0.25": 2.233769672305374,
+    "level/1.0": 2.2362932947626017,
+    "paired/0.25": 2.2334109033186462,
+    "paired/1.0": 2.2365190446197456,
+    "short/0.0": 2.233900151198987
+  },
+  "passed": false,
+  "protocol": "9d3d733f456987356209edb3c0cd0031e2c0dadb8d6884b716b016d8180e3efa",
+  "rank": 32,
+  "receipt_sha256": "c1e91c146dd8e9c771c9b27b62b449eb013b753f9f6b7fac61fdb736ad1236e3",
+  "targets": 16384,
+  "train": [
+    "f21ea725caeeb52453200c1ce0a58a286f75ceb1601cb9937b9edbd7978f30e4",
+    "5010b1994ef53d9409146f9b10af26b7931d35b3b7a5ea939db7d737e6f290bc"
+  ],
+  "training": 65536,
+  "validation": [
+    "1ae9abcde7e3f078bd0b4f2467d5e1e139da724d00b4075c58fd57437422cb40",
+    "14c5ab338c05eec33f5c7e5f23d949514700b3851f6f1edb305b1489c91f7b10"
+  ]
+}
