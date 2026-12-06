@@ -458,6 +458,13 @@
         </p>
       </div>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/distant_local_read/RESULT.md">Held results, probability derivation, and streaming replay</a></p>
+      <h3>Moving the same words changes predictions</h3>
+      <p>Both models lost accuracy when the same 128 words and subwords were assigned later positions. Replacing an earlier prefix at fixed positions produced smaller, uncertain effects. The full report records a per-token masking discrepancy in GPT-Neo.</p>
+      <figure>
+        <a href="media/position-probe.png"><img src="media/position-probe.png" width="1800" height="684" loading="lazy" alt="Shifting positions increases next-token loss for both models. The confidence intervals for replacing the first 384 tokens or reordering the oldest blocks both include zero."></a>
+        <figcaption>The panels use different loss scales. Each comparison pairs the same target tokens and resamples whole documents for its interval.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/distant_local_read/position/RESULT.md">Position and prefix interventions, with Lean proofs</a></p>
     </section>
 
     <section id="tinystories-pretraining">
