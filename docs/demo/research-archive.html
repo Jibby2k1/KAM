@@ -902,6 +902,12 @@
         <a href="media/joint-shortlist-precision.png"><img src="media/joint-shortlist-precision.png" width="1736" height="751" loading="lazy" alt="Boundary ties fall from roughly 69 to 74 percent in native BF16 to about 1 to 2 percent in FP32, at initialization and after training."></a>
         <figcaption>Only dot score precision changes. The projected vectors, candidate pools, and checkpoints are fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md#score-precision-accounts-for-most-cutoff-ties">Agreement measures and code</a>.</figcaption>
       </figure>
+      <h3 id="stronger-receiver-calibration">Does the frozen receiver improve the larger base?</h3>
+      <p>Both learned receivers slightly improve on untouched short-context SmolLM2-1.7B. The matched mixture leads the factorized receiver in all three archived seeds, and a lexical-only cache nearly matches the mixture.</p>
+      <figure>
+        <a href="media/stronger-receiver-calibration.png"><img src="media/stronger-receiver-calibration.png" width="1786" height="708" loading="lazy" alt="The factorized receiver shows a small gain over untouched short context and a loss against the matched mixture. Both membership and conditional token prediction contribute to the loss."></a>
+        <figcaption>The loss difference splits into shortlist membership and conditional token prediction. This is an archived calibration and uses a frozen backbone and selector. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md">Perplexity and classic baseline scores</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>

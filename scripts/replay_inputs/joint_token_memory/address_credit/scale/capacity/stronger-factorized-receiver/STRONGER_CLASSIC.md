@@ -1,0 +1,7 @@
+# Untouched classic capability reference
+
+Score the locked 512-item LAMBADA, HellaSwag and ARC-Easy panels from the small-decoder comparison with the pinned 1.7B base. Preserve each option, prompt and answer boundary, the exact-greedy final span check and summed and character-normalized option rules. Mask all left padding, preserve original sequence positions, and score the same labels under the 256-token and 1,023-token budgets from ordinary-language experiments. Report both likelihood rules for choice tasks, with sum as the primary comparison. LAMBADA uses exact greedy span accuracy. An unchanged padded-prefix check guards against apparent gains from padded context.
+
+This receipt establishes the base reference and provides item outcomes for later paired comparisons. The locked panels were screened against the archived small-model training tape and are longstanding public benchmarks. Exposure in the upstream SmolLM2 pretraining mixture is unknown. These are fixed custom subsets, separate from full-suite public benchmark results and from the new natural-text evaluation.
+
+The archived model-ready arrays use GPT-2 token IDs. Recover the exact locked source item IDs and identical formatting, retokenize with the verified SmolLM2 tokenizer, and screen the resulting prompt and option strings against the actual 1.7B adaptation training tape. Preserve item identity and report any token-boundary or overlap exclusions. This avoids translating token IDs between tokenizer vocabularies. The larger frozen backbone is not used during this preparation.
