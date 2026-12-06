@@ -187,6 +187,10 @@ On **86,016 fresh subwords**, widening just the current read from 12 to 24 slots
 
 On **7,316 aligned speech targets** across **seven fresh 2026 RBA conferences**, widening the current list from 12 to 24 with the retained list fixed at 12 improves flattened-text NLL by **0.007522 [0.002378, 0.014741]** nats/subword for DistilGPT-2 and **0.003403 [0.001185, 0.005622]** for GPT-Neo. Both pass the registered rule. Selected-target perplexity moves from **52.9498 to 52.5530** and **35.3631 to 35.2429**. The paired effects of flattening and of the equal-dose seam location have intervals spanning zero. [Paired formats, all capacities, and Lean derivations](../../scripts/replay_inputs/transcript_format/RESULT.md)
 
+### Learned width selection on independent documents
+
+On **32,768 held subwords** from eight 2025 FOMC press conferences and eight new book titles, a prefix-only blend fails the registered gain over current width 24 on both frozen backbones. Gain in nats/subword is **−0.001312 [−0.002985, +0.000118]** for FOMC and **−0.001884 [−0.003578, −0.000467]** for books on DistilGPT-2. On GPT-Neo it is **−0.000486 [−0.000831, −0.000150]** and **−0.000348 [−0.000788, −0.000039]**. Fixed 24 beats fixed 12 in all four comparisons, while a target-aware width oracle improves over 24 by **0.002849–0.003761**. [Frozen protocol, perplexity, traces, and Lean checks](../../scripts/replay_inputs/width_selection/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

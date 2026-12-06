@@ -1,0 +1,3 @@
+# Historical source exclusion before assessment
+
+An independent check used the historical int32 token representation instead of the uint16 storage representation. Before fitting or opening held model outcomes, it identified dispersed exact 129-token historical repetitions in Jane Eyre and The Time Machine. Exclude both titles in full. The other held titles and all press transcripts remain eligible subject to the same audit. Replace the two books with the independently audited Lady Audley's Secret and Fidelity. Each replacement uses the original sampling and eligibility rules, the same tokenizer and backbones, and an independent capture receipt. Do not use either rejected book's scores. No changes to optimizer, features, dev choices or numerical decision thresholds.

@@ -41,6 +41,7 @@
           <li><a href="#reliability-filter">Revising a belief</a></li>
           <li><a href="#hidden-source-trust">Learning which source to trust</a></li>
           <li><a href="#gutenberg-bayes-switch">Forgetting initial cache trust</a></li>
+          <li><a href="#learned-width-selection">Choosing memory width</a></li>
           <li><a href="#representations">What the models represent</a></li>
           <li><a href="#interventions">What changes the answer</a></li>
           <li><a href="results.html">Full results</a></li>
@@ -391,6 +392,16 @@
         <figcaption>Both models clear the registered test in flat text. Whiskers resample whole conferences, thin lines show individual conferences, and the last panel divides the gain by whether the correct token appears in the shortlist.</figcaption>
       </figure>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/transcript_format/RESULT.md">Paired results, probability derivation, and reproducibility receipts</a></p>
+    </section>
+
+    <section id="learned-width-selection">
+      <h2>Can the model tell when to read fewer records?</h2>
+      <p>The learned blend did worse than reading 24 records on average in all four held comparisons. A reference that could see the correct next token did better. The shape of the cache change tells us how much the read can move, and the held tests show how hard it is to infer whether that move will help.</p>
+      <figure>
+        <a href="media/width-selection.png"><img src="media/width-selection.png" width="2196" height="1332" loading="lazy" alt="The learned selector misses the four held likelihood comparisons. The other panels show development learning curves, the relationship between cache displacement and fixed-width gain, and how outcomes change with the fraction of targets selected."></a>
+        <figcaption>The top-left intervals resample documents. The bottom-left plot uses the full distribution displacement. The bottom-right thresholds are set on development data.</figcaption>
+      </figure>
+      <p>Several records can predict the same token. Changing their relative weights can leave the next-token probability exactly the same. At width 24, those duplicate directions make up 37.3% of the score directions after ignoring the common score shift in the opened train and dev banks. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/width_selection/RESULT.md">Held results, derivation, and Lean checks</a></p>
     </section>
 
     <section id="tinystories-pretraining">
