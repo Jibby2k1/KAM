@@ -333,6 +333,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditional_successor/RESULT.md">Opened perplexity, probability derivation, and Lean checks</a></p>
     </section>
 
+    <section id="contextual-successor-transfer">
+      <h2>Can contextual states identify the right continuation?</h2>
+      <p>A frozen language model supplies three measures of how closely a query matches each stored record. The new score improves prediction on fresh UK minutes. A control that replaces the older record text while keeping its six most recent tokens scores about the same. On the fresh books the difference remains unresolved.</p>
+      <figure>
+        <a href="media/contextual-successor.png"><img src="media/contextual-successor.png" width="2700" height="792" loading="lazy" alt="The contextual scorer beats the prefix-only and shuffled scores on fresh UK minutes, while the edited-history comparison crosses zero. Cosine variation and sensitivity to older text peak at layer four on the opened sources."></a>
+        <figcaption>The left panel pairs every comparison by source block. The right panels show why contextual features are worth inspecting even when average likelihood barely moves. Removing layer 4 from the same fitted score hurts predictions on the fresh minutes.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_successor/RESULT.md">Fresh perplexity, causal edits, and a worked derivation</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
