@@ -799,6 +799,12 @@
         <a href="media/technical-transfer.png"><img src="media/technical-transfer.png" width="1938" height="646" loading="lazy" alt="Four paired comparisons show gains in intact next-token loss, the additional geometric read, and correct-token retrieval on two decoder widths and two technical sources."></a>
         <figcaption>Each project contributes 12 documents. Intervals resample documents and seeds. The Go set includes 98 exact prefixes absent from the older snapshot. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/manuals/RESULT.md">See the controls and version breakdown</a>.</figcaption>
       </figure>
+      <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
+      <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
+      <figure>
+        <a href="media/source-read.png"><img src="media/source-read.png" width="1802" height="714" loading="lazy" alt="The technical-source advantage remains across both widths after standardization. The probability-ratio contribution is larger than the gate contribution in all four comparisons."></a>
+        <figcaption>The plot shows differences relative to FineWeb-Edu in the advantage over matched dot. It reuses these evaluation sources to investigate the mechanism. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/source-read/RESULT.md">See the worked example, intervals, and Lean proof</a>.</figcaption>
+      </figure>
       <h3 id="capacity-classic">Do lower language losses improve task accuracy?</h3>
       <p>On three fixed classic benchmark subsets, the wider decoder gains 2.80 points over dot on LAMBADA final-word prediction. That gain is unresolved against shifted labels. Neither width has a clear advantage over dot on HellaSwag or ARC-Easy.</p>
       <figure>

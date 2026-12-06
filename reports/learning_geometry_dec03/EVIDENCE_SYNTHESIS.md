@@ -56,3 +56,8 @@ The broader held likelihood and eligible-retrieval improvements do not produce c
 ### Score differences and exact addresses
 
 About 97.5% of rank-eight key PCA error is a common score offset at the final correct-label checkpoint. A fit to candidate-centered moments reduces ranking-relevant squared error by 3.72% and 5.64% over the original moment fit. Slot retention rises by 0.62 and 0.99 points, while eligible token recovery remains unresolved. Both widths miss the registered advancement criteria. Lean verifies precisely which offset does not affect pairwise rank. [Geometry replay and proof](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/score-dimensions/row-centered/RESULT.md).
+
+
+### Scope of the technical-source read advantage
+
+The geometric-read gain over dot is larger on held technical documents than on the large held FineWeb-Edu tape, across both model widths. The common-mix replay shows this difference persists after reweighting lexical hits, occurrence counts and dot-body probability bands to the same distribution. Most of the measured difference lies in the ratio of the two branches’ true-token probabilities, with a smaller contribution from gate weight. This is a fixed-checkpoint, held-target intervention. Its Lean threshold shows that a positive gate improves the correct probability precisely when the geometric branch beats the lexical branch. [Cross-source replay and checked example](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/source-read/RESULT.md).
