@@ -121,6 +121,10 @@ On **131,072 held next bytes** from 16 meetings, score interactions gain **0.000
 
 On **128,512 held next bytes** from 16 essays, a **1,025-parameter** SiLU reader gains **−0.000010 [−0.000069, +0.000059]** and **+0.000075 [−0.000012, +0.000167]** nats/byte over the longer lexical control. Its gain versus the matched identity reader stays within **0.000003** in both author panels. Held row-centered residual scores correlate at **0.996** between SiLU and identity. Shuffling outer contexts raises SiLU loss slightly, and a hindsight oracle with identical candidates and fixed trust saves **0.210** and **0.220** nats/byte. [Held loss, training curves, score geometry, and Lean checks](../../scripts/replay_inputs/contextual_memory_read/RESULT.md)
 
+### Subword occurrence writes on held books
+
+Across **65,280 GPT-2 subwords** from 85 chapters or stories, all three books pass the support audit. The same-candidate hindsight oracle gains **0.190–0.207 nats/subword** over the fixed clause read. Development selects the zero-gain occurrence write in every seed. The matched token-type prototype gains **0.00045–0.00056** over that occurrence arm with the count expert. With frozen DistilGPT-2, the calibrated fixed clause cache lowers held loss by **0.04594–0.06239 nats/subword**, and the two learned writes add no gain. [Held loss, perplexity, mechanism controls, and Lean proof](../../scripts/replay_inputs/subword_occurrence_write/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

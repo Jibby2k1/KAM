@@ -212,6 +212,15 @@
         <figcaption>The center panel shows essay-paired contrasts. The right panel subtracts each candidate row’s mean score because that offset leaves its predicted weights unchanged. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_memory_read/RESULT.md">Held results, derivation, and Lean checks</a></figcaption>
       </figure>
     </section>
+    <section id="subword-occurrence-write">
+      <h2>Should the memory store a separate context for every occurrence?</h2>
+      <p>An occurrence write remembers the actual older clause. A token-type write reuses the same average context for a repeated token. The readers saw the same records from Darwin, Dickens, and Doyle. Validation in all three seeds chose to leave the learned occurrence write off.</p>
+      <p>The fixed clause cache still lowered frozen DistilGPT-2 loss by <strong>0.046–0.062 nats per subword</strong>. In the count-based comparison, a hindsight reader using the same candidates found far more room when several plausible continuations were present.</p>
+      <figure>
+        <a href="media/subword-occurrence-write.png"><img src="media/subword-occurrence-write.png" width="2397" height="735" loading="lazy" alt="The fitted occurrence write worsens development loss, the type prototype leads it on held books, and a hindsight oracle recovers more on ambiguous targets."></a>
+        <figcaption>The right panel uses the answer to choose a record. It measures the opportunity within the existing candidate list. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_occurrence_write/RESULT.md">Held perplexity, learning curves, and verified proof</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
