@@ -245,6 +245,9 @@ A learned fixed-dose reliability gate passes the mixed native/+3 gain criterion 
 
 With **1,048,576 byte targets per arm**, the jointly trained source-context score improves over the equal-parameter query-context model by **0.00257 [0.00216, 0.00294]** on the publisher WikiText test, **0.00261** on second WikiText, **0.00668** on books and **0.00584 nats/byte** on Federal Register. The publisher-test byte perplexity is **6.949** for the source score and **4.579** for the earlier seven-byte count reference on the same tape. The four panels are opened diagnostics. [Training, geometry, and held control comparisons](../../scripts/replay_inputs/joint_source_geometry/RESULT.md)
 
+The frozen jointly trained score confirms on fresh nonfiction and later regulatory documents, saving **0.00606 [0.00537, 0.00666]** and **0.00483 [0.00414, 0.00553] nats/byte** over matched query context. All three seeds are positive in both **32,768-byte** cohorts. Absolute source byte perplexities are **10.96320** and **6.26811**, compared with **12.37514** and **9.85655** for the same-exposure count baseline. The source-prefix shams have unresolved effects on both contexts. [Independent confirmation](../../scripts/replay_inputs/joint_source_geometry/fresh/RESULT.md)
+
+
 
 
 

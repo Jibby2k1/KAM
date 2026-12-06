@@ -378,3 +378,6 @@ Adding a source-prefix cosine instead of the same query-prefix cosine during sma
 
 
 The subsequent 2×2 intervention puts the effect predominantly in the jointly trained decoder including the tied embeddings. Decoder differences persist when bypassing the memory head. Prefix mean geometry, one coefficient, and the short decoder scale define the result's scope. A different backbone or a richer source representation can change how the gain is allocated. [Paired decoder and head swap](../../scripts/replay_inputs/joint_source_geometry/RESULT.md#crossing-trained-decoders-and-retrieval-heads)
+
+
+The byte-scale source-context pretraining effect clears the same matched likelihood threshold on two disjoint authored-text roles using unchanged checkpoints. The frozen source-prefix shams remain unresolved. Training-time conditioning and test-time readout geometry therefore warrant separate claims. [Independent confirmation](../../scripts/replay_inputs/joint_source_geometry/fresh/RESULT.md)
