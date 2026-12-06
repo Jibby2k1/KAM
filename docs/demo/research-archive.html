@@ -781,6 +781,12 @@
         <p><label for="connection-dot">Dot</label> <meter id="connection-dot" min="0" max="1" value="0" data-connection-meter="dot"></meter> <output aria-live="polite" data-connection-label="dot"></output></p>
         <p><label for="connection-lexical">Wider lexical</label> <meter id="connection-lexical" min="0" max="1" value="0" data-connection-meter="wider_lexical"></meter> <output aria-live="polite" data-connection-label="wider_lexical"></output></p>
       </div>
+      <h3 id="loop-persistence">Do the apparent loops persist in 48 dimensions?</h3>
+      <p>Imagine four points at the corners of a square. When the four sides connect, the graph has a loop. When the diagonals appear, the triangles fill the loop in. We measure that lifetime on the original key and query coordinates and compare it with randomized clouds.</p>
+      <figure>
+        <a href="media/loop-persistence.png"><img src="media/loop-persistence.png" width="2415" height="813" loading="lazy" alt="One final dot query and one final lexical query sample exceed both null cutoffs, while all final key samples fall below them."></a>
+        <figcaption>At the final checkpoint, only one of six dot-query samples exceeds both null cutoffs. Wider lexical has the same count. The right-hand barcode illustrates the strongest observed dot-query sample. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/connectivity/LOOP_RESULT.md">See the persistence tests, nulls and replay</a>.</figcaption>
+      </figure>
       <details>
         <summary>Worked example of correct weight and hard rank</summary>
         <p>Give four wrong candidates weight one each. Suppose two correct candidates have weights 1.10 and 0.01. They carry 1.11 out of 5.11 total weight, and the first ranks in the top four. Change the correct weights to 0.99 and 0.98. They now carry 1.97 out of 5.97 total weight, yet all four wrong candidates rank ahead of both.</p>
