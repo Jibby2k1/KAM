@@ -279,6 +279,8 @@ Three classic capability checks use the same final checkpoints with **512 items 
 
 On **24,576 new targets per genre** from **8 GAO and 8 USGS reports**, correct labels score **229.16 and 244.44** PPL. Dot scores **234.15 and 258.21**, shifted labels **240.26 and 263.45**, and wider lexical **242.78 and 263.37**. Correct labels improve eligible recovery versus dot by **7.50** and **6.95** points. GAO versus dot clears the paired document criterion and includes zero with document-and-seed resampling. [All six controls, source roster, and exact replay](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/transfer/RESULT.md).
 
+On **12,288 targets per project** from fresh CPython and Julia manuals, correct labels score **139.82 and 203.86** PPL. Dot scores **144.52 and 206.77**, shifted labels **144.27 and 206.98**, and wider lexical **140.93 and 207.57**. All four primary document-level comparisons pass and the two Julia likelihood intervals span zero with document-and-seed resampling. Neither training-path effect clears its two-project replication rule. [Full nine-arm and versioned-manual analysis](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/gradient-routes/manuals/RESULT.md).
+
 
 
 

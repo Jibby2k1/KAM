@@ -30,3 +30,9 @@ Enabling the key path contributes the larger point estimate and also raises elig
 Across the previously scored books and federal regulations, the key path saves **0.05009** and **0.02590** nats/token in full next-token NLL. Both joint intervals exclude zero. The external bypassed decoder effects are less resolved, with joint intervals crossing zero in both genres. Query-path full-NLL effects remain unresolved in these two panels. Fresh transfer is a separate requirement for the mechanism claim.
 
 The [frozen design](PROTOCOL.md) and [aggregate output](summary.json) give every registered main effect, simple contrast, interaction, and checkpoint. HiPerGator jobs 54418238 through 54418241 qualified, trained, sealed, and scored the comparison. The [figure script](plot.py) reproduces the curve and contrasts from the public aggregate. Host-level score receipts remain in private research storage.
+
+## Related evaluations
+
+- [Original dot and shifted-label anchors on this native validation panel](ANCHORS_RESULT.md)
+- [Independent CPython and Julia transfer](manuals/RESULT.md)
+- [Frozen input, decoder, and output component swaps](embedding-use/RESULT.md)
