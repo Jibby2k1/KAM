@@ -540,6 +540,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/signed_cache_membership/RESULT.md">Held likelihood, frozen edits, and the Lean loss bound</a></p>
     </section>
 
+    <section id="cache-probability-floor">
+      <h2>Protect every possible answer</h2>
+      <p>Give each byte a probability floor derived from the base model. Where the cache goes below the floor, raise its probability, then take the required mass from bytes above their floors. Lean verifies that this moves the smallest possible amount of probability mass. On native Wikipedia and Senate text it preserves more predictive quality than a uniform blend with the same floor.</p>
+      <figure>
+        <a href="media/cache-floor-verifier.png"><img src="media/cache-floor-verifier.png" width="2774" height="760" loading="lazy" alt="Three panels show the probability floor tradeoff, worse native prediction with verification on both corpora, and higher edited-record detection accuracy with source history."></a>
+        <figcaption>Source history helps identify edited records. Applying that score to reweight cached values worsens native next-byte loss on new books and Senate transcripts. Intervals on likelihood differences resample whole documents.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/METHODS.md">Worked probability example</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/RESULT.md">Full results and proofs</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
