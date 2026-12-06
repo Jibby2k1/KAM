@@ -42,3 +42,8 @@ At rank eight, directly approximating query–key scores preserves about 54% of 
 - Measured low dimensionality and finite connected components leave causal specialization, individual feature semantics, and topology on new source families unresolved.
 
 [Full manuscript](MANUSCRIPT.md) · [Benchmark scorecard](../../docs/research/BENCHMARKS.md) · [Visual research archive](https://www.raulv.dev/KAM/research-archive.html)
+
+
+### Held technical documentation
+
+Correct address supervision clears the registered likelihood and eligible retrieval criteria over both matched controls across both Rust/Go sources and widths. In all four panels, the incremental geometric read over dot has a positive paired document-and-seed interval when run after the lexical read. The FineWeb-Edu result left that incremental contrast unresolved. The evidence extends the supervision result to two technical text publishers with small from-scratch decoders. The Go test has only 98 exact version-novel prefixes and the experiment does not measure coding task accuracy. [Matched technical results](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/manuals/RESULT.md).
