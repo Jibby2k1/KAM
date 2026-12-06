@@ -341,3 +341,17 @@ HPG 54455388 ran the BF16 SDPA feedback rule causally with lazy native caches on
 The first fills dominate the counted work of this implementation. The comparison includes separate branch processing, host control flow and cache mutation. It is a native parity and cost check on four edited-prefix windows, with no steady-state serving inference.
 
 [Causal trace aggregate](crpt-anchored-stream.json) · [Fidelity protocol](CRPT_ANCHORED_STREAM.md)
+
+## Does common precision restore cached routing fidelity?
+
+HPG job 54455588 completed on one RTX 6000. It compares dense and cached scores for the same action and target on two previously scored House windows (256 decisions). Within each row the dense and cached policies use the same weights and arithmetic. The FP32 math row uses a lossless conversion of the loaded BF16 weights to FP32 for computation and TF32 is disabled.
+
+| Arithmetic | Cached and dense choices agree | Same-action mean absolute error (nats/token) | Cached minus dense NLL (nats/token) | Fidelity screen |
+| --- | ---: | ---: | ---: | --- |
+| BF16, default SDPA | 191/256 (74.6%) | 0.028118 | −0.002153 | Missed |
+| BF16, forced math | 206/256 (80.5%) | 0.027377 | +0.019297 | Missed |
+| FP32, forced math | 256/256 (100%) | 0.00000272 | −0.00000013 | Passed |
+
+Under forced FP32 math, the maximum measured same-action deviation is 0.0000191 nats/token. Changing the backend alone at BF16 does not reach the predeclared 95% action agreement. Across arithmetic regimes, the FP32 dense policy agrees with the default BF16 dense policy on 195/256 (76.2%) of actions. Thus the observed repair is parity between two FP32 math executions. This small mechanics study supports a role for numerical precision and leaves efficient BF16 routing and large-sample deployment fidelity unresolved.
+
+[Precision audit](crpt-stream-precision.json) · [Protocol](CRPT_STREAM_PRECISION.md)

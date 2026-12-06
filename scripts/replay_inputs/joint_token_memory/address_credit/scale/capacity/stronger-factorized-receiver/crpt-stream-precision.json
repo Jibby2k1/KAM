@@ -1,0 +1,51 @@
+{
+  "checkpoint": "31a84f7f92cae3fb7f4b8f986c4f2a5a9f46fd94fb58bf4f2ded4c1103a0f5af",
+  "code": "6d4cffe9c231c32424c40f1dce30ef35d486af10f777be85bf6d47281e79ef93",
+  "commission": "2c0b1a50025a7935c44c8b8fe297f579416755e264efc05dc640832740c15076",
+  "protocol": "c50ad85ae32300589ee001e15a4c6b3f2f0177755dd59635b9ad93f44f9d04c4",
+  "receipt": "de003a8d4272dc66f198e6b6fd4ab5dcc1b19d1c9cc026931e0768258733a2fa",
+  "reports": 2,
+  "results": {
+    "bf16-default": {
+      "agreement": 0.74609375,
+      "agreement_dense_vs_default": 1.0,
+      "cached_nll": 2.00980451675602,
+      "dense_nll": 2.011957229931568,
+      "gap_cached_minus_dense": -0.0021527131755476603,
+      "identical_actions": 191,
+      "max_error": 0.1940288543701172,
+      "mean_error": 0.028117899474025876,
+      "p95_error": 0.10550498962402344,
+      "passed": false,
+      "total": 256
+    },
+    "bf16-math": {
+      "agreement": 0.8046875,
+      "agreement_dense_vs_default": 0.73828125,
+      "cached_nll": 2.013917898703312,
+      "dense_nll": 1.9946212819492928,
+      "gap_cached_minus_dense": 0.01929661675401917,
+      "identical_actions": 206,
+      "max_error": 0.16052770614624023,
+      "mean_error": 0.02737674680095381,
+      "p95_error": 0.10249185562133789,
+      "passed": false,
+      "total": 256
+    },
+    "fp32-math": {
+      "agreement": 1.0,
+      "agreement_dense_vs_default": 0.76171875,
+      "cached_nll": 2.0071182294808807,
+      "dense_nll": 2.0071183629419522,
+      "gap_cached_minus_dense": -1.3346107152756304e-07,
+      "identical_actions": 256,
+      "max_error": 1.9073486328125e-05,
+      "mean_error": 2.7214036890654825e-06,
+      "p95_error": 8.58306884765625e-06,
+      "passed": true,
+      "total": 256
+    }
+  },
+  "source": "1b7f54b511f984a995c363f381ce418872646499783bcf576159df2110dfa569",
+  "tokens": 256
+}
