@@ -429,6 +429,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/token_fiber_read/RESULT.md">Held probabilities, causal swaps, and worked Lean derivation</a></p>
     </section>
 
+    <section id="byte-joint-memory">
+      <h2>What happens when the decoder and memory learn together?</h2>
+      <p>On historical WikiText, the learned cache helps a small Transformer trained from scratch. Grouping records by predicted byte gives almost the same result as scoring them individually. A count model using the previous five bytes has much lower loss under the same training-data budget.</p>
+      <figure>
+        <a href="media/byte-joint.png"><img src="media/byte-joint.png" width="2070" height="1224" loading="lazy" alt="Training loss falls for all four arms. The two learned caches track each other closely. On historical WikiText the count baseline has much lower loss than all four neural arms. The final panel shows matched optimizer time."></a>
+        <figcaption>Each neural arm trains on the same ordered bytes within a seed. The lower-left panel isolates the small gain from learning the fixed cache's score weights.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/byte_joint_memory/RESULT.md">Ordinary byte likelihood, cache removal, and training receipts</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
