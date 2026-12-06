@@ -324,3 +324,20 @@ HPG job 54455155 applies the unchanged NASA anchor and delayed rules to the seal
 The predeclared replication checks against recency and the delayed anchor pass. The matched-timing effect is positive in both calendar halves by point estimate. The same-token rule has uncertain differences from cycling and overlap and trails all-action feedback. This establishes transfer of the timing comparison under frozen restoration. Observation count measures the number of feedback losses supplied and does not give realized latency, memory, or single-pass cost.
 
 [Cross-collection replication aggregate](crpt-anchored-feedback.json) · [Sealed replication protocol](CRPT_ANCHORED_REPLICATION.md)
+
+## Cached streaming fidelity and cost
+
+HPG 54455388 ran the BF16 SDPA feedback rule causally with lazy native caches on four previously scored House windows. The trace agrees with the dense policy on 407 of 512 actions (79.5%), below the 95% gate. Mean policy loss changes by −0.00639 nats/token and absolute differences between same-action cached and dense observation scores average 0.03232 nats/token, with a 0.11715 95th percentile. The lower aggregate loss does not repair the action-parity failure.
+
+| Trace on one RTX 6000 | Cached fixed recency | Cached matched feedback |
+| --- | ---: | ---: |
+| Model calls | 512 | 1,024 |
+| Input positions processed | 4,092 | 24,361 |
+| Positions in first cache fills | 3,584 | 21,944 |
+| Extra already-observed catch-up positions | 0 | 1,417 |
+| Observed wall time, seconds | 4.60 | 9.38 |
+| Peak incremental allocated GPU memory, MiB | 247.7 | 1,208.2 |
+
+The first fills dominate the counted work of this implementation. The comparison includes separate branch processing, host control flow and cache mutation. It is a native parity and cost check on four edited-prefix windows, with no steady-state serving inference.
+
+[Causal trace aggregate](crpt-anchored-stream.json) · [Fidelity protocol](CRPT_ANCHORED_STREAM.md)
