@@ -793,6 +793,12 @@
         <a href="media/capacity-decomposition.png"><img src="media/capacity-decomposition.png" width="1729" height="1178" loading="lazy" alt="The trained decoder with both memory reads bypassed accounts for most of the final gain. The geometric read increment over dot stays near zero."></a>
         <figcaption>The three signed contributions above add to the intact gain. Below, training comparisons at 20 and 60 optimizer seconds show which improvements survive a shared time budget.</figcaption>
       </figure>
+      <h3 id="address-across-sources">Which gains persist across five text sources?</h3>
+      <p>The same small models retrieve more of the right earlier tokens at both widths on all five sources. The geometric read itself contributes much more to predictions on Rust and Go than on the held web text.</p>
+      <figure>
+        <a href="media/address-across-sources.png"><img src="media/address-across-sources.png" width="2159" height="731" loading="lazy" alt="Three panels compare intact likelihood, retrieval and direct geometric read effects at both widths across FineWeb-Edu, books, Federal Register, Rust and Go. Retrieval is positive throughout and the direct read effect is strongest on Rust and Go."></a>
+        <figcaption>Dot and correct-label models use the same inference architecture. Points pair the same targets and seeds. Each source has its own uncertainty interval. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/across-sources/RESULT.md">Compare the denominators and evidence limits</a>.</figcaption>
+      </figure>
       <h3 id="capacity-manuals">Does address supervision transfer to technical text?</h3>
       <p>On held Rust and Go documentation, correct-address supervision improves both next-token perplexity and retrieval of tokens missed by the lexical cache. Compared with matched dot memory, it recovers about 7–8 more correct tokens per 100 eligible targets. Enabling the geometric read after enabling the lexical read also improves prediction more than it does in the dot control.</p>
       <figure>
