@@ -131,3 +131,20 @@ For hidden error vector $e$ and frozen language-head rows $w_i$, the logit error
 Consider hidden residual variances 1 and 4. Four vocabulary rows are $(1,0),(-1,0),(0,1),(0,-1)$ with probabilities $(0.45,0.45,0.05,0.05)$. Ordinary rank-one PCA keeps the second direction. In the probability-weighted logit metric the two variances become $0.90$ and $0.40$, so rank one keeps the first direction.
 
 [Paired compression statistics](archival-teacher-compression.json) · [Protocol](STRONGER_TEACHER_COMPRESSION.md) · [Lean weighted-metric proof](TeacherResidualMetric.lean) · [Axiom audit](TeacherResidualMetric.audit)
+
+## From oracle compression to causal prediction
+
+The rank-32 span learned by the factorized adapter recovers 3.67% of the native long-context likelihood gap when given the exact full-context residual. Across three paired seeds it improves on the norm-matched random subspace by 0.00237 [0.00042, 0.00421] nats/token. The complement retains most of the gain. The learned span contains 0.834% of the residual's squared length. This is an archived diagnostic on 16,384 positions per seed with 113 host groups.
+
+A separate deterministic pilot predicts rank-32 residuals using only the short-context query and 12 earlier block summaries. The target is the teacher residual during fitting on 65,536 positions. At evaluation, the query-conditioned estimate has no teacher access. The held validation comparisons below use the same 16,384 positions and resample hosts jointly. Positive values indicate lower next-token loss for the query-conditioned estimate.
+
+| Geometry | Update strength | Gain over untouched short | Gain over uniform memory | Gain over shuffled history |
+| --- | ---: | ---: | ---: | ---: |
+| Euclidean | 0.25 | +0.000084 [−0.000491, +0.000659] | −0.000053 [−0.000451, +0.000346] | +0.000027 [−0.000619, +0.000638] |
+| Euclidean | 1.00 | −0.001737 [−0.002877, −0.000488] | +0.000281 [−0.000188, +0.000790] | +0.000495 [−0.000690, +0.001744] |
+| Probability-weighted | 0.25 | +0.000182 [−0.000483, +0.000835] | +0.000087 [−0.000257, +0.000434] | +0.000844 [+0.000139, +0.001574] |
+| Probability-weighted | 1.00 | −0.003609 [−0.005107, −0.002059] | −0.000028 [−0.000497, +0.000443] | +0.000779 [−0.000921, +0.002534] |
+
+The predictor missed the prespecified joint criterion. At quarter strength, the weighted arm uses some information from the correct history, as measured by its pointwise shuffle contrast. Its gain over untouched short context is unresolved. At full strength both fitted predictors raise loss. The oracle compression result measures what the basis can carry, while this pilot measures what one pooled causal read can estimate. Further claims require a fresh source and a separately fitted predictor.
+
+[Oracle span receipt](archival-teacher-span.json) · [Oracle protocol](STRONGER_TEACHER_SPAN.md) · [Causal predictor receipt](archival-causal-state.json) · [Causal protocol](STRONGER_CAUSAL_STATE.md)

@@ -1,0 +1,162 @@
+{
+  "checkpoint": "31a84f7f92cae3fb7f4b8f986c4f2a5a9f46fd94fb58bf4f2ded4c1103a0f5af",
+  "code": "d2cb2c35dbec88f873591bc1bb2560cd239d8450662c18798161b58e8c9d94da",
+  "comparisons": {
+    "euclidean/shuffled/0.25 minus euclidean/query/0.25": {
+      "gain": 2.680193568637551e-05,
+      "interval": [
+        -0.0006186361312564623,
+        0.000637788922356882
+      ]
+    },
+    "euclidean/shuffled/1.0 minus euclidean/query/1.0": {
+      "gain": 0.0004948972112337399,
+      "interval": [
+        -0.0006902383202494899,
+        0.0017439818593881363
+      ]
+    },
+    "euclidean/uniform/0.25 minus euclidean/query/0.25": {
+      "gain": -5.295383089087835e-05,
+      "interval": [
+        -0.0004508221052377803,
+        0.00034632126195591537
+      ]
+    },
+    "euclidean/uniform/1.0 minus euclidean/query/1.0": {
+      "gain": 0.0002812632879614259,
+      "interval": [
+        -0.00018775096003869495,
+        0.0007903701245083164
+      ]
+    },
+    "short/0.0 minus euclidean/query/0.25": {
+      "gain": 8.360869319791811e-05,
+      "interval": [
+        -0.0004906200965144768,
+        0.0006587153779558377
+      ]
+    },
+    "short/0.0 minus euclidean/query/1.0": {
+      "gain": -0.001737143927242838,
+      "interval": [
+        -0.002877113476095793,
+        -0.00048750252158106497
+      ]
+    },
+    "short/0.0 minus weighted/query/0.25": {
+      "gain": 0.00018238704131417344,
+      "interval": [
+        -0.000482869077069235,
+        0.0008349060629027108
+      ]
+    },
+    "short/0.0 minus weighted/query/1.0": {
+      "gain": -0.0036088158394344556,
+      "interval": [
+        -0.005107347832704596,
+        -0.002058531996152885
+      ]
+    },
+    "weighted/shuffled/0.25 minus weighted/query/0.25": {
+      "gain": 0.0008436782244391483,
+      "interval": [
+        0.00013940598071759627,
+        0.001573666171658435
+      ]
+    },
+    "weighted/shuffled/1.0 minus weighted/query/1.0": {
+      "gain": 0.0007793584467902671,
+      "interval": [
+        -0.0009207537413318714,
+        0.002533542711346648
+      ]
+    },
+    "weighted/uniform/0.25 minus weighted/query/0.25": {
+      "gain": 8.662014791512018e-05,
+      "interval": [
+        -0.00025698904083824555,
+        0.00043366329548992147
+      ]
+    },
+    "weighted/uniform/1.0 minus weighted/query/1.0": {
+      "gain": -2.818155968193313e-05,
+      "interval": [
+        -0.0004967000739288189,
+        0.0004430590459310308
+      ]
+    }
+  },
+  "declaration": "7c54364802f338b47c78cb255d4ccff05aee421d4532a437894dd5d519ee7b5f",
+  "draws": 10000,
+  "groups": 113,
+  "nll": {
+    "euclidean/local/0.25": 2.233955224160841,
+    "euclidean/local/1.0": 2.2353504861807765,
+    "euclidean/oracle/0.25": 2.2285386620251413,
+    "euclidean/oracle/1.0": 2.2234605810957944,
+    "euclidean/query/0.25": 2.2338165425057896,
+    "euclidean/query/1.0": 2.2356372951262298,
+    "euclidean/shuffled/0.25": 2.233843344441476,
+    "euclidean/shuffled/1.0": 2.236132192337464,
+    "euclidean/uniform/0.25": 2.2337635886748983,
+    "euclidean/uniform/1.0": 2.2359185584141916,
+    "full/0.0": 2.1064509878994553,
+    "short/0.0": 2.2339001511989873,
+    "weighted/local/0.25": 2.234060055403252,
+    "weighted/local/1.0": 2.2362241398267146,
+    "weighted/oracle/0.25": 2.2224972048539984,
+    "weighted/oracle/1.0": 2.213588967647568,
+    "weighted/query/0.25": 2.233717764157673,
+    "weighted/query/1.0": 2.2375089670384214,
+    "weighted/shuffled/0.25": 2.2345614423821116,
+    "weighted/shuffled/1.0": 2.2382883254852124,
+    "weighted/uniform/0.25": 2.2338043843055884,
+    "weighted/uniform/1.0": 2.2374807854787395
+  },
+  "rank": 32,
+  "residual_fit": {
+    "euclidean/local": {
+      "relative_squared_error": 0.9651438870154424
+    },
+    "euclidean/oracle": {
+      "relative_squared_error": 0.44780967988669423
+    },
+    "euclidean/query": {
+      "relative_squared_error": 1.0082737222192588
+    },
+    "euclidean/shuffled": {
+      "relative_squared_error": 1.0139064148912251
+    },
+    "euclidean/uniform": {
+      "relative_squared_error": 1.0081207874476799
+    },
+    "weighted/local": {
+      "relative_squared_error": 0.9728324603794526
+    },
+    "weighted/oracle": {
+      "relative_squared_error": 0.7341428217910612
+    },
+    "weighted/query": {
+      "relative_squared_error": 0.9928442094633626
+    },
+    "weighted/shuffled": {
+      "relative_squared_error": 0.9965073727049523
+    },
+    "weighted/uniform": {
+      "relative_squared_error": 0.9924686084651574
+    }
+  },
+  "slurm": "54450691",
+  "targets": 16384,
+  "tokenizer": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "train": [
+    "f21ea725caeeb52453200c1ce0a58a286f75ceb1601cb9937b9edbd7978f30e4",
+    "5010b1994ef53d9409146f9b10af26b7931d35b3b7a5ea939db7d737e6f290bc"
+  ],
+  "training": 65536,
+  "validation": [
+    "1ae9abcde7e3f078bd0b4f2467d5e1e139da724d00b4075c58fd57437422cb40",
+    "14c5ab338c05eec33f5c7e5f23d949514700b3851f6f1edb305b1489c91f7b10"
+  ]
+}
