@@ -30,10 +30,12 @@ A shortlist can change while still carrying the same value. The closest-boundary
 
 Adding eight actual candidates helps opened next-token likelihood, but the strongest dot–lexical union fails its age-matched random control. The result narrows what can be attributed to learning the ranking. [Fixed decoder and gate experiment](../../scripts/replay_inputs/joint_token_memory/address_credit/write-ceilings/RESULT.md#adding-actual-candidates)
 
+A two-width study extends the matched supervision result to a fresh 262,144-target panel and 12.58 million training targets. Both widths improve eligible recovery by more than eight points over dot. Their registered host-paired likelihood criteria pass. The wider fit's NLL effect against dot includes zero when seeds are resampled. Most of both fitted NLL differences remains with memory bypassed, while the differential geometric read contribution against dot is unresolved at either width. [Two-width comparison](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/RESULT.md)
+
 ## What the evidence leaves open
 
 - A general nonlinear advantage over tuned dot and practical lexical–dense controls remains unestablished. The fixed-bank theorem allows different writes. Learning, evidence recovery, and useful output must each be measured.
-- The natural text gains remain narrow in backbone and training budget. The matched 8.39M-token comparison and same-hardware time checkpoints bound the result. Generalizing to larger-capacity pretraining still requires direct tests.
+- The natural text gains remain narrow in backbone and training budget. The matched 8.39M- and 12.58M-target comparisons and same-hardware time checkpoints bound the result to two small from-scratch widths. Capable pretrained-model scaling still requires direct tests.
 - Frozen benchmark gains and ordinary next-token gains answer separate questions. The custom classic subsets can illuminate behavior at a given checkpoint. Stronger general capability conclusions require checkpoints that score meaningfully above the relevant simple baselines, with comparable evaluation conditions.
 - Measured low dimensionality and finite connected components leave causal specialization, individual feature semantics, and topology on new source families unresolved.
 
