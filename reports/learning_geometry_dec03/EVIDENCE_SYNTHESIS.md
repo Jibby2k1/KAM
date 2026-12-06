@@ -81,3 +81,8 @@ Utility weights are uniform at initialization on the replay batches. By 1.05M ta
 ### Same checkpoints across five text sources
 
 Joint uncertainty consistently supports better eligible retrieval across fresh web and technical panels and previously opened books and regulation panels. Intact held likelihood gains are broader than the isolated geometric-read gains. The wider FineWeb-Edu intact contrast remains unresolved under seed resampling, even though it passes its registered host-based decision. The result distinguishes objective supervision from using a learned address at inference. [Side-by-side model, denominator, and metric comparison](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/across-sources/RESULT.md).
+
+
+### Training for nominal vote usefulness
+
+The nominal-vote utility objective did not clear the held prediction rule against the original or norm-matched shuffle on NumPy or PostgreSQL. At fixed norm, retrieval is lower than with original credit on both. This narrows the scope of the changed-hit finding. Predictive utility can differ from raw hit rate, but this specific training-only heuristic does not turn that observation into improved pretraining. [Held results and learning trajectories](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/utility-training/RESULT.md).

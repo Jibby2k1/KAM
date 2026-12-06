@@ -905,6 +905,12 @@
         <a href="media/utility-gradient.png"><img src="media/utility-gradient.png" width="1717" height="663" loading="lazy" alt="The utility gradient norm rises early from one to about 1.2 times the original. Shuffled weights rise much less. Weight alignment accounts for most of the extra squared norm."></a>
         <figcaption>Measurements use frozen checkpoints on the same training batches at every age. They measure score gradients. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/utility-gradient/RESULT.md">See the matched shuffle and worked Lean example</a>.</figcaption>
       </figure>
+      <h3 id="utility-training-held">Does emphasizing useful hits improve a trained model?</h3>
+      <p>We gave extra training weight to examples where a hypothetical correct vote would help. The model had the same inference path, and the controls used the same weights in a shuffled order or the original training rule. The norm-matched utility arm fell short of the likelihood criterion and retrieved fewer eligible correct tokens than original credit on both held projects.</p>
+      <figure>
+        <a href="media/utility-training.png"><img src="media/utility-training.png" width="1938" height="1241" loading="lazy" alt="On NumPy and PostgreSQL, likelihood gains are mostly unresolved. Retrieval falls under norm-matched utility weighting compared with original training. The lower panels show the opened web learning trajectories."></a>
+        <figcaption>The upper panels pair documents and seeds. The lower panels use previously examined web text. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/utility-training/RESULT.md">Read the complete comparison and limitations</a>.</figcaption>
+      </figure>
       <h3 id="occurrence-update-sensitivity">What happens when the gradient steps onto other text?</h3>
       <p>At the same update size, the original and equal-share credit directions both raise loss on separate passages at the larger tested step. The derivative points toward a gain, while the actual model reacts to the full step, with or without memory enabled.</p>
       <figure>
