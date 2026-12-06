@@ -37,3 +37,18 @@ For targets absent from the shortlist, the support-preserving read improves gain
 Lean checks that the confined read preserves probability outside the support, conserves total probability, and increases an inside token's probability exactly when its proposal probability exceeds the lexical receiver's conditional probability within the support. A separate lemma shows that, at a fixed support budget, expected excess log loss is the KL divergence between the true conditional distribution and the proposal. This supports separating proposal quality from how much budget the receiver puts in the shortlist. It gives an oracle statement on positive finite-support distributions and does not imply that the learned proposal is calibrated or the shortlist contains the target.
 
 [All arms and paired gains](summary.json) · [Decision protocol](SUPPORT_PROTOCOL.md) · [Source protocol](SUPPORT_SOURCE.md) · [Probability conservation proof](SupportPreservingRead.lean) · [Conditional optimality proof](ConditionalReceiverOptimality.lean)
+
+## Separating the shortlist probability from the token ranking
+
+Let the shortlist (S) contain a fixed set of distinct retrieved token IDs. For each model, first score the event that the target belongs to (S) or to its complement. Then score the target conditional on the observed event. Ordinary NLL is exactly the sum of these two losses. The conditional term includes the outside distribution on misses and the inside distribution on hits. Lean verifies the per-token identity and its weighted finite expectation.
+
+An opened-cohort replay reproduces the original grouped support-versus-global losses. The shortlist, checkpoint, lexical receiver and previously calibrated rates are unchanged. Positive gain favors support-preserving reallocation.
+
+| Source | Shortlist-event gain | Conditional token gain | Total gain |
+|---|---:|---:|---:|
+| FineWeb-Edu | −0.001134 [−0.001470, −0.000801] | −0.002036 [−0.002442, −0.001639] | −0.003170 |
+| UK energy reports | −0.002956 [−0.003738, −0.002151] | −0.000874 [−0.002251, +0.000478] | −0.003830 |
+
+On the web cohort, the conditional term accounts for about **64%** of the point-estimate penalty. On the energy cohort, the shortlist-event term accounts for about **77%**. The support-preserving and lexical rules assign mean shortlist probabilities of **0.445/0.454** on web/energy. The global read raises them to **0.453/0.461**, while the same shortlist contains the true token at frequencies **0.474/0.501**. These averages do not establish that raising mass on every individual query would help.
+
+[Grouped decomposition estimates](receiver-factorization-summary.json) · [Formal scoring identity](ShortlistLogScore.lean) · [Compiler and axiom audit](ShortlistLogScore.audit)

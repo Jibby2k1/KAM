@@ -848,6 +848,12 @@
         <a href="media/support-held-results.png"><img src="media/support-held-results.png" width="1881" height="825" loading="lazy" alt="Both held cohorts favor global movement over the confined read at comparable movement. Confined movement beats lexical sharpening."></a>
         <figcaption>The dashed line marks the registered gain threshold of 0.003 nats per token. The right panel shows actual movement on held text. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/support-preserving/RESULT.md">Held results, split checks and Lean proofs</a>.</figcaption>
       </figure>
+      <h3 id="shortlist-loss-decomposition">Did the shortlist receive too little probability, or distribute it poorly?</h3>
+      <p>Both effects appear. On the fresh web cohort the larger penalty lies in conditional token prediction. On the energy reports it lies in how much probability the read gives to the shortlist as a whole.</p>
+      <figure>
+        <a href="media/support-factorization.png"><img src="media/support-factorization.png" width="1798" height="858" loading="lazy" alt="Paired loss contributions show the conditional term dominating the support-versus-global loss on web and the shortlist-event term dominating on energy reports."></a>
+        <figcaption>The two bars add to the total difference. Conditional loss uses the inside distribution on hits and the outside distribution on misses. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/support-preserving/RESULT.md#separating-the-shortlist-probability-from-the-token-ranking">Verified replay and Lean scoring identity</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
