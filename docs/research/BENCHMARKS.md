@@ -275,6 +275,8 @@ On two opened **98,304-target** panels, training on the shortlist boundary score
 
 On the larger six-arm run, all models see **8,388,608 training targets**. Correct-label memory scores **307.86, 390.33, and 196.59** PPL on held FineWeb-Edu and opened books and regulations. Dot scores **319.06, 412.61, and 202.69**. Wider lexical scores **322.91, 409.86, and 204.59**. Dense 256 scores **559.71, 628.20, and 1,050.25** and dense 1,023 scores **577.00, 649.62, and 1,090.96**. Native likelihood improves by **0.03574 [0.01464, 0.07176]** nats/token, and eligible recovery by **7.47** points versus dot. [Matched PPL, compute views and component replay](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/RESULT.md).
 
+Three classic capability checks use the same final checkpoints with **512 items per task**. Correct address labels score **6.38%** LAMBADA exact, **25.46%** HellaSwag summed, and **29.82%** ARC-Easy summed. Matched dot scores **7.10%, 25.26%, and 30.21%**. Paired accuracy intervals all span zero. Character-normalized HellaSwag and ARC-Easy scores are **24.15% and 25.78%** for correct labels, **24.67% and 26.11%** for dot. [Full table, audit limits, and item-level replay](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/classic/RESULT.md).
+
 
 
 

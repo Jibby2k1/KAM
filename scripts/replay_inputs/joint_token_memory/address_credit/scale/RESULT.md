@@ -43,3 +43,5 @@ The [fixed procedure](FIT.md), [scoring design](SCORE.md), [GPU qualification](Q
 ```sh
 python replay_final.py final-groups.npz summary.json
 ```
+
+The [classic benchmark readout](classic/RESULT.md) scores the same 18 final checkpoints on three audited, fixed task subsets. The ordinary likelihood benefit does not establish an accuracy gain on those tasks.

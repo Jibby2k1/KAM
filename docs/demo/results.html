@@ -107,6 +107,7 @@
 
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
+      <p>The 11.4M-parameter model trained from scratch offers a separate capability check. At 8.39 million training targets, correct address labels improve held perplexity, while the matched comparisons remain unresolved on LAMBADA, HellaSwag, and ARC-Easy. For example, correct labels score 6.38% on LAMBADA versus 7.10% for dot, with a paired interval spanning zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/classic/RESULT.md">See all six arms, scoring rules, and chance levels</a>.</p>
       <p>These three columns share the same Llama 3 8B Instruct base. Untouched Llama has no added adapter. KAM and dot attention each add a small trainable component with the same parameter count and training data. Their scores are averages over three matched training seeds.</p>
       <table class="score-table result-scores">
         <caption>Selected tests on the matched Llama base. Higher is better.</caption>
