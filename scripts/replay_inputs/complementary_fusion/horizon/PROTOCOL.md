@@ -1,0 +1,5 @@
+# Matched-target context-length stress test
+
+Apply the fixed successful SmolLM2 complementary-fusion fits at memory lengths 1,024, 4,096 and 8,192 without selecting any new weights. Use 16 accepted contiguous windows per issue from the same eight regulatory documents as the previous transfer, excluding exact prior scored target prefixes. Each new 8,192-token window supplies the same 128 targets to all three lengths. Keep the absolute target positions on the 8,192-token clock and keep the cropped model's input restricted to 256 positions. Each retrieval expert retains its 16 near and eight far address budget at every length. All keys precede their stored continuation token. No target labels influence ranking or gating.
+
+Report adaptive lexical, learned fusion and full dense NLL, realized far retrieval, whether newly reached positions contain the target, total copy coverage, gate size and paired issue intervals. Avoid claiming source generalization from this same-document stress panel. This diagnoses length tolerance and candidate competition for already fitted heads. Report any changes to the cropped baseline at exact paired targets before drawing conclusions.

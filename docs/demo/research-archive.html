@@ -757,6 +757,12 @@
       </figure>
       <p>Replacing the learned candidate ratings costs more than making the gate constant. The gate still matters, and moving weight away from the correct geometric value worsens predictions even when the lexical expert stays fixed.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/complementary_fusion/RESULT.md">Paired likelihood, classical benchmarks, value intervention, and Lean proof</a></p>
+      <h3 id="frozen-horizon">Give the same targets more history</h3>
+      <p>Without changing the trained reader or its number of slots, enlarging the available history from 1K to 8K lowers fusion perplexity from 10.546 to 9.615 on matched regulatory targets. Full-context attention achieves 7.042 at 8K.</p>
+      <figure>
+        <a href="media/frozen-horizon.png"><img src="media/frozen-horizon.png" width="1907" height="892" loading="lazy" alt="With the same targets, more causal history lowers perplexity and grows the share of positions with a correct retrieved value from beyond 1K."></a>
+        <figcaption>The cropped decoder's probabilities are bitwise identical at every horizon. At 8K, around 11% of targets have a correct value beyond 1K in the dot bank and no correct value in the lexical bank. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/complementary_fusion/horizon/RESULT.md">Read the paired results, replay receipts and Lean proof</a>.</figcaption>
+      </figure>
       <details id="complementary-blend">
         <summary>Try blending two token predictions</summary>
         <p>In this example the geometric bank finds an especially useful value on 12 out of 100 tokens. Move the blend weight to see the trade-off across all 100.</p>
