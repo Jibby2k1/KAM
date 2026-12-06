@@ -880,6 +880,12 @@
         <a href="media/occurrence-credit-fit.png"><img src="media/occurrence-credit-fit.png" width="1802" height="1258" loading="lazy" alt="Learning curves compare matched gradient directions under two score norms. Final likelihood and recovery uncertainty intervals include zero while query-gradient directions remain distinct."></a>
         <figcaption>Upper bands pair host and seed samples. Lower bands show the range of gradient measurements across seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-credit/matched-fit/RESULT.md">Read the complete comparison and Lean example</a>.</figcaption>
       </figure>
+      <h3 id="utility-gradient-geometry">Which training examples already have the largest gradients?</h3>
+      <p>Giving more weight to potentially useful reads has no measured effect at initialization. After 1.05 million training targets, the same rule increases the score-gradient norm by 21.5%. A uniform shuffle of the same weights increases the root-mean-square norm by about 4.6%. This illustrates why matching the list of weights can leave different update strengths.</p>
+      <figure>
+        <a href="media/utility-gradient.png"><img src="media/utility-gradient.png" width="1717" height="663" loading="lazy" alt="The utility gradient norm rises early from one to about 1.2 times the original. Shuffled weights rise much less. Weight alignment accounts for most of the extra squared norm."></a>
+        <figcaption>Measurements use frozen checkpoints on the same training batches at every age. They measure score gradients. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/utility-gradient/RESULT.md">See the matched shuffle and worked Lean example</a>.</figcaption>
+      </figure>
       <h3 id="occurrence-update-sensitivity">What happens when the gradient steps onto other text?</h3>
       <p>At the same update size, the original and equal-share credit directions both raise loss on separate passages at the larger tested step. The derivative points toward a gain, while the actual model reacts to the full step, with or without memory enabled.</p>
       <figure>

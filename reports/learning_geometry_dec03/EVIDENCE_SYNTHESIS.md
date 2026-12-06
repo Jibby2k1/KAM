@@ -71,3 +71,8 @@ Matching auxiliary gradient strength at the score interface isolates the directi
 ### Different hits explain the technical vote advantage
 
 On repeated occurrences missed by lexical memory, the geometric vote decomposition passes the changed-hit criterion on Rust and Go at both widths. Weight changes on common hits are smaller. Gains and losses are larger on technical text, and the net change in hit frequency is not enough to predict the gap. The swap acts on total correct-token vote with the receiving prediction context fixed. [Matched vote replay and Lean identity](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/value-read/RESULT.md).
+
+
+### How utility weighting changes gradients during learning
+
+Utility weights are uniform at initialization on the replay batches. By 1.05M targets they align with rows whose address score gradients are larger. Their aggregate score-gradient norm is 21.5% above the original. The root of the expected squared norm of the same weights uniformly shuffled is 4.6% above the original. Learning changes both weight dispersion and alignment with the unweighted gradients. The finding concerns frozen score coordinates and supplies no held prediction comparison. [Trajectory and Lean identity](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/utility-gradient/RESULT.md).
