@@ -353,6 +353,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_successor/history_dose/RESULT.md">Exact scores, paired uncertainty, and a worked two-vector example</a></p>
     </section>
 
+    <section id="regime-matched-successor">
+      <h2>Does training directly with short inputs close the gap?</h2>
+      <p>The six-token scorer learns to use some context when trained on pairs of the same length. The full scorer learns more and improves ordinary next-token prediction on fresh ECB accounts and the pooled books. Keller supplies most of the book gain. The agreement penalty makes full and short reads more alike but worsens their average prediction.</p>
+      <figure>
+        <a href="media/regime-learning.png"><img src="media/regime-learning.png" width="2700" height="810" loading="lazy" alt="The full specialist leads short and shared scores over training on held chapters. The agreement penalty sharply lowers KL. On fresh ECB accounts and pooled books the full scorer has positive paired gain over the lexical baseline, while the directly trained short scorer has unresolved gains."></a>
+        <figcaption>Five matched training checkpoints show that agreement and predictive quality can move in different directions. The lower rows of the right panel use fresh sources, with eight ECB meetings and 69 book blocks.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/regime_matched_successor/RESULT.md">Frozen transfer, source breakdown, and Lean derivation</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
