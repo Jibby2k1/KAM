@@ -73,6 +73,7 @@
             <li><strong>A gain on the ROPES development split.</strong> On 1,688 questions, exact answer match was 54.78% for KAM, 46.54% for matched dot attention, and 34.95% for untouched Llama. The estimated KAM advantage over dot was 8.23 points, with a 95% interval from 0.44 to 16.43. <a href="evidence.html#ropes-paired-scores">ROPES development study</a></li>
             <li><strong>A safer way to revise probabilities.</strong> The same minimum probability for every token leaves room for different ways to spend the remaining mass. With the true full-context prediction supplied, the improved rule recovers 74% of the missing likelihood on web validation, up from 49% with uniform mixing. <a href="research-archive.html#contextual-value-write">See the output comparison</a></li>
             <li><strong>Two ways to search can work together.</strong> The learned combination of lexical and dot-based retrieval lowers perplexity on fresh web and regulatory text. The test keeps the language model frozen. <a href="research-archive.html#complementary-candidate-fusion">See coverage, likelihood and benchmark scores</a></li>
+            <li><strong>Training can teach a better shortlist.</strong> Rewarding eligible correct addresses improves ordinary dot retrieval and next-token loss on fresh books and regulatory text. Wider lexical still predicts the regulatory text better. <a href="research-archive.html#address-credit">See the matched label control and fresh scores</a></li>
           </ul>
         </div>
         <div class="result-tradeoff">
