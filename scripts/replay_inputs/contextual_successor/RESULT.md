@@ -38,6 +38,19 @@ A post-hold intervention applies the full-context fit to every version of the fe
 
 With original positive weights $w_i$ and learned residuals $s_i$, the normalized odds between two compatible records are $(w_i/w_j)\exp(s_i-s_j)$. If both get the same residual, their relative odds stay fixed. For example, starting at 1:1, a residual gap of $\log 2$ doubles the odds to 2:1, so the first record receives $2/3$ of the pair's mass. The Lean proof checks the identity in cross-multiplied form and the invariance to a common additive log-score shift. This concerns the final residual scores; subtracting a feature mean before a nonlinear fitted map is a modeling choice. The cosine and margin calculations use the full frozen states, with no geometric conclusion drawn from a low-dimensional projection.
 
+## How much evidence would a short prefix need to distinguish?
+
+An answer-aware diagnostic varies the number of earlier tokens available to the scorer. Records sharing the same last $k$ history tokens must receive the same score adjustment, even if their age or original prior weights differ. The maximum correct-successor mass is attained by boosting groups whose correct fraction exceeds the final aggregate and suppressing groups whose fraction falls below it. Sorting by the fraction and checking each boundary gives the exact cap-constrained maximum. Lean checks the single-group improvement inequality behind the threshold rule. An 84-case exhaustive corner check agrees with the implementation. [Lean proof](fresh/SignatureCeiling.lean) · [Numerical audit](fresh/signature-ceiling.json)
+
+| Earlier tokens allowed | UK minutes | Darwin | Mill |
+| ---: | ---: | ---: | ---: |
+| 2 | 0.006100 | 0.005198 | 0.000825 |
+| 4 | 0.009083 | 0.006292 | 0.001024 |
+| 6 | 0.009795 | 0.006371 | 0.001049 |
+| 32 | 0.010256 | 0.006373 | 0.001076 |
+
+Values are oracle NLL gains in nats/subword under the same two-nat cap. The six-token signatures retain **95.5–100.0%** of the measured 32-token ceiling. This means they distinguish almost all record groups that matter to this hindsight calculation. The diagnostic uses the answer to choose a group every time, so the numbers do not establish that a learned six-token scorer can recognize those choices. [Verified oracle output](fresh/signature-ceiling.json)
+
 ## Reproduction
 
 The opened stage reuses the exact tapes, source text, frozen next-token probabilities and model checkpoint described in the [prior replay package](../conditional_successor/RESULT.md). Include that replay package and its documented dependencies on the Python module path, as well as the current directory. With the opened target groups and source roles reconstructed, run the following from this directory. Set the numerical thread counts from the prior replay instructions.
@@ -61,6 +74,7 @@ for panel in minutes2023 darwin mill; do
   python fresh/fresh_capture.py "$fresh_run" "$model" "$panel" --device cuda
 done
 python fresh/score_fresh.py "$prior_root" "$fresh_run" "$fresh_run/results.json"
+python fresh/signature_ceiling.py "$fresh_run" "$fresh_run/signature-ceiling.json"
 python fresh/fixed_intervention.py "$prior_root" "$fresh_run" "$fresh_run/fixed-interventions.json"
 python plot_states.py "$open_run/results.json" contextual-successor.png --fresh "$fresh_run/results.json"
 ```
