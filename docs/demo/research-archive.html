@@ -276,6 +276,15 @@
         <figcaption>Intervals pair the predictions within each held meeting or book block. The middle panel selects failures using the observed next token. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retained_cross/RESULT.md">Frozen comparison and checked decomposition</a></figcaption>
       </figure>
     </section>
+    <section id="retained-gate-factorial">
+      <h2>Why does backoff help one decoder more?</h2>
+      <p>We gave both frozen decoders the same memory weights and the same candidate records. Swapping the weights barely moved DistilGPT-2’s backoff gain. Swapping its current-token prediction had a much larger effect than swapping the prediction used to decide whether to trust the previous record.</p>
+      <p>Backoff helps when the independent read restores enough probability the hard read would lose. On the 2021 minutes, the stronger decoder’s initial loss slope rules out a gain from any positive shared fraction on the scored examples.</p>
+      <figure>
+        <a href="media/gate-factorial.png"><img src="media/gate-factorial.png" width="2572" height="805" loading="lazy" alt="Backoff dose curves are much higher for the small decoder than for DistilGPT-2 under either pair of gates. The current-token predictor explains more of the difference than the previous predictor or the gate change."></a>
+        <figcaption>The dotted line marks the prespecified 3.125% fraction. The right panel pairs effects within held meetings or book blocks. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/gate_factorial/RESULT.md">Full comparison and checked derivative</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
