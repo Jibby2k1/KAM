@@ -22,3 +22,5 @@ An exact average over the six insertion orders assigns **+0.18853**, **−1.0796
 At one-quarter dose, moving only one use of the embedding table toward the other fit worsens native NLL in both directions. The real directions perform differently from the signed-coordinate shams, which preserve the norm of each token row's change. Neither use clears the registered criterion in both recipient directions. The result motivates testing whether paired hidden-state alignment can rescue part of the swap penalty. It leaves the cause of the trained compatibility open.
 
 All three HPG jobs in 54422290 completed. [Fixed procedure](PROTOCOL.md) · [Aggregate grid and paired estimates](summary.json) · [Figure script](plot.py)
+
+The [paired alignment follow-up](../alignment/RESULT.md) removes roughly 95% of the native output-swap penalty, with a remaining gap in both directions.
