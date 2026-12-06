@@ -31,3 +31,11 @@ A separate frozen checkpoint ablation finds that removing a mean query direction
 A finite calculation with one symmetrically corrupted label gives the exact noise threshold where ordering by clean marginal probability is erased. Below the threshold the noisier marginals preserve every strict ordering. Uniform corruption is a mathematical model. The age-shifted sham in this experiment is deterministic and preserves temporal eligibility. [Checked proof](SymmetricAddressNoise.lean)
 
 [Protocols and replay](REPLAY.md)
+
+## What changed in the hard shortlist as training progressed
+
+On the same 32 previously scored web hosts at five checkpoint ages, direct credit increases final recovery when a correct token is available but lexical misses it. It recovers 39.53% of 1,156 near opportunities per seed, versus 32.87% for ordinary dot and 30.94% for shifted labels. It recovers 16.23% of 1,631 distant opportunities, versus 11.55% and 10.63%. For direct credit versus ordinary dot, the paired source-and-seed recovery gain is +6.66 points [3.34, 9.78] near and +4.68 [1.64, 8.11] far. All three seeds agree on direction.
+
+The score threshold compares the highest correct score with the score of the kth highest wrong candidate, with the quota k fixed by the near or distant slots. The positive objective improves the fraction of opportunities that cross the hard boundary. Its mean finite gap can still be more negative than the sham, because the mean also weights negative gaps by their magnitude. The three arms share the same initialization, but ties occur at different rates in the BF16 diagnostic. The recorded strict, tied and guaranteed events exactly bracket actual recovery. Key effective covariance dimension remains close to one or two across the trained arms. The descriptive probe therefore separates recovery gains from globally expanding the embedding dimension.
+
+[Checkpoint protocol](RANK_GEOMETRY.md) · [Trajectory figure](https://www.raulv.dev/KAM/research-archive.html#address-hard-rank)

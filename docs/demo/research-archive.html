@@ -739,6 +739,12 @@
       </figure>
         <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/centered/RESULT.md">Read the paired mechanism and worked probability argument</a>.</p>
       </details>
+      <h3 id="address-hard-rank">Watch correct addresses cross the shortlist boundary</h3>
+      <p>At each checkpoint, compare the strongest correct score with the score needed to take the last slot. Direct supervision increases recovery in nearby and distant positions. The shifted labels can have a less negative average score gap while recovering fewer correct tokens, so the average gap alone does not explain which tokens get admitted.</p>
+      <figure>
+        <a href="media/address-hard-rank-geometry.png"><img src="media/address-hard-rank-geometry.png" width="2065" height="1225" loading="lazy" alt="Across optimizer steps, correct labels improve near and far recovery while the shifted-label arm has a less negative mean score gap."></a>
+        <figcaption>The same 32 previously scored web hosts and three pairs of training seeds are used throughout. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/RESULT.md#what-changed-in-the-hard-shortlist-as-training-progressed">See the counts, paired intervals, and rank checks</a>.</figcaption>
+      </figure>
       <h3 id="unit-direction-trajectories">How queries and keys move during learning</h3>
       <p>Each point is a query or a key from an actual text position. We give each vector length one, then view it in two directions chosen from the final checkpoint. The same axes stay fixed across checkpoints for each displayed model and fit.</p>
       <figure>

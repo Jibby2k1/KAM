@@ -21,3 +21,12 @@ python centered/plot_mechanism.py replay/centered.json replay/centered.png
 ```
 
 The archive includes no checkpoints or raw source documents. The summarized controls use the exact checkpoint and source hashes in the archived seals. The arithmetic Lean checks use version 4.23.0 and the matching Mathlib with warnings treated as errors. The audit files report their dependencies.
+
+CPU array 54414054 compares hard boundaries of three dot-family objectives on the same 32 opened hosts. Recompute with:
+
+```sh
+mkdir rank-replay
+tar -xzf rank-geometry-receipts.tar.gz -C rank-replay
+python plot_rank_geometry.py rank-replay rank-replay/summary.json rank-replay/rank.png
+cmp rank-replay/summary.json rank-geometry-summary.json
+```
