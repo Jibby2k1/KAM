@@ -267,6 +267,15 @@
         <figcaption>The first two panels show development trajectories and their ranges across three seeds. The right panel shows held gains, with paired intervals across meetings or book blocks and small marks for individual seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retained_joint/RESULT.md">Matched scores, intervention and checked loss bound</a></figcaption>
       </figure>
     </section>
+    <section id="retained-record-backoff">
+      <h2>How can a record recover from the wrong match?</h2>
+      <p>A memory filter can discard the record that would have supplied the right continuation. Mixing in a small independent read restores some of that probability. On fresh Canadian deliberations and three books, a 3.125% mixture reduced average loss in the small decoders. On frozen DistilGPT-2 it helped the wrong-record cases and had no detectable effect on overall loss.</p>
+      <p>Swapping decoder and cache parameters separately shows that changes elsewhere in the decoder explain more of the difference between the two small fits than changes to cache scoring and trust.</p>
+      <figure>
+        <a href="media/retained-cross.png"><img src="media/retained-cross.png" width="2555" height="770" loading="lazy" alt="Backoff reduces held loss and the cost of discarding the right record in small decoders. The overall effect on DistilGPT-2 is around zero. The decoder contributes more than cache scalars to the mean difference between the small fits."></a>
+        <figcaption>Intervals pair the predictions within each held meeting or book block. The middle panel selects failures using the observed next token. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/retained_cross/RESULT.md">Frozen comparison and checked decomposition</a></figcaption>
+      </figure>
+    </section>
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
