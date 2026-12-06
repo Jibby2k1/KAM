@@ -47,3 +47,5 @@ python replay_final.py final-groups.npz summary.json
 The [classic benchmark readout](classic/RESULT.md) scores the same 18 final checkpoints on three audited, fixed task subsets. The ordinary likelihood benefit does not establish an accuracy gain on those tasks.
 
 A [separately frozen publisher transfer](transfer/RESULT.md) scores the same final checkpoints on eight GAO oversight reports and eight USGS investigations. The standard-task readout and the publisher transfer address separate generalization questions.
+
+A [separate four-arm gradient intervention](gradient-routes/RESULT.md) tests the training route that can generate the native bypassed-decoder benefit.
