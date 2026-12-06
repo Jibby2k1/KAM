@@ -1,0 +1,28 @@
+{
+  "study": "kam-e243-wt103-key-direction-replication-v1",
+  "publisher": "Salesforce/wikitext",
+  "publisher_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "source_config": "wikitext-103-raw-v1",
+  "files": {
+    "candidate": {"publisher_filename": "train-00001-of-00002.parquet", "bytes": 157088770, "sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720"},
+    "prior_train": {"publisher_filename": "train-00000-of-00002.parquet", "bytes": 156987808, "sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212"},
+    "prior_validation": {"publisher_filename": "validation-00000-of-00001.parquet", "bytes": 657209, "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"},
+    "prior_test": {"publisher_filename": "test-00000-of-00001.parquet", "bytes": 732610, "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"}
+  },
+  "additional_public_preview_title_names": ["Valkyria Chronicles III","Tower Building of the Little Rock Arsenal"],
+  "required_prior_title_projection_names": ["e209_historical_inventory_union","e209_scored_original_titles"],
+  "required_prior_title_projection_commitments": {
+    "e209_historical_inventory_union":"9f50beeb138f2674c9486ef2e2ce3e18dc7d8f7e72bdb1177c661564ffa115c8",
+    "e209_scored_original_titles":"555aab4ec2d38e3932d4d60b50c3aa7a6a39b6b3da07291a63654626290e77c6"
+  },
+  "declared_sources_are_auditable_scope_only": true,
+  "one_candidate_body_byte_cap": 157088770,
+  "max_source_decoded_bytes_per_shard": 671088640,
+  "candidate_boundary_policy": "drop-leading-fragment-and-terminal-unclosed-article",
+  "reserved_source_boundary_policy": "keep-all-identifiable-headings-and-described-bodies",
+  "physical_train_window_bytes": 129,
+  "input_context_bytes": 128,
+  "associated_eval_components_each": 256,
+  "minimum_unique_train_windows": 160000,
+  "domain": "kam-e243-wt103-second-shard-20261202-v1"
+}

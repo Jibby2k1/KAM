@@ -203,6 +203,30 @@ On **1,272,448 held bytes in 61 WikiText articles**, every fit uses **2,097,152 
 
 On **18,432 held next tokens** from ten 2026 Commons debates and eight books, a width-24 bank spanning 2,048 tokens improves over a width-24 local bank by **0.064525 [0.044533, 0.095672]** in debates and **0.068332 [0.045388, 0.092524]** in books for DistilGPT-2. GPT-Neo gains **0.056211 [0.040858, 0.081647]** and **0.048132 [0.031427, 0.065721]**. All four registered tests pass, including a shuffled distant-value comparison. Native 512-token attention scores better, and adding the same wider cache helps it by **0.012279–0.032872 nats/token**. [Perplexity, causal restore, runtime scope, and Lean](../../scripts/replay_inputs/distant_local_read/RESULT.md)
 
+### Matched distant-cache byte pretraining
+
+All fits used 1,048,576 supervised bytes and three paired seeds. Held roles contain 290,912 WikiText bytes from 60 articles, 32,768 bytes from eight Senate issues, and 32,768 bytes from eight books. The two external cohorts use frozen WikiText fits.
+
+| Arm | WikiText-103 | U.S. Senate | Gutenberg |
+| --- | ---: | ---: | ---: |
+| Short dot | 2.3375 | 2.8403 | 2.9219 |
+| Wide dot | 2.4781 | 2.9755 | 3.0539 |
+| Local cache | 2.3088 | 2.7610 | 2.8324 |
+| Fixed distant cache | 2.1992 | 2.4489 | 2.6498 |
+| Affine gate | 1.9412 | 1.9955 | 2.4609 |
+| Product gate | 1.9362 | 2.0064 | 2.4618 |
+| Selected byte count | 1.5214 | 2.2729 | 2.7569 |
+
+| Paired NLL saved | WikiText-103 | U.S. Senate | Gutenberg |
+| --- | ---: | ---: | ---: |
+| Allocate 8 of 24 slots to distant evidence | +0.1096 [+0.0968, +0.1228] | +0.3121 [+0.2755, +0.3451] | +0.1827 [+0.1493, +0.2183] |
+| Product over fixed distant cache | +0.2630 [+0.2415, +0.2850] | +0.4425 [+0.4181, +0.4669] | +0.1879 [+0.1523, +0.2294] |
+| Product over affine | +0.0050 [+0.0037, +0.0061] | -0.0109 [-0.0125, -0.0091] | -0.0009 [-0.0045, +0.0024] |
+| Product over wide dot | +0.5419 [+0.5059, +0.5779] | +0.9691 [+0.9071, +1.0267] | +0.5921 [+0.5016, +0.6896] |
+| Wide over short dot | -0.1406 [-0.1449, -0.1362] | -0.1351 [-0.1464, -0.1224] | -0.1320 [-0.1402, -0.1224] |
+
+The product arm passes over fixed in every cohort and over the parameter-matched affine control only on WikiText. It saves 0.0590, 0.0960, and 0.0552 nats/byte over a fixed vote and body with a dev-tuned scalar reserve. Paired correct-distant-value removal, frozen weights, and value shams establish direct use of the lexical bank. The count control remains strongest on WikiText, and the learned reads score lower loss on both external cohorts. [Full report with geometry and Lean derivations](../../scripts/replay_inputs/native_distant_pretraining/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

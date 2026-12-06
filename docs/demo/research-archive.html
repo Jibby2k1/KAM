@@ -467,6 +467,29 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/distant_local_read/position/RESULT.md">Position and prefix interventions, with Lean proofs</a></p>
     </section>
 
+    <section id="native-distant-pretraining">
+      <h2>Does a model learn when to trust distant memory?</h2>
+      <p>We trained six small predictors on the same next-byte targets. One pair learns how much probability to give to byte predictions drawn from matching older text. Both members of that pair start by giving the cache one tenth of the prediction.</p>
+      <p>Learning how to read the cache reduced next-byte loss on WikiText, Senate proceedings, and books. The product gate slightly improved on its affine control on WikiText. Affine led on Senate proceedings, and the two were effectively tied in books.</p>
+      <figure>
+        <a href="media/native-pretraining.png"><img src="media/native-pretraining.png" width="2698" height="798" loading="lazy" alt="The first panel traces validation loss for six arms. The second shows transfer gains over fixed memory and a mixed product-versus-affine result. The third shows how loss rises when correct distant values are edited."></a>
+        <figcaption>The learned gate still helps after giving a fixed read a tuned memory weight. Reassigning the same probability between two wrong bytes leaves likelihood unchanged.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_distant_pretraining/RESULT.md">Held scores, scalar controls, and verified proofs</a></p>
+      <figure>
+        <a href="media/native-learning-geometry.png"><img src="media/native-learning-geometry.png" width="2603" height="760" loading="lazy" alt="The learned gates raise memory weight during training. The final projected activations mix support types. In the full space, cache support slightly increases neighborhood agreement in every arm."></a>
+        <figcaption>Memory weight grows. Support labels show whether the correct byte appears in the cache. In all three models this property explains only a small share of nearest-neighbor structure above the shuffle control.</figcaption>
+      </figure>
+      <details>
+        <summary>See how confidence and matching suffix length change the gate</summary>
+        <figure>
+          <a href="media/native-gate-surface.png"><img src="media/native-gate-surface.png" width="1908" height="1494" loading="lazy" alt="Heatmaps show how both learned gates and the benefit of cache votes vary with recent decoder confidence and the length of the matching suffix."></a>
+          <figcaption>The left side shows the model's memory weight. The right side uses only the known next byte to measure how often the cache gave it more mass than the decoder. Each cell also shows the number of predictions across seeds.</figcaption>
+        </figure>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_distant_pretraining/GEOMETRY.md">Activation geometry, projection checks, and gate learning</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
