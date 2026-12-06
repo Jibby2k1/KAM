@@ -67,3 +67,5 @@ Both held aggregates reproduce byte for byte in isolated HiPerGator scoring. Cap
 [Protocol](PROTOCOL.md) · [Fresh temporal protocol](temporal/PROTOCOL.md) · [Held aggregate](receipts/result.json) · [Temporal aggregate](receipts/temporal/result.json) · [Teacher protocol](teacher/PROTOCOL.md) · [Teacher aggregate](receipts/teacher/diagnostic.json) · [GPU receipts](hpg-receipts.txt) · [Lean axiom audit](ProjectedValueWrite.audit)
 
 The launchers reference preprocessing and base capture helpers from the immediately preceding frozen study. Stage the files from [the frozen SmolLM2 replay](../frozen_pretrained_source_utility/) alongside its frozen checkpoint, exact scanner, native tapes and earlier transfer tapes. Stage this package into a separate study folder. Reacquire raw temporal XML from the pinned issue URLs in the temporal receipt before running the optional dated preparation. Raw XML, activation arrays, tapes, and backbone weights are supplied by those acquisition steps.
+
+A [follow-up oracle](floor_write/RESULT.md) compares three vocabulary-wide probability writes under the same pointwise cap and checks the optimality of the KL projection in Lean.

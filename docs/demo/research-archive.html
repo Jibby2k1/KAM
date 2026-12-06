@@ -679,6 +679,15 @@
       </figure>
       <p>When the oracle supplies the true full-context state, 48 directions learned from training examples recover substantially more prediction loss than 48 random directions. The probability cap and restricted token menu limit the gains even at full width.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_value_write/RESULT.md">Perplexity, learning curves, matched donor tests, and the Lean-checked derivation</a></p>
+      <details>
+        <summary>Recover probability mass under the same loss limit</summary>
+        <p>Given the full-context teacher, the KL projection recovers 74% of the full-context likelihood gain on web validation and 69% on the opened regulatory sample. Uniform mixing with the same loss bound recovers 49% and 57%. The tested write uses full causal context as an oracle.</p>
+        <figure>
+          <a href="media/floor-write-correction.png"><img src="media/floor-write-correction.png" width="1692" height="630" loading="lazy" alt="A KL projection recovers a larger fraction of the full-context likelihood improvement than a uniform mixture under the same per-token loss guarantee."></a>
+          <figcaption>All three writes preserve the same probability floor. The bars compare how much likelihood each write recovers from either 48 trained directions or the true full-context state.</figcaption>
+        </figure>
+        <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_value_write/floor_write/RESULT.md">Likelihood table and Lean-checked optimum</a></p>
+      </details>
     </section>
 
     <section id="tinystories-pretraining">

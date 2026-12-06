@@ -255,6 +255,8 @@ The frozen **SmolLM2-135M** comparison uses the same scored tokens across arms i
 
 With fixed lexical addresses, the frozen **SmolLM2-135M contextual value write** reports cropped, adaptive copy, contextual state, and full-context perplexity of **16.264, 15.948, 16.259, 14.180** on 65,536 tokens from 512 fresh web hosts, and **11.998, 10.946, 11.988, 8.452** on 65,536 tokens from eight newer Federal Register issues. Neither contextual head passes the fresh-host advancement rule. [Comparators, intervals, interventions, and Lean proof](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_value_write/RESULT.md).
 
+An opened full-context teacher diagnostic uses the same per-token maximum loss increase of 0.15 nats for every output. A vocabulary-wide KL projection lowers loss relative to the uniform mixture by **0.03379** nats/token on web validation and **0.04075** on the earlier Federal Register sample. It has access to the whole causal context. [Opened comparison and proof](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_value_write/floor_write/RESULT.md).
+
 
 
 
