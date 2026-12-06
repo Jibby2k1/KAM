@@ -277,6 +277,8 @@ On the larger six-arm run, all models see **8,388,608 training targets**. Correc
 
 Three classic capability checks use the same final checkpoints with **512 items per task**. Correct address labels score **6.38%** LAMBADA exact, **25.46%** HellaSwag summed, and **29.82%** ARC-Easy summed. Matched dot scores **7.10%, 25.26%, and 30.21%**. Paired accuracy intervals all span zero. Character-normalized HellaSwag and ARC-Easy scores are **24.15% and 25.78%** for correct labels, **24.67% and 26.11%** for dot. [Full table, audit limits, and item-level replay](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/classic/RESULT.md).
 
+On **24,576 new targets per genre** from **8 GAO and 8 USGS reports**, correct labels score **229.16 and 244.44** PPL. Dot scores **234.15 and 258.21**, shifted labels **240.26 and 263.45**, and wider lexical **242.78 and 263.37**. Correct labels improve eligible recovery versus dot by **7.50** and **6.95** points. GAO versus dot clears the paired document criterion and includes zero with document-and-seed resampling. [All six controls, source roster, and exact replay](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/transfer/RESULT.md).
+
 
 
 
