@@ -184,3 +184,38 @@ The unseen rotation has 9,431 teacher-responsive positions. Correctly paired tra
 The two squared level errors, averaged, equal the midpoint error squared plus one quarter of the squared error in the difference. The registered additional quarter-weight doubles the weighting on difference error while preserving the midpoint term. Lean verifies this identity coordinatewise. The calculation describes the fitting objective and makes no empirical claim about generalization.
 
 [Aggregate receipt](archival-paired-teacher.json) · [Sealed protocol](PAIRED_RESIDUAL_TEACHER.md) · [Lean proof](PairedResidualLoss.lean) · [Axiom audit](PairedResidualLoss.audit)
+
+## Does the frozen reader use history on independent reports?
+
+The NASA Office of Inspector General holdout contains 6,144 next-token positions from 12 audits published in 2025 and 2026. Its 48 fixed-length windows use adjacent pages because too few individual pages met the source quota. All joins are in the earlier history, at least seven positions before the short input begins. The audit compared 23,529 candidate 32-token spans against 8,865,504 archival offsets and found zero exact matches. HPG 54452833 locked the source and 54452834 scored it after reproducing all eight archived likelihood arms.
+
+| Intact context comparison | Gain (nats/token) | Paired 95% interval |
+| --- | ---: | ---: |
+| Full model over untouched short | +0.227044 | [+0.179126, +0.273362] |
+| Full model over a different report prefix | +0.211664 | [+0.155114, +0.256176] |
+| Full model over a different window of the same report | +0.110107 | [+0.068507, +0.152082] |
+| Rank-32 exact residual over untouched short | +0.043431 | [+0.033150, +0.052767] |
+| Paired reader at quarter strength over untouched short | +0.000661 | [−0.000723, +0.001880] |
+| Paired reader at quarter strength over a fixed recency cache | +0.026253 | [+0.018581, +0.032942] |
+| Paired reader at quarter strength over the same reader with another report prefix | −0.000488 | [−0.001329, +0.000334] |
+
+The frozen rank-32 oracle captures 19.1% of the full-context gain with exact access to the longer-context residual. The causal fit misses the registered transfer criterion. It exceeds this particular fixed recency cache on ordinary text, while its gain over short is unresolved. On 978 targets repeated only in earlier history, its point difference versus the cache is −0.031589 [−0.068968, +0.001682] nats/token. The full strength reader loses 0.002923 [0.000492, 0.005515]. Intact and within-report intervals resample 12 reports. Cross-report intervals use five connected donor groups and so give limited precision for population claims.
+
+[Aggregate receipt](nasa-natural-summary.json) · [NASA report provenance](nasa-natural-sources.json) · [Source protocol](NASA_NATURAL_TRANSFER.md) · [Scoring protocol](NASA_NATURAL_SCORING.md)
+
+## Do contextual keys or contextual values improve the read?
+
+In a separate archived test, HPG job 54453115 crosses tagged static embeddings with causal layer-6 states independently on the key and value sides. Four heads share 384 real input features, the frozen train-fit rank-32 teacher basis and identical fit and validation tapes. A future-input edit leaves prefix features exactly equal in the runtime fixture.
+
+| Key representation | Value representation | Quarter-strength gain over short (nats/token) | Relative weighted error |
+| --- | --- | ---: | ---: |
+| Static | Static | −0.000049 [−0.000628, +0.000566] | 0.9885 |
+| Contextual | Static | +0.000133 [−0.000519, +0.000805] | 0.9928 |
+| Static | Contextual | −0.000458 [−0.001114, +0.000179] | 1.0151 |
+| Contextual | Contextual | −0.000443 [−0.001054, +0.000169] | 1.0113 |
+
+Relative error uses the zero predictor as denominator. None of the contextual heads meet the registered screen. For the fully contextual arm, the loss advantage of preserving the correct key and value together is −0.000385 [−0.001098, +0.000304] nats/token, with uncertain key and value contributions. Archive intervals pair recipient hosts under the fixed realized donors. The next-token comparison is limited to this extraction layer, the single-head read and the frozen checkpoint.
+
+At a single scalar coordinate, a read contribution (wv) changes by (Delta w) times the average value plus (Delta v) times the average weight. Summing yields an exact separation for the weighted read. Doing both replacements only at the original state omits the interaction (Delta w Delta v). Lean verifies the identities. The figure’s right panel uses the corresponding symmetric average over the four measured replacement outcomes in loss space.
+
+[Aggregate receipt](archival-contextual-history.json) · [Factorial protocol](CONTEXTUAL_HISTORY_READ.md) · [Lean key/value decomposition](KeyValueRead.lean) · [Axiom audit](KeyValueRead.audit)

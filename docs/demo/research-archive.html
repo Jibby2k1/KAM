@@ -981,6 +981,18 @@
         <a href="media/paired-residual-teacher.png"><img src="media/paired-residual-teacher.png" width="1968" height="592" loading="lazy" alt="The paired objective gains over fitted controls at quarter strength. Its interval over untouched context and both intervals for alignment on unseen edits include zero."></a>
         <figcaption>The left panel uses unedited text. The right panel uses within-block rotations excluded from fitting. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#does-a-paired-teacher-objective-learn-the-direction">Paired results and Lean proof</a>.</figcaption>
       </figure>
+      <h3 id="nasa-natural-history">Does the frozen reader use the right history on new text?</h3>
+      <p>On 12 NASA audit reports, the full model lost much of its advantage when given a different history. The frozen reader barely changed and its gain over the short model remained uncertain. The exact rank-32 residual retained about one fifth of the gain available to the full model.</p>
+      <figure>
+        <a href="media/nasa-natural-history.png"><img src="media/nasa-natural-history.png" width="1950" height="652" loading="lazy" alt="The intact full model has clear gains over all three controls. The reader exceeds a fixed lexical cache but the short-context and incorrect-history intervals include zero."></a>
+        <figcaption>The short input is the same after each replacement. Intervals pair reports, or connected donor groups when the history comes from another report. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#does-the-frozen-reader-use-history-on-independent-reports">Score table and report provenance</a>.</figcaption>
+      </figure>
+      <h3 id="contextual-key-value">Do earlier contextual states help the keys or values?</h3>
+      <p>Static and contextual features were crossed separately on the two sides of the read. At quarter strength, all four fits had uncertain gains over the untouched model. Replacing keys, values or both in the fitted contextual reader also had uncertain effects.</p>
+      <figure>
+        <a href="media/contextual-key-value.png"><img src="media/contextual-key-value.png" width="1968" height="666" loading="lazy" alt="All quarter-strength likelihood intervals and all key and value replacement intervals overlap zero."></a>
+        <figcaption>The left panel compares four fitted heads with short context. The right panel compares the intact fully contextual reader with its replacement controls. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#do-contextual-keys-or-contextual-values-improve-the-read">Complete factorial and Lean key/value decomposition</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
