@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="research-archive.css">
   <script src="labs.js" defer></script>
   <script src="pretraining-state.js" defer></script>
+  <script src="order-pooling-lab.js" defer></script>
   <script src="record-affinity.js" defer></script>
   <script src="raw-label-routing.js" defer></script>
   <script src="joint-source-reliability.js" defer></script>
@@ -955,6 +956,25 @@
       <h3 id="teacher-residual-prediction">Can earlier text predict those directions?</h3>
       <p>A rank-32 adapter span carries 3.7% of the longer-context loss gap when it receives the true residual. A separate predictor has to estimate the residual from 12 summaries of earlier text. Using the correct history helps compared with shuffled history at quarter strength in the weighted basis. That gain is too small to establish an improvement over untouched short context, and both predictors raise loss at full strength.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#from-oracle-compression-to-causal-prediction">Paired intervals, controls, and protocol</a></p>
+      <h3 id="causal-memory-order">What changes when the reader can see token order?</h3>
+      <p>Reversing the words inside each history block left the short model’s state fixed. The position-aware readers responded, but their changes barely aligned with the longer-context teacher. Neither improved ordinary next-token loss over both pooled controls.</p>
+      <figure>
+        <a href="media/causal-memory-order.png"><img src="media/causal-memory-order.png" width="1920" height="736" loading="lazy" alt="At quarter strength all gain intervals include zero, and full-strength updates raise loss. Only tagged sub-blocks and tagged tokens respond appreciably to reversal."></a>
+        <figcaption>The left panel uses unedited text and host-paired intervals. The right panel measures the size of the estimate’s response to changing token order. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#what-happened-when-the-reader-could-see-order">Results, controlled intervention, and Lean proof</a>.</figcaption>
+      </figure>
+      <div class="lab" id="order-pooling-lab" data-order-pooling-lab>
+        <h4>What does an average remember about order?</h4>
+        <p>Two token values occupy positions tagged 0 and 2. Swap the values while keeping the tags fixed.</p>
+        <p>Token values in order <output data-token-order aria-live="polite">1 then 3</output>.
+          <button type="button" hidden>Swap token positions</button></p>
+        <p><label for="tagged-mean-meter">Add tags, then average</label>
+          <meter id="tagged-mean-meter" min="0" max="6" value="3"></meter>
+          <output data-tag-mean aria-live="polite">3</output></p>
+        <p><label for="bound-position-meter">Multiply by tags, then sum</label>
+          <meter id="bound-position-meter" min="0" max="6" value="6"></meter>
+          <output data-position-product aria-live="polite">6</output></p>
+        <p>Adding the tags changes the mean, but the mean is the same in both orders. Multiplying pairs the token with its position before summing. The difference between the two orders is the product of the token difference and the tag difference.</p>
+      </div>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>

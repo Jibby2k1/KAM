@@ -148,3 +148,23 @@ A separate deterministic pilot predicts rank-32 residuals using only the short-c
 The predictor missed the prespecified joint criterion. At quarter strength, the weighted arm uses some information from the correct history, as measured by its pointwise shuffle contrast. Its gain over untouched short context is unresolved. At full strength both fitted predictors raise loss. The oracle compression result measures what the basis can carry, while this pilot measures what one pooled causal read can estimate. Further claims require a fresh source and a separately fitted predictor.
 
 [Oracle span receipt](archival-teacher-span.json) · [Oracle protocol](STRONGER_TEACHER_SPAN.md) · [Causal predictor receipt](archival-causal-state.json) · [Causal protocol](STRONGER_CAUSAL_STATE.md)
+
+## What happened when the reader could see order?
+
+HPG job 54451607 compares five memory layouts with the same 384 readout features, rank-32 weighted teacher basis, ridge penalty, 65,536 archival fitting positions and 16,384 archival validation positions across 113 hosts. The short and full frozen models score 2.233900 and 2.106451 nats/token in the corresponding batches. Different memory layouts have different read lengths.
+
+| Read | Quarter-strength gain over short (nats/token) | Full-strength gain over short (nats/token) | Reversal response relative to teacher |
+| --- | ---: | ---: | ---: |
+| Block means | +0.000182 [−0.000491, +0.000878] | −0.003605 [−0.005162, −0.002013] | ≈0% |
+| Tagged block means | +0.000065 [−0.000568, +0.000716] | −0.003326 [−0.004936, −0.001701] | ≈0% |
+| Tagged sub-blocks | +0.000072 [−0.000641, +0.000831] | −0.003219 [−0.004865, −0.001543] | 5.7% |
+| Tagged tokens | −0.000049 [−0.000651, +0.000572] | −0.003412 [−0.004965, −0.001879] | 4.0% |
+| Token bag | +0.000286 [−0.000369, +0.000952] | −0.003000 [−0.004597, −0.001336] | ≈0% |
+
+Intervals resample hosts jointly. The last column divides the mean weighted length of the predicted change by that of the teacher change. Both order-aware readers miss the registered criterion. On 8,342 positions above the training-defined teacher response threshold, mean cosines are 0.0040 [−0.027, +0.035] for tagged sub-blocks and 0.0165 [−0.011, +0.045] for tagged tokens. The short states are exactly equal across edits. The 12 untagged block means agree to within 1.5×10⁻⁸. Correct order was sufficient to change the fitted estimates, but the measured changes rarely aligned with the teacher in this archived intervention.
+
+### Why the tagged average forgets the swap
+
+For two token values (x,y) and fixed position tags (a,b), ((x+a+y+b)/2) is the same after swapping the tokens. A bound moment (ax+by) changes by ((a-b)(x-y)). Lean checks the additive invariance and the nonzero product contrast when both differences are nonzero. It also checks the finite-cell squared-error identity for a finer observation with zero-mean residual in each cell. These are statements about a fixed representation and squared error. The HPG comparison measures fitted predictors and next-token loss.
+
+[Aggregate receipt](archival-causal-order.json) · [Archived protocol excerpt](CAUSAL_MEMORY_IDENTIFIABILITY.md) · [Lean proof](CausalOrder.lean) · [Axiom audit](CausalOrder.audit) · [Interactive example](https://www.raulv.dev/KAM/research-archive.html#order-pooling-lab)
