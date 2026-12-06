@@ -828,6 +828,12 @@
         <a href="media/occurrence-gradient.png"><img src="media/occurrence-gradient.png" width="1926" height="1044" loading="lazy" alt="Over three checkpoints, the correct-label model allocates more credit to its highest-scoring correct occurrence than the two controls at the final checkpoint. Equal sharing changes its final query, key and embedding gradients."></a>
         <figcaption>The upper bars pair hosts and seeds. The lower bars show the range across three seeds, and the dotted line marks the direction threshold. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-credit/RESULT.md">Read the replay and checked projection identity</a>.</figcaption>
       </figure>
+      <h3 id="occurrence-update-sensitivity">What happens when the gradient steps onto other text?</h3>
+      <p>At the same update size, the original and equal-share credit directions both raise loss on separate passages at the larger tested step. The derivative points toward a gain, while the actual model reacts to the full step, with or without memory enabled.</p>
+      <figure>
+        <a href="media/finite-gradient-replay.png"><img src="media/finite-gradient-replay.png" width="1665" height="1147" loading="lazy" alt="At the larger matched update size, both credit directions raise next-token loss and change nearly all shortlists. Their difference is uncertain across source blocks and training seeds."></a>
+        <figcaption>Dotted colored lines show the local derivative prediction. Solid lines show finite changes. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-interference/RESULT.md">See the paired comparison and Lean bounds</a>.</figcaption>
+      </figure>
       <h3 id="memory-write-ceilings">Did the model miss the address or ignore the answer?</h3>
       <p>On previously scored books and regulations, a reader told the right next token gets five to seven times as much additional likelihood improvement from looking beyond its shortlist as from perfecting the vote within it. A separate rank-boundary training loss improved recovery over unassisted dot but fell short of the earlier full-pool supervision on likelihood and recovery.</p>
       <figure>
