@@ -151,6 +151,10 @@ Across **141,824** held subwords, transplanting the approximate small-model gate
 
 On **44,544 held subwords**, neither prefix-only rule reaches its predeclared gain over a tuned constant and a support-only control. The learned gate changes loss versus hard retention by a gain of **−0.000129** on 2026 FOMC minutes and **+0.000174** on pooled books. A no-fit teacher optimizer gives **−0.001211** and **+0.000434**. Hard-retention perplexity is **28.1195** and **57.2033**. The supported learned fraction is nearly constant, while the sign of the teacher's high-slope bin effect reverses across the two cohorts. [Held results, calibration, and Lean proof](../../scripts/replay_inputs/adaptive_backoff/RESULT.md)
 
+### Matched pretrained adapters and physical layer audit
+
+On **45,376** fresh ordinary subwords, retained training plus its read leads the independent fit and read by **0.015495** nats/subword on UK minutes and **0.003291** on pooled nonfiction. With the retained read fixed in both fits, the gains shrink to **0.000182** and **0.000149** and fail the registered training criterion. The unadapted pretrained decoder with retained memory has lower perplexity than every adapted arm at that same read. Physical layer removals recover its scores exactly. [Matched likelihood, effective weight geometry, and layer controls](../../scripts/replay_inputs/common_pretrained_identity/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)

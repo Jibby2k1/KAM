@@ -16,6 +16,7 @@
   <script src="cache-belief.js" defer></script>
   <script src="expert-gradient-lab.js" defer></script>
   <script src="retained-record-lab.js" defer></script>
+  <script src="common-adapter-lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -292,6 +293,24 @@
       <figure>
         <a href="media/adaptive-backoff.png"><img src="media/adaptive-backoff.png" width="2590" height="805" loading="lazy" alt="Neither adaptive rule clears the held threshold against a tuned constant. The trained gate chooses nearly the same weight for all supported rows. The highest teacher-score bins favor a small fallback in books and oppose it in Federal Reserve minutes."></a>
         <figcaption>Whiskers on the left are paired source intervals. In the middle they mark the tenth to ninetieth percentile of chosen doses. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/adaptive_backoff/RESULT.md">Held outcomes and the checked support calculation</a></figcaption>
+      </figure>
+    </section>
+    <section id="common-pretrained-identity">
+      <h2>What changes when training starts from the same decoder?</h2>
+      <p>Keeping the same record helps the frozen model. Training adapters with that rule adds much less. At the same inference rule, all three adaptation objectives widened the gap between the selection text and the two held sources.</p>
+      <div id="common-adapter-lab" class="lab" hidden>
+        <fieldset>
+          <legend>Enable the learned output map in each block</legend>
+          <label><input type="checkbox" value="1" checked> Block 3</label>
+          <label><input type="checkbox" value="2" checked> Block 4</label>
+          <label><input type="checkbox" value="4" checked> Block 5</label>
+        </fieldset>
+        <p aria-live="polite">Held loss change in millinats per subword. UK minutes <output data-cohort="england">+17.21</output>. Pooled nonfiction <output data-cohort="nonfiction">+22.31</output>.</p>
+        <p>Zero means the frozen starting decoder with the same retained read. Positive numbers mean the selected maps worsen prediction. Try block 5 by itself, then turn on the other blocks.</p>
+      </div>
+      <figure>
+        <a href="media/common-pretrained-identity.png"><img src="media/common-pretrained-identity.png" width="2607" height="787" loading="lazy" alt="Three development trajectories almost overlap. Retained and independent adapters have nearly identical effective output directions. Freezing the decoder still leaves most of the held advantage of retaining record identity."></a>
+        <figcaption>The center panel compares actual output matrices rather than their latent factors. The right panel separates the training comparison under a common read from changing the read on the frozen decoder. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/common_pretrained_identity/RESULT.md">Held scores, physical layer audit and Lean proof</a></figcaption>
       </figure>
     </section>
     <section id="tinystories-pretraining">
