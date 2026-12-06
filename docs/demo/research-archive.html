@@ -805,6 +805,11 @@
         <a href="media/rank-cell-trajectory.png"><img src="media/rank-cell-trajectory.png" width="1785" height="1105" loading="lazy" alt="Learning curves for the distance to a list change and whether the correct value survives. Most correct values remain present after the predicted nearest change."></a>
         <figcaption>All measurements use the full query vector. The closest-boundary move and equally long random move have different effects. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/rank-cell/RESULT.md">Read the measured trajectory and replay</a>.</figcaption>
       </figure>
+      <p>The correct value has its own stability radius. On the final supervised model's comparable distant queries, the median certified value radius was 10.3 times the nearest shortlist-boundary distance. The model can change which addresses it selects and still keep a correct value throughout that larger neighborhood.</p>
+      <figure>
+        <a href="media/witness-value-radius.png"><img src="media/witness-value-radius.png" width="2074" height="697" loading="lazy" alt="Certified value retention reaches several times farther than the first list change. The ray search finds a support-loss example on all comparable final distant queries in each model."></a>
+        <figcaption>The theorem gives a lower radius. The directed moves that actually remove every correct value give feasible upper radii. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/rank-cell/witness/RESULT.md">See the paired results and the verified derivation</a>.</figcaption>
+      </figure>
       <h3 id="full-key-connectivity">Do the key groups survive outside the picture?</h3>
       <p>Connect two keys whenever their distance is below a threshold. In the full 48-dimensional space, connecting 90% of trained dot keys takes about 6.5 times the typical merge distance. The matched wider lexical ratio is 1.34. The dot PCA picture makes that contrast appear much larger.</p>
       <figure>

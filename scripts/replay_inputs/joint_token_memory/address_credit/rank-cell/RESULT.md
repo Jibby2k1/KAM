@@ -11,3 +11,5 @@ We moved queries toward their closest tie. On every checked query with a strict 
 The shortlist agrees with the CPU float32 reconstruction on all final distant queries. The near shifted-label arm has one disagreement at final exposure. Identical keys and precision disagreements are tracked separately. The [fixed procedure](PROTOCOL.md), [summary](summary.json), and [query-level replay](receipts.tar.gz) come from the completed HPG CPU array 54418629. The replay contains numeric measurements and index positions, with no source text or model hidden states.
 
 To reproduce the full summary, extract the archive into a directory, add a copy of `PROTOCOL.md` there, and run `PYTHONPATH=.. python summarize.py <replay-directory> ../scale <output-summary>` from this directory. The plotting script reads the resulting summary.
+
+The [separate value-radius experiment](witness/RESULT.md) measures a sufficient radius for retaining at least one correct candidate, and brackets it with feasible perturbations that remove all correct values.
