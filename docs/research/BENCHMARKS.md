@@ -237,6 +237,9 @@ With a seven-byte count base and a shared frozen conditional ranker, a separate 
 
 An all-byte repair certifies at most **0.15 nats** of added loss per outcome. At equal protection it saves **0.03166 [0.02755, 0.03606] nats/byte** over uniform mixing on native Wikipedia (57,344 bytes) and **0.07818 [0.06627, 0.09047]** on native Senate text (32,768 bytes). In the separate fresh transfer test (32,768 bytes per cohort), source-aware verification improves +3 substitution accuracy to **83.45%** on Gutenberg and **85.43%** on Senate. It increases native loss over the unverified proposal by **0.11356** and **0.05711 nats/byte**, respectively, and fails the registered joint transfer criterion. [Held results, Lean, and reproduction](../../scripts/replay_inputs/cache_probability_floor/RESULT.md)
 
+On the opened native WikiText and Senate panels, optimizing next-byte utility at fixed addresses improves the protected source-aware read by **0.00159 [0.00137, 0.00182]** and **0.00626 [0.00552, 0.00698] nats/byte** versus no reweighting, respectively. The same fit raises loss on the paired shifted banks. A label-aware bounded oracle on the native panels saves **0.03963** and **0.05124 nats/byte**. The six-feature authenticity and utility score directions have a negative centered cosine in all paired repeats. [Opened results, geometry, and Lean](../../scripts/replay_inputs/cache_probability_floor/utility/RESULT.md)
+
+
 
 ### From-scratch TinyStories byte prediction
 

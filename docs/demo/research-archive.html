@@ -550,6 +550,23 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/METHODS.md">Worked probability example</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/RESULT.md">Full results and proofs</a></p>
     </section>
 
+    <section id="cache-utility-geometry">
+      <h2>What makes a retrieved value useful?</h2>
+      <p>A stored value can be authentic and still answer the wrong query. The same source features trained on next-byte prediction and on detecting artificial edits produced opposing score directions. Training for prediction helped on clean WikiText and Senate text. Artificially shifting some stored bytes reversed the gain.</p>
+      <figure>
+        <a href="media/utility-score-geometry.png"><img src="media/utility-score-geometry.png" width="1980" height="684" loading="lazy" alt="Training for next-byte prediction improves native likelihood and worsens shifted likelihood. Source-aware score directions point away from each other in all paired seeds."></a>
+        <figcaption>Each compared read uses the same retrieved records and distant probability mass. The cosine uses score differences within each set of candidates, so a shared score offset has no effect.</figcaption>
+      </figure>
+      <details>
+        <summary>How much room is left if the right answer is already in memory?</summary>
+        <figure>
+          <a href="media/oracle-headroom.png"><img src="media/oracle-headroom.png" width="1944" height="639" loading="lazy" alt="A scorer given the true answer can save much more next-byte loss using the current distant records than the learned scorers save. It cannot change rows without an available correct distant byte."></a>
+          <figcaption>The oracle knows the right byte. With bounded changes to record weights it saves 0.040 nats per byte on clean WikiText and 0.051 on clean Senate text. The learned improvements are smaller.</figcaption>
+        </figure>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/utility/RESULT.md">Opened benchmark, worked derivative, and Lean verification</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
