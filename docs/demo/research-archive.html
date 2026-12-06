@@ -782,6 +782,12 @@
         <figcaption>Most of the native gain is visible with both reads bypassed. The arrows add to the final difference, and the dark marks show paired uncertainty for the total. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/RESULT.md">Read the matched table, causal value swap and replay</a>.</figcaption>
       </figure>
       <p>On 16 new GAO and USGS reports, the same frozen model scores 229.16 and 244.44 perplexity. Dot scores 234.15 and 258.21. Both document-level tests pass, with additional recovery of 7.50 and 6.95 points. The GAO likelihood interval includes zero when both documents and seeds are resampled. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/transfer/RESULT.md">Compare all six frozen checkpoints and both uncertainty estimates</a>.</p>
+      <h3 id="gate-address-credit">Finding a token and trusting its vote</h3>
+      <p>At the final checkpoint, most of the likelihood gain over dot comes from the decoder and lexical cache together. When the lexical cache misses but the target exists earlier in the text, changing the learned gate helps by 0.00521 nats per token. On the remaining targets it hurts by 0.00488.</p>
+      <figure>
+        <a href="media/gate-address-credit.png"><img src="media/gate-address-credit.png" width="1720" height="1258" loading="lazy" alt="Learning curves split the held likelihood gain into the base and lexical mixture, memory gate, and selected vote. Quadrants show the relative frequency of gate and vote changes on eligible targets."></a>
+        <figcaption>The gate often opens when the correct vote rises, and sometimes opens when the vote falls. The top panels average over all targets, with intervals paired over hosts and seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/gate-address/RESULT.md">See the complete replay, numerical example, and Lean proof</a>.</figcaption>
+      </figure>
       <h3 id="address-gradient-routes">Which training signal changes the decoder?</h3>
       <p>During training, the address loss can update the decoder through the query state, through the token embeddings used as keys, or through both. Routing the signal through either path improves next-token prediction after training, even with the readers bypassed. The key path has the larger average effect and a clearer gain in recovering useful past tokens.</p>
       <figure>

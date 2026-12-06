@@ -13,9 +13,9 @@ The paired map beats both controls in both native directions under the registere
 
 ## Why the aligned table and hidden-state views correspond
 
-For an orthogonal map (Q), (langle Qh,Qwangle=langle h,wangle). A donor state mapped into the recipient's frame and scored by the recipient row gives the same logit as the donor state scored by the inverse-mapped recipient row. The two observed reciprocal table swaps therefore give both cross terms in the common-coordinate state-by-table comparison.
+For an orthogonal map $Q$, $\langle Qh,Qw\rangle=\langle h,w\rangle$. A donor state mapped into the recipient's frame and scored by the recipient row gives the same logit as the donor state scored by the inverse-mapped recipient row. The two observed reciprocal table swaps therefore give both cross terms in the common-coordinate state-by-table comparison.
 
-If the recipient state differs from the mapped donor state by norm at most (epsilon), the aligned logit differs from the donor logit by at most (epsilon|w|). A donor pairwise score gap bigger than (epsilon(|w_a|+|w_b|)) preserves the pair order. [Lean verifies the matched transport, reciprocal identity, residual bound, and ranking condition](KamAlignedOutput.lean). [Axiom audit](KamAlignedOutput.audit)
+If the recipient state differs from the mapped donor state by norm at most $\epsilon$, the aligned logit differs from the donor logit by at most $\epsilon\|w\|$. A donor pairwise score gap bigger than $\epsilon(\|w_a\|+\|w_b\|)$ preserves the pair order. [Lean verifies the matched transport, reciprocal identity, residual bound, and ranking condition](KamAlignedOutput.lean). [Axiom audit](KamAlignedOutput.audit)
 
 On native validation, the sum of the two swapped losses minus the two native losses falls from **8.88712** to **0.42162** after alignment. Averaging the aligned factorial's two orderings gives **0.02292 [0.01248, 0.03086]** nats/token for the table term and **0.02115 [−0.01953, 0.04821]** for the state term. They sum to the intact gain. These are inference-time comparisons in one fitted common frame. They include the remaining incompatibility and cannot allocate shares of the original training gradient.
 
