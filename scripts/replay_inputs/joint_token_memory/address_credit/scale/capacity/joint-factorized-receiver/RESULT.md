@@ -39,6 +39,16 @@ Resetting the learned receiver reverses the factorized arm's validation advantag
 
 All six width–seed pairs yield a positive effect on both stacks. The effect is larger on the matching stack for every seed. This is an inference-time intervention on the readout. The interaction may come from the candidate shortlist, the decoder or the other frozen receiver inputs. The held result uses the intact models.
 
+## Swapping the shortlist package
+
+The follow-up moves selected token IDs and their attached vote weights together while holding the recipient's decoder logits, lexical cache scores and gate fixed. The experiment uses both exchange directions and both trained receivers on the same 32,768 archived validation targets. Identity patches and the shared initialization provide equality checks. Gains and losses on both-hit, both-miss and one-hit targets sum to the ordinary NLL change in each recipient.
+
+Averaging across both orders of the intervention assigns **+0.00010** nats/token at width 192 and **−0.00046** at width 288 to the shortlist package. The remaining recipient state contributes **+0.00830** and **+0.00831** respectively. The two contributions add to the corresponding interactions from the complete crossover. The larger interaction therefore resides in the remaining inputs under this intervention. The replay leaves logits, lexical calibration and gate effects bundled together. The sum is an accounting of fixed saved predictors on archived text, and changes to training could alter both contributions.
+
+The score trace used the native BF16 dot implementation. After continuation, around 5–7% of query-band pairs keep all their initial slots, while the average fraction retained is 75–77% nearby and 62–65% at a distance. The median initial score gap at the top-k boundary is zero. Consequently, the strictly separated margin certificate almost never applies here. Relative slot retention uses the implementation's actual selected sets, including its handling of ties. These statistics alone cannot distinguish changes in learned ranking from changes amplified by BF16 score ties.
+
+[Aggregate causal replay and score traces](archival-mechanism.json) · [Lean stability bound](ShortlistBoundary.lean)
+
 ## Reproduction
 
 The cluster fit array was 54444409, the paired checkpoint seal was 54444685, the held array was 54444686, the independent aggregate was 54444687, and the archived crossover was 54445169 on UF HiPerGator. The historical checkpoints and source tapes are required to rerun the underlying fits. The local recomputation and the cluster aggregate agree. The maximum difference across 333 floating-point fields was 1.39 × 10⁻¹⁷. This directory publishes the registered design, code, aggregate receipt, archived checkpoint summaries and independent audit program. When supplied the grouped local receipts and source manifests, the audit recomputes all four decisions without needing the original source text.

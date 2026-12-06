@@ -890,6 +890,12 @@
         <a href="media/joint-receiver-cross.png"><img src="media/joint-receiver-cross.png" width="1829" height="821" loading="lazy" alt="At each width, the final factorized readout improves loss on both trained stacks. Gains are larger on the stack it trained with."></a>
         <figcaption>Exchanging readouts changes only the final correction. This archived validation experiment measures transfer and interaction between each readout and the frozen decoder and selector. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md#archived-causal-replay">Crossover details</a>.</figcaption>
       </figure>
+      <h3 id="factorized-shortlist-swap">Where does the readout interaction come from?</h3>
+      <p>Exchanging the shortlist and its votes explains very little of the larger gain on the matching trained stack. Most of that interaction stays with the recipient, which keeps its decoder logits, lexical scores, and gate.</p>
+      <figure>
+        <a href="media/joint-receiver-mechanism.png"><img src="media/joint-receiver-mechanism.png" width="1844" height="790" loading="lazy" alt="The recipient state explains nearly all of the readout interaction at both widths. Few exact shortlists survive training, though most individual nearby slots are retained."></a>
+        <figcaption>The left panel reports a fixed-state intervention on archived validation. The right panel tracks the corresponding BF16 selector from initialization. Many queries start with tied scores at the cutoff. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md#swapping-the-shortlist-package">Patch controls, data and Lean bound</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
