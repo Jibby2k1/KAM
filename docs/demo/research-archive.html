@@ -27,6 +27,7 @@
   <script src="connectivity-profile.js" defer></script>
   <script src="rank-cell.js" defer></script>
   <script src="gate-mixture.js" defer></script>
+  <script src="useful-hit-lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -817,6 +818,18 @@
         <a href="media/value-hit.png"><img src="media/value-hit.png" width="1870" height="748" loading="lazy" alt="Compared with FineWeb-Edu, Rust and Go show larger positive effects on newly retrieved tokens and larger negative effects on lost tokens. Their net effect exceeds changes on shared hits."></a>
         <figcaption>Each model sends its correct-token vote into both frozen prediction contexts. The right panel compares shared hits with the net of gained and lost hits. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/value-read/RESULT.md">See the exact swap, matched sham, and uncertainty</a>.</figcaption>
       </figure>
+      <div class="lab" id="useful-hit-lab" data-useful-hit-lab hidden>
+        <h4>How much does a lost hit cost?</h4>
+        <p>Switch between two measured sources. Then change how costly the dot-only hits are while keeping the hit counts fixed. The slider is a hypothetical calculation when it moves away from 1×.</p>
+        <p><label for="hit-source">Evaluation source</label>
+          <select id="hit-source"><option value="native">FineWeb-Edu</option><option value="rust">Rust</option></select></p>
+        <p><label for="lost-hit-cost">Lost-hit cost multiplier</label>
+          <output for="lost-hit-cost" data-hit-multiplier>1.00×</output>
+          <input id="lost-hit-cost" type="range" min="25" max="175" value="100" step="1"></p>
+        <canvas width="640" height="166" style="width:100%;max-width:640px;height:166px" aria-hidden="true"></canvas>
+        <p data-hit-result aria-live="polite"></p>
+        <p>The calculation covers targets retrieved by only one model. It uses the same previously measured repeated-token cases at width 192.</p>
+      </div>
       <h3 id="capacity-classic">Do lower language losses improve task accuracy?</h3>
       <p>On three fixed classic benchmark subsets, the wider decoder gains 2.80 points over dot on LAMBADA final-word prediction. That gain is unresolved against shifted labels. Neither width has a clear advantage over dot on HellaSwag or ARC-Easy.</p>
       <figure>
