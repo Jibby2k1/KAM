@@ -818,6 +818,20 @@
         <a href="media/address-score-reflection.png"><img src="media/address-score-reflection.png" width="1782" height="858" loading="lazy" alt="Two vector diagrams show a common reflection leaving the query and both cosine scores fixed while reversing which key the squared-coordinate head prefers."></a>
         <figcaption>The arrows show the same dot geometry in two orientations. The change in preference comes from squaring each coordinate before taking the second cosine. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/address-symmetry/SYMMETRY.md">Worked derivation and Lean proof</a>.</figcaption>
       </figure>
+      <h3 id="frozen-smollm2-address">Does retrieving more evidence improve next-token prediction?</h3>
+      <p>With SmolLM2 and its lexical cache frozen, correct-address labels recover more eligible continuations on fresh web hosts and Environment reports. Both scoring rules miss the held likelihood criterion. On the reports, the product head recovers more correct tokens while increasing prediction loss against its ordinary-loss control.</p>
+      <figure>
+        <a href="media/frozen-held-contrasts.png"><img src="media/frozen-held-contrasts.png" width="1732" height="841" loading="lazy" alt="The five paired loss gains stay below the prespecified point threshold in both source cohorts."></a>
+        <figcaption>The dashed line marks the required gain of 0.005 nats per token. Intervals resample whole hosts or reports and paired seeds. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/frozen-smollm2/RESULT.md">All arms, counts and controls</a>.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/frozen-validation-trajectories.png"><img src="media/frozen-validation-trajectories.png" width="1782" height="1155" loading="lazy" alt="Correct-label training improves eligible recovery on validation. Ordinary likelihood training improves loss while recovering fewer eligible tokens."></a>
+        <figcaption>Each curve starts at its own initialization. Shading marks the range across three seeds.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/frozen-address-projection.png"><img src="media/frozen-address-projection.png" width="1727" height="1320" loading="lazy" alt="Queries, correct keys and boundary distractors overlap in two dimensions. The projected margin frequently falls on the opposite side of zero from the full margin."></a>
+        <figcaption>These learned vectors are shown in a fixed plane fitted on separate validation hosts. Two axes retain about 64–65% of the signs of the full dot ranking margin. The product head panel shows its dot component.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>

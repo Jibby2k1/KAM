@@ -91,3 +91,7 @@ The nominal-vote utility objective did not clear the held prediction rule agains
 ### Transfer across dated Transport reports
 
 Correct labels improve intact next-token loss and eligible retrieval at both widths on two independent 2022/2026 Transport cohorts. The eight width-by-cohort control comparisons pass with paired seed-and-document uncertainty. The additional geometric read over dot resolves only in the narrower 2022 panel. This broadens the objective result beyond software manuals while retaining the same central causal limit. [Held chronology and comparisons](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/transport/RESULT.md).
+
+### Address learning with a frozen pretrained decoder
+
+Correct-label supervision recovers more eligible continuations on two independent source families, but the held likelihood contrast misses its criterion with identical frozen decoder and lexical probabilities. The direct product-over-cosine comparison is unresolved. The orthogonal intervention changes product selections to similar degrees at initialization and after training. The low-dimensional view leaves many ranking decisions unexplained. The evidence narrows the strongest claim to supervised retrieval and its context-dependent downstream value. [Held results and geometry](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/frozen-smollm2/RESULT.md).
