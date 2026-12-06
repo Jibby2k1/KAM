@@ -66,3 +66,8 @@ The geometric-read gain over dot is larger on held technical documents than on t
 ### Equal-share occurrence credit after training
 
 Matching auxiliary gradient strength at the score interface isolates the direction intervention at that interface. Equal sharing rotates query gradients but neither norm panel clears the registered likelihood gain. Test recovery also remains unresolved in both comparisons. The finding leaves the best within-token credit assignment open. A checked diagonal-Jacobian example illustrates why equality at the score interface cannot imply equality of parameter-gradient norms. [Training trajectories and Lean example](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-credit/matched-fit/RESULT.md).
+
+
+### Different hits explain the technical vote advantage
+
+On repeated occurrences missed by lexical memory, the geometric vote decomposition passes the changed-hit criterion on Rust and Go at both widths. Weight changes on common hits are smaller. Gains and losses are larger on technical text, and the net change in hit frequency is not enough to predict the gap. The swap acts on total correct-token vote with the receiving prediction context fixed. [Matched vote replay and Lean identity](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/value-read/RESULT.md).
