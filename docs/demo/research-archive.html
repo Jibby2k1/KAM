@@ -20,6 +20,7 @@
   <script src="fiber-pooling.js" defer></script>
   <script src="distant-reserve.js" defer></script>
   <script src="support-preserving-lab.js" defer></script>
+  <script src="membership-budget.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -513,6 +514,30 @@
         </table>
       </div>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/support_preserving_cache/METHODS.md">Worked example and Lean proofs</a></p>
+    </section>
+
+    <section id="signed-cache-membership">
+      <h2>How much should cache trust cost on a miss?</h2>
+      <p>A separate gate estimates the chance the cache contains the right byte. Capping the loss on any miss preserves some of the benefit from increasing that chance. A simple calibration leads on the clean Senate panel, and the native Wikipedia gain disappears against the count model when some cached values are shifted.</p>
+      <figure>
+        <a href="media/signed-cache-budget.png"><img src="media/signed-cache-budget.png" width="2698" height="788" loading="lazy" alt="The curve compares likelihood across miss budgets with original and shifted values. The highest observed miss loss respects the selected budget. Calibration curves compare the base and the signed gate."></a>
+        <figcaption>The budget limits individual miss cost. The likelihood gain also depends on whether the cached values can be trusted.</figcaption>
+      </figure>
+      <details>
+        <summary>See where the shifted cache loses accuracy</summary>
+        <figure>
+          <a href="media/signed-cache-shift.png"><img src="media/signed-cache-shift.png" width="1674" height="639" loading="lazy" alt="Most extra loss comes from positions whose answers are present both before and after distant values are shifted."></a>
+          <figcaption>The same targets are paired across the two reads. In Wikipedia, positions where the answer remains available account for 83% of the added loss.</figcaption>
+        </figure>
+      </details>
+      <div class="lab" id="membership-budget-lab" hidden>
+        <h3>Set a miss-loss budget</h3>
+        <p>Suppose a byte missing from the cache has a base probability of 10%. See how far the model can raise membership confidence while protecting that byte.</p>
+        <label class="control">Base chance of cache membership <output data-base-membership>60.0%</output><input type="range" min="0.10" max="0.90" step="0.05" value="0.60" data-member-input></label>
+        <label class="control">Maximum extra loss per miss <output data-loss-budget>0.15</output> nats<input type="range" min="0" max="0.75" step="0.05" value="0.15" data-loss-input></label>
+        <p>Membership probability can rise to <strong><output data-membership-ceiling>65.6%</output></strong>. The missed byte keeps at least <strong><output data-miss-floor>8.6%</output></strong>.</p>
+      </div>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/signed_cache_membership/RESULT.md">Held likelihood, frozen edits, and the Lean loss bound</a></p>
     </section>
 
     <section id="tinystories-pretraining">

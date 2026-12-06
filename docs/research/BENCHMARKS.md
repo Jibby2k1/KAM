@@ -231,6 +231,10 @@ The product arm passes over fixed in every cohort and over the parameter-matched
 
 Both fresh cohorts contain **32,768 bytes** from eight independent sources. With fixed count predictions and an identical causal shortlist, preserving the base probabilities for missed bytes improves over the count model by **0.4298 [0.3770, 0.4921] nats/byte** on new Senate proceedings and **0.3203 [0.2967, 0.3432]** on Gutenberg. Against the tuned preserving scalar, gains are **0.1191** and **0.0081**. Unrestricted mixing scores better overall and loses **0.2229** and **0.1842** nats per active miss. Its extra aggregate gain comes from changing the probability assigned to cache membership. [Held score table, calibration, edits, and Lean](../../scripts/replay_inputs/support_preserving_cache/RESULT.md)
 
+### A pointwise miss budget for cache membership
+
+With a seven-byte count base and a shared frozen conditional ranker, a separate signed membership gate saves **0.01970 [0.01662, 0.02310] nats/byte** over exact fallback on **57,344 Wikipedia bytes from 56 articles** and **0.05098 [0.04041, 0.06382]** on **32,768 Senate bytes from eight issues**. The bound of **0.15 nats per miss** holds on clean and shifted banks. At the same cap it ties isotonic on clean Wikipedia and loses by **0.02287 nats/byte** in the Senate. The shifted Wikipedia loss rises above count. [Full comparison, confidence intervals, and Lean bound](../../scripts/replay_inputs/signed_cache_membership/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
