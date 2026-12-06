@@ -21,6 +21,7 @@
   <script src="distant-reserve.js" defer></script>
   <script src="support-preserving-lab.js" defer></script>
   <script src="membership-budget.js" defer></script>
+  <script src="joint-source-crossover.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -601,6 +602,33 @@
           <figcaption>The same four bytes are much more predictive in their observed order. Longer exact keys become sparse, leaving room for an order-sensitive encoding that can generalize across similar histories.</figcaption>
         </figure>
       </details>
+      <div class="lab" id="joint-source-crossover" hidden>
+        <h3>Swap the trained decoder and memory head</h3>
+        <div class="pullback-controls">
+          <label class="control">Text cohort
+            <select data-crossover-corpus>
+              <option value="wikitext">WikiText publisher test</option>
+              <option value="wiki">Second WikiText panel</option>
+              <option value="gutenberg">Gutenberg books</option>
+              <option value="fedreg">Federal Register</option>
+            </select>
+          </label>
+          <label class="control">Decoder, including embeddings
+            <select data-crossover-decoder>
+              <option value="query">Trained with query context</option>
+              <option value="source">Trained with source context</option>
+            </select>
+          </label>
+          <label class="control">Memory head
+            <select data-crossover-head>
+              <option value="query">Trained with query context</option>
+              <option value="source">Trained with source context</option>
+            </select>
+          </label>
+        </div>
+        <p aria-live="polite">Next-byte loss <strong><output data-crossover-nll></output> nats per byte</strong>. Loss saved over the model trained with query context throughout <strong><output data-crossover-gain></output> nats per byte</strong>.</p>
+        <script type="application/json" data-crossover-scores>{"fedreg":{"query:query":1.8397833199687479,"query:source":1.8394391975788764,"source:query":1.834289955429566,"source:source":1.8339407974599926},"gutenberg":{"query:query":2.451101289978079,"query:source":2.4510164838218316,"source:query":2.444508671822547,"source:source":2.4444247435529007},"wiki":{"query:query":1.9638180129780651,"query:source":1.9638623574647862,"source:query":1.9611603317697026,"source:source":1.9612066123724259},"wikitext":{"query:query":1.9411996745278988,"query:source":1.941228348925023,"source:query":1.9386050708580236,"source:source":1.9386343917741002}}</script>
+      </div>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_source_geometry/RESULT.md">Matched training, causal checks, count controls, and Lean proofs</a></p>
     </section>
 
