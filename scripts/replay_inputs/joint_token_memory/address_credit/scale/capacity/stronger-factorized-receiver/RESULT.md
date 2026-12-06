@@ -251,3 +251,20 @@ Feedback also beats recent-token overlap by 0.02787 [+0.01099, +0.03625] with on
 For two feedback states receiving the same losses, their difference after (n) updates is the initial difference multiplied by (lambda^n), where (lambda) is the decay. A shift common to all contemporaneous losses also cancels from score differences. Lean checks these statements for the recurrence. The chosen action may still change near a tie even when the score change is small.
 
 [Aggregate receipt](nasa-block-feedback.json) · [Protocol](NASA_BLOCK_FEEDBACK.md) · [Lean feedback state](FeedbackState.lean) · [Axiom audit](FeedbackState.audit)
+
+## Does the selection gain survive with fewer feedback observations?
+
+HPG 54454196 exactly reproduces the six original one-block controls and reuses the same 6,144 previously scored positions across 12 NASA reports. Each policy chooses one block. The feedback budget counts the action losses available to update the causal state after the target. All restricted procedures also see the shared short-context loss.
+
+| Feedback policy | Observed blocks per step | Gain over fixed recency (nats/token) | Connected-group 95% interval |
+| --- | ---: | ---: | ---: |
+| Chosen block only | 1 | −0.018271 | [−0.041495, −0.002332] |
+| Chosen block, 10% exploration | 1 | −0.020568 | [−0.037514, −0.008573] |
+| Chosen block and a cycling probe | 2 | −0.008919 | [−0.028178, +0.010340] |
+| Every candidate | 6 | +0.026767 | [+0.008160, +0.044196] |
+
+All five exploration seeds lose to recency. The non-exploring chosen-only rule visits an average of 5.90 of the six blocks per window and changes actions on 11.4% of steps. The additional probe observes all six blocks over a window and still gives an unresolved gain over recency. The one-observation commissioning gate fails. These counts distinguish eventual coverage from knowing the comparative losses at the same time. They cannot identify the cause of the entire gap because the policies differ in which measurements they obtain and when.
+
+Lean checks that a positive observed reward preserves preference over unobserved zero-score actions under the stated update. It also checks that inverse-probability weighting restores the one-observation reward vector in expectation when propensities are positive. Neither statement implies bounded variance, good likelihood, or rapid learning from partial feedback. The observed rules here use the frozen exponential update and are evaluated on previously scored text.
+
+[Aggregate receipt](nasa-budgeted-feedback.json) · [Protocol](NASA_BUDGETED_FEEDBACK.md) · [Lean partial-feedback statements](PartialFeedback.lean) · [Axiom audit](PartialFeedback.audit)

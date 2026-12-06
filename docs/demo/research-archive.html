@@ -999,6 +999,12 @@
         <a href="media/nasa-block-feedback.png"><img src="media/nasa-block-feedback.png" width="1440" height="608" loading="lazy" alt="Feedback beats fixed recency when one block is restored. The two-block interval crosses zero. Recent-token overlap is uncertain at both budgets."></a>
         <figcaption>The feedback rule acts before seeing the current token. It gets each candidate's loss on earlier tokens, which requires extra model evaluations. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#can-earlier-prediction-feedback-replace-static-block-selection">Results, feedback recurrence, and Lean proof</a>.</figcaption>
       </figure>
+      <h3 id="nasa-budgeted-feedback">How much feedback does the reader need?</h3>
+      <p>Both rules using only the chosen block’s loss score worse than always using the most recent block. One extra probe improves the point result, while its interval still spans zero. The chosen-only rule visits nearly all the blocks over a window, so eventual coverage by itself does not recover the all-action result.</p>
+      <figure>
+        <a href="media/nasa-budgeted-feedback.png"><img src="media/nasa-budgeted-feedback.png" width="1488" height="592" loading="lazy" alt="One-observation feedback scores below recency. Two observations give an interval spanning zero. Six observations improve on recency."></a>
+        <figcaption>Each policy predicts with one restored block. The difference is which previous losses it can observe. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#does-the-selection-gain-survive-with-fewer-feedback-observations">Feedback budgets, controls, and Lean statements</a>.</figcaption>
+      </figure>
       <h3 id="contextual-key-value">Do earlier contextual states help the keys or values?</h3>
       <p>Static and contextual features were crossed separately on the two sides of the read. At quarter strength, all four fits had uncertain gains over the untouched model. Replacing keys, values or both in the fitted contextual reader also had uncertain effects.</p>
       <figure>
