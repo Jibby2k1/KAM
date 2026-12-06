@@ -363,6 +363,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/regime_matched_successor/RESULT.md">Frozen transfer, source breakdown, and Lean derivation</a></p>
     </section>
 
+    <section id="contextual-portability">
+      <h2>What transfers to the next backbone?</h2>
+      <p>The scorer works when trained on GPT-Neo's representations. Reusing the DistilGPT-2 coefficients with GPT-Neo's states recovers a smaller gain. The candidate order often agrees across the models, but the size of the score gaps can change substantially. On these same panels, widening the original candidate list improves the fixed read.</p>
+      <figure>
+        <a href="media/portability.png"><img src="media/portability.png" width="2700" height="810" loading="lazy" alt="GPT-Neo native fits recover a contextual gain. The raw transferred coefficients fall below the practical line. Expanding from twelve to twenty-four or forty-eight records increases answer coverage and fixed-read likelihood. Twelve diversity-first slots increase some coverage while reducing likelihood."></a>
+        <figcaption>The same tokenizer and cache lists let us change the source of contextual scores independently of the token predictor. The two right panels use frozen DistilGPT-2 predictions and change the list itself.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_portability/RESULT.md">Checkpoint crossings, scale diagnostic, and mathematical checks</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>
