@@ -770,6 +770,16 @@
         <a href="media/key-subspace-retrieval.png"><img src="media/key-subspace-retrieval.png" width="2030" height="1277" loading="lazy" alt="Two directions retain most key variance but little of the original distant shortlist. The recovery plots compare exact PCA interventions with each full model."></a>
         <figcaption>The lower dotted lines show full-model recovery. Dashed lines at upper right show matched random subspaces. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/subspace/RESULT.md">See the retained and removed directions and exact tie controls</a>.</figcaption>
       </figure>
+      <h3 id="larger-address-pretraining">Teaching the model where to look changes what it learns</h3>
+      <p>At 8.39 million training targets, correct address labels lowered held FineWeb-Edu perplexity to 307.86. Dot scored 319.06 and shifted labels scored 325.43. Correct labels also recovered 7.47 percentage points more eligible misses than dot. The wider lexical control led at 10 seconds of optimizer time, and the correct-label model led at 30 seconds.</p>
+      <figure>
+        <a href="media/address-credit-larger-training.png"><img src="media/address-credit-larger-training.png" width="2125" height="1088" loading="lazy" alt="Held next-token loss falls over training in six arms. Correct labels lead at final exposure and improve eligible shortlist recovery."></a>
+        <figcaption>The web panel is held out. The book and regulation panels were scored in an earlier comparison. All three curves use fixed checkpoints and three paired seeds.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/address-credit-larger-decomposition.png"><img src="media/address-credit-larger-decomposition.png" width="1904" height="595" loading="lazy" alt="Arrows decompose the final gain into effects from the bypassed decoder, lexical read and geometric read. The native gain against dot is mostly visible with both readers bypassed."></a>
+        <figcaption>Most of the native gain is visible with both reads bypassed. The arrows add to the final difference, and the dark marks show paired uncertainty for the total. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/RESULT.md">Read the matched table, causal value swap and replay</a>.</figcaption>
+      </figure>
       <h3 id="memory-write-ceilings">Did the model miss the address or ignore the answer?</h3>
       <p>On previously scored books and regulations, a reader told the right next token gets five to seven times as much additional likelihood improvement from looking beyond its shortlist as from perfecting the vote within it. A separate rank-boundary training loss improved recovery over unassisted dot but fell short of the earlier full-pool supervision on likelihood and recovery.</p>
       <figure>
