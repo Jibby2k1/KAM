@@ -25,3 +25,11 @@ The target belongs to the same shortlist on **48.09%** of web positions and **57
 On archived validation, the shortlist event's ten-bin expected calibration error drops from 0.01627 to 0.00729. This is a description of the same validation data used for ridge selection. The held results above are the transfer test. Full-context prediction remains better by **0.108890** nats per token on web and **0.258684** on reports. This comparison improves a fixed receiver and does not establish a joint pretraining or general capability gain.
 
 [Paired aggregate and all arms](summary.json) · [Archival calibration reliability](archival-calibration-check.json) · [Frozen decision](FACTOR_HELD.md) · [Source qualification](FACTOR_SOURCE.md)
+
+## Worked gradient for the shortlist event
+
+Let $b$ be the original probability that the true token is in the shortlist. Add a scalar $δ$ to the log odds. The new probability is $m=b e^δ/(1-b+b e^δ)$. With observed membership $y$ equal to zero or one, the gradient of the Bernoulli log loss with respect to $δ$ is exactly $m-y$. The original conditional token probabilities cancel out of this derivative.
+
+For example, with $b=0.46$ and no shift, a hit gives gradient −0.54 and a miss gives +0.46. Gradient descent raises the odds after the hit and lowers them after the miss. A correction to token ranking inside the set acts through a separate conditional term. This is a scalar derivative with the selected set and conditional probabilities fixed. Joint training can still couple the two losses through the shared decoder and selector.
+
+[Lean derivative proof](ShortlistOddsGradient.lean) · [Compiler and axiom audit](ShortlistOddsGradient.audit) · [Figure source](plot_shortlist_odds.py)

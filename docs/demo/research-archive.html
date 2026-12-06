@@ -864,6 +864,12 @@
         <a href="media/archival-calibration-reliability.png"><img src="media/archival-calibration-reliability.png" width="1727" height="831" loading="lazy" alt="Archived validation reliability plots for whether the token lies in the shortlist and whether the highest-ranked token is correct when the shortlist contains it."></a>
         <figcaption>Points pool the three seeds on the original validation tape. Point size reflects the number of targets per probability bin.</figcaption>
       </figure>
+      <h3 id="shortlist-odds-gradient">How does a hit change the shortlist probability?</h3>
+      <p>The gradient is the predicted probability of a hit minus the observed event. At a predicted probability of 0.46, a hit gives a gradient of −0.54, so gradient descent raises the shortlist odds. A miss gives +0.46 and lowers them.</p>
+      <figure>
+        <a href="media/shortlist-odds-gradient.png"><img src="media/shortlist-odds-gradient.png" width="1760" height="815" loading="lazy" alt="Raising shortlist log odds lowers event loss for a hit and raises it for a miss. Each curve's derivative equals predicted membership probability minus the observed event."></a>
+        <figcaption>These curves hold token ranking fixed. They show the mathematical effect of an odds shift, with no trained outcome implied. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/factorized-receiver/RESULT.md#worked-gradient-for-the-shortlist-event">Worked derivation and Lean proof</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
