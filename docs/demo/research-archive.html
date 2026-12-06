@@ -14,6 +14,7 @@
   <script src="joint-source-reliability.js" defer></script>
   <script src="record-copy-lab.js" defer></script>
   <script src="cache-belief.js" defer></script>
+  <script src="expert-gradient-lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -219,6 +220,24 @@
       <figure>
         <a href="media/subword-occurrence-write.png"><img src="media/subword-occurrence-write.png" width="2397" height="735" loading="lazy" alt="The fitted occurrence write worsens development loss, the type prototype leads it on held books, and a hindsight oracle recovers more on ambiguous targets."></a>
         <figcaption>The right panel uses the answer to choose a record. It measures the opportunity within the existing candidate list. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_occurrence_write/RESULT.md">Held perplexity, learning curves, and verified proof</a></figcaption>
+      </figure>
+    </section>
+    <section id="subword-expert-cross">
+      <h2>What does the local model teach a cache?</h2>
+      <p>Two passages share one cache score adjustment. Raising it helps the first passage and hurts the second. Changing how much probability the local model gives the correct token changes how strongly each passage contributes to training.</p>
+      <div id="expert-gradient-lab" class="lab" hidden>
+        <label class="control">Local probability on the passage the adjustment helps <output data-value="supports">10%</output>
+          <input name="supports" type="range" min="1" max="99" value="10">
+        </label>
+        <label class="control">Local probability on the passage the adjustment hurts <output data-value="distracts">60%</output>
+          <input name="distracts" type="range" min="1" max="99" value="60">
+        </label>
+        <p>The two loss derivatives are <strong data-value="first">−0.313</strong> and <strong data-value="second">0.109</strong>. Their mean is <strong data-value="mean">−0.102</strong>. <span data-value="decision">Increasing the shared score would lower average loss.</span></p>
+      </div>
+      <p>The same effect appears in the real data. Switching from counts to DistilGPT-2 changes the training signal for recency and clause matching. The occurrence head improves on the fitting text and worsens on development with both partners. Both select the fixed cache for the fresh books.</p>
+      <figure>
+        <a href="media/subword-expert-cross.png"><img src="media/subword-expert-cross.png" width="2450" height="770" loading="lazy" alt="Training gains rise while development gains fall. The two local experts favor opposite changes to recency and clause weights. Held occurrence comparisons with the fixed cache are zero."></a>
+        <figcaption>Solid lines use the fitting tape and dashed lines use development. The center panel measures the gradient from changing one score feature at the common fixed read. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_expert_cross/RESULT.md">Held results, gradient derivation, and Lean checks</a></figcaption>
       </figure>
     </section>
     <section id="tinystories-pretraining">
