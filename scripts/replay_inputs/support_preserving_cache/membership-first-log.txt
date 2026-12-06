@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/blue/uf-dsi/rvalle1/kam_strong_count_dec06_v1/membership.py", line 99, in <module>
+    run(a.features,a.run,a.output)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/blue/uf-dsi/rvalle1/kam_strong_count_dec06_v1/membership.py", line 88, in run
+    group.append(measure(b,g,w,regime))
+                 ~~~~~~~^^^^^^^^^^^^^^
+  File "/apps/pytorch/2.8.0/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/blue/uf-dsi/rvalle1/kam_strong_count_dec06_v1/membership.py", line 29, in measure
+    torch.testing.assert_close(conditional[~hit],torch.zeros_like(conditional[~hit]),rtol=0,atol=1e-12)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/apps/pytorch/2.8.0/lib/python3.13/site-packages/torch/testing/_comparison.py", line 1587, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 13 / 7241 (0.2%)
+Greatest absolute difference: 1.6764423182991095e-11 at index (6568,) (up to 1e-12 allowed)
+Greatest relative difference: inf at index (773,) (up to 0 allowed)

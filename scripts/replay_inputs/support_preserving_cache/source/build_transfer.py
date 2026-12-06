@@ -1,0 +1,83 @@
+"""Audit every held local suffix against every offset in the fitted tape."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+import numpy as np
+
+from native_tape import SPAN,TARGETS,block_keys,save,sha,write
+
+
+def scan(work,original,out,exe):
+    manifest=json.loads((work/"clean-receipt.json").read_text())
+    orig=json.loads((original/"receipt.json").read_text())
+    groups={}
+    idx={}
+    queries=set()
+    for i,(ident,meta) in enumerate(sorted(manifest["documents"].items())):
+        body=work/"clean"/f"{ident}.txt"
+        assert sha(body)==meta["body_sha256"]
+        raw=body.read_bytes()
+        choices=np.arange(SPAN,len(raw)-TARGETS+1,128)
+        rng=np.random.default_rng(914837+i)
+        positions=rng.permutation(choices)[:min(192,len(choices))]
+        pool=[raw[t-SPAN:t+TARGETS] for t in positions]
+        queries.update(k for item in pool for k in block_keys(item))
+        idx[i]=dict(document=ident,kind=meta["kind"])
+        groups[i]=pool
+    with tempfile.TemporaryDirectory(prefix="kam-long-overlap-") as td:
+        temp=Path(td)
+        a,b,c=[temp/v for v in ("queries","train","shared")]
+        a.write_bytes(b"".join(sorted(queries)))
+        previous=original.parent/"transfer"/"tape"
+        prior=json.loads((previous/"receipt.json").read_text())
+        assert prior["original"]==sha(original/"receipt.json")
+        assert set(manifest["documents"]).isdisjoint(k["document"] for k in prior["ids"].values())
+        old=[(original/f"{role}.npz", orig["roles"][role]["sha256"])
+             for role in ("train","validation","test")]
+        old.extend((previous/f"{role}.npz", prior["roles"][role]["sha256"]) for role in ("book","crec"))
+        with b.open("wb") as output:
+            for tape,digest in old:
+                assert sha(tape)==digest
+                with np.load(tape,allow_pickle=False) as inp:
+                    inp["raw"].tofile(output)
+        output=subprocess.run([exe,a,b,c],text=True,check=True,capture_output=True)
+        checks,total,shared=map(int,output.stdout.split())
+        raw=c.read_bytes()
+        assert len(raw)==shared*128 and total==len(queries)
+        reserved={raw[i:i+128] for i in range(0,len(raw),128)}
+        assert reserved<=queries
+    per_kind={"crec":[],"book":[]}
+    accepted=0
+    for g,pool in groups.items():
+        kept=[]
+        for item in pool:
+            keys=block_keys(item)
+            if reserved.isdisjoint(keys):
+                reserved.update(keys)
+                kept.append((g,item))
+            if len(kept)==128:
+                break
+        assert len(kept)>=96, idx[g]
+        per_kind[idx[g]["kind"]].extend(kept)
+        idx[g]["examples"]=len(kept)
+        accepted+=len(kept)
+    out.mkdir(mode=0o700,exist_ok=False)
+    roles={r:save(out,r,rows) for r,rows in per_kind.items()}
+    assert sum(a["examples"] for a in roles.values())==accepted
+    assert all(a["articles"]>=6 for a in roles.values())
+    write(out/"receipt.json",dict(roles=roles,original=sha(original/"receipt.json"),ids=idx,
+                                  sources=sha(work/"clean-receipt.json"),older_offsets_checked=checks,
+                                  candidate_suffixes=total,exact_older_overlap=shared))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("root",type=Path)
+    p.add_argument("original",type=Path)
+    p.add_argument("out",type=Path)
+    p.add_argument("scanner",type=Path)
+    a=p.parse_args()
+    scan(a.root,a.original,a.out,a.scanner.resolve())

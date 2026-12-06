@@ -19,6 +19,7 @@
   <script src="common-adapter-lab.js" defer></script>
   <script src="fiber-pooling.js" defer></script>
   <script src="distant-reserve.js" defer></script>
+  <script src="support-preserving-lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -488,6 +489,30 @@
         </figure>
       </details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/native_distant_pretraining/GEOMETRY.md">Activation geometry, projection checks, and gate learning</a></p>
+    </section>
+
+    <section id="support-preserving-cache">
+      <h2>What should memory do when it misses?</h2>
+      <p>A learned cache also helps a strong count model. Holding the base predictor’s answer unchanged on misses retains much of the gain. Unrestricted mixing gains more overall because the count model tends to underestimate the probability that the answer is somewhere in the cache.</p>
+      <figure>
+        <a href="media/strong-cache-tradeoff.png"><img src="media/strong-cache-tradeoff.png" width="2679" height="769" loading="lazy" alt="Both mixtures improve held likelihood. The unrestricted read gains extra likelihood from raising membership probability. The two mixtures improve ranking among the cached bytes by similar amounts."></a>
+        <figcaption>Two decisions affect the result. One changes the probability that the answer is anywhere in the cache. The other changes which cached byte is most likely.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/support_preserving_cache/RESULT.md">Fresh held scores and paired value-removal controls</a></p>
+      <div id="support-preserving-lab" class="lab" hidden>
+        <h3>Spend some probability on the cache</h3>
+        <p>The cache votes 85% for A and 15% for B. C is absent from memory. A rule that preserves misses spends only the probability already assigned to A and B.</p>
+        <label class="control">Cache weight <output data-reserve>50%</output><input type="range" min="0" max="1" step="0.05" value="0.5"></label>
+        <table class="score-table">
+          <thead><tr><th scope="col">Byte</th><th scope="col">Base</th><th scope="col">Unrestricted mix</th><th scope="col">Preserve misses</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>25%</td><td data-mixture="free" data-byte="0"><meter class="risk-meter" min="0" max="1" value="0" aria-label="A probability"></meter> <output></output></td><td data-mixture="preserve" data-byte="0"><meter class="risk-meter" min="0" max="1" value="0" aria-label="A probability"></meter> <output></output></td></tr>
+            <tr><th scope="row">B</th><td>15%</td><td data-mixture="free" data-byte="1"><meter class="risk-meter" min="0" max="1" value="0" aria-label="B probability"></meter> <output></output></td><td data-mixture="preserve" data-byte="1"><meter class="risk-meter" min="0" max="1" value="0" aria-label="B probability"></meter> <output></output></td></tr>
+            <tr><th scope="row">C</th><td>60%</td><td data-mixture="free" data-byte="2"><meter class="risk-meter" min="0" max="1" value="0" aria-label="C probability"></meter> <output></output></td><td data-mixture="preserve" data-byte="2"><meter class="risk-meter" min="0" max="1" value="0" aria-label="C probability"></meter> <output></output></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/support_preserving_cache/METHODS.md">Worked example and Lean proofs</a></p>
     </section>
 
     <section id="tinystories-pretraining">
