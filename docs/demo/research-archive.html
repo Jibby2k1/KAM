@@ -323,6 +323,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contrastive_adaptation/RESULT.md">Held perplexity, derivation, Lean proof and reproduction</a></p>
     </section>
 
+    <section id="conditional-successor">
+      <h2>Which compatible record has the right continuation?</h2>
+      <p>Once the prefix has ruled out incompatible records, the reader can use the surrounding text to decide how to weigh the remaining ones. We froze the language model and tested this choice directly. The prefix features produce small gains on opened textbook chapters and UK minutes. The evidence is weaker on the two books.</p>
+      <figure>
+        <a href="media/conditional-successor.png"><img src="media/conditional-successor.png" width="2700" height="810" loading="lazy" alt="The prefix ranker slightly improves likelihood on textbook chapters and UK minutes. A hindsight oracle could gain much more under the same cap. The third panel compares calibration when the correct successor is already available."></a>
+        <figcaption>The same cap leaves room for much larger gains if the right record is known. The dotted line on the left marks the practical threshold used for the cross-fitted development score. Circle size on the right shows how many examples fall in each probability bin.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/conditional_successor/RESULT.md">Opened perplexity, probability derivation, and Lean checks</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

@@ -159,6 +159,10 @@ On **45,376** fresh ordinary subwords, retained training plus its read leads the
 
 On **31,936 held subwords**, all three paired signed-contrast fits select the frozen initialization. Forcing 1,024 updates changes held retained-read perplexity from **33.5269 to 33.5278** on the Bank of England minutes and from **64.6115 to 64.6017** on the books, below the registered gain. The proper KL-anchored controls improve the minutes and regress on pooled books. On opened development data the difference between the two read gradients is **4.63–5.07%** as large as the independent gradient. [Held scores, gradient geometry, and Lean counterexample](../../scripts/replay_inputs/contrastive_adaptation/RESULT.md)
 
+### Conditional successor ranking with a frozen decoder
+
+On **74,816 previously opened subwords**, prefix geometry recovers a small fraction of the available gain from reweighting compatible records. Cross-fitted OpenStax perplexity moves from **24.18015 to 24.17516**, and the UK minutes move from **37.53278 to 37.52321**. The pooled book loss gain is **0.000028 [−0.000018, +0.000082] nats/subword**. Development misses the advance threshold. Within the same score cap a hindsight oracle retains **94–95%** of the unrestricted ceiling. [Opened scorecard, calibration, and Lean invariants](../../scripts/replay_inputs/conditional_successor/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
