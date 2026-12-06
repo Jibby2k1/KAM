@@ -822,6 +822,12 @@
         <a href="media/aligned-output-tables.png"><img src="media/aligned-output-tables.png" width="1887" height="629" loading="lazy" alt="Paired orthogonal alignment puts each borrowed output table close to its own recipient baseline, while raw and mispaired donor losses are much higher."></a>
         <figcaption>Matching hidden coordinates recovers about 95% of the native output swap penalty. A gap remains with the recipient's own table. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/gradient-routes/alignment/RESULT.md">See the matched control, remaining gap, and Lean proof</a>.</figcaption>
       </figure>
+      <h3 id="occurrence-credit">Which appearance of a repeated token receives the training signal?</h3>
+      <p>When several earlier positions contain the same correct token, the normal address loss gives more credit to positions that already score highly. Redistributing the credit can keep the loss and the total gradient for each token identical while changing the direction of the update.</p>
+      <figure>
+        <a href="media/occurrence-gradient.png"><img src="media/occurrence-gradient.png" width="1926" height="1044" loading="lazy" alt="Over three checkpoints, the correct-label model allocates more credit to its highest-scoring correct occurrence than the two controls at the final checkpoint. Equal sharing changes its final query, key and embedding gradients."></a>
+        <figcaption>The upper bars pair hosts and seeds. The lower bars show the range across three seeds, and the dotted line marks the direction threshold. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/occurrence-credit/RESULT.md">Read the replay and checked projection identity</a>.</figcaption>
+      </figure>
       <h3 id="memory-write-ceilings">Did the model miss the address or ignore the answer?</h3>
       <p>On previously scored books and regulations, a reader told the right next token gets five to seven times as much additional likelihood improvement from looking beyond its shortlist as from perfecting the vote within it. A separate rank-boundary training loss improved recovery over unassisted dot but fell short of the earlier full-pool supervision on likelihood and recovery.</p>
       <figure>
