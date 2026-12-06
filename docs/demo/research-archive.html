@@ -793,6 +793,12 @@
         <a href="media/capacity-decomposition.png"><img src="media/capacity-decomposition.png" width="1729" height="1178" loading="lazy" alt="The trained decoder with both memory reads bypassed accounts for most of the final gain. The geometric read increment over dot stays near zero."></a>
         <figcaption>The three signed contributions above add to the intact gain. Below, training comparisons at 20 and 60 optimizer seconds show which improvements survive a shared time budget.</figcaption>
       </figure>
+      <h3 id="capacity-score-dimensions">How many directions does retrieval need?</h3>
+      <p>At eight dimensions, directly approximating query–key scores keeps just over half of the original distant slots. The highest-variance key directions keep about one-third. Both methods recover nearly the same fraction of correct tokens at that rank.</p>
+      <figure>
+        <a href="media/distant-rank-score.png"><img src="media/distant-rank-score.png" width="1764" height="1440" loading="lazy" alt="Across both widths, score-moment factors sharply reduce score error and retain more of the distant shortlist. Correct-token recovery at rank eight is similar to key PCA."></a>
+        <figcaption>The three rows measure score error, specific address recovery, and recovery of the correct token. Each has the same test positions and the same 48-dimensional reference. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/score-dimensions/RESULT.md">Read the matched results and worked geometric example</a>.</figcaption>
+      </figure>
       <h3 id="gate-address-credit">Finding a token and trusting its vote</h3>
       <p>At the final checkpoint, most of the likelihood gain over dot comes from the decoder and lexical cache together. When the lexical cache misses but the target exists earlier in the text, changing the learned gate helps by 0.00521 nats per token. On the remaining targets it hurts by 0.00488.</p>
       <figure>

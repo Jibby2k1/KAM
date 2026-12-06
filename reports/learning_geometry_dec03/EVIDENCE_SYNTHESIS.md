@@ -32,6 +32,8 @@ Adding eight actual candidates helps opened next-token likelihood, but the stron
 
 A two-width study extends the matched supervision result to a fresh 262,144-target panel and 12.58 million training targets. Both widths improve eligible recovery by more than eight points over dot. Their registered host-paired likelihood criteria pass. The wider fit's NLL effect against dot includes zero when seeds are resampled. Most of both fitted NLL differences remains with memory bypassed, while the differential geometric read contribution against dot is unresolved at either width. [Two-width comparison](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/RESULT.md)
 
+At rank eight, directly approximating query–key scores preserves about 54% of the distant shortlist at both widths, versus 31–33% for key PCA. The correct-token recovery comparison fails the registered criterion. Scores, specific positions, and recovered values therefore give distinct rankings of the approximations. [Low-rank intervention and pairing example](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/score-dimensions/RESULT.md)
+
 ## What the evidence leaves open
 
 - A general nonlinear advantage over tuned dot and practical lexical–dense controls remains unestablished. The fixed-bank theorem allows different writes. Learning, evidence recovery, and useful output must each be measured.
