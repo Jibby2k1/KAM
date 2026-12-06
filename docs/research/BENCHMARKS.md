@@ -253,6 +253,8 @@ A matched **11.43M-parameter subword pilot** uses 2,097,152 target exposures ove
 
 The frozen **SmolLM2-135M** comparison uses the same scored tokens across arms in each panel. Local, lexical, source-aware, fixed-dose oracle and full-context perplexity on 65,536 host-held FineWeb-Edu tokens are **15.624, 15.381, 15.373, 14.908 and 13.675**. The complete table includes 98,304 book and 98,304 Federal Register tokens. Historical confidence misses the 0.002 nats/token advancement margin against lexical and matched query readers in all three panels. [Perplexity, paired intervals and split checks](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/frozen_pretrained_source_utility/RESULT.md).
 
+With fixed lexical addresses, the frozen **SmolLM2-135M contextual value write** reports cropped, adaptive copy, contextual state, and full-context perplexity of **16.264, 15.948, 16.259, 14.180** on 65,536 tokens from 512 fresh web hosts, and **11.998, 10.946, 11.988, 8.452** on 65,536 tokens from eight newer Federal Register issues. Neither contextual head passes the fresh-host advancement rule. [Comparators, intervals, interventions, and Lean proof](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/contextual_value_write/RESULT.md).
+
 
 
 
