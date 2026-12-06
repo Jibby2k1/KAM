@@ -268,3 +268,11 @@ All five exploration seeds lose to recency. The non-exploring chosen-only rule v
 Lean checks that a positive observed reward preserves preference over unobserved zero-score actions under the stated update. It also checks that inverse-probability weighting restores the one-observation reward vector in expectation when propensities are positive. Neither statement implies bounded variance, good likelihood, or rapid learning from partial feedback. The observed rules here use the frozen exponential update and are evaluated on previously scored text.
 
 [Aggregate receipt](nasa-budgeted-feedback.json) · [Protocol](NASA_BUDGETED_FEEDBACK.md) · [Lean partial-feedback statements](PartialFeedback.lean) · [Axiom audit](PartialFeedback.audit)
+
+### Why matched tokens matter when comparing losses
+
+Suppose the recent block loses 1.0 nats on the first token and 1.5 on the second. An alternative with a true 0.2-nat advantage loses 0.8 and 1.3 on those tokens. Comparing the two second-token losses gives a 0.2-nat gain. Comparing the old reference loss of 1.0 with the later alternative loss of 1.3 instead suggests a 0.3-nat loss.
+
+Lean verifies that a difficulty shift cancels in a same-token difference. Delaying one observation adds the change in the reference itself and the change in the common shift. Sampling the two actions at different times can therefore reverse their apparent ordering even when their true difference is constant. This statement concerns a matched difference. Detecting that mechanism in deployed memory requires the corresponding controlled comparison.
+
+[Interactive worked example](https://www.raulv.dev/KAM/research-archive.html#matched-feedback-lab) · [Lean proof](MatchedFeedback.lean) · [Axiom audit](MatchedFeedback.audit)
