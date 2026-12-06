@@ -308,3 +308,19 @@ On the previously scored NASA panel, HPG 54454860 exactly replays fixed recency,
 The measured contrast standard deviation is 0.715 for the same-token rule and 3.157 for the delayed rule. The policy trajectories differ, so this dispersion comparison is descriptive rather than a variance decomposition at fixed actions. Periodic additional exploration gives an unresolved advantage over recency at the same budget. The paired comparison supports a benefit from synchronous losses on the revisited NASA reports and leaves source transfer and actual inference cost open.
 
 [NASA matched-anchor aggregate](nasa-anchored-feedback.json) · [Protocol](NASA_ANCHORED_FEEDBACK.md) · [Lean proof and drift example](MatchedFeedback.lean)
+
+## Does the same-token comparison replicate on House reports?
+
+HPG job 54455155 applies the unchanged NASA anchor and delayed rules to the sealed House tape. The rules were fixed before the original House feedback outcomes were opened. This is a separate-source replication of the anchor experiment on already scored House report controls, with exact report-level parity for short context, recency, overlap, cycling probe and all-action feedback. It uses 12,288 positions, 24 reports and 12 connected donor pairs.
+
+| Same-token anchor comparison | Gain (nats/token) | Paired 95% interval |
+| --- | ---: | ---: |
+| Over fixed recency | +0.036381 | [+0.019580, +0.054858] |
+| Over previous-token anchor | +0.027715 | [+0.014732, +0.040621] |
+| Over same-budget cycling probe | +0.003129 | [−0.006282, +0.015390] |
+| Over visible-token overlap | −0.003896 | [−0.024937, +0.013839] |
+| Over all-action feedback | −0.028257 | [−0.047251, −0.014493] |
+
+The predeclared replication checks against recency and the delayed anchor pass. The matched-timing effect is positive in both calendar halves by point estimate. The same-token rule has uncertain differences from cycling and overlap and trails all-action feedback. This establishes transfer of the timing comparison under frozen restoration. Observation count measures the number of feedback losses supplied and does not give realized latency, memory, or single-pass cost.
+
+[Cross-collection replication aggregate](crpt-anchored-feedback.json) · [Sealed replication protocol](CRPT_ANCHORED_REPLICATION.md)

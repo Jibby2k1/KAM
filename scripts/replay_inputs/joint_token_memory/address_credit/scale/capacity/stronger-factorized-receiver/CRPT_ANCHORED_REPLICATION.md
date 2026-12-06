@@ -1,0 +1,5 @@
+# Cross-collection replication of matched feedback
+
+Replay the previously sealed GovInfo House committee report tape with the unchanged simultaneous and delayed latest-block anchors developed on NASA. These rules and their hyperparameters were frozen before the original House results were opened. This follow-up practices cross-collection replication of the new comparison while reusing already scored control arms on the House tape. It performs no additional model fitting or selection.
+
+Keep the same 24 reports, 12 donor pairs, 12,288 next-token targets, checkpoint, one selected block, two observations and eight-token half-life. Verify exact loss parity for the original short, recency, lexical, full feedback and cycling-probe controls. Require positive paired lower bounds against fixed recency and against the stale-anchor control for evidence that same-token comparison helps on this source. Compare against the equally expensive cycling probe separately. Report contrast dispersion, switches and action coverage by source, with grouped uncertainty for the likelihood differences. Do not infer realized speed from observation counts.
