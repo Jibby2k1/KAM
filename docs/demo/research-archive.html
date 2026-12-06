@@ -15,6 +15,7 @@
   <script src="record-copy-lab.js" defer></script>
   <script src="cache-belief.js" defer></script>
   <script src="expert-gradient-lab.js" defer></script>
+  <script src="retained-record-lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the research archive</a>
@@ -238,6 +239,23 @@
       <figure>
         <a href="media/subword-expert-cross.png"><img src="media/subword-expert-cross.png" width="2450" height="770" loading="lazy" alt="Training gains rise while development gains fall. The two local experts favor opposite changes to recency and clause weights. Held occurrence comparisons with the fixed cache are zero."></a>
         <figcaption>Solid lines use the fitting tape and dashed lines use development. The center panel measures the gradient from changing one score feature at the common fixed read. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_expert_cross/RESULT.md">Held results, gradient derivation, and Lean checks</a></figcaption>
+      </figure>
+    </section>
+    <section id="retained-record-span">
+      <h2>When does keeping the same memory record help?</h2>
+      <p>Imagine the cache retrieves three old phrases. “Red bird” has weight 50%, “red boat” has 20%, and “blue ship” has 30%. If you keep each phrase together, the word you just saw tells you which continuations are plausible.</p>
+      <div id="retained-record-lab" class="lab" hidden>
+        <label class="control">Observed first token
+          <select><option value="red">red</option><option value="blue">blue</option></select>
+        </label>
+        <p>Matching records carry <strong data-value="compatible">70.0%</strong> of the old weight. After rescaling the matching records to 100%, the next-token chances are <strong data-value="bird">71.4%</strong> bird, <strong data-value="boat">28.6%</strong> boat, and <strong data-value="ship">0.0%</strong> ship.</p>
+        <p>Drawing each token from an independent record keeps the next-token chances at 50% bird, 20% boat, and 30% ship for either observation.</p>
+      </div>
+      <p>On 63,744 subwords across three held books, keeping the record reduced prediction loss by 0.0096–0.0112 nats per subword versus a fresh lookup. It also beat a tuned independent-record control in every book. The drawback appears when the right second token belongs only to an earlier record that got the first token wrong.</p>
+      <p>The same settings also reduced loss on Federal Reserve minutes published after the decoder checkpoint. Perplexity fell from 28.69 to 27.29 for 2024 and from 29.12 to 28.03 for 2025. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_span_filter/modern/RESULT.md">Check the meeting-level comparison</a></p>
+      <figure>
+        <a href="media/subword-span-filter.png"><img src="media/subword-span-filter.png" width="2590" height="787" loading="lazy" alt="Paired loss reductions favor keeping a record in three books under every shown control. The gains are larger when the preceding token matches a record. The final panel shows how the estimated probability that the preceding token came from the cache varies."></a>
+        <figcaption>Points in the first two panels measure the benefit of keeping the record. Whiskers there give paired intervals across chapters. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/subword_span_filter/RESULT.md">Held perplexity, derivation, and Lean proof</a></figcaption>
       </figure>
     </section>
     <section id="tinystories-pretraining">

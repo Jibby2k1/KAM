@@ -129,6 +129,12 @@ Across **65,280 GPT-2 subwords** from 85 chapters or stories, all three books pa
 
 On **54,528 held GPT-2 subwords** from 72 units in Brontë, Wells, and Thoreau, both training experts select the zero-residual occurrence write in every paired seed. The cross-expert occurrence contrasts are zero despite substantial gradient reweighting during training. The fixed cache still improves frozen DistilGPT-2 by **0.03619**, **0.04307**, and **0.01593** nats/subword. [Held crossing, preprocessing seals, and Lean gradient checks](../../scripts/replay_inputs/subword_expert_cross/RESULT.md)
 
+### Retained-record subword prediction
+
+Across **63,744 GPT-2 subwords** from 83 held chapters in Wilde, Stoker, and Dana, retaining the previous lookup's record lowers loss by **0.01119**, **0.01079**, and **0.00956 nats/subword** relative to the fresh fixed cache. Perplexity moves from **34.65 to 34.26**, **50.45 to 49.91**, and **54.62 to 54.10**. Independent coupling preserves both token marginals and loses **0.00469–0.00665 nats/subword** relative to retaining the record after both arms calibrate on development. All six primary paired chapter intervals exclude zero. The decoder stays frozen. [Held contrasts, causal audit, and Lean proof](../../scripts/replay_inputs/subword_span_filter/RESULT.md)
+
+On **12,288** subwords from 16 Federal Reserve meeting minutes published after the pinned decoder revision, the same frozen filter decreases loss by **0.05000 [0.03501, 0.06501]** in 2024 and **0.03833 [0.02618, 0.05186]** in 2025. Perplexity moves from **28.69 to 27.29** and **29.12 to 28.03**. The gains over independently coupled records are **0.02940** and **0.02488** nats per subword. [Frozen transfer, meeting bootstrap and audits](../../scripts/replay_inputs/subword_span_filter/modern/RESULT.md)
+
 ### From-scratch TinyStories byte prediction
 
 On **1,024 held stories** from the historical split, three paired fits at **4,194,304 next-byte targets** per model give **3.2020 bits/byte** for widened dot, **3.2156** for identity KAM, **3.2158** for norm-preserving SiLU KAM, and **2.0831** for GRU. The primary SiLU-minus-identity contrast is **+0.000154 [−0.000435, +0.000743] nats/byte**. The GRU's advantage accompanies a much faster decay of sensitivity to a replaced prefix. [Protocol, paired outcomes, interventions and figure](../../scripts/replay_inputs/tinystories_score_map_pretraining/RESULT.md)
