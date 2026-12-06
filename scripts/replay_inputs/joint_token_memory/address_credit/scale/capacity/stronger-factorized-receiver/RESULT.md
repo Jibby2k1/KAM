@@ -219,3 +219,20 @@ Relative error uses the zero predictor as denominator. None of the contextual he
 At a single scalar coordinate, a read contribution (wv) changes by (Delta w) times the average value plus (Delta v) times the average weight. Summing yields an exact separation for the weighted read. Doing both replacements only at the original state omits the interaction (Delta w Delta v). Lean verifies the identities. The figure’s right panel uses the corresponding symmetric average over the four measured replacement outcomes in loss space.
 
 [Aggregate receipt](archival-contextual-history.json) · [Factorial protocol](CONTEXTUAL_HISTORY_READ.md) · [Lean key/value decomposition](KeyValueRead.lean) · [Axiom audit](KeyValueRead.audit)
+
+## How much history helps when only one or two blocks are restored?
+
+HPG job 54453500 exactly reproduces the intact, short and wrong-report outcomes on the same 6,144 previously scored NASA targets. From the same wrong-report prefix, restore each of six genuine blocks and all 15 pairs. Every context has the same number of tokens and the same short input. The intact history saves 0.211664 nats/token over the wrong-report background. The table divides each gain by this intact-context gain, with intervals resampling the five connected donor groups.
+
+| Rule | One block | Two blocks |
+| --- | ---: | ---: |
+| Uniform choice, averaged over all actions | 22.3% [19.1%, 25.3%] | 41.1% [37.5%, 44.8%] |
+| Overlap with visible recent tokens | 37.4% [33.5%, 40.3%] | 60.7% [54.1%, 67.5%] |
+| Dot product from the short state | 31.1% [25.2%, 36.0%] | 51.6% [45.6%, 57.2%] |
+| Best restoration chosen after seeing the target | 149.8% [142.2%, 165.4%] | 187.1% [177.1%, 210.3%] |
+
+The most recent single block alone recovers 37.9% [31.1%, 45.1%]. This places the one-block overlap effect close to simple recency. The gold-token oracle scores each restoration on the very target used to choose it. Its advantage above 100% is a consequence of answer-aware selection among many edited contexts, and cannot establish sparsity or deployable model quality. Allowing the oracle to keep no blocks raises its point estimates to 151.3% and 189.1%.
+
+Averaged across all two-block combinations, the pair improves by 0.007545 nats/token less than the sum of separate improvements [0.001206, 0.014147]. This is an average under the fixed donor background, so individual pairs may interact in either direction. Lean verifies the sign interpretation, the pointwise oracle inequality and the minimum regret for a shared action when two indistinguishable cases prefer opposite actions.
+
+[Aggregate receipt](nasa-block-restoration.json) · [Protocol](NASA_BLOCK_RESTORE.md) · [Lean oracle and regret checks](RestorationOracle.lean) · [Axiom audit](RestorationOracle.audit)

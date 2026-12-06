@@ -987,6 +987,12 @@
         <a href="media/nasa-natural-history.png"><img src="media/nasa-natural-history.png" width="1950" height="652" loading="lazy" alt="The intact full model has clear gains over all three controls. The reader exceeds a fixed lexical cache but the short-context and incorrect-history intervals include zero."></a>
         <figcaption>The short input is the same after each replacement. Intervals pair reports, or connected donor groups when the history comes from another report. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#does-the-frozen-reader-use-history-on-independent-reports">Score table and report provenance</a>.</figcaption>
       </figure>
+      <h3 id="nasa-block-restoration">How much of the gain comes back with one or two blocks?</h3>
+      <p>Starting from the wrong report, restoring two blocks selected by overlap with visible recent tokens recovers 61% of the advantage of using the intact history. For one block, choosing the most recent block performs about as well as measuring overlap.</p>
+      <figure>
+        <a href="media/nasa-block-restoration.png"><img src="media/nasa-block-restoration.png" width="1920" height="640" loading="lazy" alt="Restoring two blocks usually helps more than restoring one. Scores for the answer-aware oracle exceed the full model because it picks after seeing the target."></a>
+        <figcaption>The dashed line marks intact full context. The oracle chooses after seeing the scored token, so its results above 100% are an optimistic reference. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#how-much-history-helps-when-only-one-or-two-blocks-are-restored">Recovery table, interactions, and Lean proof</a>.</figcaption>
+      </figure>
       <h3 id="contextual-key-value">Do earlier contextual states help the keys or values?</h3>
       <p>Static and contextual features were crossed separately on the two sides of the read. At quarter strength, all four fits had uncertain gains over the untouched model. Replacing keys, values or both in the fitted contextual reader also had uncertain effects.</p>
       <figure>
