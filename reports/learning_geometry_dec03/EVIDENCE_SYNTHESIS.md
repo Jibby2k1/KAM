@@ -105,3 +105,7 @@ A new frozen receiver preserves miss probabilities exactly. Its improvement on m
 ### Separately learning shortlist probability and conditional token weights
 
 The combined sixteen-parameter calibration improves held NLL over global and wider lexical on two independently screened sources across all three seeds. The cosine shortlist and frozen decoder are fixed. The parameter-matched single heads locate the two additive contributions and the full-context gap remains substantial. [Paired transfer results](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/factorized-receiver/RESULT.md).
+
+### Joint small-model continuation
+
+Matched ordinary-NLL continuation carries the receiver gain to both widths and both fresh sources. The improvement is concentrated in shortlist-membership probability despite slightly lower eligible recovery. Archived readout resets and crossover show a stronger direct correction on both decoder-and-selector stacks and a larger effect on the matched stack. This result concerns joint continuation from paired small dot-cache checkpoints. [Held and crossover results](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md).

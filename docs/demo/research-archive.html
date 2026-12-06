@@ -876,6 +876,20 @@
         <a href="media/complement-odds.png"><img src="media/complement-odds.png" width="1798" height="844" loading="lazy" alt="Two paths through a probability triangle reach the same shortlist mass. The factorized path keeps the A-to-B probability ratio at 1.22. Global mixture lowers the ratio to 0.61."></a>
         <figcaption>Each point in the triangle is a distribution over the shortlist and the two outside tokens. The endpoints have equal shortlist probability and different outside predictions. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/factorized-receiver/RESULT.md#geometry-of-the-outside-odds">Worked arithmetic and Lean proof</a>.</figcaption>
       </figure>
+      <h3 id="factorized-joint-continuation">Does the gain survive joint training?</h3>
+      <p>Yes in these small-model continuations. The factorized receiver lowers next-token loss on two fresh text sources at both widths. It recovers slightly fewer eligible tokens, while giving better probabilities to whether the target lies in the shortlist.</p>
+      <figure>
+        <a href="media/joint-receiver-held.png"><img src="media/joint-receiver-held.png" width="1867" height="845" loading="lazy" alt="Next-token loss improves in all four matched comparisons. Shortlist membership contributes most of the gain. The conditional token intervals span zero."></a>
+        <figcaption>The paired estimates resample hosts or reports and seeds. The dashed line marks the registered gain threshold. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md">Perplexity, retrieval denominators and experiment receipts</a>.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/joint-receiver-learning.png"><img src="media/joint-receiver-learning.png" width="2044" height="901" loading="lazy" alt="On archived validation, the learned correction compensates for a deficit in the predictions after resetting the factorized readout."></a>
+        <figcaption>The validation advantage emerges through the learned correction. Resetting the readouts reverses the difference on those same frozen trained stacks.</figcaption>
+      </figure>
+      <figure>
+        <a href="media/joint-receiver-cross.png"><img src="media/joint-receiver-cross.png" width="1829" height="821" loading="lazy" alt="At each width, the final factorized readout improves loss on both trained stacks. Gains are larger on the stack it trained with."></a>
+        <figcaption>Exchanging readouts changes only the final correction. This archived validation experiment measures transfer and interaction between each readout and the frozen decoder and selector. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md#archived-causal-replay">Crossover details</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
