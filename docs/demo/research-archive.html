@@ -577,6 +577,16 @@
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/utility/transfer/RESULT.md">Frozen evaluation, source audit, and causal checks</a></p>
     </section>
 
+    <section id="cache-reliability-routing">
+      <h2>Can the reader recognize when to trust memory?</h2>
+      <p>A learned gate reduces its reliance on the predictive cache after stored values are shifted. It also gives up too much of the gain on clean text. Access to the historical prefix gives the gate little consistent advantage over query-side information alone.</p>
+      <figure>
+        <a href="media/reliability-router.png"><img src="media/reliability-router.png" width="1872" height="702" loading="lazy" alt="The gates recover some loss when clean and shifted data are averaged. The source-aware gate exceeds the allowed loss on three clean corpora."></a>
+        <figcaption>The oracle sees the correct byte and shows how much improvement remains possible with the same two readouts.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/cache_probability_floor/reliability/RESULT.md">Four-corpus results and a verified two-outcome example</a></p>
+    </section>
+
     <section id="tinystories-pretraining">
       <h2>What four small models learned from the same stories</h2>
       <p>A GRU predicted held TinyStories bytes better than widened dot or either KAM arm at this scale. The prefix-swap test shows a strong immediate effect on the GRU, followed by a rapid decline once it reads the original continuation. Replacing the KAM score with a norm-preserving SiLU version barely changed held loss. The two KAM curves nearly overlap.</p>

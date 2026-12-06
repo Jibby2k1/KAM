@@ -241,6 +241,9 @@ On the opened native WikiText and Senate panels, optimizing next-byte utility at
 
 The frozen utility head transfers to **eight new Gutenberg books** and **eight Federal Register issues** at **32,768 bytes per cohort**. It lowers protected byte perplexity from **9.88594 to 9.73927** and **5.86186 to 5.82426**, respectively. Protected NLL gains are **0.01495 [0.01316, 0.01657]** and **0.00644 [0.00548, 0.00731] nats/byte**. The +3 stress edit retains a positive effect on books and reverses it on Federal Register. The all-byte added-loss cap remains 0.15 nats. [Held evaluation and receipts](../../scripts/replay_inputs/cache_probability_floor/utility/transfer/RESULT.md)
 
+A learned fixed-dose reliability gate passes the mixed native/+3 gain criterion on three of four opened text panels and fails clean retention on three. Its equal-mix gains over the calibration-selected fixed blend are **0.00011** on WikiText, **0.00173** on Senate, **0.00490** on books and **0.00179 nats/byte** on Federal Register. Extra historical predictors do not consistently lead the matched query-only control. [Gate, endpoint oracle and Lean](../../scripts/replay_inputs/cache_probability_floor/reliability/RESULT.md)
+
+
 
 
 
