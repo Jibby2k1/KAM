@@ -263,6 +263,8 @@ On the same opened panels, exact output-KL training saves **0.00039** and **0.00
 
 The **complementary geometric and lexical cache** lowers adaptive-lexical perplexity from **15.870 to 15.619** on 65,536 tokens from 512 fresh web hosts and from **11.065 to 10.485** on 65,536 tokens from eight fresh Federal Register issues. On matched 512-item classic subsets, learned dot fusion reaches **46.22%** LAMBADA final-word exact (**7.461** PPL), **40.43%** HellaSwag normalized accuracy, and **57.16%** ARC-Easy normalized accuracy. The corresponding adaptive lexical scores are **45.12%** (**8.172** PPL), **40.56%**, and **57.29%**. [Full metrics and causal ablations](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/complementary_fusion/RESULT.md).
 
+On previously scored FineWeb-Edu, books and Federal Register text, jointly trained wider lexical memory has perplexity of **642.79, 868.82 and 309.64**. Matched dot has **652.16, 874.06 and 320.74**. SiLU and product also trail wider lexical in all three means. Each of the three paired seeds has 1,048,576 supervised targets per arm. Source-and-seed intervals for dot versus wider lexical exclude zero on web and regulatory text and cross zero on books. [Full diagnostics and formal rank example](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/RESULT.md).
+
 
 
 

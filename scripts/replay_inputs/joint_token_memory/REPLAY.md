@@ -1,0 +1,16 @@
+# Recompute the opened diagnostics
+
+The archive includes the hashed checkpoint ledger, 12 training receipts, and 12 exact source-group score receipts. It contains aggregate data and no source documents or weights. HiPerGator GPU jobs 54409337 through 54409340 qualified, fit, sealed and scored the original batch. The checkpoints were selected using validation loss. On all arms and seeds the selected age equals final age, 1,048,576 supervised targets. One training receipt records each CUDA device.
+
+From this directory, with NumPy and Matplotlib installed, run the commands below to aggregate the GPU receipts and reconstruct the two figures. The first command uses an empty writable output directory.
+
+```sh
+mkdir replay
+tar -xzf opened-receipts.tar.gz -C replay
+python summarize_joint.py replay replay/opened-summary.json
+cmp replay/opened-summary.json opened-summary.json
+python plots/plot_opened.py replay/opened-summary.json replay/joint-opened.png
+python plots/plot_rank.py replay/soft-mass-hard-rank.png
+```
+
+The fit and scorer record how the archived receipts were produced. They use the tokenizer, bank, source tapes, and shared decoder of the earlier [subword source study](../subword_source_geometry/RESULT.md). The replay above uses compact receipts and does not rerun GPU training. To check the proofs in an environment with Lean and Mathlib 4.23.0, run the three Lean files with `-DwarningAsError=true`. Their `.audit` files record the standard axiom sets.
