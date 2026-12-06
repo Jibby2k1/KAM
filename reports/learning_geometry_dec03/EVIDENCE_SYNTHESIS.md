@@ -47,3 +47,12 @@ At rank eight, directly approximating query–key scores preserves about 54% of 
 ### Held technical documentation
 
 Correct address supervision clears the registered likelihood and eligible retrieval criteria over both matched controls across both Rust/Go sources and widths. In all four panels, the incremental geometric read over dot has a positive paired document-and-seed interval when run after the lexical read. The FineWeb-Edu result left that incremental contrast unresolved. The evidence extends the supervision result to two technical text publishers with small from-scratch decoders. The Go test has only 98 exact version-novel prefixes and the experiment does not measure coding task accuracy. [Matched technical results](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/manuals/RESULT.md).
+
+
+### Classic capability after 12.58M training targets
+
+The broader held likelihood and eligible-retrieval improvements do not produce consistent task accuracy gains across widths. Wider LAMBADA exact improves over dot in an individual paired interval and remains unresolved against shifted labels. Both scoring rules for ARC-Easy and HellaSwag leave the dot contrast unresolved across widths. [Matched capability checks](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/classic/RESULT.md).
+
+### Score differences and exact addresses
+
+About 97.5% of rank-eight key PCA error is a common score offset at the final correct-label checkpoint. A fit to candidate-centered moments reduces ranking-relevant squared error by 3.72% and 5.64% over the original moment fit. Slot retention rises by 0.62 and 0.99 points, while eligible token recovery remains unresolved. Both widths miss the registered advancement criteria. Lean verifies precisely which offset does not affect pairwise rank. [Geometry replay and proof](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/score-dimensions/row-centered/RESULT.md).
