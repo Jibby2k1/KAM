@@ -31,3 +31,13 @@ The original locked item IDs were re-encoded with the verified SmolLM2 tokenizer
 These scores establish the untouched base reference for later paired comparisons. The learned receiver has yet to be evaluated on these tasks. The model is the pinned [SmolLM2-1.7B Apache-2.0 base](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B/tree/effd688a12921b4cc83e3312b6feb579f70f9c71).
 
 [Archived diagnosis](archival-diagnostic.json) · [Dose grid](archival-doses.json) · [Classic counts and source audit](classic-baseline.json)
+
+## Why a helpful logit direction can overshoot
+
+Let $p_i$ be the original probability of token $i$, $y$ the observed target, and $d_i$ the change in logit for token $i$. After adding the logit shift at scale $t$, the target gets probability $p_y e^{t d_y}/Z(t)$, where $Z(t)=\sum_i p_i e^{t d_i}$. Its negative log loss therefore changes by $\log Z(t)-t d_y$.
+
+Write $\mu=\sum_i p_i d_i$. The same change is the sum of the first-order term $t(\mu-d_y)$ and the remainder $\log\sum_i p_i e^{t(d_i-\mu)}$. The remainder is nonnegative by convexity of the exponential. It is also the KL divergence from the original distribution to the shifted distribution. Adding one common offset to every logit gives zero loss change. Lean checks the exact additive split, nonnegativity and constant-offset case.
+
+For three tokens with original probabilities $(0.50,0.30,0.20)$, take the middle token as the target and the logit direction $(0,2,4)$. The first-order term is $-0.60t$. The loss is minimized at $t=\log(2.5)/4 \approx 0.229$, dropping by about $0.070$ nats. At $t=1$, the first-order term is $-0.600$ and the remainder is $+1.213$, yielding a rise of $0.613$ nats. The third token grows quickly enough to overtake the target.
+
+[Lean theorem](AdapterLogitCurvature.lean) · [Compiler and axiom audit](AdapterLogitCurvature.audit) · [Worked plot source](plot_adapter_curvature_example.py)

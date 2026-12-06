@@ -908,6 +908,12 @@
         <a href="media/stronger-receiver-calibration.png"><img src="media/stronger-receiver-calibration.png" width="1786" height="708" loading="lazy" alt="The factorized receiver shows a small gain over untouched short context and a loss against the matched mixture. Both membership and conditional token prediction contribute to the loss."></a>
         <figcaption>The loss difference splits into shortlist membership and conditional token prediction. This is an archived calibration and uses a frozen backbone and selector. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md">Perplexity and classic baseline scores</a>.</figcaption>
       </figure>
+      <h3 id="adapter-logit-overshoot">How can a helpful direction raise loss?</h3>
+      <p>In this three-token example a small update raises the correct token’s probability. A larger step gives a competing token enough probability to dominate. The loss falls by 0.070 nats near the best scale, then rises by 0.613 nats at the full update.</p>
+      <figure>
+        <a href="media/adapter-logit-overshoot.png"><img src="media/adapter-logit-overshoot.png" width="1627" height="720" loading="lazy" alt="The first-order contribution falls with step size while curvature rises. The actual loss initially falls and then rises above its starting value."></a>
+        <figcaption>The signed first-order term and the nonnegative log-partition remainder add to the exact loss change. This is a worked example. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/stronger-factorized-receiver/RESULT.md#why-a-helpful-logit-direction-can-overshoot">Derivation and Lean proof</a>.</figcaption>
+      </figure>
       <h3 id="capacity-source-read">Why does the geometric read help more on technical text?</h3>
       <p>The advantage on Rust and Go remains after comparing the same mix of lexical hits, available past occurrences, and decoder probability bands. Most of the difference comes from the geometric branch giving the correct token more probability relative to the lexical branch. The gate’s weight explains a smaller share.</p>
       <figure>
