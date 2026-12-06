@@ -26,3 +26,15 @@ python plots/export_directions.py angular-replay angular-replay/view.json
 ```
 
 The left panels compare all four matched architectures. The point clouds and viewer compare the primary pair of wider lexical and dot checkpoints. The CPU capture compares the raw geometry against the original GPU summary before analyzing normalized directions. The separately archived AngularScoreGeometry proof checks the interpretation of the concentration and common-direction statistics.
+
+Recompute the fresh-source scorecard and the separate opened intervention from their aggregate receipts. Source capture, training and fresh scoring completed in HPG 54409823, 54409644 and 54409897. The final three-seed selector ablation completed in 54411999. Its first submission 54411783 stopped before writing results on a float32 additivity tolerance. The completed runs use float64 score arithmetic and report BF16 parity separately.
+
+```sh
+mkdir transfer-replay
+tar -xzf transfer-receipts.tar.gz -C transfer-replay
+python transfer/summarize.py transfer-replay transfer-replay/held.json
+cmp transfer-replay/held.json transfer-summary.json
+python summarize_shared.py transfer-replay/geometry/common transfer-replay/common.json
+cmp transfer-replay/common.json common-direction-summary.json
+python plots/plot_confirmation.py transfer-replay/held.json transfer-replay/common.json transfer-replay/confirmation.png
+```

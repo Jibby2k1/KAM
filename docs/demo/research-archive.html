@@ -711,6 +711,13 @@
         <a href="media/joint-token-memory-opened.png"><img src="media/joint-token-memory-opened.png" width="1980" height="742" loading="lazy" alt="Dot provides slightly more novel hits, while wider lexical has higher total coverage and lower mean loss in three text domains."></a>
         <figcaption>The right panel uses paired 95% source-and-seed intervals. Positive values favor dot retrieval.</figcaption>
       </figure>
+      <h3 id="joint-token-memory-fresh">What transfers to new books and regulatory issues</h3>
+      <p>The four memory models predict fresh text better than two dense models trained on the same number of targets. The wider lexical model has lower perplexity than dot on new regulatory issues. The book comparison between those two memories is unresolved.</p>
+      <figure>
+        <a href="media/fresh-likelihood-directions.png"><img src="media/fresh-likelihood-directions.png" width="2555" height="796" loading="lazy" alt="Fresh perplexity compares all six systems. A separate intervention shows a small gain in recovering correct tokens after removing the shared query direction."></a>
+        <figcaption>The center intervals resample sources and paired seeds. The right panel uses a previously scored web sample and changes only the addresses selected by the frozen model. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/transfer/RESULT.md">Read the scores, thresholds and causal controls</a>.</figcaption>
+      </figure>
+      <p>On that web sample, the portion of the query that differs from the average recovers more correct tokens than the full dot score or a same-size random removal. Its effect on fresh likelihood is an open question.</p>
       <h3 id="unit-direction-trajectories">How queries and keys move during learning</h3>
       <p>Each point is a query or a key from an actual text position. We give each vector length one, then view it in two directions chosen from the final checkpoint. The same axes stay fixed across checkpoints for each displayed model and fit.</p>
       <figure>

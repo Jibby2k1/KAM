@@ -265,6 +265,8 @@ The **complementary geometric and lexical cache** lowers adaptive-lexical perple
 
 On previously scored FineWeb-Edu, books and Federal Register text, jointly trained wider lexical memory has perplexity of **642.79, 868.82 and 309.64**. Matched dot has **652.16, 874.06 and 320.74**. SiLU and product also trail wider lexical in all three means. Each of the three paired seeds has 1,048,576 supervised targets per arm. Source-and-seed intervals for dot versus wider lexical exclude zero on web and regulatory text and cross zero on books. [Full diagnostics and formal rank example](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/RESULT.md).
 
+On **65,536 fresh book targets** and **65,536 fresh Federal Register targets**, the source-disjoint comparison gives wider lexical perplexity of **757.52 and 361.57**, dot **759.50 and 371.51**, SiLU **757.30 and 372.89**, product **757.05 and 371.93**, matched dense 256 **1,128.52 and 1,833.09**, and dense 1,023 **1,119.76 and 1,863.09**. The target exposure and initial decoder are matched. Dot beats dense short in both domains but misses the registered margin versus wider lexical in both. [Full fresh-source scorecard, source groups and interventions](https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/joint_token_memory/transfer/RESULT.md).
+
 
 
 
