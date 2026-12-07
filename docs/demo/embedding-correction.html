@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a small embedding correction learns</title>
+<style>
+body{max-width:900px;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#23384e;background:#f5f7fa}
+h1{line-height:1.15}figure{margin:1.5rem 0}img{width:100%;height:auto}figcaption{font-size:.92rem}
+code{background:#e8eef3;padding:.1em .2em}
+</style>
+<main>
+<p><a href="results.html">KAM results in plain English</a></p>
+<h1>What a small embedding correction learns</h1>
+<p>A tied language model uses the same table to read and predict tokens. We let the model add a small correction on either side. We trained both placements from scratch with 17,904 extra parameters, the same initial predictions, and the same sequence of training windows. These results cover three paired dot-attention runs using word-boundary BPE. The comparisons on this page use development text.</p>
+<h2>Early influence and later learning</h2>
+<figure><img src="rank-eight-development-trajectories.svg" alt="Plot showing lower final development loss and greater final ablation cost for the input placement, with both corrections mostly concentrated in one direction."><figcaption>Loss compares the models as trained. Ablation cost measures how much each trained model relies on the correction it learned.</figcaption></figure>
+<p>The output correction receives a much larger initial gradient. AdamW makes the first updates nearly equal in norm, and the output placement still changes the logits more at first. By update 256, the input placement has lower development loss in all three seeds. It recovers 68–77% of the benefit of fully untying the tables with 4.6% as many added parameters.</p>
+<h2>One direction, two factors</h2>
+<p>Write the leading part of the correction as <code>c × v</code> for each token. The number <code>c</code> depends on the token, and <code>v</code> is a shared direction in the decoder. For example, coefficients of 2 and −1 add twice the direction to one token and subtract it once from another. In a direct output correction, the score gap between those two tokens changes by three times the hidden activation along that direction.</p>
+<p>Keeping the trained input correction’s leading direction alone changed loss by at most 0.000019 bits per byte. Removing just that direction cost 0.136–0.218 bits per byte. This is a measurement on trained rank-eight models. Learning the same direction from the start with rank one is a separate test.</p>
+<h2>The same token pattern works in different models</h2>
+<figure><img src="rank-eight-token-transplant.svg" alt="Swapping the token coefficients between seeds preserves almost all native gain, while shuffled controls preserve much less."><figcaption>Each recipient keeps its own hidden direction and weights. Shuffles preserve the donor coefficients within token-length and frequency groups.</figcaption></figure>
+<p>Across six directed swaps, a donor coefficient pattern restores 95.5–98.2% of the native benefit on 48 development hosts. The shuffled patterns restore far less. The learned pattern mainly helps with nearby tokens. Replaying uncorrected feed-forward outputs removes nearly all of the gain, while replaying uncorrected attention outputs leaves 35–53%.</p>
+<p>These interventions identify a shared mechanism for local lexical prediction in this setting. The held placement and transplant results are pending.</p>
+<p><a href="words-and-positions.html">See how we separate words from positions</a>.</p>
+</main>
+</html>
