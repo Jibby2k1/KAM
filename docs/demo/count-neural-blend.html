@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>What the neural decoder adds to counts</title>
+<style>body{max-width:820px;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#23384e;background:#f5f7fa}
+h1{line-height:1.15}table{border-collapse:collapse;width:100%;background:white;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .7rem;text-align:right;border-bottom:1px solid #d1dce7}th:first-child{text-align:left}.scroll{overflow:auto}</style>
+<main><p><a href="results.html">KAM results in plain English</a></p>
+<h1>What the neural decoder adds to counts</h1>
+<p>A fixed blend gives 75% weight to a word-boundary count model and 25% to a small neural decoder. The blend improves on the token count model on both held sources. Dot and radial attention show comparable gains.</p>
+<h2>Prediction loss</h2>
+<p>Lower bits per byte is better. The predictors used the same ordered training windows in each of three paired seeds. We evaluated one window from each of 48 web hosts and 48 Congressional Research Service reports.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Predictor</th><th scope="col">Web hosts</th><th scope="col">CRS reports</th></tr></thead><tbody><tr><th scope="row">Two-token count</th><td>2.527</td><td>3.028</td></tr><tr><th scope="row">Seven-byte count</th><td>2.418</td><td>2.955</td></tr><tr><th scope="row">Dot decoder</th><td>3.092</td><td>3.610</td></tr><tr><th scope="row">Radial decoder</th><td>3.102</td><td>3.621</td></tr><tr><th scope="row">Count + dot</th><td>2.454</td><td>2.919</td></tr><tr><th scope="row">Count + radial</th><td>2.455</td><td>2.915</td></tr></tbody></table></div>
+<h2>Paired differences</h2>
+<p>Positive values favor the named blend. Intervals use shared resampling over training seeds and source groups. The 25% neural weight was frozen from a separate development evaluation.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Difference in bits per byte</th><th scope="col">Web hosts</th><th scope="col">CRS reports</th></tr></thead><tbody><tr><th scope="row">Dot blend vs. token count</th><td>+0.073 [+0.051, +0.098]</td><td>+0.109 [+0.070, +0.162]</td></tr><tr><th scope="row">Radial blend vs. token count</th><td>+0.072 [+0.050, +0.097]</td><td>+0.113 [+0.071, +0.173]</td></tr><tr><th scope="row">Dot blend vs. seven-byte count</th><td>-0.037 [-0.075, +0.005]</td><td>+0.036 [-0.033, +0.140]</td></tr><tr><th scope="row">Radial blend vs. seven-byte count</th><td>-0.038 [-0.076, +0.004]</td><td>+0.040 [-0.032, +0.144]</td></tr><tr><th scope="row">Radial blend vs. dot blend</th><td>-0.001 [-0.002, +0.001]</td><td>+0.004 [-0.002, +0.015]</td></tr></tbody></table></div>
+<p>The blend clears the prespecified 0.01-bit improvement over token counts on both sources. Gains over the stronger seven-byte count reference are unresolved on the report panel and the web estimate favors raw counts. Differences between dot and radial blends are unresolved on both panels. The finding concerns next-token prediction at this small training budget.</p></main></html>
