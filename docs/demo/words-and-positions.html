@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words and positions in early language learning</title>
+<style>body{max-width:840px;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#23384e;background:#f5f7fa}h1{line-height:1.15}figure{margin:1.5rem 0}img{width:100%;height:auto}figcaption{font-size:.92rem}</style>
+<main><p><a href="results.html">KAM results in plain English</a></p>
+<h1>Words and positions in early language learning</h1>
+<p>Deleting older context changes two things at once. The model loses the words and the slots those words occupied. To tell them apart, we kept the slots visible at their original positions and set their token embeddings to zero. The recent history and the scored text stayed fixed.</p>
+<figure><img src="prefix-controls-held.svg" alt="Cropping older positions increases mean loss, while blank slots at the original positions keep loss close to intact. The estimates and paired intervals are shown separately for dot and radial in each source."><figcaption>Higher loss means worse prediction. The paired intervals resample source groups and training seeds.</figcaption></figure>
+<h2>What the models learned to use</h2>
+<p>For both word-boundary dot models, blank positions recovered the crop penalty on held web text and Congressional Research Service reports. The radial models missed the prespecified two-source crop threshold. For both attention rules with separate input and output tables, collapsing the old slots to one repeated position made prediction worse on both sources.</p>
+<p>Clearing every input token embedding cost 0.36–0.70 bits per byte across the word-boundary model and source means. Most of that came from removing token identities already seen within the scored passage. Removing only the older supplied words cost at most 0.011 bits per byte. Clearing every input token embedding moved each original byte-stream model mean by less than 0.001 bits per byte at this training budget.</p>
+<p>The experiment reused the 24 final checkpoints from a factorial with two 2,048-token BPE tokenizers, shared or separate input and output tables, dot or radial attention, and three paired seeds. The models trained on approximately 524,000 target bytes per seed. Each held source contributes one window per group across 24 independent groups.</p>
+<p><a href="position-scale-learning.html">See what changes when positional scale is reduced during training</a>.</p>
+</main></html>
