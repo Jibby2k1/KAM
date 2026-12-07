@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 374" role="img" aria-labelledby="title description">
+<title id="title">Query-only, value-only, and full-input training</title>
+<desc id="description">Three checkpoint ages at matched byte exposure. Lines show development loss savings compared with each seed’s independently trained tied model.</desc>
+<rect width="820" height="374" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#172b3a">
+<text x="26" y="34" font-size="22" font-weight="bold">When does each correction begin to help?</text>
+<text x="26" y="58" font-size="13">Positive values save bits per byte against the matched tied model.</text>
+<text x="89" y="90" font-size="15" font-weight="bold">Seed 1102</text>
+<path d="M89 251.18 h270" stroke="#9fb3c3"/>
+<text x="81" y="255.18" font-size="11" text-anchor="end">0.000</text>
+<path d="M89 223.14 h270" stroke="#9fb3c3"/>
+<text x="81" y="227.14" font-size="11" text-anchor="end">0.005</text>
+<path d="M89 195.11 h270" stroke="#9fb3c3" stroke-dasharray="5 5"/>
+<text x="81" y="199.11" font-size="11" text-anchor="end">0.010</text>
+<path d="M89 167.07 h270" stroke="#9fb3c3"/>
+<text x="81" y="171.07" font-size="11" text-anchor="end">0.015</text>
+<path d="M89 139.04 h270" stroke="#9fb3c3"/>
+<text x="81" y="143.04" font-size="11" text-anchor="end">0.020</text>
+<text x="89.0" y="292" font-size="12" text-anchor="middle">128</text>
+<text x="179.0" y="292" font-size="12" text-anchor="middle">256</text>
+<text x="359.0" y="292" font-size="12" text-anchor="middle">512</text>
+<polyline points="89.00,251.17 179.00,249.98 359.00,129.52" stroke="#215a9b" stroke-width="3" fill="none"/>
+<circle cx="89.00" cy="251.17" r="4" fill="#215a9b"><title>Queries only, update 128, +0.000002 bits per byte</title></circle>
+<circle cx="179.00" cy="249.98" r="4" fill="#215a9b"><title>Queries only, update 256, +0.000215 bits per byte</title></circle>
+<circle cx="359.00" cy="129.52" r="4" fill="#215a9b"><title>Queries only, update 512, +0.021697 bits per byte</title></circle>
+<polyline points="89.00,251.18 179.00,250.97 359.00,248.00" stroke="#ae3d2f" stroke-width="3" fill="none"/>
+<circle cx="89.00" cy="251.18" r="4" fill="#ae3d2f"><title>Values only, update 128, +0.000000 bits per byte</title></circle>
+<circle cx="179.00" cy="250.97" r="4" fill="#ae3d2f"><title>Values only, update 256, +0.000037 bits per byte</title></circle>
+<circle cx="359.00" cy="248.00" r="4" fill="#ae3d2f"><title>Values only, update 512, +0.000567 bits per byte</title></circle>
+<polyline points="89.00,251.15 179.00,249.60 359.00,158.66" stroke="#13745e" stroke-width="3" fill="none"/>
+<circle cx="89.00" cy="251.15" r="4" fill="#13745e"><title>Full input, update 128, +0.000005 bits per byte</title></circle>
+<circle cx="179.00" cy="249.60" r="4" fill="#13745e"><title>Full input, update 256, +0.000282 bits per byte</title></circle>
+<circle cx="359.00" cy="158.66" r="4" fill="#13745e"><title>Full input, update 512, +0.016501 bits per byte</title></circle>
+<text x="469" y="90" font-size="15" font-weight="bold">Seed 1103</text>
+<path d="M469 251.18 h270" stroke="#9fb3c3"/>
+<text x="461" y="255.18" font-size="11" text-anchor="end">0.000</text>
+<path d="M469 223.14 h270" stroke="#9fb3c3"/>
+<text x="461" y="227.14" font-size="11" text-anchor="end">0.005</text>
+<path d="M469 195.11 h270" stroke="#9fb3c3" stroke-dasharray="5 5"/>
+<text x="461" y="199.11" font-size="11" text-anchor="end">0.010</text>
+<path d="M469 167.07 h270" stroke="#9fb3c3"/>
+<text x="461" y="171.07" font-size="11" text-anchor="end">0.015</text>
+<path d="M469 139.04 h270" stroke="#9fb3c3"/>
+<text x="461" y="143.04" font-size="11" text-anchor="end">0.020</text>
+<text x="469.0" y="292" font-size="12" text-anchor="middle">128</text>
+<text x="559.0" y="292" font-size="12" text-anchor="middle">256</text>
+<text x="739.0" y="292" font-size="12" text-anchor="middle">512</text>
+<polyline points="469.00,251.16 559.00,239.49 739.00,210.10" stroke="#215a9b" stroke-width="3" fill="none"/>
+<circle cx="469.00" cy="251.16" r="4" fill="#215a9b"><title>Queries only, update 128, +0.000003 bits per byte</title></circle>
+<circle cx="559.00" cy="239.49" r="4" fill="#215a9b"><title>Queries only, update 256, +0.002084 bits per byte</title></circle>
+<circle cx="739.00" cy="210.10" r="4" fill="#215a9b"><title>Queries only, update 512, +0.007327 bits per byte</title></circle>
+<polyline points="469.00,251.18 559.00,251.22 739.00,260.49" stroke="#ae3d2f" stroke-width="3" fill="none"/>
+<circle cx="469.00" cy="251.18" r="4" fill="#ae3d2f"><title>Values only, update 128, +0.000001 bits per byte</title></circle>
+<circle cx="559.00" cy="251.22" r="4" fill="#ae3d2f"><title>Values only, update 256, -0.000008 bits per byte</title></circle>
+<circle cx="739.00" cy="260.49" r="4" fill="#ae3d2f"><title>Values only, update 512, -0.001661 bits per byte</title></circle>
+<polyline points="469.00,251.15 559.00,247.12 739.00,230.77" stroke="#13745e" stroke-width="3" fill="none"/>
+<circle cx="469.00" cy="251.15" r="4" fill="#13745e"><title>Full input, update 128, +0.000005 bits per byte</title></circle>
+<circle cx="559.00" cy="247.12" r="4" fill="#13745e"><title>Full input, update 256, +0.000723 bits per byte</title></circle>
+<circle cx="739.00" cy="230.77" r="4" fill="#13745e"><title>Full input, update 512, +0.003640 bits per byte</title></circle>
+<text x="24" y="195" transform="rotate(-90 24 195)" text-anchor="middle" font-size="12">Bits per byte saved</text>
+<text x="410" y="318" text-anchor="middle" font-size="13">Optimizer updates</text>
+<path d="M161 347 h22" stroke="#215a9b" stroke-width="3"/><text x="190" y="352" font-size="13">Queries only</text>
+<path d="M326 347 h22" stroke="#ae3d2f" stroke-width="3"/><text x="355" y="352" font-size="13">Values only</text>
+<path d="M491 347 h22" stroke="#13745e" stroke-width="3"/><text x="520" y="352" font-size="13">Full input</text>
+</g></svg>
