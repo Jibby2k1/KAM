@@ -7,6 +7,10 @@
 body{max-width:900px;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#23384e;background:#f5f7fa}
 h1{line-height:1.15}figure{margin:1.5rem 0}img{width:100%;height:auto}figcaption{font-size:.92rem}
 code{background:#e8eef3;padding:.1em .2em}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0}
+caption{text-align:left;margin-bottom:.5rem;font-size:.92rem}
+th,td{padding:.4rem .6rem;border-bottom:1px solid #c7d3df;text-align:right}
+th:first-child{text-align:left}
 </style>
 <main>
 <p><a href="results.html">KAM results in plain English</a></p>
@@ -33,6 +37,20 @@ code{background:#e8eef3;padding:.1em .2em}
 <figure><img src="byte-embedding-host-contributions.svg" alt="The first seed shows broadly positive gains. One large host loss outweighs the second seed’s numerous small gains."><figcaption>On 48 common development hosts, the fitted model relies on its correction in both seeds. The intact model improves by 0.0157 bits per byte in the first seed and loses 0.0113 in the second. Each panel’s bars add up to that seed’s result.</figcaption></figure>
 <p>Replacing the trained correction with its strongest direction preserves 91.6% and 97.0% of top choices on these 3,889 target tokens. Loss rises by 0.00209 and 0.00009 bits per byte. This measures compression of existing checkpoints.</p>
 <p>The top choice must survive if its gap over the runner-up is larger than the range of logit changes across the vocabulary. For example, a gap of 0.4 survives when the largest possible reduction of any pairwise gap is 0.3. This check certifies 48.8% and 58.4% of targets in the two seeds. The <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/TruncationMargin.lean">Lean proof</a> gives the sharp worst-case bound for real-valued logits.</p>
+<h2>Which part of the first attention read uses the correction?</h2>
+<p>We trained controls at standard and weak positional amplitude for the same 512 updates. The weak scale increased the benefit of the embedding correction by 0.01646 and 0.00355 bits per byte across the two seeds. The second seed missed the 0.01 threshold. Both weak-scale models nevertheless relied on their fitted corrections when we removed them.</p>
+<p>We replayed the first attention block with the original residual stream and selectively restored the effect of the embedding correction to its queries, keys or values. Queries determine how the current token chooses among earlier tokens. Keys describe the tokens available for that choice. Values carry the information returned by the read.</p>
+<table>
+<caption>Loss saved by restoring each path in the frozen weak-position checkpoints on 48 development hosts. Values are in bits per byte.</caption>
+<thead><tr><th scope="col">Restored path</th><th scope="col">Seed 1102</th><th scope="col">Seed 1103</th></tr></thead>
+<tbody>
+<tr><th scope="row">First attention read</th><td>0.01983</td><td>0.02429</td></tr>
+<tr><th scope="row">Queries only</th><td>0.01937</td><td>0.02367</td></tr>
+<tr><th scope="row">Keys only</th><td>−0.00000</td><td>−0.00006</td></tr>
+<tr><th scope="row">Values only</th><td>0.00057</td><td>0.00058</td></tr>
+</tbody>
+</table>
+<p>Restoring just queries recovered about 97% of the attention-only gain in both seeds. Their weight changes reached far tokens, but the direction of net far attention movement differed across seeds. These fitted effects establish how the correction acts in the two dot-attention models. The independent comparison gives mixed evidence of predictive improvement.</p>
 <h2>Does the correction help with distant evidence?</h2>
 <p>We tested 53 development hosts where the correct next word had a unique earlier occurrence 48–256 bytes back. Replacing that occurrence with a different word had nearly the same effect as making the same replacement at a nearby control position. The upper confidence bound on extra cue-specific use from the input correction was below 0.0002 nats per target for both attention rules. The models also missed the competence screen for these selected choices.</p>
 <p>The verified mechanism here concerns local lexical prediction. The held placement and transplant results are pending.</p>
