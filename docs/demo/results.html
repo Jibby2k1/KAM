@@ -1064,6 +1064,14 @@
       <p>The two answer states move a long way in the model’s space. Even a weak alignment with the direction between the correct letter and a foil can raise their score gap. The average cosine is <strong>0.063</strong> for space-prefixed letters, enough to raise the mean gold–foil margin by about <strong>10.3 logit units</strong> at the observed displacement. <a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/census_tract_population_source/ohio_engineering/numerical_response/readout_geometry/RESULT.md#why-a-small-direction-cosine-can-still-move-the-answer">Worked relationship and measurements</a></p>
     </section>
 
+    <section id="answer-format-check" aria-labelledby="answer-format-title">
+      <h2 id="answer-format-title">Can the reader ignore a change to the wrong fact?</h2>
+      <p>On five SQuAD development articles, we changed the year that answers the question and separately changed another year with the same edit size. A family passes when the reader gets the factual and edited answers right and preserves the factual answer under the irrelevant edit.</p>
+      <p>SmolLM2-1.7B-Instruct passed <strong>2 of 5</strong> full passages when choosing letters in both option orders. Under a prompt that asks directly for a year, the reader ranked the correct year above the same alternative in every world for <strong>5 of 5</strong> families. Without the passage it passed <strong>0 of 5</strong>. This compares the likelihood of two specified years under an open prompt. Free-form answer generation uses a different decision.</p>
+      <p>The menu failed mainly on irrelevant edits. In two families, the average gold-minus-alternative margin across both orders pointed to the wrong year. In a third, it pointed to the right year but fell below the size of the order effect. If one order has gold margin 0.9 and the other −0.1, their mean is 0.4 and the order effect is 0.5. Both answers are correct only when the mean exceeds the absolute order effect. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MirroredAnswerMargin.lean">Lean verification</a>.</p>
+      <p>Neither tested filler length cleared the development distance gate under the letter menu. The no-menu result establishes compact competence on these five examples.</p>
+    </section>
+
     <section id="takeaway" aria-labelledby="takeaway-title">
       <h2 id="takeaway-title">What the evidence supports</h2>
       <p>A wider memory can use records outside the model’s local input. On fresh debates and books, it helps both the 128-token predictor and the 512-token predictor. <a href="research-archive.html#distant-local-read">Distant-memory comparison</a></p>
