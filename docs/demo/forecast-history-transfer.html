@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does past forecasting skill transfer?</title>
+<style>
+body{background:#f5f7fa;color:#203040;font:16px/1.55 system-ui,sans-serif;max-width:800px;margin:2rem auto;padding:0 1rem}
+h1{line-height:1.14} .row{display:grid;gap:.25rem;margin:1.1rem 0}.axis{position:relative;height:2rem;background:white;border:1px solid #b9c7d3}
+.zero,.target{position:absolute;height:100%;border-left:2px solid #415466;left:64.7059%}.target{border-left:2px dashed #876331;left:94.1176%}
+.band{position:absolute;top:15px;border-top:3px solid #285b7f}.dot{position:absolute;top:11px;width:10px;height:10px;border-radius:50%;background:#285b7f;transform:translateX(-50%)}
+table{width:100%;border-collapse:collapse;margin:1rem 0}td,th{border-bottom:1px solid #c4cfda;padding:.45rem;text-align:right}th:first-child{text-align:left}
+</style>
+<main>
+<p><a href="research-archive.html#hfc-history-transfer">KAM research archive</a></p>
+<h1>Does past forecasting skill transfer?</h1>
+<p>Each forecasting site gets equal influence. Within a site, the tested rule gives more weight to methods whose earlier forecasts were more accurate. The later competition round has 190 questions grouped into 175 reviewed families.</p>
+<h2>Held gain in log loss</h2>
+<p>Positive is better for reliability weighting. The solid line marks zero and the dashed line marks the required gain of 0.005 nats per question. The bars show simultaneous 95% intervals.</p>
+<div class="row"><strong>Against equal-site weights</strong><div class="axis" role="img" aria-label="Gain -0.00370; simultaneous interval -0.00907 to +0.00047"><span class="zero"></span><span class="target"></span><span class="band" style="left:11.337%;width:56.123%"></span><span class="dot" style="left:42.947%"></span></div><span>-0.00370 [-0.00907, +0.00047]</span></div>
+<div class="row"><strong>Against shuffled histories</strong><div class="axis" role="img" aria-label="Gain -0.00423; simultaneous interval -0.01008 to +0.00029"><span class="zero"></span><span class="target"></span><span class="band" style="left:5.429%;width:60.979%"></span><span class="dot" style="left:39.813%"></span></div><span>-0.00423 [-0.01008, +0.00029]</span></div>
+<h2>Prediction scores</h2>
+<table><thead><tr><th scope="col">Pool</th><th scope="col">Log loss</th><th scope="col">Brier score</th></tr></thead><tbody><tr><th scope="row">Equal method</th><td>0.43281</td><td>0.13834</td></tr><tr><th scope="row">Equal site</th><td>0.43231</td><td>0.13878</td></tr><tr><th scope="row">History weighting</th><td>0.43600</td><td>0.13995</td></tr><tr><th scope="row">Shuffled history</th><td>0.43177</td><td>0.13863</td></tr></tbody></table>
+<p>The rule missed both thresholds. An oracle that knew each outcome could improve log loss by 0.30425 nats using the same forecasts. The archive therefore contains useful differences between methods. Their past results provided little guidance about which forecasts to trust here.</p>
+<p><a href="https://github.com/Jibby2k1/KAM/blob/main/scripts/replay_inputs/hfc_method_reliability/RESULT.md">Methods, scope, and aggregate receipt</a></p>
+</main></html>
