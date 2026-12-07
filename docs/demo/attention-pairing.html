@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes a key and a value a pair?</title>
+<style>
+:root {font-family:system-ui,sans-serif;color:#192937;background:#f5f7fa}
+body {max-width:760px;margin:2rem auto;padding:0 1rem}
+h1 {font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.15}
+p {line-height:1.55}
+canvas {display:block;width:100%;height:auto;background:white;border:1px solid #c4ced8;border-radius:.4rem}
+.controls {display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:1rem 0}
+label {display:grid;padding:.6rem;background:#eaf0f6;border-radius:.3rem}
+input {width:100%;margin:.4rem 0 0}
+output, #readout {font-variant-numeric:tabular-nums}
+#readout {background:white;border:1px solid #c4ced8;padding:.6rem .8rem}
+</style>
+<main>
+<p><a href="results.html">KAM results in plain English</a></p>
+<h1>What makes a key and a value a pair?</h1>
+<p>A query assigns a weight to each key. The value paired with that key determines what the weight brings into the output. Change the weights to see what happens when you move the pairs together or exchange only the values.</p>
+<canvas id="plot" width="760" height="360" role="img" aria-label="Two attention values, a background value, and the original and altered weighted outputs"></canvas>
+<div class="controls">
+<label>Weight before normalization for key A <output id="show-a" for="weight-a"></output><input id="weight-a" type="range" min=".1" max="5" value="4" step=".1"></label>
+<label>Weight before normalization for key B <output id="show-b" for="weight-b"></output><input id="weight-b" type="range" min=".1" max="5" value="1" step=".1"></label>
+<label>Intervention <select id="mode"><option value="pair">Move each key and value together</option><option value="value">Swap only the values</option></select></label>
+</div>
+<p id="readout" aria-live="polite"></p>
+<h2>Derive the change</h2>
+<p>Write the two weights as <var>a</var> and <var>b</var> and their values as <var>u</var> and <var>v</var>. The third slot adds fixed weight <var>c</var> and weighted value <var>w</var>. Before the intervention the read is <code>(w + au + bv) / (c + a + b)</code>.</p>
+<p>A joint swap simply reorders <code>au + bv</code>. A value-only swap gives <code>av + bu</code>, so subtracting the altered read from the original yields <code>(a − b)(u − v) / (c + a + b)</code>. Try making the two weights equal. The value-only swap then has no effect.</p>
+<p>This calculation holds for a fixed query and visible set. In a decoder, moving tokens can also change positions, visibility, and the keys or values computed by earlier layers.</p>
+<p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/AttentionPairPermutation.lean">Lean derivation</a> · <a href="retrieval-boundary.html">See how the radial penalty changes the weights</a></p>
+</main>
+<script>
+const u = [-1.15, .68], v = [1.14, .58], z = [.15, -.9];
+const canvas = document.getElementById("plot");
+const ctx = canvas.getContext("2d");
+const a = document.getElementById("weight-a");
+const b = document.getElementById("weight-b");
+const mode = document.getElementById("mode");
+const x = value => 380 + 202 * value;
+const y = value => 177 - 137 * value;
+
+function readPair(a, b, mode) {
+  const items = [[a, u], [b, v], [1, z]];
+  const edited = mode === "pair" ? [items[1], items[0], items[2]] : [[a, v], [b, u], items[2]];
+  const average = rows => [0, 1].map(i => rows.reduce((s,[weight,value]) => s + weight*value[i], 0)/(1+a+b));
+  return {original: average(items), edited: average(edited)};
+}
+
+function mark([a, b], label, color, radius, below = false) {
+  ctx.beginPath();
+  ctx.arc(x(a), y(b), radius, 0, Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  if (label) ctx.fillText(label, x(a), y(b) + (below ? 25 : -13));
+}
+
+function draw() {
+  const wa = Number(a.value), wb = Number(b.value);
+  document.getElementById("show-a").value = wa.toFixed(1);
+  document.getElementById("show-b").value = wb.toFixed(1);
+  const {original, edited} = readPair(wa, wb, mode.value);
+  const delta = Math.hypot(original[0]-edited[0], original[1]-edited[1]);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = "16px system-ui";
+  ctx.textAlign = "center";
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "#d1dce7";
+  ctx.beginPath();
+  ctx.moveTo(x(u[0]), y(u[1]));
+  ctx.lineTo(x(v[0]), y(v[1]));
+  ctx.lineTo(x(z[0]), y(z[1]));
+  ctx.closePath();
+  ctx.stroke();
+  mark(u, "Value u", "#42607a", 5);
+  mark(v, "Value v", "#42607a", 5);
+  mark(z, "Background value", "#42607a", 5, true);
+  mark(original, delta < 1e-9 ? "Both reads" : "Original read", "#225686", 8);
+  if (delta >= 1e-9) mark(edited, "Altered read", "#a65a35", 8, true);
+  const format = pair => "(" + pair.map(v => v.toFixed(3)).join(", ") + ")";
+  document.getElementById("readout").textContent =
+    "Original read " + format(original) + ". Altered read " + format(edited) +
+    ". Distance between them " + delta.toFixed(3) + ".";
+}
+[a, b, mode].forEach(element => element.addEventListener("input", draw));
+draw();
+</script>
