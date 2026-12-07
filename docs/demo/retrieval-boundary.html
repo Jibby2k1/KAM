@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changes when keys have an energy penalty?</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #192937; background: #f5f7fa; }
+  body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1.15; }
+  p { line-height: 1.55; }
+  canvas { display: block; width: 100%; height: auto; background: white; border: 1px solid #c4ced8; border-radius: .4rem; touch-action: none; }
+  .controls { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); margin: 1rem 0; }
+  label { display: grid; padding: .6rem; background: #eaf0f6; border-radius: .3rem; }
+  input { width: 100%; margin: .4rem 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .93rem; margin: .8rem 0; }
+  .key { display: inline-block; width: 1.6rem; border-top: 3px solid #235580; vertical-align: middle; }
+  .radial { border-color: #843349; border-top-style: dashed; }
+  .region { display: inline-block; width: 1.6rem; height: .75rem; background: #f7dfad; vertical-align: middle; }
+  #readout { font-variant-numeric: tabular-nums; background: white; padding: .55rem .75rem; border: 1px solid #c4ced8; }
+</style>
+<main>
+<p><a href="results.html">KAM results in plain English</a></p>
+<h1>How the radial key penalty changes retrieval</h1>
+<p>Drag query <strong>q</strong> across the plane or move it with the sliders. The shaded strip shows where dot attention and radial attention choose different keys.</p>
+<canvas id="plot" width="760" height="420" role="img" aria-label="Two retrieval keys, a movable query, and parallel dot and radial decision boundaries"></canvas>
+<div class="legend">
+  <span><i class="key"></i> Dot boundary</span>
+  <span><i class="key radial"></i> Radial boundary</span>
+  <span><i class="region"></i> Different winners</span>
+</div>
+<div class="controls">
+  <label>Query x <input id="qx" type="range" min="-1.7" max="1.7" step=".01" value=".2"></label>
+  <label>Query y <input id="qy" type="range" min="-1.1" max="1.1" step=".01" value="0"></label>
+  <label>Metric weight on y <input id="metric" type="range" min=".25" max="3" step=".05" value="1"></label>
+</div>
+<p id="readout" aria-live="polite"></p>
+<p>The dot margin is key B’s score minus key A’s score. The radial margin subtracts B’s excess energy from that gap. For a fixed pair of keys and metric, the penalty shifts the boundary without changing its direction. A positive bandwidth scales both margins equally, so the boundaries stay in place. This diagram uses constructed keys and illustrates the fixed-state identity.</p>
+<p><a href="score-to-output.html">See how often score changes reached the output in TinyStories</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KEY_ENERGY_GEOMETRY.md">Derivation and Lean checks</a></p>
+</main>
+<script>
+const keys = { A: [-.55, .15], B: [.90, .65] };
+const plane = { xmin: -1.7, xmax: 1.7, ymin: -1.1, ymax: 1.1 };
+
+function margins(x, y, weight) {
+  const [ax, ay] = keys.A;
+  const [bx, by] = keys.B;
+  const dot = x * (bx - ax) + weight * y * (by - ay);
+  const energy = (bx * bx - ax * ax + weight * (by * by - ay * ay)) / 2;
+  return { dot, energy, radial: dot - energy };
+}
+
+function winner(gap) {
+  return Math.abs(gap) < 1e-8 ? "tie" : gap > 0 ? "B" : "A";
+}
+
+function mount() {
+  const plot = document.getElementById("plot");
+  const context = plot.getContext("2d");
+  const [qx, qy, metric] = ["qx", "qy", "metric"].map(id => document.getElementById(id));
+  const scaleX = x => (x - plane.xmin) * plot.width / (plane.xmax - plane.xmin);
+  const scaleY = y => (plane.ymax - y) * plot.height / (plane.ymax - plane.ymin);
+
+  function xAt(y, weight, margin) {
+    return (margin - weight * y * (keys.B[1] - keys.A[1])) / (keys.B[0] - keys.A[0]);
+  }
+
+  function line(x0, y0, x1, y1, color, width, dash = []) {
+    context.beginPath();
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.setLineDash(dash);
+    context.moveTo(scaleX(x0), scaleY(y0));
+    context.lineTo(scaleX(x1), scaleY(y1));
+    context.stroke();
+    context.setLineDash([]);
+  }
+
+  function point([x, y], label, color) {
+    context.fillStyle = color;
+    context.beginPath();
+    context.arc(scaleX(x), scaleY(y), 6, 0, Math.PI * 2);
+    context.fill();
+    context.font = "bold 18px system-ui";
+    context.fillText(label, scaleX(x) + (x > 1.4 ? -21 : 11), scaleY(y) + (y > .9 ? 22 : -8));
+  }
+
+  function draw() {
+    const x = Number(qx.value), y = Number(qy.value), weight = Number(metric.value);
+    const { dot, energy, radial } = margins(x, y, weight);
+    context.clearRect(0, 0, plot.width, plot.height);
+    context.beginPath();
+    for (const [index, [height, threshold]] of [
+      [plane.ymin, 0], [plane.ymax, 0], [plane.ymax, energy], [plane.ymin, energy]
+    ].entries()) {
+      const method = index ? "lineTo" : "moveTo";
+      context[method](scaleX(xAt(height, weight, threshold)), scaleY(height));
+    }
+    context.closePath();
+    context.fillStyle = "#f7dfad";
+    context.fill();
+    line(plane.xmin, 0, plane.xmax, 0, "#a3adb7", 1);
+    line(0, plane.ymin, 0, plane.ymax, "#a3adb7", 1);
+    for (const [threshold, color, dash] of [[0, "#235580", []], [energy, "#843349", [9, 6]]]) {
+      line(xAt(plane.ymin, weight, threshold), plane.ymin,
+        xAt(plane.ymax, weight, threshold), plane.ymax, color, 3, dash);
+    }
+    point(keys.A, "A", "#356250");
+    point(keys.B, "B", "#356250");
+    point([x, y], "q", "#192937");
+    document.getElementById("readout").textContent =
+      `Dot margin ${dot.toFixed(3)} → ${winner(dot)} · Excess energy ${energy.toFixed(3)} · Radial margin ${radial.toFixed(3)} → ${winner(radial)}`;
+  }
+
+  function move(event) {
+    const rect = plot.getBoundingClientRect();
+    qx.value = String(plane.xmin + (event.clientX - rect.left) / rect.width * (plane.xmax - plane.xmin));
+    qy.value = String(plane.ymax - (event.clientY - rect.top) / rect.height * (plane.ymax - plane.ymin));
+    draw();
+  }
+  plot.addEventListener("pointerdown", event => { plot.setPointerCapture(event.pointerId); move(event); });
+  plot.addEventListener("pointermove", event => { if (plot.hasPointerCapture(event.pointerId)) move(event); });
+  for (const control of [qx, qy, metric]) control.addEventListener("input", draw);
+  draw();
+}
+if (typeof document !== "undefined") mount();
+</script>
