@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How one learned direction creates a token cycle</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#192937;background:#f5f7fa}
+body{max-width:760px;margin:2rem auto;padding:0 1rem}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.15}
+p{line-height:1.55}
+canvas{display:block;width:100%;height:auto;background:white;border:1px solid #c4ced8;border-radius:.4rem}
+.controls{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:1rem 0}
+label{display:grid;padding:.6rem;background:#eaf0f6;border-radius:.3rem}
+input{width:100%;margin:.35rem 0 0}
+output{font-variant-numeric:tabular-nums}
+#readout{background:white;padding:.6rem .8rem;border:1px solid #c4ced8}
+</style>
+<main>
+<p><a href="results.html">KAM results in plain English</a></p>
+<h1>How one learned direction creates a token cycle</h1>
+<p>Consider a direct readout that scores each possible next token with a dot product. When the input and output share one embedding table, the score from A to B equals the score from B to A. One extra direction in the output table can break that symmetry.</p>
+<canvas id="plane" width="760" height="370" role="img" aria-label="Triangle connecting the factor coordinates of three tokens"></canvas>
+<div class="controls">
+  <label>Input coordinate of A <output id="valueA" for="queryA"></output><input id="queryA" type="range" min="-2" max="2" step=".1" value="-1"></label>
+  <label>Input coordinate of B <output id="valueB" for="queryB"></output><input id="queryB" type="range" min="-2" max="2" step=".1" value="1"></label>
+  <label>Input coordinate of C <output id="valueC" for="queryC"></output><input id="queryC" type="range" min="-2" max="2" step=".1" value="-1"></label>
+</div>
+<p id="readout" aria-live="polite"></p>
+<h2>Why the triangle appears</h2>
+<p>Write the corrected score from <var>i</var> to <var>j</var> as the original symmetric score plus <var>a</var><sub>i</sub><var>b</var><sub>j</sub>. The input contributes one coordinate <var>a</var><sub>i</sub> and the output contributes one coefficient <var>b</var><sub>j</sub>. The example fixes the output coefficients at 0, 1, and 2.</p>
+<p>Sum the three scores along A → B → C → A, then subtract the sum along A → C → B → A. The original symmetric scores cancel edge by edge. The terms left over are the determinant of the two sides of the triangle, which is twice its signed area. Move B onto the line between A and C to make that imbalance zero.</p>
+<p>At the initial slider values and with orthogonal token embeddings, A prefers B to C, B prefers C to A, and C prefers A to B. Those three comparisons make a strict cycle. This example concerns the direct readout. Contextual decoder layers can also produce asymmetric scores.</p>
+<p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RankOneReadout.lean">Worked identities and strict-cycle witness in Lean</a></p>
+</main>
+<script>
+const names = ["A", "B", "C"];
+const outputs = [0, 1, 2];
+const canvas = document.getElementById("plane");
+const context = canvas.getContext("2d");
+const controls = names.map(name => document.getElementById("query" + name));
+const valueLabels = names.map(name => document.getElementById("value" + name));
+const x = value => 380 + 148 * value;
+const y = value => 285 - 105 * value;
+
+function measureCycle(inputs) {
+  const forward = [1, 2, 0];
+  const reverse = [2, 0, 1];
+  const gaps = inputs.map((a, i) => a * (outputs[forward[i]] - outputs[reverse[i]]));
+  return {gaps, imbalance: gaps.reduce((a, b) => a + b, 0),
+          strict: gaps.every(gap => gap > 0) || gaps.every(gap => gap < 0)};
+}
+
+function draw() {
+  const inputs = controls.map(control => Number(control.value));
+  inputs.forEach((value, i) => { valueLabels[i].value = value.toFixed(1); });
+  const {gaps, imbalance, strict} = measureCycle(inputs);
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = "#243b54";
+  context.font = "17px system-ui";
+  context.textAlign = "center";
+  context.fillText("Input coordinate on the extra direction", 380, 353);
+  context.fillText("Output coefficient", 105, 30);
+  context.strokeStyle = "#d6e0e9";
+  for (const coefficient of outputs) {
+    context.beginPath();
+    context.moveTo(x(-2), y(coefficient)); context.lineTo(x(2), y(coefficient)); context.stroke();
+    context.fillText(String(coefficient), 65, y(coefficient) + 5);
+  }
+  for (const tick of [-2, -1, 0, 1, 2]) context.fillText(String(tick), x(tick), 322);
+
+  context.beginPath();
+  inputs.forEach((value,i) => {
+    if (i === 0) context.moveTo(x(value), y(outputs[i]));
+    else context.lineTo(x(value), y(outputs[i]));
+  });
+  context.closePath();
+  context.fillStyle = imbalance < 0 ? "#cfe1ef" : "#f7dfad";
+  context.fill();
+  context.strokeStyle = "#235580";
+  context.lineWidth = 2;
+  context.stroke();
+  inputs.forEach((value,i) => {
+    context.beginPath();
+    context.arc(x(value), y(outputs[i]), 6, 0, Math.PI * 2);
+    context.fillStyle = "#235580";
+    context.fill();
+    context.fillText(names[i], x(value), y(outputs[i]) - 12);
+  });
+  const state = strict ? (imbalance > 0 ? "Strict A → B → C → A cycle." : "Strict A → C → B → A cycle.") : "No strict preference cycle.";
+  document.getElementById("readout").textContent =
+    "Forward preference gaps at A, B and C are " + gaps.map(v => v.toFixed(2)).join(", ") +
+    " logits. The cycle imbalance is " + imbalance.toFixed(2) + " logits. " + state;
+}
+controls.forEach(control => control.addEventListener("input", draw));
+draw();
+</script>
