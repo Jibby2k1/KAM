@@ -2320,3 +2320,7 @@ On **23,040** held web targets across **171** hosts, the full-budget compact stu
 ### Local residual direction for memory choice
 
 On the same **23,040** web targets from **171** hosts, the long-teacher rank-16 direction student gains **+0.00001484 [−0.00000265, +0.00003327] nats/token** over pair attention and **+0.00000329 [−0.00001317, +0.00001927]** over a norm-matched rotation. The layer-specific basis retains **59.17%** of displacement energy on training hosts, **16.64%** on calibration hosts, and **8.37%** on held web hosts. The selector misses its advance criterion. [Matched results, visualization, and Lean witness](KV_LOCAL_DIRECTION.md)
+
+### Causal readout outside the rank-16 displacement basis
+
+On the frozen web and New Zealand report panels, amplified equal-dose BF16 interventions favor the discarded over retained directions by **+0.000521 [0.000321, 0.000740]** and **+0.000361 [0.000166, 0.000543] nats/token**, respectively. At the original dose with an FP32 suffix, the discarded direction recovers **95.9% / 95.2%** of hindsight utility against **14.4% / 25.9%** for retained rank 16. Both comparisons use the observed token to score the local effect. BF16 and FP32 exact endpoint preferences agree on **51.4% / 50.3%** of pairs. [Matched intervention results and numerical controls](KV_CAUSAL_SUBSPACE.md)
