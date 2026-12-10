@@ -1,0 +1,7 @@
+# What a gradient-aligned embedding subspace can learn first
+
+Write an embedding residual as $CD$. Start with $D=0$ so the residual gives exactly the original predictor. If $G$ is the loss gradient with respect to the effective embedding table, the first loss gradient with respect to $D$ is $C^\top G$, and the loss gradient with respect to $C$ is zero. For a direction-only SGD step with $C^\top C=I$, the effective residual change is proportional to the orthogonal projection $CC^\top G$. The pilot uses AdamW for the actual update, so this identity motivates measuring a subspace rather than equating it with the AdamW step.
+
+Stack the calibration gradients from separate hosts into $B=[G_1\;\cdots\;G_m]$, after normalizing each host's gradient by scored bytes. For a rank-$r$ orthogonal projector $P$, the retained squared gradient energy is $\operatorname{tr}(P BB^\top)$. In the eigenbasis of $BB^\top$, this is a weighted sum of eigenvalues, with each weight in $[0,1]$ and the weights summing to $r$. Moving weight to the largest eigenvalues maximizes the sum, attained by projecting onto their eigenvectors. This gives the best calibration projector for this objective. It does not guarantee audit transfer or improved prediction after training.
+
+Lean checks the finite threshold-weight inequality that underlies the trace argument. The first-step and trace identities are analytic. [Lean proof](CalibrationSubspaceEnergy.lean) · [Compiler and axiom audit](CalibrationSubspaceEnergy.audit)
