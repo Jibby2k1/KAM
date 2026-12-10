@@ -2236,3 +2236,5 @@ On the same targets, conditional on the shared set of unseen tokens, intact cont
 ### Latent values at frozen addresses
 
 On **23,680 development targets**, all ordinary-loss latent heads calibrate to zero. The teacher-trained contextual head gains **0.000026 [−0.000111, +0.000191] nats/token** over untouched and **−0.000008 [−0.000041, +0.000018]** against its norm-matched value rotation. Projecting the true residual into the same span gains **0.00939** versus **0.13254** for full context. The transfer screen misses. [Training traces, controlled writes, and Lean log-odds proof](LATENT_VALUE_WRITE.md)
+
+On the opened Canadian and UK report panels, the same locked teacher-supervised write has overall gains of **−0.000051** and **−0.000040 nats/token** versus untouched short context. Its conditional effects versus norm-matched rotated values have intervals spanning zero on both. [Opened-panel replay](LATENT_VALUE_WRITE.md#locked-replays-on-the-opened-reports)

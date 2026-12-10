@@ -75,3 +75,29 @@ can change odds outside copy support, and which token distinctions
 a given write span can never make. [Lean proofs](LatentWriteOdds.lean) · [Compiler and axiom audit](LatentWriteOdds.audit)
 
 [Aggregate diagnostic scores, trajectories, and paired intervals](latent-value-write-aggregate.json)
+
+## Locked replays on the opened reports
+
+The Canadian and UK reports each contribute 8,192 targets.
+For the within-set evaluation, a target must be absent from
+both the intact and same-report substitute prefixes. These
+subsets contain 1,733 Canadian and 1,967 UK targets. The
+replay uses the final development-selected checkpoint and
+strength in each seed, with no source-specific selection.
+
+| Opened panel | Full versus short | Projected teacher versus short | Learned teacher-supervised write versus short |
+| --- | ---: | ---: | ---: |
+| Canada | +0.44177 | +0.04242 | −0.000051 |
+| UK | +0.34452 | +0.03103 | −0.000040 |
+
+The table gives overall gains in nats/token. The conditional
+gain of the learned teacher-supervised write over a norm-matched
+value rotation is **+0.000050 [−0.000040, +0.000219]** on Canada
+and **+0.000017 [−0.000101, +0.000153]** on the UK reports.
+Its comparison with same-report substitute values is also
+unresolved in both. These intervals resample report pairs and
+paired seeds jointly. The native and projected references
+continue to show predictive signal on the same reports.
+
+HiPerGator array **55132049** completed all three replay tasks.
+[Opened-panel scores and paired intervals](latent-value-report-aggregate.json)
