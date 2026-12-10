@@ -142,6 +142,18 @@
       <figure><img loading="lazy" src="address-learning-rank.png" alt="True labels raise top-16 recovery at both ranks. Query and key subspaces move farther apart at rank 16."><figcaption>Four checkpoints from each of three seeds. The top row measures retrieval. The bottom row measures the angle between the two learned subspaces.</figcaption></figure>
     </section>
 
+    <section id="frozen-receiver-crossover" aria-labelledby="frozen-receiver-title">
+      <h2 id="frozen-receiver-title">Can the model use the records it finds?</h2>
+      <p>We froze the addresses and tested two decisions separately. One estimates whether the answer is in the retrieved set. The other chooses among the retrieved tokens. The prediction gains stayed small, and they did not survive the matched value control. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FROZEN_RECEIVER_CROSSOVER.md">Receiver comparison and Lean proofs</a></p>
+      <figure><img loading="lazy" src="frozen-receiver-crossover.png" alt="The small validation gain comes mainly from estimating whether the target is inside the shortlist. The rotated values compare similarly."><figcaption>The receiver sees the same record addresses in both value-assignment views.</figcaption></figure>
+    </section>
+
+    <section id="native-context-support" aria-labelledby="native-context-support-title">
+      <h2 id="native-context-support-title">Can older text help without repeating the next token?</h2>
+      <p>Full context improves some predictions even when the next token is absent from the older prefix. On these targets, an equal-length prefix from the same report does about as well. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NATIVE_CONTEXT_SUPPORT.md">Stratified perplexity and controls</a></p>
+      <figure><img loading="lazy" src="native-context-support.png" alt="The full model improves against short context when a token is absent, and the same-report comparison is unresolved."><figcaption>Right-panel intervals keep reports paired with their fixed donor reports.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

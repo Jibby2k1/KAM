@@ -2218,3 +2218,11 @@ On **49,152 archived validation targets**, the bank contains a matching token **
 ### Address supervision at two matched-exposure ranks
 
 On **23,680 validation targets from 160 hosts**, true address labels improve rank-64 radial top-16 coverage by **2.40 [1.22, 3.86] points** over next-token training and **3.34 [2.18, 4.69]** over shifted address labels. Selected-dose gains are **0.000037** and **0.000003 nats/token**, respectively, with intervals spanning zero. Both ranks and geometries miss the prespecified transfer screen. [Learning trajectories, held development cells, and Lean bound](ADDRESS_LEARNING_RANK.md)
+
+### Receiver crossover with frozen addresses
+
+On **23,680 validation targets from 160 hosts**, the 18-parameter factorized receiver with true-address inputs gains **0.000029 [−0.000393, +0.000515] nats/token** over untouched, **−0.000028 [−0.000159, +0.000089]** versus matched coupled, and **−0.000057 [−0.000526, +0.000484]** versus the shared-forward value rotation. The transfer screen misses. [Loss decomposition, learning curves, and Lean normalization proof](FROZEN_RECEIVER_CROSSOVER.md)
+
+### Native context outside literal token support
+
+On **2,193 Canadian audit targets** absent from the intact older prefix, full context gains **0.09796 [0.06274, 0.13866] nats/token** against short context and **−0.04984 [−0.11310, 0.01671]** against an equal-length same-report swap. Absent targets account for **5.94%** of the total full-context loss gain on the opened Canadian panel and **15.74%** on the opened web panel. [Stratified perplexity, matched substitutions, and plot](NATIVE_CONTEXT_SUPPORT.md)
