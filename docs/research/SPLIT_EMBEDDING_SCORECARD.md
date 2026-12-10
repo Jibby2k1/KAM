@@ -53,3 +53,7 @@ Results are in bits per raw byte. Positive gains favor split over the control an
 | split_gain_over_tied | +0.01547 | [+0.00879, +0.02309] |
 
 [Aggregate results for both checkpoints and all frozen removals](SPLIT_EMBEDDING_OPENED.json)
+
+## Joint removal
+
+A secondary analysis on the same opened groups compares the penalty from removing both corrections with the sum of the two individual removal penalties. The joint penalty exceeds that sum on all four sources at both checkpoints. The estimates range from 0.0019–0.0033 bits per byte at step 256 and 0.0195–0.0261 at step 2,048. All eight simultaneous intervals exclude zero. This measures nonadditivity within the trained split model. The gain over a separately trained one-sided model remains unresolved. [Paired joint-removal analysis](SPLIT_EMBEDDING_REMOVAL_INTERACTION.json)
