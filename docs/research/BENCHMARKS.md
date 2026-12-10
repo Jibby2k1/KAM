@@ -2298,3 +2298,7 @@ Persistent attention improves ordinary loss versus FIFO by **0.00796 / 0.02817 n
 ### Learning retention preference from matched record swaps
 
 On **360** audit pairs from **171** disjoint web hosts, the attention-trained head predicts attention preference at **75.3%** balanced accuracy and token-loss preference at **50.7%**. Utility training reaches **51.7%** balanced accuracy and misses the paired loss gate. Across the same suffix halves, signs agree **81.4%** for attention and **48.3%** for token-loss utility. [Matched learning curves, intervention scope and Lean proofs](KV_RETENTION_LEARNING.md)
+
+### Query-conditional retention utility
+
+On **46,080** FP32 token-pair outcomes across **171** audit hosts, a matched head given the scored query has **+0.000011 [−0.000062, +0.000083] nats/token** against the admission-query head and misses the gate. The same fixed counterfactuals give **0.00614** of per-token oracle headroom versus **0.000734** if the oracle must use the same record throughout each suffix. [Training curves, oracle scope and readout decomposition](KV_QUERY_UTILITY.md)

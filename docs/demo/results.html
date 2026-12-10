@@ -257,6 +257,12 @@
       <figure><img loading="lazy" src="kv-retention-horizon.png" alt="Attention preferences usually agree between suffix halves; loss preferences are scattered across all four quadrants."><figcaption>Each point shows the same swap evaluated on the first and last 64 targets.</figcaption></figure>
     </section>
 
+    <section id="kv-query-utility" aria-labelledby="kv-query-utility-title">
+      <h2 id="kv-query-utility-title">Does seeing the query identify a useful record?</h2>
+      <p>A hindsight choice for each token has much more headroom than one choice for an entire suffix. The matched head that sees the scored query still fails to improve on the admission-time and shifted-query controls. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_QUERY_UTILITY.md">Matched fits and the readout decomposition</a></p>
+      <figure><img loading="lazy" src="kv-query-utility.png" alt="Calibration declines after early updates, and token-loss intervals overlap zero for the scored-query head compared to the alternative selectors."><figcaption>Both record candidates are available to these diagnostic heads. The paired comparisons measure ordinary next-token loss on disjoint web hosts.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
