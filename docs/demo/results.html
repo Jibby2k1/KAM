@@ -123,6 +123,12 @@
       </ul>
     </section>
 
+    <section id="canada-older-context" aria-labelledby="canada-context-title">
+      <h2 id="canada-context-title">Which older text helps the model predict?</h2>
+      <p>On 16 Canadian audit reports, correct older context reduced perplexity from 8.34 to 5.36. Giving the model the same amount of older text from another part of the same report raised it to 6.83. The recent text and targets stayed fixed. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CANADA_NATIVE_CONTEXT.md">Matched history controls, source audit, and Lean proof</a></p>
+      <figure><img loading="lazy" src="canada-native-context.png" alt="Correct older text beats short context and two equal-length substitutions. A fixed lexical cache misses the full-context gain."><figcaption>Loss on 8,192 matched target tokens. Intervals keep both reports in each donor pair together.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
