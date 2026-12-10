@@ -1,0 +1,107 @@
+{
+  "bf16_half_consistency": {
+    "pearson": -0.018396149287473573,
+    "same_sign": 0.48333333333333334,
+    "pearson_95": [
+      -0.12244282342293494,
+      0.07346555139435815
+    ],
+    "same_sign_95": [
+      0.4289772727272727,
+      0.5386740331491713
+    ]
+  },
+  "fp32_half_consistency": {
+    "pearson": 0.021879657352017894,
+    "same_sign": 0.4861111111111111,
+    "pearson_95": [
+      -0.0849827581911373,
+      0.11782222269998678
+    ],
+    "same_sign_95": [
+      0.42934782608695654,
+      0.5421348314606742
+    ]
+  },
+  "precision_agreement_full": {
+    "pearson": 0.7051267990086292,
+    "same_sign": 0.6833333333333333,
+    "pearson_95": [
+      0.5351194133278377,
+      0.8205062416683475
+    ],
+    "same_sign_95": [
+      0.632768361581921,
+      0.7331460674157303
+    ]
+  },
+  "half_mean_abs": [
+    0.0020208592837055524,
+    0.0020531175037225087
+  ],
+  "full_mean_abs": 0.0014685305559800732,
+  "fp32_fixed_policy": {
+    "attention": [
+      {
+        "accuracy": 0.5444444444444444,
+        "balanced_accuracy": 0.5289589786914484,
+        "gain_from_chance": -1.904405136075285e-05,
+        "relative_to_keep_incumbent": -9.02467096845309e-05
+      },
+      {
+        "accuracy": 0.5444444444444444,
+        "balanced_accuracy": 0.529616070590444,
+        "gain_from_chance": -2.3554001624385517e-05,
+        "relative_to_keep_incumbent": -9.475665994816357e-05
+      },
+      {
+        "accuracy": 0.5444444444444444,
+        "balanced_accuracy": 0.5335586219844175,
+        "gain_from_chance": -2.2244810437162718e-05,
+        "relative_to_keep_incumbent": -9.344746876094076e-05
+      }
+    ],
+    "utility": [
+      {
+        "accuracy": 0.525,
+        "balanced_accuracy": 0.5437435464188491,
+        "gain_from_chance": -2.1443340099520155e-06,
+        "relative_to_keep_incumbent": -7.334699233373007e-05
+      },
+      {
+        "accuracy": 0.48333333333333334,
+        "balanced_accuracy": 0.49394536750211204,
+        "gain_from_chance": 5.454046962161859e-05,
+        "relative_to_keep_incumbent": -1.666218870215946e-05
+      },
+      {
+        "accuracy": 0.5027777777777778,
+        "balanced_accuracy": 0.5166150380174599,
+        "gain_from_chance": -8.348235343065526e-05,
+        "relative_to_keep_incumbent": -0.0001546850117544333
+      }
+    ],
+    "scrambled": [
+      {
+        "accuracy": 0.525,
+        "balanced_accuracy": 0.5437435464188491,
+        "gain_from_chance": -2.1443340099520155e-06,
+        "relative_to_keep_incumbent": -7.334699233373007e-05
+      },
+      {
+        "accuracy": 0.48333333333333334,
+        "balanced_accuracy": 0.49394536750211204,
+        "gain_from_chance": 5.454046962161859e-05,
+        "relative_to_keep_incumbent": -1.666218870215946e-05
+      },
+      {
+        "accuracy": 0.48333333333333334,
+        "balanced_accuracy": 0.48408898901717823,
+        "gain_from_chance": 3.7507210961646506e-05,
+        "relative_to_keep_incumbent": -3.369544736213154e-05
+      }
+    ]
+  },
+  "hosts": 171,
+  "pairs": 360
+}

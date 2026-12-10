@@ -250,6 +250,13 @@
       <figure><img loading="lazy" src="kv-causal-admission.png" alt="Attention-based admission outperforms recency at both history lengths. Rotated votes retain very old records without the same prediction improvement."><figcaption>Loss comparisons share a memory ceiling. Retained ages exclude the pinned first record.</figcaption></figure>
     </section>
 
+    <section id="kv-retention-learning" aria-labelledby="kv-retention-learning-title">
+      <h2 id="kv-retention-learning-title">Can the bank learn which records improve prediction?</h2>
+      <p>A matched head learns which record receives future attention. The same features predict next-token value poorly. Attention preference tends to hold across the two halves of a suffix, while a record's effect on token loss often changes direction. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_RETENTION_LEARNING.md">Training curves, paired swaps, and Lean proofs</a></p>
+      <figure><img loading="lazy" src="kv-retention-learning.png" alt="Attention labels generalize to audit pairs while utility and scrambled labels overfit."><figcaption>Fit and calibration are separated by host. Dots show calibration-selected training ages, and the right-hand ranges show variation across seeds.</figcaption></figure>
+      <figure><img loading="lazy" src="kv-retention-horizon.png" alt="Attention preferences usually agree between suffix halves; loss preferences are scattered across all four quadrants."><figcaption>Each point shows the same swap evaluated on the first and last 64 targets.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

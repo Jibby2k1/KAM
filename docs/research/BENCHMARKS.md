@@ -2294,3 +2294,7 @@ The **48-exact/15-summary** mixture is the strongest hybrid on both opened panel
 ### Causal admission to a bounded older bank
 
 Persistent attention improves ordinary loss versus FIFO by **0.00796 / 0.02817 nats/token** at 767 older tokens on opened web and Scottish audit reports. Latest-chunk attention also improves over FIFO. The persistent rule misses the advance criterion because its web advantage over latest-chunk attention remains unresolved. Retention decisions use resident records, summaries and arriving chunks. [Both history lengths, paired comparisons and Lean checks](KV_CAUSAL_ADMISSION.md)
+
+### Learning retention preference from matched record swaps
+
+On **360** audit pairs from **171** disjoint web hosts, the attention-trained head predicts attention preference at **75.3%** balanced accuracy and token-loss preference at **50.7%**. Utility training reaches **51.7%** balanced accuracy and misses the paired loss gate. Across the same suffix halves, signs agree **81.4%** for attention and **48.3%** for token-loss utility. [Matched learning curves, intervention scope and Lean proofs](KV_RETENTION_LEARNING.md)
