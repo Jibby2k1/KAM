@@ -11,6 +11,17 @@ table{border-collapse:collapse;width:100%;margin:1.5rem 0}
 caption{text-align:left;margin-bottom:.5rem;font-size:.92rem}
 th,td{padding:.4rem .6rem;border-bottom:1px solid #c7d3df;text-align:right}
 th:first-child{text-align:left}
+.receiver-lab{margin:1.5rem 0;padding:1rem 1.2rem;border:1px solid #bdcdd8;background:#fff}
+.receiver-lab h3,.receiver-lab p{margin:.25rem 0 .65rem}
+.receiver-lab fieldset{border:0;padding:0;margin:.75rem 0}
+.receiver-lab legend{font-weight:650;margin-bottom:.4rem}
+.receiver-lab .options,.receiver-lab dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.55rem 1rem}
+.receiver-lab label{display:flex;align-items:center;gap:.4rem}
+.receiver-lab input{width:1.15rem;height:1.15rem;accent-color:#176c80}
+.receiver-lab dl{padding-top:.75rem;border-top:1px solid #c7d3df;margin-bottom:.2rem}
+.receiver-lab dt{font-size:.9rem}
+.receiver-lab dd{margin:0;font-size:1.35rem;font-weight:650;font-variant-numeric:tabular-nums;color:#075773}
+.receiver-lab small{font-size:.87rem}
 </style>
 <main>
 <p><a href="results.html">KAM results in plain English</a></p>
@@ -141,6 +152,42 @@ th:first-child{text-align:left}
 <figure><img src="decoder-warm-stage-crossover.png" alt="Both write sources have nearly the same effect within a receiver. The jointly trained receiver gets a larger loss reduction."><figcaption>Both write sources are clipped to the same tokenwise norm before applying them.</figcaption></figure>
 <p>Crossing the receiver’s components shows where it learned to use the write. Both the residual already present at the edit site and the later blocks contributed. The final readout’s contribution was near zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_WARM_RECEIVER_COMPONENTS.md">Eight-corner crossover and Lean allocation proof</a></p>
 <figure><img src="decoder-warm-receiver-components.png" alt="At equal write strength, the block-one residual and later blocks each improve the response to a learned write, while the final readout effect is near zero."><figcaption>All eight receiver combinations get the same write. Each is compared with its own unedited output.</figcaption></figure>
+<section class="receiver-lab" aria-labelledby="receiver-lab-title" data-receiver-lab hidden>
+<h3 id="receiver-lab-title">Explore the receiver crossover</h3>
+<p>The write stays fixed. Choose which components come from the decoder that trained with it.</p>
+<fieldset>
+<legend>Components from joint training</legend>
+<div class="options">
+<label><input type="checkbox" data-receiver-part>Base residual</label>
+<label><input type="checkbox" data-receiver-part>Later blocks</label>
+<label><input type="checkbox" data-receiver-part>Final readout</label>
+</div>
+</fieldset>
+<dl aria-live="polite" aria-atomic="true">
+<div><dt>Loss without the write</dt><dd data-receiver-value="baseline"></dd></div>
+<div><dt>Gain with half-strength write</dt><dd data-receiver-value="half"></dd></div>
+<div><dt>Gain with full-strength write</dt><dd data-receiver-value="full"></dd></div>
+</dl>
+<small>Bits per byte. Positive gain means the write reduced loss relative to the same receiver without it.</small>
+</section>
+<script>
+{
+  const lab = document.querySelector("[data-receiver-lab]");
+  const options = [...lab.querySelectorAll("[data-receiver-part]")];
+  const scoredCorners = {"000":[2.2780758988012,0.0002814815029731086,-0.00021463113282349375],"001":[2.278108159270284,0.0002839064679784222,-0.00020912999688837844],"010":[2.2782701972095842,0.0007947728312136126,0.0009128100698710415],"011":[2.278307376190341,0.0007965180993245755,0.0009168366342577883],"100":[2.2789927395425895,0.0010596863078080247,0.0013488963493726706],"101":[2.2790157975498566,0.001061437679891666,0.0013529622560579633],"110":[2.279378445129127,0.0014698226925417147,0.002275681603957119],"111":[2.2794048389269594,0.0014710990481851475,0.002278689634551131]};
+  const render = () => {
+    const corner = options.map(option => Number(option.checked)).join("");
+    const [withoutWrite, half, full] = scoredCorners[corner];
+    for (const [field, value] of [["baseline", withoutWrite], ["half", half], ["full", full]]) {
+      lab.querySelector('[data-receiver-value="' + field + '"]').textContent =
+        (field !== "baseline" && value > 0 ? "+" : "") + value.toFixed(6);
+    }
+  };
+  options.forEach(option => option.addEventListener("change", render));
+  render();
+  lab.hidden = false;
+}
+</script>
 <p>By 2,048 updates the 16 frequent rows still carried 82–89% of the measured correction benefit. The other rows mattered more than they had at 256 updates. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GRADIENT_ALIGNMENT_TOKEN_TRAJECTORY.md">Frozen token-row interventions over training</a></p>
 <figure><img src="gradient-alignment-token-trajectory.png" alt="Frequent rows retain most of the measured benefit at both checkpoints, but removing the other rows costs more at 2,048 updates."><figcaption>Both checkpoints use the same four opened evaluation sources. Right-hand intervals are simultaneous over the paired removal tests.</figcaption></figure>
 <figure><img src="gradient-aligned-development.png" alt="Aligned initialization has the strongest development loss among the compact variants, while their input and output table updates remain more coupled than under full untying."><figcaption>Development loss and table-update geometry across the three paired seeds.</figcaption></figure>
