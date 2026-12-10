@@ -2270,3 +2270,7 @@ At **5.91 MiB**, the rank-one moment arm improves ordinary next-token loss by **
 ### Older attention share versus older value read
 
 Restoring the exact older read gains **0.03307 / 0.11122 nats/token** on ordinary prediction on opened web and Audit Scotland, versus **0.00161 / 0.00242** from restoring the share of attention on older text. The paired value-over-share advantage replicates with deterministic GPU reductions. Both repairs use the old archive. Dropping the two largest final-layer geometric outliers has unresolved ordinary prediction effects. [Causal comparisons and Lean proofs](KV_MASS_VALUE_CROSSOVER.md)
+
+### Routing between old groups versus reading within them
+
+At the same estimated share of attention on older text, exact group routing improves ordinary loss by **0.01566 / 0.04377 nats/token** on opened web and Scottish audit reports, versus **0.00292 / 0.00381** for an exact read within groups. The interaction from both repairs is positive on both panels. Oracle routing alone is near the 64-record baseline. [Paired results, projected geometry and Lean proof](KV_CLUSTER_ROUTING.md)

@@ -214,6 +214,12 @@
       <figure><img loading="lazy" src="kv-mass-value.png" alt="Value repair improves next-token loss more than attention-share repair on both panels. The largest final-layer reconstruction outliers attend very little to older text."><figcaption>Intervals show paired prediction effects on opened text panels. The head plot uses native queries and a logarithmic attention-share axis.</figcaption></figure>
     </section>
 
+    <section id="kv-cluster-routing" aria-labelledby="kv-cluster-routing-title">
+      <h2 id="kv-cluster-routing-title">Is the model choosing the right group of memories?</h2>
+      <p>Restoring the probabilities of the old groups helps more than restoring their content under the original routing. With both repaired, prediction improves further. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_CLUSTER_ROUTING.md">Controlled repairs, projection geometry and Lean proof</a></p>
+      <figure><img loading="lazy" src="kv-cluster-repairs.png" alt="Group routing repairs improve predictions more than within-group repairs, and remain larger after the attention output projection."><figcaption>The left panel measures paired prediction effects. The right compares the size of the interventions in the model's residual stream.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
