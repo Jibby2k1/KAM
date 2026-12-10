@@ -1,0 +1,180 @@
+{
+  "basis": {
+    "train": {
+      "energy": {
+        "pc_4": 0.391664981842041,
+        "rotation_4": 0.0019938836339861155,
+        "pc_16": 0.5917492508888245,
+        "rotation_16": 0.00778986094519496,
+        "pc_64": 0.7115746140480042,
+        "rotation_64": 0.030329249799251556
+      },
+      "windows": 320,
+      "hosts": 306,
+      "layers": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "calibration": {
+      "energy": {
+        "pc_4": 0.13692046701908112,
+        "rotation_4": 0.0018589406972751021,
+        "pc_16": 0.16643767058849335,
+        "rotation_16": 0.007416449952870607,
+        "pc_64": 0.22105273604393005,
+        "rotation_64": 0.03196012228727341
+      },
+      "windows": 140,
+      "hosts": 134,
+      "layers": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    }
+  },
+  "spectrum": {
+    "train": {
+      "pc": {
+        "energy_ratio": 0.5917493104934692,
+        "uniform_pair_ratio": 0.06902468204498291,
+        "pair_quantiles": [
+          0.005151002109050751,
+          0.01123630115762353,
+          0.16319111734628708
+        ],
+        "uniform_host_ratio": 0.33065411410884693,
+        "largest_one_percent_pair_energy_share": 0.5260964035987854,
+        "largest_host_energy_share": 0.14315664978030915
+      },
+      "rotation": {
+        "energy_ratio": 0.00778986094519496,
+        "uniform_pair_ratio": 0.007799339015036821,
+        "pair_quantiles": [
+          0.004559845849871636,
+          0.0074832558166235685,
+          0.011431931797415019
+        ],
+        "uniform_host_ratio": 0.007773666965591785,
+        "largest_one_percent_pair_energy_share": 0.5260964035987854,
+        "largest_host_energy_share": 0.14315664978030915
+      },
+      "fit_with_unit_vectors": {
+        "energy_ratio": 0.4847814440727234,
+        "uniform_pair_ratio": 0.08519429713487625,
+        "pair_quantiles": [
+          0.0050551231484860185,
+          0.016928168945014477,
+          0.2475413680076599
+        ],
+        "uniform_host_ratio": 0.27889990265739045,
+        "largest_one_percent_pair_energy_share": 0.5260964035987854,
+        "largest_host_energy_share": 0.14315664978030915
+      }
+    },
+    "calibration": {
+      "pc": {
+        "energy_ratio": 0.16643767058849335,
+        "uniform_pair_ratio": 0.03705618530511856,
+        "pair_quantiles": [
+          0.004887946229428053,
+          0.00982306757941842,
+          0.03521233014762405
+        ],
+        "uniform_host_ratio": 0.1729673553342563,
+        "largest_one_percent_pair_energy_share": 0.5284282565116882,
+        "largest_host_energy_share": 0.11306046494465655
+      },
+      "rotation": {
+        "energy_ratio": 0.007416449952870607,
+        "uniform_pair_ratio": 0.007806720212101936,
+        "pair_quantiles": [
+          0.004544018115848303,
+          0.007484587607905269,
+          0.011485532857477667
+        ],
+        "uniform_host_ratio": 0.007769475275152919,
+        "largest_one_percent_pair_energy_share": 0.5284282565116882,
+        "largest_host_energy_share": 0.11306046494465655
+      },
+      "fit_with_unit_vectors": {
+        "energy_ratio": 0.17242762446403503,
+        "uniform_pair_ratio": 0.04805397987365723,
+        "pair_quantiles": [
+          0.004128683358430862,
+          0.010996508412063122,
+          0.07776782214641584
+        ],
+        "uniform_host_ratio": 0.18591087212635565,
+        "largest_one_percent_pair_energy_share": 0.5284282565116882,
+        "largest_host_energy_share": 0.11306046494465655
+      }
+    }
+  },
+  "cells": {
+    "pc_long": {
+      "coarse_fixed": 4.794672648939822e-05,
+      "refined_fixed": 9.082567671106922e-05,
+      "coarse_hindsight": 0.0003242760327541166,
+      "refined_hindsight": 0.0005648049163735576,
+      "pointwise_hindsight": 0.006136418666897549,
+      "paired_count": 46080,
+      "layer_pair_counts": {
+        "12": 2816,
+        "13": 2048,
+        "14": 2816,
+        "15": 3840,
+        "16": 5376,
+        "17": 5120,
+        "18": 3584,
+        "19": 4864,
+        "20": 4096,
+        "21": 3584,
+        "22": 3840,
+        "23": 4096
+      }
+    },
+    "rotation": {
+      "coarse_fixed": 4.794672648939822e-05,
+      "refined_fixed": -2.1629268303513527e-05,
+      "coarse_hindsight": 0.0003242760327541166,
+      "refined_hindsight": 0.0005099872178915474,
+      "pointwise_hindsight": 0.006136418666897549,
+      "paired_count": 46080,
+      "layer_pair_counts": {
+        "12": 2816,
+        "13": 2048,
+        "14": 2816,
+        "15": 3840,
+        "16": 5376,
+        "17": 5120,
+        "18": 3584,
+        "19": 4864,
+        "20": 4096,
+        "21": 3584,
+        "22": 3840,
+        "23": 4096
+      }
+    }
+  }
+}

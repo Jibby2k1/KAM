@@ -2316,3 +2316,7 @@ On **8,192** independent New Zealand public-audit targets from **16** report gro
 ### Compact student for long-context memory preferences
 
 On **23,040** held web targets across **171** hosts, the full-budget compact student gains **+0.00001449 [0.00000203, 0.00002813] nats/token** over pair attention and **+0.00000965 [−0.00000130, 0.00002111]** over the same-size short-teacher student. It captures **2.2%** of the full long teacher's gain over attention and misses the joint advance criterion. Agreement with the long teacher stays near chance on calibration. [Learning curves, geometry and formal observation bound](KV_COMPACT_STUDENT.md)
+
+### Local residual direction for memory choice
+
+On the same **23,040** web targets from **171** hosts, the long-teacher rank-16 direction student gains **+0.00001484 [−0.00000265, +0.00003327] nats/token** over pair attention and **+0.00000329 [−0.00001317, +0.00001927]** over a norm-matched rotation. The layer-specific basis retains **59.17%** of displacement energy on training hosts, **16.64%** on calibration hosts, and **8.37%** on held web hosts. The selector misses its advance criterion. [Matched results, visualization, and Lean witness](KV_LOCAL_DIRECTION.md)
