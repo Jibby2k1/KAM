@@ -2196,3 +2196,5 @@ A **recipient-only write-strength calibration** selected half-strength spectral 
 A **rank-16 recipient-predictable basis**, using calibrated strength, gains **0.00957 [0.00403, 0.01565] bits/byte** over unedited on **128 new fit-audit hosts**. It trails calibrated random by **0.00532 [0.00062, 0.01111]** under matched adapter training. [Results and whitened fit proof](DECODER_PREDICTABLE_READ.md)
 
 In **warm joint pretraining**, the first-block rank-16 append gains **0.00071 [−0.00040, 0.00233] bits/byte** over no append at 1,024 matched updates across three seeds and 128 audit hosts. Capped and uncapped checkpoints match bitwise. Removing the first-block write costs **0.00201 bits/byte** descriptively. [Optimizer recovery, cap activity, and loss trajectories](DECODER_WARM_JOINT.md)
+
+On **128 fresh fit-audit hosts**, the **same jointly trained write** gains **0.00249 [0.00105, 0.00349] bits/byte more in its original backbone** than in the matched no-append backbone. The no-append transplant gain is **−0.00034 [−0.00301, 0.00311]**, missing the transfer gate. [Write transplant, norm-matched sham, and Lean proof](DECODER_WARM_WRITE_TRANSFER.md)
