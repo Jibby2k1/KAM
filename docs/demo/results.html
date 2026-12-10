@@ -299,6 +299,12 @@
       <figure><img loading="lazy" src="kv-precision-localization.png" alt="Preference agreement for all 16 precision choices, with single-component comparisons and paired uncertainty."><figcaption>The two panels use the same frozen reference. B denotes BF16 and F denotes FP32.</figcaption></figure>
     </section>
 
+    <section id="kv-stable-label-learning" aria-labelledby="kv-stable-label-learning-title">
+      <h2 id="kv-stable-label-learning-title">Can cleaner labels teach a better memory choice?</h2>
+      <p>Stable labels improve training agreement on strong cases. On fresh USDA reports the shared-label learner improves over pair attention, with an uncertain gain over the matched independently rounded learner. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_STABLE_LABEL_LEARNING.md">Matched training, fresh text, and Lean proof</a></p>
+      <figure><img loading="lazy" src="kv-stable-label-learning.png" alt="Calibration agreement stays nearly flat while the shared-label reader improves over pair attention on USDA text."><figcaption>Left bands show the range across three seeds. Right intervals resample whole hosts or reports.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

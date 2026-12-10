@@ -1,0 +1,1688 @@
+{
+  "role": "fresh",
+  "groups": 16,
+  "targets": 8192,
+  "pair_outcomes": 16384,
+  "parity": 0.0,
+  "advance": false,
+  "comparison_available": true,
+  "selected_pair_nll": {
+    "attention": 1.8721621265867725,
+    "independent": 1.8721547134822079,
+    "shared": 1.8721314301753105,
+    "fp32": 1.8721414143801667,
+    "long": 1.872151964411993,
+    "shuffled": 1.8722125349352912,
+    "energy": 1.8721539656398818,
+    "random": 1.8721671854048811
+  },
+  "contrasts": {
+    "shared_vs_attention": {
+      "point": 3.069641146187981e-05,
+      "ci": [
+        3.7061032344354313e-06,
+        5.919673652291143e-05
+      ],
+      "seed_gains": [
+        4.5257736928761005e-05,
+        2.9514951165765524e-05,
+        1.73165462911129e-05
+      ]
+    },
+    "shared_vs_independent": {
+      "point": 2.3283306897307437e-05,
+      "ci": [
+        -2.4723400808094533e-07,
+        5.003020184328006e-05
+      ],
+      "seed_gains": [
+        4.226015880703926e-05,
+        1.3357755960896611e-05,
+        1.4232005923986435e-05
+      ]
+    },
+    "fp32_vs_independent": {
+      "point": 1.3299102041249473e-05,
+      "ci": [
+        -6.130924399864543e-07,
+        3.077779801969883e-05
+      ],
+      "seed_gains": [
+        7.54394568502903e-06,
+        1.6403995687142015e-05,
+        1.5949364751577377e-05
+      ]
+    },
+    "shared_vs_fp32": {
+      "point": 9.984204856057962e-06,
+      "ci": [
+        -3.923640300248128e-06,
+        2.4064088332427976e-05
+      ],
+      "seed_gains": [
+        3.471621312201023e-05,
+        -3.0462397262454033e-06,
+        -1.7173588275909424e-06
+      ]
+    },
+    "shared_vs_shuffled": {
+      "point": 8.110475998061399e-05,
+      "ci": [
+        1.2802425529419761e-05,
+        0.00014092110189570424
+      ],
+      "seed_gains": [
+        4.524618270806968e-05,
+        0.0001865812810137868,
+        1.1486816219985485e-05
+      ]
+    },
+    "shared_vs_energy": {
+      "point": 2.2535464571168024e-05,
+      "ci": [
+        -1.1163469510696207e-05,
+        5.6712333268175536e-05
+      ],
+      "seed_gains": [
+        5.359976785257459e-05,
+        1.3373850379139185e-05,
+        6.327754817903042e-07
+      ]
+    },
+    "shared_vs_random": {
+      "point": 3.575522957059244e-05,
+      "ci": [
+        -9.769268217496577e-07,
+        7.944792584263873e-05
+      ],
+      "seed_gains": [
+        1.807883381843567e-05,
+        7.50602048356086e-05,
+        1.4126650057733059e-05
+      ]
+    },
+    "shared_vs_long": {
+      "point": 2.053423668257892e-05,
+      "ci": [
+        -1.5238303603837264e-06,
+        4.5978075528789006e-05
+      ],
+      "seed_gains": [
+        3.688110155053437e-05,
+        7.839262252673507e-06,
+        1.688234624452889e-05
+      ]
+    }
+  },
+  "learning": {
+    "independent": [
+      {
+        "seed": 31,
+        "arm": "independent",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4845424107142857,
+            "long_agreement": 0.49609375,
+            "shared_agreement": 0.48599330357142856,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              3.798864116626126e-05,
+              6.394146143325737e-05,
+              5.859569646418095e-05,
+              5.92054333537817e-05,
+              3.286733824227538e-05,
+              3.702258025961263e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48794642857142856,
+            "long_agreement": 0.4995814732142857,
+            "shared_agreement": 0.48936941964285713,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              -2.5624070050460953e-05,
+              8.390317671000958e-05,
+              7.627072211887155e-05,
+              6.037131617111819e-05,
+              5.30925379799945e-05,
+              5.3668920216815815e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48856026785714285,
+            "long_agreement": 0.5003627232142858,
+            "shared_agreement": 0.4879743303571429,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -4.328939664576735e-05,
+              4.006549050765378e-05,
+              6.061836944094726e-05,
+              7.589335021163736e-05,
+              6.825897975691728e-05,
+              6.244762002357414e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.48842075892857145,
+            "long_agreement": 0.4957868303571429,
+            "shared_agreement": 0.48953683035714285,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              -5.5733449491006986e-05,
+              3.130809137863772e-05,
+              5.214240268937179e-05,
+              5.33173858587231e-05,
+              5.752894628260817e-05,
+              5.974041164985725e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49932861328125,
+        "test_fp32_agreement": 0.4788818359375,
+        "test_fp32_agreement_largest_decile": 0.4945121951219512,
+        "fp32_utility": 5.692247941624373e-05
+      },
+      {
+        "seed": 47,
+        "arm": "independent",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4795479910714286,
+            "long_agreement": 0.5038783482142857,
+            "shared_agreement": 0.4797433035714286,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              5.664913915097714e-05,
+              6.030674890748092e-05,
+              7.328809505062444e-05,
+              7.590532435902527e-05,
+              7.048196691487517e-05,
+              7.226462475955487e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4846819196428571,
+            "long_agreement": 0.49556361607142857,
+            "shared_agreement": 0.4856584821428571,
+            "attention_coefficient": 0.0,
+            "calibration_utility": [
+              6.644807622901031e-05,
+              5.840154231659004e-05,
+              6.004847985293184e-05,
+              5.402264983526298e-05,
+              5.244894086250237e-05,
+              5.49284674759422e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48526785714285714,
+            "long_agreement": 0.5023158482142858,
+            "shared_agreement": 0.4864955357142857,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              4.8078510111996104e-05,
+              4.98449762484857e-05,
+              7.15657602995634e-05,
+              5.808004976383277e-05,
+              5.7142354281885285e-05,
+              5.2867809842739785e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.48897879464285715,
+            "long_agreement": 0.5000558035714285,
+            "shared_agreement": 0.4892578125,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -1.4783169275947979e-05,
+              4.66261657753161e-05,
+              6.71495750014271e-05,
+              7.153285800346307e-05,
+              6.561496827219213e-05,
+              6.217204167374543e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49981689453125,
+        "test_fp32_agreement": 0.48004150390625,
+        "test_fp32_agreement_largest_decile": 0.49573170731707317,
+        "fp32_utility": 5.859408702235669e-05
+      },
+      {
+        "seed": 73,
+        "arm": "independent",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4880580357142857,
+            "long_agreement": 0.5061941964285714,
+            "shared_agreement": 0.4870535714285714,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.7905384610806194e-05,
+              8.278592223567621e-05,
+              4.6584056690335274e-05,
+              7.398596166500024e-05,
+              5.997008910136563e-05,
+              6.870759784110955e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48722098214285714,
+            "long_agreement": 0.5045758928571429,
+            "shared_agreement": 0.487109375,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -8.015709130891732e-05,
+              5.395822892231601e-05,
+              5.036324395665101e-05,
+              6.321538904947894e-05,
+              5.856381862291268e-05,
+              5.510355611996991e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4860212053571429,
+            "long_agreement": 0.5061383928571429,
+            "shared_agreement": 0.48621651785714287,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              -4.2500885735665046e-05,
+              5.933833308517933e-05,
+              4.926493524440697e-05,
+              4.862937411027295e-05,
+              5.520805051284177e-05,
+              5.9016295043485505e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4893136160714286,
+            "long_agreement": 0.5009765625,
+            "shared_agreement": 0.4890625,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              3.1778169795870784e-05,
+              5.2639077018414225e-05,
+              6.535897430564676e-05,
+              6.795210896858148e-05,
+              7.16595577874354e-05,
+              6.14222205643143e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49981689453125,
+        "test_fp32_agreement": 0.47882080078125,
+        "test_fp32_agreement_largest_decile": 0.4945121951219512,
+        "fp32_utility": 5.63029752811417e-05
+      }
+    ],
+    "shared": [
+      {
+        "seed": 31,
+        "arm": "shared",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4845424107142857,
+            "long_agreement": 0.49609375,
+            "shared_agreement": 0.48599330357142856,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              3.798864116626126e-05,
+              6.394146143325737e-05,
+              5.859569646418095e-05,
+              5.92054333537817e-05,
+              3.286733824227538e-05,
+              3.702258025961263e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48244977678571427,
+            "long_agreement": 0.49838169642857144,
+            "shared_agreement": 0.48445870535714286,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.0669127947517803e-05,
+              8.489414384322507e-05,
+              6.31540415010282e-05,
+              5.858816605593477e-05,
+              6.891501668308463e-05,
+              6.431582649903638e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48384486607142857,
+            "long_agreement": 0.5026227678571429,
+            "shared_agreement": 0.484765625,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              1.771703495510987e-05,
+              6.770098448864052e-05,
+              7.237437447266919e-05,
+              6.870971327381475e-05,
+              5.727154202759266e-05,
+              6.993038446775504e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4857700892857143,
+            "long_agreement": 0.5000279017857143,
+            "shared_agreement": 0.48722098214285714,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              2.2403995639511516e-05,
+              5.234588336731706e-05,
+              6.46159119371857e-05,
+              6.889839922743184e-05,
+              6.277294430349555e-05,
+              6.766848133078643e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.50054931640625,
+        "test_fp32_agreement": 0.47906494140625,
+        "test_fp32_agreement_largest_decile": 0.4975609756097561,
+        "fp32_utility": 5.909286846872419e-05
+      },
+      {
+        "seed": 47,
+        "arm": "shared",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4795479910714286,
+            "long_agreement": 0.5038783482142857,
+            "shared_agreement": 0.4797433035714286,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              5.664913915097714e-05,
+              6.030674890748092e-05,
+              7.328809505062444e-05,
+              7.590532435902527e-05,
+              7.048196691487517e-05,
+              7.226462475955487e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4836495535714286,
+            "long_agreement": 0.5016183035714286,
+            "shared_agreement": 0.48426339285714287,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.1230555804712433e-05,
+              7.711058881665979e-05,
+              5.3864351606794764e-05,
+              6.916954714272703e-05,
+              6.995320187083312e-05,
+              6.353885068425111e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4861328125,
+            "long_agreement": 0.5004743303571428,
+            "shared_agreement": 0.48666294642857144,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              5.251542398972171e-05,
+              0.00010601059267563479,
+              6.38741667249373e-05,
+              6.081276307148593e-05,
+              7.242699419813497e-05,
+              6.341502469565187e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.487890625,
+            "long_agreement": 0.5014787946428572,
+            "shared_agreement": 0.488671875,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              -2.0199155967150417e-05,
+              7.096081306891781e-05,
+              6.908531566815717e-05,
+              6.484034737305982e-05,
+              7.441535459033081e-05,
+              6.914629068757807e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49981689453125,
+        "test_fp32_agreement": 0.479736328125,
+        "test_fp32_agreement_largest_decile": 0.49878048780487805,
+        "fp32_utility": 7.018500764388591e-05
+      },
+      {
+        "seed": 73,
+        "arm": "shared",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4880580357142857,
+            "long_agreement": 0.5061941964285714,
+            "shared_agreement": 0.4870535714285714,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.7905384610806194e-05,
+              8.278592223567621e-05,
+              4.6584056690335274e-05,
+              7.398596166500024e-05,
+              5.997008910136563e-05,
+              6.870759784110955e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48331473214285714,
+            "long_agreement": 0.5028180803571428,
+            "shared_agreement": 0.48342633928571427,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              1.9045194078769e-05,
+              7.203428207763604e-05,
+              6.743606312998703e-05,
+              7.006096919732434e-05,
+              6.999195819454534e-05,
+              7.007741369307041e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48872767857142857,
+            "long_agreement": 0.4970703125,
+            "shared_agreement": 0.4888392857142857,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              -7.102046427982194e-06,
+              6.725393634821687e-05,
+              4.3288891070655416e-05,
+              5.6575391707675796e-05,
+              6.5929808520845e-05,
+              6.881150683122022e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4861607142857143,
+            "long_agreement": 0.5022042410714286,
+            "shared_agreement": 0.4868861607142857,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              5.0835890163268364e-05,
+              5.6715010266218866e-05,
+              4.5705699760999e-05,
+              4.4894743976848465e-05,
+              6.437314275119986e-05,
+              6.87951554677316e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49945068359375,
+        "test_fp32_agreement": 0.47906494140625,
+        "test_fp32_agreement_largest_decile": 0.4951219512195122,
+        "fp32_utility": 5.717446038033813e-05
+      }
+    ],
+    "fp32": [
+      {
+        "seed": 31,
+        "arm": "fp32",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4845424107142857,
+            "long_agreement": 0.49609375,
+            "shared_agreement": 0.48599330357142856,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              3.798864116626126e-05,
+              6.394146143325737e-05,
+              5.859569646418095e-05,
+              5.92054333537817e-05,
+              3.286733824227538e-05,
+              3.702258025961263e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48250558035714286,
+            "long_agreement": 0.49813058035714286,
+            "shared_agreement": 0.48451450892857145,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              1.7982528411916323e-05,
+              8.842859284154006e-05,
+              6.336010327296597e-05,
+              5.7961838319897654e-05,
+              6.867335177958011e-05,
+              6.331611823822771e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48434709821428573,
+            "long_agreement": 0.5024553571428572,
+            "shared_agreement": 0.4852957589285714,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.2519080500517574e-05,
+              7.32731938894306e-05,
+              6.983489729464054e-05,
+              6.88744243234396e-05,
+              5.59854121612651e-05,
+              6.986316958708422e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.48604910714285715,
+            "long_agreement": 0.5002790178571429,
+            "shared_agreement": 0.4875558035714286,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              1.3532176879899843e-05,
+              5.476583194519792e-05,
+              6.480050007147448e-05,
+              6.710275608514036e-05,
+              6.143410157944475e-05,
+              6.766848133078643e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.4990234375,
+        "test_fp32_agreement": 0.47943115234375,
+        "test_fp32_agreement_largest_decile": 0.49634146341463414,
+        "fp32_utility": 5.7797456975094974e-05
+      },
+      {
+        "seed": 47,
+        "arm": "fp32",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4795479910714286,
+            "long_agreement": 0.5038783482142857,
+            "shared_agreement": 0.4797433035714286,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              5.664913915097714e-05,
+              6.030674890748092e-05,
+              7.328809505062444e-05,
+              7.590532435902527e-05,
+              7.048196691487517e-05,
+              7.226462475955487e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4832310267857143,
+            "long_agreement": 0.5018415178571428,
+            "shared_agreement": 0.48392857142857143,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              1.982191710599831e-05,
+              7.723920446421419e-05,
+              5.5543659254908564e-05,
+              6.70006565217461e-05,
+              6.68032028313194e-05,
+              6.353885068425111e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4861328125,
+            "long_agreement": 0.5010044642857143,
+            "shared_agreement": 0.4867466517857143,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              5.8727704786828584e-05,
+              0.00010689119808375836,
+              6.396075311516012e-05,
+              6.074208899268082e-05,
+              7.344351948371956e-05,
+              6.339655789945806e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4883370535714286,
+            "long_agreement": 0.501953125,
+            "shared_agreement": 0.4892578125,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              -3.989053490970816e-05,
+              6.947055059884276e-05,
+              6.660366031740393e-05,
+              6.488084660044738e-05,
+              7.453919388353825e-05,
+              6.983488399003233e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49993896484375,
+        "test_fp32_agreement": 0.479736328125,
+        "test_fp32_agreement_largest_decile": 0.49817073170731707,
+        "fp32_utility": 7.000910409260541e-05
+      },
+      {
+        "seed": 73,
+        "arm": "fp32",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4880580357142857,
+            "long_agreement": 0.5061941964285714,
+            "shared_agreement": 0.4870535714285714,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.7905384610806194e-05,
+              8.278592223567621e-05,
+              4.6584056690335274e-05,
+              7.398596166500024e-05,
+              5.997008910136563e-05,
+              6.870759784110955e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4831752232142857,
+            "long_agreement": 0.5034877232142857,
+            "shared_agreement": 0.4833426339285714,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              1.1864763551524708e-05,
+              7.443560420402458e-05,
+              6.81789658431496e-05,
+              6.98271274034466e-05,
+              7.088453775005681e-05,
+              7.076999837798731e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4886439732142857,
+            "long_agreement": 0.4970145089285714,
+            "shared_agreement": 0.488671875,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              -5.161649148379053e-06,
+              6.697089411318302e-05,
+              4.656073371214526e-05,
+              5.641488491424493e-05,
+              6.610287486442498e-05,
+              6.809971029204981e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4861607142857143,
+            "long_agreement": 0.5018415178571428,
+            "shared_agreement": 0.48683035714285716,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              5.170324418161596e-05,
+              5.486109293997288e-05,
+              5.493312408881528e-05,
+              4.4894743976848465e-05,
+              6.461789432380881e-05,
+              6.87951554677316e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.4993896484375,
+        "test_fp32_agreement": 0.47900390625,
+        "test_fp32_agreement_largest_decile": 0.4951219512195122,
+        "fp32_utility": 5.717422754969448e-05
+      }
+    ],
+    "long": [
+      {
+        "seed": 31,
+        "arm": "long",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4845424107142857,
+            "long_agreement": 0.49609375,
+            "shared_agreement": 0.48599330357142856,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              3.798864116626126e-05,
+              6.394146143325737e-05,
+              5.859569646418095e-05,
+              5.92054333537817e-05,
+              3.286733824227538e-05,
+              3.702258025961263e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48373325892857144,
+            "long_agreement": 0.5025111607142857,
+            "shared_agreement": 0.48487723214285716,
+            "attention_coefficient": 0.0,
+            "calibration_utility": [
+              8.172844536602497e-05,
+              6.24498152839286e-05,
+              6.873137317597866e-05,
+              6.834854637937886e-05,
+              6.175886706582138e-05,
+              5.901223713798182e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48830915178571427,
+            "long_agreement": 0.5005859375,
+            "shared_agreement": 0.4894810267857143,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              -0.00012185457162559033,
+              3.6845855148775234e-05,
+              5.635321805519717e-05,
+              5.8343028649687766e-05,
+              5.716841800936631e-05,
+              5.867517819362027e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4833426339285714,
+            "long_agreement": 0.50234375,
+            "shared_agreement": 0.4842075892857143,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              -1.3995150636349405e-05,
+              7.575088446693761e-05,
+              6.899884901940822e-05,
+              6.150822155177593e-05,
+              5.780311434396676e-05,
+              5.6175614840218e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49957275390625,
+        "test_fp32_agreement": 0.4801025390625,
+        "test_fp32_agreement_largest_decile": 0.4969512195121951,
+        "fp32_utility": 5.295620940160006e-05
+      },
+      {
+        "seed": 47,
+        "arm": "long",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4795479910714286,
+            "long_agreement": 0.5038783482142857,
+            "shared_agreement": 0.4797433035714286,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              5.664913915097714e-05,
+              6.030674890748092e-05,
+              7.328809505062444e-05,
+              7.590532435902527e-05,
+              7.048196691487517e-05,
+              7.226462475955487e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4840122767857143,
+            "long_agreement": 0.5049665178571429,
+            "shared_agreement": 0.4843191964285714,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              4.402047156223229e-05,
+              6.269875780812332e-05,
+              6.921884071614061e-05,
+              7.430790657443659e-05,
+              7.553803734481335e-05,
+              6.129772934530463e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48842075892857145,
+            "long_agreement": 0.4990792410714286,
+            "shared_agreement": 0.4884486607142857,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              1.590114219912461e-05,
+              4.988402527357851e-05,
+              4.5070351500596317e-05,
+              5.435872423861708e-05,
+              5.860725816871439e-05,
+              6.0482768874083245e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.48231026785714287,
+            "long_agreement": 0.5013950892857143,
+            "shared_agreement": 0.48353794642857145,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              -6.051033602229186e-05,
+              4.900715846036162e-05,
+              7.023096217640808e-05,
+              6.694902133728777e-05,
+              5.818245533321585e-05,
+              5.7790474966168406e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.4984130859375,
+        "test_fp32_agreement": 0.4801025390625,
+        "test_fp32_agreement_largest_decile": 0.49573170731707317,
+        "fp32_utility": 5.71369455428794e-05
+      },
+      {
+        "seed": 73,
+        "arm": "long",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4880580357142857,
+            "long_agreement": 0.5061941964285714,
+            "shared_agreement": 0.4870535714285714,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.7905384610806194e-05,
+              8.278592223567621e-05,
+              4.6584056690335274e-05,
+              7.398596166500024e-05,
+              5.997008910136563e-05,
+              6.870759784110955e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4856584821428571,
+            "long_agreement": 0.5067522321428571,
+            "shared_agreement": 0.48643973214285713,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -3.451644442975521e-05,
+              3.163099421986512e-05,
+              4.716556120131697e-05,
+              5.933865239577634e-05,
+              5.4863101935812404e-05,
+              5.2382364603025574e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48922991071428573,
+            "long_agreement": 0.5003348214285714,
+            "shared_agreement": 0.49037388392857145,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -6.512096816939967e-05,
+              3.55161792997803e-05,
+              4.717118905058929e-05,
+              5.728287755378655e-05,
+              5.1330675237945146e-05,
+              5.6138614724789345e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4898716517857143,
+            "long_agreement": 0.4969029017857143,
+            "shared_agreement": 0.49076450892857143,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -0.00013342940780733314,
+              4.631270920591695e-05,
+              5.1513547077775e-05,
+              6.077507111643042e-05,
+              5.642716506762164e-05,
+              5.677638442388603e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49884033203125,
+        "test_fp32_agreement": 0.47930908203125,
+        "test_fp32_agreement_largest_decile": 0.4951219512195122,
+        "fp32_utility": 5.801393126603216e-05
+      }
+    ],
+    "shuffled": [
+      {
+        "seed": 31,
+        "arm": "shuffled",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4845424107142857,
+            "long_agreement": 0.49609375,
+            "shared_agreement": 0.48599330357142856,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              3.798864116626126e-05,
+              6.394146143325737e-05,
+              5.859569646418095e-05,
+              5.92054333537817e-05,
+              3.286733824227538e-05,
+              3.702258025961263e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48373325892857144,
+            "long_agreement": 0.49453125,
+            "shared_agreement": 0.48546316964285713,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              -3.727625922432968e-05,
+              3.0286962698612896e-05,
+              3.729701441313539e-05,
+              5.650467771504606e-05,
+              5.412520175533635e-05,
+              5.765418255967753e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4890345982142857,
+            "long_agreement": 0.49612165178571427,
+            "shared_agreement": 0.48816964285714287,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              4.316155266548906e-05,
+              3.75002423035247e-05,
+              4.728845586734159e-05,
+              4.807827062904835e-05,
+              5.635983044547694e-05,
+              5.384879851979869e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.48830915178571427,
+            "long_agreement": 0.4974888392857143,
+            "shared_agreement": 0.48783482142857143,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -6.21352411274399e-05,
+              4.938854835927487e-05,
+              5.357737120773111e-05,
+              5.810417101851531e-05,
+              5.4883697469319614e-05,
+              5.6338303589395114e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.498779296875,
+        "test_fp32_agreement": 0.47906494140625,
+        "test_fp32_agreement_largest_decile": 0.4969512195121951,
+        "fp32_utility": 5.6735691032372415e-05
+      },
+      {
+        "seed": 47,
+        "arm": "shuffled",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4795479910714286,
+            "long_agreement": 0.5038783482142857,
+            "shared_agreement": 0.4797433035714286,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              5.664913915097714e-05,
+              6.030674890748092e-05,
+              7.328809505062444e-05,
+              7.590532435902527e-05,
+              7.048196691487517e-05,
+              7.226462475955487e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48080357142857144,
+            "long_agreement": 0.49790736607142855,
+            "shared_agreement": 0.48152901785714286,
+            "attention_coefficient": 0.0,
+            "calibration_utility": [
+              5.81428874284029e-05,
+              3.1572068110108376e-05,
+              4.126841335424355e-05,
+              5.437200223760945e-05,
+              5.551759552742754e-05,
+              5.7791033759713174e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4885044642857143,
+            "long_agreement": 0.49868861607142856,
+            "shared_agreement": 0.48814174107142855,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -6.952867843210698e-05,
+              4.8917405573385104e-05,
+              5.729105988783496e-05,
+              6.0868562598313606e-05,
+              5.5406994319387844e-05,
+              5.232321231492928e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4830357142857143,
+            "long_agreement": 0.5015904017857142,
+            "shared_agreement": 0.4833984375,
+            "attention_coefficient": 0.0,
+            "calibration_utility": [
+              7.860578729638032e-05,
+              4.765869650457587e-05,
+              6.062829467867102e-05,
+              5.8724059324179374e-05,
+              6.0823287016579086e-05,
+              5.41001491780792e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49853515625,
+        "test_fp32_agreement": 0.482666015625,
+        "test_fp32_agreement_largest_decile": 0.47317073170731705,
+        "fp32_utility": -2.166799094993621e-05
+      },
+      {
+        "seed": 73,
+        "arm": "shuffled",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4880580357142857,
+            "long_agreement": 0.5061941964285714,
+            "shared_agreement": 0.4870535714285714,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.7905384610806194e-05,
+              8.278592223567621e-05,
+              4.6584056690335274e-05,
+              7.398596166500024e-05,
+              5.997008910136563e-05,
+              6.870759784110955e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48861607142857144,
+            "long_agreement": 0.5029296875,
+            "shared_agreement": 0.48775111607142857,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -4.447136473442827e-05,
+              3.7260080820747785e-05,
+              5.6604369144354545e-05,
+              6.460254080593586e-05,
+              6.240887700447015e-05,
+              5.690283142030239e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4860212053571429,
+            "long_agreement": 0.4972377232142857,
+            "shared_agreement": 0.48646763392857145,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              -6.849457775907857e-05,
+              2.1165882104209492e-05,
+              4.0784405012215884e-05,
+              4.848120068865163e-05,
+              5.3885519238454957e-05,
+              5.412167603416102e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.488671875,
+            "long_agreement": 0.5016741071428571,
+            "shared_agreement": 0.4881138392857143,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              -3.966387760426317e-05,
+              5.2037642204335754e-05,
+              5.830517703933375e-05,
+              5.7338477511491095e-05,
+              5.5000658280083115e-05,
+              5.52093011460134e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49969482421875,
+        "test_fp32_agreement": 0.47918701171875,
+        "test_fp32_agreement_largest_decile": 0.499390243902439,
+        "fp32_utility": 5.8634570450522006e-05
+      }
+    ],
+    "energy": [
+      {
+        "seed": 31,
+        "arm": "energy",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4851841517857143,
+            "long_agreement": 0.494921875,
+            "shared_agreement": 0.4860770089285714,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              3.076414577662945e-05,
+              2.4010553689939637e-05,
+              3.664689803762095e-05,
+              4.624959214457444e-05,
+              3.397829963692597e-05,
+              4.053688608109951e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4872488839285714,
+            "long_agreement": 0.49525669642857145,
+            "shared_agreement": 0.4878627232142857,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              2.4834348421011653e-05,
+              9.82108326362712e-05,
+              6.289150166724409e-05,
+              6.522817670234612e-05,
+              7.088683944727693e-05,
+              6.141630001366138e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48922991071428573,
+            "long_agreement": 0.5041294642857143,
+            "shared_agreement": 0.4889508928571429,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              5.83851377346686e-05,
+              5.3759817300098284e-05,
+              5.995128968996661e-05,
+              5.4981246856706484e-05,
+              6.383904255926608e-05,
+              5.86634169199637e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.49015066964285714,
+            "long_agreement": 0.4935546875,
+            "shared_agreement": 0.4905970982142857,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              7.5835002852337705e-06,
+              5.8473733120730946e-05,
+              5.787720770708152e-05,
+              5.4373984624232566e-05,
+              5.686398196433272e-05,
+              5.582385430378573e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49957275390625,
+        "test_fp32_agreement": 0.47918701171875,
+        "test_fp32_agreement_largest_decile": 0.49146341463414633,
+        "fp32_utility": 2.987317566294223e-05
+      },
+      {
+        "seed": 47,
+        "arm": "energy",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.480078125,
+            "long_agreement": 0.5008370535714286,
+            "shared_agreement": 0.48038504464285714,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              6.124401864196574e-05,
+              5.743955262005329e-05,
+              6.083115004003048e-05,
+              8.12406452106578e-05,
+              7.560607711119312e-05,
+              6.754098327032158e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48618861607142855,
+            "long_agreement": 0.5018694196428571,
+            "shared_agreement": 0.48702566964285715,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              5.856055899390152e-05,
+              3.6308468718613895e-05,
+              4.728615417012147e-05,
+              5.837079536701952e-05,
+              6.110179238021374e-05,
+              5.7800732819097385e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48253348214285713,
+            "long_agreement": 0.49913504464285713,
+            "shared_agreement": 0.4827287946428571,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              -1.3475246461374418e-05,
+              7.161422898726804e-05,
+              6.613487244716712e-05,
+              5.46530620860202e-05,
+              5.1835904430065834e-05,
+              5.511467877243246e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4816127232142857,
+            "long_agreement": 0.4998046875,
+            "shared_agreement": 0.48189174107142857,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              -5.149244596915586e-05,
+              4.8533807109509195e-05,
+              5.636525872562613e-05,
+              6.343983778996127e-05,
+              5.855566289808069e-05,
+              6.074182290051665e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.4993896484375,
+        "test_fp32_agreement": 0.47894287109375,
+        "test_fp32_agreement_largest_decile": 0.4945121951219512,
+        "fp32_utility": 5.516626697499305e-05
+      },
+      {
+        "seed": 73,
+        "arm": "energy",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.48543526785714286,
+            "long_agreement": 0.5032366071428571,
+            "shared_agreement": 0.48501674107142856,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              1.0890613443085126e-05,
+              2.4456071800419262e-05,
+              3.292860596307686e-05,
+              6.536058416324002e-05,
+              6.701981515756675e-05,
+              6.641019800943988e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.48641183035714286,
+            "long_agreement": 0.4998046875,
+            "shared_agreement": 0.48643973214285713,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              3.0993949621915816e-06,
+              4.211020922022206e-05,
+              5.226916899638517e-05,
+              4.6430255419441634e-05,
+              5.502886404948575e-05,
+              5.622893970991884e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.49051339285714285,
+            "long_agreement": 0.49715401785714286,
+            "shared_agreement": 0.4904854910714286,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              2.9479998296925e-05,
+              2.540647318320615e-05,
+              3.781017315174852e-05,
+              5.216930460716997e-05,
+              5.8565628049629074e-05,
+              5.5869888248188154e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.48306361607142856,
+            "long_agreement": 0.4986328125,
+            "shared_agreement": 0.48392857142857143,
+            "attention_coefficient": 1.0,
+            "calibration_utility": [
+              3.301273100078106e-05,
+              3.852826277060168e-05,
+              6.001750672502177e-05,
+              6.222978367337159e-05,
+              5.6821580177971296e-05,
+              5.59348679546799e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.5,
+        "test_fp32_agreement": 0.47857666015625,
+        "test_fp32_agreement_largest_decile": 0.4945121951219512,
+        "fp32_utility": 5.776078614871949e-05
+      }
+    ],
+    "random": [
+      {
+        "seed": 31,
+        "arm": "random",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.48482142857142857,
+            "long_agreement": 0.49704241071428573,
+            "shared_agreement": 0.48599330357142856,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              5.061967697526727e-05,
+              5.3179856123668804e-05,
+              6.097868484045778e-05,
+              5.4565690723913054e-05,
+              4.9203680828213694e-05,
+              3.801332121448857e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4827845982142857,
+            "long_agreement": 0.4958426339285714,
+            "shared_agreement": 0.4841238839285714,
+            "attention_coefficient": 0.0,
+            "calibration_utility": [
+              8.115585494254317e-05,
+              7.017598753528935e-05,
+              6.27392969493355e-05,
+              5.3105270490050315e-05,
+              6.302928418985434e-05,
+              5.6855267445955956e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48470982142857144,
+            "long_agreement": 0.4986607142857143,
+            "shared_agreement": 0.48579799107142857,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              4.846755016062941e-05,
+              4.4286151283553666e-05,
+              6.655464614076273e-05,
+              5.6837106655750954e-05,
+              5.8136221819690295e-05,
+              5.315798334777355e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4883370535714286,
+            "long_agreement": 0.4970145089285714,
+            "shared_agreement": 0.48953683035714285,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              6.096377702695983e-06,
+              5.630530816103731e-05,
+              5.805687313633306e-05,
+              5.407009406813553e-05,
+              5.439187932227339e-05,
+              5.039911318038191e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.5001220703125,
+        "test_fp32_agreement": 0.47882080078125,
+        "test_fp32_agreement_largest_decile": 0.4951219512195122,
+        "fp32_utility": 4.965510743204504e-05
+      },
+      {
+        "seed": 47,
+        "arm": "random",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.4792410714285714,
+            "long_agreement": 0.5021763392857143,
+            "shared_agreement": 0.4798828125,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              3.6944375772561346e-05,
+              4.478668394897665e-05,
+              3.9987339239035336e-05,
+              7.409831908132349e-05,
+              7.536922847586018e-05,
+              6.325035355985165e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.483984375,
+            "long_agreement": 0.5026785714285714,
+            "shared_agreement": 0.4845703125,
+            "attention_coefficient": 0.0,
+            "calibration_utility": [
+              7.115758822432587e-05,
+              3.552048999283995e-05,
+              2.9861507937312125e-05,
+              4.555603622325829e-05,
+              4.740751880620207e-05,
+              5.148824171296188e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.4777064732142857,
+            "long_agreement": 0.5031529017857143,
+            "shared_agreement": 0.4787667410714286,
+            "attention_coefficient": 0.0,
+            "calibration_utility": [
+              0.0001019385177642107,
+              5.750290916434356e-05,
+              6.2473417658891e-05,
+              5.54677564650774e-05,
+              5.7877087965607646e-05,
+              5.566383978085859e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.48250558035714286,
+            "long_agreement": 0.5005301339285714,
+            "shared_agreement": 0.48286830357142857,
+            "attention_coefficient": 0.5,
+            "calibration_utility": [
+              2.8423386226807323e-05,
+              6.0382505346621786e-05,
+              6.180785463324614e-05,
+              6.055152708930629e-05,
+              6.17133653057473e-05,
+              5.948388549898352e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.4991455078125,
+        "test_fp32_agreement": 0.47869873046875,
+        "test_fp32_agreement_largest_decile": 0.4945121951219512,
+        "fp32_utility": 3.61053243977949e-05
+      },
+      {
+        "seed": 73,
+        "arm": "random",
+        "parameters": 2625,
+        "trace": [
+          {
+            "epoch": 0,
+            "fp32_agreement": 0.487109375,
+            "long_agreement": 0.5054966517857142,
+            "shared_agreement": 0.48660714285714285,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              3.647087807101863e-05,
+              1.2884774644459996e-05,
+              3.339813889137336e-05,
+              5.748791487089225e-05,
+              6.290034923170293e-05,
+              7.105760409363679e-05
+            ]
+          },
+          {
+            "epoch": 1,
+            "fp32_agreement": 0.4867466517857143,
+            "long_agreement": 0.503515625,
+            "shared_agreement": 0.487109375,
+            "attention_coefficient": 0.25,
+            "calibration_utility": [
+              5.14872172581298e-05,
+              7.792601494916848e-05,
+              5.937059676008565e-05,
+              5.397186614573002e-05,
+              6.536006528351988e-05,
+              5.718053850744452e-05
+            ]
+          },
+          {
+            "epoch": 4,
+            "fp32_agreement": 0.48872767857142857,
+            "long_agreement": 0.49718191964285713,
+            "shared_agreement": 0.4884486607142857,
+            "attention_coefficient": 4.0,
+            "calibration_utility": [
+              -3.751664688544614e-05,
+              4.698513740939753e-05,
+              5.134577596826213e-05,
+              4.925512974815709e-05,
+              5.220304509358747e-05,
+              5.8434191825134414e-05
+            ]
+          },
+          {
+            "epoch": 12,
+            "fp32_agreement": 0.4806919642857143,
+            "long_agreement": 0.4972935267857143,
+            "shared_agreement": 0.4817522321428571,
+            "attention_coefficient": 2.0,
+            "calibration_utility": [
+              1.636193399982793e-05,
+              4.348214050488813e-05,
+              5.1454980192439895e-05,
+              5.6620028668216296e-05,
+              6.011079863778182e-05,
+              5.350113580269473e-05
+            ]
+          }
+        ],
+        "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf",
+        "training_labels_sha256": "c29cc35334d0c7b79069ec6a522c80304368a31fa6e763f909b2f9c437d76e9e",
+        "calibration_labels_sha256": "2d66a90442559be0a01f1598a5938e78df18ff9f353b47bea22b024f38d7c147",
+        "test_long_agreement": 0.49969482421875,
+        "test_fp32_agreement": 0.47833251953125,
+        "test_fp32_agreement_largest_decile": 0.4945121951219512,
+        "fp32_utility": 5.5078198784030974e-05
+      }
+    ]
+  },
+  "basis_sha256": "259b3f79b36be8856a5a7b4d865d21104ef15b110bac993fcfba4389b3920fcf"
+}

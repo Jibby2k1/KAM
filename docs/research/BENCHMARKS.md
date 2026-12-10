@@ -2336,3 +2336,15 @@ alternative raises agreement to **97.53% / 97.50%** at identical
 base-branch next-token scores. Crossed precision choices have no
 resolved ordinary NLL gains on these panels. [Precision factorial,
 shared rounding, and formal margin stability](KV_PRECISION_LOCALIZATION.md)
+
+### Learning from stable memory-preference labels
+
+Shared-rounding supervision raises training agreement in the strongest
+FP32-margin decile from **61.81% to 75.92%**. On a new **8,192-target**
+USDA report holdout, the frozen reader gains **+0.00003070
+[0.00000371, 0.00005920] nats/token** over pair attention and
+**+0.00002328 [−0.00000025, +0.00005003]** over the equal-rank
+independent-rounding learner. The joint criterion does not pass.
+On the same fresh source, shared-rounding label agreement with FP32
+is **96.69%** versus **53.80%** with independent rounding.
+[Learning curves and source-disjoint evaluation](KV_STABLE_LABEL_LEARNING.md)
