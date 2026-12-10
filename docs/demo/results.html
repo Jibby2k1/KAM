@@ -196,6 +196,12 @@
       <figure><img loading="lazy" src="query-demand-comparison.png" alt="A fixed bank improves when selected with earlier queries, and the future-informed bank still recovers less of the native gain than the dynamic read."><figcaption>Both fixed recent-query diagnostics can read the full older bank during selection and use 64 records during replay.</figcaption></figure>
     </section>
 
+    <section id="kv-bank-refresh" aria-labelledby="kv-bank-refresh-title">
+      <h2 id="kv-bank-refresh-title">Does the bank need to change as the model reads?</h2>
+      <p>Refreshing exact records from a larger archive improved ordinary prediction on web text and Scottish reports. Reweighting summaries that fit in the same active bank made predictions worse. Lean verifies when identical scores allow exact compression and isolates the error when scores and values vary together. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_BANK_REFRESH.md">Matched results, storage accounting and proof</a></p>
+      <figure><img loading="lazy" src="kv-bank-refresh.png" alt="Archive refresh recovers part of the prediction gain on web and Scottish reports. Reweighted centroids raise prediction loss on both panels."><figcaption>Zero is native short context. The dotted line gives unlimited older access in the later layers. Both panels use already-opened data.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

@@ -2258,3 +2258,7 @@ On **8,192 fresh Audit Scotland targets**, shared 64 gains **0.22690 [0.14761, 0
 ### Fixed storage across recent queries
 
 A **6 MiB**, 64-record-per-layer prefix-only bank recovers **22–27%** of unrestricted later-layer ordinary prediction gain across web and three opened report panels. Dynamic shared selection touches **517–556** distinct older positions per layer across a recent window. On web, choosing the fixed bank using the first 128 recent queries gains **0.01331 [0.00926, 0.01787]** over prefix-only voting. Even future-informed fixed selection trails dynamic selection on web and Scottish text. [Packed storage, value controls, and query-demand tests](FIXED_KV_BANK.md)
+
+### Refreshing older attention records
+
+On opened web and Audit Scotland, the 32-query archive-backed refresh recovers **51.8% / 36.5%** of unrestricted later-layer ordinary gain, versus **27.4% / 21.9%** for fixed 64. Older-absent gain over the fixed bank is **+0.00920 / −0.00411 nats/token**. The **5.95 MiB** archive-free centroid refresh worsens both metrics and misses the web gate. [Perplexity, value intervention, storage and Lean identities](KV_BANK_REFRESH.md)
