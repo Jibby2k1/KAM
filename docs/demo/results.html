@@ -129,6 +129,12 @@
       <figure><img loading="lazy" src="canada-native-context.png" alt="Correct older text beats short context and two equal-length substitutions. A fixed lexical cache misses the full-context gain."><figcaption>Loss on 8,192 matched target tokens. Intervals keep both reports in each donor pair together.</figcaption></figure>
     </section>
 
+    <section id="causal-successor-read" aria-labelledby="causal-successor-title">
+      <h2 id="causal-successor-title">Can an appended reader recover that gain?</h2>
+      <p>We trained dot and radial readers on the same older records. All six fits predicted best on validation when the reader was turned off. The Canadian reports show how much predictive information the append left unused. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CAUSAL_SUCCESSOR_READ.md">Matched comparison and Lean proofs</a></p>
+      <figure><img loading="lazy" src="causal-successor-read.png" alt="On validation, loss rises as either reader gets more weight. On Canadian reports, perplexity drops from 8.34 to 5.36 with full context."><figcaption>Both readers selected zero weight. The dot and radial validation curves overlap closely at every tested weight.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

@@ -2208,3 +2208,7 @@ After **2,048 matched warm updates**, the **paired first-block append** with the
 ### Native older-context qualification on Canadian audit reports
 
 On **16 dated audit reports and 8,192 target tokens**, untouched SmolLM2-1.7B perplexity is **5.36** with correct older context, **8.34** with short context, **6.83** after a same-report prefix swap and **7.69** after a different-report swap. Correct history gains **0.242 [0.144, 0.333] nats/token** over the same-report swap. [Native qualification, lexical baseline and exact source audit](CANADA_NATIVE_CONTEXT.md)
+
+### Matched successor-memory read on older text
+
+All **six dot and radial fits** selected **0% memory weight** on archived web validation. Both therefore match the short model at **8.34** perplexity on 8,192 Canadian targets, while full context reaches **5.36**. On 1,450 targets whose token occurs only in the older record span, perplexity is **26.74** for either selected reader and **6.12** for full context. The matched value-shuffle contrast is zero at the selected weight. [Diagnostic, visualization, and Lean proofs](CAUSAL_SUCCESSOR_READ.md)
