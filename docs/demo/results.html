@@ -189,6 +189,13 @@
       <figure><img loading="lazy" src="compact-kv-scotland.png" alt="On held Scottish reports, shared cosine substantially improves ordinary prediction. Its advantage over short context on unseen tokens is uncertain, while the fixed-weight value rotation hurts on both."><figcaption>Held publisher comparison. The two panels use different horizontal scales to show the smaller conditional effects.</figcaption></figure>
     </section>
 
+    <section id="fixed-kv-bank" aria-labelledby="fixed-kv-bank-title">
+      <h2 id="fixed-kv-bank-title">Can the model use the same 64 records for every query?</h2>
+      <p>A fixed older bank uses 6 MiB across the later layers and recovers about a quarter of their prediction gain. Choosing it after the first 128 recent queries helps. A bank chosen with future query information still trails dynamic selection. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FIXED_KV_BANK.md">Storage budgets, query-demand controls and Lean proof</a></p>
+      <figure><img loading="lazy" src="fixed-bank-comparison.png" alt="Fixed 64-record banks improve prediction much less than dynamic selection. The dynamic rule touches over 500 older records across a window."><figcaption>The right panel counts all records touched across 256 recent queries, separately in each layer.</figcaption></figure>
+      <figure><img loading="lazy" src="query-demand-comparison.png" alt="A fixed bank improves when selected with earlier queries, and the future-informed bank still recovers less of the native gain than the dynamic read."><figcaption>Both fixed recent-query diagnostics can read the full older bank during selection and use 64 records during replay.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
