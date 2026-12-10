@@ -2192,3 +2192,5 @@ In **recipient-only training** on three pairs, the spectral adapter trails rotat
 On **96 additional fit-audit hosts**, the learned spectral write beats Haar by **0.00285 [0.00092, 0.00527] bits/byte** when the per-window norm is matched. Its gain over the rotated learned control is **0.00158 [−0.00048, 0.00379]**. The matched spectral donor-minus-learned effect is **0.00024 [−0.00293, 0.00375]**. [Write crossover and oracle proof](DECODER_WRITE_CROSSOVER.md)
 
 A **recipient-only write-strength calibration** selected half-strength spectral writes in all three seeds. On **128 new fit-audit hosts**, this gains **0.00767 [0.00452, 0.01193] bits/byte** over raw spectral and **0.01315 [0.00811, 0.01671]** over unedited. All three calibrated basis comparisons cross zero. [Calibration, prefix fixture, and Lean proof](DECODER_CAUSAL_DOSE.md)
+
+A **rank-16 recipient-predictable basis**, using calibrated strength, gains **0.00957 [0.00403, 0.01565] bits/byte** over unedited on **128 new fit-audit hosts**. It trails calibrated random by **0.00532 [0.00062, 0.01111]** under matched adapter training. [Results and whitened fit proof](DECODER_PREDICTABLE_READ.md)
