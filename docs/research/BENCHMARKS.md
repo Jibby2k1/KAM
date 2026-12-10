@@ -2266,3 +2266,7 @@ On opened web and Audit Scotland, the 32-query archive-backed refresh recovers *
 ### Key–value moments at fixed older-state storage
 
 At **5.91 MiB**, the rank-one moment arm improves ordinary next-token loss by **0.00359 / 0.00837 nats/token** over the same 32 centroids on opened web and Scottish audit reports, and by **0.00372 / 0.00704** over shuffled value factors. It trails the **6.00 MiB** exact-64 bank by **0.01503 / 0.04078** and misses the preregistered web gate. [Head geometry, paired intervals and Lean update law](KV_MOMENT_GEOMETRY.md)
+
+### Older attention share versus older value read
+
+Restoring the exact older read gains **0.03307 / 0.11122 nats/token** on ordinary prediction on opened web and Audit Scotland, versus **0.00161 / 0.00242** from restoring the share of attention on older text. The paired value-over-share advantage replicates with deterministic GPU reductions. Both repairs use the old archive. Dropping the two largest final-layer geometric outliers has unresolved ordinary prediction effects. [Causal comparisons and Lean proofs](KV_MASS_VALUE_CROSSOVER.md)
