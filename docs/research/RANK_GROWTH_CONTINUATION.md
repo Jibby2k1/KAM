@@ -52,3 +52,15 @@ continuation with the original stored moments. [Lean proof](AdamWRestartGeometry
 HPG array 55039308 completed on the university-wide RTX6000 partition.
 A separate arm-first bootstrap reproduced all six development and fit-audit
 intervals. [Aggregate scores and trajectories](rank-growth-continuation-aggregate.json)
+
+## Preserving optimizer age when adding parameters
+
+A controlled PyTorch fixture extends a parameter after 2,048 AdamW steps.
+Keeping the old parameter and adding a fresh optimizer parameter group
+reproduces the old continued update and the new age-one update exactly.
+Packing the new coordinates with zero moments into the old parameter
+gives them the old step counter. With beta values 0.9 and 0.95, that
+reduces their first update to about 44.7% of the age-one update in the
+fixture. Lean checks the limiting squared scale of one fifth. The
+fixture supplies an implementation check for future stored-moment
+growth tests. [CPU fixture receipt](adamw-rank-append-fixture.json)
