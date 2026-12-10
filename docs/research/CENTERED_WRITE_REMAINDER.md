@@ -28,3 +28,5 @@ The replay repeats the same 20 SmolLM2 rows, direction and 1% query radius as th
 The remainder's share of the total allowance fell from a median 85.31% under the diameter-based Taylor formula to 11.82% under the centered formula. The implementation also passed 23,040 sampled displacement checks on synthetic banks. Lean 4.23 checked the normalizer inequality, the one-sided payoff step and the division step. The exponential remainder estimate in the derivation is analytic. [Lean source](CenteredWriteRemainder.lean) · [Compiler and axiom audit](CenteredWriteRemainder.audit)
 
 These are bounds on possible dot writes. The replay used factual prompts without radial interventions or answer comparisons. It gives no estimate of radial separations or prediction effects on held articles.
+
+[Rank-aware upper and feasible dot lower bounds on the same rows](RANK_BALL_BRACKET.md)
