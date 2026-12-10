@@ -2348,3 +2348,16 @@ independent-rounding learner. The joint criterion does not pass.
 On the same fresh source, shared-rounding label agreement with FP32
 is **96.69%** versus **53.80%** with independent rounding.
 [Learning curves and source-disjoint evaluation](KV_STABLE_LABEL_LEARNING.md)
+
+### Decomposing the memory choice into forecast and effect
+
+On the fixed short-context top-32 support, a full causal forecast
+with exact memory effects gains **+0.000467**, **+0.000787**, and
+**+0.001003 nats/token** over the short forecast on web, New Zealand,
+and USDA text, with all paired lower bounds above zero. Restoring
+the omitted vocabulary contributes another **+0.000144**,
+**+0.000249**, and **+0.000317**, respectively. The learned effects
+have near-zero held correlation with the actual per-token changes.
+The composed compact reader clears neither the joint held gate
+nor a matched gain over the scalar reader.
+[Forecast and effect factorial](KV_FORECAST_EFFECT.md)

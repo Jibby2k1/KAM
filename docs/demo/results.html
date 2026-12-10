@@ -305,6 +305,12 @@
       <figure><img loading="lazy" src="kv-stable-label-learning.png" alt="Calibration agreement stays nearly flat while the shared-label reader improves over pair attention on USDA text."><figcaption>Left bands show the range across three seeds. Right intervals resample whole hosts or reports.</figcaption></figure>
     </section>
 
+    <section id="kv-forecast-effect" aria-labelledby="kv-forecast-effect-title">
+      <h2 id="kv-forecast-effect-title">Does the reader know what a memory will change?</h2>
+      <p>A longer forecast improves memory choices on three text sources when the record’s effect is known. The compact effect estimate has near-zero held correlation with the actual token score changes. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_FORECAST_EFFECT.md">Factorial comparisons and Lean proof</a></p>
+      <figure><img loading="lazy" src="kv-forecast-effect.png" alt="Exact memory effects benefit from longer forecasts, while learned effect and forecast estimates capture little of the gain."><figcaption>Every fixed-support choice considers the same 32 tokens. Whole-vocabulary scoring also includes the omitted tokens.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
