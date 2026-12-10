@@ -136,6 +136,12 @@
       <figure><img loading="lazy" src="successor-mechanism.png" alt="The full bank contains a matching token for 59.9 percent of validation targets. The learned shortlist contains one for 14.1 percent. A full-bank oracle reduces loss far more than a shortlist oracle."><figcaption>The oracle uses the true target to measure the potential of the available records. The learned readers receive no target information.</figcaption></figure>
     </section>
 
+    <section id="address-learning-rank" aria-labelledby="address-learning-rank-title">
+      <h2 id="address-learning-rank-title">What changed when we taught the reader where to look?</h2>
+      <p>True address labels help the wider reader find more correct records. Next-token predictions barely change, even though the query and key geometry evolve during training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ADDRESS_LEARNING_RANK.md">Matched controls, derivation and Lean proof</a></p>
+      <figure><img loading="lazy" src="address-learning-rank.png" alt="True labels raise top-16 recovery at both ranks. Query and key subspaces move farther apart at rank 16."><figcaption>Four checkpoints from each of three seeds. The top row measures retrieval. The bottom row measures the angle between the two learned subspaces.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
