@@ -2226,3 +2226,9 @@ On **23,680 validation targets from 160 hosts**, the 18-parameter factorized rec
 ### Native context outside literal token support
 
 On **2,193 Canadian audit targets** absent from the intact older prefix, full context gains **0.09796 [0.06274, 0.13866] nats/token** against short context and **−0.04984 [−0.11310, 0.01671]** against an equal-length same-report swap. Absent targets account for **5.94%** of the total full-context loss gain on the opened Canadian panel and **15.74%** on the opened web panel. [Stratified perplexity, matched substitutions, and plot](NATIVE_CONTEXT_SUPPORT.md)
+
+### Correct context with shared target absence
+
+On **1,502 Canadian** and **1,764 fresh UK** targets absent from all three older prefixes, correct history beats a same-report swap by **0.03617 [0.00275, 0.08549]** and **0.09143 [0.04728, 0.15384] nats/token**. It also beats an other-report swap in both panels. UK perplexity is **43.19** intact, **47.33** same report, **49.02** other report, and **48.51** short. [Matched support, source audit, and Lean bounds](MATCHED_PREFIX_ABSENCE.md)
+
+On the same targets, conditional on the shared set of unseen tokens, intact context beats the same-report swap by **0.06582 [0.01921, 0.12941]** on Canada and **0.09314 [0.04326, 0.16894]** on UK text. This distributional change is outside what a scalar copy mixture can represent. [Vocabulary decomposition and proof](MATCHED_PREFIX_ABSENCE.md#the-native-model-changes-the-relative-odds-of-unseen-tokens)
