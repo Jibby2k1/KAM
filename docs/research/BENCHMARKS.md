@@ -2182,3 +2182,5 @@ On three paired small-language-model checkpoints, a 16-coordinate first-block ed
 On **96 new fit-audit hosts**, the original gradient edit gains **+0.00236 [0.00093, 0.00382] bits/byte** over an equal-norm dense edit. Its gain over gradient-selected directions in random rotated bases is **−0.00107 [−0.00528, 0.00127]**. The joint advancement gate misses. [Matched strength, rotated bases, and dose curves](DECODER_BASIS_DOSE.md)
 
 Across five saved checkpoints and **96 new fit-audit hosts**, the rotated gradient edit gains **+0.00254 [0.00099, 0.00487] bits/byte** over equally strong dense at 8,192 updates. The paired difference between its final and 256-update advantage is **+0.00293 [0.00072, 0.00538]**. The three earlier contrasts each include zero. [Checkpoint trajectories and Lean proof](DECODER_DIRECTION_TRAJECTORY.md)
+
+A **fitted rank-16 spectral edit** on 96 additional fit-audit hosts beats the best rank-16 matched control by **+0.00444 [0.00240, 0.00658] bits/byte** at 2,048 updates and **+0.00458 [0.00280, 0.00643]** at 8,192. Both checkpoints clear all five simultaneous controls. [Geometry, controls, and Lean proof](DECODER_SPECTRAL_SUBSPACE.md)
