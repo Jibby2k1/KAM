@@ -2186,3 +2186,5 @@ Across five saved checkpoints and **96 new fit-audit hosts**, the rotated gradie
 A **fitted rank-16 spectral edit** on 96 additional fit-audit hosts beats the best rank-16 matched control by **+0.00444 [0.00240, 0.00658] bits/byte** at 2,048 updates and **+0.00458 [0.00280, 0.00643]** at 8,192. Both checkpoints clear all five simultaneous controls. [Geometry, controls, and Lean proof](DECODER_SPECTRAL_SUBSPACE.md)
 
 On **64 source-held UKRI articles** (256 windows), the frozen rank-16 spectral edit improves final next-token loss by **0.01134 [0.00798, 0.01402] bits/byte** over unedited and **0.00585 [0.00423, 0.00765]** over the strongest equal-rank control. Both checkpoints clear all five controls. [Publisher transfer, source audit, and plot](DECODER_UKRI_TRANSFER.md)
+
+In **recipient-only training** on three pairs, the spectral adapter trails rotated gradient by **0.00902 [0.00557, 0.01253] bits/byte** and unselected random by **0.01033 [0.00343, 0.01792]** at 256 updates. Its gain over unedited is **0.00360 [−0.00865, 0.01542]**. The preregistered gate misses. [Adapter learning curves, alignment, and proof](DECODER_RECIPIENT_ADAPTER.md)
