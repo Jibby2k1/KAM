@@ -275,6 +275,12 @@
       <figure><img loading="lazy" src="kv-strong-reference.png" alt="Long context increases top-eight target coverage in two sources and improves memory choice relative to short-context scoring and pair attention."><figcaption>The left panel measures which tokens the references consider. The right panel measures how their choices affect next-token loss.</figcaption></figure>
     </section>
 
+    <section id="kv-compact-student" aria-labelledby="kv-compact-student-title">
+      <h2 id="kv-compact-student-title">Can a compact reader learn which memory to keep?</h2>
+      <p>The compact learner recovers 2.2% of the long-context teacher’s improvement over pair attention. Its gain over the matched short-teacher learner remains uncertain on held web hosts. Memory pairs that look similar in attention share and value distance often favor opposite choices. Choosing one action for each coarse group recovers 5.4% of the token-by-token hindsight gain on calibration. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_COMPACT_STUDENT.md">Matched student study and Lean proofs</a></p>
+      <figure><img loading="lazy" src="kv-student-geometry.png" alt="Grouped memory preferences in attention and value coordinates. Most groups contain both teacher choices, and actual gains vary across groups."><figcaption>Each square groups pairs with similar visible features. The right panel uses the observed next token to measure the result of each choice.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
