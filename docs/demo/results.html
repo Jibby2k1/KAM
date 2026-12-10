@@ -293,6 +293,12 @@
       <figure><img loading="lazy" src="kv-subspace-fp32.png" alt="Discarded directions preserve more hindsight gain than retained directions on both sources at the original dose with an FP32 suffix."><figcaption>Each direction receives the same local perturbation size. Whole-source intervals measure the resulting difference in memory choice.</figcaption></figure>
     </section>
 
+    <section id="kv-precision-localization" aria-labelledby="kv-precision-localization-title">
+      <h2 id="kv-precision-localization-title">Where does precision change the memory choice?</h2>
+      <p>Widening one component at a time leaves the preference gain uncertain. Rounding each residual independently returns agreement to about 54%. Applying a shared rounding shift recovers about 97.5% agreement at identical base-token scores. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_PRECISION_LOCALIZATION.md">Factorial comparison and Lean proof</a></p>
+      <figure><img loading="lazy" src="kv-precision-localization.png" alt="Preference agreement for all 16 precision choices, with single-component comparisons and paired uncertainty."><figcaption>The two panels use the same frozen reference. B denotes BF16 and F denotes FP32.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

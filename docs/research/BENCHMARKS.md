@@ -2324,3 +2324,15 @@ On the same **23,040** web targets from **171** hosts, the long-teacher rank-16 
 ### Causal readout outside the rank-16 displacement basis
 
 On the frozen web and New Zealand report panels, amplified equal-dose BF16 interventions favor the discarded over retained directions by **+0.000521 [0.000321, 0.000740]** and **+0.000361 [0.000166, 0.000543] nats/token**, respectively. At the original dose with an FP32 suffix, the discarded direction recovers **95.9% / 95.2%** of hindsight utility against **14.4% / 25.9%** for retained rank 16. Both comparisons use the observed token to score the local effect. BF16 and FP32 exact endpoint preferences agree on **51.4% / 50.3%** of pairs. [Matched intervention results and numerical controls](KV_CAUSAL_SUBSPACE.md)
+
+### Precision of exact memory-preference labels
+
+On **46,080 web pairs** and **16,384 New Zealand report pairs**, no
+single suffix precision upgrade resolves preference agreement from
+the BF16 extreme. Independent residual round trips in otherwise
+wide arithmetic give **53.68% / 53.44%** agreement with fully wide
+ordering. Applying the same base-branch rounding error to each
+alternative raises agreement to **97.53% / 97.50%** at identical
+base-branch next-token scores. Crossed precision choices have no
+resolved ordinary NLL gains on these panels. [Precision factorial,
+shared rounding, and formal margin stability](KV_PRECISION_LOCALIZATION.md)
