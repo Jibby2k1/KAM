@@ -82,3 +82,46 @@ conditional means. These are BF16 numerical checks, and they are
 separate from earlier bitwise native endpoint controls. The three
 diagnostic jobs completed under HiPerGator array **55145334**.
 [Web aggregate](compact-kv-web.json) · [Canadian aggregate](compact-kv-canada.json) · [UK aggregate](compact-kv-nao.json)
+
+## Held transfer to Audit Scotland
+
+After selecting shared 64 on development, we froze the rule and
+evaluated it on **8,192 targets from 16 previously unused council
+reports**. Perplexity is **13.76** for short context, **10.97**
+with shared 64, and **10.75** with unrestricted later access.
+The shared rule preserves **92.1%** of the unrestricted gain in
+ordinary loss. Its gain over short is **0.22690 [0.14761, 0.31804]**
+nats/token. Headwise dot at the same count per head gains
+**0.24662**, using about **479** distinct older positions across
+heads per query and layer.
+
+![Held Scottish gains in ordinary and conditional likelihood](../demo/compact-kv-scotland.png)
+
+Among **2,263** targets absent from both older passages, the
+shared rule preserves **78.2%** of the point gain from unrestricted
+later access. The conditional gain over short is **0.01567
+[−0.00473, 0.03554]** nats/token. The joint transfer criterion
+required a positive simultaneous lower bound for this comparison
+as well. The ordinary prediction benefit transfers, and the
+conditional gain over short remains unresolved.
+
+With held addresses and weights fixed in the last layer, intact
+values beat rotated values by **0.01155 [0.00576, 0.01855]**
+nats/token overall and **0.01497 [0.00454, 0.02093]** on the
+conditional score. For the separate whole-stack rotation, the
+corresponding gaps are **5.05526** and **5.74337**. Intervals
+preserve the eight pairs of council reports as the resampling
+units. The unrestricted custom/native controls agree within
+**0.00089 nats/token** on this held collection.
+
+The publisher, checkpoint, and development gate were sealed
+before held scores. Two source-only intake attempts left fewer
+than 16 qualifying councils and stopped before scoring. The final
+inventory broadened the official catalog within the original 2026
+publication window, kept one annual report per council, and used
+a deterministic low-overlap assignment for four windows per
+council. The selected windows have **zero** exact 32-token matches
+across **182,759,664** offsets in the declared archive. The
+64-record rule and transfer decision criteria stayed fixed.
+HiPerGator jobs **55146459** and **55146460** completed the
+source audit and fixed scoring. [Audit Scotland catalog](https://audit.scot/publications/search?type%5Bannual_audit%5D=annual_audit) · [Source receipt](compact-kv-scotland-source.json) · [Held scores](compact-kv-scotland.json)
