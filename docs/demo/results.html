@@ -167,6 +167,13 @@
       <figure><img loading="lazy" src="latent-value-learning.png" alt="Teacher supervision improves the angle to the full-context change, while the full-strength edits raise prediction loss."><figcaption>Lines average three paired seeds. Shading shows the seed range.</figcaption></figure>
     </section>
 
+    <section id="layer-context-restoration" aria-labelledby="layer-context-title">
+      <h2 id="layer-context-title">Which layers turn older text into better predictions?</h2>
+      <p>We reopened access to older text one layer group at a time. The middle and late groups together recovered most of the native prediction gain. Opening the early group alone moved the final state farther and raised loss on both report collections. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LAYER_CONTEXT_RESTORATION.md">Exact controls, layer comparisons, and Lean proofs</a></p>
+      <figure><img loading="lazy" src="layer-restoration-geometry.png" alt="Middle and late layers recover most loss improvement. Opening early attention only moves the state farther and increases loss."><figcaption>The left panel measures all target tokens. The right measures state differences from swapping older passages on the shared unseen-token subset.</figcaption></figure>
+      <figure><img loading="lazy" src="layer-restoration.png" alt="Middle-only access shows a positive correct-passage gain on both panels. Joint gains are larger and Shapley estimates vary."><figcaption>Conditional scores compare intact older text to a same-report replacement under the same access mask.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

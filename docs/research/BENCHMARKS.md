@@ -2238,3 +2238,7 @@ On the same targets, conditional on the shared set of unseen tokens, intact cont
 On **23,680 development targets**, all ordinary-loss latent heads calibrate to zero. The teacher-trained contextual head gains **0.000026 [−0.000111, +0.000191] nats/token** over untouched and **−0.000008 [−0.000041, +0.000018]** against its norm-matched value rotation. Projecting the true residual into the same span gains **0.00939** versus **0.13254** for full context. The transfer screen misses. [Training traces, controlled writes, and Lean log-odds proof](LATENT_VALUE_WRITE.md)
 
 On the opened Canadian and UK report panels, the same locked teacher-supervised write has overall gains of **−0.000051** and **−0.000040 nats/token** versus untouched short context. Its conditional effects versus norm-matched rotated values have intervals spanning zero on both. [Opened-panel replay](LATENT_VALUE_WRITE.md#locked-replays-on-the-opened-reports)
+
+### Native older-context access by layer group
+
+Middle-plus-late access recovers **82.4%** of the full ordinary NLL gain on 8,192 Canadian tokens and **77.9%** on 8,192 UK tokens. For targets absent from intact and swapped history, middle-only access improves conditional NLL against the same-report swap by **0.03927 [0.02457, 0.07012]** and **0.04496 [0.02259, 0.08047]** nats/token. Early-only access raises ordinary loss substantially. All-open and all-closed endpoints match their native states bitwise. [Layer factorial, state geometry, and Lean invariance proof](LAYER_CONTEXT_RESTORATION.md)
