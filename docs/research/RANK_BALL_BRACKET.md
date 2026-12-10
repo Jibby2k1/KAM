@@ -25,3 +25,12 @@ On the same 20 rows, scalar direction and 1% query radius as the centered-bound 
 | Clipped original gradient ray / best feasible movement found | <0.01% | 1.81% | 4.48% |
 
 The unconstrained gradient ray can hit one near-tie almost immediately. Searching for a new direction inside the rank constraints recovered much larger movement on all 20 rows. The comparison uses one projected coordinate with frozen keys and values. It measures neither nearest-write optimality in the full output space nor prediction quality.
+
+
+## FP32 score replay
+
+For every opened row, round the previously certified query to FP32 and score it with the CPU PyTorch matrix-vector operation. Require the rounded query to stay in the exact radius. Require its exact dot scores to preserve the original exact order and ties. Separately require its FP32 scores to preserve the original FP32 order and ties. If the candidate fails, shrink its displacement using the fixed descending schedule 1.000, 0.999, 0.990, 0.950, 0.900, 0.750, 0.500, 0.250, 0.125, 0.062 and 0. Evaluate projected movement by applying the probability enclosure to the represented FP32 logits.
+
+All 20 rows had a positive feasible movement under both checks. Eight needed no shrinkage, five used 99.9% of the displacement, six used 99%, and one used 95%. The FP32-logit movement retained a median 99.90% of the original mathematical witness, with a minimum of 95.07%. The original exact and FP32 ranks already differed on one row. Each preservation check therefore uses its own original row as the reference. The earlier floating diagnostic reproduced exactly.
+
+The check covers a standalone CPU FP32 score operator. End-to-end head scoring and GPU kernel arithmetic remain separate. Lean verified the adjacent-gap sufficient inequality for given score-error bounds and the equal-error condition for ties. [Lean proof](RoundedRankMargin.lean) · [Compiler and axiom audit](RoundedRankMargin.audit)
