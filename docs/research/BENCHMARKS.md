@@ -2302,3 +2302,7 @@ On **360** audit pairs from **171** disjoint web hosts, the attention-trained he
 ### Query-conditional retention utility
 
 On **46,080** FP32 token-pair outcomes across **171** audit hosts, a matched head given the scored query has **+0.000011 [−0.000062, +0.000083] nats/token** against the admission-query head and misses the gate. The same fixed counterfactuals give **0.00614** of per-token oracle headroom versus **0.000734** if the oracle must use the same record throughout each suffix. [Training curves, oracle scope and readout decomposition](KV_QUERY_UTILITY.md)
+
+### Target-free readout and matched residual direction
+
+On **46,080** matched FP32 outcomes across **171** audit hosts, short-context expected gain over pair attention is **+0.000103 [−0.000225, +0.000359] nats/token**. Short-context top-token errors carry **73.5%** of hindsight headroom. Scored using the observed target, the actual finite residual direction gains **+0.000741 [0.000521, 0.000966]** over a realized-norm-matched rotation. [Target-free and finite-dose audits](KV_TARGET_FREE_READOUT.md)
