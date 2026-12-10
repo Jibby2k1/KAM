@@ -17,7 +17,9 @@ estimate on development. All 21 simultaneous component intervals
 include zero across the seven roles. The sum of these credits is
 the intact-checkpoint gain, an exact decomposition checked in Lean.
 On development it exceeds the sum of the three single-transfer gains
-by 0.11616 bits per byte.
+by 0.11616 bits per byte. The pairwise interaction contributions are
++0.05603 for input–decoder, +0.02764 for input–output, and
++0.03147 for decoder–output. The three-way contribution is +0.00101.
 
 ![Input, decoder and output contributions averaged over insertion orders](../demo/data-breadth-components.png)
 
