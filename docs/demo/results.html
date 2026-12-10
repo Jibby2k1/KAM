@@ -202,6 +202,12 @@
       <figure><img loading="lazy" src="kv-bank-refresh.png" alt="Archive refresh recovers part of the prediction gain on web and Scottish reports. Reweighted centroids raise prediction loss on both panels."><figcaption>Zero is native short context. The dotted line gives unlimited older access in the later layers. Both panels use already-opened data.</figcaption></figure>
     </section>
 
+    <section id="kv-moment-geometry" aria-labelledby="kv-moment-geometry-title">
+      <h2 id="kv-moment-geometry-title">What does averaging erase from attention memory?</h2>
+      <p>Keeping one direction of joint key–value variation improves predictions over plain averages and shuffled factors. Exact records still predict better at the same older-state budget. Most heads improve their read, while a few final-layer heads contribute most of the extra pooled error. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_MOMENT_GEOMETRY.md">Matched results, worked geometry and Lean proof</a></p>
+      <figure><img loading="lazy" src="kv-moment-geometry.png" alt="Most heads reduce older-read error with the moment correction, with strong exceptions in the final layer. Prediction improves versus means and shams, but loses to 64 exact records."><figcaption>Blue means reduced read error at fixed native queries. Dots and diamonds show paired changes in ordinary and older-absent token loss on the two opened datasets.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

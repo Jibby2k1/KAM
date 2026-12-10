@@ -2262,3 +2262,7 @@ A **6 MiB**, 64-record-per-layer prefix-only bank recovers **22–27%** of unres
 ### Refreshing older attention records
 
 On opened web and Audit Scotland, the 32-query archive-backed refresh recovers **51.8% / 36.5%** of unrestricted later-layer ordinary gain, versus **27.4% / 21.9%** for fixed 64. Older-absent gain over the fixed bank is **+0.00920 / −0.00411 nats/token**. The **5.95 MiB** archive-free centroid refresh worsens both metrics and misses the web gate. [Perplexity, value intervention, storage and Lean identities](KV_BANK_REFRESH.md)
+
+### Key–value moments at fixed older-state storage
+
+At **5.91 MiB**, the rank-one moment arm improves ordinary next-token loss by **0.00359 / 0.00837 nats/token** over the same 32 centroids on opened web and Scottish audit reports, and by **0.00372 / 0.00704** over shuffled value factors. It trails the **6.00 MiB** exact-64 bank by **0.01503 / 0.04078** and misses the preregistered web gate. [Head geometry, paired intervals and Lean update law](KV_MOMENT_GEOMETRY.md)
