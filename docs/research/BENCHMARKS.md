@@ -2282,3 +2282,7 @@ At **5.91 MiB**, the symmetric packet improves ordinary loss by **0.00148 / 0.00
 ### Selective old-group routing repair
 
 Replacing routing in **8 of 32 heads per query** recovers **71% / 74%** of ordinary full-repair gain on opened web and Audit Scotland when heads are ranked by archive displacement. The packet-only selector recovers **42% / 41%**, and its same-rate advantage over the cyclic control is unresolved. Both repairs use the archive. [Paired comparisons, feature strata and Lean proof](KV_SELECTIVE_ROUTING.md)
+
+### Exact records plus residual centroids
+
+The **5.91 MiB** mixed bank improves ordinary loss over centroid-only by **0.00526 / 0.01776 nats/token** on opened web and Scottish audit reports, but trails 64 exact records by **0.00932 / 0.02283**. The geometric leverage rule's prediction contrast with age-and-group-matched popularity remains unresolved. [Predictions, allocation geometry and Lean proof](KV_MIXED_MEMORY.md)
