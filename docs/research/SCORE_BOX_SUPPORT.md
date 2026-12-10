@@ -21,4 +21,10 @@ The frozen SmolLM2-1.7B-Instruct replay used the factual versions of five previo
 | ---: | ---: | ---: | ---: | ---: |
 | 20 | 20 | 7.47% | 10.81% | 19.13% |
 
-The score box cuts the available movement under this bound by about 89% at the median. This pilot measures the tightness of an upper bound on already-open prompts. No radial intervention, answer prediction comparison or fresh article was used. Comparison with the existing coupling-aware Taylor certificate remains open on these rows.
+The score box cuts the available movement under this bound by about 89% at the median. This pilot measures the tightness of an upper bound on already-open prompts. No radial intervention, answer prediction comparison or fresh article was used. The row-specific comparison below uses the existing coupling-aware Taylor certificate as a stronger reference.
+
+## Comparison with Taylor on the same rows
+
+The score-box endpoint was tighter on all 20 rows. Its allowed movement above the common anchor was 28.64% to 69.62% of the Taylor allowance, with a median of 43.65%. The Taylor remainder accounted for a median 85.31% of that bound, so tightening the curvature allowance is a concrete way to improve the coupled certificate. All 20 score-box endpoints reproduced exactly in this replay. These results cover one direction and one radius on previously scored inputs. They leave the ordering of the bounds on other rows and the frequency of actual radial-write separation open.
+
+Lean 4.23 verified the signed-excess inequality for finite boxes and the resulting normalized-write threshold certificate, with warnings treated as errors and only standard axioms. [Lean theorems](ScoreBoxSupport.lean) · [Compiler and axiom audit](ScoreBoxSupport.audit)
