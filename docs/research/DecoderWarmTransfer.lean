@@ -24,7 +24,15 @@ theorem warmGainDecomposition (base baseWrite joint jointWrite : ℝ) :
       ((joint - jointWrite) - (base - baseWrite)) := by
   ring
 
+/-- Averaging each sequential path gives the same exact diagonal gain.
+The source and receiver contributions each get half of the interaction. -/
+theorem stageAttribution (nn nj jn jj : ℝ) :
+    ((nj - nn) + (jj - jn)) / 2 + ((jn - nn) + (jj - nj)) / 2 =
+      jj - nn := by
+  ring
+
 end KAM.DecoderWarmTransfer
 
 #print axioms KAM.DecoderWarmTransfer.signedShamNorm
 #print axioms KAM.DecoderWarmTransfer.warmGainDecomposition
+#print axioms KAM.DecoderWarmTransfer.stageAttribution
