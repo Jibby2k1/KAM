@@ -1,0 +1,354 @@
+{
+  "calibration": {
+    "role": "calibration",
+    "pairs": 35840,
+    "groups": 134,
+    "utility": {
+      "supervised": 4.857692069240979e-06,
+      "random": -5.5078011272209034e-05,
+      "energy": -8.026348826076304e-05,
+      "shuffled": -2.523920764880521e-05,
+      "independent": 5.365062638052872e-05,
+      "local": -5.8713814775858604e-05,
+      "attention": 5.4252380505204203e-05,
+      "oracle_wide": 6.360597243266446e-05
+    },
+    "primary": {
+      "supervised_vs_local": {
+        "point": 6.357150684509959e-05,
+        "ci": [
+          -8.547742497200403e-05,
+          0.00021236529689387863
+        ]
+      },
+      "supervised_vs_attention": {
+        "point": -4.939468843596322e-05,
+        "ci": [
+          -0.00022674390482648775,
+          0.00013952961967029628
+        ]
+      }
+    },
+    "geometry_controls": {
+      "energy": {
+        "point": 8.512118033000401e-05,
+        "ci": [
+          -1.1701840935508578e-05,
+          0.000184685454460914
+        ]
+      },
+      "random": {
+        "point": 5.993570334145001e-05,
+        "ci": [
+          -0.00010924111615772556,
+          0.0002255473873847907
+        ]
+      },
+      "shuffled": {
+        "point": 3.0096899718046188e-05,
+        "ci": [
+          -0.00014522073836777745,
+          0.00020172369003966758
+        ]
+      },
+      "independent": {
+        "point": -4.8792934311287744e-05,
+        "ci": [
+          -0.00023168492330989885,
+          0.0001297091927930628
+        ]
+      }
+    },
+    "metrics": {
+      "supervised": {
+        "token_effect_correlation": 0.42918805055594117,
+        "wide_sign_agreement": 0.5122209821428572
+      },
+      "random": {
+        "token_effect_correlation": 0.4346242137789778,
+        "wide_sign_agreement": 0.5304129464285714
+      },
+      "energy": {
+        "token_effect_correlation": 0.4323535863208813,
+        "wide_sign_agreement": 0.5261997767857143
+      },
+      "shuffled": {
+        "token_effect_correlation": 0.43120345247623654,
+        "wide_sign_agreement": 0.5303292410714285
+      },
+      "independent": {
+        "token_effect_correlation": 0.37663809014916444,
+        "wide_sign_agreement": 0.5178850446428571
+      },
+      "local": {
+        "token_effect_correlation": 0.44068662772113776,
+        "wide_sign_agreement": 0.5329520089285714
+      }
+    },
+    "gate": false
+  },
+  "audit": {
+    "role": "audit",
+    "pairs": 46080,
+    "groups": 171,
+    "utility": {
+      "supervised": -2.651262717942397e-05,
+      "random": 6.738705043163564e-05,
+      "energy": -5.4808380082249644e-05,
+      "shuffled": 9.897061002751191e-05,
+      "independent": -1.8782918858859274e-05,
+      "local": 8.950475085940626e-05,
+      "attention": 0.00010139077591399351,
+      "oracle_wide": 9.874994866549968e-05
+    },
+    "primary": {
+      "supervised_vs_local": {
+        "point": -0.00011601737803883023,
+        "ci": [
+          -0.0002642550765691946,
+          2.690626507891102e-05
+        ]
+      },
+      "supervised_vs_attention": {
+        "point": -0.0001279034030934175,
+        "ci": [
+          -0.0003336094242753957,
+          4.3443197671289246e-05
+        ]
+      }
+    },
+    "geometry_controls": {
+      "energy": {
+        "point": 2.8295752902825672e-05,
+        "ci": [
+          -6.707432111956921e-05,
+          0.00012871245251696616
+        ]
+      },
+      "random": {
+        "point": -9.389967761105962e-05,
+        "ci": [
+          -0.00023774350367644672,
+          4.534633900891479e-05
+        ]
+      },
+      "shuffled": {
+        "point": -0.0001254832372069359,
+        "ci": [
+          -0.00028807849367130386,
+          2.2491745948730518e-05
+        ]
+      },
+      "independent": {
+        "point": -7.729708320564694e-06,
+        "ci": [
+          -0.0001377479340676347,
+          0.00012720772872889754
+        ]
+      }
+    },
+    "metrics": {
+      "supervised": {
+        "token_effect_correlation": 0.2792114573266441,
+        "wide_sign_agreement": 0.5106336805555556
+      },
+      "random": {
+        "token_effect_correlation": 0.32139457363272694,
+        "wide_sign_agreement": 0.5327690972222222
+      },
+      "energy": {
+        "token_effect_correlation": 0.2804754397745881,
+        "wide_sign_agreement": 0.5208116319444445
+      },
+      "shuffled": {
+        "token_effect_correlation": 0.3479787646772925,
+        "wide_sign_agreement": 0.53203125
+      },
+      "independent": {
+        "token_effect_correlation": 0.24934637925552552,
+        "wide_sign_agreement": 0.5095703125
+      },
+      "local": {
+        "token_effect_correlation": 0.3486104762720453,
+        "wide_sign_agreement": 0.5334852430555556
+      }
+    },
+    "gate": false
+  },
+  "held": {
+    "role": "held",
+    "pairs": 16384,
+    "groups": 16,
+    "utility": {
+      "supervised": 4.842935595661402e-06,
+      "random": -0.0001359859888907522,
+      "energy": 0.0001094972831197083,
+      "shuffled": -0.0001561401877552271,
+      "independent": -2.0400475477799773e-05,
+      "local": -0.0002106768952216953,
+      "attention": -3.550003748387098e-05,
+      "oracle_wide": -0.00014665056369267404
+    },
+    "primary": {
+      "supervised_vs_local": {
+        "point": 0.0002155198308173567,
+        "ci": [
+          -2.3562934075016486e-06,
+          0.0004123447753954679
+        ]
+      },
+      "supervised_vs_attention": {
+        "point": 4.0342973079532385e-05,
+        "ci": [
+          -0.0002247603526484454,
+          0.00027678723672579507
+        ]
+      }
+    },
+    "geometry_controls": {
+      "energy": {
+        "point": -0.0001046543475240469,
+        "ci": [
+          -0.00023755504353175638,
+          2.1242201182758615e-05
+        ]
+      },
+      "random": {
+        "point": 0.0001408289244864136,
+        "ci": [
+          -6.564738778251922e-05,
+          0.00035925684132962583
+        ]
+      },
+      "shuffled": {
+        "point": 0.0001609831233508885,
+        "ci": [
+          -7.086299574439181e-05,
+          0.00038906247955310396
+        ]
+      },
+      "independent": {
+        "point": 2.5243411073461175e-05,
+        "ci": [
+          -0.00015172199218795867,
+          0.00020621225503418834
+        ]
+      }
+    },
+    "metrics": {
+      "supervised": {
+        "token_effect_correlation": 0.29217186987451865,
+        "wide_sign_agreement": 0.50885009765625
+      },
+      "random": {
+        "token_effect_correlation": 0.303504866940945,
+        "wide_sign_agreement": 0.53253173828125
+      },
+      "energy": {
+        "token_effect_correlation": 0.2891282841383866,
+        "wide_sign_agreement": 0.51971435546875
+      },
+      "shuffled": {
+        "token_effect_correlation": 0.3106405945736451,
+        "wide_sign_agreement": 0.53143310546875
+      },
+      "independent": {
+        "token_effect_correlation": 0.23943312678116557,
+        "wide_sign_agreement": 0.51287841796875
+      },
+      "local": {
+        "token_effect_correlation": 0.3143119808266271,
+        "wide_sign_agreement": 0.53594970703125
+      }
+    },
+    "gate": false
+  },
+  "fresh": {
+    "role": "fresh",
+    "pairs": 16384,
+    "groups": 16,
+    "utility": {
+      "supervised": -2.7469650376588106e-05,
+      "random": -0.00016520873759873211,
+      "energy": -0.00010644574649631977,
+      "shuffled": -0.0001539915392640978,
+      "independent": 3.4903932828456163e-06,
+      "local": -0.00019448689999990165,
+      "attention": 0.00015760571113787591,
+      "oracle_wide": 8.985921158455312e-05
+    },
+    "primary": {
+      "supervised_vs_local": {
+        "point": 0.00016701724962331355,
+        "ci": [
+          6.732905967510306e-06,
+          0.000333354889517068
+        ]
+      },
+      "supervised_vs_attention": {
+        "point": -0.00018507536151446402,
+        "ci": [
+          -0.0004158822866884293,
+          7.533198549936063e-05
+        ]
+      }
+    },
+    "geometry_controls": {
+      "energy": {
+        "point": 7.897609611973166e-05,
+        "ci": [
+          -2.9305850148375612e-05,
+          0.00018979049327754203
+        ]
+      },
+      "random": {
+        "point": 0.000137739087222144,
+        "ci": [
+          -0.00011342269663145998,
+          0.00040491813342669096
+        ]
+      },
+      "shuffled": {
+        "point": 0.0001265218888875097,
+        "ci": [
+          -6.260727932385634e-05,
+          0.00031625101946701793
+        ]
+      },
+      "independent": {
+        "point": -3.096004365943372e-05,
+        "ci": [
+          -0.00023812191939214243,
+          0.0001708928228254081
+        ]
+      }
+    },
+    "metrics": {
+      "supervised": {
+        "token_effect_correlation": 0.3615192004210461,
+        "wide_sign_agreement": 0.5162353515625
+      },
+      "random": {
+        "token_effect_correlation": 0.35428631863192467,
+        "wide_sign_agreement": 0.52667236328125
+      },
+      "energy": {
+        "token_effect_correlation": 0.3553908140640437,
+        "wide_sign_agreement": 0.52587890625
+      },
+      "shuffled": {
+        "token_effect_correlation": 0.3530071968477263,
+        "wide_sign_agreement": 0.52716064453125
+      },
+      "independent": {
+        "token_effect_correlation": 0.3083745894557421,
+        "wide_sign_agreement": 0.5169677734375
+      },
+      "local": {
+        "token_effect_correlation": 0.3614486167721365,
+        "wide_sign_agreement": 0.52862548828125
+      }
+    },
+    "gate": false
+  }
+}

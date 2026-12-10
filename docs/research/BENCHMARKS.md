@@ -2372,3 +2372,15 @@ The local reader misses the next-token gate and trails pair attention
 on USDA by **0.000352 [0.000135, 0.000586] nats/token** with the
 320-token forecast. The same held label-precision comparison changes
 little. [Magnitude-controlled geometry and paired loss](KV_LOCAL_TRANSPORT.md)
+
+### Downstream depth of a fixed memory swap
+
+On held web hosts and independent New Zealand and USDA reports, four
+block completions give 57.26%, 55.12%, and 53.57% sign agreement with
+the final wide 320-token forecast readout. Excluding windows completed
+at step four gives 51.51%, 51.13%, and 50.09%. With one block remaining,
+pooled effect correlations are 0.647, 0.663, and 0.619 while sign
+agreements are 52.93%, 52.44%, and 51.04%. Both partial replay schedules
+leave BF16 next-token loss gains over pair attention unresolved. A
+trained rank-four local correction also misses the routing gate.
+[Protocol, result, and Lean verification](KV_DOWNSTREAM_DEPTH.md)

@@ -317,6 +317,11 @@
       <figure><img loading="lazy" src="kv-local-transport.png" alt="Full local residual directions match actual token-score changes better than rank 16, while ordinary choice gains remain unresolved or negative."><figcaption>The full-suffix finite difference is the upper reference. The local methods read each pair before the downstream suffix.</figcaption></figure>
     </section>
 
+    <section id="kv-downstream-depth" aria-labelledby="kv-downstream-depth-title">
+      <h2 id="kv-downstream-depth-title">When does a memory swap change the model's choice?</h2>
+      <p>With one decoder block left, the partial replay captures much of the shape of the final token-score change, yet predicts the final memory choice only 51–53% of the time. Four early block completions reach 50–52% when we exclude windows where they already reach the output. The partial replays show no confirmed gain in ordinary next-token loss across the three held sources.</p>
+      <figure><img loading="lazy" src="kv-downstream-depth.png" alt="Choice agreement by decoder depth and uncertainty in next-token loss gains."><figcaption>The early curve includes cases that reach the output after four completions. The final point agrees with itself by definition. <a href="../research/KV_DOWNSTREAM_DEPTH.md">Read the experiment, strict sensitivity check, and Lean proof</a></figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
