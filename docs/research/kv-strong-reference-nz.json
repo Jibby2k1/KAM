@@ -1,0 +1,241 @@
+{
+  "window_count": 64,
+  "tokens": 8192,
+  "pairs_by_token": 16384,
+  "hosts": 16,
+  "source_tape_sha256": "2140080fd9190645b2969800fa693be80f0f7f167ae0a85fe49199a138793cc8",
+  "publish_text": false,
+  "coverage": {
+    "short": {
+      "1": {
+        "coverage": 0.5169677734375,
+        "coverage_of_oracle": 0.2549347319068743
+      },
+      "8": {
+        "coverage": 0.8214111328125,
+        "coverage_of_oracle": 0.6750953312832694
+      },
+      "32": {
+        "coverage": 0.91455078125,
+        "coverage_of_oracle": 0.8324467464416606
+      }
+    },
+    "long": {
+      "1": {
+        "coverage": 0.555908203125,
+        "coverage_of_oracle": 0.3214416205724248
+      },
+      "8": {
+        "coverage": 0.8431396484375,
+        "coverage_of_oracle": 0.7195182890924837
+      },
+      "32": {
+        "coverage": 0.93017578125,
+        "coverage_of_oracle": 0.863190017762843
+      },
+      "rescued_from_short_at_8": {
+        "targets": 284,
+        "fraction_of_missed_targets": 0.19412166780587833,
+        "fraction_of_missed_headroom": 0.19855906883105565
+      },
+      "coverage_delta_vs_short8": {
+        "point": 0.021728515625,
+        "ci": [
+          0.0142822265625,
+          0.02880859375
+        ]
+      },
+      "headroom_delta_vs_short8": {
+        "point": 0.04442295780921432,
+        "ci": [
+          0.029474923689989975,
+          0.0641509324190145
+        ]
+      }
+    },
+    "union": {
+      "1": {
+        "coverage": 0.5169677734375,
+        "coverage_of_oracle": 0.2549347319068743
+      },
+      "8": {
+        "coverage": 0.841064453125,
+        "coverage_of_oracle": 0.7153090318301975
+      },
+      "32": {
+        "coverage": 0.9283447265625,
+        "coverage_of_oracle": 0.8601602334819485
+      },
+      "rescued_from_short_at_8": {
+        "targets": 220,
+        "fraction_of_missed_targets": 0.15037593984962405,
+        "fraction_of_missed_headroom": 0.15686240122293688
+      },
+      "coverage_delta_vs_short8": {
+        "point": 0.0196533203125,
+        "ci": [
+          0.0137939453125,
+          0.0257568359375
+        ]
+      },
+      "headroom_delta_vs_short8": {
+        "point": 0.04021370054692807,
+        "ci": [
+          0.026127150189157965,
+          0.0574611328689531
+        ]
+      }
+    },
+    "lexical": {
+      "1": {
+        "coverage": 0.34814453125,
+        "coverage_of_oracle": 0.1777823089389332
+      },
+      "8": {
+        "coverage": 0.7294921875,
+        "coverage_of_oracle": 0.5853875855388546
+      },
+      "32": {
+        "coverage": 0.9149169921875,
+        "coverage_of_oracle": 0.8362094019283829
+      },
+      "rescued_from_short_at_8": {
+        "targets": 102,
+        "fraction_of_missed_targets": 0.06971975393028025,
+        "fraction_of_missed_headroom": 0.075563826063715
+      },
+      "coverage_delta_vs_short8": {
+        "point": -0.0919189453125,
+        "ci": [
+          -0.1011962890625,
+          -0.083740234375
+        ]
+      },
+      "headroom_delta_vs_short8": {
+        "point": -0.08970774574441476,
+        "ci": [
+          -0.10862263742858382,
+          -0.07092685693918152
+        ]
+      }
+    }
+  },
+  "ppl": {
+    "short": 8.710092030342853,
+    "long": 7.1188671552090526
+  },
+  "long_next_token_gain": {
+    "point": 0.20173375151352957,
+    "ci": [
+      0.15832112775271526,
+      0.24685891593098222
+    ]
+  },
+  "oracle": 0.006399917299859226,
+  "policy_contrasts": {
+    "long_expectation_vs_short_expectation": {
+      "point": 0.0011918632371816784,
+      "ci": [
+        0.0009469319563747073,
+        0.001444138054891179
+      ]
+    },
+    "long_expectation_vs_pair_share": {
+      "point": 0.0011952563363593072,
+      "ci": [
+        0.0008231806237987864,
+        0.0015789915821126945
+      ]
+    },
+    "long_uniform8_vs_short_uniform8": {
+      "point": 0.0003045016492251307,
+      "ci": [
+        4.0210630686488e-05,
+        0.0005791909538675075
+      ]
+    },
+    "union_uniform8_vs_short_uniform8": {
+      "point": 0.00011722827912308276,
+      "ci": [
+        -5.012641156402727e-05,
+        0.0002942125179591416
+      ]
+    },
+    "lexical_uniform8_vs_short_uniform8": {
+      "point": 5.363486707210541e-05,
+      "ci": [
+        -0.00011221544627915137,
+        0.00023020593813271117
+      ]
+    },
+    "long_short_weighted8_vs_short_weighted8": {
+      "point": 0.00018158610328100622,
+      "ci": [
+        3.773553447293428e-05,
+        0.00032653719506924874
+      ]
+    },
+    "union_short_weighted8_vs_short_weighted8": {
+      "point": 5.480123218148947e-05,
+      "ci": [
+        -6.216164765646682e-05,
+        0.00013311433266305006
+      ]
+    },
+    "lexical_short_weighted8_vs_short_weighted8": {
+      "point": 0.000102140853414312,
+      "ci": [
+        -8.14028498037563e-05,
+        0.0003047108263611637
+      ]
+    }
+  },
+  "policy": {
+    "long_expectation": {
+      "relative_to_fair": 0.0011597562988754362,
+      "share_of_oracle": 0.18121426333133187
+    },
+    "short_expectation": {
+      "relative_to_fair": -3.210693830624223e-05,
+      "share_of_oracle": -0.005016773936586409
+    },
+    "pair_share": {
+      "relative_to_fair": -3.550003748387098e-05,
+      "share_of_oracle": -0.005546952534004127
+    },
+    "short_uniform8": {
+      "relative_to_fair": -9.988900274038315e-05,
+      "share_of_oracle": -0.015607858361322939
+    },
+    "long_uniform8": {
+      "relative_to_fair": 0.00020461264648474753,
+      "share_of_oracle": 0.031971139141008624
+    },
+    "union_uniform8": {
+      "relative_to_fair": 1.733927638269961e-05,
+      "share_of_oracle": 0.0027092969440528566
+    },
+    "lexical_uniform8": {
+      "relative_to_fair": -4.625413566827774e-05,
+      "share_of_oracle": -0.007227302088621545
+    },
+    "short_weighted8": {
+      "relative_to_fair": 3.325776197016239e-05,
+      "share_of_oracle": 0.005196592457670342
+    },
+    "long_short_weighted8": {
+      "relative_to_fair": 0.0002148438652511686,
+      "share_of_oracle": 0.03356978773083433
+    },
+    "union_short_weighted8": {
+      "relative_to_fair": 8.805899415165186e-05,
+      "share_of_oracle": 0.013759395633688708
+    },
+    "lexical_short_weighted8": {
+      "relative_to_fair": 0.0001353986153844744,
+      "share_of_oracle": 0.021156307033444427
+    }
+  },
+  "short8_missed_headroom": 0.32490466871673057,
+  "supports_advance": true
+}

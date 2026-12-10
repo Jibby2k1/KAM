@@ -2306,3 +2306,9 @@ On **46,080** FP32 token-pair outcomes across **171** audit hosts, a matched hea
 ### Target-free readout and matched residual direction
 
 On **46,080** matched FP32 outcomes across **171** audit hosts, short-context expected gain over pair attention is **+0.000103 [−0.000225, +0.000359] nats/token**. Short-context top-token errors carry **73.5%** of hindsight headroom. Scored using the observed target, the actual finite residual direction gains **+0.000741 [0.000521, 0.000966]** over a realized-norm-matched rotation. [Target-free and finite-dose audits](KV_TARGET_FREE_READOUT.md)
+
+### Longer causal reference for fixed memory swaps
+
+On **23,040** web targets from **171** hosts, the native 639- or 1,023-token reference improves perplexity from **9.223 to 8.267** versus a 256-token reference of the same frozen model. For the same two candidate K/V swaps, the full long-context expectation gains **+0.000548 [0.000254, 0.000950] nats/token** over short expectation and **+0.000651 [0.000414, 0.000887]** over current pair attention. Long top-eight recovers **2.91 [1.63, 5.35] percentage points** more oracle-weighted coverage. With the same short-context weighting rule on both eight-token lists, the choice gain remains uncertain. This experiment uses access to both counterfactual branches. [Longer-reference report and formal weight threshold](KV_STRONG_REFERENCE.md)
+
+On **8,192** independent New Zealand public-audit targets from **16** report groups, the frozen rule gains **+0.001192 [0.000947, 0.001444] nats/token** over short expectation and **+0.001195 [0.000823, 0.001579]** over pair attention. The matched short-weight shortlist comparison gains **+0.000182 [0.000038, 0.000327]**, with report-paired simultaneous intervals. This clears both prespecified transfer comparisons. [Held aggregate](kv-strong-reference-nz.json)
