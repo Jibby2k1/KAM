@@ -2286,3 +2286,7 @@ Replacing routing in **8 of 32 heads per query** recovers **71% / 74%** of ordin
 ### Exact records plus residual centroids
 
 The **5.91 MiB** mixed bank improves ordinary loss over centroid-only by **0.00526 / 0.01776 nats/token** on opened web and Scottish audit reports, but trails 64 exact records by **0.00932 / 0.02283**. The geometric leverage rule's prediction contrast with age-and-group-matched popularity remains unresolved. [Predictions, allocation geometry and Lean proof](KV_MIXED_MEMORY.md)
+
+### Exact-slot share and bounded append
+
+The **48-exact/15-summary** mixture is the strongest hybrid on both opened panels, trailing exact64 by **0.00227 / 0.01053 ordinary nats/token** on web and Audit Scotland. The web interval misses the advance margin. Streaming a fixed FIFO policy matches its batch construction within **0.00053** ordinary nats/token, while FIFO trails prefix-voted retention by **0.00881 / 0.02545**. [Paired results, memory accounting, and Lean proofs](KV_EXACT_SHARE.md)
