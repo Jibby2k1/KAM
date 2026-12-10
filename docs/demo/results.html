@@ -114,6 +114,15 @@
       </figure>
     </section>
 
+    <section id="decoder-write-learning" aria-labelledby="decoder-write-title">
+      <h2 id="decoder-write-title">What the decoder learned to do with a write</h2>
+      <ul>
+        <li><strong>The directions transferred with donor help.</strong> Given a donor decoder’s proposed change, projecting it into 16 fitted directions improved predictions on 64 held UKRI articles. It beat an equally strong full donor edit and every matched control. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_UKRI_TRANSFER.md">Publisher transfer</a></li>
+        <li><strong>Generating the write from the model’s own state was harder.</strong> Halving the trained spectral adapter’s write improved its predictions. Other equally calibrated bases performed similarly or better in the tests so far. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_CAUSAL_DOSE.md">Recipient-only calibration</a></li>
+        <li><strong>Training changed how the decoder used the write.</strong> The same write did more in the model that trained with it. The existing residual and later blocks both contributed to the response. Full-model training with the append has yet to show an advantage over matched ordinary continuation. <a href="embedding-correction.html#receiver-lab-title">Try the component crossover</a></li>
+      </ul>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
