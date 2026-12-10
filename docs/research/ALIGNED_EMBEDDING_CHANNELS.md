@@ -40,7 +40,10 @@ the aligned model in both point comparisons, with a resolved disadvantage
 against the shuffled basis. Restoring the learned corrections changes the
 ranking. Across all targets the output credit favors alignment over both
 controls. For the first target token at each supplied-prefix boundary,
-the input credit favors alignment over both controls. The latter
+the input credit favors alignment over both controls. Within the aligned model,
+input and output credit across all targets are 0.780 and 0.225 bits per
+byte respectively. The table measures the differences in those credits
+between models. The first-token
 differences are +0.21762 [0.00478, 0.41068] and +0.31797
 [0.16250, 0.47581] bits per first-target byte. That slice contains 506
 bytes. The 65,026 bytes from later targets dominate the full result. The
