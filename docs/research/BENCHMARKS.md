@@ -2278,3 +2278,7 @@ At the same estimated share of attention on older text, exact group routing impr
 ### Two prototypes per older group
 
 At **5.91 MiB**, the symmetric packet improves ordinary loss by **0.00148 / 0.00413 nats/token** over the earlier rank-one packet on opened web and Scottish audit reports and trails exact64 by **0.01321 / 0.03673**. At fixed native queries its routing divergence falls by about **32%** on both panels, while the model recovers about **9%** of the available exact-routing gain. The symmetric and unequal packets both miss the web gate. [Paired results, geometry and Lean proof](KV_TWO_PROTOTYPES.md)
+
+### Selective old-group routing repair
+
+Replacing routing in **8 of 32 heads per query** recovers **71% / 74%** of ordinary full-repair gain on opened web and Audit Scotland when heads are ranked by archive displacement. The packet-only selector recovers **42% / 41%**, and its same-rate advantage over the cyclic control is unresolved. Both repairs use the archive. [Paired comparisons, feature strata and Lean proof](KV_SELECTIVE_ROUTING.md)

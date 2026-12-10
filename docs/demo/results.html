@@ -226,6 +226,12 @@
       <figure><img loading="lazy" src="kv-two-prototypes.png" alt="Two representatives improve group choice agreement over group means but remain behind 64 exact records in next-token prediction."><figcaption>Left, layerwise agreement with exact archive group choice. Right, paired changes in token loss against 64 exact stored records.</figcaption></figure>
     </section>
 
+    <section id="kv-selective-routing" aria-labelledby="kv-selective-routing-title">
+      <h2 id="kv-selective-routing-title">Which routing errors change predictions?</h2>
+      <p>With a fixed repair budget, selecting heads using the archive recovers most of the prediction gain. The compact packet signals where failures tend to occur, while its head selection falls short of the two-panel decision rule. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_SELECTIVE_ROUTING.md">Matched repairs, distributions, and Lean proof</a></p>
+      <figure><img loading="lazy" src="kv-selective-routing.png" alt="Archive-selected heads recover most of the full routing repair gain. Full repair also helps more for tokens with high archive or packet displacement."><figcaption>Each selective edit uses eight heads per query. Feature bins use cutoffs from web text, applied unchanged to Scottish audit reports.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
