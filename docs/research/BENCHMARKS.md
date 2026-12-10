@@ -2384,3 +2384,17 @@ agreements are 52.93%, 52.44%, and 51.04%. Both partial replay schedules
 leave BF16 next-token loss gains over pair attention unresolved. A
 trained rank-four local correction also misses the routing gate.
 [Protocol, result, and Lean verification](KV_DOWNSTREAM_DEPTH.md)
+
+### Bounded recurrent forecast at the 256-to-320-token boundary
+
+A projected mean, fixed decay, matched GRU, and signed-product cell
+scan the same 64 earlier tokens with 32 state coordinates and fixed
+top-32 forecast support. All 12 paired fits choose initialization on
+calibration KL. On 23,040 web tokens and 8,192 tokens each from New
+Zealand and USDA reports, neither recurrent arm clears the held
+next-token or teacher-KL gate. At initialization the signed cell
+uses more effective covariance dimensions on every source. This
+geometric difference does not yield better predictions. The 320-token teacher
+still gains 18.67, 39.33 and 31.41 millinats per token when confined to the
+same output support and mass.
+[Experiment, learning curves, and proofs](KV_BOUNDED_FORECAST.md)
