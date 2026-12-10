@@ -2202,3 +2202,5 @@ On **128 fresh fit-audit hosts**, the **same jointly trained write** gains **0.0
 A **write-source and receiving-stack crossover** on 128 more hosts attributes **0.00249 [0.00113, 0.00333] bits/byte** of marginal write gain to the jointly trained recipient. The source effect is **0.00000078 [−0.00001443, 0.00001040]** at matched tokenwise norm. [Crossover and Lean attribution proof](DECODER_WARM_STAGE_CROSSOVER.md)
 
 An **eight-corner receiver crossover** on 128 additional hosts allocates **0.001463 [0.000428, 0.002078] bits/byte** of the increased write payoff to the base residual and **0.001027 [0.000648, 0.001320]** to later blocks. The final readout allocation is **0.000004 [−0.000002, 0.000010]**. [Receiver components, mixed-corner losses, and Lean proof](DECODER_WARM_RECEIVER_COMPONENTS.md)
+
+After **2,048 matched warm updates**, the **paired first-block append** with the write off meets the −0.001 bits/byte fallback margin versus no append (**+0.00065 [−0.00078, 0.00211]**). With the write on, the gain is **−0.00005 [−0.00140, 0.00141]**. The joint gate misses. [Paired objective, trajectory plots, and Lean proof](DECODER_BRANCH_AWARE.md)

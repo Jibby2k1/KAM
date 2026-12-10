@@ -188,6 +188,8 @@ th:first-child{text-align:left}
   lab.hidden = false;
 }
 </script>
+<p>Training on both write-on and write-off predictions kept the fallback within its preset margin. It gave no clear gain with the write active. In the point estimates, the standard jointly trained model used its new write, while the paired model did slightly better without it. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_BRANCH_AWARE.md">Matched training and branch-gradient proofs</a></p>
+<figure><img src="decoder-branch-aware.png" alt="Paired training keeps writes-off loss within the fallback margin, while write-on comparisons are inconclusive."><figcaption>Two-forward controls match the prediction exposure and forward count.</figcaption></figure>
 <p>By 2,048 updates the 16 frequent rows still carried 82–89% of the measured correction benefit. The other rows mattered more than they had at 256 updates. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GRADIENT_ALIGNMENT_TOKEN_TRAJECTORY.md">Frozen token-row interventions over training</a></p>
 <figure><img src="gradient-alignment-token-trajectory.png" alt="Frequent rows retain most of the measured benefit at both checkpoints, but removing the other rows costs more at 2,048 updates."><figcaption>Both checkpoints use the same four opened evaluation sources. Right-hand intervals are simultaneous over the paired removal tests.</figcaption></figure>
 <figure><img src="gradient-aligned-development.png" alt="Aligned initialization has the strongest development loss among the compact variants, while their input and output table updates remain more coupled than under full untying."><figcaption>Development loss and table-update geometry across the three paired seeds.</figcaption></figure>
