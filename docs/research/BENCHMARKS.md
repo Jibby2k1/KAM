@@ -2274,3 +2274,7 @@ Restoring the exact older read gains **0.03307 / 0.11122 nats/token** on ordinar
 ### Routing between old groups versus reading within them
 
 At the same estimated share of attention on older text, exact group routing improves ordinary loss by **0.01566 / 0.04377 nats/token** on opened web and Scottish audit reports, versus **0.00292 / 0.00381** for an exact read within groups. The interaction from both repairs is positive on both panels. Oracle routing alone is near the 64-record baseline. [Paired results, projected geometry and Lean proof](KV_CLUSTER_ROUTING.md)
+
+### Two prototypes per older group
+
+At **5.91 MiB**, the symmetric packet improves ordinary loss by **0.00148 / 0.00413 nats/token** over the earlier rank-one packet on opened web and Scottish audit reports and trails exact64 by **0.01321 / 0.03673**. At fixed native queries its routing divergence falls by about **32%** on both panels, while the model recovers about **9%** of the available exact-routing gain. The symmetric and unequal packets both miss the web gate. [Paired results, geometry and Lean proof](KV_TWO_PROTOTYPES.md)
