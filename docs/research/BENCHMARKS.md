@@ -2200,3 +2200,5 @@ In **warm joint pretraining**, the first-block rank-16 append gains **0.00071 [�
 On **128 fresh fit-audit hosts**, the **same jointly trained write** gains **0.00249 [0.00105, 0.00349] bits/byte more in its original backbone** than in the matched no-append backbone. The no-append transplant gain is **−0.00034 [−0.00301, 0.00311]**, missing the transfer gate. [Write transplant, norm-matched sham, and Lean proof](DECODER_WARM_WRITE_TRANSFER.md)
 
 A **write-source and receiving-stack crossover** on 128 more hosts attributes **0.00249 [0.00113, 0.00333] bits/byte** of marginal write gain to the jointly trained recipient. The source effect is **0.00000078 [−0.00001443, 0.00001040]** at matched tokenwise norm. [Crossover and Lean attribution proof](DECODER_WARM_STAGE_CROSSOVER.md)
+
+An **eight-corner receiver crossover** on 128 additional hosts allocates **0.001463 [0.000428, 0.002078] bits/byte** of the increased write payoff to the base residual and **0.001027 [0.000648, 0.001320]** to later blocks. The final readout allocation is **0.000004 [−0.000002, 0.000010]**. [Receiver components, mixed-corner losses, and Lean proof](DECODER_WARM_RECEIVER_COMPONENTS.md)
