@@ -49,9 +49,9 @@ Measured loss is a separate finite-dose outcome. At 8,192 updates
 the spectral edit's measured gain was 0.00932 bits per byte versus
 0.01790 predicted at first order. [Lean cutoff proof](DecoderSpectralBound.lean) · [Axiom audit](DecoderSpectralBound.audit) · [Gradient identity](DecoderDirectionObjective.lean)
 
-The two fitted spaces retain about 25.7% of their projected
-energy in common, measured by the squared Frobenius norm of
-their basis overlap divided by 16. Moving the earlier space to
+The fitted spaces have 25.7% normalized projector overlap.
+This is the squared Frobenius norm of their basis overlap
+divided by 16. Moving the earlier space to
 the 8,192-update checkpoint gives a point gain of only 0.00158
 over the unedited model, versus 0.00932 for the local fit. The
 cross-stage results are descriptive. All outcomes here come
