@@ -2174,3 +2174,7 @@ The exact removed-evidence KL replay on those **24 Natural Questions articles** 
 ### Historical reliability on later forecasting questions
 
 On **190 day-14 HFC questions across 175 reviewed families**, team-method history weighting scores **0.43600 nats/question**, versus **0.43231** for equal-site pooling and **0.43177** for shuffled history. Both simultaneous paired intervals exclude the practical +0.005-nat improvement. Hindsight gains **0.30425** under the same site budgets. [Held controls and scope](../../scripts/replay_inputs/hfc_method_reliability/RESULT.md) · [Course chart](https://www.raulv.dev/KAM/forecast-history-transfer.html)
+
+### Sparse decoder interventions on broader-data checkpoints
+
+On three paired small-language-model checkpoints, a 16-coordinate first-block edit lowers development loss by **0.00512 [0.00280, 0.00797] bits per byte**. Compared with an equal-size, equal-norm high-energy edit, it gains **0.00550 [0.00108, 0.00809]** on congressional reports and **0.00594 [0.00102, 0.01037]** on Federal Register. Both held-source intervals against the untouched model and random edit include zero. [Protocol, figure, and Lean dose-ordering proof](SPARSE_DECODER_DELTA.md)
