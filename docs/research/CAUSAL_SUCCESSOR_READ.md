@@ -78,3 +78,47 @@ exactly when the reader assigns that target more mass than
 the native model. These statements hold independently of the
 training data. The diagnostic establishes no predictive gain
 from the geometry of this trained append. [Lean proofs](SuccessorReadGeometry.lean) · [Axiom audit](SuccessorReadGeometry.audit)
+
+## Where the reader lost predictive information
+
+A separate replay used the same frozen heads and 49,152
+archived validation targets. A matching token was present
+somewhere in the older bank on **59.92%** of targets. The
+dot shortlist found a matching token on **14.07%** and the
+radial shortlist on **14.03%**. Suppressing the radial
+head's energy term while keeping its learned projections
+and radii fixed changes its first-ranked record on **13.50%**
+of targets. The radially induced ranking changes were large
+enough to see. The two learned rules recover comparable target
+coverage.
+
+![Candidate coverage and two oracle comparisons at 2.5% memory weight](../demo/successor-mechanism.png)
+
+At 2.5% weight, the learned radial read adds **0.01992**
+nats/token of validation loss. The dense replay adds
+**0.01452**, close to adding **0.01432** from a uniform
+read of the full bank. A label-aware oracle that can put
+all its memory mass on a correct token within the existing
+top 16 lowers loss by **0.00306**. The oracle allowed to
+find the correct token anywhere in the bank lowers loss by
+**0.20142**. These are conditional ceilings for this memory
+bank and fixed dose. The oracles receive the true token for
+scoring. The larger gap is between the selected records
+and the available records.
+
+For memory-to-native target probability ratio (r), the
+exact change in loss at dose (alpha) is
+(-log(1+alpha(r-1))). The slope at zero is (1-r).
+It was negative for two of three seeds in each top-16 arm,
+so the finite calibration grid leaves infinitesimal gains
+open on this same validation sample. For any fixed set of
+ratios with nonnegative aggregate slope, Lean verifies that
+no constant nonnegative dose lowers aggregate loss while
+every mixture factor stays positive. This certificate applies
+to one seed in each arm on this replay. All nonzero grid
+points still lost for every fit.
+
+The replay matched the original calibration score at 2.5%
+within (2	imes10^{-6}) nats per token per seed. HiPerGator
+job **55117488** completed on one RTX 6000 in 19 seconds.
+[Aggregate replay scores and seed ranges](successor-mechanism-aggregate.json) · [Lean proof](SuccessorReadDose.lean) · [Axiom audit](SuccessorReadDose.audit)

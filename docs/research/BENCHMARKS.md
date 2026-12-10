@@ -2212,3 +2212,5 @@ On **16 dated audit reports and 8,192 target tokens**, untouched SmolLM2-1.7B pe
 ### Matched successor-memory read on older text
 
 All **six dot and radial fits** selected **0% memory weight** on archived web validation. Both therefore match the short model at **8.34** perplexity on 8,192 Canadian targets, while full context reaches **5.36**. On 1,450 targets whose token occurs only in the older record span, perplexity is **26.74** for either selected reader and **6.12** for full context. The matched value-shuffle contrast is zero at the selected weight. [Diagnostic, visualization, and Lean proofs](CAUSAL_SUCCESSOR_READ.md)
+
+On **49,152 archived validation targets**, the bank contains a matching token **59.92%** of the time and either learned top-16 shortlist contains it about **14.1%** of the time. The radial term changes the top address on **13.50%**. At fixed 2.5% weight, the radial reader adds **0.01992** nats/token of loss, the shortlist oracle reduces it by **0.00306**, and a bank-wide oracle reduces it by **0.20142**. [Coverage, readout ceilings, and fixed-dose certificate](CAUSAL_SUCCESSOR_READ.md#where-the-reader-lost-predictive-information)

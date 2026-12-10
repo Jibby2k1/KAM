@@ -133,6 +133,7 @@
       <h2 id="causal-successor-title">Can an appended reader recover that gain?</h2>
       <p>We trained dot and radial readers on the same older records. All six fits predicted best on validation when the reader was turned off. The Canadian reports show how much predictive information the append left unused. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CAUSAL_SUCCESSOR_READ.md">Matched comparison and Lean proofs</a></p>
       <figure><img loading="lazy" src="causal-successor-read.png" alt="On validation, loss rises as either reader gets more weight. On Canadian reports, perplexity drops from 8.34 to 5.36 with full context."><figcaption>Both readers selected zero weight. The dot and radial validation curves overlap closely at every tested weight.</figcaption></figure>
+      <figure><img loading="lazy" src="successor-mechanism.png" alt="The full bank contains a matching token for 59.9 percent of validation targets. The learned shortlist contains one for 14.1 percent. A full-bank oracle reduces loss far more than a shortlist oracle."><figcaption>The oracle uses the true target to measure the potential of the available records. The learned readers receive no target information.</figcaption></figure>
     </section>
 
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
