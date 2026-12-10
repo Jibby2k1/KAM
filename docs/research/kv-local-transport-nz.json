@@ -1,0 +1,321 @@
+{
+  "role": "held",
+  "pairs": 16384,
+  "targets": 8192,
+  "groups": 16,
+  "endpoint_max_error": 0.0,
+  "calibrator_sha256": "8a7305f61835048ecdcaddb5b8ec2b006005b2091c1108a8a9494aacfa19190c",
+  "raw_correlations": {
+    "full": 0.13908414207671235,
+    "energy": 0.005415132598011768,
+    "complement": 0.16609926634493918,
+    "random": 0.01246986466508271,
+    "permutation": 0.002766498640432239,
+    "predictive": -0.007054248399582388
+  },
+  "calibrated_correlations": {
+    "full": {
+      "round_trip": 0.31608097476180846,
+      "shared_base": 0.3143119808266268,
+      "FFFF": 0.3143526848346267
+    },
+    "energy": {
+      "round_trip": 0.045313354992203195,
+      "shared_base": 0.043125839021407875,
+      "FFFF": 0.0432526177930808
+    },
+    "complement": {
+      "round_trip": 0.311797850498416,
+      "shared_base": 0.3322412336208899,
+      "FFFF": 0.33229190410947607
+    },
+    "random": {
+      "round_trip": 0.029588106351073434,
+      "shared_base": 0.039664226408473176,
+      "FFFF": 0.03960417924568991
+    },
+    "permutation": {
+      "round_trip": -0.006760079981365104,
+      "shared_base": 0.010834554512088975,
+      "FFFF": 0.011255263162431858
+    },
+    "predictive": {
+      "round_trip": 0.05020867117650298,
+      "shared_base": 0.0445355644518869,
+      "FFFF": 0.044561024079531844
+    }
+  },
+  "finite_wide_correlation": 0.9999416399970585,
+  "geometry_contrasts": {
+    "full_vs_energy": {
+      "point": 0.13366900947870058,
+      "ci": [
+        0.05697431996239864,
+        0.2428380237660535
+      ]
+    },
+    "full_vs_permutation": {
+      "point": 0.1363176434362801,
+      "ci": [
+        0.0023973056981975156,
+        0.2744164939652953
+      ]
+    },
+    "full_vs_complement": {
+      "point": -0.02701512426822683,
+      "ci": [
+        -0.061765132910511375,
+        -2.8563278148656005e-05
+      ]
+    },
+    "full_vs_random": {
+      "point": 0.12661427741162964,
+      "ci": [
+        0.039801415785372066,
+        0.21149944858038247
+      ]
+    },
+    "full_vs_predictive": {
+      "point": 0.14613839047629473,
+      "ci": [
+        0.06756155929496387,
+        0.24721699765525545
+      ]
+    }
+  },
+  "routing_contrasts": {
+    "full_shared_base_middle_vs_attention": {
+      "point": -0.00017517685773782432,
+      "ci": [
+        -0.0003798544883466093,
+        3.340570765431092e-05
+      ]
+    },
+    "full_shared_base_middle_vs_energy_shared_base_middle": {
+      "point": -0.000250118289841339,
+      "ci": [
+        -0.0004658649344492005,
+        -1.0038015534519203e-05
+      ]
+    },
+    "full_shared_base_middle_vs_full_round_trip_middle": {
+      "point": 2.7194269932806492e-05,
+      "ci": [
+        -5.4567681218031794e-05,
+        0.00013175641361158345
+      ]
+    },
+    "full_shared_base_middle_vs_full_FFFF_middle": {
+      "point": 1.7427373677492142e-06,
+      "ci": [
+        -3.782246494665742e-06,
+        6.5908534452319145e-06
+      ]
+    },
+    "raw_full_middle_vs_raw_energy_middle": {
+      "point": -3.80821293219924e-05,
+      "ci": [
+        -0.0003008536394190742,
+        0.00022447840528911917
+      ]
+    },
+    "exact_shared_middle_vs_full_shared_base_middle": {
+      "point": 6.402633152902126e-05,
+      "ci": [
+        -0.0001708948657324072,
+        0.0002765666991763283
+      ]
+    }
+  },
+  "routing_gate": false,
+  "forecast_weighted_margin_correlations": {
+    "short": {
+      "full": 0.008541298480599608,
+      "energy": -0.014591990101673665,
+      "complement": 0.012560035652758874,
+      "random": 0.07563953726251689,
+      "permutation": -0.05442881227022212,
+      "predictive": -0.022599185346049173
+    },
+    "middle": {
+      "full": 0.08365729129560248,
+      "energy": -0.028269889174548708,
+      "complement": 0.09693997904879852,
+      "random": 0.05330123952453412,
+      "permutation": -0.1899031057441494,
+      "predictive": 0.12511343279948514
+    },
+    "long": {
+      "full": 0.10087024328738337,
+      "energy": -0.030308961477844572,
+      "complement": 0.12629904218599572,
+      "random": 0.040807423887452815,
+      "permutation": -0.1331518082196029,
+      "predictive": 0.1618529322655972
+    }
+  },
+  "policy_utility": {
+    "attention": -3.550003748387098e-05,
+    "oracle": 0.006399917299859226,
+    "exact_shared_short": -0.00019278342369943857,
+    "exact_shared_middle": -0.00014665056369267404,
+    "exact_shared_long": 2.714758738875389e-05,
+    "finite_short": -0.00016466545639559627,
+    "finite_middle": -0.00014174744137562811,
+    "finite_long": -8.581351721659303e-06,
+    "raw_full_short": 4.059402272105217e-06,
+    "raw_full_middle": -2.6123481802642345e-05,
+    "raw_full_long": -3.335508517920971e-05,
+    "raw_energy_short": 5.916543886996806e-05,
+    "raw_energy_middle": 1.1958647519350052e-05,
+    "raw_energy_long": 4.077330231666565e-06,
+    "raw_complement_short": 1.8774764612317085e-05,
+    "raw_complement_middle": -2.134224632754922e-05,
+    "raw_complement_long": -1.3862736523151398e-05,
+    "raw_random_short": 2.4599488824605942e-05,
+    "raw_random_middle": 2.4867767933756113e-05,
+    "raw_random_long": 4.744259058497846e-05,
+    "raw_permutation_short": -6.937712896615267e-06,
+    "raw_permutation_middle": -3.809866029769182e-05,
+    "raw_permutation_long": -2.465874422341585e-05,
+    "raw_predictive_short": 9.213143493980169e-05,
+    "raw_predictive_middle": 0.00011614625691436231,
+    "raw_predictive_long": 8.332837023772299e-05,
+    "full_round_trip_short": -0.00022631301544606686,
+    "full_round_trip_middle": -0.0002378711651545018,
+    "full_round_trip_long": -0.0002702290948946029,
+    "full_shared_base_short": -0.00017888308502733707,
+    "full_shared_base_middle": -0.0002106768952216953,
+    "full_shared_base_long": -0.00018461194122210145,
+    "full_FFFF_short": -0.00017191586084663868,
+    "full_FFFF_middle": -0.00021241963258944452,
+    "full_FFFF_long": -0.00019419187447056174,
+    "energy_round_trip_short": 7.457114406861365e-05,
+    "energy_round_trip_middle": 4.529932630248368e-05,
+    "energy_round_trip_long": 1.0724674211815e-05,
+    "energy_shared_base_short": 4.8496382078155875e-05,
+    "energy_shared_base_middle": 3.944139461964369e-05,
+    "energy_shared_base_long": 1.4035991625860333e-05,
+    "energy_FFFF_short": 4.727739724330604e-05,
+    "energy_FFFF_middle": 3.6599463783204556e-05,
+    "energy_FFFF_long": 6.085116183385253e-06,
+    "complement_round_trip_short": -6.0663005569949746e-05,
+    "complement_round_trip_middle": -9.118337766267359e-05,
+    "complement_round_trip_long": -0.00010421458864584565,
+    "complement_shared_base_short": -0.0001435710582882166,
+    "complement_shared_base_middle": -0.00017810691497288644,
+    "complement_shared_base_long": -7.539984653703868e-05,
+    "complement_FFFF_short": -0.00013637356460094452,
+    "complement_FFFF_middle": -0.00017754107830114663,
+    "complement_FFFF_long": -7.517743506468832e-05,
+    "random_round_trip_short": -6.908169598318636e-05,
+    "random_round_trip_middle": -7.11095635779202e-05,
+    "random_round_trip_long": -5.2042887546122074e-05,
+    "random_shared_base_short": -0.0001081915688700974,
+    "random_shared_base_middle": -9.897060226649046e-05,
+    "random_shared_base_long": -8.784682722762227e-05,
+    "random_FFFF_short": -0.00011105748126283288,
+    "random_FFFF_middle": -0.0001084565301425755,
+    "random_FFFF_long": -8.472841000184417e-05,
+    "permutation_round_trip_short": -7.237086538225412e-05,
+    "permutation_round_trip_middle": -2.9693066608160734e-05,
+    "permutation_round_trip_long": -4.784861812368035e-05,
+    "permutation_shared_base_short": -2.146209590137005e-05,
+    "permutation_shared_base_middle": -3.073865082114935e-05,
+    "permutation_shared_base_long": -7.388094672933221e-06,
+    "permutation_FFFF_short": -2.2468040697276592e-05,
+    "permutation_FFFF_middle": -2.4231208954006433e-05,
+    "permutation_FFFF_long": -6.192451110109687e-06,
+    "predictive_round_trip_short": 0.00010553959873504937,
+    "predictive_round_trip_middle": 0.0001238978875335306,
+    "predictive_round_trip_long": 0.0001033847511280328,
+    "predictive_shared_base_short": 0.00012199877528473735,
+    "predictive_shared_base_middle": 0.00010845463839359581,
+    "predictive_shared_base_long": 4.2358034988865256e-05,
+    "predictive_FFFF_short": 0.000112961046397686,
+    "predictive_FFFF_middle": 0.00010822739568538964,
+    "predictive_FFFF_long": 3.957227454520762e-05
+  },
+  "selected_pair_nll": {
+    "attention": 2.130847039981745,
+    "oracle": 2.124411622644402,
+    "exact_shared_short": 2.1310043233679608,
+    "exact_shared_middle": 2.130958190507954,
+    "exact_shared_long": 2.1307843923568726,
+    "finite_short": 2.130976205400657,
+    "finite_middle": 2.130953287385637,
+    "finite_long": 2.130820121295983,
+    "raw_full_short": 2.130807480541989,
+    "raw_full_middle": 2.130837663426064,
+    "raw_full_long": 2.1308448950294405,
+    "raw_energy_short": 2.1307523745053913,
+    "raw_energy_middle": 2.130799581296742,
+    "raw_energy_long": 2.1308074626140296,
+    "raw_complement_short": 2.130792765179649,
+    "raw_complement_middle": 2.130832882190589,
+    "raw_complement_long": 2.1308254026807845,
+    "raw_random_short": 2.1307869404554367,
+    "raw_random_middle": 2.1307866721763276,
+    "raw_random_long": 2.1307640973536763,
+    "raw_permutation_short": 2.130818477657158,
+    "raw_permutation_middle": 2.130849638604559,
+    "raw_permutation_long": 2.1308361986884847,
+    "raw_predictive_short": 2.1307194085093215,
+    "raw_predictive_middle": 2.130695393687347,
+    "raw_predictive_long": 2.1307282115740236,
+    "full_round_trip_short": 2.1310378529597074,
+    "full_round_trip_middle": 2.131049411109416,
+    "full_round_trip_long": 2.131081769039156,
+    "full_shared_base_short": 2.1309904230292886,
+    "full_shared_base_middle": 2.131022216839483,
+    "full_shared_base_long": 2.1309961518854834,
+    "full_FFFF_short": 2.130983455805108,
+    "full_FFFF_middle": 2.1310239595768508,
+    "full_FFFF_long": 2.131005731818732,
+    "energy_round_trip_short": 2.1307369688001927,
+    "energy_round_trip_middle": 2.130766240617959,
+    "energy_round_trip_long": 2.1308008152700495,
+    "energy_shared_base_short": 2.130763043562183,
+    "energy_shared_base_middle": 2.1307720985496417,
+    "energy_shared_base_long": 2.1307975039526355,
+    "energy_FFFF_short": 2.130764262547018,
+    "energy_FFFF_middle": 2.130774940480478,
+    "energy_FFFF_long": 2.130805454828078,
+    "complement_round_trip_short": 2.1308722029498313,
+    "complement_round_trip_middle": 2.130902723321924,
+    "complement_round_trip_long": 2.130915754532907,
+    "complement_shared_base_short": 2.1309551110025495,
+    "complement_shared_base_middle": 2.130989646859234,
+    "complement_shared_base_long": 2.1308869397907984,
+    "complement_FFFF_short": 2.1309479135088623,
+    "complement_FFFF_middle": 2.1309890810225625,
+    "complement_FFFF_long": 2.130886717379326,
+    "random_round_trip_short": 2.1308806216402445,
+    "random_round_trip_middle": 2.1308826495078392,
+    "random_round_trip_long": 2.1308635828318074,
+    "random_shared_base_short": 2.1309197315131314,
+    "random_shared_base_middle": 2.130910510546528,
+    "random_shared_base_long": 2.130899386771489,
+    "random_FFFF_short": 2.130922597425524,
+    "random_FFFF_middle": 2.130919996474404,
+    "random_FFFF_long": 2.130896268354263,
+    "permutation_round_trip_short": 2.1308839108096436,
+    "permutation_round_trip_middle": 2.1308412330108695,
+    "permutation_round_trip_long": 2.130859388562385,
+    "permutation_shared_base_short": 2.1308330020401627,
+    "permutation_shared_base_middle": 2.1308422785950825,
+    "permutation_shared_base_long": 2.1308189280389342,
+    "permutation_FFFF_short": 2.1308340079849586,
+    "permutation_FFFF_middle": 2.1308357711532153,
+    "permutation_FFFF_long": 2.1308177323953714,
+    "predictive_round_trip_short": 2.1307060003455263,
+    "predictive_round_trip_middle": 2.130687642056728,
+    "predictive_round_trip_long": 2.1307081551931333,
+    "predictive_shared_base_short": 2.1306895411689766,
+    "predictive_shared_base_middle": 2.1307030853058677,
+    "predictive_shared_base_long": 2.1307691819092724,
+    "predictive_FFFF_short": 2.1306985788978636,
+    "predictive_FFFF_middle": 2.130703312548576,
+    "predictive_FFFF_long": 2.130771967669716
+  }
+}

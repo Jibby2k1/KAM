@@ -2361,3 +2361,14 @@ have near-zero held correlation with the actual per-token changes.
 The composed compact reader clears neither the joint held gate
 nor a matched gain over the scalar reader.
 [Forecast and effect factorial](KV_FORECAST_EFFECT.md)
+
+### Full-residual transport before the downstream suffix
+
+Across web, New Zealand and USDA panels the shared-label calibrated
+full local direction reaches effect correlations of **0.349 / 0.314 /
+0.361**, versus **0.109 / 0.043 / 0.059** for energy rank 16. The
+full-suffix finite-difference reference reaches at least **0.9997**.
+The local reader misses the next-token gate and trails pair attention
+on USDA by **0.000352 [0.000135, 0.000586] nats/token** with the
+320-token forecast. The same held label-precision comparison changes
+little. [Magnitude-controlled geometry and paired loss](KV_LOCAL_TRANSPORT.md)

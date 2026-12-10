@@ -311,6 +311,12 @@
       <figure><img loading="lazy" src="kv-forecast-effect.png" alt="Exact memory effects benefit from longer forecasts, while learned effect and forecast estimates capture little of the gain."><figcaption>Every fixed-support choice considers the same 32 tokens. Whole-vocabulary scoring also includes the omitted tokens.</figcaption></figure>
     </section>
 
+    <section id="kv-local-transport" aria-labelledby="kv-local-transport-title">
+      <h2 id="kv-local-transport-title">How much of the memory effect is visible locally?</h2>
+      <p>The model’s own output weights recover more of the next-token score changes from the full local residual than from the rank-16 projection. The resulting reader misses the held next-token gain criterion. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_LOCAL_TRANSPORT.md">Direction controls, paired loss, and Lean proof</a></p>
+      <figure><img loading="lazy" src="kv-local-transport.png" alt="Full local residual directions match actual token-score changes better than rank 16, while ordinary choice gains remain unresolved or negative."><figcaption>The full-suffix finite difference is the upper reference. The local methods read each pair before the downstream suffix.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
