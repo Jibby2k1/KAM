@@ -244,6 +244,12 @@
       <figure><img loading="lazy" src="kv-exact-share.png" alt="Increasing the number of exact records moves prediction closer to the 64-record exact baseline, while summaries add more when exact slots are scarce."><figcaption>The two panels show loss relative to a 64-record baseline and relative to the same exact slots without summaries.</figcaption></figure>
     </section>
 
+    <section id="kv-causal-admission" aria-labelledby="kv-causal-admission-title">
+      <h2 id="kv-causal-admission-title">Can earlier attention tell the bank what to retain?</h2>
+      <p>Past attention helps a streaming bank choose exact records at both tested history lengths. Carrying votes forward keeps older records, while its gain over the latest chunk of votes remains uncertain on web text. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/KV_CAUSAL_ADMISSION.md">Paired results, retained ages and Lean proofs</a></p>
+      <figure><img loading="lazy" src="kv-causal-admission.png" alt="Attention-based admission outperforms recency at both history lengths. Rotated votes retain very old records without the same prediction improvement."><figcaption>Loss comparisons share a memory ceiling. Retained ages exclude the pinned first record.</figcaption></figure>
+    </section>
+
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

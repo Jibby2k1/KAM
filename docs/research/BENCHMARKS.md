@@ -2290,3 +2290,7 @@ The **5.91 MiB** mixed bank improves ordinary loss over centroid-only by **0.005
 ### Exact-slot share and bounded append
 
 The **48-exact/15-summary** mixture is the strongest hybrid on both opened panels, trailing exact64 by **0.00227 / 0.01053 ordinary nats/token** on web and Audit Scotland. The web interval misses the advance margin. Streaming a fixed FIFO policy matches its batch construction within **0.00053** ordinary nats/token, while FIFO trails prefix-voted retention by **0.00881 / 0.02545**. [Paired results, memory accounting, and Lean proofs](KV_EXACT_SHARE.md)
+
+### Causal admission to a bounded older bank
+
+Persistent attention improves ordinary loss versus FIFO by **0.00796 / 0.02817 nats/token** at 767 older tokens on opened web and Scottish audit reports. Latest-chunk attention also improves over FIFO. The persistent rule misses the advance criterion because its web advantage over latest-chunk attention remains unresolved. Retention decisions use resident records, summaries and arriving chunks. [Both history lengths, paired comparisons and Lean checks](KV_CAUSAL_ADMISSION.md)
