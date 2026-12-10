@@ -2232,3 +2232,7 @@ On **2,193 Canadian audit targets** absent from the intact older prefix, full co
 On **1,502 Canadian** and **1,764 fresh UK** targets absent from all three older prefixes, correct history beats a same-report swap by **0.03617 [0.00275, 0.08549]** and **0.09143 [0.04728, 0.15384] nats/token**. It also beats an other-report swap in both panels. UK perplexity is **43.19** intact, **47.33** same report, **49.02** other report, and **48.51** short. [Matched support, source audit, and Lean bounds](MATCHED_PREFIX_ABSENCE.md)
 
 On the same targets, conditional on the shared set of unseen tokens, intact context beats the same-report swap by **0.06582 [0.01921, 0.12941]** on Canada and **0.09314 [0.04326, 0.16894]** on UK text. This distributional change is outside what a scalar copy mixture can represent. [Vocabulary decomposition and proof](MATCHED_PREFIX_ABSENCE.md#the-native-model-changes-the-relative-odds-of-unseen-tokens)
+
+### Latent values at frozen addresses
+
+On **23,680 development targets**, all ordinary-loss latent heads calibrate to zero. The teacher-trained contextual head gains **0.000026 [−0.000111, +0.000191] nats/token** over untouched and **−0.000008 [−0.000041, +0.000018]** against its norm-matched value rotation. Projecting the true residual into the same span gains **0.00939** versus **0.13254** for full context. The transfer screen misses. [Training traces, controlled writes, and Lean log-odds proof](LATENT_VALUE_WRITE.md)
