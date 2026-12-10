@@ -2242,3 +2242,9 @@ On the opened Canadian and UK report panels, the same locked teacher-supervised 
 ### Native older-context access by layer group
 
 Middle-plus-late access recovers **82.4%** of the full ordinary NLL gain on 8,192 Canadian tokens and **77.9%** on 8,192 UK tokens. For targets absent from intact and swapped history, middle-only access improves conditional NLL against the same-report swap by **0.03927 [0.02457, 0.07012]** and **0.04496 [0.02259, 0.08047]** nats/token. Early-only access raises ordinary loss substantially. All-open and all-closed endpoints match their native states bitwise. [Layer factorial, state geometry, and Lean invariance proof](LAYER_CONTEXT_RESTORATION.md)
+
+### Same-size write after block 12 versus the final state
+
+On **23,680 development targets from 160 hosts**, every middle write selected zero strength. The matched final writes also showed no mean gain. A rank-32 teacher projection at half strength gains **0.000277** after block 12 and **0.006402** at the final state versus **0.132545** for native full context. Restoring exact block-12 states at the scored positions gains **0.02239**, while restoring the whole recent window costs **2.08909** with later access closed. [Placement, footprint, learning trajectories, and Lean proof](RECEIVER_SITE_COMPARISON.md)
+
+In a frozen state-by-access crossover on the same development panel, reopening later access changes the exact whole-window middle-state gain from **−2.08909** to **+0.13254 nats/token**. The same access switch gains **0.05834** with untouched short-context middle states. The ordinary interaction is **2.16329 [1.84799, 2.60480]**. [Six-cell crossover and shared-unseen effects](RECEIVER_SITE_COMPARISON.md#the-same-middle-states-need-compatible-downstream-access)
