@@ -29,6 +29,7 @@ extraction retains some structured technical material. Some PDF-extracted
 court words lose ligatures. The effects apply to this fixed extraction
 and the same three paired seeds at 2,048 updates. HPG job 55038403 completed
 and the independent contrast-first aggregation reproduced all six
+estimates and interval endpoints.
 [Aggregate scores](aligned-side-fresh-aggregate.json)
 
 Publisher indexes include the [RFC Editor](https://www.rfc-editor.org/rfc-index.xml) · [Supreme Court](https://www.supremecourt.gov/opinions/slipopinion/25)
