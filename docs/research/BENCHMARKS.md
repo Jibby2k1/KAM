@@ -3124,3 +3124,7 @@ On 91 source-disjoint pages and three checkpoints, tied scoring changes genuine 
 On the opened 24-article SQUALL mechanism panel, block-24 answer-position transplants reverse the prediction toward the donor in both directions on 68/68 competent protected cases and 72/72 competent Flash cases. Donor effects exceed equal-dose rotated and unrelated-cell controls by at least 4.83 logits across the four attention-by-recipient comparisons. [Causal patching](SQUALL_ROW_ATTACHMENT.md#does-the-residual-carry-the-answer)
 
 On 41 QASPER-disjoint SciTabAlign papers, balanced accuracy is 50% with and without the full table in both attention modes. The equal-dose rationale-versus-sham margin contrasts are near zero with paired intervals spanning zero. [Scientific source and competence result](SCITAB_EVIDENCE_MASK.md)
+
+### Held causal subspace transfer
+
+On 32 SQUALL articles unused for patch fitting, across three frozen paired endpoints, a block-16 rank-four donor projection recovers 95.6–96.2% of the mean full-state transfer across both modes and orientations. It uses 53–56% of squared donor norm, and one fitted direction recovers 97.1–98.2% descriptively. A same-dose permutation moves the score by 0.21–0.28 logits, versus 4.53–4.88 for rank four. The donor comes from the alternate input. This is a causal representation result. [Intervals, controls and proof](SQUALL_SUBSPACE_TRANSFER.md)

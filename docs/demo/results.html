@@ -737,6 +737,12 @@
         <img loading="lazy" src="squall-causal-patch.png" alt="At blocks 16 and later, an answer-position state from the other table moves the model toward the donor answer, unlike the matched controls.">
         <figcaption>Positive movement favors the donor answer. The shaded bands show article-paired intervals. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SQUALL_ROW_ATTACHMENT.md#does-the-residual-carry-the-answer">Causal patch controls and counts</a></figcaption>
       </figure>
+      <h4 id="squall-subspace-transfer">A single fitted direction carries much of the effect</h4>
+      <p>Fit on 24 opened articles, then transplant only the part of the donor state along the fitted direction on 32 other articles. At block 16 one direction carries 97–98% of the mean full-state score shift. Rank four carries about 96% in the prespecified comparison. A same-size permutation barely moves the score.</p>
+      <figure>
+        <img loading="lazy" src="squall-subspace-recovery.png" width="2065" height="1256" alt="A single fitted direction and rank four both recover nearly the whole answer effect. The orthogonal remainder, unembedding direction and permuted delta have little effect.">
+        <figcaption>The alternate table supplies the donor state. The result isolates a direction inside the frozen reader. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SQUALL_SUBSPACE_TRANSFER.md">Held interventions, uncertainty and Lean derivation</a></figcaption>
+      </figure>
       <p>On 41 independent scientific-table papers, this frozen classifier reaches 50% balanced accuracy with or without the table. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SCITAB_EVIDENCE_MASK.md">Scientific-table experiment and transfer limit</a></p>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>

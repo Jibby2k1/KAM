@@ -60,3 +60,5 @@ Transplant only the last token's hidden state from the other table world for the
 Block 24 was the prespecified interior site. The contrasts above are in logits with paired 95% article intervals. The block-24 self transplant reproduces the unedited score exactly. Among competent pairs, the two alternatives flip at most three of 68 protected comparisons and zero of 72 Flash comparisons per direction. All four primary tests pass. Block 8 changes the score by at most 0.014 mean logits in either direction, and block 16 transfers both answers in 66–67 of 68 protected pairs and all 72 Flash pairs. Block 32 reproduces the donor readout exactly by construction of the final-token replacement. The full transplantation tests an opened 24-article mechanism panel and uses both isolated candidate reads. Its causal claim concerns the transplanted state. [Controls, denominators and seed-paired results](SQUALL_CAUSAL_PATCH_RESULTS.json)
 
 ![Donor and control effects by layer and direction](../demo/squall-causal-patch.png)
+
+[Follow-up on a fitted rank-one and rank-four answer subspace on separate intervention articles](SQUALL_SUBSPACE_TRANSFER.md)
