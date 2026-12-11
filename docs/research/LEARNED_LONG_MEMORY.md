@@ -25,3 +25,17 @@ The registered requirement was at least +1.000 against all four controls, an int
 On the same decoder, 66% of dot's and 72% of SiLU's improvement over counts comes from tied candidates. The broader eligible cases account for the rest. At initialization the real and rotated gradients have cosines of 0.07–0.32 across seeds and score families. Equal starting predictions therefore leave different update directions. The comparison evaluates the learned readers on archived development. Natural transfer of the learned correction remains open.
 
 HiPerGator RTX 6000 jobs 55228248–55228250, 55228504 and 55228538 completed successfully, including 15 training cells and three gradient diagnostics. The early curves use a common 32-window slice. The endpoint plot covers the full archived split.
+
+## How much could the bounded reader improve?
+
+Hold the decoder, count gate, candidate set and total evidence mass fixed. An oracle that sees the target can give its token the maximum tilt and every competitor the minimum. If the eligible mass is $M$ and the target starts with mass $m$, the maximum target mass is $2Mm/(M+m)$. The factor two comes from the permitted ratio between the largest and smallest multipliers. Lean verifies the inequality after canceling the common minimum multiplier. The bounds are attained pointwise at the two endpoints. [Lean proof](BoundedTilt.lean)
+
+The three HiPerGator replays in job 55229009 reproduce the count likelihoods, candidate scopes and denominators on the same 68,241 targets.
+
+| Frozen decoder | Ceiling gain over own counts | From ties | From broader candidates |
+|---|---:|---:|---:|
+| Count | +30.944 [+28.971, +33.017] | 22.675 | 8.270 |
+| Dot | +30.941 [+28.972, +33.016] | 22.667 | 8.274 |
+| SiLU | +30.934 [+28.964, +33.007] | 22.670 | 8.264 |
+
+Units are millinats per target. The learned heads recover about 2% of their respective hindsight ceilings. The probability cap and available candidates leave room for gains on these examples. How much of this room is predictable from the visible prefix remains open. [Aggregate ceiling values](LEARNED_LONG_MEMORY_ORACLE.json)

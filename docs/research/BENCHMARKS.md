@@ -2915,3 +2915,5 @@ conditions. [Independent matched-history results and Lean](AUTHENTIC_LONG_MEMORY
 ## Identity-start learned long-memory readers
 
 On **68,241 next-token targets from 112 archived development hosts**, perplexity is **20.2726** for trained counts, **20.2691** for dot and **20.2625** for SiLU. SiLU gains **+0.497 [+0.212, +0.792] millinats per target** over trained counts and **+0.760 [+0.458, +1.071]** over its trained rotation. Both readers miss the registered advancement rule. [Matched controls, curves and Lean proof](LEARNED_LONG_MEMORY.md)
+
+Under the same candidate support, decoder, gate and bounded tilt, a target-aware oracle gains **30.944 [28.971, 33.017] millinats per target** over counts on the same archived split. The learned readers recover about **2%** of their own same-decoder oracle gains. [Ceiling derivation and replay](LEARNED_LONG_MEMORY.md#how-much-could-the-bounded-reader-improve)
