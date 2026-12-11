@@ -93,3 +93,28 @@ recipient family. They leave joint pretraining and new sources
 as separate empirical claims.
 
 [Why the budget screen advanced to parameter learning](MARGINAL_READ_TRANSFERS.md)
+
+## Predictive adaptation and evidence content
+
+A descriptive paired bootstrap for the additive ordinary-NLL
+writer gives **+0.964 [+0.327, +1.684]** millibits per byte over
+the frozen recent baseline and **+1.060 [+0.571, +1.608]** for
+authentic over norm-matched wrong evidence. These are post hoc
+contrasts on the calibration set. A matched learned recent-only
+writer is the direct control for additional adaptation capacity.
+
+Separating the gradient cross moment into the product of its
+means and a centered covariance clarifies the first-step
+results. A mean-only update, which is identical for authentic
+and wrong evidence, gains **0.060–0.138 millibits per byte**.
+A centered evidence-dependent update gains **0.054–0.107** on
+authentic evidence and less under a wrong-host or norm-matched
+replacement in every seed. The same-dose centered direction
+whose basis was fitted on shuffled pairs has similar numbers.
+This leaves both a shared corrective component and
+example-dependent evidence effects in the recipient. It does
+not establish that outcome-aligned basis fitting adds to PCA.
+
+GPU job 55195708 reproduces the mean/covariance decomposition
+on all three checkpoints. [Mean and centered effects by seed](evidence-write-centered.json) ·
+[Formal decomposition](WriteGradient.lean)

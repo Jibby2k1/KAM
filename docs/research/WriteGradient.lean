@@ -38,6 +38,29 @@ theorem cross_moment {I J K : Type*} (positions : Finset I)
       intro i _
       ring
 
+/-- The uncentered evidence-gradient product separates a common
+offset from evidence-conditional variation, coordinate by coordinate. -/
+theorem mean_and_covariance {I : Type*} (s : Finset I) (p g e : I → ℝ)
+    (normalized : ∑ i ∈ s, p i = 1) :
+    (∑ i ∈ s, p i * g i * e i) =
+      (∑ i ∈ s, p i * g i) * (∑ i ∈ s, p i * e i) +
+      ∑ i ∈ s, p i * (g i - ∑ j ∈ s, p j * g j) * (e i - ∑ j ∈ s, p j * e j) := by
+  let mg := ∑ i ∈ s, p i * g i
+  let me := ∑ i ∈ s, p i * e i
+  change (∑ i ∈ s, p i * g i * e i) = mg * me +
+    ∑ i ∈ s, p i * (g i - mg) * (e i - me)
+  have expand : (∑ i ∈ s, p i * (g i - mg) * (e i - me)) =
+      ∑ i ∈ s, (p i * g i * e i - (p i * g i) * me - (p i * e i) * mg + p i * (mg * me)) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [expand, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib,
+      ← Finset.sum_mul, ← Finset.sum_mul, ← Finset.sum_mul, normalized, one_mul]
+  change (∑ i ∈ s, p i * g i * e i) = mg * me +
+    ((∑ i ∈ s, p i * g i * e i) - mg * me - me * mg + mg * me)
+  ring
+
 end WriteGradient
 
 #print axioms WriteGradient.cross_moment
+#print axioms WriteGradient.mean_and_covariance
