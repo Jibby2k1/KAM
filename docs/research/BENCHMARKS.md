@@ -2468,3 +2468,15 @@ Calibration causal swaps separate a costly early rank-one edit
 from near-cutoff changes. A suffix-gradient diagnostic predicts
 nearly all cutoff signs at the two tested later blocks.
 [Trajectories, held loss, gain ablation, and Lean](KV_LEARNED_MARGIN.md)
+
+### Causal credit for the fourth older key
+
+A privileged cutoff policy using the observed target gains
+9.98 [8.26, 11.81] millinats per token on calibration versus
+native rank four. The matched edit sham gains 0.02
+[−0.12, 0.17]. Learned signed-credit fits mostly choose bypass.
+All held rank-16 gains versus native and matched learned
+controls remain unresolved on four independent-source panels.
+Target-free dense teacher credit improves calibration KL,
+with ordinary gain over native four unresolved.
+[Cutoff rollouts and Lean identities](KV_CUTOFF_CREDIT.md)
