@@ -2949,3 +2949,9 @@ With the same class reader, training data and initialization, a targeted decoder
 ## Decoder credit on fresh court opinions
 
 On **85,522 targets in 55 opinions across 34 dates**, the targeted floor lowers active perplexity **33.8254 → 31.6713** and decoder-only perplexity **57.8140 → 52.0785** versus ordinary memory training. Active gains over equivalent uniform and reversed credit are **+32.926 [30.914, 35.004]** and **+34.032 [32.047, 36.102]** millinats per target. The court panel passes all comparisons. Both candidate economics panels missed source qualification, leaving one independent publisher. [Frozen scores, controls, and qualification audit](DECODER_CREDIT_TRANSFER.md)
+
+## Decoder credit after a matched 4,096-update continuation
+
+Starting from the ordinary cold checkpoint, switching to targeted credit improves active loss by **+4.650 [4.055, 5.293]** and decoder-only loss by **+15.943 [14.914, 17.055]** millinats per target across **256 archived development hosts and 170,333 targets**. From the floor-trained cold checkpoint, continuing the floor gains **+3.181 [2.673, 3.714]** active and **+12.521 [11.675, 13.426]** decoder-only. The matched start restores the exact optimizer state. A separate probability swap attributes almost all of the earlier cold gain to the native decoder. [Learning trajectories and full-vocabulary diagnostic](DECODER_CREDIT_WARM.md)
+
+The warm benefit survives a one-pass fit over new documents on both web panels. On **39,581 targets in 34 independent Census articles**, one-pass targeted credit improves decoder-only loss by **+9.531 [8.293, 10.969]** and **+6.855 [5.790, 8.178]** millinats from the two starting histories, while active gains of **−0.795 [−1.772, 0.327]** and **−1.369 [−2.222, −0.411]** miss the active noninferiority rule. [Web and independent-source metrics](DECODER_CREDIT_WARM_EXPANDED.json)

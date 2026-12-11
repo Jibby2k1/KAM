@@ -549,6 +549,10 @@
         </figure>
         <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_CREDIT_ESCAPE.md">Worked derivation and Lean proof</a></p>
       </div>
+      <p>Giving the decoder targeted credit still helps after the cold run on held web text. On fresh Census articles after one pass over new training documents, the standalone decoder improves, while the predictor with memory enabled misses the planned transfer criterion.</p>
+      <figure><img loading="lazy" src="decoder-credit-warm.png" alt="Four paired learning curves show a large difference between the starting checkpoints and a smaller benefit from continuing targeted credit."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_CREDIT_WARM.md">Read the crossed continuation and decoder-versus-memory swap</a>.</figcaption></figure>
+      <p>Keeping the original memory fixed reproduces the Census reversal. Memory softens changes on both better and worse decoder predictions, and the better predictions lose more of their contribution.</p>
+      <figure><img loading="lazy" src="decoder-credit-census.png" alt="On fresh Census articles, the original memory reduces the positive contributions more than the negative contributions. The net decoder gain turns negative from both starting checkpoints."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_CREDIT_WARM.md#independent-census-articles">See the held probability swaps and Lean result</a>.</figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
