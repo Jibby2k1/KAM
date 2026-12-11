@@ -2846,3 +2846,10 @@ the largest direct gain against the count read on its own decoder,
 **0.665 [0.384, 0.944]**. Signed trails additive on the complete
 predictor. No arm reaches the four-contrast threshold for opening
 the fresh sources. [Matched exposure, interventions and Lean proof](NATIVE_RECURRENT_ADDRESS.md)
+
+With the decoder and lexical classes frozen, the three reads recover
+**3.2–6.4%** of the improvement allowed by the current score bound
+under a target-aware oracle. The GRU gains **0.665 [0.388, 0.952]**
+millibits per byte versus its own count read, against a ceiling of
+**10.341 [9.356, 11.369]**. This replay uses the same opened hosts.
+[Probability attribution and occurrence-swap control](RECURRENT_READ_LEVERAGE.md)

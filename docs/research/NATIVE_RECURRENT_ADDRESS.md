@@ -35,3 +35,5 @@ The preregistered criterion required all four contrasts to reach +2 millibits pe
 For an affine state coordinate with the same gates and writes after an edit, the remaining effect is the initial edit times the product of the intervening gates. At a constant gate of 0.982, roughly one percent of that isolated perturbation remains after 256 steps. An edit in the first scan stage can also change later writes in the second. The bound applies to one coordinate with fixed later writes and gates. [Lean proof](RecurrentPrefix.lean)
 
 All 21 matched fits (HPG array 55221823) and three fixture jobs (55221512–55221514) completed successfully on the RTX 6000 partition with zero new Bala reservations. The fixtures verify prefix causality, equal-start predictions and finite actual updates. The endpoint receipts verify equal data order, exposure and archive denominators. The [aggregate results](NATIVE_RECURRENT_ADDRESS_RESULTS.json) include training ages, per-seed effects, checkpoint hashes and the copy-stratum decomposition.
+
+The [frozen leverage replay](RECURRENT_READ_LEVERAGE.md) measures how much of the achievable within-class gain reached the next-token prediction.
