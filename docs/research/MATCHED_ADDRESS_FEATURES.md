@@ -54,3 +54,19 @@ at a different scale remain unmeasured.
 ![Metadata beats the fixed cosine features in every arm. SiLU differs more from cosine when the frozen inputs are enlarged.](../demo/matched-reader-geometry.png)
 
 [Matched paired estimates and per-seed receipts](MATCHED_ADDRESS_RESULTS.json) · [Activation scale measurements](MATCHED_ADDRESS_ACTIVATION_SCALE.json) · [Worked ray example and Lean proof](LEARNING_GEOMETRY_FIXTURES.md)
+
+### A normalization bound
+
+For a coordinate with $|x|\leq\varepsilon$, Lean verifies
+$|2\operatorname{SiLU}(x)-x|\leq (e^\varepsilon-1)|x|$.
+Therefore, if every coordinate of a vector lies in that range, the
+same relative error bound holds in Euclidean norm. Lean also verifies
+that normalizing a nonzero reference vector and a nonzero perturbed
+vector changes their direction by at most twice the relative norm
+of the perturbation. The factor of one-half in SiLU cancels under
+positive rescaling. Applying the direction bound to the query and
+key bounds the change in their cosine score. The bound uses a
+uniform coordinate bound, while the preceding percentile describes
+the measured input distribution.
+
+[SiLU coordinate proof](SiLUSmallInput.lean) · [Existing normalization proof](NormalizationStability.lean) · [SiLU axiom audit](silu-small-input-axioms.txt)
