@@ -2933,3 +2933,7 @@ With the same decoder and coefficients, perplexity drops from **22.7719 to 22.58
 ## Causal allocation and matched warm continuation
 
 Replaying class-mass changes alone recovers **7.588 of 8.189** millinats per target on reopened Python proposals and **4.515 of 4.888** on reopened Commons debates. Within-class changes recover **0.628** and **0.397** respectively. During matched warm continuation, fixed global cues gain **+6.195 [5.571, 6.836]** over trained counts at **68,241** archived targets. The learned tie-only reader does not pass all registered controls. [Allocation intervention, ordinary training and Lean proofs](CUE_ALLOCATION_AND_CONTINUATION.md)
+
+## Evidence class allocation in training from random decoder weights
+
+On **170,333 development targets from 256 hosts**, the class-only read with transferred cue weights reaches **31.9545 perplexity** versus **32.0834** for separately trained longer counts. It gains **+4.025 [2.777, 5.286] millinats per target** over trained counts and passes the complete registered gate. The full transferred read reaches **31.6768** on average and misses the all-seed criterion. The newly trained metadata head loses to its trained rotation. [Cold-start learning, all arms, and audit](COLD_CLASS_ALLOCATION.md)
