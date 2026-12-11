@@ -105,3 +105,15 @@ on the common probe average 0.22–3.42% in the linear condition
 and 0.22–2.38% in the signed condition. Zero-gain and stock checks
 pass. These interventions test the explicit gain on top of the
 current learned query and key projections. [Paired crossover](older-read-crossover.json)
+
+Restoring both final-layer Q/K projections to their initial values
+on the same trained upstream activations costs **0.00050–0.00160
+bits per byte** relative to a displacement-norm-matched rotated
+sham in all six fits on development. It changes the selected
+older set on **48–55%** of probe queries averaged over heads.
+The matched sham changes **26–33%**. Values and the attention
+read budget stay fixed in each comparison. This intervention
+finds predictive changes in the joint projections at the final
+layer, where the extra score gain itself produced almost no
+change. The single-projection effects vary more by seed.
+[Restoration and matched shams](older-read-projections.json)
