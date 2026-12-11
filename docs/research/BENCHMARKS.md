@@ -2911,3 +2911,7 @@ gives **26.95**, **26.99**, and **24.15**, respectively. Both sources
 meet the registered criterion over short and donor controls. The
 effect survives using the same short-history gate on both long
 conditions. [Independent matched-history results and Lean](AUTHENTIC_LONG_MEMORY.md)
+
+## Identity-start learned long-memory readers
+
+On **68,241 next-token targets from 112 archived development hosts**, perplexity is **20.2726** for trained counts, **20.2691** for dot and **20.2625** for SiLU. SiLU gains **+0.497 [+0.212, +0.792] millinats per target** over trained counts and **+0.760 [+0.458, +1.071]** over its trained rotation. Both readers miss the registered advancement rule. [Matched controls, curves and Lean proof](LEARNED_LONG_MEMORY.md)

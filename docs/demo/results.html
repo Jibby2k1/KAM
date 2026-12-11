@@ -502,6 +502,9 @@
       <figure><img loading="lazy" src="long-external-memory.png" alt="Paired perplexity, count-versus-gate attribution, and candidate-union comparisons with the local decoder held fixed."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LONG_EXTERNAL_MEMORY.md">See how much longer memory helps without extending the decoder</a>.</figcaption></figure>
       <p>On fresh statistics and science articles, the actual older text helped more than an equally long excerpt from another document. The decoder received the same short context throughout, and the advantage remained when the gate weight was fixed.</p>
       <figure><img loading="lazy" src="authentic-long-memory.png" alt="Perplexity falls for authentic older text on both fresh sources, with paired comparisons against short and equally long donor history."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/AUTHENTIC_LONG_MEMORY.md">See the fresh two-source test and what authentic history changes</a>.</figcaption></figure>
+      <h3>Can a learned reader improve longer count memory?</h3>
+      <p>Both readers improve the same frozen decoder by reweighting older evidence. On 68,241 archived development targets, SiLU reaches perplexity 20.2625 and the separately trained count reference reaches 20.2726. The gap falls below the threshold for advancing the learned reader.</p>
+      <figure><img loading="lazy" src="learned-long-memory.png" alt="Fixed-window trajectories of dot and SiLU scores, alongside full-set gains below the registered threshold against trained counts."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNED_LONG_MEMORY.md">Matched controls, learning curves and Lean proof</a></figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
