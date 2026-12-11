@@ -69,3 +69,33 @@ analysis 55192499 completed. The read count is the intervention
 budget. The study does not measure runtime savings.
 
 [Earlier zero-or-four allocation study](ADAPTIVE_OLDER_READS.md)
+
+## Value features and full-context teacher
+
+The value-aware receiver observes the size and residual alignment
+of the candidate head write in addition to the entropy and score
+gap. On the same 64 disjoint calibration hosts it gains **0.064**
+and **0.076 millinats per token** for linear and signed readers,
+respectively. Training the same estimator to match the full-context
+teacher's expected gain gives **0.099** and **0.144**. All
+simultaneous intervals cross zero, including those against the
+feature-permutation and score-only controls. The analytic read
+displacement checks match the actual GPU head read after using
+the exact selected indices at each budget. The preliminary
+top-five ranking could order tied scores differently from the
+attention implementation. All **2,826,000** audited head positions
+have nested actual supports in this study.
+
+The direct full-context teacher does better under its own outcome
+distribution, by **0.931** and **0.942 millinats per token**.
+The same selected actions give observed gains of **−0.031** and
+**−0.001** against fixed two, with intervals crossing zero.
+This direct replay bypasses fitting the feature model. In a separate
+general identity, the current forecast's expectation of a revised
+forecast's log-score change is the negative KL between them, so
+using the current forecast itself as a teacher cannot certify
+positive risk improvement. A distinct teacher can give positive
+credit under its own law and still miss the observed outcome
+contrast. [Value calibration](marginal-value-calibration.json) ·
+[Direct teacher replay](marginal-teacher-allocation.json) ·
+[Self-teacher Lean proof](SelfTeacher.lean)
