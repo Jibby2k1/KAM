@@ -2413,3 +2413,16 @@ fails to improve prediction in the later half of the same windows.
 In the follow-up, eight independently addressed records do not
 improve over uniform pooling or short-only correction on any source.
 [Training curves, held interventions, and Lean proof](KV_QUERY_READ.md)
+
+### Causal access to the older 64 tokens
+
+On held web, New Zealand, USDA and UK NAO, middle-only and late-only
+access each improve 128-position next-token loss over no access and
+the same-band cross-source sham. Early-only access costs 2.17–3.07
+nats per token. At eight fixed positions per window, direct access by
+the scored query beats a swapped prefix on all four sources.
+Allowing the other recent queries access helps further with direct
+access already present in three sources. The path interaction is
+large under the original masks. The first-key rescue removes 98–99% of the early-only
+penalty with identical visible-key count to the matched controls.
+[Layer masks, row interventions, and independent replication](KV_CONTEXT_ACCESS.md)
