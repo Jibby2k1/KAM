@@ -517,6 +517,9 @@
       <h3>Does the reader break ties or change the weight of a class?</h3>
       <p>Changing class weights alone reproduces roughly 92% of the transferred gain on both sources. The trained tie-only readers miss their commissioning gate.</p>
       <figure><img loading="lazy" src="cue-allocation.png" alt="Between-class allocation recreates most next-token improvement, while within-class ranking changes and learned tie-only readers make small gains."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CUE_ALLOCATION_AND_CONTINUATION.md">Compare the causal interventions and training endpoints</a></figcaption></figure>
+      <h3>How much of the class signal reaches the next token?</h3>
+      <p>The final prediction retains 56–64% of Fisher curvature along the frozen cue direction. The memory token alone retains over 99.7%.</p>
+      <figure><img loading="lazy" src="class-information.png" alt="Class aliases preserve nearly all directional Fisher curvature. The local decoder mixture reduces curvature, and the six-feature output spectrum is uneven."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CLASS_INFORMATION_TRANSMISSION.md">See the three observation levels and the Lean identity</a></figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
