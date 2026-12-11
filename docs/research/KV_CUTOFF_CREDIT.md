@@ -109,6 +109,34 @@ This is much smaller than the outcome-aware oracle's gain.
 [Teacher expectation proof](ExpectedScore.lean) ·
 [Axiom audit](ExpectedScore.audit) · [Target-free calibration](kv-cutoff-teacher-credit.json)
 
+## Target-free transfer on held sources
+
+Freeze the dense target-free rule and evaluate both blocks
+together on four held source panels. The comparison uses 23,040
+web target positions and 8,192 on each publisher. All contrasts
+below are in millinats per token with paired 95% intervals.
+
+| Source | Observed gain over native four | Observed gain over sham | Full-teacher KL reduction |
+| --- | ---: | ---: | ---: |
+| Web | +0.35 [0.19, 0.51] | +0.31 [0.15, 0.47] | +0.41 [0.37, 0.45] |
+| New Zealand | +0.28 [−0.06, 0.63] | +0.21 [−0.12, 0.52] | +0.56 [0.49, 0.62] |
+| USDA | +0.56 [0.16, 0.96] | +0.60 [0.21, 1.01] | +0.60 [0.48, 0.73] |
+| UK NAO | +0.17 [−0.21, 0.56] | +0.22 [−0.08, 0.52] | +0.61 [0.53, 0.70] |
+
+The rule improves teacher agreement on all four sources and
+ordinary prediction on web and USDA. The prespecified four-source
+ordinary-loss gate remains unmet. The rule needs an additional
+dense teacher forward pass and gradient. Its value is evidence
+about the target information that enables a cutoff correction.
+[Held teacher-expectation results](kv-cutoff-teacher-transfer.json)
+
+The expected first-order score gain is bounded by the sum of
+the absolute probability differences between the baseline and
+target, multiplied by the largest edited logit magnitude. This
+Lean bound gives another reason that a teacher close to the
+baseline supplies a smaller local gradient. It does not bound
+the full nonlinear rollout at a finite edit.
+
 ## Reproduction record
 
 HiPerGator jobs 55183386 and 55183421 capture and verify the
@@ -116,9 +144,10 @@ signed data. Job 55183851 runs the outcome-aware oracle. Jobs
 55183903 and 55184295 fit and calibrate the matched models, and
 55184454 seals those decisions. Jobs 55184455 and 55184539
 run and summarize the four held panels. Job 55184903 runs
-the dense target-free calibration. Jobs 55185010 and 55185708
+the dense target-free calibration. Array 55185643 runs the held
+teacher replication. Jobs 55185010 and 55185708
 render and verify the comparison. Job 55185736 checks the public
-cutoff fixture. Lean 4.23.0 checks the eight statements with
+cutoff fixture. Lean 4.23.0 checks the nine statements with
 warnings treated as errors and only standard axioms.
 
 [Visible cutoff features and conservative-decision fixture](../../scripts/replay_inputs/kv_cutoff_credit/fixture_credit.py)

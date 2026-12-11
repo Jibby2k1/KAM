@@ -2479,4 +2479,6 @@ All held rank-16 gains versus native and matched learned
 controls remain unresolved on four independent-source panels.
 Target-free dense teacher credit improves calibration KL,
 with ordinary gain over native four unresolved.
+The unchanged dense teacher rule improves held ordinary loss on
+web and USDA, with unresolved results in NZ and UK NAO.
 [Cutoff rollouts and Lean identities](KV_CUTOFF_CREDIT.md)

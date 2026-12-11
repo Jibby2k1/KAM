@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 
@@ -36,8 +37,24 @@ theorem distinct_target_nonzero {V : Type*} [DecidableEq V] (support : Finset V)
   rw [expected_logit_derivative support p q j present normalized,sub_ne_zero]
   exact different
 
+/-- A target-free linearized gain is bounded by the mismatch of
+the two distributions times the radius of the logit perturbation. -/
+theorem directional_mismatch_bound {V : Type*} (support : Finset V)
+    (p q delta : V → ℝ) (radius : ℝ) (bounded : ∀ j ∈ support, |delta j| ≤ radius) :
+    |∑ j ∈ support, (p j - q j) * delta j| ≤
+      radius * (∑ j ∈ support, |p j - q j|) := by
+  calc
+    _ ≤ ∑ j ∈ support, |(p j - q j) * delta j| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ j ∈ support, radius * |p j - q j| := by
+      apply Finset.sum_le_sum
+      intro j hj
+      rw [abs_mul, mul_comm radius]
+      exact mul_le_mul_of_nonneg_left (bounded j hj) (abs_nonneg _)
+    _ = _ := by rw [Finset.mul_sum]
+
 end KAM.ExpectedScore
 
 #print axioms KAM.ExpectedScore.expected_logit_derivative
 #print axioms KAM.ExpectedScore.self_score_zero
 #print axioms KAM.ExpectedScore.distinct_target_nonzero
+#print axioms KAM.ExpectedScore.directional_mismatch_bound
