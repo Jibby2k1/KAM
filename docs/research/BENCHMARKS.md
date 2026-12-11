@@ -3132,3 +3132,11 @@ On 32 SQUALL articles unused for patch fitting, across three frozen paired endpo
 ### Linked next-token loss on SciGen development
 
 On 48 native-description papers with 119 exact linked tokens per seed, masking the value-bearing cell raises next-token loss over an equal-dose sham by 2.270 [1.898, 2.664] nats/token under protected and 2.360 [2.001, 2.742] under Flash. Paired effects on other description tokens are near zero. Both frozen modes pass. The authored test remains sealed. [Source audit, next-token comparison and controls](SCIGEN_LINKED_CONTINUATION.md)
+
+### Fact-edit geometry across decoder blocks
+
+On 32 SQUALL intervention articles separate from the 24 used to fit the axes, genuine-minus-sham cosine is 0.674 [0.550, 0.784] under protected attention and 0.725 [0.632, 0.812] under Flash at block 16. At block 8 both intervals span zero. The independently fitted block-16 axes agree across modes at cosine 0.9986–0.9988. [Layer profile, control and figure](SQUALL_LAYER_GEOMETRY.md)
+
+### Outcome-aware SciGen dose control
+
+On 48 opened development papers, choosing a dose from the realized linked-token outcomes gives the SQUALL axis only 0.006 nats/token beyond an equal-norm permutation in both modes, with both paired intervals spanning zero. [Finite-grid comparison and constant-dose control](SCIGEN_LINKED_CONTINUATION.md#how-much-could-a-single-direction-help)
