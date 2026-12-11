@@ -113,3 +113,7 @@ Matched ordinary-NLL continuation carries the receiver gain to both widths and b
 ### External history without increasing the decoder context
 
 On previously scored speeches and essays, a short-context frozen decoder benefits when only its count receiver reads a longer history. Perplexity falls about 9.5% on the speeches and 4.3% on the essays. A crossed intervention attributes most of the gain to the count distribution and identifies an interaction with its mixture weight. The continuation candidate union gives mixed incremental effects and misses the comparator gate. This extends the evidence for the value of access, with independent transfer and improvements due to learned scoring still separate. [Fixed-decoder replay and result scope](../../docs/research/LONG_EXTERNAL_MEMORY.md)
+
+### Authentic versus donor history on independent text
+
+The fixed decoder with longer count memory passes the preregistered short and equal-length donor comparisons on Statistics Canada and NASA Science. Exact recent token suffixes and decoder inputs are shared. Authentic history improves log loss even when gate weight is held to its short-history value, and most of the effect is concentrated where the older segment brings a longer lexical match. This validates the matched count reference for subsequent learned-reader evaluations. [Fresh two-source comparison](../../docs/research/AUTHENTIC_LONG_MEMORY.md)

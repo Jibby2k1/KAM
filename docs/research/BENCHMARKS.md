@@ -2901,3 +2901,13 @@ and **26.2095 → 25.0836** on Gutenberg essays. Gains are **99.75
 on the reused evaluation tapes. The two-token candidate union has
 a smaller mixed effect and misses the independent-testing gate.
 [Matched replay, factorial attribution and Lean proof](LONG_EXTERNAL_MEMORY.md)
+
+### Authentic long external counts on fresh sources
+
+With the local decoder input fixed, perplexity on Statistics Canada
+is **18.46** with short external history, **18.38** with an equally
+long donor and **15.54** with authentic older text. NASA Science
+gives **26.95**, **26.99**, and **24.15**, respectively. Both sources
+meet the registered criterion over short and donor controls. The
+effect survives using the same short-history gate on both long
+conditions. [Independent matched-history results and Lean](AUTHENTIC_LONG_MEMORY.md)
