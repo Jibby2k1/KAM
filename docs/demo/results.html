@@ -505,6 +505,9 @@
       <h3>Can a learned reader improve longer count memory?</h3>
       <p>Both readers improve the same frozen decoder by reweighting older evidence. On 68,241 archived development targets, SiLU reaches perplexity 20.2625 and the separately trained count reference reaches 20.2726. The gap falls below the threshold for advancing the learned reader.</p>
       <figure><img loading="lazy" src="learned-long-memory.png" alt="Fixed-window trajectories of dot and SiLU scores, alongside full-set gains below the registered threshold against trained counts."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/LEARNED_LONG_MEMORY.md">Matched controls, learning curves and Lean proof</a></figcaption></figure>
+      <h3>Which visible cues help the reader?</h3>
+      <p>A six-coefficient reader uses count support, local predictions, match depth and recency to reduce archived perplexity from 20.2726 to 20.1591 on the same decoder. The gain comes from resolving tied candidates.</p>
+      <figure><img loading="lazy" src="causal-visible-cues.png" alt="Visible cues improve archived predictions over counts, temperature and rotated cues. The six Fisher eigenvalues span three orders of magnitude."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CAUSAL_MEMORY_CUES.md">Read the matched scores and predictive geometry</a></figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>

@@ -2917,3 +2917,7 @@ conditions. [Independent matched-history results and Lean](AUTHENTIC_LONG_MEMORY
 On **68,241 next-token targets from 112 archived development hosts**, perplexity is **20.2726** for trained counts, **20.2691** for dot and **20.2625** for SiLU. SiLU gains **+0.497 [+0.212, +0.792] millinats per target** over trained counts and **+0.760 [+0.458, +1.071]** over its trained rotation. Both readers miss the registered advancement rule. [Matched controls, curves and Lean proof](LEARNED_LONG_MEMORY.md)
 
 Under the same candidate support, decoder, gate and bounded tilt, a target-aware oracle gains **30.944 [28.971, 33.017] millinats per target** over counts on the same archived split. The learned readers recover about **2%** of their own same-decoder oracle gains. [Ceiling derivation and replay](LEARNED_LONG_MEMORY.md#how-much-could-the-bounded-reader-improve)
+
+## Visible causal cues over frozen longer counts
+
+On **68,241 next-token targets from 112 archived development hosts**, a six-coefficient visible-cue read improves the same decoder from perplexity **20.2726 to 20.1591**. It gains **+5.615 [+5.056, +6.196] millinats per target** over counts, **+4.006 [+3.601, +4.435]** over count temperature and **+5.476 [+4.902, +6.090]** over rotated cues. The gain is concentrated on tied candidates. The archived test passes all three registered controls. [Matched scores, geometry and Lean proofs](CAUSAL_MEMORY_CUES.md)
