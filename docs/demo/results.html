@@ -464,6 +464,11 @@
       <p>Matching the preceding text finds more correct historical successor tokens at the same two-key budget. The reader assigns those tokens about the same total weight. Even a hindsight redistribution toward the correct-token keys leaves ordinary likelihood worse than the local reader.</p>
       <figure><img loading="lazy" src="causal-suffix-values.png" alt="Three panels compare correct-token containment, attention mass and next-token likelihood for native, successor and reweighted reads."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CAUSAL_SUFFIX_VALUES.md">See what changed in retrieval and what reached the prediction</a>.</figcaption></figure>
     </section>
+    <section id="explicit-token-value" aria-labelledby="explicit-token-value-title">
+      <h2 id="explicit-token-value-title">Can the same keys help if we change what the reader takes from them?</h2>
+      <p>The explicit token receiver turns the selected historical token IDs into votes. It reads the same two older keys per head and keeps the frozen local prediction as a fallback. The learned mixture improves next-token prediction on both December federal and NASA documents.</p>
+      <figure><img loading="lazy" src="explicit-token-value.png" alt="Both token vote receivers improve bits per byte over local, contextual, constant and wrong-document comparisons on development and the two new source roles."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EXPLICIT_TOKEN_VALUE.md">See the worked probability example, matched controls and fresh-source results</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

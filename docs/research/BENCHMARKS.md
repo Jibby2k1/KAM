@@ -2720,3 +2720,17 @@ An oracle that increases mass on the same correct-token keys while
 preserving total older attention also fails to beat local. The
 registered joint recovery and likelihood gate misses.
 [Matched key and weight interventions](CAUSAL_SUFFIX_VALUES.md)
+
+### Explicit token-value receiver on chronological prose
+
+With identical older keys, a six-parameter token-value mixture beats
+local, a matched contextual mixture, its fit-selected constant,
+and its different-document sham. The frozen backbone is shared.
+With **18 federal documents** and **20 NASA releases**, the primary
+receiver improves local next-token likelihood by **0.206 [0.098,
+0.384]** and **0.080 [0.056, 0.107] bits per byte**, respectively,
+across three paired checkpoints. The planned uniform-vote receiver
+gains **0.250 [0.124, 0.452]** and **0.115 [0.085, 0.146]**.
+Both clear the chronological transfer gate. End-to-end pretraining
+and classical task accuracy are separate evaluations.
+[Matched receiver and sham controls](EXPLICIT_TOKEN_VALUE.md)
