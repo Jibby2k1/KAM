@@ -2503,3 +2503,14 @@ sufficient **2/3** bound makes each fixed-key strict rank region a
 smooth-coordinate preimage of its linear counterpart. The
 development probe has no independent-source performance estimate.
 [Worked derivation, probe, and checked theorems](RETRIEVAL_INFORMATION.md)
+
+### Older-key access during matched warm continuation
+
+Across three paired seeds and five frozen source panels, the
+four-key linear model misses its superiority gate against
+recent-only and static four. The matched signed head misses its
+held gain gate over linear. Removing old reads from the trained
+linear arm costs **0.02476–0.03005 bits per byte** on four panels
+and improves loss on books. The separately trained recent-only
+arm has lower loss point estimates than the linear arm on all
+five panels. [Held results, uncertainty, and learning geometry](OLDER_READ_CONTINUATION.md)

@@ -370,6 +370,11 @@
       <figure><img loading="lazy" src="retrieval-information-development.png" alt="A development probe tracks learned signed gains and shows older reads sometimes hurt prediction when output KL is nonzero."><figcaption>Below the horizontal line in the scatter plots, reading older tokens makes the observed next token less likely.</figcaption></figure>
       <figure><img loading="lazy" src="signed-rank-cells.png" alt="A linear score separates three keys with straight boundaries. A signed query map bends the boundaries and preserves the three regions."><figcaption>The same fixed keys give straight or curved decision boundaries. <a href="../research/RETRIEVAL_INFORMATION.md">Read the worked derivation, development measurements, and Lean proofs</a>.</figcaption></figure>
     </section>
+    <section id="older-read-continuation" aria-labelledby="older-read-continuation-title">
+      <h2 id="older-read-continuation-title">Does learning to read older tokens improve pretraining?</h2>
+      <p>Removing older reads from the trained linear reader hurts prediction on four of five held sources. A separate decoder trained with recent context alone reaches similar or lower loss. The signed gate has no confirmed held advantage over the matched linear gate.</p>
+      <figure><img loading="lazy" src="older-read-training.png" alt="Prediction loss changes during continuation and after older reads are removed. The route-turnover heatmaps show which heads change their old-key choices."><figcaption><a href="../research/OLDER_READ_CONTINUATION.md">See all five sources, uncertainty, and budget comparisons</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
