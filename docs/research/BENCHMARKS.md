@@ -3140,3 +3140,7 @@ On 32 SQUALL intervention articles separate from the 24 used to fit the axes, ge
 ### Outcome-aware SciGen dose control
 
 On 48 opened development papers, choosing a dose from the realized linked-token outcomes gives the SQUALL axis only 0.006 nats/token beyond an equal-norm permutation in both modes, with both paired intervals spanning zero. [Finite-grid comparison and constant-dose control](SCIGEN_LINKED_CONTINUATION.md#how-much-could-a-single-direction-help)
+
+### Donor-free next-token receiver on authored SciGen
+
+On 74 fresh expert articles with 204 linked tokens per seed, the SQUALL direction receiver improves linked NLL over frozen by −0.0009 [−0.0151, 0.0078] nats/token with protected attention and 0.0042 [0.0006, 0.0082] with Flash. Both same-dose permutation comparisons are unresolved and both modes miss the 0.05 advancement floor. The native non-linked and PG19 loss guards pass. [Sealed comparison and controls](SCIGEN_LINKED_CONTINUATION.md#can-one-input-predict-the-right-dose)

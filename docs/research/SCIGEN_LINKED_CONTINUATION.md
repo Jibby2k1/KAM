@@ -13,7 +13,7 @@ Give the frozen reader the table and the original description prefix. Compare in
 
 Positive differences mean lower loss in the second-named condition. Units are nats per token, with 95% paper-paired intervals. Every seed has positive linked effects for both comparisons in both attention modes, clearing the prespecified pilot gates. The linked-cell effect is concentrated on the exact matched value. Both frozen readers use this lexical information and the result does not measure a gain from training. [Paired results and counts](SCIGEN_LINKED_CONTINUATION_RESULTS.json)
 
-A separate CPU admission has sealed 384 training papers and 74 author-annotated expert papers. Those expert outputs were not used in this development comparison.
+The development pilot excluded 384 separate training papers and 74 author-annotated expert papers. The later donor-free comparison assigns those roles before fitting and scoring.
 
 ## How much could a single direction help?
 
@@ -27,3 +27,14 @@ On the same 48 opened papers, try the five block-16 amplitudes −4, −2, 0, 2 
 | SQUALL axis, best constant dose | 0.000 | 0.000 |
 
 Several axes have linked-token headroom when the true continuation can choose the dose. The control shows why hindsight improvement alone gives weak evidence for a transferable direction. The SQUALL axis selects the zero dose in every seed when a single constant must serve all papers. [Prespecified grid, per-seed results and whole-continuation comparison](SCIGEN_DIRECTIONAL_HEADROOM_RESULTS.json)
+
+## Can one input predict the right dose?
+
+Fit on 384 separate medium-role articles with a frozen Llama reader. For each candidate axis, probe original description loss at three doses and fit an equal-width ridge receiver to estimate a bounded scalar from the visible prefix. Select the multiplier on the 48 disjoint development papers before scoring. Compare the SQUALL axis, its signed permutation, the Yes-minus-No unembedding axis and the frozen reader. The final comparison uses 74 untouched author-written papers with 204 exact linked tokens and 7,065 description tokens per seed. It pairs papers across all three endpoints. The ordinary-language guard uses 16 previously opened PG19 books outside fitting and selection.
+
+| Prespecified linked NLL gain, nats per token | Protected | Flash |
+| --- | ---: | ---: |
+| SQUALL over frozen | −0.0009 [−0.0151, 0.0078] | 0.0042 [0.0006, 0.0082] |
+| SQUALL over signed permutation | −0.0005 [−0.0141, 0.0082] | 0.0036 [−0.0006, 0.0083] |
+
+Both modes miss the required 0.05 nats per token over both controls. The non-linked and PG19 guards pass. Flash shows a small reduction against the frozen reader on all three seeds, with unresolved improvement over the signed permutation. The SQUALL axis is a reproducible causal direction for its original table fact edits. This matched single-input receiver fails to turn it into a meaningful prediction advantage on new scientific articles. [Expert aggregates, paired intervals, doses and guards](SCIGEN_DONOR_FREE_RESULTS.json)
