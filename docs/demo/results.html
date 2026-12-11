@@ -437,6 +437,11 @@
       <h2 id="qmsum-native-direction-bypass-title">What if the writer keeps the original evidence direction?</h2>
       <p>Using the reader's original evidence direction beats a projected direction under the same 33-parameter gate. Aligned text again predicts the reference better than the sham. The unmodified reader still has the best aligned point estimate. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_NATIVE_DIRECTION_BYPASS.md">See the matched gate and branch-removal controls</a>.</p>
     </section>
+    <section id="qmsum-paired-fisher" aria-labelledby="qmsum-paired-fisher-title">
+      <h2 id="qmsum-paired-fisher-title">Can an optimizer change how the reader uses evidence?</h2>
+      <p>An update can shift predictions for both excerpts or change how predictions differ between them. We gave evidence-dependent changes a lower cost in the optimizer. On 15 reused QMSum development meetings, the weighted step improved log loss over Adam at equal fitting KL. Ordinary Fisher and the shuffled evidence control both did better.</p>
+      <figure><img loading="lazy" src="qmsum-paired-fisher.png" alt="At equal fitting KL, the weighted Fisher step lowers monitor reference loss by 5.15 millinats per token versus Adam. It loses 0.48 to ordinary Fisher and 0.35 to shuffled-pair Fisher."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_PAIRED_FISHER.md">Read the KL derivation, matched controls, and Lean proof</a>.</figcaption></figure>
+    </section>
     <section id="meetingbank-native-evidence" aria-labelledby="meetingbank-native-evidence-title">
       <h2 id="meetingbank-native-evidence-title">Does evidence use transfer to independent council meetings?</h2>
       <p>In 31 of 32 held Boston and Long Beach meetings, removing the discussion tied to the agenda item hurts prediction more than removing equally long text from another part of the meeting. Giving the reader the aligned excerpt also helps more than giving it the matched excerpt. The lexical retriever finds only a small fraction of the aligned text.</p>

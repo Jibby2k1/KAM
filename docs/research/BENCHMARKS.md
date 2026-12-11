@@ -2660,6 +2660,16 @@ gain is **0.323 [0.197, 0.457]**. Its advantage over the unmodified
 aligned reader is **−0.041 [−0.108, 0.015]**, and the joint advancement
 gate misses. [Matched gate, branch removal and direct-reader controls](QMSUM_NATIVE_DIRECTION_BYPASS.md)
 
+### QMSum paired Fisher optimizer
+
+On **15 reused development meetings with 973 reference tokens**, a
+weighted paired-Fisher step improves reference loss by **5.150
+[3.514, 7.020] millinats per token** over Adam at equal fitting KL.
+It trails ordinary Fisher by **0.482 [0.270, 0.700]** and the
+pair-shuffled control by **0.355 [0.179, 0.530]**. The single-update
+advancement gate fails at all three step sizes.
+[Paired curvature decomposition and matched controls](QMSUM_PAIRED_FISHER.md)
+
 ### QASC two-fact interaction
 
 On a **96-question fact-disjoint validation panel**, a frozen reader
