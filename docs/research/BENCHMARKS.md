@@ -2863,3 +2863,12 @@ The dot comparison at the only complete matched budget is
 **−0.019 [−0.040, 0.004]**. Neither advances. The predictive Fisher
 trace retains 63–69% of the route Fisher trace on these heads.
 [Matched update study, spectra and Lean proof](PREDICTIVE_READ_CURVATURE.md)
+
+### Same-token occurrence continuation
+
+Counting the older successors improves the frozen GRU decoder by
+**0.697 [0.475, 0.943] millinats per continuation** across 62,570
+archival targets. On 488 ambiguous cases the learned GRU read beats
+the swapped read by **9.217 [1.634, 17.343]** but its incremental
+gain over counts is **3.952 [−0.291, 8.315]**. No learned arm
+advances. [Occurrence intervention, controls and Lean proof](OCCURRENCE_CONTINUATION.md)
