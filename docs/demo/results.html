@@ -7,6 +7,7 @@
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
   <script src="labs.js" defer></script>
+  <script src="occurrence-swap.js" defer></script>
   <script src="silu-contrast.js" defer></script>
   <link rel="stylesheet" href="quartet-margin.css">
   <script src="quartet-margin.js" defer></script>
@@ -666,6 +667,25 @@
       <figure><img loading="lazy" src="candidate-geometry.png" alt="Nonlinear candidate scores improve on affine and the frozen receiver. Rotated training nearly matches true geometry. Existing probabilities and lexical metadata account for the gain."><figcaption>Matched gains, nested feature comparisons, and three epochs of learning on separate selection hosts.</figcaption></figure>
       <p>The nonlinear head lowers perplexity to 27.108 on the opened FineWeb-Edu panel and to 28.697 on opened APNIC. A head trained with scrambled prefix similarities nearly matches it. Existing probabilities plus lexical metadata recover the practical gain on both panels. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CANDIDATE_GEOMETRY.md">Full comparison and Lean proof</a></p>
       <p>On 36,896 new DataCite targets, frozen candidate scoring lowers perplexity from 29.714 to 28.428 and preserves all copy misses. Affine reaches 28.435. The nonlinear advantage seen on the opened panels remains unresolved on the independent source. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CANDIDATE_GEOMETRY.md#independent-datacite-transfer">Independent transfer results</a></p>
+      <h3 id="wikisql-occurrence-geometry">Can the reader tell two occurrences of the same token apart?</h3>
+      <p>Give two occurrences of one token a combined attention weight of 0.60. The contribution to the read depends on how that weight is split and what contextual value each occurrence carries.</p>
+      <div class="lab" aria-labelledby="wikisql-occurrence-geometry">
+        <div class="controls">
+          <label class="control">Weight on first occurrence <output id="occurrence-weight-label" for="occurrence-first-weight">0.45</output><input id="occurrence-first-weight" type="range" min="0" max="60" step="1" value="45"></label>
+          <label class="control">Value gap between occurrences <output id="occurrence-gap-label" for="occurrence-value-gap">2.0</output><input id="occurrence-value-gap" type="range" min="0" max="4" step=".1" value="2"></label>
+        </div>
+        <table class="score-table">
+          <caption>Read contribution from two occurrences with one token ID</caption>
+          <thead><tr><th scope="col">Intervention</th><th scope="col">Pair contribution</th><th scope="col">Total token weight</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original</th><td id="occurrence-stock-value">0.90</td><td>0.60</td></tr>
+            <tr><th scope="row">Swap values</th><td id="occurrence-swapped-value">1.50</td><td>0.60</td></tr>
+            <tr><th scope="row">Swap weights and values</th><td id="occurrence-joint-value">0.90</td><td>0.60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure><img loading="lazy" src="wikisql-occurrence.png" alt="Flash and protected evidence swaps show small effects over background. A heatmap shows pair coverage across layers and heads. Real-question ranking trails both matched controls."><figcaption>Float32 correction, route coverage, and question-key ranking on 16 opened WikiSQL families.</figcaption></figure>
+      <p>The evidence swap moved answers more than a same-token background swap, by 0.018 logits for Flash and 0.023 for protected attention after correcting the numerical artifact. Both fell short of the 0.05 threshold. The real question also failed to rank the evidence occurrence better than metadata or an unrelated question. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_OCCURRENCE_GEOMETRY.md">Intervention, results and Lean proof</a></p>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
       <figure>

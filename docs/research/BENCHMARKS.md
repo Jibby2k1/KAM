@@ -3081,3 +3081,13 @@ The monitor has 1,972 targets including 599 copy misses per seed. The 128-step a
 The nonlinear head beats matched affine on both panels and fails the registered alignment comparison against the rotated training control. The frozen receiver's copy-miss probabilities are unchanged by all candidate edits. [Matched results and feature attribution](CANDIDATE_GEOMETRY.md)
 
 The frozen metadata head transfers to 36,896 independent DataCite targets per seed. Perplexity is 48.130 native, 29.714 frozen conserving, 28.435 metadata affine, and 28.428 metadata nonlinear. The nonlinear gain is 44.238 [36.115, 54.227] millinats over frozen and 0.221 [−1.719, 1.879] over matched affine. All 10,552 copy misses per seed retain the exact native probabilities. The nonlinear advancement rule fails. [Independent source comparison](CANDIDATE_GEOMETRY.md#independent-datacite-transfer)
+
+### Same-token WikiSQL occurrence probes
+
+| Opened monitor test | Result |
+| --- | --- |
+| Flash, float32 swap correction | +0.0178 [0.0033, 0.0347] logits of absolute movement above matched background. Strict both-order factual and changed quartets remain 37/48. |
+| Protected, float32 swap correction | +0.0226 [0.0092, 0.0391] logits of absolute movement above matched background. Strict quartets rise from 34/48 to 35/48. |
+| Evidence-occurrence ranking | Real question 68.1%, metadata 70.1%, wrong question 71.5%. |
+
+Both swap policies miss the 0.05-logit gate and the contextual ranking probe misses the two matched controls. All 16 monitor families are present. [Matched intervention and Lean proof](WIKISQL_OCCURRENCE_GEOMETRY.md)
