@@ -2532,3 +2532,14 @@ linear and signed readers, with paired intervals including
 zero. Hindsight gains **6.936** and **6.950** at the same read count.
 The fitted rule misses the gate for an external evaluation.
 [Allocation argument, results, and Lean checks](MARGINAL_READ_TRANSFERS.md)
+
+### Evidence writes and predictive training directions
+
+A frozen recent-only reader gains **0.443–1.518 millibits per
+byte** from a learned additive write across three calibration
+seeds. The raw two-key version has worse point estimates in
+all three. Conditional products and wrong-evidence KL miss
+their matched gates. A predictive-gradient basis captures
+**94.2–96.7%** of audit gradient energy, and ordinary PCA
+captures **95.4–97.2%** and gives slightly larger one-step gains.
+[Calibration, weight geometry, shams, and Lean checks](EVIDENCE_SELECTIVE_WRITE.md)
