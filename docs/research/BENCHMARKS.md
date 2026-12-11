@@ -2745,3 +2745,12 @@ tilt misses the development threshold, and an independently parameterized
 membership and identity receiver loses to the coupled sharpening arm. The
 three checkpoint seeds and these sources are reused for a retrospective
 analysis. [Learning traces, intervals, and Lean identities](RECEIVER_INFORMATION.md)
+
+### Predictive Fisher on the frozen copy gate
+
+With Adam 0.03's predictive KL budget, the full expected Fisher improves
+development by **4.38 [2.94, 5.92] millibits/byte** after 16 updates.
+At Adam 0.10's matched budget, the exploratory eight-update gain is
+**2.31 [0.72, 4.04]**, and the designated 16- and 64-update comparisons
+do not establish a gain. This is a three-seed retrospective component
+study with frozen endpoints. [Direction controls, learning curves, and Lean identities](RECEIVER_FISHER_OPTIMIZER.md)
