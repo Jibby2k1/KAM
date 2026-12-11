@@ -109,3 +109,7 @@ The combined sixteen-parameter calibration improves held NLL over global and wid
 ### Joint small-model continuation
 
 Matched ordinary-NLL continuation carries the receiver gain to both widths and both fresh sources. The improvement is concentrated in shortlist-membership probability despite slightly lower eligible recovery. Archived readout resets and crossover show a stronger direct correction on both decoder-and-selector stacks and a larger effect on the matched stack. This result concerns joint continuation from paired small dot-cache checkpoints. [Held and crossover results](../../scripts/replay_inputs/joint_token_memory/address_credit/scale/capacity/joint-factorized-receiver/RESULT.md).
+
+### External history without increasing the decoder context
+
+On previously scored speeches and essays, a short-context frozen decoder benefits when only its count receiver reads a longer history. Perplexity falls about 9.5% on the speeches and 4.3% on the essays. A crossed intervention attributes most of the gain to the count distribution and identifies an interaction with its mixture weight. The continuation candidate union gives mixed incremental effects and misses the comparator gate. This extends the evidence for the value of access, with independent transfer and improvements due to learned scoring still separate. [Fixed-decoder replay and result scope](../../docs/research/LONG_EXTERNAL_MEMORY.md)

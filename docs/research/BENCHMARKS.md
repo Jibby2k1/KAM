@@ -2891,3 +2891,13 @@ constant matched to its mean calibration dose. The effects over
 the tuned constant and the base-support-only gate remain uncertain.
 No learned gate advances to a fresh source.
 [Matched doses, support-versus-gain diagnostic, and Lean](CONTINUATION_SUFFICIENCY_GATE.md)
+
+### Longer external counts with the decoder held fixed
+
+With the decoder on its original short prefix, extending only the
+count history lowers perplexity **25.9958 → 23.5278** on BIS speeches
+and **26.2095 → 25.0836** on Gutenberg essays. Gains are **99.75
+[69.48, 129.43]** and **43.91 [34.63, 54.90]** millinats per target
+on the reused evaluation tapes. The two-token candidate union has
+a smaller mixed effect and misses the independent-testing gate.
+[Matched replay, factorial attribution and Lean proof](LONG_EXTERNAL_MEMORY.md)
