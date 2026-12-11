@@ -2464,4 +2464,7 @@ over its weighted basis on web, NZ and USDA. Nonlinear versus
 matched linear remains unresolved on web, NZ and UK and loses
 0.21 [0.02, 0.43] millinats per token on USDA. Calibration
 removal of nonlinear gains changes 1.69% of query–head shortlists.
+Calibration causal swaps separate a costly early rank-one edit
+from near-cutoff changes. A suffix-gradient diagnostic predicts
+nearly all cutoff signs at the two tested later blocks.
 [Trajectories, held loss, gain ablation, and Lean](KV_LEARNED_MARGIN.md)

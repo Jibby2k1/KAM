@@ -98,6 +98,37 @@ matched rank-eight learners track each other even when training
 improves over the starting basis.
 [Calibration gain-path removal](kv-learned-margin-gains.json)
 
+## Which ranking errors change predictions?
+
+On calibration only, keep the first old key and all other
+decoder blocks fixed to the native four-key selection rule.
+In blocks 7, 15, and 23, exchange either the fourth- or the
+first-ranked content key for the fifth. The key count remains
+constant. Reversing the same four selected indices reproduces
+the reference output exactly.
+
+Across 134 calibration hosts, the block-7 first-to-fifth edit
+costs **6.49 [3.99, 9.22]** millinats per token. The cutoff edit
+costs **0.08 [−0.08, 0.25]**. The corresponding separation is
+smaller in block 15 and block 23. Within windows, the conditional
+older attention margin has absolute token-level correlation
+below **0.024** with loss for every edit. The ordering of group
+averages can be informative when the margin gives little
+guidance about individual predictions.
+[Actual swap losses and margin stratification](kv-learned-margin-causal-swaps.json)
+
+A second calibration probe differentiates the frozen suffix
+at the native attention output and tests the prediction against
+the **actual finite replacement**. For cutoff edits, the
+gradient predicts the direction of the window loss change in
+**90.6%, 93.8%, and 100%** of 32 windows in blocks 7, 15, and
+23. For the larger edit at block 7 it predicts an average
+**−0.65** millinats per token, while the actual cost is **+5.53**.
+The gradient holds the baseline's discrete routing locally fixed.
+This test supports using it to study near-cutoff decisions and
+sets a scale limit on that interpretation.
+[Actual versus first-order estimates](kv-learned-margin-suffix-credit.json)
+
 ## Reproduction record
 
 HiPerGator job 55181003 captures training and calibration labels
@@ -106,7 +137,10 @@ selectors, and 55181443 seals the selected checkpoints.
 Jobs 55181444 and 55181829 produce the four-source held
 comparison. The full-rank control matches prior held loss
 exactly. Jobs 55181479 and 55182422 check the score fixture
-and calibration gain intervention. Job 55181933 renders the
+and calibration gain intervention. Jobs 55182521 and 55182522
+run and summarize the causal swaps. The first attempt, 55181909,
+stopped on a module path before scoring. Job 55182933 measures
+the first-order comparison. Job 55181933 renders the
 figure. Lean 4.23.0 checks all five statements with warnings
 treated as errors and only standard axioms.
 
