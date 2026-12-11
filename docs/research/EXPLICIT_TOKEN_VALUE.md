@@ -100,6 +100,17 @@ an end-to-end pretraining or generated-answer gain, and the
 matched contextual control leaves open comparisons to stronger
 variable-order lexical and count receivers.
 
+## Relation to pointer and cache models
+
+Pointer-sentinel models mix a vocabulary distribution with a copy
+distribution over earlier tokens. Continuous neural caches weight
+historical token values by similarity of stored activations. The
+tested receiver uses a related probability mixture. Its contribution
+here is the controlled intervention at an identical causal successor
+key set, which isolates explicit token identity from contextual value.
+[Pointer Sentinel Mixture Models](https://arxiv.org/abs/1609.07843) ·
+[Improving Neural Language Models with a Continuous Cache](https://arxiv.org/abs/1612.04426)
+
 HiPerGator jobs 55209085 and 55209321 fit on development roles
 and replay the fitted gates on both chronological roles. The
 source audit is 55208864. Raw texts, per-token rows and gate
