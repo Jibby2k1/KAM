@@ -118,3 +118,5 @@ not establish that outcome-aligned basis fitting adds to PCA.
 GPU job 55195708 reproduces the mean/covariance decomposition
 on all three checkpoints. [Mean and centered effects by seed](evidence-write-centered.json) ·
 [Formal decomposition](WriteGradient.lean)
+
+[Equal-capacity context-only comparison and branch removal](SPLIT_EVIDENCE_WRITE.md)

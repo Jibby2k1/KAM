@@ -2543,3 +2543,13 @@ their matched gates. A predictive-gradient basis captures
 **94.2–96.7%** of audit gradient energy, and ordinary PCA
 captures **95.4–97.2%** and gives slightly larger one-step gains.
 [Calibration, weight geometry, shams, and Lean checks](EVIDENCE_SELECTIVE_WRITE.md)
+
+### Matched context-only and evidence writers
+
+On 128 calibration hosts, the split writer improves by **2.777
+[0.904, 4.894] millibits per byte** with authentic over matched
+wrong evidence. Its own no-evidence version still wins by **1.661
+[0.393, 2.919]** at the final checkpoint. A separate-host residual
+test reduces measured context–evidence covariance by over 12×
+without beating the equal-parameter context-only arm.
+[Writer controls, evidence ablations, and residualization](SPLIT_EVIDENCE_WRITE.md)

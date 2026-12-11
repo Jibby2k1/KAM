@@ -390,6 +390,11 @@
       <p>A rank-sixteen learned write improves calibration predictions in all three seeds where exposing the same two keys directly worsens them. Conditional products and a wrong-evidence KL objective show no confirmed benefit over their matched controls.</p>
       <figure><img loading="lazy" src="selective-write-learning.png" alt="Learned additive and conditional writers improve calibration predictions compared with frozen recent-only, whereas raw two-key reads worsen them. Learned write spectra are similar."><figcaption><a href="../research/EVIDENCE_SELECTIVE_WRITE.md">Read the matched training, predictive subspace controls, and Lean proofs</a>.</figcaption></figure>
     </section>
+    <section id="split-evidence-write" aria-labelledby="split-evidence-write-title">
+      <h2 id="split-evidence-write-title">Can useful evidence make predictions worse?</h2>
+      <p>For the same trained split writer, authentic older evidence beats matched wrong evidence. Removing its evidence branch gives a better prediction still. A separate ridge residualization reduces measured redundancy without improving next-token loss on new audit hosts.</p>
+      <figure><img loading="lazy" src="split-write-ablation.png" alt="Context-only improves early; paired ablations show authentic evidence beats wrong evidence but loses to removing the branch."><figcaption><a href="../research/SPLIT_EVIDENCE_WRITE.md">Read the capacity controls, causal comparison, and Lean proof</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
