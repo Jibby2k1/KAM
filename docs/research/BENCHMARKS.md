@@ -2822,3 +2822,16 @@ arm. Both trail shuffled-context training. At fixed own-decoder
 weights their direct reads gain **+0.009 [0.002, 0.016]** and
 **+0.066 [0.018, 0.113]**. No arm passes the fresh advancement
 rule. [Native likelihood and same-decoder decomposition](INTEGRATED_ADDRESS_TRAINING.md)
+
+### Controlled cue state with matched lexical counts
+
+On held edited quartets with longer role gaps and longer retention
+delays, the signed scan gets **85.94%** both-selector accuracy
+versus **80.86%** for the additive scan and **79.43%** for matched
+dot attention. The signed effect ties in one seed and does not
+pass the strict superiority criterion. In an exploratory control,
+changing only the default GRU's initial update-gate bias moves it
+from **0.00% to 89.71%**. The paired state-swap and distractor sham
+support cue transport in the controlled interface with a supplied
+record map. Native source outcomes remain sealed.
+[Matched state fits, interventions, and Lean recurrence identities](DEDICATED_CUE_STATE.md)
