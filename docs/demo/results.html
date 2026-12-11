@@ -444,6 +444,16 @@
       <p>On 96 QASC science questions, both supplied facts improve accuracy over alternate text. Each fact moves the answer odds less when the other fact is already given, and the accuracy gain over either single fact is uncertain.</p>
       <figure><img loading="lazy" src="qasc-evidence-interaction.png" alt="Accuracy rises from 65.6 percent with neither fact to 88.5 percent with both. The answer-odds interaction is negative and differs from the matched alternate-text interaction."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QASC_EVIDENCE_INTERACTION.md">See the four prompt conditions and the checked odds derivation</a>.</figcaption></figure>
     </section>
+    <section id="complementary-evidence-quartets" aria-labelledby="complementary-evidence-quartets-title">
+      <h2 id="complementary-evidence-quartets-title">Two clues can be necessary even when adding scores is enough</h2>
+      <p>One report narrows each measurement quartet to two candidates. The other report resolves the ambiguity. A simple additive rule identifies the unique match, while the frozen reader falls below the one-report ceiling even when the categories are explicit.</p>
+      <figure><img loading="lazy" src="complementary-evidence-quartets.png" alt="Two threshold lines divide a real measurement quartet into four cells. The reader's highest condition accuracy is 41.3 percent, below the 50 percent single-report ceiling."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/COMPLEMENTARY_EVIDENCE_QUARTETS.md">See the exact rule, matched formats, and error analysis</a>.</figcaption></figure>
+    </section>
+    <section id="native-mixture-prose" aria-labelledby="native-mixture-prose-title">
+      <h2 id="native-mixture-prose-title">What does mixing probabilities protect?</h2>
+      <p>Keeping part of the local probability caps how much an older read can hurt a single token. On ordinary prose, the learned probability and logit mixtures have similar average loss, and both remain close to the local reader.</p>
+      <figure><img loading="lazy" src="native-mixture-loss-bound.png" alt="Probability mixing caps the added token loss in a binary example. The prose comparison favors mixing over the full older read, while other paired intervals include zero."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NATIVE_MIXTURE_PROSE.md">Read the proof and three-seed development results</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

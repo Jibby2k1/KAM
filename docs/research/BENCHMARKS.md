@@ -2672,3 +2672,25 @@ positions and length are exact across all interventions. The positive
 interaction gate misses. This is supplied-evidence verification on a
 selected validation panel.
 [Eight-choice accuracy, matched shams, and Lean proof](QASC_EVIDENCE_INTERACTION.md)
+
+### Dry Bean complementary reports
+
+On **112 disjoint measurement quartets, 448 target trials**, the frozen
+reader's joint accuracy is **29.2%** with rounded measurements and
+**36.4%** with explicit category codes. The joint coded prompt beats
+separate-report additive recombination by **4.0 points [1.1, 6.9]**.
+Neither joint prompt beats the exact **50%** single-report ceiling.
+Subtracting the no-report scores on these opened quartets raises
+coded accuracy another **4.9 points [1.8, 8.0]**.
+[Physical measurements, exact matched layouts and Lean derivation](COMPLEMENTARY_EVIDENCE_QUARTETS.md)
+
+### Ordinary prose native-read mixtures
+
+Across **three checkpoints and 128 previously evaluated hosts**, the
+learned probability mixture improves ordinary loss over the
+unmodified older-enabled reader by **1.514 [0.246, 3.320] millibits
+per byte**. Against the local-only reader its gain is **−0.026
+[−0.204, 0.214]**, and against the matched logit mixture it is
+**−0.014 [−0.033, 0.004]**. The authentic-over-sham comparison is
+uncertain. The joint advancement gate misses.
+[Matched likelihood comparison and per-token loss proof](NATIVE_MIXTURE_PROSE.md)
