@@ -12,3 +12,15 @@ SportSett pairs human-written basketball recaps with box scores. On 400 opened 2
 Both readers pass the prespecified development gates. Removing the linked cell has a much larger effect on its exact numeric mention than on ordinary recap tokens. This identifies a second domain where the frozen readers use supplied numerical evidence. The selected points mentions support a causal comparison across paired inputs. No weights were fitted on this source, and the held 2018 season remains unopened. [Per-seed effects and paired bootstrap](SPORTSETT_EVIDENCE_RESULTS.json)
 
 A separate prefix-only audit counts all times a complete player name and scoring phrase appear before the next prediction. Of 445 triggers, 306 lead to an explicit points mention matching the box score. A “scored” rule alone fires 18 times and matches 7. A predictive policy needs to distinguish these candidates before it sees the number or unit. [Trigger denominators](SPORTSETT_PREFIX_AUDIT.json)
+
+## Is the lookup opportunity visible in the prefix?
+
+Fit a small binary forecast on 489 triggers from 600 sampled 2014–2016 games. Evaluate both false and true triggers on 400 separate 2017 games, with 445 triggers in total. The endpoint is whether the next words give the player's actual points value, followed by the explicit unit. All features are available before the prediction. The feature comparison starts with the phrase alone, then adds the points magnitude, whether another box-score row shares the same number, and whether the number has appeared earlier in the recap.
+
+| Forecast | Game-averaged binary log loss | Brier loss |
+| --- | ---: | ---: |
+| Constant | 0.929 | 0.361 |
+| Phrase alone | 0.659 | 0.224 |
+| Phrase and table features | 0.559 | 0.187 |
+
+The table features reduce binary log loss over phrase alone by 0.100 [0.071, 0.129] and Brier loss by 0.037 [0.026, 0.048]. This tests whether the prefix can predict an opportunity to use the lookup. A full prediction test must measure what changes when this forecast controls actual next-token probabilities. The 2018 season was not accessed. [Complete paired forecast results](SPORTSETT_PREFIX_FORECAST.json)

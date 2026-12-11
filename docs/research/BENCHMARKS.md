@@ -3152,3 +3152,7 @@ On 48 development papers and three paired endpoints, a current-state predictor r
 ### Evidence use in native SportSett development recaps
 
 On 48 matched 2017 validation games, covering the linked points cell rather than an equal-token sham raises linked NLL by 3.318 [2.999, 3.660] nats/token protected and 3.295 [2.979, 3.630] Flash. The other-token contrast is below 0.008 nats/token in magnitude. Both frozen readers pass. This is evidence use in the opened recaps. The 2018 season stays sealed for a later predictive test. [Scorecard, admission and trigger audit](SPORTSETT_EVIDENCE.md)
+
+### Forecasting when a SportSett points lookup applies
+
+A binary predictor fitted on 600 earlier-season games improves 2017 trigger eligibility log loss from 0.659 for phrase alone to 0.559 after adding visible table features. The game-paired improvement is 0.100 [0.071, 0.129]. This measures eligibility forecasting rather than a change to the language model. [Forecast metrics and role hashes](SPORTSETT_EVIDENCE.md#is-the-lookup-opportunity-visible-in-the-prefix)
