@@ -2453,3 +2453,15 @@ NASA technical-audit text. The stricter 2 millinat loss margin
 versus full-rank four fails on NZ, UK, and NASA. On the original
 four panels, matched rank-16 PCA differences remain unresolved.
 [Rank calibration, held prediction, and independent transfer](KV_ROUTING_RANK.md)
+
+### Matched linear and nonlinear older-key ranking
+
+Both architectures start from the same weighted basis and match
+rank, parameter count, examples and optimization budget across
+three seeds. Rank 16 selects initialization in all six fits,
+with identical held losses. Rank 8 selects step 32 and improves
+over its weighted basis on web, NZ and USDA. Nonlinear versus
+matched linear remains unresolved on web, NZ and UK and loses
+0.21 [0.02, 0.43] millinats per token on USDA. Calibration
+removal of nonlinear gains changes 1.69% of query–head shortlists.
+[Trajectories, held loss, gain ablation, and Lean](KV_LEARNED_MARGIN.md)
