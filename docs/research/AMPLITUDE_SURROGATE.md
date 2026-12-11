@@ -26,3 +26,15 @@ For $g_1=1$, $g_2=-1$, and $b=1$, the shared slope cancels. The best shared dose
 ![A loss contour with the best shared choice at the origin and the best free choice at doses minus one and one](../demo/local-amplitude-surrogate.png)
 
 The exact identity assumes separable loss, equal positive curvature and unconstrained doses. It explains how averaging can hide opposing responses. A model still needs to infer the useful dose from information available at prediction time. Simultaneous edits in an actual attention model can interact, so the toy reduction does not give a bound on neural-model loss. [Lean proof](LocalAmplitude.lean) · [Axiom audit](LocalAmplitude.audit)
+
+## When the correct sign still calls for zero dose
+
+Let the losses at doses $-h$, $0$, and $+h$ be $L_-$, $L_0$, and $L_+$. Choosing the better of the two signed doses improves on zero exactly when
+
+$$
+|L_+-L_-| > L_++L_--2L_0 .
+$$
+
+The left side measures how much the outcomes distinguish the two signed edits. The right side measures their combined cost relative to zero. This comparison is exact for any three measured losses. For a quadratic with curvature $b$ and slope $g$, the condition reduces to $|g|>bh/2$ when $h>0$.
+
+If an estimated slope $\hat g$ has absolute error at most $\varepsilon$, then the stronger gate $|\hat g|>bh/2+\varepsilon$ suffices for the quadratic loss to decrease when dosing against the estimated slope. For example, with $b=0.1$, $h=4$, and $g=0.1$, dose $-4$ is better than $+4$. It still raises loss by $0.4$ compared with zero. This is why held sign accuracy and the actual loss change need separate measurements. The neural-network application would require measured dose responses or an independently verified error and curvature bound. [Lean proof](SafeDose.lean) · [Axiom audit](SafeDose.audit)
