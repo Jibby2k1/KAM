@@ -2694,3 +2694,16 @@ per byte**. Against the local-only reader its gain is **−0.026
 **−0.014 [−0.033, 0.004]**. The authentic-over-sham comparison is
 uncertain. The joint advancement gate misses.
 [Matched likelihood comparison and per-token loss proof](NATIVE_MIXTURE_PROSE.md)
+
+### Older-read endpoint opportunity and learned selection
+
+On **128 prose development hosts across three checkpoints**, the
+older-enabled prediction helps **46.3%** of positions. Using it
+always loses **1.540 [0.097, 3.495] millibits per byte**.
+The hindsight best quarter gains **7.401 [6.124, 8.841]**;
+no inference-visible selector beats local under the matched gate.
+Source-disjoint endpoint replay gives hindsight quarter gains of
+**12.666 [11.760, 13.958]** on **32 books** and **8.539
+[7.334, 10.177]** on **32 federal documents**. Hindsight sees the
+target token, and learned selection was evaluated only on development.
+[Ordinary-loss decomposition, policy controls and Lean proof](OLDER_READ_OPPORTUNITY.md)

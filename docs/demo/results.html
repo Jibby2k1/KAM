@@ -454,6 +454,11 @@
       <p>Keeping part of the local probability caps how much an older read can hurt a single token. On ordinary prose, the learned probability and logit mixtures have similar average loss, and both remain close to the local reader.</p>
       <figure><img loading="lazy" src="native-mixture-loss-bound.png" alt="Probability mixing caps the added token loss in a binary example. The prose comparison favors mixing over the full older read, while other paired intervals include zero."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NATIVE_MIXTURE_PROSE.md">Read the proof and three-seed development results</a>.</figcaption></figure>
     </section>
+    <section id="older-read-opportunity" aria-labelledby="older-read-opportunity-title">
+      <h2 id="older-read-opportunity-title">Can the model tell when an older read will help?</h2>
+      <p>The older read improves some predictions and hurts others. Choosing with hindsight exposes useful changes on prose, books and federal documents. The fitted selectors miss that opportunity on development, even when they can inspect both predictions.</p>
+      <figure><img loading="lazy" src="older-read-opportunity.png" alt="The older read's gross harm exceeds its gross benefit. A target-aware top-quarter selector shows positive development headroom while trained and fixed target-free policies are unresolved."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/OLDER_READ_OPPORTUNITY.md">See the matched read-rate comparison, source shifts and checked derivation</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
