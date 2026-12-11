@@ -2975,3 +2975,7 @@ At 0.100 millinats of fit KL per eligible token, an exact solve adds 0.000013–
 ### Joint training of the contextual copy-support head
 
 On 38,767 independent NSF targets over 29 dates, joint Adam lowers perplexity from 31.1925 to 30.6798, versus 30.7578 for the frozen head on the ordinary decoder. The paired gain over frozen replay is 2.541 [1.800, 3.355] millinats per target and passes all registered controls. Head-neutralized and memory-bypassed predictions trail the ordinary decoder. Fisher gains 0.259 [0.121, 0.400] over Adam and misses the advancement margin. [Matched trajectories and dataset receipts](JOINT_SUPPORT_TRAINING.md)
+
+## Two-view Fisher at matched predictive movement
+
+Across three archived checkpoints and 3,822 targets from 32 development hosts per checkpoint, two-view Fisher reduces memory-off KL by 29–39% relative to active-only Fisher at matched fitting active KL. Active log-loss gains improve by 0.189–0.358 millinats per target relative to that control. Memory-off gains are 0.007–0.098 millinats smaller in all three seeds. The one-step commissioning gate fails. [Full paired controls and geometry](TWO_VIEW_FISHER_REPLAY.md)
