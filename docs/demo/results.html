@@ -420,6 +420,11 @@
       <p>Fisher updates improve reference likelihood for all four writers at the same update count, using more computation. The nonlinear interaction loses to the additive writer. Replacing the retrieved evidence with equally sized other text leaves the evidence-specific benefit uncertain.</p>
       <figure><img loading="lazy" src="qmsum-learned-writer.png" alt="Fisher improvement intervals exclude zero for all four writers. Evidence-specific sham intervals cross zero."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_LEARNED_WRITER.md">Read the parameter-update derivation, matched interventions, and Lean proof</a>.</figcaption></figure>
     </section>
+    <section id="qmsum-anchored-writer" aria-labelledby="qmsum-anchored-writer-title">
+      <h2 id="qmsum-anchored-writer-title">Does anchoring the write make it more selective?</h2>
+      <p>The penalty pulls the prediction closer to the context-only reader when the writer receives unrelated text. It also shrinks movement on the aligned read, and reference predictions still score about the same with either excerpt.</p>
+      <figure><img loading="lazy" src="qmsum-anchored-writer.png" alt="The anchor reduces sham prediction drift during training while aligned and sham reference loss remain indistinguishable."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_ANCHORED_WRITER.md">Read the matched training comparison and its formal limit</a>.</figcaption></figure>
+    </section>
     <section id="meetingbank-native-evidence" aria-labelledby="meetingbank-native-evidence-title">
       <h2 id="meetingbank-native-evidence-title">Does evidence use transfer to independent council meetings?</h2>
       <p>In 31 of 32 held Boston and Long Beach meetings, removing the discussion tied to the agenda item hurts prediction more than removing equally long text from another part of the meeting. Giving the reader the aligned excerpt also helps more than giving it the matched excerpt. The lexical retriever finds only a small fraction of the aligned text.</p>

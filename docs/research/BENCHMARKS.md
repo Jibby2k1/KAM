@@ -2627,3 +2627,13 @@ held cities. The fixed 512-token lexical reader gains **0.315
 aligned segment on average. This is frozen-reader reference
 likelihood on a city-disjoint, constructed agenda-query task.
 [City results, paired controls and figure](MEETINGBANK_NATIVE_EVIDENCE.md)
+
+### QMSum context-anchored writer
+
+On **15 QMSum development groups with 973 reference tokens**, adding
+the context KL penalty reduces sham predictive movement by **0.0193
+[0.0145, 0.0237] nats per token** in all groups. The aligned read
+gains **−0.0004 [−0.0078, 0.0068]** over the same writer's sham and
+loses **0.2160 [0.0041, 0.4345]** to the unmodified aligned reader.
+The matched architecture gate misses.
+[Training trajectories and oracle-address controls](QMSUM_ANCHORED_WRITER.md)
