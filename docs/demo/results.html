@@ -480,6 +480,8 @@
       <figure><img loading="lazy" src="class-conserving-retrieval.png" alt="The bounded oracle has a clear gain on fitting data, while actual development gains of the three learned models are close to zero."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CLASS_CONSERVING_RETRIEVAL.md">See the fixed-mass oracle, matched heads, and Lean bounds</a>.</figcaption></figure>
       <p>With exactly tied lexical candidates, a direct probe can use frozen geometry to improve token choice. That same signal gives little benefit to the full next-token prediction.</p>
       <figure><img loading="lazy" src="conditional-address-geometry.png" alt="Conditional candidate choice improves over age and shuffled features. Both native likelihood variants remain close to fixed counts."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CONDITIONAL_ADDRESS_GEOMETRY.md">See the direct geometry probe and objective comparison</a>.</figcaption></figure>
+      <p>We then continued training the decoder with direct address supervision. It learned the conditional choice better than a rotated-label control. Ordinary language-model perplexity did not improve.</p>
+      <figure><img loading="lazy" src="native-address-continuation.png" alt="Matched learning curves and paired likelihood gaps show no ordinary language-model gain from the auxiliary training."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NATIVE_ADDRESS_CONTINUATION.md">See the controlled continuation and perplexity results</a>.</figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>

@@ -2799,3 +2799,16 @@ count-preserving shuffle. Exact choice improves from **17.73% to
 rule with both the original loss and the responsibility-weighted
 loss. The fresh chronology remains sealed.
 [Conditional, native and matched intervention results](CONDITIONAL_ADDRESS_GEOMETRY.md)
+
+### Native address supervision during continued pretraining
+
+Across three seeds and 256 matched updates on 524,288 training bytes
+per arm, supervised dot and SiLU improve their corresponding
+conditional reads over the equal-compute rotated-label sham by
+**1.43 [1.12, 1.75]** and **0.99 [0.79, 1.19] millinats per class**.
+Native all-byte effects versus native-only are **−0.40 [−0.69,
+−0.11]** and **−0.66 [−0.97, −0.34] millibits/byte**. Ordinary
+perplexity is **28.3150** for native-only, **28.3317** for dot,
+and **28.3424** for SiLU. This is archived development on a small
+warm checkpoint with three paired seeds. The fresh federal tape
+remains sealed. [Matched exposure and training curves](NATIVE_ADDRESS_CONTINUATION.md)
