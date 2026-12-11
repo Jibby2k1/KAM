@@ -23,8 +23,11 @@ commissioning panel uses 15 other groups and 973 teacher-forced reference
 tokens. Both roles have five groups per domain and exclude prior basis and
 strength fitting groups. Official validation and test remain outside this
 comparison. On the commissioning groups, retrieval covers 19.4% of the
-annotated evidence tokens on average. Selection and paired bootstrap use
-whole meeting groups.
+annotated evidence tokens on average. The sham covers 6.5% and overlaps
+annotated evidence in 7 of 15 groups, compared with 11 of 15 for BM25.
+The sham tests alternate content at the same budget. Its coverage limits
+interpretation as a completely evidence-free negative. Selection and
+paired bootstrap use whole meeting groups.
 
 ![Fisher improves all four writers at equal update count. The nonlinear interaction loses to the additive writer and sham contrasts remain uncertain.](../demo/qmsum-learned-writer.png)
 
