@@ -22,6 +22,8 @@ The basketball ranges span two readers and two column orders. The learning row g
 
 **Locate it.** In SQUALL, a direction fitted from other articles carries almost all of a particular answer-switch effect. In basketball recaps, a shared direction carries very little. A direction specific to the two numbers carries 38–44% at block 24. The tasks and contrasts differ. [SQUALL](SQUALL_SUBSPACE_TRANSFER.md) · [SportSett activations](BALANCED_CHANNEL.md#where-in-the-model-does-the-preference-change)
 
+**Follow a missing direction.** Remove the number-pair component at block 24. Four blocks later it is directly readable again, yet retaining that component alone carries just 38% of the remaining final change. [Interactive layer trace](https://www.raulv.dev/KAM/receiver-rewrite.html) · [What the proof establishes](RESIDUAL_TRANSPORT.md)
+
 **Ask what the information means.** Readers track time labels even when the numbers beneath them have been exchanged. Information about the query survives an incorrect answer key. A signed log score distinguishes agreement with the displayed evidence from agreement with the historical record. [Payroll intervention and proof](BALANCED_CHANNEL.md) · [Interactive probability map](https://www.raulv.dev/KAM/balanced-channel.html)
 
 ## 3. Learning → what actually reduces loss?
@@ -33,6 +35,10 @@ The basketball ranges span two readers and two column orders. The learning row g
 **Separate direction from size.** Under matched prediction changes during training, full Fisher beats Adam 0.03 on an opened web panel. The advantage over the diagonal approximation is unresolved in the original coordinates and larger after rotating the inputs. The difference between alignment and the price of redistributing probability explains why a lead can shrink. [Learning curves, proof and rotation test](ONLINE_FISHER.md) · [Rotate a worked example](https://www.raulv.dev/KAM/fisher-coordinates.html)
 
 **Hold the learned weights fixed.** The conditional reader lowers overall perplexity against stock copying on APNIC and DataCite. The original diagonal Fisher stays competitive. Stock copying wins on tokens in memory and loses on the remainder. [Prediction breakdown](ONLINE_FISHER.md#does-the-result-transfer-to-other-publishers)
+
+**Exchange the pieces.** The original copier supplies the better estimate of whether a word belongs to memory. The learned receiver supplies the better probabilities among remembered words. Crossing those choices gives a larger improvement than changing the optimizer on the two opened publishers. [Eight combinations and a proof](SUPPORT_SPLIT.md)
+
+**Change the learning rule.** Using actual hits instead of predicted mass to compute the training loss curvature does little beyond a shuffled control on opened web data. The readout has a clear improvement even where the proposed optimizer change fails. [Observed Hessian and predictive Fisher](HIT_CURVATURE.md)
 
 ## 4. Changing facts → which source deserves trust?
 

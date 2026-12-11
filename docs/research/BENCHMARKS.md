@@ -3186,3 +3186,20 @@ On 53,999 opened FineWeb-Edu targets across 64 hosts, after 124,154 update targe
 ### Frozen receiver transfer at step 128
 
 On previously opened publishers disjoint from training, full Fisher rescoring with fixed support mass reduces stock-copy perplexity from 29.072 to 28.496 on APNIC (68,510 targets, 44 dates) and from 28.434 to 28.037 on DataCite (36,896 targets, 31 dates). Diagonal Fisher reaches 28.499 and 28.046. All 30,974 misses per seed preserve the native prediction exactly in each constrained arm. The joint optimizer transfer rule fails on three of four comparisons. [Held scores by date, seed and support membership](ONLINE_FISHER.md#does-the-result-transfer-to-other-publishers)
+
+### How much does an intermediate answer direction control?
+
+On 24 opened SportSett games in 20 all-source components, preserving only the regenerated projection at block 28 retained **37.7–38.0%** of the downstream effect of the perpendicular block-24 patch. Removing it cost 38.2–39.8%. Both miss the 50% criterion across protected and Flash attention and two column orders. Block 30 gave a descriptive 61.4–63.8% when keeping the projection. [Interventions and proof](RESIDUAL_TRANSPORT.md) · [Explore the layers](https://www.raulv.dev/KAM/receiver-rewrite.html)
+
+### Crossing memory membership with conditional probabilities
+
+| Perplexity, lower is better | Stock | Preserve native mass and rescore | Stock mass and learned conditional | Targets per seed |
+| --- | ---: | ---: | ---: | ---: |
+| APNIC | 29.072 | 28.496 | **27.472** | 68,510 |
+| DataCite | 28.434 | 28.037 | **26.642** | 36,896 |
+
+Both publishers had already been scored. Of the three components tested, only within-memory rescoring passed the dominance rule on both. The combined reader retains stock miss probabilities. [All eight combinations, intervals and proof](SUPPORT_SPLIT.md)
+
+### Training on observed hits instead of predicted membership
+
+On 53,999 FineWeb-Edu targets in 64 opened hosts, the observed Hessian improves over the predictive Fisher by **0.002 [−0.018, 0.021] millinats per token** at step 128 and over eight shuffled controls by **0.005 [−0.004, 0.013]**. Both miss the requirement of at least 0.5 in every seed with positive lower intervals. [Learning curves and two publisher checks](HIT_CURVATURE.md)

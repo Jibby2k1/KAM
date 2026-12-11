@@ -78,7 +78,84 @@ def check():
                 for name, entry in layer["comparisons"].items():
                     a, b = name.split("_minus_")
                     assert abs(e[a]["mean"] - e[b]["mean"] - entry["mean"]) < 1e-12
+    check_additional()
     print("The reported learning, channel and intervention identities agree.")
+
+
+def check_additional():
+    from itertools import product
+    transfer, key = load("FISHER_TRANSFER")
+    head, prior = load("ONLINE_FISHER")
+    split, _ = load("SUPPORT_SPLIT")
+    assert split["parent"] == key and split["max_drift"] < 1e-9
+    names = ("binary", "inside", "outside")
+    for role, row in split["scores"].items():
+        scores = transfer["sources"][role]
+        assert row["targets"] == scores["targets"]["all"]
+        assert row["dates"] == scores["dates"] and row["max_error"] < 1e-10
+        base = scores["ages"]["128"]["all"]["stock"]["nll"]
+        effects = row["effects"]
+        for bits in product("01", repeat=3):
+            gain = sum(effects[name]["mean"] for name, bit in zip(names, bits) if bit == "1")
+            ref = base - effects["renormalization"]["mean"] - gain
+            assert abs(log(row["ppl"]["".join(bits)]) - ref) < 1e-9
+        for k in names:
+            z = row["contrast"][k]
+            contrast = effects[k]["mean"] - sum(effects[j]["mean"] for j in names if j != k)
+            assert abs(z["mean"] - contrast) < 1e-12
+            passes = (min(effects[k]["by_seed"].values()) > 0 and
+                      min(z["by_seed"].values()) > 0 and z["interval"][0] > 0)
+            assert passes == row["passes"][k]
+    assert split["dominant"] == [k for k in names if all(t["passes"][k] for t in split["scores"].values())]
+
+    curvature, _ = load("HIT_CURVATURE")
+    assert curvature["online_decision"] == prior and curvature["transfer_decision"] == key
+    assert curvature["native_misses_exact"] and curvature["passes"] == all(curvature["criteria"].values())
+    for k, v in curvature["primary"].items():
+        assert (min(v["by_seed"].values()) >= .0005 and v["interval"][0] > 0) == curvature["criteria"][k]
+    for age, row in [*curvature["web"].items(), *curvature["descriptive"].items()]:
+        loss = row["losses"]
+        sham = sum(loss[f"perm_{j}"]["nll"] for j in range(1,9))/8
+        assert abs(loss["sham_mean"]["nll"] - sham) < 1e-11
+        for k, v in row["observed_gain_over"].items():
+            assert abs(loss[k]["nll"] - loss["observed"]["nll"] - v["mean"]) < 1e-11
+        for k, terms in row["observed_minus_control_terms"].items():
+            net = terms["linear"]["mean"] - terms["predictive_kl"]["mean"] - terms["correction"]["mean"]
+            assert abs(row["observed_gain_over"][k]["mean"] - net) < 1e-10
+        ref = (head["trajectory"][age]["all"] if age in head["trajectory"]
+               else transfer["sources"][age]["ages"]["128"]["all"])
+        for k in ("full", "diagonal", "native", "stock"):
+            assert abs(ref[k]["nll"] - loss[k]["nll"]) < 1e-7
+
+    rewrite, _ = load("RESIDUAL_TRANSPORT")
+    original, base_key = load("NUMERICAL_DIRECTION")
+    assert rewrite["parent"] == base_key and rewrite["panel"] == original["panel"]
+    assert rewrite["held_group_sizes"] == original["held_group_sizes"]
+    assert rewrite["primary_depth"] == 28 and rewrite["exact_replay_case_mode_order_seeds"] == 288
+    tests = []
+    for mode, layouts in rewrite["results"].items():
+        for order, row in layouts.items():
+            orig = original["results"][mode][order]["24"]["effects"]
+            for k in ("complement", "full"):
+                assert abs(orig[k]["mean"] - row[k]["mean"]) < 1e-11
+            drop = row["complement"]["mean"]
+            for j, v in row["trajectory"].items():
+                calc = v["numerator_effect"]["mean"] + v["scale_effect"]["mean"]
+                assert abs(calc - v["ideal_effect"]["mean"]) < 1e-10
+                if j == "32":
+                    assert abs(drop - calc - row["final_rounding"]["mean"]) < 1e-10
+            for layer, v in row["interventions"].items():
+                assert abs(v["removal"]["mean"] + v["without_axis"]["mean"] - drop) < 1e-11
+                x = v["projected_minus_permuted"]
+                assert abs(x["mean"] + v["permuted"]["mean"] - v["projected"]["mean"]) < 1e-11
+                for k in ("removal", "projected"):
+                    assert abs(drop * v["recovery"][k] - v[k]["mean"]) < 1e-11
+                if layer == "28":
+                    passed = (drop > 0 and min(v["recovery"].values()) >= .5 and x["mean"] > .25
+                              and x["interval"][0] > 0 and min(x["seeds"]) > 0)
+                    assert passed == row["passes"]
+                    tests.append(passed)
+    assert len(tests) == 4 and all(tests) == rewrite["passes"]
 
 
 if __name__ == "__main__":

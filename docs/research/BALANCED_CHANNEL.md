@@ -97,3 +97,7 @@ The numbers measure the reduction in the original token's log odds against its c
 By block 32 the pair recovers 99.4–100.1%. The output formula explains why. For a last residual $h$, the margin is proportional to $\langle\gamma\odot(W_A-W_B),h\rangle/\sqrt{\mathrm{mean}(h^2)+\epsilon}$. The projection preserves the change in its numerator exactly in real arithmetic. The denominator can still move. Late recovery alone is weak evidence about how the number was computed.
 
 The [SQUALL intervention](SQUALL_SUBSPACE_TRANSFER.md) found much higher recovery with a fitted shared direction on a different task with a different contrast. The difference between tasks motivates separating answer identity from time role. This test uses donor states and known alternatives, so it gives no deployable correction or KAM advantage over dot attention. [All layers, seeds, controls and split checks](NUMERICAL_DIRECTION_RESULTS.json)
+
+## After the projection is removed
+
+[Keep or remove the rebuilt component at three later layers](RESIDUAL_TRANSPORT.md). The direct intermediate readout and the measured downstream effect differ substantially. [Explore all four settings](https://www.raulv.dev/KAM/receiver-rewrite.html)

@@ -9,6 +9,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Two equally likely questions](BalancedChannel.lean) · [audit](BalancedChannel.audit) | 14 | Sharp mutual information floor, exact signed score and cost of candidate bias. [Worked example](BALANCED_CHANNEL.md) |
 | [Finite conditional score changes](MemoryTilt.lean) · [audit](MemoryTilt.audit) | 10 | Normalization, KL, hit and miss identities, matched-budget difference and correction bound. [Measured decomposition](ONLINE_FISHER.md#why-did-the-early-lead-shrink) |
 | [Orthogonal coordinate changes](FisherCoordinates.lean) · [audit](FisherCoordinates.audit) | 22 | Equivariance of a damped full solve and a diagonal counterexample for any finite nonnegative damping. [Coordinate test](ONLINE_FISHER.md#does-the-choice-of-coordinates-matter) |
+| [Residual projection and normalization](ResidualTransport.lean) · [audit](ResidualTransport.audit) | 11 | Signed write bound, exact first crossing and a conditional bound with numerical leakage. [Proof and intervention](RESIDUAL_TRANSPORT.md) |
+| [Conditional prediction factors](SupportSplit.lean) · [audit](SupportSplit.audit) | 10 | Finite KL chain rule, eight recombinations, observed hit rates and a counterexample to identification from split scores. [Worked example](SUPPORT_SPLIT.md) |
 
 ## Proofs behind the current paper
 

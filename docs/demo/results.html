@@ -73,7 +73,7 @@
         <a href="research-tree.png"><img width="2175" height="1308" src="research-tree.png" alt="A product gets all four fixed-key rankings. Edited basketball evidence carries much more information than a sham. Full and diagonal Fisher remain close. The simulated trust advantage changes on real GDP revisions."></a>
         <figcaption>The sports ranges span two attention settings and two column orders. The learning interval resamples whole web hosts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESEARCH_TREE.md">Follow each finding to its controls</a></figcaption>
       </figure>
-      <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#tradeoffs">See the pros and cons</a></p>
+      <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
     <section id="tradeoffs" aria-labelledby="tradeoffs-title">
@@ -797,6 +797,9 @@
       <p>Where does a number switch live? We copied just part of a changed internal state from one run into another, then measured how much the answer moved. At block 24, using the direction for the two competing numbers recovered 38–44% of the effect of copying the whole state. The direction shared across games recovered about 2–5%. The number-specific direction fell short of our 50% target.</p>
       <figure><img src="number-direction.png" width="1800" height="810" loading="lazy" alt="Layer profiles and block 24 interventions. A number-specific direction carries part of the switch. A shared direction and unrelated pair carry very little.">
       <figcaption>24 evaluation games share no current or prior source games with the 24 used for fitting. The near-complete recovery at block 32 follows from the output formula. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BALANCED_CHANNEL.md#where-in-the-model-does-the-preference-change">Why the middle layer is more informative</a></figcaption></figure>
+      <h4 id="receiver-rewrite">Can the model rebuild a missing answer direction?</h4>
+      <p>After a player’s score changes, we remove the component of that change pointing directly toward the new answer. Later layers recover some of it. At block 28, keeping only the rebuilt component recovers 38% of the downstream effect, below the required half. The 61–64% at block 30 is exploratory.</p>
+      <p><a href="receiver-rewrite.html">Move through nine blocks and try the edits</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESIDUAL_TRANSPORT.md">See the proof and paired results</a></p>
       <h4 id="fisher-coordinates">What if we change the coordinates used for learning?</h4>
       <p>The reader has six numbers to learn from, including frequency and distance. We mixed these six features by a rotation that keeps all the information. A full Fisher update can use relationships between features. A diagonal update treats each coordinate separately. Rotating the features can therefore change the direction it chooses.</p>
       <figure><img src="fisher-basis.png" width="1890" height="855" loading="lazy" alt="On web text, rotating the coordinates reduced the performance of the diagonal rule on average. The full update kept the same direction.">
@@ -806,6 +809,14 @@
       <p>Stock copying predicts repeated tokens well. It also takes probability away from tokens that are missing from memory. We let the reader change how much each remembered token gets while preserving their total. With its weights frozen, it improved overall perplexity from 29.072 to 28.496 on APNIC and from 28.434 to 28.037 on DataCite. Lower is better. All 30,974 missing targets per seed kept their native probabilities.</p>
       <figure><img src="fisher-transfer.png" width="1845" height="817" loading="lazy" alt="The reader improves on stock copy on both publishers. The smaller advantage over diagonal Fisher varies by seed.">
       <figcaption>Both publishers were disjoint from training and had been studied before. Only one of four required optimizer comparisons passed. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ONLINE_FISHER.md#does-the-result-transfer-to-other-publishers">Read the hit and miss scores</a></figcaption></figure>
+      <h4 id="support-split">Which part of the forecast actually improved?</h4>
+      <p>A reader makes two decisions. How likely is the next word to be in memory? If it is there, which word is it? The original copier answered the first question better. The learned reader answered the second better. Keeping the best part of each gave perplexity of 27.47 on APNIC and 26.64 on DataCite.</p>
+      <figure><img src="support-split.png" width="1860" height="847" loading="lazy" alt="Replacing only the within-memory probabilities improves both publishers. Replacing only the hit probability hurts both.">
+      <figcaption>We identified the combination by testing eight ways to exchange parts of the prediction on previously opened text. It carries the original copier’s cost on words outside memory. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SUPPORT_SPLIT.md">Work through the three terms</a></figcaption></figure>
+      <h4 id="observed-curvature">Does the optimizer benefit from knowing which words were in memory?</h4>
+      <p>During training we told the optimizer exactly when a word was in memory. The model still predicted each word from the prefix alone. The small early lead disappeared, and shuffling the hit indicators within similar groups worked about as well on the web panel.</p>
+      <figure><img src="hit-curvature.png" width="1920" height="915" loading="lazy" alt="On web text the difference from predictive Fisher falls from 0.218 to 0.002 millinats per token. The shuffled comparison spans zero.">
+      <figcaption>All twelve learning rules used the same decoder trajectory and matched changes in prediction space. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/HIT_CURVATURE.md">Derive the two curvature matrices and compare the controls</a></figcaption></figure>
       <h4 id="sportsett-native-odds">Evidence helps most when the model has left room for it</h4>
       <p>On opened 2017 games, the native-aware copy rule improves triggered-window loss under both readers. The native-only and shuffled-feature controls stay at zero. Across entire recaps, the gains are 0.000051 and 0.000017 nats per token.</p>
       <figure>
