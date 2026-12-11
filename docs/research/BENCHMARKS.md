@@ -2573,3 +2573,13 @@ squared state displacement and loses **0.098 nats per token**.
 The signed predictive basis loses **0.418 nats per token** and
 trails both same-rank controls. The intact paired state supplies
 the diagnostic edit. [State restoration and paired controls](QMSUM_STATE_RESTORATION.md)
+
+### QMSum access and finite-strength restoration
+
+Adding annotated older content to a recent-only reader recovers
+**0.457 [0.348, 0.566] nats per reference token**, 15.1% of the
+intact-context gap. On the previously opened 19 groups, the
+signed rank-16 write gains **0.085 [0.065, 0.104]** at quarter
+strength and loses **0.418 [0.183, 0.718]** at full strength.
+The exact log-partition decomposition accounts for the reversal.
+[Matched access and dose analysis](QMSUM_ACCESS_AND_DOSE.md)

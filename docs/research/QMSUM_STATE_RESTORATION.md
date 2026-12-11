@@ -61,3 +61,5 @@ HPG jobs 55197520, 55197674 and 55197733 seal the training
 units, capture paired states and fit the bases. Jobs 55197903
 and 55197904 score and aggregate held outcomes using 20,000
 stratified paired draws. [Native evidence qualification](QMSUM_NATIVE_EVIDENCE.md)
+
+[Follow-up dose and restricted-access diagnosis](QMSUM_ACCESS_AND_DOSE.md)
