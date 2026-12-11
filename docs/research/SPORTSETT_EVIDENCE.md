@@ -30,3 +30,13 @@ A copy branch only improves its expected log score when it adds probability the 
 ## The reliability of the same phrase changes by season
 
 In the sampled earlier seasons, 30.5% of active prefix triggers lead to an exact value followed by “points”. In the opened 2017 sample, 68.8% do. All seven trigger phrases occur in both roles. A symmetric decomposition of the 38.3 percentage point change assigns 13.2 points to changes in phrase frequency and 25.1 points to changes in the match rate within the same phrase. For example, after a valid player name and “had”, the match rate is 31/204 in the fitting sample and 106/175 in the 2017 sample. This describes the two samples and does not identify why their writing patterns differ. It makes season separation relevant to evaluating a copy policy and its calibration. [Phrase counts and exact decomposition](SPORTSETT_SEASON_SHIFT.json)
+
+## Fixed copy weights select zero
+
+Compare a frozen reader with constant, phrase-gated, and phrase-plus-table-gated copy. In each policy, interpolate the native distribution over the next token window with a point mass on the proposed number. Only earlier-season data select the maximum copy weight. Zero is an available choice. The exact token boundary check retains all 489 fitting triggers and 445 opened 2017 triggers. In 2017, 312 windows contain the proposed numeric string, and 133 contain a different continuation. This numeral-only event includes six more hits than the narrower explicit points-mention label.
+
+Across three endpoints and both attention modes, all 18 fitted policies select zero. The opened comparison therefore exactly reproduces the frozen probability on every case and misses the prespecified improvement gate. The result shows that improved eligibility prediction did not turn into a likelihood gain through this fixed-dose copy mechanism. The 2018 season remains sealed. [Full scores, selected doses and support counts](SPORTSETT_FIXED_COPY_RESULTS.json)
+
+## Chronologically valid stale values
+
+Across the same 400 opened 2017 games, there are 100 explicit current points mentions for which the same player's strictly earlier previous game supplies a distinct total of the same character width. They span 90 current games and 87 distinct earlier games. This supplies candidates for a temporal evidence test with both values attached to the same player. The counts precede tokenization and frozen scoring. [Candidate and source audit](SPORTSETT_STALE_POINTS_INTAKE.json)

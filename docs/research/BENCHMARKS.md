@@ -3156,3 +3156,7 @@ On 48 matched 2017 validation games, covering the linked points cell rather than
 ### Forecasting when a SportSett points lookup applies
 
 A binary predictor fitted on 600 earlier-season games improves 2017 trigger eligibility log loss from 0.659 for phrase alone to 0.559 after adding visible table features. The game-paired improvement is 0.100 [0.071, 0.129]. This measures eligibility forecasting rather than a change to the language model. [Forecast metrics and role hashes](SPORTSETT_EVIDENCE.md#is-the-lookup-opportunity-visible-in-the-prefix)
+
+### Earlier-season calibration of gated SportSett copy
+
+All 18 fits select an exact zero copy dose across constant, phrase, and phrase-plus-table gates, three frozen endpoints, and both attention modes. Opened 2017 next-token gains are therefore exactly zero over 445 triggers. The fixed global mixture does not advance. [Paired design, outcomes and boundaries](SPORTSETT_EVIDENCE.md#fixed-copy-weights-select-zero)
