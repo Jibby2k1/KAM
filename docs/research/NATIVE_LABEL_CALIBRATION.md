@@ -77,3 +77,11 @@ Gains are millinats per target versus the unchanged conditional decoder. Geometr
 ![Publisher-level results show overall and copy-hit gains on Dallas, Cleveland and CERN. Copy-miss estimates are negative for the Fed sources and uncertain on CERN.](../demo/copy-calibration-source-transfer.png)
 
 HiPerGator arrays **55255122** and **55255791** each completed three RTX tasks without using Bala GPUs. This comparison changes the frozen model's probability allocation between copy support and its complement. General language-model pretraining and a matched learned architecture are outside these results.
+
+### Why CERN and Cleveland differ on misses
+
+The six exact score replays reproduce every prior score before comparing the same 16 cells of native copy odds and copy entropy. CERN's gain on copy misses is **13.621 [5.422, 21.400]** millinats per target higher than Cleveland's. The symmetric standardization attributes **13.526 [7.175, 19.653]** of that difference to the mix of contexts and **0.094 [−3.445, 3.755]** to average differences within the cells. On hits, CERN's smaller gain likewise mostly follows the context mix. Its within-cell effect is **−5.854 [−10.524, −1.260]**. The terms add up exactly, and the cell averages can retain finer variation between publishers. This is a retrospective explanation of the earlier scores.
+
+![A difference in the mix of native copy odds and copy-entropy cells accounts for most of the miss-gain difference between CERN and Cleveland.](../demo/copy-miss-attribution.png)
+
+On misses, the unchanged conditional reader has nearly the same within-class advantage over the matched ordinary reader at CERN and Cleveland, **6.109** and **5.886** millinats per target. The learned correction fixes the conditional probabilities, so its own gain comes from changing the probability of being inside copy support. Changing support mass can help an observed complement token only by maintaining or increasing complement mass. The Lean proof checks that sign condition and the symmetric standardization identity. [Numeric attribution](COPY_ATTRIBUTION_RESULTS.json) · [Lean proof](CopyAttribution.lean) · [Axiom audit](copy-attribution-lean.txt)

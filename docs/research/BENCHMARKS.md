@@ -2687,6 +2687,13 @@ placement gains **0.067 [0.029, 0.112]** over protected in exact replay.
 Its linear surrogate predicts **0.139**. The option-only advancement
 gate misses. [Oracle diagnostic and formal scope](WIKISQL_CORRECTION_HEADROOM.md)
 
+Exact dense attention in blocks 9–16 improves the weakest answer by
+**0.318 [0.089, 0.593] logits** over protected and scores **37/48** strict
+quartets. Switching only suffix queries in that band gains
+**0.351 [0.064, 0.730] logits** over the equal-width prefix control.
+The nominated band fails the irrelevant-edit drift limit.
+[Exact attention replacement](WIKISQL_BAND_REACH.md)
+
 ### QASC two-fact interaction
 
 On a **96-question fact-disjoint validation panel**, a frozen reader
@@ -3012,6 +3019,25 @@ Across three archived checkpoints and 3,822 targets from 32 development hosts pe
 On **64,960 independent Dallas Fed targets**, the host-block constrained geometry head lowers native perplexity from **41.7416 to 39.7747**, a gain of **48.268 [42.660, 54.359]** millinats per target. It beats constrained affine and shuffled controls. Copy-hit gain is **69.908 [61.344, 78.927]** and copy-miss gain is **−6.674 [−12.136, −1.409]** over the frozen decoder. The prespecified subgroup guard fails. [Held calibration comparison](NATIVE_LABEL_CALIBRATION.md#independent-dallas-transfer)
 
 On **38,657 Cleveland Fed targets**, the unchanged policy lowers perplexity from **37.964 to 35.367** and loses **11.465 [6.449, 16.648]** millinats per copy miss. On **39,221 CERN targets**, perplexity falls from **40.270 to 38.646** and copy-miss gain is **+2.156 [−4.275, +8.028]**. Both fail the copy-miss noninferiority criterion. [Independent replication](NATIVE_LABEL_CALIBRATION.md#cleveland-fed-and-cern-replication)
+
+Frozen native odds and entropy cells attribute **13.526 [7.175, 19.653]**
+of the **13.621 [5.422, 21.400]** millinat CERN–Cleveland copy-miss
+difference to context mix. The within-cell term is **0.094 [−3.445, 3.755]**.
+[Retrospective attribution](NATIVE_LABEL_CALIBRATION.md#why-cern-and-cleveland-differ-on-misses)
+
+On **53,999 opened development targets from 64 hosts**, the learned
+mass-conserving receiver lowers native perplexity from **35.671 to
+27.827** and preserves every copy-miss probability. It gains **23.276
+[21.496, 25.033]** millinats over the conserving constant and **16.226
+[14.813, 17.631]** over the conserving shuffled head. Stock copy remains
+better on overall likelihood while raising miss loss by **190.372**
+millinats per target. [Frozen receiver comparison](MASS_CONSERVING_READER.md)
+
+On **68,510 independent APNIC targets across 44 dates**, the same frozen
+receiver lowers perplexity from **40.209 to 29.759**. It gains **19.378
+[17.508, 21.209]** millinats over the conserving constant and **13.031
+[11.506, 14.555]** over the conserving shuffled head. Copy-miss probabilities
+remain identical. [Source-disjoint transfer](MASS_CONSERVING_READER.md#independent-apnic-transfer)
 
 On a 64-host evaluation role from opened web development text, constrained label calibration gains **28.625 [22.374, 35.309]** millinats per target over the frozen conditional decoder. The copy-miss lower bound misses the registered protection floor. In a separate matched metadata/dot comparison on 53,999 targets per seed, crossing metadata entropy into the dot native decoder adds **1.385 [1.048, 1.719]** millinats per target over using dot entropy. [Frozen calibration and matched geometry diagnostic](NATIVE_LABEL_CALIBRATION.md)
 
