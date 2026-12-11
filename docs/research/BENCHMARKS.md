@@ -3101,3 +3101,5 @@ Both swap policies miss the 0.05-logit gate and the contextual ranking probe mis
 | PG19, 16 books and 2,048 tokens per seed | Perplexity is 13.668 protected, 13.182 after restoring all omitted values in blocks 9–16, and 12.261 full Flash. The matched four-token cue misses its gate. |
 
 The WikiSQL evidence blocks are supplied from annotations. The result establishes causal value restoration in the frozen reader. [Derivation, paired interventions and language loss](OMITTED_EVIDENCE_VALUES.md)
+
+On 32 linked 2Wiki families with both option orders, native Flash has 123/192 individual presentations correct versus 118/192 for protected, but strict paired correctness falls from 39/96 to 31/96. The annotated bridge-value intervention returns 39/96 and misses both matched controls. [2Wiki transfer and order decomposition](OMITTED_EVIDENCE_VALUES.md#separate-2wiki-bridge-evidence-test)

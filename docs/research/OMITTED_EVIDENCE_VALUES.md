@@ -57,3 +57,22 @@ Use 16 previously evaluated PG19 books, with one available sealed 4K window and 
 Complete restoration gains **36.221 [21.063, 54.248]** millinats per token over protected, against **108.582 [70.913, 151.492]** for full Flash. The matched cue gains **0.418 [−0.006, 0.890]** over the equal-dose background and **1.077 [0.140, 2.494]** over the direction sham. It misses the requirement of a one-millinat gain over both controls. On the 41 available targets, the matched cue has 2.634 nats of loss versus 2.638 for background and 2.656 for protected. These subgroup means describe cue availability. [Book-paired results](PG19_OMITTED_CUE_RESULTS.json)
 
 GPU arrays **55267166**, **55267433** and **55267232**, plus paired WikiSQL reducers **55267408** and **55267442**, all complete under UF DSI without Bala GPUs. The WikiSQL correction and its matched dose also pass an independent float64 reference on small inputs.
+
+## Separate 2Wiki bridge-evidence test
+
+From the authenticated 4K 2Wiki archive, select 32 linked families by an input-only hash before scoring these interventions. Evaluate both option orders with all three archived endpoint checkpoints. Supply annotated bridge blocks and apply the WikiSQL dose control on the final 64 query rows of blocks 9–16. All archived Flash and protected margins replay exactly. The initial precision check encountered a tiny retained mass. The repeat normalizes the retained logits separately and checks the correction against an independent float64 read. The retained normalization is equivalent to conditioning the dense weights in real arithmetic. [Lean normalization proof](RestrictedNormalization.lean) · [Axiom audit](restricted-normalization-lean.txt)
+
+| Reader | Weakest-margin change vs protected | Strict both-order pairs | Correct individual presentations |
+| --- | ---: | ---: | ---: |
+| Protected | 0 | 39/96 | 118/192 |
+| Full Flash | −0.449 [−0.700, −0.201] | 31/96 | 123/192 |
+| Complete omitted write, blocks 9–16 | −0.212 [−0.420, −0.012] | 37/96 | 117/192 |
+| Original-dose bridge evidence | +0.011 [−0.008, 0.031] | 39/96 | 119/192 |
+| Same-dose other omitted values | +0.015 [−0.003, 0.035] | 39/96 | 118/192 |
+| Norm-matched direction sham | +0.001 [−0.016, 0.021] | 39/96 | 118/192 |
+
+Full Flash falls short of the registered both-order headroom requirement. Bridge restoration gains **−0.004 [−0.031, 0.021]** over other omitted values and **+0.010 [−0.021, 0.039]** over the direction sham. The two original-dose comparisons miss their transfer thresholds. Matching is available on **80.5%** of query–head slots in the selected band. [Frozen transfer decision](TWOWIKI_OMITTED_TRANSFER_RESULTS.json)
+
+For signed correct-answer margins $s_1,s_2$, the weakest margin is their mean minus half their absolute difference. In a descriptive decomposition of the completed test, Flash raises the order-averaged margin by **0.165 [−0.062, 0.396]** and raises the penalty from order disagreement by **0.614 [0.449, 0.780]**. Complete band restoration instead lowers the order-averaged margin by **0.224 [0.087, 0.361]**, with no resolved change in the order penalty. Averaging both mirrored scores gives 63/96 correct for Flash and 62/96 for protected, using two presentations per answer. These diagnoses separate the Flash order effect from the cost of blanket omission restoration. [Paired order decomposition](TWOWIKI_OMITTED_ORDER_DIAGNOSTIC.json) · [Lean identity](SelectionOverlap.lean)
+
+RTX array **55268360** and reducer **55268362** complete under UF DSI without Bala GPUs. The stable run keeps the selected families, interventions and decision rules fixed.
