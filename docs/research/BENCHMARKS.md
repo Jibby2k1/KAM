@@ -2967,3 +2967,7 @@ The web-fitted membership calibration improves the targeted credit contrast on h
 ## Contextual support head on independent NOAA articles
 
 On **72,518 next-token targets from 56 NOAA Fisheries articles across 43 dates**, the head improves over a fitted constant by **+17.117 [14.648, 19.722]** and **+16.500 [14.118, 19.013]** millinats per target from the two starting histories. It also clears the matched rotation and continuous copy-scaling references. A three-feature model of copy entropy, support size and longest suffix recovers more than **98%** of the two point gains. At equal measured first-step KL the exact Fisher direction beats Adam on tuning loss in all 12 cells. The converged heads differ by only **0.184 millinats** on NOAA. [Matched results, interpretation and Lean proof](CONTEXTUAL_SUPPORT.md)
+
+### Finite predictive step on a frozen support head
+
+At 0.100 millinats of fit KL per eligible token, an exact solve adds 0.000013–0.000017 millinats of fit loss reduction over the damped full Fisher direction. The three checkpoints share the same 3,823 fit targets and 1,959 reused development targets. This is a one-step numerical diagnostic. [Derivation, Lean verification and geometry](FINITE_PREDICTIVE_BUDGET.md)
