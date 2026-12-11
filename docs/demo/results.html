@@ -359,6 +359,11 @@
       <p>A policy that sees the observed token can pick useful swaps. The same signed credit, fitted to visible query and key features, mostly selects no edit. A target-free dense teacher improves agreement with the full model on calibration, with ordinary next-token gain still unresolved.</p>
       <figure><img loading="lazy" src="kv-cutoff-credit.png" alt="Observed-token cutoff choices improve loss substantially. Calibration favors no edit for the learned selector, and held differences remain near zero."><figcaption>The oracle sees the realized token. The held fitted policies see only the query and candidate keys. <a href="../research/KV_CUTOFF_CREDIT.md">Read the experiment and Lean proofs</a></figcaption></figure>
     </section>
+    <section id="kv-fixed-mass-value" aria-labelledby="kv-fixed-mass-value-title">
+      <h2 id="kv-fixed-mass-value-title">Does a better local value improve the next prediction?</h2>
+      <p>With the first key protected and the attention scores held fixed at the edited layer, a continuous blend makes the head output closer to dense attention. Held next-token loss shows no reliable improvement.</p>
+      <figure><img loading="lazy" src="kv-fixed-mass-value-blend.png" alt="The adaptive value blend improves local head reconstruction more than a matched head-rotated sham while held prediction gains are unresolved."><figcaption><a href="../research/KV_FIXED_MASS_VALUE_BLEND.md">Read the held comparisons and the Lean minimizer</a></figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

@@ -151,3 +151,5 @@ cutoff fixture. Lean 4.23.0 checks the nine statements with
 warnings treated as errors and only standard axioms.
 
 [Visible cutoff features and conservative-decision fixture](../../scripts/replay_inputs/kv_cutoff_credit/fixture_credit.py)
+
+[Fixed-mass continuous value correction](KV_FIXED_MASS_VALUE_BLEND.md)

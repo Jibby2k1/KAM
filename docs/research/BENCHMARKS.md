@@ -2482,3 +2482,13 @@ with ordinary gain over native four unresolved.
 The unchanged dense teacher rule improves held ordinary loss on
 web and USDA, with unresolved results in NZ and UK NAO.
 [Cutoff rollouts and Lean identities](KV_CUTOFF_CREDIT.md)
+
+### Continuous fourth-slot value correction
+
+With attention weights held fixed at the edited block, the adaptive
+blend reduces local head reconstruction error 7.0–8.4% at block 15
+and 5.0–6.1% at block 23 versus the native read. It gives no
+confirmed held next-token gain over native and loses 0.085
+[0.007, 0.168] millinats per token on UK NAO. The matched
+sham comparison is positive on New Zealand alone.
+[Fixed-mass intervention and proof](KV_FIXED_MASS_VALUE_BLEND.md)
