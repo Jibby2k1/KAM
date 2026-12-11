@@ -769,6 +769,12 @@
       </figure>
       <h4 id="sportsett-evidence">A second natural source of numerical evidence</h4>
       <p>On 48 SportSett development games, covering the linked points cell rather than a same-size control raises the loss of the exact number by about 3.3 nats in both frozen readers. Nearly all of that difference is concentrated on the number being tested. A prefix-only rule finds many plausible sites, and 306 of its 445 triggers lead to the corresponding player total. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SPORTSETT_EVIDENCE.md">Held-out season boundary, scores and trigger counts</a></p>
+      <h4 id="sportsett-temporal-swap">Does the model follow the current number?</h4>
+      <p>Give the reader both current and previous points for the same player. Swapping the numbers at the target row reverses the preferred prediction in at least 143 of 144 paired game-by-endpoint comparisons per mode and column order.</p>
+      <figure>
+        <img src="sportsett-temporal-swap.png" width="1800" height="720" loading="lazy" alt="The frozen readers favor the current number in both column orders, and the target swap changes the log odds more than a sham.">
+        <figcaption>A wrong-row swap can change confidence. Matching that edit controls for collateral changes from editing the table. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SPORTSETT_TEMPORAL_EVIDENCE.md">Temporal controls and paired estimates</a></figcaption>
+      </figure>
       <h4 id="sportsett-native-odds">Evidence helps most when the model has left room for it</h4>
       <p>On opened 2017 games, the native-aware copy rule improves triggered-window loss under both readers. The native-only and shuffled-feature controls stay at zero. Across entire recaps, the gains are 0.000051 and 0.000017 nats per token.</p>
       <figure>

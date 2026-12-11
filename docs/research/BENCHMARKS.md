@@ -3168,3 +3168,7 @@ On all 445 opened 2017 trigger windows, earlier-season table-plus-native calibra
 ### SportSett probability-preserving copy
 
 On the same opened 445 windows, the table-restricted rule gains 0.0174 [0.0084, 0.0291] nats/window with protected attention and 0.0032 [0.0017, 0.0050] with Flash. Both miss the matched-control gate. Exactly 132 observed strings outside support are preserved. A wrong-player substitution within support adds 0.6841 and 0.2889 nats/window respectively. The 2018 test stays sealed. [Support comparison and controlled lookup errors](SPORTSETT_EVIDENCE.md#preserving-the-probability-of-all-other-strings)
+
+### SportSett current-versus-previous temporal preference
+
+On 48 opened games paired across three endpoints, the native current-number preference is 5.50–5.73 nats in log odds. Swapping current and stale points in the target row rather than a matched sham row reduces that preference by 8.47–9.41 nats in both attention modes and both column orders. Target swaps reverse the preferred number in 143/144 or 144/144 endpoint-by-game instances per stratum. [Temporal comparison and cluster-paired intervals](SPORTSETT_TEMPORAL_EVIDENCE.md)
