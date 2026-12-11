@@ -2680,6 +2680,13 @@ quartets right. Same-answer labels get **35/48**, protected gets
 labels. The learned correction misses its advancement rule.
 [Matched labels, coefficient norms and family intervals](WIKISQL_FACT_SUPERVISION.md)
 
+With answer-informed per-family coefficients and the same frozen readers,
+moving the edit after the options begin gains **0.005 [−0.025, 0.042]
+logits** on the weakest answer over matched question rows. Splitting the
+placement gains **0.067 [0.029, 0.112]** over protected in exact replay.
+Its linear surrogate predicts **0.139**. The option-only advancement
+gate misses. [Oracle diagnostic and formal scope](WIKISQL_CORRECTION_HEADROOM.md)
+
 ### QASC two-fact interaction
 
 On a **96-question fact-disjoint validation panel**, a frozen reader
@@ -3003,6 +3010,8 @@ Across three archived checkpoints and 3,822 targets from 32 development hosts pe
 ## Native class-mass crossover on opened web text
 
 On **64,960 independent Dallas Fed targets**, the host-block constrained geometry head lowers native perplexity from **41.7416 to 39.7747**, a gain of **48.268 [42.660, 54.359]** millinats per target. It beats constrained affine and shuffled controls. Copy-hit gain is **69.908 [61.344, 78.927]** and copy-miss gain is **−6.674 [−12.136, −1.409]** over the frozen decoder. The prespecified subgroup guard fails. [Held calibration comparison](NATIVE_LABEL_CALIBRATION.md#independent-dallas-transfer)
+
+On **38,657 Cleveland Fed targets**, the unchanged policy lowers perplexity from **37.964 to 35.367** and loses **11.465 [6.449, 16.648]** millinats per copy miss. On **39,221 CERN targets**, perplexity falls from **40.270 to 38.646** and copy-miss gain is **+2.156 [−4.275, +8.028]**. Both fail the copy-miss noninferiority criterion. [Independent replication](NATIVE_LABEL_CALIBRATION.md#cleveland-fed-and-cern-replication)
 
 On a 64-host evaluation role from opened web development text, constrained label calibration gains **28.625 [22.374, 35.309]** millinats per target over the frozen conditional decoder. The copy-miss lower bound misses the registered protection floor. In a separate matched metadata/dot comparison on 53,999 targets per seed, crossing metadata entropy into the dot native decoder adds **1.385 [1.048, 1.719]** millinats per target over using dot entropy. [Frozen calibration and matched geometry diagnostic](NATIVE_LABEL_CALIBRATION.md)
 

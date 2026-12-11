@@ -61,3 +61,19 @@ On hits, the different feature mix accounts for **+31.826 [22.751, 40.743]** of 
 ![The larger Dallas gain on copy hits tracks differences in the mix of probability and entropy cells. Part of the Dallas miss regression remains within those same cells.](../demo/dallas-source-shift.png)
 
 For a binary event, changing the true success probability from (p) to (q) changes the expected loss cost of a fixed logit update (d) by exactly ((p-q)d). The log normalizer cancels when comparing the two populations. This accounts for why a shift learned under one label rate can have different value under a second rate, even at the same starting logit. Lean verifies the identity and the exact reweighting decomposition. [Formal shift identities](CopyCalibrationShift.lean) · [Compiler and axiom audit](copy-calibration-shift-lean.txt)
+
+## Cleveland Fed and CERN replication
+
+The same frozen decoder pairs, calibration rules and controls were evaluated on a second economics publisher and a science publisher. Cleveland Fed contributed 28 dated articles and CERN contributed 37 articles on 32 dates. The qualification screened **176,044 historical windows across 34 roles**, including Dallas. It removed 3 Cleveland and 10 CERN candidate windows for exact overlap. Oak Ridge was excluded because its domain appeared in earlier fitting roles. Publication-date resampling pairs the three original seeds. [Cleveland Fed Economic Commentaries](https://www.clevelandfed.org/publications/economic-commentary) · [CERN Physics archive](https://home.cern/category/physics/)
+
+| Publisher | Targets per seed | Native perplexity, unchanged to calibrated | All-token gain | Copy-hit gain | Copy-miss gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dallas Fed | 64,960 | 41.742 → 39.775 | +48.268 [42.660, 54.359] | +69.908 [61.344, 78.927] | −6.674 [−12.136, −1.409] |
+| Cleveland Fed | 38,657 | 37.964 → 35.367 | +70.868 [59.560, 82.005] | +99.967 [85.044, 114.225] | −11.465 [−16.648, −6.449] |
+| CERN | 39,221 | 40.270 → 38.646 | +41.151 [33.637, 48.855] | +57.005 [45.407, 68.835] | +2.156 [−4.275, +8.028] |
+
+Gains are millinats per target versus the unchanged conditional decoder. Geometry beats both affine and shuffled controls on overall loss on all three publishers. Cleveland confirms the miss regression in every seed. CERN miss gains are positive in all three seeds, but the lower bound crosses the registered −1 millinat protection threshold. Month-block sensitivity preserves both interpretations. The two-source advancement rule fails. Average likelihood improvement generalizes across these sources while protection for tokens outside copy support remains unverified. [Cleveland decision](CLEVELAND_NATIVE_LABEL_RESULTS.json) · [CERN decision](CERN_NATIVE_LABEL_RESULTS.json)
+
+![Publisher-level results show overall and copy-hit gains on Dallas, Cleveland and CERN. Copy-miss estimates are negative for the Fed sources and uncertain on CERN.](../demo/copy-calibration-source-transfer.png)
+
+HiPerGator arrays **55255122** and **55255791** each completed three RTX tasks without using Bala GPUs. This comparison changes the frozen model's probability allocation between copy support and its complement. General language-model pretraining and a matched learned architecture are outside these results.
