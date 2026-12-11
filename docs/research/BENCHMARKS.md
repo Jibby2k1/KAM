@@ -2925,3 +2925,7 @@ On **68,241 next-token targets from 112 archived development hosts**, a six-coef
 ## Predictive-Fisher basis for Adam on the fixed cue reader
 
 On the same **68,241 archived targets**, the Fisher basis gains **+0.182 [+0.108, +0.260] millinats per target** versus native Adam at update 128, and **+0.190 [+0.106, +0.278]** after widening the learning-rate grid. Both gains are below the prespecified +0.500 margin. The fixed-KL family misses its matching gate. [Identical-objective basis controls and trajectories](ADAM_RETRIEVAL_BASIS.md)
+
+## Frozen causal-cue transfer on independent text
+
+With the same decoder and coefficients, perplexity drops from **22.7719 to 22.5862** on **42,939 Python Enhancement Proposal tokens**, and from **19.8539 to 19.7571** on **58,331 House of Commons tokens**. Gains over counts are **+8.189 [7.318, 9.033]** and **+4.888 [4.443, 5.368]** millinats per target. The reader clears both other controls on both sources. Tied candidates supply the net gain. [Independent source scores and paired controls](FRESH_CAUSAL_CUE_TRANSFER.md)

@@ -511,6 +511,9 @@
       <h3>Does Fisher geometry help Adam learn those cues?</h3>
       <p>The Fisher basis yields a small gain over Adam's original coordinates on the same six features. The gain stays below the advancement margin after widening the learning-rate grid.</p>
       <figure><img loading="lazy" src="adam-retrieval-basis.png" alt="Adam learning curves in four coordinate bases. Fisher shows a small endpoint advantage at tuned rates, and the fixed-KL target family misses its matching gate."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ADAM_RETRIEVAL_BASIS.md">Inspect the matched optimizer comparisons</a></figcaption></figure>
+      <h3>Do the frozen cues transfer to fresh text?</h3>
+      <p>With the same fixed decoder and cue weights, the reader improves perplexity from 22.7719 to 22.5862 on Python proposals and from 19.8539 to 19.7571 on Commons debates. In both genres, the gain comes from cases where older evidence gives competing tokens tied support.</p>
+      <figure><img loading="lazy" src="causal-cue-transfer.png" alt="The frozen cue reader beats three matched controls on both independent sources, with all net improvement coming from ties."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FRESH_CAUSAL_CUE_TRANSFER.md">See independent scores and where the gains come from</a></figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
