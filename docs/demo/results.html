@@ -761,6 +761,14 @@
         </tbody>
       </table>
       <p>The frozen reader's response concentrates on exact numeric mentions. On 74 separate authored test papers, a receiver that estimates a dose from the visible prefix misses the required gain over both the frozen and shuffled-axis controls. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SCIGEN_LINKED_CONTINUATION.md#can-one-input-predict-the-right-dose">Expert comparison and paper-level intervals</a></p>
+      <h4 id="scigen-position-dose">Does a current-state edit improve the next token?</h4>
+      <p>On 48 development papers, replacing the common prefix feature with the current token's feature does not clear the matched loss test. Flash sign agreement rises from 45% to 56% in the point estimates. At about 28% of linked positions, both fixed-dose signs are as bad as or worse than leaving the state unchanged.</p>
+      <figure>
+        <img loading="lazy" src="scigen-position-dose.png" width="1800" height="783" alt="Flash sign agreement rises in the point estimate, while the current-state model's loss reduction stays near minus 0.04 nats per linked token.">
+        <figcaption>Intervals pair 48 development papers across three frozen endpoints. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SCIGEN_POSITION_DOSE.md">Matched controls and loss decomposition</a></figcaption>
+      </figure>
+      <h4 id="sportsett-evidence">A second natural source of numerical evidence</h4>
+      <p>On 48 SportSett development games, covering the linked points cell rather than a same-size control raises the loss of the exact number by about 3.3 nats in both frozen readers. Nearly all of that difference is concentrated on the number being tested. A prefix-only rule finds many plausible sites, and 306 of its 445 triggers lead to the corresponding player total. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SPORTSETT_EVIDENCE.md">Held-out season boundary, scores and trigger counts</a></p>
       <div class="lab" id="amplitude-surrogate" aria-labelledby="amplitude-surrogate-title">
         <h4 id="amplitude-surrogate-title">Fit a loss curve from three measurements</h4>
         <p>In this worked example, the marked points are the input losses at amplitudes −4, 0 and 4. Slide along the fitted curve to see where it predicts the lowest next-token loss.</p>

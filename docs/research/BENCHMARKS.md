@@ -3144,3 +3144,11 @@ On 48 opened development papers, choosing a dose from the realized linked-token 
 ### Donor-free next-token receiver on authored SciGen
 
 On 74 fresh expert articles with 204 linked tokens per seed, the SQUALL direction receiver improves linked NLL over frozen by −0.0009 [−0.0151, 0.0078] nats/token with protected attention and 0.0042 [0.0006, 0.0082] with Flash. Both same-dose permutation comparisons are unresolved and both modes miss the 0.05 advancement floor. The native non-linked and PG19 loss guards pass. [Sealed comparison and controls](SCIGEN_LINKED_CONTINUATION.md#can-one-input-predict-the-right-dose)
+
+### Site-local intervention on SciGen development
+
+On 48 development papers and three paired endpoints, a current-state predictor reduces linked NLL by −0.043 [−0.119, 0.024] nats/token protected and −0.040 [−0.118, 0.030] Flash relative to zero dose. Both modes miss the prespecified gain over matched prefix and shuffled-axis controls. About 28–29% of linked positions do not benefit from either fixed-dose sign. [Full comparison and decomposition](SCIGEN_POSITION_DOSE.md)
+
+### Evidence use in native SportSett development recaps
+
+On 48 matched 2017 validation games, covering the linked points cell rather than an equal-token sham raises linked NLL by 3.318 [2.999, 3.660] nats/token protected and 3.295 [2.979, 3.630] Flash. The other-token contrast is below 0.008 nats/token in magnitude. Both frozen readers pass. This is evidence use in the opened recaps. The 2018 season stays sealed for a later predictive test. [Scorecard, admission and trigger audit](SPORTSETT_EVIDENCE.md)
