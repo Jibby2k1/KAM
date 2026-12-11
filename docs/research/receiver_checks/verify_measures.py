@@ -32,6 +32,27 @@ def check():
         assert abs(sum(rotated) / 8 - gaps["rotation_mean"]["mean"]) < 1e-11
         assert abs(gaps["rotation_mean"]["mean"] - gaps["diagonal"]["mean"] -
                    d["original_diagonal_gain_over_rotation_mean"]["mean"]) < 1e-11
+    transfer, _ = load("FISHER_TRANSFER")
+    assert transfer["online_decision"] == key and transfer["rotation_decision"] == rot_key
+    tests = []
+    for row in transfer["sources"].values():
+        counts = row["targets"]
+        assert counts["all"] == counts["hit"] + counts["miss"]
+        for age in ("0", "128"):
+            scores = row["ages"][age]
+            for arm, value in scores["all"].items():
+                total = sum(scores[k][arm]["nll"] * counts[k] for k in ("hit", "miss"))
+                assert abs(total / counts["all"] - value["nll"]) < 1e-11
+                if arm != "stock":
+                    assert scores["miss"][arm]["nll"] == scores["miss"]["native"]["nll"]
+        end = row["ages"]["128"]["all"]
+        for arm, gap in row["full_gain_over"].items():
+            assert abs(end[arm]["nll"] - end["full"]["nll"] - gap["mean"]) < 1e-11
+            if arm in ("diagonal", "adam03"):
+                passed = min(gap["by_seed"].values()) >= .0005 and gap["interval"][0] > 0
+                assert passed == row["checks"][arm]
+                tests.append(passed)
+    assert len(tests) == 4 and all(tests) == transfer["passes"]
     channels, _ = load("BALANCED_CHANNEL")
     pay, _ = load("PAYROLL_VINTAGE")
     geometry, _ = load("NUMERICAL_DIRECTION")

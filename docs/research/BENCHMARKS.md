@@ -3182,3 +3182,7 @@ On 48 opened SportSett games in 41 all-source groups, the original-versus-target
 ### Memory learning at matched predictive KL
 
 On 53,999 opened FineWeb-Edu targets across 64 hosts, after 124,154 update targets in each of three seeds, perplexity is 27.007 for Adam 0.03, 26.966 for full Fisher, 26.968 for diagonal Fisher and 26.962 for a static affine reference. The full step gains 1.505 [0.635, 2.462] millinats per token over matched Adam. The gain over diagonal is 0.065 [−0.110, 0.256]. The overall optimizer criterion fails. In a separate coordinate intervention full Fisher beats the average loss of eight rotated diagonal fits by 1.013 [0.332, 1.734] millinats per token, passing that narrower rule. The decoder follows a common trajectory. [Training, cost decomposition and coordinate controls](ONLINE_FISHER.md)
+
+### Frozen receiver transfer at step 128
+
+On previously opened publishers disjoint from training, full Fisher rescoring with fixed support mass reduces stock-copy perplexity from 29.072 to 28.496 on APNIC (68,510 targets, 44 dates) and from 28.434 to 28.037 on DataCite (36,896 targets, 31 dates). Diagonal Fisher reaches 28.499 and 28.046. All 30,974 misses per seed preserve the native prediction exactly in each constrained arm. The joint optimizer transfer rule fails on three of four comparisons. [Held scores by date, seed and support membership](ONLINE_FISHER.md#does-the-result-transfer-to-other-publishers)

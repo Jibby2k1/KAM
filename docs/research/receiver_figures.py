@@ -117,7 +117,38 @@ def rotation():
     note(f,"Paired 95% intervals resample 64 web hosts. Training steps match predictive KL on each update batch. Endpoints can diverge.")
     f.savefig(OUT/"fisher-basis.png");plt.close(f)
 
+
+
+def transfer():
+    d=read('FISHER_TRANSFER')
+    ref=read('ONLINE_FISHER')
+    sources=['FineWeb-Edu','APNIC','DataCite']
+    rows=[ref['full_gain_over_at_128']]+[d['sources'][k]['full_gain_over'] for k in ('apnic','datacite')]
+    f,axes=plt.subplots(1,3,figsize=(12.3,5.45),sharey=True)
+    f.subplots_adjust(left=.135,right=.978,top=.696,bottom=.222,wspace=.21)
+    head(f,"Rescoring helps on both publishers. The optimizer matters less.",
+         "Full Fisher gain in millinats per token   /   64 web hosts, 44 APNIC dates and 31 DataCite dates   /   Three paired seeds")
+    for a,key,title,limits in zip(axes,['stock','adam03','diagonal'],['Over stock copy','Over Adam 0.03','Over diagonal Fisher'],
+                                   [(-2,27),(-.38,4.2),(-.2,.62)]):
+        a.set_title(title,loc='left',pad=12,fontsize=12)
+        a.axvline(0,c=ink,lw=1.15,alpha=.8,ls='--')
+        a.grid(axis='x',alpha=.2)
+        a.set_xlim(*limits);a.set_ylim(2.5,-.7)
+        a.set_yticks(range(3),sources)
+        for i,row in enumerate(rows):
+            c=(mute,blue,teal)[i]
+            v=row[key]
+            for s,score in enumerate(v['by_seed'].values()):
+                a.scatter(score*1000,i+.19,c=c,marker='|',s=58,lw=1.6)
+            x=v['mean']*1000
+            a.errorbar(x,i,xerr=np.abs(np.array(v['interval'])*1e3-x)[:,None],color=c,fmt='o',ms=6,capsize=4,lw=2)
+            a.text(x,i-.19,f'{x:.3f}',va='bottom',ha='center',color=c,weight='bold',size=10)
+        a.set_xlabel("Positive favors full Fisher",labelpad=7,fontsize=10)
+    note(f,"Intervals resample whole hosts or dates. Ticks below each interval are the three seed means. Each panel uses its own scale.")
+    f.savefig(OUT/'fisher-transfer.png');plt.close(f)
+
 if __name__=='__main__':
     content()
     optimizer()
     rotation()
+    transfer()

@@ -32,6 +32,8 @@ The basketball ranges span two readers and two column orders. The learning row g
 
 **Separate direction from size.** Under matched prediction changes during training, full Fisher beats Adam 0.03 on an opened web panel. The advantage over the diagonal approximation is unresolved in the original coordinates and larger after rotating the inputs. The difference between alignment and the price of redistributing probability explains why a lead can shrink. [Learning curves, proof and rotation test](ONLINE_FISHER.md) · [Rotate a worked example](https://www.raulv.dev/KAM/fisher-coordinates.html)
 
+**Hold the learned weights fixed.** The conditional reader lowers overall perplexity against stock copying on APNIC and DataCite. The original diagonal Fisher stays competitive. Stock copying wins on tokens in memory and loses on the remainder. [Prediction breakdown](ONLINE_FISHER.md#does-the-result-transfer-to-other-publishers)
+
 ## 4. Changing facts → which source deserves trust?
 
 **Start with known reliability.** The signed recurrent update learns useful interactions on simulated reports. Removing or corrupting the validation signal changes its advantage over a recurrent control. [Controlled reliability](../../scripts/replay_inputs/hidden_source_reliability/RESULT.md)
