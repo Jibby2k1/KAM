@@ -705,6 +705,23 @@
         </tbody>
       </table>
       <p>The two masks preserve sequence length and replace tokens by the same placeholder. The 23.6-point difference isolates dependence on the answer-bearing cells under the mask. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/PAIRED_ORDER_LEARNING.md#which-cells-does-the-isolated-reader-depend-on">Paired inference and control details</a></p>
+      <h3 id="squall-row-attachment">A table's values and their row assignments</h3>
+      <p>A column can contain the same names after a swap. A question about one row still needs the name attached to that row. The table shows two equally sized edits with different answers.</p>
+      <details>
+        <summary>Work through the two swaps</summary>
+        <p>The question asks for the name in the requested row.</p>
+        <table>
+          <thead><tr><th scope="col">Record</th><th scope="col">Original table</th><th scope="col">Swap the answer</th><th scope="col">Swap unrelated cells</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Requested row</th><td>Ada</td><td>Bea</td><td>Ada</td></tr>
+            <tr><th scope="row">Donor row</th><td>Bea</td><td>Ada</td><td>Bea</td></tr>
+            <tr><th scope="row">Unrelated row 1</th><td>Cal</td><td>Cal</td><td>Dee</td></tr>
+            <tr><th scope="row">Unrelated row 2</th><td>Dee</td><td>Dee</td><td>Cal</td></tr>
+          </tbody>
+        </table>
+        <p>All versions contain the same four names. A reader that sees only that collection cannot tell whether Ada or Bea answers the question. Across the two opposite-label worlds, its best probability is one half and its mean log loss is log 2.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SQUALL_ROW_ATTACHMENT.md">Source audit, derivation and checked proofs</a></p>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
       <figure>
