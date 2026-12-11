@@ -2853,3 +2853,13 @@ under a target-aware oracle. The GRU gains **0.665 [0.388, 0.952]**
 millibits per byte versus its own count read, against a ceiling of
 **10.341 [9.356, 11.369]**. This replay uses the same opened hosts.
 [Probability attribution and occurrence-swap control](RECURRENT_READ_LEVERAGE.md)
+
+### Predictive curvature for a frozen retrieval read
+
+A single matched-KL update on frozen GRU features gives predictive
+Fisher **−0.017 [−0.074, 0.029] millibits per byte** versus Adam at
+the 10 µnat calibration budget on 40 archival evaluation hosts.
+The dot comparison at the only complete matched budget is
+**−0.019 [−0.040, 0.004]**. Neither advances. The predictive Fisher
+trace retains 63–69% of the route Fisher trace on these heads.
+[Matched update study, spectra and Lean proof](PREDICTIVE_READ_CURVATURE.md)
