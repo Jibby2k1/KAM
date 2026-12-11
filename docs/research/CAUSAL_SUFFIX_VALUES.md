@@ -26,7 +26,7 @@ diagnostic and does not certify that the value contains useful evidence.
 | Route | Correct-token containment | Correct-token attention mass | Gain vs. local (millibits/byte) |
 | --- | ---: | ---: | ---: |
 | Native top two | 19.1% | 3.53% | −1.540 [−3.495, −0.097] |
-| Matched anchor control | 12.7% | 2.54% | −1.303 |
+| Matched anchor control | 12.7% | 2.54% | −1.303 [−2.885, −0.190] |
 | Historical successor | 32.3% | 3.43% | −1.281 [−2.892, −0.155] |
 
 Over native, the successor route adds **13.17 containment points
