@@ -2971,3 +2971,7 @@ On **72,518 next-token targets from 56 NOAA Fisheries articles across 43 dates**
 ### Finite predictive step on a frozen support head
 
 At 0.100 millinats of fit KL per eligible token, an exact solve adds 0.000013–0.000017 millinats of fit loss reduction over the damped full Fisher direction. The three checkpoints share the same 3,823 fit targets and 1,959 reused development targets. This is a one-step numerical diagnostic. [Derivation, Lean verification and geometry](FINITE_PREDICTIVE_BUDGET.md)
+
+### Joint training of the contextual copy-support head
+
+On 38,767 independent NSF targets over 29 dates, joint Adam lowers perplexity from 31.1925 to 30.6798, versus 30.7578 for the frozen head on the ordinary decoder. The paired gain over frozen replay is 2.541 [1.800, 3.355] millinats per target and passes all registered controls. Head-neutralized and memory-bypassed predictions trail the ordinary decoder. Fisher gains 0.259 [0.121, 0.400] over Adam and misses the advancement margin. [Matched trajectories and dataset receipts](JOINT_SUPPORT_TRAINING.md)

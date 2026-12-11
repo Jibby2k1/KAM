@@ -562,6 +562,9 @@
       <h3>How big a change did the optimizer make?</h3>
       <p>A finite KL budget limits movement in the predicted probabilities. For the frozen memory head, a soft-label fit gives the exact best fitting step at that budget. At the small steps tested, the simpler full Fisher direction captures nearly all of that fitting gain.</p>
       <figure><img loading="lazy" src="finite-predictive-budget.png" alt="In a two-parameter example, the KL boundary differs from the Fisher ellipse. The finite optimizer reaches the tangent to an equal-gain line."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FINITE_PREDICTIVE_BUDGET.md">See the worked derivation and Lean verification</a>.</figcaption></figure>
+      <h3>What carries over when the memory head is trained jointly?</h3>
+      <p>On independent NSF articles, joint training improves predictions over fitting the head after training. Resetting the head makes the jointly trained decoder slightly worse than the ordinary decoder. Fisher adds a small improvement below the registered margin.</p>
+      <figure><img loading="lazy" src="joint-training-development.png" alt="The active prediction improves on development, resetting the head removes the gain, and learned coefficients lower the odds for high-entropy copy distributions."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/JOINT_SUPPORT_TRAINING.md">See the locked cross-source comparison, controls, and learning curves</a>.</figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
