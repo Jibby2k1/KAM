@@ -2777,3 +2777,14 @@ Saved checkpoints show modest early gains that fade while fitting
 loss continues to improve. Three seeds and 128 development hosts,
 with the new chronological role still sealed.
 [Marginalized address learning, interventions and Lean identities](CONTEXTUAL_ADDRESS_OVER_COUNTS.md)
+
+### Within-class contextual retrieval
+
+A target-aware oracle with the trained logit bound has **11.38
+millibits/byte** of room on 32 fit-side selection hosts when it can
+redistribute mass among older positions with equal positive lexical
+evidence. Actual gated changes on 128 archived development hosts are
+**−0.008 [−0.039, 0.023]** for dot and **+0.0003 [0.0000, 0.0006]**
+for SiLU. The latter uses zero correction in two seeds. Neither
+reaches the advancement rule. The later chronological panel remains
+sealed. [Headroom, matched fits, and Lean bounds](CLASS_CONSERVING_RETRIEVAL.md)
