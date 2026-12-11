@@ -38,6 +38,25 @@ theorem chain_rule {C Y : Type*} (classes : Finset C) (ys : C → Finset Y)
     _ = _ := by
       rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, normalize c hc, mul_one]
 
+/-- If every copy-miss token gets the same multiplier, conditioning on a
+miss cancels that multiplier. This covers both mixture and membership
+calibration on the complement of copy support. -/
+theorem scaled_conditional (nativeToken nativeMass scale : ℝ)
+    (hm : nativeMass ≠ 0) (hs : scale ≠ 0) :
+    (scale * nativeToken) / (scale * nativeMass) = nativeToken / nativeMass := by
+  field_simp
+
+/-- Token log-loss on that complement splits into its mass loss and the
+shared conditional token loss. -/
+theorem complement_log_loss (nativeToken nativeMass scale : ℝ)
+    (ht : 0 < nativeToken) (hm : 0 < nativeMass) (hs : 0 < scale) :
+    -Real.log (scale * nativeToken) =
+      -Real.log (scale * nativeMass) - Real.log (nativeToken / nativeMass) := by
+  rw [Real.log_mul hs.ne' ht.ne', Real.log_mul hs.ne' hm.ne', Real.log_div ht.ne' hm.ne']
+  ring
+
 end ConditionalRetentionKL
 
 #print axioms ConditionalRetentionKL.chain_rule
+#print axioms ConditionalRetentionKL.scaled_conditional
+#print axioms ConditionalRetentionKL.complement_log_loss
