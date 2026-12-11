@@ -2921,3 +2921,7 @@ Under the same candidate support, decoder, gate and bounded tilt, a target-aware
 ## Visible causal cues over frozen longer counts
 
 On **68,241 next-token targets from 112 archived development hosts**, a six-coefficient visible-cue read improves the same decoder from perplexity **20.2726 to 20.1591**. It gains **+5.615 [+5.056, +6.196] millinats per target** over counts, **+4.006 [+3.601, +4.435]** over count temperature and **+5.476 [+4.902, +6.090]** over rotated cues. The gain is concentrated on tied candidates. The archived test passes all three registered controls. [Matched scores, geometry and Lean proofs](CAUSAL_MEMORY_CUES.md)
+
+## Predictive-Fisher basis for Adam on the fixed cue reader
+
+On the same **68,241 archived targets**, the Fisher basis gains **+0.182 [+0.108, +0.260] millinats per target** versus native Adam at update 128, and **+0.190 [+0.106, +0.278]** after widening the learning-rate grid. Both gains are below the prespecified +0.500 margin. The fixed-KL family misses its matching gate. [Identical-objective basis controls and trajectories](ADAM_RETRIEVAL_BASIS.md)
