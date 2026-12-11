@@ -2614,3 +2614,16 @@ for evidence-only and **0.007 [−0.006, 0.020]** for additive split.
 Context-only retains **0.030 [0.016, 0.046]**. This exploratory replay
 matches output movement, with the original training budgets unchanged.
 [Matched predictive movement](QMSUM_LEARNED_WRITER.md#does-fisher-learn-a-better-direction-at-the-same-predictive-movement)
+
+### MeetingBank native transcript evidence
+
+The aligned deletion penalty over matched deletion is **0.984
+[0.710, 1.274] nats per reference token** on **24 Seattle meetings**
+and **1.056 [0.810, 1.299]** on **32 held Boston and Long Beach
+meetings**. Aligned-only access alongside the recent 512 tokens
+beats matched restricted access by **0.448 [0.288, 0.626]** on the
+held cities. The fixed 512-token lexical reader gains **0.315
+[0.178, 0.488]** over recent-only while recovering **14.3%** of the
+aligned segment on average. This is frozen-reader reference
+likelihood on a city-disjoint, constructed agenda-query task.
+[City results, paired controls and figure](MEETINGBANK_NATIVE_EVIDENCE.md)
