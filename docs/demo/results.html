@@ -774,6 +774,12 @@
         </figure>
         <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/AMPLITUDE_SURROGATE.md">Three-point derivation and Lean check</a></p>
       </div>
+      <h4 id="local-amplitude">When two positions need opposite edits</h4>
+      <p>In this quadratic example, the two slopes cancel. Editing both positions by the same amount cannot lower the total loss. At doses −1 and +1 the separate edits lower it by one unit. A predictive model would still need to tell which position needs which edit from the prefix it has seen.</p>
+      <figure>
+        <img loading="lazy" src="local-amplitude-surrogate.png" width="1296" height="864" alt="The shared-dose line passes through a higher-loss region than the best separate doses, at minus one and one.">
+        <figcaption>The dashed line restricts both positions to the same intervention dose. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/AMPLITUDE_SURROGATE.md#two-positions-can-need-opposite-doses">Derivation, assumptions and Lean proof</a></figcaption>
+      </figure>
       <p>On 41 independent scientific-table papers, this frozen classifier reaches 50% balanced accuracy with or without the table. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SCITAB_EVIDENCE_MASK.md">Scientific-table experiment and transfer limit</a></p>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
