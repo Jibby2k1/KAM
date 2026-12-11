@@ -769,6 +769,12 @@
       </figure>
       <h4 id="sportsett-evidence">A second natural source of numerical evidence</h4>
       <p>On 48 SportSett development games, covering the linked points cell rather than a same-size control raises the loss of the exact number by about 3.3 nats in both frozen readers. Nearly all of that difference is concentrated on the number being tested. A prefix-only rule finds many plausible sites, and 306 of its 445 triggers lead to the corresponding player total. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SPORTSETT_EVIDENCE.md">Held-out season boundary, scores and trigger counts</a></p>
+      <h4 id="copy-excess">How much probability should a copy branch add?</h4>
+      <p>A points lookup can have a 70% chance of being right. If the frozen model already gives the number 80%, adding more copy probability makes its expected score worse. If the model gives it 20%, a copy weight of 62.5% brings the mixture up to 70%.</p>
+      <figure>
+        <img src="copy-excess.png" width="1260" height="864" loading="lazy" alt="Copy weight is zero below the line where estimated correctness equals native probability, and rises above it.">
+        <figcaption>The comparison depends on both the lookup forecast and the model's current probability. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/COPY_EXCESS.md">Derivation and Lean proof</a></figcaption>
+      </figure>
       <div class="lab" id="amplitude-surrogate" aria-labelledby="amplitude-surrogate-title">
         <h4 id="amplitude-surrogate-title">Fit a loss curve from three measurements</h4>
         <p>In this worked example, the marked points are the input losses at amplitudes −4, 0 and 4. Slide along the fitted curve to see where it predicts the lowest next-token loss.</p>

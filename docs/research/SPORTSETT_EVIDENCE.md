@@ -24,3 +24,5 @@ Fit a small binary forecast on 489 triggers from 600 sampled 2014–2016 games. 
 | Phrase and table features | 0.559 | 0.187 |
 
 The table features reduce binary log loss over phrase alone by 0.100 [0.071, 0.129] and Brier loss by 0.037 [0.026, 0.048]. This tests whether the prefix can predict an opportunity to use the lookup. A full prediction test must measure what changes when this forecast controls actual next-token probabilities. The 2018 season was not accessed. [Complete paired forecast results](SPORTSETT_PREFIX_FORECAST.json)
+
+A copy branch only improves its expected log score when it adds probability the native model is missing. [Exact comparison and worked example](COPY_EXCESS.md)
