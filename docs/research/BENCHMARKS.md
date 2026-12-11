@@ -2982,6 +2982,8 @@ Across three archived checkpoints and 3,822 targets from 32 development hosts pe
 
 ## Native class-mass crossover on opened web text
 
+On a 64-host evaluation role from opened web development text, constrained label calibration gains **28.625 [22.374, 35.309]** millinats per target over the frozen conditional decoder. The copy-miss lower bound misses the registered protection floor. In a separate matched metadata/dot comparison on 53,999 targets per seed, crossing metadata entropy into the dot native decoder adds **1.385 [1.048, 1.719]** millinats per target over using dot entropy. [Frozen calibration and matched geometry diagnostic](NATIVE_LABEL_CALIBRATION.md)
+
 On the separate opened 256-host development panel, mixing 75% of the frozen ordinary class mass with 25% of the conditional-retention mass improves native log loss by **2.835 [2.435, 3.229]** for copy hits and **2.368 [1.864, 2.875]** for copy misses over ordinary. Full restoration misses the hit gate. The intervention combines two frozen decoders. [Crossover controls and trade-off curve](NATIVE_MASS_CROSSOVER.md)
 
 A trained native class-mass KL arm reduces teacher divergence and worsens native copy-miss loss by **1.192 [1.030, 1.350]** millinats per target over conditional retention. Adding full native KL instead improves mean copy-miss loss by **1.351 [1.170, 1.530]**, with one of three seed effects negative. The prespecified copy-miss transfer gate misses. [Matched 18-cell training audit](NATIVE_MASS_CROSSOVER.md#does-one-decoder-learn-the-correction)
