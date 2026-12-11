@@ -3118,3 +3118,9 @@ On factual WikiSQL worlds, isolated Flash scores 131/144 intact, 93/144 after an
 ### SQUALL held table transfer
 
 On 91 source-disjoint pages and three checkpoints, tied scoring changes genuine both-order fact-swap accuracy from 237/273 to 248/273 under protected attention and 255/273 to 264/273 under Flash. Neither satisfies the five-point accuracy and sham criteria. In a fixed 24-article trace, genuine-minus-sham movement along the final answer-score direction is +5.918 [4.666, 7.119] logits under protected and +6.342 [5.306, 7.377] under Flash. [Matched transfer, layer traces and Lean bounds](SQUALL_ROW_ATTACHMENT.md)
+
+### Causal row-state transfers and scientific-table boundary
+
+On the opened 24-article SQUALL mechanism panel, block-24 answer-position transplants reverse the prediction toward the donor in both directions on 68/68 competent protected cases and 72/72 competent Flash cases. Donor effects exceed equal-dose rotated and unrelated-cell controls by at least 4.83 logits across the four attention-by-recipient comparisons. [Causal patching](SQUALL_ROW_ATTACHMENT.md#does-the-residual-carry-the-answer)
+
+On 41 QASPER-disjoint SciTabAlign papers, balanced accuracy is 50% with and without the full table in both attention modes. The equal-dose rationale-versus-sham margin contrasts are near zero with paired intervals spanning zero. [Scientific source and competence result](SCITAB_EVIDENCE_MASK.md)

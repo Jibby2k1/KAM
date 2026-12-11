@@ -1,0 +1,91 @@
+{
+  "articles": 41,
+  "seeds": [
+    731201,
+    731211,
+    731221
+  ],
+  "results": {
+    "protected": {
+      "arms": {
+        "full": {
+          "top_labels": {
+            "Supported": 120,
+            "Insufficient": 2,
+            "Tie": 1
+          },
+          "rank_auc": 0.7968253968253968
+        },
+        "rationale": {
+          "top_labels": {
+            "Supported": 122,
+            "Insufficient": 1
+          },
+          "rank_auc": 0.7992063492063493
+        },
+        "sham": {
+          "top_labels": {
+            "Supported": 121,
+            "Insufficient": 2
+          },
+          "rank_auc": 0.7849206349206349
+        },
+        "claim_only": {
+          "top_labels": {
+            "Supported": 116,
+            "Tie": 1,
+            "Insufficient": 6
+          },
+          "rank_auc": 0.7753968253968254
+        }
+      },
+      "full_minus_claim_only_auc": {
+        "effect": 0.021428571428571425,
+        "interval": [
+          -0.07658730158730159,
+          0.1257936507936508
+        ]
+      }
+    },
+    "flash": {
+      "arms": {
+        "full": {
+          "top_labels": {
+            "Supported": 121,
+            "Insufficient": 2
+          },
+          "rank_auc": 0.805952380952381
+        },
+        "rationale": {
+          "top_labels": {
+            "Supported": 120,
+            "Insufficient": 2,
+            "Tie": 1
+          },
+          "rank_auc": 0.8003968253968254
+        },
+        "sham": {
+          "top_labels": {
+            "Supported": 121,
+            "Insufficient": 2
+          },
+          "rank_auc": 0.7992063492063493
+        },
+        "claim_only": {
+          "top_labels": {
+            "Supported": 117,
+            "Insufficient": 6
+          },
+          "rank_auc": 0.7734126984126984
+        }
+      },
+      "full_minus_claim_only_auc": {
+        "effect": 0.03253968253968254,
+        "interval": [
+          -0.06031746031746032,
+          0.13333333333333333
+        ]
+      }
+    }
+  }
+}
