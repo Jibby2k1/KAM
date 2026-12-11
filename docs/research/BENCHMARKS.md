@@ -2593,3 +2593,17 @@ fit-strength-matched state-norm cap is **0.0168 [−0.0027, 0.0380]**.
 The gate requiring both advantages misses. This diagnostic uses a
 privileged paired direction and scores teacher-forced predictions.
 [Trust-region controls and derivation](QMSUM_PREDICTIVE_TRUST_REGION.md)
+
+### QMSum learned evidence writer and Fisher updates
+
+On **15 archive-disjoint groups with 973 targets**, damped Fisher updates
+improve held reference loss over fixed-rate Adam by **0.217–0.267 nats
+per token** across four fixed-rank writers at 20 updates. Fisher uses
+more forward evaluations and curvature solves. Under Adam, adding a
+separate evidence branch improves over the context-only writer by
+**0.085 [0.062, 0.110]**, while its authentic-over-sham gain is
+**0.004 [−0.018, 0.027]** and the unmodified reader with automatic
+retrieval leads by **0.158 [0.048, 0.272]**. The coordinate-product
+interaction loses to the additive split by **0.064 [0.049, 0.081]**.
+Both registered evidence-use gates miss.
+[Matched architecture, optimizer and sham results](QMSUM_LEARNED_WRITER.md)
