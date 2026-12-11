@@ -2941,3 +2941,7 @@ On **170,333 development targets from 256 hosts**, the class-only read with tran
 ## Independent cold decoder transfer
 
 Transferred class-only allocation with the cold-trained decoder lowers perplexity **24.3860 → 24.2906** on **55,911 RFC targets** and **32.9195 → 32.7872** on **93,720 astrophysics targets**. It gains **+3.917 [1.887, 5.929]** and **+4.026 [2.785, 5.245]** millinats per target over trained counts and clears each same-checkpoint replay control on both sources. [Source transfer, audit, and decoder-credit analysis](COLD_CLASS_TRANSFER.md)
+
+## Targeted decoder credit during ordinary memory training
+
+With the same class reader, training data and initialization, a targeted decoder-credit floor reduces active perplexity **31.9545 → 29.3449** and decoder-only perplexity **43.9377 → 39.0312** on **170,333 development tokens across 256 hosts**. The floor passes all learning and assignment comparisons against ordinary, uniform and reverse controls. The standalone decoder still trails local-only training. [Matched results, learning curves, and Lean statements](DECODER_CREDIT_TRAINING.md)
