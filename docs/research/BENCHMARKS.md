@@ -3103,3 +3103,12 @@ Both swap policies miss the 0.05-logit gate and the contextual ranking probe mis
 The WikiSQL evidence blocks are supplied from annotations. The result establishes causal value restoration in the frozen reader. [Derivation, paired interventions and language loss](OMITTED_EVIDENCE_VALUES.md)
 
 On 32 linked 2Wiki families with both option orders, native Flash has 123/192 individual presentations correct versus 118/192 for protected, but strict paired correctness falls from 39/96 to 31/96. The annotated bridge-value intervention returns 39/96 and misses both matched controls. [2Wiki transfer and order decomposition](OMITTED_EVIDENCE_VALUES.md#separate-2wiki-bridge-evidence-test)
+
+### Order and isolated candidate reads
+
+| Opened evaluation | Frozen protected | Paired SiLU | Tied isolated Flash | Two-pass exchange |
+| --- | ---: | ---: | ---: | ---: |
+| 2Wiki strict both orders, 48 families × 3 readers | 54/144 | 53/144 | 92/144 | 83/144 |
+| WikiSQL strict factual and changed under both orders, 48 families × 3 readers | 86/144 | 76/144 | 119/144 | 100/144 |
+
+Isolated Flash exceeds the frozen reader on both datasets. The 2Wiki candidate-only contrast is inconclusive and the WikiSQL sham motion exceeds the limit. The PG19 two-token cue lowers perplexity to 13.642 from 13.668 across 2,048 targets per reader on 16 books, with a matched-background interval spanning zero. [Methods, controls, and Lean audit](PAIRED_ORDER_LEARNING.md)

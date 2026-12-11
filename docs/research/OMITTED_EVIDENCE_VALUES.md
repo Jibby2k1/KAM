@@ -76,3 +76,5 @@ Full Flash falls short of the registered both-order headroom requirement. Bridge
 For signed correct-answer margins $s_1,s_2$, the weakest margin is their mean minus half their absolute difference. In a descriptive decomposition of the completed test, Flash raises the order-averaged margin by **0.165 [−0.062, 0.396]** and raises the penalty from order disagreement by **0.614 [0.449, 0.780]**. Complete band restoration instead lowers the order-averaged margin by **0.224 [0.087, 0.361]**, with no resolved change in the order penalty. Averaging both mirrored scores gives 63/96 correct for Flash and 62/96 for protected, using two presentations per answer. These diagnoses separate the Flash order effect from the cost of blanket omission restoration. [Paired order decomposition](TWOWIKI_OMITTED_ORDER_DIAGNOSTIC.json) · [Lean identity](SelectionOverlap.lean)
 
 RTX array **55268360** and reducer **55268362** complete under UF DSI without Bala GPUs. The stable run keeps the selected families, interventions and decision rules fixed.
+
+[Follow-up on learned order penalties, tied candidate scoring and shorter ordinary-language cues](PAIRED_ORDER_LEARNING.md)

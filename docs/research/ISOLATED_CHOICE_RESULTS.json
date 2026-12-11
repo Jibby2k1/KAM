@@ -1,0 +1,178 @@
+{
+  "seeds": [
+    731201,
+    731211,
+    731221
+  ],
+  "passes": {
+    "protected": false,
+    "flash": false
+  },
+  "outcomes": {
+    "twowiki": {
+      "families": 48,
+      "counts": {
+        "protected": {
+          "strict": 84,
+          "world_correct": {
+            "twowiki": 84
+          },
+          "weakest": 0.1931423611111111,
+          "sham_mean_abs_drift": null
+        },
+        "flash": {
+          "strict": 92,
+          "world_correct": {
+            "twowiki": 92
+          },
+          "weakest": 0.19618055555555555,
+          "sham_mean_abs_drift": null
+        },
+        "candidate_only": {
+          "strict": 74,
+          "world_correct": {
+            "twowiki": 74
+          },
+          "weakest": 0.0625,
+          "sham_mean_abs_drift": null
+        },
+        "stock": {
+          "strict": 54,
+          "world_correct": {
+            "twowiki": 54
+          },
+          "weakest": -0.045572916666666664,
+          "sham_mean_abs_drift": null
+        },
+        "two_pass": {
+          "strict": 83,
+          "world_correct": {
+            "twowiki": 83
+          },
+          "weakest": 0.7506510416666666,
+          "sham_mean_abs_drift": null
+        }
+      },
+      "comparisons": {
+        "protected": {
+          "stock": {
+            "mean": 0.20833333333333334,
+            "interval": [
+              0.08333333333333333,
+              0.3402777777777778
+            ]
+          },
+          "candidate_only": {
+            "mean": 0.06944444444444445,
+            "interval": [
+              -0.08333333333333333,
+              0.22916666666666666
+            ]
+          }
+        },
+        "flash": {
+          "stock": {
+            "mean": 0.2638888888888889,
+            "interval": [
+              0.14583333333333334,
+              0.3888888888888889
+            ]
+          },
+          "candidate_only": {
+            "mean": 0.125,
+            "interval": [
+              -0.034722222222222224,
+              0.2916666666666667
+            ]
+          }
+        }
+      },
+      "trimmed_presentations_per_seed": 0
+    },
+    "wikisql": {
+      "families": 48,
+      "counts": {
+        "protected": {
+          "strict": 97,
+          "world_correct": {
+            "factual": 122,
+            "changed": 117
+          },
+          "weakest": 0.8289930555555556,
+          "sham_mean_abs_drift": 0.21397569444444445
+        },
+        "flash": {
+          "strict": 119,
+          "world_correct": {
+            "factual": 131,
+            "changed": 131
+          },
+          "weakest": 1.4388020833333333,
+          "sham_mean_abs_drift": 0.1254340277777778
+        },
+        "candidate_only": {
+          "strict": 0,
+          "world_correct": {
+            "factual": 58,
+            "changed": 46
+          },
+          "weakest": -0.1254340277777778,
+          "sham_mean_abs_drift": 0.0
+        },
+        "stock": {
+          "strict": 86,
+          "world_correct": {
+            "factual": 113,
+            "changed": 97
+          },
+          "weakest": 0.5027669270833334,
+          "sham_mean_abs_drift": 0.1396755642361111
+        },
+        "two_pass": {
+          "strict": 100,
+          "world_correct": {
+            "factual": 130,
+            "changed": 114
+          },
+          "weakest": 1.0590277777777777,
+          "sham_mean_abs_drift": 0.12242296006944445
+        }
+      },
+      "comparisons": {
+        "protected": {
+          "stock": {
+            "mean": 0.0763888888888889,
+            "interval": [
+              0.0,
+              0.1597222222222222
+            ]
+          },
+          "candidate_only": {
+            "mean": 0.6736111111111112,
+            "interval": [
+              0.5555555555555556,
+              0.7916666666666666
+            ]
+          }
+        },
+        "flash": {
+          "stock": {
+            "mean": 0.22916666666666666,
+            "interval": [
+              0.1111111111111111,
+              0.3472222222222222
+            ]
+          },
+          "candidate_only": {
+            "mean": 0.8263888888888888,
+            "interval": [
+              0.7222222222222222,
+              0.9166666666666666
+            ]
+          }
+        }
+      },
+      "trimmed_presentations_per_seed": 0
+    }
+  }
+}
