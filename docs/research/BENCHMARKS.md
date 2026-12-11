@@ -2982,6 +2982,8 @@ Across three archived checkpoints and 3,822 targets from 32 development hosts pe
 
 ## Native class-mass crossover on opened web text
 
+On **64,960 independent Dallas Fed targets**, the host-block constrained geometry head lowers native perplexity from **41.7416 to 39.7747**, a gain of **48.268 [42.660, 54.359]** millinats per target. It beats constrained affine and shuffled controls. Copy-hit gain is **69.908 [61.344, 78.927]** and copy-miss gain is **−6.674 [−12.136, −1.409]** over the frozen decoder. The prespecified subgroup guard fails. [Held calibration comparison](NATIVE_LABEL_CALIBRATION.md#independent-dallas-transfer)
+
 On a 64-host evaluation role from opened web development text, constrained label calibration gains **28.625 [22.374, 35.309]** millinats per target over the frozen conditional decoder. The copy-miss lower bound misses the registered protection floor. In a separate matched metadata/dot comparison on 53,999 targets per seed, crossing metadata entropy into the dot native decoder adds **1.385 [1.048, 1.719]** millinats per target over using dot entropy. [Frozen calibration and matched geometry diagnostic](NATIVE_LABEL_CALIBRATION.md)
 
 On the separate opened 256-host development panel, mixing 75% of the frozen ordinary class mass with 25% of the conditional-retention mass improves native log loss by **2.835 [2.435, 3.229]** for copy hits and **2.368 [1.864, 2.875]** for copy misses over ordinary. Full restoration misses the hit gate. The intervention combines two frozen decoders. [Crossover controls and trade-off curve](NATIVE_MASS_CROSSOVER.md)

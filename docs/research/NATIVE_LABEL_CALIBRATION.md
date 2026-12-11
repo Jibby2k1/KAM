@@ -34,4 +34,30 @@ The shape crossover holds the native decoder and uses the other reader's copy me
 
 ![Switching from dot entropy to metadata entropy helps both frozen native decoders on average. The copy-miss intervals still cross zero.](../demo/native-entropy-crossover.png)
 
-The observed entropy advantage concerns frozen reader geometry on opened web hosts. The matched comparison uses uniform-credit decoder histories. The source-disjoint transfer condition and an architecture-level pretraining improvement remain unverified. [Paired results, coefficient fits, solver checks and Slurm receipts](NATIVE_LABEL_CALIBRATION_RESULTS.json)
+The observed entropy advantage concerns frozen reader geometry on opened web hosts. The matched comparison uses uniform-credit decoder histories. Independent transfer of the entropy interaction and end-to-end pretraining improvement remain open. [Paired results, coefficient fits, solver checks and Slurm receipts](NATIVE_LABEL_CALIBRATION_RESULTS.json)
+
+## Independent Dallas transfer
+
+Fit the next correction under separate hit and miss constraints in four disjoint 32-host fitting blocks. Select its strength on a different 64-host role under paired subgroup confidence bounds. On the opened evaluation panel, this modification retains **+27.585** millinats per target overall and **+5.216 [0.148, 10.005]** on copy misses. It clears the development gate.
+
+The locked head then scores 64,960 targets from 47 independently dated Dallas Fed articles. Qualification screens 175,480 earlier windows across 33 roles and excludes 15 candidate windows. All three non-Bala HiPerGator tasks finish under 55248611. The average improvement transfers against identity, affine and shuffled-feature calibration.
+
+| Dallas control | Native perplexity | Gain from geometry |
+| --- | ---: | ---: |
+| Frozen conditional decoder | 41.7416 | +48.268 [42.660, 54.359] |
+| Affine calibration | 41.4524 | +41.315 [36.300, 46.612] |
+| Shuffled geometry | 41.4705 | +41.752 [36.740, 47.104] |
+| Ordinary decoder | 41.9858 | +54.100 [48.330, 60.362] |
+| Constrained geometry | 39.7747 | Reference |
+
+Gains use millinats per target and pair publication dates. Compared with the same frozen conditional decoder, geometry gains **+69.908 [61.344, 78.927]** on the 46,604 copy hits and loses **6.674 [1.409, 12.136]** on the 18,356 copy misses. The miss effect is negative in all three seeds. The result takes the same direction when the analysis uses 11 month blocks. The held advancement rule fails its copy-miss condition. Copy geometry supplies out-of-source information for the class-mass decision, and subgroup protection fails to transfer under this fitted correction. The held experiment evaluates one conditional decoder history. [Dallas paired results and decision](DALLAS_NATIVE_LABEL_RESULTS.json) · [Dallas Fed archive](https://www.dallasfed.org/research/economics/archive)
+
+### Where the transfer changed
+
+The signed copy-miss effect falls by **11.891 [4.628, 19.401]** millinats per target from web to Dallas. To separate case mix from performance within similar cases, we form 16 cells from fitting quartiles of the decoder's native odds and copy entropy. All three shift jobs reproduce the frozen Dallas scores before reporting these cells.
+
+On hits, the different feature mix accounts for **+31.826 [22.751, 40.743]** of the **+33.077 [21.144, 45.182]** gain change. On misses, the average change within those cells is **−6.690 [−9.526, −3.823]**. The feature-mix part is **−5.200 [−11.332, 0.673]**. The reverse reference gives a similar within-cell result. Matching these summaries alone leaves an observable source difference on misses. The result describes the chosen cells and can retain finer unmeasured variation.
+
+![The larger Dallas gain on copy hits tracks differences in the mix of probability and entropy cells. Part of the Dallas miss regression remains within those same cells.](../demo/dallas-source-shift.png)
+
+For a binary event, changing the true success probability from (p) to (q) changes the expected loss cost of a fixed logit update (d) by exactly ((p-q)d). The log normalizer cancels when comparing the two populations. This accounts for why a shift learned under one label rate can have different value under a second rate, even at the same starting logit. Lean verifies the identity and the exact reweighting decomposition. [Formal shift identities](CopyCalibrationShift.lean) · [Compiler and axiom audit](copy-calibration-shift-lean.txt)
