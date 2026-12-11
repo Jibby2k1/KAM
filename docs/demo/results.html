@@ -565,6 +565,8 @@
       <h3>What carries over when the memory head is trained jointly?</h3>
       <p>On independent NSF articles, joint training improves predictions over fitting the head after training. Resetting the head makes the jointly trained decoder slightly worse than the ordinary decoder. Fisher adds a small improvement below the registered margin.</p>
       <figure><img loading="lazy" src="joint-training-development.png" alt="The active prediction improves on development, resetting the head removes the gain, and learned coefficients lower the odds for high-entropy copy distributions."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/JOINT_SUPPORT_TRAINING.md">See the locked cross-source comparison, controls, and learning curves</a>.</figcaption></figure>
+      <p>With memory bypassed, the jointly trained decoder improves on targets outside copy support and loses ground on targets inside it. Replacing old text with a length-matched passage also reverses the learned head’s edge over frozen calibration.</p>
+      <figure><img loading="lazy" src="context-head-crossover.png" alt="Decoder log loss improves outside copy support and worsens inside it. The learned head helps with original context and loses with matched-length unrelated context."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/JOINT_SUPPORT_CROSSOVER.md">See the crossed checkpoint and context replay</a>.</figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>

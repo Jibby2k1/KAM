@@ -39,3 +39,5 @@ Joint Adam passes all three primary criteria. Active perplexity falls from **31.
 Fisher improves likelihood by a small amount in all three seeds. Its point gain misses the registered advancement margin. This study holds the decoder's optimizer fixed. It supports a claim about joint probability allocation for this model and publisher. An architecture-by-optimizer interaction requires the matched dot comparison. [Quadratic movement proof](SharedMembershipGeometry.lean) · [Axiom audit](shared-membership-geometry-axioms.txt)
 
 All 18 train endpoints in HPG array 55238229 were hash-locked by 55238230 before score array 55238231. NSF tape qualification is 55237988 and the portable tape verification is 55238102. The final decision was independently recomputed from the completed GPU receipts with the registered date resampling.
+
+The subsequent checkpoint and context crossover locates the native regression in copy-supported targets and tests the learned head under a matched-length old-context replacement. [Crossed replay](JOINT_SUPPORT_CROSSOVER.md)
