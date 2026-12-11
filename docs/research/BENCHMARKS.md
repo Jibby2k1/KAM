@@ -2788,3 +2788,14 @@ evidence. Actual gated changes on 128 archived development hosts are
 for SiLU. The latter uses zero correction in two seeds. Neither
 reaches the advancement rule. The later chronological panel remains
 sealed. [Headroom, matched fits, and Lean bounds](CLASS_CONSERVING_RETRIEVAL.md)
+
+### Frozen geometry on exactly tied lexical candidates
+
+On 1,794 target-present classes in 128 archived development hosts,
+the convex geometry probe gains **14.44 [8.20, 20.93] millinats/class**
+versus age and **14.15 [7.09, 21.45]** versus a trained
+count-preserving shuffle. Exact choice improves from **17.73% to
+20.10%** versus age. Native gains remain below the advancement
+rule with both the original loss and the responsibility-weighted
+loss. The fresh chronology remains sealed.
+[Conditional, native and matched intervention results](CONDITIONAL_ADDRESS_GEOMETRY.md)
