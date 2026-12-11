@@ -2766,3 +2766,14 @@ when it contains a target absent from the shortlist and hurts when no
 old occurrence can emit it. The checkpoint backbone is frozen and the
 comparisons are retrospective.
 [Matched scores, receiver controls, and proofs](VARIABLE_ORDER_RETRIEVAL.md)
+
+### Contextual address tilts inside a fixed count cache
+
+At 64 updates, learned dot and SiLU score **−3.84 [−6.93, −1.52]**
+and **−1.07 [−3.68, 0.85]** millibits/byte against the frozen count
+cache on archived development. Matched SiLU beats dot by **2.77
+[1.60, 4.00]**, and neither reaches the count-advancement criterion.
+Saved checkpoints show modest early gains that fade while fitting
+loss continues to improve. Three seeds and 128 development hosts,
+with the new chronological role still sealed.
+[Marginalized address learning, interventions and Lean identities](CONTEXTUAL_ADDRESS_OVER_COUNTS.md)
