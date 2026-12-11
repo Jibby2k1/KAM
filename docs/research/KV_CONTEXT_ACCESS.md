@@ -186,6 +186,15 @@ per token. The scored-query path also beats its matched swap
 on this source by 31.98 [9.88, 55.96] millinats per token.
 [UK aggregate](kv-context-nao-replication.json)
 
+With the first key protected, the UK tape also replicates the
+benefit of direct access to positions 1–63. The scored query
+alone gains **26.36 [2.40, 52.54]** over the first-key-only
+reference. Given that direct access, other recent queries add
+**39.99 [3.50, 78.38]**. Both paths together beat the matched old
+content swap by **65.48 [24.29, 107.42]** millinats per token.
+This follow-up holds the first key's symbol and visibility fixed
+across histories. [Protected UK aggregate](kv-context-protected-nao.json)
+
 ## Reproduction record
 
 HiPerGator calibration fixture 55176765 checks both reference
@@ -197,5 +206,6 @@ measure first-key rescue. Job 55178072 measures calibration head
 attention. Jobs 55178200 and 55178617 render the two figures. Lean
 4.23.0 verifies all five path results with warnings treated as errors.
 Jobs 55178138 and 55178177 capture and score the protected paths.
+Job 55179261 replicates that comparison on the UK tape.
 
 [Layer and query mask code](../../scripts/replay_inputs/kv_context_access/layer_access_rows.py) · [First-key mask code](../../scripts/replay_inputs/kv_context_access/key_access.py)
