@@ -2429,3 +2429,15 @@ With key 0 held available, direct access to the remaining history
 improves ordinary loss on all three original panels. Opening the
 indirect path alongside direct access adds gain on NZ and USDA.
 [Layer masks, row interventions, and independent replication](KV_CONTEXT_ACCESS.md)
+
+### Exact older content at four- and sixteen-key budgets
+
+With the first key protected, native contextual ranking of four
+content keys per head preserves 95–97% of the full next-token
+loss gain on web, NZ, USDA, and UK NAO. All four beat matched
+random allocation. The headwise union is 31–32 per query and
+62–63 per layer across a window. One changing cross-head set of
+four preserves 87–90% of the full gain. Fixing a set of four for
+the window preserves 22–45%. Greedy value reconstruction improves
+local geometry while ordinary-loss differences remain unresolved.
+[Exact views, union sizes, and Lean proof](KV_CONTENT_KEYS.md)
