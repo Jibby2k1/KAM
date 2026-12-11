@@ -27,8 +27,13 @@ Long Beach's is
 **+0.779 [0.568, 0.974]**.
 The held panel contains **2,504** reference targets.
 The automatic 512-token BM25 selector covers an average
-**14.3%** of the aligned transcript span.
-That span is an alignment proxy rather than a sentence-level sufficiency label.
+**14.3%** of the aligned transcript span and has zero overlap on 11
+of 32 meetings. With 512 arbitrary token positions, even an oracle could
+cover at most **81.0%** on average because many segments exceed the budget.
+The observed score is well below that ceiling, which suggests retrieval
+has room to improve at the same budget. The cap is token-wise and does
+not require contiguous blocks. The aligned span is a proxy for evidence,
+with no sentence-level sufficiency guarantee.
 
 The source provides transcript excerpts, recording intervals, and the
 minutes aligned to agenda items. We join nonoverlapping excerpts from each
