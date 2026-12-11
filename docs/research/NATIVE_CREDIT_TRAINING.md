@@ -32,7 +32,7 @@ Uniform credit's standalone benefit transfers to independent EIA prose. Its memo
 
 Values are millinats per target for uniform credit relative to ordinary continuation. The paired bootstrap resamples the 40 publication dates and keeps all three seeds and policies together within a date. The frozen rule requires a native gain of at least +0.500, a positive native gain in all three seeds, and a positive lower endpoint. It also requires every active seed gain and the active lower endpoint to be at least −0.500. Only the native criterion passes.
 
-The frozen panel contains 276 windows from 40 articles. All 30 archive roles reproduce their historical identities. The original score code ran on CPU with the device as its sole change. The checkpoints were trained on HiPerGator GPUs and the locked GPU scoring array 55239784 is queued.
+The frozen panel contains 276 windows from 40 articles. All 30 archive roles reproduce their historical identities. The original score code ran on CPU with the device as its sole change, and HiPerGator GPU array 55239784 independently replayed all three endpoints. Counts, date groups, panel hash, lock hash and gate decisions match exactly. Across all policies and strata, the largest CPU–GPU difference in a reported gain, interval endpoint or seed estimate is 0.000109 millinats per target. [Backend audit](NATIVE_CREDIT_EIA_BACKEND_AUDIT.json)
 
 Most of the active regression is in choosing the right token within its support class. The total conditional component contributes −2.114 of the −2.300 active change. The remaining −0.186 comes from assigning probability to the support class itself. The split follows the model's exact log-loss identity and preserves the observed direction in each seed.
 
