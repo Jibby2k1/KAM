@@ -2835,3 +2835,14 @@ from **0.00% to 89.71%**. The paired state-swap and distractor sham
 support cue transport in the controlled interface with a supplied
 record map. Native source outcomes remain sealed.
 [Matched state fits, interventions, and Lean recurrence identities](DEDICATED_CUE_STATE.md)
+
+### Native next-token learning with a dedicated recurrent address
+
+On 128 archived development hosts, count, retention GRU, additive
+scan and signed scan reach perplexities **22.2431**, **22.2291**,
+**22.2138**, and **22.2369**. The additive scan improves over trained
+count by **0.892 [0.481, 1.300] millibits per byte**. The GRU has
+the largest direct gain against the count read on its own decoder,
+**0.665 [0.384, 0.944]**. Signed trails additive on the complete
+predictor. No arm reaches the four-contrast threshold for opening
+the fresh sources. [Matched exposure, interventions and Lean proof](NATIVE_RECURRENT_ADDRESS.md)
