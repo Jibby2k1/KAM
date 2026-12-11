@@ -92,3 +92,16 @@ prediction quality and learning behavior. The four-key budget
 does not establish an implementation speedup.
 
 [Signed rank geometry and information identities](RETRIEVAL_INFORMATION.md)
+
+## Separating which keys survive from how they are weighted
+
+At fixed trained weights, independently reverting the learned
+gain for ranking or for weighting changes development loss by
+only a few millionths of a bit per byte on average. Reverting
+both gives final joint gains of +0.000004 for the linear rule and
+−0.000009 for the signed rule when using the learned gain rather
+than the zero-gain reference. The layer/head route-change rates
+on the common probe average 0.22–3.42% in the linear condition
+and 0.22–2.38% in the signed condition. Zero-gain and stock checks
+pass. These interventions test the explicit gain on top of the
+current learned query and key projections. [Paired crossover](older-read-crossover.json)

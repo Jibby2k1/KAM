@@ -375,6 +375,11 @@
       <p>Removing older reads from the trained linear reader hurts prediction on four of five held sources. A separate decoder trained with recent context alone reaches similar or lower loss. The signed gate has no confirmed held advantage over the matched linear gate.</p>
       <figure><img loading="lazy" src="older-read-training.png" alt="Prediction loss changes during continuation and after older reads are removed. The route-turnover heatmaps show which heads change their old-key choices."><figcaption><a href="../research/OLDER_READ_CONTINUATION.md">See all five sources, uncertainty, and budget comparisons</a>.</figcaption></figure>
     </section>
+    <section id="adaptive-older-reads" aria-labelledby="adaptive-older-reads-title">
+      <h2 id="adaptive-older-reads-title">Should every target get the same read budget?</h2>
+      <p>At the same read count, giving every target two keys beats the rule that uses entropy and margin to choose between zero and four on all five held source point estimates. A hindsight policy can improve predictions by spending the same budget differently.</p>
+      <figure><img loading="lazy" src="adaptive-older-reads.png" alt="Entropy plus margin gives uncertain gains versus margin alone and lower mean predictive quality than fixed two keys on all five sources."><figcaption><a href="../research/ADAPTIVE_OLDER_READS.md">Read the controls, uncertainty, and scope of the hindsight comparison</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

@@ -2514,3 +2514,12 @@ linear arm costs **0.02476–0.03005 bits per byte** on four panels
 and improves loss on books. The separately trained recent-only
 arm has lower loss point estimates than the linear arm on all
 five panels. [Held results, uncertainty, and learning geometry](OLDER_READ_CONTINUATION.md)
+
+### Entropy-based allocation at fixed read spend
+
+A calibrated last-layer zero/four policy driven by entropy and the
+ranking margin gives higher mean held loss than fixed two on each
+of five sources and both three-seed reader families. A hindsight
+policy improves on fixed two by **19.57–39.58 millinats per token**
+at the same count, with all simultaneous intervals above zero.
+[Matched budget, calibration, and held uncertainty](ADAPTIVE_OLDER_READS.md)
