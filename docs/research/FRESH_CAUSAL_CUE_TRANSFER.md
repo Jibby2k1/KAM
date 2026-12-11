@@ -20,3 +20,5 @@ On Python proposals, ties contribute +8.334 millinats per all targets and the br
 We used the official PEP metadata and the official UK Parliament archive. Python proposals were created in 2026 through December 10. Commons debates were selected by a fixed hash from the September 1 to December 10, 2026 inventory. Each retained window has an authentic contiguous older prefix and the same short decoder input for every arm. The overlap audit checked 17 earlier training, development and opened evaluation tapes with normalized byte spans and word shingles. The two existing reserved source panels stayed sealed. [Python PEP API](https://peps.python.org/api/) · [UK Parliament Hansard](https://hansard.parliament.uk/search/)
 
 HiPerGator CPU job 55229910 sealed both panels, and all three RTX 6000 scoring tasks in array 55230059 completed successfully. Raw text and document-level receipts remain in the private research workspace.
+
+A later causal replay finds that most of this gain comes from changing mass between evidence classes. Tied target membership identifies where improvement occurs in the source. [Allocation intervention](CUE_ALLOCATION_AND_CONTINUATION.md)

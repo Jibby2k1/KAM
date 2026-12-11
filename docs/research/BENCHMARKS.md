@@ -2929,3 +2929,7 @@ On the same **68,241 archived targets**, the Fisher basis gains **+0.182 [+0.108
 ## Frozen causal-cue transfer on independent text
 
 With the same decoder and coefficients, perplexity drops from **22.7719 to 22.5862** on **42,939 Python Enhancement Proposal tokens**, and from **19.8539 to 19.7571** on **58,331 House of Commons tokens**. Gains over counts are **+8.189 [7.318, 9.033]** and **+4.888 [4.443, 5.368]** millinats per target. The reader clears both other controls on both sources. Tied candidates supply the net gain. [Independent source scores and paired controls](FRESH_CAUSAL_CUE_TRANSFER.md)
+
+## Causal allocation and matched warm continuation
+
+Replaying class-mass changes alone recovers **7.588 of 8.189** millinats per target on reopened Python proposals and **4.515 of 4.888** on reopened Commons debates. Within-class changes recover **0.628** and **0.397** respectively. During matched warm continuation, fixed global cues gain **+6.195 [5.571, 6.836]** over trained counts at **68,241** archived targets. The learned tie-only reader does not pass all registered controls. [Allocation intervention, ordinary training and Lean proofs](CUE_ALLOCATION_AND_CONTINUATION.md)
