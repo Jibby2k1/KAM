@@ -2649,3 +2649,13 @@ direction into the existing rank-16 output span lowers gain by
 **0.230 [0.157, 0.306] nats per reference token**. All three input
 projections also lose to raw at matched KL.
 [Matched rank and movement controls, with Lean proof](QMSUM_PAIRED_GEOMETRY.md)
+
+### QMSum native-direction bypass
+
+With a shared **33-parameter** gate, preserving the frozen reader's
+native evidence direction improves reference loss by **0.537 [0.411,
+0.674] nats per token** over the rank-16 projected path on **15
+previously scored development groups**. The native path's aligned-over-sham
+gain is **0.323 [0.197, 0.457]**. Its advantage over the unmodified
+aligned reader is **−0.041 [−0.108, 0.015]**, and the joint advancement
+gate misses. [Matched gate, branch removal and direct-reader controls](QMSUM_NATIVE_DIRECTION_BYPASS.md)
