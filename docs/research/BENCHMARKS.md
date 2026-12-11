@@ -2980,6 +2980,10 @@ On 38,767 independent NSF targets over 29 dates, joint Adam lowers perplexity fr
 
 Across three archived checkpoints and 3,822 targets from 32 development hosts per checkpoint, two-view Fisher reduces memory-off KL by 29–39% relative to active-only Fisher at matched fitting active KL. Active log-loss gains improve by 0.189–0.358 millinats per target relative to that control. Memory-off gains are 0.007–0.098 millinats smaller in all three seeds. The one-step commissioning gate fails. [Full paired controls and geometry](TWO_VIEW_FISHER_REPLAY.md)
 
+## Conditional retention on independent Richmond Fed prose
+
+Across 35,666 targets from 26 publication dates and three matched training seeds, conditional KL improves over ordinary training by **2.060 [1.484, 2.636]** millinats per target with memory on and **5.677 [4.571, 6.839]** with memory off. Perplexity moves from **26.5499 to 26.4952** and **38.7645 to 38.5451** respectively. The held gate passes. The standalone gain is concentrated on targets present in copy support. The standalone decoder loses **3.641** millinats per target on copy misses while the combined prediction improves by **2.297**. Full KL also improves both aggregate modes and membership-only KL worsens memory-on loss. [Matched controls, learning curves and Lean derivation](CONDITIONAL_RETENTION.md)
+
 ## Uniform native credit on independent EIA prose
 
 On **34,410 targets across 40 publication dates**, the frozen uniform-credit continuation gains **4.941 [4.264, 5.612]** millinats per target with memory bypassed. With memory active it loses **2.300 [1.828, 2.775]** millinats per target, outside the 0.500 noninferiority margin in all three seeds. Memory-assisted perplexity is **22.318 ordinary and 22.369 uniform**. Independent CPU and HiPerGator GPU replays returned the same decisions and agree to the reported precision. [Held transfer, matched controls and strata](NATIVE_CREDIT_TRAINING.md#independent-eia-result)
