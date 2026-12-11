@@ -2979,3 +2979,7 @@ On 38,767 independent NSF targets over 29 dates, joint Adam lowers perplexity fr
 ## Two-view Fisher at matched predictive movement
 
 Across three archived checkpoints and 3,822 targets from 32 development hosts per checkpoint, two-view Fisher reduces memory-off KL by 29–39% relative to active-only Fisher at matched fitting active KL. Active log-loss gains improve by 0.189–0.358 millinats per target relative to that control. Memory-off gains are 0.007–0.098 millinats smaller in all three seeds. The one-step commissioning gate fails. [Full paired controls and geometry](TWO_VIEW_FISHER_REPLAY.md)
+
+## Uniform native credit on independent EIA prose
+
+On **34,410 targets across 40 publication dates**, the frozen uniform-credit continuation gains **4.941 [4.264, 5.612]** millinats per target with memory bypassed. With memory active it loses **2.300 [1.828, 2.775]** millinats per target, outside the 0.500 noninferiority margin in all three seeds. Memory-assisted perplexity is **22.318 ordinary and 22.369 uniform**. These results use the CPU replay of checkpoints trained on HiPerGator GPUs. [Held transfer, matched controls and strata](NATIVE_CREDIT_TRAINING.md#independent-eia-result)

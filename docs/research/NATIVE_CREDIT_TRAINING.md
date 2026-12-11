@@ -19,3 +19,23 @@ Values are millinats per target on 220,621 next-token targets per seed. The nati
 Uniform credit improves standalone prediction in all three seeds, with each active change within a half millinat of ordinary continuation. The development screen uses an existing archive. It leaves independent transfer open. All training, exposure checks and fixed-stratum evaluation completed in non-Bala RTX jobs 55238873 and 55238882.
 
 [Per-seed contrasts, paired intervals and run receipts](NATIVE_CREDIT_TRAINING_RESULTS.json)
+
+## Independent EIA result
+
+Uniform credit's standalone benefit transfers to independent EIA prose. Its memory-assisted predictor loses ground in all three seeds, which fails the frozen transfer rule. Active perplexity is 22.318 for ordinary continuation and 22.369 with uniform credit.
+
+| EIA scope | Targets per seed | Memory-assisted gain | Standalone gain |
+|---|---:|---:|---:|
+| All | 34,410 | −2.300 [−2.775, −1.828] | +4.941 [4.264, 5.612] |
+| Copy hits | 25,865 | −3.180 [−3.620, −2.760] | +11.315 [10.472, 12.150] |
+| Copy misses | 8,545 | +0.362 [−0.493, 1.200] | −14.351 [−15.262, −13.429] |
+
+Values are millinats per target for uniform credit relative to ordinary continuation. The paired bootstrap resamples the 40 publication dates and keeps all three seeds and policies together within a date. The frozen rule requires a native gain of at least +0.500, a positive native gain in all three seeds, and a positive lower endpoint. It also requires every active seed gain and the active lower endpoint to be at least −0.500. Only the native criterion passes.
+
+The frozen panel contains 276 windows from 40 articles. All 30 archive roles reproduce their historical identities. The original score code ran on CPU with the device as its sole change. The checkpoints were trained on HiPerGator GPUs and the locked GPU scoring array 55239784 is queued.
+
+Most of the active regression is in choosing the right token within its support class. The total conditional component contributes −2.114 of the −2.300 active change. The remaining −0.186 comes from assigning probability to the support class itself. The split follows the model's exact log-loss identity and preserves the observed direction in each seed.
+
+![Uniform credit improves memory-off loss on archived development and independent EIA. The active loss on EIA comes from the copy-hit stratum.](../demo/eia-native-credit-transfer.png)
+
+[Paired results and targeted controls](NATIVE_CREDIT_EIA_RESULTS.json) · [Source qualification and panel hash](NATIVE_CREDIT_EIA_SEAL.json)
