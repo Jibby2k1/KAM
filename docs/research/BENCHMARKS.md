@@ -2523,3 +2523,12 @@ of five sources and both three-seed reader families. A hindsight
 policy improves on fixed two by **19.57–39.58 millinats per token**
 at the same count, with all simultaneous intervals above zero.
 [Matched budget, calibration, and held uncertainty](ADAPTIVE_OLDER_READS.md)
+
+### Single-read transfers around fixed two keys
+
+On 64 separate calibration hosts, the equal-budget score-only
+allocator gains **0.010** and **0.037 millinats per token** in
+linear and signed readers, with paired intervals including
+zero. Hindsight gains **6.936** and **6.950** at the same read count.
+The fitted rule misses the gate for an external evaluation.
+[Allocation argument, results, and Lean checks](MARGINAL_READ_TRANSFERS.md)
