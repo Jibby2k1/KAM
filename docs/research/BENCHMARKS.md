@@ -3128,3 +3128,7 @@ On 41 QASPER-disjoint SciTabAlign papers, balanced accuracy is 50% with and with
 ### Held causal subspace transfer
 
 On 32 SQUALL articles unused for patch fitting, across three frozen paired endpoints, a block-16 rank-four donor projection recovers 95.6–96.2% of the mean full-state transfer across both modes and orientations. It uses 53–56% of squared donor norm, and one fitted direction recovers 97.1–98.2% descriptively. A same-dose permutation moves the score by 0.21–0.28 logits, versus 4.53–4.88 for rank four. The donor comes from the alternate input. This is a causal representation result. [Intervals, controls and proof](SQUALL_SUBSPACE_TRANSFER.md)
+
+### Linked next-token loss on SciGen development
+
+On 48 native-description papers with 119 exact linked tokens per seed, masking the value-bearing cell raises next-token loss over an equal-dose sham by 2.270 [1.898, 2.664] nats/token under protected and 2.360 [2.001, 2.742] under Flash. Paired effects on other description tokens are near zero. Both frozen modes pass. The authored test remains sealed. [Source audit, next-token comparison and controls](SCIGEN_LINKED_CONTINUATION.md)

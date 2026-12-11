@@ -743,6 +743,17 @@
         <img loading="lazy" src="squall-subspace-recovery.png" width="2065" height="1256" alt="A single fitted direction and rank four both recover nearly the whole answer effect. The orthogonal remainder, unembedding direction and permuted delta have little effect.">
         <figcaption>The alternate table supplies the donor state. The result isolates a direction inside the frozen reader. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SQUALL_SUBSPACE_TRANSFER.md">Held interventions, uncertainty and Lean derivation</a></figcaption>
       </figure>
+      <h4 id="scigen-linked-continuation">Predict the value in an original scientific description</h4>
+      <p>On 48 SciGen development papers, hold the words of the description fixed and ask how much probability the reader gives the next value. Covering its cell makes the value harder to predict in both attention modes. Covering an equal number of tokens in an unrelated cell has much less effect.</p>
+      <table>
+        <caption>Added loss from masking the linked cell instead of the unrelated cell, nats per token</caption>
+        <thead><tr><th scope="col">Description tokens</th><th scope="col">Protected</th><th scope="col">Flash</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">119 linked tokens per seed</th><td>+2.27</td><td>+2.36</td></tr>
+          <tr><th scope="row">Other tokens</th><td>+0.004</td><td>+0.003</td></tr>
+        </tbody>
+      </table>
+      <p>The frozen reader's response concentrates on exact numeric mentions. The authored test papers remain sealed. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SCIGEN_LINKED_CONTINUATION.md">Linked-span controls and paper-level intervals</a></p>
       <p>On 41 independent scientific-table papers, this frozen classifier reaches 50% balanced accuracy with or without the table. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SCITAB_EVIDENCE_MASK.md">Scientific-table experiment and transfer limit</a></p>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
