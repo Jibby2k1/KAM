@@ -148,3 +148,5 @@ exactly. Jobs 55179913 and 55180212 render the figures. Lean
 treated as errors and only standard axioms.
 
 [Exact selection and exhaustive-value fixture](../../scripts/replay_inputs/kv_content_keys/fixture_value.py)
+
+[Learned low-rank routing and independent NASA transfer](KV_ROUTING_RANK.md)

@@ -2441,3 +2441,15 @@ four preserves 87–90% of the full gain. Fixing a set of four for
 the window preserves 22–45%. Greedy value reconstruction improves
 local geometry while ordinary-loss differences remain unresolved.
 [Exact views, union sizes, and Lean proof](KV_CONTENT_KEYS.md)
+
+### Learned low-rank contextual routing
+
+A covariance-weighted rank-16 projection of native query and key
+scores retains 78.0% of native top-four identities and 94.7% of
+their normalized attention mass on disjoint calibration hosts.
+The protected four-key reader improves next-token loss over
+first-key-only and matched random on four held panels and separate
+NASA technical-audit text. The stricter 2 millinat loss margin
+versus full-rank four fails on NZ, UK, and NASA. On the original
+four panels, matched rank-16 PCA differences remain unresolved.
+[Rank calibration, held prediction, and independent transfer](KV_ROUTING_RANK.md)

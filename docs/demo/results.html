@@ -344,6 +344,11 @@
       <figure><img loading="lazy" src="kv-context-content-keys.png" alt="Contextual key selection preserves prediction gains across four sources while random and raw embedding choices fall behind."><figcaption>The first positional key is always present. The budget counts additional old content keys. <a href="../research/KV_CONTENT_KEYS.md">Read the held comparisons and Lean proofs</a></figcaption></figure>
       <figure><img loading="lazy" src="kv-context-content-geometry.png" alt="The union of headwise keys is large across a window, and a shared query-dependent shortlist preserves more gains than a fixed shortlist."></figure>
     </section>
+    <section id="kv-context-routing-rank" aria-labelledby="kv-context-routing-rank-title">
+      <h2 id="kv-context-routing-rank-title">How many coordinates do we need to choose a key?</h2>
+      <p>A fitted 16-coordinate score recovers 78% of native top-four identities and 95% of their attention mass on calibration. It improves held prediction over first-key-only and a matched random basis. The strict loss margin versus native ranking fails on New Zealand, UK, and NASA reports.</p>
+      <figure><img loading="lazy" src="kv-context-routing-rank.png" alt="Projected rankings improve with more coordinates. Rank sixteen has small held prediction losses compared with native selection."><figcaption>The dashed line marks the prespecified maximum acceptable loss. <a href="../research/KV_ROUTING_RANK.md">Read the fitted ranking and held transfer results</a></figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
