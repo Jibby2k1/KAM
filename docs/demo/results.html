@@ -657,6 +657,10 @@
         <figcaption>The top panel tests which state changes the answer. The lower panels measure how the states move when the fact changes. <a href="media/wikisql-residual-patch.pdf">Download the figure</a></figcaption>
       </figure>
 
+      <h3 id="decoder-gradient-geometry">Why can a copy hit make the next copy miss harder?</h3>
+      <p>The receiver leaves the decoder’s current probabilities alone on misses. During training, hit gradients change the shared decoder. We predicted later miss loss by measuring how much the optimizer’s update moved in the uphill direction for the miss examples.</p>
+      <figure><img loading="lazy" src="decoder-gradient-interference.png" alt="Observed loss changes align with the predicted direction. A guard projection only partly lowers miss loss. The separated head gains about half a millinat over its frozen counterpart."><figcaption>The three panels show the one-step prediction, the 32-step guard experiment and five-parameter head learning over 128 steps.</figcaption></figure>
+      <p>Updating the decoder with ordinary loss and the head with conserving loss kept the decoder’s entire trajectory identical to native-only training. On 1,972 previously seen monitor tokens per seed, the head gained about half a millinat per token over its frozen counterpart. One seed met the registered threshold. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_GRADIENT_GEOMETRY.md">Derivation, measurements and Lean proofs</a></p>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
       <figure>

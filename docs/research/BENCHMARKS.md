@@ -3060,3 +3060,13 @@ On **220,621 archived development targets per seed**, metadata improves memory-o
 ## Scaled SiLU with a frozen decoder
 
 The fit-selected 10× SiLU scale changes the weighted local copy-allocation directions by **9.9–10.4%** relative to dot. The matched three-seed, 512-update reader comparison on **220,621 archived targets per seed** scores active perplexity **28.33375 dot**, **28.33377 unscaled SiLU** and **28.33395 scaled SiLU**. Scaled SiLU misses the advancement gate against both controls. [Allocator derivation and paired results](COPY_ALLOCATOR_TANGENT.md#matched-512-update-prediction-test)
+
+### Training with the conserving reader
+
+| Opened FineWeb-Edu diagnostic | Paired result | Advancement |
+| --- | --- | --- |
+| One-step copy-miss sensitivity | Correct sign on 12/12 checkpoint probes. Quarter-step errors of 0.001–0.005 millinats versus 0.659–0.756 for a matched sign-randomized predictor. | Mechanism criterion passed in all three seeds. |
+| Guard projection, 32 steps | Reduces native miss cost by 4.9–7.4 millinats against conserving training, leaving 80.8–88.4 millinats above native-only. | Miss cost exceeds the 10-millinat limit. |
+| Separated gradients, 128 steps | Exact native parameter and optimizer-state parity. Gain over a frozen head of 0.475, 0.554 and 0.494 millinats. | One of three seeds meets the 0.5-millinat gate. |
+
+The monitor has 1,972 targets including 599 copy misses per seed. The 128-step arms see 124,154 matched training targets per seed. [Report and paired decisions](DECODER_GRADIENT_GEOMETRY.md)
