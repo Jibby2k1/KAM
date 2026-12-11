@@ -2,6 +2,8 @@
 
 A retriever must observe evidence that identifies an address, assign that address a higher score than its rivals, and make the selected value usable by a reader. Each of these steps has a different ceiling. The purpose of this program is to measure those ceilings and determine which can move with training.
 
+[Research tree](RESEARCH_TREE.md) · [When information points the wrong way](BALANCED_CHANNEL.md) · [Predictive Fisher and the choice of coordinates](ONLINE_FISHER.md)
+
 ## 1. What can the retriever observe?
 
 Let O be the complete inference-visible observation. It includes the query features, the candidate features and any visible ordering, metadata or state. Let Y be the required address. Every deterministic selector sharing the same O returns the same address. On a finite population, choosing the most frequent valid target within an observation class maximizes exact address accuracy. The class contributes its probability mass times its largest conditional target probability. Randomizing the address cannot improve this maximum.

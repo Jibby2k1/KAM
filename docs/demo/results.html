@@ -66,6 +66,16 @@
       <p class="lead">KAM gives attention a different way to decide how much to read from each piece of context. We can prove that this changes what a head is capable of passing to the next layer. On benchmarks, the effect depends on the task.</p>
     </header>
 
+    <section id="research-tree" aria-labelledby="tree-title">
+      <h2 id="tree-title">When does memory improve a prediction?</h2>
+      <p>Start with the four branches below. Can a head represent the right distinction? Does evidence change its answer? Does training improve its next prediction? Can it keep track when facts change?</p>
+      <figure>
+        <a href="research-tree.png"><img width="2175" height="1308" src="research-tree.png" alt="A product gets all four fixed-key rankings. Edited basketball evidence carries much more information than a sham. Full and diagonal Fisher remain close. The simulated trust advantage changes on real GDP revisions."></a>
+        <figcaption>The sports ranges span two attention settings and two column orders. The learning interval resamples whole web hosts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESEARCH_TREE.md">Follow each finding to its controls</a></figcaption>
+      </figure>
+      <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#tradeoffs">See the pros and cons</a></p>
+    </section>
+
     <section id="tradeoffs" aria-labelledby="tradeoffs-title">
       <h2 id="tradeoffs-title">Pros and cons</h2>
       <div class="result-tradeoffs">
@@ -775,6 +785,23 @@
         <img src="sportsett-temporal-swap.png" width="1800" height="720" loading="lazy" alt="The frozen readers favor the current number in both column orders, and the target swap changes the log odds more than a sham.">
         <figcaption>A wrong-row swap can change confidence. Matching that edit controls for collateral changes from editing the table. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SPORTSETT_TEMPORAL_EVIDENCE.md">Temporal controls and paired estimates</a></figcaption>
       </figure>
+      <h4 id="balanced-channel">Can an informative answer be wrong?</h4>
+      <p>Ask for the earlier estimate of payroll growth, then ask for the revision. A reader can distinguish those questions even if someone has exchanged the two numbers. On 14 historical releases, both readers followed the requested column in either order. The film shows how the same scores can reward following the edited table and penalize departing from the true record.</p>
+      <figure>
+        <video width="1280" height="720" controls playsinline preload="none" poster="media/evidence-direction.png" aria-label="Two answer probabilities reverse. Mutual information returns to the same value while log gain changes sign. The final example compares two scoring keys for payroll revisions.">
+          <source src="media/evidence-direction.mp4" type="video/mp4">
+          <a href="media/evidence-direction.mp4">Watch the silent, captioned film</a>
+        </video>
+        <figcaption>32 seconds, with explanations on screen. The film uses bits. <a href="balanced-channel.html">Drag the two probabilities in the interactive derivation</a> or <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BALANCED_CHANNEL.md">read the example, proof and intervals</a>.</figcaption>
+      </figure>
+      <p>Where does a number switch live? We copied just part of a changed internal state from one run into another, then measured how much the answer moved. At block 24, using the direction for the two competing numbers recovered 38–44% of the effect of copying the whole state. The direction shared across games recovered about 2–5%. The number-specific direction fell short of our 50% target.</p>
+      <figure><img src="number-direction.png" width="1800" height="810" loading="lazy" alt="Layer profiles and block 24 interventions. A number-specific direction carries part of the switch. A shared direction and unrelated pair carry very little.">
+      <figcaption>24 evaluation games share no current or prior source games with the 24 used for fitting. The near-complete recovery at block 32 follows from the output formula. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BALANCED_CHANNEL.md#where-in-the-model-does-the-preference-change">Why the middle layer is more informative</a></figcaption></figure>
+      <h4 id="fisher-coordinates">What if we change the coordinates used for learning?</h4>
+      <p>The reader has six numbers to learn from, including frequency and distance. We mixed these six features by a rotation that keeps all the information. A full Fisher update can use relationships between features. A diagonal update treats each coordinate separately. Rotating the features can therefore change the direction it chooses.</p>
+      <figure><img src="fisher-basis.png" width="1890" height="855" loading="lazy" alt="On web text, rotating the coordinates reduced the performance of the diagonal rule on average. The full update kept the same direction.">
+      <figcaption>Full Fisher leads the average of eight rotations. Its advantage over the original diagonal remains unresolved. <a href="fisher-coordinates.html">Rotate the axes yourself</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ONLINE_FISHER.md">Worked calculations and checkpoint scores</a></figcaption></figure>
+      <p>Why did the lead over Adam shrink? At step 128, full Fisher moved scores toward observed tokens more strongly. Most of the advantage disappeared once we accounted for how much probability the reader had to take from other candidates. The remaining gain was about 1.5 thousandths of a nat per token on a previously studied web panel. All arms shared the same decoder training path.</p>
       <h4 id="sportsett-native-odds">Evidence helps most when the model has left room for it</h4>
       <p>On opened 2017 games, the native-aware copy rule improves triggered-window loss under both readers. The native-only and shuffled-feature controls stay at zero. Across entire recaps, the gains are 0.000051 and 0.000017 nats per token.</p>
       <figure>

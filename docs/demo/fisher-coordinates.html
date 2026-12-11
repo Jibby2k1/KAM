@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rotate the coordinates of a three-outcome model. Compare full and diagonal Fisher directions with sliders for angle, damping and matched Euclidean length.">
+<title>Can the axes change the learning step? · KAM</title>
+<style>
+:root {
+  color-scheme:light; --page:#fff; --panel:#f5f7fa; --ink:#222832; --muted:#505a69;
+  --line:#d7dde6; --link:#285c9e; --note:#eef5fd; --good:#086556; --bad:#a23a21;
+  font:16px/1.6 system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark) {
+  :root {color-scheme:dark; --page:#14181e; --panel:#1e242d; --ink:#f0f2f6; --muted:#b4bfce;
+    --line:#414b58; --link:#9ec6fc; --note:#202f44; --good:#8ae4ce; --bad:#ffb596}
+}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:var(--page)}
+main {max-width:64rem; margin:auto; padding:clamp(.85rem,3vw,2.5rem)}
+nav,footer {display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.3rem; font-size:.91rem}
+nav {border-bottom:1px solid var(--line); padding-bottom:.9rem; justify-content:space-between}
+nav strong {font-size:1rem}
+a {color:var(--link); text-underline-offset:.16em}
+:focus-visible {outline:3px solid var(--link); outline-offset:4px}
+h1,h2,h3 {font-weight:650; line-height:1.18}
+h1 {font-size:clamp(2rem,4.5vw,3.15rem); letter-spacing:-.035em; margin:1.2rem 0 .6rem}
+h2 {font-size:clamp(1.5rem,3vw,2.05rem); letter-spacing:-.025em; margin:0 0 .85rem}
+h3 {font-size:1.08rem; margin:0}
+p {margin:.55rem 0 .85rem; max-width:78ch}
+.lead {font-size:1.1rem; color:var(--muted); max-width:75ch}
+section,footer {border-top:1px solid var(--line); margin-top:2rem; padding-top:1.5rem}
+button {font:inherit; cursor:pointer; padding:.45rem .8rem; background:var(--page); color:var(--ink);
+  border:1px solid var(--line); border-radius:.35rem; min-height:2.65rem}
+button:hover {border-color:var(--link)}
+#witness {background:#285c9e; color:white; border-color:#285c9e; font-weight:600}
+#witness:hover {background:#17477e}
+output,table,.readout,.legend {font-variant-numeric:tabular-nums}
+.lab {background:var(--panel); border:1px solid var(--line); margin:1.3rem 0 0; border-radius:.45rem;
+  padding:clamp(.75rem,2vw,1.15rem); font-size:.92rem}
+.controls,.charts {display:grid; gap:1rem}
+.controls {grid-template-columns:1fr 1fr auto; align-items:center}
+.control {display:grid; grid-template-columns:1fr auto; font-weight:560; gap:.2rem .5rem}
+output {font-weight:680; color:var(--link)}
+input[type=range] {display:block; grid-column:1/-1; width:100%; margin:0; height:1.8rem; accent-color:var(--link)}
+.help {color:var(--muted); font-size:.86rem; margin:.4rem 0 .85rem; max-width:none}
+.charts {grid-template-columns:repeat(2,minmax(0,1fr))}
+figure {background:var(--page); border:1px solid var(--line); border-radius:.35rem; margin:0;
+  padding:clamp(.65rem,1.6vw,1rem); min-width:0}
+.readout {display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;
+  gap:.2rem .5rem; font-size:.86rem; margin:.3rem 0 .85rem; color:var(--muted)}
+.readout b {color:var(--ink); font-size:1.17rem; font-weight:680}
+figcaption {color:var(--muted); margin-top:.55rem; font-size:.87rem}
+.note {padding:.7rem .9rem; background:var(--note); border-left:4px solid var(--link);
+  border-radius:.15rem; margin:.95rem 0 .7rem; max-width:none}
+.actions {display:flex; flex-wrap:wrap; gap:.45rem; align-items:center}
+.actions span {font-weight:600; margin-right:.25rem}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+table {width:100%; border-collapse:collapse; font-size:.91rem; margin:1rem 0}
+th,td {padding:.45rem .25rem; border-bottom:1px solid var(--line); text-align:right}
+th:first-child,td:first-child {text-align:left}
+caption {text-align:left; font-size:.86rem; color:var(--muted); margin:.35rem 0}
+.equation {font:1.1rem/1.6 Georgia,serif; text-align:center; background:var(--panel); border:1px solid var(--line);
+  padding:.7rem .5rem; margin:1rem 0}
+.equation span {display:inline-block}
+@media(max-width:48rem) {
+  .controls {grid-template-columns:1fr 1fr; gap:.45rem .9rem}
+  #witness {grid-column:1/-1}
+}
+@media(max-width:42rem) {
+  .charts {grid-template-columns:1fr}
+  table {font-size:.83rem}
+}
+@media(max-width:31rem) {
+  .controls {grid-template-columns:1fr}
+  table {font-size:.8rem}
+  th,td {padding:.35rem .14rem}
+}
+canvas {display:block; width:100%; height:auto; background:#0e1e32; border-radius:.3rem; touch-action:pan-y}
+#sweep {cursor:crosshair}
+.actions {gap:.35rem .55rem}
+.match {cursor:pointer; display:flex; gap:.5rem; align-items:center; font-weight:600; min-height:2.6rem}
+.match input {width:1.12rem; height:1.12rem; margin:0; accent-color:var(--link)}
+.controls {margin-bottom:.35rem}
+.help {margin:.8rem 0}
+.legend {display:flex; flex-wrap:wrap; gap:.4rem 1.3rem; margin:.95rem 0 .55rem; font-size:.86rem}
+.legend span {display:inline-flex; gap:.45rem; align-items:center}
+.legend i {width:1.75rem; height:0; border-top:3px solid var(--good)}
+.legend .diag {border-top:3px dashed var(--bad)}
+.legend .basis {border-top:2px dotted var(--muted)}
+#lab table {margin:.85rem 0 .65rem}
+#lab td, #lab th {white-space:nowrap}
+#lab td {min-width:4.5em}
+#lab .note {margin-bottom:0}
+#lab output {min-width:4ch; text-align:right}
+.formula {font-family:Georgia,serif; font-size:1.07em}
+#lab p {max-width:none}
+.mathline {display:flex; align-items:center; justify-content:center; gap:.35rem; flex-wrap:wrap}
+.matrix {display:inline-grid; grid-template-columns:auto auto; gap:0 .7rem; border-left:1.5px solid;
+  border-right:1.5px solid; border-radius:.2rem; padding:0 .5rem; line-height:1.3; margin:.25rem}
+@media(max-width:31rem) {
+  .match {width:100%}
+  .legend {gap:.25rem .9rem}
+  .legend i {width:1.2rem}
+  #lab table {font-size:.75rem}
+  #lab td {min-width:unset}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Course"><strong>Kernel Adaptive Memory</strong><a href="results.html#fisher-coordinates">← Back to KAM results</a></nav>
+<header>
+  <h1>Can the axes change the learning step?</h1>
+  <p class="lead">Keep the model, data and loss fixed. Describe the same two parameters using a different pair of axes. The full Fisher update points the same way after we rotate back. Keeping only the diagonal can turn the update, even when we give it exactly the same length.</p>
+</header>
+<section class="lab" id="lab" aria-label="Rotate the parameter coordinates" hidden>
+  <div class="controls">
+    <div class="control"><label for="angle">Rotation <var>θ</var></label><output id="angleValue" for="angle">53.13°</output>
+      <input type="range" id="angle" min="0" max="90" step=".01" value="53.13"></div>
+    <div class="control"><label for="damping">Damping <var>γ</var></label><output id="dampingValue" for="damping">0.00</output>
+      <input type="range" id="damping" min="0" max="5" step=".01" value="0"></div>
+    <button type="button" id="witness">Exact example · 53.13°</button>
+  </div>
+  <div class="actions">
+    <button type="button" data-angle="0">Original axes</button>
+    <button type="button" data-angle="22.5">22.5°</button>
+    <button type="button" data-angle="45">45°</button>
+    <label class="match"><input type="checkbox" id="match" checked>Match Euclidean step lengths</label>
+  </div>
+  <p class="help">Try 0°, then 45°, then the exact example. Damping adds the same amount to both diagonal entries. Turn length matching on and off while watching the angle.</p>
+  <div class="legend" aria-label="Plot legend">
+    <span><i></i>Full Fisher</span><span><i class="diag"></i>Diagonal Fisher</span><span><i class="basis"></i>Rotating axes</span>
+  </div>
+  <div class="charts">
+    <figure>
+      <h3>Local cost of a step</h3>
+      <div class="readout"><b id="coupling"></b><span>Off-diagonal entry</span></div>
+      <canvas id="ellipses" width="880" height="764" role="img" aria-label="The full Fisher ellipse stays fixed as the axes turn. The diagonal approximation changes shape.">Dotted axes rotate. The solid ellipse keeps the same shape and orientation.</canvas>
+      <figcaption>Each ellipse marks steps of equal cost under one damped matrix. The solid ellipse stays fixed as the axes rotate. The dashed ellipse drops the interaction between the two coordinates.</figcaption>
+    </figure>
+    <figure>
+      <h3>Where the update points</h3>
+      <div class="readout"><b id="turn"></b><span>Signed angle from full</span></div>
+      <canvas id="sweep" width="880" height="764" role="img" aria-label="Both directions are shown after mapping back to the original coordinates. The angle between them varies with the rotation.">The signed angle is zero at 0, 45 and 90 degrees and changes sign in between.</canvas>
+      <figcaption>Both arrows use the original axes, with one full step as the unit of length. The curve shows the angle at every rotation for this damping. Drag across the curve to explore.</figcaption>
+    </figure>
+  </div>
+  <table>
+    <caption>Directions in the original coordinates. The arrows use the positive solve (F + γI)d = g. For loss minimization we subtract the chosen step.</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Length</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Full</th><td id="fx"></td><td>0.0000</td><td id="fn"></td></tr>
+      <tr><th scope="row">Diagonal</th><td id="dx"></td><td id="dy"></td><td id="dn"></td></tr>
+      <tr><th scope="row">Shown diagonal</th><td id="vx"></td><td id="vy"></td><td id="vn"></td></tr>
+    </tbody>
+  </table>
+  <p class="note" id="diagnosis"></p>
+  <p class="sr" role="status" aria-atomic="true" id="announce"></p>
+</section>
+<noscript><p class="note">The worked example below gives the directions before and after length matching. Enable JavaScript to rotate the axes and adjust damping.</p></noscript>
+<section>
+  <h2>A model with three possible outcomes</h2>
+  <p>The <strong>score</strong> of an outcome is the gradient of its log probability. Start at a point where the three outcomes have the following probabilities and scores.</p>
+  <table>
+    <thead><tr><th scope="col">Outcome</th><th scope="col">Probability</th><th scope="col">Score vector</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A</th><td>¼</td><td>(1, 2)</td></tr>
+      <tr><th scope="row">B</th><td>¼</td><td>(1, −2)</td></tr>
+      <tr><th scope="row">C</th><td>½</td><td>(−1, 0)</td></tr>
+    </tbody>
+  </table>
+  <p>These scores average to zero. To construct this model, start with the log of each probability, add the dot product of its score vector with the parameter vector, then apply softmax. At zero parameters the scores above are exact.</p>
+  <p>The Fisher matrix averages the outer products of these scores. The squared first coordinate is always 1. The squared second coordinate averages to 2. The cross terms cancel. If we observe C, its negative log probability has gradient <var>g</var> = (1, 0).</p>
+  <div class="equation mathline">
+    <span>F = Σᵢ pᵢ sᵢ sᵢᵀ =</span>
+    <span class="matrix" role="img" aria-label="2 by 2 matrix with rows 1, 0 and 0, 2"><span>1</span><span>0</span><span>0</span><span>2</span></span>
+    <span>and d = (1 / (1 + γ), 0).</span>
+  </div>
+  <p>For small parameter changes, half the quadratic form <span class="formula">dᵀFd</span> approximates the KL divergence from the original predictions to the changed ones. Damping adds a length penalty. The drawing shows the level <span class="formula">dᵀ(F + γI)d = 1</span> and the corresponding diagonal approximation. These are local quadratic costs.</p>
+</section>
+<section>
+  <h2>Why the full direction survives a rotation</h2>
+  <p>Write the same parameters as <span class="formula">w = Uz</span>, where the columns of <var>U</var> are orthogonal unit vectors. In the new coordinates, the gradient becomes <span class="formula">Uᵀg</span> and the Fisher matrix becomes <span class="formula">UᵀFU</span>. Multiply the original equation on the left by <span class="formula">Uᵀ</span> and insert the identity <span class="formula">UUᵀ</span>.</p>
+  <div class="equation"><span>(UᵀFU + γI)(Uᵀd)</span> <span>= Uᵀ(F + γI)d = Uᵀg.</span></div>
+  <p>The transformed solution is <span class="formula">Uᵀd</span>. Mapping it back gives <span class="formula">UUᵀd = d</span>. This argument covers any orthogonal rotation or reflection. With nonnegative Fisher weights and positive damping, two exact solutions must agree. In this example the matrix stays invertible even at zero damping.</p>
+</section>
+<section>
+  <h2>What drops out of a diagonal update?</h2>
+  <p>Choose a rotation with cosine 3/5 and sine 4/5, about 53.13°. The exact preset uses these fractions. In the rotated coordinates the off-diagonal entries are both 12/25.</p>
+  <div class="equation mathline">
+    <span>U = ⅕</span><span class="matrix" role="img" aria-label="matrix with rows 3, negative 4 and 4, 3"><span>3</span><span>−4</span><span>4</span><span>3</span></span>
+    <span>and UᵀFU = (1/25)</span><span class="matrix" role="img" aria-label="matrix with rows 41, 12 and 12, 34"><span>41</span><span>12</span><span>12</span><span>34</span></span>
+  </div>
+  <p>Drop both cross terms. Divide the rotated gradient (3/5, −4/5) by the two remaining diagonal entries after adding <var>γ</var>. Rotate the result back. The second component of that diagonal step is</p>
+  <div class="equation"><span>v₂ = −84 / [(25γ + 41)(25γ + 34)].</span></div>
+  <p>For every finite <var>γ</var> ≥ 0, this component is strictly negative. The full step has second component zero. A positive multiplier changes the length of <var>v</var> while preserving the sign of its second component.</p>
+  <p>At zero damping the full step is (1, 0). The diagonal step is approximately (0.6901, −0.0603). Rescale it to length one and it becomes (0.9962, −0.0870). The angle stays at −4.99°.</p>
+  <p class="note"><strong>Why this matters for KAM.</strong> Rotation changes the description of the same learning problem. This example isolates how a choice of optimizer can change the update. Whether the change improves prediction requires a separate comparison on data. Equal Euclidean lengths need not produce equal changes in model probabilities.</p>
+</section>
+<footer><a href="results.html#fisher-coordinates">Return to KAM results</a><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FisherCoordinates.lean">Lean proof</a><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/ONLINE_FISHER.md">KAM optimizer experiment</a></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const byId=id=>document.getElementById(id);
+  const put=(id,value)=>{byId(id).textContent=value;};
+  const rotation=byId('angle'), damping=byId('damping'), match=byId('match');
+  const rad=Math.PI/180;
+  const full='#65e8c2', diagonal='#ffad8b', white='#f5f7fa';
+  const grid='#324d67', muted='#bad0e4', basis='#bbceff';
+  // Coordinates use a fixed 440 × 382 drawing area at twice display resolution.
+  const ctx=id=>{const c=byId(id).getContext('2d'); c.scale(2,2);return c;};
+  const left=ctx('ellipses'), right=ctx('sweep');
+  function line(c,x,y,u,v,color,width=1,dash=[]){
+    c.beginPath(); c.moveTo(x,y); c.lineTo(u,v);
+    c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  function text(c,x,y,label,color=white,align='center',size=15) {
+    c.textAlign=align;c.textBaseline='middle';
+    c.font='550 '+Math.max(size,17)+'px system-ui, sans-serif';c.fillStyle=color;c.fillText(label,x,y);
+  }
+  function dot(c,x,y,r,color){
+    c.beginPath(); c.arc(x,y,r,0,2*Math.PI); c.fillStyle=color;c.fill();
+  }
+  function arrow(c,x,y,u,v,color,width=3,dash=[],head=12){
+    const phi=Math.atan2(v-y,u-x), a=Math.cos(phi), b=Math.sin(phi);
+    const s=u-a*head, t=v-b*head;
+    line(c,x,y,s+a*2,t+b*2,color,width,dash);
+    c.beginPath(); c.moveTo(u,v); c.lineTo(s-b*head*.5,t+a*head*.5);
+    c.lineTo(s+b*head*.5,t-a*head*.5); c.closePath();c.fillStyle=color;c.fill();
+  }
+  function calc(deg,gamma,normalize=false){
+    const exact=deg===53.13;
+    const c=exact?3/5:deg===90?0:Math.cos(deg*rad);
+    const s=exact?4/5:deg===45?c:Math.sin(deg*rad);
+    const a=1+s*s+gamma, b=1+c*c+gamma, f=1/(1+gamma);
+    // The rotated gradient is (c, -s). Divide by the diagonal, then apply U.
+    const x=c*c/a+s*s/b, y=s*c*(1/a-1/b), length=Math.hypot(x,y);
+    const k=normalize ? f/length : 1;
+    return {c,s,a,b,f,x,y,length,k,vx:k*x,vy:k*y,phi:Math.atan2(y,x)/rad};
+  }
+  function energy(z,gamma) {
+    const c=left, x=220, y=190, r=141;
+    c.clearRect(0,0,440,382);
+    for(let j=-2;j<=2;j++){
+      line(c,x+j*r/2,18,x+j*r/2,362,grid,j===0?1.8:1);
+      line(c,34,y+j*r/2,406,y+j*r/2,grid,j===0?1.8:1);
+    }
+    function contour(rx,ry,angle,color,dash) {
+      c.beginPath();c.ellipse(x,y,r*rx,r*ry,-angle,0,2*Math.PI);
+      c.fillStyle=color+'15';c.fill(); c.strokeStyle=color;
+      c.setLineDash(dash);c.lineWidth=3.6;c.stroke();
+    }
+    contour(Math.sqrt(z.f),1/Math.sqrt(2+gamma),0,full,[]);
+    contour(1/Math.sqrt(z.a),1/Math.sqrt(z.b),Math.atan2(z.s,z.c),diagonal,[9,6]);
+    function axis(a,b,label) {
+      arrow(c,x-151*a,y+151*b,x+157*a,y-157*b,basis,1.9,[3,4],10);
+      text(c,x+174*a,y-174*b,label,basis,'center',18);
+    }
+    axis(z.c,z.s,'u₁');axis(-z.s,z.c,'u₂');dot(c,x,y,4.4,white);
+  }
+  function directions(z,gamma,theta) {
+    const c=right,x=40,y=92,r=345;
+    c.clearRect(0,0,440,382);
+    text(c,19,23,'Steps in the original coordinates',white,'left',16);
+    line(c,x,36,x,150,grid,1.4);
+    line(c,x,y,414,y,grid,1.4);
+    c.beginPath();c.arc(x,y,r,-.165,.165);c.setLineDash([3,3]);
+    c.lineWidth=1.7;c.strokeStyle=muted;c.stroke();
+    arrow(c,x,y,x+r,y,full,6.5,[],21);
+    const u=x+r*z.vx/z.f,v=y-r*z.vy/z.f;
+    arrow(c,x,y,u,v,diagonal,3.2,[10,5],14);
+    dot(c,x,y,4.5,white);
+    text(c,x,166,'0',muted); text(c,x+r,166,'1',muted);
+    line(c,16,186,424,186,grid,1.2);
+    text(c,19,208,'Signed angle by rotation',white,'left',16);
+    const X=t=>52+t*365/90,Y=a=>287-5.8*a;
+    for(const a of [-10,0,10]){
+      line(c,X(0),Y(a),X(90),Y(a),a===0?full:grid,a===0?2.1:1.2);
+      text(c,43,Y(a),a===0?'0°':a>0?'+10°':'−10°',muted,'right',14);
+    }
+    for(const t of [0,22.5,45,67.5,90]){
+      line(c,X(t),Y(10),X(t),Y(-10),grid);
+      text(c,X(t),362,t+'°',muted,'center',14);
+    }
+    c.beginPath();
+    for(let j=0;j<=360;j++) c.lineTo(X(j/4),Y(calc(j/4,gamma).phi));
+    c.strokeStyle=diagonal;c.setLineDash([]);c.lineWidth=3.1;c.stroke();
+    line(c,X(theta),Y(10),X(theta),Y(-10),white,1.8,[4,4]);
+    dot(c,X(theta),Y(z.phi),6.2,white);dot(c,X(theta),Y(z.phi),3.5,'#9a472e');
+  }
+  const fmt=(v,places=4)=>{
+    const a=Math.abs(v);
+    if (a<1e-12) return (0).toFixed(places);
+    return (v<0?'−':'')+(a<.5*10**(-places)?a.toExponential(1):a.toFixed(places));
+  };
+  let timer;
+  function update(){
+    const deg=rotation.valueAsNumber,gamma=damping.valueAsNumber;
+    const z=calc(deg,gamma,match.checked);
+    const theta=Math.atan2(z.s,z.c)/rad;
+    const angle=fmt(z.phi,2)+'°';
+    put('angleValue',deg===53.13?'≈ 53.13°':deg.toFixed(2)+'°');
+    rotation.setAttribute('aria-valuetext',deg===53.13?'Exact three fifths, four fifths rotation':deg.toFixed(2)+' degrees');
+    put('dampingValue',gamma.toFixed(2));put('coupling',fmt(z.c*z.s));put('turn',angle);
+    for(const [key,value] of Object.entries({fx:z.f,fn:z.f,dx:z.x,dy:z.y,dn:z.length,
+      vx:z.vx,vy:z.vy,vn:z.length*z.k})) put(key,fmt(value));
+    energy(z,gamma);directions(z,gamma,theta);
+    let message;
+    if (deg===0 || deg===90) {
+      message='The axes align with the Fisher matrix. There is no cross term to drop, so both solves give the same step.';
+    } else if (deg===45) {
+      message='At 45° the diagonal entries are equal. The approximation gives the same direction here, with a shorter raw step. Matching the lengths makes the arrows coincide.';
+    } else {
+      message=(match.checked?'The lengths now match. ':'The diagonal step is shorter. ')+
+        'The diagonal arrow still points '+fmt(Math.abs(z.phi),2)+'° '+(z.phi<0?'below':'above')+
+        ' the full direction. Multiplying by a positive number preserves this angle.';
+    }
+    put('diagnosis',message);
+    clearTimeout(timer);
+    timer=setTimeout(()=>put('announce','Rotation '+deg.toFixed(2)+' degrees, damping '+gamma.toFixed(2)+'. '+message),180);
+  }
+  function setAngle(t){rotation.value=t;update();}
+  [rotation,damping,match].forEach(control=>control.addEventListener('input',update));
+  byId('witness').addEventListener('click',()=>{damping.value=0;setAngle(53.13);});
+  document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>setAngle(b.dataset.angle)));
+  const plot=byId('sweep');
+  function pick(e){
+    const rect=plot.getBoundingClientRect();
+    const x=(e.clientX-rect.left)*440/rect.width;
+    setAngle(Math.max(0,Math.min(90,Math.round((x-52)*9000/365)/100)));
+  }
+  plot.addEventListener('pointerdown',e=>{
+    if (!e.isPrimary || e.button!==0) return;
+    const rect=plot.getBoundingClientRect();
+    if ((e.clientY-rect.top)*382/rect.height<195) return;
+    plot.setPointerCapture(e.pointerId);pick(e);
+  });
+  plot.addEventListener('pointermove',e=>{if(plot.hasPointerCapture(e.pointerId))pick(e);});
+  update();
+  byId('lab').hidden=false;
+})();
+</script>
+</body>
+</html>

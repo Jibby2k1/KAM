@@ -1,0 +1,43 @@
+# When does memory improve a prediction?
+
+A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
+
+![Four linked research questions with the controlled ranking bound, two-candidate swap information, paired Fisher comparison and trust under changing facts](../demo/research-tree.png)
+
+The basketball ranges span two readers and two column orders. The learning row gives a paired 95% interval. The scales differ between rows. [Dataset scorecard](BENCHMARKS.md) · [First-principles course](https://www.raulv.dev/KAM/) · [Proof catalog](FORMAL_VERIFICATION.md)
+
+## 1. Representation → what can a head express?
+
+**Start with the same keys.** A radial score can keep a ranking and change the probability distribution. An extra direction in probability space helps only if it survives the value read. [Rank, convex hull and value geometry](LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md)
+
+**Change the representation.** With two fixed keys and four additive query views, an affine score can get at most three strict rankings right. A product feature gets four. A contextual encoder can already introduce such an interaction. [Proof and matched controls](NONLINEAR_QK_EVIDENCE_BINDING.md)
+
+**Check whether learning uses that freedom.** Strong metadata controls absorb most of a nonlinear candidate rescoring advantage on opened text. DataCite leaves the incremental nonlinear benefit unresolved. [Candidate study](CANDIDATE_GEOMETRY.md)
+
+## 2. Evidence → what changes the answer?
+
+**Find it.** Missing a supporting passage in corpus search differs from failing to rank it within the available pool. The [retrieval scorecard](BENCHMARKS.md) separates search, paired ranking and answering on HotpotQA, MuSiQue and related tasks.
+
+**Move it.** On WikiSQL, restoring the original contribution of omitted evidence values beats equal-dose alternatives. The corresponding 2Wiki intervention misses its transfer criterion. [Causal value controls](OMITTED_EVIDENCE_VALUES.md)
+
+**Locate it.** In SQUALL, a direction fitted from other articles carries almost all of a particular answer-switch effect. In basketball recaps, a shared direction carries very little. A direction specific to the two numbers carries 38–44% at block 24. The tasks and contrasts differ. [SQUALL](SQUALL_SUBSPACE_TRANSFER.md) · [SportSett activations](BALANCED_CHANNEL.md#where-in-the-model-does-the-preference-change)
+
+**Ask what the information means.** Readers track time labels even when the numbers beneath them have been exchanged. Information about the query survives an incorrect answer key. A signed log score distinguishes agreement with the displayed evidence from agreement with the historical record. [Payroll intervention and proof](BALANCED_CHANNEL.md) · [Interactive probability map](https://www.raulv.dev/KAM/balanced-channel.html)
+
+## 3. Learning → what actually reduces loss?
+
+**Start with token prediction.** Changing input features and tokenization can alter how quickly models learn local patterns. The largest improvement under one budget need not persist at another. [Embeddings](BROADER_INPUT_EMBEDDING_SCORECARD.md) · [Longer training](LONGER_INPUT_EMBEDDING_SCORECARD.md)
+
+**Separate the readout from the decoder.** Retaining the native mass assigned to previously seen tokens lets a reader redistribute predictions among them while preserving probabilities outside the set. This transferred to APNIC. Training the decoder can still change the original probabilities. [Mass conservation and controls](MASS_CONSERVING_READER.md)
+
+**Separate direction from size.** Under matched prediction changes during training, full Fisher beats Adam 0.03 on an opened web panel. The advantage over the diagonal approximation is unresolved in the original coordinates and larger after rotating the inputs. The difference between alignment and the price of redistributing probability explains why a lead can shrink. [Learning curves, proof and rotation test](ONLINE_FISHER.md) · [Rotate a worked example](https://www.raulv.dev/KAM/fisher-coordinates.html)
+
+## 4. Changing facts → which source deserves trust?
+
+**Start with known reliability.** The signed recurrent update learns useful interactions on simulated reports. Removing or corrupting the validation signal changes its advantage over a recurrent control. [Controlled reliability](../../scripts/replay_inputs/hidden_source_reliability/RESULT.md)
+
+**Follow it into real revisions.** A matched GRU leads on the initial held-source GDP comparison. Restricting very large changes helped on some shock subsets. The result depends on the source and on which revisions are scored. [GDP transfer](../../scripts/replay_inputs/native_gdp_source_trust/RESULT.md) · [Other revision datasets](BENCHMARKS.md#training-a-capped-signed-gate-on-fresh-consumption-revisions)
+
+## What this supports
+
+These results separate expressivity, causal use of information and predictive learning. The proofs give exact statements for specified representations or probability models. The interventions and optimizer studies measure particular components, often with fixed readers or reused development data. A broad pretraining advantage for nonlinear KAM over matched dot attention remains unestablished.

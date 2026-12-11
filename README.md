@@ -26,6 +26,12 @@ Move the query, narrow the bandwidth, or change the learned metric in the [atten
 
 The [alias ranking lab](https://www.raulv.dev/KAM/attention.html#alias-ranking) shows why swapping names in a separate legend can change the right record while leaving first-layer record scores unchanged. The [address experiment](scripts/replay_inputs/contextual_operand_access/README.md) measures what happens when the correct record positions reach the reader.
 
+## Follow the research tree
+
+[![The KAM research tree traces representation, evidence use, learning and changing facts.](docs/demo/research-tree.png)](docs/research/RESEARCH_TREE.md)
+
+[Explore the four branches](docs/research/RESEARCH_TREE.md) · [Watch the 32-second information experiment](https://www.raulv.dev/KAM/media/evidence-direction.mp4) · [Change the answer probabilities](https://www.raulv.dev/KAM/balanced-channel.html) · [Rotate the optimizer coordinates](https://www.raulv.dev/KAM/fisher-coordinates.html)
+
 ## Research at a glance
 
 | Area | Question | Evidence |

@@ -2,6 +2,14 @@
 
 The Lean results describe the exact mathematical specifications used to reason about KAM. Each result records its assumptions so that empirical claims can be checked against the correct reference. [Worked examples](LEAN_READER_GUIDE.md)
 
+## Information and learning
+
+| Checked setting | Statements | Scope |
+| --- | ---: | --- |
+| [Two equally likely questions](BalancedChannel.lean) · [audit](BalancedChannel.audit) | 14 | Sharp mutual information floor, exact signed score and cost of candidate bias. [Worked example](BALANCED_CHANNEL.md) |
+| [Finite conditional score changes](MemoryTilt.lean) · [audit](MemoryTilt.audit) | 10 | Normalization, KL, hit and miss identities, matched-budget difference and correction bound. [Measured decomposition](ONLINE_FISHER.md#why-did-the-early-lead-shrink) |
+| [Orthogonal coordinate changes](FisherCoordinates.lean) · [audit](FisherCoordinates.audit) | 22 | Equivariance of a damped full solve and a diagonal counterexample for any finite nonnegative damping. [Coordinate test](ONLINE_FISHER.md#does-the-choice-of-coordinates-matter) |
+
 ## Proofs behind the current paper
 
 The main paper distinguishes the score, the probability row, the value write and the final prediction. These are machine-checked claims within stated mathematical models. Each linked proof bundle includes the Lean source, its assumptions and an independent generated replay where applicable.

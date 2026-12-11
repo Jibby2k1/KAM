@@ -1,5 +1,7 @@
 # KAM research results
 
+[Follow the research tree](RESEARCH_TREE.md) · [Information in time labels](BALANCED_CHANNEL.md) · [Learning in different coordinates](ONLINE_FISHER.md)
+
 The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, matched scores by dataset, and general benchmark coverage.
 
 [November 30 evidence-sufficiency handoff](../../reports/evidence_sufficiency_nov30/HANDOFF.md) records paper-disjoint QASPER, controlled position tests on SQuAD, full-context Natural Questions, and the mathematical checks on readout training, batching, and calibration.

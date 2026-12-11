@@ -1,0 +1,19 @@
+# Reproduce the numerical checks
+
+These CPU fixtures exercise the same update and accounting code used in [the online receiver comparison](../ONLINE_FISHER.md) and the probability calculations in [the two-candidate test](../BALANCED_CHANNEL.md). They use generated data. The HPG runs used private checkpoints and per-case records. The public aggregate files contain seed results, uncertainty and artifact digests.
+
+From this directory, use Python 3.11 with NumPy, PyTorch and Matplotlib.
+
+```sh
+python3 fixture.py
+python3 test_accounting.py
+python3 test_rotation.py
+python3 test_channels.py
+python3 verify_measures.py
+python3 ../receiver_figures.py
+python3 research_tree_figure.py
+```
+
+The first test compares derivatives with dense categorical calculations and replays Adam. The second checks finite changes including misses and a deliberately incorrect observation. The third tests orthogonal changes of coordinates and signed permutations over 24 synthetic training steps. The fourth checks units, sign, bootstrap weights and candidate labels. The aggregate check verifies the reported decompositions, training trajectories, derived contrasts and artifact links. The figures script reads the sibling public JSON results. The tree script writes a local copy using the rounded report inputs.
+
+The exact rotation draws are in [BASES.json](BASES.json). The [generator](make_bases.py) uses PCG64 and positive-diagonal QR. The Lean files in the parent directory compile under Lean and Mathlib 4.23.0. From the root of a Mathlib checkout, run `lake env lean -DwarningAsError=true /path/to/MemoryTilt.lean` and repeat for `BalancedChannel.lean` and `FisherCoordinates.lean`. The associated audits record file hashes and the axioms of the checked results.

@@ -1,6 +1,6 @@
 # KAM benchmark scorecard
 
-December 5, 2026 · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
@@ -3172,3 +3172,13 @@ On the same opened 445 windows, the table-restricted rule gains 0.0174 [0.0084, 
 ### SportSett current-versus-previous temporal preference
 
 On 48 opened games paired across three endpoints, the native current-number preference is 5.50–5.73 nats in log odds. Swapping current and stale points in the target row rather than a matched sham row reduces that preference by 8.47–9.41 nats in both attention modes and both column orders. Target swaps reverse the preferred number in 143/144 or 144/144 endpoint-by-game instances per stratum. [Temporal comparison and cluster-paired intervals](SPORTSETT_TEMPORAL_EVIDENCE.md)
+
+### Evidence under reversed time labels
+
+For 14 payroll releases spanning 28 distinct observation months, both frozen readers pass the earlier and revised query tests in both column orders. The target swap lowers original-answer log odds by 3.946–6.949 nats more than an unrelated matched edit. The controlled prompts omit the disclosed arithmetic change and validate all 112 edited strings. The superseded run had four signed-string mismatches. [All eight contrasts](BALANCED_CHANNEL.md#payroll-revisions)
+
+On 48 opened SportSett games in 41 all-source groups, the original-versus-target-swap input transmits 0.816–0.866 bits to a two-candidate sampled answer, compared with 0.018–0.030 for an unrelated swap. On 24 games held out of direction fitting, the block-24 number-pair projection recovers 38.2–44.1% of the full mean shift. The matched controls separate clearly, but recovery misses the 50% rule. [Information and intervention results](BALANCED_CHANNEL.md#a-second-question-on-basketball-recaps)
+
+### Memory learning at matched predictive KL
+
+On 53,999 opened FineWeb-Edu targets across 64 hosts, after 124,154 update targets in each of three seeds, perplexity is 27.007 for Adam 0.03, 26.966 for full Fisher, 26.968 for diagonal Fisher and 26.962 for a static affine reference. The full step gains 1.505 [0.635, 2.462] millinats per token over matched Adam. The gain over diagonal is 0.065 [−0.110, 0.256]. The overall optimizer criterion fails. In a separate coordinate intervention full Fisher beats the average loss of eight rotated diagonal fits by 1.013 [0.332, 1.734] millinats per token, passing that narrower rule. The decoder follows a common trajectory. [Training, cost decomposition and coordinate controls](ONLINE_FISHER.md)
