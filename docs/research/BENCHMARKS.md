@@ -2754,3 +2754,15 @@ At Adam 0.10's matched budget, the exploratory eight-update gain is
 **2.31 [0.72, 4.04]**, and the designated 16- and 64-update comparisons
 do not establish a gain. This is a three-seed retrospective component
 study with frozen endpoints. [Direction controls, learning curves, and Lean identities](RECEIVER_FISHER_OPTIMIZER.md)
+
+### Variable-order count cache against learned retrieval
+
+Order-four backoff with a learned mixture improves on the sharpened
+receiver by **20.49**, **30.59**, and **16.51** millibits/byte on archived
+development, federal, and NASA prose. At exactly matched shortlist
+access, it still gains **9.43**, **14.42**, and **10.72** millibits/byte.
+All paired document intervals clear zero. Broader history helps chiefly
+when it contains a target absent from the shortlist and hurts when no
+old occurrence can emit it. The checkpoint backbone is frozen and the
+comparisons are retrospective.
+[Matched scores, receiver controls, and proofs](VARIABLE_ORDER_RETRIEVAL.md)
