@@ -722,6 +722,11 @@
         <p>All versions contain the same four names. A reader that sees only that collection cannot tell whether Ada or Bea answers the question. Across the two opposite-label worlds, its best probability is one half and its mean log loss is log 2.</p>
       </details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SQUALL_ROW_ATTACHMENT.md">Source audit, derivation and checked proofs</a></p>
+      <p>On 91 independently sourced SQUALL articles, tied scoring raises strict correctness from 237/273 to 248/273 under protected attention and from 255/273 to 264/273 under Flash. Both gains miss the five-point rule, and unrelated table edits still move the score beyond its tolerance.</p>
+      <figure>
+        <img loading="lazy" src="squall-residual-response.png" width="1991" height="818" alt="Across Llama layers, genuine swaps move the answer readout and full residual increasingly more than matched shams for protected and Flash. A permuted readout shows little movement.">
+        <figcaption>On 24 held articles, the answer direction becomes visible by block 16 in both readers. After the final norm, the genuine swap moves the answer score 5.92 and 6.34 logits more than the matched sham. Shaded bands are paired article intervals. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SQUALL_ROW_ATTACHMENT.md#where-the-answer-direction-appears">Layer measurements and controls</a></figcaption>
+      </figure>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
       <figure>

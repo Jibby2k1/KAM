@@ -3114,3 +3114,7 @@ On 32 linked 2Wiki families with both option orders, native Flash has 123/192 in
 Isolated Flash exceeds the frozen reader on both datasets. The 2Wiki candidate-only contrast is inconclusive and the WikiSQL sham motion exceeds the limit. The PG19 two-token cue lowers perplexity to 13.642 from 13.668 across 2,048 targets per reader on 16 books, with a matched-background interval spanning zero. [Methods, controls, and Lean audit](PAIRED_ORDER_LEARNING.md)
 
 On factual WikiSQL worlds, isolated Flash scores 131/144 intact, 93/144 after answer-cell masking, and 127/144 after equal-length unrelated-cell masking. The signed margin contrast is +1.927 [1.491, 2.382] logits. [Controlled evidence masking](PAIRED_ORDER_LEARNING.md#which-cells-does-the-isolated-reader-depend-on)
+
+### SQUALL held table transfer
+
+On 91 source-disjoint pages and three checkpoints, tied scoring changes genuine both-order fact-swap accuracy from 237/273 to 248/273 under protected attention and 255/273 to 264/273 under Flash. Neither satisfies the five-point accuracy and sham criteria. In a fixed 24-article trace, genuine-minus-sham movement along the final answer-score direction is +5.918 [4.666, 7.119] logits under protected and +6.342 [5.306, 7.377] under Flash. [Matched transfer, layer traces and Lean bounds](SQUALL_ROW_ATTACHMENT.md)
