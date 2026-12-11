@@ -2959,3 +2959,7 @@ The warm benefit survives a one-pass fit over new documents on both web panels. 
 ## Single-step checks of AdamW decoder-credit corrections
 
 On **5,562 targets across 24 held trial families**, the active check gains **+10.56 [−20.59, 44.48]** and **+3.41 [−17.81, 22.68]** micro-nats per token over a matched constant reduction from the ordinary and floor histories. A KL cap similarly shows no clear gain over its matching constant scale. Neither history passes the registered criterion. In a separate numerical audit, the exact and detached active gradients agree on 47 of 48 tested finite-change signs, and an exact-gradient constraint helps calibration without a clear held gain. [Matched controls, trajectories and formal scope](DECODER_CREDIT_UPDATE_PILOT.md)
+
+## Calibrating support membership without changing conditional predictions
+
+The web-fitted membership calibration improves the targeted credit contrast on held web by **+1.192 [0.774, 1.618]** and **+1.118 [0.723, 1.523]** millinats per target, for the ordinary and floor starting histories. On **21,946 targets in 21 independent NIST articles**, the same frozen offsets improve the contrast by **+1.264 [0.862, 1.700]** and **+1.164 [0.789, 1.571]**, clearing the transfer rule for both. Continuous rescaling of copy memory slightly weakens both independent contrasts. [Membership and conditional losses, matched controls, and Lean proofs](OUTPUT_SUPPORT_CALIBRATION.md)
