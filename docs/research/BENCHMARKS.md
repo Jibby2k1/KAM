@@ -2553,3 +2553,13 @@ wrong evidence. Its own no-evidence version still wins by **1.661
 test reduces measured context–evidence covariance by over 12×
 without beating the equal-parameter context-only arm.
 [Writer controls, evidence ablations, and residualization](SPLIT_EVIDENCE_WRITE.md)
+
+### Native QMSum older-evidence use
+
+Frozen Mistral-7B-Instruct-v0.3 on 19 official test groups
+loses **0.508 [0.355, 0.667] nats per reference token** more
+when annotated evidence is erased than when an exact-length
+nearby sham is erased. The paired estimate is positive in
+Academic, Committee and Product. This is a controlled reference
+likelihood result, separate from summarization accuracy and
+small-writer transfer. [Validation gate, held results, and tokenizer audit](QMSUM_NATIVE_EVIDENCE.md)

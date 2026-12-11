@@ -395,6 +395,11 @@
       <p>For the same trained split writer, authentic older evidence beats matched wrong evidence. Removing its evidence branch gives a better prediction still. A separate ridge residualization reduces measured redundancy without improving next-token loss on new audit hosts.</p>
       <figure><img loading="lazy" src="split-write-ablation.png" alt="Context-only improves early; paired ablations show authentic evidence beats wrong evidence but loses to removing the branch."><figcaption><a href="../research/SPLIT_EVIDENCE_WRITE.md">Read the capacity controls, causal comparison, and Lean proof</a>.</figcaption></figure>
     </section>
+    <section id="qmsum-native-evidence" aria-labelledby="qmsum-native-evidence-title">
+      <h2 id="qmsum-native-evidence-title">Does a larger reader use real transcript evidence?</h2>
+      <p>On 19 held meeting groups, a frozen 32K reader predicts the human reference better when annotated older evidence remains available. Removing those tokens hurts more than removing equally sized nearby transcript spans.</p>
+      <figure><img loading="lazy" src="qmsum-native-evidence.png" alt="Annotated transcript evidence removal raises reference loss more than matched erasure across academic, committee, and product meetings."><figcaption><a href="../research/QMSUM_NATIVE_EVIDENCE.md">Read the matched intervention and source-disjoint results</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>
