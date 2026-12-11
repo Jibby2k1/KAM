@@ -2398,3 +2398,16 @@ geometric difference does not yield better predictions. The 320-token teacher
 still gains 18.67, 39.33 and 31.41 millinats per token when confined to the
 same output support and mass.
 [Experiment, learning curves, and proofs](KV_BOUNDED_FORECAST.md)
+
+### Query-conditioned read of a bounded old state
+
+Matched additive and product readers use the same 32-coordinate GRU,
+short query, and candidate embeddings. Three paired seeds cross
+both readers and query-only controls with direct NLL and teacher KL.
+All direct fits select initialization. The trained product loses
+1.36 and 0.92 millinats per token on web and USDA, with an
+unresolved gain in New Zealand. The measured interaction matches
+the Lean formula, and its history effect has near-zero cosine
+with the teacher correction. A teacher-fitted static direction
+fails to improve prediction in the later half of the same windows.
+[Training curves, held interventions, and Lean proof](KV_QUERY_READ.md)
