@@ -3160,3 +3160,11 @@ A binary predictor fitted on 600 earlier-season games improves 2017 trigger elig
 ### Earlier-season calibration of gated SportSett copy
 
 All 18 fits select an exact zero copy dose across constant, phrase, and phrase-plus-table gates, three frozen endpoints, and both attention modes. Opened 2017 next-token gains are therefore exactly zero over 445 triggers. The fixed global mixture does not advance. [Paired design, outcomes and boundaries](SPORTSETT_EVIDENCE.md#fixed-copy-weights-select-zero)
+
+### SportSett native-aware copy calibration
+
+On all 445 opened 2017 trigger windows, earlier-season table-plus-native calibration improves game-averaged NLL by 0.0223 [0.0132, 0.0334] nats/window protected and 0.0092 [0.0043, 0.0139] Flash over frozen. Native-only and shuffled-feature controls stay at zero. Full-recap gains are 0.000051 and 0.000017 nats/token. The 2018 season is still sealed. [Native-odds comparison and miss guard](SPORTSETT_EVIDENCE.md#a-copy-policy-adjusted-for-the-models-native-odds)
+
+### SportSett probability-preserving copy
+
+On the same opened 445 windows, the table-restricted rule gains 0.0174 [0.0084, 0.0291] nats/window with protected attention and 0.0032 [0.0017, 0.0050] with Flash. Both miss the matched-control gate. Exactly 132 observed strings outside support are preserved. A wrong-player substitution within support adds 0.6841 and 0.2889 nats/window respectively. The 2018 test stays sealed. [Support comparison and controlled lookup errors](SPORTSETT_EVIDENCE.md#preserving-the-probability-of-all-other-strings)

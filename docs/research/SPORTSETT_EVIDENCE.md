@@ -40,3 +40,33 @@ Across three endpoints and both attention modes, all 18 fitted policies select z
 ## Chronologically valid stale values
 
 Across the same 400 opened 2017 games, there are 100 explicit current points mentions for which the same player's strictly earlier previous game supplies a distinct total of the same character width. They span 90 current games and 87 distinct earlier games. This supplies candidates for a temporal evidence test with both values attached to the same player. The counts precede tokenization and frozen scoring. [Candidate and source audit](SPORTSETT_STALE_POINTS_INTAKE.json)
+
+## A copy policy adjusted for the model's native odds
+
+The frozen candidate probability is available from forced next-token scoring of the proposed number, including when the original recap goes elsewhere. Fit three calibrators on the earlier seasons: native candidate odds alone, native odds plus the table eligibility score, and a parameter-matched control with that score shuffled. Each can only raise the native candidate probability. Score every admitted trigger and report the full-recap effect over all 400 opened 2017 games.
+
+| Game-paired metric | Protected | Flash |
+| --- | ---: | ---: |
+| Table plus native odds over frozen, nats/triggered window | 0.0223 [0.0132, 0.0334] | 0.0092 [0.0043, 0.0139] |
+| Native-only and shuffled controls over frozen | 0.0000 | 0.0000 |
+| Added loss on incorrect windows | 0.0196 [0.0050, 0.0378] | 0.0156 [0.0039, 0.0301] |
+| NLL gain over all recap tokens | 0.000051 | 0.000017 |
+
+![Game-paired native-aware gain alongside the added loss on incorrect triggers](../demo/sportsett-native-odds.png)
+
+The table feature adds predictive information on these triggered windows. At the scale of a full recap the measured gain is much smaller. Flash falls below the 0.01 nats/window target used for advancing copy mechanisms in both modes, so we retain the unopened 2018 season. [Full native-odds comparisons](SPORTSETT_NATIVE_ODDS_RESULTS.json)
+
+A separate diagnostic explains the earlier zero choices. Every earlier-season mean derivative at zero is negative, so no positive fixed dose improves the corresponding pooled empirical concave curve. One protected endpoint with table gating has a small positive derivative despite selecting zero on the grid. In opened 2017 the table-gated derivative changes sign, illustrating why changing the dose using these same games would answer a different question. [Complete dose curves and per-seed derivatives](SPORTSETT_COPY_DOSE_DIAGNOSTIC.json)
+
+## Preserving the probability of all other strings
+
+Restrict probability redistribution to numbers in the game table with the same token length and common prefix as the proposed player total. The total probability of this set stays fixed; each sequence outside it retains its exact native probability. Earlier seasons select the copy weights. The same 445 development windows include 132 outside the table support, 312 correct player numbers, and one incorrect number inside the table support.
+
+| Game-paired metric, nats/window | Protected | Flash |
+| --- | ---: | ---: |
+| Table-gated copy over frozen | 0.0174 [0.0084, 0.0291] | 0.0032 [0.0017, 0.0050] |
+| Table gate over constant dose | 0.0085 [0.0042, 0.0142] | 0.0020 [0.0012, 0.0031] |
+| Table gate over phrase gate | 0.0085 [0.0047, 0.0134] | 0.0016 [0.0007, 0.0029] |
+| Added loss when deliberately substituting an incorrect supported number | 0.6841 [0.6344, 0.7325] | 0.2889 [0.2687, 0.3088] |
+
+The wrong-lookup stress test uses 209 games, holds the cutoffs fixed, and substitutes the preselected wrong-player number at sites where the original lookup was correct. Both modes miss the development gate. The exact preservation property covers 132 observed strings outside the set. Reliability on incorrect lookups **within** the set needs its own test, and the one naturally occurring supported miss is insufficient to estimate it. [Complete support scores and controlled stress comparison](SPORTSETT_CONSERVED_COPY_RESULTS.json)
