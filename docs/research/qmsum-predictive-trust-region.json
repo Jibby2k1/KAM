@@ -1,0 +1,80 @@
+{
+  "passes": false,
+  "groups": 12,
+  "contrasts": {
+    "kl_over_fixed": {
+      "gain_nats_per_token": 0.043597318813000586,
+      "paired_95": [
+        0.016229088732781543,
+        0.06955954332504234
+      ],
+      "positive_groups": 10
+    },
+    "kl_over_matched_norm": {
+      "gain_nats_per_token": 0.01678223193620365,
+      "paired_95": [
+        -0.002677349123809718,
+        0.0379734939173025
+      ],
+      "positive_groups": 8
+    },
+    "kl_over_erased": {
+      "gain_nats_per_token": 0.1433034325426168,
+      "paired_95": [
+        0.09941855445593341,
+        0.18790518672226691
+      ],
+      "positive_groups": 12
+    },
+    "fixed_over_erased": {
+      "gain_nats_per_token": 0.0997061137296162,
+      "paired_95": [
+        0.07337418351257376,
+        0.1270271199679649
+      ],
+      "positive_groups": 12
+    },
+    "matched_norm_over_erased": {
+      "gain_nats_per_token": 0.12652120060641314,
+      "paired_95": [
+        0.07634499679886388,
+        0.17592359071972408
+      ],
+      "positive_groups": 11
+    },
+    "full_dose_over_erased": {
+      "gain_nats_per_token": -0.2236430739404457,
+      "paired_95": [
+        -0.5337357130259077,
+        0.03541147627332523
+      ],
+      "positive_groups": 6
+    }
+  },
+  "validation_policy_metrics": {
+    "kl": {
+      "mean_strength": 0.7064320853711284,
+      "mean_kl": 0.10981174067211291,
+      "mean_nll": 3.209691036753538
+    },
+    "fixed": {
+      "mean_strength": 0.25,
+      "mean_kl": 0.0778582659967452,
+      "mean_nll": 3.253288355566538
+    },
+    "matched_norm": {
+      "mean_strength": 0.6670195741992981,
+      "mean_kl": 0.20880790522169848,
+      "mean_nll": 3.2264732686897415
+    }
+  },
+  "frozen_policy_values": {
+    "fixed": 0.25,
+    "kl": 0.16,
+    "state_norm": 46.90275895230995,
+    "fit_mean_kl_strength": 0.5924252716511371
+  },
+  "fit_groups": 18,
+  "basis_sha256": "1c0a2420cd17370f8ebd257eb7c4e119bdc80d6160976878c3421e9e04fa1e45",
+  "draws": 20000
+}

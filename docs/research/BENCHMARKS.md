@@ -2583,3 +2583,13 @@ signed rank-16 write gains **0.085 [0.065, 0.104]** at quarter
 strength and loses **0.418 [0.183, 0.718]** at full strength.
 The exact log-partition decomposition accounts for the reversal.
 [Matched access and dose analysis](QMSUM_ACCESS_AND_DOSE.md)
+
+### QMSum predictive trust region
+
+A locked, target-free KL cap on a fixed rank-16 state write improves
+reference loss over a fixed dose by **0.0436 [0.0162, 0.0696] nats
+per token** across 12 validation groups. Its advantage over the
+fit-strength-matched state-norm cap is **0.0168 [−0.0027, 0.0380]**.
+The gate requiring both advantages misses. This diagnostic uses a
+privileged paired direction and scores teacher-forced predictions.
+[Trust-region controls and derivation](QMSUM_PREDICTIVE_TRUST_REGION.md)
