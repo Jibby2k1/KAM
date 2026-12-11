@@ -63,6 +63,28 @@ unmodified automatic reader is **+0.088 [−0.068, 0.239]**. A write can
 help simply because it is on, even if the particular content it reads
 makes little detectable difference.
 
+## Does Fisher learn a better direction at the same predictive movement?
+
+A follow-up on the already opened 15 groups rescales both trained writes
+separately at each reference position to the smaller of their original
+predictive KL distances from the recent-only reader. Only the predicted
+distributions choose the scale. The comparison holds output movement
+fixed and isolates how the writes direct it toward the reference token.
+
+| Matched-KL Fisher gain over Adam | Nats per reference token | Paired 95% |
+| --- | ---: | ---: |
+| Context-only | +0.030 | [0.016, 0.046] |
+| Evidence-only | +0.004 | [−0.017, 0.023] |
+| Additive split | +0.007 | [−0.006, 0.020] |
+| Interaction | +0.018 | [0.001, 0.039] |
+
+Most of the original gap disappears under this restraint. The
+context-only writer retains the clearest directional advantage.
+The evidence-only and additive directions remain unresolved, so
+the equal-update gains provide limited evidence of better evidence
+directions. This analysis is exploratory and does not match the
+resource cost of training. [Matched-KL aggregate](qmsum-learned-writer-matched-kl.json)
+
 ## What the information geometry measures
 
 For frozen features $f$, vocabulary readout $B$, and writer parameters
@@ -99,4 +121,5 @@ transfer and ordinary language-model pretraining unmeasured.
 
 HiPerGator jobs 55200855, 55201194, 55201258, 55201327 and 55201328
 prepared the tapes, captured the fitting features, fit the writers,
-captured the held features and scored the intervention.
+captured the held features and scored the intervention. Job 55201936
+ran the matched-KL replay.

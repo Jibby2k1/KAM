@@ -2607,3 +2607,10 @@ retrieval leads by **0.158 [0.048, 0.272]**. The coordinate-product
 interaction loses to the additive split by **0.064 [0.049, 0.081]**.
 Both registered evidence-use gates miss.
 [Matched architecture, optimizer and sham results](QMSUM_LEARNED_WRITER.md)
+
+On the already opened commissioning groups, equating predictive KL
+movement reduces the Fisher gain over Adam to **0.004 [−0.017, 0.023]**
+for evidence-only and **0.007 [−0.006, 0.020]** for additive split.
+Context-only retains **0.030 [0.016, 0.046]**. This exploratory replay
+matches output movement, with the original training budgets unchanged.
+[Matched predictive movement](QMSUM_LEARNED_WRITER.md#does-fisher-learn-a-better-direction-at-the-same-predictive-movement)
