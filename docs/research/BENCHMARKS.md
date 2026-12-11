@@ -3079,3 +3079,5 @@ The monitor has 1,972 targets including 599 copy misses per seed. The 128-step a
 | Opened APNIC, same selected heads | 68,510 | 29.759 | 28.770 | 28.697 | 28.699 |
 
 The nonlinear head beats matched affine on both panels and fails the registered alignment comparison against the rotated training control. The frozen receiver's copy-miss probabilities are unchanged by all candidate edits. [Matched results and feature attribution](CANDIDATE_GEOMETRY.md)
+
+The frozen metadata head transfers to 36,896 independent DataCite targets per seed. Perplexity is 48.130 native, 29.714 frozen conserving, 28.435 metadata affine, and 28.428 metadata nonlinear. The nonlinear gain is 44.238 [36.115, 54.227] millinats over frozen and 0.221 [−1.719, 1.879] over matched affine. All 10,552 copy misses per seed retain the exact native probabilities. The nonlinear advancement rule fails. [Independent source comparison](CANDIDATE_GEOMETRY.md#independent-datacite-transfer)
