@@ -2425,4 +2425,7 @@ Allowing the other recent queries access helps further with direct
 access already present in three sources. The path interaction is
 large under the original masks. The first-key rescue removes 98–99% of the early-only
 penalty with identical visible-key count to the matched controls.
+With key 0 held available, direct access to the remaining history
+improves ordinary loss on all three original panels. Opening the
+indirect path alongside direct access adds gain on NZ and USDA.
 [Layer masks, row interventions, and independent replication](KV_CONTEXT_ACCESS.md)

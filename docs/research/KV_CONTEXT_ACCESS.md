@@ -147,6 +147,31 @@ many heads in this checkpoint.
 
 ![Per-head attention on the first available key with full, blocked, early-only, and rescued access](../demo/kv-context-first-key.png)
 
+## Content pathways with the first key protected
+
+Keep key 0 and its symbol unchanged in every branch. Repeat the
+same row interventions on the remaining 63 older tokens and score
+the same eight positions. When only the first key is visible,
+swapping positions 1–63 has zero effect in the checked batches.
+Gains below compare with the first-key-only reference and have
+paired 95% intervals.
+
+| Access to positions 1–63 | Held web | New Zealand | USDA |
+| --- | ---: | ---: | ---: |
+| Both paths | +31.71 [10.46, 54.62] | +40.75 [10.63, 75.05] | +68.17 [25.69, 114.56] |
+| Scored query only | +19.32 [8.34, 31.47] | +14.11 [2.70, 26.63] | +29.18 [4.81, 56.76] |
+| Other recent queries only | −175.33 [−253.19, −106.36] | −90.57 [−176.09, −8.09] | −87.58 [−166.43, −17.78] |
+| Add other recent queries once the scored query has access | +12.39 [−1.42, 26.78] | +26.64 [0.07, 54.52] | +38.99 [13.91, 65.65] |
+
+The large other-recent-only penalty shrinks by **93–95%** after
+protecting the first key. A smaller interaction remains. Direct
+access improves against the first-key-only reference on all
+three sources. It also beats the matched old-content swap on web
+and New Zealand, with an unresolved USDA contrast. Both paths
+together beat the matched swap on all three. These were
+follow-up controls after seeing the original mask asymmetry.
+[Protected query-row results](kv-context-protected-paths.json)
+
 ## Independent publisher check
 
 The UK National Audit Office tape is independently sourced and
@@ -171,5 +196,6 @@ Job 55177681 runs the UK replication. Jobs 55177763 and 55178093
 measure first-key rescue. Job 55178072 measures calibration head
 attention. Jobs 55178200 and 55178617 render the two figures. Lean
 4.23.0 verifies all five path results with warnings treated as errors.
+Jobs 55178138 and 55178177 capture and score the protected paths.
 
 [Layer and query mask code](../../scripts/replay_inputs/kv_context_access/layer_access_rows.py) · [First-key mask code](../../scripts/replay_inputs/kv_context_access/key_access.py)
