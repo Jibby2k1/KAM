@@ -2707,3 +2707,16 @@ Source-disjoint endpoint replay gives hindsight quarter gains of
 [7.334, 10.177]** on **32 federal documents**. Hindsight sees the
 target token, and learned selection was evaluated only on development.
 [Ordinary-loss decomposition, policy controls and Lean proof](OLDER_READ_OPPORTUNITY.md)
+
+### Ordinary prose causal successor keys
+
+On **128 development hosts across three checkpoints**, selecting
+historical successors instead of native top-two keys raises
+correct-token containment from **19.1% to 32.3%**, a gain of
+**13.17 points [11.92, 14.48]**. Correct-token attention mass
+changes by **−0.09 points [−0.39, 0.32]**, and ordinary likelihood
+remains worse than local by **1.281 [0.155, 2.892] millibits per byte**.
+An oracle that increases mass on the same correct-token keys while
+preserving total older attention also fails to beat local. The
+registered joint recovery and likelihood gate misses.
+[Matched key and weight interventions](CAUSAL_SUFFIX_VALUES.md)
