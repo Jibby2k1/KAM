@@ -39,3 +39,7 @@ A differentiable dense reference verifies a second consequence of complement pre
 ## Training the receiver and decoder
 
 When both components learn from the conserving loss, changed gradients on copy hits raise later miss loss through the shared decoder. A one-step geometric test predicts the increase, and separate gradients preserve the native-only decoder trajectory exactly. The gain over an already fitted geometry head is small on the opened training monitor. [Gradient geometry and matched experiments](DECODER_GRADIENT_GEOMETRY.md)
+
+## Learning scores for individual candidates
+
+An 80-parameter score residual reduces APNIC perplexity from 29.759 to 28.697 while holding its support mass and miss probabilities fixed. The matched rotation and feature-group comparisons attribute the practical gain to existing probabilities and lexical metadata on the opened panels. [Candidate geometry and matched controls](CANDIDATE_GEOMETRY.md)

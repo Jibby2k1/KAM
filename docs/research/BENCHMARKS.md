@@ -3070,3 +3070,12 @@ The fit-selected 10× SiLU scale changes the weighted local copy-allocation dire
 | Separated gradients, 128 steps | Exact native parameter and optimizer-state parity. Gain over a frozen head of 0.475, 0.554 and 0.494 millinats. | One of three seeds meets the 0.5-millinat gate. |
 
 The monitor has 1,972 targets including 599 copy misses per seed. The 128-step arms see 124,154 matched training targets per seed. [Report and paired decisions](DECODER_GRADIENT_GEOMETRY.md)
+
+### Candidate-level conserving scores
+
+| Panel | Targets per seed | Frozen receiver PPL | Affine PPL | Nonlinear PPL | Nonlinear with rotated training PPL |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Opened FineWeb-Edu evaluation | 53,999 | 27.827 | 27.196 | 27.108 | 27.110 |
+| Opened APNIC, same selected heads | 68,510 | 29.759 | 28.770 | 28.697 | 28.699 |
+
+The nonlinear head beats matched affine on both panels and fails the registered alignment comparison against the rotated training control. The frozen receiver's copy-miss probabilities are unchanged by all candidate edits. [Matched results and feature attribution](CANDIDATE_GEOMETRY.md)
