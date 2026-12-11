@@ -1,0 +1,620 @@
+{
+  "advance": false,
+  "seeds": [
+    {
+      "seed": 1101,
+      "checkpoint_sha256": "451b659a80d2c5cb6af05f66b0208141c86da6e216bf68f1e870a4cc48a22807",
+      "receipt_sha256": "a833ba87a8be067e8aecd0d4ed5c3a16e91a2a255f2def4a58c9d01361033ec6",
+      "baseline_replay_sha256": "8a90b7fe34a85a468e8bf65652d57eddd1d410c4eb7357989c4ca45feb7389af",
+      "fit_kl_millinats": 0.03000314475478612,
+      "basis_size": 9,
+      "guards": {
+        "first_half_guard": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -3.558445045866577,
+            2.2601940154795415,
+            -3.28890793328555,
+            -6.822567947325185
+          ],
+          "fit_native_slopes_by_batch": [
+            -114.65809245450058,
+            -94.41629237323687,
+            -143.171188264421,
+            -99.61703115535201
+          ],
+          "retained_active_descent": 1.0
+        },
+        "guarded_fisher": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -3.558445045866577,
+            2.2601940154795415,
+            -3.28890793328555,
+            -6.822567947325185
+          ],
+          "fit_native_slopes_by_batch": [
+            -114.65809245450058,
+            -94.41629237323687,
+            -143.171188264421,
+            -99.61703115535201
+          ],
+          "retained_active_descent": 1.0
+        },
+        "second_half_guard": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -3.558445045866577,
+            2.2601940154795415,
+            -3.28890793328555,
+            -6.822567947325185
+          ],
+          "fit_native_slopes_by_batch": [
+            -114.65809245450058,
+            -94.41629237323687,
+            -143.171188264421,
+            -99.61703115535201
+          ],
+          "retained_active_descent": 1.0
+        },
+        "shuffled_guard": {
+          "binding": true,
+          "dev_native_slopes_by_batch": [
+            -1.5348920232162868,
+            2.487924800570859,
+            -2.229460223944102,
+            -6.727313247086339
+          ],
+          "fit_native_slopes_by_batch": [
+            -127.61428451827749,
+            -93.72692536881584,
+            -138.4783660897405,
+            -89.50662426381595
+          ],
+          "retained_active_descent": 0.9869159987666359
+        }
+      },
+      "outcomes": {
+        "active_fisher": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 4.463505440868896,
+            "native_gain": 4.035582663632059,
+            "active_kl": 0.030000999784744443,
+            "native_kl": 0.03350875021821962
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.46181153401743724,
+            "native_gain": 0.07688865679241402,
+            "active_kl": 0.019517474199988193,
+            "native_kl": 0.022559809229755062
+          }
+        },
+        "first_half_guard": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 4.463505440868896,
+            "native_gain": 4.035582663632059,
+            "active_kl": 0.030000999784744443,
+            "native_kl": 0.03350875021821962
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.46181153401743724,
+            "native_gain": 0.07688865679241402,
+            "active_kl": 0.019517474199988193,
+            "native_kl": 0.022559809229755062
+          }
+        },
+        "guarded_fisher": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 4.463505440868896,
+            "native_gain": 4.035582663632059,
+            "active_kl": 0.030000999784744443,
+            "native_kl": 0.03350875021821962
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.46181153401743724,
+            "native_gain": 0.07688865679241402,
+            "active_kl": 0.019517474199988193,
+            "native_kl": 0.022559809229755062
+          }
+        },
+        "isotropic": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 2.4942207772896117,
+            "native_gain": 1.6505837738410256,
+            "active_kl": 0.030002501246739477,
+            "native_kl": 0.028146308014130757
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.6850525481731298,
+            "native_gain": 0.1209498766151741,
+            "active_kl": 0.023193191677988122,
+            "native_kl": 0.025109933125855168
+          }
+        },
+        "pooled_adam": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 0.6680142869265234,
+            "native_gain": 0.5054146527973769,
+            "active_kl": 0.03000588609078574,
+            "native_kl": 0.039549506077370594
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.27594283268645337,
+            "native_gain": 0.05415458850979233,
+            "active_kl": 0.02831799473411102,
+            "native_kl": 0.03733479856790344
+          }
+        },
+        "second_half_guard": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 4.463505440868896,
+            "native_gain": 4.035582663632059,
+            "active_kl": 0.030000999784744443,
+            "native_kl": 0.03350875021821962
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.46181153401743724,
+            "native_gain": 0.07688865679241402,
+            "active_kl": 0.019517474199988193,
+            "native_kl": 0.022559809229755062
+          }
+        },
+        "shuffled_guard": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 4.4031333370996,
+            "native_gain": 4.010959757376614,
+            "active_kl": 0.030004685874750026,
+            "native_kl": 0.03312825141282599
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.39426122524505325,
+            "native_gain": 0.04624545822290983,
+            "active_kl": 0.019580297351620972,
+            "native_kl": 0.022317840094795222
+          }
+        },
+        "two_view": {
+          "fit": {
+            "targets": 3814,
+            "active_gain": 4.23281865827442,
+            "native_gain": 3.424614362357979,
+            "active_kl": 0.030003892752425106,
+            "native_kl": 0.023865290638742275
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.651228557520605,
+            "native_gain": 0.07022697459202383,
+            "active_kl": 0.018898996571430352,
+            "native_kl": 0.01602546488915774
+          }
+        }
+      }
+    },
+    {
+      "seed": 1102,
+      "checkpoint_sha256": "8af08235454eb97ceba82d898738628db95896afad8300c23dd990b88f49b7dd",
+      "receipt_sha256": "3d4f8c049193dc76ad8aae0d4911c2c94c4b29b8ef915f776a54fd8f42804ab2",
+      "baseline_replay_sha256": "9f1ea210bf9491b83436e045eec3096788c0a7671aa46c821d0f92ce081e8f69",
+      "fit_kl_millinats": 0.02830686001767849,
+      "basis_size": 9,
+      "guards": {
+        "first_half_guard": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -21.866835350417155,
+            -5.767879572491813,
+            -1.2926469576623543,
+            -3.5536231994197536
+          ],
+          "fit_native_slopes_by_batch": [
+            -63.56974284495837,
+            -68.84390449661319,
+            -124.96653612639992,
+            -73.49857425652468
+          ],
+          "retained_active_descent": 1.0
+        },
+        "guarded_fisher": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -21.866835350417155,
+            -5.767879572491813,
+            -1.2926469576623543,
+            -3.5536231994197536
+          ],
+          "fit_native_slopes_by_batch": [
+            -63.56974284495837,
+            -68.84390449661319,
+            -124.96653612639992,
+            -73.49857425652468
+          ],
+          "retained_active_descent": 1.0
+        },
+        "second_half_guard": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -21.866835350417155,
+            -5.767879572491813,
+            -1.2926469576623543,
+            -3.5536231994197536
+          ],
+          "fit_native_slopes_by_batch": [
+            -63.56974284495837,
+            -68.84390449661319,
+            -124.96653612639992,
+            -73.49857425652468
+          ],
+          "retained_active_descent": 1.0
+        },
+        "shuffled_guard": {
+          "binding": true,
+          "dev_native_slopes_by_batch": [
+            -19.22968078736018,
+            -1.3357632576270184,
+            4.832396469031749,
+            -2.9145415567705264
+          ],
+          "fit_native_slopes_by_batch": [
+            -57.63397759451451,
+            -79.2959792388839,
+            -123.99117900181113,
+            -59.12363158052819
+          ],
+          "retained_active_descent": 0.9687856017651121
+        }
+      },
+      "outcomes": {
+        "active_fisher": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 3.674521972708658,
+            "native_gain": 3.1549101723382393,
+            "active_kl": 0.02830900746173447,
+            "native_kl": 0.029857388555537427
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.7275526871342377,
+            "native_gain": 0.29278972501407663,
+            "active_kl": 0.020908368305930933,
+            "native_kl": 0.022341049947513795
+          }
+        },
+        "first_half_guard": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 3.674521972708658,
+            "native_gain": 3.1549101723382393,
+            "active_kl": 0.02830900746173447,
+            "native_kl": 0.029857388555537427
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.7275526871342377,
+            "native_gain": 0.29278972501407663,
+            "active_kl": 0.020908368305930933,
+            "native_kl": 0.022341049947513795
+          }
+        },
+        "guarded_fisher": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 3.674521972708658,
+            "native_gain": 3.1549101723382393,
+            "active_kl": 0.02830900746173447,
+            "native_kl": 0.029857388555537427
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.7275526871342377,
+            "native_gain": 0.29278972501407663,
+            "active_kl": 0.020908368305930933,
+            "native_kl": 0.022341049947513795
+          }
+        },
+        "isotropic": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 2.417211696550563,
+            "native_gain": 1.9609483882119858,
+            "active_kl": 0.02830687289427728,
+            "native_kl": 0.029931952816741814
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.5214642969238417,
+            "native_gain": 0.16319219565975118,
+            "active_kl": 0.023955945350219148,
+            "native_kl": 0.026219579451214503
+          }
+        },
+        "pooled_adam": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 0.5506202646197556,
+            "native_gain": 0.7621399529703194,
+            "active_kl": 0.028299168898905817,
+            "native_kl": 0.036951894127998194
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": -0.17754975167973108,
+            "native_gain": -0.06254448234624625,
+            "active_kl": 0.026017460480327943,
+            "native_kl": 0.034125850274729946
+          }
+        },
+        "second_half_guard": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 3.674521972708658,
+            "native_gain": 3.1549101723382393,
+            "active_kl": 0.02830900746173447,
+            "native_kl": 0.029857388555537427
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.7275526871342377,
+            "native_gain": 0.29278972501407663,
+            "active_kl": 0.020908368305930933,
+            "native_kl": 0.022341049947513795
+          }
+        },
+        "shuffled_guard": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 3.529110692520288,
+            "native_gain": 3.0249257464275203,
+            "active_kl": 0.02830439971688378,
+            "native_kl": 0.029641868254938152
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.6047708055683001,
+            "native_gain": 0.15504215646475997,
+            "active_kl": 0.021677775154668236,
+            "native_kl": 0.023189817058475188
+          }
+        },
+        "two_view": {
+          "fit": {
+            "targets": 3873,
+            "active_gain": 3.4850518546143867,
+            "native_gain": 2.5721973216841625,
+            "active_kl": 0.02830799810882204,
+            "native_kl": 0.019785534826294318
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.9302653373457583,
+            "native_gain": 0.24307331975969493,
+            "active_kl": 0.02131691447393886,
+            "native_kl": 0.01476329622375014
+          }
+        }
+      }
+    },
+    {
+      "seed": 1103,
+      "checkpoint_sha256": "3bc6b14ca2ae0d7175225513f9727620242336334e6581a610297ce0b69e4eae",
+      "receipt_sha256": "e606f2ea6da2c710bc788a2465f0b36681bd91ec917879db1680b1afdaf0f5bc",
+      "baseline_replay_sha256": "0d1b652a4304e2b2b337372aec2824c7efdb3184020cf4199650935f6bdf5357",
+      "fit_kl_millinats": 0.0852905897888026,
+      "basis_size": 9,
+      "guards": {
+        "first_half_guard": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -9.59094829282478,
+            -2.698891431082492,
+            -7.3642653277205365,
+            -9.600203509736634
+          ],
+          "fit_native_slopes_by_batch": [
+            -43.65615047262794,
+            -49.05453837265875,
+            -74.4702096248776,
+            -68.76437669499735
+          ],
+          "retained_active_descent": 1.0
+        },
+        "guarded_fisher": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -9.59094829282478,
+            -2.698891431082492,
+            -7.3642653277205365,
+            -9.600203509736634
+          ],
+          "fit_native_slopes_by_batch": [
+            -43.65615047262794,
+            -49.05453837265875,
+            -74.4702096248776,
+            -68.76437669499735
+          ],
+          "retained_active_descent": 1.0
+        },
+        "second_half_guard": {
+          "binding": false,
+          "dev_native_slopes_by_batch": [
+            -9.59094829282478,
+            -2.698891431082492,
+            -7.3642653277205365,
+            -9.600203509736634
+          ],
+          "fit_native_slopes_by_batch": [
+            -43.65615047262794,
+            -49.05453837265875,
+            -74.4702096248776,
+            -68.76437669499735
+          ],
+          "retained_active_descent": 1.0
+        },
+        "shuffled_guard": {
+          "binding": true,
+          "dev_native_slopes_by_batch": [
+            -6.403400283237723,
+            -1.9269298203798515,
+            -5.525592843290342,
+            -9.851241993739462
+          ],
+          "fit_native_slopes_by_batch": [
+            -53.83799253230133,
+            -29.573109869195985,
+            -64.01287621846862,
+            -65.14618977759726
+          ],
+          "retained_active_descent": 0.9448370287849568
+        }
+      },
+      "outcomes": {
+        "active_fisher": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 5.227288288369218,
+            "native_gain": 4.41528044819222,
+            "active_kl": 0.08528747720578127,
+            "native_kl": 0.08449524681737276
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 1.3310851766223104,
+            "native_gain": 0.49653928383284496,
+            "active_kl": 0.06969027884891534,
+            "native_kl": 0.06802922085441966
+          }
+        },
+        "first_half_guard": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 5.227288288369218,
+            "native_gain": 4.41528044819222,
+            "active_kl": 0.08528747720578127,
+            "native_kl": 0.08449524681737276
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 1.3310851766223104,
+            "native_gain": 0.49653928383284496,
+            "active_kl": 0.06969027884891534,
+            "native_kl": 0.06802922085441966
+          }
+        },
+        "guarded_fisher": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 5.227288288369218,
+            "native_gain": 4.41528044819222,
+            "active_kl": 0.08528747720578127,
+            "native_kl": 0.08449524681737276
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 1.3310851766223104,
+            "native_gain": 0.49653928383284496,
+            "active_kl": 0.06969027884891534,
+            "native_kl": 0.06802922085441966
+          }
+        },
+        "isotropic": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 3.162368840803923,
+            "native_gain": 2.525639442448024,
+            "active_kl": 0.08529128680469301,
+            "native_kl": 0.10172153884156912
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 1.1770885526064259,
+            "native_gain": 0.5093919049986325,
+            "active_kl": 0.07901408583374749,
+            "native_kl": 0.09541857257479805
+          }
+        },
+        "pooled_adam": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 0.6381914463406905,
+            "native_gain": 0.5473968031506609,
+            "active_kl": 0.08529012971465844,
+            "native_kl": 0.1127559752328413
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 0.3419378388166331,
+            "native_gain": 0.1031475910333355,
+            "active_kl": 0.07952924885650303,
+            "native_kl": 0.10557533144744932
+          }
+        },
+        "second_half_guard": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 5.227288288369218,
+            "native_gain": 4.41528044819222,
+            "active_kl": 0.08528747720578127,
+            "native_kl": 0.08449524681737276
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 1.3310851766223104,
+            "native_gain": 0.49653928383284496,
+            "active_kl": 0.06969027884891534,
+            "native_kl": 0.06802922085441966
+          }
+        },
+        "shuffled_guard": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 4.908387043110471,
+            "native_gain": 3.95210295100187,
+            "active_kl": 0.08529290371042522,
+            "native_kl": 0.08187950825131211
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 1.2605514409631329,
+            "native_gain": 0.38675912720492023,
+            "active_kl": 0.07040377056935378,
+            "native_kl": 0.06680289988660373
+          }
+        },
+        "two_view": {
+          "fit": {
+            "targets": 3954,
+            "active_gain": 4.961328903208305,
+            "native_gain": 3.4758794532990294,
+            "active_kl": 0.08528891808754836,
+            "native_kl": 0.05184569033368116
+          },
+          "dev": {
+            "targets": 3822,
+            "active_gain": 1.6889529530228515,
+            "native_gain": 0.3988563695236695,
+            "active_kl": 0.07199546570298292,
+            "native_kl": 0.041746699645974626
+          }
+        }
+      }
+    }
+  ],
+  "monitor_hosts": 32,
+  "loss_units": "millinats per target",
+  "protocol_sha256": "4586f0d7a80450bd9dc7acd0874aec13ff185a0012c9f28e09c753e4bd2e1a78"
+}

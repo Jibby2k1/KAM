@@ -2980,6 +2980,10 @@ On 38,767 independent NSF targets over 29 dates, joint Adam lowers perplexity fr
 
 Across three archived checkpoints and 3,822 targets from 32 development hosts per checkpoint, two-view Fisher reduces memory-off KL by 29–39% relative to active-only Fisher at matched fitting active KL. Active log-loss gains improve by 0.189–0.358 millinats per target relative to that control. Memory-off gains are 0.007–0.098 millinats smaller in all three seeds. The one-step commissioning gate fails. [Full paired controls and geometry](TWO_VIEW_FISHER_REPLAY.md)
 
+## Native class-mass crossover on opened web text
+
+On the separate opened 256-host development panel, mixing 75% of the frozen ordinary class mass with 25% of the conditional-retention mass improves native log loss by **2.835 [2.435, 3.229]** for copy hits and **2.368 [1.864, 2.875]** for copy misses over ordinary. Full restoration misses the hit gate. The intervention combines two frozen decoders. [Crossover controls and trade-off curve](NATIVE_MASS_CROSSOVER.md)
+
 ## Conditional retention on independent Richmond Fed prose
 
 Across 35,666 targets from 26 publication dates and three matched training seeds, conditional KL improves over ordinary training by **2.060 [1.484, 2.636]** millinats per target with memory on and **5.677 [4.571, 6.839]** with memory off. Perplexity moves from **26.5499 to 26.4952** and **38.7645 to 38.5451** respectively. The held gate passes. The standalone gain is concentrated on targets present in copy support. The standalone decoder loses **3.641** millinats per target on copy misses while the combined prediction improves by **2.297**. Full KL also improves both aggregate modes and membership-only KL worsens memory-on loss. [Matched controls, learning curves and Lean derivation](CONDITIONAL_RETENTION.md)
