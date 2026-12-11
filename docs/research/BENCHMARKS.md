@@ -2983,3 +2983,7 @@ Across three archived checkpoints and 3,822 targets from 32 development hosts pe
 ## Uniform native credit on independent EIA prose
 
 On **34,410 targets across 40 publication dates**, the frozen uniform-credit continuation gains **4.941 [4.264, 5.612]** millinats per target with memory bypassed. With memory active it loses **2.300 [1.828, 2.775]** millinats per target, outside the 0.500 noninferiority margin in all three seeds. Memory-assisted perplexity is **22.318 ordinary and 22.369 uniform**. Independent CPU and HiPerGator GPU replays returned the same decisions and agree to the reported precision. [Held transfer, matched controls and strata](NATIVE_CREDIT_TRAINING.md#independent-eia-result)
+
+## Six-coefficient metadata, dot and SiLU readers
+
+On **220,621 archived development targets per seed**, metadata improves memory-on loss over fixed-projection dot by **4.617 [4.347, 4.897]** millinats per target with the ordinary objective and **4.580 [4.316, 4.852]** with uniform credit. SiLU differs from dot by about 0.001 millinats under both policies. Ordinary active perplexity is **27.5223 metadata, 27.6496 dot and 27.6497 SiLU**. This comparison matches the fitted address head size and training exposure. [Controls, activation geometry and paired results](MATCHED_ADDRESS_FEATURES.md)
