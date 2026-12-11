@@ -107,6 +107,7 @@ nonnegativity and invariance to a uniform logit shift. It gives
 no empirical gain or generalization guarantee.
 [Lean proof](PredictiveWriteInformation.lean) ·
 [Compiler and axiom receipt](PredictiveWriteInformation.audit.txt) ·
+[What happens when two reads collide](ANCHORED_EVIDENCE_OBJECTIVE.md) ·
 [Information Bottleneck](https://arxiv.org/abs/physics/0004057) ·
 [Information-Geometric Optimization](https://www.jmlr.org/papers/v18/14-467.html)
 
