@@ -41,3 +41,31 @@ learning and leaves the effect on prediction quality open.
 ![Both the within-class selection statistic and the allocator tangent diverge further from dot as SiLU inputs grow.](../demo/allocator-jacobian.png)
 
 [Lean proof](CopyAllocatorTangent.lean) · [Axiom audit](copy-allocator-tangent-axioms.txt) · [Per-seed measurements](COPY_ALLOCATOR_TANGENT_RESULTS.json) · [Original matched reader experiment](MATCHED_ADDRESS_FEATURES.md)
+
+## Matched 512-update prediction test
+
+The fit-only threshold selected the fixed scale of 10 before
+outcome scoring. Each of three seeds fitted six route
+coefficients for each reader across 512 updates, starting at
+identical predictions. All arms shared the frozen decoder,
+copy support, value path and task exposure. HiPerGator job
+55241919 completed all nine non-Bala cells and their saved
+checkpoint hashes matched the scoring receipts.
+
+| Frozen feature map | Memory-on perplexity | Gain over dot |
+|---|---:|---:|
+| Dot | 28.33375 | 0 |
+| SiLU, original scale | 28.33377 | −0.001 [−0.001, 0.000] |
+| SiLU, 10× scale | 28.33395 | −0.007 [−0.013, −0.001] |
+
+Each cell scored the same 220,621 already opened development
+targets from 256 hosts. Gains are millinats per target with
+paired host intervals. The 10× arm also trails 1× SiLU by
+0.007 millinats per target. It misses the positive 0.500
+advancement margin against both controls. Memory-off predictions
+match exactly. The larger scale changes which copy movements
+the reader can express locally. These fitting directions did
+not improve prediction with the tested frozen projections
+and six fitted coefficients.
+
+[Full matched endpoint estimates](SCALED_READER_RESULTS.json)

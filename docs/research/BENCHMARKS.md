@@ -2987,3 +2987,7 @@ On **34,410 targets across 40 publication dates**, the frozen uniform-credit con
 ## Six-coefficient metadata, dot and SiLU readers
 
 On **220,621 archived development targets per seed**, metadata improves memory-on loss over fixed-projection dot by **4.617 [4.347, 4.897]** millinats per target with the ordinary objective and **4.580 [4.316, 4.852]** with uniform credit. SiLU differs from dot by about 0.001 millinats under both policies. Ordinary active perplexity is **27.5223 metadata, 27.6496 dot and 27.6497 SiLU**. This comparison matches the fitted address head size and training exposure. [Controls, activation geometry and paired results](MATCHED_ADDRESS_FEATURES.md)
+
+## Scaled SiLU with a frozen decoder
+
+The fit-selected 10× SiLU scale changes the weighted local copy-allocation directions by **9.9–10.4%** relative to dot. The matched three-seed, 512-update reader comparison on **220,621 archived targets per seed** scores active perplexity **28.33375 dot**, **28.33377 unscaled SiLU** and **28.33395 scaled SiLU**. Scaled SiLU misses the advancement gate against both controls. [Allocator derivation and paired results](COPY_ALLOCATOR_TANGENT.md#matched-512-update-prediction-test)
