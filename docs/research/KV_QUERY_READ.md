@@ -114,6 +114,33 @@ It motivates testing representations that keep separate older
 records or change the state over prediction positions.
 [Chronological read diagnostic](kv-query-read-oracle.json)
 
+## Eight independently addressed blocks
+
+The next comparison split the old prefix into eight records. Each
+record stores an eight-coordinate mean of eight tokens. It compares
+query-dependent dot weights, uniform weights on the same records,
+an interleaved layout, and a separately trained short-only reader.
+Validation chooses the checkpoint and forecast-correction scale,
+including an exact zero-correction bypass.
+
+| Addressed reader gain | Held web | New Zealand | USDA |
+| --- | ---: | ---: | ---: |
+| Versus bypass | −0.162 [−0.316, −0.009] | −0.205 [−0.430, +0.017] | −0.021 [−0.193, +0.159] |
+| Versus uniform pooling | −0.005 [−0.014, +0.004] | −0.004 [−0.017, +0.010] | +0.004 [−0.012, +0.021] |
+| Versus short only | −0.023 [−0.089, +0.044] | −0.126 [−0.266, +0.014] | +0.060 [−0.027, +0.142] |
+
+Units are millinats per token. The addressed reader misses the
+registered gate. Interleaved versus consecutive records and matched
+history replacement also give unresolved differences. These are
+eight frozen-embedding records with a shallow read. The result
+leaves open which contextual computations the teacher uses.
+
+Jobs 55176321 and 55176705 trained, sealed, and scored the slot
+comparison. The first scoring attempt stopped before sealing on a
+NumPy trace scalar in the weights-only checkpoint loader. The retry
+allowlisted the trace scalar type and reused the original trained
+files. [Slot results and calibration scales](kv-query-read-slots.json)
+
 ## Reproduction record
 
 HiPerGator jobs 55174897 and 55175252 captured training inputs and

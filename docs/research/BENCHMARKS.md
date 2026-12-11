@@ -2410,4 +2410,6 @@ unresolved gain in New Zealand. The measured interaction matches
 the Lean formula, and its history effect has near-zero cosine
 with the teacher correction. A teacher-fitted static direction
 fails to improve prediction in the later half of the same windows.
+In the follow-up, eight independently addressed records do not
+improve over uniform pooling or short-only correction on any source.
 [Training curves, held interventions, and Lean proof](KV_QUERY_READ.md)
