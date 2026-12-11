@@ -2734,3 +2734,14 @@ gains **0.250 [0.124, 0.452]** and **0.115 [0.085, 0.146]**.
 Both clear the chronological transfer gate. End-to-end pretraining
 and classical task accuracy are separate evaluations.
 [Matched receiver and sham controls](EXPLICIT_TOKEN_VALUE.md)
+
+### Token receiver learning and information decomposition
+
+Candidate-set membership accounts for **76–86%** of the uniform receiver's
+gain across archived development, federal, and NASA prose. Learning how
+much to sharpen the votes adds **6.53**, **11.72**, and **10.37**
+millibits per byte over uniform votes, respectively. The extra local-prior
+tilt misses the development threshold, and an independently parameterized
+membership and identity receiver loses to the coupled sharpening arm. The
+three checkpoint seeds and these sources are reused for a retrospective
+analysis. [Learning traces, intervals, and Lean identities](RECEIVER_INFORMATION.md)

@@ -468,6 +468,8 @@
       <h2 id="explicit-token-value-title">Can the same keys help if we change what the reader takes from them?</h2>
       <p>The explicit token receiver turns the selected historical token IDs into votes. It reads the same two older keys per head and keeps the frozen local prediction as a fallback. The learned mixture improves next-token prediction on both December federal and NASA documents.</p>
       <figure><img loading="lazy" src="explicit-token-value.png" alt="Both token vote receivers improve bits per byte over local, contextual, constant and wrong-document comparisons on development and the two new source roles."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/EXPLICIT_TOKEN_VALUE.md">See the worked probability example, matched controls and fresh-source results</a>.</figcaption></figure>
+      <p>Most of the likelihood gain comes from knowing whether the right token is in the retrieved set. Learning to sharpen the votes helps further. Giving the two decisions independent parameters hurt in the matched replay.</p>
+      <figure><img loading="lazy" src="receiver-information.png" alt="Stacked bars separate candidate membership from identity gains. Learning curves show early gains from responsibility-weighted fitting and stronger final fit from learning vote temperature."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RECEIVER_INFORMATION.md">See how the gate learns, with retrospective comparisons and Lean identities</a>.</figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
