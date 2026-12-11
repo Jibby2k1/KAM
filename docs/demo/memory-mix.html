@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often must memory help? · KAM</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#172b3b;--muted:#455974;--rule:#cddae3;--soft:#f2f6fa;--a:#06766b;--b:#31599f;--warm:#9d431b;--shade:#e3f4ef;font:16px/1.58 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#14191f;--ink:#eef4fc;--muted:#b8c6d8;--rule:#415062;--soft:#1a232d;--a:#75e2cb;--b:#a4c1ff;--warm:#ffae83;--shade:#14332f}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0}main{max-width:60rem;margin:auto;padding:clamp(.9rem,3.8vw,2.5rem)}header,.row{display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap}header{padding-bottom:1rem;border-bottom:1px solid var(--rule)}a{color:var(--b);text-underline-offset:3px}h1,h2{line-height:1.13;letter-spacing:-.025em;margin:1.1em 0 .5em}h1{font-size:clamp(2rem,4.8vw,3.1rem)}h2{font-size:1.35rem}.lead{color:var(--muted);font-size:1.14rem}.lab{background:var(--soft);border:1px solid var(--rule);border-radius:.85rem;padding:clamp(.75rem,2.5vw,1.5rem);margin:1.5rem 0}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#legend{display:flex;gap:.75rem 1.3rem;flex-wrap:wrap;font-size:.92rem;font-weight:650}.green{color:var(--a)}.blue{color:var(--b)}.rust{color:var(--warm)}button,input{font:inherit}button{background:var(--paper);color:var(--b);border:1px solid var(--rule);border-radius:.4rem;padding:.46rem .8rem;cursor:pointer}button:hover{border-color:var(--b)}input{width:100%;accent-color:var(--a);cursor:pointer;min-height:32px;margin:.5rem 0}label{font-weight:650}output{font-weight:750;font-size:1.5rem;font-variant-numeric:tabular-nums}.buttons,.pair{display:flex;gap:.75rem;flex-wrap:wrap}.pair{margin:1rem 0}.pair p{border-left:3px solid currentColor;padding-left:.7rem;flex:1 1 12rem;margin:0}.pair strong{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}#result{margin:1rem 0 0}.data,.note{color:var(--muted);font-size:.94rem}.math{font-family:ui-monospace,monospace;white-space:normal;overflow-wrap:anywhere;background:var(--soft);padding:.8em 1em;border-radius:.4em}footer{margin:2rem 0 1rem;border-top:1px solid var(--rule);padding-top:1rem}summary{cursor:pointer;color:var(--b)}table{border-collapse:collapse;width:100%;font-size:.92rem;text-align:right}th,td{padding:.35rem;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main>
+<header><b>Kernel Adaptive Memory</b><a href="results.html#sron-transfer">← Back to results</a></header>
+<h1>How often must memory help?</h1>
+<p class="lead">Imagine a reader that predicts remembered words better, but pays a price whenever the next word is absent. How much can the text change before the price outweighs the benefit?</p>
+<p>On the SRON articles, <strong>16,982 of 23,772 targets</strong> were in memory. On average the combined reader gained 123 millinats per hit against the earlier constrained reader and lost 190 per miss. Change the fraction of hits below and watch the balance reverse.</p>
+<section class="lab" aria-label="Change how often the next token belongs to memory">
+<div id="legend"><span class="green">━ Gain over constrained reader</span><span class="blue">┄ Gain over stock copier</span></div>
+<svg id="plot" role="img" aria-label="Two straight gain lines against the share of targets in memory. The combined reader ties the constrained reader around 61 percent."></svg>
+<div class="row"><label for="rate">Targets in memory</label><output for="rate" id="pct"></output></div>
+<input id="rate" type="range" min="0" max="100" step="any" value="71.437">
+<div class="buttons"><button id="observed">SRON mix</button><button id="tie">Break-even mix</button><button id="half">Half in memory</button></div>
+<div class="pair"><p class="green">Versus constrained<strong id="learn"></strong></p><p class="blue">Versus stock<strong id="copy"></strong></p></div>
+<p id="result" role="status"></p>
+<p class="note">Units are millinats per target. Positive means the combined prediction has lower log loss. Only the marked SRON mix was measured. All other points reweight the existing observations.</p>
+</section>
+<h2>Where the straight lines come from</h2>
+<p>Let <i>r</i> be the fraction of targets in memory. Keep the mean score on each side fixed. Multiply the gain on a hit by <i>r</i> and the gain on a miss by 1 − <i>r</i>. Their sum is the average gain.</p>
+<p class="math" id="eq"></p>
+<p>The combined reader and the stock copier assign the same probabilities to every absent word. Their difference therefore comes entirely from hits. The constrained reader protects words outside memory better. Its line crosses zero when the hit reward exactly offsets the miss cost.</p>
+<details><summary>See the three training seeds and the decision margin</summary>
+<table><thead><tr><th>Seed</th><th>Hit gain</th><th>Miss gain</th><th>Tie at</th></tr></thead><tbody id="seeds"></tbody></table>
+<p class="data" id="threshold"></p></details>
+<h2>What would make this calculation fail?</h2>
+<p>A different publisher might also have easier hits, harder misses or a different kind of repeated word. Then the slopes and intercepts can change. This is a sensitivity analysis of the measured scores. It does not estimate the probability that a new source will improve.</p>
+<footer><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/SPLIT_CONFIRM.md">Independent experiment</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/HYBRID_SHIFT.md">Derivation and limits</a> · <a href="research-archive.html#memory-decisions">Source comparison</a></footer>
+</main>
+<script>
+"use strict";
+const D={"total": 23772, "hit": 16982, "stock": [80.33476088990453, 0.0], "full": [122.8649719490204, -190.00897932523532], "seeds": [{"id": "1101", "stock": [80.2918896938277, 0.0], "full": [124.66033874876433, -190.00897932523588]}, {"id": "1102", "stock": [79.95471042479845, 0.0], "full": [121.27289608934332, -190.00897932523426]}, {"id": "1103", "stock": [80.75768255108746, 0.0], "full": [122.66168100895362, -190.00897932523583]}]};
+const by=id=>document.getElementById(id), el=by("plot"), slider=by("rate"), rate=D.hit/D.total;
+const signed=n=>Math.abs(n)<.000001?"0.00":(n>0?"+":"−")+Math.abs(n).toFixed(2);
+const g=(p,r)=>p[0]*r+p[1]*(1-r), root=(p,m=0)=>(m-p[1])/(p[0]-p[1]);
+const tie=root(D.full);
+let r=rate;
+function line(x,y,X,Y,c,w=1,dash=""){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function label(x,y,t,c,a="middle",size=12){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'" font-size="'+size+'">'+t+'</text>'}
+function dot(x,y,c,size=5){return '<circle cx="'+x+'" cy="'+y+'" r="'+size+'" stroke="var(--soft)" stroke-width="1.5" fill="'+c+'"/>'}
+function render(){
+ const W=Math.max(260,el.clientWidth),H=W<510?318:360,l=W<510?42:53,edge=W-15;
+ const x=t=>l+(edge-l)*t,y=v=>29+(H-72)*(140-v)/340;
+ const muted='var(--muted)',rule='var(--rule)',a='var(--a)',b='var(--b)';
+ el.setAttribute('viewBox','0 0 '+W+' '+H);
+ let s='<rect x="'+x(tie)+'" y="'+y(140)+'" width="'+(edge-x(tie))+'" height="'+(y(-200)-y(140))+'" fill="var(--shade)"/>';
+ s+=label(l,18,"Gain per target",muted,"start");
+ for(let v=-200;v<=100;v+=50){s+=line(l,y(v),edge,y(v),v===0?'var(--ink)':rule,v===0?1.5:1)+label(l-7,y(v)+4,String(v).replace('-','−'),muted,'end',11)}
+ for(let k=0;k<=100;k+=20)s+=label(x(k/100),H-21,k+'%',muted,'middle',11);
+ s+=line(x(tie),y(140),x(tie),y(-200),'var(--warm)',1.4,'4 4');
+ s+=line(l,y(D.stock[1]),edge,y(D.stock[0]),b,2.6,'7 5')+line(l,y(D.full[1]),edge,y(D.full[0]),a,3);
+ s+=label(x(tie)-5,y(-155),'Tie at '+(100*tie).toFixed(1)+'%','var(--warm)','end');
+ s+=line(x(rate),y(140),x(rate),y(-200),muted,1,'2 4')+label(x(rate)+4,y(-182),'SRON',muted,'start',11);
+ s+=line(x(r),y(140),x(r),y(-200),'var(--ink)',1.4)+dot(x(r),y(g(D.full,r)),a,6)+dot(x(r),y(g(D.stock,r)),b,5);
+ el.innerHTML=s;
+ const f=g(D.full,r),c=g(D.stock,r);
+ slider.value=r*100;by('pct').textContent=(r*100).toFixed(2)+'%';
+ by('learn').textContent=signed(f);by('copy').textContent=signed(c);
+ by('result').textContent=Math.abs(f)<.000001?'The combined and constrained readers tie.':f>0?'The combined reader beats both original readers at this mix.':r===0?'The constrained reader wins. Combining the readers ties stock because there are no hits.':'The constrained reader wins because misses cost more than hits save.';
+}
+slider.addEventListener('input',()=>{r=+slider.value/100;render()});
+for(const [id,v] of [['observed',rate],['tie',tie],['half',.5]])by(id).onclick=()=>{r=v;render()};
+by('eq').textContent='Gain over constrained = '+D.full[0].toFixed(3)+' × r − '+Math.abs(D.full[1]).toFixed(3)+' × (1 − r)';
+by('seeds').innerHTML=D.seeds.map(v=>'<tr><td>'+v.id+'</td><td>'+signed(v.full[0])+'</td><td>'+signed(v.full[1])+'</td><td>'+(100*root(v.full)).toFixed(2)+'%</td></tr>').join('');
+const threshold=Math.max(...D.seeds.map(v=>Math.max(root(v.full,5),root(v.stock,5))));
+by('threshold').textContent='These gains compare with the constrained reader. All three seeds reach the five-millinat margin over both readers at about '+(100*threshold).toFixed(2)+'% hits. This statement concerns reweighted point estimates. The original paired intervals apply to the observed mix only.';
+window.addEventListener('resize',render);render();
+</script>
+</body></html>

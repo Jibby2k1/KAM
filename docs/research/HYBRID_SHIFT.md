@@ -39,3 +39,15 @@ At the study margin $m=0.005$, the smallest empirical gains **above the margin**
 | DataCite | 0.059458 | 0.043922 |
 
 These figures measure how much adverse change in **mean gain** the recorded point estimates could withstand. A claim about a particular new publisher also requires bounds covering its gain ranges and its distribution shift. The experiment does not supply those from the opened means. The theorem gives no sampling confidence guarantee and leaves the paired date-bootstrap criteria separate.
+
+## A change we can calculate directly
+
+[Move the hit-rate slider](https://www.raulv.dev/KAM/memory-mix.html) · [Independent SRON results](SPLIT_CONFIRM.md)
+
+Keep the observed distribution of SRON examples **within** hits and within misses fixed, and change their relative weight. This is a change to the overall mix of examples. It differs from the earlier calculation at one fixed context. Let $r$ denote the hypothetical fraction of hits. Relative to the constrained reader, the combined reader gained 122.865 millinats per hit and lost 190.009 per miss on average. Relative to stock, it gained 80.335 per hit and zero per miss. The reweighted gains in millinats per target are
+
+$$
+G_F(r) = 122.865r - 190.009(1-r),\qquad G_S(r) = 80.335r .
+$$
+
+The first expression vanishes at $190.009/(122.865+190.009)$, about **60.73%**. The measured hit rate was **71.44%**. Solving both five-millinat inequalities in each seed gives a point threshold of **62.65%** across the three seeds. These numbers describe the fixed empirical mixture. Different kinds of hits or misses change both slopes. The intervals from the main analysis apply only at the observed mix.
