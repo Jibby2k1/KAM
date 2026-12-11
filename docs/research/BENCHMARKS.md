@@ -2872,3 +2872,13 @@ archival targets. On 488 ambiguous cases the learned GRU read beats
 the swapped read by **9.217 [1.634, 17.343]** but its incremental
 gain over counts is **3.952 [−0.291, 8.315]**. No learned arm
 advances. [Occurrence intervention, controls and Lean proof](OCCURRENCE_CONTINUATION.md)
+
+### Count continuation on independent text
+
+Against the stronger frozen count baseline, the continuation read
+gains **1.117 [0.627, 1.486] millinats per target** on 25 BIS speeches
+and **0.115 [−0.071, 0.313]** on 32 Gutenberg essay volumes. Neither
+source demonstrates a gain over the same-support probability remap.
+The two-source decision misses. Prediction scoring uses 512 prefix
+bytes; matched-target coverage more than doubles at about 1,024.
+[Source qualification, paired metrics, and Lean proof](COUNT_CONTINUATION_TRANSFER.md)
