@@ -39,3 +39,16 @@ Most of the active regression is in choosing the right token within its support 
 ![Uniform credit improves memory-off loss on archived development and independent EIA. The active loss on EIA comes from the copy-hit stratum.](../demo/eia-native-credit-transfer.png)
 
 [Paired results and targeted controls](NATIVE_CREDIT_EIA_RESULTS.json) · [Source qualification and panel hash](NATIVE_CREDIT_EIA_SEAL.json)
+
+### Frozen decoder and support-head swap
+
+This follow-up uses the same opened EIA panel. It crosses the two already trained decoders with their support-head coefficients. The two original endpoints reproduce the locked scores. The source tokens, copy support, copy weights and feature normalization stay fixed. Each entry is the active log-loss gain relative to the ordinary decoder with the ordinary head.
+
+| Decoder | Ordinary head | Uniform-credit head |
+|---|---:|---:|
+| Ordinary | 0 | −1.323 [−1.526, −1.131] |
+| Uniform credit | −1.135 [−1.511, −0.747] | −2.300 [−2.775, −1.828] |
+
+Restoring the ordinary head on the uniform decoder recovers +1.165 [0.972, 1.368] millinats per target, about half the original loss. The restored system still misses the active transfer margin. Averaging the decoder swaps across both heads gives −1.056 in active loss gain. That combines −2.114 in conditional-token gain and +1.058 in support-membership gain. Averaging the head swaps gives −1.244, entirely in support membership. Thus the endpoint’s small **net** membership loss combines two effects with opposite signs. It does not imply that head training made only a small difference.
+
+The head changes the probability of the support class as a whole. At a fixed decoder, it leaves the relative probabilities within each class exactly unchanged. The crossed replay checks that invariant at all three checkpoints. [All crossed cells and paired intervals](NATIVE_CREDIT_EIA_CROSSOVER.json)
