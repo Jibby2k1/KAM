@@ -3091,3 +3091,13 @@ The frozen metadata head transfers to 36,896 independent DataCite targets per se
 | Evidence-occurrence ranking | Real question 68.1%, metadata 70.1%, wrong question 71.5%. |
 
 Both swap policies miss the 0.05-logit gate and the contextual ranking probe misses the two matched controls. All 16 monitor families are present. [Matched intervention and Lean proof](WIKISQL_OCCURRENCE_GEOMETRY.md)
+
+### Fixed-route omitted values
+
+| Opened evaluation | Result |
+| --- | --- |
+| WikiSQL, omitted write in blocks 9–16 | Weakest margin rises +0.310 logits and strict quartets go from 34/48 to 37/48. Excluding the evidence term leaves +0.078 logits. |
+| WikiSQL, original evidence dose | Evidence beats other omitted values by +0.132 [0.031, 0.265] logits and a norm-matched directional sham by +0.192 [0.022, 0.445]. The advancement rule passes. |
+| PG19, 16 books and 2,048 tokens per seed | Perplexity is 13.668 protected, 13.182 after restoring all omitted values in blocks 9–16, and 12.261 full Flash. The matched four-token cue misses its gate. |
+
+The WikiSQL evidence blocks are supplied from annotations. The result establishes causal value restoration in the frozen reader. [Derivation, paired interventions and language loss](OMITTED_EVIDENCE_VALUES.md)
