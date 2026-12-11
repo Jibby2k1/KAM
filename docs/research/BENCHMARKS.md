@@ -2882,3 +2882,12 @@ source demonstrates a gain over the same-support probability remap.
 The two-source decision misses. Prediction scoring uses 512 prefix
 bytes; matched-target coverage more than doubles at about 1,024.
 [Source qualification, paired metrics, and Lean proof](COUNT_CONTINUATION_TRANSFER.md)
+
+### Visible sufficiency gate during frozen continuation scoring
+
+The full archived gate gains **0.155 [0.030, 0.272] millinats per
+target** over permuted doses and **0.124 [0.009, 0.216]** over a
+constant matched to its mean calibration dose. The effects over
+the tuned constant and the base-support-only gate remain uncertain.
+No learned gate advances to a fresh source.
+[Matched doses, support-versus-gain diagnostic, and Lean](CONTINUATION_SUFFICIENCY_GATE.md)
