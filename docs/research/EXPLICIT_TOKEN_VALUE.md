@@ -85,6 +85,12 @@ constant are **0.081 [0.040, 0.154]** and **0.038 [0.031, 0.045]**.
 Uniform votes give larger gains than native-weight votes on
 both roles. Intervals resample documents and paired seeds.
 
+The primary receiver improves over local on **17 of 18 federal
+documents** and **19 of 20 NASA releases**, averaging the matched
+seeds within documents. Dropping any one document leaves the
+pooled gain at least **0.127 bits per byte** on federal and
+**0.072** on NASA. These leave-one-out checks are descriptive.
+
 The learned value-path improvement transfers within this frozen
 backbone setup. The two-new-role evidence is limited to **9,216**
 federal and **10,240** NASA target bytes per seed. It establishes
