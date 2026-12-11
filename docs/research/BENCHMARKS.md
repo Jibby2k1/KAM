@@ -2945,3 +2945,7 @@ Transferred class-only allocation with the cold-trained decoder lowers perplexit
 ## Targeted decoder credit during ordinary memory training
 
 With the same class reader, training data and initialization, a targeted decoder-credit floor reduces active perplexity **31.9545 → 29.3449** and decoder-only perplexity **43.9377 → 39.0312** on **170,333 development tokens across 256 hosts**. The floor passes all learning and assignment comparisons against ordinary, uniform and reverse controls. The standalone decoder still trails local-only training. [Matched results, learning curves, and Lean statements](DECODER_CREDIT_TRAINING.md)
+
+## Decoder credit on fresh court opinions
+
+On **85,522 targets in 55 opinions across 34 dates**, the targeted floor lowers active perplexity **33.8254 → 31.6713** and decoder-only perplexity **57.8140 → 52.0785** versus ordinary memory training. Active gains over equivalent uniform and reversed credit are **+32.926 [30.914, 35.004]** and **+34.032 [32.047, 36.102]** millinats per target. The court panel passes all comparisons. Both candidate economics panels missed source qualification, leaving one independent publisher. [Frozen scores, controls, and qualification audit](DECODER_CREDIT_TRANSFER.md)

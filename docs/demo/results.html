@@ -531,6 +531,8 @@
       <h3>Can memory help without leaving the decoder behind?</h3>
       <p>Giving the decoder more training credit on examples where memory already helps improves the active model and the decoder by itself. On 170,333 development tokens, active perplexity drops from 31.95 to 29.34. Uniform and reversed extra credit help less.</p>
       <figure><img loading="lazy" src="decoder-credit-training.png" alt="In the binary fixture, the credit floor changes local update curvature. On development it improves both the active and standalone predictions more than both matched controls."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_CREDIT_TRAINING.md">Study the learning curves, controls, and formal derivation</a></figcaption></figure>
+      <p>The same training rule transfers to fresh Supreme Court opinions. Giving the decoder extra credit where memory already predicts the token lowers perplexity from 33.83 to 31.67 with memory on and from 57.81 to 52.08 with memory off.</p>
+      <figure><img loading="lazy" src="decoder-credit-transfer.png" alt="Perplexity bars on court opinions show that targeted credit beats ordinary, uniform and reversed credit with memory on and off."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_CREDIT_TRANSFER.md">See all controls, held results and source qualification</a>.</figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>

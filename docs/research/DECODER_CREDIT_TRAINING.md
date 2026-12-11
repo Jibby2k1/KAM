@@ -29,3 +29,5 @@ The targeted arm adds 5.28 percentage points of native responsibility per target
 ![Paired training trajectories on the same 32 windows and the average credit assigned through training](../demo/decoder-credit-trajectories.png)
 
 All 15 training tasks in job 55232758 and the independent checksum audit 55232939 completed. The two newly run ordinary baselines reproduce the previous active baseline scores to numerical precision. Every model saw 16,776,960 labeled bytes. The registered endpoint selects the targeted floor for independent publisher transfer. [Checkpoint and exposure audit](DECODER_CREDIT_EXPOSURE.json)
+
+The selected floor also improves both prediction modes and beats both credit controls on the frozen court panel. [Independent court results and source qualification](DECODER_CREDIT_TRANSFER.md)
