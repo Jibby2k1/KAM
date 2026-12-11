@@ -695,6 +695,16 @@
       <p>Suppose the average correct-answer margin is 1.20 and changing option order shifts it by 0.90 in either direction. The worst margin is 0.30. Halving both numbers improves order agreement but reduces the worst margin to 0.15. The learned penalty made that tradeoff on 2Wiki.</p>
       <figure><img loading="lazy" src="paired-order-learning.png" width="1860" height="1178" alt="Paired training reduces both order sensitivity and answer evidence, with little improvement in strict correctness."><figcaption>Answer evidence and sensitivity to option order across matched heads and training checkpoints.</figcaption></figure>
       <p>Scoring candidates separately makes their score difference flip exactly with their order. Isolated Flash raises strict correctness from 54/144 to 92/144 on 2Wiki and from 86/144 to 119/144 on WikiSQL. The 2Wiki gain over a candidate-only control is uncertain, and WikiSQL still responds too strongly to edits that leave the answer unchanged. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/PAIRED_ORDER_LEARNING.md">Controls, worked algebra and the ordinary-language test</a></p>
+      <table>
+        <caption>Does the isolated reader use the answer cell?</caption>
+        <thead><tr><th scope="col">WikiSQL intervention</th><th scope="col">Correct / 144</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Intact input</th><td>131</td></tr>
+          <tr><th scope="row">Mask equally many unrelated tokens</th><td>127</td></tr>
+          <tr><th scope="row">Mask answer-bearing tokens</th><td>93</td></tr>
+        </tbody>
+      </table>
+      <p>The two masks preserve sequence length and replace tokens by the same placeholder. The 23.6-point difference isolates dependence on the answer-bearing cells under the mask. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/PAIRED_ORDER_LEARNING.md#which-cells-does-the-isolated-reader-depend-on">Paired inference and control details</a></p>
       <h3 id="donor-order">What did the late state carry?</h3>
       <p>We switched the donor’s answer order while keeping the recipient’s options fixed. The effect of changing the fact reversed, and the recipient followed the donor’s actual A/B choice in <strong>99.5%</strong> of opposite-order presentations. The late state mainly transferred a choice the donor had already made.</p>
       <figure>

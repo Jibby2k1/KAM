@@ -35,3 +35,9 @@ Isolated Flash beats the archived reader by 26.4 [14.6, 38.9] points on 2Wiki an
 ## Ordinary language and shorter lexical cues
 
 On the same 16 opened PG19 books across three readers, shortening the exact suffix cue from four tokens to two increases availability from 41 to 567 of 2,048 targets per seed. On RTX the two-token cue lowers perplexity from 13.668 to 13.642. It beats its same-mass background by 1.03 [−0.09, 2.04] millinats per token and the four-token cue by 1.01 [−0.06, 2.01]. It misses the paired confidence criterion. The larger candidate supply helps only if the historical match carries the appropriate next-token value. [Book-paired aggregates](PG19_CUE_WIDTH_RESULTS.json)
+
+## Which cells does the isolated reader depend on?
+
+In all 48 opened WikiSQL factual families, within the same isolated Flash reader, replace either the answer-bearing span or an equally long unrelated span by the same repeated token. Every other token keeps its original position. All three checkpoints exactly replay the intact answer margins. The corresponding numbers correct are **131/144 intact, 93/144 with the answer-bearing cells masked, and 127/144 with unrelated cells masked**.
+
+The signed margin is **1.927 [1.491, 2.382] logits** higher under unrelated-cell masking than under answer-cell masking. The paired family interval excludes zero, and all three seeds improve by at least 1.60 logits on that contrast. The 23.6-point accuracy gap passes the frozen masking rule. This demonstrates dependence on the answer-bearing values under the controlled intervention. The separate natural-edit sham remains above its tolerance. All three GPU jobs ran at the same device type across SPS, Harley and Bala, with reduction on DSI. [Causal masking aggregates](ISOLATED_WIKI_CAUSAL_RESULTS.json)
