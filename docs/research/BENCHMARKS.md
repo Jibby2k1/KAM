@@ -2637,3 +2637,15 @@ gains **−0.0004 [−0.0078, 0.0068]** over the same writer's sham and
 loses **0.2160 [0.0041, 0.4345]** to the unmodified aligned reader.
 The matched architecture gate misses.
 [Training trajectories and oracle-address controls](QMSUM_ANCHORED_WRITER.md)
+
+### QMSum paired evidence geometry
+
+On **15 previously scored development groups**, the full-state probe
+orders **73.2% [63.3%, 82.7%]** of aligned/sham pairs. A 32-coordinate
+supervised projection orders **65.6% [55.3%, 75.4%]**, while the
+corresponding writer's aligned-over-sham reference gain remains
+unresolved. At equal per-token predictive KL, projecting the raw evidence
+direction into the existing rank-16 output span lowers gain by
+**0.230 [0.157, 0.306] nats per reference token**. All three input
+projections also lose to raw at matched KL.
+[Matched rank and movement controls, with Lean proof](QMSUM_PAIRED_GEOMETRY.md)

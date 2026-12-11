@@ -425,6 +425,11 @@
       <p>The penalty pulls the prediction closer to the context-only reader when the writer receives unrelated text. It also shrinks movement on the aligned read, and reference predictions still score about the same with either excerpt.</p>
       <figure><img loading="lazy" src="qmsum-anchored-writer.png" alt="The anchor reduces sham prediction drift during training while aligned and sham reference loss remain indistinguishable."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_ANCHORED_WRITER.md">Read the matched training comparison and its formal limit</a>.</figcaption></figure>
     </section>
+    <section id="qmsum-paired-geometry" aria-labelledby="qmsum-paired-geometry-title">
+      <h2 id="qmsum-paired-geometry-title">Does compression keep the directions the reader uses?</h2>
+      <p>A linear probe can recognize the aligned read from the full state. The tested projections keep some of that distinction and lose predictive value, even when each projected write changes the output distribution by the same amount as the full-state write.</p>
+      <figure><img loading="lazy" src="qmsum-paired-geometry.png" alt="A four-point example projects opposite evidence scores to the same point. In QMSum the full-state probe orders about 73 percent of pairs, and projected writes score worse at equal predictive movement."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_PAIRED_GEOMETRY.md">See the paired projections, confidence intervals, and checked derivation</a>.</figcaption></figure>
+    </section>
     <section id="meetingbank-native-evidence" aria-labelledby="meetingbank-native-evidence-title">
       <h2 id="meetingbank-native-evidence-title">Does evidence use transfer to independent council meetings?</h2>
       <p>In 31 of 32 held Boston and Long Beach meetings, removing the discussion tied to the agenda item hurts prediction more than removing equally long text from another part of the meeting. Giving the reader the aligned excerpt also helps more than giving it the matched excerpt. The lexical retriever finds only a small fraction of the aligned text.</p>
