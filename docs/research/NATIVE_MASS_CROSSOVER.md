@@ -28,3 +28,18 @@ The fixed 75% rule improves both strata against ordinary in all three seeds. We 
 This is a two-decoder intervention on opened data. It shows that there is room to improve both strata compared with ordinary and that restoring more mass trades copy-hit gains for copy-miss gains. The trained conditional decoder with its own mass still has higher pooled native gain than the 75% mixture. The experiment supplies a mechanism for a training study. It leaves single-decoder learning and source-disjoint transfer open.
 
 For a fixed copy-support partition, the Fisher energy of a directional score separates into the energy of the class-mass score and the energy of the conditional token scores. The cross term vanishes because the conditional score has zero mean within each class. This justifies matching native event KL against a full native KL as a mechanism control. Shared network parameters can still couple the two loss gradients. [Finite Fisher decomposition in Lean](SupportScoreFisher.lean) · [Axiom audit](support-score-fisher-lean.txt) · [Paired scores and accounting](NATIVE_MASS_CROSSOVER_RESULTS.json)
+
+## Does one decoder learn the correction?
+
+We added either native event-only KL or full native KL to the conditional retention objective. The event-only penalty teaches the decoder its teacher's probability for the entire copy-support class. The full native penalty additionally teaches the teacher's token distribution within classes. The two additions have equal first-step decoder gradient norm. All arms use the same fitting draws and receive the same frozen-teacher work. The 18 matched 512-update arms completed on non-Bala HiPerGator under 55246114, and the first four controls reproduce the earlier endpoints within the backend tolerance.
+
+| Added term, relative to conditional retention | Memory-on gain | Memory-off gain | Native copy-miss gain |
+| --- | ---: | ---: | ---: |
+| Event-only native KL | +0.207 [0.133, 0.280] | −0.083 [−0.189, 0.024] | −1.192 [−1.350, −1.030] |
+| Full native KL | +0.564 [0.486, 0.642] | +0.106 [−0.019, 0.234] | +1.351 [1.170, 1.530] |
+
+The event penalty reduced its training divergence from the teacher by roughly 31–38% across seeds. Native copy-miss log loss nevertheless worsened on average. Full native KL improved it on average, with seed gains of +2.840, −3.429 and +4.643 millinats per target. Both trained arms still trail ordinary training on native copy misses.
+
+![Event-only and full native KL both reduce divergence from the teacher in the fitting stream. Their development copy-miss accuracy varies by seed.](../demo/native-mass-training.png)
+
+The trained correction misses the frozen advancement gate. Training can successfully reproduce a teacher's group probabilities while worsening the score on observed tokens. For example, if the outside class is correct on 60% of otherwise identical examples, moving its probability from 60% to a teacher's 40% increases expected log loss even as divergence from the teacher falls. The trained arms here concern one matched dose and one teacher, with no new publisher predictions. [Training and validation audit](NATIVE_MASS_TRAINING_RESULTS.json)

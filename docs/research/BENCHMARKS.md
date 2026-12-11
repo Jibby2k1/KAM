@@ -2984,6 +2984,8 @@ Across three archived checkpoints and 3,822 targets from 32 development hosts pe
 
 On the separate opened 256-host development panel, mixing 75% of the frozen ordinary class mass with 25% of the conditional-retention mass improves native log loss by **2.835 [2.435, 3.229]** for copy hits and **2.368 [1.864, 2.875]** for copy misses over ordinary. Full restoration misses the hit gate. The intervention combines two frozen decoders. [Crossover controls and trade-off curve](NATIVE_MASS_CROSSOVER.md)
 
+A trained native class-mass KL arm reduces teacher divergence and worsens native copy-miss loss by **1.192 [1.030, 1.350]** millinats per target over conditional retention. Adding full native KL instead improves mean copy-miss loss by **1.351 [1.170, 1.530]**, with one of three seed effects negative. The prespecified copy-miss transfer gate misses. [Matched 18-cell training audit](NATIVE_MASS_CROSSOVER.md#does-one-decoder-learn-the-correction)
+
 ## Conditional retention on independent Richmond Fed prose
 
 Across 35,666 targets from 26 publication dates and three matched training seeds, conditional KL improves over ordinary training by **2.060 [1.484, 2.636]** millinats per target with memory on and **5.677 [4.571, 6.839]** with memory off. Perplexity moves from **26.5499 to 26.4952** and **38.7645 to 38.5451** respectively. The held gate passes. The standalone gain is concentrated on targets present in copy support. The standalone decoder loses **3.641** millinats per target on copy misses while the combined prediction improves by **2.297**. Full KL also improves both aggregate modes and membership-only KL worsens memory-on loss. [Matched controls, learning curves and Lean derivation](CONDITIONAL_RETENTION.md)
