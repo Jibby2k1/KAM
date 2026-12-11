@@ -24,3 +24,14 @@ Using 512 prefix bytes, there are 249 eligible speech targets, with the actual c
 On exactly the same targets, about 1,024 prefix bytes raise the eligible counts to **550** and **870**. This is a model-blind coverage result. The decoder's trained position table limits the prediction comparison to the 512-byte condition.
 
 The CPU source seal (HPG 55225386) and all three GPU scoring cells (55225437) completed. The initial suffix control re-expressed the stronger recursion in occurrence weights. A distinct longest-suffix replay (55225675) repaired that comparison and reproduced every grouped backoff and remap score exactly. All GPU jobs used RTX resources outside Bala. Neither previously sealed Federal nor encyclopedia role entered this comparison. The intervention tests counts and frozen predictions, with no claim about learned routing or pretraining improvement. [Aggregate scores and archive audit](COUNT_CONTINUATION_TRANSFER_RESULTS.json)
+
+## Which targets enter and leave when history grows?
+
+A paired CPU replay tracks candidate support at both prefix lengths on each fixed target. The longer history opens new opportunities while also changing which count ties admit a query.
+
+| Source | Eligible at both lengths | Eligible only at 512 bytes | Eligible only at about 1,024 bytes |
+| --- | ---: | ---: | ---: |
+| BIS speeches | 189 | 60 | 361 |
+| Gutenberg essays | 320 | 61 | 550 |
+
+Among queries eligible at both lengths, the longer history adds candidates in 42 speech and 82 essay cases, and never removes a supported candidate in this replay. Eligibility itself is not nested because the lexical count ties can change. The observed target is supported only under the short history for 44 speech and 41 essay cases, and only under the longer history for 223 and 336. This measures support and access, with no new decoder predictions. The paired CPU replay completed in HPG job 55226670 using the original source seal. [Updated aggregate](COUNT_CONTINUATION_TRANSFER_RESULTS.json)
