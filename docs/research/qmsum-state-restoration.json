@@ -1,0 +1,64 @@
+{
+  "groups": 19,
+  "units_by_domain": {
+    "Academic": 8,
+    "Product": 5,
+    "Committee": 6
+  },
+  "full_gain": 0.7111487708933003,
+  "restored_gain_nats_per_token": {
+    "evidence_pca": -0.09823994687193154,
+    "signed_gradient": -0.4184292713418632,
+    "sham_pca": -0.0731798125298674,
+    "random": 0.012502857904575022
+  },
+  "gain_fraction_vs_full": {
+    "evidence_pca": -0.13814260938471243,
+    "signed_gradient": -0.5883850025027234,
+    "sham_pca": -0.10290366168803684,
+    "random": 0.017581212843649746
+  },
+  "mean_delta_energy_fraction": {
+    "evidence_pca": 0.19379650095575734,
+    "signed_gradient": 0.09856355092243145,
+    "sham_pca": 0.18899886074819064,
+    "random": 0.003832173337669749
+  },
+  "paired_contrasts": {
+    "evidence_pca_over_sham_pca": {
+      "gain_nats_per_token": -0.025060134342064156,
+      "simultaneous_95": [
+        -0.3126839474227102,
+        0.2625636787385819
+      ]
+    },
+    "evidence_pca_over_random": {
+      "gain_nats_per_token": -0.11074280477650655,
+      "simultaneous_95": [
+        -0.3983666178571526,
+        0.1768810083041395
+      ]
+    },
+    "signed_gradient_over_sham_pca": {
+      "gain_nats_per_token": -0.3452494588119958,
+      "simultaneous_95": [
+        -0.6328732718926419,
+        -0.05762564573134976
+      ]
+    },
+    "signed_gradient_over_random": {
+      "gain_nats_per_token": -0.43093212924643814,
+      "simultaneous_95": [
+        -0.7185559423270842,
+        -0.1433083161657921
+      ]
+    }
+  },
+  "passes": {
+    "evidence_pca": false,
+    "signed_gradient": false
+  },
+  "basis_sha256": "1c0a2420cd17370f8ebd257eb7c4e119bdc80d6160976878c3421e9e04fa1e45",
+  "test_tape_sha256": "24960d2009bd1f5263530c58027b911e07a1bb5bdbf3f21d988eca0f051be567",
+  "draws": 20000
+}

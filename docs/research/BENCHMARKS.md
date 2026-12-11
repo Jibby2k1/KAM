@@ -2563,3 +2563,13 @@ nearby sham is erased. The paired estimate is positive in
 Academic, Committee and Product. This is a controlled reference
 likelihood result, separate from summarization accuracy and
 small-writer transfer. [Validation gate, held results, and tokenizer audit](QMSUM_NATIVE_EVIDENCE.md)
+
+### Native QMSum rank-16 state restoration
+
+The full intact prediction state exactly restores the reader and
+gains **0.711 nats per reference token** over evidence erasure on
+the held QMSum groups. Rank-16 evidence PCA retains **19.38%** of
+squared state displacement and loses **0.098 nats per token**.
+The signed predictive basis loses **0.418 nats per token** and
+trails both same-rank controls. The intact paired state supplies
+the diagnostic edit. [State restoration and paired controls](QMSUM_STATE_RESTORATION.md)

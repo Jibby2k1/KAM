@@ -64,3 +64,5 @@ The short direct readout fixture is exact on both scoring shards.
 [Tokenizer audit](qmsum-tokenizer-qualification.json) ·
 [Official QMSum paper](https://aclanthology.org/2021.naacl-main.472/) ·
 [Pinned model](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/tree/c170c708c41dac9275d15a8fff4eca08d52bab71)
+
+[Rank-16 state restoration and equal-width controls](QMSUM_STATE_RESTORATION.md)
