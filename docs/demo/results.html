@@ -439,6 +439,11 @@
       <p>In 31 of 32 held Boston and Long Beach meetings, removing the discussion tied to the agenda item hurts prediction more than removing equally long text from another part of the meeting. Giving the reader the aligned excerpt also helps more than giving it the matched excerpt. The lexical retriever finds only a small fraction of the aligned text.</p>
       <figure><img loading="lazy" src="meetingbank-native-evidence.png" alt="Deleting aligned transcript text harms reference predictions more than matched removal. Aligned restricted reading also outperforms matched reading."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MEETINGBANK_NATIVE_EVIDENCE.md">Read the city-disjoint comparison and paired controls</a>.</figcaption></figure>
     </section>
+    <section id="qasc-evidence-interaction" aria-labelledby="qasc-evidence-interaction-title">
+      <h2 id="qasc-evidence-interaction-title">Do two facts amplify each other?</h2>
+      <p>On 96 QASC science questions, both supplied facts improve accuracy over alternate text. Each fact moves the answer odds less when the other fact is already given, and the accuracy gain over either single fact is uncertain.</p>
+      <figure><img loading="lazy" src="qasc-evidence-interaction.png" alt="Accuracy rises from 65.6 percent with neither fact to 88.5 percent with both. The answer-odds interaction is negative and differs from the matched alternate-text interaction."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QASC_EVIDENCE_INTERACTION.md">See the four prompt conditions and the checked odds derivation</a>.</figcaption></figure>
+    </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
       <p>The small models trained from scratch give a separate capability check. After 12.58 million training targets, the wider model with correct address labels scores 9.90% on LAMBADA final-word prediction versus 7.10% for dot. The comparison with shifted labels remains uncertain. Neither width shows a clear advantage over dot on HellaSwag or ARC-Easy. Each task uses a fixed 512-item subset. <a href="research-archive.html#capacity-classic">See the six arms and paired intervals</a>.</p>

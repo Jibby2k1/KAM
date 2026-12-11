@@ -2659,3 +2659,16 @@ previously scored development groups**. The native path's aligned-over-sham
 gain is **0.323 [0.197, 0.457]**. Its advantage over the unmodified
 aligned reader is **−0.041 [−0.108, 0.015]**, and the joint advancement
 gate misses. [Matched gate, branch removal and direct-reader controls](QMSUM_NATIVE_DIRECTION_BYPASS.md)
+
+### QASC two-fact interaction
+
+On a **96-question fact-disjoint validation panel**, a frozen reader
+scores **65.6%** with neither fact, **82.3% / 86.5%** with either fact
+alone, and **88.5%** with both. Both-fact accuracy gains over each
+single read have paired intervals crossing zero. The authentic
+log-odds interaction is **−5.681 [−7.972, −3.498]**, versus
+**−0.372 [−1.501, 0.707]** for an alternate-text factorial. Input
+positions and length are exact across all interventions. The positive
+interaction gate misses. This is supplied-evidence verification on a
+selected validation panel.
+[Eight-choice accuracy, matched shams, and Lean proof](QASC_EVIDENCE_INTERACTION.md)
