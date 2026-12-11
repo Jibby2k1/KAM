@@ -1,0 +1,9 @@
+# How independent are the encyclopedia conflict pairs?
+
+The sealed English Wikipedia source has 881 article windows and 101 exact lexical signatures that occur across articles with different target continuations. Distinct articles and signatures do not imply that each conflict supplies an independent unit of evidence. Some articles participate in several conflicts.
+
+Build a graph linking articles that participate in the same conflicting lexical signature. Keep the connected sets intact in any full conflict-specific resampling. The 101 signatures involve 360 articles and form 22 connected groups. The largest has 311 articles, 78 signatures, and 574 of 641 target-present conflict instances. An interval that treats all 101 signatures as independent would overstate the coverage of this panel.
+
+For a separate matched comparison, build a conservative model-blind subset. Rank signatures by how many distinct-target article pairs are available. For each signature, take the pair that would exclude the fewest graph neighbors. Remove both articles and every article linked to either one by another observed conflict. This retains **50 pairs with distinct articles and signatures and no cross-pair conflict edge**. The pair inventory has 47 one-token, 2 two-token, and 1 three-token suffix matches. It is an observed graph-thinned subset. It does not establish independence from unobserved source, topic, or wording relationships.
+
+The source data, counts, labels, and article relationships are enough to produce both summaries. No model outputs were read. The full unthinned tape remains reserved for primary all-byte prediction. Conditional pair results, if authorized by the model gate, use the fixed model-blind pair inventory and report the deeper suffix strata separately. [Source qualification](NATIVE_ADDRESS_ENCYCLOPEDIA_CENSUS.json) · [Dependence summary](ENCYCLOPEDIA_CONFLICT_DEPENDENCE.json) · [Thinned coverage](ENCYCLOPEDIA_CONFLICT_THINNING.json)

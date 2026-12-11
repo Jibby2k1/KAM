@@ -2812,3 +2812,13 @@ perplexity is **28.3150** for native-only, **28.3317** for dot,
 and **28.3424** for SiLU. This is archived development on a small
 warm checkpoint with three paired seeds. The fresh federal tape
 remains sealed. [Matched exposure and training curves](NATIVE_ADDRESS_CONTINUATION.md)
+
+### Continued pretraining through the integrated memory read
+
+After 1,024 matched updates and 2,097,152 training bytes per cell,
+dot and SiLU gain **+0.326 [−0.048, 0.687]** and **−0.343
+[−0.749, 0.039]** millibits/byte versus the fixed count training
+arm. Both trail shuffled-context training. At fixed own-decoder
+weights their direct reads gain **+0.009 [0.002, 0.016]** and
+**+0.066 [0.018, 0.113]**. No arm passes the fresh advancement
+rule. [Native likelihood and same-decoder decomposition](INTEGRATED_ADDRESS_TRAINING.md)
