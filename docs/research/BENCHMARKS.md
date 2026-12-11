@@ -2670,6 +2670,16 @@ pair-shuffled control by **0.355 [0.179, 0.530]**. The single-update
 advancement gate fails at all three step sizes.
 [Paired curvature decomposition and matched controls](QMSUM_PAIRED_FISHER.md)
 
+### WikiSQL directed fact-edit supervision
+
+On **16 reused families × three frozen checkpoints**, correct-edit
+labels and shuffled edit labels both get **36/48** complete mirrored
+quartets right. Same-answer labels get **35/48**, protected gets
+**34/48**, and full Flash gets **37/48**. Correct-edit labels lose
+**0.016 [0.003, 0.032] logits** in mean gold margin versus same-answer
+labels. The learned correction misses its advancement rule.
+[Matched labels, coefficient norms and family intervals](WIKISQL_FACT_SUPERVISION.md)
+
 ### QASC two-fact interaction
 
 On a **96-question fact-disjoint validation panel**, a frozen reader

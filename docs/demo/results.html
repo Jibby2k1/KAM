@@ -442,6 +442,11 @@
       <p>An update can shift predictions for both excerpts or change how predictions differ between them. We gave evidence-dependent changes a lower cost in the optimizer. On 15 reused QMSum development meetings, the weighted step improved log loss over Adam at equal fitting KL. Ordinary Fisher and the shuffled evidence control both did better.</p>
       <figure><img loading="lazy" src="qmsum-paired-fisher.png" alt="At equal fitting KL, the weighted Fisher step lowers monitor reference loss by 5.15 millinats per token versus Adam. It loses 0.48 to ordinary Fisher and 0.35 to shuffled-pair Fisher."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/QMSUM_PAIRED_FISHER.md">Read the KL derivation, matched controls, and Lean proof</a>.</figcaption></figure>
     </section>
+    <section id="wikisql-fact-supervision" aria-labelledby="wikisql-fact-supervision-title">
+      <h2 id="wikisql-fact-supervision-title">Does a reader learn to follow a fact when the answer flips?</h2>
+      <p>Changing one table cell flips the verified answer, and we test both orders of the answer choices. Training a four-parameter read correction on the right edited labels ties the shuffled-label control at 36 of 48 complete family-by-seed cases. The average margin favors training on the same-answer edits.</p>
+      <figure><img loading="lazy" src="wikisql-fact-supervision.png" alt="The correct-edit correction has a slightly worse average answer margin than the same-answer control, with overlapping weakest-answer margins."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/WIKISQL_FACT_SUPERVISION.md">See the paired fact edits, margin analysis, and source controls</a>.</figcaption></figure>
+    </section>
     <section id="meetingbank-native-evidence" aria-labelledby="meetingbank-native-evidence-title">
       <h2 id="meetingbank-native-evidence-title">Does evidence use transfer to independent council meetings?</h2>
       <p>In 31 of 32 held Boston and Long Beach meetings, removing the discussion tied to the agenda item hurts prediction more than removing equally long text from another part of the meeting. Giving the reader the aligned excerpt also helps more than giving it the matched excerpt. The lexical retriever finds only a small fraction of the aligned text.</p>
