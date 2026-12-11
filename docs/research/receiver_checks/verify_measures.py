@@ -79,6 +79,7 @@ def check():
                     a, b = name.split("_minus_")
                     assert abs(e[a]["mean"] - e[b]["mean"] - entry["mean"]) < 1e-12
     check_additional()
+    check_confirm()
     print("The reported learning, channel and intervention identities agree.")
 
 
@@ -156,6 +157,42 @@ def check_additional():
                     assert passed == row["passes"]
                     tests.append(passed)
     assert len(tests) == 4 and all(tests) == rewrite["passes"]
+
+
+def check_confirm():
+    confirm, key = load("SPLIT_CONFIRM")
+    audit, _ = load("SRON_SENSITIVITY")
+    split, source = load("SUPPORT_SPLIT")
+    assert confirm["source"]["split"] == source and audit["parent"] == key
+    assert audit["post_result"] and audit["dates"] == confirm["source"]["groups"]
+    assert confirm["receiver_updates"] == 0 and confirm["exact_misses_vs_normalized_stock"]
+    counts = confirm["targets"]
+    assert counts["hit"] + counts["miss"] == counts["all"] == confirm["source"]["targets"]
+    levels, gaps = confirm["levels"], confirm["gain_per_total_target"]
+    main = confirm["main"]
+    for arm, v in levels["all"].items():
+        assert abs(exp(v["nll"]) - v["perplexity"]) < 1e-10
+        subtotal = sum(levels[k][arm]["nll"] * counts[k] for k in ("hit", "miss"))
+        assert abs(subtotal/counts["all"] - v["nll"]) < 1e-11
+        if arm.endswith("_stock"):
+            assert levels["miss"][arm] == levels["miss"]["stock"]
+        if arm == main:
+            continue
+        diff = v["nll"] - levels["all"][main]["nll"]
+        assert abs(gaps["all"][arm]["mean"] - diff) < 1e-11
+        assert abs(audit["comparisons"][arm]["mean"] - diff) < 1e-11
+        assert abs(gaps["hit"][arm]["mean"] + gaps["miss"][arm]["mean"] - diff) < 1e-11
+    parts = confirm["original_full_minus_stock_terms"]
+    assert abs(gaps["all"]["stock"]["mean"] - parts["inside"]["mean"]) < 1e-11
+    assert abs(gaps["all"]["full"]["mean"] + parts["binary"]["mean"] + parts["outside"]["mean"]) < 1e-11
+    for arm in ("stock", "full"):
+        c = confirm["primary"][arm]
+        assert c == gaps["all"][arm]
+        assert confirm["criteria"][arm] == (min(c["by_seed"].values()) >= .005 and c["interval"][0] > 0)
+        for omission, n in (("omit_month", "months"), ("omit_date", "dates")):
+            z = audit["comparisons"][arm][omission]
+            assert (z["min_any_seed"] >= .005) == (z["pass_seed_groups"] == audit[n])
+    assert confirm["passes"] == all(confirm["criteria"].values())
 
 
 if __name__ == "__main__":

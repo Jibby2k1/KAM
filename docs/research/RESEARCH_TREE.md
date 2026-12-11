@@ -38,6 +38,10 @@ The basketball ranges span two readers and two column orders. The learning row g
 
 **Exchange the pieces.** The original copier supplies the better estimate of whether a word belongs to memory. The learned receiver supplies the better probabilities among remembered words. Crossing those choices gives a larger improvement than changing the optimizer on the two opened publishers. [Eight combinations and a proof](SUPPORT_SPLIT.md)
 
+**Test the resulting prediction once.** Keeping the copier's estimate of a hit and the learned probabilities among remembered tokens beat both original forecasts on a new publisher. The result held in all three seeds on 23 SRON articles. [Independent test and code](SPLIT_CONFIRM.md) · [Conditions for a shift to preserve both gains](HYBRID_SHIFT.md)
+
+[![The two development sources and the independent SRON test show positive gains against both parent readers.](../demo/transfer-plane.png)](SPLIT_CONFIRM.md)
+
 **Change the learning rule.** Using actual hits instead of predicted mass to compute the training loss curvature does little beyond a shuffled control on opened web data. The readout has a clear improvement even where the proposed optimizer change fails. [Observed Hessian and predictive Fisher](HIT_CURVATURE.md)
 
 ## 4. Changing facts → which source deserves trust?

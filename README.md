@@ -32,6 +32,8 @@ The [alias ranking lab](https://www.raulv.dev/KAM/attention.html#alias-ranking) 
 
 [Explore the four branches](docs/research/RESEARCH_TREE.md) · [Watch the 32-second information experiment](https://www.raulv.dev/KAM/media/evidence-direction.mp4) · [Change the answer probabilities](https://www.raulv.dev/KAM/balanced-channel.html) · [Rotate the optimizer coordinates](https://www.raulv.dev/KAM/fisher-coordinates.html)
 
+**From information theory to a better forecast.** A copier can be good at predicting whether a word is in memory while another reader is better at choosing the word. Separating those decisions reduced perplexity to **26.603** on a new publisher, compared with 28.174 and 27.509 for the original readers. The improvement survived all three seeds. The choice of optimizer made much less difference. [See the independent test](docs/research/SPLIT_CONFIRM.md) · [Explore the layers](https://www.raulv.dev/KAM/receiver-rewrite.html)
+
 ## Research at a glance
 
 | Area | Question | Evidence |

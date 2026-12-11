@@ -45,6 +45,7 @@
           <li><a href="./">Course contents</a></li>
           <li><a href="radial.html">Learning a distance</a></li>
           <li><a href="research-archive.html" aria-current="page">Research archive</a></li>
+          <li><a href="#memory-decisions">Two decisions in a memory read</a></li>
           <li><a href="#pretraining">Pretraining trajectories</a></li>
           <li><a href="#raw-label-support">Finding the right record</a></li>
           <li><a href="#local-token-binding">Combining neighboring tokens</a></li>
@@ -71,6 +72,15 @@
       <h1>KAM research archive</h1>
       <p class="lead">Follow the learning curves, inspect how states move, and see which interventions change the model’s answer. Each figure links to a completed comparison and its methods.</p>
     </header>
+    <section id="memory-decisions">
+      <h2>Two decisions in a memory read</h2>
+      <p>Suppose a copier gives two remembered words a total probability of 60%. A second model prefers the first word three to one. We can combine those decisions by giving the two words 45% and 15%, leaving every other probability alone.</p>
+      <figure>
+        <a href="transfer-plane.png"><img src="transfer-plane.png" width="1890" height="930" alt="The combination beats both original readers. On the independent SRON articles perplexity falls to 26.60 from 28.17 and 27.51."></a>
+        <figcaption>We chose the rule using APNIC and DataCite. The teal diamond marks the independent SRON result. The horizontal and vertical bars show separate paired 95% intervals. <a href="results.html#sron-transfer">Scores and limitations</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/HYBRID_SHIFT.md">When both gains survive a change in the data</a></figcaption>
+      </figure>
+      <p><a href="results.html#research-tree">Research tree</a> · <a href="balanced-channel.html">Explore the information in two answers</a> · <a href="receiver-rewrite.html">Trace a number through the layers</a> · <a href="fisher-coordinates.html">Rotate the learning problem</a></p>
+    </section>
     <section id="pretraining">
       <h2>Pretraining when the source can change</h2>
       <p>We trained KAM, widened dot attention and a GRU from scratch on the same next-token sequences. Partway through most sequences, the rule generating the next token changes without warning. The GRU had lower held loss than the widened dot control on both tested distributions. An exact prefix-only Bayesian predictor gives a reference for how far all three learners are from this source’s predictive structure. A separate probe failed to recover the Bayesian switch probability from the frozen hidden states better than a position-and-symbol control.</p>

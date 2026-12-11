@@ -69,3 +69,7 @@ Keep the stock probability of a hit. Preserve its outside probabilities. Inside,
 For example, on APNIC the within-memory gain is 0.056584 nats per total target. Applying only this change yields $29.072\exp(-0.056584)\approx 27.47$. The original constrained reader spends 0.036590 nats of that improvement on moving the boundary. The gain over the original stock copy reader comes from the changed conditional distribution. How it was trained is a separate [optimizer question](HIT_CURVATURE.md).
 
 The replay reproduced the earlier date-level losses exactly. The maximum per-target identity residual was below $4\times10^{-15}$ nats and the stock normalization adjustment was below $7\times10^{-16}$. Intervals use 4,000 paired draws by publication date per publisher, retaining all three seeds. These are diagnostic recombinations on previously opened evaluation sets. The combination was identified here. It needs a distinct test to support an out-of-sample claim. [All eight results](SUPPORT_SPLIT_RESULTS.json) · [Arithmetic](receiver_checks/factor.py) · [Exhaustive seven-token fixture](receiver_checks/test_factor.py)
+
+## Independent follow-up
+
+The rule chosen here subsequently passed the [frozen comparison on SRON](SPLIT_CONFIRM.md). The [two-margin theorem](HYBRID_SHIFT.md) explains exactly which terms must transfer and where a change of source can break the result.

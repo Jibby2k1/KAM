@@ -3203,3 +3203,7 @@ Both publishers had already been scored. Of the three components tested, only wi
 ### Training on observed hits instead of predicted membership
 
 On 53,999 FineWeb-Edu targets in 64 opened hosts, the observed Hessian improves over the predictive Fisher by **0.002 [−0.018, 0.021] millinats per token** at step 128 and over eight shuffled controls by **0.005 [−0.004, 0.013]**. Both miss the requirement of at least 0.5 in every seed with positive lower intervals. [Learning curves and two publisher checks](HIT_CURVATURE.md)
+
+### SRON independent transfer with a fixed combined reader
+
+The combined reader passed both prespecified parent comparisons in all three seeds on **23,772 targets from 23 articles on 22 dates**. Perplexity was **26.603**, versus 28.174 for stock copying and 27.509 for the original constrained reader. The paired reductions in log loss were 57.389 [51.672, 63.244] and 33.499 [29.727, 37.153] millinats per token. Replacing full Fisher with diagonal Fisher in the combined reader gave 26.606, an unresolved difference. All combined comparisons retain the stock probability of every miss. [Decision, split scores and same-mass controls](SPLIT_CONFIRM.md) · [Two-dimensional comparison](../demo/transfer-plane.png)
