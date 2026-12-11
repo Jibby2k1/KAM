@@ -2937,3 +2937,7 @@ Replaying class-mass changes alone recovers **7.588 of 8.189** millinats per tar
 ## Evidence class allocation in training from random decoder weights
 
 On **170,333 development targets from 256 hosts**, the class-only read with transferred cue weights reaches **31.9545 perplexity** versus **32.0834** for separately trained longer counts. It gains **+4.025 [2.777, 5.286] millinats per target** over trained counts and passes the complete registered gate. The full transferred read reaches **31.6768** on average and misses the all-seed criterion. The newly trained metadata head loses to its trained rotation. [Cold-start learning, all arms, and audit](COLD_CLASS_ALLOCATION.md)
+
+## Independent cold decoder transfer
+
+Transferred class-only allocation with the cold-trained decoder lowers perplexity **24.3860 → 24.2906** on **55,911 RFC targets** and **32.9195 → 32.7872** on **93,720 astrophysics targets**. It gains **+3.917 [1.887, 5.929]** and **+4.026 [2.785, 5.245]** millinats per target over trained counts and clears each same-checkpoint replay control on both sources. [Source transfer, audit, and decoder-credit analysis](COLD_CLASS_TRANSFER.md)

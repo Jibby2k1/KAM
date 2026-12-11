@@ -523,6 +523,9 @@
       <h3>What survives training from random decoder weights?</h3>
       <p>The class-only reader with transferred cue weights improves perplexity from 32.0834 to 31.9545 against trained counts in the cold-start comparison. A reader that learns its cue weights from zero falls short of its matched rotation.</p>
       <figure><img loading="lazy" src="cold-class-training.png" alt="Training curves for eight cold-start conditions and paired endpoint effects. The transferred class reader improves on longer counts across all three seeds."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/COLD_CLASS_ALLOCATION.md">Compare the complete training results and exposure audit</a></figcaption></figure>
+      <h3>Does the cold-trained predictor transfer?</h3>
+      <p>The transferred class allocator lowers perplexity on both RFCs and astrophysics papers. A separate training diagnostic shows how memory can reduce the gradient that reaches the decoder, especially at initialization.</p>
+      <figure><img loading="lazy" src="cold-class-transfer.png" alt="The transferred class reader clears three controls on both sources. On targets supported by memory, only eight percent of the standalone decoder logit gradient remains at initialization."><figcaption><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/COLD_CLASS_TRANSFER.md">See fresh-source evaluation and decoder-gradient accounting</a></figcaption></figure>
     </section>
     <section id="matched-benchmarks" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">How it compares on common benchmarks</h2>
