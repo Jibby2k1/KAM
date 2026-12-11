@@ -2492,3 +2492,14 @@ confirmed held next-token gain over native and loses 0.085
 [0.007, 0.168] millinats per token on UK NAO. The matched
 sham comparison is positive on New Zealand alone.
 [Fixed-mass intervention and proof](KV_FIXED_MASS_VALUE_BLEND.md)
+
+### Information geometry of older reads
+
+The same eight development windows and 925 target positions per
+fit show that older-read interventions can move predictions and
+increase observed loss. Across the three signed fits and four
+checkpoints, the largest transformed gain is **0.04386**. The
+sufficient **2/3** bound makes each fixed-key strict rank region a
+smooth-coordinate preimage of its linear counterpart. The
+development probe has no independent-source performance estimate.
+[Worked derivation, probe, and checked theorems](RETRIEVAL_INFORMATION.md)
