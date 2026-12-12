@@ -54,6 +54,10 @@ A [separate exploratory calculation](NATURAL.md) used only the original prefix a
 
 The first comparison tests alignment against a deliberately swapped vote. The second asks whether a preference that resists the constructed rule should be weakened. It touched just 21 distinct Web and 43 JOSS originals in at least one seed. Only 14 Web rows across 14 hosts and 25 JOSS rows across 21 papers changed the realized loss. Every one had a space candidate. The Web interval includes zero. These are nominal 95% intervals over 10,000 paired seed and whole-source resamples on previously opened data. They describe a selected subset, with no tuning of the reader. [Full natural outcomes](natural.json)
 
+## What if training explicitly rewards the four reversals?
+
+[Direct balanced supervision](../supervision/REPORT.md) reduced the auxiliary pair loss by shrinking preferences. The two-seed pilot still found zero complete quartets even on supervised prefixes, and the ordinary prediction loss went up. Both query forms learned a simplified fixed-position control.
+
 ## Verification
 
 All nine single-GPU replays succeeded. At each checkpoint parameter and optimizer digests matched the [original study](../responsibility/README.md) in 240 comparisons across 48 fits at five checkpoints, plus 30 comparisons in the technical repeat. The fits share eight seeds. Both repeated arrays were identical. An independent implementation reproduced the measured contrasts, gates and intervals. Training and probe code use the original full vocabulary to normalize before mixing.

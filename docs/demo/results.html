@@ -96,6 +96,7 @@
         <figcaption>These edits test a rule. Real next tokens tell a different part of the story. On the original text a genuine match helped more than a deliberately swapped match, even though most true next tokens were neither candidate.</figcaption>
       </figure>
       <p>The repeated token was a space in over four fifths of examples. Change that subset and the score changes sharply. On nonspace cases the jointly trained dot model with lookup passed just 41% on Web and 48% on JOSS. This probe cannot establish semantic understanding.</p>
+      <p><strong>Did extra labels teach the rule?</strong> In a two-seed pilot we directly rewarded the four desired choices. The model got less confident in its favorite token, which lowered the extra loss. It still failed every full set, including those it practiced. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/supervision/REPORT.md">See the training comparison</a>.</p>
       <p><a href="binding.html">Move the cue and the answer</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/binding/README.md">Read the checked thresholds and limitations</a></p>
     </section>
 

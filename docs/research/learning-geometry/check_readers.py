@@ -82,6 +82,26 @@ def audit():
                 z=results[k]
                 check(z['V']+z['W'],z['mean'])
                 check(sum(z['seeds'])/8,z['mean'])
+    import csv
+    def rows(file):
+        with open(P/'supervision'/file,newline='') as stream:
+            return list(csv.DictReader(stream))
+    estimates=rows('estimates.csv')
+    by_key={(x['panel'],x['query'],x['arm'],x['slice'],x['metric']):x for x in estimates}
+    for key,x in by_key.items():
+        if x['mean'] and x['seed1'] and x['seed2']:
+            check(float(x['mean']),(float(x['seed1'])+float(x['seed2']))/2)
+    for x in rows('decomposition.csv'):
+        check(float(x['pair_saving']),float(x['size_term'])+float(x['interaction_term']))
+    for q in ('dot','silu'):
+        for panel,s,n in [('fit','exposed',8192),('held','all',811),('joss','all',1626)]:
+            x=by_key[panel,q,'T',s,'complete']
+            assert int(x['n'])==n and float(x['seed1'])==float(x['seed2'])==0
+    for x in rows('paired.csv'):
+        if x['metric']=='lm' and x['contrast']=='T-N':
+            def value(arm):return float(by_key[x['panel'],x['query'],arm,'all','lm']['mean'])
+            check(float(x['mean']),value('T')-value('N'))
+            assert float(x['low'])>0
     print('Reader effects, threshold controls, count sizes and real-label comparisons verified.')
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Enable assertions')

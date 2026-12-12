@@ -10,8 +10,19 @@ ink='#192e46'
 green='#007568'
 rust='#ad441e'
 gray='#526479'
+def chart_font(size, bold):
+    arial = "/System/Library/Fonts/Supplemental/Arial" + (" Bold" if bold else "") + ".ttf"
+    dejavu = "DejaVuSans" + ("-Bold" if bold else "") + ".ttf"
+    for path in (arial, dejavu):
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            pass
+    from matplotlib import get_data_path
+    return ImageFont.truetype(str(Path(get_data_path()) / 'fonts' / 'ttf' / dejavu), size)
+
 def label(x,y,s,size=22,c=ink,a='mm',bold=False):
-    font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial'+(' Bold' if bold else '')+'.ttf',size)
+    font=chart_font(size,bold)
     d.text((x,y),s,fill=c,font=font,anchor=a)
 label(55,48,'Exact two-token counts fit below the decoder budget',43,ink,'lm',True)
 label(55,103,'Natural log loss per token  /  lower is better                                      Stored model size in decimal MB',26,gray,'lm')

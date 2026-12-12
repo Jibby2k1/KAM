@@ -9,8 +9,19 @@ ink='#162e47'
 gray='#476079'
 teal='#007667'
 rust='#b3481b'
+def chart_font(size, bold):
+    arial = "/System/Library/Fonts/Supplemental/Arial" + (" Bold" if bold else "") + ".ttf"
+    dejavu = "DejaVuSans" + ("-Bold" if bold else "") + ".ttf"
+    for path in (arial, dejavu):
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            pass
+    from matplotlib import get_data_path
+    return ImageFont.truetype(str(Path(get_data_path()) / 'fonts' / 'ttf' / dejavu), size)
+
 def label(x,y,msg,size=23,color=ink,bold=False,anchor='lm'):
-    f=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial'+(' Bold' if bold else '')+'.ttf',size)
+    f=chart_font(size,bold)
     box=d.textbbox((x,y),msg,font=f,anchor=anchor)
     assert box[0]>=0 and box[2]<1480
     d.text((x,y),msg,font=f,fill=color,anchor=anchor)
