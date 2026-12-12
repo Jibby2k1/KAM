@@ -44,8 +44,16 @@ Read “in the …” and recall seeing both “in the morning” and “the gar
 
 [Reversing a residual direction](direction/README.md) damaged the memory gate. [Adding the residual after calibration](optimization/README.md) helped, though only one panel separated it from all the matched controls. For a separate linear query on badly scaled synthetic inputs, [whitening the inputs](whitening/README.md) reduced Fisher's lead over plain gradient descent from 138.247 to 0.574 millinats. On [real text](text/README.md) the endpoint comparison with whitening remained uncertain. Matching the change in training predictions leaves compute cost unconstrained.
 
+## Two independent transfers and a pretraining control
+
+* [What should memory return?](publisher/README.md) On a new technical publisher, a fixed blend recovers most of the value of adapting the match length.
+* [How much should the model copy?](host/README.md) A gate fitted earlier reduced average loss on 920 of 960 unseen website families. [Combining the two decisions](composition/README.md) helped on all three previously opened panels.
+* [Do embeddings change the outcome?](embedding/README.md) Whitening left the nonlinear query behind dot on WikiText. [Sharing a byte representation](tied/README.md) improved both in a separate matched design.
+* [What geometry survives a change of coordinates?](topology/RESULT.md) Neighbors and apparent loops changed while forecasts stayed fixed. [Weak fourth moments](axes/REPORT.md) also defeated an orientation correction in a controlled test.
+* [What did a revision reader learn?](revision/RESULT.md) Training the recurrent encoder with variable histories widened the direct reader's lead. [The timeliness test](timing/RESULT.md) remained unresolved.
+
 ## How far does this go?
 
 These experiments separate what a head can express, what training finds, and which changes survive a shift. The controlled results rely on explicit assumptions about the data. The text results concern small frozen decoders or restricted updates. They do not establish a general KAM advantage over matched dot attention in pretraining.
 
-Run `python3 -B verify.py` here with Python 3.10+ and NumPy to check the release hashes, Lean source and axiom records, numerical identities, and sampled points in the interactive lesson. The 132 checked statements across 13 Lean files cover mathematical specifications. Each file links to its compiler record in the [proof index](../FORMAL_VERIFICATION.md). The checks do not rerun the training jobs. The individual reports give denominators, controls and uncertainty.
+Run `python3 -B verify.py` here with Python 3.10+ and NumPy to check the release hashes, Lean source and axiom records, numerical identities, and sampled points in the interactive lesson. The 137 checked statements across 14 Lean files cover mathematical specifications. Each file links to its compiler record in the [proof index](../FORMAL_VERIFICATION.md). The checks do not rerun the training jobs. The individual reports give denominators, controls and uncertainty.

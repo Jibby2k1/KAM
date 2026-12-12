@@ -1,0 +1,27 @@
+# What counted as unseen
+
+The source unit was a website family in the project's pinned [FineWeb-Edu collection](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu). The family key uses the last two host labels, with a third for listed country-code patterns such as co.uk. A website contributed at most one document. The .com, .org and remaining domain groups were fixed before collecting text. These are suffix groups, with no assumption about ownership, subject or legal status.
+
+## Separation from earlier work
+
+The registration fixed the decision and screening plans, 43 historical roles, shared-shard reservations, frozen gate receipts and tokenizer. The local registration hash was independently recorded on HPG before acquiring candidate windows. The reader checked the linked file ID and size for the pinned revision and used byte ranges to retrieve selected Parquet row groups. It excluded old row-group plans and the first 80 reserved by the parallel long-text study. Additional host checks covered archived Web windows, staged Web lists, named publishers and the parallel study's offers. The publisher reserved for a concurrent suffix-mixture study was excluded.
+
+Within the registered group order, documents were ranked by a salted hash of the ID. The first eligible document per new site supplied two ranked, nonintersecting windows of approximately 1,280 bytes each. The first 640 eligible families per domain group formed the closed frame. Failing either window excluded its entire host. No model prediction, repeat count, gate output or loss informed selection.
+
+The historical screen compared each complete paired window against 181,347 earlier rows and the parallel study’s offered text. It checked case-folded, whitespace-collapsed 64-byte spans and 13-word sequences, raw window identities, normalized target text and exact target token sequences when available. Hashed span collisions can only reject extra candidates. The same exclusions applied within and across retained documents. A second implementation verified the roster and sealed results, host grouping, order, representation of text by tokens, geometry, disjoint targets and internal overlap. Each short and extended view had identical 256-byte targets. Only paired token windows and hashes were sent for private scoring. No source text, website list or per-website scores appear in this release.
+
+A clean audit establishes separation from recorded exposures under the registered tests. It cannot exclude changed domains, common owners, unrecorded exposure, paraphrases, near duplicates below the thresholds or shared authors. This evaluates unseen sites within a known collection. It does not establish transfer to a different corpus or to future text. The sample favors long enough documents with little repeated boilerplate.
+
+## What was frozen
+
+Restore the three step-8,832 decoder states and verify decoder and optimizer fingerprints. Restore each 1,217-parameter gate, its input standardization and zero calibration offset. Restore each seed's original four-bin copy weights. Use no fitting on the new hosts. Replay previously opened Web, APNIC and DataCite scores, then check that changing future tokens cannot alter earlier predictions.
+
+The one-token rule C counts earlier continuations of the last visible token. If there is no matching key, it uses all earlier token frequencies. The decoder p is unchanged. The forecast is (1 − a)p + aC. The learned gate chooses a from the prefix, bank and decoder prediction. Calibrated copy chooses a from the longest exact suffix bin. For an answer absent from the entire bank, the penalty versus p is exactly −log(1 − a). This positive cost can shrink without disappearing.
+
+For both models, preserve the intact keys, slot scores, mixture weight, decoder and token counts. Return values from either a seeded permutation within equal byte widths or a rotation by half the bank. These comparisons isolate the direct effect of the returned values given the intact gate. A token absent from the bank has the same loss under both interventions and the original assignment. Neither exchange is a rewrite of the source.
+
+## Tests and score files
+
+Use natural log loss pooled over targets with all seeds paired within each host. Positive gains mean lower loss for the learned gate. Resample whole hosts with replacement 24,000 times per panel, recomputing the relevant token denominator in each draw. PCG64 restarts at 731952 for each panel. Use the two-sided percentile endpoints .025/K and 1−.025/K, with K = 6 for overall and nonrepeat gains versus calibrated copy across three panels, and K = 9 for the two swaps and no bank across the three panels. Each comparison requires more than 0.1 millinats saved in every seed and a positive adjusted lower endpoint. The two decisions are separate. Other comparisons are descriptive.
+
+In scores.json, tests reports adjusted and nominal intervals, individual seed estimates, leave-one-host-out ranges and counts of hosts with positive average effects. Methods gives natural loss, memory weight, repeat gains and nonrepeat penalties against the short decoder. Exchange gives real-minus-sham performance in the favorable direction, total variation and fractions of observed probabilities changing by more than 1e−12 in log space. Additional checkpoints and controls are historical frozen diagnostics and have no role in the decision.

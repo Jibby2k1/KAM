@@ -45,6 +45,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Gate direction](learning-geometry/direction/CueDirection.lean) · [audit](learning-geometry/direction/CueDirection.audit) | 7 | Conservation, tangent bound and an improving step. |
 | [Two gate corrections](learning-geometry/direction/CuePair.lean) · [audit](learning-geometry/direction/CuePair.audit) | 4 | A shared step can fail where separate steps help. |
 | [Whitened inputs](learning-geometry/whitening/Whiten.lean) · [audit](learning-geometry/whitening/Whiten.audit) | 7 | Forecast preservation, gradient pullback and predictive movement. |
+| [Identifiability from unlabeled axes](learning-geometry/axes/Axes.lean) · [audit](learning-geometry/axes/Axes.audit) | 5 | Two-world ambiguity, angular decomposition, local bound and sign choice. [Phase diagram](learning-geometry/axes/REPORT.md) |
 
 ## Proofs behind the current paper
 

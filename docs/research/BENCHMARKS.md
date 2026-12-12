@@ -5,6 +5,44 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What transferred to new data?
+
+**Two different ways to use an earlier passage improved prediction.** Each comparison used three frozen step-8,832 decoders and kept its earlier settings. One changed which continuations the reader returned. The other changed how much the decoder trusted memory. Each used a different evaluation sample.
+
+| Test | Targets | Comparison | Result |
+|---|---:|---|---|
+| [JOSS · 227 papers](learning-geometry/publisher/README.md) | 306,649 | One-token copy → fixed blend → adaptive blend | Token perplexity 36.795 → 35.761 → **35.652** |
+| [FineWeb-Edu · 320 new .com families](learning-geometry/host/README.md) | 76,309 | Copy → learned weight | NLL 3.4382 → **3.4047** |
+| FineWeb-Edu · 320 new .org families | 76,584 | Copy → learned weight | NLL 3.4726 → **3.4405** |
+| FineWeb-Edu · 320 other new families | 76,406 | Copy → learned weight | NLL 3.4751 → **3.4434** |
+
+**New publisher.** A fixed blend of short and long matches captured 90% of the log loss saved over one-token copy. Adapting the mix saved another 3.05 [2.68, 3.42] millinats per target. The full improvement over copy was 31.54 [28.31, 35.11]. All nine planned comparisons passed with paired whole-date resampling and a 95% family target. The [first metadata check failed](learning-geometry/publisher/SOURCES.md). Before scoring, we verified publication dates against the journal deposits on the same roster. The source contains technical prose and recurring package names. This is a prospective transfer test under the amended date check.
+
+**New websites.** The [frozen copy weight rule](learning-geometry/host/README.md) reduced mean loss on 920 of 960 previously unseen website families. On the three panels its penalty when the token was absent fell by 31.2%, 33.8% and 32.4%. The collection was familiar. [Combining both decisions](learning-geometry/composition/README.md) saved 54.37, 60.91 and 67.79 millinats over copy on previously opened Web, APNIC and DataCite panels. Those are separate diagnostic results.
+
+### Did the nonlinear query improve pretraining?
+
+**No advantage in these matched runs.** Four paired seeds each saw 16,777,216 target bytes in 4,096 updates. All weights learned jointly. Compare rows within each matched design. These small from-scratch byte models used previously opened evaluations, and a prior order-five count model scored 1.9595 bits/byte on the WikiText tape.
+
+| Matched design | WikiText · 61 articles, bits/byte | WikiText byte PPL | CRS · 128 reports, bits/byte | CRS byte PPL |
+|---|---:|---:|---:|---:|
+| [39,756 weights](learning-geometry/embedding/README.md) · dot | 2.8323 | 7.12 | 3.9007 | 14.94 |
+| Nonlinear | 2.8675 | 7.30 | 3.9202 | 15.14 |
+| Whitened dot | 2.8632 | 7.28 | 3.9415 | 15.36 |
+| Whitened nonlinear | 2.9023 | 7.48 | 4.0027 | 16.03 |
+| [29,132 weights](learning-geometry/tied/README.md) · shared code, dot | 2.8597 | 7.26 | 3.9752 | 15.73 |
+| Shared code, nonlinear | 2.8784 | 7.35 | 4.0525 | 16.59 |
+| Separate codes, dot | 2.9345 | 7.64 | 4.1614 | 17.89 |
+| Separate codes, nonlinear | 2.9677 | 7.82 | 4.1832 | 18.17 |
+
+The whitened nonlinear query cost 0.03906 [0.02820, 0.05133] extra bits per byte on WikiText relative to whitened dot. The effect of whitening on that gap remained uncertain. Sharing the byte code helped both query types at the second budget. Neither experiment established a preferential benefit for KAM. Token perplexities from the memory readers use a different prediction unit.
+
+### Did the model learn useful structure?
+
+* [Neighborhoods](learning-geometry/topology/RESULT.md) · On 68,510 APNIC targets, nine standalone dot-copy fits scored 5.015–5.024 nats versus 5.261 with uniform attention. On 581 anchors, none of the nine neighborhood gains cleared the matched permutation threshold. [Change the coordinates without changing the forecast](https://www.raulv.dev/KAM/query-neighbors.html).
+* [Revision histories](learning-geometry/revision/RESULT.md) · Training the recurrent encoder widened the ordinary direct reader advantage by 0.03907 [0.01373, 0.07345] nats for variable versus constant histories. Both ordinary losses exceeded a fair coin. On 449 eligible shocks over 21 quarters, [recent individual errors](learning-geometry/timing/RESULT.md) saved 0.00841 [−0.00215, 0.01917] nats over sharing the pair mean. Timely trust remains unproven.
+* [Unlabeled axes](learning-geometry/axes/REPORT.md) · In a separate controlled experiment with equal covariance, a fourth-moment correction saved 45.47 millinats under fourfold stretch at strong signal and cost 123.57 at weak signal. A proved ambiguity limits what unlabeled inputs can reveal.
+
 ### When does a better memory improve the next word?
 
 [Interactive query geometry](https://www.raulv.dev/KAM/query-scale.html) · [Detailed reports and controls](learning-geometry/README.md)

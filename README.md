@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Two memory decisions transferred.** [Blending short and long matches](docs/research/learning-geometry/publisher/README.md) cut token perplexity from 36.795 to 35.652 on 227 new software papers. [Learning how much to copy](docs/research/learning-geometry/host/README.md) lowered average loss on 920 of 960 new website families. [Joint pretraining](docs/research/BENCHMARKS.md#did-the-nonlinear-query-improve-pretraining) still favors dot in these small byte models.
+
 **Can a model learn the right rule and still change its mind?** Multiply one input by four and divide the other by four. The correct probability stays at 40%. The trained query moved from 39% to 57%. [Try it yourself](https://www.raulv.dev/KAM/query-scale.html) · [See how the training data reveal the axes](docs/research/learning-geometry/orientation/ORIENTATION.md) · [Read the text results](docs/research/BENCHMARKS.md#when-does-a-better-memory-improve-the-next-word)
 
 **Does a better prediction make a better teacher?** A fixed average of two memory gates won all six planned comparisons on 85 new lessons. In a separate training test, its students lost to self-distillation on three earlier panels. [Follow the research branches](https://www.raulv.dev/KAM/results.html#forecast-branches) · [Watch the 36-second film](https://www.raulv.dev/KAM/results.html#forecast-film) · [Try the geometry](https://www.raulv.dev/KAM/forecast-geometry.html) · [See the six tests](docs/research/FORECAST_BLEND.md)

@@ -76,6 +76,17 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="beyond" aria-labelledby="beyond-heading">
+      <h2 id="beyond-heading">What worked on a new publisher?</h2>
+      <p>Imagine seeing both “the package” and “the method” earlier in a paper. A longer phrase match might bring back only “package.” Keeping some weight on the shorter match leaves a chance for “method.”</p>
+      <figure>
+        <a href="memory-joss.png"><img width="2227" height="1212" loading="lazy" src="memory-joss.png" alt="Always picking the longest match earns 57.9 millinats on boosted words but loses 54.7 on excluded words. Blending reduces that cost to 10.7."></a>
+        <figcaption>The same three frozen decoders predicted 306,649 tokens from 227 papers. A fixed blend captured 90% of the improvement over one-token copy. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/publisher/README.md">Read the nine comparisons and publication-date correction</a></figcaption>
+      </figure>
+      <p><strong>How much to copy is a separate decision.</strong> On 960 new website families, a learned weight reduced average loss on 920. When we trained small models from scratch on bytes, the nonlinear query still trailed dot on WikiText. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md#what-transferred-to-new-data">Compare the scores</a></p>
+      <p><strong>Can we trust a picture of a learned space?</strong> Stretch a query and compensate in the key. The predictions stay fixed, yet the closest neighbors and apparent loops change. <a href="query-neighbors.html">Explore the training checkpoints</a></p>
+    </section>
+
     <section id="units" aria-labelledby="units-heading">
       <h2 id="units-heading">Can a model learn the right product and still get the answer wrong?</h2>
       <p>Imagine that two measurements matter only through their product. Multiply one by four and divide the other by four. With the history fixed, the answer should stay the same. For the input shown here the right probability is 40%. The average prediction crossed from 39% to 57%.</p>

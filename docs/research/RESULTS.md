@@ -4,6 +4,8 @@
 
 The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, matched scores by dataset, and general benchmark coverage.
 
+**What transferred?** [A frozen blend](learning-geometry/publisher/README.md) cut perplexity from 36.795 to 35.652 on 227 new technical papers. [A separate gate](learning-geometry/host/README.md) improved mean loss on 920 of 960 new website families. [Two joint pretraining tests](BENCHMARKS.md#did-the-nonlinear-query-improve-pretraining) still favored dot in these small models. [Explore the training geometry](https://www.raulv.dev/KAM/query-neighbors.html).
+
 **What improved predictions?** A [blend of short and long matches](learning-geometry/backoff/README.md) improved Web perplexity from 29.953 with one-token copy to 29.262. The same approach helped on two opened publishers. [Teaching the decoder](learning-geometry/sharpening/README.md) lost to simply sharpening the original student in every paired comparison. A [visual walk through the experiments](learning-geometry/README.md) separates these text results from a controlled demonstration of why the direction of a learned interaction matters.
 
 **One mechanism, three different outcomes.** Averaging the gate probabilities [improved held predictions](FORECAST_BLEND.md) on 85 new lessons. That teacher’s students [lost to self-distillation](DECODER_TEACHER.md) on three earlier panels. [Fisher weighting](FISHER_FORECAST.md) preserved a reference forecast better while hurting actual word scores on Web. [Watch the evidence](https://www.raulv.dev/KAM/results.html#forecast-film).

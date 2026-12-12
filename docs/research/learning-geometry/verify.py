@@ -65,6 +65,21 @@ def tables():
     for name,ppl in [('Web',29.953),('APNIC',31.812),('DataCite',31.917)]:
         p=read('lookup/scores.json')['panels'][name]['115']
         assert abs(exp(p['loss']['copy']['mean'])-ppl)<.00051
+    j=read('publisher/scores.json')
+    r=j['scopes']['date']
+    assert r['groups']==227 and r['targets']==306649 and len(r['contrasts'])==9
+    assert r['hits']+r['misses']==r['targets'] and all(j['decision'].values())
+    for k,t in r['contrasts'].items():
+        left,right=k.split('_vs_')
+        a,b=(r['arms'][m]['nll']['mean'] for m in (left,right))
+        assert abs(1000*(b-a)-t['mean'])<1e-9 and t['adjusted'][0]>0
+        assert min(t['seeds'])>=(0.1 if left=='adaptive' else 0) and min(t['seeds'])>0
+    assert max(map(abs,r['contrasts']['adaptive_vs_copy']['per_miss']['seeds']))<1e-8
+    hosts=read('host/scores.json')
+    assert all(hosts['decision'].values())
+    assert sum(p['targets'] for p in hosts['panels'].values())==229299
+    assert sum(p['groups'] for p in hosts['panels'].values())==960
+    assert sum(p['overall'] for p in read('host/hosts.json').values())==920
     print('Score identities, measured map, direct evaluations and perplexities verified.')
 if __name__=='__main__':
     proofs()
