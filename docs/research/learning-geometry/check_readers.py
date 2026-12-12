@@ -146,6 +146,24 @@ def audit():
                 def rate(arm):return float(fixed[x['query'],arm]['mean'])
                 check(float(x['estimate']),(rate('88')-rate('18'))-(rate('81')-rate('11')))
                 assert float(x['low'])>0 and x['flag']=='True'
+    result=read('randomization/aggregate.json')
+    assert result['source']==hashlib.sha256((P/'randomization/measure.py').read_bytes()).hexdigest()
+    web=read('freshhosts/aggregate.json')['held']
+    for key,panel in [('web',web),('historical',hist)]:
+        item=result[key]
+        m=item['metrics']
+        assert item['tokens']==sum(r['tokens'] for r in item['parts'].values())==panel['tokens']
+        assert item['max_error']<1e-9
+        for field,k in [('target','C'),('half_vs_true','S')]:
+            assert abs((panel['scores'][k]['nll']-panel['scores']['M']['nll'])*1000-m[field]['mean'])<2e-6
+        for k,row in m.items():check(sum(r['contribution'][k] for r in item['parts'].values()),row['mean'])
+        for kind in ('cyclic','subset'):
+            gap=m[kind+'_total']['mean']
+            noise=m[kind+'_noise']['mean']
+            assert noise>=0
+            check(noise+m['target']['mean'],gap)
+            check(noise/gap,item['noise_fraction'][kind])
+            check(gap+m[kind+'_half_excess']['mean'],m['half_vs_true']['mean'])
     print('Reader effects, threshold controls, count sizes and real-label comparisons verified.')
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Enable assertions')

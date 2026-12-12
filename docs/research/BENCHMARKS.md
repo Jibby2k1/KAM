@@ -1,9 +1,15 @@
 # KAM benchmark scorecard
 
-Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### How much does the right match help on new websites?
+
+The [fresh FineWeb-Edu replication](learning-geometry/freshhosts/README.md) covered 384 new host families and 98,304 predictions. Frozen two-token counts reached perplexity 21.546, the one-token lookup 19.361, the half-turn control 19.574 and the composite **19.073**. The composite saved 15.01 [12.08, 18.20] millinats per target over one-token lookup, with simultaneous intervals from 48,000 paired host resamples. These hosts came from a familiar collection and are separate from the earlier 384-host panel.
+
+**The comparison matters.** The gain was 25.96 over the fixed half-turn. In a [post hoc analysis of every rotation](learning-geometry/randomization/README.md), the expected gap was 23.78. Randomizing the vote itself cost 8.76 millinats, leaving 15.01 attributable to using the longer match over the same simple vote. This is evidence for a fixed lookup mechanism. The experiment trained no neural query.
 
 ### Did the lookup survive a change of genre?
 

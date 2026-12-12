@@ -76,6 +76,16 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="random-vote" aria-labelledby="random-vote-heading">
+      <h2 id="random-vote-heading">Is a scrambled lookup a fair comparison?</h2>
+      <p>Imagine two equally likely guesses that give the right word probabilities of 25% and 75%. Averaging the guesses gives 50%. Picking one at random has the same average probability, yet it costs more under log loss. The low guess hurts more than the high one helps.</p>
+      <figure>
+        <a href="lookup-controls.png"><img src="lookup-controls.png" width="1050" height="498" alt="Of a 23.78 millinat advantage over a random shift on fresh Web hosts, 15.01 comes from precise matching and 8.76 from the cost of randomization."></a>
+        <figcaption>On 384 fresh Web hosts, using longer matches cut perplexity from 19.361 to 19.073. The orange segment shows why comparison to a random shift makes this benefit look larger.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/randomization/README.md">Derive the two contributions</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/freshhosts/README.md">Check the new Web sample</a></p>
+    </section>
+
     <section id="historical" aria-labelledby="historical-title">
       <h2 id="historical-title">Does a useful lookup work outside Web text?</h2>
       <p>We took a predictor trained on Web text and froze it. We then asked it to predict the next token in the earliest eligible annual message to Congress for each of 28 US presidents. The test covered 40,640 tokens after overlap screening.</p>
