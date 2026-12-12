@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a probe predict which signals attention uses?
+
+[Paired intervention and Lean derivation](learning-geometry/policy-exchange/README.md) · [Visual comparison](https://www.raulv.dev/KAM/results.html#policy-exchange)
+
+On 191,077 matched next-token positions from C4, arXiv and PubMed, the encoding probe was more accurate on dot (69.6–71.3%) than radial (60.3–61.2%). Swapping one coordinate of the second-block query input raised radial loss by 4.25–4.83 millinats per target. The effect persisted on 235,692 prefix-selected positions. A fixed single-input correction passed only two of six radial comparisons and no dot comparisons on full suffixes. Previously examined data. No model promotion.
+
 ### Does space attachment matter at identical token counts?
 
 [Matched space experiment](learning-geometry/space-attachment/README.md) · [Four-source plot](https://www.raulv.dev/KAM/results.html#space-attachment)

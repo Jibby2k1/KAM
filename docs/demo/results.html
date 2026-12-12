@@ -76,6 +76,13 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="policy-exchange" aria-labelledby="policy-exchange-title">
+      <h2 id="policy-exchange-title">Does the reader use the clues we can see?</h2>
+      <p>Two copies of the same passage end in the same four tokens. Earlier in the text, spaces were attached to words differently. Can we tell which version the model saw? Does changing that clue affect its next prediction?</p>
+      <figure><a href="policy.png"><img src="policy.png" width="2145" height="915" alt="The dot model makes the encoding easier to identify. Swapping a single query coordinate raises radial loss more consistently."></a>
+      <figcaption>We could identify the encoding more accurately from dot states. But changing just one coordinate in the second block’s query input hurt radial predictions more consistently. The effect depends on where we intervene and which targets we score.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/policy-exchange">Work through the geometry, controls and full-target follow-up</a></p>
+    </section>
     <section id="space-attachment" aria-labelledby="space-attachment-title">
       <h2 id="space-attachment-title">What if we keep the token count fixed?</h2>
       <p>Take the two tokens <code>[an][ ]</code>. Rewrite them as <code>[a][n ]</code>. The letters, the space and the number of tokens stay the same. We made this kind of change 413,491 times in training.</p>
