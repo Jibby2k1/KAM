@@ -231,6 +231,17 @@
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-holdout">Work through the eight combinations and see how training changes the answer</a>.</p>
     </section>
 
+    <section id="mix-learning" aria-labelledby="mix-learning-title">
+      <h2 id="mix-learning-title">What if the two readers trade dictionaries?</h2>
+      <p>The embedding table turns each token into a vector. Everything that follows is the reader. We paired two copies that began with identical weights. One learned to mix pieces immediately and the other learned to wait. At seven checkpoints we exchanged only the tables.</p>
+      <figure><a href="learning-swaps.png"><img loading="lazy" src="learning-swaps.png" alt="Solid and dashed lines stay close after the table exchange. Models trained to mix immediately prefer that timing, while models trained to wait favor a delay by the end of training."></a>
+      <figcaption>At the end, the dashed lines stay close to the solid lines of the same color. A reader kept its preferred timing even when it received the other model’s token vectors.</figcaption></figure>
+      <details><summary>Try the swap arithmetic on XSum</summary>
+        <p>Keep the delayed model’s table. Changing the dot reader moves its preference from −0.111 to +0.459, a change of 0.570 nats per token. Keep the immediate table instead and the same reader exchange gives 0.578. Their average is 0.574. Swapping the table alone accounts for another 0.037.</p>
+      </details>
+      <p>The reader includes position vectors, attention, feedforward layers and the output projection. We have yet to isolate which part carries the effect. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-learning">Explore the embedding geometry, proof and results</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>
