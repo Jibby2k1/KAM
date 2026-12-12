@@ -21,6 +21,10 @@ Both two-block causal decoders solved 0/512 held queries across all 16 assignmen
 
 With every assignment and question covered in training, grouped dot and radial readers reached 96.6% individual accuracy on new names. Making the requested ending ambiguous reduced all-pattern success from nearly 100% to 8.08% and 7.83%. Removing the ambiguity restored 100% for both. The intervention reused the panel where the association was found. [Paired edits, controls and learning curves](learning-geometry/radial-replication/ending/README.md)
 
+### Combining letters on disjoint names
+
+On 1,024 questions per start, paired training with a fixed five-letter summary reached 97.89% strict success for dot and 99.38% for radial. Without the summary, 5/32 dot and 8/32 radial starts fell below 50%. With it, neither did. The lower bound on the pooled radial lead was 0.86 points, short of the required one point. A fixed matcher was perfect. [Two experiments, per-start scores and Lean proof](learning-geometry/radial-replication/combine/README.md)
+
 ### Binding named settings after a swap
 
 Across 44 documented functions in a controlled binary task, dot and radial both scored about 50% individually and solved 0/352 complete quartets in every fit. At the last checkpoint, even separate hindsight thresholds per name and quartet could rescue at most 6.29% for dot and 7.08% for radial. Exact name lookup solved every quartet. These prompts were constructed from function signatures. [Response geometry, controls and Lean proof](learning-geometry/radial-replication/doc-binding/README.md)

@@ -31,6 +31,7 @@
   <script src="recipient.js" defer></script>
   <script src="prediction-gap.js" defer></script>
   <script src="training-mix.js" defer></script>
+  <script src="combine.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -158,6 +159,29 @@
       <figure><a href="ending.png"><img loading="lazy" src="ending.png" alt="Creating a shared last letter drops success to 8 percent. Removing it restores 100 percent."></a>
       <figcaption>On the left, a unique last letter becomes shared. On the right, a shared last letter becomes unique. The control changes two earlier letters. A question passes only if all 16 assignments are correct.</figcaption></figure>
       <p>The error followed the ending in both models. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/ending">Explore the controls and the limit of this conclusion</a>.</p>
+    </section>
+
+    <section id="combine" aria-labelledby="combine-title">
+      <h2 id="combine-title">Can the model use more than one letter?</h2>
+      <p>Every name begins with <code>ab</code>. Each later letter appears twice in its position. Try selecting one letter, then two, then three. The requested record says +1 and all three alternatives say −1.</p>
+      <fieldset id="combine-lab">
+        <legend>Try a fixed letter matcher</legend>
+        <label>Requested name <select><option>abmno</option><option>abmpq</option><option>abrnq</option><option>abrpo</option></select></label>
+        <p>Use letters
+          <label><input type="checkbox" checked> third</label>
+          <label><input type="checkbox" checked> fourth</label>
+          <label><input type="checkbox" checked> fifth</label>
+        </p>
+        <label>Score per match <input type="range" min="0" max="2" step="0.01" value="0.50"> <strong>0.50</strong></label>
+        <p data-name="abmno"><code>abmno</code> <b>+1</b> <meter max="1" value=".475" aria-label="abmno weight"></meter> <span>47.5%</span></p>
+        <p data-name="abmpq"><code>abmpq</code> <b>−1</b> <meter max="1" value=".175" aria-label="abmpq weight"></meter> <span>17.5%</span></p>
+        <p data-name="abrnq"><code>abrnq</code> <b>−1</b> <meter max="1" value=".175" aria-label="abrnq weight"></meter> <span>17.5%</span></p>
+        <p data-name="abrpo"><code>abrpo</code> <b>−1</b> <meter max="1" value=".175" aria-label="abrpo weight"></meter> <span>17.5%</span></p>
+        <output aria-live="polite"></output>
+      </fieldset>
+      <p>With all three letters selected, change the score from 0.50 to 0.55. The correct name ranks first both times. Only the second score gives it a majority. The exact threshold is half the natural logarithm of three.</p>
+      <figure><a href="combine.png"><img loading="lazy" src="combine.png" alt="Paired lists and learning curves comparing raw character inputs with a summary of all five letters."></a><figcaption>The illustration above uses a fixed rule. The curves show learned decoders, which have to get all 16 assignments right to pass a question.</figcaption></figure>
+      <p>With the five letters summarized together, none of 32 starts per model fell below 50% strict success. Without the summary, five dot and eight radial starts did. The radial lead missed our threshold. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/combine">Compare the 32 new starts and the Lean proof</a>.</p>
     </section>
 
     <section id="conditional" aria-labelledby="conditional-title">
