@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="source-cost" aria-labelledby="source-cost-title">
+      <h2 id="source-cost-title">How much can one punctuation mark matter?</h2>
+      <p>Two training samples contained 10,434 and 59 standalone double-quote targets. In the Python comparison, that one token accounted for about 80% of the radial model’s loss difference. We counted where the model lost probability. The training samples also differ in many other ways.</p>
+      <figure><a href="source-cost.png"><img loading="lazy" src="source-cost.png" alt="The news sample has a larger effect than the attention rule on seven of eight panels. The preferred sample depends on the evaluation collection."></a>
+      <figcaption>On the left, both models favor the same training sample on each collection. On the right, the advantage of one attention rule over the other is usually smaller. Read the two scales separately.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/source-cost/README.md">Compare the eight panels and the frequency-only baseline</a>.</p>
+    </section>
+
     <section id="crossed-training" aria-labelledby="crossed-title">
       <h2 id="crossed-title">When does training change the role of a layer?</h2>
       <p>Each model learned from equal parts news and medical text. Change one half at a time. Compare blue with purple, then orange with green. In both pairs only the news sample changes.</p>

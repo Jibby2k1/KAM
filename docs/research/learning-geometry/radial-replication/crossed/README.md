@@ -1,5 +1,7 @@
 # The training sample changes what the first layer learns
 
+[Compare the intact networks on eight panels](../source-cost/README.md)
+
 The [earlier study](../penalty/README.md) found that removing the first layer’s key-length penalty could help or hurt the same architecture. Both news and medical text changed between the two training samples. We separated them by training all four combinations.
 
 **Switching from news A to news B increased the benefit of removing the cost in all nine fresh starts on both evaluation panels.** Switching PubMed did so in five of nine. This result concerns two selected shards per source. It cannot establish why they differ.
