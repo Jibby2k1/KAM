@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a larger prediction change help the observed token?
+
+After equal recovery on the opened PubMed panel, the early-minus-late loss gap of +1.525 millinats per target comprised +2.729 of KL divergence and −1.204 from the observed token term. News had no stable difference across starts. The local Fisher quadratic estimated KL with mean absolute error between 1.60% and 7.52% of mean KL across eight comparisons. This measures distribution change between trained models. [Analysis and proof](learning-geometry/radial-replication/prediction/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#prediction-gap)
+
 ### Does the early disadvantage survive a shared learning rate?
 
 With equal 128-step recovery and two counterbalanced orders, early minus late excess loss was −0.08 millinats per news token and +1.53 on PubMed. The directional comparison passed only on PubMed. Both disruptions still hurt both sources. These opened panels do not establish a universal sensitive period. [Results and optimizer motion](learning-geometry/radial-replication/clock/README.md) · [Course](https://www.raulv.dev/KAM/results.html#gradient-clock)

@@ -1,5 +1,7 @@
 # Is early training especially vulnerable?
 
+[How far did predictions move?](../prediction/README.md)
+
 **The result depended on the text source.** With a common learning rate, equal recovery time and balanced article orders, early sign disruption left more prediction damage on PubMed. News showed little difference. Both early and late disruption left measurable damage on both sources.
 
 ![Early and late swaps with a common schedule](clock.png)

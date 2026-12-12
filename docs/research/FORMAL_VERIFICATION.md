@@ -7,6 +7,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
 | [Key gradient reassignment](learning-geometry/radial-replication/recipient/Recipient.lean) · [audit](learning-geometry/radial-replication/recipient/Recipient.audit) | 4 | Magnitude transfer for nonzero lengths, energy preservation and alignment loss under permutation of signed local pushes. |
+| [Prediction loss decomposition](learning-geometry/radial-replication/prediction/Prediction.lean) · [audit](learning-geometry/radial-replication/prediction/Prediction.audit) | 3 | Weighted mean translation, excess log loss decomposition and centered variance for normalized weights. |
 | [Angular control](learning-geometry/radial-replication/factor/Angle.lean) · [audit](learning-geometry/radial-replication/factor/Angle.audit) | 4 | Orthogonality, alignment, energy and separation under paired rotations. |
 | [Radial gradient and temperature](learning-geometry/radial-replication/scale/backward.lean) · [audit](learning-geometry/radial-replication/scale/backward.audit) | 9 | Finite differences of the key score, variance under moment assumptions and the limit of matching opposite-query margins by temperature. |
 | [Signed key cost](learning-geometry/radial-replication/KeyCost.lean) · [audit](learning-geometry/radial-replication/KeyCost.audit) | 5 | A signed coefficient can switch a strict middle peak into a valley on a fixed line of keys. A fixed quadratic coefficient cannot. |

@@ -29,6 +29,7 @@
   <script src="decoder-credit-escape.js" defer></script>
   <script src="amplitude-surrogate.js" defer></script>
   <script src="recipient.js" defer></script>
+  <script src="prediction-gap.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -140,6 +141,35 @@
       <figure><img loading="lazy" src="radial.png" alt="Loss savings for fixed radial attention on held-out news and PubMed, with layer edits at the final checkpoint.">
       <figcaption>Fixed radial attention lowered perplexity from 175.34 to 173.66 on news and from 74.45 to 73.96 on PubMed. These small models had the same 635,742 parameters.</figcaption></figure>
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
+    </section>
+
+    <section id="prediction-gap" aria-labelledby="predgap-title">
+      <h2 id="predgap-title">How far did the prediction move, and did it help?</h2>
+      <p>Suppose two tokens are possible. The one we actually see started with a 70% chance. Move its logit to change the prediction while holding the other logit fixed.</p>
+      <label for="predgap-input">Change in logit</label>
+      <input id="predgap-input" type="range" min="-2" max="2" step="0.1" value="1">
+      <output id="predgap-value" for="predgap-input"></output>
+      <p>New probability of the observed token <strong id="predgap-q"></strong></p>
+      <svg viewBox="0 0 640 170" role="img" aria-label="Change in prediction distribution plus the observed token term gives change in loss in nats" style="width:100%;max-width:650px;display:block">
+        <g fill="currentColor" font-size="17">
+          <text x="6" y="32">Distribution change</text>
+          <text x="6" y="77">Observed token term</text>
+          <text x="6" y="122">Change in loss</text>
+          <text x="345" y="156" text-anchor="middle">0 nats</text>
+          <text x="630" y="32" text-anchor="end" id="predgap-num0"></text>
+          <text x="630" y="77" text-anchor="end" id="predgap-num1"></text>
+          <text x="630" y="122" text-anchor="end" id="predgap-num2"></text>
+        </g>
+        <rect id="predgap-bar0" y="15" height="22" fill="#b95720"/>
+        <rect id="predgap-bar1" y="60" height="22" fill="#008579"/>
+        <rect id="predgap-bar2" y="105" height="22" fill="#7560ba"/>
+        <path d="M345 7V133" stroke="currentColor"/>
+      </svg>
+      <p id="predgap-summary" aria-live="polite"></p>
+      <p>The orange bar measures how much the distribution changed using KL divergence. The green bar accounts for whether the observed token gained more logit than the starting distribution expected. Add them to get the purple bar. A large change can improve prediction.</p>
+      <figure><img loading="lazy" src="key-prediction.png" alt="Distribution change, observed token term and net loss after 128 normal updates on news and PubMed.">
+      <figcaption>After recovery on PubMed the early disruption moved predictions farther. The green bar offsets part of that cost. On news the larger change in key weights left nearly the same distribution change.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prediction/README.md">See the prediction decomposition and its limits</a>.</p>
     </section>
 
     <section id="gradient-clock" aria-labelledby="gradient-clock-title">
