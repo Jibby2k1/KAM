@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="rings.js" defer></script>
   <script src="access.js" defer></script>
   <script src="divergence-lab.js" defer></script>
   <script src="labs.js" defer></script>
@@ -76,6 +77,32 @@
         <figcaption>The sports ranges span two attention settings and two column orders. The learning interval resamples whole web hosts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESEARCH_TREE.md">Follow each finding to its controls</a></figcaption>
       </figure>
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
+    </section>
+
+    <section id="rings" aria-labelledby="rings-title">
+      <h2 id="rings-title">Did the model learn distance or direction?</h2>
+      <p>Imagine two rings. The outer ring usually gets an orange label, the inner ring blue. We show the model only 256 points, many of them concentrated on opposite arcs. The direction of a point now offers a tempting shortcut. What will the model do on the rest of the circle?</p>
+      <figure><img loading="lazy" src="ring-geometry.png" alt="In one run, Adam learns a tilted boundary. Whitening and Fisher learn more nearly circular boundaries.">
+      <figcaption>All three models can draw exactly the same set of curves. The colors show their predicted probabilities at step 32 in the first run.</figcaption></figure>
+      <div id="rings-lab" hidden style="background:var(--panel);padding:1rem">
+        <h3>Explore a training run</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.25rem;align-items:center">
+          <canvas id="rings-canvas" width="360" height="360" style="width:100%;max-width:25rem" aria-label="Predicted outer class probability, blue to orange, with true boundary dashed and fitted boundary dark"></canvas>
+          <div>
+            <p><label>Optimizer <select id="rings-optimizer"><option>Adam</option><option>Whitening</option><option>Fisher</option></select></label></p>
+            <p><label>Coordinates <select id="rings-basis"><option>Radial</option><option>Cartesian</option><option>Compressed radius</option><option>Rotated basis</option></select></label></p>
+            <label for="rings-step">Training update <output id="rings-update" for="rings-step"></output></label>
+            <input type="range" min="0" max="7" step="1" value="5" id="rings-step" style="width:100%">
+            <p><label><input id="rings-mean" type="checkbox"> Average scores over four rotations</label></p>
+            <p><label><input id="rings-points" type="checkbox" checked> Show training points</label></p>
+            <p aria-live="polite" id="rings-result"></p>
+            <button type="button" id="rings-reset">Reset run</button>
+          </div>
+        </div>
+        <p>Change the coordinates with Adam selected, then try whitening. The same training examples can lead to different curves with Adam. The whitening update cancels this change of coordinates. The dashed circle marks the true boundary. Outside the observed rings, the shading shows extrapolation.</p>
+      </div>
+      <p>Across 128 runs, the Fisher update fit noisy labels faster than whitening but made worse predictions when the angle shortcut reversed. Giving both methods the true label probabilities instead of sampled labels reversed their average ordering at step 32.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/rings">See the controls, held losses and proof of when averaging helps</a></p>
     </section>
 
     <section id="ranking-loss" aria-labelledby="ranking-title">

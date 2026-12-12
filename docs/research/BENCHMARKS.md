@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does faster fitting recover the right geometry?
+
+[Two-ring study](learning-geometry/rings/README.md) · [Interactive training paths](https://www.raulv.dev/KAM/results.html#rings)
+
+On 128 paired synthetic runs, Fisher fit the noisy training labels faster but lost to fixed whitening at step 32. Expected log loss on reversed angular clusters was .4774 versus .4097 nats. Comparing at equal training loss narrowed the difference to .0209. The advantage required for Fisher failed. No natural-text claim.
+
 ### Can perfect rankings lose on log loss?
 
 [Three-input proof and fitting study](learning-geometry/ranking-loss/README.md) · [Change the confidence](https://www.raulv.dev/KAM/results.html#ranking-loss)

@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Averaging over angles](learning-geometry/rings/RingLoss.lean) · [audit](learning-geometry/rings/RingLoss.audit) | 13 | Weighted binary log loss, KL decomposition, covariance correction and four-turn projection. |
+| [Bounded temperature](learning-geometry/ranking-loss/Entropy.lean) · [audit](learning-geometry/ranking-loss/Entropy.audit) | 11 | Entropy inequality and constructive sharpness for a three-input model. |
 | [Rankings and log loss](learning-geometry/ranking-loss/Access.lean) · [audit](learning-geometry/ranking-loss/Access.audit) | 16 | Strict ranking separation, bounded mean margin, sharp logistic loss bound and an explicit temperature witness on three inputs. |
 | [Conditional ranking](learning-geometry/ranking-loss/Conditional.lean) · [audit](learning-geometry/ranking-loss/Conditional.audit) | 6 | Fixed-key sign pattern and two residual identities on three inputs. [Scope](learning-geometry/ranking-loss/README.md) |
 | [AdamW coordinates](learning-geometry/key-penalty/Transport.lean) · [audit](learning-geometry/key-penalty/Transport.audit) | 3 | Scalar moment recurrences and a compensated step given the transformed inputs. [Assumptions and numerical checks](learning-geometry/key-penalty/TRANSPORT.md) |

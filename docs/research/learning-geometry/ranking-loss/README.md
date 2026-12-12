@@ -31,6 +31,8 @@ The bound is sharp. Set z(x) = −vx for positive v and q = h(−v)/2. All three
 
 [Lean](Access.lean) verifies strict sign feasibility and impossibility, a midpoint inequality, the lower bound, attainable margins arbitrarily close to ⅛ and the strict loss comparison using exact inequalities. The strict comparison uses the weaker sufficient lower bound log 2 − 1/16. The decimal values are numerical illustrations. The continuity argument is given above. All 16 audited statements use only standard axioms. Neither model family dominates both metrics on this task.
 
+[The exact temperature limit](ENTROPY.md) is 0.562335 nats. The derivation gives a general entropy bound for bounded positive score multipliers.
+
 ## How learning changes the picture
 
 We used Adam with step size 0.02 and 1,024 updates on the same three inputs, with four parameters, zero initial gate and the same random query within each pair. The table uses batches of 32 sampled from the specified distribution. We evaluated the exact population after training. Each success requires all three rankings to be strict and correct. There are no unseen examples.
