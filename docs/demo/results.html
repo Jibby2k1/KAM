@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="transfer-tilt" aria-labelledby="transfer-tilt-title">
+      <h2 id="transfer-tilt-title">Can a frequency table outperform a neural network?</h2>
+      <p>We used Python development text to select 32 token scores to change. On new SciPy modules, radial perplexity fell from 1286 to 563. A table that counts every token in the development text scored 285, without reading a single preceding word.</p>
+      <figure><a href="transfer-tilt.png"><img loading="lazy" src="transfer-tilt.png" alt="Both networks improved against their raw predictions. Learning the correction strength improved on the fixed strength only for SciPy."></a>
+      <figcaption>The solid portion of each bar shows the gain after paying the cost of changing the predicted distribution. That cost is measured by KL divergence.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/tilt/README.md">See the transfer tests and worked calculation</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/tilt/Tilt.lean">Read the Lean proof</a></p>
+    </section>
+
     <section id="quote-exposure" aria-labelledby="quote-exposure-title">
       <h2 id="quote-exposure-title">Can we fix the quote problem without retraining?</h2>
       <p>We changed about one training label in 842, then compared the new models with a simpler intervention. We raised the score for double quotes and lowered it for single quotes at prediction time. The simpler change gave the best mean scores on both code collections.</p>

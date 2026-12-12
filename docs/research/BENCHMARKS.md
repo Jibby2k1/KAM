@@ -5,6 +5,16 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Automatic calibration on new Python sources
+
+| Perplexity | Dot raw → fitted | Radial raw → fitted | Development unigram |
+|---|---:|---:|---:|
+| SciPy | 1327.92 → 572.27 | 1286.28 → 562.96 | 284.88 |
+| SymPy | 1190.71 → 656.76 | 1153.15 → 644.53 | 369.77 |
+| pandas docstrings | 367.20 → 280.94 | 374.95 → 274.64 | 267.12 |
+
+Both networks improved in all nine starts on all three collections. The frequency table beat the fitted correction on each. Fitting beat a fixed frequency ratio only on SciPy. [Controls, bits per byte, uncertainty and Lean derivation](learning-geometry/radial-replication/tilt/README.md)
+
 ### Training exposure to double quotes
 
 Replacing 5,835 single-quote tokens in news B training improved both attention rules on Python and NumPy. The joint test failed against a backtick control on NumPy. A fixed adjustment to two output logits achieved lower mean perplexity than the retrained models on both code panels. All panels had been opened.

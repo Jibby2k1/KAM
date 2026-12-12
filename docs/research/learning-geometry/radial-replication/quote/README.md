@@ -1,5 +1,7 @@
 # How much can one punctuation token change perplexity?
 
+[Automatic calibration on new sources](../tilt/README.md)
+
 **Changing 0.119% of training labels recovered more than half the original loss gap on two code collections for both attention rules.** A fixed output adjustment achieved slightly better mean code scores without retraining. The joint test failed because a backtick control also improved NumPy. These are next-token predictions on selected openings. No programming tasks were solved.
 
 ![Eight collections and three ways to change token exposure](quote.png)
