@@ -152,6 +152,14 @@
       <p>These decoders learned to answer most training questions. Neither solved all 16 assignments for any held question. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sequence">Check the training curves and the 68.75% majority calculation</a>.</p>
     </section>
 
+    <section id="ending" aria-labelledby="ending-title">
+      <h2 id="ending-title">Did the model learn the whole name?</h2>
+      <p>With every question and assignment covered in training, two decoders reached 96.6% accuracy on individual answers. We swapped the same two letters everywhere, keeping each record paired with its original value.</p>
+      <figure><a href="ending.png"><img loading="lazy" src="ending.png" alt="Creating a shared last letter drops success to 8 percent. Removing it restores 100 percent."></a>
+      <figcaption>On the left, a unique last letter becomes shared. On the right, a shared last letter becomes unique. The control changes two earlier letters. A question passes only if all 16 assignments are correct.</figcaption></figure>
+      <p>The error followed the ending in both models. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/ending">Explore the controls and the limit of this conclusion</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>
