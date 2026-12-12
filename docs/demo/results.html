@@ -76,6 +76,16 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="historical" aria-labelledby="historical-title">
+      <h2 id="historical-title">Does a useful lookup work outside Web text?</h2>
+      <p>We took a predictor trained on Web text and froze it. We then asked it to predict the next token in the earliest eligible annual message to Congress for each of 28 US presidents. The test covered 40,640 tokens after overlap screening.</p>
+      <figure>
+        <a href="historical-gain.png"><img width="1500" height="700" src="historical-gain.png" loading="lazy" alt="The fixed composite saved 19.55 millinats per token against counts, 6.56 against the one-token vote and 13.82 against a rotated long match."></a>
+        <figcaption>Lower perplexity is better. Counts alone scored 17.101. Adding earlier continuations of the current token gave 16.881. Giving extra weight to longer matches reached 16.770.</figcaption>
+      </figure>
+      <p>All three comparisons passed the test we set before scoring. The advantage over one-token lookup survived removing any five successive surname groups. This demonstrates a fixed rule transferring to one historical genre. The messages share conventions and may share writers. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/historical/README.md">Inspect the sampling and uncertainty</a>.</p>
+    </section>
+
     <section id="reader-training" aria-labelledby="reader-heading">
       <h2 id="reader-heading">What did the model learn from a lookup?</h2>
       <p>Imagine that a helper can look back through exactly the same text as the model. Does the model need to learn the helper’s trick to benefit from it?</p>
@@ -97,6 +107,11 @@
       </figure>
       <p>The repeated token was a space in over four fifths of examples. Change that subset and the score changes sharply. On nonspace cases the jointly trained dot model with lookup passed just 41% on Web and 48% on JOSS. This probe cannot establish semantic understanding.</p>
       <p><strong>Did extra labels teach the rule?</strong> In a two-seed pilot we directly rewarded the four desired choices. The model got less confident in its favorite token, which lowered the extra loss. It still failed every full set, including those it practiced. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/supervision/REPORT.md">See the training comparison</a>.</p>
+      <figure>
+        <a href="preference.png"><img width="2080" height="1344" src="preference.png" loading="lazy" alt="A dividing line can separate the two correct V scores from the two correct W scores only if their ordering is already right."></a>
+        <figcaption>Even choosing the best possible dividing line separately for every quartet, dot could recover only one of 1,622 Web cases across two seeds. SiLU recovered zero. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/preference/README.md">Derive the best possible correction</a>.</figcaption>
+      </figure>
+      <p><strong>Where did learning work?</strong> On a simpler task with fixed positions and 32 familiar symbols, more practice per symbol set raised the dot model from 77.73% to 94.86% and SiLU from 91.86% to 99.77%. The filler text was held out of training and reused from an earlier test. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/exposure/REPORT.md">See the six-seed comparison and its limits</a>.</p>
       <p><a href="binding.html">Move the cue and the answer</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/binding/README.md">Read the checked thresholds and limitations</a></p>
     </section>
 

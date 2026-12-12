@@ -1,0 +1,5 @@
+# Can any common preference correction fix the four edits?
+
+Post hoc exact upper bound on the two-seed pilot. The endpoints, including the centered zero, are open. All examples were already selected. This analysis has no promotion gate. Before computing the new ceiling, specify a per-quartet oracle that may add one arbitrary scalar to all V minus W logits, including after any positive common rescaling. It may see all four logits. It cannot move one edit relative to another.
+
+Compute the strict feasibility indicator min(z0,z3)>max(z1,z2), the best achievable worst-view margin h=(min(z0,z3)−max(z1,z2))/2, and the RMS of each orthogonal contrast. Verify h=D−max(|v|,|c|). Compare exact sign, and numerical sensitivity above 1e−5, .001 and .01 log odds. Report actual, centered and oracle rates on all Web rows, Web nonspace anchors, JOSS and exposed training rows under N, S, T and initialization. Describe the seed range. Preserve paired denominators. No claims of model-independent impossibility, real-label accuracy or statistical transfer. Roundoff-scale signs can appear by chance.

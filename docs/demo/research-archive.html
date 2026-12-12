@@ -75,6 +75,7 @@
     </header>
     <section id="reader-and-decoder">
       <h2>Which part learned the rule?</h2>
+      <p><a href="results.html#historical">Move the same reader from Web text to historical messages</a>. The frozen lookup added a small, measurable benefit beyond simple token counts.</p>
       <p>Giving the model a lookup improved predictions immediately. Training with the lookup helped mostly on words that the lookup missed. <a href="results.html#reader-training">Follow the learning curves</a> or <a href="reader-training.html">work through a probability example</a>.</p>
       <p><a href="binding.html">Exchange the cues in a four-edit test</a> to see how an untrained system can appear to solve a task. <a href="results.html#binding">Compare the rule with the real next token</a>.</p>
       <p>Two other controls test how much a simple predictor can explain. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/packed/README.md">Short token counts</a> beat both neural systems in the saved weight budget. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/revisionhistory/README.md">Revision histories</a> reveal when knowing the direction of a past error helps.</p>

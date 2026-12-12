@@ -5,6 +5,19 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Did the lookup survive a change of genre?
+
+**Yes, in one new historical collection.** We froze the two-token count predictor and reader settings before scoring the earliest eligible annual messages to Congress for 28 US presidents. After text and token overlap screening, 635 windows yielded 40,640 actual next-token predictions.
+
+| Fixed system | Perplexity ↓ | Composite gain, millinats per token |
+|---|---:|---:|
+| Bare counts | 17.101 | +19.55 [8.46, 31.04] |
+| One-token lookup | 16.881 | +6.56 [3.35, 10.12] |
+| Rotated long match | 17.004 | +13.82 [9.82, 18.31] |
+| Composite lookup | **16.770** | Reference |
+
+All three adjusted lower bounds exceeded the prespecified +1 threshold. The paired bootstrap resampled 27 surname groups, with possible shared style and authorship. Removing any five neighboring groups left all three point estimates positive. This is a transfer result for a fixed retrieval rule. It does not compare neural attention variants. [Source screening and uncertainty](learning-geometry/historical/README.md)
+
 ### Where did the next-token gain come from?
 
 [Training curves and controls](learning-geometry/responsibility/README.md) · [Four edits](learning-geometry/binding/README.md) · [Storage comparison](learning-geometry/packed/README.md) · [Interactive derivation](https://www.raulv.dev/KAM/reader-training.html)
@@ -28,7 +41,11 @@ One shared pass over 2,097,152 labels. The 631,038-parameter decoder saw at most
 
 **The external rule passed without learning.** Every tested bare decoder solved zero complete four-edit sets. Jointly trained dot with the lookup passed 88.83% on 811 Web prefixes and 92.11% on 1,626 JOSS prefixes across seeds. With the same lookup the untrained model passed 100%. For nonspace anchors the trained figures were 41.15% and 47.87%. These constructed rankings test a specified rule. On the original text, moving the long-match vote to the foil worsened loss by 148.22 and 154.60 millinats per selected token, descriptively. [Actual labels, denominators and limitations](learning-geometry/binding/README.md)
 
-**Adding labels did not teach the rule.** In a [separate two-seed pilot](learning-geometry/supervision/REPORT.md), both query forms solved zero complete sets even among the 8,192 training quartets per seed. The balanced objective reduced the pair loss by shrinking token preferences. Web next-token loss increased by 0.5427 [0.5346, 0.5508] nats for dot and 0.5463 [0.5382, 0.5543] for SiLU. A nearby sham cost about as much. Intervals resample hosts conditional on the two fits. Both decoders solved a separate fixed-position, fixed-symbol control.
+**Adding labels did not teach the rule.** In a [separate two-seed pilot](learning-geometry/supervision/REPORT.md), both query forms solved zero complete sets even among the 8,192 training quartets per seed. The balanced objective reduced the pair loss by shrinking token preferences. Web next-token loss increased by 0.5427 [0.5346, 0.5508] nats for dot and 0.5463 [0.5382, 0.5543] for SiLU. A nearby sham cost about as much. Intervals resample hosts conditional on the two fits. Both decoders solved a separate fixed-position, fixed-symbol control in the initial seed. A [second control seed](learning-geometry/factors/REPORT.md) failed at 64 updates and passed at 256. The registered control gate failed.
+
+**Can we fix the decision threshold?** A [post hoc oracle](learning-geometry/preference/README.md) allowed a separate, optimal bias on each quartet. It could recover only 1 of 1,622 Web seed–quartet pairs for supervised dot and 0 of 1,622 for SiLU. Neither had any success with a strict margin above 0.00001. The ordering of the scores restricts what a common shift can accomplish.
+
+**A narrower positive result.** In a [six-seed synthetic test](learning-geometry/exposure/REPORT.md), all positions were fixed and all symbols appeared in training. With 32 active cue and value symbols, increasing exposure per tuple from two to 16 passes raised complete rankings from 77.73% to 94.86% for dot and 91.86% to 99.77% for SiLU. Batch sizes and compute changed with exposure. The query comparison is descriptive. This is a learning result on familiar symbols in held-out filler contexts reused from an earlier pilot, with no natural-text transfer claim.
 
 **A strong simple control.** Exact two-token counts needed 2,214,231 of the 2,524,152 bytes allowed for FP32 weights. Their advantage over joint dot was 0.5604 [0.5303, 0.5897] and 0.4734 [0.4450, 0.5016] nats per token, adjusted across four comparisons. The prior sweep informed the history depth. Reconstructed count arrays took 8,673,136 bytes. These results concern persistent storage on opened data.
 

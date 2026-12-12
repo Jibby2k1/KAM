@@ -56,8 +56,12 @@ Read “in the …” and recall seeing both “in the morning” and “the gar
 
 [Train through a vote](responsibility/README.md) and [exchange its evidence](binding/README.md). The lookup helps predictions, and most of the observed gain was available before retraining. The tests separate what a fixed rule supplies from what the decoder learns. [The same lookup on packed counts](countread/README.md) led the text comparisons on these panels. The [packed baseline](packed/README.md) and [revision history diagnostics](revisionhistory/README.md) show why a comparison with simple predictors matters.
 
+## What carries to a new genre?
+
+The [frozen count and lookup comparison](historical/README.md) cleared all three controls on a new historical sample. In the separate supervised decoder, [the order of four scores](preference/README.md) explains why common shifts rarely recover the rule. A [repeat of the simplified control](factors/REPORT.md) shows how much the timing of acquisition varied by seed.
+
 ## How far does this go?
 
 These experiments separate what a head can express, what training finds, and which changes survive a shift. The controlled results rely on explicit assumptions about the data. The text results concern small trained or frozen decoders and restricted updates. They do not establish a general KAM advantage over matched dot attention in pretraining.
 
-Run `python3 -B verify.py` here with Python 3.10+ and NumPy to check the release hashes, Lean source and axiom records, numerical identities, and sampled points in the interactive lesson. The 197 checked statements across 17 Lean files cover mathematical specifications. Each file links to its compiler record in the [proof index](../FORMAL_VERIFICATION.md). The checks do not rerun the training jobs. The individual reports give denominators, controls and uncertainty.
+Run `python3 -B verify.py` here with Python 3.10+ and NumPy to check the release hashes, Lean source and axiom records, numerical identities, and sampled points in the interactive lesson. The 230 checked statements across 19 Lean files cover mathematical specifications. Each file links to its compiler record in the [proof index](../FORMAL_VERIFICATION.md). The checks do not rerun the training jobs. The individual reports give denominators, controls and uncertainty.

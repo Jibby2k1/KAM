@@ -102,6 +102,50 @@ def audit():
             def value(arm):return float(by_key[x['panel'],x['query'],arm,'all','lm']['mean'])
             check(float(x['mean']),value('T')-value('N'))
             assert float(x['low'])>0
+    hist=read('historical/aggregate.json')
+    eras=read('historical/eras.json')
+    assert hist['pass'] and hist['families']==27 and hist['tokens']==hist['windows']*64==40640
+    assert eras['positive_groups']==[20,23,27] and min(eras['deletions']['5']['low'])>0
+    for i,key in enumerate(('BM','CM','SM')):
+        s=hist['savings'][key]
+        check(s['mean'],hist['scores'][key[0]]['nll']-hist['scores']['M']['nll'])
+        check(1000*s['mean'],eras['mean'][i])
+        assert s['adjusted'][0]>.001 and s['decision']=='pass'
+        for k in (3,5):assert eras['blocks'][str(k)]['adjusted'][i][0]>0
+    for v in hist['scores'].values():check(exp(v['nll']),v['ppl'])
+    geometry=read('preference/geometry.json')
+    assert geometry['plan']==hashlib.sha256((P/'preference/PLAN.md').read_bytes()).hexdigest()
+    for key,n in [('exposed',8192),('held',811),('nonspace',154),('joss',1626)]:
+        for query in ('dot','silu'):
+            for seed in (8411,8412):
+                record=geometry[str(seed)][key][query+'T']
+                assert record['rows']==n and record['actual']==0
+                assert max(record['centered'],record['actual'])<=record['oracle'][0]
+                assert sorted(record['oracle'],reverse=True)==record['oracle']
+                if key in ('nonspace','held'):assert record['oracle'][1]==0
+    for q,num in [('dot',1),('silu',0)]:
+        assert sum(geometry[s]['held'][q+'T']['oracle'][0] for s in ('8411','8412'))==num
+    with open(P/'factors/scores.csv',newline='') as f:
+        fixed=[x for x in csv.DictReader(f) if x['split']=='test' and x['arm']=='B' and int(x['step']) in (64,256)]
+    assert len(fixed)==4 and all(float(x['seed8411'])==1 and float(x['seed8412'])==(int(x['step'])==256) for x in fixed)
+    with open(P/'exposure/scores.csv',newline='') as f:
+        fixed={(r['query'],r['arm']):r for r in csv.DictReader(f) if r['panel']=='test' and r['step']=='256'}
+    for arm in ('11','18','81','88'):
+        gap=[]
+        for q in ('dot','silu'):
+            x=fixed[q,arm]
+            check(float(x['mean']),sum(float(x[str(s)]) for s in range(8511,8517))/6)
+        for s in range(8511,8517):
+            gap.append(float(fixed['silu',arm][str(s)])-float(fixed['dot',arm][str(s)]))
+        if arm[0]=='8':
+            assert sum(m>0 for m in gap)==5 and gap.count(0)==1
+        assert round(100*sum(gap)/6,2)=={'11':2.34,'18':0.,'81':14.13,'88':4.92}[arm]
+    with open(P/'exposure/effects.csv',newline='') as f:
+        for x in csv.DictReader(f):
+            if x['contrast']=='interaction':
+                def rate(arm):return float(fixed[x['query'],arm]['mean'])
+                check(float(x['estimate']),(rate('88')-rate('18'))-(rate('81')-rate('11')))
+                assert float(x['low'])>0 and x['flag']=='True'
     print('Reader effects, threshold controls, count sizes and real-label comparisons verified.')
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Enable assertions')

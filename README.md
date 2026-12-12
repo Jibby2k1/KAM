@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**One rule traveled to a new genre.** On 40,640 next tokens in [historical messages to Congress](docs/research/learning-geometry/historical/README.md), a frozen lookup lowered perplexity from 17.101 to 16.770. It also beat a one-token vote and a rotated match. [See how the rule works](https://www.raulv.dev/KAM/results.html#historical).
+
 **Can a lookup pass a test the model never learned?** In a [four-edit test](https://www.raulv.dev/KAM/binding.html), a fixed lookup passed every case with an untrained decoder. The bare decoder never got all four right. On real text, [most of the log-loss gain](docs/research/learning-geometry/responsibility/README.md) came from using the lookup at prediction time. [Two-token counts](docs/research/learning-geometry/packed/README.md) beat both neural systems within their saved FP32 weight budget on these opened panels. Adding the [same lookup to counts](docs/research/learning-geometry/countread/README.md) brought perplexity down to **18.13 on Web and 21.86 on JOSS**.
 
 **Two memory decisions transferred.** [Blending short and long matches](docs/research/learning-geometry/publisher/README.md) cut token perplexity from 36.795 to 35.652 on 227 new software papers. [Learning how much to copy](docs/research/learning-geometry/host/README.md) lowered average loss on 920 of 960 new website families. [Joint pretraining](docs/research/BENCHMARKS.md#did-the-nonlinear-query-improve-pretraining) still favors dot in these small byte models.

@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Balanced auxiliary loss](learning-geometry/preference/DirectSupervision.lean) · [audit](learning-geometry/preference/DirectSupervision.audit) | 15 | Exact gradient, interaction bound and strict benefit of shrinking nonzero gaps at zero interaction. [Derivation](learning-geometry/preference/SUPERVISION.md) |
+| [Optimal preference shift](learning-geometry/preference/PreferenceCeiling.lean) · [audit](learning-geometry/preference/PreferenceCeiling.audit) | 18 | Exact worst-view margin and strict feasibility under an edit-invariant shift. [Worked example](learning-geometry/preference/CEILING.md) |
 | [Decoder responsibility](learning-geometry/responsibility/DecoderResponsibility.lean) · [audit](learning-geometry/responsibility/DecoderResponsibility.audit) | 28 | Fixed-reader gradient and constrained optimum for a binary decoder. [Derivation](learning-geometry/responsibility/INTERPRETATION.md) |
 | [Matched edits](learning-geometry/binding/MatchedSham.lean) · [audit](learning-geometry/binding/MatchedSham.audit) | 19 | Additivity, nearby shams and how the external rule raises an interaction with no change in decoder state. [Interpretation](learning-geometry/binding/INTERPRETATION.md) |
 | [Reader threshold](learning-geometry/binding/ReaderThreshold.lean) · [audit](learning-geometry/binding/ReaderThreshold.audit) | 13 | Strict four-view win, ties, the worst-view share and the 3/14 boundary for equal copy counts at 30% memory. [Derivation](learning-geometry/binding/THRESHOLD.md) |

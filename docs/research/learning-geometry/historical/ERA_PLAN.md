@@ -1,0 +1,5 @@
+# Sensitivity to chronological dependence
+
+Supplement after reading the 27-group aggregate, before computing block results. Use all 27 surname groups, ordered by first included message year, sorting surnames to break ties. Keep repeated surnames together even where terms are noncontiguous. Report leave-one-group-out and delete every contiguous span of 5 groups without wraparound. Recompute the same weighted per-token contrasts after deletion. Report the minimum and maximum over all deletions. Split the ordered groups into three sets of nine for descriptive direction.
+
+Draw 48,000 paired circular moving-block resamples of lengths 3 and 5 using PCG64 seeds 83413 and 83415. Uniform starting indices, with replacement, concatenate blocks then truncate each sample to 27 group entries. Resample all arms jointly. Report nominal 95% and original three-comparison adjusted percentile intervals. No tests or changes to the original decision. Sensitivity only. The wrapping endpoint is artificial and the time between groups varies. A small number of authorship groups cannot support universal inferences about era effects.

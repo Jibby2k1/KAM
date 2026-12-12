@@ -30,3 +30,7 @@ Each 631,038-parameter model saw the same 2,097,152 ordinary predictions over 51
 The first eligible prefix and salted alternate yielded 9,066/16,384 fit windows, 1,436 nonspace. Each seed saw a different permutation truncated to 8,192. Web covered 811/1,536 windows from 362/384 hosts and JOSS 1,626/2,567 from 227/227 papers. Nonspace counts were 154 and 246, with zero direct completions. Web nonspace E averaged +0.000041 and +0.000019. The response falls far short of the registered 0.01 improvement and 5% complete criteria.
 
 [Estimates](estimates.csv) include both recency slices, individual views, single-view sign fraction, strict completion, centered completion, mean absolute common preference, pair loss and ordinary loss. Fit groups are window indices. Evaluation groups are hosts or papers. Arm 0 is initialization. D uses +−−+ over original, value, cue and joint swaps. H replaces cue swaps with nearby swaps. E equals D minus H. [Training](training.csv) compares the first and last 32 updates. No follow-up fit or architecture ranking.
+
+## Checks after the pilot
+
+[An oracle decision boundary](../preference/README.md) rarely recovered even one complete quartet. A [second control seed](../factors/REPORT.md) needed more than 64 updates on the simplified task, so the control criterion at both checkpoints failed.

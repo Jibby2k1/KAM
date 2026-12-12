@@ -4,6 +4,8 @@
 
 The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, matched scores by dataset, and general benchmark coverage.
 
+**What transferred to historical prose?** A [frozen lookup](learning-geometry/historical/README.md) beat bare counts and two controls on 40,640 tokens from 28 annual messages to Congress. Separately, an [optimal threshold check](learning-geometry/preference/README.md) showed why a common confidence adjustment could barely help the directly supervised decoder.
+
 **Who learned the rule?** A decoder can get every edit right at initialization with an [external vote](learning-geometry/binding/README.md). With that vote removed, all six model variants missed at least one edit in every quartet. On [real next tokens](learning-geometry/responsibility/README.md), adding the lookup at inference accounted for 96.8% of the dot model’s Web log-loss improvement along the tested path. The [same lookup on packed counts](learning-geometry/countread/README.md) reached the lowest perplexities on both opened panels, 18.132 and 21.858. The independent [revision diagnostics](learning-geometry/revisionhistory/README.md) separate a useful historical feature from evidence of recent source reliability.
 
 **What transferred?** [A frozen blend](learning-geometry/publisher/README.md) cut perplexity from 36.795 to 35.652 on 227 new technical papers. [A separate gate](learning-geometry/host/README.md) improved mean loss on 920 of 960 new website families. [Two joint pretraining tests](BENCHMARKS.md#did-the-nonlinear-query-improve-pretraining) still favored dot in these small models. [Explore the training geometry](https://www.raulv.dev/KAM/query-neighbors.html).

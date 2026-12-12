@@ -9,8 +9,8 @@ The basketball ranges span two readers and two column orders. The learning row g
 ## Which part of the system produces the right answer?
 
 * **Change only the reader.** Adding the fixed lookup supplies most of the measured loss reduction. [Keep that reader fixed and retrain](learning-geometry/responsibility/README.md) to isolate the smaller training effect.
-* **Change only the association.** The lookup follows the [four edited prefixes](learning-geometry/binding/README.md) before training. A stable preference can explain why it sometimes stops following the rule.
-* **Change the reference model.** [Fit short counts](learning-geometry/packed/README.md) in the decoder’s saved weight budget. They predict the next token better on both opened panels. [Put back the same lookup](learning-geometry/countread/README.md) and loss falls further.
+* **Change only the association.** The lookup follows the [four edited prefixes](learning-geometry/binding/README.md) before training. A stable preference can explain why it sometimes stops following the rule. Without the reader, an [optimal bias](learning-geometry/preference/README.md) cannot repair incorrectly ordered scores.
+* **Change the reference model.** [Fit short counts](learning-geometry/packed/README.md) in the decoder’s saved weight budget. They predict the next token better on both opened panels. [Put back the same lookup](learning-geometry/countread/README.md) and loss falls further. It also helps on [historical prose](learning-geometry/historical/README.md) with all settings frozen.
 * **Change the history.** The direction of earlier forecast errors [helps on some large revisions](learning-geometry/revisionhistory/README.md). Which source recently won is harder to establish.
 
 ## What if the model learned the right rule in the wrong coordinates?
