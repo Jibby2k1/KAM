@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the early disadvantage survive a shared learning rate?
+
+With equal 128-step recovery and two counterbalanced orders, early minus late excess loss was −0.08 millinats per news token and +1.53 on PubMed. The directional comparison passed only on PubMed. Both disruptions still hurt both sources. These opened panels do not establish a universal sensitive period. [Results and optimizer motion](learning-geometry/radial-replication/clock/README.md) · [Course](https://www.raulv.dev/KAM/results.html#gradient-clock)
+
 ### Does normal training repair an early gradient disruption?
 
 On the same opened panels, 128 updates with swapped signs followed by 896 normal updates left 4.06 and 6.28 millinats per target of excess loss on news and PubMed. Swapping only the last 128 cost 0.04 and 0.07. Cumulative scheduled learning rate was 59.36 times larger early. This supports persistence under this schedule and leaves intrinsic sensitivity to training age unresolved. [Timing and recovery](learning-geometry/radial-replication/timing/README.md)

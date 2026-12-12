@@ -1,5 +1,7 @@
 # How long does a disrupted gradient affect predictions?
 
+[Controlled timing comparison](../clock/README.md)
+
 **After 128 steps of sign swaps and 896 steps of normal training, models still predicted worse than the uninterrupted controls.** The average remaining cost was 4.06 millinats per news token and 6.28 per PubMed token. Disrupting the final 128 updates instead cost 0.04 and 0.07.
 
 ![Training losses after windows of sign reassignment](timing.png)

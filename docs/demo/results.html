@@ -142,6 +142,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="gradient-clock" aria-labelledby="gradient-clock-title">
+      <h2 id="gradient-clock-title">Is the beginning of training uniquely fragile?</h2>
+      <p>In the original schedule the optimizer took much larger scheduled steps early. We fixed the learning rate after warmup and switched the order of two halves of the article stream. Across the two orders, the early and late interventions saw the same text and had the same time to recover.</p>
+      <figure><img loading="lazy" src="key-clock.png" alt="Early and late disruptions cost similar amounts on news after recovery. PubMed shows greater early damage.">
+      <figcaption>The middle panel shows the remaining prediction gap. On PubMed the early disruption was worse. On news the means nearly coincide, even though the early key weights traveled farther. One schedule cannot establish a universal sensitive period.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/clock/README.md">See the paired comparisons and controls</a>.</p>
+    </section>
+
     <section id="gradient-timing" aria-labelledby="gradient-timing-title">
       <h2 id="gradient-timing-title">Can a model recover from a bad start?</h2>
       <p>We swapped the signs of the first layer’s extra gradient for 128 updates and then restored normal learning. Follow the red line. After 896 further updates, some of the prediction damage remained on both sources.</p>
