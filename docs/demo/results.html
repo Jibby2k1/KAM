@@ -264,6 +264,17 @@
       <p>In the measured models the two average estimates differed by less than 0.30 percentage points. The example shows why agreement is an empirical finding. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-credit">See the six swap orders, numerical checks and Lean proof</a>.</p>
     </section>
 
+    <section id="piece-risk" aria-labelledby="piece-risk-title">
+      <h2 id="piece-risk-title">How can a bit help if we already know it?</h2>
+      <p>Take two consecutive tokens. A spelling rule tells us whether to combine them. The rule adds no new facts once we know both tokens. But when we have only seen that pair a few times, it gives us a way to borrow counts from similar examples.</p>
+      <figure><a href="piece-backoff.png"><img loading="lazy" src="piece-backoff.png" alt="The cost on unseen continuations swamps gains on familiar ones. Protection helps on C4 but loses to ordinary interpolation on BillSum."></a>
+      <figcaption>A count predictor shows the tradeoff. We can protect unseen continuations by moving probability only among the familiar ones. That helped relative to direct pair prediction on both additional sources. The simpler alternative did better on bills.</figcaption></figure>
+      <details><summary>Why can the right direction give the wrong answer?</summary>
+        <p>A small step toward the correction helped on arXiv. A full step hurt. Our bound puts a number on this distinction. Moving 7.13% of the way had a guaranteed saving of about 0.92 millinats per target on those scored examples and saved 1.64 in the replay. This uses the observed outcomes and cannot guarantee a gain on tomorrow’s documents.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-risk">Read the four-source comparison and the proof</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>

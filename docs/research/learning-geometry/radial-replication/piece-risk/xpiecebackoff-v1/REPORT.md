@@ -1,0 +1,7 @@
+# Overlap explains little of the penalty
+
+Excluding all training rows of the current pair from the added bit level restored 0.00386 nats per target on XSum and 0.00509 on arXiv, 2.91% and 2.14% of the original deficit. Loss remained worse than the original pair baseline by 0.12873 [0.12451,0.13310] and 0.23249 [0.22306,0.24225]. The repeated current-token control recovered 0.00319 and 0.00424. Close the leave-pair-out variant. These comparisons remove overlap only at the extra level.
+
+The strongest diagnostic is the sign on targets never observed after this current-token and bit combination. The exact pair could not have shown them either. With nonempty bit counts, the added level multiplies the original prediction by T/(T+N), where N is total observations and T distinct continuations. The loss cost is log(1+N/T). With no observations the loss stays unchanged. These 10.27% and 13.02% of targets contributed +0.18946 and +0.27774 nats per target across the full panels, overwhelming gains of 0.05687 and 0.04015 on all other targets combined.
+
+[Plan](PLAN.md) · [Check](check.py) · [Paired intervals](results.csv) · [Category contributions](contributions.csv). The check independently recomputes the original losses, verifies the sign pointwise and compares all five distributions on sampled contexts against explicit row filtering. Next consider a conditional redistribution that preserves the original probabilities on the unseen set.

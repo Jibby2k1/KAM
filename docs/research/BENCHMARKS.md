@@ -33,6 +33,10 @@ On 512 previously examined articles each from XSum and arXiv, both decoder famil
 
 On the same opened 512 rows per panel and nine paired starts, feedforward layers received 75.7–78.6% of the reader timing preference gap at update 128. The 1,024-step swap failed its damage check. Joint interpolation assigned 81.39–84.60% to feedforward layers along one path and cleared all 120 interior mean checks. These shares describe preference shifts, not perplexity improvements. [Results, checks and Lean counterexample](learning-geometry/radial-replication/piece-credit/README.md)
 
+### Protecting unseen continuations
+
+Count models, 142 targets per window on previously examined panels. Direct / ordinary mixture / protected mixture perplexities were 195.03 / **181.90** / 187.17 on 216,124 BillSum targets and 211.61 / 211.24 / **207.49** on 290,816 C4 targets. One weight per method was selected on separate development windows. The common superiority test failed. Different boundary exclusions prevent direct comparison to the neural timing study. [Results and Lean step bound](learning-geometry/radial-replication/piece-risk/xpieceriskfit-v1/REPORT.md)
+
 ### Fresh articles and frozen input switches
 
 On 2,048 new XSum and 2,048 new arXiv articles, immediate two-piece mixing reduced next-token loss by 0.243–0.254 nats relative to a one-token delay and by 0.232–0.260 relative to raw input. Both decoders passed. Switching only the current input to immediate mixing hurt readers trained on the delay. [All perplexities, accuracy, interventions and adjusted intervals](learning-geometry/radial-replication/piece-holdout/README.md)
