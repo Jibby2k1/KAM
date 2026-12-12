@@ -1,0 +1,5 @@
+# Does the true fragment trigger matter?
+
+Develop controls before training. Estimate probabilities from training positions t ≥ 2 only. Random numbers are assigned by source, row and position, with a fixed stream that is independent of tokens. Reuse the same random numbers for both randomized controls. One arm uses a single training rate and one uses the training rate conditional on the current token ID. The lagged mask uses the previous position's causal gate. The first two positions are off in all arms. A fourth control uses the same probability by current token and exact position, shrunk to the per-token rate using 16 pseudo-observations.
+
+Record realized frequencies, agreement with original positives and adjacent persistence. If a control deviates by more than 2 percentage points on a panel, flag it as rate-shifted. Do not use evaluation rates to calibrate. A difference from the random mask can come from stochasticity or persistence. Distinguish deterministic controls. No outcome evaluation here.

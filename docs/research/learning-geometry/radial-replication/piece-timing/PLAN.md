@@ -1,0 +1,5 @@
+# Is timing useful beyond mixing frequency?
+
+Previously opened four panels and a single training order. Keep every detail of xpiececause-v1 Gated 2, changing only the trigger. Use the five masks in INTAKE.md with the fixed random stream in masks.py and the frozen eligibility diagnostics in qualification.log. No tuning. Same nine starts per decoder, all positions. Require identical trajectories, checkpoint hashes and predictions for the original trigger.
+
+Primary decision is earlier trigger (lag) minus original loss, positive favors current timing. Require a positive adjusted lower bound and 8/9 positive seeds on every panel and decoder to support a shared timing effect. Include global, token and token-position randomized masks as secondary comparisons with identical decision rules and never describe flagged rows as matched rates. Two-sided 95% Bonferroni over 32 contrasts with 40,000 paired crossed resamples of starts and 64 contiguous blocks (seed 55178). Report PPL and accuracy. Descriptively separate trigger onsets and offsets for lag comparisons. No selection or claims on unopened sources. A single random field cannot quantify between-mask uncertainty.

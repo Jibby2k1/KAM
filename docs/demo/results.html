@@ -212,6 +212,14 @@
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/local">Explore the proof, loss and accuracy comparisons</a>.</p>
     </section>
 
+    <section id="mix-timing" aria-labelledby="timing-title">
+      <h2 id="timing-title">What if the decision comes one token late?</h2>
+      <p>Slide every decision one step to the right. Nearly the same number of pieces get mixed. When the reader first encounters a pair that fits the rule, the delayed reader misses that opportunity.</p>
+      <figure><a href="timing.png"><img loading="lazy" src="timing.png" alt="The immediate rule beats the delayed rule on four sources. The gap is largest when the trigger turns on."></a>
+      <figcaption>Just under 23% of predictions account for about 69% of the improvement. Look at the row labeled Turns on. The two readers trained separately, so this graph locates the difference without proving how it arose.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-timing">Check the delay calculation and three randomized controls</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>
