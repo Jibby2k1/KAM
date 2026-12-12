@@ -1,5 +1,7 @@
 # Where does a training sample change predictions?
 
+[Double-quote training intervention](../quote/README.md)
+
 **On seven of eight evaluation panels, switching the news sample moved average loss more than switching the attention rule.** This compares the smaller absolute news effect across the two models against the larger absolute architecture effect across the two samples. PubMed is the exception. The two models preferred the same sample on each panel. We could not reliably distinguish their sensitivity to this change on any panel.
 
 ![Effects of the training sample and attention rule](source.png)

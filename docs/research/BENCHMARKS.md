@@ -5,6 +5,18 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Training exposure to double quotes
+
+Replacing 5,835 single-quote tokens in news B training improved both attention rules on Python and NumPy. The joint test failed against a backtick control on NumPy. A fixed adjustment to two output logits achieved lower mean perplexity than the retrained models on both code panels. All panels had been opened.
+
+| Radial PPL | Original | Quote training | Backtick training | Output adjustment |
+|---|---:|---:|---:|---:|
+| Python | 1114.69 | 986.22 | 1120.45 | 981.99 |
+| NumPy | 1214.98 | 1097.56 | 1124.23 | 1079.86 |
+| XSum | 190.59 | 181.99 | 190.91 | 184.30 |
+
+[Both attention rules, all eight panels and the failed control](learning-geometry/radial-replication/quote/README.md)
+
 ### Training sample versus attention rule
 
 Changing only the news half of training moved mean log loss more than changing attention on seven of eight opened panels. Both models preferred the same sample on each panel. No sample-by-architecture interaction passed. The standalone double quote accounted for about 158 of 197 millinats of radial’s Python sample gap in an exploratory decomposition.
