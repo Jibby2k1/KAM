@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="conditional" aria-labelledby="conditional-title">
+      <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
+      <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>
+      <figure><a href="conditional.png"><img loading="lazy" src="conditional.png" alt="Two four-row training tables and results. Removing the partner shortcut raises success on all assignments above 92 percent in both readers."></a>
+      <figcaption>We tested new names with every possible combination of values. Both models benefited from examples where the requested record was the only reliable source of the answer.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/conditional">See why fitting four patterns cannot guarantee success on all sixteen</a>.</p>
+    </section>
+
     <section id="polarity" aria-labelledby="polarity-title">
       <h2 id="polarity-title">Can a reader win by ignoring the answer?</h2>
       <p>Four switches have values +1 or −1. Exactly two are on. Cover the first switch. The other three read +1, −1, −1. What is hidden?</p>

@@ -1,0 +1,3 @@
+# Transfer of the four-pattern correction
+
+After observing the opened-name control, repeat unchanged with fresh names and 32 new starts 1480–1511. Exclude every prior stem and suffix in the 16-character alphabet. Use the first unused 96 stems and 1536 suffixes from the original random permutations (the held and training inventories are mutually disjoint). Confirm all 64 training and 32 held families satisfy the same checks, models, 320 updates and four comparisons as PLAN.md. Use a new paired bootstrap seed 98103. Require the same 10-point lower bounds on improvement for both architectures. No selection across starts.

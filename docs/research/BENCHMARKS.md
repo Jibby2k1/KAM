@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Equal-entropy lookup training
+
+On 512 fresh synthetic queries per start, keeping four patterns per question and removing information about the target from the distractors raised all-pattern success from 41.27% to 92.22% for shared dot and from 47.53% to 94.49% for split. These are separate readers from the pretrained models. [Exact information calculation, matched controls and transfer](learning-geometry/radial-replication/conditional/README.md)
+
 ### Can the reader survive all 16 value assignments?
 
 On 512 synthetic queries per start, independently varying four bits raised all-pattern success from 50.78% to 92.99% for shared dot and from 56.49% to 94.20% for split. The 1.21-point split lead [0.49, 1.96] missed the five-point threshold. A fixed name matcher solved every query. Both readers used dot attention with supplied character and record boundaries. [32 paired starts, proof and controls](learning-geometry/radial-replication/polarity/README.md)
