@@ -28,6 +28,7 @@
   <script src="clause-pairing.js" defer></script>
   <script src="decoder-credit-escape.js" defer></script>
   <script src="amplitude-surrogate.js" defer></script>
+  <script src="recipient.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -139,6 +140,23 @@
       <figure><img loading="lazy" src="radial.png" alt="Loss savings for fixed radial attention on held-out news and PubMed, with layer edits at the final checkpoint.">
       <figcaption>Fixed radial attention lowered perplexity from 175.34 to 173.66 on news and from 74.45 to 73.96 on PubMed. These small models had the same 635,742 parameters.</figcaption></figure>
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
+    </section>
+
+    <section id="gradient-recipient" aria-labelledby="recipient-title">
+      <h2 id="recipient-title">Does it matter which key gets the gradient?</h2>
+      <p>Imagine six keys. Each receives a push along its own axis. Green bars show the original signed sizes. Move the slider to send those same pushes to different keys in orange. This is a toy example.</p>
+      <label for="recipient-shift">Rotate the pushes by this many keys</label>
+      <input type="range" min="0" max="5" value="1" step="1" id="recipient-shift">
+      <svg viewBox="0 0 570 208" role="img" aria-label="Six pairs of original and rotated signed gradients" style="width:100%;max-width:640px;display:block">
+        <path d="M24 105H546" stroke="currentColor" stroke-opacity=".4"/>
+        <g id="recipient-bars"></g>
+      </svg>
+      <output id="recipient-out" for="recipient-shift" aria-live="polite"></output>
+      <p>Energy adds the squared sizes. Alignment multiplies each original push by its replacement and adds the products. A rotation preserves energy. Every unit of alignment lost adds two units of squared distance. Try shift zero to recover perfect agreement.</p>
+      <p>In two small-model studies on news and PubMed, we changed which key received the first layer’s extra gradient while keeping the forward formula fixed. Moving it to another article at the same position hurt all nine starts on each source. The identity control reproduced every checkpoint. Both layers together gave the best mean prediction on each source.</p>
+      <figure><img loading="lazy" src="key-recipient.png" alt="Held losses after rotating the first layer gradient within sequences and between articles.">
+      <figcaption>Within moves pushes to other positions in the same article. Across keeps position fixed and changes the article. The matched versions preserve the set of local push sizes before the optimizer acts.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/recipient/README.md">Read the experiment and formal derivation</a>.</p>
     </section>
 
     <section id="radial-gradient" aria-labelledby="radial-gradient-title">

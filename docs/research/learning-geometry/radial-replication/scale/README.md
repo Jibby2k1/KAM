@@ -1,5 +1,7 @@
 # A radial score changes how keys learn
 
+[Fresh articles and gradient reassignment](../recipient/README.md)
+
 **At width 192 the radial model lowered perplexity by 1.55% on news and 2.20% on PubMed compared with dot attention.** It won all nine paired starts on each source. A model using the same radial scores but blocking backpropagation through the squared key length also lost to full radial in every start. This supports a role for the training gradient in these small decoders.
 
 ![Paired learning curves](scale.png)

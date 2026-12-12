@@ -1,0 +1,22 @@
+import numpy as np
+r=np.load('route.npz')
+rng=np.random.default_rng(93512)
+for i,x in enumerate(r['x']):
+ print(['News','PubMed'][i])
+ print('dot radial first second identity raw matched across')
+ print('PPL', np.exp(x[:,:,-1].mean((0,-1))).round(4))
+ a,b,c,d,e,f,g,h=x[:,:,-1].transpose(1,0,2)
+ z=np.stack([a-b,d-c,.005+b-c,f-b,g-b,h-b])
+ blocks=rng.integers(32,size=(20000,32))
+ seeds=rng.integers(9,size=(20000,9))
+ for label,v in zip(['dot','layer','NI','raw','matched','across'],z):
+  vs=v.mean(1)
+  wins=(vs>0).sum()
+  lb=np.quantile(v.mean(0)[blocks].mean(1),.05/24)
+  ls=np.quantile(vs[seeds].mean(1),.05/24)
+  print(label,np.round(1000*np.array([v.mean(),lb,ls]),4),wins,'pass',wins>=8 and min(ls,lb)>0 and (label=='NI' or v.mean()>=.001))
+ print('second minus full',(d-b).mean()*1000)
+ print('train final 64',r['loss'][i,:,:,-64:].mean((0,-1)).round(4))
+ print('L1 entropy',r['stats'][i,:,:,-1,0,:,2].mean((0,2)).round(4))
+ print('L1 displacement',r['moves'][i,:,:,-1,0].mean((0,2)).round(4))
+ print('fraction clipped',(r['norm'][i]>1).mean((0,2)).round(4))

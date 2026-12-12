@@ -5,6 +5,15 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the radial gradient need to reach the right key?
+
+| Fresh panel | Dot PPL | Full radial | Matched rotation within article | Same position across articles |
+|---|---:|---:|---:|---:|
+| CNN/DailyMail | 86.86 | **85.85** | 86.80 | 87.01 |
+| PubMed | 52.15 | **50.92** | 51.88 | 51.92 |
+
+Nine new starts, one new training order and 307,200 fresh evaluation targets per source. Both matched first-layer rotations and dot lost to full radial in every start. First-only beat second-only in 7/9 news starts, below the required eight. Neither source established that dropping the second gradient costs less than five millinats per token. [Results, protocol and proof](learning-geometry/radial-replication/recipient/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#gradient-recipient)
+
 ### Does the radial gain persist with twice the width and training data?
 
 | Source | Dot perplexity | Radial | Detached cost | Sharpened dot |
