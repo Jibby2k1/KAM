@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Finite softmax update](learning-geometry/step-transfer/Interaction.lean) · [audit](learning-geometry/step-transfer/Interaction.audit) | 10 | Target shift minus forward KL, cancellation and interaction for fixed logits. |
+| [Component attribution](learning-geometry/step-transfer/Attribution.lean) · [audit](learning-geometry/step-transfer/Attribution.audit) | 5 | Allocation of a two-part gain and the tradeoff between alignment and cost. |
 | [Hierarchical head](learning-geometry/hierarchical-head/GroupHead.lean) · [audit](learning-geometry/hierarchical-head/GroupHead.audit) | 5 | Within-group invariance of odds and conditional probabilities, group mass and least-squares projection. |
 | [Random grouping](learning-geometry/hierarchical-head/ProjectionNull.lean) · [audit](learning-geometry/hierarchical-head/ProjectionNull.audit) | 3 | Centered-pair identity and projection expectation algebra given exchangeable sampling moments. |
 | [Output correction](learning-geometry/output-correction/Redistribution.lean) · [audit](learning-geometry/output-correction/Redistribution.audit) | 5 | Group mass, within-group order, score change, residual decomposition and a necessary threshold for a refit win. |

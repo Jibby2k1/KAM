@@ -5,6 +5,23 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does replacing AdamW’s direction help throughout training?
+
+[Training study](learning-geometry/step-transfer/README.md) · [Figure and explanation](https://www.raulv.dev/KAM/results.html#step-transfer)
+
+The tensor-matched current gradient won 735 of 864 one-step probes on the next FineWeb batch. Repeating it after step 128 lost all 36 paired final domain comparisons. Keep AdamW. Opened panels, nine starts per architecture, 2,304 scoring windows per source, two encodings. Each cell gives mean token NLL and perplexity in parentheses. Length sums the non-decay step norms during the 384-step continuation. Local tensor is the primary replacement. Replay tensor copies the ordinary length schedule.
+
+| Model | Direction | FineWeb | C4 | arXiv | PubMed | Length |
+|---|---|---:|---:|---:|---:|---:|
+| Dot | AdamW | 3.38411 (29.49) | 3.41735 (30.49) | 3.81261 (45.27) | 3.75143 (42.58) | 65.97 |
+| Dot | Local tensor | 3.54565 (34.66) | 3.56926 (35.49) | 3.92854 (50.83) | 3.87901 (48.38) | 77.81 |
+| Dot | Local global | 3.54754 (34.73) | 3.56970 (35.51) | 3.92086 (50.44) | 3.87509 (48.19) | 81.19 |
+| Dot | Replay tensor | 3.56527 (35.35) | 3.58712 (36.13) | 3.94139 (51.49) | 3.89497 (49.15) | 65.97 |
+| Radial | AdamW | 3.37723 (29.29) | 3.41062 (30.28) | 3.80957 (45.13) | 3.74900 (42.48) | 65.73 |
+| Radial | Local tensor | 3.53512 (34.30) | 3.55880 (35.12) | 3.92384 (50.59) | 3.87430 (48.15) | 77.52 |
+| Radial | Local global | 3.53659 (34.35) | 3.55891 (35.12) | 3.91607 (50.20) | 3.86976 (47.93) | 80.96 |
+| Radial | Replay tensor | 3.55400 (34.95) | 3.57594 (35.73) | 3.93583 (51.20) | 3.88936 (48.88) | 65.73 |
+
 ### What can an output head learn with the decoder frozen?
 
 [Training and proof](learning-geometry/hierarchical-head/README.md) · [Learning curves](https://www.raulv.dev/KAM/results.html#hierarchical-head)

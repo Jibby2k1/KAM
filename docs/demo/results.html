@@ -81,6 +81,15 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="step-transfer" aria-labelledby="step-title">
+      <h2 id="step-title">Can a better step train a worse model?</h2>
+      <p>AdamW combines the current gradient with a running average of earlier gradients. What happens if we keep the length of each update but let the current gradient choose the direction, using Adam’s usual scaling?</p>
+      <figure><img loading="lazy" src="step-transfer.png" alt="A single replacement usually lowers next-batch loss. Repeated replacements raise loss over training.">
+      <figcaption>Left, change one update and return to the original path. Right, let the new direction change every future update. The two vertical scales differ.</figcaption></figure>
+      <p>The alternative won 735 of 864 single-step comparisons. After 384 consecutive replacements, FineWeb perplexity rose from 29.49 to 34.66 for dot attention and from 29.29 to 34.30 for radial attention. Lower is better. The first replacement at the actual branch point already favored AdamW on average. Many later wins came from states the alternative never visited.</p>
+      <p>Both models used small decoders and previously examined data. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/step-transfer">Work through the probability calculation and see the controls</a>.</p>
+    </section>
+
     <section id="hierarchical-head" aria-labelledby="hierarchical-title">
       <h2 id="hierarchical-title">What can the last layer learn on its own?</h2>
       <p>Freeze the model after 128 training steps. Give two tokens that begin with the same byte an identical extra score. The model can move probability toward that group while keeping the odds between those tokens fixed. Compare this with shuffled groups and a head that can move individual tokens. Each matrix head has 4,296 trainable parameters.</p>
