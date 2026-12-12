@@ -1,5 +1,7 @@
 # How much can whitespace change a language model comparison?
 
+[Key penalty on two independent code collections](../penalty/README.md)
+
 In [equal-budget mixed training](../online/README.md), dot scored 231.77 perplexity on BillSum and radial scored 242.58. Whitespace made up **17.8% of targets and accounted for the entire average gap** to rounding. This diagnostic revisits the same openings after seeing that loss. It measures prediction on legislative text. It cannot establish a difference in reading comprehension.
 
 ![Loss contributions and fixed-target comparisons for both training samples](layout.png)

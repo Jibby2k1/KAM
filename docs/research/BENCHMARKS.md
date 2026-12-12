@@ -5,6 +5,15 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Layer-specific key costs on code prefixes
+
+| Source | Targets | Dot PPL | Radial PPL | First cost removed | Second removed | Both removed |
+|---|---:|---:|---:|---:|---:|---:|
+| Python standard library | 35,100 | 1108.14 | 1095.54 | 1082.69 | 1171.43 | 1166.01 |
+| NumPy | 7,200 | 1263.60 | 1225.88 | 1214.49 | 1316.98 | 1316.87 |
+
+On fresh NumPy prefixes, removing only the first cost passed against dot and improved whitespace continuation against radial. The overall gain against radial reversed in one training sample, failing the joint rule. These frozen edits measure next-token loss on selected prefixes. [Protocols, layer effects and paired uncertainty](learning-geometry/radial-replication/penalty/README.md)
+
 ### Where the BillSum gap came from
 
 In the mixed training comparison below, 40,622 whitespace targets out of 228,300 contributed +45.59 millinats per target to radial’s +45.57 loss gap. Other tokens contributed −6.94 and +6.90 in the two training samples. Replacing a whitespace run with spaces widened the gap on identical following text by 13.35 millinats. Rotation reduced it by 0.15. Neither passed the fixed test on 1,346 previously evaluated bills. [Breakdown and controls](learning-geometry/radial-replication/layout/README.md)

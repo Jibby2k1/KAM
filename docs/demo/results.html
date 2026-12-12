@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="layer-costs" aria-labelledby="penalty-title">
+      <h2 id="penalty-title">What if we switch off one layer’s preference for short keys?</h2>
+      <p>Radial attention subtracts a cost for long keys. We held the weights fixed and removed the cost in one layer at a time. In the first layer, the model became better at predicting another whitespace character. In the second, removing the cost made that prediction worse on average.</p>
+      <figure><a href="layer-costs.png"><img loading="lazy" src="layer-costs.png" alt="On both code collections, removing the first cost improves average loss for sample B and worsens it for sample A. Removing the second cost hurts both."></a>
+      <figcaption>Look at the diamonds for the first layer. The two training samples land on opposite sides of zero in both collections. The average gain depends on which data shaped the weights.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/penalty/README.md">See the frozen interventions and the replication rule</a>.</p>
+    </section>
+
     <section id="bill-layout" aria-labelledby="layout-heading">
       <h2 id="layout-heading">Can a model lose on spaces alone?</h2>
       <p>On these bills, about one target in six was whitespace. Predicting those tokens accounted for the entire average loss gap. Look at the blue and orange bars for the other targets. Changing the training sample reversed which model won.</p>
