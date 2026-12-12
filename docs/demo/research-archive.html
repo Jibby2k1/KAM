@@ -46,6 +46,7 @@
           <li><a href="radial.html">Learning a distance</a></li>
           <li><a href="research-archive.html" aria-current="page">Research archive</a></li>
           <li><a href="#memory-decisions">Two decisions in a memory read</a></li>
+          <li><a href="#learning-information">Learning when to trust memory</a></li>
           <li><a href="#pretraining">Pretraining trajectories</a></li>
           <li><a href="#raw-label-support">Finding the right record</a></li>
           <li><a href="#local-token-binding">Combining neighboring tokens</a></li>
@@ -80,6 +81,17 @@
         <figcaption>We chose the rule using APNIC and DataCite. The teal diamond marks the independent SRON result. The horizontal and vertical bars show separate paired 95% intervals. <a href="memory-mix.html">Try changing the share of words in memory</a> · <a href="results.html#sron-transfer">Scores and limitations</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/HYBRID_SHIFT.md">When both gains survive a change in the data</a></figcaption>
       </figure>
       <p><a href="results.html#research-tree">Research tree</a> · <a href="balanced-channel.html">Explore the information in two answers</a> · <a href="receiver-rewrite.html">Trace a number through the layers</a> · <a href="fisher-coordinates.html">Rotate the learning problem</a></p>
+    </section>
+    <section id="learning-information">
+      <h2>When should a reader trust its memory?</h2>
+      <p>Start with a set of remembered words. Can the model use the shape of its own prediction to decide how likely the next word is to be in that set? Follow the question in two directions.</p>
+      <figure>
+        <a href="learning-tree.png"><img loading="lazy" src="learning-tree.png" width="2280" height="1512" alt="The frozen reader reduced perplexity by 4.26 percent. Training on membership produced no reliable improvement once we removed the probe."></a>
+        <figcaption>On the San Francisco Fed articles, a model of memory use lowered perplexity by 4.26%. Predictions on misses got worse. <a href="results.html#information-learning">What passed the independent test?</a></figcaption>
+      </figure>
+      <p><strong>Change the forecast.</strong> <a href="entropy.html">Move probability between three words</a> and see how each change affects entropy. Then <a href="clue.html">flip the meaning of a clue</a>. Its information stays the same even when a fixed reader starts losing. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NESTED_REGRET.md">Why information and learned improvement differ</a></p>
+      <p><strong>Change what the decoder learns.</strong> The two parts of the prediction meet at a right angle at the output. Back in the network their learning signals can oppose each other. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CREDIT_GEOMETRY.md">See the geometric bound</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/NATIVE_CREDIT.md">Follow the gradients through training</a> · <a href="media/memory-reader.mp4">Watch the 32-second explanation</a></p>
+      <p><strong>Challenge the result.</strong> <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GAP_INTERVENTION.md">Reverse the entropy signal at fixed weights</a> or <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FINITE_SHIFT.md">find the smallest shift that would erase the gain</a>.</p>
     </section>
     <section id="pretraining">
       <h2>Pretraining when the source can change</h2>

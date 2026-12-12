@@ -34,6 +34,8 @@ The [alias ranking lab](https://www.raulv.dev/KAM/attention.html#alias-ranking) 
 
 **From information theory to a better forecast.** A copier can be good at predicting whether a word is in memory while another reader is better at choosing the word. Separating those decisions reduced perplexity to **26.603** on a new publisher, compared with 28.174 and 27.509 for the original readers. The improvement survived all three seeds. The choice of optimizer made much less difference. [See the independent test](docs/research/SPLIT_CONFIRM.md) · [Explore the layers](https://www.raulv.dev/KAM/receiver-rewrite.html)
 
+**Can the model tell when to trust its memory?** A reader using the shape of its own predictions reduced perplexity from 22.646 to **21.681** on 63 articles from a separate publisher. Hits improved and misses got worse. Teaching the decoder the same binary decision gave no reliable standalone gain. [Test the probability triangle](https://www.raulv.dev/KAM/entropy.html) · [Reverse a clue](https://www.raulv.dev/KAM/clue.html) · [Read the evidence](docs/research/MEMBERSHIP_CONFIRM.md) · [See the training gradients](docs/research/NATIVE_CREDIT.md)
+
 ## Research at a glance
 
 | Area | Question | Evidence |

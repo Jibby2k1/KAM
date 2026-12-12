@@ -3207,3 +3207,26 @@ On 53,999 FineWeb-Edu targets in 64 opened hosts, the observed Hessian improves 
 ### SRON independent transfer with a fixed combined reader
 
 The combined reader passed both prespecified parent comparisons in all three seeds on **23,772 targets from 23 articles on 22 dates**. Perplexity was **26.603**, versus 28.174 for stock copying and 27.509 for the original constrained reader. The paired reductions in log loss were 57.389 [51.672, 63.244] and 33.499 [29.727, 37.153] millinats per token. Replacing full Fisher with diagonal Fisher in the combined reader gave 26.606, an unresolved difference. All combined comparisons retain the stock probability of every miss. [Decision, split scores and same-mass controls](SPLIT_CONFIRM.md) · [Two-dimensional comparison](../demo/transfer-plane.png)
+
+### Predicting whether the next token is in memory
+
+All entries are next-token perplexities on the same targets within each row, pooling mean log loss across three seeds. Only the probability assigned to the remembered set changes. The conditional token predictions stay fixed.
+
+| Source | Status | Targets per seed | Combined reader | Full membership predictor |
+| --- | --- | ---: | ---: | ---: |
+| FineWeb-Edu, 64 hosts | Development | 53,999 | 26.0589 | 25.4901 |
+| APNIC | Opened | 68,510 | 27.4725 | 26.8268 |
+| DataCite | Opened | 36,896 | 26.6419 | 25.7398 |
+| San Francisco Fed, 63 dates | Independent publisher | 86,961 | 22.646 | **21.681** |
+
+On the independent publisher the gain over the earlier combined reader was **43.567 [38.568, 48.801] millinats per target** with a paired date bootstrap. The equal-size calibration spline scored 22.483. The full predictor cleared the prescribed margins against all nine controls. Hits contributed +66.887 and misses −23.320 per total target. A single entropy difference on top of the smaller spline gave 21.763, retaining 89.58% of the full gain over that spline and missing the 90% rule. The signed-product substitution did not improve the fitted model on the opened publishers. [Independent evaluation](MEMBERSHIP_CONFIRM.md) · [Controlled example and opened results](odds_example/README.md)
+
+### Training the decoder to predict membership
+
+Six training objectives per seed used 124,154 continuation targets each. On the same 53,999 FineWeb-Edu development targets above, the decoder **without the reader** scored 35.5759 for ordinary training, 35.5732 for an auxiliary probe and 35.5721 with shuffled probe labels. The auxiliary gain over ordinary training was +0.076 [−0.034, +0.189] millinats per token. Neither primary training comparison passed. [Endpoint scores, learning curves and local geometry](NATIVE_CREDIT.md)
+
+### Intervention and sensitivity checks on the same records
+
+With all nine compact coefficients fixed, replacing the real entropy difference by its fit mean increased perplexity from 26.869 to 27.439 on APNIC and from 25.812 to 26.540 on DataCite. Reflection and permutation also worsened both. [Three interventions](GAP_INTERVENTION.md)
+
+In the independent sample, the fourteen-coefficient reader improves over both the earlier reader and the equal-size spline on every whole letter under each seed. Against the earlier reader, reweighting the 126 letter-by-membership cells reaches a tie at a minimum KL cost of 0.120075 nats. [Sensitivity calculation and anonymized scores](FINITE_SHIFT.md). These checks add no new evaluation tokens.

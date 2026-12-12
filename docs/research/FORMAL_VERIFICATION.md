@@ -12,6 +12,12 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Residual projection and normalization](ResidualTransport.lean) · [audit](ResidualTransport.audit) | 11 | Signed write bound, exact first crossing and a conditional bound with numerical leakage. [Proof and intervention](RESIDUAL_TRANSPORT.md) |
 | [Conditional prediction factors](SupportSplit.lean) · [audit](SupportSplit.audit) | 10 | Finite KL chain rule, eight recombinations, observed hit rates and a counterexample to identification from split scores. [Worked example](SUPPORT_SPLIT.md) |
 | [Two parent margins under shift](HybridShift.lean) · [audit](HybridShift.audit) | 7 | A necessary and sufficient condition for both gains, a sharp total variation bound and the effect of a change in hit rate. [Assumptions](HYBRID_SHIFT.md) |
+| [Fitted and oracle risk](NestedRegret.lean) · [audit](NestedRegret.audit) | 26 | Finite conditional information, excess log loss, squared error, refinement and detached mixed derivatives. [Worked examples](NESTED_REGRET.md) |
+| [A signed interaction](SignedOdds.lean) · [audit](SignedOdds.audit) | 21 | Exact additive optimum on mirrored cells, strict improvement from a product and a lower bound on the cost of reversal for a frozen reader. [Derivation](SIGNED_ODDS.md) |
+| [Gradient geometry](CreditGeometry.lean) · [audit](CreditGeometry.audit) | 20 | Orthogonality at the output for each realized token, Fisher norms, and a sharp bound on distortion under a common linear map. [Measured comparison](NATIVE_CREDIT.md) |
+| [Entropy and membership updates](EntropyGap.lean) · [audit](EntropyGap.audit) | 17 | Sharp entropy bounds, a directional derivative, a reversal example and the cost of changing binary log odds. [Derivation](ENTROPY_GAP.md) · [Measured forecasts](MEMBERSHIP_CONFIRM.md) |
+| [Reflecting a feature](MirrorCost.lean) · [audit](MirrorCost.audit) | 8 | A target-independent reversal cost, strictness and an error bound for imperfect symmetry. [Intervention](GAP_INTERVENTION.md) |
+| [Shifts on finite supports](FiniteShift.lean) · [audit](FiniteShift.audit) | 26 | Existence and uniqueness of the closest tie in KL, the least favorable distribution in a ball and bounds for numerical checks. [All 63 letters](FINITE_SHIFT.md) |
 
 ## Proofs behind the current paper
 

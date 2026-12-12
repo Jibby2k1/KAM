@@ -42,6 +42,15 @@ The basketball ranges span two readers and two column orders. The learning row g
 
 [![The two development sources and the independent SRON test show positive gains against both parent readers.](../demo/transfer-plane.png)](SPLIT_CONFIRM.md)
 
+**Ask what the shape of the forecast reveals.** Two ideas follow from separating the hit probability from the choice of a word.
+
+- **Read the signal.** A product can use a clue whose meaning reverses with context. The [controlled separation](SIGNED_ODDS.md) survived a [generated test but failed on text](odds_example/README.md). Entropy and disagreement did help. A frozen membership predictor improved perplexity on all 63 articles from a new publisher under each of three fits. Words outside memory got worse as a group. [Transfer and controls](MEMBERSHIP_CONFIRM.md) · [Move a point in the probability triangle](https://www.raulv.dev/KAM/entropy.html)
+- **Train the decoder.** Predicting membership and choosing a token are [orthogonal at the output](CREDIT_GEOMETRY.md). The same gradients partly opposed one another in the decoder. Teaching membership explicitly [failed to improve standalone loss reliably](NATIVE_CREDIT.md). The [regret identity](NESTED_REGRET.md) distinguishes available information from what a learned rule achieves.
+
+[![Learning to trust memory improved the frozen reader. Teaching the same decision to the decoder left an unresolved gain.](../demo/learning-tree.png)](MEMBERSHIP_CONFIRM.md)
+
+**Test the explanation.** Reflecting the entropy signal revealed a [label-independent cost](GAP_INTERVENTION.md). Every mixture of the 63 whole letters retains an average advantage. Allow the mix of misses in each letter to change and a tie becomes possible. [Find the closest shift](FINITE_SHIFT.md) · [Recreate this branch diagram](learning_tree.py)
+
 **Change the learning rule.** Using actual hits instead of predicted mass to compute the training loss curvature does little beyond a shuffled control on opened web data. The readout has a clear improvement even where the proposed optimizer change fails. [Observed Hessian and predictive Fisher](HIT_CURVATURE.md)
 
 ## 4. Changing facts → which source deserves trust?

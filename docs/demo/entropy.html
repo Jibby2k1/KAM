@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shape of memory · KAM</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#172b3b;--muted:#455974;--rule:#cddae3;--soft:#f2f6fa;--a:#06766b;--b:#31599f;--warm:#9d431b;--shade:#e3f4ef;font:16px/1.58 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#14191f;--ink:#eef4fc;--muted:#b8c6d8;--rule:#415062;--soft:#1a232d;--a:#75e2cb;--b:#a4c1ff;--warm:#ffae83;--shade:#14332f}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0}main{max-width:60rem;margin:auto;padding:clamp(.9rem,3.8vw,2.5rem)}header,.row{display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap}header{padding-bottom:1rem;border-bottom:1px solid var(--rule)}a{color:var(--b);text-underline-offset:3px}h1,h2{line-height:1.13;letter-spacing:-.025em;margin:1.1em 0 .5em}h1{font-size:clamp(2rem,4.8vw,3.1rem)}h2{font-size:1.35rem}.lead{color:var(--muted);font-size:1.14rem}.lab{background:var(--soft);border:1px solid var(--rule);border-radius:.85rem;padding:clamp(.75rem,2.5vw,1.5rem);margin:1.5rem 0}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#legend{display:flex;gap:.75rem 1.3rem;flex-wrap:wrap;font-size:.92rem;font-weight:650}.green{color:var(--a)}.blue{color:var(--b)}.rust{color:var(--warm)}button,input{font:inherit}button{background:var(--paper);color:var(--b);border:1px solid var(--rule);border-radius:.4rem;padding:.46rem .8rem;cursor:pointer}button:hover{border-color:var(--b)}input{width:100%;accent-color:var(--a);cursor:pointer;min-height:32px;margin:.5rem 0}label{font-weight:650}output{font-weight:750;font-size:1.5rem;font-variant-numeric:tabular-nums}.buttons,.pair{display:flex;gap:.75rem;flex-wrap:wrap}.pair{margin:1rem 0}.pair p{border-left:3px solid currentColor;padding-left:.7rem;flex:1 1 12rem;margin:0}.pair strong{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}#result{margin:1rem 0 0}.data,.note{color:var(--muted);font-size:.94rem}.math{font-family:ui-monospace,monospace;white-space:normal;overflow-wrap:anywhere;background:var(--soft);padding:.8em 1em;border-radius:.4em}footer{margin:2rem 0 1rem;border-top:1px solid var(--rule);padding-top:1rem}summary{cursor:pointer;color:var(--b)}table{border-collapse:collapse;width:100%;font-size:.92rem;text-align:right}th,td{padding:.35rem;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}
+.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.7rem;align-items:center}.graph{position:relative;width:100%;aspect-ratio:400/350}.graph svg{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}svg text{fill:var(--ink);font-size:15px;font-weight:650}.graph canvas{width:100%;height:100%}.numbers{margin:.4rem 0 .85rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem;font-size:.84rem;line-height:1.4;color:var(--muted)}.numbers strong{display:block;color:var(--ink);font-size:1.32rem;font-variant-numeric:tabular-nums}.number{font-size:1.3rem;font-weight:650}.control input{min-height:21px;margin:.3rem auto .75rem}.hint{font-size:.95rem;color:var(--muted)}.bar{height:23px;width:100%;background:var(--rule);display:flex;border-radius:4px;overflow:hidden}.bar i:first-child{background:var(--a)}.bar i:nth-child(2){background:var(--b)}.bar i:nth-child(3){background:var(--warm)}.buttons{margin-top:1rem;gap:.5rem}.buttons button{font-size:.94rem}figure{margin:0}video{max-width:100%;border-radius:.5rem}strong{font-weight:700}.pair strong{font-size:1.32rem} .math{font-size:1.02rem}.foot{font-size:.86rem}.block{margin-top:1rem}.key{font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:.8rem;color:var(--muted)}
+@media(max-width:710px){.panel{grid-template-columns:auto;gap:.8rem}.graph{max-width:400px;margin:auto}.pair p{flex-basis:9rem}.buttons button{padding:.36rem .5rem}.pair{gap:.55rem}}
+</style></head>
+<body>
+<main>
+<header><b>Kernel Adaptive Memory</b><a href="results.html#information-learning">← Back to results</a></header>
+<h1>What does a sharper memory tell us?</h1>
+<p class="lead">The decoder has a guess about which word to recall. The reader has a second guess. We trained a small model to use the change in uncertainty to decide how much probability to reserve for remembered words.</p>
+<section class="lab" aria-label="Interactive memory probability triangle">
+<div class="panel">
+<figure>
+<div class="graph"><canvas aria-hidden="true" id="heat" width="800" height="700"></canvas>
+<svg viewBox="0 0 400 350" id="simplex" role="img" aria-label="Three probabilities sum to one. The center has the highest entropy. Click to move the reader.">
+<g fill="none" stroke="#153850" stroke-width="1.4"><path d="M200 30 L36 314 L364 314 Z"/><g id="mesh" opacity=".32"></g></g>
+<text x="200" y="20" text-anchor="middle">A</text><text x="23" y="331">B</text><text x="366" y="331">C</text>
+<line id="move" stroke="#0b2c42" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="183.6" cy="172" r="8" fill="#102f48" stroke="white" stroke-width="2.5"/>
+<path id="marker" d="M0 -11 L11 0 0 11 -11 0 Z" fill="#f9c05d" stroke="#0b2c42" stroke-width="2.5"/>
+</svg>
+</div>
+<figcaption class="hint">● Decoder &nbsp; ◆ Reader. The lighter center means greater uncertainty. Drag the diamond or use the sliders.</figcaption>
+<div class="buttons"><button id="sharp">Favor A</button><button id="swap">Favor B</button><button id="uniform">Equal shares</button><button id="same">Match decoder</button></div>
+</figure>
+<div class="control">
+<div class="key">Reader’s split within memory</div>
+<div class="numbers"><div>A<strong id="pa"></strong></div><div>B<strong id="pb"></strong></div><div>C<strong id="pc"></strong></div></div>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="row block"><label for="A">Share for A</label><output class="number" id="s1" for="A"></output></div>
+<input id="A" type="range" min=".001" max=".998" step=".0001" value=".85">
+<div class="row"><label for="B">B’s share of the rest</label><output class="number" id="s2" for="B"></output></div>
+<input id="B" type="range" min=".001" max=".999" step=".0001" value=".6667">
+<div class="row"><label for="mass">Original hit forecast</label><output class="number" id="s3" for="mass"></output></div>
+<input id="mass" type="range" min="5" max="95" step="1" value="60">
+<div class="pair"><p class="blue">Entropy drop<strong id="gap"></strong></p><p class="green">New hit forecast<strong id="out"></strong></p></div>
+<p id="marginal" aria-live="polite"></p>
+</div>
+</div>
+</section>
+<h2>Swap the favorite</h2>
+<p>The original decoder assigns 50%, 30% and 20% to A, B and C within memory. Choose <b>Favor A</b>, then <b>Favor B</b>. The reader’s hit forecast stays fixed, because the two distributions have the same entropy. If the answer is A, its probability changes substantially. Knowing when to retrieve and knowing which word to retrieve are different skills.</p>
+<h2>How the forecast works</h2>
+<p>Entropy is the average surprise of a draw from a distribution. A uniform guess over three words has entropy log(3) ≈ 1.10 nats. Putting nearly all of the probability on one word brings it close to zero.</p>
+<p class="math">Entropy drop = H(decoder) − H(reader)<br>H(p) = −Σ pᵢ log(pᵢ)</p>
+<p>The small model begins with a continuous piecewise-linear correction of the copier’s log odds. It also receives the entropy drop. Its fitted slope on this input was positive in each of three training runs. The readout multiplies its estimated chance of a hit by the reader’s share for A to get the final probability of A.</p>
+<details><summary>Inspect the three fitted rules</summary><p>The table applies each frozen rule to the same toy input. The displayed forecast averages their probabilities.</p><table><thead><tr><th>Seed</th><th>Slope per nat</th><th>Hit forecast</th></tr></thead><tbody id="details"></tbody></table><p class="note">The slopes describe the region before clipping. The original odds enter the fitted spline separately. The nine fitted coefficients use the same eight spline terms as the baseline plus one entropy feature.</p></details>
+<p class="note">These are illustrative distributions evaluated using parameters fitted on web text. The full reader also sees other probability statistics. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MEMBERSHIP_CONFIRM.md">See measured performance and controls.</a></p>
+<h2>Two decisions in 32 seconds</h2>
+<video controls playsinline preload="none" poster="transfer-plane.png" aria-label="Captioned explanation of how to combine two memory predictions"><source src="media/memory-reader.mp4" type="video/mp4"></video>
+<p class="note">The film covers the earlier SRON comparison and how the fraction of hits affects its conclusion.</p>
+<footer><a href="clue.html">When can a useful clue hurt?</a> · <a href="memory-mix.html">Try a change in hit rate</a> · <a href="research-archive.html#memory-decisions">Research archive</a></footer>
+</main>
+<script>
+const fits=[{"seed": 1101, "weights": [0.1812958191490119, 0.23584375503672733, 0.23584375503670527, 0.23361797738695195, 0.056360705319011176, -0.5813175663306993, -0.09403588595785432, -0.111622764512517, 0.44146304844051026], "strength": 1.0, "means": [1.362921453259254, 4.362921453259302, 2.862962959546928, 1.8821266145076432, 1.1858960681648323, 0.7832565542780218, 0.3519834109990369, 0.09351894323953489], "scales": [1.9677292874040324, 1.967729287404034, 1.9676671676939395, 1.9476002015088458, 1.7132085817694367, 1.3345110327691996, 0.7810760203520255, 0.6035319284195206], "knots": [-3.0, -1.5, -0.5, 0.5, 1.5, 3.0]}, {"seed": 1102, "weights": [0.12733019575010665, 0.2685417439250824, 0.26854174392510777, 0.2639284078477105, -0.07998387979522885, -0.7137978693748669, 0.01095192424364757, -0.04395692171649167, 0.4426472978662272], "strength": 1.0, "means": [1.4091565298044717, 4.4091565298043465, 2.9091871876504585, 1.9268212126423037, 1.2190652007705445, 0.8080853629493742, 0.3622504355627345, 0.11182751886175643], "scales": [1.9769687387223271, 1.9769687387223276, 1.9769223233680802, 1.9581738103105208, 1.7291553205045478, 1.348160592003628, 0.7922430359515183, 0.5867495897858217], "knots": [-3.0, -1.5, -0.5, 0.5, 1.5, 3.0]}, {"seed": 1103, "weights": [0.20562822871557934, 0.22796296074128647, 0.22796296074129813, 0.22401099782691736, 0.07689419209743988, -0.6935105858908497, 0.021731070020192228, -0.012846417831665319, 0.43458705092261696], "strength": 1.0, "means": [1.2978341482528173, 4.297834148252705, 2.7978736602559624, 1.8156748131646017, 1.1110727085952297, 0.7093236548023725, 0.278453516511463, 0.12004005884364696], "scales": [1.830284168561702, 1.830284168561701, 1.8302219276749938, 1.810792036719573, 1.578718711468909, 1.1934849861435277, 0.6442168682531793, 0.6035351253605984], "knots": [-3.0, -1.5, -0.5, 0.5, 1.5, 3.0]}];
+const el=id=>document.getElementById(id), p=[.50,.30,.20], entropy=a=>a.reduce((h,v)=>v>0?h-v*Math.log(v):h,0);
+const coord=([a,b,c])=>[200*a+36*b+364*c,314-a*284];
+const bary=(x,y)=>{const a=(314-y)/284,c=(x-36-164*a)/328;return [a,1-a-c,c]};
+const pct=x=>(100*x).toFixed(1)+'%', clip=(x,a,b)=>Math.min(b,Math.max(a,x));
+function paint(){
+ const ctx=el('heat').getContext('2d'),im=ctx.createImageData(800,700);
+ for(let j=60;j<=628;j++)for(let i=72;i<729;i++){
+ const q=bary(i/2,j/2);if(Math.min(...q)<0)continue;
+ const t=entropy(q)/Math.log(3), k=4*(j*800+i),lo=[42,116,151],hi=[224,249,226];
+ for(let h=0;h<3;h++) im.data[k+h]=lo[h]+(hi[h]-lo[h])*t*t;
+ im.data[k+3]=255
+ }
+ ctx.putImageData(im,0,0);
+ let lines='';for(let i=1;i<5;i++)for(let a=0;a<3;a++){
+ const q=[0,0,0];q[a]=i/5;q[(a+1)%3]=1-i/5;const r=[...q];r[(a+2)%3]=r[(a+1)%3];r[(a+1)%3]=0;
+ lines+='<path d="M'+coord(q).join(' ')+' L'+coord(r).join(' ')+'"/>'
+ }
+ el('mesh').innerHTML=lines;
+}
+function predict(f,z,gap){
+ const x=[z,...f.knots.map(k=>Math.max(0,z-k)),gap];
+ const y=x.reduce((v,a,i)=>v+(a-f.means[i])/f.scales[i]*f.weights[i+1],f.weights[0]);
+ return 1/(1+Math.exp(-z-f.strength*clip(y,-8,8)));
+}
+function draw(q){
+ const m=+el('mass').value/100,z=Math.log(m/(1-m)),g=entropy(p)-entropy(q);
+ const [x,y]=coord(q),[xp,yp]=coord(p);el('marker').setAttribute('transform','translate('+x+' '+y+')');
+ for(const [k,t] of Object.entries({x1:xp,x2:x,y1:yp,y2:y}))el('move').setAttribute(k,t);
+ const parts=Array.from(document.querySelectorAll('.bar i'));
+ q.forEach((v,i)=>{el(['pa','pb','pc'][i]).textContent=pct(v);parts[i].style.width=(100*v)+'%'});
+ el('s1').textContent=pct(q[0]);el('s2').textContent=pct(q[1]/(q[1]+q[2]));el('s3').textContent=pct(m);
+ el('gap').textContent=(g<0?'−':g>0?'+':'')+Math.abs(g).toFixed(3)+' nats';
+ const val=fits.map(f=>predict(f,z,g)),avg=val.reduce((a,b)=>a+b)/val.length;
+ el('out').textContent=pct(avg);
+ el('marginal').textContent='Final probability of A equals '+pct(avg)+' × '+pct(q[0])+' ≈ '+pct(avg*q[0])+'.';
+ el('details').innerHTML=fits.map((f,i)=>'<tr><td>'+f.seed+'</td><td>'+(f.weights[8]/f.scales[7]).toFixed(3)+'</td><td>'+pct(val[i])+'</td></tr>').join('');
+}
+let q;
+function set(a,b,c){q=[a,b,c];el('A').value=a;el('B').value=b/(b+c);draw(q)}
+el('A').oninput=el('B').oninput=()=>{const a=+el('A').value,b=+el('B').value;set(a,(1-a)*b,(1-a)*(1-b))};
+el('mass').oninput=()=>draw(q);
+el('sharp').onclick=()=>set(.85,.1,.05);el('swap').onclick=()=>set(.1,.85,.05);
+el('uniform').onclick=()=>set(1/3,1/3,1/3);el('same').onclick=()=>set(...p);
+function move(e){const r=el('simplex').getBoundingClientRect(),v=bary((e.clientX-r.left)*400/r.width,(e.clientY-r.top)*350/r.height).map(x=>Math.max(.002,x));set(...v.map(x=>x/v.reduce((a,b)=>a+b)))}
+el('simplex').onpointerdown=e=>{el('simplex').setPointerCapture(e.pointerId);move(e)};
+el('simplex').onpointermove=e=>{if(el('simplex').hasPointerCapture(e.pointerId))move(e)};
+paint();el('sharp').click();
+</script></body></html>

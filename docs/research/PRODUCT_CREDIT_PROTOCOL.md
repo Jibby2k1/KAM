@@ -1,0 +1,23 @@
+# Does the signed odds interaction matter on opened text?
+
+## Frozen question
+
+The finite calibration source rewards a single sign product. Does the identical substitution improve a head trained on natural prefixes, and does it add anything once the original feature remains? Exploratory evidence only. APNIC and DataCite were previously used to design the conditional exchange. Use no SRON data. Freeze all choices before reading the natural membership pilot outcomes. No source, threshold or interaction selection from this run.
+
+Use the exact membership-v1 age-128 reconstruction and roles. Three matched RTX seed jobs for seeds 1101–1103. Fix both conditional distributions and fit only the binary log odds residual. Keep 128 FineWeb development hosts for fitting, 64 for multiplier selection and 64 for a diagnostic. Lock parameters per seed before publisher evaluations. Identical token and Adam state hashes, prefix masks, group counts, calibration and decomposition checks as in the parent. The temperature grid is a multiplier on the entire residual chosen by minimum binary log loss. It is 0, .25, .5, .75, 1 with ties to the smaller value.
+
+Write Z for the original copier's support log odds, N for native support log odds and D = N − Z. Reuse six fixed spline knots, linear Z, the intercept and five other geometry descriptors from membership-v1. Fit residuals by damped Newton with the same ridge penalty and fit-only standardization. The first four 14-weight fits replace one column only, keeping every remaining feature in place.
+
+1. Additive uses N.
+2. Product uses sign(Z) D. Take sign(0) = 0. This is exactly the finite fixture substitution.
+3. Smooth uses tanh(Z) D. Its transition width is fixed.
+4. Sham uses (R − mean_fit(R)) D. R is the sign from a fixed, label-free pseudo-random hash of the eight token IDs strictly preceding the prediction position. The hash may correlate with real content. Its training mean is frozen. It controls for multiplying by a generic centered binary partition of prefixes.
+5. Both uses N and sign(Z) D jointly. The additive plus hash control and a thirteen-knot spline each match this 15-parameter model. Include the original combined reader, intercept, affine, six-knot and 12-knot splines.
+6. Reverse the sign of the product at inference holding the original fitted weights, feature center and scales fixed. Do this for Product and Both. Separately refit the sign-negated product to verify that a freely signed linear coefficient can absorb a global polarity flip. That equivalence is numerical integrity, not a negative control.
+7. The main fits use unclipped logits. Also score additive, product and both using a ±8 residual clamp before independently selecting the multiplier on calibration data. Recompute the matching original clipped combined and 14-parameter spline control. Record clipping frequency, selected strengths, maximum raw residual magnitude and the discrepancy in gains. A positive clipped result alone cannot qualify the unclipped head.
+
+Evaluate positive, negative, and exact-zero stock-logit frequencies on eligible targets by split. Include the observed hit fraction and raw event residual score within each sign. Report finite raw and standardized coefficients by seed, the selected multiplier and gradient convergence. As a score test fit each main design to the soft stock posterior on its own natural fit inputs. Its exact optimizer is the zero residual by first-order optimality and strictly positive ridge. Require max absolute null coefficient below 1e-9 and polarity-refit forecast equivalence within 1e-8. Use binary log loss, Brier score, decile calibration, token perplexity, hit and miss contributions and separate publication-date bootstrap intervals (4,000 paired draws, seed 91371). Keep seed triples together.
+
+## Decisions
+
+The predeclared direct comparison is Product minus Additive in predictive quality. Advance direct substitution only when the unclipped product gains at least 0.001 nats per total target over each of additive, sham, 12-knot spline and its own sign-flipped replay and 0.005 over the original combined reader in every seed on each publisher. Each mean contrast must have strictly positive lower paired 95% endpoint. Apply the same rule separately to Both against additive, additive-plus-hash, 13-knot spline, Both's own sign-flipped replay and the original reader. Report Both over Product and Smooth over Additive for diagnosis. No selection among diagnostic variants. All intervals concern only the opened rows conditional on the three seeds. Either positive outcome requires a subsequent independent panel and can establish neither a gain in pretraining nor measurement of conditional mutual information.

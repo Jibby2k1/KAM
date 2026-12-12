@@ -1,0 +1,13 @@
+# How much predictive value is in the entropy features?
+
+This fits frozen alternatives on the membership pilot's existing 128 fit hosts. Choose each multiplier by binary log loss on the same 64 separate calibration hosts. Lock the fits for each seed before opening diagnostic outcomes. Replay unchanged decoder, reader, offsets, token conditionals and the complete 12 earlier forecasts. Require the original host or date losses to agree within 1e-9 nats per target in every seed. The 64 diagnostic hosts, APNIC and DataCite are opened. SRON is excluded.
+
+## Feature interventions
+
+Use the same eight-term stock-odds spline. Enumerate all 64 subsets of the six prefix features. Low to high bit order is native support log odds, log support width, native within-support entropy, learned within-support entropy, conditional total variation and outside entropy. For each subset refit using the same ridge 0.0002 in the penalized gradient, same standardized coordinates, same correction clip and same strength grid {0, .25, .5, .75, 1}. Include a ninth column formed from native minus learned within-support entropy, standardized using the fitting hosts only, as a separate one-column diagnostic, not a seventh subset feature. Include the full six-feature original as a frozen control. Require the empty subset, the native-odds-only subset, the no-native-odds subset and the full subset to reproduce their corresponding historical controls.
+
+For each group compute the marginal log-loss reduction for each feature averaged over all feature orderings, with held-out predictions from the corresponding refitted subset. Require exact recovery to 1e-9 nats per target of the total gain over the stock spline. This is a Shapley decomposition of fitted predictive performance, not an estimate of causal effect, entropy production or conditional information. The features can predict one another.
+
+## Decisions
+
+Test the full model against the refit without any entropy (mask 19). Require a gain of at least 0.001 nats per total token in each of three paired seeds and a positive lower endpoint on each publisher for an entropy contribution beyond odds, support width and total variation. Report each single-column removal and each column alone with the spline as descriptive comparisons. Require at least 90% of the full mean gain against the spline on both publishers before calling the single signed entropy difference a compact candidate. Include negative contributions. Intervals use 4,000 paired group bootstrap draws with seed 91371, grouping by date or web host and holding the three fitted seeds together. No tuning on a future independent source.
