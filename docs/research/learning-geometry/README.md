@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[How much can the output head learn alone?](hierarchical-head/README.md)
+
 [Can a frozen correction replace retraining?](output-correction/README.md)
 
 [How punctuation spacing changes the comparison](text-conventions/spacing/README.md)

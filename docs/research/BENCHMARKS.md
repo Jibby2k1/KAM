@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What can an output head learn with the decoder frozen?
+
+[Training and proof](learning-geometry/hierarchical-head/README.md) · [Learning curves](https://www.raulv.dev/KAM/results.html#hierarchical-head)
+
+With the decoder frozen after 128 steps, the grouped head with byte-frequency training passed 32/32 Web checks and 20/32 science checks. It saved 20.95 and 29.27 millinats per native token against freezing alone. The equally sized token head with the same objective essentially tied it on compact science. Continuing full training scored better. Development panels only, 2,304 scoring windows per source.
+
 ### Does retraining beat a direct probability correction?
 
 [Scores and uncertainty](learning-geometry/output-correction/README.md) · [Interactive demonstration](https://www.raulv.dev/KAM/results.html#byte-odds)

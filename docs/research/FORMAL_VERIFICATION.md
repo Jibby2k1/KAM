@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Hierarchical head](learning-geometry/hierarchical-head/GroupHead.lean) · [audit](learning-geometry/hierarchical-head/GroupHead.audit) | 5 | Within-group invariance of odds and conditional probabilities, group mass and least-squares projection. |
+| [Random grouping](learning-geometry/hierarchical-head/ProjectionNull.lean) · [audit](learning-geometry/hierarchical-head/ProjectionNull.audit) | 3 | Centered-pair identity and projection expectation algebra given exchangeable sampling moments. |
 | [Output correction](learning-geometry/output-correction/Redistribution.lean) · [audit](learning-geometry/output-correction/Redistribution.audit) | 5 | Group mass, within-group order, score change, residual decomposition and a necessary threshold for a refit win. |
 | [Local optimum](learning-geometry/output-correction/Optimum.lean) · [audit](learning-geometry/output-correction/Optimum.audit) | 4 | Combined byte cross-entropy minimum and preservation of conditional odds. |
 | [Frequency matching](learning-geometry/text-conventions/conventions/Overlap.lean) · [audit](learning-geometry/text-conventions/conventions/Overlap.audit) | 4 | Maximum common mass, total variation, and exact partition of the aggregate difference into shared and residual contributions. |

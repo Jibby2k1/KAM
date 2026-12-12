@@ -81,6 +81,14 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="hierarchical-head" aria-labelledby="hierarchical-title">
+      <h2 id="hierarchical-title">What can the last layer learn on its own?</h2>
+      <p>Freeze the model after 128 training steps. Give two tokens that begin with the same byte an identical extra score. The model can move probability toward that group while keeping the odds between those tokens fixed. Compare this with shuffled groups and a head that can move individual tokens. Each matrix head has 4,296 trainable parameters.</p>
+      <figure><img loading="lazy" src="heads.png" alt="Loss savings and the share of weight energy aligned with first-byte groups at three training checkpoints.">
+      <figcaption>The first two panels show how much loss each head saved. The right panel asks how closely its weights follow first-byte groups. The grouped head must score 100% by design. The token head is free to discover that pattern.</figcaption></figure>
+      <p>Even without a byte-frequency objective, 21% of the token head’s weight energy followed first-byte groups. A uniform random assignment would average 12.5%. Frequency could contribute to that difference. The group constraint helped on Web, but on compact science it failed to separate from the equally sized token control. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/hierarchical-head">See the comparisons and proof</a>.</p>
+    </section>
+
     <section id="byte-odds" aria-labelledby="byte-odds-title">
       <h2 id="byte-odds-title">Can we get the same improvement without training?</h2>
       <p>Imagine a model assigning 20% to “to” and 10% to “tea”. In this example these are the only tokens starting with <code>t</code>. If we increase their combined probability from 30% to 36% and preserve the two-to-one odds, they get 24% and 12%. Both predictions improve when they are correct. The model still prefers “to”.</p>
