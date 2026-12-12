@@ -144,6 +144,15 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="polarity" aria-labelledby="polarity-title">
+      <h2 id="polarity-title">Can a reader win by ignoring the answer?</h2>
+      <p>Four switches have values +1 or −1. Exactly two are on. Cover the first switch. The other three read +1, −1, −1. What is hidden?</p>
+      <details><summary>Reveal the shortcut</summary><p>The other three add to −1. Since all four must sum to zero, the hidden value is +1. A reader could avoid the requested switch and reverse the sum of the others. Now allow every switch to vary independently. The same three visible values allow either answer.</p></details>
+      <figure><a href="polarity.png"><img loading="lazy" src="polarity.png" alt="Training with independent values raises perfect performance across 16 assignments from 51 to 93 percent for shared dot and from 56 to 94 percent for split."></a>
+      <figcaption>Each line follows the same starting weights through two training conditions. Many lines overlap. Both readers learned more reliable lookup when each switch varied independently.</figcaption></figure>
+      <p>A fixed character matcher solved this constructed task perfectly. The result tells us how training data can reward a shortcut. It leaves open what happens during language pretraining. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/polarity">Explore the proof and paired experiments</a>.</p>
+    </section>
+
     <section id="doc-binding" aria-labelledby="doc-binding-title">
       <h2 id="doc-binding-title">Does each name keep its own value?</h2>
       <p>Imagine two settings, one on and one off. Swap their values. The answer for the first setting should change one way, and the answer for the second should change the other way. We asked both questions before and after the swap.</p>
