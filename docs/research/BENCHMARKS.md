@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a sign swap hurt more than a size swap?
+
+On the same opened news and PubMed panels, swapping the first-layer radial gradient sign across articles cost 3.27 and 5.55 millinats per token more than swapping size, respectively. All 18 paired starts agreed. The excess over a control turning through the sign swap angle was −0.09 and +0.03. The test for sign-specific damage beyond angular disruption failed. [Factorial results and geometry](learning-geometry/radial-replication/factor/README.md) · [Course](https://www.raulv.dev/KAM/results.html#gradient-angle)
+
 ### Does the radial gradient need to reach the right key?
 
 | Fresh panel | Dot PPL | Full radial | Matched rotation within article | Same position across articles |

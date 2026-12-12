@@ -1,0 +1,20 @@
+import numpy as np
+r=np.load('factor.npz')
+rng=np.random.default_rng(210245)
+for i,x in enumerate(r['x']):
+ print(['News','PubMed'][i])
+ print('full sign size both angleSign angleSize')
+ print('PPL',np.exp(x[:,:,-1].mean((0,-1))).round(4))
+ f,s,m,b,u,v=x[:,:,-1].transpose(1,0,2)
+ blocks=rng.integers(32,size=(20000,32));seeds=rng.integers(9,size=(20000,9))
+ for label,z in zip(['sign-size','sign','size','sign-angle','size-angle','difference'],[s-m,s-f,m-f,s-u,m-v,(s-m)-(u-v)]):
+  vs=z.mean(1);wins=(vs>0).sum()
+  lb=np.quantile(z.mean(0)[blocks].mean(1),.05/24)
+  ls=np.quantile(vs[seeds].mean(1),.05/24)
+  print(label,np.round(1000*np.array([z.mean(),lb,ls]),4),wins,'pass',wins>=8 and min(ls,lb)>0 and z.mean()>=.001)
+ print('interaction',1000*(b-s-m+f).mean())
+ print('loss excess mnat',((x-x[:,0:1]).mean((0,-1))*1000).round(3))
+ print('local cos mean, sign disagreement',r['route'][i].mean((0,2))[:,[2,5]].round(4))
+ print('gradient cosine',r['probe'][i].mean(0)[:,:,0].round(4))
+ print('Adam cosine',r['probe'][i].mean(0)[:,:,2].round(4))
+ print('final gradient and Adam norm ratios',r['probe'][i].mean(0)[:,-1,1::2].round(4))

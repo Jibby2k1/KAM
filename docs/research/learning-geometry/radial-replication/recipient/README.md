@@ -1,5 +1,7 @@
 # Which key receives the gradient?
 
+[Sign, magnitude and angle controls](../factor/README.md)
+
 **Radial attention beat dot in all 18 fresh paired starts. Reassigning the first layer's extra gradient hurt predictions in every start, even when each position received a push from the same position in another article.** In the matched rotations, the set of local push sizes is preserved up to numerical precision. The assignment carries useful information in these small models.
 
 ![Held loss and training trajectories by gradient intervention](route.png)

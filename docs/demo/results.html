@@ -142,6 +142,15 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="gradient-angle" aria-labelledby="gradient-angle-title">
+      <h2 id="gradient-angle-title">Does the direction of a push matter more than its size?</h2>
+      <p>Swapping the signs of the learning signals between articles hurt predictions more than swapping their sizes in every paired run. But sign swaps also turned the gradient farther. To test that explanation, we turned the gradient by the same angle at each control step using a different rule.</p>
+      <p>For example, the vector (3, 4) has length 5. A quarter turn gives (−4, 3). Mix 60% of the original and 80% of the rotated vector. The result (−1.4, 4.8) still has length 5 because the squared weights add to one and the two vectors are perpendicular.</p>
+      <figure><img loading="lazy" src="key-angle.png" alt="Prediction damage from sign swaps closely follows a rotation control. AdamW step directions become more similar by update 128.">
+      <figcaption>Compare the two red curves. The rotation produced almost the same average damage as a sign swap. Each control computes its angle at its own current weights. The models can drift apart as training proceeds.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/factor/README.md">See the six comparisons, optimizer checks and formal argument</a>.</p>
+    </section>
+
     <section id="gradient-recipient" aria-labelledby="recipient-title">
       <h2 id="recipient-title">Does it matter which key gets the gradient?</h2>
       <p>Imagine six keys. Each receives a push along its own axis. Green bars show the original signed sizes. Move the slider to send those same pushes to different keys in orange. This is a toy example.</p>
