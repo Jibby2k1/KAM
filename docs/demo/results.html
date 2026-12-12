@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="sequence" aria-labelledby="sequence-title">
+      <h2 id="sequence-title">Did the decoder look up the name?</h2>
+      <p>Now give the model the same records as a string of characters. Look at row 0001. Only the fourth switch is on. Ask about D and the answer should be 1. Both sequence models answered 0.</p>
+      <figure><a href="responses.png"><img loading="lazy" src="responses.png" alt="For every untied assignment the two sequence decoders follow the majority, including when the requested name points to a minority value."></a>
+      <figcaption>Each row holds the records fixed. Only the requested name changes across columns. Both models followed the majority on every untied example after independent-target training.</figcaption></figure>
+      <p>These decoders learned to answer most training questions. Neither solved all 16 assignments for any held question. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sequence">Check the training curves and the 68.75% majority calculation</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>

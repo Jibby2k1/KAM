@@ -13,6 +13,10 @@ On 512 fresh synthetic queries per start, keeping four patterns per question and
 
 On 512 synthetic queries per start, independently varying four bits raised all-pattern success from 50.78% to 92.99% for shared dot and from 56.49% to 94.20% for split. The 1.21-point split lead [0.49, 1.96] missed the five-point threshold. A fixed name matcher solved every query. Both readers used dot attention with supplied character and record boundaries. [32 paired starts, proof and controls](learning-geometry/radial-replication/polarity/README.md)
 
+### Character sequence transfer
+
+Both two-block causal decoders solved 0/512 held queries across all 16 assignments in every fit. After independent-target training, dot reached 68.71% individual accuracy and radial 69.62%, against 68.75% for a majority guess. Both always chose the majority on untied assignments. [Response heatmap and loss](learning-geometry/radial-replication/sequence/README.md)
+
 ### Binding named settings after a swap
 
 Across 44 documented functions in a controlled binary task, dot and radial both scored about 50% individually and solved 0/352 complete quartets in every fit. At the last checkpoint, even separate hindsight thresholds per name and quartet could rescue at most 6.29% for dot and 7.08% for radial. Exact name lookup solved every quartet. These prompts were constructed from function signatures. [Response geometry, controls and Lean proof](learning-geometry/radial-replication/doc-binding/README.md)
