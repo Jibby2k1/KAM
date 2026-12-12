@@ -1,0 +1,7 @@
+# Frozen panel order and exclusions
+
+Use URLS in order. XSum test document (distinct ID), BillSum train text (distinct digest), arXiv training shard 13 article (distinct digest), C4 validation shard 7 text (one per normalized hostname, excluding previous panel hosts). No summaries or labels. First 2048 eligible documents in stored order for each, resampling unit document for first three, host for C4. Exclude repeated full-document SHA256 digests from the previous domain and route screens. Exclude any 32-token window match in the first 151 tokens with a previously accepted document in these four panels, prior domain panels or the training and evaluation arrays in the domain screen. Do not compare windows within the same document. Use frozen stream vocabulary, require exact 151-token prefix match with full tokenization and 150 next-token targets. No caps based on model results. If a panel cannot fill, record before scoring. Use .05/16 lower tails across the four panels for the primary correction.
+
+Pre-score amendment. The first intake exhausted 18,949 BillSum rows before 2,048 eligible prefixes under the 32-token overlap rule. Keep all eligible bill openings in stored order, no relaxation and no replacement. Allow variable evaluation batch length on the last batch. Use actual denominator for that panel. Record its size and screen before any scoring.
+
+Final counts before scoring, 2048 XSum, 1522 BillSum, 2048 arXiv, 2048 C4. Evaluation batches concatenate rows without crossing document boundaries in context. Each row has 150 targets.

@@ -5,6 +5,17 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Fresh transfer and mixed-source training
+
+| Panel | PubMed radial PPL before → after prefix correction | Mixed dot PPL | Mixed radial PPL |
+|---|---:|---:|---:|
+| XSum | 2,618.01 → 882.51 | 202.95 | 200.35 |
+| BillSum | 62,977.86 → 445.54 | 231.77 | 242.58 |
+| arXiv | 182.39 → 183.12 | 195.06 | 193.04 |
+| C4 | 3,171.26 → 935.32 | 290.57 | 288.09 |
+
+The prefix correction passed on XSum, BillSum and C4 for both PubMed-trained architectures. Mixed training columns are uncorrected. Radial beat dot on XSum, arXiv and C4, while BillSum favored dot. Only mixed dot on BillSum cleared both single sources. Each fit saw 4,915,200 training targets. Evaluation used 2,048 documents per panel except 1,522 eligible BillSum openings. [Paired decisions and denominators](learning-geometry/radial-replication/online/README.md) · [Interactive comparison](https://www.raulv.dev/KAM/results.html#training-mix)
+
 ### Why did the PubMed models fail on C4?
 
 On the opened C4 panel, 11.03% of targets contained an ASCII capital. The sampled PubMed training targets contained none. A sequential mixture of the original group prediction and visible prefix counts reduced C4 perplexity from 3,144.85 to 937.41 for dot and 3,149.46 to 935.25 for radial. On arXiv the same radial correction cost 0.74 perplexity. The guarantee is at most one extra bit per article over the better of two predefined predictors. Both architectures benefit. [Analysis and Lean proof](learning-geometry/radial-replication/case/README.md) · [Course](https://www.raulv.dev/KAM/results.html#case-transfer)

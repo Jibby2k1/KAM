@@ -30,6 +30,7 @@
   <script src="amplitude-surrogate.js" defer></script>
   <script src="recipient.js" defer></script>
   <script src="prediction-gap.js" defer></script>
+  <script src="training-mix.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -141,6 +142,30 @@
       <figure><img loading="lazy" src="radial.png" alt="Loss savings for fixed radial attention on held-out news and PubMed, with layer edits at the final checkpoint.">
       <figcaption>Fixed radial attention lowered perplexity from 175.34 to 173.66 on news and from 74.45 to 73.96 on PubMed. These small models had the same 635,742 parameters.</figcaption></figure>
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
+    </section>
+
+    <section id="training-mix" aria-labelledby="trainmix-title">
+      <h2 id="trainmix-title">Change the training text or adjust the prediction?</h2>
+      <p>Each model trained on the same number of tokens. Compare three training diets on the same documents. Blue shows the original model. Green applies the prefix correction to that model without retraining.</p>
+      <label for="trainmix-panel">Test collection</label>
+      <select id="trainmix-panel"><option value="xsum">XSum</option><option value="bills">BillSum</option><option value="arxiv">arXiv</option><option value="c4" selected>C4</option></select>
+      <label for="trainmix-arm">Attention</label>
+      <select id="trainmix-arm"><option value="0">Dot</option><option value="1" selected>Radial</option></select>
+      <svg viewBox="0 0 570 278" role="img" aria-label="Original and corrected perplexity by training source" style="width:100%;max-width:700px;display:block">
+        <g fill="currentColor" font-size="16"><text x="8" y="23">Training text</text><text x="139" y="23">Perplexity · shorter bars are better</text></g>
+        <text fill="currentColor" x="8" y="72" font-size="16">News</text>
+        <rect x="139" y="42" height="22" id="trainmix-bar00" fill="#365f99"/><text x="565" y="58" id="trainmix-num00" fill="currentColor" text-anchor="end" font-size="15"></text>
+        <rect x="139" y="69" height="22" id="trainmix-bar01" fill="#008373"/><text x="565" y="85" id="trainmix-num01" fill="currentColor" text-anchor="end" font-size="15"></text>
+        <text fill="currentColor" x="8" y="150" font-size="16">PubMed</text>
+        <rect x="139" y="120" height="22" id="trainmix-bar10" fill="#365f99"/><text x="565" y="136" id="trainmix-num10" fill="currentColor" text-anchor="end" font-size="15"></text>
+        <rect x="139" y="147" height="22" id="trainmix-bar11" fill="#008373"/><text x="565" y="163" id="trainmix-num11" fill="currentColor" text-anchor="end" font-size="15"></text>
+        <text fill="currentColor" x="8" y="228" font-size="16">Half of each</text>
+        <rect x="139" y="198" height="22" id="trainmix-bar20" fill="#365f99"/><text x="565" y="214" id="trainmix-num20" fill="currentColor" text-anchor="end" font-size="15"></text>
+        <rect x="139" y="225" height="22" id="trainmix-bar21" fill="#008373"/><text x="565" y="241" id="trainmix-num21" fill="currentColor" text-anchor="end" font-size="15"></text>
+      </svg>
+      <p id="trainmix-explain" aria-live="polite"></p>
+      <p>Each panel rescales its bars. The better single source is identified after evaluation, so this comparison is descriptive. The correction sees only tokens already observed in the document.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/online/README.md">See the transfer tests, uncertainty and training controls</a>.</p>
     </section>
 
     <section id="case-transfer" aria-labelledby="case-transfer-title">

@@ -1,5 +1,7 @@
 # Capitalization, transfer and a one-bit safeguard
 
+[Direct transfer and mixed training](../online/README.md)
+
 **An output correction based on the visible prefix lowered PubMed-trained radial perplexity on C4 from 3,149.46 to 935.25.** The same correction lowered dot perplexity from 3,144.85 to 937.41. It uses no extra news counts, retraining or future tokens. This is a post hoc analysis of the [opened transfer panels](../domain/README.md). The result supports a shared output correction for this mismatch. It gives no special advantage to radial attention.
 
 ![Prediction with original probabilities, prefix counts and the mixture](guard.png)
