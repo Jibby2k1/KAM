@@ -275,6 +275,14 @@
       <p>Should we discard the signal after training? Across <strong>all</strong> positions that made predictions worse than the original baseline. The survival result is specific to the inactive subset. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-acquisition">Compare scores, accuracy and controls</a>.</p>
     </section>
 
+    <section id="piece-replication" aria-labelledby="piece-replication-title">
+      <h2 id="piece-replication-title">Is the timing itself useful?</h2>
+      <p>Imagine borrowing all the markers from a different article. The runs of consecutive marks remain intact. What changes is whether the marks belong to the words being read.</p>
+      <figure><a href="piece-replication.png"><img loading="lazy" src="piece-replication.png" alt="Both decoders save loss on new arXiv articles against the baseline and a whole-pattern shuffle. The XSum comparisons are less consistent."></a>
+      <figcaption>On 2,048 additional arXiv articles, both decoders beat both controls. About three quarters of the gain on inactive positions remained when earlier markers were removed. A second set of 2,048 XSum articles failed the common consistency test.</figcaption></figure>
+      <p>We reused the nine training starts. These results show transfer to new articles within one source. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-replication">Read the accuracy, perplexity and removal results</a>.</p>
+    </section>
+
     <section id="piece-risk" aria-labelledby="piece-risk-title">
       <h2 id="piece-risk-title">How can a bit help if we already know it?</h2>
       <p>Take two consecutive tokens. A spelling rule tells us whether to combine them. The rule adds no new facts once we know both tokens. But when we have only seen that pair a few times, it gives us a way to borrow counts from similar examples.</p>

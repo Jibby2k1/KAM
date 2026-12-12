@@ -1,0 +1,3 @@
+# Timing indicator replication · no scores during intake
+
+Use the original frozen XSum and arXiv articles at indices 7,168 and above. Take the first 2,048 passing rows on each in source order, XSum first. Apply the same reference bank, full-document SHA, XSum ID, 32-token exclusion and complete prefix-tokenization checks as xpiecehold-v1. Exclude that intake in addition to the online panels, training and previous screen. Independently check all 32-token runs with BLAKE2 and IDs with the older panels before freezing. Refuse partial panels. Never use outcomes to admit data. These are fresh articles within two previously studied sources, not independent domains. Keep article content and identifying receipts private.
