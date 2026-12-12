@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does space attachment matter at identical token counts?
+
+[Matched space experiment](learning-geometry/space-attachment/README.md) · [Four-source plot](https://www.raulv.dev/KAM/results.html#space-attachment)
+
+Reattaching spaces at fixed vocabulary and length reduced the training × inference interaction from 167.40 to 42.83 millibits per target byte. It raised prediction costs by 114.06 for dot and 118.31 for radial on previously examined data. The extra radial cost reversed in two of 12 paired comparisons. A bigram model also lost, leaving local predictability as a potential explanation.
+
 ### Which block learns to depend on radial attention?
 
 [Switching one block at a time](learning-geometry/block-reliance/README.md) · [Learning curves](https://www.raulv.dev/KAM/results.html#block-reliance)
