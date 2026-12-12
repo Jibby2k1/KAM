@@ -52,8 +52,12 @@ Read “in the …” and recall seeing both “in the morning” and “the gar
 * [What geometry survives a change of coordinates?](topology/RESULT.md) Neighbors and apparent loops changed while forecasts stayed fixed. [Weak fourth moments](axes/REPORT.md) also defeated an orientation correction in a controlled test.
 * [What did a revision reader learn?](revision/RESULT.md) Training the recurrent encoder with variable histories widened the direct reader's lead. [The timeliness test](timing/RESULT.md) remained unresolved.
 
+## What belongs to the reader?
+
+[Train through a vote](responsibility/README.md) and [exchange its evidence](binding/README.md). The lookup helps predictions, and most of the observed gain was available before retraining. The tests separate what a fixed rule supplies from what the decoder learns. [The same lookup on packed counts](countread/README.md) led the text comparisons on these panels. The [packed baseline](packed/README.md) and [revision history diagnostics](revisionhistory/README.md) show why a comparison with simple predictors matters.
+
 ## How far does this go?
 
-These experiments separate what a head can express, what training finds, and which changes survive a shift. The controlled results rely on explicit assumptions about the data. The text results concern small frozen decoders or restricted updates. They do not establish a general KAM advantage over matched dot attention in pretraining.
+These experiments separate what a head can express, what training finds, and which changes survive a shift. The controlled results rely on explicit assumptions about the data. The text results concern small trained or frozen decoders and restricted updates. They do not establish a general KAM advantage over matched dot attention in pretraining.
 
-Run `python3 -B verify.py` here with Python 3.10+ and NumPy to check the release hashes, Lean source and axiom records, numerical identities, and sampled points in the interactive lesson. The 137 checked statements across 14 Lean files cover mathematical specifications. Each file links to its compiler record in the [proof index](../FORMAL_VERIFICATION.md). The checks do not rerun the training jobs. The individual reports give denominators, controls and uncertainty.
+Run `python3 -B verify.py` here with Python 3.10+ and NumPy to check the release hashes, Lean source and axiom records, numerical identities, and sampled points in the interactive lesson. The 197 checked statements across 17 Lean files cover mathematical specifications. Each file links to its compiler record in the [proof index](../FORMAL_VERIFICATION.md). The checks do not rerun the training jobs. The individual reports give denominators, controls and uncertainty.

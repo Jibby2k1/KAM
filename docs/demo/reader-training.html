@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Why the decoder changes its mind · Kernel Adaptive Memory</title>
+<meta name="description" content="Explore how a fixed memory changes the optimum of a two-token prediction problem. Compare standalone and joint log loss, gradients and attainable forecasts.">
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#172b3b;--muted:#455974;--rule:#cddae3;--soft:#f2f6fa;--a:#31599f;--b:#9d431b;--mix:#06766b;--zone:#d9f2e9;--active:#e5edf9;--gold:#fac15a;font:16px/1.55 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#14191f;--ink:#eef4fc;--muted:#b8c6d8;--rule:#415062;--soft:#1a232d;--a:#99c3ff;--b:#ffac83;--mix:#73e5c9;--zone:#143e35;--active:#203855}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{max-width:68rem;margin:auto;padding:clamp(.9rem,3.8vw,2.5rem)}
+header,footer,.row,.key,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .95rem}
+header,footer,.row{justify-content:space-between}header,footer,details{padding-block:1rem}
+header{border-bottom:1px solid var(--rule)}footer,details{border-top:1px solid var(--rule);margin-top:1.1rem}
+a{color:var(--a);text-underline-offset:3px}
+h1,h2,h3{line-height:1.14;letter-spacing:-.025em;margin:1em 0 .5em}
+h1{font-size:clamp(2.05rem,4.7vw,3.2rem);margin:.15em 0 .3em}
+h2{font-size:clamp(1.45rem,3.2vw,1.98rem);margin-top:.2rem}
+h3{font-size:1.16rem;margin:.5rem 0}
+p{margin:.65em 0}.lead{font-size:1.15rem;color:var(--muted);max-width:55rem}
+.tag{color:var(--muted);font-size:.79rem;letter-spacing:.08em;font-weight:720;text-transform:uppercase;margin-top:1.7rem}
+.small,figcaption,.key,.note{color:var(--muted);font-size:.91rem}
+.lab{background:var(--soft);border:1px solid var(--rule);border-radius:.9rem;padding:clamp(.8rem,2.3vw,1.42rem);margin:1.45rem 0 1rem}
+.split{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.32fr);gap:1.35rem;align-items:start}
+.actions{gap:.5rem;margin:0 0 1.15rem}.actions button{flex:1 1 9rem}
+button{background:var(--paper);color:var(--a);border:1px solid currentColor;border-radius:.46rem;cursor:pointer;font:inherit;font-size:.94rem;font-weight:645;padding:.4rem .65rem;min-height:44px;line-height:1.25}
+button:hover{background:var(--active)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+summary{color:var(--a);font-weight:660;cursor:pointer}
+.figure,figure{margin:0;min-width:0}
+.key{margin:.2rem 0 .6rem;font-size:.84rem;font-weight:640}
+.key span{display:flex;align-items:center;gap:.4rem}
+.key i{display:inline-block;width:1.5rem;border-top:3px solid currentColor}
+.key .rust i{border-top-style:dashed}
+.key .green i{height:.87rem;border:1px solid var(--mix);background:var(--zone)}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{fill:var(--muted);font-size:12px;font-family:system-ui,sans-serif}
+svg .grid{fill:none;stroke:var(--rule);stroke-width:1}
+svg .axis{stroke:var(--muted);stroke-width:1}
+svg .curve{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.blue{color:var(--a)}.rust{color:var(--b)}.green{color:var(--mix)}
+button,output,.nums,svg,.math,td,th{font-variant-numeric:tabular-nums}
+label{font-weight:645}output{font-weight:720;font-size:1.05rem}
+input[type=range]{display:block;margin:0;min-height:40px;width:100%;accent-color:var(--mix);cursor:pointer}
+#mass,#vote{accent-color:var(--b)}#decoder{accent-color:var(--a)}
+.setting{margin-bottom:.48rem}
+.panel{background:var(--paper);border-radius:.6rem;padding:.65rem .9rem}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem;flex-wrap:wrap;margin:.22rem 0;font-size:.94rem}
+.metric b{font-size:1.14rem}
+.plot{padding:.65rem .85rem .6rem;background:var(--paper);border:1px solid var(--rule);border-radius:.62rem}
+figure .actions{margin:.3rem 0 .15rem}
+figcaption{line-height:1.4;margin-top:.52rem}
+.math{font-size:1.06rem;border-radius:.5rem;background:var(--soft);padding:.68rem .9rem;margin:.6rem 0;overflow-wrap:anywhere}
+.math div+div{margin-top:.3rem}
+.walk{padding:.08rem 0 .08rem 1rem;border-left:3px solid var(--mix);margin:1.2rem 0 1.5rem}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
+.scores section{padding:.6rem .95rem;background:var(--paper);border-radius:.5rem;border-top:.2rem solid}
+.scores section h3{margin:.2rem 0 .35rem}
+.scores section div{color:var(--ink)}
+.direction{font-weight:700;margin:.25rem 0 .15rem}
+.reading{font-size:1.02rem;margin:1rem 0 0}
+.rule{padding:1rem 0;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:.97rem}td,th{padding:.55rem .3rem;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}th{font-weight:635;line-height:1.3}
+.only{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}
+@media(max-width:840px){.split{grid-template-columns:1fr;gap:.95rem}.settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.35rem 1.15rem}.settings .panel{grid-column:1/-1}.lab{margin:1rem 0}.actions button{flex:1 1 7.5rem}.scores{gap:.6rem}.settings .setting:first-child{grid-column:1/-1}}
+@media(max-width:550px){.settings{display:block}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;margin-bottom:.9rem}.actions button{font-size:.86rem;padding:.35rem}.plot{padding:.54rem .53rem}.scores{grid-template-columns:1fr}.scores section{padding:.5rem .78rem}.math,.lead{font-size:1rem}.key{gap:.3rem .65rem}.key i{width:1rem}.small,figcaption,.note{font-size:.85rem}.tag{font-size:.74rem}table{font-size:.83rem}td,th{padding:.45rem .12rem}.metric{font-size:.9rem}.metric b{font-size:1.02rem}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Kernel Adaptive Memory</b><a href="results.html#reader-training">← Results in plain English</a></header>
+<div class="tag">Learning with memory &nbsp; / &nbsp; A two-token model</div>
+<h1>Why would a good decoder change its mind?</h1>
+<p class="lead">Two tokens, A and B, are equally likely. The decoder knows this. A fixed memory always votes for A and gets one third of the final say. To make the combined prediction accurate, the decoder has to lower its own vote for A from <b>½ to ¼</b>.</p>
+<noscript>This lab needs JavaScript. The worked example and derivation below can be read without it.</noscript>
+<section class="lab" id="lab" aria-label="Explore a fixed binary memory" hidden>
+<div class="actions" role="group" aria-label="Try a setting">
+<button id="reset">Exact example</button><button id="opposed">Opposite steps</button>
+<button id="boundary">Out of reach</button><button id="absent">No memory</button>
+</div>
+<div class="split">
+<div class="settings">
+<div class="setting"><div class="row"><label for="truth">True chance of A · t</label><output id="tval" for="truth"></output></div>
+<input type="range" min="1" max="99" value="50" id="truth">
+</div>
+<div class="setting"><div class="row"><label for="mass">Memory share · a</label><output id="aval" for="mass"></output></div>
+<input type="range" min="0" max="297" value="100" id="mass">
+</div>
+<div class="setting"><div class="row"><label for="vote">Memory vote for A · c</label><output id="cval" for="vote"></output></div>
+<input type="range" min="0" max="100" value="100" id="vote">
+</div>
+<section class="panel nums" aria-label="Forecast composition">
+<h3>Who supplies the vote for A?</h3>
+<svg id="contributions" viewBox="0 0 300 32" role="img" aria-label="Shares of the final vote for A">
+<rect x="0" y="4" width="300" height="23" fill="var(--soft)"/>
+<rect id="decbar" x="0" y="4" width="100" height="23" fill="var(--a)"/>
+<rect id="membar" x="100" y="4" width="100" height="23" fill="var(--b)"/>
+<path id="target" d="M150 0V31" stroke="var(--ink)" stroke-width="2.6"/>
+</svg>
+<div class="metric blue"><span>Decoder · (1 − a)p</span><b id="decshare"></b></div>
+<div class="metric rust"><span>Memory · ac</span><b id="memshare"></b></div>
+<div class="metric"><span>Combined · q</span><b id="combined"></b></div>
+<p class="small">The vertical mark is truth. The unfilled part is the chance of B.</p>
+</section>
+</div>
+<figure>
+<div class="plot">
+<div class="row"><b>Expected loss</b><span class="small">nats per token ↓</span></div>
+<div class="key"><span class="blue"><i></i>Alone</span><span class="rust"><i></i>Combined</span><span class="green"><i></i>Opposing steps</span></div>
+<svg id="curves" role="img" aria-labelledby="curveTitle curveDesc">
+<title id="curveTitle">Standalone and combined log loss as the decoder vote changes</title>
+<desc id="curveDesc"></desc>
+<defs><clipPath id="bounds"><rect id="clipbox"/></clipPath></defs>
+<g id="drawing"></g>
+</svg>
+<div class="row"><label for="decoder">Decoder vote for A · p</label><output id="pval" for="decoder"></output></div>
+<input type="range" min="0" max="1" step="any" value=".5" id="decoder">
+<div class="actions"><button id="plain">Best alone</button><button class="rust" id="joint">Best combined</button></div>
+</div>
+<figcaption>Move the decoder vote. Rings mark the two minima. The vertical line follows your choice. The graph zooms in on low losses and clips the upper tails.</figcaption>
+</figure>
+</div>
+<div class="scores nums">
+<section class="blue"><h3>Decoder alone</h3>
+<div class="metric"><span>Best decoder vote</span><b id="bestPlain"></b></div>
+<div class="metric"><span>Current loss</span><b id="plainLoss"></b></div>
+<div class="metric"><span>Gradient in p</span><b id="plainGrad"></b></div>
+<p id="plainDir" class="direction"></p></section>
+<section class="rust"><h3>With memory</h3>
+<div class="metric"><span>Best decoder vote</span><b id="bestJoint"></b></div>
+<div class="metric"><span>Current loss</span><b id="jointLoss"></b></div>
+<div class="metric"><span>Gradient in p</span><b id="jointGrad"></b></div>
+<p id="jointDir" class="direction"></p></section>
+</div>
+<p id="explain" class="reading" role="status"></p>
+<p class="small" id="reach"></p>
+</section>
+<div class="tag">01 &nbsp; / &nbsp; Solve the example</div>
+<h2>One forecast has to compensate for the other</h2>
+<p>The decoder gives A probability <i>p</i>. Memory gives it <i>c</i>. A fixed share <i>a</i> goes to memory. The combined probability is a weighted average.</p>
+<div class="math">q = (1 − a)p + ac</div>
+<p>Set <i>p</i> to the true probability ½ and give the one-sided memory one third of the weight. Now <i>q</i> = ⅔ × ½ + ⅓ × 1 = ⅔. To get back to ½, solve ⅔ × <i>p</i> + ⅓ = ½. This gives <b>p = ¼</b>.</p>
+<table>
+<caption class="only">Expected log loss in nats above the best possible forecast, with a fair target and one-sided memory</caption>
+<thead><tr><th>Decoder vote</th><th>Final vote</th><th>Alone<br>excess</th><th>Combined<br>excess</th></tr></thead>
+<tbody><tr><td>½</td><td>⅔</td><td>0</td><td>0.05889</td></tr><tr><td>¼</td><td>½</td><td>0.14384</td><td>0</td></tr></tbody>
+</table>
+<p class="small">The table subtracts the best possible loss, log 2 ≈ 0.69315 nats. The graph above shows total loss. At the two optima the best achievable total loss is the same.</p>
+<div class="tag">02 &nbsp; / &nbsp; Find the minimum</div>
+<h2>What if the memory vote is too strong?</h2>
+<p>For a forecast <i>s</i> and a true probability <i>t</i>, average the cost of seeing A and the cost of seeing B. We use natural logarithms.</p>
+<div class="math">L(t, s) = −t log s − (1 − t) log(1 − s)</div>
+<p>The slope in <i>s</i> is (s − t) / [s(1 − s)]. Below the truth, increasing the forecast lowers loss. Above the truth, decreasing it helps. The best available forecast is therefore the one closest to the truth on the available interval.</p>
+<p>When <i>p</i> runs from 0 to 1, <i>q</i> can only run from <i>ac</i> to <i>ac + 1 − a</i>. Solving for the decoder vote and clipping it to the probability range gives the optimum.</p>
+<div class="math">p* = clip((t − ac) / (1 − a), 0, 1)</div>
+<p>Try <b>Out of reach</b>. Even a decoder vote of zero leaves A with 60%, above the 20% truth. A finite sigmoid can approach that boundary as its logit decreases.</p>
+<div class="tag">03 &nbsp; / &nbsp; Follow the gradient</div>
+<h2>Memory changes how much each example teaches</h2>
+<p>Suppose the observed token is A. The decoder’s contribution to the final probability of A is (1 − a)p. Dividing this by the total probability gives the fraction of credit assigned to the decoder, called its <b>responsibility</b>.</p>
+<div class="math"><div>r<sub>A</sub> = (1 − a)p / q</div><div>r<sub>B</sub> = (1 − a)(1 − p) / (1 − q)</div></div>
+<div class="walk" id="shares" hidden><b>At the current settings</b><p class="nums">For A, the decoder gets <b id="creditA"></b> of the credit. For B, it gets <b id="creditB"></b>.</p><p id="creditNote" class="small"></p></div>
+<p>For any decoder parameter θ, hold the memory and its share fixed. The chain rule then gives the same fraction of the usual decoder gradient for that observation.</p>
+<div class="math">d(−log q) / dθ = r<sub>A</sub> · d(−log p) / dθ</div>
+<p>If memory assigns zero probability to the observed token, the decoder gets the whole gradient. If memory contributes positively, the decoder gets a smaller fraction. This identity assumes positive decoder and combined probabilities. When implementing it as a loss weight, hold the responsibility fixed during differentiation.</p>
+<p>In our example at <i>p</i> = ½, seeing A gives the decoder half credit and seeing B gives it full credit. The usual logit gradients are −½ for A and +½ for B. With equal outcome probabilities the weighted average becomes ½ × (½ × (−½)) + ½ × ½ = <b>+⅛</b>. Gradient descent lowers the logit. The lab displays the slope in probability units, +½ here. Multiplying by p(1 − p) converts it to the logit gradient.</p>
+<details><summary>Why the objectives can point in opposite directions</summary>
+<p>The two gradients in the lab follow directly from the loss formula.</p>
+<div class="math"><div>Alone &nbsp; (p − t) / [p(1 − p)]</div><div>Combined &nbsp; (1 − a)(q − t) / [q(1 − q)]</div></div>
+<p>When the decoder vote lies strictly between <i>t</i> and <i>p*</i>, the signs differ. At the boundaries a zero or one forecast incurs infinite loss if the other outcome can occur. An infinite slope in the display denotes the limit from inside the interval. If the constrained optimum lies at a boundary, the slope can still point beyond it.</p>
+<p>The lab keeps the true chance between 1% and 99%, and memory’s share below 100%. With a 100% memory share, the final prediction would ignore the decoder entirely.</p>
+</details>
+<div class="walk"><b>What this example establishes</b><p>A decoder can become less accurate alone while the combined forecast improves. This is a calculation for a binary model with fixed memory at one prefix. It gives no evidence about whether a particular training run learned that behavior.</p></div>
+<footer><b>Kernel Adaptive Memory</b><a href="results.html#reader-training">← Results in plain English</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const put=(id,v)=>{el(id).textContent=v};
+const pct=x=>{
+  if(x>0&&x<.0001)return '<0.01%';
+  if(x<1&&x>.9999)return '>99.99%';
+  const scale=100*x,err=Math.abs(scale-Math.round(scale*100)/100);
+  return Number(scale.toFixed(err>1e-10&&Math.abs(scale-Math.round(scale))<.005?4:2))+'%';
+};
+const clamp=x=>Math.min(1,Math.max(0,x));
+const eps=1e-12;
+function value(x){
+  if(!Number.isFinite(x))return x<0?'−∞':'∞';
+  if(Math.abs(x)<eps)return '0';
+  const m=Math.abs(x);
+  return (x<0?'−':'')+(m<.00005||m>9999?m.toExponential(2):m.toFixed(4));
+}
+const slope=x=>(x>eps?'+':'')+value(x);
+function loss(t,s){
+  return s<=0||s>=1?Infinity:-t*Math.log(s)-(1-t)*Math.log1p(-s);
+}
+function model(t,a,c,p){
+  const lower=a*c,upper=1-a*(1-c);
+  const vote=x=>x===0?lower:x===1?upper:lower+(1-a)*x;
+  const q=vote(p),raw=(t-lower)/(1-a);
+  const opt=Math.abs(raw)<eps?0:Math.abs(raw-1)<eps?1:Math.abs(t-raw)<eps?t:clamp(raw);
+  const first=Math.min(t,opt),last=Math.max(t,opt);
+  const grad=s=>Math.abs(s-t)<eps?0:(s-t)/(s*(1-s));
+  return {t,a,c,p,lower,upper,vote,q,opt,best:vote(opt),first,last,
+    l0:loss(t,p),l1:loss(t,q),g0:grad(p),g1:(1-a)*grad(q),
+    rA:q===0?null:clamp((1-a)*p/q),rB:q===1?null:clamp((1-a)*(1-p)/(1-q))};
+}
+const direction=(p,best)=>{
+  if(Math.abs(p-best)<eps)return best===0||best===1?'Best feasible vote':'At the minimum';
+  return p>best?'← Lower the vote':'Raise the vote →';
+};
+function chart(m){
+  const {t,a,c,p,vote,opt,first,last}=m;
+  const w=Math.max(230,Math.floor(el('curves').getBoundingClientRect().width));
+  const h=w<345?207:244,L=41,R=w-13,T=13,B=h-29;
+  const entropy=loss(t,t),span=Math.max(.31,1.18*(loss(t,vote(t))-entropy));
+  const low=Math.max(0,entropy-.09*span),high=entropy+span;
+  const X=x=>L+x*(R-L),Y=l=>B-(B-T)*(l-low)/(high-low);
+  el('curves').setAttribute('viewBox','0 0 '+w+' '+h);
+  const clip=el('clipbox');
+  for(const [k,v] of Object.entries({x:L,y:T,width:R-L,height:B-T}))clip.setAttribute(k,v);
+  let drawing='<rect x="'+X(first)+'" y="'+T+'" width="'+(X(last)-X(first))+'" height="'+(B-T)+'" fill="var(--zone)"/>';
+  for(let i=0;i<=4;i++){
+    const y=T+i*(B-T)/4,x=X(i/4);
+    drawing+='<path class="grid" d="M'+L+' '+y+'H'+R+' M'+x+' '+T+'V'+B+'"/>';
+    drawing+='<text text-anchor="end" x="'+(L-6)+'" y="'+(y+4)+'">'+(high-i*(high-low)/4).toFixed(2)+'</text>';
+    drawing+='<text text-anchor="middle" x="'+x+'" y="'+(B+19)+'">'+[0,.25,.5,.75,1][i]+'</text>';
+  }
+  drawing+='<path class="axis" fill="none" d="M'+L+' '+T+'V'+B+'H'+R+'"/>';
+  const xs=[p,t,opt,...Array.from({length:601},(_,i)=>i/600)].sort((a,b)=>a-b);
+  function path(f){
+    return xs.map((x,i)=>{
+      const y=Y(loss(t,f(x)));
+      return (i?'L':'M')+X(x).toFixed(2)+' '+Math.max(T-1000,y).toFixed(2);
+    }).join('');
+  }
+  const blue='var(--a)',red='var(--b)';
+  drawing+='<g clip-path="url(#bounds)"><path class="curve" stroke="'+blue+'" d="'+path(x=>x)+'"/>';
+  drawing+='<path class="curve" stroke="'+red+'" stroke-dasharray="7 5" d="'+path(vote)+'"/></g>';
+  drawing+='<path d="M'+X(p)+' '+T+'V'+B+'" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/>';
+  function ring(x,y,col,r){
+    return '<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+r+'" stroke="'+col+'" fill="var(--paper)" stroke-width="2.4"/>';
+  }
+  drawing+=ring(t,entropy,blue,6.6)+ring(opt,loss(t,m.best),red,Math.abs(opt-t)<.02?4.2:6.6);
+  function mark(y,col,r){
+    return y>high?'<path fill="'+col+'" d="M'+X(p)+' '+(T-3)+'l-'+r+' '+(r*1.7)+'h'+(2*r)+'Z"/>':
+      '<circle cx="'+X(p)+'" cy="'+Y(y)+'" r="'+r+'" stroke="var(--paper)" stroke-width="1" fill="'+col+'"/>';
+  }
+  drawing+=mark(m.l0,blue,4.5)+mark(m.l1,red,Math.abs(Y(m.l0)-Y(m.l1))<7||(m.l0>high&&m.l1>high)?2.8:4.5);
+  el('drawing').innerHTML=drawing;
+  put('curveDesc','Decoder optimum '+pct(t)+' alone and '+pct(opt)+' with memory. At '+pct(p)+', loss is '+value(m.l0)+' alone and '+value(m.l1)+' with memory. '+el('explain').textContent);
+}
+function read(){
+  return model(+el('truth').value/100,+el('mass').value/300,+el('vote').value/100,+el('decoder').value);
+}
+function update(){
+  const m=read();
+  const {t,a,c,p,opt,q,first,last,lower,upper,rA,rB}=m;
+  for(const [name,x,id] of [['truth',t,'tval'],['mass',a,'aval'],['vote',c,'cval'],['decoder',p,'pval']]){
+    const label=id==='aval'&&Math.abs(x-1/3)<eps?'⅓ (33.33%)':pct(x);
+    put(id,label);
+    el(name).setAttribute('aria-valuetext',label);
+  }
+  const dec=(1-a)*p;
+  for(const [id,n] of Object.entries({decshare:dec,memshare:lower,combined:q,bestPlain:t,bestJoint:opt}))put(id,pct(n));
+  el('decbar').setAttribute('width',300*dec);
+  el('membar').setAttribute('x',300*dec);
+  el('membar').setAttribute('width',300*lower);
+  el('target').setAttribute('d','M'+(300*t)+' 0V31');
+  el('contributions').setAttribute('aria-label','Decoder contributes '+pct(dec)+', memory contributes '+pct(lower)+', true chance '+pct(t)+'.');
+  put('plainLoss',value(m.l0));put('jointLoss',value(m.l1));
+  put('plainGrad',slope(m.g0));put('jointGrad',slope(m.g1));
+  put('plainDir',direction(p,t));put('jointDir',direction(p,opt));
+  const aligned=last-first<eps, conflict=p>first+eps&&p<last-eps;
+  let msg;
+  if(aligned)msg=a===0?'With no memory, both objectives give identical losses and gradients.':
+      'Memory votes for the true probability. Both objectives have the same best decoder vote.';
+  else{
+    msg='At interior decoder votes, the gradients disagree strictly between '+pct(first)+' and '+pct(last)+'. ';
+    msg+=conflict?'Your vote is inside that interval.':Math.abs(p-t)<eps?'You are at the standalone minimum.':
+         Math.abs(p-opt)<eps?'You are at the combined minimum.':'Both objectives currently favor the same direction.';
+  }
+  put('explain',msg);
+  put('reach','Reachable combined forecasts run from '+pct(lower)+' to '+pct(upper)+'. '+
+    (Math.abs(m.best-t)<eps?'The best combined forecast matches the truth.':
+      'The truth is outside that interval. The closest forecast is '+pct(m.best)+', with the decoder at '+pct(opt)+'.')+
+    ((p===0||p===1)?' Infinite values show a loss or a slope limit at the boundary.':''));
+  put('creditA',rA===null?'no defined share':pct(rA));
+  put('creditB',rB===null?'no defined share':pct(rB));
+  put('creditNote',rA===null||rB===null?'The combined forecast rules out one possible outcome. Its posterior share is undefined.':
+    a===0?'All the probability of both outcomes comes from the decoder.':
+    c===1||c===0?'Only the decoder can predict '+(c===1?'B':'A')+'.':
+    'For each token the rest of the probability comes from memory.');
+  chart(m);
+}
+function choose(p){el('decoder').value=String(p);update()}
+function preset(t,a,c,p){
+  el('truth').value=String(t);el('mass').value=String(a);el('vote').value=String(c);choose(p);
+}
+el('reset').onclick=()=>preset(50,100,100,.5);
+el('opposed').onclick=()=>preset(50,100,100,1/3);
+el('boundary').onclick=()=>preset(20,180,100,.2);
+el('absent').onclick=()=>preset(50,0,100,.5);
+el('plain').onclick=()=>choose(read().t);
+el('joint').onclick=()=>choose(read().opt);
+for(const slider of document.querySelectorAll('input'))slider.addEventListener('input',update);
+el('decoder').addEventListener('keydown',event=>{
+  const p=+el('decoder').value;
+  const keys={Home:0,End:1,ArrowLeft:p-.01,ArrowDown:p-.01,ArrowRight:p+.01,ArrowUp:p+.01};
+  if(Object.hasOwn(keys,event.key)){
+    event.preventDefault();
+    choose(clamp(Math.round(keys[event.key]*1e8)/1e8));
+  }
+});
+el('lab').hidden=false;el('shares').hidden=false;
+update();
+if('ResizeObserver' in window){
+  let last=0;
+  new ResizeObserver(entries=>{
+    const width=Math.floor(entries[0].contentRect.width);
+    if(width!==last){last=width;chart(read())}
+  }).observe(document.querySelector('.plot'));
+}else window.addEventListener('resize',()=>chart(read()));
+</script>
+</body>
+</html>

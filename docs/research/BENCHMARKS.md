@@ -5,6 +5,37 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Where did the next-token gain come from?
+
+[Training curves and controls](learning-geometry/responsibility/README.md) · [Four edits](learning-geometry/binding/README.md) · [Storage comparison](learning-geometry/packed/README.md) · [Interactive derivation](https://www.raulv.dev/KAM/reader-training.html)
+
+One shared pass over 2,097,152 labels. The 631,038-parameter decoder saw at most 128 tokens. Each opened panel scores the last 64 labels per window. Lower perplexity is better. JOSS here has a different context and denominator from the earlier publisher transfer.
+
+| Training and readout | Web · 98,304 tokens · 384 hosts | JOSS · 164,288 tokens · 227 papers |
+|---|---:|---:|
+| Ordinary dot, bare | 43.420 | 53.531 |
+| Ordinary dot, add fixed composite lookup | 35.962 | 42.199 |
+| Train dot with one-token lookup, test with composite | 35.737 | 41.865 |
+| Train and test dot with composite | 35.736 | 41.863 |
+| Train and test norm-restored SiLU with composite | 35.854 | 42.045 |
+| Smoothed counts with five preceding tokens, fixed depth | 26.486 | 35.697 |
+| Exact packed counts with two preceding tokens, depth informed by prior sweep | 20.404 | 26.075 |
+| Same counts plus a one-token lookup | 18.412 | 22.202 |
+| Same counts plus a rotated long vote | 18.607 | 22.448 |
+| Same counts plus the fixed composite lookup | **18.132** | **21.858** |
+
+**Training through memory helped on misses.** On Web, adding the lookup to ordinary dot saved 188.457 millinats per target. Holding that lookup fixed, training with it saved a further 6.316 [4.243, 8.937]. Misses contributed +8.575 and hits −2.259. The last comparison against one-token training was just +0.034 [−0.077, 0.124]. No training variant or incremental SiLU effect passed every registered gate. Intervals use 24,000 crossed whole-host and seed resamples with 18-comparison adjustment. Eight paired seeds plus a technical repeat.
+
+**The external rule passed without learning.** Every tested bare decoder solved zero complete four-edit sets. Jointly trained dot with the lookup passed 88.83% on 811 Web prefixes and 92.11% on 1,626 JOSS prefixes across seeds. With the same lookup the untrained model passed 100%. For nonspace anchors the trained figures were 41.15% and 47.87%. These constructed rankings test a specified rule. On the original text, moving the long-match vote to the foil worsened loss by 148.22 and 154.60 millinats per selected token, descriptively. [Actual labels, denominators and limitations](learning-geometry/binding/README.md)
+
+**A strong simple control.** Exact two-token counts needed 2,214,231 of the 2,524,152 bytes allowed for FP32 weights. Their advantage over joint dot was 0.5604 [0.5303, 0.5897] and 0.4734 [0.4450, 0.5016] nats per token, adjusted across four comparisons. The prior sweep informed the history depth. Reconstructed count arrays took 8,673,136 bytes. These results concern persistent storage on opened data.
+
+**The lookup still helps the stronger predictor.** With the packed counts frozen, the [same composite vote](learning-geometry/countread/README.md) saved 118.1 [100.3, 137.4] millinats per Web token and 176.4 [158.0, 196.1] on JOSS. It beat the one-token vote by 15.3 [12.4, 18.5] and 15.6 [13.3, 18.0]. It also beat a rotated long vote. These comparisons use 48,000 paired group resamples, with no artificial seed replication. The benefit survives a stronger base model on these panels. No learned query was needed.
+
+### What did the revision reader remember?
+
+On 1,810 ordinary pairs across 28 quarters, the direct GRU beat the signed gate by 0.03810 [0.00597, 0.07491] nats per pair. Both lost to a 50/50 forecast. On 684 shocks outside three influential dates, the direction of historical revised errors helped by 0.00948 [0.00085, 0.01866]. On the 590 unmatched shocks the estimate was 0.00766 [−0.00035, 0.01678]. Timely trust and broad transfer remain unresolved. These exploratory comparisons reuse an opened panel. Individual publication times are unverified. [Seven diagnostics and 39 checked estimates](learning-geometry/revisionhistory/README.md)
+
 ### What transferred to new data?
 
 **Two different ways to use an earlier passage improved prediction.** Each comparison used three frozen step-8,832 decoders and kept its earlier settings. One changed which continuations the reader returned. The other changed how much the decoder trusted memory. Each used a different evaluation sample.

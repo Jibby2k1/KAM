@@ -1,0 +1,27 @@
+# Does the decoder itself bind the cue to its continuation?
+
+Frozen before producing or inspecting model scores for this intervention. Parent language-model endpoints are open. On Web the dot model trained with a composite lookup saved 6.316 millinats per target over ordinary training at the same composite readout. The advantage over training with one-token continuations at the same readout was 0.034. The preregistered promotion rule failed. This follow-up asks whether the bare model actually follows a two-symbol match. It does not reuse next-token labels for selection or probe accuracy.
+
+## Scope and replay
+
+Use every selected row in SELECTION.md, every edit in the given order, fixed positions and prefix-only votes. The primary panel has 811 Web rows from 362 hosts, the descriptive shift 1,626 JOSS rows from 227 papers. The repeated symbol A is space on 657 and 1,380 rows respectively. Declare that limitation up front and show the nonspace and both recency slices. Results are conditional on these synthetic edits of previously examined text. The inserted symbols may change grammar or other cues. These are tokenizer symbols, often bytes. The desired answer is defined by a rule, not a human annotation.
+
+Reproduce eight paired seeds and one technical repeat of 8301 as in the parent. Require parameter, Adam state and input order digests to match each parent checkpoint at 0, 32, 128, 256, 512 for each query (dot, norm-restored SiLU) and training condition (ordinary N, one-token C, composite J). No new parameters, fitting decisions or early stopping. Reuse the parent decoder, optimization and training tape. No floor or rotated arm here. C controls for the presence of an auxiliary reader and matching mass schedule. The difference J minus C tests adding specific long continuations to that training pathway. The same reader can improve an output mechanically even if the network has learned none of the association.
+
+## Measurements
+
+At t take z = log p(V) − log p(W), equivalent to logit V minus logit W. D=(z0−z1−z2+z3)/4 is the cue × value interaction. H=(z0−z1−z4+z5)/4 is the corresponding nearby sham. Define E=D−H. Record D, H, E and fraction of complete correct quartets (strict + − − + on the first four views, ties fail), the single-view mean and each view's separate accuracy. A fixed preference between V and W or an additive main effect has zero mixed difference. A positive mean interaction need not ever reverse a prediction.
+
+Primary endpoints use the bare decoder. As descriptive controls also form qC=.70p+.30C and qM=.70p+.15C+.15L. Compute empirical C from all earlier A slots. L assigns one unit to the verified continuation of the unique two-symbol match. Preserve repeated values and evaluate each token probability under the full softmax. No renormalization of the two candidates before mixing. Compare M with C on D and E for the identical state. Verify strict increases per quartet. This is a mathematical check on the reader and cannot be used as evidence for an internal circuit.
+
+## Decisions and uncertainty
+
+Twelve primary comparisons are the training change (step 512 minus 0) in D and E for each of six bare decoders. For two more compare that E change under J versus C, one per query. For the last two compare the E change under SiLU versus dot separately for N and J. Each of the 16 tests uses the same 24,000 paired crossed draws of seeds and whole represented groups. Use NumPy default_rng(83201) Web or 83202 JOSS, seeds first [24000,8], then sorted observed group indices [24000,G] with replacement, dtype int64. Each sampled row has equal weight in a draw, dividing by the actual sampled denominator. Report means, seed estimates, nominal percentile intervals and linear quantiles at 0.025/16 and 1−0.025/16. These are approximate family-adjusted intervals.
+
+A positive comparison requires a lower adjusted bound above 0.01 natural log odds (roughly a 1% odds increase for the coefficient) and at least 7 of 8 seeds positive. A negative comparison uses the symmetric rule. Otherwise unresolved. Require both D and E changes to pass, and positive final E point estimates in both recency strata and on nonspace rows for an internal response. Call a J over C or SiLU over dot increment only if the candidate has an internal response and its incremental contrast passes. To claim practical rule following additionally require at least 5% complete correct bare quartets at the endpoint and a rise of at least 2 percentage points over initialization. These are design thresholds. The small slices and JOSS are descriptive. No procedure establishes absence on a failed test.
+
+Verify the fixture on hand-constructed logits and enforce exact replay and independent repeat equality before reduction. If the internal response fails, stop before localizing heads. A follow-up should first make positive controls learnable and distinguish supervision from representation. Keep all token data and per-row records private.
+
+### Additional design check before model scoring
+
+The independent slot census found that predecessor and sham edits can also exchange other A-slot continuations while keeping their histogram fixed. The cue does this in 79 Web and 115 JOSS rows, the sham in 322 and 603, all with a space anchor. Also report the descriptive slice where neither edit touches any other A-slot continuation. Do not reinterpret the nearby sham as a perfectly matched edit distribution.

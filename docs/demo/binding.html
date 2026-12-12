@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Who learned the lookup? · Kernel Adaptive Memory</title>
+<meta name="description" content="A six-view example shows why a correct cue and value match can come from an external reader alone. Explore edited tokens, exact forecasts and interaction scores.">
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#172b3b;--muted:#455974;--rule:#cddae3;--soft:#f2f6fa;--a:#31599f;--b:#9d431b;--mix:#06766b;--zone:#d9f2e9;--active:#e5edf9;--gold:#fac15a;font:16px/1.55 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#14191f;--ink:#eef4fc;--muted:#b8c6d8;--rule:#415062;--soft:#1a232d;--a:#99c3ff;--b:#ffac83;--mix:#73e5c9;--zone:#143e35;--active:#203855}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{max-width:68rem;margin:auto;padding:clamp(.9rem,3.8vw,2.5rem)}
+header,footer,.row,.key,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .95rem}
+header,footer,.row{justify-content:space-between}header,footer,details{padding-block:1rem}
+header{border-bottom:1px solid var(--rule)}footer,details{border-top:1px solid var(--rule);margin-top:1.1rem}
+a{color:var(--a);text-underline-offset:3px}
+h1,h2,h3{line-height:1.14;letter-spacing:-.025em;margin:1em 0 .5em}
+h1{font-size:clamp(2.05rem,4.7vw,3.2rem);margin:.15em 0 .3em}
+h2{font-size:clamp(1.45rem,3.2vw,1.98rem);margin-top:.2rem}
+h3{font-size:1.16rem;margin:.5rem 0}
+p{margin:.65em 0}.lead{font-size:1.15rem;color:var(--muted);max-width:55rem}
+.tag{color:var(--muted);font-size:.79rem;letter-spacing:.08em;font-weight:720;text-transform:uppercase;margin-top:1.7rem}
+.small,figcaption,.key,.note{color:var(--muted);font-size:.91rem}
+.lab{background:var(--soft);border:1px solid var(--rule);border-radius:.9rem;padding:clamp(.8rem,2.3vw,1.42rem);margin:1.45rem 0 1rem}
+.split{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.32fr);gap:1.35rem;align-items:start}
+.actions{gap:.5rem;margin:0 0 1.15rem}.actions button{flex:1 1 9rem}
+button{background:var(--paper);color:var(--a);border:1px solid currentColor;border-radius:.46rem;cursor:pointer;font:inherit;font-size:.94rem;font-weight:645;padding:.4rem .65rem;min-height:44px;line-height:1.25}
+button:hover{background:var(--active)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+summary{color:var(--a);font-weight:660;cursor:pointer}
+.blue{color:var(--a)}.rust{color:var(--b)}.green{color:var(--mix)}
+button,output,.nums,svg,.math,td,th{font-variant-numeric:tabular-nums}
+label{font-weight:645}output{font-weight:720;font-size:1.05rem}
+input[type=range]{display:block;margin:0;min-height:40px;width:100%;accent-color:var(--mix);cursor:pointer}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem;flex-wrap:wrap;margin:.22rem 0;font-size:.94rem}
+.metric b{font-size:1.14rem}
+.math{font-size:1.06rem;border-radius:.5rem;background:var(--soft);padding:.68rem .9rem;margin:.6rem 0;overflow-wrap:anywhere}
+.math div+div{margin-top:.3rem}
+.walk{padding:.08rem 0 .08rem 1rem;border-left:3px solid var(--mix);margin:1.2rem 0 1.5rem}
+.subhead{margin:.05rem 0 .45rem}
+.actions button{flex-basis:7rem}
+button[aria-pressed=true]{border-color:var(--a);background:var(--a);color:var(--paper)}
+button[aria-pressed=true]:hover{filter:brightness(.92)}
+.split{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:1rem;align-items:stretch}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:.68rem;padding:.95rem;min-width:0}
+.frame{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.32rem;margin:.48rem 0}
+.frame span{display:grid;place-items:center;min-height:2.38rem;color:var(--muted);border:1px solid var(--rule);border-radius:.4rem;font:650 1.1rem/1 system-ui,sans-serif;background:var(--soft)}
+.frame .pair{background:var(--zone);color:var(--mix);border-color:var(--mix)}
+.frame .v,.bar .v{background:var(--a);color:var(--paper);border-color:var(--a)}
+.frame .w,.bar .w{background:var(--b);color:var(--paper);border-color:var(--b)}
+.frame .chosen{outline:2px solid var(--ink);outline-offset:2px}
+.frame .query{border-style:dashed;background:var(--paper);color:var(--ink)}
+.frame span[aria-hidden]{background:none;border-color:transparent}
+.rule{margin:.8rem 0 .55rem;padding:.65rem 0 0;border-top:1px solid var(--rule)}
+.rule b{font-weight:740}
+.bar{display:flex;overflow:hidden;border-radius:.32rem;background:var(--rule);height:1rem;margin:.5rem 0}
+.bar span{height:100%}
+.hint{font-size:.9rem;color:var(--muted);margin:.3rem 0 .7rem;line-height:1.4}
+.under{font-size:.92rem;margin:.7rem 0 0}
+table{width:100%;border-collapse:collapse;line-height:1.25}
+td,th{padding:.24rem .22rem;border-bottom:1px solid var(--rule);text-align:right;font-size:.95rem}
+th:first-child{padding-left:0;text-align:left}
+td:last-child,th:last-child{padding-right:0}
+th{font-weight:650}
+thead th{font-size:.82rem;color:var(--muted);padding-bottom:.35rem}
+th button{font-size:.87rem;min-height:37px;text-align:left;padding:.35rem .48rem;width:100%;border-color:var(--rule)}
+td:nth-child(2),th:nth-child(2){text-align:center}
+tr[data-current=true] td{font-weight:720;background:var(--soft)}
+tbody tr:nth-child(5){border-top:2px solid var(--muted)}
+td:last-child{white-space:nowrap}
+tfoot td{border-bottom:none;padding-top:.55rem;font-size:.88rem;color:var(--muted);text-align:left}
+.scores{display:grid;grid-template-columns:1.22fr 1fr 1fr 1fr;gap:.52rem;margin:.85rem 0 .4rem}
+.scores div{background:var(--paper);border-top:.22rem solid var(--mix);border-radius:.45rem;padding:.45rem .7rem}
+.scores span,.scores b{display:block}
+.scores span{font-weight:620;font-size:.84rem;color:var(--muted)}
+.scores b{font-size:clamp(1.2rem,2.15vw,1.7rem);letter-spacing:-.02em}
+.formula{font-size:.98rem;background:var(--paper);padding:.52rem .8rem;border-radius:.4rem;margin:0 0 1rem;overflow-wrap:anywhere}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.4rem 0 .85rem}
+.mini div{text-align:center;background:var(--paper);border-radius:.5rem;padding:.6rem .35rem;font-size:.86rem;font-weight:625}
+.mini b,.mini strong{display:block}
+.mini b{font-size:1.12rem;margin:.2rem 0}
+.mini i{display:block;height:.45rem;background:var(--soft);border-radius:1rem;margin:.6rem .2rem}
+.mini em{display:block;height:100%;border-radius:1rem;background:var(--a)}
+.mini strong{color:var(--a)}
+.badge{font-size:.79rem;font-weight:710;border-radius:1rem;color:var(--mix);background:var(--zone);padding:.22rem .6rem}
+.only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
+@media(max-width:860px){.split{grid-template-columns:1fr 1.37fr}.card{padding:.72rem}td,th,th button{font-size:.84rem}.scores span{font-size:.8rem}.actions button{font-size:.88rem}}
+@media(max-width:760px){.split{grid-template-columns:1fr}.lab{padding:.85rem;margin:1rem 0}.card{padding:.85rem}.frame{max-width:24rem}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}.scores div{display:flex;align-items:center;justify-content:space-between;gap:.35rem;flex-wrap:wrap}.badge{font-size:.78rem}.lead,.math{font-size:1rem}.mini{gap:.45rem}}
+@media(max-width:500px){main{padding-inline:.78rem}.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.34rem;margin-bottom:.68rem}.actions button{font-size:.81rem;padding:.36rem .15rem}.tag{font-size:.71rem}.card{padding:.65rem}.lab{padding:.55rem}.small,.hint,.under{font-size:.84rem}td,th,th button,thead th{font-size:.79rem}td,th{padding:.18rem .13rem}th button{min-height:40px;padding:.32rem}th:first-child{width:30%}.scores{gap:.38rem}.scores div{display:block;padding:.38rem .55rem}.scores span{font-size:.79rem}.formula,.math{font-size:.91rem}.mini div{font-size:.76rem;padding:.52rem .15rem}.mini b{font-size:1rem}.mini i{margin:.45rem .15rem}.row{gap:.3rem .6rem}.frame span{min-height:2rem}}
+@media(max-width:360px){.lab{padding:.42rem}.card{padding:.52rem}td,th,th button,thead th{font-size:.73rem}td,th{padding-inline:.1rem}th button{padding:.2rem}.mini{gap:.22rem}.mini div{font-size:.71rem}.mini b{font-size:.92rem}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Kernel Adaptive Memory</b><a href="results.html#binding">← Results in plain English</a></header>
+<div class="tag">Learning with memory &nbsp; / &nbsp; A six-view thought experiment</div>
+<h1>Who learned the lookup?</h1>
+<p class="lead">The decoder gives V and W the same chance on every input. Yet the system can choose the right token in all four edits. Add the reader, switch it off and see where the answer comes from.</p>
+<p>An earlier <b>B A</b> was followed by V. An earlier <b>C A</b> was followed by W. When the prompt ends in <b>B A</b>, our rule is to choose the token that followed that pair. We can move the cue B or exchange the values V and W to test whether the choice follows the rule.</p>
+<noscript>Enable JavaScript for the edits and controls. The numerical example and score definitions are also given below.</noscript>
+<section class="lab" id="lab" aria-label="Six edits and three forecasts" hidden>
+<div class="actions" role="group" aria-label="Choose a forecast">
+<button id="bare">Decoder alone</button><button id="short">One-token reader</button><button id="long">Short + long reader</button>
+</div>
+<div id="formula" class="formula nums"></div>
+<div class="split">
+<section class="card">
+<div class="row"><h3 class="subhead" id="viewTitle"></h3><span class="badge" id="picked"></span></div>
+<div class="hint">Earlier records</div>
+<div id="records"></div>
+<div class="hint rule">The prompt ends here</div>
+<div class="frame" aria-label="Prompt ends in K B A, then an unknown token"><span aria-hidden="true"></span><span>K</span><span class="pair">B</span><span class="pair">A</span><span class="query">?</span></div>
+<p class="hint" id="edit"></p>
+<div class="rule"><b>Forecast for this view</b></div>
+<div class="bar" aria-hidden="true"><span class="v" id="barV"></span><span class="w" id="barW"></span></div>
+<div class="metric blue"><span>Token V</span><b id="probV"></b></div>
+<div class="metric rust"><span>Token W</span><b id="probW"></b></div>
+<div class="metric"><span>All other tokens</span><b id="other"></b></div>
+</section>
+<section class="card">
+<h3 class="subhead">Choose an edit</h3>
+<p class="hint">The first four views test the rule. The last two control for a nearby swap. Positive log odds favor V.</p>
+<table>
+<caption class="only">Forecast and log odds for each of the six views</caption>
+<thead><tr><th>Edit</th><th>Rule</th><th class="blue">p(V)</th><th class="rust">p(W)</th><th>Log odds</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="under" id="verdict"></p>
+</section>
+</div>
+<div class="scores nums">
+<div><span>Strictly correct</span><b id="correct"></b></div>
+<div><span>D · Cue</span><b id="cue"></b></div>
+<div><span>H · Sham</span><b id="sham"></b></div>
+<div><span>E · Difference</span><b id="net"></b></div>
+</div>
+<p id="takeaway" class="under" role="status"></p>
+</section>
+<div class="tag">01 &nbsp; / &nbsp; Trace the probability</div>
+<h2>One extra token breaks the tie</h2>
+<p>Keep the decoder frozen. It assigns 25% to V, 25% to W and 50% to all other tokens together. The one-token reader counts what followed <b>A</b>. Each record contributes once, so each candidate gets half the reader’s vote. Swapping the values leaves those counts unchanged.</p>
+<p>Give the reader 30% of the final forecast. The short reader alone gives each candidate 0.70 × 0.25 + 0.30 × 0.50 = <b>0.325</b>. Now divide the same 30% equally between that short reader and one that looks for the full <b>B A</b> pair. The long reader assigns its entire vote to the matching continuation.</p>
+<div class="math">
+<div><b>Selected</b> &nbsp; 0.70 × 0.25 + 0.15 × 0.50 + 0.15 × 1 = <b>0.400</b></div>
+<div><b>Other candidate</b> &nbsp; 0.70 × 0.25 + 0.15 × 0.50 + 0.15 × 0 = <b>0.250</b></div>
+</div>
+<p>The remaining tokens retain 35%. We compare V and W using their full probabilities. A score of <b>4 out of 4</b> means the first four pairwise preferences are strictly V, W, W, V in order. A tie fails. The correct choice here is defined by our rule, independent of any actual next token.</p>
+<div class="tag">02 &nbsp; / &nbsp; Cancel the shared views</div>
+<h2>What does the sham remove?</h2>
+<p>Call the six log odds <i>z</i>₀ through <i>z</i>₅ in table order, with <i>z</i> = log p(V) − log p(W). The cue swap exchanges B and C. The sham exchanges X and Y two places earlier. This leaves both A continuations and the matching B A record unchanged. Compare how much each exchange changes the response to swapping V and W.</p>
+<div class="math">
+<div><b>D</b> = (z₀ − z₁ − z₂ + z₃) / 4</div>
+<div><b>H</b> = (z₀ − z₁ − z₄ + z₅) / 4</div>
+<div><b>E</b> = D − H = (z₃ − z₂ + z₄ − z₅) / 4</div>
+</div>
+<p>The two shared views cancel in E. With the mixed reader, each correctly chosen token leads by log(0.400 / 0.250) = log(8/5) ≈ <b>0.4700</b>. This gives D = E ≈ 0.4700 and H = 0. The bare decoder’s interaction remains zero.</p>
+<details><summary>When can the sham mislead us?</summary>
+<p>Additive baseline, cue, sham and value effects on log odds give D = H = 0. Equal nonzero interactions also give E = 0. A sham can affect other cues in a real prefix, and even a fixed reader can have a different effect when the decoder probabilities change across views.</p>
+</details>
+<div class="tag">03 &nbsp; / &nbsp; Stress-test the score</div>
+<h2>How large can D get without a single reversal?</h2>
+<p>Consider a different, hypothetical scorer. It always prefers V. Raise its log odds from 1 to 1 + 4<i>k</i> in the original and sham views only. All other log odds stay at 1. Move the slider and watch the four decisions.</p>
+<section class="lab" id="stress" aria-label="A large interaction without a reversal" hidden>
+<div class="row"><label for="strength">Interaction strength · k</label><output id="kval" for="strength"></output></div>
+<input id="strength" type="range" min="0" max="3" step=".05" value="1">
+<div id="mini" class="mini nums"></div>
+<p class="under" id="witness" role="status"></p>
+</section>
+<p>For any positive <i>k</i>, D = E = <i>k</i> and H = 0. All six log odds are positive. The scorer still gets just the original and double swap right. The score measures how preferences change in strength. Rule following also requires them to switch sides.</p>
+<div class="walk"><b>What this example establishes</b><p>An external lookup can produce a perfect quartet and a large interaction even when the decoder is indifferent. To ask what the decoder learned, remove the reader and inspect the decoder’s own choices. This is a constructed example with no training results.</p></div>
+<p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/binding/MatchedSham.lean">Read the Lean proof on GitHub ↗</a></p>
+<footer><b>Kernel Adaptive Memory</b><a href="results.html#binding">← Results in plain English</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const put=(id,text)=>{el(id).textContent=text};
+const modes=['bare','short','long'];
+const names=['Original','Value','Cue','Both','Sham','Sham + value'];
+const quotes=[
+  'The first record contains the matching B A pair.',
+  'Swap V and W. The matching pair stays in the first record.',
+  'Swap B and C. The matching pair moves to the second record.',
+  'Swap the cues and the values. The two changes restore V.',
+  'Swap X and Y. The matching pair stays in the first record.',
+  'Swap X and Y, then V and W. The first record now points to W.'
+];
+const captions={
+  bare:['100% decoder · No lookup','The frozen decoder ties on every view. It has no preference to reverse.'],
+  short:['70% decoder + 30% one-token reader','The one-token counts are identical after every edit. Both token probabilities rise together and every comparison remains tied.'],
+  long:['70% decoder + 15% one-token reader + 15% two-token reader','The long reader supplies all four strict decisions. Switch to Decoder alone to see the learner’s own contribution.']
+};
+const percent=x=>Number((100*x).toFixed(3))+'%';
+const exact=x=>Math.abs(x)<1e-10?'0':(x<0?'−':'')+Math.abs(x).toFixed(4);
+const signed=x=>x>1e-10?'+'+exact(x):exact(x);
+function records(i){
+  const a=['X','I','B','A','V'],b=['Y','J','C','A','W'];
+  const exchange=j=>{[a[j],b[j]]=[b[j],a[j]]};
+  if(i===2||i===3)exchange(2);
+  if(i>=4)exchange(0);
+  if(i%2)exchange(4);
+  return [a,b];
+}
+function forecast(i,mode){
+  const rows=records(i);
+  const pick=rows.find(r=>r[2]==='B'&&r[3]==='A')[4];
+  const a=mode==='bare'?0:.30;
+  const b=mode==='long'?.15:0;
+  const prob=x=>(1-a)*.25+(a-b)*rows.filter(r=>r[4]===x).length/2+b*Number(pick===x);
+  const v=prob('V'),w=prob('W'),z=Math.log(v)-Math.log(w);
+  return {rows,pick,v,w,z,hit:pick==='V'?z>0:z<0};
+}
+function scores(z){
+  const d=(z[0]-z[1]-z[2]+z[3])/4,h=(z[0]-z[1]-z[4]+z[5])/4;
+  return {d,h,e:d-h};
+}
+let view=0,mode='long';
+function render(){
+  const six=names.map((_,i)=>forecast(i,mode));
+  const stats=scores(six.map(x=>x.z));
+  const {rows,pick,v,w,z}=six[view];
+  for(const m of modes)el(m).setAttribute('aria-pressed',m===mode);
+  put('formula',captions[mode][0]);
+  put('viewTitle',names[view]);put('picked','Rule picks '+pick);
+  put('edit',quotes[view]);
+  el('records').innerHTML=rows.map(row=>{
+    const tokens=row.map((x,j)=>{
+      const cls=j===4?x.toLowerCase()+(x===pick?' chosen':''):row[2]==='B'&&j>=2?'pair':'';
+      return '<span class="'+cls+'">'+x+'</span>';
+    }).join('');
+    return '<div class="frame" role="img" aria-label="'+row.join(' ')+(row[2]==='B'?', matching record':'')+'">'+tokens+'</div>';
+  }).join('');
+  put('probV',percent(v));put('probW',percent(w));put('other',percent(1-v-w));
+  el('barV').style.width=percent(v);el('barW').style.width=percent(w);
+  six.forEach((entry,i)=>{
+    const button=el('edit'+i),row=button.closest('tr');
+    button.setAttribute('aria-pressed',i===view);
+    row.dataset.current=String(i===view);
+    row.cells[1].textContent=entry.pick;
+    row.cells[2].textContent=percent(entry.v);
+    row.cells[3].textContent=percent(entry.w);
+    row.cells[4].textContent=signed(entry.z);
+  });
+  const hits=six.slice(0,4).filter(x=>x.hit).length;
+  put('correct',hits+' / 4');put('cue',exact(stats.d));put('sham',exact(stats.h));put('net',exact(stats.e));
+  put('verdict',names[view]+(z===0?' · Both candidates tie. The rule requires a strict preference.':' · '+pick+' is more likely than '+(pick==='V'?'W':'V')+'. The choice follows the match.'));
+  put('takeaway',captions[mode][1]);
+}
+function stress(){
+  const k=Number(el('strength').value);
+  const z=[1+4*k,1,1,1,1+4*k,1];
+  const stats=scores(z);
+  const hits=z.slice(0,4).filter((x,i)=>i===0||i===3?x>0:x<0).length;
+  put('kval',k.toFixed(2));
+  el('mini').innerHTML=z.slice(0,4).map((x,i)=>
+    '<div>'+names[i]+'<b>+'+x.toFixed(2)+'</b><i aria-hidden="true"><em style="width:'+percent(x/13)+'"></em></i><strong>Picks V</strong>Rule '+(i===0||i===3?'V':'W')+'</div>'
+  ).join('');
+  put('witness','D = '+stats.d.toFixed(2)+' · H = '+exact(stats.h)+' · E = '+stats.e.toFixed(2)+' · '+hits+' / 4 correct. Every log odds value stays above zero.');
+}
+names.forEach((name,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML='<th scope="row"><button id="edit'+i+'">'+name+'</button></th><td></td><td class="blue"></td><td class="rust"></td><td></td>';
+  el('rows').append(tr);
+  el('edit'+i).onclick=()=>{view=i;render()};
+});
+for(const m of modes)el(m).onclick=()=>{mode=m;render()};
+el('strength').addEventListener('input',stress);
+render();stress();
+el('lab').hidden=false;el('stress').hidden=false;
+</script>
+</body>
+</html>

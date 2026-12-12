@@ -6,6 +6,9 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Decoder responsibility](learning-geometry/responsibility/DecoderResponsibility.lean) · [audit](learning-geometry/responsibility/DecoderResponsibility.audit) | 28 | Fixed-reader gradient and constrained optimum for a binary decoder. [Derivation](learning-geometry/responsibility/INTERPRETATION.md) |
+| [Matched edits](learning-geometry/binding/MatchedSham.lean) · [audit](learning-geometry/binding/MatchedSham.audit) | 19 | Additivity, nearby shams and how the external rule raises an interaction with no change in decoder state. [Interpretation](learning-geometry/binding/INTERPRETATION.md) |
+| [Reader threshold](learning-geometry/binding/ReaderThreshold.lean) · [audit](learning-geometry/binding/ReaderThreshold.audit) | 13 | Strict four-view win, ties, the worst-view share and the 3/14 boundary for equal copy counts at 30% memory. [Derivation](learning-geometry/binding/THRESHOLD.md) |
 | [Two equally likely questions](BalancedChannel.lean) · [audit](BalancedChannel.audit) | 14 | Sharp mutual information floor, exact signed score and cost of candidate bias. [Worked example](BALANCED_CHANNEL.md) |
 | [Finite conditional score changes](MemoryTilt.lean) · [audit](MemoryTilt.audit) | 10 | Normalization, KL, hit and miss identities, matched-budget difference and correction bound. [Measured decomposition](ONLINE_FISHER.md#why-did-the-early-lead-shrink) |
 | [Orthogonal coordinate changes](FisherCoordinates.lean) · [audit](FisherCoordinates.audit) | 22 | Equivariance of a damped full solve and a diagonal counterexample for any finite nonnegative damping. [Coordinate test](ONLINE_FISHER.md#does-the-choice-of-coordinates-matter) |

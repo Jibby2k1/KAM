@@ -1,0 +1,380 @@
+{
+  "held": {
+    "tokens": 98304,
+    "groups": 384,
+    "bare_max_error": 0.0,
+    "scores": {
+      "B": {
+        "nll": 3.015732161381706,
+        "ppl": 20.404024511768938
+      },
+      "C": {
+        "nll": 2.9130160158757694,
+        "ppl": 18.412246536871848
+      },
+      "M": {
+        "nll": 2.8976732031417765,
+        "ppl": 18.131906984224045
+      },
+      "S": {
+        "nll": 2.9235646257278147,
+        "ppl": 18.60749814810514
+      }
+    },
+    "savings": {
+      "BM": {
+        "mean": 0.11805895823992962,
+        "adjusted": [
+          0.10025716967473329,
+          0.13741089687912028
+        ],
+        "decision": "positive"
+      },
+      "BC": {
+        "mean": 0.10271614550593666,
+        "adjusted": [
+          0.08680132972773934,
+          0.1205950886602442
+        ],
+        "decision": "positive"
+      },
+      "BS": {
+        "mean": 0.09216753565389135,
+        "adjusted": [
+          0.07671111603045935,
+          0.10957546737999332
+        ],
+        "decision": "positive"
+      },
+      "CM": {
+        "mean": 0.015342812733992961,
+        "adjusted": [
+          0.012361303535097326,
+          0.018466423121906717
+        ],
+        "decision": "positive"
+      },
+      "SM": {
+        "mean": 0.02589142258603827,
+        "adjusted": [
+          0.022170854298603156,
+          0.029822110469112303
+        ],
+        "decision": "positive"
+      }
+    },
+    "slopes": {
+      "C": {
+        "mean": 1922.7662084426177,
+        "adjusted": [
+          120.02024195683462,
+          8786.583458848687
+        ],
+        "decision": "positive"
+      },
+      "M": {
+        "mean": 1946.4814442715908,
+        "adjusted": [
+          131.42257925527812,
+          8814.745257657365
+        ],
+        "decision": "positive"
+      },
+      "S": {
+        "mean": 1919.6301734915185,
+        "adjusted": [
+          117.41870317672486,
+          8783.05148913406
+        ],
+        "decision": "positive"
+      }
+    },
+    "parts": {
+      "C": {
+        "hit": {
+          "tokens": 22966,
+          "contribution": 0.15395125501932214,
+          "conditional": 0.6589751882530456,
+          "slope_contribution": 1922.8114381382577
+        },
+        "miss": {
+          "tokens": 30424,
+          "contribution": -0.051235109513384745,
+          "conditional": -0.16554746928752873,
+          "slope_contribution": -0.04522969563802084
+        },
+        "inactive": {
+          "tokens": 44914,
+          "contribution": 0.0,
+          "conditional": 0.0,
+          "slope_contribution": 0.0
+        },
+        "common": {
+          "tokens": 33625,
+          "contribution": 0.0017488175443871174,
+          "conditional": 0.005112736353410593,
+          "slope_contribution": 0.005869136543572931
+        },
+        "rest": {
+          "tokens": 64679,
+          "contribution": 0.10096732796155028,
+          "conditional": 0.15345772519569317,
+          "slope_contribution": 1922.760339306077
+        }
+      },
+      "M": {
+        "hit": {
+          "tokens": 22966,
+          "contribution": 0.16929406775331643,
+          "conditional": 0.7246487867465826,
+          "slope_contribution": 1946.5266739672288
+        },
+        "miss": {
+          "tokens": 30424,
+          "contribution": -0.051235109513384745,
+          "conditional": -0.16554746928752873,
+          "slope_contribution": -0.04522969563802084
+        },
+        "inactive": {
+          "tokens": 44914,
+          "contribution": 0.0,
+          "conditional": 0.0,
+          "slope_contribution": 0.0
+        },
+        "common": {
+          "tokens": 33625,
+          "contribution": 0.0020059293071732257,
+          "conditional": 0.005864412627876781,
+          "slope_contribution": 0.006162213500714125
+        },
+        "rest": {
+          "tokens": 64679,
+          "contribution": 0.11605302893275844,
+          "conditional": 0.176386106096351,
+          "slope_contribution": 1946.4752820580904
+        }
+      },
+      "S": {
+        "hit": {
+          "tokens": 22966,
+          "contribution": 0.1434026451672791,
+          "conditional": 0.6138227654151444,
+          "slope_contribution": 1919.675403187159
+        },
+        "miss": {
+          "tokens": 30424,
+          "contribution": -0.051235109513384745,
+          "conditional": -0.16554746928752873,
+          "slope_contribution": -0.04522969563802084
+        },
+        "inactive": {
+          "tokens": 44914,
+          "contribution": 0.0,
+          "conditional": 0.0,
+          "slope_contribution": 0.0
+        },
+        "common": {
+          "tokens": 33625,
+          "contribution": 0.0015388834708887382,
+          "conditional": 0.004498985895085399,
+          "slope_contribution": 0.0057290359145666355
+        },
+        "rest": {
+          "tokens": 64679,
+          "contribution": 0.0906286521830056,
+          "conditional": 0.1377442295675286,
+          "slope_contribution": 1919.6244444556062
+        }
+      }
+    }
+  },
+  "joss": {
+    "tokens": 164288,
+    "groups": 227,
+    "bare_max_error": 0.0,
+    "scores": {
+      "B": {
+        "nll": 3.2609728616546643,
+        "ppl": 26.074892069744493
+      },
+      "C": {
+        "nll": 3.1001764972082633,
+        "ppl": 22.20186950363944
+      },
+      "M": {
+        "nll": 3.0845703455024895,
+        "ppl": 21.85807340470821
+      },
+      "S": {
+        "nll": 3.111189378559065,
+        "ppl": 22.44772737516174
+      }
+    },
+    "savings": {
+      "BM": {
+        "mean": 0.17640251615217473,
+        "adjusted": [
+          0.15797225078076282,
+          0.19610773820361554
+        ],
+        "decision": "positive"
+      },
+      "BC": {
+        "mean": 0.160796364446401,
+        "adjusted": [
+          0.14358449758826444,
+          0.17956158276639125
+        ],
+        "decision": "positive"
+      },
+      "BS": {
+        "mean": 0.1497834830955993,
+        "adjusted": [
+          0.133064921360632,
+          0.16807197911028623
+        ],
+        "decision": "positive"
+      },
+      "CM": {
+        "mean": 0.01560615170577373,
+        "adjusted": [
+          0.013308564273616496,
+          0.01796291983375672
+        ],
+        "decision": "positive"
+      },
+      "SM": {
+        "mean": 0.026619033056575425,
+        "adjusted": [
+          0.023560661423552988,
+          0.029756353991646268
+        ],
+        "decision": "positive"
+      }
+    },
+    "slopes": {
+      "C": {
+        "mean": 403.4538691235209,
+        "adjusted": [
+          234.36609625313545,
+          651.9947497908177
+        ],
+        "decision": "positive"
+      },
+      "M": {
+        "mean": 428.98461537614594,
+        "adjusted": [
+          255.27265849336717,
+          660.2663615998443
+        ],
+        "decision": "positive"
+      },
+      "S": {
+        "mean": 388.8587446349112,
+        "adjusted": [
+          215.78239694444406,
+          687.6323108794772
+        ],
+        "decision": "positive"
+      }
+    },
+    "parts": {
+      "C": {
+        "hit": {
+          "tokens": 34879,
+          "contribution": 0.20987446132384766,
+          "conditional": 0.9885563090103582,
+          "slope_contribution": 403.497328779734
+        },
+        "miss": {
+          "tokens": 50416,
+          "contribution": -0.049078096877445083,
+          "conditional": -0.159928244600954,
+          "slope_contribution": -0.043459656213478776
+        },
+        "inactive": {
+          "tokens": 78993,
+          "contribution": 0.0,
+          "conditional": 0.0,
+          "slope_contribution": 0.0
+        },
+        "common": {
+          "tokens": 50444,
+          "contribution": 0.0023644343621479925,
+          "conditional": 0.007700582675611953,
+          "slope_contribution": 0.007298376472837891
+        },
+        "rest": {
+          "tokens": 113844,
+          "contribution": 0.15843193008425457,
+          "conditional": 0.22863273365027598,
+          "slope_contribution": 403.4465707470477
+        }
+      },
+      "M": {
+        "hit": {
+          "tokens": 34879,
+          "contribution": 0.22548061302961844,
+          "conditional": 1.0620648227704337,
+          "slope_contribution": 429.0280750323592
+        },
+        "miss": {
+          "tokens": 50416,
+          "contribution": -0.049078096877445083,
+          "conditional": -0.159928244600954,
+          "slope_contribution": -0.043459656213478776
+        },
+        "inactive": {
+          "tokens": 78993,
+          "contribution": 0.0,
+          "conditional": 0.0,
+          "slope_contribution": 0.0
+        },
+        "common": {
+          "tokens": 50444,
+          "contribution": 0.0026989663583031347,
+          "conditional": 0.008790099616860388,
+          "slope_contribution": 0.00779314409948348
+        },
+        "rest": {
+          "tokens": 113844,
+          "contribution": 0.17370354979387023,
+          "conditional": 0.2506711709755046,
+          "slope_contribution": 428.9768222320462
+        }
+      },
+      "S": {
+        "hit": {
+          "tokens": 34879,
+          "contribution": 0.19886157997304532,
+          "conditional": 0.9366831403025221,
+          "slope_contribution": 388.9022042911247
+        },
+        "miss": {
+          "tokens": 50416,
+          "contribution": -0.049078096877445083,
+          "conditional": -0.159928244600954,
+          "slope_contribution": -0.043459656213478776
+        },
+        "inactive": {
+          "tokens": 78993,
+          "contribution": 0.0,
+          "conditional": 0.0,
+          "slope_contribution": 0.0
+        },
+        "common": {
+          "tokens": 50444,
+          "contribution": 0.002046520024345291,
+          "conditional": 0.006665186776616429,
+          "slope_contribution": 0.006914220118061257
+        },
+        "rest": {
+          "tokens": 113844,
+          "contribution": 0.14773696307125495,
+          "conditional": 0.21319885271995304,
+          "slope_contribution": 388.8518304147932
+        }
+      }
+    }
+  }
+}

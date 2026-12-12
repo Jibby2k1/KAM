@@ -6,6 +6,13 @@ A model may have room to express a better answer, discover which record matters,
 
 The basketball ranges span two readers and two column orders. The learning row gives a paired 95% interval. The scales differ between rows. [Dataset scorecard](BENCHMARKS.md) · [First-principles course](https://www.raulv.dev/KAM/) · [Proof catalog](FORMAL_VERIFICATION.md)
 
+## Which part of the system produces the right answer?
+
+* **Change only the reader.** Adding the fixed lookup supplies most of the measured loss reduction. [Keep that reader fixed and retrain](learning-geometry/responsibility/README.md) to isolate the smaller training effect.
+* **Change only the association.** The lookup follows the [four edited prefixes](learning-geometry/binding/README.md) before training. A stable preference can explain why it sometimes stops following the rule.
+* **Change the reference model.** [Fit short counts](learning-geometry/packed/README.md) in the decoder’s saved weight budget. They predict the next token better on both opened panels. [Put back the same lookup](learning-geometry/countread/README.md) and loss falls further.
+* **Change the history.** The direction of earlier forecast errors [helps on some large revisions](learning-geometry/revisionhistory/README.md). Which source recently won is harder to establish.
+
 ## What if the model learned the right rule in the wrong coordinates?
 
 * **Transfer.** [Choose a continuation](learning-geometry/publisher/README.md) and [choose the memory weight](learning-geometry/host/README.md) transferred independently. [The combined rule](learning-geometry/composition/README.md) improved three already opened panels.

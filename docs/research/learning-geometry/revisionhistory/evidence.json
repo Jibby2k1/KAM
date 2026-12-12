@@ -1,0 +1,433 @@
+{
+  "unit": "Nats per forecast pair except recent_winner, a probability. Positive favors the named contrast.",
+  "weighting": "Five seeds, exchanges within pair where applicable, pairs within quarter, then equal observed quarters.",
+  "intervals": "Paired percentile intervals from 20,000 circular four-observed-quarter block draws, conditional on seeds. Nominal 95% except marked three-feature family intervals.",
+  "scope": "Exploratory follow-ups on one previously examined RSLGOV panel. No prospective release test.",
+  "counts": {
+    "pairs": 2526,
+    "respondents": 56,
+    "quarters": 28,
+    "ordinary": 1810,
+    "shock": 716,
+    "shock_quarters": 24
+  },
+  "original_losses": {
+    "ordinary": {
+      "direct": 0.74206821,
+      "gate": 0.78016986
+    },
+    "shock": {
+      "direct": 0.50293634,
+      "gate": 0.55621226
+    }
+  },
+  "share_of_swap_decline_from_date_removal": 0.7752,
+  "estimates": {
+    "ordinary_direct_over_gate": {
+      "study": "xrev-history-v2",
+      "pairs": 1810,
+      "quarters": 28,
+      "mean": 0.03810165,
+      "interval": [
+        0.00597372,
+        0.07491353
+      ]
+    },
+    "ordinary_direct_over_reset": {
+      "study": "xrev-history-v2",
+      "pairs": 1810,
+      "quarters": 28,
+      "mean": 0.07467961,
+      "interval": [
+        0.00438572,
+        0.14873387
+      ]
+    },
+    "ordinary_direct_over_stale": {
+      "study": "xrev-history-v2",
+      "pairs": 1810,
+      "quarters": 28,
+      "mean": -0.00096394,
+      "interval": [
+        -0.04067266,
+        0.03567586
+      ]
+    },
+    "ordinary_direct_over_static": {
+      "study": "xrev-history-v2",
+      "pairs": 1810,
+      "quarters": 28,
+      "mean": -0.00206848,
+      "interval": [
+        -0.03403962,
+        0.02103978
+      ]
+    },
+    "ordinary_encoder_interaction": {
+      "study": "xrev-encoder-v1",
+      "pairs": 1810,
+      "quarters": 28,
+      "mean": 0.03907054,
+      "interval": [
+        0.01373131,
+        0.07344924
+      ]
+    },
+    "ordinary_train_vs_freeze_direct": {
+      "study": "xrev-encoder-v1",
+      "pairs": 1810,
+      "quarters": 28,
+      "mean": 0.00567128,
+      "interval": [
+        -0.00958168,
+        0.01876997
+      ]
+    },
+    "ordinary_train_vs_freeze_gate": {
+      "study": "xrev-encoder-v1",
+      "pairs": 1810,
+      "quarters": 28,
+      "mean": -0.03501036,
+      "interval": [
+        -0.08267487,
+        0.00195524
+      ]
+    },
+    "eligible_shock_own_over_shared": {
+      "study": "xrev-timing-v1",
+      "pairs": 449,
+      "quarters": 21,
+      "mean": 0.00840506,
+      "interval": [
+        -0.00215128,
+        0.01916806
+      ]
+    },
+    "eligible_shock_own_over_swap": {
+      "study": "xrev-timing-v1",
+      "pairs": 449,
+      "quarters": 21,
+      "mean": 0.01563481,
+      "interval": [
+        -0.00603482,
+        0.03703817
+      ]
+    },
+    "eligible_shock_own_over_profile": {
+      "study": "xrev-timing-v1",
+      "pairs": 449,
+      "quarters": 21,
+      "mean": 0.00506849,
+      "interval": [
+        -0.00128936,
+        0.00992974
+      ]
+    },
+    "main_direct_over_swap": {
+      "study": "xrev-support-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.00781475,
+      "interval": [
+        0.00144198,
+        0.01488915
+      ],
+      "exchanges": 147
+    },
+    "main_abs_over_swap": {
+      "study": "xrev-support-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.00317954,
+      "interval": [
+        -0.00117911,
+        0.0072844
+      ],
+      "exchanges": 147
+    },
+    "main_abs_over_average": {
+      "study": "xrev-support-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.00152606,
+      "interval": [
+        -0.00066585,
+        0.00357937
+      ]
+    },
+    "recent_winner": {
+      "study": "xrev-support-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.55908039,
+      "interval": [
+        0.43013073,
+        0.67592593
+      ]
+    },
+    "tight_direct_over_swap": {
+      "study": "xrev-support-v1",
+      "pairs": 64,
+      "quarters": 15,
+      "mean": 0.00157734,
+      "interval": [
+        -0.00563212,
+        0.01013615
+      ],
+      "exchanges": 82
+    },
+    "tight_abs_over_swap": {
+      "study": "xrev-support-v1",
+      "pairs": 64,
+      "quarters": 15,
+      "mean": -0.00129589,
+      "interval": [
+        -0.00414134,
+        0.00169591
+      ],
+      "exchanges": 82
+    },
+    "main_feature_old": {
+      "study": "xrev-features-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": -0.00011828,
+      "interval": [
+        -0.03320244,
+        0.02362954
+      ],
+      "family_size": 3
+    },
+    "main_feature_updated": {
+      "study": "xrev-features-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.02167462,
+      "interval": [
+        0.00509054,
+        0.04035398
+      ],
+      "family_size": 3
+    },
+    "main_feature_improvement": {
+      "study": "xrev-features-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.006354,
+      "interval": [
+        0.00056007,
+        0.01216479
+      ],
+      "family_size": 3
+    },
+    "main_extra_swap_full_over_abs": {
+      "study": "xrev-features-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.00463521,
+      "interval": [
+        -0.00074983,
+        0.01011101
+      ]
+    },
+    "date_drop": {
+      "study": "xrev-features-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.00483507,
+      "interval": [
+        0.0,
+        0.01280342
+      ],
+      "remaining_pairs": 94,
+      "remaining_quarters": 15
+    },
+    "total_drop": {
+      "study": "xrev-features-v1",
+      "pairs": 99,
+      "quarters": 18,
+      "mean": 0.00623741,
+      "interval": [
+        0.0010385,
+        0.0145102
+      ],
+      "remaining_pairs": 64,
+      "remaining_quarters": 15
+    },
+    "sign_shock": {
+      "study": "xrev-dates-v1",
+      "pairs": 684,
+      "quarters": 21,
+      "mean": 0.00947975,
+      "interval": [
+        0.00084946,
+        0.01866076
+      ]
+    },
+    "sign_shock_censored": {
+      "study": "xrev-dates-v1",
+      "pairs": 684,
+      "quarters": 21,
+      "mean": 0.0090361,
+      "interval": [
+        0.00066112,
+        0.01792546
+      ]
+    },
+    "sign_ordinary": {
+      "study": "xrev-dates-v1",
+      "pairs": 1543,
+      "quarters": 25,
+      "mean": -0.00428233,
+      "interval": [
+        -0.01530246,
+        0.00431553
+      ]
+    },
+    "sign_pooled": {
+      "study": "xrev-dates-v1",
+      "pairs": 2227,
+      "quarters": 25,
+      "mean": -0.0018042,
+      "interval": [
+        -0.01175959,
+        0.00631568
+      ]
+    },
+    "sign_matched": {
+      "study": "xrev-dates-v1",
+      "pairs": 94,
+      "quarters": 15,
+      "mean": 0.02190534,
+      "interval": [
+        0.00518283,
+        0.03977749
+      ]
+    },
+    "sign_unmatched": {
+      "study": "xrev-dates-v1",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": 0.00766435,
+      "interval": [
+        -0.00035245,
+        0.01677623
+      ]
+    },
+    "sign_unmatched_censored": {
+      "study": "xrev-dates-v1",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": 0.0071954,
+      "interval": [
+        -0.00059653,
+        0.01603954
+      ]
+    },
+    "sign_common_unmatched": {
+      "study": "xrev-overlap-v2",
+      "pairs": 511,
+      "quarters": 15,
+      "mean": 0.00747266,
+      "interval": [
+        0.00339486,
+        0.01239727
+      ]
+    },
+    "same_quarter_gap": {
+      "study": "xrev-overlap-v2",
+      "pairs": 94,
+      "quarters": 15,
+      "mean": 0.01443268,
+      "interval": [
+        0.00025127,
+        0.03184568
+      ],
+      "controls": 511
+    },
+    "shared_forecaster_gap": {
+      "study": "xrev-overlap-v2",
+      "pairs": 94,
+      "quarters": 15,
+      "mean": 0.01054072,
+      "interval": [
+        -0.00394295,
+        0.02652515
+      ],
+      "controls": 357,
+      "comparisons": 739
+    },
+    "gap_reduction_from_thinning": {
+      "study": "xrev-overlap-v2",
+      "pairs": 94,
+      "quarters": 15,
+      "mean": 0.00251661,
+      "interval": [
+        -0.00072855,
+        0.00608913
+      ],
+      "controls": 357,
+      "comparisons": 739
+    },
+    "sign_after_mask_training": {
+      "study": "xrev-overlap-v2",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": 0.00367278,
+      "interval": [
+        -0.00290973,
+        0.01134258
+      ]
+    },
+    "change_in_sign_gain": {
+      "study": "xrev-overlap-v2",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": -0.00399157,
+      "interval": [
+        -0.00775902,
+        0.00021299
+      ]
+    },
+    "loss_saved_by_mask_training": {
+      "study": "xrev-overlap-v2",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": -0.00240802,
+      "interval": [
+        -0.00734107,
+        0.00252733
+      ]
+    },
+    "sign_after_mask_training_censored": {
+      "study": "xrev-overlap-v2",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": 0.00320867,
+      "interval": [
+        -0.00304082,
+        0.01047386
+      ]
+    },
+    "change_in_sign_gain_censored": {
+      "study": "xrev-overlap-v2",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": -0.00398672,
+      "interval": [
+        -0.00774598,
+        0.00019241
+      ]
+    },
+    "loss_saved_by_mask_training_censored": {
+      "study": "xrev-overlap-v2",
+      "pairs": 590,
+      "quarters": 21,
+      "mean": -0.00209693,
+      "interval": [
+        -0.00736501,
+        0.00316235
+      ]
+    }
+  }
+}

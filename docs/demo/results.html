@@ -76,6 +76,29 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="reader-training" aria-labelledby="reader-heading">
+      <h2 id="reader-heading">What did the model learn from a lookup?</h2>
+      <p>Imagine that a helper can look back through exactly the same text as the model. Does the model need to learn the helper’s trick to benefit from it?</p>
+      <p><strong>Most of the gain came from consulting the helper.</strong> Adding it after ordinary training lowered Web perplexity from 43.42 to 35.96. Including it during training brought the score to 35.74. Training with a simpler helper reached almost exactly the same score when we gave both models the same lookup at test.</p>
+      <figure>
+        <a href="reader-learning.png"><img width="2160" height="1980" src="reader-learning.png" loading="lazy" alt="Across five checkpoints, training with a reader first hurt predictions and then improved them. Misses improved and hits worsened."></a>
+        <figcaption>The training gain appeared on tokens the lookup could not supply. A simpler reader captured 99.5% of that gain on Web. Eight paired seeds, 98,304 predictions and 384 hosts.</figcaption>
+      </figure>
+      <p><a href="reader-training.html">Work through the two votes</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/responsibility/README.md">See both text panels</a></p>
+      <p><strong>The strongest baseline here was counting.</strong> A table of what followed the previous two tokens reached 20.40 on Web and 26.08 on JOSS within the saved FP32 weight budget. Earlier scores informed the two-token choice. The table required more working memory than its file size suggests. Giving it <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/countread/README.md">the very same lookup</a> lowered perplexity again to <strong>18.13 and 21.86</strong>. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/packed/README.md">Inspect the byte accounting</a>.</p>
+    </section>
+
+    <section id="binding" aria-labelledby="binding-heading">
+      <h2 id="binding-heading">Can the helper pass the test by itself?</h2>
+      <p>Swap two cues, their continuations, or both. To pass, the system has to change its answer exactly when the match changes. <strong>The untrained model with the lookup passed every case.</strong> With the lookup removed, no tested decoder got all four decisions right on any prefix.</p>
+      <figure>
+        <a href="binding-results.png"><img src="binding-results.png" width="2080" height="1376" loading="lazy" alt="The lookup starts at 100 percent. The trained system has more difficulty when the repeated token is not a space. The real vote helps next-token prediction against a swapped vote."></a>
+        <figcaption>These edits test a rule. Real next tokens tell a different part of the story. On the original text a genuine match helped more than a deliberately swapped match, even though most true next tokens were neither candidate.</figcaption>
+      </figure>
+      <p>The repeated token was a space in over four fifths of examples. Change that subset and the score changes sharply. On nonspace cases the jointly trained dot model with lookup passed just 41% on Web and 48% on JOSS. This probe cannot establish semantic understanding.</p>
+      <p><a href="binding.html">Move the cue and the answer</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/binding/README.md">Read the checked thresholds and limitations</a></p>
+    </section>
+
     <section id="beyond" aria-labelledby="beyond-heading">
       <h2 id="beyond-heading">What worked on a new publisher?</h2>
       <p>Imagine seeing both “the package” and “the method” earlier in a paper. A longer phrase match might bring back only “package.” Keeping some weight on the shorter match leaves a chance for “method.”</p>
