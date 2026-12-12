@@ -200,6 +200,18 @@
       <p>On PubMed, the dot reader improved from 20.80% to 28.35% correct. The radial reader improved from 21.18% to 28.45%. Mixing in older pieces instead hurt average log loss. Both scoring rules benefited from recent context at this small training budget. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/pieces">See all four datasets and controls</a>.</p>
     </section>
 
+    <section id="local-mixing" aria-labelledby="local-title">
+      <h2 id="local-title">When should the reader leave a token alone?</h2>
+      <p>Try giving the reader the previous piece at every step. Then use the same operation only when the pieces appear to belong together. Both readers assigned better probabilities with the selective rule across all four datasets. Adding a third piece everywhere hurt average loss on three of the four.</p>
+      <figure><a href="local.png"><img loading="lazy" src="local.png" alt="Selective two-piece mixing improves average log loss over always mixing two pieces for each source and both readers."></a>
+      <figcaption>Compare Gated 2 with Fixed 2. The rule changes when mixing happens. The earlier variable-length approach is labeled Fragment.</figcaption></figure>
+      <details><summary>Can the reader undo the mixing?</summary>
+        <p>For a toy example, ignore coordinate shifts and normalization. Start with 3, 5, 2. Keep the first number and add each later number to its original neighbor. The reader sees 3, 8, 7. Can you recover the original three numbers?</p>
+        <details><summary>Show the calculation</summary><p>Keep 3. Subtract 3 from 8 to recover 5. Subtract that 5 from 7 to recover 2. The same logic works with a known shift applied to the previous vector. The whole sequence still carries the same information, but the last position now has immediate access to a mixture of two inputs.</p></details>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/local">Explore the proof, loss and accuracy comparisons</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>

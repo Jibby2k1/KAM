@@ -21,6 +21,10 @@ Both two-block causal decoders solved 0/512 held queries across all 16 assignmen
 
 With every assignment and question covered in training, grouped dot and radial readers reached 96.6% individual accuracy on new names. Making the requested ending ambiguous reduced all-pattern success from nearly 100% to 8.08% and 7.83%. Removing the ambiguity restored 100% for both. The intervention reused the panel where the association was found. [Paired edits, controls and learning curves](learning-geometry/radial-replication/ending/README.md)
 
+### When to combine adjacent pieces
+
+Mixing two adjacent tokens only at positions selected by a fragment rule saved 0.059–0.200 nats per token relative to mixing them everywhere. Both dot and radial improved on every start across four previously examined sources. Accuracy sometimes declined even when loss improved. Longer ordered summaries failed to beat selective two-piece mixing consistently. [Controls, scores and formal inverse](learning-geometry/radial-replication/local/README.md)
+
 ### Recent word fragments in ordinary pretraining
 
 At 4,915,200 training targets, pooling recent alphabetic pieces improved next-token accuracy by 4.1–7.6 percentage points over raw inputs across dot and radial decoders on news, PubMed, XSum and arXiv. Both beat the earlier-piece control on loss across nine paired starts per decoder. These previously examined panels support a shared input improvement at this budget. [Per-source perplexity, accuracy and adjusted bounds](learning-geometry/radial-replication/pieces/README.md)
