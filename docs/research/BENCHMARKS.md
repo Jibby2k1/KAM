@@ -5,6 +5,13 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Do text conventions change the apparent domain advantage?
+
+[Paired spacing edits](learning-geometry/text-conventions/spacing/README.md) · [Frequency matching](learning-geometry/text-conventions/conventions/README.md) · [Course graphic](https://www.raulv.dev/KAM/results.html#spacing)
+
+On 2,304 previously examined windows per source, the calibrated advantage of first-byte frequency training over ordinary training differed by 29.62 millibits per suffix byte between science and Web. Removing eligible spaces before commas and periods reduced that difference to 15.03, a 49.3% reduction. Neither architecture cleared the test for more than half. Both models scored worse on spaced text. The auxiliary model lost less. Editing only the history had little effect. This finding concerns formatting sensitivity in small dot and radial models.
+
+
 ### What happens when we shuffle training labels?
 
 [Both experiments and controls](learning-geometry/byte-regularization/README.md) · [Course graphic](https://www.raulv.dev/KAM/results.html#byte-regularization)

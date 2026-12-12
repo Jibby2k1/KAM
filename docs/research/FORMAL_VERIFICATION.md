@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Frequency matching](learning-geometry/text-conventions/conventions/Overlap.lean) · [audit](learning-geometry/text-conventions/conventions/Overlap.audit) | 4 | Maximum common mass, total variation, and exact partition of the aggregate difference into shared and residual contributions. |
 | [Noise](learning-geometry/byte-regularization/Noise.lean) · [audit](learning-geometry/byte-regularization/Noise.audit) | 4 | Random byte gradient moments and projected squared residual under fixed linear updates. |
 | [Byte groups](learning-geometry/byte-regularization/ByteGradient.lean) · [length](learning-geometry/byte-regularization/Norm.lean) · [derivation](learning-geometry/byte-regularization/MECHANISM.md) | 4 | Conditional log loss, orthogonality and energy under inverse probability weighting. |
 | [Two forecasts](learning-geometry/byte-cuts/Pool.lean) · [audit](learning-geometry/byte-cuts/Pool.audit) | 5 | Geometric pool log score, criterion for beating both individual forecasts and affinity nonnegativity. |

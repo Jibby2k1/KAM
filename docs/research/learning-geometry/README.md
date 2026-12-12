@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[How punctuation spacing changes the comparison](text-conventions/spacing/README.md)
+
 [What shuffled targets change](byte-regularization/README.md)
 
 [Why the location of the next byte changes the winner](byte-cuts/README.md)

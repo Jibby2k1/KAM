@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="spacing.js" defer></script>
   <script src="rings.js" defer></script>
   <script src="access.js" defer></script>
   <script src="divergence-lab.js" defer></script>
@@ -77,6 +78,22 @@
         <figcaption>The sports ranges span two attention settings and two column orders. The learning interval resamples whole web hosts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESEARCH_TREE.md">Follow each finding to its controls</a></figcaption>
       </figure>
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
+    </section>
+
+    <section id="spacing" aria-labelledby="spacing-title">
+      <h2 id="spacing-title">How much can a single space change a benchmark?</h2>
+      <p>Compare <code>cat, dog</code> with <code>cat , dog</code>. A reader sees the same animals. A model sees different token sequences. Our scientific article files frequently put a space before punctuation. Our Web examples rarely do.</p>
+      <p>We compared ordinary training with an extra task that teaches the model how often each first byte appears. A positive number means the extra task saved prediction loss. We froze the models and their confidence settings before editing the text.</p>
+      <div id="spacing-controls" hidden>
+        <p><label>Source <select id="spacing-source"><option>FineWeb</option><option>C4</option><option selected>arXiv</option><option>PubMed</option></select></label>
+        <label>Change <select id="spacing-edit"><option>Both parts</option><option>History only</option><option>Suffix only</option><option>Commas only</option><option>Periods only</option></select></label></p>
+        <p>The bar separates the history from the scored suffix. Compare <code>cat, dog. | fox, owl.</code> with <code id="spacing-example"></code></p>
+        <p><output id="spacing-score" aria-live="polite"></output></p>
+        <p>The example illustrates the edit. Numbers average the selected source’s 2,304 windows across nine starts, two encodings and both architectures.</p>
+      </div>
+      <figure><img loading="lazy" src="spacing.png" alt="Paired compact and spaced text comparisons for Web and scientific sources, with a separate test that holds all prediction targets fixed.">
+      <figcaption>Only the history changes in the right panel. On the left, the edit also changes which targets the model has to predict.</figcaption></figure>
+      <p>Choosing compact spacing reduced the science–Web gap in the auxiliary objective’s advantage by 49.3%. Both models found the spaced version harder. The extra objective reduced the penalty. Almost all the change came from editing the scored text. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/text-conventions/spacing">Read the paired comparisons, matching proofs and limits</a>.</p>
     </section>
 
     <section id="byte-regularization" aria-labelledby="byte-regularization-title">
