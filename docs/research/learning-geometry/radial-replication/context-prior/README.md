@@ -1,5 +1,7 @@
 # What does the model add beyond token frequency?
 
+[Does each name keep its own value?](../doc-binding/README.md)
+
 **Both attention rules extracted useful context on three new collections.** Adding the model to a development frequency table improved all nine starts. Giving it a different document’s prefix erased that benefit. A table that already knew the previous token was harder to improve. The neural adjustment helped PyTorch docstrings and increased average loss for scikit-learn and Matplotlib modules.
 
 ![Bits per byte with the right context, wrong context and local counts](context.png)

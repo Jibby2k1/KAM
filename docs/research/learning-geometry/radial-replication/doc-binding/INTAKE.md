@@ -1,0 +1,5 @@
+# Natural documentation coverage before prediction
+
+Extract Python function signatures with two Boolean defaults of opposite values and named docstring entries for both. Use unscored open-source libraries networkx, skimage, PIL, imageio, zarr, h5py, bokeh, tifffile, joblib and IPython. Exclude tests, vendors and symlinks. Count how many entries explicitly repeat defaults and permit matched swaps. Keep one pair per distinct function and at most one use of a parameter name pair per module. If native examples are scarce, separate the native coverage count from a controlled test with real names and verified defaults and templated prompts. Never present a constructed pair as observed evidence of natural comprehension.
+
+For controlled pairs hold query suffix, position and token inventory unchanged across evidence swaps. Include counterbalanced queries, matched irrelevant content edits and local controls. Restrict to a single token per answer, 16+ intervening tokens after both evidence fields and context below 151 tokens. Exclude exact 32-token matches to training, dev and all previous Python panels. Freeze decisions before scoring.

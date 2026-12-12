@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="doc-binding" aria-labelledby="doc-binding-title">
+      <h2 id="doc-binding-title">Does each name keep its own value?</h2>
+      <p>Imagine two settings, one on and one off. Swap their values. The answer for the first setting should change one way, and the answer for the second should change the other way. We asked both questions before and after the swap.</p>
+      <figure><a href="doc-binding.png"><img loading="lazy" src="doc-binding.png" alt="The responses form a downward diagonal. Only 6.29% of dot and 7.08% of radial quartets have the right ranking for both names."></a>
+      <figcaption>In the green quadrant, both answers move in the correct direction. Most points fall outside it. Neither small model answered all four questions correctly in any quartet.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/doc-binding/README.md">Try the example and derive the exact limit of threshold repair</a>.</p>
+    </section>
+
     <section id="context-prior" aria-labelledby="context-prior-title">
       <h2 id="context-prior-title">What does a neural network add to a count table?</h2>
       <p>Start with token frequencies from Python text. Let the network adjust them using the words it has already read. Both attention rules improve predictions. Replace the prefix with text from a different document and the improvement disappears.</p>

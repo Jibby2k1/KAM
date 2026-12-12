@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Binding named settings after a swap
+
+Across 44 documented functions in a controlled binary task, dot and radial both scored about 50% individually and solved 0/352 complete quartets in every fit. At the last checkpoint, even separate hindsight thresholds per name and quartet could rescue at most 6.29% for dot and 7.08% for radial. Exact name lookup solved every quartet. These prompts were constructed from function signatures. [Response geometry, controls and Lean proof](learning-geometry/radial-replication/doc-binding/README.md)
+
 ### Neural context on a shared development prior
 
 | Perplexity | Frequency table | + Dot | + Radial | Pair counts | Pairs + dot | Pairs + radial |
