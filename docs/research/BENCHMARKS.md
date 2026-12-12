@@ -5,6 +5,19 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a decoder learn when to copy?
+
+[Study and proofs](learning-geometry/byte-pointer/README.md) · [Learning curves](https://www.raulv.dev/KAM/results.html#byte-pointer)
+
+| JOSS bits per byte | Raw | Fixed copy | Learned copy | Shifted control | Counts |
+|---|---:|---:|---:|---:|---:|
+| Original dot | 2.6541 | 2.5968 | 2.5832 | 2.6545 | 2.1771 |
+| Original radial | 2.6402 | 2.5828 | 2.5699 | 2.6401 | 2.1771 |
+| Free merges dot | 2.5959 | 2.5468 | 2.5319 | 2.5975 | 2.2904 |
+| Free merges radial | 2.5959 | 2.5471 | 2.5319 | 2.5975 | 2.2904 |
+
+On 355,018 bytes from 227 previously examined papers, a 97-parameter gate beat all three neural controls across both encodings and attention rules. It also beat a single weight optimized in hindsight. Counts still led. Gains were concentrated at repeated prefixes.
+
 ### Does radial scoring help on identical next-byte predictions?
 
 [Study, proof and score files](learning-geometry/byte-readers/README.md) · [Course figure](https://www.raulv.dev/KAM/results.html#byte-readers)
