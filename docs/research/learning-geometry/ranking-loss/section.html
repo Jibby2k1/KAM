@@ -1,0 +1,26 @@
+    <section id="ranking-loss" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Can a model get every answer right and still lose?</h2>
+      <p>Choose between two keys. On the left and right, key 1 should win. In the middle, key 0 should win. The middle appears twice as often as either end. A model can rank all three correctly with only 52% confidence. Another can miss the left example and assign enough probability to the other answers to earn a lower average log loss.</p>
+      <figure><img loading="lazy" src="access.png" alt="A product feature ranks all three examples correctly with low confidence. A temperature control earns lower log loss despite a mistake.">
+      <figcaption>Left, two explicit models. Right, training on the same three inputs in random batches. The dashed loss bound applies to the bounded product in this example.</figcaption></figure>
+      <div id="rank-lab" hidden style="padding:1rem;background:var(--panel)">
+        <h3>Change confidence while the winners stay fixed</h3>
+        <label for="rank-strength">Product strength <output id="rank-v" for="rank-strength"></output></label>
+        <input type="range" id="rank-strength" min="0.1" max="50" step="0.1" value="1" style="width:100%">
+        <label for="rank-confidence">Temperature model’s score multiplier <output id="rank-t" for="rank-confidence"></output></label>
+        <input type="range" id="rank-confidence" min="0.05" max="4" step="0.05" value="1" style="width:100%">
+        <div style="overflow-x:auto">
+          <table><caption>Probability assigned to the correct key and mean loss in nats</caption>
+            <thead><tr><th>Model</th><th>Left</th><th>Middle</th><th>Right</th><th>Loss</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Product</th><td id="rank-p0"></td><td id="rank-p1"></td><td id="rank-p2"></td><td id="rank-ploss"></td></tr>
+            <tr><th scope="row">Temperature</th><td id="rank-c0"></td><td id="rank-c1"></td><td id="rank-c2"></td><td id="rank-closs"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="rank-message" aria-live="polite"></p>
+        <button id="rank-reset" type="button">Reset example</button>
+        <p>Try turning the second slider all the way up. As the model grows more confident in its mistake, the loss on that one example can outweigh the gains on the others.</p>
+      </div>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/ranking-loss">Read the derivation, training controls and Lean proof</a></p>
+    </section>

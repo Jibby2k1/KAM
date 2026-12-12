@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Why perfect rankings can have worse log loss](ranking-loss/README.md) · [Interactive three-input example](https://www.raulv.dev/KAM/results.html#ranking-loss)
+
 [Can the same starting predictions lead to different learning paths?](key-penalty/README.md) · [The rank-one update](key-penalty/DERIVATION.md)
 
 [Try the experiment](https://www.raulv.dev/KAM/query-scale.html) · [Compare perplexities](../BENCHMARKS.md#when-does-a-better-memory-improve-the-next-word) · [Inspect the proofs](../FORMAL_VERIFICATION.md) · [Follow the research tree](../RESEARCH_TREE.md)

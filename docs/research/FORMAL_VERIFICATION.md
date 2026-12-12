@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Rankings and log loss](learning-geometry/ranking-loss/Access.lean) · [audit](learning-geometry/ranking-loss/Access.audit) | 16 | Strict ranking separation, bounded mean margin, sharp logistic loss bound and an explicit temperature witness on three inputs. |
+| [Conditional ranking](learning-geometry/ranking-loss/Conditional.lean) · [audit](learning-geometry/ranking-loss/Conditional.audit) | 6 | Fixed-key sign pattern and two residual identities on three inputs. [Scope](learning-geometry/ranking-loss/README.md) |
 | [AdamW coordinates](learning-geometry/key-penalty/Transport.lean) · [audit](learning-geometry/key-penalty/Transport.audit) | 3 | Scalar moment recurrences and a compensated step given the transformed inputs. [Assumptions and numerical checks](learning-geometry/key-penalty/TRANSPORT.md) |
 | [Key penalty](learning-geometry/key-penalty/Gauge.lean) · [audit](learning-geometry/key-penalty/Gauge.audit) | 5 | Reciprocal rescaling and the action of a rank-one operator on aligned and orthogonal vectors. [Scope and derivation](learning-geometry/key-penalty/DERIVATION.md) |
 | [Balanced auxiliary loss](learning-geometry/preference/DirectSupervision.lean) · [audit](learning-geometry/preference/DirectSupervision.audit) | 15 | Exact gradient, interaction bound and strict benefit of shrinking nonzero gaps at zero interaction. [Derivation](learning-geometry/preference/SUPERVISION.md) |

@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can perfect rankings lose on log loss?
+
+[Three-input proof and fitting study](learning-geometry/ranking-loss/README.md) · [Change the confidence](https://www.raulv.dev/KAM/results.html#ranking-loss)
+
+The bounded product fit all three rankings in 48/64 random-batch runs versus 0/64 for temperature, yet averaged 0.64188 versus 0.59328 nats. The product has a sharp loss lower bound of 0.63260. A temperature setting reaches 0.57809 while missing one input. The product failed the loss criterion. Synthetic fitting diagnostic only.
+
 ### Does a learned key penalty help pretraining?
 
 [Perplexities, methods and trajectory plot](learning-geometry/key-penalty/README.md) · [Worked derivation](learning-geometry/key-penalty/DERIVATION.md) · [Lean](learning-geometry/key-penalty/Gauge.lean)
