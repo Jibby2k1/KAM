@@ -76,6 +76,13 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="blend-bound" aria-labelledby="blend-bound-title">
+      <h2 id="blend-bound-title">Could a better mixing weight fix the reader?</h2>
+      <p>Imagine getting the answers first and choosing the best possible balance between two forecasts. Even with that advantage, 18 of 24 neural comparisons fell short of a direct gate trained on the same data. The other six had very little room to improve.</p>
+      <figure><a href="ceiling.png"><img src="ceiling.png" width="1829" height="1116" alt="Dot and radial curves almost coincide. Only free merges fitted on FineWeb barely cross zero for neural models."></a>
+      <figcaption>Follow each curve from one forecast to the other. The highest point is the best any fixed weight could do on these previously examined documents. The orange line shows a count model.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/blend-bound">See how two tangent bounds cover the whole curve</a></p>
+    </section>
     <section id="copy-optimum" aria-labelledby="copy-optimum-title">
       <h2 id="copy-optimum-title">Why can better probabilities cost more bits?</h2>
       <p>Suppose the same four bytes appeared several times and the same byte always followed. If that vote is right 60% of the time and the model gives it 20%, copying halfway brings it to 60%. If the model already gives it 80%, copying can only make it more confident.</p>

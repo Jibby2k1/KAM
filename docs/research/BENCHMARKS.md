@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a single mixing weight improve copy predictions across sources?
+
+[FineWeb and C4 comparison with Lean bound](learning-geometry/blend-bound/README.md) · [Curves](https://www.raulv.dev/KAM/results.html#blend-bound)
+
+Previously examined panels with 768 documents each. The learned blend cost 0.124–0.270 millibits per overall byte against a direct confidence-aware gate fitted on the entire source. Even using the scoring outcomes to pick a separate fixed weight per seed and refitting both forecasts on the full source left 18 of 24 neural comparisons below zero savings. The remaining six could save less than 0.016 each. No promotion.
+
 ### When should the decoder trust a unanimous vote?
 
 [Proof, score breakdown and paired intervals](learning-geometry/copy-optimum/README.md) · [Visual guide](https://www.raulv.dev/KAM/results.html#copy-optimum)
