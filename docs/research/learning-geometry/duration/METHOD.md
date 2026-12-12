@@ -1,0 +1,31 @@
+# Study design and audit
+
+## Fresh samples
+
+The source was the pinned FineWeb-Edu sample/10BT shard already used by the archive, with its existing 2,048-ID word-boundary tokenizer. Earlier data discovery inspected the shard. Freshness here means new windows from new Web host families relative to the checked archive. It does not mean a new publisher distribution or future dates. We verified the publisher's file ID and byte size, excluded the earlier reserved row groups and sampled by a new outcome-independent hash order. Only the required byte ranges were fetched.
+
+Two parquet row groups supplied evaluation candidates and nine different groups supplied training candidates. One document per normalized host family was eligible. We screened the windows against **181,347 historical examples across 43 roles**, using case-folded whitespace-collapsed 64-byte spans and 13-word sequences. We also excluded repeated spans between new windows, checked token sequences of length 32 against the decoder fitting pool and across splits, and checked domain keys and document IDs. Eight or fewer windows came from a training document. Each held document supplied four nonoverlapping windows. Matching is approximate for related domains, shorter phrases and paraphrases.
+
+The selected query training set has 16,384 windows from 3,887 hosts. The evaluation set has 1,536 windows from 384 separate hosts. Each window contributes the final 64 next-token labels with up to 128 preceding tokens. Every method therefore gets 1,048,576 training predictions and 98,304 held predictions per checkpoint. A trajectory traverses the training pool once. The order changes by decoder seed.
+
+## What learns
+
+For each of 12 new seeds (5201–5212), warm a two-layer, three-head, 96-wide causal transformer from scratch on 16,384 windows drawn without replacement from the same 27,392-window decoder fitting pool as the preceding experiment. Each decoder receives 512 batches of 32 windows of 128 transitions. Freeze all 631,038 parameters. No optimizer sees held results while learning.
+
+The only trainable component in the comparison is a new 8 × 8 matrix W initialized to zero. Form the context vector from a constant and the first seven coordinates of the final normalized hidden state. For a word piece seen among the latest 64 visible tokens, use the context immediately preceding its latest occurrence as its key. Add the query-key dot product x W kᵀ / √8 to that word piece's native output logit. Other logits stay unchanged. All 2,046 eligible output classes, including words absent from the visible history, count toward loss.
+
+The complement of the seen types retains its native conditional probabilities. We group it into one class for updates and predictive KL and add back its exact conditional cost when the target is a miss. A dense numerical fixture checks loss, KL, gradients and the model Fisher against autograd. Independent small trajectories reproduce the previous head code with the same budgets.
+
+## Direction and step size
+
+The gradient of categorical log loss is the model expectation of the flattened score features minus the observed feature. The per-token Hessian equals their covariance under the current predictive distribution. The Fisher direction solves the batch-averaged covariance system with an identity ridge of 0.001 times the mean diagonal. Whitening left-multiplies the negative matrix gradient by the inverse uncentered second moment of the first batch's query inputs. It estimates the matrix once without using targets. This is the ordinary gradient step in coordinates whitened by the inverse square root, transformed back to the original weights.
+
+A separate Adam trajectory on the same batches (learning rate 0.015, betas 0.9 and 0.999, epsilon 10⁻⁸) sets the budget for each update. Both arms use positive bisection to match the reference batch mean KL from the old distribution to the new one, evaluated at each arm's own current weights. For logit change h at probabilities p, the KL along a positive ray s is log Eₚ exp(s h) − s Eₚ h. The derivative starts at zero and the second derivative is a variance, giving monotonicity on a nonconstant ray. This matches predictive movement on training data only.
+
+For realized target y the held loss change is Eₚ h − hᵧ + KL(old || new). Replacing KL by half the predictive variance of h gives absolute error at most (max h − min h)³/6, since the third derivative is the third central moment. The implementation checks the exact identity and the remainder at each scored position.
+
+## Timing and inference
+
+Each pair runs on the same GPU. Both code paths receive a disposable warm-up. From identical initialization, run Fisher, whitening, whitening, Fisher or the reverse, alternating order within each job. Each pass must reproduce its method's first path. The two measurements are averaged per seed and never treated as independent fits. Synchronized elapsed wall time covers frozen-decoder feature extraction, computing and applying the direction, the one-time whitening inverse or repeated Fisher solves, KL bisection, update checks and synchronization. The clock excludes staging, shared warm training, shared Adam budget generation, disposable warm-up and held scoring. It measures these implementations, including full dense Fisher construction. It is not an estimate of optimal kernel performance.
+
+The primary endpoint is step 256. Early learning is the mean of post-update losses 1–8. Later checkpoints and comparisons at matched elapsed time are descriptive. For each seed the equal-time cutoff is the faster arm's elapsed time at step 8 or 256. For both methods use the last completed update on its averaged clock by that deadline, without interpolation. All gains subtract Fisher loss from whitened loss. Pointwise 95% percentile intervals resample 12 paired seed trajectories and 384 entire held hosts independently with replacement, using 24,000 draws. Equal host weighting equals token weighting here. Timing ratios use the geometric mean of within-seed ratios and paired seed resampling only. Timing intervals do not model variation across future machines or cluster loads. This design compares learning of a retrieval output head under one schedule. It leaves full decoder optimization open.

@@ -9,11 +9,11 @@ The basketball ranges span two readers and two column orders. The learning row g
 ## What if the model learned the right rule in the wrong coordinates?
 
 * **Transfer.** [Choose a continuation](learning-geometry/publisher/README.md) and [choose the memory weight](learning-geometry/host/README.md) transferred independently. [The combined rule](learning-geometry/composition/README.md) improved three already opened panels.
-* **Joint learning.** [Whitened embeddings](learning-geometry/embedding/README.md) and [shared codes](learning-geometry/tied/README.md) → [scorecard](BENCHMARKS.md#did-the-nonlinear-query-improve-pretraining). The nonlinear query remains behind dot on WikiText.
+* **Joint learning.** [Whitened embeddings](learning-geometry/embedding/README.md) and [shared codes](learning-geometry/tied/README.md) → [width and sharing separated](learning-geometry/width/README.md) → [scorecard](BENCHMARKS.md#did-the-nonlinear-query-improve-pretraining). The nonlinear query remains behind dot on WikiText.
 * **Representation.** [Two and three signs](learning-geometry/parity/ODD_PARITY.md) → [change units](learning-geometry/rectangle/README.md) → [rotate the axes](learning-geometry/offdiag/OFFDIAG.md) → [recover the orientation](learning-geometry/orientation/ORIENTATION.md).
 * **Memory.** [Replace the page](learning-geometry/replacement/BANK_CROSS.md) → [swap the returned words](learning-geometry/lookup/README.md) → [blend keys](learning-geometry/backoff/README.md) or [learn the copy weight](learning-geometry/mass/README.md).
 * **Teaching.** [Separate group and word loss](learning-geometry/teacher/TEACHER_PARTS.md) → [patch hidden states](learning-geometry/layers/README.md) → [test sharpening](learning-geometry/sharpening/README.md). The correction lost to the simple control.
-* **Optimization.** [Change the coordinates](learning-geometry/whitening/README.md) → [measure on text](learning-geometry/text/README.md). Matching the training KL left a small endpoint gap with whitening whose interval crossed zero.
+* **Optimization.** [Change the coordinates](learning-geometry/whitening/README.md) → [measure on text](learning-geometry/text/README.md) → [test 256 updates](learning-geometry/duration/README.md). Matching the training KL left a small endpoint gap with whitening whose interval crossed zero.
 
 ## 1. Representation → what can a head express?
 

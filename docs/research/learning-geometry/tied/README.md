@@ -1,4 +1,6 @@
-# Sharing the byte code helped both queries
+# A wider shared byte code helped both queries at the same parameter budget
+
+The [later factorial study](../width/README.md) varied sharing and width independently. Widening helped on WikiText. Sharing at fixed width showed no reliable gain.
 
 **Shared dot gave the lowest mean loss on both panels.** Sharing improved final prediction in all four seeds for both queries on both panels. Whether sharing specifically helps the nonlinear KAM query relative to dot remains inconclusive. Neither design established a KAM advantage.
 

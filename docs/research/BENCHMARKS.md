@@ -35,7 +35,9 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 | Separate codes, dot | 2.9345 | 7.64 | 4.1614 | 17.89 |
 | Separate codes, nonlinear | 2.9677 | 7.82 | 4.1832 | 18.17 |
 
-The whitened nonlinear query cost 0.03906 [0.02820, 0.05133] extra bits per byte on WikiText relative to whitened dot. The effect of whitening on that gap remained uncertain. Sharing the byte code helped both query types at the second budget. Neither experiment established a preferential benefit for KAM. Token perplexities from the memory readers use a different prediction unit.
+The whitened nonlinear query cost 0.03906 [0.02820, 0.05133] extra bits per byte on WikiText relative to whitened dot. The effect of whitening on that gap remained uncertain. At the second budget, a shared 18-dimensional byte code beat two separate 10-dimensional codes. The [matched-width follow-up](learning-geometry/width/README.md) traced the WikiText advantage to extra dimensions. Averaging the two paths, widening saved 0.08683 bits/byte for dot and 0.10369 for KAM. Sharing at fixed width had no reliable benefit. The follow-up changes parameter count to isolate each design choice. Neither experiment established a preferential benefit for KAM. Token perplexities from the memory readers use a different prediction unit.
+
+**Replay limit.** A subsequent diagnostic attempted to reproduce the ordinary dot arm before editing any queries. Two replays missed the maximum per-report tolerance of 0.000001 bits/byte on CRS at step 4,096, with discrepancies of 0.00000195 and 0.00000675. Both stopped there. No query intervention was scored. The tables give the original estimates.
 
 ### Did the model learn useful structure?
 
@@ -71,6 +73,8 @@ The [adaptive blend](learning-geometry/backoff/README.md) saved 23.35 [18.40, 28
 **Closed with a negative result.** A simple logit multiplier fitted on the training side (about 1.01) beat the corrected student in all nine seed–panel pairs. The two-model oracle also trailed it on all three means. Keep [sharpened self](learning-geometry/sharpening/README.md) as a control. Intervals in these memory comparisons resample paired whole hosts or dates at 95%, conditional on the three fits.
 
 **Learning a query on real text.** In a different [FineWeb-Edu experiment](learning-geometry/text/README.md), a 631,038-parameter decoder was frozen and a 64-parameter query trained for 64 updates. Held perplexity on 29,376 targets from 459 windows and 64 hosts went from 40.974 to 40.183 with gradient descent, 40.167 with Adam, 40.095 with a whitened gradient and 40.085 with Fisher. Fisher beat Adam in all eight paired seeds. Its final lead over whitening was uncertain. The methods matched training KL per update. They used different amounts of computation.
+
+**Longer optimizer comparison.** On [98,304 fresh targets from 384 hosts](learning-geometry/duration/README.md), Fisher saved 4.342 [3.112, 5.744] millinats per token over the whitened gradient across updates 1–8. All 12 paired fits favored Fisher early. At step 256 the gain was −0.078 [−0.194, 0.028]. Only two fits still favored Fisher. This is evidence for faster learning per early update, with no resolved final gain.
 
 **Learning the right axes.** In a [controlled experiment](learning-geometry/orientation/ORIENTATION.md) across 512 paired streams, a fourth moment of the training inputs revealed a hidden orientation. Under reciprocal rescaling, compact quadratic excess binary log loss fell from 52.82 to 1.99 millinats with SGD and 112.37 to 2.37 with Adam. Correcting coefficient length alone gave 52.35 and 109.28. The direction estimator assumes a nonzero moment with known sign. This tests a specific mathematical mechanism. None of these results establishes a general pretraining advantage over matched dot attention.
 

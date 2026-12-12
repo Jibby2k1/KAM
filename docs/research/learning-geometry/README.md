@@ -42,13 +42,13 @@ Read “in the …” and recall seeing both “in the morning” and “the gar
 
 ## 3. Is the optimizer seeing a better direction?
 
-[Reversing a residual direction](direction/README.md) damaged the memory gate. [Adding the residual after calibration](optimization/README.md) helped, though only one panel separated it from all the matched controls. For a separate linear query on badly scaled synthetic inputs, [whitening the inputs](whitening/README.md) reduced Fisher's lead over plain gradient descent from 138.247 to 0.574 millinats. On [real text](text/README.md) the endpoint comparison with whitening remained uncertain. Matching the change in training predictions leaves compute cost unconstrained.
+[Reversing a residual direction](direction/README.md) damaged the memory gate. [Adding the residual after calibration](optimization/README.md) helped, though only one panel separated it from all the matched controls. For a separate linear query on badly scaled synthetic inputs, [whitening the inputs](whitening/README.md) reduced Fisher's lead over plain gradient descent from 138.247 to 0.574 millinats. On [real text](text/README.md) the endpoint comparison with whitening remained uncertain. [Following 12 paired fits for 256 updates](duration/README.md) on fresh windows confirmed the early lead and left no resolved endpoint benefit. Matching the change in training predictions leaves compute cost unconstrained.
 
 ## Two independent transfers and a pretraining control
 
 * [What should memory return?](publisher/README.md) On a new technical publisher, a fixed blend recovers most of the value of adapting the match length.
 * [How much should the model copy?](host/README.md) A gate fitted earlier reduced average loss on 920 of 960 unseen website families. [Combining the two decisions](composition/README.md) helped on all three previously opened panels.
-* [Do embeddings change the outcome?](embedding/README.md) Whitening left the nonlinear query behind dot on WikiText. [Sharing a byte representation](tied/README.md) improved both in a separate matched design.
+* [Do embeddings change the outcome?](embedding/README.md) Whitening left the nonlinear query behind dot on WikiText. A [shared wider code](tied/README.md) improved both in a separate matched design. [Holding the width fixed](width/README.md) left the effect of sharing unresolved.
 * [What geometry survives a change of coordinates?](topology/RESULT.md) Neighbors and apparent loops changed while forecasts stayed fixed. [Weak fourth moments](axes/REPORT.md) also defeated an orientation correction in a controlled test.
 * [What did a revision reader learn?](revision/RESULT.md) Training the recurrent encoder with variable histories widened the direct reader's lead. [The timeliness test](timing/RESULT.md) remained unresolved.
 
