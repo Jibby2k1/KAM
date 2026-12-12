@@ -79,6 +79,14 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="byte-regularization" aria-labelledby="byte-regularization-title">
+      <h2 id="byte-regularization-title">Why would an unrelated label help prediction?</h2>
+      <p>Keep the real next token as the main target. Add a small second task that asks for the first byte from a different example. The second task still tells the model which bytes are common. We can give it those frequencies directly and remove the random draw.</p>
+      <figure><img loading="lazy" src="byte-regularization.png" alt="After calibration, a fixed byte histogram on intact tokens saves 34 millinats per scientific token but costs about 2.5 per Web token.">
+      <figcaption>Read right of zero as better than ordinary training. For each model we adjusted confidence on separate examples without changing token rankings. Most of the scientific-text gain survived. Web text got worse.</figcaption></figure>
+      <p>Imagine just two possible bytes. If one occurs three times in four, training against a 75/25 target gives the same average gradient at fixed weights as drawing one label at a time. The steps fluctuate only in the sampling version for a fixed example. Adam can turn those fluctuations into different learning paths. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/byte-regularization">Inspect the proofs, controls and failed tests</a>.</p>
+    </section>
+
     <section id="byte-cuts" aria-labelledby="byte-cuts-title">
       <h2 id="byte-cuts-title">Where should we stop reading before asking for a prediction?</h2>
       <p>Give the same model a prefix in two ways. One keeps spaces separate. The other attaches some spaces to letters. Convert both predictions to probabilities for the next byte. Would you trust one forecast or average them?</p>

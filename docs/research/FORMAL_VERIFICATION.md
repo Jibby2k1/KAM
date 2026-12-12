@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Noise](learning-geometry/byte-regularization/Noise.lean) · [audit](learning-geometry/byte-regularization/Noise.audit) | 4 | Random byte gradient moments and projected squared residual under fixed linear updates. |
+| [Byte groups](learning-geometry/byte-regularization/ByteGradient.lean) · [length](learning-geometry/byte-regularization/Norm.lean) · [derivation](learning-geometry/byte-regularization/MECHANISM.md) | 4 | Conditional log loss, orthogonality and energy under inverse probability weighting. |
 | [Two forecasts](learning-geometry/byte-cuts/Pool.lean) · [audit](learning-geometry/byte-cuts/Pool.audit) | 5 | Geometric pool log score, criterion for beating both individual forecasts and affinity nonnegativity. |
 | [Averaging over angles](learning-geometry/rings/RingLoss.lean) · [audit](learning-geometry/rings/RingLoss.audit) | 13 | Weighted binary log loss, KL decomposition, covariance correction and four-turn projection. |
 | [Bounded temperature](learning-geometry/ranking-loss/Entropy.lean) · [audit](learning-geometry/ranking-loss/Entropy.audit) | 11 | Entropy inequality and constructive sharpness for a three-input model. |

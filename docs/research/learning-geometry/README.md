@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[What shuffled targets change](byte-regularization/README.md)
+
 [Why the location of the next byte changes the winner](byte-cuts/README.md)
 
 [When angle is a shortcut](rings/README.md) · [Explore a training run](https://www.raulv.dev/KAM/results.html#rings) · [Bounded temperature and entropy](ranking-loss/ENTROPY.md)

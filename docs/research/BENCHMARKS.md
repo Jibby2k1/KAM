@@ -5,6 +5,13 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What happens when we shuffle training labels?
+
+[Both experiments and controls](learning-geometry/byte-regularization/README.md) · [Course graphic](https://www.raulv.dev/KAM/results.html#byte-regularization)
+
+On 2,304 previously examined windows per source after separate calibration, rolled byte labels saved 0.0203 nats per token on scientific text and cost 0.0055 on Web. A fixed training histogram at intact token boundaries saved 0.0343 on science and cost 0.0025 on Web. Dot and radial both showed the tradeoff. The proposed cut-prefix correction failed the Web safety and intact-context comparisons.
+
+
 ### Does averaging two encodings help predict the next byte?
 
 [Locations, controls and accuracy](learning-geometry/byte-cuts/README.md) · [Course graphic](https://www.raulv.dev/KAM/results.html#byte-cuts)
