@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a clue worth? · KAM</title>
+<meta name="description" content="An exact two-word experiment separates information in a clue from the benefit of fixing a weak baseline.">
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#172b3b;--muted:#455974;--rule:#cddae3;--soft:#f2f6fa;--a:#06766b;--b:#31599f;--warm:#9d431b;--shade:#e3f4ef;--gold:#fac15a;font:16px/1.58 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#14191f;--ink:#eef4fc;--muted:#b8c6d8;--rule:#415062;--soft:#1a232d;--a:#75e2cb;--b:#a4c1ff;--warm:#ffae83;--shade:#14332f}}
+[hidden]{display:none!important}*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0}main{max-width:60rem;margin:auto;padding:clamp(.9rem,3.8vw,2.5rem)}
+header,.row,.buttons,footer,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}header,.row{justify-content:space-between}header{padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+a,summary{color:var(--b);text-underline-offset:3px}summary{font-weight:650;cursor:pointer}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em;margin:1.1em 0 .5em}h1{font-size:clamp(2rem,4.8vw,3.1rem);margin-top:.78em}h2{font-size:1.4rem}
+.lead{color:var(--muted);font-size:1.14rem;margin:0 0 1.15rem}.hint,.legend{font-size:.92rem;color:var(--muted);margin:.5rem 0}
+.lab{background:var(--soft);border:1px solid var(--rule);border-radius:.85rem;padding:clamp(.75rem,2.5vw,1.5rem);margin:1.25rem 0 1.7rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.35rem,4vw,2.65rem)}.pair>*{min-width:0}
+figure{margin:0}svg{width:100%;height:auto;display:block;overflow:visible}svg text{fill:var(--ink);font:650 14px system-ui,sans-serif}svg .tick{fill:var(--muted);font-size:13px;font-weight:500}
+svg .track{stroke:var(--rule);stroke-width:4;stroke-linecap:round}svg .available{stroke:var(--a);stroke-width:4;stroke-linecap:round}svg .truth{stroke:var(--b);stroke-width:2.6;fill:var(--paper)}svg .reader{fill:var(--a);stroke:var(--paper);stroke-width:1.2}
+svg .square{fill:var(--gold);stroke:#16334c;stroke-width:1.8}svg .guide{stroke:var(--rule);stroke-width:1;fill:none}
+.green{color:var(--a)}.blue{color:var(--b)}.rust{color:var(--warm)}button,input{font:inherit}button{background:var(--paper);color:var(--b);border:1px solid var(--rule);border-radius:.44rem;padding:.44rem .78rem;cursor:pointer;min-height:44px;font-weight:600}
+button:hover{border-color:var(--b)}:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+button[aria-pressed="true"],button.primary{background:var(--b);color:var(--paper);border-color:var(--b)}
+input[type=range]{display:block;width:100%;accent-color:var(--a);cursor:pointer;min-height:34px;margin:0 0 .45rem}
+#signal{accent-color:var(--b)}#base{accent-color:var(--warm)}input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:var(--warm);margin:0;cursor:pointer}
+label{font-weight:650}.flip{display:flex;align-items:center;gap:.5rem;cursor:pointer;min-height:44px}
+output,.metrics,svg text,.slopes,.math,td{font-variant-numeric:tabular-nums}output{font-weight:720;font-size:1.13rem}
+.buttons{gap:.45rem;margin:0 0 1rem}.buttons button{font-size:.94rem;flex:1 1 auto}.key{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;color:var(--muted);margin:0 0 .8rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.85rem 0 0}
+.metrics div{border-left:3px solid currentColor;padding-left:.7rem}.metrics strong,.slopes strong{display:block;font-size:clamp(1.25rem,3vw,1.85rem);line-height:1.25;letter-spacing:-.03em}
+.metrics span{font-size:.94rem;font-weight:600}.reading{padding:.72rem 1rem;background:var(--paper);border-radius:.48rem;margin:.7rem 0 1.2rem;line-height:1.47}
+.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .75rem;font-size:.93rem}
+.legend{gap:.35rem 1rem;font-weight:610}.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend span:before{content:"";display:inline-block;width:.78rem;height:.78rem;box-sizing:border-box}.circle:before{border-radius:100%;border:2.5px solid var(--b)}
+.diamond:before{background:var(--a);transform:rotate(45deg) scale(.83)}.gold:before{background:var(--gold);border:1.5px solid #16334c}
+.geo{margin:1rem 0;align-items:center}.geo figure{border-radius:.7rem;background:var(--soft);padding:.9rem 1rem .6rem}
+.slopes{display:flex;justify-content:space-between;gap:.4rem;margin:.5rem 0 .8rem}.slopes>div{flex:1 1 auto}.slopes strong{font-size:1.3rem}.slopes span{color:var(--muted);font-size:.87rem}
+.math{font:1rem/1.62 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;background:var(--soft);padding:.8em 1em;border-radius:.45em}
+.note{border-left:3px solid var(--warm);padding-left:1rem}.small{font-size:.92rem}.geo p{margin:.45rem 0}.geo .math{margin:.72rem 0}
+details{border-top:1px solid var(--rule);padding:1rem 0 .25rem;margin-top:1rem}footer{margin:2rem 0 1rem;border-top:1px solid var(--rule);padding-top:1rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;table-layout:fixed}th,td{border-bottom:1px solid var(--rule);padding:.42rem .15rem;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left}
+caption{font-weight:650;text-align:left;padding-bottom:.4rem}.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;height:1px;width:1px}
+@media(max-width:730px){.pair{grid-template-columns:minmax(0,1fr);gap:.95rem}figure{max-width:26rem;margin:auto}
+.buttons{display:grid;grid-template-columns:1fr 1fr}.buttons button{padding:.32rem}.metrics{gap:.35rem}.metrics div{padding-left:.42rem}
+.metrics span{font-size:.84rem}.metrics strong{font-size:clamp(.98rem,4.3vw,1.35rem)}.metrics div{display:flex;flex-direction:column;justify-content:space-between}
+.reading{padding:.65rem .75rem;font-size:.96rem}.lead{font-size:1.05rem}table{font-size:.83rem}.geo figure{padding:.85rem}.legend{font-size:.85rem}.slopes strong{font-size:1.15rem}}
+@media(max-width:390px){.metrics{gap:.2rem}.metrics div{padding-left:.29rem;border-width:2px}.metrics span{font-size:.765rem}.metrics strong{font-size:4.1vw}
+.buttons button,.actions,label{font-size:.88rem}.legend{gap:.4rem .62rem;font-size:.82rem}.row{gap:.05rem .5rem}
+output{font-size:1.03rem}.slopes span{font-size:.81rem}.slopes strong{font-size:1.08rem}.lab{padding:.69rem}svg .tick{font-size:14px}svg text{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Kernel Adaptive Memory</b><a href="results.html#gate-cues">← Gate results</a></header>
+<h1>What is a clue worth?</h1>
+<p class="lead">A reader improves after seeing a new clue. Did the clue teach it anything? Try a case where the reader gets better even though the clue tells it nothing.</p>
+<p>The next word is either A or B. Each appears half the time. Before guessing, the reader sees a <b>−</b> or <b>+</b> clue, equally often. Its gate blends two predictors, so every forecast must lie between their predictions for A.</p>
+<noscript>Enable JavaScript for the live experiment. The worked example and proof below are readable without it.</noscript>
+<p id="fail" role="alert" hidden>The numerical checks failed. The live example has been hidden.</p>
+<section class="lab" id="lab" hidden aria-label="Experiment with the information and predictive value of a binary clue">
+<div class="buttons" role="group" aria-label="Choose a worked example">
+<button type="button" id="honest">Useful clue</button>
+<button type="button" id="reversed">Flipped clue</button>
+<button type="button" id="underfit">Weak baseline</button>
+<button type="button" id="capped">Out of reach</button>
+</div>
+<div class="metrics">
+<div class="blue"><span>Information</span><strong id="info"></strong></div>
+<div id="gainCard" class="green"><span>Reader gain</span><strong id="gain"></strong></div>
+<div><span>Upper bound</span><strong id="bound"></strong></div>
+</div>
+<p class="hint">Nats per word. Information measures how much a perfect reader can save in log loss by seeing the clue. Reader gain measures what this gate saves against your baseline.</p>
+<p class="reading" id="result"></p>
+<div class="pair">
+<div>
+<p class="key">1 · Change the experiment</p>
+<div class="row"><label for="signal">True A rates (− / +)</label><output id="rates" for="signal" class="blue"></output></div>
+<input id="signal" type="range" min="0" max="49" value="0" aria-label="True A rates for minus and plus clues">
+<div class="row"><label for="reach">Gate’s range</label><output id="limits" for="reach" class="green"></output></div>
+<input id="reach" type="range" min="5" max="49" value="32" aria-describedby="reachHint">
+<div class="row"><label for="base">Baseline without clue</label><output id="prior" for="base" class="rust"></output></div>
+<input id="base" type="range" min="18" max="82" value="30" aria-describedby="reachHint">
+<div class="actions"><button type="button" id="fit">Fit baseline</button><label class="flip"><input id="reverse" type="checkbox">Flip the clue</label></div>
+<p class="hint" id="reachHint">Both readers share the same range. Narrowing it moves any forecast outside the range to the nearest endpoint.</p>
+</div>
+<div>
+<p class="key">2 · Compare predictions for A</p>
+<figure>
+<svg viewBox="0 0 360 208" role="img" aria-labelledby="forecastTitle forecastDesc">
+<title id="forecastTitle">Forecasts versus true rates for word A</title><desc id="forecastDesc"></desc>
+<rect id="band" y="26" height="156" rx="4" fill="var(--shade)"/>
+<path d="M180 26V182" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".65"/>
+<g class="track"><path d="M14 41H346 M14 103H346 M14 165H346"/></g>
+<path class="available" id="tracks"/>
+<g><text x="2" y="16">No clue</text><text x="2" y="78">− clue</text><text x="2" y="140">+ clue</text></g>
+<g text-anchor="end"><text x="358" y="16" id="row0"></text><text x="358" y="78" id="row1"></text><text x="358" y="140" id="row2"></text></g>
+<g class="truth"><circle cx="180" cy="41" r="10"/><circle id="true1" cy="103" r="10"/><circle id="true2" cy="165" r="10"/></g>
+<rect id="guess0" y="35" width="12" height="12" rx="1" class="square"/>
+<g class="reader"><path id="guess1" d="M0 -8L8 0L0 8L-8 0Z"/><path id="guess2" d="M0 -8L8 0L0 8L-8 0Z"/></g>
+<g text-anchor="middle"><text class="tick" x="14" y="201">0%</text><text class="tick" x="180" y="201">50%</text><text class="tick" x="346" y="201">100%</text></g>
+</svg>
+<figcaption>
+<div class="legend"><span class="circle">True rate</span><span class="gold">Baseline</span><span class="diamond">Reader</span></div>
+<p class="hint" id="plotNote"></p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p class="sr" role="status" aria-live="polite" aria-atomic="true" id="announce"></p>
+</section>
+<h2>Why does the ceiling move?</h2>
+<p>Without a clue, the best forecast for A is 50%. When the baseline misses that mark, some improvement is available just by moving toward 50%. The bound allows for that opportunity.</p>
+<div class="pair geo" id="geometry" hidden>
+<figure>
+<svg viewBox="0 0 360 212" role="img" aria-labelledby="curveTitle curveDesc">
+<title id="curveTitle">Expected log score and the tangent at the baseline</title><desc id="curveDesc"></desc>
+<defs><clipPath id="frame"><rect x="22" y="29" width="316" height="144"/></clipPath></defs>
+<path class="guide" d="M22 29V173H338V29M180 29V173M22 69H338"/>
+<text class="tick" x="180" y="16" text-anchor="middle">Best score at 50%</text>
+<path id="shape" fill="none" stroke="var(--b)" stroke-width="3.2"/>
+<path id="tangent" clip-path="url(#frame)" stroke="var(--warm)" stroke-width="2.7" stroke-dasharray="7 4"/>
+<circle cx="180" cy="69" r="4.5" fill="var(--b)"/>
+<rect id="baselineDot" width="13" height="13" rx="1" class="square"/>
+<g text-anchor="middle"><text id="lo" class="tick" x="22" y="198"></text><text class="tick" x="180" y="198">50%</text><text id="hi" class="tick" x="338" y="198"></text></g>
+</svg>
+<figcaption class="hint">The <b class="blue">solid curve</b> shows the baseline’s expected log score. Higher is better. The <b class="rust">dashed tangent</b> shows which way to move from the square. The axes rescale with the gate’s range.</figcaption>
+</figure>
+<div>
+<p>Imagine moving a tiny fraction of the way toward each endpoint. A positive slope means that move helps.</p>
+<div class="slopes">
+<div><span id="towardLo"></span><strong id="slopeL"></strong></div>
+<div><span id="towardHi"></span><strong id="slopeU"></strong></div>
+<div><span>Larger slope δ</span><strong id="delta"></strong></div>
+</div>
+<p id="slopeText"></p>
+<div class="math">Bound = information + log(1 + δ)<br><span id="equation"></span></div>
+<button type="button" id="clear" class="primary">Fit baseline to 50%</button>
+</div>
+</div>
+<h2>Try the weak baseline</h2>
+<p>Make each clue a coin flip unrelated to the word. A follows either sign 50% of the time. Suppose the baseline guessed 30%. The new reader guesses 50% for <em>both</em> signs. It could have made exactly the same improvement with the clue hidden.</p>
+<div class="math">Gain = ½ log(0.50 / 0.30) + ½ log(0.50 / 0.70)<br>≈ 0.08718 nats per word</div>
+<p>Now fit the baseline to 50%. Both slopes vanish, the bound falls to zero, and the gain disappears. In the useful example, flipping the clue preserves its information but makes the reader worse. In the last example, even correct use leaves a gap because a gate between 18% and 82% cannot reach 1% or 99%.</p>
+<figure id="film" style="margin:1.5rem auto;max-width:46rem">
+<video controls playsinline preload="none" aria-label="A clue that teaches nothing, a 32-second silent animation" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:.6rem" poster="media/cue-bound-poster.png" src="media/cue-bound.mp4"><a href="media/cue-bound.mp4">Play the film</a></video>
+<figcaption class="hint">Watch the baseline move along the score curve. Silent, 32 seconds. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/demo/media/cue-bound-transcript.md">Read the transcript</a></figcaption>
+</figure>
+<details id="numbers" hidden>
+<summary>Inspect the four outcomes and numerical checks</summary>
+<p>Each sign arrives with probability ½. Multiply this by the conditional word frequency to get its joint probability. The last two columns are the probabilities assigned to the indicated word.</p>
+<table>
+<caption>Current joint law and forecasts</caption>
+<thead><tr><th scope="col">Clue, word</th><th scope="col">Joint chance</th><th scope="col">Baseline</th><th scope="col">Reader</th></tr></thead>
+<tbody id="cells"></tbody>
+</table>
+<p id="verify"></p>
+</details>
+<details>
+<summary>Derive the endpoint correction</summary>
+<p>Let <i>q</i> be the baseline’s probability of A and <i>r</i> one endpoint. When A and B are equally frequent, the expected log score is <i>S(q)</i> = ½ log <i>q</i> + ½ log(1 − <i>q</i>). A step of size <i>t</i> moves the forecast to <i>q + t(r − q)</i>. Differentiate its score at <i>t</i> = 0.</p>
+<div class="math">Slope toward r = (½ − q)(r − q) / [q(1 − q)]</div>
+<p>The slope is linear in the change <i>r − q</i>, so its maximum over the segment occurs at one of the endpoints. Call that maximum δ. Staying put has slope zero, so δ is at least zero. It measures a local opportunity for improvement. It need not equal the improvement achieved by a refit.</p>
+<p>For each clue and word, let <i>u</i> be their joint probability, <i>b</i> the product of their separate probabilities, and <i>R</i> the reader’s probability of that word divided by the baseline’s. Sum over the four outcomes.</p>
+<div class="math">I = Σ u log(u / b)<br>G = Σ u log R<br>Z = Σ b R</div>
+<p>For a fixed sign, averaging the probability ratio over the original word frequencies gives one plus the slope toward that sign’s forecast. Averaging over signs gives <i>Z</i> ≤ 1 + δ. By concavity of log, the average of log(<i>bR/u</i>) is at most the log of its average. Thus <i>G − I</i> ≤ log <i>Z</i> ≤ log(1 + δ).</p>
+</details>
+<p class="note">This is an exact two-word example with invented frequencies. Applying the endpoint bound to a language model requires common fixed predictors and the true outcome law at the chosen level of context. A held-out score gain alone cannot measure the clue’s information.</p>
+<footer><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CUE_BOUND.md">Derivation and Lean proof</a><a href="results.html#gate-cues">See the gate results</a><a href="clue.html">Explore the sign of a clue</a></footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,value)=>{by(id).textContent=value};
+const attr=(id,name,value)=>by(id).setAttribute(name,value);
+const pct=n=>Math.round(n*100)+"%";
+const fmt=(n,signed=false)=>(n<-.000005?"−":signed&&n>.000005?"+":"")+Math.abs(n).toFixed(5);
+const presets={honest:[20,32,50,false],reversed:[20,32,50,true],underfit:[0,32,30,false],capped:[49,32,50,false]};
+const score=q=>.5*Math.log(4*q*(1-q));
+function calculate(gap,width,q,flip) {
+  const lo=.5-width,hi=.5+width;
+  const y=.5+gap,r=.5+(flip?-1:1)*Math.min(gap,width);
+  const slope=v=>(.5-q)*(v-q)/(q*(1-q));
+  const left=slope(lo),right=slope(hi),delta=Math.max(0,left,right);
+  const price=Math.log1p(delta);
+  let gain=0,info=0,Z=0;
+  const cells=[];
+  for(const sign of [-1,1]){
+    for(const word of [1,-1]){
+      const truth=sign*word===1?y:1-y,reader=sign*word===1?r:1-r;
+      const baseline=word===1?q:1-q,u=.5*truth,R=reader/baseline;
+      gain+=u*Math.log(R);
+      info+=u*Math.log(4*u);
+      Z+=.25*R;
+      cells.push({name:(sign<0?"−":"+")+", "+(word===1?"A":"B"),u,reader,baseline,R});
+    }
+  }
+  const bound=info+price;
+  const KL=cells.reduce((t,c)=>t+c.u*Math.log(4*c.u*Z/c.R),0);
+  const cost=y*Math.log(y/r)+(1-y)*Math.log((1-y)/(1-r));
+  const residual=Math.max(Math.abs(info-gain+Math.log(Z)-KL),
+      Math.abs(gain-(info-score(q)-cost)),Math.abs(score(q)+Math.log(Z)/2),
+      Math.abs(left-(.5*(lo/q+(1-lo)/(1-q))-1)),
+      Math.abs(right-(.5*(hi/q+(1-hi)/(1-q))-1)));
+  if(!(residual<1e-11 && KL>=-1e-12 && Z<=1+delta+1e-12 && gain<=bound+1e-12 &&
+    Math.min(q,r)>=lo-1e-12 && Math.max(q,r)<=hi+1e-12 && Math.abs(cells.reduce((t,c)=>t+c.u,0)-1)<1e-12)){
+    by("fail").hidden=false;
+    for(const k of ["lab","geometry","numbers"])by(k).hidden=true;
+    throw new Error("Binary cue identities failed");
+  }
+  return {lo,hi,y,r,q,info,gain,Z,KL,cost,delta,price,left,right,bound,cells,residual};
+}
+function forecast(m) {
+  const {lo,hi,y,r,q}=m,x=v=>14+332*v;
+  attr("band","x",x(lo));attr("band","width",x(hi)-x(lo));
+  attr("tracks","d",[41,103,165].map(v=>"M"+x(lo)+" "+v+"H"+x(hi)).join(""));
+  attr("guess0","x",x(q)-6);
+  const desc=[];
+  for(let i=0;i<3;i++){
+    const truth=[.5,1-y,y][i],guess=[q,1-r,r][i];
+    put("row"+i,pct(truth)+" true  ·  "+pct(guess)+" forecast");
+    desc.push(["Without clue","Minus clue","Plus clue"][i]+", "+pct(truth)+" true and "+pct(guess)+" predicted.");
+    if(i>0){
+      attr("true"+i,"cx",x(truth));
+      attr("guess"+i,"transform","translate("+x(guess)+" "+(41+62*i)+")");
+    }
+  }
+  put("forecastDesc",desc.join(" "));
+  put("plotNote","Teal lines show the reachable interval. "+
+    (r<.5?"The reader exchanges the two signs before it predicts.":
+      y>hi+1e-12?"The true frequencies fall beyond the gate’s endpoints.":
+      "The reader’s diamonds sit inside the true-rate circles."));
+}
+function geometry(m){
+  const {lo,hi,q,left,right,delta,gain,price,bound,info}=m;
+  const xx=v=>22+316*(v-lo)/(hi-lo),yy=v=>69+95*v/score(lo);
+  const curve=[];
+  for(let i=0;i<=180;i++){
+    const a=lo+(hi-lo)*i/180;
+    curve.push(xx(a).toFixed(2)+" "+yy(score(a)).toFixed(2));
+  }
+  attr("shape","d","M"+curve.join("L"));
+  attr("baselineDot","x",xx(q)-6.5);attr("baselineDot","y",yy(score(q))-6.5);
+  attr("tangent","d","M22 "+yy(score(q)+left)+" L338 "+yy(score(q)+right));
+  put("lo",pct(lo));put("hi",pct(hi));
+  put("curveDesc","Baseline "+pct(q)+". Highest log score at 50%. Slope toward "+pct(lo)+" is "+fmt(left)+", toward "+pct(hi)+" is "+fmt(right)+".");
+  put("towardLo","Toward "+pct(lo));put("towardHi","Toward "+pct(hi));
+  put("slopeL",fmt(left,true));put("slopeU",fmt(right,true));put("delta",fmt(delta));
+  put("slopeText",delta>0?"Moving toward "+pct(left>right?lo:hi)+" helps at first. The bound allows "+fmt(price)+" extra nats for the baseline’s error.":"The tangent is flat. The baseline already maximizes expected log score, so the correction is zero.");
+  put("equation",fmt(bound)+" ≈ "+fmt(info)+" + "+fmt(price));
+  put("clear",q===.5?"Try a weaker baseline":"Fit baseline to 50%");
+  const rows=by("cells");
+  rows.replaceChildren();
+  for(const c of m.cells){
+    const tr=rows.insertRow();
+    const th=document.createElement("th");
+    th.scope="row";th.textContent=c.name;tr.appendChild(th);
+    for(const v of [c.u,c.baseline,c.reader])tr.insertCell().textContent=(v*100).toFixed(1)+"%";
+  }
+  put("verify","The cross moment Z is "+fmt(m.Z)+", at most 1 + δ = "+fmt(1+delta)+". The difference I + log Z − G is "+fmt(m.KL)+" nats. Direct summation and the independent binary loss calculation agree within 10⁻¹¹ nats.");
+}
+function render(){
+  const signal=Number(by("signal").value),reach=Number(by("reach").value);
+  const base=by("base"),reverse=by("reverse").checked;
+  const prior=Math.max(50-reach,Math.min(50+reach,Number(base.value)));
+  base.min=50-reach;base.max=50+reach;base.value=prior;
+  const m=calculate(signal/100,reach/100,prior/100,reverse);
+  for(const [name,list] of Object.entries(presets))
+    attr(name,"aria-pressed",String([signal,reach,prior,reverse].every((n,i)=>n===list[i])));
+  put("rates",pct(1-m.y)+" / "+pct(m.y));
+  put("limits",pct(m.lo)+" – "+pct(m.hi));put("prior",pct(m.q));
+  attr("signal","aria-valuetext","Minus "+pct(1-m.y)+", plus "+pct(m.y));
+  attr("reach","aria-valuetext",pct(m.lo)+" to "+pct(m.hi));
+  attr("base","aria-valuetext",pct(m.q));
+  put("info",fmt(m.info));put("gain",fmt(m.gain,true));put("bound",fmt(m.bound));
+  by("gainCard").className=m.gain<-.000005?"rust":"green";
+  let text;
+  if(signal===0)text=prior===50?"Both signs give the same 50% chance of A. The baseline already gets it right, so the reader gains nothing.":"The reader predicts 50% for both signs. All "+fmt(m.gain)+" nats of improvement come from correcting the "+pct(m.q)+" baseline. The clue contributes nothing.";
+  else if(reverse)text="The reader uses the wrong sign. Relative to using the true rates, this costs "+fmt(m.cost)+" nats per word."+(prior===50?" Flipping changes the gain while the information stays fixed.":" A weak baseline can disguise that cost.");
+  else if(signal>reach)text="The reader picks the best reachable forecast for each sign. The gate’s range leaves "+fmt(m.cost)+" nats per word unused compared with the true frequencies.";
+  else if(prior!==50)text="The reader gets both signs right. It gains "+fmt(m.info)+" nats from the clue and "+fmt(-score(m.q))+" more by fixing the baseline.";
+  else text="The baseline is optimal without the clue. The reader matches both true rates, so its gain equals the clue’s entire information.";
+  put("result",text);forecast(m);geometry(m);
+}
+function announce(){
+  put("announce","Information "+by("info").textContent+", gain "+by("gain").textContent+", upper bound "+by("bound").textContent+" nats. "+by("result").textContent);
+}
+function setPreset(name){
+  const [signal,reach,base,flip]=presets[name];
+  by("signal").value=signal;by("reach").value=reach;
+  by("base").min=50-reach;by("base").max=50+reach;by("base").value=base;
+  by("reverse").checked=flip;render();
+}
+for(const name in presets)by(name).addEventListener("click",()=>{setPreset(name);announce()});
+for(const key of ["signal","reach","base","reverse"]){
+  by(key).addEventListener("input",render);by(key).addEventListener("change",announce);
+}
+by("fit").addEventListener("click",()=>{by("base").value=50;render();announce()});
+by("clear").addEventListener("click",()=>{
+  by("base").value=Number(by("base").value)===50?Math.max(30,Number(by("base").min)):50;
+  render();announce();
+});
+setPreset("underfit");
+for(const id of ["lab","geometry","numbers"])by(id).hidden=false;
+</script>
+</body>
+</html>

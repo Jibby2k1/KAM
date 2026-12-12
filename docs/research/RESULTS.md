@@ -4,6 +4,8 @@
 
 The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, matched scores by dataset, and general benchmark coverage.
 
+**Two numbers about memory.** Replacing two learned summaries with the largest vote and the chance that two votes agree reduced perplexity from 32.787 to 32.730 on 84 new articles. Halfway between those gates scored 32.655 in a secondary test. [Paired comparisons](GATE_CUES.md) · [Why halfway helps](CUE_MIDPOINT.md) · [How close it gets on these predictions](CUE_OPTIMUM.md)
+
 **When the gate and its memory agree.** On 95,047 targets from 65 new cultural essays, a gate fitted to the original copy votes reduced perplexity from 35.437 to 35.247 against the flexible reader. A [four-way swap](GATE_SWAP.md) separates the gain from the cost of switching just one part. The [information-based optimizer](GATE_ADAM.md) failed its separate test on 64 previously examined web hosts. [Matched study](MATCHED_GATES.md) · [Interactive lesson](https://www.raulv.dev/KAM/overlap.html)
 
 [November 30 evidence-sufficiency handoff](../../reports/evidence_sufficiency_nov30/HANDOFF.md) records paper-disjoint QASPER, controlled position tests on SQuAD, full-context Natural Questions, and the mathematical checks on readout training, batching, and calibration.

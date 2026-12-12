@@ -5,6 +5,20 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What should the copy gate see?
+
+[Replace two inputs and fit again](GATE_CUES.md) on the same frozen decoder and edited votes. Perplexity is the exponential of mean token loss across three paired seeds. Lower is better. The first four panels had already been examined. The final row is the independent publisher. Compare within rows.
+
+| Panel | Targets per seed / groups | Learned cues | Votes | Stock mix | Before tilt | Peak and concentration | Drop both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FineWeb-Edu diagnostic | 53,999 / 64 | 25.416 | 25.462 | 25.631 | 25.640 | 25.395 | 26.763 |
+| APNIC | 68,510 / 44 | 26.847 | 26.797 | 27.008 | 27.047 | 26.827 | 28.256 |
+| DataCite | 36,896 / 31 | 25.827 | 25.660 | 26.032 | 26.046 | 25.624 | 27.504 |
+| The Public Domain Review | 95,047 / 65 | 35.247 | 35.281 | 35.471 | 35.448 | 35.155 | 36.516 |
+| The Appendix | 120,597 / 84 | 32.787 | 32.809 | 32.990 | 32.983 | **32.730** | 34.147 |
+
+The largest vote and sum of squared votes gained 1.728 millinats per token over learned cues on The Appendix. The interval adjusted for five contrasts was [+0.192, +3.397]. Only that replacement passed the improvement rule. The direct vote entropy comparison remained unresolved. The frozen decoder alone scored 42.655. A secondary average of the two gates scored 32.655. [Decision rules](GATE_CUE_PROTOCOL.md) · [Breakdown and limits](GATE_CUES.md) · [Bound on further tuning of the blend](CUE_OPTIMUM.md)
+
 ### Which words should the gate trust?
 
 [Four fitted gates](MATCHED_GATES.md) with the same frozen decoder, 14 coefficients with [training design rank 13](MIXTURE_SPECTRUM.md#fourteen-coefficients-and-thirteen-directions), the same training data and calibration, and three paired seeds. Perplexity is the exponential of mean token loss, lower is better. Compare within each row. Only the last panel was new.

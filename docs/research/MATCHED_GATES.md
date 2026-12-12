@@ -70,7 +70,7 @@ On the essays the fitted original votes lost 17.460 millinats on hits relative t
 
 ![Both isolated changes hurt while their combination improves the final score.](../demo/gate-swap.png)
 
-**Why could a weaker single part help?** The reweighted distribution and original copy votes put different amounts of probability on individual words. Their fitted gates assigned memory an average of 28.65% and 11.12% respectively. After seeing the result, we crossed the gates and distributions without changing their features. The interaction was positive on all 65 dates. The [four cell scores, both swap orders and determinant proof](GATE_SWAP.md) explain how this can happen. That exploratory intervention cannot identify which training features were necessary.
+**Why could a weaker single part help?** The reweighted distribution and original copy votes put different amounts of probability on individual words. Their fitted gates assigned memory an average of 28.65% and 11.12% respectively. After seeing the result, we crossed the gates and distributions without changing their features. The interaction was positive on all 65 dates. The [four cell scores, both swap orders and determinant proof](GATE_SWAP.md) explain how this can happen. That exploratory intervention cannot identify which training features were necessary. The [next experiment](GATE_CUES.md) replaces the two features from the learned distribution and fits each gate again.
 
 ## Information is about a particular decision
 

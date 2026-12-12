@@ -25,6 +25,9 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Gate and vote swaps](MixtureInteraction.lean) · [audit](MixtureInteraction.audit) | 14 | Exact interaction sign and a conditional inequality for the common fitting objective. [Held observations and limits](GATE_SWAP.md) |
 | [Generalized gate directions](MixtureSpectrum.lean) · [audit](MixtureSpectrum.audit) | 7 | Conditional Rayleigh ratios, orthogonality of distinct modes, contraction and powers of the linearization. [Derivation and 168 perturbation checks](MIXTURE_SPECTRUM.md) |
 | [Repeated gate coordinates](GateRedundancy.lean) · [audit](GateRedundancy.audit) | 6 | Active hinge standardization, null shifts, the minimum ridge penalty and the scaled reduction for identical columns. [Design check](MIXTURE_SPECTRUM.md#fourteen-coefficients-and-thirteen-directions) |
+| [Value of a cue](CueBound.lean) · [audit](CueBound.audit) | 21 | In a finite cell on a shared positive mixture segment, gain is bounded by mutual information plus a log correction. Two endpoints certify when that correction vanishes. [Derivation](CUE_BOUND.md) |
+| [Changing a gate](CueAlignment.lean) · [audit](CueAlignment.audit) | 25 | Initial and final slopes bound the realized gain along a probability-share switch. Includes strict cases, the finite-step cost and converse endpoint criteria. [Derivation](CUE_ALIGNMENT.md) |
+| [Midpoint of two forecasts](CueMidpoint.lean) · [audit](CueMidpoint.audit) | 19 | Weighted log-score bonus, second-moment bounds and a pointwise slope inequality. [Checked identities](CUE_MIDPOINT.md) · [Analytical application](CUE_OPTIMUM.md) |
 
 ## Proofs behind the current paper
 

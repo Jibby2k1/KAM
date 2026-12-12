@@ -59,6 +59,8 @@ The basketball ranges span two readers and two column orders. The learning row g
 
 * **Change each part separately.** Both isolated changes hurt. The pair helped. [See all four combinations and the sign proof](GATE_SWAP.md)
 * **Ask how much a word teaches.** Two components that make similar predictions leave much of the gate’s choice hidden. [Move the distributions](https://www.raulv.dev/KAM/overlap.html) · [Derive the learning rate of a scalar EM update](MIXTURE_CURVATURE.md) · [Compare the gate coordinates](MIXTURE_WARP.md)
+* **Replace what the gate sees.** On 84 articles, two simple vote statistics beat two learned summaries. Deleting both hurt. [Trace the interventions](GATE_CUES.md) · [See why gains can occur with zero new information](https://www.raulv.dev/KAM/cue-bound.html)
+  * **Measure the disagreement.** A 50–50 blend beat both gates. [Compute the midpoint bonus](CUE_MIDPOINT.md) · [Locate the peak from two scores and two slopes](CUE_OPTIMUM.md)
 * **Move the fitted coefficients.** Under ten local EM updates the slowest displacement retained 96% for the floor gate and 13% for original votes. [See all 168 tests](MIXTURE_SPECTRUM.md)
 * **Use that information in Adam.** The proposed diagonal failed its five-control test. Replaying the amount and timing of Adam’s prediction changes accounted for most of the gap. [Follow the optimizer trajectories](GATE_ADAM.md)
 

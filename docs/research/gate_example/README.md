@@ -14,7 +14,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B run_checks.py
 ```
 
-The final line should read `All five generated CPU checks passed.` Leave assertions enabled. Each `test_*.py` also runs on its own with the same environment. The only project dependencies are in the sibling [odds example](../odds_example/). No checkpoint, corpus, network connection or GPU is needed after installation.
+The final line should read `All seven generated CPU checks passed.` Leave assertions enabled. Each `test_*.py` also runs on its own with the same environment. The only project dependencies are in the sibling [odds example](../odds_example/). No checkpoint, corpus, network connection or GPU is needed after installation.
 
 ## Four gates on the same features
 
@@ -48,3 +48,9 @@ The fixtures cannot reproduce corpus-level effect sizes, uncertainty intervals o
 ## Extending the scalar calculation to the fitted gate
 
 With the same environment, run `python3 -B test_spectrum.py` for an additional [directional EM check](../MIXTURE_SPECTRUM.md). This standalone example computes the generalized eigenvalues and tests centered perturbations using new logistic solves. It also checks a reduced representation on generated rows with a repeated column.
+
+## Replace two cues and retrain
+
+With the same working directory and environment, run `python3 -B test_descriptor.py` for the nine feature choices, five starts and four gate families. Run `python3 -B test_standalone.py` for predictions computed without the learned conditional distribution. Both run in the suite above. The second test compares a full vocabulary calculation against scalar target probabilities on 1,686 generated prefixes with two different sets of labels. Neither test uses article text.
+
+[Study](../GATE_CUES.md) · [Interventions and controls](../GATE_CUE_PROTOCOL.md) · [Why the starting slope is an upper bound](../CUE_ALIGNMENT.md)
