@@ -10,6 +10,8 @@ A second difference remains. The reader often assigns too little probability to 
 
 Adaptive interpolation has a history. [Merity et al.](https://arxiv.org/abs/1609.07843) combine a contextual pointer and a vocabulary predictor. [He et al.](https://aclanthology.org/2021.emnlp-main.461.pdf#page=5) use model confidence and entropy among the inputs to a retrieval decision. [Jiang et al.](https://aclanthology.org/2022.emnlp-main.367/) use confidence to refine both retrieved predictions and interpolation in translation. The comparison here isolates a geometric restriction of a fixed decoder with a memory-only copy distribution. It does not evaluate those trained systems.
 
+**[Follow-up on the same records](MIXTURE_PROJECTION.md).** Constraining the entire forecast to the nearest feasible mixture improved its average score. This projection depends on the free reader.
+
 ## From a gate to a geometric region
 
 Let $p$ be the original decoder distribution on a finite vocabulary, $S$ the remembered set with $0<b=p(S)<1$, and $r$ any probability law supported on $S$. A conventional mixture produces

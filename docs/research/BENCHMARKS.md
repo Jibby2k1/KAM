@@ -3234,3 +3234,7 @@ In the independent sample, the fourteen-coefficient reader improves over both th
 ### How much does a lower bound on memory probability cost?
 
 On the same opened APNIC and DataCite panels, imposing the original decoder’s probability as a minimum changed perplexity from 26.82683 to 26.82695 and from 25.73981 to 25.73921. The paired log-loss gains for the free reader were +0.005 [−0.023, +0.033] and −0.024 [−0.048, +0.0004] millinats per target. Keeping only increases above the original copier retained 93.86% and 97.38% of the reader’s log-loss gain. Both restrictions use the same frozen conditionals. No competing mixture was trained. [Full results](MIXTURE_BOUNDARY.md) · [Explore the geometric constraint](https://www.raulv.dev/KAM/mixture.html)
+
+### Projecting the entire prediction into the copy mixture family
+
+Using each frozen forecast to construct its closest copy mixture lowered perplexity from 25.49010 to 25.43809 on the opened 53,999-token web panel, 26.82683 to 26.77886 on 68,510 APNIC targets and 25.73981 to 25.68444 on 36,896 DataCite targets. The free reader’s gains against its projection were −1.789 [−2.221, −1.372] and −2.154 [−2.762, −1.588] millinats on the publishers. Its proposed advantage failed. The projection uses the original reader as its input. These records do not evaluate an independently trained copier. [Full comparison and proof](MIXTURE_PROJECTION.md)

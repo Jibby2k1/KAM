@@ -53,6 +53,8 @@ The basketball ranges span two readers and two column orders. The learning row g
 
 **What could a copy gate express?** A gate that mixes a fixed decoder with memory can only raise the total probability of remembered words. Removing the reader's ability to go lower barely changes loss. Individual remembered words still expose a frequent difference in what can be expressed. [Drag a prediction through the reachable region](https://www.raulv.dev/KAM/mixture.html) · [Exact geometric limit and GPU checks](MIXTURE_BOUNDARY.md)
 
+**Enforce the full geometric constraint.** The same prediction minimizes total variation and forward KL to the reader. That projection slightly improved actual log loss on both opened publishers. It kept more probability on remembered words, at a cost on misses. [Closest imitation and scores](MIXTURE_PROJECTION.md)
+
 **Change the learning rule.** Using actual hits instead of predicted mass to compute the training loss curvature does little beyond a shuffled control on opened web data. The readout has a clear improvement even where the proposed optimizer change fails. [Observed Hessian and predictive Fisher](HIT_CURVATURE.md)
 
 ## 4. Changing facts → which source deserves trust?

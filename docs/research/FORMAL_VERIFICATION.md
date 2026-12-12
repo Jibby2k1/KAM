@@ -19,6 +19,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Reflecting a feature](MirrorCost.lean) · [audit](MirrorCost.audit) | 8 | A target-independent reversal cost, strictness and an error bound for imperfect symmetry. [Intervention](GAP_INTERVENTION.md) |
 | [Shifts on finite supports](FiniteShift.lean) · [audit](FiniteShift.audit) | 26 | Existence and uniqueness of the closest tie in KL, the least favorable distribution in a ball and bounds for numerical checks. [All 63 letters](FINITE_SHIFT.md) |
 | [Mixtures with a fixed decoder](MixtureGeometry.lean) · [audit](MixtureGeometry.audit) | 35 | Exact membership and word constraints, minimum total variation, a dual certificate and a three-token example. [Evidence and limits](MIXTURE_BOUNDARY.md) |
+| [Joint probability projection](MixtureKL.lean) · [audit](MixtureKL.audit) | 25 | One scalar gives a closest forecast in both TV and forward KL. Stronger KL inequality, equality conditions and a likelihood-ratio bound. [Proof and observations](MIXTURE_PROJECTION.md) |
 
 ## Proofs behind the current paper
 
