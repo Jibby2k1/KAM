@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does averaging two encodings help predict the next byte?
+
+[Locations, controls and accuracy](learning-geometry/byte-cuts/README.md) · [Course graphic](https://www.raulv.dev/KAM/results.html#byte-cuts)
+
+On 3,072 previously examined windows per source, one newly sampled byte cutoff per window, the arithmetic probability average beat each single encoding in all nine starts. C4 / arXiv / PubMed next-byte loss in nats was 2.7661 / 3.0047 / 2.8553 for dot and 2.7626 / 3.0049 / 2.8560 for radial. At the original token-defined boundary the separate-space forecast won instead. Two forward passes, no consistent architecture winner.
+
 ### Does faster fitting recover the right geometry?
 
 [Two-ring study](learning-geometry/rings/README.md) · [Interactive training paths](https://www.raulv.dev/KAM/results.html#rings)

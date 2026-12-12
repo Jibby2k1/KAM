@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Why the location of the next byte changes the winner](byte-cuts/README.md)
+
 [When angle is a shortcut](rings/README.md) · [Explore a training run](https://www.raulv.dev/KAM/results.html#rings) · [Bounded temperature and entropy](ranking-loss/ENTROPY.md)
 
 [Why perfect rankings can have worse log loss](ranking-loss/README.md) · [Interactive three-input example](https://www.raulv.dev/KAM/results.html#ranking-loss)

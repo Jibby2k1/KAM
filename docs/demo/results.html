@@ -79,6 +79,14 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="byte-cuts" aria-labelledby="byte-cuts-title">
+      <h2 id="byte-cuts-title">Where should we stop reading before asking for a prediction?</h2>
+      <p>Give the same model a prefix in two ways. One keeps spaces separate. The other attaches some spaces to letters. Convert both predictions to probabilities for the next byte. Would you trust one forecast or average them?</p>
+      <figure><img loading="lazy" src="byte-cuts.png" alt="At original token boundaries separate spaces win. At random byte offsets the probability average wins for C4, arXiv and PubMed.">
+      <figcaption>At a boundary chosen by token count, the separate-space forecast won. At random byte offsets, averaging won. Each comparison uses the same text across methods, but the prediction point changes from left to right. Dot and radial scores almost overlap.</figcaption></figure>
+      <p>We used two forward passes. This measures one next byte per window. A claim about full language-model perplexity would require a separate experiment. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/byte-cuts">See all four tests, including the failed controls</a>.</p>
+    </section>
+
     <section id="rings" aria-labelledby="rings-title">
       <h2 id="rings-title">Did the model learn distance or direction?</h2>
       <p>Imagine two rings. The outer ring usually gets an orange label, the inner ring blue. We show the model only 256 points, many of them concentrated on opposite arcs. The direction of a point now offers a tempting shortcut. What will the model do on the rest of the circle?</p>

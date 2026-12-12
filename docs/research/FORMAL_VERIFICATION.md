@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Two forecasts](learning-geometry/byte-cuts/Pool.lean) · [audit](learning-geometry/byte-cuts/Pool.audit) | 5 | Geometric pool log score, criterion for beating both individual forecasts and affinity nonnegativity. |
 | [Averaging over angles](learning-geometry/rings/RingLoss.lean) · [audit](learning-geometry/rings/RingLoss.audit) | 13 | Weighted binary log loss, KL decomposition, covariance correction and four-turn projection. |
 | [Bounded temperature](learning-geometry/ranking-loss/Entropy.lean) · [audit](learning-geometry/ranking-loss/Entropy.audit) | 11 | Entropy inequality and constructive sharpness for a three-input model. |
 | [Rankings and log loss](learning-geometry/ranking-loss/Access.lean) · [audit](learning-geometry/ranking-loss/Access.audit) | 16 | Strict ranking separation, bounded mean margin, sharp logistic loss bound and an explicit temperature witness on three inputs. |
