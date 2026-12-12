@@ -220,6 +220,17 @@
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-timing">Check the delay calculation and three randomized controls</a>.</p>
     </section>
 
+    <section id="mix-switches" aria-labelledby="switches-title">
+      <h2 id="switches-title">Can you fix the reader after training?</h2>
+      <p>We repeated the experiment on 4,096 new articles. A reader trained to combine pieces immediately predicted better than a reader trained to wait one token. What if we give the second reader the first reader’s input at the last moment?</p>
+      <details><summary>Predict the result, then reveal the XSum example</summary>
+        <p>With dot attention the delayed reader started at 213.56 perplexity. Switching only its current input raised perplexity to 237.64. Lower is better. Training with the immediate rule and keeping it at prediction time gave 166.73.</p>
+      </details>
+      <figure><a href="switches.png"><img loading="lazy" src="switches.png" alt="The current input receives most of the average credit, yet switching it to immediate mixing helps only the model trained for that rule."></a>
+      <figcaption>The left panel divides the improvement among training, earlier context and the current input. On the right, each reader keeps its own earlier context. The red bars point left because the reader trained with a delay does worse when forced to switch.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-holdout">Work through the eight combinations and see how training changes the answer</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>

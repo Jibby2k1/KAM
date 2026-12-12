@@ -25,6 +25,10 @@ With every assignment and question covered in training, grouped dot and radial r
 
 Mixing two adjacent tokens only at positions selected by a fragment rule saved 0.059–0.200 nats per token relative to mixing them everywhere. Both dot and radial improved on every start across four previously examined sources. Accuracy sometimes declined even when loss improved. Longer ordered summaries failed to beat selective two-piece mixing consistently. [Controls, scores and formal inverse](learning-geometry/radial-replication/local/README.md)
 
+### Fresh articles and frozen input switches
+
+On 2,048 new XSum and 2,048 new arXiv articles, immediate two-piece mixing reduced next-token loss by 0.243–0.254 nats relative to a one-token delay and by 0.232–0.260 relative to raw input. Both decoders passed. Switching only the current input to immediate mixing hurt readers trained on the delay. [All perplexities, accuracy, interventions and adjusted intervals](learning-geometry/radial-replication/piece-holdout/README.md)
+
 ### Does the timing of local mixing matter?
 
 Delaying the fragment trigger one token raised loss by 0.243–0.279 nats per token across four opened panels and two decoders. The delay changed the number of mixes by at most one per prefix. Trigger onsets accounted for 22.8% of predictions and 68–70% of the total difference. [Paired intervals, controls and formal count identities](learning-geometry/radial-replication/piece-timing/README.md)
