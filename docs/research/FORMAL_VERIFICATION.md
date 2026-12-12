@@ -18,6 +18,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Entropy and membership updates](EntropyGap.lean) · [audit](EntropyGap.audit) | 17 | Sharp entropy bounds, a directional derivative, a reversal example and the cost of changing binary log odds. [Derivation](ENTROPY_GAP.md) · [Measured forecasts](MEMBERSHIP_CONFIRM.md) |
 | [Reflecting a feature](MirrorCost.lean) · [audit](MirrorCost.audit) | 8 | A target-independent reversal cost, strictness and an error bound for imperfect symmetry. [Intervention](GAP_INTERVENTION.md) |
 | [Shifts on finite supports](FiniteShift.lean) · [audit](FiniteShift.audit) | 26 | Existence and uniqueness of the closest tie in KL, the least favorable distribution in a ball and bounds for numerical checks. [All 63 letters](FINITE_SHIFT.md) |
+| [Mixtures with a fixed decoder](MixtureGeometry.lean) · [audit](MixtureGeometry.audit) | 35 | Exact membership and word constraints, minimum total variation, a dual certificate and a three-token example. [Evidence and limits](MIXTURE_BOUNDARY.md) |
 
 ## Proofs behind the current paper
 

@@ -80,6 +80,8 @@ To see why a single-feature number can look large, start with the plain spline. 
 - **Does the model use the direction of the entropy signal?** We replaced it by a constant, a reflection and a matched permutation on previously opened data. The correct signal beat all three. A new [reversal calculation](GAP_INTERVENTION.md) shows why the reversal penalty alone overstates the benefit.
 - **Can changing the mix erase the gain?** Against the earlier reader, all 63 letters gained overall and lost on misses after averaging the fits. No mixture of whole letters erases the gain. Splitting each letter into hits and misses makes a tie possible at a minimum KL divergence of 0.1201 nats. [Plot every letter and derive the closest tie](FINITE_SHIFT.md)
 
+A separate [test of the copy gate](MIXTURE_BOUNDARY.md) shows how much of the gain on the opened publishers survives when the reader can only increase the remembered set’s probability.
+
 ## Reproduction and limits
 
 [Run the CPU example](odds_example/README.md) to compare additive and signed-product predictors and audit the two discovery publishers. The [calibration code](odds_example/coalition.py) enumerates the subsets. Run the [aggregate and figure check](entropy_report.py) beside the published JSON files using Python, NumPy and Matplotlib. It independently enumerates all feature orderings, checks binary accounting, verifies the thresholds and recreates the figure. The group tapes, source prose and model checkpoints remain private. The public files cannot reproduce the original natural-text forward passes by themselves.

@@ -51,6 +51,8 @@ The basketball ranges span two readers and two column orders. The learning row g
 
 **Test the explanation.** Reflecting the entropy signal revealed a [label-independent cost](GAP_INTERVENTION.md). Every mixture of the 63 whole letters retains an average advantage. Allow the mix of misses in each letter to change and a tie becomes possible. [Find the closest shift](FINITE_SHIFT.md) · [Recreate this branch diagram](learning_tree.py)
 
+**What could a copy gate express?** A gate that mixes a fixed decoder with memory can only raise the total probability of remembered words. Removing the reader's ability to go lower barely changes loss. Individual remembered words still expose a frequent difference in what can be expressed. [Drag a prediction through the reachable region](https://www.raulv.dev/KAM/mixture.html) · [Exact geometric limit and GPU checks](MIXTURE_BOUNDARY.md)
+
 **Change the learning rule.** Using actual hits instead of predicted mass to compute the training loss curvature does little beyond a shuffled control on opened web data. The readout has a clear improvement even where the proposed optimizer change fails. [Observed Hessian and predictive Fisher](HIT_CURVATURE.md)
 
 ## 4. Changing facts → which source deserves trust?

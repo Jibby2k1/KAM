@@ -3230,3 +3230,7 @@ Six training objectives per seed used 124,154 continuation targets each. On the 
 With all nine compact coefficients fixed, replacing the real entropy difference by its fit mean increased perplexity from 26.869 to 27.439 on APNIC and from 25.812 to 26.540 on DataCite. Reflection and permutation also worsened both. [Three interventions](GAP_INTERVENTION.md)
 
 In the independent sample, the fourteen-coefficient reader improves over both the earlier reader and the equal-size spline on every whole letter under each seed. Against the earlier reader, reweighting the 126 letter-by-membership cells reaches a tie at a minimum KL cost of 0.120075 nats. [Sensitivity calculation and anonymized scores](FINITE_SHIFT.md). These checks add no new evaluation tokens.
+
+### How much does a lower bound on memory probability cost?
+
+On the same opened APNIC and DataCite panels, imposing the original decoder’s probability as a minimum changed perplexity from 26.82683 to 26.82695 and from 25.73981 to 25.73921. The paired log-loss gains for the free reader were +0.005 [−0.023, +0.033] and −0.024 [−0.048, +0.0004] millinats per target. Keeping only increases above the original copier retained 93.86% and 97.38% of the reader’s log-loss gain. Both restrictions use the same frozen conditionals. No competing mixture was trained. [Full results](MIXTURE_BOUNDARY.md) · [Explore the geometric constraint](https://www.raulv.dev/KAM/mixture.html)
