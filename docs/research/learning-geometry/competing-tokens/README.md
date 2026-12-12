@@ -1,5 +1,7 @@
 # What do competing tokens contribute to an update?
 
+[How token location affects absolute next-batch loss on PubMed and news](positions.md)
+
 **The effect depends on swap size.** Exchanging the competing tokens produced about 7–12 times the average KL divergence of exchanging confidence. After matching divergence, none of four comparisons established a larger effect for competing tokens. [Read the matched control and its limits](matched.md).
 
 Two models can assign the same probability to the correct token and still learn different things. On a FineWeb training stream, changing the distribution among competing tokens accounted for about 75% of the shift in the relative performance of two updates. On a separate PubMed training stream it accounted for about 93%. This finding concerns the choice between two proposed steps. It gives no evidence of a perplexity improvement or a radial advantage.

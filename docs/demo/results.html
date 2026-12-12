@@ -107,6 +107,15 @@
       <p>None of the four matched comparisons established a larger effect for competing tokens. On PubMed the alternative swap still hurt both proposed steps, but by similar amounts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/matched.md">See the matched measurements</a>.</p>
     </section>
 
+    <section id="positions" aria-labelledby="positions-title">
+      <h2 id="positions-title">What if the same change lands on different words?</h2>
+      <p>Imagine a model that gives the right word 60% probability. It can put the remaining 40% on a close synonym or spread it over unrelated words. Its loss today is identical. Its training signal differs for each competing word.</p>
+      <p>We measured the next AdamW step after changing either confidence or the relative probabilities of competing words. Suppose one swap can spend three units on the first token and one on the second. The other can spend one and three. Both can spend four in total. To match them at each token, we can spend only one on each. We also tested spending those same two units freely across the batch.</p>
+      <figure><img loading="lazy" src="positions.png" alt="Per-token matching shrinks the loss difference on PubMed. On news one radial start crosses zero.">
+      <figcaption>Positive values mean changing the competing words hurt more. Each dot shows a training start. The diamonds show averages.</figcaption></figure>
+      <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
+    </section>
+
     <section id="step-transfer" aria-labelledby="step-title">
       <h2 id="step-title">Can a better step train a worse model?</h2>
       <p>AdamW combines the current gradient with a running average of earlier gradients. What happens if we keep the length of each update but let the current gradient choose the direction, using Adam’s usual scaling?</p>
