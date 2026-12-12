@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Output correction](learning-geometry/output-correction/Redistribution.lean) · [audit](learning-geometry/output-correction/Redistribution.audit) | 5 | Group mass, within-group order, score change, residual decomposition and a necessary threshold for a refit win. |
+| [Local optimum](learning-geometry/output-correction/Optimum.lean) · [audit](learning-geometry/output-correction/Optimum.audit) | 4 | Combined byte cross-entropy minimum and preservation of conditional odds. |
 | [Frequency matching](learning-geometry/text-conventions/conventions/Overlap.lean) · [audit](learning-geometry/text-conventions/conventions/Overlap.audit) | 4 | Maximum common mass, total variation, and exact partition of the aggregate difference into shared and residual contributions. |
 | [Noise](learning-geometry/byte-regularization/Noise.lean) · [audit](learning-geometry/byte-regularization/Noise.audit) | 4 | Random byte gradient moments and projected squared residual under fixed linear updates. |
 | [Byte groups](learning-geometry/byte-regularization/ByteGradient.lean) · [length](learning-geometry/byte-regularization/Norm.lean) · [derivation](learning-geometry/byte-regularization/MECHANISM.md) | 4 | Conditional log loss, orthogonality and energy under inverse probability weighting. |

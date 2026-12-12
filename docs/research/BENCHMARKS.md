@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does retraining beat a direct probability correction?
+
+[Scores and uncertainty](learning-geometry/output-correction/README.md) · [Interactive demonstration](https://www.raulv.dev/KAM/results.html#byte-odds)
+
+On 2,304 opened windows per source, the frozen exposure correction beat retraining by 13.93 millinats per token on arXiv and 9.55 on PubMed. Ordinary training led on Web. Reweighting all sources to shared adjacent-token frequencies reversed the science result. Retraining passed all 24 matched checks and 48 of 72 overall. The shared distribution retains about half the mass. Neither architecture established a consistent training advantage.
+
 ### Do text conventions change the apparent domain advantage?
 
 [Paired spacing edits](learning-geometry/text-conventions/spacing/README.md) · [Frequency matching](learning-geometry/text-conventions/conventions/README.md) · [Course graphic](https://www.raulv.dev/KAM/results.html#spacing)

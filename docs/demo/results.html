@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="byte-odds.js" defer></script>
   <script src="spacing.js" defer></script>
   <script src="rings.js" defer></script>
   <script src="access.js" defer></script>
@@ -78,6 +79,34 @@
         <figcaption>The sports ranges span two attention settings and two column orders. The learning interval resamples whole web hosts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESEARCH_TREE.md">Follow each finding to its controls</a></figcaption>
       </figure>
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
+    </section>
+
+    <section id="byte-odds" aria-labelledby="byte-odds-title">
+      <h2 id="byte-odds-title">Can we get the same improvement without training?</h2>
+      <p>Imagine a model assigning 20% to “to” and 10% to “tea”. In this example these are the only tokens starting with <code>t</code>. If we increase their combined probability from 30% to 36% and preserve the two-to-one odds, they get 24% and 12%. Both predictions improve when they are correct. The model still prefers “to”.</p>
+      <div id="odds-demo" hidden>
+        <p><label>Probability of a token starting with t <input type="range" min="5" max="95" value="36" id="odds-mass"></label></p>
+        <p><label>Share for “to” inside that group <input type="range" min="1" max="99" value="67" id="odds-share" disabled></label></p>
+        <p><label><input type="checkbox" id="odds-unlock"> Allow learning to change the odds within the group</label></p>
+        <svg viewBox="0 0 520 134" width="100%" role="img" aria-label="Probabilities for to, tea and all other tokens">
+          <g fill="currentColor" font-size="16">
+            <text x="4" y="27">to</text><text x="4" y="71">tea</text><text x="4" y="115">Other</text>
+          </g>
+          <rect x="72" y="9" height="24" rx="4" fill="#168778" id="odds-to"/>
+          <rect x="72" y="53" height="24" rx="4" fill="#cd712e" id="odds-tea"/>
+          <rect x="72" y="97" height="24" rx="4" fill="#7184a3" id="odds-other"/>
+          <g fill="currentColor" font-size="16">
+            <text x="440" y="27" id="odds-to-value"></text>
+            <text x="440" y="71" id="odds-tea-value"></text>
+            <text x="440" y="115" id="odds-other-value"></text>
+          </g>
+        </svg>
+        <p><output id="odds-score" aria-live="polite"></output></p>
+      </div>
+      <p>That example shows what a frozen output correction can do. In the experiment we nudged each group toward its frequency in training text and compared that forecast with a separately trained model. The rule only uses the current forecast and training statistics.</p>
+      <figure><img loading="lazy" src="output-correction.png" alt="Loss saved by two frozen corrections and retraining, with a breakdown into first-byte and within-byte effects.">
+        <figcaption>Read above zero as better. The left panel uses ordinary training as the reference. The right compares retraining with the correction whose weight depends on the last token.</figcaption></figure>
+      <p>On scientific text the frozen correction won. Giving each source the same frequencies of adjacent token pairs reversed the result. This comparison uses about half the probability mass. Ordinary training still led on the original Web examples. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/output-correction">See the matched comparisons, local model and proofs</a>.</p>
     </section>
 
     <section id="spacing" aria-labelledby="spacing-title">
