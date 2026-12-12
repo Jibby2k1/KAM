@@ -9,6 +9,8 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 
 [Protocol and derivation](learning-geometry/competing-tokens/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#competing-tokens)
 
+**Equal-KL control.** The original preference contrast shrank from 0.639–0.936 to −0.012–0.040 millinats per token after matching the size of the probability changes. None of the four matched contrasts passed. The decomposition below describes full exchanges only. [Matched results and proof](learning-geometry/competing-tokens/matched.md).
+
 We exchanged target confidence and the distribution over alternatives between two training paths. Preference is next-batch loss after AdamW minus loss after a scaled current-gradient step. Contributions sum to native preference minus preference with the other path’s errors, in millinats per token. The difference is alternatives minus confidence. Each study used nine paired starts per architecture and 48 probe times. PubMed used a separate training shard and new starts. This is a mechanism diagnostic.
 
 | Training stream | Attention | Confidence | Alternatives | Alternative share | Worst difference across starts | Adjusted lower limit |

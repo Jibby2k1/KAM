@@ -93,9 +93,18 @@
       </svg>
       <output id="kam-rival-values" for="kam-rival-share">B 0.35 · C 0.05 · logit gradient (−0.40, 0.35, 0.05)</output>
       <p>The model needs to raise the score for A. The larger positive gradient tells it which competing score to push down harder. In our experiment, we swapped either the confidence in A or the way the remaining probability was divided.</p>
+      <p><strong>How much we change matters.</strong> The full swap of competing tokens changed the predictions about 7–12 times as much as the confidence swap, measured by KL divergence. The following percentages describe those unequal swaps.</p>
       <figure><img loading="lazy" src="probability.png" alt="Competing tokens account for about 75% of the shift in update preference on FineWeb and 93% on PubMed.">
       <figcaption>The percentages measure how much each swap changed the comparison between two possible training steps. They do not measure accuracy.</figcaption></figure>
-      <p>The competing tokens mattered more in every paired run. Their contribution was similar across datasets. The confidence effect was smaller on PubMed. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/competing-tokens">Read the derivation and replication</a>.</p>
+      <p>In full exchanges, the competing-token contribution was larger on average for each paired start. Their contribution was similar across datasets. The confidence effect was smaller on PubMed. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/competing-tokens">Read the derivation and replication</a>.</p>
+    </section>
+
+    <section id="equal-kl" aria-labelledby="equal-kl-title">
+      <h2 id="equal-kl-title">What if both changes are equally large?</h2>
+      <p>KL divergence measures how far the new probabilities move from the original ones. For each batch we kept the smaller change and reduced the larger one until their average KL divergences matched.</p>
+      <figure><img loading="lazy" src="equal-kl.png" alt="All four comparisons shrink close to zero when the probability changes have equal average KL divergence.">
+      <figcaption>On the right, grey dots show the full swaps. Blue dots show the matched comparison. Lines span the nine starts.</figcaption></figure>
+      <p>None of the four matched comparisons established a larger effect for competing tokens. On PubMed the alternative swap still hurt both proposed steps, but by similar amounts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/matched.md">See the matched measurements</a>.</p>
     </section>
 
     <section id="step-transfer" aria-labelledby="step-title">

@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [KL partition](learning-geometry/competing-tokens/RelativeEntropy.lean) · [audit](learning-geometry/competing-tokens/RelativeEntropy.audit) | 3 | Relative entropy of a target and alternatives splits into binary KL and the remaining mass times conditional KL for positive probabilities. |
 | [Prediction error](learning-geometry/competing-tokens/Residual.lean) · [audit](learning-geometry/competing-tokens/Residual.audit) | 4 | Mass preservation and the separation of confidence from alternative-token probabilities. |
 | [Finite softmax update](learning-geometry/step-transfer/Interaction.lean) · [audit](learning-geometry/step-transfer/Interaction.audit) | 10 | Target shift minus forward KL, cancellation and interaction for fixed logits. |
 | [Component attribution](learning-geometry/step-transfer/Attribution.lean) · [audit](learning-geometry/step-transfer/Attribution.audit) | 5 | Allocation of a two-part gain and the tradeoff between alignment and cost. |
