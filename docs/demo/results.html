@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="divergence-lab.js" defer></script>
   <script src="labs.js" defer></script>
   <script src="occurrence-swap.js" defer></script>
   <script src="silu-contrast.js" defer></script>
@@ -76,6 +77,39 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="distance-lab" aria-labelledby="distance-title">
+      <h2 id="distance-title">How far did the forecast move, and in which direction?</h2>
+      <p>Changing a hidden state can shift a model’s probabilities. KL divergence measures how costly that shift would be on average if the original forecast were right. The loss on the next token depends on which way its probability moves.</p>
+      <div id="divergence-lab" hidden>
+        <h3>Try moving a forecast without changing its KL divergence</h3>
+        <p>Imagine three possible next tokens. The original forecast gives A 50%, B 30% and C 20%. Suppose A occurs. Each corner of the triangle means certainty in one token. Every point on the blue curve has the same forward KL from the original forecast.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:center;gap:1rem;background:var(--panel);padding:1rem">
+          <svg viewBox="0 0 360 322" role="img" aria-label="A triangle of possible forecasts. A dashed line connects the original forecast to the selected point on the constant KL curve." style="width:100%;max-width:26rem">
+            <path d="M180 30 L30 290 H330 Z" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+            <path d="M105 160 H255" fill="none" stroke="var(--muted)" stroke-dasharray="2 5"/>
+            <polygon id="kl-loop" fill="var(--note)" fill-opacity=".45" stroke="var(--link)" stroke-width="3"/>
+            <line id="kl-line" x1="165" y1="160" stroke="currentColor" stroke-dasharray="5 4" stroke-width="2"/>
+            <circle cx="165" cy="160" r="5" fill="currentColor"/>
+            <circle id="kl-point" r="7" fill="#db6329" stroke="var(--page)" stroke-width="2"/>
+            <g text-anchor="middle" fill="currentColor" font-size="18"><text x="180" y="21">A</text><text x="29" y="313">B</text><text x="330" y="313">C</text></g>
+          </svg>
+          <div>
+            <label for="kl-angle">Direction <output id="kl-degrees" for="kl-angle"></output></label>
+            <input type="range" id="kl-angle" min="0" max="359" value="30" step="1" style="width:100%">
+            <button type="button" id="kl-flip">Reverse direction</button>
+            <p id="kl-probabilities"></p>
+            <p>Forward KL <strong id="kl-distance"></strong><br>Change in loss on A <strong id="kl-loss"></strong></p>
+            <p id="kl-note" aria-live="polite"></p>
+          </div>
+        </div>
+        <p>Set the direction to 90° to keep A fixed. The loss on A stays the same even though the forecast changes. This example uses three outcomes to illustrate the calculation used for the full vocabulary.</p>
+      </div>
+      <h3>What happened in the models?</h3>
+      <p>We exchanged one coordinate in the query input, then compared it with four control directions. Matching the size of the forecast change left a larger average effect in radial attention. One initialization reversed the comparison on two sources, and too many positions fell below the minimum distance for our test.</p>
+      <figure><a href="distance.png"><img src="distance.png" width="2240" height="944" alt="The radial average exceeds the dot average at matched KL, with substantial differences across nine fitted model pairs."></a>
+      <figcaption>The middle panel compares changes at the same output divergence. The right panel checks what happens for very small changes. This comparison measures sensitivity, not prediction quality.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/matched-distance">Read the decision rule, source comparisons and Lean derivation</a></p>
+    </section>
     <section id="policy-exchange" aria-labelledby="policy-exchange-title">
       <h2 id="policy-exchange-title">Does the reader use the clues we can see?</h2>
       <p>Two copies of the same passage end in the same four tokens. Earlier in the text, spaces were attached to words differently. Can we tell which version the model saw? Does changing that clue affect its next prediction?</p>

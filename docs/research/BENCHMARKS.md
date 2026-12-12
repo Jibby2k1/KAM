@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does query sensitivity survive matching output KL?
+
+[Decision and uncertainty](learning-geometry/matched-distance/README.md) · [Interactive probability triangle](https://www.raulv.dev/KAM/results.html#distance-lab)
+
+The radial-minus-dot excess loss from exchanging an encoding coordinate relative to four controls averaged +0.407 / +0.545 / +0.562 millinats per retained token on C4 / arXiv / PubMed. The planned comparison failed. Minimum matched coverage was 72.0% / 74.9% / 77.2% against a 90% requirement. One initialization reversed the contrast on arXiv and PubMed. Opened panels and nine fits per model. No prediction gain follows from sensitivity.
+
 ### Can a probe predict which signals attention uses?
 
 [Paired intervention and Lean derivation](learning-geometry/policy-exchange/README.md) · [Visual comparison](https://www.raulv.dev/KAM/results.html#policy-exchange)

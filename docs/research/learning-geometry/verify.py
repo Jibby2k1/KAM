@@ -83,6 +83,7 @@ def tables():
     print('Score identities, measured map, direct evaluations and perplexities verified.')
 if __name__=='__main__':
     import runpy
+    runpy.run_path(str(P / 'matched-distance' / 'check.py'), run_name='__main__')
     runpy.run_path(str(P / 'policy-exchange' / 'check.py'), run_name='__main__')
     runpy.run_path(str(P / 'space-attachment' / 'check.py'), run_name='__main__')
     runpy.run_path(str(P / 'block-reliance' / 'check.py'), run_name='__main__')
