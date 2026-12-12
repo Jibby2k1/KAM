@@ -1,0 +1,4 @@
+# Run notes
+The archive search for prior use of Brown found no dataset references before acquisition. All 500 files passed, four segments each. The 32-token and 13-word filters compare retained rows against the exact tapes listed in source.json. This protects against literal overlap at those thresholds only. No author-disjointness or independence of adjacent file samples is assumed.
+
+Before the HPG run, a local implementation check used random untrained CPU network features and 512 active rows from each encoding to exercise the fitter for numerical finiteness. The parameters were discarded. This touched evaluation labels in a software test. No costs, comparisons or fit choices came from that check. The evaluation is source-held-out from actual training, with that qualification on blinding. The models scored after their own calibration, with all conditions locked before inspecting results.

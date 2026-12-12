@@ -76,6 +76,16 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="brown-copy" aria-labelledby="brown-copy-title">
+      <h2 id="brown-copy-title">What does the hidden state add?</h2>
+      <p>A repeated phrase is more convincing when earlier occurrences agree on what came next. A gate can count those votes and check the model’s confidence. Does reading the decoder’s internal state tell it anything more?</p>
+      <figure>
+        <a href="brown-copy.png"><img src="brown-copy.png" width="1428" height="636" loading="lazy" alt="The joint copy gate reduced loss on the Brown corpus. Adding state to explicit clues helped much less when tokens merged across spaces."></a>
+        <figcaption>On 500 Brown files, the learned copy mechanism transferred across both encodings. The extra benefit from the hidden state was much smaller. The two plots use different horizontal scales.</figcaption>
+      </figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/brown-copy/README.md">Compare the controls, counts and uncertainty</a></p>
+    </section>
+
     <section id="byte-pointer" aria-labelledby="byte-pointer-title">
       <h2 id="byte-pointer-title">Can a model learn when to copy?</h2>
       <p>Suppose a decoder gives every token starting with “c” a combined 20% chance. A previous occurrence of the same four bytes points to “c”. If the model gives that clue 30% of its vote, the chance of “c” rises to 44%. The ranking within the “c” group stays the same.</p>

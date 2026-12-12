@@ -83,6 +83,7 @@ def tables():
     print('Score identities, measured map, direct evaluations and perplexities verified.')
 if __name__=='__main__':
     import runpy
+    runpy.run_path(str(P / 'brown-copy' / 'check.py'), run_name='__main__')
     runpy.run_path(str(P / 'byte-pointer' / 'check.py'), run_name='__main__')
     runpy.run_path(str(P / 'byte-readers' / 'check.py'), run_name='__main__')
     from check_readers import audit

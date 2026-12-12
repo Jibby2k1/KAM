@@ -5,6 +5,19 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does learned copying transfer to Brown?
+
+[Transfer study](learning-geometry/brown-copy/README.md) · [Course figure](https://www.raulv.dev/KAM/results.html#brown-copy)
+
+| Brown bits per byte | Raw | Joint copy | Explicit features | Features plus state | Counts with explicit features |
+|---|---:|---:|---:|---:|---:|
+| Original dot | 2.8115 | 2.7609 | 2.7682 | 2.7654 | 2.3156 |
+| Original radial | 2.7943 | 2.7460 | 2.7517 | 2.7490 | 2.3156 |
+| Free merges dot | 2.7584 | 2.7137 | 2.7146 | 2.7140 | 2.3882 |
+| Free merges radial | 2.7583 | 2.7138 | 2.7146 | 2.7140 | 2.3882 |
+
+500 files, 257,073 target bytes. Three paired fits. The joint pointer passed all four transfer comparisons. The extra benefit of hidden state over explicit features fell below the required one millibit per byte with free merges. Counts led. The explicit and combined gates used extra Web calibration data.
+
 ### Can a decoder learn when to copy?
 
 [Study and proofs](learning-geometry/byte-pointer/README.md) · [Learning curves](https://www.raulv.dev/KAM/results.html#byte-pointer)
