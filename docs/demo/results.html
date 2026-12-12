@@ -143,6 +143,15 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="case-transfer" aria-labelledby="case-transfer-title">
+      <h2 id="case-transfer-title">What if training text contains no capitals?</h2>
+      <p>In our PubMed training sample, zero of 4.9 million targets contained an ASCII capital. On C4, about one in nine did. Those tokens accounted for more than half the loss gap between PubMed and news training.</p>
+      <p>We let a simple counter estimate the chance of a capital from the text already visible. The neural model still chooses among tokens in each group. A running mixture gives more weight to whichever group predictor has been more accurate so far.</p>
+      <figure><img loading="lazy" src="key-guard.png" alt="The prefix mixture cuts PubMed-trained radial perplexity on C4 from 3,149 to 935. It also limits losses on other transfers.">
+      <figcaption>The mixture starts by giving each predictor half the probability. It can never assign less than half the better predictor’s probability to the whole article. That costs at most one bit per article. The result is exploratory and helped both attention rules.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/case/README.md">See all four transfers and the proof</a>.</p>
+    </section>
+
     <section id="domain-transfer" aria-labelledby="domain-transfer-title">
       <h2 id="domain-transfer-title">Can a model take its advantage to a different kind of writing?</h2>
       <p>We trained on either news or biomedical papers. Then we asked the models to predict the next token on two new collections, arXiv research papers and C4 web pages. Within each row, only the attention rule changed.</p>

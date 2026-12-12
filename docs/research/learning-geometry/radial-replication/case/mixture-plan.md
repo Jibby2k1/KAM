@@ -1,0 +1,3 @@
+# Protect the original class predictor
+
+Exploratory follow-up to prefix-only replacement on opened panels. Use equal starting weights on original and Jeffreys class predictions, updated at each token using preceding class outcomes only. Preserve original neural within-class predictions. Compute equivalent sequence likelihood from per-article class losses using logaddexp. Require verified per-article excess <= log(2)/150 versus the better class predictor and C4 below uniform for PubMed on both architectures across starts and order means. Compare both sources. No external corpus frequency inputs to the mixture. Do not confuse the mixture with choosing by full-article outcomes.

@@ -1,5 +1,7 @@
 # Does fixed radial attention help on text from another source?
 
+[Capitalization diagnostic](../case/README.md)
+
 **The gain transferred in two of four comparisons.** News-trained models predicted C4 better with radial attention. PubMed-trained models predicted arXiv better. On the other two paths, the evidence fell short. A broad transfer claim failed.
 
 ![Paired differences by training and evaluation corpus](domain.png)

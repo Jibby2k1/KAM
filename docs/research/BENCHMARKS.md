@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Why did the PubMed models fail on C4?
+
+On the opened C4 panel, 11.03% of targets contained an ASCII capital. The sampled PubMed training targets contained none. A sequential mixture of the original group prediction and visible prefix counts reduced C4 perplexity from 3,144.85 to 937.41 for dot and 3,149.46 to 935.25 for radial. On arXiv the same radial correction cost 0.74 perplexity. The guarantee is at most one extra bit per article over the better of two predefined predictors. Both architectures benefit. [Analysis and Lean proof](learning-geometry/radial-replication/case/README.md) · [Course](https://www.raulv.dev/KAM/results.html#case-transfer)
+
 ### Does radial attention transfer to new text sources?
 
 | Training → evaluation | Dot PPL | Radial PPL | Scaled dot | Scaled radial | Scaled cosine | Fixed radial decision |

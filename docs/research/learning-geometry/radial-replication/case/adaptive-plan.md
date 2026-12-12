@@ -1,0 +1,3 @@
+# Adaptive follow-up on opened evaluations
+
+Given the fixed prior cost on arXiv, replace only the group mass with a Jeffreys binary predictor. Reset per article. For target position j (zero-based, 1 through 150), predict (capital tokens in positions 0 to j−1 + 1/2)/(j+1). Retain frozen within-group neural distributions. No external news frequencies for this arm. Also evaluate using the prior news conditional as a separate extra-data reference. Verify against a beta-function sequence likelihood conditional on the first token and perturb future indicators. Pass for PubMed training requires C4 below uniform and arXiv within +.025 nats/token of original per start and order mean on both arm types. Report effects on news controls. No general claim on opened data.
