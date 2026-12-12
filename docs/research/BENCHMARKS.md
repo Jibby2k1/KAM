@@ -29,6 +29,10 @@ Mixing two adjacent tokens only at positions selected by a fragment rule saved 0
 
 On 512 previously examined articles each from XSum and arXiv, both decoder families showed sustained opposite timing preferences by update 128. At update 1,024 the reader, comprising all parameters outside the token embedding table, received 93.7–93.9% of the preference gap under paired swaps. This measures sensitivity to input timing, not a percentage improvement in perplexity. [Learning curves, native losses and swap tests](learning-geometry/radial-replication/piece-learning/README.md)
 
+### Which reader components carry the preference?
+
+On the same opened 512 rows per panel and nine paired starts, feedforward layers received 75.7–78.6% of the reader timing preference gap at update 128. The 1,024-step swap failed its damage check. Joint interpolation assigned 81.39–84.60% to feedforward layers along one path and cleared all 120 interior mean checks. These shares describe preference shifts, not perplexity improvements. [Results, checks and Lean counterexample](learning-geometry/radial-replication/piece-credit/README.md)
+
 ### Fresh articles and frozen input switches
 
 On 2,048 new XSum and 2,048 new arXiv articles, immediate two-piece mixing reduced next-token loss by 0.243–0.254 nats relative to a one-token delay and by 0.232–0.260 relative to raw input. Both decoders passed. Switching only the current input to immediate mixing hurt readers trained on the delay. [All perplexities, accuracy, interventions and adjusted intervals](learning-geometry/radial-replication/piece-holdout/README.md)

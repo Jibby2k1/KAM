@@ -12,6 +12,7 @@
   <script src="rings.js" defer></script>
   <script src="access.js" defer></script>
   <script src="divergence-lab.js" defer></script>
+  <script src="reader-credit.js" defer></script>
   <script src="labs.js" defer></script>
   <script src="occurrence-swap.js" defer></script>
   <script src="silu-contrast.js" defer></script>
@@ -239,7 +240,28 @@
       <details><summary>Try the swap arithmetic on XSum</summary>
         <p>Keep the delayed model’s table. Changing the dot reader moves its preference from −0.111 to +0.459, a change of 0.570 nats per token. Keep the immediate table instead and the same reader exchange gives 0.578. Their average is 0.574. Swapping the table alone accounts for another 0.037.</p>
       </details>
-      <p>The reader includes position vectors, attention, feedforward layers and the output projection. We have yet to isolate which part carries the effect. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-learning">Explore the embedding geometry, proof and results</a>.</p>
+      <p>The reader includes position vectors, attention, feedforward layers and the output projection. The next experiment separates these components. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-learning">Explore the embedding geometry, proof and results</a>.</p>
+    </section>
+
+    <section id="mix-credit" aria-labelledby="mix-credit-title">
+      <h2 id="mix-credit-title">Which part of the reader learned the timing?</h2>
+      <p>Attention moves information between tokens. A feedforward network transforms the vector at each position. We trained one reader to mix adjacent pieces immediately and another to wait. Then we asked which component carried the difference in their preferences.</p>
+      <p>After 128 updates, the two feedforward networks together accounted for <strong>76–79% of the reader’s preference gap</strong> across both decoders and datasets. By update 1,024, some combinations of separately trained parts predicted so poorly that we rejected the late swap result.</p>
+      <figure><a href="reader-joint.png"><img loading="lazy" src="reader-joint.png" alt="Moving the reader components together kept average loss within the tolerance at every interior sample. The feedforward contribution was largest on this path."></a>
+      <figcaption>We moved the weights together in 16 equal steps. The feedforward layers accounted for 81–85% of the preference change along this particular path. These percentages describe how two models respond to timing. They do not measure the fraction of perplexity saved.</figcaption></figure>
+      <div class="lab">
+        <h3>Same predictions, different credit</h3>
+        <p>Try a two-component example. Replace the first component by a fraction <i>x</i> and the second by <i>y</i>. The score starts at zero and ends at one. Change how the components interact away from the line <i>x = y</i>.</p>
+        <div class="control"><label for="credit-k">Interaction strength <i>k</i></label><output id="credit-k-value" for="credit-k">0.25</output>
+          <input id="credit-k" type="range" min="-0.5" max="0.5" value="0.25" step="0.01"></div>
+        <canvas id="credit-field" width="840" height="420" role="img" aria-label="Interaction away from the diagonal and comparison of the two credit assignments"></canvas>
+        <p id="credit-out" aria-live="polite"></p>
+        <details><summary>Why can the credit move when the scores stay fixed?</summary>
+          <p>Start with (x + y)/2. Add 6k(x − y)x(1 − x). This term vanishes at every corner because x is zero or one. It also vanishes along the diagonal because x equals y. Swapping in either order always gives the first component half the credit.</p>
+          <p>Now change x alone by an infinitesimal amount at x = y = t. The extra slope is 6kt(1 − t). Its integral from zero to one is k. The first component gets ½ + k and the second gets ½ − k. Their sum stays one. In a real network we measure these slopes separately.</p>
+        </details>
+      </div>
+      <p>In the measured models the two average estimates differed by less than 0.30 percentage points. The example shows why agreement is an empirical finding. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-credit">See the six swap orders, numerical checks and Lean proof</a>.</p>
     </section>
 
     <section id="conditional" aria-labelledby="conditional-title">
