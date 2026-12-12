@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Fixed radial attention and a query-dependent penalty](radial-replication/README.md)
+
 [How competing tokens affect the next step](competing-tokens/README.md)
 
 [What changes when we keep taking the locally better step?](step-transfer/README.md)

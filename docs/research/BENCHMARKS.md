@@ -5,6 +5,15 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a fixed distance score improve ordinary next-token prediction?
+
+| Held-out prefixes | Dot perplexity | Fixed radial perplexity | Paired starts favoring radial |
+|---|---:|---:|---:|
+| CNN/DailyMail | 175.34 | **173.66** | 8/9 |
+| PubMed | 74.45 | **73.96** | 9/9 |
+
+Each two-layer model trained on 2,457,600 targets. Each custom holdout has 614,400 targets across 4,096 articles. Both tests passed the locked replication criteria. The signed gate lost the earlier pilot. Transfer from PubMed to news was inconsistent. [Loss, uncertainty and controls](learning-geometry/radial-replication/README.md) · [Interactive geometry](https://www.raulv.dev/KAM/results.html#key-cost)
+
 ### Can previous text forecast the cost of a parameter change?
 
 On 16,384 fresh CNN/DailyMail articles, prior-batch KL ranked reflected next-batch loss changes at equal distances correctly **94.62% for dot and 91.32% for radial**. Forward-only ordering fell to **49.74% and 55.99%**. Each accuracy uses 1,152 dependent comparisons across nine starts. Choosing lower KL lost to always choosing the confidence displacement. This diagnostic does not establish better pretraining. [Results and proofs](learning-geometry/competing-tokens/forecast/README.md) · [Course](https://www.raulv.dev/KAM/results.html#forecast)

@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Signed key cost](learning-geometry/radial-replication/KeyCost.lean) · [audit](learning-geometry/radial-replication/KeyCost.audit) | 5 | A signed coefficient can switch a strict middle peak into a valley on a fixed line of keys. A fixed quadratic coefficient cannot. |
 | [Forecast limits](learning-geometry/competing-tokens/forecast/Forecast.lean) · [audit](learning-geometry/competing-tokens/forecast/Forecast.audit) | 4 | A sharp error floor for a shared estimate and sufficient conditions for correct pair ordering. |
 | [Direction and distance](learning-geometry/competing-tokens/forecast/Radius.lean) · [audit](learning-geometry/competing-tokens/forecast/Radius.audit) | 5 | Two-factor attribution, normalized logit offsets and the exact loss decomposition. |
 | [Reversal](learning-geometry/competing-tokens/forecast/Symmetry.lean) · [audit](learning-geometry/competing-tokens/forecast/Symmetry.audit) | 5 | Symmetric decomposition, sign and cubic scaling under the stated polynomial assumption. |

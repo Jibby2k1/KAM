@@ -116,6 +116,31 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="key-cost" aria-labelledby="cost-heading">
+      <h2 id="cost-heading">Should attention favor a shorter key?</h2>
+      <p>Imagine three keys in a straight line. The query is perpendicular to that line, so the dot products tie. Now subtract half the squared key length multiplied by a number called the gate. A positive gate favors the middle. A negative gate rewards the extremes.</p>
+      <figure>
+        <svg viewBox="0 0 480 213" width="100%" role="img" aria-label="A score curve over keys at minus one, zero and one. The percentages show their attention weights.">
+          <path d="M30 90H450" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"/>
+          <path id="cost-curve" d="M60 144 Q240 36 420 144" stroke="#109887" stroke-width="3" fill="none"/>
+          <g fill="#db782e"><circle id="cost-point-0" cx="60" cy="144" r="6"/><circle id="cost-point-1" cx="240" cy="90" r="6"/><circle id="cost-point-2" cx="420" cy="144" r="6"/></g>
+          <g fill="currentColor" text-anchor="middle" font-size="15">
+            <text x="60" y="174">−1</text><text x="240" y="174">0</text><text x="420" y="174">+1</text>
+            <text id="cost-label-0" x="60" y="199">27.4%</text><text id="cost-label-1" x="240" y="199">45.2%</text><text id="cost-label-2" x="420" y="199">27.4%</text>
+          </g>
+        </svg>
+        <label for="cost-value">Gate</label>
+        <input id="cost-value" type="range" min="-1" max="1" value="1" step=".05">
+        <output id="cost-message" for="cost-value">Gate 1.00 favors the middle key.</output>
+        <figcaption>Move the slider to change the score curve. The three percentages are softmax weights with unit temperature. This is a geometric example.</figcaption>
+      </figure>
+      <script src="key-cost.js"></script>
+      <p>The signed gate could reverse the ranking, but using its training average instead improved prediction in all nine starts. The simpler fixed penalty gave the best result. We tested it again on new articles.</p>
+      <figure><img loading="lazy" src="radial.png" alt="Loss savings for fixed radial attention on held-out news and PubMed, with layer edits at the final checkpoint.">
+      <figcaption>Fixed radial attention lowered perplexity from 175.34 to 173.66 on news and from 74.45 to 73.96 on PubMed. These small models had the same 635,742 parameters.</figcaption></figure>
+      <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
+    </section>
+
     <section id="forecast" aria-labelledby="forecast-title">
       <h2 id="forecast-title">Can we predict which move will hurt?</h2>
       <p>Suppose moving one way changes loss by +5 and moving the opposite way changes it by −3. The average is +1. The difference from that average is +4 in one direction and −4 in the other. Predicting the average leaves the sign of the actual move unresolved.</p>
