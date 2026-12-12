@@ -7,7 +7,7 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 
 ### Which words should the gate trust?
 
-[Four fitted gates](MATCHED_GATES.md) with the same frozen decoder, 14 inputs, training data, calibration and three paired seeds. Perplexity is the exponential of mean token loss, lower is better. Compare within each row. Only the last panel was new.
+[Four fitted gates](MATCHED_GATES.md) with the same frozen decoder, 14 coefficients with [training design rank 13](MIXTURE_SPECTRUM.md#fourteen-coefficients-and-thirteen-directions), the same training data and calibration, and three paired seeds. Perplexity is the exponential of mean token loss, lower is better. Compare within each row. Only the last panel was new.
 
 | Panel | Targets per seed / groups | Free | Floor | Reweighted mix | Original votes |
 |---|---:|---:|---:|---:|---:|

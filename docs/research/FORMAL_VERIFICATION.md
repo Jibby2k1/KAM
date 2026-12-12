@@ -23,6 +23,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Learning a scalar gate](MixtureCurvature.lean) · [audit](MixtureCurvature.audit) | 49 | Posterior variance, observed curvature and the local EM slope at an interior fixed point. [Derivation](MIXTURE_CURVATURE.md) |
 | [Gate coordinates](MixtureWarp.lean) · [audit](MixtureWarp.audit) | 45 | The lower bound changes scalar sensitivity and attenuates Fisher information by the square of the derivative at matched predictions. [Worked example](MIXTURE_WARP.md) |
 | [Gate and vote swaps](MixtureInteraction.lean) · [audit](MixtureInteraction.audit) | 14 | Exact interaction sign and a conditional inequality for the common fitting objective. [Held observations and limits](GATE_SWAP.md) |
+| [Generalized gate directions](MixtureSpectrum.lean) · [audit](MixtureSpectrum.audit) | 7 | Conditional Rayleigh ratios, orthogonality of distinct modes, contraction and powers of the linearization. [Derivation and 168 perturbation checks](MIXTURE_SPECTRUM.md) |
+| [Repeated gate coordinates](GateRedundancy.lean) · [audit](GateRedundancy.audit) | 6 | Active hinge standardization, null shifts, the minimum ridge penalty and the scaled reduction for identical columns. [Design check](MIXTURE_SPECTRUM.md#fourteen-coefficients-and-thirteen-directions) |
 
 ## Proofs behind the current paper
 

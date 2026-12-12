@@ -17,7 +17,7 @@ The [earlier projection](MIXTURE_PROJECTION.md) constructed a feasible predictio
 * **Reweighted mix** takes a convex combination of the decoder and the learned memory distribution. The decoder still contributes to each remembered word.
 * **Original votes** mixes the decoder with the earlier copier’s normalized votes. Those votes already include frozen edits. The gate still sees features computed from the learned distribution, including entropy and disagreement.
 
-Each arm fits 14 coefficients to full token likelihood. The frozen decoder, support, six learned coefficients for the memory distribution, input features, five optimizer starts, regularization, calibration budget and evaluation prefixes are shared. Across all 60 solves the largest final penalized gradient component was below $7.2\times10^{-11}$. Every fitted model selected full strength. This checks numerical stationarity. Different offsets and probability maps still change effective regularization. [Exact fitting specification](GATE_FIT.md) · [Why the same weight can have a different effect](MIXTURE_WARP.md)
+Each arm fits 14 coefficients to full token likelihood. A subsequent [training design check](MIXTURE_SPECTRUM.md#fourteen-coefficients-and-thirteen-directions) found 13 independent columns in every arm because one hinge duplicated the standardized log odds. The frozen decoder, support, six learned coefficients for the memory distribution, input features, five optimizer starts, regularization, calibration budget and evaluation prefixes are shared. Across all 60 solves the largest final penalized gradient component was below $7.2\times10^{-11}$. Every fitted model selected full strength. This checks numerical stationarity. Different offsets and probability maps still change effective regularization. [Exact fitting specification](GATE_FIT.md) · [Why the same weight can have a different effect](MIXTURE_WARP.md)
 
 ## Held publisher
 
@@ -76,7 +76,7 @@ On the essays the fitted original votes lost 17.460 millinats on hits relative t
 
 In the free model a token reveals which side of its split it came from. In an ordinary mixture both components can generate the same word. On the essay prefixes, the free, floor, reweighted and original-vote gates retained respectively 100%, 15.6%, 20.1% and 59.3% of their own complete-component Fisher information. These are ratios of sums. The corresponding model-implied mutual information between hidden component and token averaged 0.673, 0.125, 0.171 and 0.211 bits per prefix. The hidden variable has a different meaning in the free model. These measurements quantify distinguishability under each model. They give no ordering of real prediction quality.
 
-[Derive the information split](GATE_INFORMATION.md) · [Proved local EM dynamics](MIXTURE_CURVATURE.md) · [Optimizer test](GATE_ADAM.md)
+[Derive the information split](GATE_INFORMATION.md) · [Scalar EM dynamics](MIXTURE_CURVATURE.md) · [All 14 fitted directions](MIXTURE_SPECTRUM.md) · [Optimizer test](GATE_ADAM.md)
 
 ## Reproducibility and scope
 

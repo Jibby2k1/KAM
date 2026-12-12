@@ -44,3 +44,7 @@ If the two components agree on a word, seeing that word tells us nothing about w
 The suite checks the arithmetic of [fitting](matched_gate.py), [information](gate_information.py), [swaps](cross.py), [updates](optim.py) and [schedule replay](schedule.py) on generated examples. Some fixtures use synthetic feature columns to stress the algebra. The vocabulary test also builds the six actual prefix descriptors with `token_law.prepare`. Scores are in nats. Aggregate losses as sums divided by the corresponding target counts. Restrict gate-information averages to eligible prefixes. Numerical residuals can vary slightly across libraries.
 
 The fixtures cannot reproduce corpus-level effect sizes, uncertainty intervals or a ranking of trained models. The five starts check local stationarity and curvature. They provide no global optimality guarantee. A swap attributes differences between these two fitted forecasts on fixed inputs. It cannot establish that training discovered a distinct internal circuit.
+
+## Extending the scalar calculation to the fitted gate
+
+With the same environment, run `python3 -B test_spectrum.py` for an additional [directional EM check](../MIXTURE_SPECTRUM.md). This standalone example computes the generalized eigenvalues and tests centered perturbations using new logistic solves. It also checks a reduced representation on generated rows with a repeated column.
