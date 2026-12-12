@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [AdamW coordinates](learning-geometry/key-penalty/Transport.lean) · [audit](learning-geometry/key-penalty/Transport.audit) | 3 | Scalar moment recurrences and a compensated step given the transformed inputs. [Assumptions and numerical checks](learning-geometry/key-penalty/TRANSPORT.md) |
 | [Key penalty](learning-geometry/key-penalty/Gauge.lean) · [audit](learning-geometry/key-penalty/Gauge.audit) | 5 | Reciprocal rescaling and the action of a rank-one operator on aligned and orthogonal vectors. [Scope and derivation](learning-geometry/key-penalty/DERIVATION.md) |
 | [Balanced auxiliary loss](learning-geometry/preference/DirectSupervision.lean) · [audit](learning-geometry/preference/DirectSupervision.audit) | 15 | Exact gradient, interaction bound and strict benefit of shrinking nonzero gaps at zero interaction. [Derivation](learning-geometry/preference/SUPERVISION.md) |
 | [Optimal preference shift](learning-geometry/preference/PreferenceCeiling.lean) · [audit](learning-geometry/preference/PreferenceCeiling.audit) | 18 | Exact worst-view margin and strict feasibility under an edit-invariant shift. [Worked example](learning-geometry/preference/CEILING.md) |

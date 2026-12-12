@@ -82,6 +82,10 @@
       <p>Double a query and halve its key. Their dot product stays the same, but the key’s squared length falls to a quarter. Multiplying the penalty on that length by four restores the original score. Both models now make the same prediction, yet a training step can move them in different directions.</p>
       <figure><img loading="lazy" src="key-penalty.png" alt="The learned penalty stays near one half. Across C4, arXiv and PubMed the mean coordinate contribution exceeds the starting contribution, with reversals across seeds.">
       <figcaption>Left, six heads in each of nine models learned a penalty starting at 0.5. It reached 0.517 on average and lost to a fixed penalty of 1. The other panels separate two effects in a second experiment with fixed penalties. Changing how the model stored its weights mattered more on average, with substantial variation across runs.</figcaption></figure>
+      <h3>Can we make the two training paths agree again?</h3>
+      <p>Yes, to high precision in the losses we measured. After rescaling the weights we adjusted AdamW’s step sizes, numerical stabilizer and weight decay. We also measured the gradient in the original coordinates before clipping it.</p>
+      <figure><img loading="lazy" src="optimizer-transport.png" alt="The fully compensated optimizer tracks the reference loss closely during training and on three text sources.">
+      <figcaption>Each vertical tick is a factor of ten. The green curve shows the remaining gap after compensation. The blue curve measures rounding and implementation differences without changing coordinates. This experiment explains how equivalent models can learn differently. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/key-penalty/TRANSPORT.md">See the explanation and controls</a>.</figcaption></figure>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/key-penalty">Read the proof, perplexity table and seed comparisons</a></p>
     </section>
 

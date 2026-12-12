@@ -11,6 +11,8 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 
 In nine paired starts, fixed radial attention averaged 26.655 / 40.443 / 37.409 token perplexity on C4 / arXiv / PubMed. Learning a penalty from ½ gave 26.733 / 40.551 / 37.567. Dot gave 26.884 / 40.491 / 37.579. The learned penalty failed. Changing parameterization while matching initial predictions contributed more on average than changing the initial function in a separate fixed ½ versus 1 comparison. The ordering varied by seed. Previously examined sources, 512 steps and a 636k-parameter decoder.
 
+[AdamW recovery control](learning-geometry/key-penalty/TRANSPORT.md) · When the initial function stayed fixed at the midpoint, compensating for the rescaling reduced the mean absolute gap from 1.485 / 3.446 / 2.510 to below 0.00001 millibits per byte on all three sources. All nine paired gaps shrank per source. This is an optimizer equivalence test.
+
 ### Does query sensitivity survive matching output KL?
 
 [Decision and uncertainty](learning-geometry/matched-distance/README.md) · [Interactive probability triangle](https://www.raulv.dev/KAM/results.html#distance-lab)

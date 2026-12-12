@@ -47,6 +47,10 @@ For each starting function, compare final loss at the two values of c. Average t
 
 All entries are millibits per suffix byte. The average coordinate contribution was larger on every source. Neither component met the requirement of positive lower limits and eight positive starts for both the component and its lead on every source. **No consistent winner.** This comparison includes clipping, weight decay and AdamW together. It does not isolate which of them matters.
 
+## Third experiment · Undo the coordinate change in AdamW
+
+[Compensating the optimizer](TRANSPORT.md) brought the training losses back together. Mean absolute differences in final held code length fell by more than 99.999% on each source. That measures recovery of the original model’s loss. It does not imply better accuracy.
+
 ## Evidence and scope
 
 All panels had been examined previously. FineWeb-Edu is descriptive. We used seeds 8711–8713 and 13001–13006. Each changes both initialization and data order. Each experiment used 12,000 paired bootstrap draws per source over host or paper groups, with both tails at 0.025/12 for its 12 planned contrasts. Intervals condition on the fitted seeds. They cannot establish consistency across training runs. These are small radial-attention ablations. No general KAM or independent transfer win follows.
