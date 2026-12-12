@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Can the same starting predictions lead to different learning paths?](key-penalty/README.md) · [The rank-one update](key-penalty/DERIVATION.md)
+
 [Try the experiment](https://www.raulv.dev/KAM/query-scale.html) · [Compare perplexities](../BENCHMARKS.md#when-does-a-better-memory-improve-the-next-word) · [Inspect the proofs](../FORMAL_VERIFICATION.md) · [Follow the research tree](../RESEARCH_TREE.md)
 
 Imagine changing the units of two measurements. One number becomes four times larger, the other four times smaller. Their product stays fixed. If the answer only depends on that product and an unchanged history, should the model ever change its mind?

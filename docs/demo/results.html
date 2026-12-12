@@ -77,6 +77,14 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="key-penalty" aria-labelledby="key-penalty-title">
+      <h2 id="key-penalty-title">Can two identical forecasts learn differently?</h2>
+      <p>Double a query and halve its key. Their dot product stays the same, but the key’s squared length falls to a quarter. Multiplying the penalty on that length by four restores the original score. Both models now make the same prediction, yet a training step can move them in different directions.</p>
+      <figure><img loading="lazy" src="key-penalty.png" alt="The learned penalty stays near one half. Across C4, arXiv and PubMed the mean coordinate contribution exceeds the starting contribution, with reversals across seeds.">
+      <figcaption>Left, six heads in each of nine models learned a penalty starting at 0.5. It reached 0.517 on average and lost to a fixed penalty of 1. The other panels separate two effects in a second experiment with fixed penalties. Changing how the model stored its weights mattered more on average, with substantial variation across runs.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/key-penalty">Read the proof, perplexity table and seed comparisons</a></p>
+    </section>
+
     <section id="distance-lab" aria-labelledby="distance-title">
       <h2 id="distance-title">How far did the forecast move, and in which direction?</h2>
       <p>Changing a hidden state can shift a model’s probabilities. KL divergence measures how costly that shift would be on average if the original forecast were right. The loss on the next token depends on which way its probability moves.</p>

@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a learned key penalty help pretraining?
+
+[Perplexities, methods and trajectory plot](learning-geometry/key-penalty/README.md) · [Worked derivation](learning-geometry/key-penalty/DERIVATION.md) · [Lean](learning-geometry/key-penalty/Gauge.lean)
+
+In nine paired starts, fixed radial attention averaged 26.655 / 40.443 / 37.409 token perplexity on C4 / arXiv / PubMed. Learning a penalty from ½ gave 26.733 / 40.551 / 37.567. Dot gave 26.884 / 40.491 / 37.579. The learned penalty failed. Changing parameterization while matching initial predictions contributed more on average than changing the initial function in a separate fixed ½ versus 1 comparison. The ordering varied by seed. Previously examined sources, 512 steps and a 636k-parameter decoder.
+
 ### Does query sensitivity survive matching output KL?
 
 [Decision and uncertainty](learning-geometry/matched-distance/README.md) · [Interactive probability triangle](https://www.raulv.dev/KAM/results.html#distance-lab)
