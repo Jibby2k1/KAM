@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="bill-layout" aria-labelledby="layout-heading">
+      <h2 id="layout-heading">Can a model lose on spaces alone?</h2>
+      <p>On these bills, about one target in six was whitespace. Predicting those tokens accounted for the entire average loss gap. Look at the blue and orange bars for the other targets. Changing the training sample reversed which model won.</p>
+      <figure><a href="bill-layout.png"><img loading="lazy" src="bill-layout.png" alt="Whitespace contributes 45.59 millinats to a 45.57 millinat gap. Replacing a run with spaces widens the gap on the following text."></a>
+      <figcaption>We also changed the spacing while keeping every following target fixed. Both models improved with plain spaces. Dot improved more. Rotating the same whitespace tokens had little effect.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/layout/README.md">Explore the calculation and the limits of the experiment</a>.</p>
+    </section>
+
     <section id="training-mix" aria-labelledby="trainmix-title">
       <h2 id="trainmix-title">Change the training text or adjust the prediction?</h2>
       <p>Each model trained on the same number of tokens. Compare three training diets on the same documents. Blue shows the original model. Green applies the prefix correction to that model without retraining.</p>

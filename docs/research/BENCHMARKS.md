@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Where the BillSum gap came from
+
+In the mixed training comparison below, 40,622 whitespace targets out of 228,300 contributed +45.59 millinats per target to radial’s +45.57 loss gap. Other tokens contributed −6.94 and +6.90 in the two training samples. Replacing a whitespace run with spaces widened the gap on identical following text by 13.35 millinats. Rotation reduced it by 0.15. Neither passed the fixed test on 1,346 previously evaluated bills. [Breakdown and controls](learning-geometry/radial-replication/layout/README.md)
+
 ### Fresh transfer and mixed-source training
 
 | Panel | PubMed radial PPL before → after prefix correction | Mixed dot PPL | Mixed radial PPL |

@@ -1,5 +1,7 @@
 # Prefix adaptation and equal-budget mixed pretraining
 
+[BillSum whitespace diagnostic](../layout/README.md)
+
 **The capitalization correction transferred to three of four fresh panels for both PubMed-trained models.** With mixed training and no correction, radial attention beat dot on XSum, arXiv and C4. On legislative text it lost ground. These are distinct effects. The large capitalization improvement also works with ordinary dot attention.
 
 ![Direct next-token predictions in four collections](online.png)
