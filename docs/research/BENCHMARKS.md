@@ -5,6 +5,18 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How did the gates change during another 128 decoder updates?
+
+[Learning curves and paired score changes](GATE_LEARNING.md) on three previously examined sources. Perplexity runs from decoder step 8,704 to step 8,832. Each endpoint gets its own gate fit and calibration with the same data budget. Half averages the two probabilities. Lower is better.
+
+| Source | Targets per seed / groups | Decoder only | Fixed copier | Learned | Peak | Half |
+|---|---:|---:|---:|---:|---:|---:|
+| FineWeb-Edu diagnostic | 53,999 / 64 | 35.671 → 35.576 | 27.253 → 27.329 | 25.605 → 25.416 | 25.336 → 25.395 | 25.363 → 25.301 |
+| APNIC | 68,510 / 44 | 40.209 → 40.067 | 28.947 → 29.072 | 26.950 → 26.847 | 26.698 → 26.827 | 26.706 → 26.721 |
+| DataCite | 36,896 / 31 | 48.130 → 48.125 | 28.323 → 28.434 | 25.959 → 25.827 | 25.489 → 25.624 | 25.566 → 25.586 |
+
+Peak’s lead shrank on each source. By the final checkpoint, Half beat both endpoints on Web and APNIC. Its advantage over Peak on DataCite remained uncertain. These are exploratory readout comparisons. Neither readout trained the decoder.
+
 ### What should the copy gate see?
 
 [Replace two inputs and fit again](GATE_CUES.md) on the same frozen decoder and edited votes. Perplexity is the exponential of mean token loss across three paired seeds. Lower is better. The first four panels had already been examined. The final row is the independent publisher. Compare within rows.
