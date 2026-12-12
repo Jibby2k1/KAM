@@ -5,6 +5,17 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the radial gain persist with twice the width and training data?
+
+| Source | Dot perplexity | Radial | Detached cost | Sharpened dot |
+|---|---:|---:|---:|---:|
+| CNN/DailyMail | 91.54 | **90.11** | 91.33 | 91.85 |
+| PubMed | 52.18 | **51.04** | 52.89 | 51.88 |
+
+At 1.71M parameters and 4,915,200 training targets, radial beat dot and the detached-gradient control in 9/9 starts per source. Each fresh custom holdout has 614,400 targets. Gains over dot were 1.55% and 2.20%. Two widths do not establish a scaling law. [Checks, uncertainty and compute](learning-geometry/radial-replication/scale/README.md) · [Course](https://www.raulv.dev/KAM/results.html#radial-gradient)
+
+On the same panels, restoring the first layer gradient alone beat restoring the second alone in 7/9 news and 9/9 PubMed starts. The predicted layer-two advantage failed.
+
 ### Does a fixed distance score improve ordinary next-token prediction?
 
 | Held-out prefixes | Dot perplexity | Fixed radial perplexity | Paired starts favoring radial |

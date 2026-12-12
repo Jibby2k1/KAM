@@ -1,5 +1,7 @@
 # When a fixed distance score beats a learned gate
 
+[Follow-up at twice the width and training budget](scale/README.md)
+
 **Fixed radial attention reduced held-out perplexity by 0.96% on news and 0.65% on PubMed.** These are matched training comparisons in small, two-layer language models. A more flexible signed penalty lost the earlier pilot. There is no evidence here of a general KAM advantage at scale.
 
 ![Learning curves and frozen edits](radial.png)

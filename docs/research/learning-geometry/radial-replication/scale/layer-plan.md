@@ -1,0 +1,5 @@
+# Which layer needs the key gradient?
+
+Post hoc follow-up on the same opened width 192 panels. No new generalization claim. Train all four combinations of live vs detached cost gradients in layers 1 and 2 at the original paired starts and tape, preserving radial scores at fixed weights. Require both anchor runs (both live and both detached) to match every original loss, diagnostic and checkpoint record except timing.
+
+Let L00 be both detached, L10 layer 1 live, L01 layer 2 live and L11 both live. Attribute the gain by averaging over both possible orders of restoration. First contribution = ((L00-L10)+(L01-L11))/2, second = ((L00-L01)+(L10-L11))/2. Second minus first equals L10-L01. Require second minus first positive for >=8 starts per source and positive .05/4 lower bounds using seed and article sampling as before with PCG64 231709 to describe layer 2 as contributing more here. Report the interaction, the two single-restoration curves, second-layer entropy and key length spread. Reject the proposed localization if the test fails. Do not infer entropy mediation from co-movement.

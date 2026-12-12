@@ -141,6 +141,19 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="radial-gradient" aria-labelledby="radial-gradient-title">
+      <h2 id="radial-gradient-title">What does the key learn from the penalty?</h2>
+      <p>Take a one-dimensional query of 2 and a key of 3. The radial score is 2 × 3 − 3²/2 = 1.5 before scaling. Its slope with respect to the key is 2 − 3 = −1. If we keep the same subtraction in the forward pass but freeze it for differentiation, the score is still 1.5 and the slope becomes +2. The two models agree on this prediction and receive opposite signals about how to move the key.</p>
+      <figure><img loading="lazy" src="key-scale.png" alt="Radial beats dot at the final checkpoint in all paired starts on both sources. The gain is larger at width 192 than at width 96.">
+      <figcaption>Both widths trained on the same token stream within each source. Positive values favor radial. The dashed line marks the previous training budget.</figcaption></figure>
+      <p>At width 192, full radial attention lowered perplexity by 1.55% on news and 2.20% on PubMed compared with dot. Blocking the extra gradient hurt every paired run on both sources.</p>
+      <figure><img loading="lazy" src="key-backward.png" alt="Full radial has lower mean loss than dot, sharpened dot and a radial model with a detached cost at width 192.">
+      <figcaption>The detached model still computes the key penalty. Only the gradient through the penalty is blocked. The weights can diverge as training proceeds.</figcaption></figure>
+      <figure><img loading="lazy" src="key-layers.png" alt="Restoring the first layer gradient saves more loss on average. Restoring the second changes attention entropy more.">
+      <figcaption>On the same articles we then restored each gradient separately. Follow the green line on news. Restoring the first gradient alone recovers most of the final prediction gain while barely moving second-layer entropy. The orange line shows how the biggest visible change can point to the wrong layer.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/scale/README.md">Read the paired comparisons, proof and limits</a>.</p>
+    </section>
+
     <section id="forecast" aria-labelledby="forecast-title">
       <h2 id="forecast-title">Can we predict which move will hurt?</h2>
       <p>Suppose moving one way changes loss by +5 and moving the opposite way changes it by −3. The average is +1. The difference from that average is +4 in one direction and −4 in the other. Predicting the average leaves the sign of the actual move unresolved.</p>
