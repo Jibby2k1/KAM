@@ -5,6 +5,18 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does radial scoring help on identical next-byte predictions?
+
+[Study, proof and score files](learning-geometry/byte-readers/README.md) · [Course figure](https://www.raulv.dev/KAM/results.html#byte-readers)
+
+| Encoding | Dot bits/byte | Radial bits/byte | Dot bits per repeat | Radial bits per repeat | Counts bits per repeat |
+|---|---:|---:|---:|---:|---:|
+| Original | 2.7481 | 2.7316 | 3.6054 | 3.5883 | 3.3524 |
+| Forced breaks | 2.7723 | 2.7657 | 3.7561 | 3.7475 | 3.6365 |
+| Free merges | 2.7115 | 2.7113 | 4.3305 | 4.3315 | 4.1745 |
+
+Four opened collections, 1,637,450 target bytes and 2,002 prefixes ending with a repeated four-byte string. Each collection receives equal weight. Three paired fits per encoding. Removing the original radial model’s key penalty cost 0.12957 bits/byte, while its trained advantage over dot was 0.01656. **Transfer criterion failed.** One forced-break seed lost on repeats, and free merges missed both minimum improvements. Counts led the repeat probe throughout.
+
 ### How much does the right match help on new websites?
 
 The [fresh FineWeb-Edu replication](learning-geometry/freshhosts/README.md) covered 384 new host families and 98,304 predictions. Frozen two-token counts reached perplexity 21.546, the one-token lookup 19.361, the half-turn control 19.574 and the composite **19.073**. The composite saved 15.01 [12.08, 18.20] millinats per target over one-token lookup, with simultaneous intervals from 48,000 paired host resamples. These hosts came from a familiar collection and are separate from the earlier 384-host panel.

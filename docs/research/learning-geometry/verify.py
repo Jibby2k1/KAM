@@ -82,6 +82,8 @@ def tables():
     assert sum(p['overall'] for p in read('host/hosts.json').values())==920
     print('Score identities, measured map, direct evaluations and perplexities verified.')
 if __name__=='__main__':
+    import runpy
+    runpy.run_path(str(P / 'byte-readers' / 'check.py'), run_name='__main__')
     from check_readers import audit
     proofs()
     tables()

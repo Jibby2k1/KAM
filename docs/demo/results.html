@@ -76,6 +76,17 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="byte-readers" aria-labelledby="byte-readers-title">
+      <h2 id="byte-readers-title">How much does a model depend on its attention rule?</h2>
+      <p>Imagine a sentence ending in “the cat sat on the ”. The last four bytes appeared earlier, just before “c”. We can ask every model how likely “c” is next, even if one tokenizer stores “cat” as a single token. Add up the probabilities of every token that starts with “c”.</p>
+      <figure>
+        <a href="byte-readers.png"><img src="byte-readers.png" width="1450" height="662" loading="lazy" alt="At 2,002 repeated prefixes, counts led every neural model. The radial advantage over dot disappeared with free token merges."></a>
+        <figcaption>Across four text collections, radial scoring helped on the original encoding. The gain disappeared when the stream tokenizer could merge across spaces. Counts gave the best predictions on this probe.</figcaption>
+      </figure>
+      <p>Radial scoring subtracts a penalty for long key vectors. Removing it after training cost 0.130 bits per byte on the original encoding. Training with it saved only 0.017 bits per byte over dot attention. A model can come to depend on a feature even when another model learns almost as well without it.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/byte-readers/README.md">Work through the ranking reversal, proof and interventions</a></p>
+    </section>
+
     <section id="random-vote" aria-labelledby="random-vote-heading">
       <h2 id="random-vote-heading">Is a scrambled lookup a fair comparison?</h2>
       <p>Imagine two equally likely guesses that give the right word probabilities of 25% and 75%. Averaging the guesses gives 50%. Picking one at random has the same average probability, yet it costs more under log loss. The low guess hurts more than the high one helps.</p>
