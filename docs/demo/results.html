@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="probability.js" defer></script>
   <script src="byte-odds.js" defer></script>
   <script src="spacing.js" defer></script>
   <script src="rings.js" defer></script>
@@ -79,6 +80,22 @@
         <figcaption>The sports ranges span two attention settings and two column orders. The learning interval resamples whole web hosts. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/RESEARCH_TREE.md">Follow each finding to its controls</a></figcaption>
       </figure>
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
+    </section>
+
+    <section id="competing-tokens" aria-labelledby="competing-title">
+      <h2 id="competing-title">Can two equally wrong models learn different things?</h2>
+      <p>The next token is A. Keep its probability at 60%. Both models pay exactly the same loss, about 0.511 nats. Move the slider to change which wrong answer the model prefers.</p>
+      <label for="kam-rival-share">Probability assigned to B</label>
+      <input type="range" id="kam-rival-share" min="1" max="39" value="35" step="1">
+      <svg viewBox="0 0 320 66" width="100%" style="max-width:32rem;display:block" aria-hidden="true">
+        <text x="8" y="22" fill="currentColor">B</text><rect id="kam-rival-b" x="36" y="6" width="175" height="19" fill="#08736e"/>
+        <text x="8" y="53" fill="currentColor">C</text><rect id="kam-rival-c" x="36" y="37" width="25" height="19" fill="#cf6129"/>
+      </svg>
+      <output id="kam-rival-values" for="kam-rival-share">B 0.35 · C 0.05 · logit gradient (−0.40, 0.35, 0.05)</output>
+      <p>The model needs to raise the score for A. The larger positive gradient tells it which competing score to push down harder. In our experiment, we swapped either the confidence in A or the way the remaining probability was divided.</p>
+      <figure><img loading="lazy" src="probability.png" alt="Competing tokens account for about 75% of the shift in update preference on FineWeb and 93% on PubMed.">
+      <figcaption>The percentages measure how much each swap changed the comparison between two possible training steps. They do not measure accuracy.</figcaption></figure>
+      <p>The competing tokens mattered more in every paired run. Their contribution was similar across datasets. The confidence effect was smaller on PubMed. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/competing-tokens">Read the derivation and replication</a>.</p>
     </section>
 
     <section id="step-transfer" aria-labelledby="step-title">

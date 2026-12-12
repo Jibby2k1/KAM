@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Prediction error](learning-geometry/competing-tokens/Residual.lean) · [audit](learning-geometry/competing-tokens/Residual.audit) | 4 | Mass preservation and the separation of confidence from alternative-token probabilities. |
 | [Finite softmax update](learning-geometry/step-transfer/Interaction.lean) · [audit](learning-geometry/step-transfer/Interaction.audit) | 10 | Target shift minus forward KL, cancellation and interaction for fixed logits. |
 | [Component attribution](learning-geometry/step-transfer/Attribution.lean) · [audit](learning-geometry/step-transfer/Attribution.audit) | 5 | Allocation of a two-part gain and the tradeoff between alignment and cost. |
 | [Hierarchical head](learning-geometry/hierarchical-head/GroupHead.lean) · [audit](learning-geometry/hierarchical-head/GroupHead.audit) | 5 | Within-group invariance of odds and conditional probabilities, group mass and least-squares projection. |

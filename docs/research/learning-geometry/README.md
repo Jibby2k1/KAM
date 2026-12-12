@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[How competing tokens affect the next step](competing-tokens/README.md)
+
 [What changes when we keep taking the locally better step?](step-transfer/README.md)
 
 [How much can the output head learn alone?](hierarchical-head/README.md)

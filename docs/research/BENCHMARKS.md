@@ -5,6 +5,19 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does target confidence explain the change in update preference?
+
+[Protocol and derivation](learning-geometry/competing-tokens/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#competing-tokens)
+
+We exchanged target confidence and the distribution over alternatives between two training paths. Preference is next-batch loss after AdamW minus loss after a scaled current-gradient step. Contributions sum to native preference minus preference with the other path’s errors, in millinats per token. The difference is alternatives minus confidence. Each study used nine paired starts per architecture and 48 probe times. PubMed used a separate training shard and new starts. This is a mechanism diagnostic.
+
+| Training stream | Attention | Confidence | Alternatives | Alternative share | Worst difference across starts | Adjusted lower limit |
+|---|---|---:|---:|---:|---:|---:|
+| FineWeb | Dot | 0.333 | 1.024 | 75.5% | 0.618 | 0.284 |
+| FineWeb | Radial | 0.326 | 0.964 | 74.8% | 0.516 | 0.271 |
+| PubMed | Dot | 0.072 | 1.008 | 93.3% | 0.832 | 0.457 |
+| PubMed | Radial | 0.071 | 0.939 | 92.9% | 0.760 | 0.415 |
+
 ### Does replacing AdamW’s direction help throughout training?
 
 [Training study](learning-geometry/step-transfer/README.md) · [Figure and explanation](https://www.raulv.dev/KAM/results.html#step-transfer)
