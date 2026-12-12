@@ -4,6 +4,8 @@
 
 The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, matched scores by dataset, and general benchmark coverage.
 
+**One mechanism, three different outcomes.** Averaging the gate probabilities [improved held predictions](FORECAST_BLEND.md) on 85 new lessons. That teacher’s students [lost to self-distillation](DECODER_TEACHER.md) on three earlier panels. [Fisher weighting](FISHER_FORECAST.md) preserved a reference forecast better while hurting actual word scores on Web. [Watch the evidence](https://www.raulv.dev/KAM/results.html#forecast-film).
+
 **Which readout learns?** Across 128 additional updates the learned gate improved on three earlier sources while the simpler Peak gate deteriorated. The resulting gains from averaging their predictions were source dependent. [Four checkpoint comparisons and paired uncertainty](GATE_LEARNING.md)
 
 **Two numbers about memory.** Replacing two learned summaries with the largest vote and the chance that two votes agree reduced perplexity from 32.787 to 32.730 on 84 new articles. Halfway between those gates scored 32.655 in a secondary test. [Paired comparisons](GATE_CUES.md) · [Why halfway helps](CUE_MIDPOINT.md) · [How close it gets on these predictions](CUE_OPTIMUM.md)

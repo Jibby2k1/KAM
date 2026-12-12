@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Change four artificial word forecasts. See exactly when averaging probabilities beats both readers and how the answer follows from each word’s log score.">
+<title>When does halfway win? · Kernel Adaptive Memory</title>
+<style>
+:root{--paper:#fff;--ink:#172b3b;--muted:#455974;--rule:#cddae3;--soft:#f2f6fa;--a:#31599f;--b:#9d431b;--mix:#06766b;--zone:#d9f2e9;--active:#e5edf9;--gold:#fac15a;font:16px/1.58 system-ui,sans-serif;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#14191f;--ink:#eef4fc;--muted:#b8c6d8;--rule:#415062;--soft:#1a232d;--a:#99c3ff;--b:#ffac83;--mix:#73e5c9;--zone:#143e35;--active:#203855}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main{max-width:62rem;margin:auto;padding:clamp(.9rem,3.8vw,2.5rem)}
+header,footer,.row,.buttons,.key{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+header,footer,.row{justify-content:space-between}header,footer,details{padding-block:1rem}
+header{border-bottom:1px solid var(--rule)}footer,details{border-top:1px solid var(--rule);margin-top:1rem}
+a{color:var(--a);text-underline-offset:3px}h1,h2,h3{line-height:1.15;letter-spacing:-.025em;margin:1em 0 .5em}
+h1{font-size:clamp(2.05rem,4.7vw,3.2rem);margin:.1em 0 .3em}h2{font-size:clamp(1.45rem,3.2vw,1.98rem)}
+h3{font-size:1.22rem;margin:0 0 .7rem}p{margin:.65em 0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:51rem}
+.tag{color:var(--muted);font-size:.79rem;letter-spacing:.08em;font-weight:720;text-transform:uppercase;margin-top:1.6rem}
+.small,figcaption,.key{color:var(--muted);font-size:.93rem}
+.lab{background:var(--soft);border:1px solid var(--rule);border-radius:.9rem;padding:clamp(.8rem,2.3vw,1.42rem);margin:1.45rem 0 1rem}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:1.6rem 2.1rem;align-items:start}
+button{background:var(--paper);color:var(--a);border:1px solid var(--a);border-radius:.44rem;cursor:pointer;font:inherit;font-weight:635;padding:.44rem .7rem;min-height:44px}
+button:hover{background:var(--active)}.buttons{gap:.52rem;margin:0 0 1.35rem}.buttons button{flex:1 1 9rem}
+.buttons button[aria-pressed=true]{background:var(--a);color:var(--paper)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}summary{color:var(--a);font-weight:660;cursor:pointer}
+svg{width:100%;height:auto;display:block;overflow:visible}svg text{fill:var(--muted);font-size:13px;font-family:system-ui,sans-serif}
+svg .guide{fill:none;stroke:var(--rule);stroke-width:1}svg .axis{stroke:var(--muted);stroke-width:1.1}
+svg .curve{fill:none;stroke:var(--a);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+svg .chord{stroke:var(--muted);stroke-dasharray:5 4;stroke-width:1.8}
+svg .slope{stroke:var(--mix);stroke-width:1.8;fill:none}
+svg .arrow{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 4}
+svg .focus{fill:var(--gold);stroke:#173142;stroke-width:2}svg .greenText{fill:var(--mix);font-size:13.7px;font-weight:650}
+figure{margin:0;min-width:0}figcaption{margin-top:.4rem}
+.blue{color:var(--a)}.rust{color:var(--b)}.green{color:var(--mix)}
+button,output,.num,svg,.math,td,th{font-variant-numeric:tabular-nums}
+.items{display:grid;gap:.36rem}
+.sample,.head{display:grid;align-items:center;grid-template-columns:3.4em 1fr 2.8em 2.8em 3.7em;gap:.25rem;padding:.33rem .5rem}
+.sample{color:var(--ink);background:var(--paper);border:1px solid var(--rule);font-size:.94rem}
+.sample[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--a);background:var(--active)}
+.sample>span:first-child,.head>span:first-child{text-align:left}.head{text-align:center;font-size:.94rem;font-weight:720;padding-bottom:0}
+.track{position:relative;display:block;height:3px;background:var(--rule);margin:0 .2rem}
+.track i{position:absolute;top:50%;transform:translate(-50%,-50%);width:11px;height:11px}
+.track .a{background:var(--a);border-radius:50%}.track .b{background:var(--b);border-radius:1px}
+.track .m{width:9px;height:9px;background:var(--mix);border:1px solid var(--paper);transform:translate(-50%,-50%) rotate(45deg)}
+label{font-weight:630}output{font-weight:730;font-size:1.08rem}input[type=range]{width:100%;accent-color:var(--a);margin:0;min-height:40px;cursor:pointer}
+#pb{accent-color:var(--b)}.edit{margin-top:.95rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:1.1rem 0}
+.metrics div{padding-left:.64rem;border-left:3px solid currentColor}.metrics span{font-size:.86rem;display:block;font-weight:600}.metrics strong{display:block;font-size:clamp(1.1rem,2.7vw,1.63rem)}
+.reading{font-weight:615;background:var(--paper);padding:.68rem .9rem;border-radius:.52rem;min-height:4.5rem}
+.math{font-size:1.12rem;border-radius:.5rem;background:var(--soft);padding:.66rem .86rem;margin:.55rem 0;overflow-wrap:anywhere}
+.lab .math{background:var(--paper)}.math small{font-size:.89rem;color:var(--muted)}
+.key{gap:.4rem 1rem;margin-top:.35rem}.key span{display:inline-flex;align-items:center;gap:.34rem}
+.key i{display:inline-block;box-sizing:border-box;width:.8rem;height:.8rem}
+.key .position{background:var(--gold);border-radius:50%;border:1.7px solid #173142}.key .path{width:1rem;height:3px;background:var(--a)}
+.walk{padding-left:1rem;border-left:3px solid var(--mix);margin:1rem 0 1.7rem}
+.breakdown{margin-top:1.2rem}.breakdown h3{margin-top:1rem}
+table{border-collapse:collapse;width:100%;font-size:.99rem;text-align:right}th,td{border-bottom:1px solid var(--rule);padding:.52rem .35rem}th:first-child{text-align:left}
+tfoot{font-weight:700}caption{text-align:left;color:var(--muted);margin-bottom:.35rem}tr.selected{background:var(--active)}
+[hidden]{display:none!important}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:790px){.pair{grid-template-columns:minmax(0,1fr);gap:1.45rem}.pair figure{max-width:32rem;justify-self:center;width:100%}.buttons button{flex:1 1 40%}h1{font-size:2.4rem}.metrics strong{font-size:1.38rem}.sample,.head{grid-template-columns:3.5em 1fr 3em 3em 3.8em}}
+@media(max-width:460px){.buttons button{font-size:.9rem;padding:.42rem .25rem}.sample,.head{font-size:.83rem;grid-template-columns:3.2em 1fr 2.8em 2.8em 3.7em;gap:.15rem;padding-inline:.36rem}.metrics{gap:.24rem}.metrics div{padding-left:.32rem}.metrics span{font-size:.79rem}.metrics strong{font-size:1rem}.math{font-size:1rem;padding:.55rem}.lead{font-size:1.06rem}th,td{font-size:.84rem;padding:.52rem .1rem}.small,figcaption,.key{font-size:.9rem}.lab{padding:.72rem}.tag{font-size:.74rem}h1{font-size:2rem}}
+@media(max-width:355px){.sample,.head{grid-template-columns:3em 1fr 2.75em 2.75em 3.7em}.metrics strong{font-size:.91rem}.track i{width:8px;height:8px}.track .m{width:7px;height:7px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Kernel Adaptive Memory</b><a href="results.html#gate-transport">← Gate results</a></header>
+<p class="tag">Interactive lesson · synthetic example</p>
+<h1>When does halfway win?</h1>
+<p class="lead">Two readers try to predict the next word. Averaging their probabilities can beat both readers overall, even though it never beats the better reader on a single word.</p>
+<p>Each row is a different sentence ending. A and B show the probability each reader gave the word that actually appeared. Each has one other possible ending, which gets the remaining probability. All four rows count equally.</p>
+<noscript>This lesson needs JavaScript for live calculations. If two readers assign 20% and 80% to a word, Half assigns 50%. Let the readers switch predictions on the second word. Half assigns both words 50%, while each reader earns a geometric mean of only 40%.</noscript>
+<p hidden role="alert" id="fail">A numerical check failed. The interactive example has been hidden.</p>
+<section class="lab" aria-label="Synthetic prediction experiment" id="lab" hidden>
+<div class="buttons" role="group" aria-label="Examples">
+<button id="split" aria-pressed="true">Trade mistakes</button>
+<button id="leads" aria-pressed="false">A always leads</button>
+<button id="tie" aria-pressed="false">On the boundary</button>
+<button id="equal" aria-pressed="false">Agree exactly</button>
+</div>
+<div class="pair">
+<div>
+<h3>1 · Pick a word</h3>
+<div class="head" aria-hidden="true"><span>Word</span><span></span><span class="blue">A</span><span class="rust">B</span><span class="green">Half</span></div>
+<div class="items" id="items" role="group" aria-label="Choose a word to edit"></div>
+<div class="edit">
+<div class="row"><label class="blue" for="pa" id="la">Reader A</label><output for="pa" class="blue" id="va"></output></div>
+<input type="range" id="pa" min="5" max="95" step="1" value="80">
+<div class="row"><label class="rust" for="pb" id="lb">Reader B</label><output for="pb" class="rust" id="vb"></output></div>
+<input type="range" id="pb" min="5" max="95" step="1" value="20">
+</div>
+<p class="small">Half gives each reader equal weight. Change B to trace the blue curve, or select a different row.</p>
+</div>
+<figure>
+<h3>2 · Watch the score move</h3>
+<svg viewBox="0 0 406 254" role="img" aria-labelledby="mapTitle mapDesc">
+<title id="mapTitle">Score bonus versus the signed half-gap</title><desc id="mapDesc"></desc>
+<path fill="var(--zone)" d="M44 28H390L217 201Z"/>
+<path class="guide" d="M44 114.5H390M217 28V201"/><path class="slope" d="M44 28L217 201L390 28"/>
+<path class="axis" fill="none" d="M44 28V201H390"/>
+<text x="44" y="16">Bonus ↑</text><text x="217" y="16" text-anchor="middle" class="greenText">Half beats both</text>
+<text id="topTick" x="37" y="33" text-anchor="end"></text><text x="37" y="205" text-anchor="end">0</text>
+<text id="leftTick" x="44" y="220" text-anchor="middle"></text><text x="217" y="220" text-anchor="middle">0</text><text id="rightTick" x="382" y="220" text-anchor="middle"></text>
+<text x="45" y="246" text-anchor="start">A leads</text><text x="217" y="246" text-anchor="middle">Signed half-gap</text><text x="390" y="246" text-anchor="end">B leads</text>
+<path id="locus" class="curve"/><path id="guides" class="arrow" fill="none"/><circle class="focus" id="here" r="6.6"/>
+</svg>
+<div class="key"><span><i class="position"></i>Current forecasts</span><span><i class="path"></i>Vary B from 5% to 95%</span></div>
+<figcaption>Half wins inside the green region. The V marks a tie with the better reader. The axes use nats per word and rescale together.</figcaption>
+</figure>
+</div>
+<div class="metrics">
+<div class="green"><span>Bonus</span><strong id="bonus"></strong></div>
+<div><span>Half-gap</span><strong id="gap"></strong></div>
+<div id="netBox"><span>Net gain</span><strong id="net"></strong></div>
+</div>
+<div class="reading" id="reading"></div>
+<p class="sr" role="status" id="status"></p>
+</section>
+<h2>Why the green region is a V</h2>
+<p>A reader’s score is the mean natural log probability it gives the observed words. Higher is better. Call the three scores <i>A</i>, <i>B</i> and <i>H</i>, where <i>H</i> is the score after averaging the two forecasts on each row.</p>
+<div class="math"><b class="green">Bonus</b> = H − (A + B) / 2<br><b>Signed half-gap</b> = (B − A) / 2</div>
+<p>The better reader scores half the gap above the average of A and B. To tie that reader, Half needs a bonus equal to the size of the half-gap.</p>
+<div class="math"><b>Net gain</b> = H − max(A, B) = bonus − |signed half-gap|</div>
+<p class="walk"><b>Try a controlled change.</b> Switch from <b>Trade mistakes</b> to <b>A always leads</b>. Each row keeps its pair of probabilities. The bonus stays fixed. Now A gets all the higher probabilities, so the gap widens and Half loses.</p>
+<section id="detail" hidden>
+<h2>Look at one word</h2>
+<div class="lab pair">
+<div>
+<h3 id="word">One observation</h3>
+<p id="squeeze"></p>
+<div class="row"><label class="rust" for="mirror" id="mirrorLabel">Reader B</label><output for="mirror" class="rust" id="mirrorValue"></output></div>
+<input type="range" id="mirror" min="5" max="95" step="1" value="20">
+<p>The blue curve shows the log score. When A and B disagree, Half lies above the midpoint of the dashed line joining their scores.</p>
+<div class="math" id="one"></div>
+</div>
+<figure>
+<svg viewBox="0 0 384 255" role="img" aria-labelledby="curveTitle curveDesc">
+<title id="curveTitle">Log of the average probability and the average of the two logs</title><desc id="curveDesc"></desc>
+<path class="guide" d="M48 24H365M48 86H365M48 148H365M48 210H365"/>
+<path class="axis" fill="none" d="M48 23V210H365"/>
+<text x="48" y="14">Log score ↑</text><text x="40" y="29" text-anchor="end">0</text><text x="40" y="91" text-anchor="end">−1</text>
+<text x="40" y="153" text-anchor="end">−2</text><text x="40" y="215" text-anchor="end">−3</text>
+<text x="48" y="229" text-anchor="middle">0%</text><text x="207" y="229" text-anchor="middle">50%</text><text x="364" y="229" text-anchor="middle">100%</text>
+<text x="207" y="251" text-anchor="middle">Probability of this word</text>
+<path id="logLine" class="curve"/><path id="chord" class="chord"/><path id="lift" stroke="var(--mix)" stroke-width="4"/>
+<circle id="pointA" fill="var(--a)" stroke="var(--paper)" stroke-width="1.4" r="6"/>
+<rect id="pointB" fill="var(--b)" stroke="var(--paper)" stroke-width="1.4" width="11" height="11"/>
+<circle id="foot" fill="var(--paper)" stroke="var(--mix)" stroke-width="2" r="4"/><path id="halfPoint" class="focus"/>
+</svg>
+<figcaption>The blue circle is A and the rust square is B. The gold diamond scores Half. Its vertical distance above the hollow circle is this word’s bonus.</figcaption>
+</figure>
+</div>
+<div class="breakdown">
+<h3>Four words, one decision</h3>
+<p>On each word, Half’s log score lies between the two readers’ log scores. Its bonus can never exceed half the gap on that word. Across words, A’s and B’s leads can cancel while their bonuses add.</p>
+<table>
+<caption>Nats per word · selected row shaded</caption>
+<thead><tr><th scope="col">Word</th><th scope="col">Half − A</th><th scope="col">Half − B</th><th scope="col">Bonus</th></tr></thead>
+<tbody id="rows"></tbody><tfoot id="avg"></tfoot>
+</table>
+</div>
+<details id="proof"><summary>Derive the bonus and bound it on each word</summary>
+<p>Write <i>a</i> and <i>b</i> for one word’s probabilities and <i>m</i> for their arithmetic mean. The chord sits at the log of their geometric mean. Let <i>r</i> be the signed difference divided by the sum.</p>
+<div class="math">r = (b − a) / (b + a)<br>1 − r² = 4ab / (a + b)²</div>
+<p>Subtract the log of the geometric mean from the log of the arithmetic mean.</p>
+<div class="math">j = ln(m / √(ab)) = −½ ln(1 − r²)</div>
+<p>For 0 ≤ x &lt; 1 the integral of 1 / (1 − t) from 0 to x lies between x and x / (1 − x), since the integrand increases from 1 to 1 / (1 − x). Substitute x = r² and divide by two.</p>
+<div class="math">r² / 2 ≤ j ≤ r² / (2(1 − r²))<br><b id="bounds"></b></div>
+<p>These are deterministic bounds for the selected word. Swapping the two readers negates <i>r</i> while preserving its square. The overall bonus is the mean of the four individual bonuses.</p>
+</details>
+</section>
+<footer><b>Kernel Adaptive Memory</b><a href="results.html#gate-transport">Return to gate results →</a></footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const put=(id,s)=>{by(id).textContent=s};
+const attr=(id,name,value)=>by(id).setAttribute(name,value);
+const names=["rain","key","moon","train"];
+const presets={
+  split:[[80,20],[20,80],[70,35],[35,60]],
+  leads:[[80,20],[80,20],[70,35],[60,35]],
+  tie:[[60,30],[30,50],[50,50],[40,40]],
+  equal:[[80,80],[20,20],[70,70],[35,35]]
+};
+const near=(a,b)=>Math.abs(a-b)<1e-11;
+const fmt=x=>Math.abs(x)<5e-12?"0.0000":(Math.abs(x)<0.00005?x.toExponential(1):x.toFixed(4)).replaceAll("-","−");
+const signed=x=>x>5e-12?"+"+fmt(x):fmt(x);
+const pct=x=>Number(x.toFixed(1))+"%";
+let data=[], selected=0;
+function word(a,b){
+  const m=(a+b)/2, r=(b-a)/(b+a);
+  const A=Math.log(a),B=Math.log(b),H=Math.log(m);
+  const j=-.5*Math.log1p(-r*r);
+  const low=r*r/2, high=low/(1-r*r);
+  if(!(j<=Math.abs(A-B)/2+1e-12 && Math.min(a,b)<=m && m<=Math.max(a,b) && near(j,H-(A+B)/2) &&
+       j>=low-1e-12 && j<=high+1e-12)) throw Error("Row identity failed");
+  return {a,b,m,r,A,B,H,j,low,high,u:H-A,v:H-B};
+}
+const mean=(rows,k)=>rows.reduce((sum,v)=>sum+v[k],0)/rows.length;
+function score(pairs){
+  const rows=pairs.map(([a,b])=>word(a/100,b/100));
+  const A=mean(rows,"A"),B=mean(rows,"B"),H=mean(rows,"H");
+  const x=(B-A)/2,J=mean(rows,"j"),net=J-Math.abs(x);
+  if(!near(net,H-Math.max(A,B)) || !near(net,Math.min(mean(rows,"u"),mean(rows,"v"))))
+    throw Error("Average identity failed");
+  return {rows,A,B,H,x,J,net};
+}
+function path(points){
+  return points.map(([x,y],i)=>(i?"L":"M")+x.toFixed(3)+" "+y.toFixed(3)).join("");
+}
+function dot(id,x,y){attr(id,"cx",x);attr(id,"cy",y)}
+function mapPlot(s){
+  const trace=[];
+  for(let b=5;b<=95;b++){
+    const a=score(data.map(([u,v],i)=>[u,i===selected?b:v]));
+    trace.push([a.x,a.J]);
+  }
+  const extent=Math.max(.3,Math.ceil(11*Math.max(...trace.map(([x,y])=>Math.max(Math.abs(x),y))))/10);
+  const X=v=>217+173*v/extent, Y=v=>201-173*v/extent;
+  put("topTick",extent.toFixed(1));put("leftTick","−"+extent.toFixed(1));put("rightTick","+"+extent.toFixed(1));
+  attr("locus","d",path(trace.map(([x,y])=>[X(x),Y(y)])));
+  const a=X(s.x), b=Y(s.J);
+  dot("here",a,b);
+  attr("guides","d",path([[a,201],[a,b],[217,b]]));
+  put("mapDesc","Signed half-gap "+signed(s.x)+", bonus "+fmt(s.J)+". "+by("reading").textContent);
+}
+function drawWord(z){
+  const X=p=>48+317*p,Y=v=>24-62*v;
+  const x=X(z.m),y=Y(z.H),h=Y((z.A+z.B)/2);
+  dot("pointA",X(z.a),Y(z.A));attr("pointB","x",X(z.b)-5.5);attr("pointB","y",Y(z.B)-5.5);
+  dot("foot",x,h);
+  attr("halfPoint","d",path([[x,y-7],[x+7,y],[x,y+7],[x-7,y]])+"Z");
+  attr("chord","d",path([[X(z.a),Y(z.A)],[X(z.b),Y(z.B)]]));
+  attr("lift","d",path([[x,h],[x,y]]));
+  const label="Reader B for “"+names[selected]+"”";
+  put("word","The word “"+names[selected]+"”");
+  put("mirrorLabel",label);by("mirror").value=data[selected][1];
+  put("mirrorValue",pct(100*z.b));attr("mirror","aria-valuetext",pct(100*z.b));
+  put("squeeze","A gives it "+pct(100*z.a)+" and B gives it "+pct(100*z.b)+". Half assigns "+pct(100*z.m)+
+    (z.a===z.b?". All three forecasts coincide.":", between the two predictions."));
+  put("one","Word bonus = "+fmt(z.H)+" − ("+fmt((z.A+z.B)/2)+") ≈ "+fmt(z.j)+" nats");
+  put("curveDesc",by("squeeze").textContent+" Log score bonus "+fmt(z.j)+" nats.");
+  put("bounds","For “"+names[selected]+"”   "+fmt(z.low)+" ≤ "+fmt(z.j)+" ≤ "+fmt(z.high));
+}
+function tableRow(label,u,v,j,on){
+  return '<tr'+(on?' class="selected"':'')+'><th scope="row">'+label+'</th><td>'+signed(u)+'</td><td>'+signed(v)+'</td><td>'+fmt(j)+'</td></tr>';
+}
+function render(){
+  const s=score(data), tied=near(s.net,0),best=s.A>s.B?"A":"B";
+  for(const id in presets)attr(id,"aria-pressed",String(JSON.stringify(presets[id])===JSON.stringify(data)));
+  data.forEach(([a,b],i)=>{
+    const m=(a+b)/2;
+    const id="w"+i;
+    attr(id,"aria-pressed",String(i===selected));
+    attr(id,"aria-label","Edit "+names[i]+". A "+pct(a)+", B "+pct(b)+", Half "+pct(m));
+    by(id).innerHTML='<span>'+names[i]+'</span><span class="track"><i class="a" style="left:'+a+'%"></i><i class="b" style="left:'+b+'%"></i><i class="m" style="left:'+m+'%"></i></span><span class="blue">'+pct(a)+'</span><span class="rust">'+pct(b)+'</span><span class="green">'+pct(m)+'</span>';
+  });
+  ["a","b"].forEach((letter,i)=>{
+    const v=data[selected][i];
+    by("p"+letter).value=v;
+    put("l"+letter,"Reader "+letter.toUpperCase()+" for “"+names[selected]+"”");
+    put("v"+letter,pct(v));attr("p"+letter,"aria-valuetext",pct(v));
+  });
+  put("bonus",fmt(s.J));put("gap",fmt(Math.abs(s.x)));put("net",signed(s.net));
+  by("netBox").className=tied?"":s.net>0?"green":"rust";
+  const verdict=tied?(near(s.A,s.B)?"All three scores tie.":"Half ties reader "+best+" and beats the other reader."):
+    s.net>0?"Half beats both. Its lead over "+(near(s.A,s.B)?"each reader":"reader "+best)+" is "+fmt(s.net)+" nats per word.":
+    "Reader "+best+" beats Half by "+fmt(-s.net)+" nats per word.";
+  put("reading",verdict+" The bonus "+(tied?"equals":s.net>0?"exceeds":"falls short of")+" half the score gap.");
+  mapPlot(s);drawWord(s.rows[selected]);
+  by("rows").innerHTML=s.rows.map((r,i)=>tableRow(names[i],r.u,r.v,r.j,i===selected)).join("");
+  by("avg").innerHTML=tableRow("Mean",s.H-s.A,s.H-s.B,s.J,false);
+}
+function announce(){put("status",names[selected]+". "+by("reading").textContent)}
+function reset(id){data=presets[id].map(pair=>pair.slice());selected=0;render();announce()}
+function init(){
+  const logCurve=Array.from({length:191},(_,i)=>.05+i*.005);
+  attr("logLine","d",path(logCurve.map(p=>[48+317*p,24-62*Math.log(p)])));
+  for(const id in presets)by(id).addEventListener("click",()=>reset(id));
+  names.forEach((name,i)=>{
+    const el=document.createElement("button");
+    el.id="w"+i;el.className="sample";
+    el.addEventListener("click",()=>{selected=i;render();announce()});
+    by("items").append(el);
+  });
+  for(const id of ["pa","pb","mirror"]){
+    by(id).addEventListener("input",e=>{data[selected][id==="pa"?0:1]=Number(e.target.value);render()});
+    by(id).addEventListener("change",announce);
+  }
+  for(let a=5;a<=95;a++)for(let b=5;b<=95;b++)word(a/100,b/100);
+  const a=score(presets.split),b=score(presets.leads);
+  if(!near(a.J,b.J)||a.net<=0||b.net>=0||!near(score(presets.tie).net,0)||!near(score(presets.equal).J,0))throw Error("Preset check failed");
+  reset("split");by("lab").hidden=false;by("detail").hidden=false;
+}
+try{init()}catch(error){by("fail").hidden=false;console.error(error)}
+</script>
+</body>
+</html>

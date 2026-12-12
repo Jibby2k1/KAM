@@ -5,6 +5,24 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a better memory predictor teach a better decoder?
+
+**Frozen decoder, fresh publisher.** On [85 Programming Historian lessons](FORECAST_BLEND.md), 1,009 windows and 119,083 tokens per seed, the copy-share average passed all six planned comparisons. The two matched split mixtures scored 24.802 and 24.800 vs 24.913 and 24.885 for the same-family pairs. Scores below are perplexities, lower is better.
+
+| Test | Decoder | Fixed copier | Learned | Peak | 50–50 average |
+|---|---:|---:|---:|---:|---:|
+| Programming Historian | 34.662 | 26.501 | 24.913 | 24.885 | **24.801** |
+
+**Decoder alone after 128 further updates.** [Nine training arms](DECODER_TEACHER.md) used the same 121,491 targets from 128 articles, with the same optimizer start per seed. Previously examined panels. The blended teacher beat ordinary training and lost to self-distillation in every row. A fixed copier teacher did best after continuation on DataCite.
+
+| Test / targets per seed | Before | Ordinary | Frozen self | Fixed copy teacher | Blend teacher |
+|---|---:|---:|---:|---:|---:|
+| Web / 53,999 | 35.576 | 36.387 | 36.067 | 36.168 | 36.158 |
+| APNIC / 68,510 | 40.067 | 38.874 | 38.740 | 38.815 | 38.818 |
+| DataCite / 36,896 | 48.125 | 47.230 | 46.978 | 46.937 | 47.058 |
+
+**Checkpoint transfer.** [An unlabeled mapping](GATE_TRANSPORT.md) recovered most of the loss from reusing a gate. Remaining gaps of 1.417, 1.076 and 1.258 millinats per token failed the one-millinat rule. [Fisher weighting](FISHER_FORECAST.md) improved reference KL on all three panels and worsened actual Web loss by 2.028 [1.191, 2.860]. These are readout tests and a small continued-training study. There is no matched radial versus dot comparison here.
+
 ### How did the gates change during another 128 decoder updates?
 
 [Learning curves and paired score changes](GATE_LEARNING.md) on three previously examined sources. Perplexity runs from decoder step 8,704 to step 8,832. Each endpoint gets its own gate fit and calibration with the same data budget. Half averages the two probabilities. Lower is better.
@@ -15,7 +33,7 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 | APNIC | 68,510 / 44 | 40.209 → 40.067 | 28.947 → 29.072 | 26.950 → 26.847 | 26.698 → 26.827 | 26.706 → 26.721 |
 | DataCite | 36,896 / 31 | 48.130 → 48.125 | 28.323 → 28.434 | 25.959 → 25.827 | 25.489 → 25.624 | 25.566 → 25.586 |
 
-Peak’s lead shrank on each source. By the final checkpoint, Half beat both endpoints on Web and APNIC. Its advantage over Peak on DataCite remained uncertain. These are exploratory readout comparisons. Neither readout trained the decoder.
+**Exposure audit.** During the older 128-step continuation, 899–921 of 1,024 windows per seed had already appeared in the preceding 512 steps. The 124,154 positions count exposures. Peak’s lead shrank on each source. By the final checkpoint, Half beat both endpoints on Web and APNIC. Its advantage over Peak on DataCite remained uncertain. These are exploratory readout comparisons. Neither readout trained the decoder.
 
 ### What should the copy gate see?
 

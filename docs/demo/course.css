@@ -277,3 +277,21 @@ footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line);
 .write-direction-views figure { margin: .9rem 0 .55rem; }
 .write-direction-views canvas { margin-top: .35rem; }
 .write-direction-views figcaption strong { display: block; color: var(--ink); }
+
+.forecast-tree { margin: 1.5rem auto 2rem; text-align: center; }
+.forecast-tree > strong { display: inline-block; padding: .65rem 1rem; background: var(--note); border-radius: .45rem; }
+.forecast-tree > div { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding-top: 2rem; }
+.forecast-tree > div::before { position: absolute; content: ""; inset: 1rem calc(100% / 6) auto; border-top: 2px solid var(--muted); }
+.forecast-tree a { position: relative; padding: .8rem; margin: 0 .25rem; border-radius: .45rem; background: var(--panel); text-decoration: none; }
+.forecast-tree b { text-decoration: underline; text-underline-offset: .18em; }
+.forecast-tree a::before { position: absolute; content: ""; bottom: 100%; height: 1rem; left: 50%; border-left: 2px solid var(--muted); }
+.forecast-tree a:nth-child(2)::before { height: 2rem; }
+.forecast-tree a:hover, .forecast-tree a:focus-visible { background: var(--selected); }
+.forecast-tree span { display: block; margin-top: .45rem; font-size: .92rem; line-height: 1.45; color: var(--ink); }
+@media (max-width: 680px) {
+  .forecast-tree { text-align: left; }
+  .forecast-tree > div { display: block; padding: .05rem 0 0 1.5rem; }
+  .forecast-tree > div::before { inset: 0 auto 0 .55rem; border-top: 0; border-left: 2px solid var(--muted); }
+  .forecast-tree a { display: block; margin: .65rem 0; }
+  .forecast-tree a::before, .forecast-tree a:nth-child(2)::before { height: 0; width: .95rem; inset: 50% 100% auto auto; border-left: 0; border-top: 2px solid var(--muted); }
+}

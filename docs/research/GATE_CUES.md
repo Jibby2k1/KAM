@@ -79,3 +79,5 @@ All 540 numerical solves met the stationarity checks. The old reference reproduc
 The public release includes [CPU checks](gate_example/README.md), [exploratory figure code](gate_cue_plot.py), [held figure code](gate_cue_transfer_plot.py), [midpoint checks](midpoint_example/README.md), and aggregate scores with hashes. Raw texts, grouped records and training checkpoints are outside this release. The claim concerns a fitted memory readout and a frozen decoder after 128 updates. It does not establish better standalone pretraining, a speedup, or superiority over matched dot attention.
 
 [Follow these gates back through four earlier checkpoints](GATE_LEARNING.md) to separate gains relative to another model from gains over time.
+
+[Independent test of the fixed average](FORECAST_BLEND.md) · On a different publisher the same average beat both gates, including matched two-gate controls. Its advantage over Peak came almost entirely on misses.

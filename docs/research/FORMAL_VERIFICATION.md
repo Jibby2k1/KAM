@@ -28,6 +28,10 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Value of a cue](CueBound.lean) · [audit](CueBound.audit) | 21 | In a finite cell on a shared positive mixture segment, gain is bounded by mutual information plus a log correction. Two endpoints certify when that correction vanishes. [Derivation](CUE_BOUND.md) |
 | [Changing a gate](CueAlignment.lean) · [audit](CueAlignment.audit) | 25 | Initial and final slopes bound the realized gain along a probability-share switch. Includes strict cases, the finite-step cost and converse endpoint criteria. [Derivation](CUE_ALIGNMENT.md) |
 | [Midpoint of two forecasts](CueMidpoint.lean) · [audit](CueMidpoint.audit) | 19 | Weighted log-score bonus, second-moment bounds and a pointwise slope inequality. [Checked identities](CUE_MIDPOINT.md) · [Analytical application](CUE_OPTIMUM.md) |
+| [Stationary mixture weights](CueStationary.lean) · [audit](CueStationary.audit) | 9 | Weighted slope inequalities, Jensen refinement and a conditional bracket for a stationary point. [Worked derivation](CUE_STATIONARY.md) |
+| [Changing a fitted gate's coordinates](CueTransport.lean) · [audit](CueTransport.audit) | 20 | Exact affine conversion, signed residual and a sharp bound on token log-score movement with fixed component laws. [Example](CUE_TRANSPORT.md) |
+| [Fisher information at a finite change](CueFiniteFisher.lean) · [audit](CueFiniteFisher.audit) | 25 | Logit derivative, posterior variance decomposition, exact Pearson identity and two-sided local KL bounds. [Example](CUE_FINITE_FISHER.md) |
+| [When agreement reverses](CueLawShift.lean) · [audit](CueLawShift.audit) | 19 | Signed evaluation correction and the least Pearson divergence needed to erase a lead when the constructed law is feasible. [Worked example](CUE_LAW_SHIFT.md) |
 
 ## Proofs behind the current paper
 

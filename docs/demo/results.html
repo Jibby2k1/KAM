@@ -76,12 +76,53 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="forecast-branches" aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading">Can a better forecast teach a better model?</h2>
+      <p>A decoder predicts the next piece of a word. A second reader can copy from older text. A small gate decides how much to trust each. We followed the same question in three directions.</p>
+      <nav class="forecast-tree" aria-label="Three experiments about the memory gate">
+        <strong>What does the gate learn from memory?</strong>
+        <div>
+          <a href="#forecast-test"><b>Predict new text</b><span>Averaging the gates won six tests on new lessons.</span></a>
+          <a href="#gate-transport"><b>Move the gate</b><span>Changing the scale of two inputs explained most of the loss.</span></a>
+          <a href="#forecast-student"><b>Teach the decoder</b><span>The student did better learning from its frozen self.</span></a>
+        </div>
+      </nav>
+      <figure id="forecast-film">
+        <video width="1280" height="720" controls playsinline preload="none" poster="media/forecast-poster.png" aria-label="A 36-second silent explanation of the memory blend and decoder training">
+          <source src="media/forecast.mp4" type="video/mp4">
+          <a href="media/forecast.mp4">Play the 36-second film</a>
+        </video>
+        <figcaption>Two predictions can help each other when they make different mistakes. <a href="media/forecast-transcript.md">Read the transcript</a> · <a href="forecast-geometry.html">Move four forecasts yourself</a></figcaption>
+      </figure>
+
+      <h3 id="forecast-test">Which words improved?</h3>
+      <p>Peak sees the largest vote and how concentrated the votes are. The other gate sees how uncertain a learned distribution is and how far it differs from the decoder. On 85 new Programming Historian lessons, averaging the two forecasts reduced perplexity from 24.885 for Peak to <strong>24.801</strong>. Lower means the model put more probability on the words people actually wrote.</p>
+      <figure><a href="blend-web.png"><img src="blend-web.png" loading="lazy" width="2870" height="1680" alt="Six adjusted intervals favor averaging. The benefit over Peak comes almost entirely from words missing from memory."></a>
+      <figcaption>The bottom four comparisons keep two gates on each side. Against Peak, 3.392 of the 3.400 millinats saved per token came on misses. Against the learned gate, the benefit came on hits. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FORECAST_BLEND.md">Inspect the six tests and the bounds on further improvement</a>.</figcaption></figure>
+
+      <h3 id="gate-transport">What survived a change of checkpoint?</h3>
+      <p>Start with an already trained decoder. Now give its gate two summaries computed with weights from a later checkpoint. The summaries help even on the earlier decoder if we fit the gate again. Reusing the old gate unchanged can be expensive because the same input values now have different meanings.</p>
+      <figure><a href="transport-web.png"><img src="transport-web.png" loading="lazy" width="2805" height="2516" alt="Each heatmap holds the decoder fixed across a row and changes six weights. Copying the old scores recovers most of the penalty for using the wrong gate."></a>
+      <figcaption>Remapping the scores on paired training prefixes recovered most of the loss without any new target labels. It missed the one-millinat limit on all three earlier sources. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GATE_TRANSPORT.md">See the scaling intervention</a> · <a href="#gate-learning">Review the original checkpoints</a>.</figcaption></figure>
+      <h4 id="forecast-fisher">Does matching the reference more closely help?</h4>
+      <p>If both readers agree, the gate can move without changing a single prediction. Fisher information tells us where the gate matters more to the distribution of possible words. We gave those training prefixes greater weight when matching the old gate.</p>
+      <figure><a href="finite-web.png"><img src="finite-web.png" loading="lazy" width="2870" height="1732" alt="The Fisher map better preserves the reference forecast, yet on Web it increases the loss on observed words."></a>
+      <figcaption>The green and blue markers measure the same change against two different standards. On Web, copying more often helped when the word was present and cost more when it was absent. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/FISHER_FORECAST.md">See the test</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CUE_LAW_SHIFT.md">Derive the reversal</a>.</figcaption></figure>
+
+      <h3 id="forecast-student">What did the decoder keep?</h3>
+      <p>In a separate experiment, we froze two teachers. One used the memory blend. The other was the decoder itself before further training. We trained identical students on 128 articles and switched off all outside memory for evaluation.</p>
+      <figure><a href="decoder-teacher-web.png"><img src="decoder-teacher-web.png" loading="lazy" width="2160" height="1818" alt="The memory teacher predicts better on training text. Its student trails self-distillation on all three earlier panels, with a small membership gain and a larger within-group loss."></a>
+      <figcaption>The memory student did better at predicting whether a word was in memory. It lost more on which word to choose within the group. These panels had already been examined. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/DECODER_TEACHER.md">Compare all nine students</a>.</figcaption></figure>
+      <p><strong>What can we claim?</strong> The two views of memory complement each other when making a prediction. These experiments leave the case for stronger standalone pretraining and a win over matched dot attention open.</p>
+    </section>
+
     <section id="tradeoffs" aria-labelledby="tradeoffs-title">
       <h2 id="tradeoffs-title">Pros and cons</h2>
       <div class="result-tradeoffs">
         <div class="result-tradeoff">
           <h3>Where KAM helps</h3>
           <ul>
+            <li><strong>A simple average transferred.</strong> Mixing two copy decisions won six comparisons on 85 new lessons. <a href="#forecast-test">See which words improved</a>.</li>
             <li><strong>Combining two readers improved prediction on new text.</strong> Letting a copier estimate whether a word is in memory and a learned model choose among those words reduced perplexity by 5.58% against stock copying on one <a href="#sron-transfer">independent science publisher</a>. The benefit concerns the readout. A diagonal optimizer did almost as well.</li>
             <li><strong>A more flexible read.</strong> With the stored keys and values fixed, KAM can give the next layer a mixture that ordinary dot attention cannot produce under the stated conditions. A version of that gap survived small changes to keys, values, and output mixing on 12 measured Llama head banks. <a href="radial.html#write-gap-stability">Worked proof and Llama check</a></li>
             <li><strong>A gain on the ROPES development split.</strong> On 1,688 questions, exact answer match was 54.78% for KAM, 46.54% for matched dot attention, and 34.95% for untouched Llama. The estimated KAM advantage over dot was 8.23 points, with a 95% interval from 0.44 to 16.43. <a href="evidence.html#ropes-paired-scores">ROPES development study</a></li>
@@ -94,6 +135,7 @@
         <div class="result-tradeoff">
           <h3>Where KAM falls short</h3>
           <ul>
+            <li><strong>A better teacher on paper can teach less.</strong> The memory teacher lost to self-distillation after the students had to predict alone. <a href="#forecast-student">See the learning tradeoff</a>.</li>
             <li><strong>Full attention still uses history better in the NASA report test.</strong> On 12 held reports, the untouched model predicted substantially better with the genuine earlier text. Replacing that history barely changed the fitted reader’s predictions on average. Giving the smaller read the exact full-context update helped much more than asking it to estimate that update from the prefix. <a href="research-archive.html#nasa-natural-history">Independent report test and figure</a></li>
             <li><strong>A better memory-assisted prediction can come with a weaker standalone decoder.</strong> The cold-trained class reader improves while memory is active, and its decoder trails the local-only baseline when memory is removed. Learning the cue weights from zero also fails against a trained rotation control. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/COLD_CLASS_ALLOCATION.md">Cold-start controls and the decoder replay</a></li>
             <li><strong>Gains vary by task.</strong> KAM leads the matched dot model on MMLU and trails it on GPQA Diamond in this Llama comparison. HumanEval and MATH-500 still have enough uncertainty to leave the ordering open. <a href="#matched-benchmarks">Matched scores</a></li>
@@ -852,7 +894,7 @@
       <figcaption>Averaging the two gates scored 32.655 in a secondary test. On these predictions even the best fixed weight could save less than another 0.118 millinats per token. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/CUE_OPTIMUM.md">Derive that limit</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GATE_CUES.md">Check the scores and controls</a></figcaption></figure>
       <p>How can a new input improve a prediction without carrying any new information? <a href="cue-bound.html">Try a clue that is just a coin flip</a> or <a href="cue-bound.html#film">watch the 32-second explanation</a>.</p>
       <h4 id="gate-learning">Does the simpler gate stay ahead as the model learns?</h4>
-      <p>We returned to three earlier sources and refitted both gates at four checkpoints. Each gate saw the same amount of fitting data. Peak started ahead on all three sources. Its lead shrank every time we checked. The learned gate improved from the first checkpoint to the last, while Peak lost ground.</p>
+      <p>We returned to three earlier sources and refitted both gates at four checkpoints. Each gate saw the same amount of fitting data. Of the 1,024 decoder training windows, 899–921 per seed had appeared during the preceding 512 updates. The curves show adaptation on mostly repeated examples. Peak started ahead on all three sources. Its lead shrank every time we checked. The learned gate improved from the first checkpoint to the last, while Peak lost ground.</p>
       <figure><a href="gate-trajectory.png"><img src="gate-trajectory.png" width="2537" height="1928" loading="lazy" alt="Gate comparisons after zero, eight, thirty-two and one hundred twenty-eight updates. The simpler gate loses ground and the average becomes more competitive."></a>
       <figcaption>At the last checkpoint the average beat both gates on Web and APNIC. On DataCite its advantage over Peak remained uncertain. These sources were already open. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/GATE_LEARNING.md">See absolute changes, paired intervals and the derivation</a>.</figcaption></figure>
       <p><strong>What did the model learn?</strong> Six weights changed how the model summarized the words in memory. We removed that change, recalculated the two gate inputs and trained the gate again. Relative to that control, the learned summaries accounted for about 82% to 90% of the narrowing gap across these three sources. Most of the gain appeared by update 32. Those percentages describe the shrinking gap in log loss between two gates.</p>

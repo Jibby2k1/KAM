@@ -62,6 +62,10 @@ The basketball ranges span two readers and two column orders. The learning row g
 * **Replace what the gate sees.** On 84 articles, two simple vote statistics beat two learned summaries. Deleting both hurt. [Trace the interventions](GATE_CUES.md) · [See why gains can occur with zero new information](https://www.raulv.dev/KAM/cue-bound.html)
   * **Measure the disagreement.** A 50–50 blend beat both gates. [Compute the midpoint bonus](CUE_MIDPOINT.md) · [Locate the peak from two scores and two slopes](CUE_OPTIMUM.md)
   * **Follow the gates through training.** The simpler inputs led early. Learned inputs caught up while Peak lost ground. The probability average gained relative to Peak even though the bonus for mixing never grew appreciably. [Four checkpoints and a mismatch test](GATE_LEARNING.md)
+    * **Separate the inputs from their scale.** Cross four decoder ages with four cue ages. The learned computation transfers while the unmodified gate incurs a large loss. [See the 48 cells](GATE_TRANSPORT.md)
+      * **Preserve the forecast.** Fisher weighting improves agreement with the reference on all three panels. On Web the actual words favor ordinary mapping. [Explain the reversal](FISHER_FORECAST.md) · [Prove the finite information identity](CUE_FINITE_FISHER.md)
+  * **Freeze the average.** A held publisher confirms the gain in six tests, even with two-gate controls. [Inspect the intervals](FORECAST_BLEND.md) · [Change the examples](https://www.raulv.dev/KAM/forecast-geometry.html)
+    * **Train without a memory at evaluation.** The stronger teacher helps the student predict the group but costs more within that group. [Compare nine students](DECODER_TEACHER.md)
 * **Move the fitted coefficients.** Under ten local EM updates the slowest displacement retained 96% for the floor gate and 13% for original votes. [See all 168 tests](MIXTURE_SPECTRUM.md)
 * **Use that information in Adam.** The proposed diagonal failed its five-control test. Replaying the amount and timing of Adam’s prediction changes accounted for most of the gap. [Follow the optimizer trajectories](GATE_ADAM.md)
 
