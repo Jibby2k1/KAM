@@ -5,6 +5,16 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Neural context on a shared development prior
+
+| Perplexity | Frequency table | + Dot | + Radial | Pair counts | Pairs + dot | Pairs + radial |
+|---|---:|---:|---:|---:|---:|---:|
+| scikit-learn | 465.97 | 284.72 | 283.41 | 190.70 | 204.58 | 203.91 |
+| Matplotlib | 409.15 | 282.58 | 281.59 | 165.87 | 199.44 | 199.48 |
+| PyTorch docstrings | 332.35 | 174.59 | 172.37 | 163.92 | 153.61 | 152.36 |
+
+Both attention rules improved on the development frequency table and a mismatched prefix on all three new panels. The extension to pair counts passed only on docstrings. [Fitted weights, controls and sensitivity to directory size](learning-geometry/radial-replication/context-prior/README.md)
+
 ### Automatic calibration on new Python sources
 
 | Perplexity | Dot raw → fitted | Radial raw → fitted | Development unigram |

@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="context-prior" aria-labelledby="context-prior-title">
+      <h2 id="context-prior-title">What does a neural network add to a count table?</h2>
+      <p>Start with token frequencies from Python text. Let the network adjust them using the words it has already read. Both attention rules improve predictions. Replace the prefix with text from a different document and the improvement disappears.</p>
+      <figure><a href="context-prior.png"><img loading="lazy" src="context-prior.png" alt="Both models improve token counts on three panels. When the table already conditions on the last token, only the docstring panel improves."></a>
+      <figcaption>Shorter bars are better. Pair counts give the table the last token. This stronger baseline changes the conclusion on two collections.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/context-prior/README.md">See the formula, controls and group uncertainty</a>.</p>
+    </section>
+
     <section id="transfer-tilt" aria-labelledby="transfer-tilt-title">
       <h2 id="transfer-tilt-title">Can a frequency table outperform a neural network?</h2>
       <p>We used Python development text to select 32 token scores to change. On new SciPy modules, radial perplexity fell from 1286 to 563. A table that counts every token in the development text scored 285, without reading a single preceding word.</p>

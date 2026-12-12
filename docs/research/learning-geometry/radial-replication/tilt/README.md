@@ -1,5 +1,7 @@
 # Calibration transfers, but a frequency table still wins
 
+[What happens when the model starts with the same frequency table?](../context-prior/README.md)
+
 A correction learned from Python standard-library openings lowered next-token loss on new SciPy and SymPy modules and pandas docstrings. **A table of token frequencies from those same development openings scored better than either corrected neural network on every panel.** Both models benefited. These results concern a shift from news and biomedical pretraining to scientific Python.
 
 ![Fixed and learned corrections and their KL costs](calibration.png)
