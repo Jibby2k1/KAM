@@ -116,6 +116,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="forecast" aria-labelledby="forecast-title">
+      <h2 id="forecast-title">Can we predict which move will hurt?</h2>
+      <p>Suppose moving one way changes loss by +5 and moving the opposite way changes it by −3. The average is +1. The difference from that average is +4 in one direction and −4 in the other. Predicting the average leaves the sign of the actual move unresolved.</p>
+      <p>We measured how much two candidate moves changed predictions on the previous batch of text, using KL divergence. Then we checked loss on the next batch. At equal distances, a rule using distance alone must give both directions the same estimate.</p>
+      <figure><img loading="lazy" src="forecast.png" alt="Prior KL ranks reflected costs above 91 percent on fresh data, while purple crosses for forward accuracy are near 50 to 56 percent.">
+      <figcaption>Dots show individual starts. Diamonds show averages. Purple crosses show the forward move alone.</figcaption></figure>
+      <p>On fresh articles the earlier text ranked the average cost correctly 94.6% of the time for dot and 91.3% for radial. Forward accuracy was 49.7% and 56.0%. Using the smaller KL to choose between these moves lost to a simple fixed choice. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/forecast/README.md">Work through the geometry and the forecast checks</a>.</p>
+    </section>
+
     <section id="step-transfer" aria-labelledby="step-title">
       <h2 id="step-title">Can a better step train a worse model?</h2>
       <p>AdamW combines the current gradient with a running average of earlier gradients. What happens if we keep the length of each update but let the current gradient choose the direction, using Adam’s usual scaling?</p>

@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can previous text forecast the cost of a parameter change?
+
+On 16,384 fresh CNN/DailyMail articles, prior-batch KL ranked reflected next-batch loss changes at equal distances correctly **94.62% for dot and 91.32% for radial**. Forward-only ordering fell to **49.74% and 55.99%**. Each accuracy uses 1,152 dependent comparisons across nine starts. Choosing lower KL lost to always choosing the confidence displacement. This diagnostic does not establish better pretraining. [Results and proofs](learning-geometry/competing-tokens/forecast/README.md) · [Course](https://www.raulv.dev/KAM/results.html#forecast)
+
 ### How much does the location of a prediction change matter?
 
 At equal per-token KL, exchanging competing-token probabilities hurt the next AdamW step more than exchanging confidence in **4/4 PubMed tests and 2/4 news tests** under the prespecified sign and uncertainty rule. Dot passed both budgets on both sources. One radial start reversed at both news budgets. Full-budget news effects averaged +0.0328 and +0.0284 millinats per token for dot and radial. These are one-step sensitivities. No architecture or optimizer improvement was established. [Measurements, formal result and controls](learning-geometry/competing-tokens/positions.md) · [Course](https://www.raulv.dev/KAM/results.html#positions)

@@ -1,5 +1,7 @@
 # What do competing tokens contribute to an update?
 
+[Predicting reflected loss from previous text](forecast/README.md)
+
 [How token location affects absolute next-batch loss on PubMed and news](positions.md)
 
 **The effect depends on swap size.** Exchanging the competing tokens produced about 7–12 times the average KL divergence of exchanging confidence. After matching divergence, none of four comparisons established a larger effect for competing tokens. [Read the matched control and its limits](matched.md).

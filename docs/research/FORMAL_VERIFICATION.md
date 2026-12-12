@@ -6,6 +6,9 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Forecast limits](learning-geometry/competing-tokens/forecast/Forecast.lean) · [audit](learning-geometry/competing-tokens/forecast/Forecast.audit) | 4 | A sharp error floor for a shared estimate and sufficient conditions for correct pair ordering. |
+| [Direction and distance](learning-geometry/competing-tokens/forecast/Radius.lean) · [audit](learning-geometry/competing-tokens/forecast/Radius.audit) | 5 | Two-factor attribution, normalized logit offsets and the exact loss decomposition. |
+| [Reversal](learning-geometry/competing-tokens/forecast/Symmetry.lean) · [audit](learning-geometry/competing-tokens/forecast/Symmetry.audit) | 5 | Symmetric decomposition, sign and cubic scaling under the stated polynomial assumption. |
 | [Per-token budgets](learning-geometry/competing-tokens/Position.lean) · [audit](learning-geometry/competing-tokens/Position.audit) | 4 | The loss of feasible KL budget under position matching and a sensitivity bound for a linear response with bounded weight variation. |
 | [KL partition](learning-geometry/competing-tokens/RelativeEntropy.lean) · [audit](learning-geometry/competing-tokens/RelativeEntropy.audit) | 3 | Relative entropy of a target and alternatives splits into binary KL and the remaining mass times conditional KL for positive probabilities. |
 | [Prediction error](learning-geometry/competing-tokens/Residual.lean) · [audit](learning-geometry/competing-tokens/Residual.audit) | 4 | Mass preservation and the separation of confidence from alternative-token probabilities. |
