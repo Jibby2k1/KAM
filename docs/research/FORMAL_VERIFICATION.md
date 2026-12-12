@@ -32,6 +32,19 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Changing a fitted gate's coordinates](CueTransport.lean) · [audit](CueTransport.audit) | 20 | Exact affine conversion, signed residual and a sharp bound on token log-score movement with fixed component laws. [Example](CUE_TRANSPORT.md) |
 | [Fisher information at a finite change](CueFiniteFisher.lean) · [audit](CueFiniteFisher.audit) | 25 | Logit derivative, posterior variance decomposition, exact Pearson identity and two-sided local KL bounds. [Example](CUE_FINITE_FISHER.md) |
 | [When agreement reverses](CueLawShift.lean) · [audit](CueLawShift.audit) | 19 | Signed evaluation correction and the least Pearson divergence needed to erase a lead when the constructed law is feasible. [Worked example](CUE_LAW_SHIFT.md) |
+| [Three-sign parity](learning-geometry/signs/CubeParity.lean) · [audit](learning-geometry/signs/CubeParity.audit) | 8 | Log-loss floor and attainment for the bias-free SiLU query. |
+| [Four biases](learning-geometry/parity/BiasedParity.lean) · [audit](learning-geometry/parity/BiasedParity.audit) | 7 | Exact parity logits and forecasts with a biased construction. |
+| [Four corners](learning-geometry/rectangle/RectangleRisk.lean) · [audit](learning-geometry/rectangle/RectangleRisk.audit) | 14 | Constrained logistic excess, mixed-coefficient split and sharp cap. |
+| [Balanced magnitudes](learning-geometry/balance/OrbitBalance.lean) · [audit](learning-geometry/balance/OrbitBalance.audit) | 11 | Idempotence, product preservation and score drift at fixed contrast. |
+| [Changing the axes](learning-geometry/offdiag/DiagonalTrap.lean) · [audit](learning-geometry/offdiag/DiagonalTrap.audit) | 17 | Loss floor and attainment after rotating the product into the excluded squares. |
+| [Hidden orientation](learning-geometry/orientation/Orientation.lean) · [audit](learning-geometry/orientation/Orientation.audit) | 15 | Harmonic cancellation, angular leakage and amplification under rescaling. |
+| [Teacher factors](learning-geometry/teacher/TeacherFactors.lean) · [audit](learning-geometry/teacher/TeacherFactors.audit) | 13 | Group and conditional probabilities, orthogonality and interactions. |
+| [Memory access](learning-geometry/bank/AccessBank.lean) · [audit](learning-geometry/bank/AccessBank.audit) | 11 | Key count, mixture weights and removal identities. |
+| [Replacing a page](learning-geometry/replacement/BankExchange.lean) · [audit](learning-geometry/replacement/BankExchange.audit) | 9 | Order sensitivity and robust attribution inequalities. |
+| [Mixing two keys](learning-geometry/backoff/SuffixMix.lean) · [audit](learning-geometry/backoff/SuffixMix.audit) | 9 | Unchanged absence cost, decreasing slope and a global certificate. |
+| [Gate direction](learning-geometry/direction/CueDirection.lean) · [audit](learning-geometry/direction/CueDirection.audit) | 7 | Conservation, tangent bound and an improving step. |
+| [Two gate corrections](learning-geometry/direction/CuePair.lean) · [audit](learning-geometry/direction/CuePair.audit) | 4 | A shared step can fail where separate steps help. |
+| [Whitened inputs](learning-geometry/whitening/Whiten.lean) · [audit](learning-geometry/whitening/Whiten.audit) | 7 | Forecast preservation, gradient pullback and predictive movement. |
 
 ## Proofs behind the current paper
 

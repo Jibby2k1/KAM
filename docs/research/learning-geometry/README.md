@@ -1,0 +1,51 @@
+# What survives a change of coordinates?
+
+[Try the experiment](https://www.raulv.dev/KAM/query-scale.html) · [Compare perplexities](../BENCHMARKS.md#when-does-a-better-memory-improve-the-next-word) · [Inspect the proofs](../FORMAL_VERIFICATION.md) · [Follow the research tree](../RESEARCH_TREE.md)
+
+Imagine changing the units of two measurements. One number becomes four times larger, the other four times smaller. Their product stays fixed. If the answer only depends on that product and an unchanged history, should the model ever change its mind?
+
+**It did.** At one point, the correct probability was 40.13% in either set of units. Averaged over 512 training runs with Adam, the model moved from 39.38% to 56.62%. The experiment lets you inspect the four sign combinations and move along a curve where the right answer stays fixed.
+
+![The target stays fixed as the fitted probability crosses one half. A breakdown of the excess loss separates the interaction from the remaining errors.](rectangle/rectangle.png)
+
+## 1. From a correct interaction to a wrong answer
+
+The two keys in this experiment are fixed. The correct log odds are $xy+0.6h$, where $h$ is a history sign. A quadratic predictor might learn $xy+0.6h+0.03x^2$. At $x=1$ the extra term contributes 0.03. At $x=4$ it contributes 0.48, enough to change the sign of a score of −0.4. This example illustrates the mechanism. The curve above comes from measured nonlinear queries.
+
+| Question | What decided it |
+|---|---|
+| [Could the initial features already represent the interaction?](signs/QUERY_GEOMETRY.md) | All 512 feature maps could. Training the features still helped at a finite budget. A matched neural network was competitive. |
+| [Can the same layer multiply three signs?](parity/ODD_PARITY.md) | For pure three-sign parity, a bias-free single SiLU layer has a fair-coin loss floor. A construction with four biases escapes it. Training succeeded in 494/512 Adam and 33/512 SGD runs. The matched MLP won. |
+| [Did the learned product transfer?](scale/QUERY_SCALE.md) | Reciprocal rescaling reversed the advantage over affine dot attention. |
+| [How much of that error comes from the interaction itself?](rectangle/README.md) | Optimizing the other three independent components while holding the mixed coefficient fixed attributes 84.5% of the loss increase for SGD and 70.2% for Adam to the remaining errors. |
+| [Can we use a known symmetry?](balance/BALANCE.md) | Balancing the magnitudes before fitting a quadratic passed both shifts. Providing the product directly was simpler. |
+| [Can we just remove the squares?](offdiag/OFFDIAG.md) | That helped in the original axes. Rotating the same examples by 45° put the entire signal in the difference of two squares. |
+| [Can the training cloud reveal the axes?](orientation/ORIENTATION.md) | A fourth moment identified the direction in this distribution. Fixing the coefficient length alone failed. |
+| [Does exposure to more scales suffice?](multiscale/MULTISCALE.md) | Exposure reduced drift, but the ordinary nonlinear query missed the stability requirement. |
+| [What happens with a stronger quadratic prior?](temper/TEMPER.md) | At 1,536 updates the revised query passed at unseen factors of 1.4 and 2.4 and their reciprocals. It missed at 3.25 and 7.5. At 512 updates it missed all four. |
+
+![Rotated training inputs, how angular error affects rescaled loss, and results with measured, inferred and known directions.](orientation/orientation.png)
+
+**Why direction matters.** In the compact quadratic model, learning the axes from training inputs cut the excess loss at fourfold rescaling from **112.37 to 2.37** millinats per example with Adam. The same intervention took SGD from **52.82 to 1.99**. This assumes a stable hidden rotation and a nonzero fourth moment of known sign. Squared radius was a deliberate counterexample where excluding the radius term hurt.
+
+## 2. On text, what does the model actually use?
+
+Read “in the …” and recall seeing both “in the morning” and “the garden.” A long match can identify the exact phrase, but it can also exclude a good alternative. Three separate interventions let us distinguish access, content and confidence.
+
+* **Access.** [Closing the read path](bank/REAL_ACCESS.md) raised log loss. [Replacing its contents](replacement/BANK_CROSS.md) with unrelated training text preserved the Web benefit. That experiment cannot attribute the gain to retrieving the right page.
+* **Content.** In an [explicit lookup](lookup/README.md), swapping continuations broke the gain. Always picking the longest key lost to a simple control at equal copy weight. [Blending short and long matches](backoff/README.md) improved perplexity on three previously examined panels.
+* **Confidence.** A [separate learned gate](mass/README.md) adjusted only how much to copy. It reduced the cost on words absent from memory and improved overall loss on all three panels. These two improvements were measured separately.
+
+![Comparison of copy, longer matches and mixtures on three opened text panels.](backoff/suffix-backoff.png)
+
+**What about teaching the decoder?** [Separating group and word decisions](teacher/TEACHER_PARTS.md) exposed a trade-off. [Four hidden directions](layers/README.md) carried both most of the word damage and most of the group benefit. [Subtracting a fixed shift](drift/README.md) gave back most of the benefit. [Sharpening the original student](sharpening/README.md) beat the corrected and sharpened student in every seed and panel. We closed this correction branch.
+
+## 3. Is the optimizer seeing a better direction?
+
+[Reversing a residual direction](direction/README.md) damaged the memory gate. [Adding the residual after calibration](optimization/README.md) helped, though only one panel separated it from all the matched controls. For a separate linear query on badly scaled synthetic inputs, [whitening the inputs](whitening/README.md) reduced Fisher's lead over plain gradient descent from 138.247 to 0.574 millinats. On [real text](text/README.md) the endpoint comparison with whitening remained uncertain. Matching the change in training predictions leaves compute cost unconstrained.
+
+## How far does this go?
+
+These experiments separate what a head can express, what training finds, and which changes survive a shift. The controlled results rely on explicit assumptions about the data. The text results concern small frozen decoders or restricted updates. They do not establish a general KAM advantage over matched dot attention in pretraining.
+
+Run `python3 -B verify.py` here with Python 3.10+ and NumPy to check the release hashes, Lean source and axiom records, numerical identities, and sampled points in the interactive lesson. The 132 checked statements across 13 Lean files cover mathematical specifications. Each file links to its compiler record in the [proof index](../FORMAL_VERIFICATION.md). The checks do not rerun the training jobs. The individual reports give denominators, controls and uncertainty.

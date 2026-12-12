@@ -5,6 +5,37 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When does a better memory improve the next word?
+
+[Interactive query geometry](https://www.raulv.dev/KAM/query-scale.html) · [Detailed reports and controls](learning-geometry/README.md)
+
+**Predicting with memory.** Lower token perplexity is better. These are three fixed small decoders at step 8,832. Fit and calibration used 128 and 64 separate Web hosts. All three evaluation panels had been examined before. The short key retrieves continuations of the previous token. The long key uses the longest exact match. All rows after the frozen decoder keep the same total memory weight.
+
+| Reader | Web · 64 hosts | APNIC · 44 dates | DataCite · 31 dates |
+|---|---:|---:|---:|
+| Target tokens | 53,999 | 68,510 | 36,896 |
+| Frozen decoder | 35.576 | 40.067 | 48.125 |
+| One-token copy | 29.953 | 31.812 | 31.917 |
+| Long key at copy weight | 30.150 | 32.059 | 32.532 |
+| Constant blend | 29.303 | 31.186 | 31.239 |
+| Adaptive blend | **29.262** | **31.079** | **31.127** |
+
+The [adaptive blend](learning-geometry/backoff/README.md) saved 23.35 [18.40, 28.50], 23.32 [18.64, 28.57] and 25.05 [18.16, 32.73] millinats per target over copy in column order. The gains over a constant blend were smaller at 1.41, 3.44 and 3.58. When the correct token was absent the penalty stayed fixed. In a [separate experiment](learning-geometry/mass/README.md), learning **how much** to copy with a one-token key saved 31.9, 38.0 and 42.7 millinats over copy, reducing nonrepeat damage by 34.3%, 25.3% and 16.4%. The effects cannot be added from these comparisons.
+
+**Teaching the decoder.** After 32 Web updates, [teaching membership](learning-geometry/layers/README.md) lowered the loss on the correct group by 3.403 millinats per target and raised the loss on the word within that group by 4.506. The total rose by 1.102 before rounding. Four directions reproduced 93.7% of the conditional cost with a fixed output head. [Subtracting a fitted shift](learning-geometry/drift/README.md) also removed most of the group benefit.
+
+| Post hoc test at update 32 · excess NLL in millinats per target | Web | APNIC | DataCite |
+|---|---:|---:|---:|
+| Sharpened self vs raw self | −1.405 | −0.900 | +0.178 |
+| Corrected and sharpened student vs raw self | −1.108 | −0.571 | +0.394 |
+| Corrected and sharpened student vs sharpened self | +0.297 [0.253, 0.341] | +0.329 [0.300, 0.358] | +0.216 [0.060, 0.317] |
+
+**Closed with a negative result.** A simple logit multiplier fitted on the training side (about 1.01) beat the corrected student in all nine seed–panel pairs. The two-model oracle also trailed it on all three means. Keep [sharpened self](learning-geometry/sharpening/README.md) as a control. Intervals in these memory comparisons resample paired whole hosts or dates at 95%, conditional on the three fits.
+
+**Learning a query on real text.** In a different [FineWeb-Edu experiment](learning-geometry/text/README.md), a 631,038-parameter decoder was frozen and a 64-parameter query trained for 64 updates. Held perplexity on 29,376 targets from 459 windows and 64 hosts went from 40.974 to 40.183 with gradient descent, 40.167 with Adam, 40.095 with a whitened gradient and 40.085 with Fisher. Fisher beat Adam in all eight paired seeds. Its final lead over whitening was uncertain. The methods matched training KL per update. They used different amounts of computation.
+
+**Learning the right axes.** In a [controlled experiment](learning-geometry/orientation/ORIENTATION.md) across 512 paired streams, a fourth moment of the training inputs revealed a hidden orientation. Under reciprocal rescaling, compact quadratic excess binary log loss fell from 52.82 to 1.99 millinats with SGD and 112.37 to 2.37 with Adam. Correcting coefficient length alone gave 52.35 and 109.28. The direction estimator assumes a nonzero moment with known sign. This tests a specific mathematical mechanism. None of these results establishes a general pretraining advantage over matched dot attention.
+
 ### Can a better memory predictor teach a better decoder?
 
 **Frozen decoder, fresh publisher.** On [85 Programming Historian lessons](FORECAST_BLEND.md), 1,009 windows and 119,083 tokens per seed, the copy-share average passed all six planned comparisons. The two matched split mixtures scored 24.802 and 24.800 vs 24.913 and 24.885 for the same-family pairs. Scores below are perplexities, lower is better.

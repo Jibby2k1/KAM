@@ -6,6 +6,13 @@ A model may have room to express a better answer, discover which record matters,
 
 The basketball ranges span two readers and two column orders. The learning row gives a paired 95% interval. The scales differ between rows. [Dataset scorecard](BENCHMARKS.md) · [First-principles course](https://www.raulv.dev/KAM/) · [Proof catalog](FORMAL_VERIFICATION.md)
 
+## What if the model learned the right rule in the wrong coordinates?
+
+* **Representation.** [Two and three signs](learning-geometry/parity/ODD_PARITY.md) → [change units](learning-geometry/rectangle/README.md) → [rotate the axes](learning-geometry/offdiag/OFFDIAG.md) → [recover the orientation](learning-geometry/orientation/ORIENTATION.md).
+* **Memory.** [Replace the page](learning-geometry/replacement/BANK_CROSS.md) → [swap the returned words](learning-geometry/lookup/README.md) → [blend keys](learning-geometry/backoff/README.md) or [learn the copy weight](learning-geometry/mass/README.md).
+* **Teaching.** [Separate group and word loss](learning-geometry/teacher/TEACHER_PARTS.md) → [patch hidden states](learning-geometry/layers/README.md) → [test sharpening](learning-geometry/sharpening/README.md). The correction lost to the simple control.
+* **Optimization.** [Change the coordinates](learning-geometry/whitening/README.md) → [measure on text](learning-geometry/text/README.md). Matching the training KL left a small endpoint gap with whitening whose interval crossed zero.
+
 ## 1. Representation → what can a head express?
 
 **Start with the same keys.** A radial score can keep a ranking and change the probability distribution. An extra direction in probability space helps only if it survives the value read. [Rank, convex hull and value geometry](LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md)

@@ -76,6 +76,18 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="units" aria-labelledby="units-heading">
+      <h2 id="units-heading">Can a model learn the right product and still get the answer wrong?</h2>
+      <p>Imagine that two measurements matter only through their product. Multiply one by four and divide the other by four. With the history fixed, the answer should stay the same. For the input shown here the right probability is 40%. The average prediction crossed from 39% to 57%.</p>
+      <figure>
+        <a href="query-scale.html"><img loading="lazy" width="2210" height="1020" src="query-rectangle.png" alt="The correct probability stays at 40 percent while the trained prediction crosses 50 percent as the units change."></a>
+        <figcaption>At one point in a controlled two-key experiment, averaged over 512 training runs with Adam. <a href="query-scale.html">Change the units, switch optimizer and rewind training</a></figcaption>
+      </figure>
+      <p>One clue came from rotating the training examples. A small error in the direction of a learned interaction can turn into a large error in the answer. When the training data revealed the right axes, estimating those axes nearly matched knowing them in advance. This relies on a particular pattern in the training inputs.</p>
+      <p><strong>What worked on text?</strong> Keeping alternatives from a shorter match improved the memory reader. Web perplexity fell from 29.953 with one-token copy to 29.262 with a blend. Teaching the decoder to predict a group of words helped it choose the group but hurt its choice of word. A small adjustment to the original model’s confidence beat the proposed correction in all nine comparisons. These were previously examined data.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/README.md">See the rotation experiment, text comparisons and proof records</a></p>
+    </section>
+
     <section id="forecast-branches" aria-labelledby="forecast-heading">
       <h2 id="forecast-heading">Can a better forecast teach a better model?</h2>
       <p>A decoder predicts the next piece of a word. A second reader can copy from older text. A small gate decides how much to trust each. We followed the same question in three directions.</p>
