@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which training sample changes the first layer?
+
+On the same two code panels below, switching the news shard increased the loss saved by removing the first cost by **47.20 and 39.00 millinats per target** on the standard library and NumPy respectively. Both effects were positive in 9/9 fresh starts. The PubMed change was +5.06 and +7.88, positive in 5/9 and unresolved. This comparison measures sensitivity to a frozen intervention. [Four training combinations and six checkpoints](learning-geometry/radial-replication/crossed/README.md)
+
 ### Layer-specific key costs on code prefixes
 
 | Source | Targets | Dot PPL | Radial PPL | First cost removed | Second removed | Both removed |

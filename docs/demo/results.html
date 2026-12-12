@@ -144,6 +144,14 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="crossed-training" aria-labelledby="crossed-title">
+      <h2 id="crossed-title">When does training change the role of a layer?</h2>
+      <p>Each model learned from equal parts news and medical text. Change one half at a time. Compare blue with purple, then orange with green. In both pairs only the news sample changes.</p>
+      <figure><a href="crossed-training.png"><img loading="lazy" src="crossed-training.png" alt="By update 512, removing the first key cost hurts both news A combinations and helps both news B combinations on average."></a>
+      <figcaption>The left plots show the gain from removing the first cost. The right plots isolate consecutive whitespace. In the left plots, the training sample changes which side of zero the models land on.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/crossed/README.md">See the calculation and nine-start replication</a>.</p>
+    </section>
+
     <section id="layer-costs" aria-labelledby="penalty-title">
       <h2 id="penalty-title">What if we switch off one layer’s preference for short keys?</h2>
       <p>Radial attention subtracts a cost for long keys. We held the weights fixed and removed the cost in one layer at a time. In the first layer, the model became better at predicting another whitespace character. In the second, removing the cost made that prediction worse on average.</p>

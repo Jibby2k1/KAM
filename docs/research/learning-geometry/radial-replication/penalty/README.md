@@ -1,5 +1,7 @@
 # Do the layers need the same attention rule?
 
+[Which training source changed the effect?](../crossed/README.md)
+
 **The first-layer edit helped whitespace continuation on a fresh NumPy panel. Its overall gain over untouched radial attention failed the replication rule.** Removing only the second-layer cost increased mean loss on both collections. These are interventions on frozen networks. Training a hybrid from scratch is a different question.
 
 ![Paired starts and training samples on the two source panels](compare.png)
