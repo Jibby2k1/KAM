@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When should the decoder trust a unanimous vote?
+
+[Proof, score breakdown and paired intervals](learning-geometry/copy-optimum/README.md) · [Visual guide](https://www.raulv.dev/KAM/results.html#copy-optimum)
+
+Exploratory Brown follow-up on 257,073 target bytes. Compared with a direct gate without confidence inputs, estimated reliability reduced binary squared error across all six comparisons. Log savings in millibits per overall byte were −0.260 / −0.203 for original dot / radial and −0.293 / −0.291 for free merges. Both original neural intervals include zero. Witten–Bell gained +0.698 / +0.358 on original / free merges. The neural rule failed the two-control test. Retain the simpler direct gate.
+
 ### Does learned copying transfer to Brown?
 
 [Transfer study](learning-geometry/brown-copy/README.md) · [Course figure](https://www.raulv.dev/KAM/results.html#brown-copy)

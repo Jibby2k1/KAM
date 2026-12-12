@@ -76,6 +76,14 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="copy-optimum" aria-labelledby="copy-optimum-title">
+      <h2 id="copy-optimum-title">Why can better probabilities cost more bits?</h2>
+      <p>Suppose the same four bytes appeared several times and the same byte always followed. If that vote is right 60% of the time and the model gives it 20%, copying halfway brings it to 60%. If the model already gives it 80%, copying can only make it more confident.</p>
+      <p>On the previously studied Brown corpus, estimating vote reliability reduced squared error in all four neural comparisons. It also made some surprising outcomes even less probable. Those errors cost enough bits to erase the gains. Both count models came out ahead with the same rule.</p>
+      <figure><a href="spectrum.png"><img src="spectrum.png" width="1920" height="864" alt="Low probability changes cost bits for every decoder. Both count controls recover enough elsewhere to finish ahead."></a>
+      <figcaption>Read each row from left to right. Red shows where the rule lost bits against a direct gate without confidence inputs. The last two columns compare the scoring rules.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/copy-optimum">Worked example, Lean proof and results with uncertainty</a></p>
+    </section>
     <section id="brown-copy" aria-labelledby="brown-copy-title">
       <h2 id="brown-copy-title">What does the hidden state add?</h2>
       <p>A repeated phrase is more convincing when earlier occurrences agree on what came next. A gate can count those votes and check the model’s confidence. Does reading the decoder’s internal state tell it anything more?</p>
