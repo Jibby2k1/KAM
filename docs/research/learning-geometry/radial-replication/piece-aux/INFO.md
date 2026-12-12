@@ -1,0 +1,5 @@
+# Secondary analysis · how readable is the marker?
+
+For the empirical distribution assigning equal mass to each evaluation target, let Z be the first-block residual vector and B the binary marker. Use H(B) − cross-entropy of the probe on its assigned bit, divided by log 2. This lower bounds empirical mutual information with that bit. The score uses fixed probes trained online with the backbone from the start. It is neither the true mutual information in the population nor a causal prediction effect. A held score below zero gives a vacuous bound. It is possible for full-precision states to distinguish all observations while a linear classifier decodes little.
+
+The fair comparisons of real-marker readability use baseline, explicit, shuffled-input, and timing-supervised models. The auxiliary arms trained on unrelated targets report their own targets, never label their scores as timing information. Compare arXiv and XSum after both passes. Contrast the estimate with ordinary next-token loss, top-one and perplexity. This is a secondary descriptive analysis with no influence on admission or selection.

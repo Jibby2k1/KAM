@@ -13,6 +13,7 @@
   <script src="access.js" defer></script>
   <script src="divergence-lab.js" defer></script>
   <script src="reader-credit.js" defer></script>
+  <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
   <script src="occurrence-swap.js" defer></script>
   <script src="silu-contrast.js" defer></script>
@@ -281,6 +282,37 @@
       <figure><a href="piece-replication.png"><img loading="lazy" src="piece-replication.png" alt="Both decoders save loss on new arXiv articles against the baseline and a whole-pattern shuffle. The XSum comparisons are less consistent."></a>
       <figcaption>On 2,048 additional arXiv articles, both decoders beat both controls. About three quarters of the gain on inactive positions remained when earlier markers were removed. A second set of 2,048 XSum articles failed the common consistency test.</figcaption></figure>
       <p>We reused the nine training starts. These results show transfer to new articles within one source. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-replication">Read the accuracy, perplexity and removal results</a>.</p>
+    </section>
+
+    <section id="timing-gradient" aria-labelledby="timing-gradient-title">
+      <h2 id="timing-gradient-title">Could the signal teach the model during training?</h2>
+      <p>Instead of adding a marker to the input, ask the first block to predict when two pieces were combined. The extra question pushes the hidden state in a second direction. At inference we throw away the extra predictor.</p>
+      <div class="lab">
+        <h3>Which way does the extra lesson push?</h3>
+        <p>Imagine a tiny step downhill on the next-token loss. Add a second step, then compare the outcomes at the same learning rate and at the same total distance.</p>
+        <div class="control"><label for="timing-size">Extra step as a fraction of the original</label><output id="timing-size-value" for="timing-size">50%</output>
+          <input id="timing-size" type="range" min="0" max="95" step="1" value="50"></div>
+        <div class="control"><label for="timing-angle">Angle between steps</label><output id="timing-angle-value" for="timing-angle">120°</output>
+          <input id="timing-angle" type="range" min="0" max="180" value="120"></div>
+        <canvas id="timing-step" width="820" height="420" role="img" aria-label="Arrows show the original and extra steps. Two bars compare predicted loss decrease before and after adjusting the length."></canvas>
+        <p id="timing-caption" aria-live="polite"></p>
+        <details><summary>Work through the geometry</summary>
+          <p>Choose coordinates so the original step is (1, 0). If the extra step has length λ and makes angle θ with the original, the combined step moves 1 + λ cos θ along the downhill axis. This is the first bar.</p>
+          <p>To compare steps of equal length, divide by √(1 + 2λ cos θ + λ²). For λ below one, the smallest ratio is √(1 − λ²), attained when cos θ = −λ. For illustration, try 50% and 120°. Training used 10% at the first block output. This need not translate into a 10% parameter update. The first bar reads 75% and the second reads 86.60%.</p>
+        </details>
+      </div>
+      <p>This calculation uses the same geometry for both updates and describes a local approximation. Adam can change how it scales the coordinates, and a small step on the training batch says little about later predictions on new articles. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-aux/geometry">See the Lean proof and counterexamples</a>.</p>
+    </section>
+
+    <section id="timing-outcomes">
+      <h2>Can the model read a clue without using it well?</h2>
+      <p>Sometimes we combine two word fragments before passing them to the model. Imagine tagging the resulting vector with a small sticker saying “two pieces.” We can also withhold the sticker and teach the model to recognize those vectors during training.</p>
+      <figure><a href="timing-learning.png"><img loading="lazy" src="timing-learning.png" alt="Training to detect the marker gives the strongest probe bound. Providing the marker directly gives more consistent next-token savings."></a>
+      <figcaption>Follow green from left to right. The detector identifies 98.7–99.8% of the events and non-events correctly overall. Its next-token savings vary across starts. Orange receives the sticker directly and cuts perplexity by 0.84–1.12%. Diamonds average nine starts.</figcaption></figure>
+      <p>The left panel measures how much better a reader predicts the marker than guessing its overall frequency, in bits. It is a lower bound on information in the sampled states. The right panel asks a different question. Does the model put more probability on the word fragment that actually comes next?</p>
+      <figure><a href="timing-steps.png"><img loading="lazy" src="timing-steps.png" alt="A positive angle score at the first block often accompanies a loss increase after an AdamW update."></a>
+      <figcaption>Each point forks a training run for one step. Across three auxiliary tasks, the angle at the first block got the direction of the immediate effect right 70 times in 108. Always guessing harm got 99 right. The training steps are correlated.</figcaption></figure>
+      <p>Both dot and radial decoders benefited from the explicit marker on previously scored XSum and arXiv articles. This result concerns how we present a feature. The mechanism connecting that feature to a better prediction remains open. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-aux">See all controls, measurements and proofs</a>.</p>
     </section>
 
     <section id="piece-risk" aria-labelledby="piece-risk-title">

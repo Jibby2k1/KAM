@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Training-only timing supervision
+
+On 2,048 XSum and 2,048 arXiv articles already scored, a learned vector marking when two embeddings were combined cut perplexity by 0.84–1.12% across dot and radial decoders. It passed all eight comparisons with baseline and shuffled input. Training the first block to identify the same event reached 98.7–99.8% probe accuracy and cleared zero of four baseline comparisons on next-token loss. Nine paired starts, 9.83 million training targets per fit. The benefit is shared across architectures. [Scores, proof and optimizer comparisons](learning-geometry/radial-replication/piece-aux/README.md)
+
 ### Protecting unseen continuations
 
 Count models, 142 targets per window on previously examined panels. Direct / ordinary mixture / protected mixture perplexities were 195.03 / **181.90** / 187.17 on 216,124 BillSum targets and 211.61 / 211.24 / **207.49** on 290,816 C4 targets. One weight per method was selected on separate development windows. The common superiority test failed. Different boundary exclusions prevent direct comparison to the neural timing study. [Results and Lean step bound](learning-geometry/radial-replication/piece-risk/xpieceriskfit-v1/REPORT.md)
