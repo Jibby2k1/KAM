@@ -264,6 +264,17 @@
       <p>In the measured models the two average estimates differed by less than 0.30 percentage points. The example shows why agreement is an empirical finding. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-credit">See the six swap orders, numerical checks and Lean proof</a>.</p>
     </section>
 
+    <section id="piece-acquisition" aria-labelledby="piece-acquisition-title">
+      <h2 id="piece-acquisition-title">Could the model learn it another way?</h2>
+      <p>Train a pair of models on the same text with different mixing schedules. Repeat with half the feedforward connections frozen at their random starting values. The restricted pair still developed about <strong>88–89% of the timing preference gap</strong> measured in the first experiment with full training.</p>
+      <figure><a href="piece-freeze.png"><img loading="lazy" src="piece-freeze.png" alt="Freezing half the feedforward weights weakened timing differences and raised ordinary loss. Freezing attention weights strengthened the timing difference but had mixed effects on loss."></a>
+      <figcaption>We also froze exactly as many weights in attention. The preference grew stronger, while ordinary prediction improved on XSum and worsened on arXiv. A larger difference in preferences is a poor guide to which model predicts better.</figcaption></figure>
+      <p>We then gave the reader a learned vector marking when two pieces had been combined. On scientific articles, perplexity fell about 1.4% for both attention types. The news results were less consistent. On the scientific panel the largest savings appeared when the signal was <em>off</em> at both the current and previous positions.</p>
+      <figure><a href="piece-history.png"><img loading="lazy" src="piece-history.png" alt="On arXiv inactive pairs, removing earlier signals cost about five millinats, leaving about fifteen of the original twenty millinats of gain."></a>
+      <figcaption>We removed every indicator after training. Of the gain on those inactive positions in arXiv, 75–76% remained. The training experience had changed the model. Earlier signals mattered too.</figcaption></figure>
+      <p>Should we discard the signal after training? Across <strong>all</strong> positions that made predictions worse than the original baseline. The survival result is specific to the inactive subset. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-acquisition">Compare scores, accuracy and controls</a>.</p>
+    </section>
+
     <section id="piece-risk" aria-labelledby="piece-risk-title">
       <h2 id="piece-risk-title">How can a bit help if we already know it?</h2>
       <p>Take two consecutive tokens. A spelling rule tells us whether to combine them. The rule adds no new facts once we know both tokens. But when we have only seen that pair a few times, it gives us a way to borrow counts from similar examples.</p>

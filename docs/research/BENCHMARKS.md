@@ -33,6 +33,12 @@ On 512 previously examined articles each from XSum and arXiv, both decoder famil
 
 On the same opened 512 rows per panel and nine paired starts, feedforward layers received 75.7–78.6% of the reader timing preference gap at update 128. The 1,024-step swap failed its damage check. Joint interpolation assigned 81.39–84.60% to feedforward layers along one path and cleared all 120 interior mean checks. These shares describe preference shifts, not perplexity improvements. [Results, checks and Lean counterexample](learning-geometry/radial-replication/piece-credit/README.md)
 
+### Restricting updates and marking local mixtures
+
+Freezing half of the feedforward weights reduced the learned timing preference gap by 0.058–0.075 nats per target compared with full training. Freezing the same number of attention weights increased the gap, but ordinary prediction moved in opposite directions across XSum and arXiv. All eight planned comparisons passed on the opened 512-window panels. [Intervals and scores](learning-geometry/radial-replication/piece-acquisition/README.md)
+
+On the full 2,048 windows per panel (307,200 targets each), adding a learned indicator reduced arXiv perplexity from 159.53 to 157.21 for dot and 159.10 to 156.92 for radial. Both beat the matched sham there. Only five of eight contrasts passed overall. [Accuracy, perplexity and controls](learning-geometry/radial-replication/piece-acquisition/flag/REPORT.md) · [Removal test](learning-geometry/radial-replication/piece-acquisition/history/REPORT.md)
+
 ### Protecting unseen continuations
 
 Count models, 142 targets per window on previously examined panels. Direct / ordinary mixture / protected mixture perplexities were 195.03 / **181.90** / 187.17 on 216,124 BillSum targets and 211.61 / 211.24 / **207.49** on 290,816 C4 targets. One weight per method was selected on separate development windows. The common superiority test failed. Different boundary exclusions prevent direct comparison to the neural timing study. [Results and Lean step bound](learning-geometry/radial-replication/piece-risk/xpieceriskfit-v1/REPORT.md)
