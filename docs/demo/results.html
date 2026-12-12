@@ -192,6 +192,14 @@
       <p>After twice as much training the raw readers closed much of the gap. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/combine/learning">Follow individual runs and see what happens when the scoring rule changes</a>.</p>
     </section>
 
+    <section id="pieces" aria-labelledby="pieces-title">
+      <h2 id="pieces-title">Can the same idea help a reader predict ordinary text?</h2>
+      <p>Imagine a word arrives in three pieces. At the third piece, we mix in the first two, shifting their coordinates so the reader can tell which came first. The reader still has to guess the next token. We never show it where the word will end.</p>
+      <figure><a href="pieces.png"><img loading="lazy" src="pieces.png" alt="Both readers save loss on all four sources, with larger average savings at positions where pooling applies."></a>
+      <figcaption>Farther right means better predictions. Read the first panel for the overall effect. The others zoom in on overlapping subsets and use different scales.</figcaption></figure>
+      <p>On PubMed, the dot reader improved from 20.80% to 28.35% correct. The radial reader improved from 21.18% to 28.45%. Mixing in older pieces instead hurt average log loss. Both scoring rules benefited from recent context at this small training budget. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/pieces">See all four datasets and controls</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>

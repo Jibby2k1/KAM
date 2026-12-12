@@ -31,6 +31,8 @@ At the original 1,024-step checkpoint, adding the key-length penalty to the pool
 
 ![Changing the length of a key without changing its projection onto the query](switch/tilt.png)
 
+[Test on ordinary next-token prediction](../../pieces/README.md)
+
 ## Why isolate each bit?
 
 A high test score alone does not tell us which record a reader follows. Here every list contains three other records. One shares the third letter with the requested name, one shares the fourth, and one shares the last. All 16 assignments occur with equal weight. This lets us exactly separate the effects of the four bits on the predicted log odds.
