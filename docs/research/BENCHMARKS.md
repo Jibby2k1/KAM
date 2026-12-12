@@ -11,11 +11,13 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 
 The radial-minus-dot excess loss from exchanging an encoding coordinate relative to four controls averaged +0.407 / +0.545 / +0.562 millinats per retained token on C4 / arXiv / PubMed. The planned comparison failed. Minimum matched coverage was 72.0% / 74.9% / 77.2% against a 90% requirement. One initialization reversed the contrast on arXiv and PubMed. Opened panels and nine fits per model. No prediction gain follows from sensitivity.
 
+[Strict history replay](learning-geometry/matched-distance/STARTS.md) confirmed that all 16 positions admitted by a target-index error had already dropped out of the matched and derivative scores. Across nine additional initializations, the radial-minus-dot slope was positive in 8/9, 7/9 and 7/9 starts with the original controls. Balancing both signs of each control gave 8/9 on each source. This exploratory change leaves the failed decision in place.
+
 ### Can a probe predict which signals attention uses?
 
 [Paired intervention and Lean derivation](learning-geometry/policy-exchange/README.md) · [Visual comparison](https://www.raulv.dev/KAM/results.html#policy-exchange)
 
-On 191,077 matched next-token positions from C4, arXiv and PubMed, the encoding probe was more accurate on dot (69.6–71.3%) than radial (60.3–61.2%). Swapping one coordinate of the second-block query input raised radial loss by 4.25–4.83 millinats per target. The effect persisted on 235,692 prefix-selected positions. A fixed single-input correction passed only two of six radial comparisons and no dot comparisons on full suffixes. Previously examined data. No model promotion.
+On 191,077 matched next-token positions from C4, arXiv and PubMed, the encoding probe was more accurate on dot (69.6–71.3%) than radial (60.3–61.2%). Swapping one coordinate of the second-block query input raised radial loss by 4.25–4.83 millinats per target. The broader screen included 235,692 positions, of which 16 first differed at the target itself. A fixed single-input correction passed only two of six radial comparisons and no dot comparisons on full suffixes. Previously examined data. No model promotion.
 
 ### Does space attachment matter at identical token counts?
 

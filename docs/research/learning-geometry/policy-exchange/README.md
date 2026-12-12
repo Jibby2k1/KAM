@@ -35,9 +35,9 @@ Positive numbers in the last four columns mean the exchange made prediction wors
 
 The planned test required mean accuracy over 60% on each source, positive lower 95% bounds against native and control, and positive excess over control for each assignment average. Radial passed and dot failed. Radial's excess over control was positive in all 27 fit-by-source cells. Its intervals were [5.68,5.99], [5.75,6.02], [6.24,6.55]. Individual radial probe fits sometimes scored below 60%. The dot effects varied sharply by seed. The evidence cannot rule out other useful directions in dot models.
 
-## Remove the next-token selection
+## Relax the next-token selection
 
-Choosing positions where the target agrees can distort a loss comparison. We therefore repeated the intervention on 235,692 positions selected by prefix alone, including 44,615 differing targets. The direction and all weights stayed fixed. Radial query exchange still raised mean loss by 3.17, 3.16 and 3.37 millinats on C4, arXiv and PubMed. The opposite displacement lowered it by 3.25, 3.83 and 3.85. Both exchanges require the paired representation.
+Choosing positions where the target agrees can distort a loss comparison. We therefore repeated the intervention on 235,692 positions, including 44,615 differing targets. **Correction.** The original history check counted the target itself. An [index audit](../matched-distance/STARTS.md) found 16 positions with no earlier difference. The following broader-set numbers retain the original denominators. The matched-target test above excludes those cases. The direction and all weights stayed fixed. Radial query exchange still raised mean loss by 3.17, 3.16 and 3.37 millinats on C4, arXiv and PubMed. The opposite displacement lowered it by 3.25, 3.83 and 3.85. Both exchanges require the paired representation.
 
 The residual result changed the interpretation. On identical targets, residual exchange appeared to help both models. On the broader set it **hurt dot** by 14.07–23.75 millinats and **helped radial** by 15.58–17.22. A model can respond differently to the same geometric direction depending on the path it enters. These interventions are diagnostic and do not by themselves give a single-input correction.
 

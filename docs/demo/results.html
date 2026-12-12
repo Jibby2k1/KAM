@@ -108,6 +108,7 @@
       <p>We exchanged one coordinate in the query input, then compared it with four control directions. Matching the size of the forecast change left a larger average effect in radial attention. One initialization reversed the comparison on two sources, and too many positions fell below the minimum distance for our test.</p>
       <figure><a href="distance.png"><img src="distance.png" width="2240" height="944" alt="The radial average exceeds the dot average at matched KL, with substantial differences across nine fitted model pairs."></a>
       <figcaption>The middle panel compares changes at the same output divergence. The right panel checks what happens for very small changes. This comparison measures sensitivity, not prediction quality.</figcaption></figure>
+      <p>In nine more training runs per model, the choice of control changed two close calls. One initialization reversed the comparison on all three sources either way. A history check also admitted 16 extra positions. Both scoring filters had already excluded them. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/matched-distance/STARTS.md">See the seed chart and audit</a>.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/matched-distance">Read the decision rule, source comparisons and Lean derivation</a></p>
     </section>
     <section id="policy-exchange" aria-labelledby="policy-exchange-title">

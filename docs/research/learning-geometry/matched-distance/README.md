@@ -6,6 +6,8 @@
 
 ![Three measures of sensitivity](../../../demo/distance.png)
 
+**Selection correction.** The initial screen counted changes up to and including the target. All 16 extra positions failed both filters. Matched and local scores stand. Coverage and unfiltered estimates below use the original screen. [Strict replay, new initializations and control analysis](STARTS.md).
+
 ## What was compared?
 
 The [previous study](../policy-exchange/README.md) exchanged a coordinate in the input to the second block's query. The coordinate separates two ways of attaching spaces to words. Changing it by a fixed amount can move the two models' forecasts by different amounts. This time, each retained comparison required the same output KL divergence within 1% for all 24 changes at the prefix. The matching used no next-token label. Keys, values and the residual stream stayed fixed.
