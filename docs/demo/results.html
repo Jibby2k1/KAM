@@ -76,6 +76,14 @@
       <p><a href="#balanced-channel">Follow the evidence</a> · <a href="#fisher-coordinates">Follow the learning process</a> · <a href="#support-split">Separate the two prediction decisions</a> · <a href="#tradeoffs">See the pros and cons</a></p>
     </section>
 
+    <section id="block-reliance" aria-labelledby="block-reliance-title">
+      <h2 id="block-reliance-title">Where does a model learn to rely on its attention rule?</h2>
+      <p>Imagine reading the same text twice. Once you must break at every transition between spaces and words. The second time you can join a space to the following word. We trained tiny models both ways with the same vocabulary, then switched their attention rules one block at a time.</p>
+      <figure><a href="blocks.png"><img src="blocks.png" width="2000" height="976" alt="The first block shows a large early dependence on restricted merges. Two out of twelve comparisons reverse the prediction gain."></a>
+      <figcaption>The first block accounts for 94.4% of the change in how strongly the models depend on their training rule. The smaller prediction benefit on the right reversed in one seed on two sources.</figcaption></figure>
+      <p>Restricting merges produced 71% more training targets. We still need to separate the effects of extra positions and the boundaries themselves.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/block-reliance">Worked example, block and head results, and Lean proofs</a></p>
+    </section>
     <section id="blend-bound" aria-labelledby="blend-bound-title">
       <h2 id="blend-bound-title">Could a better mixing weight fix the reader?</h2>
       <p>Imagine getting the answers first and choosing the best possible balance between two forecasts. Even with that advantage, 18 of 24 neural comparisons fell short of a direct gate trained on the same data. The other six had very little room to improve.</p>

@@ -5,6 +5,12 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which block learns to depend on radial attention?
+
+[Switching one block at a time](learning-geometry/block-reliance/README.md) · [Learning curves](https://www.raulv.dev/KAM/results.html#block-reliance)
+
+Across previously examined FineWeb-Edu, C4, arXiv and PubMed panels, restricting whitespace merges at fixed vocabulary increased the training × runtime interaction by 163.36 millibits per target byte. The first block contributed 154.25. The radial prediction advantage rose by 6.42 on average but reversed direction in two of 12 paired contrasts. The stricter prediction criterion failed. Training used identical bytes and updates with 71% more token targets under restricted merges.
+
 ### Can a single mixing weight improve copy predictions across sources?
 
 [FineWeb and C4 comparison with Lean bound](learning-geometry/blend-bound/README.md) · [Curves](https://www.raulv.dev/KAM/results.html#blend-bound)
