@@ -5,6 +5,10 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does normal training repair an early gradient disruption?
+
+On the same opened panels, 128 updates with swapped signs followed by 896 normal updates left 4.06 and 6.28 millinats per target of excess loss on news and PubMed. Swapping only the last 128 cost 0.04 and 0.07. Cumulative scheduled learning rate was 59.36 times larger early. This supports persistence under this schedule and leaves intrinsic sensitivity to training age unresolved. [Timing and recovery](learning-geometry/radial-replication/timing/README.md)
+
 ### Does a sign swap hurt more than a size swap?
 
 On the same opened news and PubMed panels, swapping the first-layer radial gradient sign across articles cost 3.27 and 5.55 millinats per token more than swapping size, respectively. All 18 paired starts agreed. The excess over a control turning through the sign swap angle was −0.09 and +0.03. The test for sign-specific damage beyond angular disruption failed. [Factorial results and geometry](learning-geometry/radial-replication/factor/README.md) · [Course](https://www.raulv.dev/KAM/results.html#gradient-angle)

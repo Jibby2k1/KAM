@@ -1,5 +1,7 @@
 # Does sign or size matter more when training a radial key?
 
+[Timing and recovery](../timing/README.md)
+
 **Swapping sign hurt more than swapping size in all 18 paired comparisons. Turning the gradient through a similar angle without copying the donor signs produced nearly the same mean loss as the sign swap.** The experiment supports sensitivity to the direction of a learning signal. It gives no clear evidence for a special role of donor signs beyond that disruption.
 
 ![Prediction loss and AdamW update alignment during training](factor.png)
