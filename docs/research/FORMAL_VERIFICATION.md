@@ -20,6 +20,9 @@ The Lean results describe the exact mathematical specifications used to reason a
 | [Shifts on finite supports](FiniteShift.lean) · [audit](FiniteShift.audit) | 26 | Existence and uniqueness of the closest tie in KL, the least favorable distribution in a ball and bounds for numerical checks. [All 63 letters](FINITE_SHIFT.md) |
 | [Mixtures with a fixed decoder](MixtureGeometry.lean) · [audit](MixtureGeometry.audit) | 35 | Exact membership and word constraints, minimum total variation, a dual certificate and a three-token example. [Evidence and limits](MIXTURE_BOUNDARY.md) |
 | [Joint probability projection](MixtureKL.lean) · [audit](MixtureKL.audit) | 25 | One scalar gives a closest forecast in both TV and forward KL. Stronger KL inequality, equality conditions and a likelihood-ratio bound. [Proof and observations](MIXTURE_PROJECTION.md) |
+| [Learning a scalar gate](MixtureCurvature.lean) · [audit](MixtureCurvature.audit) | 49 | Posterior variance, observed curvature and the local EM slope at an interior fixed point. [Derivation](MIXTURE_CURVATURE.md) |
+| [Gate coordinates](MixtureWarp.lean) · [audit](MixtureWarp.audit) | 45 | The lower bound changes scalar sensitivity and attenuates Fisher information by the square of the derivative at matched predictions. [Worked example](MIXTURE_WARP.md) |
+| [Gate and vote swaps](MixtureInteraction.lean) · [audit](MixtureInteraction.audit) | 14 | Exact interaction sign and a conditional inequality for the common fitting objective. [Held observations and limits](GATE_SWAP.md) |
 
 ## Proofs behind the current paper
 

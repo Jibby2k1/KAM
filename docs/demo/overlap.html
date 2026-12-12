@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much can a word teach a gate? · KAM</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#172b3b;--muted:#455974;--rule:#cddae3;--soft:#f2f6fa;--a:#06766b;--b:#31599f;--warm:#9d431b;--shade:#e3f4ef;font:16px/1.58 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#14191f;--ink:#eef4fc;--muted:#b8c6d8;--rule:#415062;--soft:#1a232d;--a:#75e2cb;--b:#a4c1ff;--warm:#ffae83;--shade:#14332f}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0}main{max-width:60rem;margin:auto;padding:clamp(.9rem,3.8vw,2.5rem)}
+header,.row,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}header,.row{justify-content:space-between}header{padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+a,summary{color:var(--b);text-underline-offset:3px}summary{font-weight:650;cursor:pointer}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em;margin:1.1em 0 .5em}h1{font-size:clamp(2rem,4.8vw,3.1rem)}h2{font-size:1.35rem}h3{font-size:1.12rem}.lead{color:var(--muted);font-size:1.14rem}
+.lab{background:var(--soft);border:1px solid var(--rule);border-radius:.85rem;padding:clamp(.75rem,2.5vw,1.5rem);margin:1.4rem 0}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,4vw,2.6rem)}.panel>*{min-width:0}
+figure{margin:0}svg{width:100%;height:auto;display:block;overflow:visible}svg text{fill:var(--ink);font:600 14px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+svg .grid{stroke:var(--rule);stroke-width:1}svg .tick{fill:var(--muted);font-size:13px}svg .current{stroke:var(--b);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg .marker{fill:#fac15a;stroke:#16334c;stroke-width:2}.green{color:var(--a)}.blue{color:var(--b)}.rust{color:var(--warm)}
+button,input{font:inherit}button{background:var(--paper);color:var(--b);border:1px solid var(--rule);border-radius:.4rem;padding:.44rem .73rem;cursor:pointer;min-height:42px}
+button:hover{border-color:var(--b)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+button[aria-pressed="true"],button.primary{background:var(--b);color:var(--paper);border-color:var(--b)}
+input[type=range]{display:block;width:100%;accent-color:var(--a);cursor:pointer;min-height:32px;margin:.15rem 0 .7rem}#initial{accent-color:var(--b)}
+label{font-weight:650}output,.big{font-weight:750;font-size:1.35rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.buttons{gap:.5rem;margin:.8rem 0}.buttons button{font-size:.93rem}.hint{font-size:.94rem;color:var(--muted);margin:.55rem 0}
+.key{font-weight:700;letter-spacing:.065em;text-transform:uppercase;font-size:.78rem;color:var(--muted);margin-top:0}
+.caption{margin-top:.5rem;display:flex;justify-content:space-between;gap:.65rem}.caption span{font-size:.9rem}.caption strong{display:block;font-variant-numeric:tabular-nums;font-size:1.28rem;line-height:1.32}
+.split{display:flex;height:15px;border-radius:3px;overflow:hidden;margin:.45rem 0 .65rem;background:var(--warm)}.split i{background:var(--a)}
+.result{border-left:3px solid var(--a);padding:.1rem 0 .1rem .9rem;margin:1.2rem 0 .15rem}.result p{margin:.2rem 0}.readout{border-top:1px solid var(--rule);padding-top:.95rem;margin-top:1.15rem}
+.math{font:1rem/1.55 ui-monospace,monospace;white-space:normal;overflow-wrap:anywhere;background:var(--soft);padding:.8em 1em;border-radius:.4em}.lab .math{background:var(--paper)}
+table{border-collapse:collapse;width:100%;text-align:right;table-layout:fixed;font-variant-numeric:tabular-nums}th,td{padding:.4rem .25rem;border-bottom:1px solid var(--rule);line-height:1.35}
+th:first-child,td:first-child{text-align:left;width:14%}thead th{font-size:.91rem;color:var(--muted);vertical-align:bottom}caption{text-align:left;margin-bottom:.6rem;font-weight:700;line-height:1.3}
+details{border-top:1px solid var(--rule);padding-top:1rem}footer{margin:2rem 0 1rem;border-top:1px solid var(--rule);padding-top:1rem}footer a{display:inline-block}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;height:1px;width:1px}
+@media(max-width:710px){.panel{grid-template-columns:minmax(0,1fr);gap:.85rem}.panel>div+div{border-top:1px solid var(--rule);padding-top:1.2rem}figure{max-width:25rem;margin:auto}.buttons button{padding:.35rem .52rem}.lab .row{gap:.25rem}.caption span{font-size:.87rem}}
+@media(max-width:400px){.lab{padding:.72rem}.buttons{gap:.36rem}.buttons button{font-size:.87rem}.row label{font-size:.92rem}.big,output{font-size:1.18rem}thead th{font-size:.78rem}td,th{font-size:.88rem;padding:.38rem .1rem}th:first-child,td:first-child{width:16%}svg .tick{font-size:15px}svg text{font-size:16px}.caption span{font-size:.82rem}}
+</style>
+</head>
+<body><main>
+<header><b>Kernel Adaptive Memory</b><a href="mixture.html">← What can a copy gate reach?</a></header>
+<h1>How much can a word teach a gate?</h1>
+<p class="lead">A decoder and a memory each write half the words. You see the words, but the author of each word is hidden. How quickly can you learn that memory’s share is 50%?</p>
+<p>The gate is the chance of choosing memory for the next word. There are just two words, A and B. The predictors favor opposite words by the same amount. That keeps the observed frequencies fixed at half A and half B. Try changing how strongly the predictors disagree.</p>
+<noscript><p>This experiment needs JavaScript. The worked example and derivation below can be read without it.</p></noscript>
+<section class="lab" aria-label="Learn a copy probability from two word frequencies" id="lab" hidden>
+<div class="panel">
+<div>
+<p class="key">1 · Set the predictors</p>
+<div class="row"><label for="gap">Gap on word A</label><output for="gap" id="gapValue"></output></div>
+<input type="range" id="gap" min="0" max="98" step="1" value="80" aria-describedby="gapHint">
+<figure>
+<svg viewBox="0 0 344 119" role="img" aria-labelledby="barsTitle barsDesc">
+<title id="barsTitle">Predictions for A and B</title><desc id="barsDesc"></desc>
+<text x="0" y="17">Decoder</text><text id="pText" x="344" y="17" text-anchor="end"></text>
+<rect x="0" y="26" width="344" height="19" rx="3" fill="var(--b)"/>
+<rect id="pBar" x="0" y="26" width="0" height="19" rx="3" fill="var(--a)"/>
+<text x="0" y="78">Memory</text><text id="cText" x="344" y="78" text-anchor="end"></text>
+<rect x="0" y="87" width="344" height="19" rx="3" fill="var(--b)"/>
+<rect id="cBar" x="0" y="87" width="0" height="19" rx="3" fill="var(--a)"/>
+<path d="M172 22V49M172 83V110" stroke="var(--paper)" stroke-width="2" stroke-dasharray="3 2"/>
+</svg>
+<figcaption class="hint" id="gapHint"><b class="green">A on the left</b> · <b class="blue">B on the right</b>. Both predictors always give each word a chance.</figcaption>
+</figure>
+<div class="buttons" aria-label="Example predictors" role="group">
+<button type="button" data-gap="0">Identical</button><button type="button" data-gap="10">Close</button><button type="button" data-gap="80">Far apart</button>
+</div>
+<div class="caption">
+<span class="green">Information retained<strong id="retained"></strong></span>
+<span class="rust" style="text-align:right">Overlap<strong id="overlap"></strong></span>
+</div>
+<div class="split" aria-hidden="true"><i id="fraction"></i></div>
+<p class="hint" id="fisher"></p>
+</div>
+<div>
+<p class="key">2 · Update the gate</p>
+<div class="row"><label for="initial">Starting memory share</label><output for="initial" id="initialValue"></output></div>
+<input type="range" id="initial" min="1" max="99" step="1" value="20" aria-describedby="startHint">
+<figure>
+<svg viewBox="0 0 344 190" role="img" aria-labelledby="pathTitle pathDesc">
+<title id="pathTitle">Estimated memory share over twenty updates</title><desc id="pathDesc"></desc>
+<g class="grid"><path d="M47 12H333M47 47H333M47 117H333M47 152H333"/>
+<path d="M47 12V152M118.5 12V152M190 12V152M261.5 12V152M333 12V152"/></g>
+<path d="M47 82H333" stroke="var(--warm)" stroke-width="2.2" stroke-dasharray="7 5"/>
+<g text-anchor="end"><text class="tick" x="40" y="17">100%</text><text class="tick" x="40" y="52">75%</text><text class="tick" x="40" y="87" style="fill:var(--warm)">50%</text><text class="tick" x="40" y="122">25%</text><text class="tick" x="40" y="157">0%</text></g>
+<g text-anchor="middle"><text class="tick" x="47" y="176">0</text><text class="tick" x="118.5" y="176">5</text><text class="tick" x="190" y="176">10</text><text class="tick" x="261.5" y="176">15</text><text class="tick" x="333" y="176">20</text></g>
+<path id="preview" class="current" stroke-dasharray="1 5" opacity=".75"/>
+<path id="trace" class="current"/>
+<circle id="marker" r="5.4" class="marker"/>
+</svg>
+<figcaption class="hint" id="startHint">Each step updates the memory share. <b class="rust">Dashes</b> mark the 50% target. <b class="blue">Dots</b> preview the remaining steps.</figcaption>
+</figure>
+<div class="row"><b id="steps"></b><strong class="big blue" id="estimate"></strong></div>
+<div class="buttons">
+<button type="button" id="step" class="primary">Step once</button>
+<button type="button" id="play">Play</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<p class="hint">Changing either slider restarts the experiment.</p>
+</div>
+</div>
+<div class="result"><p id="interpret"></p></div>
+<div class="readout">
+<table>
+<caption>What the current gate infers from each word</caption>
+<thead><tr><th scope="col">Word</th><th scope="col">Predicted chance</th><th scope="col">Memory given word</th><th scope="col">Loss slope</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td id="mA"></td><td id="rA"></td><td id="sA"></td></tr>
+<tr><th scope="row">B</th><td id="mB"></td><td id="rB"></td><td id="sB"></td></tr>
+</tbody>
+</table>
+<p id="next"></p>
+<p class="hint">The logit is the log of the odds of copying. The slope measures how loss changes as that logit increases. A negative slope favors more memory. A positive slope favors less.</p>
+</div>
+<p id="announcement" role="status" aria-live="polite" aria-atomic="true" class="sr"></p>
+</section>
+<h2>See why overlap slows learning</h2>
+<figure>
+<video controls playsinline preload="none" style="display:block;width:100%;height:auto" poster="media/component-overlap-poster.png" aria-label="When the sources overlap. A silent animation with captions." src="media/component-overlap.mp4"></video>
+<figcaption>40 seconds, silent with captions. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/component-overlap-transcript.md">Read the visual transcript</a> · <a href="results.html#matched-gates">See the four gates on real essays</a></figcaption>
+</figure>
+<h2>Work through one update</h2>
+<p>Choose “Far apart” and start at 20%. The decoder predicts A with probability 90%, memory with 10%. The gate takes 80% of the decoder and 20% of memory. Out of 100 predicted words, it expects 72 A’s from the decoder and 2 more from memory.</p>
+<p class="math">Chance of A = 0.8 × 0.9 + 0.2 × 0.1 = 0.74<br>Memory given A = 0.02 / 0.74 ≈ 2.70%<br>Memory given B = 0.18 / 0.26 ≈ 69.23%</p>
+<p>These are the gate’s guesses about the hidden source. The observed words are equally frequent, so give both guesses equal weight. The new memory share is <strong>35.97%</strong>. This is one step of expectation maximization (EM). First estimate the hidden assignments, then fit the gate to their average.</p>
+<h2>Why agreement can hide the source</h2>
+<p>Try “Identical.” Every starting gate predicts the correct 50–50 word frequencies. Even an unlimited sample of these words would leave the source share ambiguous. The gate stays where it started.</p>
+<p>Fisher information quantifies how sensitive the distribution of words is to the gate’s logit. If the source labels were visible, the information at the 50% target would be 0.25. The fraction retained tells us how much is left when we observe only words.</p>
+<p>In this example the gap on A is <i>d</i>. At the target, the information fraction is <strong>d²</strong> and the overlap is <strong>1 − d²</strong>. A 10-point gap preserves 1% of the information. An 80-point gap preserves 64%. Overlap tells us the fraction of a small estimation error that survives the next EM step near the target.</p>
+<details>
+<summary>Derive the score, Fisher information and EM slope</summary>
+<p>Write <i>a</i> for the memory share and <i>t</i> for its logit, so <i>a</i> = 1 / (1 + exp(−<i>t</i>)). For the observed word let <i>p</i> and <i>c</i> be the probabilities assigned by the decoder and memory. Its mixed probability is <i>m</i> = (1 − <i>a</i>)<i>p</i> + <i>ac</i>. Its posterior memory probability is <i>r</i> = <i>ac</i> / <i>m</i>.</p>
+<p class="math">da/dt = a(1 − a)<br>d(−log m)/dt = a(1 − a)(p − c) / m = a − r</p>
+<p>The table uses this loss gradient. The statistical score, the derivative of the log probability, has the opposite sign. Squaring either gives the same Fisher information after averaging under the model’s word probabilities.</p>
+<p>At the target, both words have probability ½. Memory’s posterior probabilities are (1 − <i>d</i>)/2 for A and (1 + <i>d</i>)/2 for B. The two loss gradients are therefore +<i>d</i>/2 and −<i>d</i>/2.</p>
+<p class="math">Fisher = ½(d/2)² + ½(−d/2)² = d²/4<br>Fraction retained = (d²/4) / (1/4) = d²</p>
+<p>The overlap for two predictors is the sum, over words, of <i>pc</i> / <i>m</i>. Here both terms equal (1 − <i>d</i>²)/2 at the target. For the gate update, average the two posterior probabilities while keeping the observed frequencies fixed. Call this average <i>T</i>(<i>a</i>). Substitution gives</p>
+<p class="math">T(a) − ½ = (a − ½) × (1 − d²) / [1 − d²(1 − 2a)²]</p>
+<p>The denominator approaches one as <i>a</i> approaches ½. Thus the local derivative is 1 − <i>d</i>², exactly the overlap. Farther away, the full denominator matters. Switching to logit coordinates gives the same derivative at the fixed point because the input and output conversion factors cancel.</p>
+</details>
+<h2>What this says about training</h2>
+<p>This is an exact calculation with two invented words, two frozen predictors and one shared gate. Each update uses the full target frequencies. In a language model the predictors can change together, the gate can depend on context, and training may use Adam on batches. This example gives a diagnostic for weak learning signals. Measuring prediction quality still requires held-out words.</p>
+<footer><a href="mixture.html">Explore reachable predictions</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/MIXTURE_CURVATURE.md">Derivation and Lean proofs</a> · <a href="results.html#information-learning">Research results</a></footer>
+</main>
+<script>
+"use strict";
+const by = id => document.getElementById(id);
+const put = (id, text) => { by(id).textContent = text; };
+const pct = (x, n = 1) => (100*x).toFixed(n) + "%";
+const estimate = a => Math.abs(a-.5)<.00005 && a!==.5 ? "≈50.00%" : pct(a,2);
+const slope = s => Math.abs(s)<.0005 ? "0.000" : (s>0?"+":"−")+Math.abs(s).toFixed(3);
+const presets = Array.from(document.querySelectorAll("[data-gap]"));
+const limit = 20;
+let timer = null, gap, nativeA, copyA, path, index;
+function posterior(a) {
+  const mA = (1-a)*nativeA+a*copyA, mB = 1-mA;
+  const rA = a*copyA/mA, rB = a*nativeA/mB;
+  return {mA,mB,rA,rB,next:gap===0 || a===.5 ? a : (rA+rB)/2};
+}
+const point = (a,i) => (47+286*i/limit).toFixed(2)+" "+(152-140*a).toFixed(3);
+function draw() {
+  const a=path[index], now=posterior(a);
+  put("steps","Step "+index+" of "+limit);
+  put("estimate", estimate(a));
+  by("trace").setAttribute("d","M"+path.slice(0,index+1).map(point).join(" L"));
+  by("marker").setAttribute("cx",47+286*index/limit);
+  by("marker").setAttribute("cy",152-140*a);
+  put("pathDesc","Starting at "+pct(path[0],0)+", the estimate at step "+index+" is "+estimate(a)+". It reaches "+estimate(path[limit])+" after 20 steps. The target stays at 50%.");
+  ["mA","mB","rA","rB"].forEach(k=>put(k,pct(now[k],2)));
+  put("sA",slope(a-now.rA));
+  put("sB",slope(a-now.rB));
+  put("next","A and B each occur half the time. Averaging their two memory probabilities gives "+estimate(now.next)+" for the next step.");
+  by("step").textContent=index===limit?"Restart + step":"Step once";
+  by("play").textContent=timer!==null?"Pause":index===limit?"Replay":"Play";
+  by("step").setAttribute("aria-label",index===limit?"Restart and take one step":"Step once");
+}
+function announce() {
+  put("announcement",by("steps").textContent+". Estimated memory share "+by("estimate").textContent+". "+by("next").textContent);
+}
+function pause(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;
+}
+function reset(){
+  pause();
+  index=0;
+  gap=Number(by("gap").value)/100;
+  nativeA=(1+gap)/2;
+  copyA=(1-gap)/2;
+  const start=Number(by("initial").value)/100;
+  path=[start];
+  for(let i=0;i<limit;i++)path.push(posterior(path[i]).next);
+  by("preview").setAttribute("d","M"+path.map(point).join(" L"));
+  put("gapValue",Math.round(gap*100)+(gap===.01?" point":" points"));
+  by("gap").setAttribute("aria-valuetext",Math.round(gap*100)+(gap===.01?" percentage point":" percentage points"));
+  put("initialValue",pct(start,0));
+  by("initial").setAttribute("aria-valuetext",pct(start,0));
+  const words = p => "A "+pct(p,1)+"  ·  B "+pct(1-p,1);
+  put("pText",words(nativeA));
+  put("cText",words(copyA));
+  put("barsDesc","Decoder predicts "+words(nativeA)+". Memory predicts "+words(copyA)+".");
+  by("pBar").setAttribute("width",344*nativeA);
+  by("cBar").setAttribute("width",344*copyA);
+  presets.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.gap)===Number(by("gap").value))));
+  const fraction=gap*gap;
+  put("retained",pct(fraction,2));
+  put("overlap",pct(1-fraction,2));
+  by("fraction").style.width=pct(fraction,4);
+  put("fisher","At the target, the words carry "+(fraction/4).toFixed(6).replace(/0+$/,"").replace(/\.$/,"")+" of the 0.25 Fisher information available with visible source labels.");
+  let why;
+  if(gap===0)why="The words reveal nothing about the source. Every starting gate fits equally well, so the estimate stays at "+pct(start,0)+".";
+  else if(start===.5)why="You started at the target. Move the starting share away from 50% to see how quickly the gate returns.";
+  else why="After 20 steps the gate moves from "+pct(start,0)+" to "+estimate(path[limit])+". Near the target, about "+pct(1-fraction,2)+" of a small error survives one update.";
+  put("interpret",why);
+  draw();
+}
+function tick(){
+  index++;
+  if(index===limit)pause();
+  draw();
+  if(timer===null)announce();
+}
+by("step").addEventListener("click",()=>{
+  pause();
+  if(index===limit)index=0;
+  tick();
+});
+by("play").addEventListener("click",()=>{
+  if(timer!==null){pause();draw();announce();return;}
+  if(index===limit)index=0;
+  timer=setInterval(tick,520);
+  draw();
+});
+by("reset").addEventListener("click",()=>{reset();announce();});
+["gap","initial"].forEach(k=>{
+  by(k).addEventListener("input",reset);
+  by(k).addEventListener("change",announce);
+});
+presets.forEach(button=>button.addEventListener("click",()=>{
+  by("gap").value=button.dataset.gap;
+  reset();announce();
+}));
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&timer!==null){pause();draw();}
+});
+reset();
+by("lab").hidden=false;
+</script>
+</body>
+</html>

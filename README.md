@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**What does a word teach a memory gate?** On 65 new essays, changing the gate alone hurt prediction. Changing the copy votes alone also hurt. Changing both together helped. [Follow the experiment](docs/research/MATCHED_GATES.md) · [Move the two predictors](https://www.raulv.dev/KAM/overlap.html) · [Watch the 40-second film](https://www.raulv.dev/KAM/media/component-overlap.mp4) · [Research tree](docs/research/RESEARCH_TREE.md)
+
 [Research specification](Kernel_Adaptive_Memory_Research_Specification.pdf) · [Latest learning-dynamics results](reports/learning_dynamics_dec02/HANDOFF.md) · [Dataset portfolio](docs/research/DATASET_PORTFOLIO.md) · [Citation](CITATION.cff)
 
 [Learning the Geometry of Retrieval](docs/research/LEARNING_THE_GEOMETRY_OF_RETRIEVAL.md) · [Working manuscript](reports/learning_geometry_dec03/MANUSCRIPT.md) · [Verified evidence and claim boundaries](reports/learning_geometry_dec03/EVIDENCE_SYNTHESIS.md) · [Research handoff](reports/learning_geometry_dec03/HANDOFF.md) · [Worked course chapter](https://www.raulv.dev/KAM/retrieval-geometry.html) · [Interactive checkpoint geometry](https://www.raulv.dev/KAM/three-factor-geometry.html#english-checkpoint-geometry)

@@ -5,6 +5,21 @@ Updated December 11, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which words should the gate trust?
+
+[Four fitted gates](MATCHED_GATES.md) with the same frozen decoder, 14 inputs, training data, calibration and three paired seeds. Perplexity is the exponential of mean token loss, lower is better. Compare within each row. Only the last panel was new.
+
+| Panel | Targets per seed / groups | Free | Floor | Reweighted mix | Original votes |
+|---|---:|---:|---:|---:|---:|
+| FineWeb-Edu diagnostic | 53,999 / 64 hosts | 25.490 | 25.457 | 25.468 | **25.416** |
+| APNIC | 68,510 / 44 groups | 26.827 | **26.801** | 27.118 | 26.847 |
+| DataCite | 36,896 / 31 groups | 25.740 | **25.726** | 26.191 | 25.827 |
+| Public Domain Review | 95,047 / 65 dates | 35.437 | 35.407 | 35.415 | **35.247** |
+
+Only the essays had a winner by the prespecified rule. Original votes beat free by 5.362 millinats per token [3.263, 7.439], adjusted across six pairs. **Benefit** — the paired gate and votes improved word prediction. **Cost** — hits got worse, and the gate still needed inputs computed from the learned distribution in this implementation. Whether those features are necessary remains open. The [exploratory swaps](GATE_SWAP.md) show that changing either part alone can hurt.
+
+In a separate [one-pass optimizer test](GATE_ADAM.md) on the same 53,999 diagnostic targets, the token Fisher gate reached 25.8954 perplexity against 25.9273 for movement-constrained batch Adam and 25.4826 for tuned Adam. The five-control rule failed. Replaying tuned Adam’s changes gave 25.4814 versus 25.4826, with no clear advantage. Only the gate was trained.
+
 ### From-scratch switching-source pilot
 
 At **73,728 matched next-token targets per fit**, a nearly parameter-matched GRU lowers expected NLL against widened dot by **−0.01443 [−0.01929, −0.00993] nats/token** on fresh length-48 sequences and **−0.06810 [−0.08211, −0.05516]** on the length-96 prior-and-boundary shift. Learned-bank KAM and widened dot remain close. All models are trained from scratch on a generated source. [Scores, state trajectories, and reproduction](../../scripts/replay_inputs/recurrent_pretraining_pilot/RESULT.md)
