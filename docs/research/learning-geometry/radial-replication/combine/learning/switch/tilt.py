@@ -1,0 +1,55 @@
+import numpy as np
+from matplotlib import pyplot as plt
+from matplotlib.patches import Circle
+# Two keys, one moving in the direction orthogonal to the query.
+q=np.array([2.,0.])
+radius=np.linspace(0,3,301)
+keys=np.zeros((len(radius),2,2))
+keys[:,0,0]=2.
+keys[:,0,1]=radius
+keys[:,1,0]=1.
+dot=keys@q/np.sqrt(2.)
+a=(keys**2).sum(-1)/(2*np.sqrt(2.))
+def norm(x):
+ r=np.exp(x-x.max(-1,keepdims=True))
+ return r/r.sum(-1,keepdims=True)
+p=norm(dot);r=norm(dot-a)
+J=((p-r)*np.log(p/r)).sum(-1)
+change=(p*a).sum(-1)-(r*a).sum(-1)
+np.testing.assert_allclose(J,change,atol=1e-14)
+np.testing.assert_allclose(r,norm(-((keys-q)**2).sum(-1)/(2*np.sqrt(2.))),atol=1e-14)
+assert abs(r[100,0]-.5)<1e-12 and np.all(p[:,0]==p[0,0])
+print('residual',np.max(abs(J-change)))
+print('radius, dot pA, radial pA, J')
+print(np.c_[radius,p[:,0],r[:,0],J][::100])
+fig,axs=plt.subplots(1,3,figsize=(13,5.5))
+fig.subplots_adjust(left=.065,right=.97,top=.71,bottom=.245,wspace=.31)
+ink='#152d44';blue='#19638b';red='#b44c25'
+fig.text(.04,.885,'How far does radial attention move?',weight='bold',fontsize=22,color=ink)
+fig.text(.04,.792,'A moves perpendicular to the query. Its dot score stays fixed. Its distance to the query changes.',fontsize=12,color=ink)
+ax=axs[0];ax.set_aspect('equal')
+ax.add_patch(Circle(q,1,color='#d7efe9'))
+ax.annotate('',xy=q,xytext=(0,0),arrowprops=dict(arrowstyle='->',color=ink,lw=1.7))
+ax.annotate('',xy=(2,3),xytext=q,arrowprops=dict(arrowstyle='->',color=red,lw=1.7))
+ax.scatter([1,2],[0,0],c=[blue,ink],s=45,zorder=3)
+ax.scatter([2,2,2],[1,2,3],c=red,s=34)
+ax.text(.82,-.48,'B',color=blue,weight='bold')
+ax.text(1.82,-.48,'Query',color=ink,weight='bold')
+ax.text(2.23,2.75,'A',color=red,weight='bold')
+ax.text(2.16,1.18,'tie',color=ink)
+ax.set_xlim(-.1,3.25);ax.set_ylim(-.65,3.3);ax.axis('off')
+ax.set_title('Two keys in the plane',weight='bold',color=ink)
+axs[1].plot(radius,p[:,0],lw=2.6,color=blue,label='Dot')
+axs[1].plot(radius,r[:,0],lw=2.6,color=red,label='Radial')
+axs[1].set_ylim(0,1);axs[1].legend(frameon=False)
+axs[1].set_title('Attention on A',weight='bold',color=ink)
+axs[2].plot(radius,J,color='#077868',lw=2.8)
+axs[2].scatter(radius[::20],change[::20],s=26,facecolor='white',edgecolor=ink)
+axs[2].set_title('Symmetric KL in nats',weight='bold',color=ink)
+for ax in axs[1:]:
+ ax.axvline(1,color=ink,ls=':',alpha=.6)
+ ax.set_xlabel('Distance from A to the query')
+ ax.spines[['right','top','left']].set_visible(False)
+ ax.grid(axis='y',alpha=.2)
+fig.text(.05,.045,'Analytic example  /  The circles show the decrease in average key penalty. The curve is the sum of the two KL divergences.',color=ink,fontsize=11)
+fig.savefig('tilt.png',dpi=160);fig.savefig('thumb.png',dpi=75)

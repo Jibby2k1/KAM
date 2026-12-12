@@ -184,6 +184,14 @@
       <p>With the five letters summarized together, none of 32 starts per model fell below 50% strict success. Without the summary, five dot and eight radial starts did. The radial lead missed our threshold. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/combine">Compare the 32 new starts and the Lean proof</a>.</p>
     </section>
 
+    <section id="learning-bits" aria-labelledby="learning-bits-title">
+      <h2 id="learning-bits-title">When does the reader let go of the wrong name?</h2>
+      <p>Take the two names that end in the same letter. Change their values separately and watch the answer score. Halfway through the original run, the dot reader reacted almost equally to both. A summary of all five letters helped it separate them earlier.</p>
+      <figure><a href="learning-bits.png"><img loading="lazy" src="learning-bits.png" alt="Raw readers initially respond to the requested bit and the same-ending competitor. Pooled readers separate the two earlier."></a>
+      <figcaption>The blue and orange lines measure the share of score variation explained by each bit. The dashed line measures perfect answers across all 16 assignments. These curves average 32 starts.</figcaption></figure>
+      <p>After twice as much training the raw readers closed much of the gap. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/combine/learning">Follow individual runs and see what happens when the scoring rule changes</a>.</p>
+    </section>
+
     <section id="conditional" aria-labelledby="conditional-title">
       <h2 id="conditional-title">What if we keep exactly four training patterns?</h2>
       <p>Imagine covering the target column in each table. In the first, the partner gives away the answer. In the second, each visible row occurs with both answers. Both tables contain two bits of variation. The difference is what you can infer without reading the target.</p>

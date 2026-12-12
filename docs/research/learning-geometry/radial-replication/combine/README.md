@@ -42,6 +42,8 @@ Among pooled models, radial gained **1.50 percentage points** over dot on the pa
 
 The bounds use the lower .05/7 quantile of 30,000 crossed paired resamples of starts and held families. They condition on this training inventory. The [replication plan](confirmation/PLAN.md), [individual scores](confirmation/results.log) and [checks](confirmation/audit.log) are separate from the pilot. This is evidence for more reliable learning on a controlled task. A fixed matcher solves it perfectly, and no ordinary language modeling improvement has been established.
 
+[Follow the second half of training and the frozen scoring interventions](learning/README.md).
+
 ## A precise limit for one letter
 
 Four names share a prefix. In the paired condition every variable letter appears twice at its position, and any two positions distinguish the names. A reader that sees the records and one fixed query letter faces two equally likely requests. Half the assignments give those records the same value. Otherwise the best it can do is guess. This gives 75% individual accuracy and half a bit of remaining uncertainty. At most one name in each pair can pass all 16 assignments because the two names sometimes need opposite answers. The strict ceiling is therefore 50%. This limit assumes a fixed observed position. The [enumeration](controls.py) checks all three.
