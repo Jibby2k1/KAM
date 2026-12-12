@@ -1,5 +1,7 @@
 # When does moving a prediction hurt?
 
+[Independent source transfer](../domain/README.md)
+
 **After recovery on PubMed, early disruption changed the predicted distribution more than late disruption. Part of the change helped the observed tokens, offsetting some of the cost.** News showed no reliable early disadvantage across starts. These are the same models and articles as the [controlled timing comparison](../clock/README.md).
 
 ![Prediction changes and observed loss](prediction.png)

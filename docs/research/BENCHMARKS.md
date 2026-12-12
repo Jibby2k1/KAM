@@ -5,6 +5,17 @@ Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does radial attention transfer to new text sources?
+
+| Training → evaluation | Dot PPL | Radial PPL | Scaled dot | Scaled radial | Scaled cosine | Fixed radial decision |
+|---|---:|---:|---:|---:|---:|---|
+| News → arXiv | 550.85 | 547.24 | 551.17 | 547.00 | 549.86 | Unresolved |
+| News → C4 | 240.61 | 238.08 | 240.62 | 238.10 | 239.32 | Passed |
+| PubMed → arXiv | 185.75 | 182.77 | 185.76 | 182.75 | 183.38 | Passed |
+| PubMed → C4 | 3,144.85 | 3,149.46 | 3,145.36 | 3,150.69 | 3,130.31 | Failed to improve |
+
+Two orders and nine paired starts per source. Each fresh custom panel has 307,200 targets. No comparison passed all four paths. Every PubMed-trained model scored worse than uniform on C4 (PPL 2,046). A PubMed unigram baseline scored 3,824.15. [Uncertainty, bits per byte and frequency checks](learning-geometry/radial-replication/domain/README.md) · [Course](https://www.raulv.dev/KAM/results.html#domain-transfer)
+
 ### Can a larger prediction change help the observed token?
 
 After equal recovery on the opened PubMed panel, the early-minus-late loss gap of +1.525 millinats per target comprised +2.729 of KL divergence and −1.204 from the observed token term. News had no stable difference across starts. The local Fisher quadratic estimated KL with mean absolute error between 1.60% and 7.52% of mean KL across eight comparisons. This measures distribution change between trained models. [Analysis and proof](learning-geometry/radial-replication/prediction/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#prediction-gap)

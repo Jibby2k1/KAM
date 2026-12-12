@@ -143,6 +143,15 @@
       <p>Switching either trained model to the other rule at inference made predictions worse on average. The weights learned to work with the rule used in training. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/README.md">Read the paired tests and transfer limits</a>.</p>
     </section>
 
+    <section id="domain-transfer" aria-labelledby="domain-transfer-title">
+      <h2 id="domain-transfer-title">Can a model take its advantage to a different kind of writing?</h2>
+      <p>We trained on either news or biomedical papers. Then we asked the models to predict the next token on two new collections, arXiv research papers and C4 web pages. Within each row, only the attention rule changed.</p>
+      <figure><img loading="lazy" src="key-domain.png" alt="The radial advantage over dot is consistent from news to C4 and PubMed to arXiv. The other paths vary across starts.">
+      <figcaption>Each dot is a new initialization averaged over two article orders. Start on the left. To the right of zero, radial saved prediction loss. The other panels give both models a learned scale for each head.</figcaption></figure>
+      <p>Radial beat dot consistently on two of the four paths. But on C4, every PubMed-trained model did worse than assigning every token the same probability. A better attention rule cannot be counted on to fix a large mismatch in training text.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/domain/README.md">Read the full comparison and the token frequency check</a>.</p>
+    </section>
+
     <section id="prediction-gap" aria-labelledby="predgap-title">
       <h2 id="predgap-title">How far did the prediction move, and did it help?</h2>
       <p>Suppose two tokens are possible. The one we actually see started with a 70% chance. Move its logit to change the prediction while holding the other logit fixed.</p>
