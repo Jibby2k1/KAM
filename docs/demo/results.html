@@ -372,6 +372,15 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="article-ceiling">
+      <h2>What if we knew the best step size in advance?</h2>
+      <p>Start with a blend of counts and decoder predictions calibrated on 32 articles. On the next 32, let an oracle see every correct answer before it picks how far to move toward each article’s own estimate. Even this oracle must use the same fraction for the whole group.</p>
+      <p>A small step toward an article’s own forecast pointed in a useful direction in 74 of 80 comparisons. Taking the full step hurt in all 80. Even choosing the best step separately for each group after seeing the answers saved at most 0.00296 nats per target on average across the tested cases, about 0.30% in perplexity. Adjusted intervals placed 79 of 80 cases below the 0.005 threshold. This limit covers these two update directions on previously scored sources, with one step size shared by each group.</p>
+      <figure><a href="article-ceiling.png"><img loading="lazy" src="article-ceiling.png" alt="Hindsight gains from choosing a continuous step toward article-specific weights on five sources."></a>
+      <figcaption>The baseline uses one weight or separate weights for three parts of the article. The raw update moves toward the article’s estimate. The centered update first removes the average trajectory seen during calibration.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/article-ceiling">See the upper bound, assumptions and complete comparisons</a>.</p>
+    </section>
+
     <section id="article-history">
       <h2>How far should one article move the forecast?</h2>
       <p>Read 32 articles and track how much the model relied on its decoder at each position. Take the average at each position. Then predict 32 different articles. We tested a simple correction that moves one quarter of the way from that average toward the current article’s own estimate.</p>

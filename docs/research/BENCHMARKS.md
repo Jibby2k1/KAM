@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### How much room is left for tuning the step?
+
+A small step toward an article’s own forecast pointed in a useful direction in 74 of 80 comparisons. Taking the full step hurt in all 80. Even choosing the best step separately for each group after seeing the answers saved at most 0.00296 nats per target on average across the tested cases, about 0.30% in perplexity. Adjusted intervals placed 79 of 80 cases below the 0.005 threshold. This limit covers these two update directions on previously scored sources, with one step size shared by each group. [Hindsight limits and proof](learning-geometry/radial-replication/article-ceiling/README.md)
+
 ### How far should one article move the forecast?
 
 The current article pointed in a useful direction in all 20 model and source comparisons. Using the article’s own estimate alone lost to pooling in all 20. A fixed quarter-step beat pooling in nine comparisons and beat a constant calibrated on earlier articles in only two. The best step on each measured loss curve lies strictly between the endpoints. Its value on new data is unknown. We tested 499,200 target positions on previously scored sources in simulated reading order. [Calibration and direction tests](learning-geometry/radial-replication/article-history/README.md)
