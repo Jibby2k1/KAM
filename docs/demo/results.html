@@ -137,6 +137,19 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="head-reversal">
+      <h2>What happens if we reverse the edit?</h2>
+      <p>On 1,024 previously studied PNNL reports, reversing an equal-length edit exposed two effects in the second-layer head that looked back most. Moving either way had a positive average cost, but moving toward the donor cost less than moving away. Only dot showed a clear difference in that asymmetry between heads. Neither scorer showed a clear difference between heads in the average cost.</p>
+      <p>Start at the unedited state. Take one step toward another report’s values and record the cost. Return to the start and take an equally large step away. The average of those costs measures what stays fixed when the step reverses. Half the difference measures what changes sign.</p>
+      <p>For the dot head looking back most, the average cost was 7.46 millinats per token. The direction contributed −11.01 going forward and +11.01 going backward. A small forward effect can hide two larger contributions.</p>
+      <figure><img src="head-reversal.png" style="max-width:100%;height:auto" loading="lazy" alt="Difference in costs between heads in the two directions and its symmetric and directional components."></figure>
+      <details open><summary>A different experiment uses the same idea</summary>
+      <p>In the <a href="#reciprocal-edits">coordinate experiment</a> we also measured the initial slope. If the gain follows a quadratic curve, the halfway gain equals half the slope plus one quarter of the average gain at the two opposite endpoints.</p>
+      <figure><img src="reciprocal-shape.png" style="max-width:100%;height:auto" loading="lazy" alt="Linear and quadratic predictions of halfway alignment and their measured errors."></figure>
+      <p>Using this formula reduced the mean absolute error of the halfway prediction by over 99% for both maps after averaging over reports within each fit. We explored this after looking at the results. The estimate uses both endpoints on those same reports, and individual errors can cancel in the averages.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/head-reversal">Head comparison and proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/head-reversal/shape">Quadratic calculation and counterexample</a></p>
+    </section>
     <section id="reciprocal-edits">
       <h2>Why do gains cancel across readers?</h2>
       <p>On 1,024 previously studied PNNL reports, fitting a coordinate map helped one reader and hurt the other in 95 of 96 paired fits relative to swapping states directly. At full strength 91.5% of the combined absolute change canceled, versus 40.0% with scrambled axes. At the starting point the slopes predicted the opposite ordering. A local linear explanation failed the full test.</p>
