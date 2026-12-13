@@ -372,6 +372,16 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="teacher-alignment">
+      <h2>When does the right advice matter?</h2>
+      <p>Imagine a teacher that supplies a list of likely continuations for “electric”. Now give that list to a different student reading a different sentence. Every list still gets used once. The average advice stays the same. What changes is who receives it.</p>
+      <p>Across 4.9 million positions, 99.5% of the divergence between these training targets came from how they divided probability among alternatives to the recorded token. Those alternatives also accounted for 81.1% of the squared change in the learning signal at the output logits. The decoder can still discard much of that signal as updates combine across examples.</p>
+      <p>Uniform smoothing during the first pass lowered final perplexity by 1.1–8.9% against hard labels across all ten comparisons. After fitting confidence on separate development documents, uniform smoothing beat the one-token teacher on XSum, arXiv and C4. The teacher won on Reuters and reviews. Both architectures showed this split. Aligned advice beat shuffled advice in eight calibrated comparisons but only two raw ones. These five previously evaluated sources support a source-dependent effect. Neither architecture met the full decision rule.</p>
+      <figure><a href="teacher-alignment.png"><img loading="lazy" src="teacher-alignment.png" alt="Aligned teacher savings versus hard labels, uniform smoothing, token frequency and shuffled advice, shown before and after fitting confidence on development documents."></a>
+      <figcaption>Compare each interval with zero. Positive values favor the aligned teacher. Filled markers show the standalone decoder. Open markers show what remains after adjusting each decoder’s confidence on separate development data. Panel scales differ.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/teacher-alignment">See the scores, derivations, proofs and controls</a>.</p>
+    </section>
+
     <section id="count-distillation">
       <h2>Can a table teach the decoder to predict on its own?</h2>
       <p>Imagine training on the words “electric car”. The next word in the article gives one correct answer. A count table can also tell us how other documents continued that phrase. During the first pass, we gave the observed answer 90% of the training signal and the table 10%. During the second pass we used only the recorded answers. Both tests use the decoder alone.</p>

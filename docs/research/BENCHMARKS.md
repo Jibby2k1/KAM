@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### When does teacher alignment matter?
+
+Uniform smoothing during the first pass lowered final perplexity by 1.1–8.9% against hard labels across all ten comparisons. After fitting confidence on separate development documents, uniform smoothing beat the one-token teacher on XSum, arXiv and C4. The teacher won on Reuters and reviews. Both architectures showed this split. Aligned advice beat shuffled advice in eight calibrated comparisons but only two raw ones. These five previously evaluated sources support a source-dependent effect. Neither architecture met the full decision rule. [Training controls, scores and proof](learning-geometry/radial-replication/teacher-alignment/README.md)
+
 ### Can counts teach a standalone decoder?
 
 After one full pass without the teacher, the standalone decoder still scored 1.2–3.0% lower perplexity than hard-label training in all ten comparisons. A simpler one-token teacher also won all ten. The two-token teacher cleared none of the ten comparisons against that simpler teacher and only two against shuffled instruction. The gain survives teacher removal on these five previously scored sources. Its cause remains open, and neither attention geometry qualified for promotion. [Training controls, scores and proof](learning-geometry/radial-replication/count-distillation/README.md)
