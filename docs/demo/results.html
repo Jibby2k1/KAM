@@ -149,6 +149,14 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="training-coverage">
+      <h2>What should a model read on its last pass?</h2>
+      <p>Keep the model and number of training updates fixed. In each pass, three quarters of the text stays the same. The last quarter comes from collection A or B. Test every schedule on the same documents, which the model never reads during training.</p>
+      <figure><img src="coverage.png" loading="lazy" style="width:100%;height:auto" alt="Changing the fourth pass from A to B cuts held perplexity by about 1.4 percent on news and bills. Alternating the same texts instead of grouping them cuts about 0.2 percent."/><figcaption>Each comparison swaps the roles of A and B and averages the two results. The two plots have different scales and baselines.</figcaption></figure>
+      <p><strong>Work through the Reuters example.</strong> For dot attention, replacing the last quarter of the last pass with new text brought perplexity from 24.493 to 24.150. The reduction is 1 − 24.150 / 24.493 ≈ 1.40%. The radial model also improved.</p>
+      <p>Was it all about the number of different texts? To isolate order, compare AABB to ABAB. Both start with A, end with B and read each twice. Alternating helped a little. We still need to distinguish spacing from the fact that examples arrive at different learning rates.</p>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/training-coverage">Inspect the scores, document checks and mathematical limits</a>
+    </section>
     <section id="confidence-and-rank">
       <h2>Can a model predict worse while making the same choices?</h2>
       <p>Suppose two words compete for the next slot. The first has a score of 1, the other 0. Multiply both scores by a positive number. The first word always wins. What changes is how much probability the model puts on it.</p>

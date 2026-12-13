@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What improves with a fixed training budget?
+
+Across 16 paired starts, both dot and radial decoders predicted held Reuters and BillSum text better when the last pass introduced new documents. In a separate test with identical document counts, alternating cohorts also helped. Both used 2,457,600 target exposures per fit.
+
+| Test | Reuters perplexity reduction | BillSum perplexity reduction |
+|---|---:|---:|
+| Broader coverage, dot | 1.40% | 1.37% |
+| Broader coverage, radial | 1.46% | 1.40% |
+| Alternating, dot | 0.20% | 0.21% |
+| Alternating, radial | 0.23% | 0.20% |
+
+Each source has 256 held works with 150 targets per work. The two contrasts use different baselines. Coverage gains also appeared on previously examined books and abstracts. Radial had lower loss on news and bills, while dot had lower loss on books. [Compare the schedules](../demo/results.html#training-coverage) · [Absolute scores, paired intervals, source checks and proofs](learning-geometry/training-coverage/)
+
 ### Can a single confidence change explain the exposure gap?
 
 **About 96% of the gap remained** after correcting final scores by the best common multiplier fitted on a training probe. Sharpening attention helped the correct token’s mean log rank on familiar texts and hurt it on excluded texts. Multiplying all output scores by one positive number cannot change any rank. This rules out a uniform rescaling as a full explanation. The mechanism inside the decoder remains open.
