@@ -55,6 +55,10 @@ At update 128, importing confidence-weighted history saved about 32 millinats pe
 
 Importing both moments raised the extra cost of continuing weighted training by 72.65 millinats per target for dot and 70.90 for radial. Neither moment dominated both probability and rank. Changing the inherited parameters also changed the relative contributions. [Results and audit](learning-geometry/radial-replication/adam-moments/RESULTS.md) · [Scores](learning-geometry/radial-replication/adam-moments/scores.csv)
 
+### Does early order still matter with a flat first pass?
+
+Shuffling the first 128 intact batches changed final relative head roles more than shuffling the next 896 on average for both scorers under a constant first-pass learning rate. Early direction did not consistently predict final suppression sensitivity. Clean final NLL on the opened PNNL panel was 4.88994 for dot and 4.87783 for radial. These descriptive means do not establish a scorer advantage. [Results and audit](learning-geometry/radial-replication/flat-order/RESULTS.md) · [Explore the heads](https://www.raulv.dev/KAM/head-paths.html#flat)
+
 ### What if every batch stays intact?
 
 With every batch held intact, changing the first 128 batches shifted relative head roles more than changing the next 896. Both scorers passed the attention and suppression tests. All 24 scorer-by-start comparisons agreed for attention and 23 of 24 agreed for loss sensitivity. The two scorers share starts. [Intact-batch results](learning-geometry/radial-replication/batch-order/RESULTS.md)

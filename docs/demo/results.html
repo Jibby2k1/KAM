@@ -155,6 +155,14 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="flat-order">
+      <h2>Was the early learning rate doing all the work?</h2>
+      <p>The first 128 batches took 12.5% of the first pass and received 35.6% of its summed learning rate. We gave all 1,024 updates the same rate, preserving the total. Each model then repeated the original second pass.</p>
+      <p>Shuffling those first 128 batches still moved the three heads’ relative roles more on average than shuffling the next 896. We measured both where the heads attended and how much prediction suffered when we blocked older context. Dot and radial attention both passed the joint test on these 1,024 previously studied PNNL reports.</p>
+      <figure><img src="flat-order.png" loading="lazy" style="width:100%" alt="The early shuffle wins 23 of 24 attention comparisons and 22 of 24 loss comparisons. Start 7 reverses both for dot."><figcaption>Each column uses one starting model and shuffle pair. Shading is scaled within each row. One start contributed up to 82% of a measured gap. Dropping any one start kept all four average gaps positive.</figcaption></figure>
+      <p>The early attention direction did not reliably predict the final loss response for dot. These comparisons measure sensitivity to timing. They leave open which ordering improves predictions.</p>
+      <p><a href="head-paths.html#flat">Compare starts 7 and 1 in the interactive plot</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/flat-order/RESULTS.md">Inspect all measurements</a></p>
+    </section>
     <section id="batch-order">
       <h2>What if every batch stays intact?</h2>
       <p>With every batch held intact, changing the first 128 batches shifted relative head roles more than changing the next 896. Both scorers passed the attention and suppression tests. All 24 scorer-by-start comparisons agreed for attention and 23 of 24 agreed for loss sensitivity. The two scorers share starts.</p>
