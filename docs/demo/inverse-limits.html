@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two limits on a prediction · KAM</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:auto;background:#f6f6f0;color:#112d40;font:17px/1.55 system-ui;padding:3vw}
+h1{font:clamp(2rem,5vw,3.6rem)/1.04 Georgia;margin:.46em 0}h2{font:1.7rem Georgia;margin:1.25em 0 .4em}p{max-width:80ch}
+a{color:#126457}header,.small,small{color:#456070;font-size:.88em}header{letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+.pair{display:flex;gap:16px;flex-wrap:wrap}section,aside{background:white;border:1px solid #dee5e1;border-radius:12px;padding:18px;min-width:0;flex:1 1 400px}aside{flex-basis:308px}
+h3{font-size:1.04em;margin:0 0 .7em}strong{color:#176961}b{color:#a74519}
+input{width:100%;min-width:0;accent-color:#176961;margin:0}
+label{display:grid;align-items:center;grid-template-columns:6em 1fr 3em;gap:.38em;margin:.8em 0}
+output,table{font-variant-numeric:tabular-nums}output{text-align:right}
+svg{width:100%;display:block;overflow:visible}svg text{font:14px system-ui;fill:#18364a}
+button{border:1px solid #b6c4c3;background:#fff;color:inherit;border-radius:6px;font:inherit;font-size:.88em;padding:.36em .6em;margin:.13em;cursor:pointer}
+button[aria-pressed=true]{background:#175e55;border-color:#175e55;color:white}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc4f20;outline-offset:3px}
+details{margin-top:1em}summary{cursor:pointer;color:#126457;font-weight:600}
+.formula{font:1.17em/1.6 Georgia;overflow-wrap:anywhere}
+.block{padding:.35em 1em;border-left:3px solid #176961;background:#e7f1ec;margin:1em 0}
+.legend{display:flex;gap:1em;flex-wrap:wrap;font-size:.86em;color:#456070}
+.key{display:inline-block;width:1em;height:.6em;border-radius:.15em;margin-right:.35em}
+table{font-size:.88em;border-collapse:collapse;width:100%}td,th{text-align:right;padding:.5em .25em;border-bottom:1px solid #e7ece8}td:first-child,th:first-child{text-align:left}
+section p:last-child,aside p:last-child{margin-bottom:0}.metric{font:1.65em Georgia;color:#176961}footer{padding:1.4em 0}
+@media(max-width:490px){body{font-size:16px;padding:4vw}section,aside{padding:13px}.metric{font-size:1.4em}table{font-size:.84em}input{height:26px}}
+label{grid-template-columns:6.6em 1fr 3.7em}
+hr{border:0;border-top:1px solid #dee5e1;margin:1.2em 0}
+.formula{font-size:1.09em}
+.metric{font-variant-numeric:tabular-nums}
+.key{border-radius:2px}
+.pair{align-items:stretch}
+svg text{font-size:15px}
+</style></head><body>
+<header>KAM &nbsp; / &nbsp; Learning geometry &nbsp; / &nbsp; Probability</header>
+<h1>How far can a correction go?</h1>
+<p>Consider a model choosing between two next words. It gives the first word one chance in three. A second predictor, built from counts, puts all its weight there. How much could the first word gain if we reverse the effect of training the model to work with this partner?</p>
+<p>With equal weights, <strong>the largest probability shift starts at ⅓</strong>. But <b>the largest squared relative change starts at ⅕</b>. The distinction gives us a way to predict when another step in the same direction must improve the average log score.</p>
+<main>
+<h2>1. Reconstruct a forecast</h2>
+<p>During training, a fraction β of the loss scores the network alone. The rest scores a blend in which the count partner gets share λ. The <em>inverse</em> asks which target distribution would make this particular network forecast optimal for that loss. The answer depends on both weights.</p>
+<div class="pair">
+<section>
+<h3>Probability of the first word</h3>
+<svg id="bars" viewBox="0 0 380 142" role="img" aria-label="First word probability in the network, count partner, blend and inverse"></svg>
+<div class="block" id="change" aria-live="polite"></div>
+<p class="small">Each bar runs from 0 to 100%. The missing probability belongs to word two. The network gives the pair probabilities (a, 1 − a). The partner gives (1, 0).</p>
+</section>
+<aside>
+<h3>Set the training weights</h3>
+<label>β · standalone<input id="beta" type="range" min=".05" max="1" value=".5" step=".01" oninput="draw()"><output id="bo"></output></label>
+<label>λ · partner<input id="lambda" type="range" min=".05" max=".95" value=".5" step=".01" oninput="draw()"><output id="lo"></output></label>
+<label>a · first word<input id="mass" type="range" min=".00001" max=".99999" value=".33333" step="any" oninput="draw()"><output id="ao"></output></label>
+<button onclick="resetAll()">Equal weights</button><button onclick="solo()">Standalone only</button>
+<p class="small">Try β = 1. When only the standalone prediction enters the loss, the inverse gives the original forecast back.</p>
+</aside></div>
+<details><summary>Derive the inverse from the cost of one word</summary>
+<p>Call the network p and its fixed partner c. For token i, the log score at probability x is β log x + (1−β) log((1−λ)x + λcᵢ). Training minimizes the negative average of this score. At a positive optimum, moving a little probability between any two words has zero first-order benefit. Thus each word’s target probability times its score derivative must be the same.</p>
+<div class="formula block">Slope = β / pᵢ + (1−β)(1−λ) / ((1−λ)pᵢ + λcᵢ)<br>
+uᵢ = 1 / slope = pᵢ ((1−λ)pᵢ + λcᵢ) / ((1−λ)pᵢ + βλcᵢ)<br>
+qᵢ = uᵢ / Σⱼ uⱼ</div>
+<p>Strict concavity makes p the unique optimum for this implied target q. At equal weights the common factor of two in u cancels and we can normalize pᵢ(pᵢ+cᵢ)/(2pᵢ+cᵢ). This algebra does not imply a trained model reached its optimum or recovered the true target.</p></details>
+
+<h2>2. Two ways to measure the same move</h2>
+<p><strong>Total variation (TV)</strong> asks how much probability moved. For two words, it is the absolute change in either word. <b>Pearson χ²</b> squares each probability change and divides by the original probability before adding. A change to a rare word counts more.</p>
+<div class="pair">
+<section>
+<h3>Where does each change peak?</h3>
+<div class="legend"><span><i class="key" style="background:#176961"></i>TV</span><span><i class="key" style="background:#b14f22"></i>χ²</span></div>
+<svg id="curves" viewBox="0 0 380 232" role="img" aria-label="Relative heights of the TV and chi squared curves against starting probability. Ring markers show the peaks."></svg>
+<div class="small">Each curve shows its fraction of its own maximum. Rings mark peaks. The vertical line shows a. The two vertical scales differ.</div>
+</section>
+<aside>
+<h3>Jump to either maximum</h3>
+<button id="tv" onclick="peak('tv')">Largest TV</button><button id="chi" onclick="peak('chi')">Largest χ²</button>
+<table><thead><tr><th>Measure</th><th>Here</th><th>Limit</th><th>Peak a</th></tr></thead><tbody id="values"></tbody></table>
+<p class="small" id="meaning"></p>
+<p class="small">At equal weights, moving ⅓ to 4/9 shifts 1/9 of all probability. Moving ⅕ to 3/10 shifts only 1/10, yet the first word gains 50% relative to where it started.</p>
+</aside></div>
+<div class="block">The <em>second moment</em> averages the squared ratio X = q/p under p. Because the average ratio is one, Eₚ[X²] = 1 + χ². At equal weights the sharp ceiling is <strong>17/16</strong>. This is the number that controls extrapolation.</div>
+<details><summary>Why two words attain the limits for any vocabulary</summary>
+<p>Assume a finite vocabulary, p positive, c nonnegative, both normalized, 0 &lt; β ≤ 1 and 0 &lt; λ &lt; 1. Put b = βλ, w = 1−λ and k = λ(1−β). For a group of words of initial mass a, each extra unnormalized weight is k pᵢcᵢ/(w pᵢ + b cᵢ). The following identity bounds the sum.</p>
+<div class="block formula">(b x + w a² y)(w x + b y) − (w a + b)² x y = b w (x − a y)² ≥ 0</div>
+<p>Divide by w x + b y, set x = pᵢ and y = cᵢ, then sum inside the group. Its extra weight is at most k a/(w a+b), because the partner puts at most unit mass there. Outside, extra weight is nonnegative. After normalization, the gain is at most</p>
+<div class="formula block">D(a) = k a(1−a) / [a+b(1−a)] ≤ k / (1+√b)².</div>
+<p>The gap follows from a+b(1−a) − (1+√b)²a(1−a) = [(1+√b)a−√b]². Taking all words whose mass increased gives TV. The two-word example attains D(a) for every a, peaking at √b/(1+√b).</p>
+<p>For the second moment, write A = (1−β)/β, K = b/w, dᵢ = A K cᵢ/(pᵢ+K cᵢ), m = Eₚ[d]. Then X = (1+d)/(1+m). For β &lt; 1, Eₚ[d/(A−d)] = K. Cauchy–Schwarz applied to √(d/(A−d)) and √(d(A−d)) yields m² ≤ K Eₚ[d(A−d)]. Set v = m/(1+m).</p>
+<div class="formula block">χ² = Varₚ(d)/(1+m)²<br>≤ A v − (A+1+1/K)v²<br>≤ A² / [4(A+1+1/K)] = λ(1−β)²/(4β).</div>
+<p>The last step maximizes a concave quadratic. For two words χ² = D(a)²/[a(1−a)]. Substitution at a = b/(1+b) gives the ceiling exactly. At β = 1 the correction vanishes. The extremizers allow a zero partner probability.</p>
+</details>
+<h2>3. Continue in the same direction</h2>
+<p>Measure each word’s correction in log probability, s = log(q/p). Multiply s by t, add it to log p, exponentiate and normalize. At t = 0 we have p. At t = 1 we reach q. Beyond one, we <em>extrapolate</em> along the same log-ratio direction.</p>
+<div class="pair">
+<section>
+<h3>Two-word example · follows the sliders above</h3>
+<svg id="path" viewBox="0 0 380 210" role="img" aria-label="Probability of word one under extrapolation from zero to twice the log correction"></svg>
+<label>Step t<input type="range" min="0" max="2" step=".01" value="1.2" id="step" oninput="draw()"><output id="so"></output></label>
+<button onclick="stepTo(0)">Raw</button><button onclick="stepTo(1)">Inverse</button><button onclick="stepTo(1.2)">1.2×</button><button onclick="stepTo(2)">2×</button>
+<p id="explain" class="small"></p>
+</section>
+<aside>
+<h3>Earlier observations · fixed equal weights</h3>
+<p>For 192 earlier fit and panel combinations, the smallest average saving from raw to inverse was <strong>0.081596 nats per target</strong>. Here is what that alone implies at your chosen t.</p>
+<div class="metric" id="gain" aria-live="polite"></div>
+<div class="small" id="caption"></div>
+<p class="small">Only t changes this calculation. It always uses β = λ = ½ and the same labels. Changing a in the toy example cannot change a measured score.</p>
+</aside></div>
+<h2>4. Why a finite gain follows</h2>
+<p>For 1 ≤ t ≤ 2, write h = t−1. Moving from q to the new forecast multiplies each word’s probability by Xʰ, then divides by a normalizer. Since raising to a power between zero and one is concave, that normalizer has a ceiling.</p>
+<div class="formula block">E<sub>q</sub>[Xʰ] ≤ (E<sub>q</sub>[X])ʰ = (Eₚ[X²])ʰ ≤ Mʰ<br>M = 1 + λ(1−β)²/(4β)</div>
+<p>The observed word gains h log X before normalization. The normalization cost is at most h log M. Average over the same observed words and call the original average log-loss saving G.</p>
+<div class="formula block">Extra saving over the inverse ≥ (t−1) [G − log M]</div>
+<p>At equal weights, log M ≈ 0.060625. Even the smallest earlier G clears that threshold. At t = 1.2 the lower bound is about <strong>0.00419</strong> nats per target. At t = 2 it is about <strong>0.02097</strong>. The ceiling is sharp for the second moment. The saving bound can be loose.</p>
+<h2>What the calculation establishes</h2>
+<p>Previously examined RFC and CORDIS text supplied the observations. Each panel had 1,024 works with 150 targets per work. Two training objectives, two scorers, 24 fits and two panels gave 192 combinations. The same inverse also helped ordinary training relative to its raw network. The count partner is still required at prediction time.</p>
+<p>This calculation uses those observed gains after the fact. It makes no new measurement. It cannot establish better rankings, a win over calibrated blends, a special advantage for radial attention or transfer to new labels.</p>
+<footer class="small">KAM · Inverse-link geometry. Lean checks cover the sharp equal and general distribution bounds and the equal-weight finite gain inequality in exact arithmetic. The general gain derivation above uses concavity. Archived numerical scores and interactive illustrations use floating-point arithmetic.</footer>
+<p><a href="results.html#inverse-limits">Results</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/inverse-limits">Worked derivation and Lean proofs</a></p></main>
+<script>
+const el=id=>document.getElementById(id),fixed=(n,k=4)=>n.toFixed(k),pct=n=>fixed(100*n,2)+'%'
+const green='#176961',orange='#b14f22',ink='#18364a',gray='#dfe7e7'
+const line=(x,y,u,v,c=gray)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'"/>'
+const label=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>'
+const dot=(x,y,c,ring=false)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(ring?6:4)+'" stroke="'+c+'" stroke-width="2.2" fill="'+(ring?'white':c)+'"/>'
+const path=(pts,c)=>'<polyline points="'+pts.join(' ')+'" stroke="'+c+'" fill="none" stroke-width="2.6"/>'
+function model(B,L,a){
+ const b=B*L,k=L*(1-B),s=Math.sqrt(b),D=k*a*(1-a)/(a+b*(1-a))
+ return {tv:D,chi:k*k*a*(1-a)/(a+b*(1-a))**2,q:a+D,tvMax:k/(1+s)**2,chiMax:L*(1-B)**2/(4*B),tvA:s/(1+s),chiA:b/(1+b)}
+}
+function tilted(a,q,t){
+ const odds=Math.log(a/(1-a)), step=Math.log(q/(1-q))-odds
+ return 1/(1+Math.exp(-odds-t*step))
+}
+function floorGain(t){return t>=1&&t<=2?(t-1)*(.08159618165072668-Math.log(17/16)):null}
+function peak(id){el('mass').value=model(+el('beta').value,+el('lambda').value,.5)[id+'A'];draw()}
+function resetAll(){el('beta').value=el('lambda').value=.5;el('step').value=1.2;peak('tv')}
+function solo(){el('beta').value=1;draw()}
+function stepTo(t){el('step').value=t;draw()}
+function axes(max,yTitle,xTitle){
+ let s=label(40,16,yTitle,'start')+line(40,36,40,166)+label(34,41,'100%','end')+label(34,171,'0','end')+line(40,36,360,36)+line(40,101,360,101)+line(40,166,360,166)
+ for(let j=0;j<=4;j++)s+=label(40+80*j,185,max*j/4)
+ return s+(xTitle?label(200,220,xTitle):'')
+}
+function draw(){
+ const B=+el('beta').value,L=+el('lambda').value,a=+el('mass').value,t=+el('step').value,m=model(B,L,a)
+ for(const [id,v] of [['bo',B],['lo',L],['ao',a],['so',t]])el(id).textContent=fixed(v,id==='ao'?4:2)
+ el('bars').innerHTML=[['Network p',a,'#5a7384'],['Partner c',1,'#8f9da5'],['Blend',(1-L)*a+L,'#8f9da5'],['Inverse q',m.q,green]].map(([name,v,c],j)=>{
+ const y=10+j*34
+ return label(0,y+14,name,'start')+'<rect x="90" y="'+y+'" height="18" width="208" rx="3" fill="'+gray+'"/><rect x="90" y="'+y+'" height="18" width="'+208*v+'" rx="3" fill="'+c+'"/>'+label(379,y+14,pct(v),'end')
+ }).join('')
+ el('change').textContent='Word one moves from '+pct(a)+' to '+pct(m.q)+', a gain of '+fixed(100*m.tv,2)+' percentage points.'
+ const X=x=>40+320*x,Y=y=>166-130*y
+ let curves=axes(1,'Fraction of peak','Starting probability a')+line(X(a),36,X(a),166,ink),rows=''
+ for(const [key,c] of [['tv',green],['chi',orange]]){
+ const top=m[key+'Max'],where=m[key+'A']
+ const points=[...Array.from({length:401},(_,i)=>i/400),where,a].sort((x,y)=>x-y)
+ curves+=path(points.map(x=>[X(x),Y(top?model(B,L,x)[key]/top:0)]),c)
+ if(top)curves+=dot(X(where),36,c,true)+dot(X(a),Y(m[key]/top),c)
+ rows+='<tr><th scope="row">'+(key==='tv'?'TV':'χ²')+'</th><td>'+fixed(m[key])+'</td><td>'+fixed(top)+'</td><td>'+(top?fixed(where):'all')+'</td></tr>'
+ el(key).disabled=!top
+ el(key).setAttribute('aria-pressed',String(top>0&&Math.abs(a-where)<1e-8))
+ }
+ el('curves').innerHTML=curves;el('values').innerHTML=rows
+ el('meaning').textContent=B===1?'Both measures are zero everywhere. Every starting mass ties.': 'Here the second moment is '+fixed(1+m.chi)+'. Its ceiling is '+fixed(1+m.chiMax)+'.'
+ const z=tilted(a,m.q,t)
+ el('path').innerHTML=axes(2,'First word probability','')+line(X(.5),36,X(.5),166,'#a4b6bc')+path(Array.from({length:201},(_,j)=>[X(j/200),Y(tilted(a,m.q,j/100))]),green)+line(X(t/2),36,X(t/2),166,orange)+dot(X(t/2),Y(z),orange)+label(200,205,'Step t')
+ el('explain').textContent='At t = '+fixed(t,2)+', word one has probability '+pct(z)+'. Compared with q, its log score changes by '+fixed(Math.log(z/m.q))+' nats and word two’s by '+fixed(Math.log((1-z)/(1-m.q)))+'.'
+ const g=floorGain(t)
+ el('gain').textContent=g===null?'Before the inverse':'At least '+fixed(g,5)
+ el('caption').textContent=g===null?'Move t to 1 or higher to apply the finite gain bound.':'Nats saved per target on average relative to the inverse, in each archived combination. Lower bound rounded for display.'
+}
+resetAll()
+</script></body></html>

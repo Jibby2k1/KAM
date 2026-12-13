@@ -5,6 +5,14 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which part of the adapter improved prediction?
+
+Removing the development-average vocabulary bias improved the rank-eight adapter in all four comparisons at a common temperature. Savings in millinats per target were 4.07 for dot and 4.08 for radial on RFC, and 2.91 and 2.95 on CORDIS. Each previously examined panel contained 1,024 works with 150 targets each. Six initializations crossed with four data orders. The full adapter’s gain over bypass remained unresolved on CORDIS, so the joint test failed. [Component plot, controls and adjusted intervals](learning-geometry/radial-replication/inverse-limits/components.md)
+
+### What can we guarantee from the existing scores?
+
+On 192 previously scored fit and source combinations the inverse correction saved at least 81.596 millinats per token over raw prediction. A sharp second-moment bound implies that increasing the correction exponent from 1 to 1.2 saves at least another 4.19 millinats on the same labels. This is a mathematical consequence of those observations. It supplies no fresh transfer evidence or advantage over calibrated blending. [Derivation and compiler audit](learning-geometry/radial-replication/inverse-limits/) · [Interactive example](../demo/inverse-limits.html)
+
 ### How much does Adam’s history matter at matched step lengths?
 
 After 512 common updates we kept or cleared each Adam average. For the next 128 updates we matched the global adaptive length to intact AdamW within each order. After another 384 ordinary updates, we scored the same 1,024 previously examined PNNL reports. The entries are calibrated negative log likelihood in nats per target, averaged over 12 starts and two orders.

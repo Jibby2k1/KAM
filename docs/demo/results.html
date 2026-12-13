@@ -146,7 +146,13 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
-    <section id="adam-history">
+    <section id="inverse-limits">
+      <h2>How far can a count model move a neural prediction?</h2>
+      <p>Imagine a word that the count model predicts with certainty. When the two training weights are each one half, the largest probability shift under the inverse correction occurs when the neural model starts at one third. The correction moves it to four ninths. Even a perfectly concentrated partner can move at most one ninth of the probability mass.</p>
+      <p>Change the question to relative surprise and the extreme case moves. Starting at one fifth and ending at three tenths maximizes the mean squared change in probability ratios. That difference lets us bound the cost of making a stronger correction.</p>
+      <p><a href="inverse-limits.html">Move the probabilities yourself</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/inverse-limits">See the two sharp bounds</a></p>
+    </section>
+    <section id="history-transfer">
       <h2>Can we give a model a head start by changing what its optimizer remembers?</h2>
       <p>After 32 updates, give three copies of the same model different optimizer histories. One remembers ordinary training. Another remembers training that gave each word a weight based on the neural prediction and a count model. The third shifts those weights onto other examples. All three then learn from the same batches with the same ordinary objective.</p>
       <p>By update 128 the weighted history saved about 32 millinats per token against ordinary training for both dot and radial attention. The shifted history saved about 38. So the early benefit survived breaking the intended link between a word and its weight.</p>
