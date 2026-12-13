@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far should a prediction move? · KAM</title>
+<style>
+body{margin:4vh auto;padding:0 5%;max-width:780px;background:#fcfaf6;color:#18374a;font:17px/1.6 system-ui}a{color:#235d91}h1{font:bold clamp(2rem,5vw,3rem)/1.14 Georgia}section{background:white;padding:4%;border:1px solid #d4e0e4;border-radius:16px}label,input{display:block}input{width:100%;accent-color:#017869}button{padding:.32em .62em;font:inherit;background:#eef7f6;border:1px solid #bccdd1;border-radius:6px;cursor:pointer}output{font-weight:bold;font-variant-numeric:tabular-nums}svg{width:100%;font:18px system-ui}p{margin:.7em auto}.note{font-size:15px;color:#415d6c}
+</style>
+<style>
+label{display:flex;justify-content:space-between;gap:1em}input[type=range]{width:100%;margin:.9em 0 1.3em;accent-color:#006f67}svg{width:100%;height:auto}output,b{font-variant-numeric:tabular-nums}#status{padding:.6em;background:#f2f6f6;border-left:4px solid #00746a}button{margin:.2em .3em .3em 0;cursor:pointer}.numbers{display:grid;grid-template-columns:repeat(3,1fr);font-size:.82rem;line-height:1.45;gap:8px}.numbers b{display:block;font-size:clamp(1rem,3vw,1.4rem)}
+</style>
+<main><a href="results.html#full-causal">← KAM results</a>
+<h1>How far should a prediction move?</h1>
+<p>Suppose three words start equally likely. An edit raises the score of the correct word, but it raises a competing word even more. Can a small edit help while a large one hurts?</p>
+<section>
+<label for="b">Correct word’s share of the competitor’s boost <output id="share"></output></label>
+<input id="b" type="range" min="0" max="100" step="1" value="50">
+<label for="t">Competitor’s boost in logit units <output id="boost"></output></label>
+<input id="t" type="range" min="0" max="300" step="1" value="150">
+<div><button id="small">Small edit</button><button id="best">Best on this range</button><button id="large">Overshoot</button></div>
+<svg viewBox="0 0 620 292" aria-label="Loss saved as edit size changes, with a marker at the selected edit and a dashed zero line" role="img">
+<text x="64" y="20" fill="#17384a">Loss saved · nats</text>
+<path d="M60 35 V241 H594" fill="none" stroke="#9aacb6"/>
+<path id="zero" stroke="#708b9c" stroke-dasharray="6 4"/>
+<g font-size="15" fill="#365062" text-anchor="end"><text id="hi" x="51" y="42"></text><text id="lo" x="51" y="242"></text></g>
+<g font-size="16" text-anchor="middle" fill="#17384a"><text x="60" y="260">0</text><text x="238" y="260">1</text><text x="416" y="260">2</text><text x="594" y="260">3</text><text x="327" y="287">Competitor’s boost</text></g>
+<path id="curve" fill="none" stroke="#17649a" stroke-width="4"/><line id="guide" y2="241" stroke="#567988"/><circle id="point" r="7" stroke="white" stroke-width="2"/>
+</svg>
+<div class="numbers"><div>Centered target shift<b id="shift"></b></div><div>KL divergence<b id="kl"></b></div><div>Loss saved<b id="gain"></b></div></div>
+<p id="status" aria-live="polite"></p>
+</section>
+<h2>Where does the gain go?</h2>
+<p>Call the boost <i>t</i> and the share <i>b</i>. The three scores change by −<i>t</i>, <i>bt</i> and <i>t</i>. Subtracting their average from the correct word’s change gives 2<i>bt</i>/3. This grows linearly. The KL divergence from the old distribution to the new one grows as probabilities move away from equal thirds.</p>
+<p><strong>Loss saved = centered target shift − KL divergence.</strong> This identity holds for any two finite softmax predictions. Here it gives log(3) + <i>bt</i> − log(exp(−<i>t</i>) + exp(<i>bt</i>) + exp(<i>t</i>)). Differentiating, the slope has the sign of <i>b</i> − tanh(<i>t</i>). At a 50% share the best boost is about 0.55. Past that point, further increasing the correct score makes the correct word less probable.</p>
+<p>This toy calculation illustrates why an edit can overshoot. The trained decoder may change every logit in a different way. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/layer-interventions/proof/TOKEN.md">Read the verified identity and bounds</a>.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), label=(id,v)=>el(id).textContent=v;
+function values(t,b){
+ const logZ=Math.log((Math.exp(-t)+Math.exp(b*t)+Math.exp(t))/3);
+ return {shift:2*b*t/3,kl:logZ-b*t/3,gain:b*t-logZ,p:Math.exp(b*t-logZ)/3};
+}
+function draw(){
+ const b=el('b').value/100,t=el('t').value/100,r=values(t,b);
+ const ys=Array.from({length:301},(_,i)=>values(i/100,b).gain);
+ const hi=Math.max(.06,...ys)*1.1,lo=Math.min(-.06,...ys)*1.1;
+ const y=v=>35+206*(hi-v)/(hi-lo),x=60+178*t;
+ label('hi',hi.toFixed(2));label('lo',lo.toFixed(2));
+ label('share',Math.round(b*100)+'%');label('boost',t.toFixed(2));
+ el('curve').setAttribute('d',ys.map((v,i)=>(i?'L':'M')+(60+178*i/100)+' '+y(v)).join(' '));
+ el('zero').setAttribute('d','M60 '+y(0)+' H594');
+ for(const key of ['shift','kl','gain'])label(key,r[key].toFixed(4));
+ for(const k of ['x1','x2'])el('guide').setAttribute(k,x);
+ el('guide').setAttribute('y1',y(r.gain));
+ el('point').setAttribute('cx',x);el('point').setAttribute('cy',y(r.gain));el('point').setAttribute('fill',r.gain>=0?'#00746a':'#ad4421');
+ label('status','Correct word probability goes from 33.33% to '+(r.p*100).toFixed(2)+'%. '+(Math.abs(r.gain)<1e-10?'No change.':r.gain>0?'Loss falls.':'Loss rises.'));
+ return r;
+}
+el('b').oninput=el('t').oninput=draw;
+el('small').onclick=()=>{el('b').value=50;el('t').value=25;return draw()};
+el('large').onclick=()=>{el('b').value=50;el('t').value=250;return draw()};
+el('best').onclick=()=>{const a=Array.from({length:301},(_,i)=>values(i/100,el('b').value/100).gain);el('t').value=a.indexOf(Math.max(...a));return draw()};
+draw();
+</script></html>
