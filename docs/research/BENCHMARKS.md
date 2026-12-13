@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Why can more context hurt?
+
+Giving the latest three positions priority reduced plain full-prefix perplexity from 145.36 to 136.32 for dot and 144.57 to 134.51 for radial on PNNL. Three-position attention still won at 125.98 and 125.67. Both scorers beat an equally sized spread control. The correction recovered part of the loss without establishing a shared signed-training gain. [Context scores and proof](learning-geometry/radial-replication/recent-prior/README.md)
+
 ### Does a first-layer state carry the gain?
 
 On 1,024 PNNL reports, allowing negative current-token weights only in the second layer during training improved next-token predictions in all four settings. Transplanting first-layer states into a model trained with nonnegative weights passed every transfer check only for width-192 dot attention. It saved 1.716 millinats per target (adjusted interval 0.363 to 3.384), compared with 6.220 for the whole model. Tests used 153,600 targets and 24 paired fits per setting on an already studied panel. [State swaps and paired tests](learning-geometry/radial-replication/state-transfer/README.md)

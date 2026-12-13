@@ -137,6 +137,17 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="recent-prior">
+      <h2>Why can more context hurt?</h2>
+      <p>Giving the latest three positions priority reduced plain full-prefix perplexity from 145.36 to 136.32 for dot and 144.57 to 134.51 for radial on PNNL. Three-position attention still won at 125.98 and 125.67. Both scorers beat an equally sized spread control. The correction recovered part of the loss without establishing a shared signed-training gain.</p>
+      <p>Imagine 100 tokens with equal scores. The three most recent receive just 3% of the attention. Give each older token one ninety-seventh of its former unnormalized weight. Now the 97 older tokens together count as one, and the latest three receive 3 ÷ 4 = 75%.</p>
+      <details><summary>What if one distant token holds the answer?</summary>
+        <p>Keep the three recent scores at zero and the other 96 older scores at zero. To get more than half the weight, the distant clue must beat the sum of its competitors. With ordinary attention its exponential must exceed 99. With the correction it must exceed 3 × 97 + 96 = 387. The correction protects local context at a measurable cost to a lone distant clue.</p>
+      </details>
+      <figure><img src="recent-prior.png" style="max-width:100%;height:auto" loading="lazy" alt="Over seven checkpoints the first layer focuses on the last three tokens while the second layer develops more variation across attention heads."><figcaption>On eight development windows, the first layer of plain dot attention shifted from 75% to 82% recent weight. The second went from 75% to 53%. The shaded range describes variation among heads. Weight alone cannot establish that the model used an older fact correctly.</figcaption></figure>
+      <p>These paired diagnostics reuse 1,024 reports and 153,600 target positions. On average the correction recovered about 45% of the extra log loss for dot and 51% for radial. Both still lost to the short window.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/recent-prior">Scores, learning curves and uncertainty</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/recent-prior/proof">Lean proof of the attention thresholds</a></p>
+    </section>
     <section id="state-transfer">
       <h2>Where did the gain come from?</h2>
       <p>On 1,024 PNNL reports, allowing negative current-token weights only in the second layer during training improved next-token predictions in all four settings. Transplanting first-layer states into a model trained with nonnegative weights passed every transfer check only for width-192 dot attention. It saved 1.716 millinats per target (adjusted interval 0.363 to 3.384), compared with 6.220 for the whole model. Tests used 153,600 targets and 24 paired fits per setting on an already studied panel.</p>
