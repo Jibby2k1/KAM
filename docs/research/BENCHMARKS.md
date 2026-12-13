@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does AdamW erase the difference?
+
+AdamW momentum reduced the directional gap between two candidate updates by 82% on the ordinary path and 84% on the reflected path. Their absolute separation grew slightly on both paths. The optimizer made the arrows point in more similar directions while preserving a measurable difference in where they ended. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-adam/README.md)
+
 ### Do large turns survive aggregation?
 
 In the first layer, the key penalty turned 41.0% of gradients by more than 45° under ordinary training and 72.8% after training with reflection. Those keys carried 38.2% and 63.3% of squared gradient length, yet received 35.7% and 36.3% of attention. The change survived aggregation into shared weights in all nine paired starts. The earlier prediction tests found no consistent advantage across domains. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-turns/README.md)

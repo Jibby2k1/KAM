@@ -137,6 +137,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="gradient-adam">
+      <h2>Does AdamW erase the difference?</h2>
+      <p>Imagine two updates starting at the same point. Add the same upward push to both. Their directions become more alike. The distance between their tips stays fixed. Momentum gives both candidates a push from earlier training steps.</p>
+      <figure><img src="gradient-adam-history.png" loading="lazy" style="max-width:100%;height:auto" alt="As the common upward push grows, the angle falls from 90 degrees to 28 degrees. The tips stay two units apart."></figure>
+      <p>AdamW momentum reduced the directional gap between two candidate updates by 82% on the ordinary path and 84% on the reflected path. Their absolute separation grew slightly on both paths. The optimizer made the arrows point in more similar directions while preserving a measurable difference in where they ended.</p>
+      <figure><img src="gradient-adam-optimizer.png" loading="lazy" style="max-width:100%;height:auto" alt="Adding momentum sharply reduces one minus cosine and relative distance. Absolute distances barely move."></figure>
+      <p>The two candidates differ by whether the first layer learns directly from the key length penalty. These are individual steps from a shared starting point. The test leaves their cumulative effect on predictions open.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/gradient-adam">Read the AdamW derivation, paired estimates and Lean proof</a></p>
+    </section>
     <section id="gradient-turns">
       <h2>Do large turns survive when gradients combine?</h2>
       <p>Each token suggests how to change the same weights. Two suggestions can each turn 90° while their sum stays exactly the same. To see why the original direction matters, hold the horizontal change fixed and vary the vertical component.</p>
