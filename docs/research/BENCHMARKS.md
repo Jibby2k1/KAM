@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How much does Adam’s history matter at matched step lengths?
+
+After 512 common updates we kept or cleared each Adam average. For the next 128 updates we matched the global adaptive length to intact AdamW within each order. After another 384 ordinary updates, we scored the same 1,024 previously examined PNNL reports. The entries are calibrated negative log likelihood in nats per target, averaged over 12 starts and two orders.
+
+| Scorer | Clear both | Keep squared only | Keep gradient only | Keep both |
+|---|---:|---:|---:|---:|
+| Dot | 5.01365 | 5.01266 | 5.01941 | 5.01015 |
+| Radial | 5.00691 | 5.00585 | 5.01257 | 5.00325 |
+
+Keeping the gradient average helped when the squared-gradient average was retained and hurt when it was cleared. The primary head-stability comparison remained unresolved. The [paired study](learning-geometry/radial-replication/matched-history/RESULTS.md) reports uncertainty and the limits of length matching.
+
+In a separate [development probe](learning-geometry/radial-replication/prediction-motion/RESULTS.md), rescaling only the squared-gradient history moved predictions most on average. Rescaling both moved them further per unit of squared adaptive length. This measures a change in probabilities without using answer labels. The [finite-step proof](learning-geometry/radial-replication/prediction-motion/proof/README.md) explains exactly which changes matter.
+
 ### Which early gains traveled to a different training mix?
 
 The same 1,024 PNNL reports supplied both 128-update evaluations. Each score averages over six starts and four orders. The table reports calibrated perplexity. Lower is better.
