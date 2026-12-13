@@ -372,6 +372,15 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="format-transfer">
+      <h2>Does a rare-token correction travel?</h2>
+      <p>Consider a line break in a software manual. If the model saw hardly any line breaks during training, it may assign a tiny probability to a perfectly ordinary continuation. We fitted one adjustment for all rare tokens on news and medical text, then kept it fixed for books, manuals and research reports.</p>
+      <p>One rare-token adjustment fitted on news and medical text reduced loss on books, software manuals and project reports in both architectures. It beat global calibration alone, a random group of the same size and a continuous frequency adjustment in all six comparisons each. Collapsing whitespace roughly halved the savings on manuals and reports. The correction reallocates probability between rare and common tokens while preserving rankings within each group. The study establishes no advantage for radial attention over dot attention.</p>
+      <figure><a href="format-transfer.png"><img loading="lazy" src="format-transfer.png" alt="Savings on paired native and normalized excerpts and comparisons with matched controls across both decoder architectures."></a>
+      <figcaption>Both versions use the original byte count so shortening the text cannot by itself reverse the comparison. The book excerpts had already been normalized. They provide a check that identical inputs produce identical scores.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/format-transfer">See paired results, perplexity and the proof about denominators</a>.</p>
+    </section>
+
     <section id="rare-token-loss">
       <h2>Which predictions drove the improvement?</h2>
       <p>A decoder might know which rare token fits a sentence and still give every rare token too little probability. We separated those errors by shifting all rare scores together. This changes how much probability the group receives while preserving the ranking inside it.</p>
