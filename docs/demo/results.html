@@ -13,6 +13,7 @@
   <script src="access.js" defer></script>
   <script src="divergence-lab.js" defer></script>
   <script src="reader-credit.js" defer></script>
+  <script src="coordinate-paths.js" defer></script>
   <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
@@ -309,6 +310,28 @@
       <figure><a href="spectral-paths.png"><img loading="lazy" src="spectral-paths.png" alt="Removing the readable coordinate costs more as training progresses. The next position is less affected."></a>
       <figcaption>A separate nine-start GPU replay. Erasing the coordinate is most costly for the model trained to identify it. The effect at the following position is much smaller. These are raw intervention costs.</figcaption></figure>
       <p>The supervised decoder became vulnerable to losing that coordinate. It did not reliably beat the baseline on ordinary next-token prediction. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/spectral-controls">See the two experiments and the algebra behind the controls</a>.</p>
+    </section>
+
+    <section id="coordinate-paths">
+      <h2>Did attention carry the signal?</h2>
+      <p>The second block has a shortcut. It adds the incoming vector directly to the attention output. To find which path carries a change, we can send the edited vector down either branch while keeping the original on the other one.</p>
+      <div class="lab">
+        <h3>Follow an edit through the second block</h3>
+        <div class="control"><label for="path-model">Decoder</label><select id="path-model"><option value="radial">Radial</option><option value="dot">Dot</option></select>
+        <label for="path-source">Source</label><select id="path-source"><option>XSum</option><option>arXiv</option></select>
+        <label for="path-arm">Training</label><select id="path-arm"><option value="T">Training only</option><option value="F">Input marker</option><option value="B">Baseline</option></select></div>
+        <p><label><input id="path-skip" type="checkbox" checked> Erase on the shortcut</label> &nbsp; <label><input id="path-att" type="checkbox"> Erase at the attention input</label></p>
+        <svg role="img" aria-label="Parallel shortcut and attention paths join at addition, followed by shared layers." viewBox="0 0 620 216" style="background:#fbfaf6;width:100%;border-radius:10px">
+          <g fill="none" stroke-width="4"><path id="path-s" d="M84 108H110V41H360V108H390"/><path id="path-a" d="M84 108H110V175H360V108H390"/><path stroke="#53657f" d="M415 108H574l-9 -6m9 6l-9 6"/></g>
+          <circle cx="401" cy="108" r="17" fill="#19354d"/>
+          <g font-size="17" fill="#19354d" text-anchor="middle"><text x="48" y="114">State</text><text x="235" y="30" id="path-s-label">Shortcut</text><text x="235" y="201" id="path-a-label">Attention</text><text x="401" y="114" fill="white">+</text><text x="502" y="91">Shared layers</text></g>
+        </svg>
+        <p id="path-readout" aria-live="polite"></p>
+        <p>Orange means edited. Blue means unchanged. Each setting uses 64 measured positions. The output change is KL divergence from the original probabilities, averaged over those positions. The two branches interact, so percentages can exceed 100% when the other branch partly cancels the change.</p>
+      </div>
+      <figure><a href="coordinate-paths.png"><img loading="lazy" src="coordinate-paths.png" alt="The reader is a sensitive direction. The shortcut dominates responses along the reader and in the perpendicular complement."></a>
+      <figcaption>One early training start. The linear reader detects combined word fragments. The left panel compares tiny moves along its direction with moves of equal length in the other directions. The right panel attributes their effects to the shortcut.</figcaption></figure>
+      <p>We learned something about the route from the first block to the next prediction. Attention in the first block could still help create the feature. A large response also leaves open whether the model assigned a better probability to the correct token. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/coordinate-paths">Methods, controls and proof checks</a>.</p>
     </section>
 
     <section id="timing-gradient" aria-labelledby="timing-gradient-title">
