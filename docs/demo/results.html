@@ -372,6 +372,16 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="count-distillation">
+      <h2>Can a table teach the decoder to predict on its own?</h2>
+      <p>Imagine training on the words “electric car”. The next word in the article gives one correct answer. A count table can also tell us how other documents continued that phrase. During the first pass, we gave the observed answer 90% of the training signal and the table 10%. During the second pass we used only the recorded answers. Both tests use the decoder alone.</p>
+      <p>We also swapped “electric” for the word before “car” in a different document. The control preserves the collection of teacher probabilities while breaking their assignment to examples. This lets us test whether giving the right example the right advice matters.</p>
+      <p>After one full pass without the teacher, the standalone decoder still scored 1.2–3.0% lower perplexity than hard-label training in all ten comparisons. A simpler one-token teacher also won all ten. The two-token teacher cleared none of the ten comparisons against that simpler teacher and only two against shuffled instruction. The gain survives teacher removal on these five previously scored sources. Its cause remains open, and neither attention geometry qualified for promotion.</p>
+      <figure><a href="count-distillation.png"><img loading="lazy" src="count-distillation.png" alt="Training curves and changes in held loss against hard labels and shuffled instruction, before and after removing the teacher."></a>
+      <figcaption>Read each scale separately. The left panel tracks the observed next token during training. The other panels evaluate the standalone decoder on previously scored articles.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/count-distillation">Explore perplexity, top-1 accuracy, controls and the proof</a>.</p>
+    </section>
+
     <section id="article-ceiling">
       <h2>What if we knew the best step size in advance?</h2>
       <p>Start with a blend of counts and decoder predictions calibrated on 32 articles. On the next 32, let an oracle see every correct answer before it picks how far to move toward each article’s own estimate. Even this oracle must use the same fraction for the whole group.</p>

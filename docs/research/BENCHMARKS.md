@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Can counts teach a standalone decoder?
+
+After one full pass without the teacher, the standalone decoder still scored 1.2–3.0% lower perplexity than hard-label training in all ten comparisons. A simpler one-token teacher also won all ten. The two-token teacher cleared none of the ten comparisons against that simpler teacher and only two against shuffled instruction. The gain survives teacher removal on these five previously scored sources. Its cause remains open, and neither attention geometry qualified for promotion. [Training controls, scores and proof](learning-geometry/radial-replication/count-distillation/README.md)
+
 ### How much room is left for tuning the step?
 
 A small step toward an article’s own forecast pointed in a useful direction in 74 of 80 comparisons. Taking the full step hurt in all 80. Even choosing the best step separately for each group after seeing the answers saved at most 0.00296 nats per target on average across the tested cases, about 0.30% in perplexity. Adjusted intervals placed 79 of 80 cases below the 0.005 threshold. This limit covers these two update directions on previously scored sources, with one step size shared by each group. [Hindsight limits and proof](learning-geometry/radial-replication/article-ceiling/README.md)

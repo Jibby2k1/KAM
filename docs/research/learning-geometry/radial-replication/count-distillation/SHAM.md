@@ -1,0 +1,5 @@
+# Frozen predecessor sham
+
+Concatenate news then medical training inputs. Group positions 1 through 149 inclusive by input source, held-out count fold and current token. Sort each group by document row and then position. Rotate forward by the maximum number of occurrences from any one document. The nearest same-document occurrence is then unreachable within that document block in either direction because both circular distances are at least its length. If the largest document has strictly more than half the group, fall back for the entire group. Exact ties remain eligible.
+
+Store only the assigned preceding token ID. At position zero and on all fallback groups store −1, meaning every relevant teacher arm must use one-token smoothing there. A donor can have an identical preceding token by chance. Keep those assignments. This preserves predecessor histograms while changing document identity. Only training inputs, roster digests and fold metadata are used. Source files are hashed as bytes for integrity. No next-token labels select donors.
