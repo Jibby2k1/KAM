@@ -155,6 +155,14 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="count-context">
+      <h2>What does a network learn when it has a partner?</h2>
+      <p>A count model looks up which tokens typically followed the last two tokens in training. Give the network more responsibility where that partner struggles. Does it matter whether the training score belongs to this exact context?</p>
+      <p>We shuffled scores among occurrences of the same token within the same training source and fold. That preserved the distribution of scores for each token but changed 97.2% of individual values. We also tried token frequency alone. At evaluation every blend used the same count model.</p>
+      <figure><img src="count-context.png" loading="lazy" style="width:100%" alt="Compared with ordinary training, matching the count score to the context helps both blends and hurts both neural models alone."><figcaption>Follow the green dots from left to right. The benefit reverses when we remove the count model. The other colors compare training controls. Bars show intervals adjusted across 120 comparisons.</figcaption></figure>
+      <p>With matched context, dot blend perplexity fell from 123.89 to 122.52 on RFC and from 93.95 to 93.36 on CORDIS. Radial showed a similar pattern. Top-one accuracy barely moved. These results support specialization for the blend on two previously examined datasets. They leave open how well it transfers.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/count-context/RESULTS.md">Compare both scorers and all training controls</a></p>
+    </section>
     <section id="gate-rank">
       <h2>Why did better rankings come with worse predictions?</h2>
       <p>A gate chose how much to trust the neural predictor and the count model from the preceding words. On RFC and CORDIS, it improved the correct token’s average log rank but assigned it less probability on a geometric-mean basis. Both dot and radial showed this pattern against a fixed blend and a gate trained on shifted features.</p>

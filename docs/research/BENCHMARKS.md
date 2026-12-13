@@ -55,6 +55,10 @@ At update 128, importing confidence-weighted history saved about 32 millinats pe
 
 Importing both moments raised the extra cost of continuing weighted training by 72.65 millinats per target for dot and 70.90 for radial. Neither moment dominated both probability and rank. Changing the inherited parameters also changed the relative contributions. [Results and audit](learning-geometry/radial-replication/adam-moments/RESULTS.md) · [Scores](learning-geometry/radial-replication/adam-moments/scores.csv)
 
+### Does matching the count score to its context matter?
+
+On RFC and CORDIS, training with the correct context beat frequency-only and shuffled controls for the equal blend. Versus ordinary training, the blend saved 6–11 millinats per token while standalone prediction cost 22–33 more. Top-one gains remain unresolved. [Paired results](learning-geometry/radial-replication/count-context/RESULTS.md) · [Perplexity, accuracy, MRR and log rank](learning-geometry/radial-replication/count-context/scores.csv)
+
 ### Why does the gate improve rank but hurt log loss?
 
 The gate raised the average concentration cost on both opened panels for both scorers. Targets that rose in rank but lost probability accounted for about 4–5% of observations. The larger positive loss contribution came from targets that fell in rank. Against the fixed blend, added loss in millinats per target was 11.04 for dot and 11.95 for radial on RFC, and 3.49 and 4.04 on CORDIS. [Paired results](learning-geometry/radial-replication/gate-rank/RESULTS.md) · [Worked example](https://www.raulv.dev/KAM/rank-loss.html)
