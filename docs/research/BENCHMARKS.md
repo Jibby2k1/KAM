@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Do counts and decoders complement each other?
+
+A fixed 50/50 probability average beat both the two-token Witten–Bell table and its paired decoder in all 48 contrasts across 24 configurations. For local mixing with the marker, perplexity fell 18.6–27.8% versus counts alone. XSum reached 99.56 with dot and 98.65 with radial, arXiv 111.99 and 112.09, C4 158.08 and 157.46. Nine paired starts, 230,400 targets per source, previously scored windows. The result requires both models and does not demonstrate radial superiority or new-source transfer. [Mixture results, finite identities and audits](learning-geometry/radial-replication/count-blend/README.md)
+
 ### Fresh marker transfer
 
 On 1,536 new windows per source from XSum, arXiv and C4, prefix-based two-token mixing plus a marker lowered perplexity 20.5–24.8% versus plain embeddings and 14.4–19.1% versus plain embeddings with the same marker. Both dot and radial passed on every source. The marker alone helped plain inputs more than mixed inputs. Radial beat dot in 3/9 direct tests. Nine paired starts, 9.83 million training targets per fit, 230,400 test targets per source. This is an input-representation gain at a fixed small training budget. In a separate post hoc comparison, two-token Witten–Bell counts beat both marked mixed decoders on XSum and C4. The arXiv gap was unresolved. [Source results, inverse bound and audits](learning-geometry/radial-replication/marker-transfer/README.md)

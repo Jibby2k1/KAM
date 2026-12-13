@@ -18,6 +18,7 @@
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
   <script src="inverse.js" defer></script>
+  <script src="blend.js" defer></script>
   <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
@@ -366,6 +367,34 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="count-blend">
+      <h2>Can the weaker predictor improve the stronger one?</h2>
+      <p>A table counts how often each token followed the last two tokens. On XSum, the table scored 122.29 perplexity. Our marked dot decoder scored 157.58. Lower is better. We gave each model half the vote for every token, and perplexity fell to <strong>99.56</strong>.</p>
+      <div class="lab">
+        <h3>Two mistakes that help each other</h3>
+        <p>Imagine two next-token predictions. Counts give the correct tokens probabilities of 80% and 10%. The decoder gives them 10% and 60%. To calculate perplexity, multiply the two probabilities and take the reciprocal square root. Lower is better.</p>
+        <div class="control"><label for="blend-weight">Decoder share</label><output id="blend-value" for="blend-weight">50%</output>
+        <input type="range" min="0" max="100" value="50" id="blend-weight"></div>
+        <svg viewBox="0 0 600 270" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="Two probability bars and perplexity as the balance shifts from counts to the decoder.">
+          <g fill="#1a384c" font-size="15"><text x="16" y="29">Token one</text><text x="16" y="67">Token two</text><text x="18" y="115">Perplexity</text><text x="120" y="256">Counts only</text><text x="426" y="256">Decoder only</text><text x="487" y="29" id="blend-a"></text><text x="487" y="67" id="blend-b"></text></g>
+          <rect fill="#1e6096" x="120" y="11" width="162" height="22" id="blend-p"/>
+          <rect fill="#b45423" x="120" y="49" width="126" height="22" id="blend-q"/>
+          <path d="M120 95V230H480" fill="none" stroke="#87969d"/>
+          <path id="blend-line" fill="none" stroke="#107564" stroke-width="3"/>
+          <circle id="blend-dot" r="6" fill="#1a384c"/>
+          <text id="blend-ppl" x="18" y="143" font-size="21" fill="#1a384c"></text>
+        </svg>
+        <p id="blend-detail" aria-live="polite"></p>
+        <details><summary>Why averaging helps here</summary><p>At equal weight the two correct probabilities are 45% and 35%. Their product is 0.1575, larger than 0.08 for counts or 0.06 for the decoder. The decoder is weaker alone, yet it gives the second token enough probability to compensate for what the mixture loses on the first. If the two models always made identical predictions there would be no gain.</p></details>
+        <p>These are invented probabilities for two tokens. The experiment fixed the decoder share at 50% before scoring.</p>
+      </div>
+      <figure><a href="count-blend.png"><img loading="lazy" src="count-blend.png" alt="Mixtures beat both components above the diagonal. The bottom panels separate gains on unseen continuations from losses on familiar ones."></a>
+        <figcaption>On the same three previously scored sources, all 24 mixtures beat both components. We held the weight fixed. A larger gap between the two components requires greater disagreement on the observed tokens for both models to benefit from averaging.</figcaption>
+      </figure>
+      <p>Counts excelled when the next token had followed the exact pair in training. The neural model helped on unfamiliar continuations. We only know which group the correct answer belongs to after seeing it, so this observation explains the result without giving us a prediction rule.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/count-blend">Explore the full score table, mathematical identities and verification</a>.</p>
     </section>
 
     <section id="marker-transfer">
