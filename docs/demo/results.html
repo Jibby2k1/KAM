@@ -137,6 +137,14 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="subtract">
+      <h2>Does subtracting the current token help?</h2>
+      <p>On 1,024 fresh World Bank abstracts, signed current-token training lowered perplexity from 101.82 to 101.52 for dot and from 101.70 to 101.39 for radial. Both beat a learned bias and a model trained with negative weights clamped to zero. Removing negative weights one layer at a time after training caused no reliable loss increase. The prediction gain transferred. The proposed explanation remains open.</p>
+      <figure><img src="subtract-split.png" loading="lazy" style="max-width:100%;height:auto" alt="The second layer crosses zero in about a quarter of decisions. Both scoring rules improve over all three training controls."></figure>
+      <p>A negative gate can simply reduce a positive weight. At a gate of −0.25, a 40% weight becomes 25%, while 10% becomes −12.5%. <a href="subtract-lab.html">Move the weight across zero</a>.</p>
+      <figure><img src="subtract-timing.png" loading="lazy" style="max-width:100%;height:auto" alt="Clamping both layers throughout training hurts. Clamping one layer after training gives inconclusive changes relative to the intact model."></figure>
+      <p>Both scoring rules improved by about 0.3% in perplexity. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/subtract">Read the paired results, evidence limits and mathematical proof</a>.</p>
+    </section>
     <section id="signed-gate">
       <h2>Can a model learn how far to move from local attention?</h2>
       <p>By update 128, all 288 full-context coefficients were positive and all 288 current-token controls were negative. Full-context gates lost to local dot and their matched controls in every paired fit. The current-token control unexpectedly improved on its own local baseline in all 24 pairs for both architectures and panels. That exploratory gain was small, about three millinats per target.</p>

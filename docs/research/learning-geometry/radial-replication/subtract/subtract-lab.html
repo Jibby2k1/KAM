@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does attention subtract? · KAM</title>
+<style>
+body{max-width:800px;margin:4vh auto;padding:0 5%;font:17px/1.6 system-ui;color:#182f41;background:#fbfaf6}a{color:#185486}h1{font:bold clamp(2rem,5vw,3rem)/1.15 Georgia}section{padding:4%;border-radius:17px;border:1px solid #d8e1e3;background:white}svg{width:100%;font:17px system-ui}label{display:block}input{width:100%;accent-color:#137669}button{font:inherit;padding:.35em .65em;border:1px solid #adbfca;border-radius:7px;background:#edf7f6;cursor:pointer;margin:.2em}output{font-weight:bold;font-variant-numeric:tabular-nums}
+</style>
+<main><a href="results.html#subtract">← KAM results</a>
+<h1>When does attention subtract?</h1>
+<p>Put the average of the earlier values at zero and the current value at one. Ordinary attention lands somewhere between them. A signed gate can push the output beyond the earlier average.</p>
+<section>
+<svg viewBox="0 0 680 228" role="img" aria-label="A line shows the original, signed and nonnegative outputs. The left region is negative.">
+<rect x="44" y="34" width="280" height="153" rx="6" fill="#fcf0e9"/>
+<rect x="324" y="34" width="312" height="153" rx="6" fill="#e5f4f0"/>
+<path d="M324 27V193 M636 27V193" stroke="#667984" stroke-dasharray="3 4"/>
+<text x="324" y="20" text-anchor="middle">Earlier</text><text x="636" y="20" text-anchor="middle">Current</text>
+<path d="M44 63H636 M44 110H636 M44 158H636" stroke="#c4cfd4"/>
+<text x="55" y="55" fill="#265e90">Original</text><text x="55" y="102" fill="#a14117">Signed</text><text x="55" y="150" fill="#006d66">Clamped</text>
+<circle id="base" cy="63" r="9" fill="#265e90"/><circle id="signed" cy="110" r="9" fill="#a14117"/><circle id="bounded" cy="158" r="9" fill="#006d66"/>
+<text x="184" y="214" text-anchor="middle" fill="#a14117">Subtraction</text><text x="480" y="214" text-anchor="middle" fill="#006d66">Ordinary mixture</text>
+</svg>
+<label>Original weight <output id="share"></output><input id="w" type="range" min="0" max="100" value="10"></label>
+<label>Gate <output id="scale"></output><input id="c" type="range" min="-85" max="0" value="-25"></label>
+<p aria-live="polite">Effective weight <output id="result"></output> · After clamping <output id="clamped"></output></p>
+<p>Subtraction requires an original weight below <output id="limit"></output> for this gate.</p>
+<button id="normal">Reduce the weight</button><button id="zero">At the boundary</button><button id="negative">Cross zero</button>
+</section>
+<p>Write w for the original weight and c for the gate. The new weight is w + c(1 − w). Setting this to zero gives the boundary w = −c/(1 − c). Clamping moves a negative result back to zero and preserves the proportions of the earlier values.</p>
+<p>These are illustrative settings. The line describes one attention head before the output projection. Later layers can change the effect on prediction. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/subtract/proof">Read the verified geometry</a>.</p>
+</main><script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const w=+el('w').value/100,c=+el('c').value/100,p=w+c*(1-w),q=Math.max(p,0);
+ for(const [id,v] of Object.entries({base:w,signed:p,bounded:q}))el(id).setAttribute('cx',324+312*v);
+ for(const [id,v] of Object.entries({share:w,result:p,clamped:q,limit:-c/(1-c)}))el(id).textContent=(100*v).toFixed(2)+'%';
+ el('scale').textContent=c.toFixed(2);
+}
+el('w').oninput=el('c').oninput=draw;
+for(const [id,value] of Object.entries({normal:40,zero:20,negative:10}))el(id).onclick=()=>{el('w').value=value;el('c').value=-25;draw()};
+draw();
+</script></html>
