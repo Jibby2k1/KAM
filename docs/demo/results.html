@@ -374,6 +374,17 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="prefix-trust">
+      <h2>What does the decoder recognize in the first 32 tokens?</h2>
+      <p>Imagine opening a page and seeing a few lines of text. Can you already tell whether a prediction about rare words is worth following? We trained a model to set its starting trust from the first 32 tokens, then scored its predictions on the next 119.</p>
+      <p>The learned predictor gave the centered expert about 92% starting trust on both ACL Anthology abstracts and Wikipedia excerpts. Yet rare targets occurred in 0.37% of abstract positions and 1.67% of Wikipedia positions. On abstracts, simply carrying forward the first 32 tokens’ evidence beat the learned predictor in all nine starts for both architectures. On Wikipedia all five comparisons were inconclusive. Neither architecture passed the transfer rule.</p>
+      <figure><a href="prefix-distribution.png"><img loading="lazy" src="prefix-distribution.png" alt="Distribution of hidden-state contributions to the trust decision, grouped by source."></a>
+      <figcaption>Read each curve from left to right. Values above zero encourage trust in the centered predictor. A shift of one multiplies the starting odds by about 2.72. Each curve pools nine starts.</figcaption></figure>
+      <p>On validation data, replacing each hidden contribution with the average for its source preserved all the measured gain over a predictor using only counts and earlier evidence. This diagnostic uses source labels and other documents. It helps explain the result, but cannot be applied to a single new document in isolation.</p>
+      <figure><a href="prefix-trust.png"><img loading="lazy" src="prefix-trust.png" alt="Savings against five controls and changes in trust on ACL abstracts and Wikipedia excerpts."></a></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/prefix-trust">Read the experiment, formal result and worked example</a>.</p>
+    </section>
+
     <section id="posterior-trust">
       <h2>Can a model learn which advice to trust before the document ends?</h2>
       <p>One predictor uses the decoder’s odds. The other also listens to changes in the hidden state. Both start with half the vote. Each observed token then gives more weight to the predictor that assigned it more probability.</p>
