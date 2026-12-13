@@ -137,6 +137,14 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="training-reference">
+      <h2>Who learns the difficult tokens?</h2>
+      <p>On 1,024 previously studied RFC abstracts, keeping half the ordinary training signal improved blended perplexity in all 24 paired fits per scorer, from 123.89 to 122.52 for dot and 123.56 to 122.17 for radial. Both standalone models worsened, and a separate control showed that confidence weighting could hurt even with a uniform reference.</p>
+      <p>When the neural model assigns a token much less probability than the table does, training the blend gives the neural model little reason to correct its mistake. Keeping half the ordinary loss guarantees at least half the ordinary gradient for that target.</p>
+      <figure><img src="training-floor.png" loading="lazy" style="width:100%" alt="Both scorers improve when deployed with counts and lose accuracy in log loss when deployed alone."><figcaption>The best training choice depends on whether the table stays available at prediction time. Lower perplexity is better.</figcaption></figure>
+      <figure><img src="training-reference.png" loading="lazy" style="width:100%" alt="Training with a uniform reference raises standalone perplexity from about 157 to 219."><figcaption>Even a table that gives every token equal probability can weaken learning. Both scorers show the same pattern.</figcaption></figure>
+      <p><a href="#mixture-training">Original comparison</a> · <a href="mixture-optimum.html">Explore the optimum</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/training-reference">Scores and proof</a></p>
+    </section>
     <section id="head-reversal">
       <h2>What happens if we reverse the edit?</h2>
       <p>On 1,024 previously studied PNNL reports, reversing an equal-length edit exposed two effects in the second-layer head that looked back most. Moving either way had a positive average cost, but moving toward the donor cost less than moving away. Only dot showed a clear difference in that asymmetry between heads. Neither scorer showed a clear difference between heads in the average cost.</p>

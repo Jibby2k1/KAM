@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does confidence weighting need real counts to fail?
+
+On 1,024 previously studied RFC abstracts, keeping half the ordinary training signal improved blended perplexity in all 24 paired fits per scorer, from 123.89 to 122.52 for dot and 123.56 to 122.17 for radial. Both standalone models worsened, and a separate control showed that confidence weighting could hurt even with a uniform reference. [Interventions, scores and proof](learning-geometry/radial-replication/training-reference/README.md)
+
 ### What happens if we reverse the edit?
 
 On 1,024 previously studied PNNL reports, reversing an equal-length edit exposed two effects in the second-layer head that looked back most. Moving either way had a positive average cost, but moving toward the donor cost less than moving away. Only dot showed a clear difference in that asymmetry between heads. Neither scorer showed a clear difference between heads in the average cost. [Interventions, scores and proof](learning-geometry/radial-replication/head-reversal/README.md)
