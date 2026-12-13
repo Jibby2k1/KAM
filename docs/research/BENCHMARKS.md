@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Which part of signed training matters?
+
+On the previously scored World Bank papers, the gain followed signed values during training across both attention rules and both inference settings. Even with negative weights clamped at inference, ordinary signed training saved 1.94 millinats per token for dot and 2.01 for radial versus training with the clamp. The effect of changing the backward rule depended on the forward values. Clamping both layers after training caused no clear loss increase. [Scores, confidence intervals and sources](learning-geometry/radial-replication/jacobian/README.md)
+
 ### Does subtracting the current token help?
 
 On 1,024 fresh World Bank abstracts, signed current-token training lowered perplexity from 101.82 to 101.52 for dot and from 101.70 to 101.39 for radial. Both beat a learned bias and a model trained with negative weights clamped to zero. Removing negative weights one layer at a time after training caused no reliable loss increase. The prediction gain transferred. The proposed explanation remains open. [Scores, confidence intervals and sources](learning-geometry/radial-replication/subtract/README.md)

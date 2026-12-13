@@ -137,6 +137,14 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="jacobian">
+      <h2>Which part of signed training matters?</h2>
+      <p>On the previously scored World Bank papers, the gain followed signed values during training across both attention rules and both inference settings. Even with negative weights clamped at inference, ordinary signed training saved 1.94 millinats per token for dot and 2.01 for radial versus training with the clamp. The effect of changing the backward rule depended on the forward values. Clamping both layers after training caused no clear loss increase.</p>
+      <figure><img src="jacobian-split.png" loading="lazy" style="max-width:100%;height:auto" alt="The top row in every panel uses signed values in training and has lower loss than the corresponding bottom row."></figure>
+      <p>Each row changes the values the model sees. Each column changes how a gradient passes through the attention head. <a href="jacobian-lab.html">Try two identical predictions that lead to opposite updates</a>.</p>
+      <figure><img src="jacobian-timing.png" loading="lazy" style="max-width:100%;height:auto" alt="At seven checkpoints, representation geometry changes slightly more in layer two than in layer one on a small development probe."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/jacobian">Read the matched comparisons, calibration checks and verified derivation</a>.</p>
+    </section>
     <section id="subtract">
       <h2>Does subtracting the current token help?</h2>
       <p>On 1,024 fresh World Bank abstracts, signed current-token training lowered perplexity from 101.82 to 101.52 for dot and from 101.70 to 101.39 for radial. Both beat a learned bias and a model trained with negative weights clamped to zero. Removing negative weights one layer at a time after training caused no reliable loss increase. The prediction gain transferred. The proposed explanation remains open.</p>

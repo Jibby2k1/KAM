@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same prediction, opposite updates · KAM</title>
+<style>
+body{max-width:780px;margin:4vh auto;padding:0 5%;font:17px/1.6 system-ui;color:#173448;background:#fbfaf6}a{color:#235d91}h1{font:bold clamp(2rem,5vw,3rem)/1.15 Georgia}section{padding:4%;border:1px solid #d7e0e5;background:white;border-radius:16px}input{display:block;width:100%;accent-color:#007267}svg{width:100%;font:17px system-ui}select{font:inherit;background:#f0f8f7;color:#173448;padding:.3em}output{font-weight:bold;font-variant-numeric:tabular-nums}strong{color:#98501c}
+</style>
+<main><a href="results.html#jacobian">← KAM results</a>
+<h1>Same prediction, opposite updates</h1>
+<p>Two models predict zero. The target is one. In this example the signed model predicts −t, and the clamped model predicts t. Both start at t = 0. Which way should t move?</p>
+<section>
+<label>Prediction rule <select id="mode"><option value="-1">Signed</option><option value="1">Clamped</option></select></label>
+<svg viewBox="0 0 660 316" role="img" aria-label="A bowl-shaped loss curve. The ordinary step heads toward its minimum. The swapped gradient goes uphill.">
+<path d="M50 30V258H620M335 30V258" stroke="#b9c9d0" fill="none"/>
+<path id="curve" stroke="#184466" stroke-width="3" fill="none"/>
+<path id="normal" stroke="#007267" stroke-width="3" fill="none"/>
+<path id="cross" stroke="#b64b13" stroke-width="3" fill="none"/>
+<circle id="good" r="7" fill="#007267"/><circle id="bad" r="7" fill="#b64b13"/>
+<circle cx="335" cy="210" r="5" fill="#184466"/>
+<text x="64" y="24">Squared error</text><text x="335" y="280" text-anchor="middle">0</text><text x="97.5" y="280" text-anchor="middle">−1</text><text x="572.5" y="280" text-anchor="middle">+1</text><text x="335" y="307" text-anchor="middle">Parameter t</text>
+</svg>
+<label>Step size <output id="rate"></output><input id="eta" type="range" min="0" max="50" value="25"></label>
+<div aria-live="polite">Initial loss 1.00<br><span style="color:#007267">Ordinary step · <output id="ok"></output></span><br><strong>Swapped gradient · <output id="wrong"></output></strong></div>
+</section>
+<p>At t = 0, squared error gives a derivative of −2 with respect to the prediction. Multiplying by the slope of the prediction gives the parameter gradient. Swapping slopes reverses the direction of the update. With step size η the resulting loss is (1 + 2η)².</p>
+<p>How can an attention head produce these two rules? Use a current value of 5t, an earlier mean of t and an effective current weight of −½. The signed output is −½ × 5t + 1½ × t = −t. Clamping the current weight at zero gives t.</p>
+<p>This is a mathematical counterexample to guaranteed descent. The <a href="results.html#jacobian">experiment</a> measures what actually happened with many parameters and AdamW. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/jacobian/proof">Read the verified argument</a>.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const a=+el('mode').value,r=+el('eta').value/100;
+ const point=t=>[335+237.5*t,258-48*(a*t-1)**2];
+ el('rate').textContent=r.toFixed(2);
+ el('curve').setAttribute('d',Array.from({length:221},(_,i)=>(i?'L':'M')+point((i-110)/100).join(' ')).join(' '));
+ for(const [name,line,label,t] of [['good','normal','ok',2*a*r],['bad','cross','wrong',-2*a*r]]){
+  const [x,y]=point(t);
+  el(name).setAttribute('cx',x);el(name).setAttribute('cy',y);
+  el(line).setAttribute('d','M335 210L'+x+' '+y);
+  el(label).textContent='t = '+t.toFixed(2)+' · loss '+((a*t-1)**2).toFixed(4);
+ }
+}
+el('mode').onchange=el('eta').oninput=draw;draw();
+</script></html>
