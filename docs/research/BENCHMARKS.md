@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Which layer learns from the key penalty?
+
+On five text sources, training both layers with the key-length derivative lowered calibrated perplexity from 166.11 to 163.23. The second layer alone beat the first alone in all nine starts on loss and eight on rank. Neither municipal transcripts nor textbooks established a layer preference. None of the five comparisons passed across all three previously evaluated panels. [Scores, confidence intervals and sources](learning-geometry/radial-replication/key-gradient/README.md)
+
 ### Does radial attention use the part beyond a query shift?
 
 Removing the nonlinear part of the radial score hurt predictions on all three panels. Compared with a disruption matched for attention change, only textbooks showed clear harm on both loss and rank. Adding the same kind of term to frozen dot attention hurt on every panel. The frozen edits leave the effect of training unresolved. The stronger cross-domain test failed. [Frozen interventions and proofs](learning-geometry/radial-replication/key-cost/README.md)

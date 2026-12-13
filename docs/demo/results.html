@@ -137,6 +137,14 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="key-gradient">
+      <h2>Can the same prediction rule teach two different lessons?</h2>
+      <p>Imagine two identical readers. Both discount a long key when predicting the next token. During training, one also learns how changing the length would affect that discount. The other treats the discount as fixed for that update. They start with identical predictions. Watch them separate by update 128.</p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="key-gradient-learning.png" alt="Both layers active pulls ahead of neither at update 128. The gap fades for municipal transcripts."></figure>
+      <p>On five text sources, training both layers with the key-length derivative lowered calibrated perplexity from 166.11 to 163.23. The second layer alone beat the first alone in all nine starts on loss and eight on rank. Neither municipal transcripts nor textbooks established a layer preference. None of the five comparisons passed across all three previously evaluated panels.</p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="key-gradient-endpoints.png" alt="Paired intervals at update 2048 show clear differences only on the text panel."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/key-gradient">Read the derivation, Lean proof and paired results</a></p>
+    </section>
     <section id="key-cost" aria-labelledby="cost-heading">
       <h2 id="cost-heading">Should attention favor a shorter key?</h2>
       <p>Imagine three keys in a straight line. The query is perpendicular to that line, so the dot products tie. Now subtract half the squared key length multiplied by a number called the gate. A positive gate favors the middle. A negative gate rewards the extremes.</p>
