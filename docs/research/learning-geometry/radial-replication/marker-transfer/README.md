@@ -14,6 +14,20 @@
 
 We tested whether the marker would help more after mixing. All six adjusted interaction intervals lay below zero, opposite to that hypothesis. The marker's smaller incremental benefit after mixing is consistent with partial redundancy. The comparison cannot specify which representation the decoder uses.
 
+## Can it beat a simple count model?
+
+**A two-token Witten–Bell model beat both marked mixed decoders on XSum and C4.** On arXiv the intervals included zero. This post hoc comparison used the same windows and vocabulary after the main results were open. It was outside the 57-test family.
+
+| Source | Count perplexity | Dot / radial perplexity | Dot saving in nats [interval] | Radial saving in nats [interval] |
+|---|---:|---:|---:|---:|
+| XSum | 122.29 | 157.58 / 154.12 | −0.254 [−0.275, −0.233] | −0.231 [−0.254, −0.211] |
+| arXiv | 149.36 | 150.23 / 150.75 | −0.006 [−0.035, 0.027] | −0.009 [−0.038, 0.027] |
+| C4 | 218.20 | 243.25 / 240.70 | −0.109 [−0.129, −0.089] | −0.098 [−0.119, −0.079] |
+
+A negative saving means the decoder had higher loss. With N training occurrences of a context, T distinct continuations and c observed occurrences of a particular next token, its probability is $(c+Tq)/(N+T)$ with lower-order probability q. Unseen contexts use q directly. We used the previous two tokens when available, backing off to one and then a half-count-smoothed unigram. Each transition in the training windows counted once. Windows never crossed boundaries. This compares data and target coverage. Compute and storage were not matched.
+
+The intervals are descriptive, conditional on that table, with paired draws of starts and article blocks adjusted separately over six comparisons. [Reference design](COUNTS.md) · [Results](counts.csv) · [Estimator and direct row checks](counts.py).
+
 ## Scope and safeguards
 
 These are small two-block language models trained on news and medical text with a fixed tokenizer and a short budget. A rule based on letter runs gives both architectures access to a particular local feature. At marked positions we add the preceding embedding with channels rolled by 38, then divide by √2. The optional marker adds a vector after block one. We held the target count and training schedule fixed. We did not establish equal runtime, a gain over a tuned local convolution, another tokenizer or performance at scale.

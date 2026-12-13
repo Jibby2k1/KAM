@@ -45,7 +45,7 @@ On 2,048 additional arXiv articles, a learned marker for the existing two-piece 
 
 ### Fresh marker transfer
 
-On 1,536 new windows per source from XSum, arXiv and C4, prefix-based two-token mixing plus a marker lowered perplexity 20.5–24.8% versus plain embeddings and 14.4–19.1% versus plain embeddings with the same marker. Both dot and radial passed on every source. The marker alone helped plain inputs more than mixed inputs. Radial beat dot in 3/9 direct tests. Nine paired starts, 9.83 million training targets per fit, 230,400 test targets per source. This is an input-representation gain at a fixed small training budget. [Source results, inverse bound and audits](learning-geometry/radial-replication/marker-transfer/README.md)
+On 1,536 new windows per source from XSum, arXiv and C4, prefix-based two-token mixing plus a marker lowered perplexity 20.5–24.8% versus plain embeddings and 14.4–19.1% versus plain embeddings with the same marker. Both dot and radial passed on every source. The marker alone helped plain inputs more than mixed inputs. Radial beat dot in 3/9 direct tests. Nine paired starts, 9.83 million training targets per fit, 230,400 test targets per source. This is an input-representation gain at a fixed small training budget. In a separate post hoc comparison, two-token Witten–Bell counts beat both marked mixed decoders on XSum and C4. The arXiv gap was unresolved. [Source results, inverse bound and audits](learning-geometry/radial-replication/marker-transfer/README.md)
 
 ### The marker gradient
 
