@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Did the decaying schedule help on held-out books and abstracts?
+
+Yes against ordinary training and a reversed schedule. The four external comparisons with a constant increase were unresolved. The schedule leaves Adam’s memory untouched and uses only the training step. The table compares ordinary with scheduled perplexity after 31 updates. Each panel has 256 works and 150 targets per work, with six starts, four orders and three intervention times.
+
+|Panel|Dot|Radial|Evaluation status|
+|---|---:|---:|---|
+|Software manuals|814.47 → 818.50|813.42 → 818.63|Opened, loss unresolved|
+|Project descriptions|366.20 → 336.06|365.15 → 335.42|Opened, lower loss|
+|Books|986.18 → 973.93|985.05 → 975.73|Held works, lower loss|
+|Journal abstracts|395.06 → 367.94|393.47 → 366.85|Held works, lower loss|
+
+The external panels reuse the same training trajectories. All 84 exploratory architecture comparisons and interactions were unresolved. [Absolute scores, uncertainty and journal sensitivity](learning-geometry/schedule-transfer/)
+
 ### Why did the optimizer change help projects and hurt manuals?
 
 With the same edited starting weights and Adam history, we varied only the rule for choosing later step lengths. Using the native lengths instead of matching ordinary training saved 110.69 and 110.53 millinats per token on project descriptions, but cost 27.00 and 28.63 on software manuals, in dot and radial order. The direct source interaction passed for both scorers on these previously examined works. [Paired comparisons](learning-geometry/adam-schedule/source.md) · [Step-length derivation](learning-geometry/adam-schedule/) · [Length transplant](learning-geometry/adam-schedule/transplant.md)

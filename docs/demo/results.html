@@ -146,6 +146,12 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="schedule-transfer">
+      <h2>Does it matter when the model takes its biggest steps?</h2>
+      <p>We gave the model the same list of 31 step multipliers in two orders. Starting large and tapering off beat doing the reverse on all four panels. On new books and research abstracts, it also beat ordinary training. A constant increase remained competitive.</p>
+      <figure><img src="schedule-transfer.png" style="width:100%" alt="The decaying schedule beat the reverse on all four sources. Its advantage against constant scaling was unresolved on books and abstracts."><figcaption>Dots show loss saved per token. Each column has a different scale. Dot and radial attention showed similar timing effects within the precision of this test.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/schedule-transfer">Compare all four schedules</a> · <a href="adam-steps.html">Explore Adam’s memory</a></p>
+    </section>
     <section id="rank-cost">
       <h2>Who gets the probability when the right answer moves up?</h2>
       <p>Imagine the correct piece moves from third place to second. Its probability can still fall from 23% to 22% if the first piece pulls far enough ahead. You can even hold rank and probability fixed while moving mass between the leader and the rest of the vocabulary.</p>
