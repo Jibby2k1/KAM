@@ -1,0 +1,3 @@
+# Fixed marker geometry
+
+Descriptive analysis written before viewing held losses. Compute the exact condition of reconstructing the current embedding under the prefix mixing rule given the marker sequence, with known position embeddings subtracted. Positions are grouped by the number of consecutive active bits ending at that position. Report count, median, 95th, 99th and maximum run length and maximum amplification on all inputs. Verify recurrence by numerical reconstruction, dense singular values and worst-case witness. Do not infer model use or condition on held scores. Do not alter the decision family.

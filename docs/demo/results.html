@@ -17,6 +17,7 @@
   <script src="sensitivity-scale.js" defer></script>
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
+  <script src="inverse.js" defer></script>
   <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
@@ -365,6 +366,30 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="marker-transfer">
+      <h2>Where did the biggest gain come from?</h2>
+      <p>Imagine the model has just seen two pieces of a word. Normally it receives the embedding of the latest piece and has to retrieve the earlier one. We tried giving it both at once. When a spelling rule fires, we rotate the previous embedding’s channels, add it to the current embedding and divide by √2. We can also tell the model when the rule fired with a single bit.</p>
+      <p><strong>Mixing plus the bit cut perplexity by 20.5–24.8% versus plain inputs.</strong> Mixing alone accounted for most of the gain. Even when both models got the bit, mixing cut perplexity by 14.4–19.1%. The bit also helped plain inputs, which means it does more than flag a change we made.</p>
+      <figure><a href="marker-transfer.png"><img loading="lazy" src="marker-transfer.png" alt="The middle row shows the consistent advantage of mixed inputs on each source. The bottom row has much smaller and less consistent attention effects."></a>
+        <figcaption>Each source supplied 1,536 fresh windows. Points to the right favor the first model. Both attention types benefited from the input change. Direct radial wins varied by source. These small models saw 9.83 million training targets each.</figcaption>
+      </figure>
+      <div class="lab">
+        <h3>Undo a sequence of mixtures</h3>
+        <p>Follow one coordinate as it moves through the channel permutation. At a marked position the model adds the current value to the previous value and divides by √2. To reverse that operation, multiply by √2 and subtract the previous recovered value. An unmarked position starts a new path.</p>
+        <label for="mix-src">Article source</label>
+        <select id="mix-src"><option value="xsum">XSum</option><option value="arxiv">arXiv</option><option value="c4">C4</option></select>
+        <div class="control"><label for="mix-n">Consecutive mixtures</label><output id="mix-count" for="mix-n">4</output>
+        <input type="range" min="0" max="32" value="4" id="mix-n"></div>
+        <svg id="mix-chart" viewBox="0 0 620 310" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="Alternating small errors in mixed inputs accumulate during reconstruction. Green is positive and orange is negative."></svg>
+        <p id="mix-summary" aria-live="polite"></p>
+        <details><summary>Why do alternating signs matter?</summary>
+          <p>Each subtraction flips the previous error. If the next error also changes sign, the two contributions reinforce each other. After two mixes the final error is e₀ − √2 e₁ + √2 e₂. For a fixed total squared input error of one, the largest magnitude is √(1 + 2 + 2) = √5. Each additional mix adds another two inside the square root.</p>
+        </details>
+        <p>The bars use separate scales. This is the worst case for the arithmetic before the first block when the markers are known. The actual decoder receives the extra bit after block one. We have not shown that it performs this inversion.</p>
+      </div>
+      <p>At least 99% of positions in each new panel had at most four consecutive mixtures, giving a worst-case amplification of at most three. The longest C4 run reached 32. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/marker-transfer">Read the proof, comparisons and limits</a>.</p>
     </section>
 
     <section id="marker-gradient">

@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Fresh marker transfer
+
+On 1,536 new windows per source from XSum, arXiv and C4, prefix-based two-token mixing plus a marker lowered perplexity 20.5–24.8% versus plain embeddings and 14.4–19.1% versus plain embeddings with the same marker. Both dot and radial passed on every source. The marker alone helped plain inputs more than mixed inputs. Radial beat dot in 3/9 direct tests. Nine paired starts, 9.83 million training targets per fit, 230,400 test targets per source. This is an input-representation gain at a fixed small training budget. [Source results, inverse bound and audits](learning-geometry/radial-replication/marker-transfer/README.md)
+
 ### The marker gradient
 
 With the prefix marker exact throughout, adding supervision after update 256 increased XSum loss by 2.81–3.94 millinats per target in 4/4 matched dot and radial comparisons. On arXiv 0/4 passed. No early comparison passed across either source, although early-only supervision reduced the final marker vector length by 47–56% across the 18 paired starts. An equal-norm rotated control retained about 98% marker accuracy. No shared supervision penalty or radial advantage was established. Same previously scored 2,048 articles per source and 9.83 million training exposures per fit.
