@@ -18,6 +18,7 @@
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
   <script src="inverse.js" defer></script>
+  <script src="article.js" defer></script>
   <script src="tilt.js" defer></script>
   <script src="blend.js" defer></script>
   <script src="radius.js" defer></script>
@@ -368,6 +369,38 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="article-weight">
+      <h2>Can the first words of an article teach us how to predict the rest?</h2>
+      <p>We tried eleven ways to split the vote between a count table and a decoder, from 0% to 100% decoder in steps of ten. Each starts equally likely. When the next word arrives, multiply each candidate’s weight by the probability it gave that word. Divide by the sum to get the new weights.</p>
+      <div class="lab">
+        <h3>Watch the vote move</h3>
+        <p>In this toy example, each observed token gets a probability of 60% from one predictor and 20% from the other. Choose how many of the first ten tokens favored the decoder. The bars show how much weight each candidate gets for token eleven.</p>
+        <div class="control"><label for="article-hits">Tokens favoring the decoder</label><output id="article-number" for="article-hits">7 of 10</output>
+        <input id="article-hits" type="range" min="0" max="10" value="7"></div>
+        <svg viewBox="0 0 550 212" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="Posterior probabilities of eleven possible decoder shares after ten observations">
+          <g fill="#183c50" font-size="14"><text x="14" y="21">Probability of each candidate</text>
+          <text x="15" y="201">0%</text><text x="259" y="201">50%</text><text x="496" y="201">100%</text></g>
+          <line x1="13" x2="537" y1="175" y2="175" stroke="#718391"/>
+          <rect id="article-bar-0" x="14" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-1" x="63" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-2" x="112" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-3" x="161" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-4" x="210" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-5" x="259" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-6" x="308" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-7" x="357" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-8" x="406" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-9" x="455" width="32" y="175" height="0" fill="#007969"/>
+          <rect id="article-bar-10" x="504" width="32" y="175" height="0" fill="#007969"/>
+        </svg>
+        <p>Decoder share for the next token <strong id="article-share"></strong>. A candidate can lose ground without disappearing from the vote.</p>
+      </div>
+      <p>Earlier tokens carried information about how to combine the two predictors. Using the article’s own history beat borrowing a different article’s history in all 20 comparisons. Against a fixed 50/50 blend, the adaptive rule won four, lost twelve and was inconclusive in four. No decoder passed the full selection rule. These five previously scored sources support article-specific adaptation as a mechanism. They do not establish a general improvement in perplexity.</p>
+      <figure><a href="article-weight.png"><img loading="lazy" src="article-weight.png" alt="Decoder shares and cumulative log-loss savings across 150 target positions for full and local attention."></a>
+      <figcaption>These are measured curves. Values above zero in the lower row mean the article has been easier to predict so far than with an equal blend. Every article starts over.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/article-weight">Explore the scores, control experiment and formal proof</a>.</p>
     </section>
 
     <section id="count-cross">

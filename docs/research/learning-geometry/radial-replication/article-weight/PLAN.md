@@ -1,0 +1,11 @@
+# Can an article teach the decoder how to mix?
+
+The previous model barely shifted its average weight between sources with opposite marginal utility. Use the same five opened panels for mechanism work. Retain the stronger table. Freeze the full and localized decoder replays and all development weights. Restrict adaptation to already observed tokens in the current article. Start with uniform probability over eleven neural shares 0, .1, …, 1. At each token predict with the posterior average share, then update each expert's mass by its probability for that observed token. Reset after 150 targets. Freeze the implementation before real scores. Use stable log arithmetic.
+
+## Diagnostic
+
+Compare against half, stronger-table development weight, original development weight with stronger counts, and a sham posterior from an unrelated article's same-length prefix (one-step cyclic shift of rows within the same 32-article block). The sham is diagnostic and not deployable. It preserves source, position and marginal shares. Score the same five panels in wire, reviews, xsum, arxiv, c4 order with both decoders, both attention variants and nine paired fits. Use a family of 80 comparisons with paired multinomial crossed percentile intervals, 100000 draws seed 48603 over nine starts then article blocks. Require adjusted two-sided 95% Bonferroni lower saving above zero plus eight favorable starts. Require all four contrasts on every source for a given decoder to nominate that approach for fresh evaluation. Do not count success on already seen articles as generalization. Report signed failures.
+
+## Interpretation
+
+Include best constant grid weight per article as an unattainable oracle. The cumulative Bayesian loss is at most ln(11) above this oracle, or about .016 nats per target. That gap can dominate the attainable saving. Separate the oracle opportunity from the cost of learning the weight and show trajectories through positions 1, 16, 32, 64, 128 and 150. Compute the exact evidence identity for each row. Verify invariance to future edits, uniform start, per-token normalization and no cross-article carry. A mere reordering of the same prefix is an invalid sham because the product update commutes.
