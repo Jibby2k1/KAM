@@ -146,6 +146,11 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="step-length">
+      <h2>Can identical models learn differently tomorrow?</h2>
+      <p>We copied the same weights into two models and changed only what their optimizers remembered. After 31 updates, keeping the edited memory saved about 46 millinats per token when Adam chose its step lengths. It cost about 29 when we matched later lengths to ordinary training. Both scorers showed the reversal on the same development windows.</p>
+      <p><a href="adam-steps.html">Follow both paths one update at a time</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/step-length/proof">Why the starting slope remains unknown</a></p>
+    </section>
     <section id="inverse-limits">
       <h2>How far can a count model move a neural prediction?</h2>
       <p>Imagine a word that the count model predicts with certainty. When the two training weights are each one half, the largest probability shift under the inverse correction occurs when the neural model starts at one third. The correction moves it to four ninths. Even a perfectly concentrated partner can move at most one ninth of the probability mass.</p>

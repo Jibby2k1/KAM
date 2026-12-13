@@ -5,6 +5,22 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When does keeping Adam’s edited history help?
+
+At one update we shrank the stored average of squared gradients to 1.96% of its prior value. We matched that update’s adaptive length to ordinary training. Starting with the same edited weights, one copy kept the edited history and another recovered ordinary history. Positive numbers show the loss saved by keeping the edit after 31 further updates, in millinats per piece.
+
+|Later step lengths|Dot|Radial|
+|---|---:|---:|
+|Free|45.71 [33.40, 54.64]|45.76 [36.56, 56.01]|
+|Matched to ordinary|−29.64 [−34.43, −25.85]|−28.63 [−34.30, −23.13]|
+|Difference in effects|75.35 [63.67, 84.64]|74.40 [64.66, 83.81]|
+
+The 36-comparison adjustment covers six starts crossed with four batch orders. Each fit averages 32 previously examined Reuters and BillSum windows, eight prefix lengths and edits at updates 33, 65 and 97. The result identifies sensitivity to the step-length rule. A checked quadratic counterexample shows why the measured gains alone cannot rank the initial downhill slopes. [Explore the trajectories](../demo/adam-steps.html) · [Results and adjusted intervals](learning-geometry/step-length/) · [Lean proof](learning-geometry/step-length/proof/)
+
+### Does the adapter result survive recalibration?
+
+With separate development temperatures, removing the average vocabulary shift saved 3.09 and 3.15 millinats per target on RFC and 2.25 and 2.31 on CORDIS, in dot and radial order. Both length-matched controls preserved the loss advantage over the original adapter. In the broader test 62 of 80 comparisons resolved positively and 18 were unresolved. All eight comparisons against whole-backbone training were unresolved. The opened panels and denominators match the component study below. [Calibration controls and figure](learning-geometry/step-length/centering.md)
+
 ### Which part of the adapter improved prediction?
 
 Removing the development-average vocabulary bias improved the rank-eight adapter in all four comparisons at a common temperature. Savings in millinats per target were 4.07 for dot and 4.08 for radial on RFC, and 2.91 and 2.95 on CORDIS. Each previously examined panel contained 1,024 works with 150 targets each. Six initializations crossed with four data orders. The full adapter’s gain over bypass remained unresolved on CORDIS, so the joint test failed. [Component plot, controls and adjusted intervals](learning-geometry/radial-replication/inverse-limits/components.md)
