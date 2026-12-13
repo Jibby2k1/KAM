@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Can ordinary training undo a bad start?
+
+On 1,024 RFC abstracts, weighting after update 32 raised standalone perplexity from 156.54 to 538.57 for dot and 542.77 for radial. Weighting the first 32 updates alone gave 158.98 and 158.41. The two periods compounded each other’s cost. Full recovery remains unresolved. [Schedule comparison](learning-geometry/radial-replication/training-switch/RESULTS.md)
+
 ### Which heads will matter at the end of training?
 
 Across 1,024 PNNL reports and 1,024 CORDIS projects the planned update-32 test failed. At update 128 both scorers identified a second-layer head whose later loss rose more than its neighbors’ when we removed access to older tokens. On CORDIS, matching the size of value exchanges reduced the gap between extreme heads from 75.68 to −3.20 millinats for dot and 82.12 to 1.54 for radial. [Head geometry and transfer](learning-geometry/radial-replication/head-orders/README.md)

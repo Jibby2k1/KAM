@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="training-switch">
+      <h2>Can ordinary training undo a bad start?</h2>
+      <p>On 1,024 RFC abstracts, weighting after update 32 raised standalone perplexity from 156.54 to 538.57 for dot and 542.77 for radial. Weighting the first 32 updates alone gave 158.98 and 158.41. The two periods compounded each other’s cost. Full recovery remains unresolved.</p>
+      <figure><img src="training-switch.png" loading="lazy" style="width:100%" alt="The late training rule separates the four loss curves into two groups in both architectures."><figcaption>Direct weighting reduces the gradient when a count table gives the target a higher probability than the network does. Each curve follows the same model through the switch. Lower is better.</figcaption></figure>
+      <p>Compare the green and red curves. Both use the same first 32 updates. Changing what happens next explains most of their final separation. The early training rule still matters if the network continues downweighting its mistakes.</p>
+      <p><a href="#training-reference">Keeping half the ordinary signal</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/training-switch/RESULTS.md">All schedules, intervals and checks</a></p>
+    </section>
     <section id="head-orders">
       <h2>Which heads will matter at the end of training?</h2>
       <p>Across 1,024 PNNL reports and 1,024 CORDIS projects the planned update-32 test failed. At update 128 both scorers identified a second-layer head whose later loss rose more than its neighbors’ when we removed access to older tokens. On CORDIS, matching the size of value exchanges reduced the gap between extreme heads from 75.68 to −3.20 millinats for dot and 82.12 to 1.54 for radial.</p>

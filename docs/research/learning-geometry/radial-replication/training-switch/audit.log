@@ -1,0 +1,27 @@
+Synthetic tests passed for all 60 directions, paired Cartesian sampling, interpolation, common starts, zero bounds and interactions.
+Verified 96 switched fits through step 32 against pinned DD and OO controls, distinct suffixes and per-report mixture checks. 24 jobs 7359 L4 seconds
+Checked 18 scores, 432 cells, 60 paired estimates, 1,440 contrasts, 600 margins and all signs.
+50,000 component-first draws, 120 adjusted endpoints. Maximum error 5.509481759702339e-15
+Verified 20 joint decisions, 20 accuracy decisions and six claim bundles.
+dot-neural-DO-OO NLL 0.015467 [0.002531, 0.031531] logrank 0.010345 [-0.000465, 0.022360] unresolved unresolved
+dot-neural-DD-OD NLL 0.151399 [0.124684, 0.176295] logrank 0.150141 [0.121216, 0.177979] positive positive
+dot-neural-OD-OO NLL 1.235573 [1.196202, 1.273703] logrank 1.088570 [1.056566, 1.117881] positive positive
+dot-neural-DD-DO NLL 1.371505 [1.327967, 1.414445] logrank 1.228366 [1.195930, 1.260542] positive positive
+dot-neural-interaction NLL 0.135932 [0.109413, 0.163572] logrank 0.139796 [0.115166, 0.165209] positive positive
+dot-mix-DO-OO NLL 0.003402 [-0.003606, 0.011212] logrank 0.001333 [-0.003744, 0.006517] unresolved unresolved
+dot-mix-DD-OD NLL 0.022769 [0.014712, 0.032934] logrank 0.011211 [0.004875, 0.018250] positive unresolved
+dot-mix-OD-OO NLL 0.081480 [0.072599, 0.091902] logrank 0.049492 [0.042583, 0.056884] positive positive
+dot-mix-DD-DO NLL 0.100847 [0.088131, 0.111698] logrank 0.059370 [0.051047, 0.067402] positive positive
+dot-mix-interaction NLL 0.019367 [0.009730, 0.028841] logrank 0.009879 [0.002111, 0.017967] positive unresolved
+radial-neural-DO-OO NLL 0.011823 [-0.001293, 0.025021] logrank 0.008385 [-0.003027, 0.020181] unresolved unresolved
+radial-neural-DD-OD NLL 0.151700 [0.122433, 0.183892] logrank 0.146936 [0.121894, 0.183542] positive positive
+radial-neural-OD-OO NLL 1.243338 [1.199808, 1.285921] logrank 1.098380 [1.062634, 1.131526] positive positive
+radial-neural-DD-DO NLL 1.383216 [1.339509, 1.427293] logrank 1.236931 [1.202985, 1.271347] positive positive
+radial-neural-interaction NLL 0.139877 [0.110905, 0.173717] logrank 0.138550 [0.108209, 0.173020] positive positive
+radial-mix-DO-OO NLL 0.002202 [-0.005035, 0.010313] logrank 0.000801 [-0.005096, 0.007533] unresolved unresolved
+radial-mix-DD-OD NLL 0.021682 [0.013580, 0.029763] logrank 0.009864 [0.002085, 0.017272] positive unresolved
+radial-mix-OD-OO NLL 0.085106 [0.074596, 0.097825] logrank 0.051463 [0.043251, 0.061047] positive positive
+radial-mix-DD-DO NLL 0.104586 [0.095785, 0.113584] logrank 0.060526 [0.054895, 0.066901] positive positive
+radial-mix-interaction NLL 0.019480 [0.009287, 0.029536] logrank 0.009063 [0.001049, 0.019025] positive unresolved
+Both neural {'early_harm': False, 'late_harm': True, 'superadditive': True, 'subadditive': False}
+Both blend {'early_harm': False, 'late_harm': True, 'superadditive': True, 'subadditive': False}
