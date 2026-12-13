@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning with a partner · KAM</title>
+<style>
+*{box-sizing:border-box}body{max-width:970px;margin:auto;background:#f6f6f0;color:#112d40;font:17px/1.55 system-ui;padding:3vw}a{color:#126457}h1{font:clamp(2rem,5vw,3.6rem)/1.04 Georgia;margin:.5em 0}h2{font:1.6rem Georgia}p{max-width:78ch}main{display:flex;gap:20px;flex-wrap:wrap}label{flex:1 1 250px}input{width:100%;accent-color:#116b60}output{font-weight:bold}section{padding:1em;background:white;border:1px solid #dbe4de;border-radius:12px;margin:1em 0}svg{width:100%;display:block}aside{font-size:.95em}strong{color:#007467}b{color:#aa4920}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.4em;border-bottom:1px solid #e5e7df}th:first-child{text-align:left}small{font-size:.84em}
+</style>
+<a href="results.html#count-context">← KAM results</a>
+<h1>When is it optimal to disagree with the truth?</h1>
+<p>Imagine a next word with two possible outcomes. Half the training score rewards the network on its own. The other half rewards a prediction averaged equally with a count model. When the partner underestimates the first outcome, the network can compensate by overestimating it.</p>
+<section>
+<main><label>True chance of the first word <output id="qv"></output><input id="q" type="range" min="5" max="95" value="75"></label>
+<label>Partner’s prediction <output id="cv"></output><input id="c" type="range" min="5" max="95" value="20"></label></main>
+<p><strong>Green</strong> shows the cost of predicting alone. <b>Orange</b> shows the average training cost. The dots mark their minima.</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Expected loss above the irreducible uncertainty versus the network probability" id="chart"></svg>
+<aside id="explain" aria-live="polite"></aside>
+</section>
+<h2>What changes if we undo the compensation?</h2>
+<table><thead><tr><th>Prediction</th><th>First word</th><th>Loss (nats)</th></tr></thead><tbody id="values"></tbody></table>
+<p id="cost"></p>
+<h2>Where does the correction come from?</h2>
+<p>For each word, write the network probability as <em>p</em> and the partner probability as <em>c</em>. At an interior optimum, the derivative of the average cost with respect to each probability has the same value because probabilities sum to one. That derivative is proportional to the true probability times <code>−(1/p + 1/(p+c))</code>. Solving for the true probabilities gives a recipe.</p>
+<p>Compute <code>p(p+c)/(2p+c)</code> for each word and divide by the sum. This recovers the truth at an exact optimum with fixed counts. For a trained network it gives the distribution for which the prediction would have been optimal. It still needs the partner.</p>
+<small>Constructed example with two outcomes. No checkpoint scores enter this illustration.</small>
+<script>
+const $=id=>document.getElementById(id),pct=x=>(x*100).toFixed(1)+'%'
+function solve(q,c){
+ const raw=(p,b)=>p*(p+b)/(2*p+b)
+ const decode=p=>raw(p,c)/(raw(p,c)+raw(1-p,1-c))
+ const loss=p=>-q*Math.log(p)-(1-q)*Math.log1p(-p)
+ const joint=p=>(loss(p)+loss((p+c)/2))/2
+ let a=0,b=1
+ for(let j=0;j<60;j++){const m=(a+b)/2;if(decode(m)<q)a=m;else b=m}
+ const p=(a+b)/2,d=decode(p)
+ return {loss,joint,p,d}
+}
+function draw(){
+ const q=+$('q').value/100,c=+$('c').value/100,{loss,joint,p,d}=solve(q,c)
+ $('qv').textContent=pct(q);$('cv').textContent=pct(c)
+ const x=t=>64+585*t,y=v=>244-205*v,base=loss(q)
+ let s='<defs><clipPath id="box"><rect x="64" y="34" width="585" height="217"/></clipPath></defs><g fill="#112d40" font-size="16"><text x="64" y="20">Excess loss (nats)</text>'
+ for(let j=0;j<=4;j++){
+ const t=j/4;s+='<path stroke="#d8dfde" d="M64 '+y(t)+' H649"/><text x="53" text-anchor="end" y="'+(y(t)+5)+'">'+t+'</text><text text-anchor="middle" x="'+x(t)+'" y="266">'+(100*t)+'%</text>'
+ }
+ s+='<text x="353" text-anchor="middle" y="294">Network probability</text></g>'
+ for(const [f,t,col] of [[loss,q,'#007467'],[joint,p,'#aa4920']]){
+ let path=''
+ for(let j=1;j<1000;j++)path+=(j===1?'M':'L')+x(j/1000)+' '+y(f(j/1000)-base)
+ s+='<path clip-path="url(#box)" stroke="'+col+'" stroke-width="3" fill="none" d="'+path+'"/><circle fill="'+col+'" cx="'+x(t)+'" cy="'+y(f(t)-base)+'" r="6"/>'
+ }
+ $('chart').innerHTML=s
+ $('explain').textContent='The best network prediction for the combined objective is '+pct(p)+'. '+(c===q?'Both optima coincide.':(p>q?'It overshoots':'It undershoots')+' the true chance by '+(100*Math.abs(p-q)).toFixed(1)+' percentage points.')
+ $('values').innerHTML=[['Network',p],['Corrected',d],['Network + partner',(p+c)/2],['Corrected + partner',(d+c)/2]].map(([k,t])=>'<tr><th>'+k+'</th><td>'+pct(t)+'</td><td>'+loss(t).toFixed(5)+'</td></tr>').join('')
+ $('cost').textContent=q===c?'Both predictions agree with the truth.':('Correcting the network saves '+(loss(p)-loss(d)).toFixed(5)+' nats alone. Averaging the corrected prediction with the partner costs '+(loss((d+c)/2)-loss((p+c)/2)).toFixed(5)+' extra nats compared with the original blend.')
+}
+$('q').oninput=$('c').oninput=draw;draw()
+</script></html>

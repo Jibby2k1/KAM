@@ -155,6 +155,12 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="partner">
+      <h2>Can the network’s bias tell us what it learned?</h2>
+      <p>Imagine the first of two words occurs 72.7% of the time and the count model gives it only 20%. If training rewards the network and the blend equally, the ideal network gives that word 80%. It compensates for its partner.</p>
+      <p>At the exact optimum, the original probabilities can be recovered from the two predictors. We verified this for finite vocabularies, including zero probabilities. Applying the correction still needs the count distribution. The proof leaves open how closely a trained network follows the ideal rule.</p>
+      <p><a href="partner.html">Change the partner’s prediction</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/partner/README.md">Derive the correction and check the Lean proof</a></p>
+    </section>
     <section id="count-context">
       <h2>What does a network learn when it has a partner?</h2>
       <p>A count model looks up which tokens typically followed the last two tokens in training. Give the network more responsibility where that partner struggles. Does it matter whether the training score belongs to this exact context?</p>
