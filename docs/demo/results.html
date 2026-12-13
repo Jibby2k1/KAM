@@ -7,6 +7,7 @@
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
   <script src="attention-swap.js" defer></script>
+  <script src="repetition.js" defer></script>
   <script src="probability.js" defer></script>
   <script src="byte-odds.js" defer></script>
   <script src="spacing.js" defer></script>
@@ -147,6 +148,30 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="repetition-identity">
+      <h2>Could a model look like it learned from repetition while ignoring the second lesson?</h2>
+      <p>Give a model two lessons, A and B. Compare AA with BA on questions from A. Then compare BB with AB on questions from B. In both comparisons the last lesson stays fixed.</p>
+      <p>In this constructed example, the model on the left of the slider remembers only lesson one. At the right it improves on <em>both</em> sets of questions whenever the lessons match. Move between the two and watch which losses change. Lower is better.</p>
+      <label for="repeat-weight">First lesson only ↔ matching lessons</label>
+      <input type="range" id="repeat-weight" min="0" max="100" value="0" step="1" style="width:100%">
+      <table aria-label="Illustrative losses on lessons A and B" style="width:100%;font-variant-numeric:tabular-nums">
+        <thead><tr><th>Lessons</th><th>Loss on A</th><th>Loss on B</th></tr></thead>
+        <tbody id="repeat-grid">
+          <tr><th>AA</th><td>1.00</td><td>2.00</td></tr>
+          <tr><th>AB</th><td>1.00</td><td>2.00</td></tr>
+          <tr><th>BA</th><td>2.00</td><td>1.00</td></tr>
+          <tr><th>BB</th><td>2.00</td><td>1.00</td></tr>
+        </tbody>
+      </table>
+      <p><output id="repeat-result" for="repeat-weight" aria-live="polite">Final lesson advantage 1.00 · Other lesson advantage −1.00</output></p>
+      <div style="display:flex;height:1.1rem;background:#b74a23;border-radius:4px;overflow:hidden" aria-hidden="true"><div id="repeat-first" style="width:100%;background:#076981"></div></div>
+      <p><output id="repeat-parts" for="repeat-weight">Blue · first lesson 1.00. Orange · interaction 0.00.</output></p>
+      <details><summary>Why does the apparent advantage stay at one?</summary>
+        <p>BA always costs 2 on A and AA always costs 1. The other comparison on B also saves 1. These four numbers never change. To separate the explanations, score BA and AA on B, then AB and BB on A. Call this second average difference C. The first-lesson contribution is (1 − C)/2 and the interaction is (1 + C)/2.</p>
+        <p>These identities concern loss tables. They cannot establish verbatim memorization. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/repetition-identity">Follow the worked examples and 20 Lean proofs</a>.</p>
+      </details>
+    </section>
+
     <section id="penalty-geometry">
       <h2>Why can’t a single temperature imitate the key penalty?</h2>
       <p>Imagine two questions. Each needs a different adjustment to match the effect of changing the penalty. The first needs −1, the second −3. With equal weights, the best compromise is −2. Both questions still have an error. The left plot shows the cost of that compromise.</p>

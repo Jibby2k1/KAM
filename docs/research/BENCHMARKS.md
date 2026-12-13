@@ -5,6 +5,10 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What does a repetition advantage establish?
+
+Two loss tables can yield the same apparent benefit even when one learner ignores its second training block. Scoring the other panel separates a retained first-block advantage from a first-by-second interaction. This is a mathematical example. [Try the slider](../demo/results.html#repetition-identity) · [Read the derivation and Lean proofs](learning-geometry/repetition-identity/README.md)
+
 ### How much can temperature reproduce?
 
 For the learned penalty heads, the best single temperature adjustment left **98.3%** of local squared penalty sensitivity from the dot start and **81.0%** from the radial start at step 512. This post hoc measurement on training prefixes describes two directions in score space. Prediction quality still failed to beat the fixed rules. [Derivation, figure and 18 checked Lean statements](learning-geometry/penalty-geometry/README.md)
