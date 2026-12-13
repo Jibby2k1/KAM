@@ -1,9 +1,20 @@
 # KAM benchmark scorecard
 
-Updated December 12, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Does shrinking Adam’s stored moments improve prediction?
+
+On 1,024 previously examined RFCs, the intervention after update 32 improved calibrated loss and log rank for both scorers at 128 and 512 updates. At 4,096 updates the evidence was inconclusive. The table shows ordinary → rescaled perplexity across six starts and four orders. [All scores and adjusted intervals](learning-geometry/radial-replication/moment-scale/RESULTS.md)
+
+| Scorer | 128 | 512 | 4,096 |
+|---|---:|---:|---:|
+| Dot | 373.96 → 358.04 | 193.50 → 191.86 | 158.40 → 157.96 |
+| Radial | 375.24 → 359.58 | 193.75 → 192.13 | 158.03 → 157.68 |
+
+On 1,024 previously analyzed PNNL reports, later shuffles had less influence after 384 common updates. Earlier shuffles left increasingly different head contributions while the change in prediction sensitivity remained uncertain. [Paired interaction](learning-geometry/radial-replication/order-persistence/RESULTS.md) · [Why sorting guarantees some alignment](learning-geometry/radial-replication/head-wedge/README.md)
 
 ### Equal-entropy lookup training
 

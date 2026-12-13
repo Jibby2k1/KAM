@@ -155,6 +155,18 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="moment-scale">
+      <h2>What if Adam pays less attention to its first gradients?</h2>
+      <p>After 32 updates, multiply Adam’s average gradient by 0.14 and its average squared gradient by 0.14². Before the next gradient arrives, the same factor roughly cancels above and below the fraction in Adam’s update. Once it arrives, the new gradient has more influence.</p>
+      <figure><img src="moments.png" loading="lazy" style="width:100%" alt="Both models gain about 43 millinats per token at update 128. The final intervals include zero."><figcaption>On 1,024 previously studied RFCs, perplexity fell from 374 to 358 for dot and from 375 to 360 for radial at update 128. At 4,096 updates, neither gain was conclusive. Bars adjust for 108 comparisons.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/moment-scale/RESULTS.md">Inspect the controls and full scores</a></p>
+    </section>
+    <section id="order-persistence">
+      <h2>Can heads change while predictions stay about as sensitive?</h2>
+      <p>Train twice on the same examples in different orders. Then show both models identical batches. Track how much they differ in prediction loss and in the cost of restricting each head’s access to earlier tokens.</p>
+      <figure><img src="persistence.png" loading="lazy" style="width:100%" alt="Early shuffles leave growing head differences. Later shuffles fade on both measures."><figcaption>On the same 1,024 PNNL reports, the early shuffle left increasingly different head contributions. The change in ordinary loss sensitivity was uncertain. For later shuffles, both discrepancies shrank.</figcaption></figure>
+      <p>Sorting three head penalties puts their centered profiles inside a 60° wedge. This guarantees a correlation of at least 0.5 whenever both have nonzero spread. Even unrelated triples can look aligned after sorting. <a href="head-geometry.html">Explore the geometry</a> or <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/head-wedge/README.md">inspect the Lean proof</a>.</p>
+    </section>
     <section id="order-age">
       <h2>Do the same examples leave a stronger trace early?</h2>
       <p>Shuffle 128 intact batches two ways. Show them to a model at initialization or after 512 updates. Then train both pairs on the same 384 batches. Every update uses the same learning rate.</p>
