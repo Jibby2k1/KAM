@@ -137,6 +137,14 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="head-order">
+      <h2>When does the order of examples matter?</h2>
+      <p>Reordering the first 128 batches changed relative layer-two head roles more than reordering the next 896, even after a shared second pass. Both scorers passed the remote-attention and loss tests. Early attention changes did not reliably predict later suppression costs for radial scoring.</p>
+      <p>Imagine four copies of the same model. Shuffle the first eighth of a training pass in two ways and the rest in two ways. All copies then train on the same second pass. We can see where they end up by tracking how much each head looks beyond the latest three positions and how much prediction suffers when we take that access away.</p>
+      <figure><img src="head-order.png" loading="lazy" style="width:100%" alt="Four schedules per start often end near two points. Green segments for early changes usually extend farther than orange ones for late changes."><figcaption>Each column shows one starting condition. All three relative head differences fit in a plane. The mean effect stayed positive after dropping any one start, although a single start contributed up to 41.5% of the total.</figcaption></figure>
+      <p>The original shuffle changed which examples shared a batch. The result leaves open why early order matters and which order predicts better.</p>
+      <p><a href="head-paths.html">Explore all seven checkpoints</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/head-order/RESULTS.md">Measurements, independent audit and proof</a></p>
+    </section>
     <section id="blend-bound">
       <h2>Can a weaker network make a stronger pair?</h2>
       <p>On 1,024 RFC abstracts and 1,024 CORDIS projects, training the network to contribute to a count blend improved blended loss for both dot and radial scoring. The fixed equal blend beat the best single weight for ordinary training in all 96 paired comparisons, even giving ordinary training the test answers for weight selection. The standalone network got worse. The extra benefit for radial over dot remains unresolved.</p>
