@@ -372,6 +372,16 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="rare-token-loss">
+      <h2>Which predictions drove the improvement?</h2>
+      <p>A decoder might know which rare token fits a sentence and still give every rare token too little probability. We separated those errors by shifting all rare scores together. This changes how much probability the group receives while preserving the ranking inside it.</p>
+      <p>We counted each training target once before the second pass. Of 2,046 token IDs, 208 appeared fewer than ten times. Some encode formatting, including a period followed by a line break.</p>
+      <p>Fewer than 2.2% of targets accounted for more than the entire mean advantage of uniform smoothing over the aligned teacher on XSum, arXiv and C4. The teacher gained on the remaining targets in all ten source and model comparisons, with eight adjusted intervals excluding zero. A single development-fitted shift of rare-token scores reversed the overall winner on arXiv and C4 for both architectures. This localizes a probability allocation problem on five previously scored sources. It leaves generalization to new sources open.</p>
+      <figure><a href="rare-token-loss.png"><img loading="lazy" src="rare-token-loss.png" alt="Contribution of rare and common targets to the loss difference between uniform smoothing and aligned teaching, and remaining gap after rare-group calibration."></a>
+      <figcaption>Positive gaps favor uniform smoothing. The rare and common components add to the total. The final comparison gives each decoder a separate adjustment fitted on development data.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/rare-token-loss">Read the derivation, measured effects and formal verification</a>.</p>
+    </section>
+
     <section id="teacher-alignment">
       <h2>When does the right advice matter?</h2>
       <p>Imagine a teacher that supplies a list of likely continuations for “electric”. Now give that list to a different student reading a different sentence. Every list still gets used once. The average advice stays the same. What changes is who receives it.</p>
