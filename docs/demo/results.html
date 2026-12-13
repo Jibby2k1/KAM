@@ -18,6 +18,7 @@
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
   <script src="inverse.js" defer></script>
+  <script src="tilt.js" defer></script>
   <script src="blend.js" defer></script>
   <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
@@ -367,6 +368,29 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="count-tilt">
+      <h2>What does it cost to change a prediction?</h2>
+      <p>Imagine a count table that gives the correct word 20% probability. The decoder adds a score <em>t</em> to that word alone. The word gets a multiplier of exp(t). The whole distribution then has to sum to one, so we divide by 0.8 + 0.2 exp(t).</p>
+      <div class="lab">
+        <h3>Try changing one score</h3>
+        <div class="control"><label for="tilt-strength">Added score</label><output id="tilt-value" for="tilt-strength">1.00</output>
+        <input id="tilt-strength" type="range" min="-300" max="600" value="100"></div>
+        <svg viewBox="0 0 560 106" style="width:100%" role="img" aria-label="Probability of the correct word before and after adjusting its score">
+          <g fill="#e1e8eb"><rect x="135" y="14" width="400" height="26"/><rect x="135" y="64" width="400" height="26"/></g>
+          <rect fill="#607689" x="135" y="14" width="80" height="26"/><rect id="tilt-bar" fill="#007869" x="135" y="64" width="162" height="26"/>
+          <g font-size="15" fill="currentColor"><text x="4" y="33">Before · 20%</text><text x="4" y="83">After · <tspan id="tilt-percent">40.5%</tspan></text></g>
+        </svg>
+        <p>Target lift <strong id="tilt-lift"></strong> minus KL cost <strong id="tilt-cost"></strong> gives a saving of <strong id="tilt-net"></strong> nats. Negative savings mean the correct word got harder to predict.</p>
+      </div>
+      <p>Why subtract a cost? Raising every score equally leaves probabilities unchanged. We measure lift relative to the average score under the original prediction. Here the lift is t − 0.2t. The remaining cost is the KL divergence from the original distribution to the new one. Lean verifies this identity for any finite vocabulary with positive starting probabilities.</p>
+      <p>Training the decoder to correct counts won 0 of 30 comparisons with ordinary initialization and 0 of 30 from zero. On XSum the dot decoder raised the correct score by 0.0355 nats relative to the table average, but shifting the distribution cost 0.1133 nats. Perplexity rose from 122.29 to 132.18. Simply averaging probabilities reached 99.56. A learned blend beat a constant weight only on arXiv for both architectures, passing 2 of 6 tests across previously scored panels. Nine starts and 230,400 targets per source. No radial advantage established.</p>
+      <h3>What transferred?</h3>
+      <p>A 50/50 blend beat both components in all eight transfer tests. On Reuters, dot perplexity fell from 124.19 for the better component to 97.29. On movie reviews it fell from 155.10 to 124.43. The learned gate improved on a constant weight on reviews but hurt on Reuters in all nine starts for both architectures. Stronger smoothing with a refitted constant weight beat the original static blend in all four tests. These sources are new to this comparison and appeared in other KAM studies.</p>
+      <figure><a href="count-tilt.png"><img loading="lazy" src="count-tilt.png" alt="Perplexity across three sources alongside lift, cost and net saving during training."></a>
+      <figcaption>Each decoder saw the same training windows twice. The residual model trains directly on top of counts. The arithmetic blends combine independent predictions after training. The learning curves follow a small, fixed development subset.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/count-tilt">Read the comparison, proof and audit</a>.</p>
     </section>
 
     <section id="count-blend">

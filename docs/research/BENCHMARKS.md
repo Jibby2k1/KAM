@@ -43,6 +43,12 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Should the decoder train on top of counts?
+
+Training the decoder to correct counts won 0 of 30 comparisons with ordinary initialization and 0 of 30 from zero. On XSum the dot decoder raised the correct score by 0.0355 nats relative to the table average, but shifting the distribution cost 0.1133 nats. Perplexity rose from 122.29 to 132.18. Simply averaging probabilities reached 99.56. A learned blend beat a constant weight only on arXiv for both architectures, passing 2 of 6 tests across previously scored panels. Nine starts and 230,400 targets per source. No radial advantage established.
+
+A 50/50 blend beat both components in all eight transfer tests. On Reuters, dot perplexity fell from 124.19 for the better component to 97.29. On movie reviews it fell from 155.10 to 124.43. The learned gate improved on a constant weight on reviews but hurt on Reuters in all nine starts for both architectures. Stronger smoothing with a refitted constant weight beat the original static blend in all four tests. These sources are new to this comparison and appeared in other KAM studies. [Transfer results](learning-geometry/radial-replication/count-tilt/transfer/README.md) [Correction results and formal verification](learning-geometry/radial-replication/count-tilt/README.md)
+
 ### Do counts and decoders complement each other?
 
 A fixed 50/50 probability average beat both the two-token Witten–Bell table and its paired decoder in all 48 contrasts across 24 configurations. For local mixing with the marker, perplexity fell 18.6–27.8% versus counts alone. XSum reached 99.56 with dot and 98.65 with radial, arXiv 111.99 and 112.09, C4 158.08 and 157.46. Nine paired starts, 230,400 targets per source, previously scored windows. The result requires both models and does not demonstrate radial superiority or new-source transfer. [Mixture results, finite identities and audits](learning-geometry/radial-replication/count-blend/README.md)
