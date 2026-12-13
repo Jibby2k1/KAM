@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What does attention recover from older text?
+
+Each cell reports millinats saved per target relative to an unrelated prefix, higher is better. Keep the most recent 16 inputs and replace the older prefix. Restore the original keys or values at older positions in both layers. The last column instead supplies the original text shuffled in eight-token blocks.
+
+| Source | Scorer | Keys | Values | Both | Original text | Shuffled |
+|---|---|---:|---:|---:|---:|---:|
+| Reuters | Dot | −69.45 | +20.83 | +153.22 | +153.99 | +117.68 |
+| Reuters | Radial | −76.72 | +23.20 | +177.39 | +177.94 | +130.61 |
+| BillSum | Dot | −165.94 | −66.75 | +110.46 | +110.70 | +106.94 |
+| BillSum | Radial | −222.82 | −99.24 | +110.34 | +110.69 | +108.64 |
+
+All four joint effects and interactions passed their adjusted tests. Correcting only keys hurt in all four. Neither model showed a consistent value-only benefit. These opened panels use four targets per window, 256 windows per source and 16 paired starts. They measure intervention effects on trained models. [Loss accounting, controls, uncertainty and Lean proofs](learning-geometry/paired-restoration/README.md).
+
 ### Does radial attention benefit from longer context?
 
 Perplexity on 256 windows of 150 targets per source, pooled over 16 paired seeds. Each cell gives **dot / radial**, lower is better. Models trained separately for 512 steps with the same data, ABAB order, starts, learning rates, parameter count and dense tensor shapes. Width includes the current key. All panels were previously examined.

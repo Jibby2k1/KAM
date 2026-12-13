@@ -165,6 +165,18 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="paired-restoration">
+      <h2>What if a correct key points to the wrong value?</h2>
+      <p>Keep the most recent 16 inputs. Replace everything earlier with text from another document. Now repair either the <strong>keys</strong>, which help decide where to look, or the <strong>values</strong>, which carry information forward. How much should each repair help?</p>
+      <details><summary>Try keys first on BillSum</summary><p>The radial model loses 222.82 millinats per prediction relative to the damaged version. Adding the original values now saves 333.16. The final saving is 110.34.</p></details>
+      <details><summary>Try values first on the same examples</summary><p>Values alone lose 99.24. Adding the original keys now saves 209.58. Again we save 110.34. Whichever component comes last seems essential. The first edit can leave mismatched keys and values.</p></details>
+      <figure><img src="repair-paths.png" loading="lazy" style="width:100%;height:auto" alt="Key repair alone hurts in both models. Joint repair helps. On BillSum both paths reach the same endpoint."/><figcaption>Each path starts with another document’s older text. Both layers are edited. On the left, positive means lower prediction loss. The intervals account for 24 comparisons.</figcaption></figure>
+      <h3>Can a prediction improve without copying?</h3>
+      <p>Group tokens by whether they occur in the original prefix, the replacement prefix and the most recent 16 inputs. Suppose the right group gets probability 0.4 and the token receives 0.2 of that group. Its probability is 0.08. Its loss is −ln(0.08) = −ln(0.4) − ln(0.2). This separates the two decisions exactly.</p>
+      <figure><img src="repair-groups.png" loading="lazy" style="width:100%;height:auto" alt="On Reuters about 44 percent of the benefit comes from distinguishing among tokens absent from all three text segments."/><figcaption>The dark green segment concerns tokens absent from all three segments. Their identity still became easier to predict on average with the right older text. This is a descriptive breakdown on previously examined examples.</figcaption></figure>
+      <p>All three segments can omit a word piece while still giving clues to its identity. Topic and local phrasing are possible clues. These tests leave open which clues matter, and the same broad pattern appeared with dot attention.</p>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-restoration">Inspect the proof, all controls and the score tables</a>
+    </section>
     <section id="training-coverage">
       <h2>What should a model read on its last pass?</h2>
       <p>Keep the model and number of training updates fixed. In each pass, three quarters of the text stays the same. The last quarter comes from collection A or B. Test every schedule on the same documents, which the model never reads during training.</p>
