@@ -137,6 +137,17 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="distant-values">
+      <h2>Which heads use older information?</h2>
+      <p>Each of three attention heads chooses how strongly to weight earlier tokens. We used eight development windows to find the heads that paid the most and least attention to the last three positions. Then we kept the weights fixed and exchanged the older content between two reports.</p>
+      <p>In the second layer of the recency-biased models, exchanging older values across reports raised loss by 69.18 versus 5.25 millinats per target for the least versus most local dot heads. Radial costs were 78.23 versus 6.21. Removing older keys from all three second-layer heads also hurt both models. The evidence supports different roles for heads in these trained models. It does not establish a radial advantage.</p>
+      <figure><img src="distant-values.png" style="max-width:100%;height:auto" loading="lazy" alt="The layer-two heads reading more older content suffer larger losses when it is exchanged. Removing older keys hurts both layers."><figcaption>We measured 153,600 target positions on 1,024 previously studied PNNL reports. Each interval keeps both halves of a report pair together. Here older means at least three positions back.</figcaption></figure>
+      <details><summary>Why do we need both tests?</summary>
+        <p>Imagine a head giving half its weight to recent evidence worth +2 and half to older evidence worth +1. Its output is +1.5. Swap the older value for −1 and the output falls to +0.5. Remove the older key entirely and the output rises to +2. A harmful swap can coexist with better predictions after removal.</p>
+      </details>
+      <p>The two tests agreed in the second layer. Yet a model trained from scratch with a short window still predicted better. Learning to rely on a route does not guarantee that adding the route improves training.</p>
+      <p><a href="#recent-prior">See the attention trajectories</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/distant-values">Inspect the paired tests and Lean proof</a></p>
+    </section>
     <section id="state-alignment">
       <h2>Can rotation make one model read another?</h2>
       <p>A fitted rotation or reflection reduced first-layer state error in all 96 paired fits. Mean squared error fell by 21–26% across settings. None of the four settings passed the test for improved prediction transfer. In an exploratory check, alignment helped one reader and hurt the other in 95 of 96 pairs. These fits reuse the same 1,024 PNNL reports, starts and training orders.</p>
