@@ -137,6 +137,21 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="mixture-training">
+      <h2>What if the model trains for the mixture?</h2>
+      <p>Training with a count table hurt the very blend it was meant to improve. On 153,600 targets from 1,024 previously studied RFC abstracts, dot perplexity rose from 123.89 to 137.50 and radial from 123.56 to 137.49. Both lost in every one of 24 paired fits per scorer. Keep ordinary training and combine predictions afterward.</p>
+      <p>Start with two predictors. The neural model assigns the actual token probability <i>p</i>. A table built from other training documents assigns it probability <i>c</i>. We average their predictions. How much should the neural model learn from this token?</p>
+      <details open><summary>Follow one training update</summary>
+        <p>The loss is −log((p + c) / 2). Differentiate it with the table fixed. Its slope with respect to p is −1 / (p + c). Ordinary neural loss has slope −1 / p. Dividing the two gives the weight <strong>p / (p + c)</strong>.</p>
+        <p>If the neural model gives the token 10% and the table gives it 50%, the neural gradient becomes one sixth as large. We hold that weight fixed during differentiation, then recompute it at the next step. This matches the first derivative of mixture loss. The second derivatives can even have opposite signs.</p>
+        <figure><img src="mixture-curvature.png" style="max-width:100%;height:auto" loading="lazy" alt="Analytic binary example showing the neural gradient and how detaching the weight changes curvature."></figure>
+      </details>
+      <h3>Does assigning the right weight matter?</h3>
+      <p>Ordinary training gives every token equal weight. Direct training uses its own weight. The rolled control passes each weight to the next example in the batch at the same token position. Models can diverge after the first update, so this control preserves the weight distribution within its own batch only.</p>
+      <figure><img src="mixture-weights.png" style="max-width:100%;height:auto" loading="lazy" alt="Mean and spread of the learning weights over nine checkpoints on 32 training windows."><figcaption>The curves track a fixed sample of training examples. The first and last points are initialization and the end of four passes.</figcaption></figure>
+      <figure><img src="mixture-training.png" style="max-width:100%;height:auto" loading="lazy" alt="Separate paired loss, rank and accuracy comparisons when deployed with counts and when used alone."><figcaption>The same trained network is evaluated with and without a count table. The two rows answer different questions about deployment and standalone prediction.</figcaption></figure>
+      <p><a href="mixture-optimum.html">Explore the optimal blend in a three-word vocabulary</a>. An ideal network can improve the blend by giving up standalone quality. Our trained networks lost on both measures. This gap leaves the training dynamics and the change in count tables worth examining.</p><p><a href="#count-mixture">Original mixture study</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/mixture-training">See the scores and Lean derivation</a></p>
+    </section>
     <section id="distant-values">
       <h2>Which heads use older information?</h2>
       <p>Each of three attention heads chooses how strongly to weight earlier tokens. We used eight development windows to find the heads that paid the most and least attention to the last three positions. Then we kept the weights fixed and exchanged the older content between two reports.</p>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What should a model learn when it shares a prediction?</title>
+<style>
+*{box-sizing:border-box}body{background:#faf8f1;color:#142f43;font:17px/1.55 system-ui;margin:4vh auto;padding:0 4%;max-width:1030px}h1{font:clamp(2em,5vw,3.1em)/1.06 Georgia;margin:.4em 0}h2{font:1.6em Georgia}main{margin:1.4em 0;padding:2%;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:2%;background:white;border:1px solid #e0dbcd;border-radius:18px}svg,input{width:100%}button{font:inherit;font-size:.86em;background:white;color:#00665f;border:1px solid #00665f;border-radius:8px;padding:.5em;cursor:pointer;margin-top:.35em}small{letter-spacing:.15em;font-weight:bold;color:#00726a}input{accent-color:#00726a}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:.86em}th,td{padding:.42em .2em;text-align:right;border-bottom:1px solid #ddd}th:first-child{text-align:left}text{font:16px system-ui;fill:#142f43}#note{min-height:5em}output{font-weight:700}a{color:#00665f}footer{margin:2em 0} @media(max-width:700px){main{display:block;padding:4%}}
+</style>
+<small>KAM &nbsp; / &nbsp; THEORY LAB &nbsp; / &nbsp; CONSTRUCTED EXAMPLE</small>
+<h1>Why training for a blend can hurt solo predictions</h1>
+<p>Suppose three words follow the same prefix with probabilities 50%, 30% and 20%. A perfect standalone model learns those proportions. What should it learn when it has to average its prediction with a fixed count table?</p>
+<main><div>
+<svg viewBox="0 0 440 414" role="img" aria-label="Triangle of three-word probability distributions, with the feasible mixtures shaded.">
+<path d="M220 32 L24 371 L416 371 Z" fill="#f8f9fa" stroke="#8a99a4" stroke-width="1.4"/>
+<g id="grid" stroke="#d8e1e6" stroke-width="1"></g>
+<text x="220" y="21" text-anchor="middle">100% A</text><text x="8" y="401">100% B</text><text x="431" y="401" text-anchor="end">100% C</text>
+<polygon id="region" fill="#c8eee6" fill-opacity=".72" stroke="#00776e" stroke-width="2"/>
+<line id="line" stroke="#486075" stroke-width="1.8" stroke-dasharray="6 5"/>
+<g id="markers"></g>
+</svg>
+<p>The green triangle contains every attainable blend. The final prediction sits halfway between the two components.</p></div>
+<div><label for="a">Count probability for A &nbsp; <output id="pct"></output></label>
+<input type="range" id="a" min="2" max="98" value="80">
+<label for="b">Share of remaining counts for B &nbsp; <output id="pctB"></output></label><input type="range" id="b" min="1" max="99" value="60"><button data-p="50">Perfect table</button> <button data-p="80">Overcount A</button> <button data-p="10">Undercount A</button> <button data-p="20">Outside reach</button>
+<table><thead><tr><th>Predictor</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="rows"></tbody></table>
+<p aria-live="polite" id="note"></p>
+<table><thead><tr><th>Loss in nats ↓</th><th>Alone</th><th>Blended</th></tr></thead><tbody id="loss"></tbody></table>
+</div></main>
+<h2>How to read the triangle</h2>
+<p>Every point is a distribution. A corner puts all probability on one word. The middle of an edge splits it between two words. As the count table moves, the smaller triangle moves with it. A target outside this region cannot be reached by any neural model using this half mixture.</p>
+<details><summary>Derive the optimum</summary>
+<p>Write q for the true frequencies, c for counts, and p for the trainable predictor. We minimize the expected loss −Σ qᵢ log((pᵢ + cᵢ)/2). At an interior optimum the marginal improvements qᵢ/(pᵢ+cᵢ) are equal. Coordinates with lower marginal benefit can receive zero. This yields pᵢ = max(λqᵢ − cᵢ, 0), with λ chosen so the entries sum to one.</p>
+<p>If cᵢ ≤ 2qᵢ for every word, λ = 2 works and the blend exactly recovers q. If any count entry is too large, even zero neural probability cannot cancel it. A zero probability on a word that occurs makes the standalone expected loss infinite. A finite softmax can approach this boundary without attaining it.</p></details>
+<footer>This population example assumes a known distribution and an unrestricted predictor. The learned models have finite data and shared parameters. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/mixture-training/population">Proof notes</a></footer>
+<script>
+const q=[.5,.3,.2]
+function model(x,y){
+ const c=[x,y*(1-x),(1-y)*(1-x)]
+ const mix=p=>p.map((v,i)=>(v+c[i])/2)
+ const optimum=l=>q.map((v,i)=>Math.max(0,l*v-c[i]))
+ let lo=0,hi=2
+ for(let n=0;n<60;n++){
+  const l=(lo+hi)/2
+  if(optimum(l).reduce((a,b)=>a+b,0)<1)lo=l;else hi=l
+ }
+ const p=optimum(hi).map(v=>v<1e-14?0:v)
+ return {c,p,m:mix(p),base:mix(q),mix}
+}
+const loss=p=>q.reduce((v,w,i)=>v-w*Math.log(p[i]),0)
+const xy=([a,b,c])=>[220*a+24*b+416*c,32*a+371*(b+c)]
+const el=id=>document.getElementById(id)
+const corners=[[1,0,0],[0,1,0],[0,0,1]]
+const line=([x,y],[u,v])=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'"/>'
+for(let i=0;i<3;i++)for(let j=1;j<10;j++){
+ const pt=k=>xy(q.map((_,l)=>l==i?j/10:l==k?1-j/10:0))
+ el('grid').innerHTML+=line(pt((i+1)%3),pt((i+2)%3))
+}
+function render(){
+ const x=Number(el('a').value)/100,{c,p,m,base,mix}=model(x,Number(el('b').value)/100)
+ el('pctB').textContent=el('b').value+'%'
+ el('pct').textContent=Math.round(x*100)+'%'
+ el('region').setAttribute('points',corners.map(t=>xy(mix(t)).join(',')).join(' '))
+ const coords=[...xy(c),...xy(p)]
+ ;['x1','y1','x2','y2'].forEach((k,i)=>el('line').setAttribute(k,coords[i]))
+ el('markers').innerHTML='';el('rows').innerHTML=''
+ for(const [name,d,color,r] of [['Truth',q,'#182942',13],['Counts',c,'#b34f22',9],['Neural',p,'#6352a7',7],['Blend',m,'#008575',4]]){
+  const [a,b]=xy(d)
+  el('markers').innerHTML+='<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+color+'" stroke="white"><title>'+name+'</title></circle>'
+  el('rows').innerHTML+='<tr><th style="color:'+color+'">● '+name+'</th>'+d.map(v=>'<td>'+(100*v).toFixed(1)+'%</td>').join('')+'</tr>'
+ }
+ el('loss').innerHTML=[['Train alone',q,base],['Train for blend',p,m]].map(([name,a,b])=>'<tr><th>'+name+'</th><td>'+loss(a).toFixed(4)+'</td><td>'+loss(b).toFixed(4)+'</td></tr>').join('')
+ el('note').textContent=p.some(v=>v===0)?'One word gets zero neural probability, giving infinite standalone loss. The blend may still miss the truth when the count table puts too much probability on one word.':Math.abs(loss(q)-loss(p))<1e-12?'All four points coincide. There is nothing to correct.':'The neural model compensates for the table. Together they recover the truth exactly. The neural model alone now makes worse predictions.'
+}
+el('a').oninput=el('b').oninput=render
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{el('a').value=b.dataset.p;el('b').value=b.dataset.p==='20'?90:60;render()})
+render()
+</script></html>

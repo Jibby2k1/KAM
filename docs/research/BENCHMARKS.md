@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### What if the model trains for the mixture?
+
+Training with a count table hurt the very blend it was meant to improve. On 153,600 targets from 1,024 previously studied RFC abstracts, dot perplexity rose from 123.89 to 137.50 and radial from 123.56 to 137.49. Both lost in every one of 24 paired fits per scorer. Keep ordinary training and combine predictions afterward. [Training curves, results and proof](learning-geometry/radial-replication/mixture-training/README.md)
+
 ### Which heads use older information?
 
 In the second layer of the recency-biased models, exchanging older values across reports raised loss by 69.18 versus 5.25 millinats per target for the least versus most local dot heads. Radial costs were 78.23 versus 6.21. Removing older keys from all three second-layer heads also hurt both models. The evidence supports different roles for heads in these trained models. It does not establish a radial advantage. [Interventions, scores and proof](learning-geometry/radial-replication/distant-values/README.md)
