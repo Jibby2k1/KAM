@@ -46,6 +46,7 @@
   <script src="combine.js" defer></script>
   <script src="prior-mean.js" defer></script>
   <script src="trust.js" defer></script>
+  <script src="centroid.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -372,6 +373,26 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="centroid-removal">
+      <h2>What happens when we remove the differences between source averages?</h2>
+      <p>Each document starts as a 192-dimensional average of hidden states from the first 32 tokens. Four training sources give four centers. After subtracting the pooled center, three directions span the differences between them. We removed those directions and measured predictions on a fifth source.</p>
+      <p>Removing three of 192 hidden directions improved predictions on arXiv and hurt them on XSum across all nine starts for both decoder families. The removal equalized the four training sources’ hidden averages exactly in theory and to numerical precision in all 90 fits. Refitting after removal failed to beat simple controls consistently on omitted sources. Neither method qualified as a general correction.</p>
+      <figure><a href="centroid-removal.png"><img loading="lazy" src="centroid-removal.png" alt="The two contributions to initial trust before and after removing the directions between source centers."></a>
+      <figcaption>Gray squares show the four fit sources. When the horizontal contribution disappears, all four land at zero. The omitted source can still have a nonzero vertical contribution. Each panel uses a separately fitted projection.</figcaption></figure>
+      <div id="centroid-lab" hidden>
+        <h3>Restore the missing directions</h3>
+        <label for="centroid-model">Decoder</label>
+        <select id="centroid-model"><option>Dot</option><option>Radial</option></select>
+        <label for="centroid-fraction">Signal restored</label>
+        <input type="range" min="0" max="20" step="1" value="0" id="centroid-fraction">
+        <output id="centroid-percent" for="centroid-fraction">0%</output>
+        <svg id="centroid-plot" viewBox="0 0 640 225" role="img" aria-label="Savings versus the unmodified readout on five omitted sources" style="width:100%;display:block"></svg>
+        <p id="centroid-note" aria-live="polite"></p>
+        <p>Each bar compares with full restoration. Positive means lower prediction loss. The slider uses recorded calculations at 21 settings averaged over nine starts. Intermediate settings are exploratory.</p>
+      </div>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/centroid-removal">See the proof, controls and results</a>.</p>
     </section>
 
     <section id="prefix-trust">
