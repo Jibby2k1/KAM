@@ -5,6 +5,17 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can two models score similarly while depending on different computations?
+
+Yes on these opened panels. At step 128, we froze each decoder and changed how it scored keys in both attention layers. Each preferred its trained rule on both panels for log loss and mean log rank. The joint top-one accuracy test failed.
+
+| Panel | Native dot / radial PPL | Extra loss after dot → radial | Extra loss after radial → dot |
+|---|---:|---:|---:|
+| Software manuals | 763.62 / 762.78 | 12.20 [0.35, 24.19] | 31.90 [3.89, 112.90] |
+| Research projects | 251.48 / 250.94 | 9.96 [5.82, 14.87] | 16.34 [8.38, 32.90] |
+
+Costs are millinats per target. Each panel has 256 works and 150 targets per work. Approximate paired 95% intervals adjust for 324 comparisons over six starts, four orders and work families or project calls. The direct comparison between trained architectures remains unresolved. [Scores, head geometry and controls](learning-geometry/attention-swap/README.md) · [Interactive example](../demo/results.html#attention-swap)
+
 ### Did the decaying schedule help on held-out books and abstracts?
 
 Yes against ordinary training and a reversed schedule. The four external comparisons with a constant increase were unresolved. The schedule leaves Adam’s memory untouched and uses only the training step. The table compares ordinary with scheduled perplexity after 31 updates. Each panel has 256 works and 150 targets per work, with six starts, four orders and three intervention times.

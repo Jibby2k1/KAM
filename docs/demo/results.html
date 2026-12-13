@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="attention-swap.js" defer></script>
   <script src="probability.js" defer></script>
   <script src="byte-odds.js" defer></script>
   <script src="spacing.js" defer></script>
@@ -146,6 +147,20 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="attention-swap">
+      <h2>Can two models score alike and still learn different habits?</h2>
+      <p>On research projects, dot and radial attention both reached a perplexity of about 251. Then we froze every learned weight and switched the scoring rule in both layers. Each model got worse. The same pattern appeared on software manuals.</p>
+      <h3>Try changing just one term</h3>
+      <p>In this one-dimensional illustration the query is 1. Key A is 1 and key B is 3. The dot product favors B by 2. Radial scoring subtracts half the squared key length, so B pays an extra (9 − 1) / 2 = 4. Move the slider to see when the preference flips.</p>
+      <label for="swap-strength">Fraction of the length penalty</label>
+      <input id="swap-strength" type="range" min="0" max="100" value="0" step="1" style="width:100%">
+      <output id="swap-answer" for="swap-strength" aria-live="polite">Dot scoring gives key B 88.1% of the weight.</output>
+      <div aria-hidden="true" style="display:flex;height:1rem;border-radius:4px;overflow:hidden;margin:1rem 0;background:#b74a23"><div id="swap-left" style="width:11.92%;background:#076981"></div></div>
+      <p>Blue shows A and orange shows B. The two scores tie halfway. At full strength, A is closest to the query and gets 88.1%. These are illustrative weights. The experiment below switches the entire rule in trained models.</p>
+      <figure><img loading="lazy" src="attention-swap.png" style="width:100%" alt="Both swaps increased log loss at update 128 on both sources. The position with the largest effective weight changed about 20 to 27 percent of the time."><figcaption>Positive values in the top row mean the original rule predicted better. At update 128 both swaps hurt log loss and mean rank. The evidence for top-one accuracy was mixed.</figcaption></figure>
+      <p>This shows that the networks adapted to their own rules. Whether one rule trains a better model remains open. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/attention-swap">Inspect the matched scores and controls</a>.</p>
+    </section>
+
     <section id="schedule-transfer">
       <h2>Does it matter when the model takes its biggest steps?</h2>
       <p>We gave the model the same list of 31 step multipliers in two orders. Starting large and tapering off beat doing the reverse on all four panels. On new books and research abstracts, it also beat ordinary training. A constant increase remained competitive.</p>
