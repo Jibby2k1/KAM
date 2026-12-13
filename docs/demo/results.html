@@ -146,6 +146,12 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="source-reversal">
+      <h2>Can a model guess correctly more often and still predict worse?</h2>
+      <p>On fresh software manuals, the dot model’s first guess improved from 5.10% to 5.27% accuracy. Its perplexity rose from 814 to 876. The correct word piece moved up the ranking on average, yet the model gave it less probability on a geometric-mean basis. Both metrics improved on research project descriptions.</p>
+      <figure><img src="rank-reversal.png" style="width:100%" alt="Log rank improved on both sources. The remaining change in log loss outweighed the rank gains on manuals only."><figcaption>Each dot sums the change in log rank and the remaining change in log loss. Positive means the edited optimizer helped.</figcaption></figure>
+      <p><a href="adam-steps.html">Explore the training paths</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/source-reversal">See the calculation and intervals</a></p>
+    </section>
     <section id="step-length">
       <h2>Can identical models learn differently tomorrow?</h2>
       <p>We copied the same weights into two models and changed only what their optimizers remembered. After 31 updates, keeping the edited memory saved about 46 millinats per token when Adam chose its step lengths. It cost about 29 when we matched later lengths to ordinary training. Both scorers showed the reversal on the same development windows.</p>

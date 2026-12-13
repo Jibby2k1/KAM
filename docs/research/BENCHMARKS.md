@@ -5,6 +5,23 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the optimizer effect transfer to unfamiliar documents?
+
+**The primary test failed.** After 31 updates, shrinking Adam’s squared-gradient history improved the rank of the observed token on both sources. Loss rose on software manuals and fell on research project descriptions. Each row compares ordinary training with the history edit. Lower perplexity and higher top-one accuracy are better.
+
+|Source|Scorer|Perplexity|Top-one accuracy|Loss saved in millinats per piece|
+|---|---|---:|---:|---:|
+|npm manuals|Dot|814.47 → 875.64|5.10% → 5.27%|−72.41|
+|npm manuals|Radial|813.42 → 876.16|5.10% → 5.30%|−74.31|
+|CORDIS projects|Dot|366.20 → 339.58|8.99% → 9.63%|75.48|
+|CORDIS projects|Radial|365.15 → 339.03|9.01% → 9.65%|74.21|
+
+Each panel has 256 fresh works and 150 targets per work. These small local models share the development experiment’s six starts, four orders and three edit times. [Adjusted intervals, accuracy correction and rank breakdown](learning-geometry/source-reversal/)
+
+### Did the stronger probability correction beat a calibrated blend?
+
+No. The anchored correction at exponent 1.2 saved 16.35–16.84 millinats per piece over its own inverse but cost 197.77–209.83 versus ordinary blending across both scorers and both opened panels. The mathematical guarantee applies only to the first comparison. Each of RFC and CORDIS contributed 1,024 previously examined works. [All 144 contrasts and scope](learning-geometry/source-reversal/tilt.md)
+
 ### When does keeping Adam’s edited history help?
 
 At one update we shrank the stored average of squared gradients to 1.96% of its prior value. We matched that update’s adaptive length to ordinary training. Starting with the same edited weights, one copy kept the edited history and another recovered ordinary history. Positive numbers show the loss saved by keeping the edit after 31 further updates, in millinats per piece.
