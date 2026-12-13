@@ -148,6 +148,16 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="exposure-crossover">
+      <h2>Does a lesson help because the model has seen the text?</h2>
+      <p>Imagine a model getting sharper about its choices. It assigns more probability to words it already favors. That can help when those choices are correct and hurt when they are wrong. Here we change the sharpness of attention over earlier words and measure what happens to the model’s final predictions.</p>
+      <p>We trade two stacks of documents between training runs. Each model reads one stack during training. Both models take the same test on both stacks. Each model chooses a small adjustment using a separate batch that both saw during training.</p>
+      <p><strong>Try the arithmetic.</strong> For the dot model on Reuters, the adjustment saved 0.653 millinats per token on familiar documents. It cost 0.346 on excluded documents. Subtracting the second saving from the first gives 0.653 − (−0.346) = 0.999. The sign flipped within the same collection.</p>
+      <figure><img src="crossover.png" loading="lazy" style="width:100%;height:auto" alt="Temperature helps on familiar documents and hurts on excluded documents across two sources and two model starts. The right panel separates the two training sources."/><figcaption>Zero means unchanged prediction loss. Each interval reflects variation across 16 paired training runs on the same documents.</figcaption></figure>
+      <p>To check whether the other collection drove the result, we changed just the training news stories or just the training bills. Switching the news stories changed the news result most. Switching the bills changed the bill result most.</p>
+      <p>All four comparisons reversed. The changes are small, less than one millinat per token in either direction. Moving the key penalty in a direction that temperature could not imitate still failed to improve excluded-text loss on average. A model can have a new way to change its predictions and still lack a reliable signal for using it.</p>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/exposure-crossover">Read the derivation, controls and checked proofs</a>
+    </section>
     <section id="repetition-identity">
       <h2>Could a model look like it learned from repetition while ignoring the second lesson?</h2>
       <p>Give a model two lessons, A and B. Compare AA with BA on questions from A. Then compare BB with AB on questions from B. In both comparisons the last lesson stays fixed.</p>

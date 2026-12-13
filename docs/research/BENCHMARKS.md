@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the benefit follow the training documents?
+
+**Yes, for a small attention temperature adjustment.** We traded training cohorts between matched decoders and tested each version on both cohorts. On both sources and both starting rules, all 16 paired seeds favored the step on familiar texts and opposed it on excluded texts. Values below are reductions in next-token loss in millinats per token. Positive means better.
+
+| Source | Start | Trained on | Excluded | Difference with adjusted 95% interval |
+|---|---|---:|---:|---:|
+| Reuters-21578 | Dot | +0.653 | −0.346 | +0.999 [0.957, 1.042] |
+| Reuters-21578 | Radial | +0.724 | −0.358 | +1.082 [1.044, 1.120] |
+| BillSum | Dot | +0.386 | −0.269 | +0.655 [0.620, 0.683] |
+| BillSum | Radial | +0.439 | −0.299 | +0.738 [0.716, 0.764] |
+
+Each source has two fixed panels of 512 documents with 150 targets each. Intervals cover the 12 primary comparisons over paired seeds, conditional on these previously examined panels. The changes are small. The distinct key-penalty step failed to improve average loss in any of the four excluded cells. [See the crossover](../demo/results.html#exposure-crossover) · [Methods, absolute NLL, perplexity, controls and Lean proofs](learning-geometry/exposure-crossover/)
+
 ### What does a repetition advantage establish?
 
 Two loss tables can yield the same apparent benefit even when one learner ignores its second training block. Scoring the other panel separates a retained first-block advantage from a first-by-second interaction. This is a mathematical example. [Try the slider](../demo/results.html#repetition-identity) · [Read the derivation and Lean proofs](learning-geometry/repetition-identity/README.md)
