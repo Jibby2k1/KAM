@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="shape-transfer">
+      <h2>Can a tiny change predict a larger one?</h2>
+      <p>On 1,024 CORDIS projects, the initial slope ranked two ways of transferring hidden states in the wrong order for cancellation. Adding one measurement from each direction cut midpoint error by 94.0% for the fitted map and 92.5% for scrambled axes on individual projects. This replicated the geometry of the edit across sources. It establishes no improvement in language modeling.</p>
+      <p>Imagine two models swapping notes. Each reads the other’s notes in its own coordinate system. Move toward aligned coordinates and then equally far backwards. A straight line predicts that the two gains sum to zero. Half their sum measures the bend. At half distance, a quadratic response contributes a quarter of that bend.</p>
+      <figure><img src="shape-transfer.png" loading="lazy" style="width:100%" alt="The initial slope predicts stronger cancellation for scrambled axes. The measured response shows 91.7% cancellation for fitted coordinates and 42.9% for scrambled axes."><figcaption>We withheld the midpoint and measured both ends on each project. A high cancellation rate means the two readers can hide each other’s changes.</figcaption></figure>
+      <p><a href="two-readers.html">Move the hidden state yourself</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/shape-transfer/RESULTS.md">Measurements and proof</a></p>
+    </section>
     <section id="proper-score">
       <h2>Can the right answer still be hard to learn?</h2>
       <p>Matching uniform smoothing on predictions and targets preserves the true probability optimum. On 1,024 RFC abstracts it raised standalone perplexity from 156.54 to 178.11 for dot and 177.13 for radial. Mixing in ordinary loss reduced the harm. Neither rule passed the prediction test.</p>
