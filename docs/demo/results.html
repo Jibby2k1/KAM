@@ -18,6 +18,7 @@
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
   <script src="inverse.js" defer></script>
+  <script src="dispersion.js" defer></script>
   <script src="article.js" defer></script>
   <script src="tilt.js" defer></script>
   <script src="blend.js" defer></script>
@@ -369,6 +370,28 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="article-dispersion">
+      <h2>Was the previous control too easy to beat?</h2>
+      <p>A decoder did better with its own article’s history than with a weight taken from another article. But random borrowing has a built-in disadvantage. The log loss punishes a very low probability more than it rewards an equally large increase.</p>
+      <div class="lab">
+        <h3>Keep the average prediction fixed</h3>
+        <p>Two borrowed weights give the correct token different probabilities. Their average stays at 50%. Move them apart and watch the cost of choosing one at random.</p>
+        <div class="control"><label for="disp-gap">Distance from 50%</label><output id="disp-distance" for="disp-gap">30 points</output>
+        <input id="disp-gap" type="range" min="0" max="49" value="30"></div>
+        <svg viewBox="0 0 560 145" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="Two probabilities move equally far from a fixed average of one half">
+          <g font-size="15" fill="#183c50"><text x="14" y="35">First</text><text x="14" y="77">Second</text><text x="14" y="119">Mean</text></g>
+          <g fill="#e0e8ec"><rect x="94" y="17" width="395" height="24"/><rect x="94" y="59" width="395" height="24"/><rect x="94" y="101" width="395" height="24"/></g>
+          <rect id="disp-left" x="94" y="17" width="79" height="24" fill="#b64c24"/><rect id="disp-right" x="94" y="59" width="316" height="24" fill="#007969"/><rect x="94" y="101" width="197.5" height="24" fill="#183c50"/>
+          <g font-size="15" fill="#183c50"><text id="disp-low" x="501" y="35">20%</text><text id="disp-high" x="501" y="77">80%</text><text x="501" y="119">50%</text></g>
+        </svg>
+        <p>Extra loss from choosing at random is <strong id="disp-cost"></strong> nats per token. Even if the model knows nothing specific about the article, predicting the average avoids that penalty.</p>
+      </div>
+      <p>An article’s own history beat a single borrowed history in the previous experiment. Averaging the weights from 31 other articles beat the article’s own weight in all 20 whole-window comparisons. On Reuters, fitting separate weights for the beginning, middle and end improved predictions for all four decoder variants. No other source passed that position test. These comparisons use previously scored articles and diagnostic information from other documents. No adaptive rule qualified for fresh evaluation.</p>
+      <figure><a href="article-dispersion.png"><img loading="lazy" src="article-dispersion.png" alt="Separate effects of averaging donors, using the article’s own history and fitting different weights by position."></a>
+      <figcaption>The last panel asks whether a weight fitted to the same part of other articles predicts better than a single weight fitted to those articles. These comparisons help explain the model. They use information unavailable in a single new article.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/article-dispersion">Read the comparison and the formal proof</a>.</p>
     </section>
 
     <section id="article-weight">

@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does an article beat the average of its peers?
+
+An article’s own history beat a single borrowed history in the previous experiment. Averaging the weights from 31 other articles beat the article’s own weight in all 20 whole-window comparisons. On Reuters, fitting separate weights for the beginning, middle and end improved predictions for all four decoder variants. No other source passed that position test. These comparisons use previously scored articles and diagnostic information from other documents. No adaptive rule qualified for fresh evaluation. [Donor comparison and proof](learning-geometry/radial-replication/article-dispersion/README.md)
+
 ### Can an article teach the decoder how to mix?
 
 Earlier tokens carried information about how to combine the two predictors. Using the article’s own history beat borrowing a different article’s history in all 20 comparisons. Against a fixed 50/50 blend, the adaptive rule won four, lost twelve and was inconclusive in four. No decoder passed the full selection rule. These five previously scored sources support article-specific adaptation as a mechanism. They do not establish a general improvement in perplexity. [Article results, proof and audits](learning-geometry/radial-replication/article-weight/README.md)

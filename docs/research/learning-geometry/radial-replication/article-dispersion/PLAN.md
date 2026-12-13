@@ -1,0 +1,11 @@
+# Is the article-specific signal stronger than the cost of noisy weights?
+
+Exploratory follow-up on five opened panels. Freeze before new scores. Replay xpieceprequential-v1, matching all stored arrays on nine paired seeds, full and localized dot and radial. Use double smoothing throughout. Articles reset every 150 targets. Report all windows and thirds of 50 targets. Keep 32-article blocks intact.
+
+Use all 31 other articles per row at the same position. Compare expected loss of a uniform random donor with loss at their mean weight, then compare the mean with own. Positive random minus mean is a convexity penalty. Positive mean minus own indicates article matching helps beyond averaging donors. Compare mean with half to diagnose systematic errors. Reconstruct exact components.
+
+To test whether preferred shares move within a source, fit grid shares on 31 other articles either once across all positions or once in each third, then evaluate on the excluded row. Use 0 through 1 by tenths, first minimum. This includes future outcomes from other articles and is a diagnostic only. Compare against a deployable position baseline using grid weights fit separately per third on the 1024 disjoint development articles. Condition on the frozen development set.
+
+Causal correction: compare fixed-share Bayesian updating (after each token retain 98% posterior, mix 2% uniform) to own, half, refit constant, development position and 16-token rolling Bayesian update. Rolling uses at most the previous 16 targets. Use all 11 experts with uniform initial mass. Also compare own to half. No donor information for any deployable method. Check resets, future edits and exact donor enumeration.
+
+Per source, model, arm and period, test random minus mean, mean minus own, half minus mean, pooled donor minus phased donor, half minus own and the five fixed-share comparisons. 800 contrasts, paired crossed 200000 multinomial draws at seed 48605 over nine starts then blocks (wire, reviews, xsum, arxiv, c4). Two-sided Bonferroni 95% limits. Positive lower limit and eight favorable starts required. Nominate fixed-share only with all five whole-window wins on all five sources for a given model and arm. No new-source inference.
