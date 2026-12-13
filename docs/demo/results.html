@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="blend-bound">
+      <h2>Can a weaker network make a stronger pair?</h2>
+      <p>On 1,024 RFC abstracts and 1,024 CORDIS projects, training the network to contribute to a count blend improved blended loss for both dot and radial scoring. The fixed equal blend beat the best single weight for ordinary training in all 96 paired comparisons, even giving ordinary training the test answers for weight selection. The standalone network got worse. The extra benefit for radial over dot remains unresolved.</p>
+      <p>Imagine a word that the count model predicts well. The network gets less credit for improving it than for rescuing a word the count model missed. We kept half the ordinary training signal on every word and let the other half depend on how much the network contributed.</p>
+      <figure><img src="blend-bound.png" loading="lazy" style="width:100%" alt="The averaging benefit more than covers the standalone penalty for dot and radial models on both panels. Neither panel resolves a difference in training gains between architectures."><figcaption>On European project descriptions with dot scoring, the neural component cost the blend 16 millinats per target. Averaging returned 22.3 for a net saving of 6.3. These terms come from an exact loss identity.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/blend-bound/RESULTS.md">Perplexity, uncertainty and the proof of the single-weight bound</a></p>
+    </section>
     <section id="shape-transfer">
       <h2>Can a tiny change predict a larger one?</h2>
       <p>On 1,024 CORDIS projects, the initial slope ranked two ways of transferring hidden states in the wrong order for cancellation. Adding one measurement from each direction cut midpoint error by 94.0% for the fitted map and 92.5% for scrambled axes on individual projects. This replicated the geometry of the edit across sources. It establishes no improvement in language modeling.</p>

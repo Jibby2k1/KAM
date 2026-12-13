@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Can one mixture weight replace the change to training?
+
+On 1,024 RFC abstracts and 1,024 CORDIS projects, training the network to contribute to a count blend improved blended loss for both dot and radial scoring. The fixed equal blend beat the best single weight for ordinary training in all 96 paired comparisons, even giving ordinary training the test answers for weight selection. The standalone network got worse. The extra benefit for radial over dot remains unresolved. [Perplexity and scalar bounds](learning-geometry/radial-replication/blend-bound/RESULTS.md)
+
 ### Can a tiny change predict a larger one?
 
 On 1,024 CORDIS projects, the initial slope ranked two ways of transferring hidden states in the wrong order for cancellation. Adding one measurement from each direction cut midpoint error by 94.0% for the fitted map and 92.5% for scrambled axes on individual projects. This replicated the geometry of the edit across sources. It establishes no improvement in language modeling. [Project scores and interpolation bounds](learning-geometry/radial-replication/shape-transfer/RESULTS.md)
