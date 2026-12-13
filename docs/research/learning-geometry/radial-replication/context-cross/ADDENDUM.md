@@ -1,0 +1,1 @@
+Before submission, add diagnostic prefix replacements at zero-based positions 12, 17, 68, 149 preserving only six input tokens. The original nine-token gate remains intact. No change to the registered decision.

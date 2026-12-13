@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="context-cross">
+      <h2>How much context does radial need?</h2>
+      <p>Training with a short window lowered perplexity in all 24 paired runs for each architecture on each panel. On grants, dot improved from 147.99 to 128.44 and radial from 146.69 to 128.49. On meetings, dot improved from 163.26 to 127.36 and radial from 158.70 to 126.79. Radial lost less ground than dot when both used full context. That difference passed the registered test for loss and rank. A short-window radial advantage across both panels remains unresolved.</p>
+      <figure><img src="context-cross-split.png" loading="lazy" style="max-width:100%;height:auto" alt="Training locally improves both models. Restricting full models only at test time hurts both."></figure>
+      <p>Think of a reader who practiced with the full page. Suddenly hiding most of it makes prediction harder. A reader trained with a small window can learn a different strategy. Here the local model can see at most six input tokens for 138 of 150 predictions. <a href="reach-lab.html">Trace a prediction through the two layers</a>.</p>
+      <p>On meetings, widening attention cost dot 248 millinats per token and radial 224. That explains why radial looks relatively stronger with more context while both assign lower geometric mean probability to the correct token. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/context-cross">Read the comparisons, uncertainty and proof</a>.</p>
+    </section>
     <section id="increment">
       <h2>Does radial contribute beyond a second dot model?</h2>
       <p>Combining counts, dot and radial lowered perplexity from 120.94 with counts alone to 98.48 on grants, and from 109.51 to 93.84 on meetings. Replacing radial with a second dot fit gave 98.60 and 94.18. The extra radial gain cleared the adjusted interval on meetings only. The joint test remains unresolved.</p>
