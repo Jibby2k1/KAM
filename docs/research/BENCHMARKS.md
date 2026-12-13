@@ -55,6 +55,26 @@ At update 128, importing confidence-weighted history saved about 32 millinats pe
 
 Importing both moments raised the extra cost of continuing weighted training by 72.65 millinats per target for dot and 70.90 for radial. Neither moment dominated both probability and rank. Changing the inherited parameters also changed the relative contributions. [Results and audit](learning-geometry/radial-replication/adam-moments/RESULTS.md) · [Scores](learning-geometry/radial-replication/adam-moments/scores.csv)
 
+### When do the same batches leave a stronger trace?
+
+After 384 common updates the earlier shuffle changed relative head roles more in all 12 starts for both scorers. The immediate joint test was unresolved. [Results and audit](learning-geometry/radial-replication/order-age/RESULTS.md)
+
+### Could the heads simply have traded places?
+
+Even choosing the best relabeling per report left a larger persistent response to earlier shuffles. This is a post hoc diagnostic. [Results and audit](learning-geometry/radial-replication/order-permutation/RESULTS.md)
+
+### Where does the difference survive?
+
+After optimal per-report matching, changes in spread accounted for 74.89% of the centered gap for dot and 75.95% for radial. Exploratory on the same PNNL reports. [Results and audit](learning-geometry/radial-replication/order-geometry/RESULTS.md)
+
+### Do early gains require token-specific weights?
+
+One scalar from a training pilot beat displaced token weighting at 128 updates and matched it at 512 under the prespecified tolerance. This comparison ends at 512 updates. [Results and audit](learning-geometry/radial-replication/history-scale/RESULTS.md)
+
+### Did the exact population inverse work on trained checkpoints?
+
+Correcting the anchored model helped against its raw predictions, but cost 31–38 millinats relative to applying the same correction to ordinary training. The calibrated ordinary blend did better still on both previously examined panels. No promotion. [Results and audit](learning-geometry/radial-replication/partner-test/RESULTS.md)
+
 ### Does matching the count score to its context matter?
 
 On RFC and CORDIS, training with the correct context beat frequency-only and shuffled controls for the equal blend. Versus ordinary training, the blend saved 6–11 millinats per token while standalone prediction cost 22–33 more. Top-one gains remain unresolved. [Paired results](learning-geometry/radial-replication/count-context/RESULTS.md) · [Perplexity, accuracy, MRR and log rank](learning-geometry/radial-replication/count-context/scores.csv)

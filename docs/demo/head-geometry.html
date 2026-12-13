@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry of three attention heads · KAM</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:auto;background:#f6f6f0;color:#112d40;font:17px/1.55 system-ui;padding:3vw}a{color:#126457}h1{font:clamp(2rem,5vw,3.6rem)/1.04 Georgia;margin:.5em 0}h2{font:1.6rem Georgia}p{max-width:79ch}main{display:flex;gap:20px;flex-wrap:wrap}aside,section{background:white;border:1px solid #dee5e1;border-radius:12px;padding:16px;flex:1 1 310px}label{display:grid;grid-template-columns:5em 1fr 2em;gap:.3em;margin:.7em 0}input{width:100%;accent-color:#176961}svg{width:100%;display:block}button{border:1px solid #b6c4c3;background:#fff;color:inherit;border-radius:6px;font:inherit;font-size:.9em;padding:.35em .6em;margin:.15em;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums}strong{color:#176961}b{color:#ac491d}
+</style>
+<a href="results.html#order-age">← KAM results</a>
+<h1>Did the heads just trade places?</h1>
+<p>Imagine blocking older context for each of three heads in turn. The first model’s loss rises by 5, 15 and 40 millinats per token. What happens if the second model’s heads play the same roles in a different order?</p>
+<main><aside><strong>Model A · fixed at 5, 15 and 40</strong>
+<h2>Model B</h2>
+<label>Head 1<input id="i0" type="range" min="0" max="60" value="40"><span id="v0"></span></label>
+<label>Head 2<input id="i1" type="range" min="0" max="60" value="5"><span id="v1"></span></label>
+<label>Head 3<input id="i2" type="range" min="0" max="60" value="15"><span id="v2"></span></label>
+<button onclick="set([40,5,15])">Swap labels</button><button onclick="set([15,25,50])">Shift all</button><button onclick="set([10,25,37])">Change both</button><button onclick="set([20,20,20])">All equal</button>
+</aside>
+<section><svg viewBox="0 0 365 294" role="img" aria-label="Sorted and centered head profiles"><path d="M35 254 L320 254 A285 285 0 0 0 177.5 7.18 Z" fill="#f1f5f2" stroke="#b5c6c2"/><text x="4" y="22" font-size="13">Two lowest tied</text><text x="192" y="278" font-size="13">Two highest tied</text><text x="4" y="268" font-size="13">Equal</text><g id="points"></g></svg>
+<output id="summary" aria-live="polite"></output></section></main>
+<h2>How to read the picture</h2>
+<p>Sort the three penalties from low to high, then subtract their average. Sorting removes head labels. Subtracting the average removes equal shifts. That leaves two independent coordinates, so the whole pattern fits in a plane.</p>
+<p>The distance from the origin measures <strong>spread</strong>. The angle records where the middle head sits between the extremes. The <b>shape contribution</b> measures what that angle difference adds to squared distance. When all heads are equal, shape contributes zero.</p>
+<p>Try “Swap labels” and “Shift all.” Both leave the points on top of each other. Then choose “Change both” to separate them. These controls use invented values. See the <a href="results.html#order-age">experiment with trained models</a> for measurements.</p>
+<script>
+const el=id=>document.getElementById(id)
+function project(v){
+ const [l,m,h]=[...v].sort((a,b)=>a-b),x=(h-l)/Math.sqrt(6),y=(h+l-2*m)/Math.sqrt(18)
+ const u=x*Math.sqrt(3)/2-y/2,w=y*Math.sqrt(3)/2+x/2
+ return {x:35+10*u,y:254-10*w,r:Math.hypot(x,y),mean:(l+m+h)/3}
+}
+function set(v){v.forEach((q,i)=>el('i'+i).value=q);draw()}
+function draw(){
+ const v=[0,1,2].map(i=>+el('i'+i).value)
+ v.forEach((n,i)=>el('v'+i).textContent=n)
+ const a=project([5,15,40]),b=project(v),d=((a.x-b.x)**2+(a.y-b.y)**2)/100
+ const spread=(a.r-b.r)**2,shape=Math.max(0,d-spread)
+ el('points').innerHTML='<path d="M35 254 L'+a.x+' '+a.y+' L'+b.x+' '+b.y+' Z" fill="none" stroke="#789195"/><circle cx="'+a.x+'" cy="'+a.y+'" r="8" fill="#176961"/><circle cx="'+b.x+'" cy="'+b.y+'" r="5" stroke="white" fill="#b54d20"/>'
+ el('summary').innerHTML='<strong>● A</strong> &nbsp; <b>● B</b><br>Squared distance '+d.toFixed(2)+'<br>Spread '+spread.toFixed(2)+' · Shape '+shape.toFixed(2)+'<br>Mean shift '+(b.mean-a.mean).toFixed(2)+' millinats'
+ return {a,b,d,spread,shape}
+}
+for(let i=0;i<3;i++)el('i'+i).oninput=draw
+draw()
+</script></html>

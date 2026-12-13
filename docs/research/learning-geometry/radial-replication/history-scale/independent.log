@@ -1,0 +1,30 @@
+Verified all 48 historical control files and 14 corruption rejections.
+Synthetic Cartesian resampling, score directions, strict matching boundaries, common starts and both checkpoints passed.
+24 paired L4 jobs verified, total seconds 2244
+Checked 48 raw receipts, 96 pinned controls, 384 score arrays and 6144 donor updates.
+dot ordinary mean applied, cosine, clipped fraction, final moment norms 1.0 1.0 0.0 [0.10333238 0.00099901]
+dot rolled mean applied, cosine, clipped fraction, final moment norms 0.13530451671288646 0.4964357214017146 0.0 [1.92903092e-02 2.96907910e-05]
+dot batch mean applied, cosine, clipped fraction, final moment norms 0.14150021538353286 1.0 0.0 [1.62941972e-02 2.19176089e-05]
+dot constant mean applied, cosine, clipped fraction, final moment norms 0.14150021538353288 1.0 0.0 [1.46199294e-02 2.00276325e-05]
+radial ordinary mean applied, cosine, clipped fraction, final moment norms 1.0 1.0 0.0 [0.10322003 0.00099809]
+radial rolled mean applied, cosine, clipped fraction, final moment norms 0.1353196901194704 0.49648025360133596 0.0 [1.93458631e-02 2.96748219e-05]
+radial batch mean applied, cosine, clipped fraction, final moment norms 0.14153151340753034 1.0 0.0 [1.62936531e-02 2.19155905e-05]
+radial constant mean applied, cosine, clipped fraction, final moment norms 0.1415315134075303 1.0 0.0 [1.46070865e-02 2.00176825e-05]
+Verified 72 tests, 1,728 paired values, 720 margins, all sign counts and 144 adjusted endpoints. Max endpoint deviation 7.396860901565105e-15
+Unconditional scalar minus rolled joint cost 128 batch ['negative', 'negative']
+Unconditional scalar minus rolled joint cost 128 constant ['negative', 'negative']
+Unconditional scalar minus rolled joint cost 512 batch ['negative', 'unresolved']
+Unconditional scalar minus rolled joint cost 512 constant ['unresolved', 'unresolved']
+All 24 joint, 24 accuracy decisions and two claim bundles matched. {128: {'rolled_gain': True, 'batch_matches': False, 'batch_trails': False, 'batch_beats': True, 'constant_matches': False, 'constant_trails': False, 'constant_beats': True}, 512: {'rolled_gain': True, 'batch_matches': True, 'batch_trails': False, 'batch_beats': False, 'constant_matches': True, 'constant_trails': False, 'constant_beats': False}}
+dot-128-ordinary-rolled raw 0.0338618 calibrated 0.0381909 [0.0313757,0.0449801] log rank 0.0332893 positive positive
+dot-128-batch-rolled raw -0.0072291 calibrated -0.0078660 [-0.0112328,-0.0054542] log rank -0.0068000 negative negative
+dot-128-constant-rolled raw -0.0048874 calibrated -0.0052761 [-0.0087124,-0.0029453] log rank -0.0045800 negative unresolved
+dot-512-ordinary-rolled raw 0.0063966 calibrated 0.0074348 [0.0033282,0.0111348] log rank 0.0058647 positive unresolved
+dot-512-batch-rolled raw -0.0013876 calibrated -0.0015406 [-0.0035166,-0.0001644] log rank -0.0012192 negative unresolved
+dot-512-constant-rolled raw -0.0009416 calibrated -0.0010644 [-0.0026979,0.0002741] log rank -0.0007681 unresolved unresolved
+radial-128-ordinary-rolled raw 0.0334955 calibrated 0.0376927 [0.0302703,0.0473745] log rank 0.0329173 positive positive
+radial-128-batch-rolled raw -0.0067960 calibrated -0.0074985 [-0.0103547,-0.0047788] log rank -0.0064607 negative negative
+radial-128-constant-rolled raw -0.0044284 calibrated -0.0048776 [-0.0075709,-0.0028700] log rank -0.0042072 negative unresolved
+radial-512-ordinary-rolled raw 0.0066878 calibrated 0.0077577 [0.0036457,0.0127212] log rank 0.0058249 positive unresolved
+radial-512-batch-rolled raw -0.0011066 calibrated -0.0012208 [-0.0036074,0.0011994] log rank -0.0010458 unresolved unresolved
+radial-512-constant-rolled raw -0.0006476 calibrated -0.0006789 [-0.0028272,0.0014293] log rank -0.0005191 unresolved unresolved
