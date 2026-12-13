@@ -137,6 +137,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="fisher-dot">
+      <h2>Is sensitivity specific to radial attention?</h2>
+      <p>A previous experiment found that changing the direction of a weight update could make its effect on predictions almost eight times smaller. Would ordinary dot attention show the same pattern?</p>
+      <p>Both decoders moved token probabilities much more than controls of the same size. On five text sources the sensitivity ratio was 15.38 for dot and 12.22 for radial. The paired comparison did not establish a difference. With changes sized on separate calibration windows, adjusting confidence saved 18.12 micronats per target in the radial model versus 0.87 for its first-layer key update. Confidence adjustment left every token ranking unchanged.</p>
+      <figure><img src="fisher-dot-comparison.png" loading="lazy" style="max-width:100%;height:auto" alt="Nine starts per decoder show strong sensitivity versus sign controls, but small and variable changes in prediction loss."></figure>
+      <p>The strongest control changed how confident the model was in answers it had already ranked. The size of each change was matched on calibration text. On evaluation text the radial update moved the probabilities much farther than the confidence adjustment and saved less loss.</p>
+      <figure><img src="fisher-dot-budget.png" loading="lazy" style="max-width:100%;height:auto" alt="The radial update moved predictions nine times the calibration target, yet adjusting confidence saved more loss with about one target unit of movement."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/fisher-dot">Read the matched comparison, sign proof and calibration checks</a></p>
+    </section>
     <section id="gradient-fisher">
       <h2>How much do token probabilities move?</h2>
       <p>Imagine changing a model’s weights twice by exactly the same amount. One change might alter which word it expects. The other might barely affect the odds. We took the difference between two AdamW updates and flipped the signs of half its rows per attention head. This keeps every entry’s magnitude and every singular value fixed.</p>

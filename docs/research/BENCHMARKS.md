@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Is sensitivity specific to radial attention?
+
+Both decoders moved token probabilities much more than controls of the same size. On five text sources the sensitivity ratio was 15.38 for dot and 12.22 for radial. The paired comparison did not establish a difference. With changes sized on separate calibration windows, adjusting confidence saved 18.12 micronats per target in the radial model versus 0.87 for its first-layer key update. Confidence adjustment left every token ranking unchanged. [Scores, confidence intervals and sources](learning-geometry/radial-replication/fisher-dot/README.md)
+
 ### How much do token probabilities move?
 
 The difference between two first-layer updates moved token probabilities 7.89 times as much as a matched control on the ordinary training path and 6.94 times as much on the reflected path, measured by symmetric KL. The difference was only about one billionth of a nat per target. Including the penalty derivative lowered average prediction loss in five of nine starts on one path and four of nine on the other. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-fisher/README.md)
