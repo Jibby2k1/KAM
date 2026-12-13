@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Which layer benefits from signed training?
+
+On the same 1,024 PNNL reports, we compared 384 fits at common clamped inference. Allowing negative current-token weights in layer two during training saved 4.48–6.37 millinats per target across both widths and both scoring rules. The layer-one effect remained unresolved. With only one layer allowed to subtract, layer two won on both loss and rank at width 192. At width 384 it won on loss while the rank comparison remained uncertain. [Layer, pass and next-token analyses](learning-geometry/radial-replication/layer-interventions/README.md)
+
 ### Does the gain survive a wider model?
 
 On 1,024 new Pacific Northwest National Laboratory report descriptions, allowing the model to subtract the current token during training improved predictions even after we removed that option at evaluation. At 1.71M and 5.19M parameters, perplexity fell by 0.48–0.69% relative to equally sized models trained with nonnegative weights. Both dot and radial attention also beat their plain local controls on loss and correct-token rank. The evidence supports a training effect shared across scorers. Whether it grows with width remains unresolved. [Scores, confidence intervals and sources](learning-geometry/radial-replication/width-transfer/README.md)

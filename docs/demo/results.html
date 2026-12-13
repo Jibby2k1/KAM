@@ -137,6 +137,18 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="layer-interventions">
+      <h2>Which layer benefits from subtraction?</h2>
+      <p>We let either layer, both, or neither subtract the current token during training. At evaluation we required nonnegative weights everywhere. All four models saw the same documents.</p>
+      <p>Allowing negative current-token weights in layer two during training saved 4.48–6.37 millinats per target across both widths and both scoring rules. The layer-one effect remained unresolved. With only one layer allowed to subtract, layer two won on both loss and rank at width 192. At width 384 it won on loss while the rank comparison remained uncertain.</p>
+      <figure><img src="layer-interventions.png" style="max-width:100%;height:auto" loading="lazy" alt="Layer two improved loss at both widths. Layer one has intervals spanning zero."><figcaption>Read the bottom row from left to right. A point left of zero favors letting only the second layer subtract. The plot shows loss. The decision also requires rank improvement.</figcaption></figure>
+      <h3>Does the training pass matter too?</h3>
+      <p>On World Bank papers, signing the second pass saved 1.40 millinats per target for dot and 1.31 for radial, averaging over pass one. Comparing the two single-pass choices directly gave no clear winner.</p>
+      <figure><img src="pass-interventions.png" style="max-width:100%;height:auto" loading="lazy" alt="The second training pass helps on average but the direct comparison is unresolved."></figure>
+      <h3>When does a change help the next token?</h3>
+      <p>Imagine moving the correct token’s score up by 0.10 relative to the previous model’s average score change. If the KL divergence from the old distribution to the new one is 0.07 nats, loss falls by 0.03. If it is 0.12, loss rises by 0.02. This calculation works for any change to the logits. It explains a measured prediction change without promising what the next training run will learn.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/layer-interventions">Inspect the paired comparisons</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/layer-interventions/proof/TOKEN.md">Work through the identity and Lean proof</a></p>
+    </section>
     <section id="width-transfer">
       <h2>Does the gain survive a wider model?</h2>
       <p>On 1,024 new Pacific Northwest National Laboratory report descriptions, allowing the model to subtract the current token during training improved predictions even after we removed that option at evaluation. At 1.71M and 5.19M parameters, perplexity fell by 0.48–0.69% relative to equally sized models trained with nonnegative weights. Both dot and radial attention also beat their plain local controls on loss and correct-token rank. The evidence supports a training effect shared across scorers. Whether it grows with width remains unresolved.</p>
