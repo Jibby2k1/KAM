@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does predictive uncertainty help choose a mixture?
+
+Across RFC and CORDIS, an entropy and disagreement gate improved average log rank while worsening log loss against one fitted weight for ordinary training. Anchored training still improved both measures against the two matched gated controls for dot and radial. No architecture win follows. [Scores and transfer bounds](learning-geometry/radial-replication/prefix-gate/RESULTS.md)
+
 ### When does the order of examples matter?
 
 Reordering the first 128 batches changed relative layer-two head roles more than reordering the next 896, even after a shared second pass. Both scorers passed the remote-attention and loss tests. Early attention changes did not reliably predict later suppression costs for radial scoring. [Head measurements and proof](learning-geometry/radial-replication/head-order/RESULTS.md)

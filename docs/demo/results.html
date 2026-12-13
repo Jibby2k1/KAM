@@ -137,6 +137,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="prefix-gate">
+      <h2>Can a model rank the answer higher and still predict it worse?</h2>
+      <p>Across RFC and CORDIS, an entropy and disagreement gate improved average log rank while worsening log loss against one fitted weight for ordinary training. Anchored training still improved both measures against the two matched gated controls for dot and radial. No architecture win follows.</p>
+      <p>Suppose the right word moves from third place to second but its probability falls from 20% to 15%. That can happen when the top word takes most of the probability. The rank improves while log loss rises. We saw these two metrics move apart in every matched fit on both panels.</p>
+      <figure><img src="prefix-gate.png" loading="lazy" style="width:100%" alt="The gate raises log loss over a scalar blend. Anchored training lowers log loss with the same gate class."><figcaption>The gate sees how uncertain the neural and count predictions are and how much the two distributions disagree. It chooses the mixture weight before the next word is revealed. Neither panel was new.</figcaption></figure>
+      <details><summary>How far can a theoretical guarantee travel?</summary><p>Imagine two types of text. In one, the network assigns the right word 75% probability and counts assign it 25%. In the other, their roles reverse. Giving the stronger predictor 60% of the vote yields 55% probability in both types. A single fixed weight catches up as one type becomes much more common.</p>
+      <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
+    </section>
     <section id="head-order">
       <h2>When does the order of examples matter?</h2>
       <p>Reordering the first 128 batches changed relative layer-two head roles more than reordering the next 896, even after a shared second pass. Both scorers passed the remote-attention and loss tests. Early attention changes did not reliably predict later suppression costs for radial scoring.</p>
