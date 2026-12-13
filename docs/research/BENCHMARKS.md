@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Can the decoder predict rare events from its state?
+
+A linear readout of the hidden state ranked rare events better on validation news. Against a simpler adjustment of the decoder’s own odds, it improved predictions on books and project reports but worsened them on software manuals and BillSum. Both architectures showed this split. The simpler adjustment beat a shared offset in 14 of 18 comparisons. Product features earned no confirmed wins over the linear state readout. Neither learned state readout passed the transfer rule. [Training controls, scores and proof](learning-geometry/radial-replication/context-readout/README.md)
+
 ### Does a rare-token correction travel?
 
 One rare-token adjustment fitted on news and medical text reduced loss on books, software manuals and project reports in both architectures. It beat global calibration alone, a random group of the same size and a continuous frequency adjustment in all six comparisons each. Collapsing whitespace roughly halved the savings on manuals and reports. The correction reallocates probability between rare and common tokens while preserving rankings within each group. The study establishes no advantage for radial attention over dot attention. [Training controls, scores and proof](learning-geometry/radial-replication/format-transfer/README.md)

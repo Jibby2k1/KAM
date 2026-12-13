@@ -372,6 +372,16 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="context-readout">
+      <h2>Can the decoder tell when a rare token is coming?</h2>
+      <p>Suppose a model gives the rare group the right probability on average. It can still be too confident in one sentence and too cautious in another. We asked whether its internal state could identify those errors before seeing the next token.</p>
+      <p>A linear readout of the hidden state ranked rare events better on validation news. Against a simpler adjustment of the decoder’s own odds, it improved predictions on books and project reports but worsened them on software manuals and BillSum. Both architectures showed this split. The simpler adjustment beat a shared offset in 14 of 18 comparisons. Product features earned no confirmed wins over the linear state readout. Neither learned state readout passed the transfer rule.</p>
+      <figure><a href="context-odds.png"><img loading="lazy" src="context-odds.png" alt="Fitted rare-event log odds for all eighteen models."></a><figcaption>The solid lines move extreme predictions closer together. Each line still rises from left to right, so the original ordering of events stays intact.</figcaption></figure>
+      <figure><a href="context-readout.png"><img loading="lazy" src="context-readout.png" alt="Hidden-state and product readouts compared with constant, odds and punctuation controls across nine sources."></a>
+      <figcaption>Each point compares two readouts on the same frozen model. The thin lines show uncertainty over starts and document blocks. Positive values favor the first readout named above each column.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/context-readout">Explore the scores, the mathematical criterion and its Lean proof</a>.</p>
+    </section>
+
     <section id="format-transfer">
       <h2>Does a rare-token correction travel?</h2>
       <p>Consider a line break in a software manual. If the model saw hardly any line breaks during training, it may assign a tiny probability to a perfectly ordinary continuation. We fitted one adjustment for all rare tokens on news and medical text, then kept it fixed for books, manuals and research reports.</p>
