@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Which change helped the mixture?
+
+Stronger smoothing improved the blend in all ten model–source comparisons at the original neural weight. Averaging both orders of change, refitting that weight on development articles gave back some of the gain in all ten. Both dot and radial decoders added value over smoothed counts. Full attention beat the short-window control in only one of ten tests with the same refitted weight and stronger smoothing. These five previously scored sources support complementary prediction at this scale. They leave the role of long-range retrieval unresolved. [Crossed results, derivation and audits](learning-geometry/radial-replication/count-cross/README.md)
+
 ### Should the decoder train on top of counts?
 
 Training the decoder to correct counts won 0 of 30 comparisons with ordinary initialization and 0 of 30 from zero. On XSum the dot decoder raised the correct score by 0.0355 nats relative to the table average, but shifting the distribution cost 0.1133 nats. Perplexity rose from 122.29 to 132.18. Simply averaging probabilities reached 99.56. A learned blend beat a constant weight only on arXiv for both architectures, passing 2 of 6 tests across previously scored panels. Nine starts and 230,400 targets per source. No radial advantage established.

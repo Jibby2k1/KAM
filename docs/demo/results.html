@@ -370,6 +370,17 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="count-cross">
+      <h2>Which change helped the mixture?</h2>
+      <p>When a phrase occurs rarely, a table can give too much confidence to the few words seen after it. Smoothing shifts some probability to words suggested by shorter phrases. We changed two things at once in the earlier study. We strengthened smoothing and let the decoder take a different share of the vote.</p>
+      <p>To separate them, imagine going from the old system to the new one twice. First change smoothing, then change the weight. Now reverse the order. Average what each step saved on the two paths. These two averages add up exactly to the observed improvement in log loss.</p>
+      <p>Stronger smoothing improved the blend in all ten model–source comparisons at the original neural weight. Averaging both orders of change, refitting that weight on development articles gave back some of the gain in all ten. Both dot and radial decoders added value over smoothed counts. Full attention beat the short-window control in only one of ten tests with the same refitted weight and stronger smoothing. These five previously scored sources support complementary prediction at this scale. They leave the role of long-range retrieval unresolved.</p>
+      <p>We matched news and reviews by how often the table saw a phrase and how uncertain its predictions were. At a 50/50 blend, giving the decoder a little more weight helped Reuters and hurt movie reviews on average. The learned dot gate gave it nearly the same share on both, 38% and 39%. Matching covered 78% of the observations in each source.</p>
+      <figure><a href="count-cross.png"><img loading="lazy" src="count-cross.png" alt="Changes in token loss across five sources after smoothing, refitting weights and allowing broader attention."></a>
+      <figcaption>Points to the right favor each change. The final panel compares two separately trained decoders with the same blend weight. Read each horizontal scale separately.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/count-cross">Read the derivation and examine all 80 comparisons</a>.</p>
+    </section>
+
     <section id="count-tilt">
       <h2>What does it cost to change a prediction?</h2>
       <p>Imagine a count table that gives the correct word 20% probability. The decoder adds a score <em>t</em> to that word alone. The word gets a multiplier of exp(t). The whole distribution then has to sum to one, so we divide by 0.8 + 0.2 exp(t).</p>
