@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="fixed-set">
+      <h2>What changes when the cutoff moves?</h2>
+      <p>On 533 previously scored meetings, ordinary radial training saved 21.48 millinats per target over dot. The apparent 1.97 millinat penalty below the answer became a 4.33 millinat saving when we averaged over two fixed lists. Choosing either model’s list alone gave opposite conclusions. Total loss stayed the same under every accounting rule.</p>
+      <p>If the answer moves from second to first, its former rival now counts as a lower-ranked token. The rival can lose probability while the total below the answer grows. <a href="cutoff.html">Move the answer past its rival →</a></p>
+      <figure><img src="fixed-set-split.png" loading="lazy" style="max-width:100%;height:auto" alt="The estimates for the two fixed lists diverge during training. Their average stays slightly positive."></figure>
+      <p>Each model assigns more probability to its own leading list on average. This limits what the earlier curves can tell us about distracting words. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/fixed-set">See the comparison and proof</a>.</p>
+    </section>
     <section id="teacher-removal">
       <h2>Does the gain survive ordinary training?</h2>
       <p>With ordinary next-token training, radial attention lowered calibrated perplexity from 161.93 to 158.49 on 533 previously scored meetings. Both loss and correct-token rank improved in all nine paired starts and in both city averages. Early count guidance helped both models. Whether it helped radial more remains unresolved.</p>

@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### What changes when the cutoff moves?
+
+On 533 previously scored meetings, ordinary radial training saved 21.48 millinats per target over dot. The apparent 1.97 millinat penalty below the answer became a 4.33 millinat saving when we averaged over two fixed lists. Choosing either model’s list alone gave opposite conclusions. Total loss stayed the same under every accounting rule. [Scores, confidence intervals and sources](learning-geometry/radial-replication/fixed-set/README.md)
+
 ### Does the gain survive ordinary training?
 
 With ordinary next-token training, radial attention lowered calibrated perplexity from 161.93 to 158.49 on 533 previously scored meetings. Both loss and correct-token rank improved in all nine paired starts and in both city averages. Early count guidance helped both models. Whether it helped radial more remains unresolved. [Scores, confidence intervals and sources](learning-geometry/radial-replication/teacher-removal/README.md)

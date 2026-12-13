@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the cutoff moves · KAM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:790px;padding:4vw;background:#f7f6f0;color:#112f41;font:17px/1.5 system-ui}h1{font:clamp(32px,5vw,52px)/1.04 Georgia;margin:.6em 0}a{color:#00665c}section{background:white;border:1px solid #deded5;padding:4%;border-radius:14px}input{width:100%;accent-color:#00665c;margin:1em 0}label,b{font-weight:650}.row{display:flex;height:55px;margin:.4em 0 1em;gap:2px}.row span{display:grid;place-items:center;background:#e6eae9;font-size:14px}.row .t{background:#007266;color:white}.row .a{background:#24476a;color:white}.in{border-bottom:6px solid #f5b642}table{width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.45em 0;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}small{font-size:14px}#note{color:#00594f}
+</style>
+<a href="results.html#fixed-set">← KAM results</a>
+<h1>When the right answer rises, what falls below it?</h1>
+<p>Imagine four possible next tokens. The correct token is green. Move probability from its strongest rival to the answer. The gold line marks the list through the answer, including the answer itself.</p>
+<section>
+<label for="slider">Answer probability in the second model · <output id="pct"></output></label>
+<input type="range" min="30" max="55" value="42" id="slider">
+<b>First model</b><div id="first" class="row"></div>
+<b>Second model</b><div id="second" class="row"></div>
+<small>Sorted by probability. The rival goes first on a tie.</small>
+<p id="note" aria-live="polite"></p>
+<table><thead><tr><th>Loss saved</th><th>Within</th><th>Outside</th><th>Total</th></tr></thead><tbody id="data"></tbody></table>
+<small>Values in nats. Positive numbers favor the second model. Columns may differ by rounding.</small>
+</section>
+<h2>Read the jump at 36%</h2>
+<p>At 35% the two tokens tie. At 36% the answer comes first. Its rival now counts as part of the tail, even though the rival has just lost probability.</p>
+<p>For a fixed list, the outside cost is minus the log of its combined probability. The within cost is minus the log of the answer’s share of that probability. Their sum is always minus the log of the answer probability. The last row averages two comparisons, each using the same list for both models.</p>
+<p>This example is constructed. The <a href="results.html#fixed-set">measured results</a> use the full vocabulary.</p>
+<script>
+const el=id=>document.getElementById(id)
+function update(){
+ const x=Number(el('slider').value),a=[40,30,20,10],b=[70-x,x,20,10]
+ el('pct').textContent=x+'%'
+ function show(id,p){
+  const order=[0,1,2,3].sort((i,j)=>p[j]-p[i]||i-j)
+  const n=order.indexOf(1)+1
+  el(id).innerHTML=order.map((i,j)=>'<span class="'+(['a','t','',''][i])+(j<n?' in':'')+'" style="width:'+p[i]+'%" aria-label="'+['rival','answer','other','other'][i]+' '+p[i]+'%">'+p[i]+'%</span>').join('')
+  return order.slice(0,n)
+ }
+ const A=show('first',a),B=show('second',b)
+ const mass=(p,s)=>s.reduce((v,i)=>v+p[i],0)
+ const gain=Math.log(x/30),moving=Math.log(mass(b,B)/mass(a,A)),fixed=(Math.log(mass(b,A)/mass(a,A))+Math.log(mass(b,B)/mass(a,B)))/2
+ el('note').textContent='Probability below the answer goes from 30% to '+(100-mass(b,B))+'%. '+(x>35?'The rival just changed sides.':'Both models include the rival in the leading set.')
+ el('data').innerHTML=[moving,fixed].map((v,i)=>'<tr><td>'+['Moving list','Fixed lists'][i]+'</td>'+[gain-v,v,gain].map(z=>'<td>'+z.toFixed(3)+'</td>').join('')+'</tr>').join('')
+ return [gain,moving,fixed]
+}
+el('slider').oninput=update
+update()
+</script></html>
