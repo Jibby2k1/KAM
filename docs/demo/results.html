@@ -44,6 +44,7 @@
   <script src="prediction-gap.js" defer></script>
   <script src="training-mix.js" defer></script>
   <script src="combine.js" defer></script>
+  <script src="prior-mean.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -370,6 +371,28 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="causal-centering">
+      <h2>Can a running average make the state readout more reliable?</h2>
+      <p>The hidden state can raise the odds of a rare token throughout a document. We tried using only the amount by which its current advice differs from its earlier advice. At the first position we use the odds model alone. At every later position we subtract the mean of the previous shifts.</p>
+      <h3>Try three predictions</h3>
+      <p>The toy state readout adds 3, 5 and 4 to the log odds. Move the second value or add a constant to all three. A positive correction raises the rare group’s probability. The offline calculation sees all three values, including the future.</p>
+      <div id="prior-mean-lab" hidden>
+        <label for="prior-middle">Second shift before the common offset</label>
+        <input id="prior-middle" type="range" min="1" max="7" value="5" step="0.25">
+        <output id="prior-m-value" for="prior-middle">5</output><br>
+        <label for="prior-offset">Common offset</label>
+        <input id="prior-offset" type="range" min="-3" max="3" value="0" step="0.25">
+        <output id="prior-o-value" for="prior-offset">0</output>
+        <svg id="prior-chart" role="img" aria-label="Three shifts for each of the raw, running and offline methods" viewBox="0 0 570 215" style="width:100%;display:block"></svg>
+        <p id="prior-totals" aria-live="polite"></p>
+      </div>
+      <p>For the starting values, the running corrections are 0, 2 and 0. The offline corrections are −1, 1 and 0. Their squared sums are 4 and 2. Lean verifies that the running sum of squares can reach, but cannot exceed, twice the offline value. Prediction quality still depends on which tokens actually follow.</p>
+      <p>For both dot and radial decoders, subtracting the state readout’s running average improved next-token predictions over the odds-only baseline on six of nine previously examined sources. It hurt on Reuters and reviews. BillSum was inconclusive. On manuals, dot perplexity fell from 620.71 to 612.77. Applying the same correction one token late erased enough of its value that the on-time version won 16 of 18 comparisons. Neither decoder passed the full transfer rule.</p>
+      <figure><a href="causal-centering.png"><img loading="lazy" src="causal-centering.png" alt="Measured changes in token loss and within-document alignment across nine sources for two decoder families."></a>
+      <figcaption>The first three comparisons measure prediction changes. The last two measure alignment within each document after accounting for the cost of changing probabilities.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/causal-centering">Read the experiment, proof and worked example</a>.</p>
     </section>
 
     <section id="context-readout">

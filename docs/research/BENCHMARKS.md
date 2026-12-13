@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Can causal centering recover the signal?
+
+For both dot and radial decoders, subtracting the state readout’s running average improved next-token predictions over the odds-only baseline on six of nine previously examined sources. It hurt on Reuters and reviews. BillSum was inconclusive. On manuals, dot perplexity fell from 620.71 to 612.77. Applying the same correction one token late erased enough of its value that the on-time version won 16 of 18 comparisons. Neither decoder passed the full transfer rule. [Training controls, scores and proof](learning-geometry/radial-replication/causal-centering/README.md)
+
 ### Can the decoder predict rare events from its state?
 
 A linear readout of the hidden state ranked rare events better on validation news. Against a simpler adjustment of the decoder’s own odds, it improved predictions on books and project reports but worsened them on software manuals and BillSum. Both architectures showed this split. The simpler adjustment beat a shared offset in 14 of 18 comparisons. Product features earned no confirmed wins over the linear state readout. Neither learned state readout passed the transfer rule. [Training controls, scores and proof](learning-geometry/radial-replication/context-readout/README.md)
