@@ -47,6 +47,10 @@ On 2,048 additional arXiv articles, a learned marker for the existing two-piece 
 
 Across RFC and CORDIS, an entropy and disagreement gate improved average log rank while worsening log loss against one fitted weight for ordinary training. Anchored training still improved both measures against the two matched gated controls for dot and radial. No architecture win follows. [Scores and transfer bounds](learning-geometry/radial-replication/prefix-gate/RESULTS.md)
 
+### What if every batch stays intact?
+
+With every batch held intact, changing the first 128 batches shifted relative head roles more than changing the next 896. Both scorers passed the attention and suppression tests. All 24 scorer-by-start comparisons agreed for attention and 23 of 24 agreed for loss sensitivity. The two scorers share starts. [Intact-batch results](learning-geometry/radial-replication/batch-order/RESULTS.md)
+
 ### When does the order of examples matter?
 
 Reordering the first 128 batches changed relative layer-two head roles more than reordering the next 896, even after a shared second pass. Both scorers passed the remote-attention and loss tests. Early attention changes did not reliably predict later suppression costs for radial scoring. [Head measurements and proof](learning-geometry/radial-replication/head-order/RESULTS.md)

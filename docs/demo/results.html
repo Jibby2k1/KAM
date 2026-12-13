@@ -146,6 +146,14 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="batch-order">
+      <h2>What if every batch stays intact?</h2>
+      <p>With every batch held intact, changing the first 128 batches shifted relative head roles more than changing the next 896. Both scorers passed the attention and suppression tests. All 24 scorer-by-start comparisons agreed for attention and 23 of 24 agreed for loss sensitivity. The two scorers share starts.</p>
+      <p>Make a stack of 1,024 batches. Move entire batches, keeping every example and its position inside each batch fixed. The second pass is identical across the four copies. This separates the effect of timing from the need to change which examples meet in a batch.</p>
+      <figure><img src="batch-order.png" loading="lazy" style="width:100%" alt="Green early-order changes are typically longer than orange late-order changes. Both scorers show the pattern."><figcaption>These are new starting conditions on the same PNNL reports. One start accounted for as much as 49% of a measured gap. The direction survived dropping any one start.</figcaption></figure>
+      <p>Changing timing alone was sufficient under this learning-rate schedule. This does not tell us which order improves prediction.</p>
+      <p><a href="head-paths.html#intact">Explore the intact batches</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/batch-order/RESULTS.md">Inspect the paired estimates</a></p>
+    </section>
     <section id="head-order">
       <h2>When does the order of examples matter?</h2>
       <p>Reordering the first 128 batches changed relative layer-two head roles more than reordering the next 896, even after a shared second pass. Both scorers passed the remote-attention and loss tests. Early attention changes did not reliably predict later suppression costs for radial scoring.</p>
