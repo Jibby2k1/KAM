@@ -1,0 +1,7 @@
+# Is full correction of the proper gradient a new optimizer?
+
+At the logit layer test the proposed correction in isolation. Use the analytical gradient of the proper uniform reference score and the inverse map from proof/README.md. Compare float64 automatic differentiation on small fixtures and direct computation across a fixed natural probability table. Check both convex mixtures and the unsmoothed boundary. No new model fits. This is an exact gradient diagnostic and a descriptive numerical comparison.
+
+Use the original table fitted to newsfit and medfit. Evaluate all 150 predictions in the first 128 development windows. Compare uniform smoothing at 1/2046 with ordinary log loss. This is a surrogate distribution for numerical tests, separate from the neural model. The development sample cannot establish test performance. Group by the ratio of target probability to the uniform reference. For each bucket report frequency, median proportion of target gradient retained, median Euclidean cosine with ordinary gradients and median weighted norm ratio. Report global absolute reconstruction errors and double-check the action on a tiny linear readout. The weighted norm of a zero-sum logit gradient v is sqrt(sum(v_i^2 / p_i)). Only tangent vectors are used.
+
+If the exact inverse yields the ordinary gradient, stop that correction as a distinct optimizer. Partial correction can still change the learning dynamics. Require an independent mechanism before spending GPU resources.

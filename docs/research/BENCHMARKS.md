@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Is a correct probability optimum enough?
+
+Matching uniform smoothing on predictions and targets preserves the true probability optimum. On 1,024 RFC abstracts it raised standalone perplexity from 156.54 to 178.11 for dot and 177.13 for radial. Mixing in ordinary loss reduced the harm. Neither rule passed the prediction test. [Scores and exact gradient geometry](learning-geometry/radial-replication/proper-score/RESULTS.md)
+
 ### Can ordinary training undo a bad start?
 
 On 1,024 RFC abstracts, weighting after update 32 raised standalone perplexity from 156.54 to 538.57 for dot and 542.77 for radial. Weighting the first 32 updates alone gave 158.98 and 158.41. The two periods compounded each other’s cost. Full recovery remains unresolved. [Schedule comparison](learning-geometry/radial-replication/training-switch/RESULTS.md)

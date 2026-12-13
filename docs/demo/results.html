@@ -137,6 +137,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="proper-score">
+      <h2>Can the right answer still be hard to learn?</h2>
+      <p>Matching uniform smoothing on predictions and targets preserves the true probability optimum. On 1,024 RFC abstracts it raised standalone perplexity from 156.54 to 178.11 for dot and 177.13 for radial. Mixing in ordinary loss reduced the harm. Neither rule passed the prediction test.</p>
+      <figure><img src="proper-score.png" loading="lazy" style="width:100%" alt="The smoothed loss and hybrid raise test loss for both dot and radial scoring."><figcaption>The gap shrinks when we retain half the ordinary loss. The predictor still loses ground, alone and in the blend.</figcaption></figure>
+      <h3>A correct answer with a faint gradient</h3>
+      <p>Imagine a token occurs 75% of the time. If we average the model with a fair coin, the model can hit 75% by saying 100%. Smoothing the labels too moves the training target to 62.5%. Now the model must say 75% to match it. The optimum is correct, but errors on unlikely tokens can give very little feedback.</p>
+      <figure><img src="proper-gradient.png" loading="lazy" style="width:100%" alt="In a count-table illustration, the lowest probability group retains a median 0.079% of its ordinary target gradient."><figcaption>Illustration with a fixed table on 19,200 development targets. An exact per-token inverse restores the ordinary gradient before backpropagation.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/proper-score/RESULTS.md">Measurements, derivations and Lean proofs</a> · <a href="#training-switch">When does weighting hurt?</a></p>
+    </section>
     <section id="training-switch">
       <h2>Can ordinary training undo a bad start?</h2>
       <p>On 1,024 RFC abstracts, weighting after update 32 raised standalone perplexity from 156.54 to 538.57 for dot and 542.77 for radial. Weighting the first 32 updates alone gave 158.98 and 158.41. The two periods compounded each other’s cost. Full recovery remains unresolved.</p>
