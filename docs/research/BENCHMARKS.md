@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which early gains traveled to a different training mix?
+
+The same 1,024 PNNL reports supplied both 128-update evaluations. Each score averages over six starts and four orders. The table reports calibrated perplexity. Lower is better.
+
+| Scorer | Ordinary | Rescale both once | Second only | Frozen schedule | Constant | Reversed |
+|---|---:|---:|---:|---:|---:|---:|
+| Dot | 249.00 | 238.43 | 236.79 | 240.11 | 240.90 | 244.41 |
+| Radial | 248.78 | 238.01 | 237.17 | 239.87 | 240.66 | 244.18 |
+
+The one-time intervention and frozen schedule each improved over ordinary training. The schedule beat its reversal but its advantage over the constant remained uncertain. This early result leaves final performance unresolved. [Data and controls](learning-geometry/radial-replication/step-transfer/RESULTS.md) · [Timing test](learning-geometry/radial-replication/step-schedule/RESULTS.md)
+
+Two mechanism checks limit interpretation. Clearing the squared-gradient average alone caused extreme updates in all 48 cases of the [moment crossover](learning-geometry/radial-replication/moment-crossover/RESULTS.md). On RFC and CORDIS, the [blend decomposition](learning-geometry/radial-replication/blend-attribution/RESULTS.md) found that curvature contributed more than the initial-share term for both scorers. Learned specialization remains unconfirmed.
+
 ### Does the training context transfer to new web families?
 
 On 307,200 targets from 2,048 screened C4 families, context-dependent training improved equal blends on both loss and log rank against ordinary, frequency-only and shuffled controls for both scorers. Top-one accuracy did not clearly improve over ordinary training. These predictions used a fixed count table. Count alone reached 171.62 perplexity.

@@ -155,6 +155,24 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="early-transfer">
+      <h2>Does faster early learning travel to another training mix?</h2>
+      <p>We switched to news, bills and research abstracts and measured predictions on 1,024 previously examined PNNL reports. After 128 updates, rescaling both Adam averages once reduced perplexity from 249.00 to 238.43 for dot and from 248.78 to 238.01 for radial.</p>
+      <figure><img src="step-schedule.png" loading="lazy" style="width:100%" alt="The frozen multiplier peaks near 1.48 at update 36, then returns close to one. The constant control stays near 1.073."><figcaption>Can the network get a similar benefit from a preset multiplier? The frozen curve beat its reversal. Its advantage over the constant remained uncertain. All three schedules used the same geometric mean multiplier.</figcaption></figure>
+      <p><a href="step-schedule.html">Inspect the schedule and predictions</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/step-transfer/RESULTS.md">Read the transfer test</a></p>
+    </section>
+    <section id="blend-attribution">
+      <h2>Where did the combined forecast gain?</h2>
+      <p>Imagine measuring each word’s improvement in proportion to the network’s original share of the forecast. On two previously examined datasets, this gave negative estimates for both models. The blend still improved because the shares changed as well.</p>
+      <figure><img src="blend-attribution.png" loading="lazy" style="width:100%" alt="The positive curvature term exceeds the initial-share term for both scorers on RFC and CORDIS."><figcaption>The initial-share contribution and the KL term add up to the gain. The bottom two rows split the first contribution further. The positive covariance indicates that the network tended to improve more on words where it already supplied a greater share.</figcaption></figure>
+      <p>The stricter test of learned specialization remained unsupported. <a href="blend-gain.html">Try the two-word example</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/blend-attribution/RESULTS.md">Inspect the matched controls</a></p>
+    </section>
+    <section id="moment-crossover">
+      <h2>What goes wrong when Adam’s two averages disagree?</h2>
+      <p>Keeping the gradient average while clearing the average of squared gradients made the first adaptive step 311 to 353 times as long as the larger control step. The denominator can become tiny while the numerator retains earlier gradients. All 48 cases crossed the prespecified tenfold limit.</p>
+      <figure><img src="moment-crossover.png" loading="lazy" style="width:100%" alt="Keeping gradients alone increases both loss and sensitivity to order."><figcaption>The artificial state was unstable. This prevents us from ranking the importance of the two averages under ordinary training.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/moment-crossover/RESULTS.md">Check the instability test</a></p>
+    </section>
     <section id="web-transfer">
       <h2>Does the right training context help on fresh web pages?</h2>
       <p>Predict each next word by averaging a network’s forecast with a table of counts from training. We changed how much weight a training example gets depending on how well the count table predicts the observed word from its context.</p>
