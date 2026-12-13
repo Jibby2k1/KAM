@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="teacher-removal">
+      <h2>Does the gain survive ordinary training?</h2>
+      <p>With ordinary next-token training, radial attention lowered calibrated perplexity from 161.93 to 158.49 on 533 previously scored meetings. Both loss and correct-token rank improved in all nine paired starts and in both city averages. Early count guidance helped both models. Whether it helped radial more remains unresolved.</p>
+      <figure><img src="teacher-removal-split.png" loading="lazy" style="max-width:100%;height:auto" alt="Under both training rules the correct token rises in rank by step 128 and leading competitors lose some of their advantage."></figure>
+      <p>Read the black curve as the sum of the three colored curves. The correct token moves up the list, and the tokens ahead of it have less of a lead. The extra probability assigned below it costs a little of that gain. <a href="rank-lab.html">Try the probability split</a>.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/teacher-removal">See the matched comparisons and uncertainty</a></p>
+    </section>
     <section id="city-transfer">
       <h2>Does radial training transfer to new city governments?</h2>
       <p>Across 533 previously unscored Seattle and Long Beach meetings, full radial attention lowered calibrated perplexity from 157.68 to 153.66 and improved the rank of the correct token. Both measures favored radial in both cities and in eight of nine starts. The training interventions did not identify a decisive layer or establish that differentiating the key length penalty caused the gain.</p>
