@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a better rank can cost more · KAM</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:auto;background:#f6f6f0;color:#112d40;font:17px/1.55 system-ui;padding:3vw}
+h1{font:clamp(2rem,5vw,3.6rem)/1.05 Georgia;margin:.46em 0}h2{font:1.7rem Georgia;margin:1.25em 0 .4em}p{max-width:79ch}
+a{color:#126457}header,small,.small{color:#456070;font-size:.88em}header{letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+.pair{display:flex;gap:16px;flex-wrap:wrap}section,aside{background:white;border:1px solid #dce4df;border-radius:12px;padding:18px;min-width:0;flex:1 1 400px}aside{flex-basis:330px}
+h3{font-size:1.04em;margin:0 0 .7em}strong{color:#176961}b{color:#a74519}
+input{width:100%;min-width:0;accent-color:#176961;margin:0;height:28px}
+label,.bar{display:grid;align-items:center;grid-template-columns:4.2em 1fr 4.4em;gap:.38em;margin:.72em 0}
+output,table,.bar,.calc{font-variant-numeric:tabular-nums}output,.bar span:last-child{text-align:right}
+button{border:1px solid #b6c4c3;background:#fff;color:inherit;border-radius:6px;font:inherit;font-size:.88em;padding:.42em .6em;margin:.14em .15em .14em 0;cursor:pointer}
+button[aria-pressed=true]{background:#175e55;border-color:#175e55;color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #bc4f20;outline-offset:3px}
+.block{padding:.55em 1em;border-left:3px solid #176961;background:#e7f1ec;margin:1em 0}
+table{font-size:.9em;border-collapse:collapse;width:100%}td,th{text-align:right;padding:.42em .14em;border-bottom:1px solid #e7ece8}td:first-child,th:first-child{text-align:left}
+section p:last-child,aside p:last-child{margin-bottom:0}footer{padding:1.4em 0}
+.rail,.stack{display:flex;overflow:hidden;background:#eef1f2;height:1em;border-radius:4px}.rail i{background:#3f647c}.bar.target i,.order{background:#176961}.bar.out i{background:#a6b9bf}.bar.target{color:#176961;font-weight:700}
+.outside{background:#4b6588}.competition{background:#be612b}
+.bar{grid-template-columns:5.3em 1fr 4em;margin:.8em 0}.bar.target{padding-bottom:.42em;border-bottom:2px dashed #829896}
+.stack{height:1.34em}.key{display:inline-block;width:.74em;height:.74em;margin-right:.42em;border-radius:.1em}
+.cost{display:grid;grid-template-columns:5em 1fr 3.6em;align-items:center;margin:.65em 0;gap:.44em}
+.cost output{font-weight:600}.calc{white-space:pre-line;font:1.23em Georgia;overflow-wrap:anywhere}.formula{padding-top:1em}
+@media(max-width:500px){body{font-size:16px;padding:4vw}section,aside{padding:13px}table{font-size:.84em}.cost{grid-template-columns:3.6em 1fr 3.25em}.bar{font-size:.95em}}
+</style></head><body>
+<header><a href="results.html#rank-cost">← KAM results</a> &nbsp; / &nbsp; Learning geometry</header>
+<main><h1>Why a better rank can cost more</h1>
+<p>Imagine four possible endings to “She opened the …” The next word in the text is <strong>door</strong>. It starts in third place with 23% probability. Can it climb to second while its probability falls?</p>
+<h2>1. Move the words</h2>
+<p>Try <strong>One strong rival</strong> and <strong>Two close rivals</strong>. Both give door the same rank and probability. Watch what happens to the words below the dashed line.</p>
+<div class="pair">
+<section>
+<h3>Next word probabilities</h3>
+<div id="bars" aria-label="Four words sorted by probability"></div>
+<div class="small" id="mass"></div>
+<div class="block" id="verdict" aria-live="polite"></div>
+</section>
+<aside>
+<h3>Change the relative weights</h3>
+<div role="group" aria-label="Examples"><button data-i="0">Start</button><button data-i="1">One strong rival</button><button data-i="2">Two close rivals</button><button data-i="3">All tied</button></div>
+<div id="controls"></div>
+<p class="small">Each probability is its weight divided by the total. Ties go to the earlier word in slider order. Door wins a tie.</p>
+</aside></div>
+<h2>2. Account for every part of the loss</h2>
+<p>Log loss is the surprise of seeing door, measured in nats. Lower is better. Rank accounts for part of that surprise. The rest comes from how the model splits its probability.</p>
+<div class="pair"><section>
+<h3>Log loss in nats</h3>
+<div class="cost">Start<div class="stack" id="oldbar"></div><output id="oldloss"></output></div>
+<div class="cost">Now<div class="stack" id="newbar"></div><output id="newloss"></output></div>
+<table aria-label="Log loss components in nats"><thead><tr><th>Cost</th><th>Start</th><th>Now</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small" id="compare"></p>
+</section><aside>
+<h3>Read the colors</h3>
+<p><i class="key order"></i><strong>Rank.</strong> If door ranks second, at least two words each have as much probability as door. Door can have at most half.</p>
+<p><i class="key outside"></i>Outside. The words below door use probability that the leading group could have shared.</p>
+<p><i class="key competition"></i><b>Competition.</b> Inside the leading group, door has the smallest share. This cost compares its share with the group average.</p>
+</aside></div>
+<section class="formula">
+<h3>Work it out</h3>
+<p>Let <em>p</em> be the probability of door, <em>r</em> its rank and <em>M</em> the combined probability of the first <em>r</em> words. Each of those words has probability at least <em>p</em>, so <em>rp ≤ M ≤ 1</em>. Each cost is nonnegative.</p>
+<div class="calc">−ln p = ln r − ln M + ln(M / (r p))</div>
+<p class="calc" id="calc"></p>
+<p class="small">Natural logarithms turn products into sums. The last two costs add to −ln(r p). Rounding may affect the displayed sum.</p>
+</section>
+<h2>3. What happened on real text?</h2>
+<p>We reduced Adam’s memory of squared gradients at a single step and kept the changed history. After 31 more updates, the dot model ranked the observed token higher on software manuals. Yet it assigned the token less probability in geometric mean.</p>
+<div class="block">For dot on manuals, log rank fell by <strong>27.85</strong> millinats per token. The other two costs rose by <b>100.26</b> combined. Loss therefore rose by <b>72.41</b>. On project descriptions, the same calculation gave a loss reduction of <strong>75.48</strong>.</div>
+<p>Each panel contained 256 works with 150 target positions per work. These averages combine six starts, four training orders and three intervention times. Different tokens can drive each change. The two slider examples show why aggregate loss and rank alone cannot tell us which of the other two costs increased.</p>
+</main>
+<footer class="small"><a href="results.html#rank-cost">Return to the results</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/rank-cost/README.md">Derivation, Lean proof and measured changes</a></footer>
+<script>
+'use strict';
+const names=['Door','Book','Box','File'],examples=[[230,390,340,40],[220,760,10,10],[220,350,215,215],[250,250,250,250]];
+const el=id=>document.getElementById(id);
+function model(w){
+ const sum=w.reduce((a,b)=>a+b,0),idx=[0,1,2,3].sort((a,b)=>w[b]-w[a]||a-b);
+ const r=idx.indexOf(0)+1,p=w[0]/sum,head=idx.slice(0,r).reduce((s,i)=>s+w[i],0),M=head/sum;
+ return {idx,r,p,M,probs:w.map(v=>v/sum),cost:[Math.log(r),-Math.log(M),Math.log(head/(r*w[0]))],loss:-Math.log(p)};
+}
+const old=model(examples[0]),fmt=x=>x.toFixed(3),pct=x=>(100*x).toFixed(1)+'%';
+function delta(x){return (x>=.0005?'+':'')+(Math.abs(x)<.0005?'0.000':fmt(x))}
+function update(){
+ const w=names.map((_,i)=>Number(el('w'+i).value)),q=model(w);
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(w.every((v,k)=>examples[i][k]===v))));
+ w.forEach((v,i)=>el('v'+i).textContent=v);
+ el('bars').innerHTML=q.idx.map((i,j)=>'<div class="bar '+(i===0?'target':j>=q.r?'out':'')+'"><span>'+(j+1)+' · '+names[i]+'</span><div class="rail"><i style="width:'+100*q.probs[i]+'%"></i></div><span>'+pct(q.probs[i])+'</span></div>').join('');
+ el('mass').textContent='Through door '+pct(q.M)+' · Below door '+pct(1-q.M);
+ el('verdict').textContent='Door moved from rank 3 to '+q.r+'. Its probability went from 23% to '+pct(q.p)+'.';
+ const max=Math.max(old.loss,q.loss);
+ for(const [id,d] of [['old',old],['new',q]]){
+  el(id+'bar').innerHTML=d.cost.map((x,i)=>'<i class="'+['order','outside','competition'][i]+'" style="width:'+100*x/max+'%"></i>').join('');
+  el(id+'loss').textContent=fmt(d.loss);
+ }
+ el('rows').innerHTML=['Rank','Outside','Competition','Total'].map((s,i)=>{
+  const a=i<3?old.cost[i]:old.loss,b=i<3?q.cost[i]:q.loss;
+  return '<tr><td>'+(i<3?'<i class="key '+['order','outside','competition'][i]+'"></i>':'')+s+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+delta(b-a)+'</td></tr>'
+ }).join('');
+ el('compare').textContent='Combined outside and competition cost changed by '+delta(q.loss-q.cost[0]-old.loss+old.cost[0])+' nats.';
+ el('calc').textContent='r = '+q.r+', p ≈ '+q.p.toFixed(5)+', M ≈ '+q.M.toFixed(5)+'\n'+fmt(q.loss)+' ≈ '+q.cost.map(fmt).join(' + ');
+}
+function preset(n){examples[n].forEach((v,i)=>el('w'+i).value=v);update()}
+el('controls').innerHTML=names.map((name,i)=>'<label>'+name+'<input id="w'+i+'" type="range" min="1" max="1000" step="1" aria-label="'+name+' weight"><output id="v'+i+'" for="w'+i+'"></output></label>').join('');
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',update));
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>preset(Number(b.dataset.i))));
+preset(1);
+</script></body></html>

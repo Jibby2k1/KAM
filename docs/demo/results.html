@@ -146,6 +146,13 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="rank-cost">
+      <h2>Who gets the probability when the right answer moves up?</h2>
+      <p>Imagine the correct piece moves from third place to second. Its probability can still fall from 23% to 22% if the first piece pulls far enough ahead. You can even hold rank and probability fixed while moving mass between the leader and the rest of the vocabulary.</p>
+      <p><a href="rank-cost.html">Move the probability mass yourself</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/rank-cost">Follow the proof</a></p>
+      <figure><img src="competition.png" loading="lazy" style="width:100%" alt="Leading competitors outweighed the gain from higher ranks on manuals. Calibration did not reverse the penalty."><figcaption>On software manuals, stronger competition among the leading tokens more than offset the gains from rank and from leaving less probability in the tail. On project descriptions, the rank gains were large enough to win.</figcaption></figure>
+      <p>Fitting one temperature per model on separate development documents narrowed the gap on manuals. Both models got worse in absolute terms. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/adam-schedule/competition.md">Read the paired results</a>.</p>
+    </section>
     <section id="source-reversal">
       <h2>Can a model guess correctly more often and still predict worse?</h2>
       <p>On fresh software manuals, the dot model’s first guess improved from 5.10% to 5.27% accuracy. Its perplexity rose from 814 to 876. The correct word piece moved up the ranking on average, yet the model gave it less probability on a geometric-mean basis. Both metrics improved on research project descriptions.</p>

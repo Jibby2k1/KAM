@@ -5,6 +5,23 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Why did the optimizer change help projects and hurt manuals?
+
+With the same edited starting weights and Adam history, we varied only the rule for choosing later step lengths. Using the native lengths instead of matching ordinary training saved 110.69 and 110.53 millinats per token on project descriptions, but cost 27.00 and 28.63 on software manuals, in dot and radial order. The direct source interaction passed for both scorers on these previously examined works. [Paired comparisons](learning-geometry/adam-schedule/source.md) · [Step-length derivation](learning-geometry/adam-schedule/) · [Length transplant](learning-geometry/adam-schedule/transplant.md)
+
+### Did a development temperature fix the loss?
+
+No. We fitted a separate temperature per endpoint on 1,024 Reuters and BillSum development works. Both models’ absolute perplexity rose on both evaluation sources. Each arrow compares ordinary training with the edit, and lower perplexity is better. The evaluation covers 256 works per source with 150 next-piece targets per work, three edit times and 24 fits per scorer.
+
+|Source|Scorer|Raw perplexity|Calibrated perplexity|Calibrated loss saved, millinats per target|
+|---|---|---:|---:|---:|
+|Manuals|Dot|814.47 → 875.64|922.98 → 974.67|−54.49|
+|Manuals|Radial|813.42 → 876.16|927.01 → 975.67|−51.17|
+|Projects|Dot|366.20 → 339.58|384.24 → 353.97|82.08|
+|Projects|Radial|365.15 → 339.03|383.81 → 353.44|82.44|
+
+The correct piece rose in rank on manuals, but the gap to the average probability of the leading tokens widened. [Competition and tail contributions](learning-geometry/adam-schedule/competition.md) · [Worked example and proof](learning-geometry/rank-cost/)
+
 ### Does the optimizer effect transfer to unfamiliar documents?
 
 **The primary test failed.** After 31 updates, shrinking Adam’s squared-gradient history improved the rank of the observed token on both sources. Loss rose on software manuals and fell on research project descriptions. Each row compares ordinary training with the history edit. Lower perplexity and higher top-one accuracy are better.
