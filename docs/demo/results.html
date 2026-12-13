@@ -137,6 +137,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="head-orders">
+      <h2>Which heads will matter at the end of training?</h2>
+      <p>Across 1,024 PNNL reports and 1,024 CORDIS projects the planned update-32 test failed. At update 128 both scorers identified a second-layer head whose later loss rose more than its neighbors’ when we removed access to older tokens. On CORDIS, matching the size of value exchanges reduced the gap between extreme heads from 75.68 to −3.20 millinats for dot and 82.12 to 1.54 for radial.</p>
+      <figure><img src="head-dependence.png" loading="lazy" style="width:100%" alt="At update 128 both models select heads with higher final suppression cost across two document sets."><figcaption>At the top we pick one head during training and test it at the end. Below we ask whether changing the order of training examples shifts attention and final sensitivity in the same direction. The lower comparison is exploratory.</figcaption></figure>
+      <h3>Same average, different paths</h3>
+      <p>Both models sent about 47.4% of second-layer attention beyond the last three tokens. To see who did the work, call the three heads A, B and C. Move right when A looks back more than B. Move up when A and B together average more than C. The two coordinates preserve every difference between heads.</p>
+      <figure><img src="head-orders.png" loading="lazy" style="width:100%" alt="Six initializations for each scorer. Four colored paths per starting point show changes in attention over training."><figcaption>Inside each panel the four paths start with identical weights and see examples in different orders. Radial spread farther in four of six starts. Head labels are local to each panel.</figcaption></figure>
+      <p><a href="head-tracks.html">Play the trajectories</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/head-orders">Results, controls and proofs</a></p>
+    </section>
     <section id="training-reference">
       <h2>Who learns the difficult tokens?</h2>
       <p>On 1,024 previously studied RFC abstracts, keeping half the ordinary training signal improved blended perplexity in all 24 paired fits per scorer, from 123.89 to 122.52 for dot and 123.56 to 122.17 for radial. Both standalone models worsened, and a separate control showed that confidence weighting could hurt even with a uniform reference.</p>
