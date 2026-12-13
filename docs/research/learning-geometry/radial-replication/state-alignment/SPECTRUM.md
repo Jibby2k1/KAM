@@ -1,0 +1,5 @@
+# How global is a fitted change of coordinates?
+
+This descriptive analysis was added while training was underway, before opening aligned scores. For each orthogonal matrix Q, inspect singular values s of Q − I. In a rotation plane through angle θ, both singular values are 2 sin(|θ|/2). A reflection contributes a value of 2 and a fixed direction contributes zero. The spectrum loses orientation but is invariant to a common orthogonal coordinate change.
+
+Report the equivalent angles in descending order, root mean squared displacement per basis vector, participation ratio (sum s²)² / sum s⁴ and minimum number of singular directions carrying half the squared displacement. Divide counts by width before comparing dimensions. Average each statistic across 24 paired fits per setting. Compare the paired fit and shuffled-window fit. The latter destroys fine correspondence and may induce a much larger rotation, so better performance than this sham alone cannot establish useful transfer. These measures give every basis direction equal weight. They describe fitted coordinate changes and cannot establish the dimensionality of a learned circuit or measured prediction gain.

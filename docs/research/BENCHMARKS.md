@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Can rotation make one model read another?
+
+A fitted rotation or reflection reduced first-layer state error in all 96 paired fits. Mean squared error fell by 21–26% across settings. None of the four settings passed the test for improved prediction transfer. In an exploratory check, alignment helped one reader and hurt the other in 95 of 96 pairs. These fits reuse the same 1,024 PNNL reports, starts and training orders. [Alignment, spectra and proof](learning-geometry/radial-replication/state-alignment/README.md)
+
 ### Does signed training still help after adding counts?
 
 On 1,024 RFC abstracts, all four equal-weight mixtures beat both ingredients on log loss, log rank and first-choice accuracy. Signed dot perplexity fell from 155.42 to 123.74 and accuracy rose from 13.35% to 15.04%. Counts alone scored 162.44 and 14.64%. Adding counts reduced the signed-training advantage for both scorers. The remaining difference was uncertain. These 153,600 targets were previously examined. [Mixture scores and proof](learning-geometry/radial-replication/count-mixture/README.md)
