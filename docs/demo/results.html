@@ -137,6 +137,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="gradient-turns">
+      <h2>Do large turns survive when gradients combine?</h2>
+      <p>Each token suggests how to change the same weights. Two suggestions can each turn 90° while their sum stays exactly the same. To see why the original direction matters, hold the horizontal change fixed and vary the vertical component.</p>
+      <figure><img src="gradient-turns-sign.png" loading="lazy" style="max-width:100%;height:auto" alt="Reversing a horizontal component yields a 60, 90 or 120 degree turn depending on the vertical component."></figure>
+      <p>We compared two gradients at the same key, with and without the derivative of the length penalty. We repeated the comparison along two training paths. The second path reverses the component along the key after we take the measurement.</p>
+      <p>In the first layer, the key penalty turned 41.0% of gradients by more than 45° under ordinary training and 72.8% after training with reflection. Those keys carried 38.2% and 63.3% of squared gradient length, yet received 35.7% and 36.3% of attention. The change survived aggregation into shared weights in all nine paired starts. The earlier prediction tests found no consistent advantage across domains.</p>
+      <figure><img src="gradient-turns-turns.png" loading="lazy" style="max-width:100%;height:auto" alt="The share of keys turning and the energy they carry diverge across training paths. Their attention shares stay close."></figure>
+      <p><a href="key-turn.html">Experiment with the angle</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/gradient-turns">Read the proof, precision audit and paired results</a></p>
+    </section>
     <section id="gradient-vector">
       <h2>What happens when the gradient turns?</h2>
       <p>The gradient tells a model which way to change a key and how strongly. Adding a length penalty can change both. We separated the two by exchanging the lengths of two arrows while keeping their directions fixed. A third test flipped just the component along the key.</p>

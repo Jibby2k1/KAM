@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Do large turns survive aggregation?
+
+In the first layer, the key penalty turned 41.0% of gradients by more than 45° under ordinary training and 72.8% after training with reflection. Those keys carried 38.2% and 63.3% of squared gradient length, yet received 35.7% and 36.3% of attention. The change survived aggregation into shared weights in all nine paired starts. The earlier prediction tests found no consistent advantage across domains. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-turns/README.md)
+
 ### What happens when the gradient turns?
 
 In the first layer, neither gradient direction nor length consistently improved prediction across text, speech and textbooks. Reversing the component along the key changed how the model learned. The two candidate gradients grew less aligned. Only one of 42 comparisons cleared the adjusted test, a rank advantage on text for the original gradient over reflection. The corresponding loss advantage remained uncertain. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-vector/README.md)
