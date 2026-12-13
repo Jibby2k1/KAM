@@ -47,6 +47,14 @@ On 2,048 additional arXiv articles, a learned marker for the existing two-piece 
 
 Across RFC and CORDIS, an entropy and disagreement gate improved average log rank while worsening log loss against one fitted weight for ordinary training. Anchored training still improved both measures against the two matched gated controls for dot and radial. No architecture win follows. [Scores and transfer bounds](learning-geometry/radial-replication/prefix-gate/RESULTS.md)
 
+### Does an early change to Adam history improve final predictions?
+
+At update 128, importing confidence-weighted history saved about 32 millinats per token for both scorers, yet rolling the weights onto other windows saved roughly 6 more. No clear benefit remained at update 4,096. [Results and audit](learning-geometry/radial-replication/adam-history/RESULTS.md) · [Scores](learning-geometry/radial-replication/adam-history/scores.csv)
+
+### Which Adam moment carries the continuation penalty?
+
+Importing both moments raised the extra cost of continuing weighted training by 72.65 millinats per target for dot and 70.90 for radial. Neither moment dominated both probability and rank. Changing the inherited parameters also changed the relative contributions. [Results and audit](learning-geometry/radial-replication/adam-moments/RESULTS.md) · [Scores](learning-geometry/radial-replication/adam-moments/scores.csv)
+
 ### What if every batch stays intact?
 
 With every batch held intact, changing the first 128 batches shifted relative head roles more than changing the next 896. Both scorers passed the attention and suppression tests. All 24 scorer-by-start comparisons agreed for attention and 23 of 24 agreed for loss sensitivity. The two scorers share starts. [Intact-batch results](learning-geometry/radial-replication/batch-order/RESULTS.md)
