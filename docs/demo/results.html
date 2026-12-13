@@ -147,6 +147,14 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="penalty-geometry">
+      <h2>Why can’t a single temperature imitate the key penalty?</h2>
+      <p>Imagine two questions. Each needs a different adjustment to match the effect of changing the penalty. The first needs −1, the second −3. With equal weights, the best compromise is −2. Both questions still have an error. The left plot shows the cost of that compromise.</p>
+      <figure><img loading="lazy" src="penalty-geometry.png" style="width:100%" alt="Two individual errors can each reach zero. Their sum stays positive. In trained heads, most squared penalty sensitivity remained after fitting a temperature."><figcaption>The right plot measures the share of local squared sensitivity left after the best temperature adjustment. Thin lines follow head indices. Thick lines average all six heads.</figcaption></figure>
+      <p>That share reached 98.3% for the dot start and 81.0% for the radial start. Those numbers describe what a head can change when its query and key vectors stay fixed. A network can also learn different vectors. The <a href="#learned-rule">prediction test</a> shows why the distinction matters.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/penalty-geometry">Follow the derivation and check the Lean proof</a></p>
+    </section>
+
     <section id="learned-rule">
       <h2>If removing a learned setting hurts, did learning it help?</h2>
       <p>We trained 128 small models and compared them on new books and abstracts. Some learned how much to penalize long keys. Others learned how sharply to focus attention. The penalty beat sharpening, but fixed attention remained just as competitive.</p>

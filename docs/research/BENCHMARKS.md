@@ -5,6 +5,10 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How much can temperature reproduce?
+
+For the learned penalty heads, the best single temperature adjustment left **98.3%** of local squared penalty sensitivity from the dot start and **81.0%** from the radial start at step 512. This post hoc measurement on training prefixes describes two directions in score space. Prediction quality still failed to beat the fixed rules. [Derivation, figure and 18 checked Lean statements](learning-geometry/penalty-geometry/README.md)
+
 ### Does learning a key penalty improve pretraining on new works?
 
 **The fixed controls held up.** Across 16 paired blocks and 128 fits, the per-head penalty beat learned temperature by 10.30–11.22 millinats per target. It did not beat the fixed rules. Each fit used 512 updates, four passes over 614,400 target positions. The table gives perplexity on 256 previously unscored works per panel, 150 targets each.
