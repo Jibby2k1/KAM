@@ -137,6 +137,16 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="head-matching">
+      <h2>What happens when both heads move the same distance?</h2>
+      <p>On 1,024 previously studied PNNL reports, swapping older values in the less local second-layer head cost 63.92 more millinats per target for dot and 72.02 more for radial than in the most local head. Equalizing the sizes of the changes reversed the dot gap to −6.70 and left radial unresolved at −1.78. Blocking older text still hurt the less local head more in both models.</p>
+      <p>Imagine changing a prediction by moving a point. One head moves it three units, another moves it one. A bigger loss from the first move could reflect the extra distance. To compare directions, shorten the longer arrow until the lengths match.</p>
+      <figure><img src="head-geometry.png" style="max-width:100%;height:auto" alt="Illustration of shortening a displacement and scrambling both directions, with measured lengths by layer." loading="lazy"><figcaption>The calculation takes place in 192 dimensions at every token. The arrows illustrate the calculation. The table reports measured lengths and cosines.</figcaption></figure>
+      <p>For example, if the two changes are (3, 4) and (0, 2), their lengths are 5 and 2. Multiplying the first by 2/5 gives (1.2, 1.6). Both now have length 2. We can also exchange the two coordinates of each arrow. That keeps the angle and both lengths fixed while changing what the reader sees.</p>
+      <figure><img src="head-matching.png" style="max-width:100%;height:auto" alt="The swap gap shrinks after length matching. Blocking older text costs more in the least-local head." loading="lazy"></figure>
+      <p>The suppression experiment asks a different question. It removes access to older words and moves the attention back to the latest three positions. Both models lose more when the head that usually looks farther back loses this access. We still have limited evidence about the precise direction that carries useful information.</p>
+      <p><a href="#distant-values">Original exchange experiment</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/head-matching">Results and Lean proof</a></p>
+    </section>
     <section id="journal-mixture">
       <h2>Does the count blend transfer?</h2>
       <p>On 153,600 targets from 1,024 new journal abstracts, a fixed equal blend reached 84.74–85.09 perplexity versus 104.31 for counts and 109.55–110.49 for the neural models. All four blends beat both inputs on loss, rank and top-one accuracy. Signed training improved neural loss and rank for both scorers. After blending, neither scorer passed the combined test for a signed advantage.</p>
