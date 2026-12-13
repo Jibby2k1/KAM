@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What moves an attention head? · KAM</title>
+<style>
+body{margin:5vh auto;max-width:850px;padding:0 5%;font:17px/1.6 system-ui;color:#142f40;background:#fbfaf6}a{color:#246393}h1{font: bold clamp(2rem,5vw,3rem)/1.15 Georgia}section{background:white;padding:4%;border:1px solid #d8e1e3;border-radius:16px}svg{width:100%;font:17px system-ui}label{display:block}input{width:100%;accent-color:#007477}output{font-variant-numeric:tabular-nums;font-weight:bold}button{font:inherit;border:1px solid #aec6c7;background:#eef8f5;padding:.35em .7em;border-radius:8px;cursor:pointer;margin:.2em}
+</style>
+<main><a href="results.html#prefix">← KAM results</a>
+<h1>What moves an attention head?</h1>
+<p>Imagine the recent words point to the blue dot and the earlier words point to the orange one. Each dot is a weighted average of value vectors. The head returns the green point between them.</p>
+<section>
+<svg viewBox="0 0 640 240" role="img" aria-label="The output lies on the line segment joining the two means. Its distance from the recent mean equals the earlier weight times the separation.">
+<path d="M85 20V215H615" stroke="#bacdd0" fill="none"/>
+<line id="track" x1="105" y1="175" stroke="#b54c1a" stroke-width="3" stroke-dasharray="6 4"/>
+<line id="step" x1="105" y1="175" stroke="#007477" stroke-width="5"/>
+<circle cx="105" cy="175" r="13" fill="#275d98"/><text x="105" y="206" text-anchor="middle" fill="#275d98">Recent</text>
+<circle id="far" r="10" fill="#b54c1a"/><text id="fl" text-anchor="middle" fill="#a04218">Earlier</text>
+<circle id="out" r="7" fill="#007477" stroke="white" stroke-width="2"/><text id="ol" fill="#007477">Output</text>
+</svg>
+<label>Weight on earlier words <output id="weight"></output><input id="p" type="range" min="0" max="100" value="70"></label>
+<label>Distance between means <output id="distance"></output><input id="d" type="range" min="0" max="100" value="80"></label>
+<p>Movement from the recent mean = <output id="amount" aria-live="polite"></output></p>
+<button id="same">High weight, no movement</button><button id="apart">Low weight, distant values</button>
+</section>
+<p>Let x be the recent mean, y the earlier mean and p the earlier weight. The head returns (1−p)x + py. Subtract x and the movement is p(y−x). Its length is p times the separation. Try making the means coincide.</p>
+<p>This diagram illustrates the algebra with two-dimensional examples. Real prefix swaps can move both means and change the weight at once. Output projections and later layers can further change the effect on prediction.</p>
+<a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/prefix/proof">Read the verified derivation</a>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const p=Number(el('p').value)/100,d=Number(el('d').value)/10;
+ function place(id,t,a,b,dx=0,dy=0){
+  el(id).setAttribute(a,105+45*t+dx);
+  el(id).setAttribute(b,175-12*t+dy);
+ }
+ place('track',d,'x2','y2');place('step',p*d,'x2','y2');
+ place('far',d,'cx','cy');place('out',p*d,'cx','cy');
+ place('fl',d,'x','y',0,-21);place('ol',p*d,'x','y',16,17);
+ el('weight').textContent=el('p').value+'%';
+ el('distance').textContent=d.toFixed(1);
+ el('amount').textContent=p.toFixed(2)+' × '+d.toFixed(1)+' = '+(p*d).toFixed(3);
+}
+el('p').oninput=el('d').oninput=draw;
+el('same').onclick=()=>{el('p').value=90;el('d').value=0;draw()};
+el('apart').onclick=()=>{el('p').value=20;el('d').value=100;draw()};
+draw();
+</script></html>

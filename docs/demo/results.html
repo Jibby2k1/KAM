@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="prefix">
+      <h2>Does the original prefix help?</h2>
+      <p>With the last nine inputs fixed, replacing earlier text with another document raised average loss across full dot and radial by 26.80 millinats per target on grants and 7.15 on meetings. The original prefix helped both loss and rank in the joint test. Radial showed a larger benefit on grants alone. Local controls remained identical. Local training still gave lower loss on these same targets.</p>
+      <figure><img src="prefix-split.png" loading="lazy" style="max-width:100%;height:auto" alt="Earlier text helps at every sampled grant position. The sign varies across meeting positions."></figure>
+      <p>Imagine a head that puts 90% of its weight on earlier words. If their average value is the same as the recent average, that weight moves the output by exactly zero. <a href="mass-lab.html">Move the two means and change the weight</a>.</p>
+      <p>Changing an entire prefix can disrupt grammar, topic or facts. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/prefix">See the paired results, limits and verified geometry</a>.</p>
+    </section>
     <section id="context-cross">
       <h2>How much context does radial need?</h2>
       <p>Training with a short window lowered perplexity in all 24 paired runs for each architecture on each panel. On grants, dot improved from 147.99 to 128.44 and radial from 146.69 to 128.49. On meetings, dot improved from 163.26 to 127.36 and radial from 158.70 to 126.79. Radial lost less ground than dot when both used full context. That difference passed the registered test for loss and rank. A short-window radial advantage across both panels remains unresolved.</p>
