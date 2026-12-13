@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When is a query shift enough? · KAM</title>
+<style>
+body{font:17px/1.5 system-ui;color:#163349;background:#f7f7f1;max-width:900px;margin:4vw auto;padding:0 5%}h1{font:clamp(2rem,4.6vw,3.2rem)/1.05 Georgia;margin:.4em 0}small{color:#775723;letter-spacing:.12em}section{background:white;padding:4%;border:1px solid #cdd6d9;border-radius:15px}article{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center}svg{width:100%}input{width:100%;accent-color:#0b6b66}output{float:right;font-variant-numeric:tabular-nums}button{background:#edf4f5;border:none;color:#15304a;padding:9px 14px;font-size:15px;cursor:pointer;border-radius:6px}#gap{font-weight:600}b{color:#13628a}strong{color:#ad491e}i{display:block;height:9px;border-radius:3px;margin:4px 0}.row{margin:13px 0;font-size:15px}#verdict{border-top:1px solid #d4dbdf;padding-top:12px}@media(max-width:630px){article{display:block}svg{max-height:280px}}
+</style>
+<small>KAM / GEOMETRY OF ATTENTION / TOY EXAMPLE</small>
+<h1>When is a query shift enough?</h1>
+<p>Three keys A, B and C fix the blue circle. Its center gives the only possible shift that lets dot attention match radial attention on those three keys. Move D to see what can break the agreement.</p>
+<section>
+<label for="radius">Distance of D from the center <output id="value"></output></label>
+<input type="range" min="20" max="155" value="100" id="radius">
+<button id="inside">Move inside</button> <button id="reset">On circle</button> <button id="outside">Move outside</button>
+<article>
+<svg viewBox="0 0 360 360" role="img" aria-label="Three fixed points on a circle, and a fourth point moving along the right radius.">
+<circle cx="150" cy="182" r="106" fill="#f6fbfd" stroke="#14618b" stroke-width="2"/>
+<path d="M150 182 L256 182" stroke="#8da2b2" stroke-dasharray="5,4"/>
+<circle cx="150" cy="182" r="4" fill="#273d53"/><text x="140" y="206">b</text>
+<g fill="#14618b"><circle cx="150" cy="76" r="7"/><circle cx="44" cy="182" r="7"/><circle cx="150" cy="288" r="7"/>
+<text x="144" y="55">A</text><text x="17" y="188">B</text><text x="144" y="317">C</text></g>
+<path id="distance" stroke="#ad491e" stroke-width="3"/>
+<g id="d" fill="#ad491e"><circle r="8"/><text x="-6" y="-17">D</text></g>
+</svg>
+<div><b>Shifted dot</b> / <strong>Radial</strong><div id="rows"></div></div>
+</article>
+<div id="gap"></div><p id="verdict" aria-live="polite"></p>
+</section>
+<h2>Why it works</h2>
+<p>Radial attention scores each key by q·k − ‖k‖²/2. Shift the query by subtracting b. The difference between the radial score and (q − b)·k is then (‖b‖² − ‖k − b‖²)/2.</p>
+<p>If all keys are the same distance from b, that difference is constant. Softmax cancels the constant. Moving D changes only its distance, so the same shift can no longer reproduce all four probabilities. The penalty varies with squared distance, so moving D outward by a given amount matters more than moving it inward by the same amount.</p>
+<p>This example uses unit radius, temperature one, b = (0.3, 0.1) and q = (0.8, 0.4). Learned heads have 64 coordinates. A different learned representation can change the keys themselves.</p>
+<script>
+const el=id=>document.getElementById(id);
+function soft(z){const p=z.map(Math.exp),s=p.reduce((x,y)=>x+y);return p.map(x=>x/s)}
+function draw(){
+ const r=Number(el('radius').value)/100,x=150+106*r;
+ el('value').value=r.toFixed(2);el('d').setAttribute('transform','translate('+x+',182)');
+ el('distance').setAttribute('d','M256 182 L'+x+' 182');
+ const keys=[[.3,1.1],[-.7,.1],[.3,-.9],[.3+r,.1]];
+ const dot=soft(keys.map(([x,y])=>.5*x+.3*y));
+ const radial=soft(keys.map(([x,y])=>.8*x+.4*y-(x*x+y*y)/2));
+ const pct=v=>(100*v).toFixed(1)+'%';
+ el('rows').innerHTML=dot.map((p,i)=>'<div class="row">'+'ABCD'[i]+'<output><b>'+pct(p)+'</b> / <strong>'+pct(radial[i])+'</strong></output><i style="background:#13628a;width:'+pct(p)+'"></i><i style="background:#ad491e;width:'+pct(radial[i])+'"></i></div>').join('');
+ el('gap').textContent='Change in the log odds of D versus A  ·  '+((1-r*r)/2).toFixed(3)+' nats';
+ el('verdict').textContent=r===1?'All four keys lie on one circle. The probabilities agree.':r<1?'D is closer to the center, so radial attention gives it more probability than the shifted dot rule.':'D is farther from the center, so radial attention gives it less probability than the shifted dot rule.';
+ return [dot,radial]
+}
+el('radius').oninput=draw;
+for(const [id,v] of [['inside',50],['reset',100],['outside',150]])el(id).onclick=()=>{el('radius').value=v;draw()};draw();
+</script></html>
