@@ -55,6 +55,10 @@ At update 128, importing confidence-weighted history saved about 32 millinats pe
 
 Importing both moments raised the extra cost of continuing weighted training by 72.65 millinats per target for dot and 70.90 for radial. Neither moment dominated both probability and rank. Changing the inherited parameters also changed the relative contributions. [Results and audit](learning-geometry/radial-replication/adam-moments/RESULTS.md) · [Scores](learning-geometry/radial-replication/adam-moments/scores.csv)
 
+### Why does the gate improve rank but hurt log loss?
+
+The gate raised the average concentration cost on both opened panels for both scorers. Targets that rose in rank but lost probability accounted for about 4–5% of observations. The larger positive loss contribution came from targets that fell in rank. Against the fixed blend, added loss in millinats per target was 11.04 for dot and 11.95 for radial on RFC, and 3.49 and 4.04 on CORDIS. [Paired results](learning-geometry/radial-replication/gate-rank/RESULTS.md) · [Worked example](https://www.raulv.dev/KAM/rank-loss.html)
+
 ### Does early order still matter with a flat first pass?
 
 Shuffling the first 128 intact batches changed final relative head roles more than shuffling the next 896 on average for both scorers under a constant first-pass learning rate. Early direction did not consistently predict final suppression sensitivity. Clean final NLL on the opened PNNL panel was 4.88994 for dot and 4.87783 for radial. These descriptive means do not establish a scorer advantage. [Results and audit](learning-geometry/radial-replication/flat-order/RESULTS.md) · [Explore the heads](https://www.raulv.dev/KAM/head-paths.html#flat)

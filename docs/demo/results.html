@@ -155,6 +155,14 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="gate-rank">
+      <h2>Why did better rankings come with worse predictions?</h2>
+      <p>A gate chose how much to trust the neural predictor and the count model from the preceding words. On RFC and CORDIS, it improved the correct token’s average log rank but assigned it less probability on a geometric-mean basis. Both dot and radial showed this pattern against a fixed blend and a gate trained on shifted features.</p>
+      <p>Suppose the correct word moves from third place at 23% to second at 22%. A competitor fell faster, but predicting the observed word now costs more. Against the fixed blend, this happened on 3.91% to 4.65% of fitted token predictions. The larger contribution to loss came from words that dropped in rank.</p>
+      <figure><img src="gate-rank.png" loading="lazy" style="width:100%" alt="Rank declines contribute the largest loss increase in all eight comparisons. Gains on unchanged and improved ranks offset part of this cost."><figcaption>Each dot adds the four signed contributions. Each row uses 24 fits on 1,024 previously examined documents. Repeated predictions on a document share evidence.</figcaption></figure>
+      <p>The correct word fell farther below the average probability of the words ranked at least as high as it was, measured on a log scale. This accounts for the loss increase. What led the gate to learn that distribution remains open.</p>
+      <p><a href="rank-loss.html">Move the probabilities yourself</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/gate-rank/RESULTS.md">Inspect the scores and Lean proof</a></p>
+    </section>
     <section id="flat-order">
       <h2>Was the early learning rate doing all the work?</h2>
       <p>The first 128 batches took 12.5% of the first pass and received 35.6% of its summed learning rate. We gave all 1,024 updates the same rate, preserving the total. Each model then repeated the original second pass.</p>

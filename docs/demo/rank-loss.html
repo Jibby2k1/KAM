@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank and probability · KAM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:990px;background:#f6f6f0;color:#112d40;font:17px/1.55 system-ui}a{color:#126457}h1{font:clamp(2rem,5vw,3.6rem)/1.06 Georgia;margin:.5em 0}h2{font:1.5rem Georgia}p{max-width:76ch}main{display:flex;gap:16px;flex-wrap:wrap}section{background:white;border:1px solid #dce2df;border-radius:12px;padding:16px;flex:1 1 290px}section h2{margin:0 0 12px}.row{display:grid;grid-template-columns:5em 1fr 3.6em;align-items:center;margin:.6em 0;gap:.5em;font-size:15px}.bar{background:#eee;border-radius:3px}i{display:block;height:17px;background:#627e94;border-radius:3px}.row:first-child i{background:#007467}b{text-align:right}input{width:100%;accent-color:#007467}label{display:block;margin-top:1em;font-weight:600}.ends{display:flex;justify-content:space-between;font-size:.9em}output{display:block;margin:1em 0;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:clamp(.8rem,2vw,1rem);font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #cfd9d5;padding:.5em .2em}th:first-child{text-align:left}code{font-size:.95em}
+</style>
+<a href="results.html#gate-rank">← KAM results</a>
+<h1>Can a word move up and lose probability?</h1>
+<p>Imagine four possible next words. The correct one is green. It starts in third place with 23% probability. In the second prediction it moves up to second place but gets only 22%. Its log loss rises because the model assigned less probability to what actually happened.</p>
+<main><section><h2>Before</h2><div id="before"></div></section><section><h2>After</h2><div id="after"></div></section></main>
+<label for="mass">Shift probability toward the leading rival</label>
+<input id="mass" type="range" min="350" max="760" step="2" value="760">
+<div class="ends"><span>More dispersed</span><span>More concentrated</span></div>
+<output id="message" aria-live="polite"></output>
+<h2>Where does the loss come from?</h2>
+<p>Call the correct word’s probability <em>p</em>, its rank <em>k</em>, and the probability of the first <em>k</em> words combined <em>M</em>. Here are three costs in nats. The last row adds them up.</p>
+<table><thead><tr><th>Cost</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody id="terms"></tbody></table>
+<p>Move the slider to both ends. The new rank and total loss stay fixed. Concentration grows as the leading rival takes more probability, while the cost from probability outside the top two falls by exactly the same amount.</p>
+<p>This four-word example illustrates an identity. The <a href="results.html#gate-rank">measurements on RFC and CORDIS</a> show which changes occurred in the trained models.</p>
+<script>
+const el=x=>document.getElementById(x)
+function parts(v){
+ const p=v[0], top=v.filter(q=>q>=p),k=top.length,M=top.reduce((x,y)=>x+y,0)
+ return [Math.log(k),Math.log(M/(k*p)),-Math.log(M),-Math.log(p)]
+}
+function bars(v){return v.map((q,i)=>'<div class="row"><span>'+['Correct','Rival 1','Rival 2','Rival 3'][i]+'</span><div class="bar"><i style="width:'+100*q+'%"></i></div><b>'+(100*q).toFixed(1)+'%</b></div>').join('')}
+function draw(){
+ const b=+el('mass').value/1000,u=[.23,.39,.34,.04],v=[.22,b,(.78-b)/2,(.78-b)/2]
+ const a=parts(u),c=parts(v)
+ el('before').innerHTML=bars(u);el('after').innerHTML=bars(v)
+ el('message').textContent='The top two now hold '+((b+.22)*100).toFixed(1)+'%. The correct word stays second. Its loss is '+c[3].toFixed(3)+' nats.'
+ el('terms').innerHTML=['Rank · log k','Concentration · log(M / kp)','Outside · −log M','Total · −log p'].map((name,i)=>'<tr><th>'+name+'</th><td>'+a[i].toFixed(3)+'</td><td>'+c[i].toFixed(3)+'</td><td>'+((c[i]>a[i])?'+':'')+(c[i]-a[i]).toFixed(3)+'</td></tr>').join('')
+ return {u,v,a,c}
+}
+el('mass').oninput=draw;draw()
+</script></html>
