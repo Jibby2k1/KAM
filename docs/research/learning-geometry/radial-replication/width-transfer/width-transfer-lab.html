@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving logits and moving predictions · KAM</title>
+<style>
+body{margin:4vh auto;padding:0 5%;max-width:780px;background:#fcfaf6;color:#18374a;font:17px/1.6 system-ui}a{color:#235d91}h1{font:bold clamp(2rem,5vw,3rem)/1.14 Georgia}section{background:white;padding:4%;border:1px solid #d4e0e4;border-radius:16px}label,input{display:block}input{width:100%;accent-color:#017869}button{padding:.32em .62em;font:inherit;background:#eef7f6;border:1px solid #bccdd1;border-radius:6px;cursor:pointer}output{font-weight:bold;font-variant-numeric:tabular-nums}svg{width:100%;font:18px system-ui}p{margin:.7em auto}.note{font-size:15px;color:#415d6c}
+</style>
+<main><a href="results.html#width-transfer">← KAM results</a>
+<h1>Which score changes actually matter?</h1>
+<p>Imagine a model choosing the next word in “The team collected water ___.” Its scores before conversion to probabilities are called logits. Try adding five to every score. Then try changing the score of the correct word alone.</p>
+<section>
+<svg viewBox="0 0 660 234" role="img" aria-label="Probability bars for samples, data and levels before and after score changes">
+<text x="130" y="19" fill="#275d98">Original</text><text x="250" y="19" fill="#00746a">Changed</text><text x="648" y="19" text-anchor="end">Logit</text>
+<g fill="#18374a"><text x="5" y="71">samples</text><text x="5" y="134">data</text><text x="5" y="197">levels</text></g>
+<g fill="#275d98"><rect id="p0" x="130" y="43" height="15"/><rect id="p1" x="130" y="106" height="15"/><rect id="p2" x="130" y="169" height="15"/></g>
+<g fill="#00746a"><rect id="q0" x="130" y="63" height="15"/><rect id="q1" x="130" y="126" height="15"/><rect id="q2" x="130" y="189" height="15"/></g>
+<g fill="#00746a" text-anchor="end"><text id="z0" x="648" y="71"></text><text id="z1" x="648" y="134"></text><text id="z2" x="648" y="197"></text></g>
+</svg>
+<label>Move all scores by <output id="offset"></output><input type="range" min="-50" max="50" value="0" id="shared"></label>
+<label>Extra change to “samples” <output id="single"></output><input type="range" min="-30" max="30" value="-10" id="delta"></label>
+<button id="common">Move all by five</button> <button id="one">Lower one by two</button> <button id="reset">Reset</button>
+<div aria-live="polite"><p>Probability of “samples” <output id="prob"></output></p>
+<p>Absolute change in log loss <output id="loss"></output> ≤ range of score changes <output id="range"></output></p>
+<p>Symmetric KL <output id="kl"></output> ≤ exact maximum <output id="bound"></output> ≤ one quarter of the squared range <output id="square"></output></p></div>
+</section>
+<p>Softmax divides each exponentiated score by the sum of all exponentiated scores. Moving every score together multiplies both parts by the same number. It cancels out. Moving one score changes the ratios.</p>
+<p>For each token, subtract the old score from the new one. The largest of these changes minus the smallest is the range. This bounds how much the log loss can move. Add the KL divergences in both directions to measure how much the entire probability distribution changed.</p>
+<h2>What would reach the limit?</h2>
+<p>Use just two possible tokens. Give the first one a lead of half the range, then exchange the two scores. The probability that moves between the tokens is exactly the largest change possible for any event at this range.</p>
+<section>
+<label>Range d <output id="diameter"></output><input type="range" min="0" max="80" value="40" id="spread"></label>
+<svg viewBox="0 0 660 185" role="img" aria-label="Two token probabilities swapping places. The longer segment becomes shorter by the maximum possible change in probability.">
+<text x="10" y="53">Before</text><text x="10" y="119">After</text>
+<rect x="110" y="26" width="520" height="42" fill="#b35424"/><rect x="110" y="26" height="42" id="before" fill="#245c91"/>
+<rect x="110" y="92" width="520" height="42" fill="#b35424"/><rect x="110" y="92" height="42" id="after" fill="#245c91"/>
+<text x="110" y="169" fill="#245c91">First token</text><text x="630" y="169" text-anchor="end" fill="#b35424">Second token</text>
+</svg>
+<p>First token <output id="shift"></output></p>
+<p>Symmetric KL <output id="worst"></output> nats · Quadratic upper bound <output id="rough"></output> nats</p>
+</section>
+<p>The exact limit is d × tanh(d/4). This example reaches it at every setting, even though the larger vocabulary above may fall well below it.</p>
+<p class="note">These are illustrative values. The study checked the bounds on all 2,046 vocabulary entries per target. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/width-transfer/proof/ENVELOPE.md">Read the derivation and proof</a>.</p></main>
+<script>
+const el=id=>document.getElementById(id),sum=a=>a.reduce((x,y)=>x+y,0);
+function soft(a){const b=a.map(Math.exp);return b.map(x=>x/sum(b))}
+function draw(){
+ const a=+el('shared').value/10,d=+el('delta').value/10;
+ const z=[1.2,.4,0],v=z.map((x,i)=>x+a+(i?0:d)),p=soft(z),q=soft(v);
+ for(let i=0;i<3;i++){
+  el('p'+i).setAttribute('width',420*p[i]);el('q'+i).setAttribute('width',420*q[i]);
+  el('z'+i).textContent=v[i].toFixed(1);
+ }
+ const kl=sum(p.map((x,i)=>(x-q[i])*Math.log(x/q[i]))),loss=Math.abs(Math.log(p[0]/q[0]));
+ el('offset').textContent=a.toFixed(1);el('single').textContent=d.toFixed(1);
+ el('prob').textContent=[p[0],q[0]].map(x=>(100*x).toFixed(2)+'%').join(' → ');
+ for(const [id,x] of Object.entries({kl,loss,range:Math.abs(d),bound:d*Math.tanh(d/4),square:d*d/4}))el(id).textContent=x.toFixed(4);
+ return {p,q,kl,loss};
+}
+el('shared').oninput=el('delta').oninput=draw;
+for(const [id,a,d] of [['common',50,0],['one',0,-20],['reset',0,0]])el(id).onclick=()=>{el('shared').value=a;el('delta').value=d;draw()};
+draw();
+function binary(){
+ const d=+el('spread').value/10,p=1/(1+Math.exp(-d/2)),q=1-p;
+ el('diameter').textContent=d.toFixed(1);
+ el('before').setAttribute('width',520*p);el('after').setAttribute('width',520*q);
+ el('shift').textContent=[p,q].map(x=>(100*x).toFixed(2)+'%').join(' → ');
+ el('worst').textContent=((p-q)*2*Math.log(p/q)).toFixed(4);
+ el('rough').textContent=(d*d/4).toFixed(4);
+}
+el('spread').oninput=binary;binary();
+</script></html>

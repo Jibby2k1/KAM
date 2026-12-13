@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="width-transfer">
+      <h2>Does the gain survive a wider model?</h2>
+      <p>On 1,024 new Pacific Northwest National Laboratory report descriptions, allowing the model to subtract the current token during training improved predictions even after we removed that option at evaluation. At 1.71M and 5.19M parameters, perplexity fell by 0.48–0.69% relative to equally sized models trained with nonnegative weights. Both dot and radial attention also beat their plain local controls on loss and correct-token rank. The evidence supports a training effect shared across scorers. Whether it grows with width remains unresolved.</p>
+      <figure><img src="width-transfer-split.png" style="max-width:100%;height:auto" loading="lazy" alt="All eight adjusted loss intervals favor signed training at both widths."><figcaption>Each dot compares two training choices. Farther right means the model assigned more probability to the correct next token on average in log space.</figcaption></figure>
+      <figure><img src="width-transfer-timing.png" style="max-width:100%;height:auto" loading="lazy" alt="The second layer uses negative weights more frequently, particularly in the wider models."><figcaption>Layer two crosses zero more often. Frequency alone cannot tell us how much that layer contributes.</figcaption></figure>
+      <p>Clamping changed the top prediction about 7% of the time in the wider models. <a href="width-transfer-lab.html">Explore how moving logits changes probabilities</a> or <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/width-transfer">inspect the experiments and Lean proofs</a>.</p>
+    </section>
     <section id="jacobian">
       <h2>Which part of signed training matters?</h2>
       <p>On the previously scored World Bank papers, the gain followed signed values during training across both attention rules and both inference settings. Even with negative weights clamped at inference, ordinary signed training saved 1.94 millinats per token for dot and 2.01 for radial versus training with the clamp. The effect of changing the backward rule depended on the forward values. Clamping both layers after training caused no clear loss increase.</p>
