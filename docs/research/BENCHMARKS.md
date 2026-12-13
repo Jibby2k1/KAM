@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### How much do token probabilities move?
+
+The difference between two first-layer updates moved token probabilities 7.89 times as much as a matched control on the ordinary training path and 6.94 times as much on the reflected path, measured by symmetric KL. The difference was only about one billionth of a nat per target. Including the penalty derivative lowered average prediction loss in five of nine starts on one path and four of nine on the other. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-fisher/README.md)
+
 ### Does AdamW erase the difference?
 
 AdamW momentum reduced the directional gap between two candidate updates by 82% on the ordinary path and 84% on the reflected path. Their absolute separation grew slightly on both paths. The optimizer made the arrows point in more similar directions while preserving a measurable difference in where they ended. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-adam/README.md)

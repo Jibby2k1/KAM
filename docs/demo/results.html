@@ -137,6 +137,14 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="gradient-fisher">
+      <h2>How much do token probabilities move?</h2>
+      <p>Imagine changing a model’s weights twice by exactly the same amount. One change might alter which word it expects. The other might barely affect the odds. We took the difference between two AdamW updates and flipped the signs of half its rows per attention head. This keeps every entry’s magnitude and every singular value fixed.</p>
+      <p>The difference between two first-layer updates moved token probabilities 7.89 times as much as a matched control on the ordinary training path and 6.94 times as much on the reflected path, measured by symmetric KL. The difference was only about one billionth of a nat per target. Including the penalty derivative lowered average prediction loss in five of nine starts on one path and four of nine on the other.</p>
+      <figure><img src="gradient-fisher-sensitivity.png" loading="lazy" style="max-width:100%;height:auto" alt="Every paired start shows greater movement for the actual difference than for row sign controls. Loss changes fall on both sides of zero."></figure>
+      <p>The left panel asks how far predictions move. The right panel asks whether they move toward the correct token. These are single steps on the same development windows.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/gradient-fisher">Explore the Fisher geometry, formal proof and per-step scores</a></p>
+    </section>
     <section id="gradient-adam">
       <h2>Does AdamW erase the difference?</h2>
       <p>Imagine two updates starting at the same point. Add the same upward push to both. Their directions become more alike. The distance between their tips stays fixed. Momentum gives both candidates a push from earlier training steps.</p>
