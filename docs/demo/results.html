@@ -372,6 +372,15 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="article-history">
+      <h2>How far should one article move the forecast?</h2>
+      <p>Read 32 articles and track how much the model relied on its decoder at each position. Take the average at each position. Then predict 32 different articles. We tested a simple correction that moves one quarter of the way from that average toward the current article’s own estimate.</p>
+      <p>The current article pointed in a useful direction in all 20 model and source comparisons. Using the article’s own estimate alone lost to pooling in all 20. A fixed quarter-step beat pooling in nine comparisons and beat a constant calibrated on earlier articles in only two. The best step on each measured loss curve lies strictly between the endpoints. Its value on new data is unknown. We tested 499,200 target positions on previously scored sources in simulated reading order.</p>
+      <figure><a href="article-history.png"><img loading="lazy" src="article-history.png" alt="First-order opportunity and actual saving after moving a quarter of the way toward each article’s own estimate."></a>
+      <figcaption>The open circle estimates the benefit by extending the initial slope. The solid circle measures what happened. The difference is the cost of curvature in log loss. The slope uses the known answer for analysis only.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/article-history">Explore the disjoint calibration experiment</a>.</p>
+    </section>
+
     <section id="article-dispersion">
       <h2>Was the previous control too easy to beat?</h2>
       <p>A decoder did better with its own article’s history than with a weight taken from another article. But random borrowing has a built-in disadvantage. The log loss punishes a very low probability more than it rewards an equally large increase.</p>
