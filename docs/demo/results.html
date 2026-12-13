@@ -137,6 +137,16 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="city-transfer">
+      <h2>Does radial training transfer to new city governments?</h2>
+      <p>Across 533 previously unscored Seattle and Long Beach meetings, full radial attention lowered calibrated perplexity from 157.68 to 153.66 and improved the rank of the correct token. Both measures favored radial in both cities and in eight of nine starts. The training interventions did not identify a decisive layer or establish that differentiating the key length penalty caused the gain.</p>
+      <figure><img src="city-transfer-learning.png" loading="lazy" style="max-width:100%;height:auto" alt="Radial attention gains on dot in Seattle and Long Beach. The largest early gaps between radial variants narrow as training continues."></figure>
+      <p>The correct word moved up the list. A confidence adjustment alone cannot do that. About 70% of the loss saving appears in the part of the loss set by rank. The rest depends on the probabilities around that word.</p>
+      <p><a href="rank-lab.html">Try changing confidence while keeping the correct word in second place →</a></p>
+      <figure><img src="city-transfer-intervals.png" loading="lazy" style="max-width:100%;height:auto" alt="Only the full radial versus dot comparison clears the adjusted intervals for both loss and rank."></figure>
+      <p>These meetings extend the result to two additional governments in MeetingBank. The models are small and both used count guidance early in training.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/city-transfer">Read the paired estimates, proof and replication checks</a></p>
+    </section>
     <section id="fisher-dot">
       <h2>Is sensitivity specific to radial attention?</h2>
       <p>A previous experiment found that changing the direction of a weight update could make its effect on predictions almost eight times smaller. Would ordinary dot attention show the same pattern?</p>

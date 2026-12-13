@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does radial training transfer to new city governments?
+
+Across 533 previously unscored Seattle and Long Beach meetings, full radial attention lowered calibrated perplexity from 157.68 to 153.66 and improved the rank of the correct token. Both measures favored radial in both cities and in eight of nine starts. The training interventions did not identify a decisive layer or establish that differentiating the key length penalty caused the gain. [Scores, confidence intervals and sources](learning-geometry/radial-replication/city-transfer/README.md)
+
 ### Is sensitivity specific to radial attention?
 
 Both decoders moved token probabilities much more than controls of the same size. On five text sources the sensitivity ratio was 15.38 for dot and 12.22 for radial. The paired comparison did not establish a difference. With changes sized on separate calibration windows, adjusting confidence saved 18.12 micronats per target in the radial model versus 0.87 for its first-layer key update. Confidence adjustment left every token ranking unchanged. [Scores, confidence intervals and sources](learning-geometry/radial-replication/fisher-dot/README.md)

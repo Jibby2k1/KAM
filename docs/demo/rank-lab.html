@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of second place · KAM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#17374a;font:17px/1.55 system-ui,sans-serif}main{max-width:950px;padding:4vw;margin:auto}h1{font:clamp(33px,6vw,54px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:24px 0 16px}a{color:#076458}article{background:white;padding:clamp(16px,3vw,32px);border:1px solid #ccd9db;border-radius:18px;margin:24px 0}h2{font-size:19px;margin-top:0}.row{display:grid;grid-template-columns:75px 1fr 72px;gap:12px;align-items:center;margin:9px 0}.track{background:#eef2f3}.track div{height:22px;background:#819aa8}.row:nth-child(1) .track div{background:#ba4b24}.row:nth-child(2) .track div{background:#007563}.row:nth-child(2){color:#006856;font-weight:700}input{width:100%;accent-color:#007563}button{background:white;color:#133543;padding:8px 13px;margin:5px 5px 0 0;border:1px solid #8399a4;border-radius:7px;font-size:15px;cursor:pointer}output{float:right;font-weight:700}.sum{display:flex;overflow:hidden;margin:18px 0 8px;height:25px;border-radius:4px}.sum span{display:block;flex-shrink:0}#legend{display:flex;gap:12px;flex-wrap:wrap;font-size:15px;justify-content:space-between}.total{font:30px Georgia,serif}strong{color:#096558}p{max-width:75ch}.small{font-size:15px}aside{padding-top:22px;border-top:1px solid #dce3e5;margin-top:20px}#legend b{display:block;font-size:19px}section{font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<a href="results.html#city-transfer">← Research results</a>
+<h1>The price of second place</h1>
+<p>Suppose the next word is <strong>river</strong>. The model ranks it second. Can making the model more confident help at first and then hurt, even if the order never changes?</p>
+<article><section>
+<h2>Five possible next words</h2>
+<div id="bars"></div>
+<aside><label for="beta">Confidence multiplier <output id="value"></output></label>
+<input id="beta" type="range" min="0.1" max="4" step="0.01" value="1">
+<button id="flat">Nearly uniform</button><button id="reset">Original</button><button id="best">Lowest loss</button><button id="sharp">Very confident</button></aside>
+<aside><div class="total" id="total" aria-live="polite"></div>
+<div class="sum"><span id="rank" style="background:#245fa9"></span><span id="tail" style="background:#007563"></span><span id="lead" style="background:#ba4b24"></span></div>
+<div id="legend"><div style="color:#245fa9">Rank floor<b id="floor"></b></div><div style="color:#007563">Mass below second<b id="below"></b></div><div style="color:#ba4b24">Lead of the first word<b id="above"></b></div></div>
+<p class="small">The three colored lengths use a fixed scale in nats. The total is the negative log probability of “river”.</p></aside>
+</section></article>
+<h2>Why there is a sweet spot</h2>
+<p>As you increase confidence, the top two words take probability away from the last three. This helps “river”. At the same time, the first word takes a larger share of the top two. Eventually that second effect dominates.</p>
+<p>Write <i>p</i> for the probability of “river” and <i>H</i> for the sum of the first two probabilities. Multiply three factors to recover <i>p</i>.</p>
+<p><b>p = ½ × H × (2p / H)</b></p>
+<p>Taking negative logs turns that product into the three pieces above. The blue piece is always log 2. The green piece is −log H and the orange piece is log(H / 2p).</p>
+<p class="small">This is a five-word illustration. The best setting here uses the known answer. In the experiment, each model’s multiplier was fitted on a separate development set.</p>
+</main><script>
+const get=id=>document.getElementById(id)
+const words=['road','river','trail','lake','hill']
+get('bars').innerHTML=words.map((w,i)=>'<div class="row"><span>'+w+'</span><div class="track"><div id="b'+i+'"></div></div><span id="p'+i+'"></span></div>').join('')
+function probs(beta){
+ const w=[0,-.8,-2,-2.4,-3].map(z=>Math.exp(beta*z)),sum=w.reduce((x,y)=>x+y)
+ return w.map(x=>x/sum)
+}
+function update(){
+ const b=Number(get('beta').value),p=probs(b),h=p[0]+p[1],loss=-Math.log(p[1])
+ get('value').textContent=b.toFixed(2)+'×'
+ p.forEach((x,i)=>{get('b'+i).style.width=x*100+'%';get('p'+i).textContent=(x*100).toFixed(2)+'%'})
+ get('total').textContent=loss.toFixed(3)+' nats'
+ const v=[Math.log(2),-Math.log(h),Math.log(h/(2*p[1]))]
+ v.forEach((x,i)=>{get(['rank','tail','lead'][i]).style.width=x/3.4*100+'%';get(['floor','below','above'][i]).textContent=x.toFixed(3)})
+ return [p,v,loss]
+}
+let best=.1
+for(let i=11;i<=400;i++)if(probs(i/100)[1]>probs(best)[1])best=i/100
+for(const [id,b] of [['flat',.1],['reset',1],['sharp',4],['best',best]])get(id).onclick=()=>{get('beta').value=b;update()}
+get('beta').oninput=update
+update()
+</script></body></html>
