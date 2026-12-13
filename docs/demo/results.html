@@ -147,6 +147,13 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="rule-transfer">
+      <h2>Could a small change help even when a full swap hurts?</h2>
+      <p>Yes, locally on research projects. In the <a href="#attention-swap">key-length example</a>, moving the slider all the way replaces the scoring rule. We also measured the slope of prediction loss at the starting position, with every learned weight frozen.</p>
+      <p>Both decoders initially pointed downhill on projects. Yet halfway across, the average loss was already higher by 1.42 millinats per target for dot and 1.36 for radial. The slope tells us which way loss changes nearby. It cannot tell us how far to move.</p>
+      <figure><img loading="lazy" src="rule-transfer.png" style="width:100%" alt="Both project slopes are negative. The manual slopes are uncertain. On books the dot model's full swap interval crosses zero. On research abstracts both full swaps raised loss."><figcaption>The upper plot measures initial slopes. The lower plot measures a full rule change on two other sources. The same fitted models appear in both plots.</figcaption></figure>
+      <p>On books, the dot model’s full swap cost was 2.12 millinats per target with an adjusted interval from −2.29 to 6.46. That uncertainty kept the claim that both models prefer their own rule from passing across both sources. These previously studied panels cannot establish which rule trains a better decoder. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/rule-transfer">Read the paired comparisons and checks</a>.</p>
+    </section>
     <section id="shift-geometry">
       <h2>Which scores should we correct?</h2>
       <p>Changing the optimizer helped on research projects but hurt on software manuals. We grouped tokens by how often they appeared in training. Subtracting the average score change in each group recovered much of the manual loss. The corrected model still trailed ordinary training on manuals.</p>

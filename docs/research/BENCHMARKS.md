@@ -5,6 +5,16 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How far does the trained scoring preference extend?
+
+A full swap hurt on manuals and projects. **On projects, the first small move toward the other rule pointed toward lower loss for both decoders.** The inward slopes were −5.41 [−9.83, −1.22] for dot and −4.28 [−7.87, −0.62] for radial in millinats per target per unit of movement. Neither manual slope resolved. The halfway setting failed to beat both endpoints.
+
+| Opened panel | Full swap cost for dot → radial | Full swap cost for radial → dot |
+|---|---:|---:|
+| Books | 2.12 [−2.29, 6.46] | 7.84 [1.95, 19.42] |
+| Research abstracts | 13.86 [9.11, 18.36] | 17.93 [11.22, 31.35] |
+
+The dot result on books left the joint log-loss test unresolved. Mean log rank passed separately. Top-one accuracy did not. These frozen swaps establish no winner between training rules. Costs are millinats per target at update 128. Both studies reused the same training trajectories and previously examined panels, each with 256 works and 150 targets per work. Approximate paired 95% intervals adjust separately for 160 slope-study tests and 324 external tests. [Evidence and controls](learning-geometry/rule-transfer/README.md) · [Visual explanation](../demo/results.html#rule-transfer)
 ### Which part of the optimizer correction helped?
 
 Subtracting the mean score shift within each of 32 token frequency groups saved 54.72 / 56.43 millinats per target on manuals and 8.00 / 9.33 on projects, in dot / radial order, relative to the edited optimizer. On manuals the correction still cost 17.69 / 17.87 relative to ordinary training. These opened panels each contain 256 works with 150 targets, repeated at three endpoints. The correction needs an ordinary reference model. [Perplexity, paired intervals and derivation](learning-geometry/shift-geometry/README.md) · [Lean proof](learning-geometry/shift-geometry/proof/README.md)
