@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does the radial advantage transfer to textbook prose?
+
+On 880 modules from seven OpenStax books, radial attention reduced calibrated perplexity by 1.6–2.1% versus matched dot attention across all four training objectives. It also improved true-token rank. Count guidance was the only objective with confirmed gains on both metrics across all three panels. Uniform smoothing gave the lowest textbook perplexity but ranked the correct token worse than count guidance. [Scores, confidence intervals and sources](learning-geometry/radial-replication/textbooks/README.md)
+
 ### When does a simpler training signal win?
 
 Uniform smoothing lowered perplexity on the five-source text panel but ranked the correct token worse than count guidance. On municipal transcripts it lost on both measures. With radial attention, perplexity for uniform versus count guidance was 160.43 versus 163.23 on text and 175.12 versus 166.85 on speech. Correctly pairing the advice with its input beat shuffled advice on both measures in both decoders and panels. Both panels were previously examined. [Control experiments and Lean proof](learning-geometry/radial-replication/smoothing/README.md)

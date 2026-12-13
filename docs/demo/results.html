@@ -377,6 +377,15 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="textbook-transfer">
+      <h2>Does the same attention rule help across subjects?</h2>
+      <p>We kept the model size and training examples fixed. Dot attention scores how well a query lines up with a key. Radial attention also subtracts half the squared length of that key, which gives the same ranking as preferring nearby keys.</p>
+      <p>On 880 modules from seven OpenStax books, radial attention reduced calibrated perplexity by 1.6–2.1% versus matched dot attention across all four training objectives. It also improved true-token rank. Count guidance was the only objective with confirmed gains on both metrics across all three panels. Uniform smoothing gave the lowest textbook perplexity but ranked the correct token worse than count guidance.</p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="textbook-domains.png" alt="Loss and rank improvements for radial attention across three panels and four training choices. Count guidance passes both criteria across all three panels."></figure>
+      <p>Rare targets made up 1.29% of the textbook positions. Uniform smoothing protected them enough to improve average loss while the model did worse on common targets.</p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="textbook-frequency.png" alt="Contributions to the loss difference in seven books. Rare targets favor uniform smoothing and common targets favor count guidance."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/textbooks">Read the tests, sources, training trajectories and limits</a></p>
+    </section>
     <section id="smoothing-controls">
       <h2>Can perplexity improve while the right word falls in rank?</h2>
       <p>Suppose the right word goes from 1% probability in second place to 2% in fifth place. The model assigns it twice as much probability, but four other words now outrank it. This is why we measure both.</p>
