@@ -13,6 +13,7 @@
   <script src="access.js" defer></script>
   <script src="divergence-lab.js" defer></script>
   <script src="reader-credit.js" defer></script>
+  <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
   <script src="occurrence-swap.js" defer></script>
@@ -282,6 +283,21 @@
       <figure><a href="piece-replication.png"><img loading="lazy" src="piece-replication.png" alt="Both decoders save loss on new arXiv articles against the baseline and a whole-pattern shuffle. The XSum comparisons are less consistent."></a>
       <figcaption>On 2,048 additional arXiv articles, both decoders beat both controls. About three quarters of the gain on inactive positions remained when earlier markers were removed. A second set of 2,048 XSum articles failed the common consistency test.</figcaption></figure>
       <p>We reused the nine training starts. These results show transfer to new articles within one source. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/piece-replication">Read the accuracy, perplexity and removal results</a>.</p>
+    </section>
+
+    <section id="radius-control" aria-labelledby="radius-heading">
+      <h2 id="radius-heading">Can we erase a clue without confusing the experiment?</h2>
+      <p>Imagine a reader that predicts whether two fragments were combined. One coordinate tells us what the reader sees. Removing it shortens the whole state. A fair comparison should move just as far and end just as close to the center, while leaving the reader’s coordinate alone.</p>
+      <div class="lab">
+        <h3>Find an equally large move</h3>
+        <div class="control"><label for="radius-size">Readable coordinate c</label><output id="radius-value" for="radius-size">0.60</output>
+        <input type="range" id="radius-size" min="0" max="130" step="1" value="60"></div>
+        <svg id="radius-view" role="img" viewBox="0 0 620 325" style="width:100%;max-width:780px;background:#faf9f5;border-radius:10px" aria-label="Cross section perpendicular to the reader. Intersections of the two circles give controls preserving the feature and matching both distances."></svg>
+        <p id="radius-note" aria-live="polite"></p>
+        <p>Look down the reader’s axis. The other coordinates have length one. <strong>Orange</strong> shows all moves of length c in this plane. <strong>Teal</strong> shows where the remaining coordinates must land to keep the total length at one. The dots are two possible controls in this slice.</p>
+        <details><summary>Why do the circles meet?</summary><p>The shortened state has length 1. Keeping c means the other coordinates must have length √(1 − c²). If their new location is (x, y), then x² + y² = 1 − c². Moving distance c from (1, 0) also requires (x − 1)² + y² = c². Subtracting gives x = 1 − c², then y = ±c√(1 − c²). Both alternatives move inward by c² along the horizontal axis. Averaging them preserves that change.</p></details>
+      </div>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/coordinate-controls">Read the finite proofs and the small CPU comparison</a>.</p>
     </section>
 
     <section id="timing-gradient" aria-labelledby="timing-gradient-title">
