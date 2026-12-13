@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### What changes when the batches are shuffled?
+
+With ordinary next-token training, radial attention lowered calibrated perplexity from 147.99 to 146.69 on grant objectives and from 163.26 to 158.70 on city meetings. Both loss and correct-token rank improved on both panels in 20 of 24 pairs. Six new starts crossed with four batch orders passed the registered test on these previously evaluated texts. [Scores, confidence intervals and sources](learning-geometry/radial-replication/training-order/README.md)
+
 ### Does radial attention transfer to grant writing?
 
 A two-token count model led on 1,024 fresh grant objectives with perplexity 120.94. With early count guidance, radial attention beat matched dot attention in all nine starts on loss and rank, lowering calibrated perplexity from 145.14 to 143.11. The ordinary-training comparison remained inconclusive. [Scores, confidence intervals and sources](learning-geometry/radial-replication/grant-objectives/README.md)

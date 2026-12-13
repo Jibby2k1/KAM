@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training paths · KAM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:940px;padding:3vw;background:#f8f7f1;color:#102f42;font:17px/1.5 system-ui}a{color:#006256}h1{font:clamp(32px,5vw,54px)/1.05 Georgia;margin:.55em 0}section{background:white;border:1px solid #deded4;padding:3%;border-radius:14px}label,th,caption{font-weight:650}select,button{color:inherit;font:inherit;border:1px solid #b4c5c6;background:white;border-radius:6px;padding:5px}input{width:100%;accent-color:#006256;margin:1.3em 0}.row{display:flex;flex-wrap:wrap;gap:1em;align-items:center;justify-content:space-between}.tables{display:grid;grid-template-columns:1fr 1fr;gap:1em}table{width:100%;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums;text-align:center}caption{text-align:left;font-size:18px;padding-bottom:5px}td,th{padding:6px 0}td{border-radius:4px}small{font-size:14px}#summary{font-weight:650} @media(max-width:740px){.tables{grid-template-columns:1fr}table{font-size:14px}}
+</style>
+<a href="results.html#training-order">← KAM results</a>
+<h1>How much does a shuffle change?</h1>
+<p>Read across a row to keep the starting weights fixed and change the batch order. Read down a column to change only the starting weights. Each number compares radial attention with dot attention on the same examples.</p>
+<section>
+<div class="row"><label>Measure <select id="metric"><option value="cal">Loss saved (millinats)</option><option value="logrank">Log rank saved × 1,000</option></select></label>
+<label for="step">Update <output id="time"></output> of 2,048</label></div>
+<input id="step" type="range" min="0" max="6" step="1" value="6">
+<div class="row"><button id="back">← Earlier</button><small>Seven recorded checkpoints</small><button id="forward">Later →</button></div>
+<p><b style="color:#006256">Positive favors radial.</b> <b style="color:#9c3c1c">Negative favors dot.</b> Each metric uses one color scale across time and panels.</p>
+<div class="tables" id="tables"></div>
+<p id="summary" aria-live="polite"></p>
+<small>Order 0 repeats the original shuffle. The other three are new. Starts 1 through 6 correspond to seeds 49201 through 49206. Values are rounded for display.</small>
+</section>
+<h2>Look for stripes</h2>
+<p>A row of similar colors suggests that a starting state matters across shuffles. A column of similar colors suggests that a batch order matters across starts. A patchwork can signal that a shuffle matters differently for each start. The two panels reuse the same fitted models.</p>
+<p>Only the last checkpoint decides the comparison. Squares share starts and orders. Counting colors alone overstates how much independent evidence we have.</p>
+<script>
+const data=GRID_VALUES,steps=[0,32,128,512,1024,1536,2048],el=id=>document.getElementById(id)
+function update(){
+ const m=el('metric').value,j=Number(el('step').value)
+ el('time').textContent=steps[j].toLocaleString('en-US')
+ el('back').disabled=j===0;el('forward').disabled=j===6
+ const series=['grants','meetings'].map(p=>data[p+'_'+m])
+ const cap=Math.max(...series.flat(3).map(Math.abs))||1
+ function box(x){
+  const target=x>0?[0,98,86]:[156,60,28],t=Math.abs(x)/cap
+  const color=[255,248,236].map((c,i)=>Math.round(c*(1-t)+t*target[i]))
+  return '<td style="background:rgb('+color.join(',')+');color:'+(t>.62?'white':'#102f42')+'">'+(x>0?'+':'')+x.toFixed(1)+'</td>'
+ }
+ el('tables').innerHTML=series.map((z,i)=>'<table><caption>'+['Grant objectives','City meetings'][i]+'</caption><tr><th>Start</th>'+[0,1,2,3].map(o=>'<th>Order '+o+'</th>').join('')+'</tr>'+z[j].map((row,r)=>'<tr><th>'+(r+1)+'</th>'+row.map(box).join('')+'</tr>').join('')+'</table>').join('')
+ const a=series.map(z=>z[j].flat())
+ el('summary').textContent='Radial wins on both panels in '+a[0].filter((v,i)=>v>0&&a[1][i]>0).length+' of 24 training pairs at this update.'
+}
+el('metric').onchange=el('step').oninput=update
+el('back').onclick=()=>{el('step').stepDown();update()}
+el('forward').onclick=()=>{el('step').stepUp();update()}
+update()
+</script></html>
