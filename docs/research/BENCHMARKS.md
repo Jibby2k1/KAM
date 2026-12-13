@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Can a model learn how far to move from local attention?
+
+By update 128, all 288 full-context coefficients were positive and all 288 current-token controls were negative. Full-context gates lost to local dot and their matched controls in every paired fit. The current-token control unexpectedly improved on its own local baseline in all 24 pairs for both architectures and panels. That exploratory gain was small, about three millinats per target. [Scores, confidence intervals and sources](learning-geometry/radial-replication/signed-gate/README.md)
+
 ### Does the original prefix help?
 
 With the last nine inputs fixed, replacing earlier text with another document raised average loss across full dot and radial by 26.80 millinats per target on grants and 7.15 on meetings. The original prefix helped both loss and rank in the joint test. Radial showed a larger benefit on grants alone. Local controls remained identical. Local training still gave lower loss on these same targets. [Scores, confidence intervals and sources](learning-geometry/radial-replication/prefix/README.md)

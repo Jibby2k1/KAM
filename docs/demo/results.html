@@ -137,6 +137,13 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="signed-gate">
+      <h2>Can a model learn how far to move from local attention?</h2>
+      <p>By update 128, all 288 full-context coefficients were positive and all 288 current-token controls were negative. Full-context gates lost to local dot and their matched controls in every paired fit. The current-token control unexpectedly improved on its own local baseline in all 24 pairs for both architectures and panels. That exploratory gain was small, about three millinats per target.</p>
+      <figure><img src="signed-gate-split.png" loading="lazy" style="max-width:100%;height:auto" alt="Full-context gates become positive. Current-token controls become negative by update 128."></figure>
+      <p>Negative here means the head leans away from the current token. A coefficient of −0.25 reduces a current-token weight of 40% to 25% and increases the relative influence of nearby words.</p>
+      <p><a href="signed-lab.html">Try one learning step</a> or <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/signed-gate">read the evidence, limitations and proof</a>.</p>
+    </section>
     <section id="prefix">
       <h2>Does the original prefix help?</h2>
       <p>With the last nine inputs fixed, replacing earlier text with another document raised average loss across full dot and radial by 26.80 millinats per target on grants and 7.15 on meetings. The original prefix helped both loss and rank in the joint test. Radial showed a larger benefit on grants alone. Local controls remained identical. Local training still gave lower loss on these same targets.</p>

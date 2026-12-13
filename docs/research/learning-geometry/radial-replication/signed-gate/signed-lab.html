@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A small step away from local attention · KAM</title>
+<style>
+body{max-width:760px;margin:5vh auto;padding:0 6%;background:#faf9f5;color:#182f41;font:17px/1.6 system-ui}h1{font: bold clamp(2rem,5vw,3rem)/1.1 Georgia}a{color:#1a5b89}section{padding:5%;background:white;border:1px solid #d7e1df;border-radius:18px}svg{width:100%;font:17px system-ui}input{display:block;width:100%;accent-color:#147669}button{font:inherit;background:#e0f3ef;border:1px solid #95b5af;padding:.4em .85em;border-radius:6px;cursor:pointer}output{font-weight:bold;font-variant-numeric:tabular-nums}
+</style>
+<main><a href="results.html#signed-gate">← KAM results</a>
+<h1>Why can a closed gate learn?</h1>
+<p>Start with a head that sees three positions. Give it a second way to read the same sequence. One number per head says how far to move from the local output toward the alternative.</p>
+<section>
+<svg viewBox="0 0 640 160" role="img" aria-label="A green point moves toward or away from an orange alternative. A vertical line marks the target.">
+<path d="M40 86H600" stroke="#a1b5c6" stroke-width="2"/>
+<path id="target" stroke="#786491" stroke-width="3" stroke-dasharray="4 4"/>
+<text id="label" y="24" fill="#694b93" text-anchor="middle">Target</text>
+<circle cx="320" cy="86" r="14" fill="#295d8f"/><text x="320" y="129" fill="#295d8f" text-anchor="middle">Local</text>
+<circle cx="580" cy="86" r="11" fill="#b04b18"/><text x="580" y="129" fill="#b04b18" text-anchor="middle">Alternative</text>
+<circle id="point" cy="86" r="9" stroke="white" stroke-width="2" fill="#087964"/>
+</svg>
+<label>Target along this direction <output id="goal"></output><input id="t" type="range" min="-90" max="90" value="55"></label>
+<label>Raw gate parameter <output id="raw"></output><input id="s" type="range" min="-200" max="200" value="0"></label>
+<p aria-live="polite">Output <output id="val"></output> · Loss <output id="loss"></output> · Gradient <output id="grad"></output></p>
+<button id="step">Take one step</button> <button id="reset">Close gate</button>
+</section>
+<p>In this one-dimensional example local equals zero and the alternative equals one. The green output is tanh(s). Loss is half the squared distance to the target. The gradient is (output − target) × (1 − output²). Each step subtracts half this gradient from s, rounded to the slider grid.</p>
+<p>Close the gate and drag the target to the left. At zero the output is still local, but the slope of the gate is one. A positive gradient tells us to take a negative step, moving away from the alternative. Try placing the target exactly at zero.</p>
+<p>This example isolates a single parameter. The language model updates many parameters together using AdamW. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/signed-gate/proof">Read the derivative and the conditions for descent</a>.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const s=Number(el('s').value)/100,t=Number(el('t').value)/100,y=Math.tanh(s),g=(y-t)*(1-y*y),x=320+260*t;
+ el('point').setAttribute('cx',320+260*y);
+ el('target').setAttribute('d','M'+x+' 32v74');
+ el('label').setAttribute('x',x);
+ for(const [id,v] of Object.entries({goal:t,raw:s,val:y,loss:(y-t)**2/2,grad:g}))el(id).textContent=v.toFixed(4);
+ return g;
+}
+el('s').oninput=el('t').oninput=draw;
+el('reset').onclick=()=>{el('s').value=0;draw()};
+el('step').onclick=()=>{el('s').value=Math.round(Number(el('s').value)-50*draw());draw()};
+draw();
+</script></html>
