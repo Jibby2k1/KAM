@@ -377,6 +377,16 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="token-ranking">
+      <h2>Does the correct word move up the ranking?</h2>
+      <p>If the right word ranks tenth, nine other words have at least as much probability. The right word can have at most 10%. This puts a floor under the loss. Changing confidence alone cannot move that floor.</p>
+      <p><a href="rank.html">Try changing confidence and word order separately</a></p>
+      <p>We followed two attention rules from initialization through 2,048 updates. Half the runs got a small amount of extra guidance from counts of which words tend to follow the preceding token. The second half of training used only ordinary targets in all runs.</p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="ranking.png" alt="Training trajectories of loss, true-token rank and accuracy for ordinary and count-guided training, with paired differences below"><figcaption>The bottom row separates a change in loss into movement of the rank floor and the change in loss above it.</figcaption></figure>
+      <p>On 616 held-out MeetingBank meetings, radial attention reduced calibrated perplexity from 171.67 to 166.85 under the same count teacher. The correct token also moved up in rank. Both effects passed on five previously examined sources and on these meetings. Without the teacher, radial won on meetings but the earlier final comparison was inconclusive. The teacher helped both decoders. These small-model results cover one new speech domain.</p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="ranking-transfer.png" alt="Adjusted confidence intervals for teacher and radial effects across the original texts and municipal transcripts"></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/ranking">Measurements, transfer test and formal proof</a></p>
+    </section>
     <section id="gradient-metric">
       <h2>How big is a change in a model’s predictions?</h2>
       <p>Imagine a decoder choosing between two tokens. Adding one to both scores leaves the odds unchanged. Adding one to the first score and subtracting one from the second makes the first token much more likely. Both moves have the same length.</p>

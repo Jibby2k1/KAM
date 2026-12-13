@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does the correct word move up the ranking?
+
+On 616 held-out MeetingBank meetings, radial attention reduced calibrated perplexity from 171.67 to 166.85 under the same count teacher. The correct token also moved up in rank. Both effects passed on five previously examined sources and on these meetings. Without the teacher, radial won on meetings but the earlier final comparison was inconclusive. The teacher helped both decoders. These small-model results cover one new speech domain. [Training curves, municipal transfer and Lean proof](learning-geometry/radial-replication/ranking/README.md)
+
 ### Does the transfer gain survive confidence controls?
 
 At equal parameter length, the update averaged over target pairings beat global temperature scaling. At equal KL cost on calibration text, temperature scaling won on both sets of windows for both decoders. Removing three confidence directions in Fisher geometry left an update that increased cross-source loss. Neither decoder passed the training criterion. [Training controls, scores and proof](learning-geometry/radial-replication/gradient-metric/README.md)

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What confidence can change · KAM</title>
+<style>body{font:17px/1.55 system-ui;color:#152f45;background:#f9f7f0;margin:4vw auto;padding:0 5%;max-width:830px}h1{font:clamp(2rem,5vw,3.5rem)/1.04 Georgia;margin:18px 0}small{color:#655635;letter-spacing:.12em}section{background:white;border:1px solid #d9d9cf;border-radius:12px;padding:5%;margin-top:2em}input{width:100%;accent-color:#00695f;display:block;margin:10px 0 26px}output{float:right;font-weight:bold;font-variant-numeric:tabular-nums}#bars div{display:grid;grid-template-columns:5em auto 5em;align-items:center;margin:8px 0}i{display:block;height:20px;background:#99b0c0;border-radius:3px;transition:width .1s}b{color:#00695f}#bars span{text-align:right}#loss{display:flex;margin:15px 0;height:25px;background:#edece6}#loss i{height:100%;border-radius:0}#floor{background:#305d88}#rest{background:#c67935}#message{font-size:1.12em;font-family:Georgia}footer{margin-top:1em;font-size:.88em}</style>
+<small>KAM &nbsp; / &nbsp; LEARNING GEOMETRY &nbsp; / &nbsp; TOY EXAMPLE</small>
+<h1>Can confidence fix a wrong prediction?</h1>
+<p>Suppose the next word is <b>rain</b>. Adjust the confidence of the entire prediction. Then try changing just the score of the right word.</p>
+<section><label for="beta">Confidence multiplier</label><output id="mult"></output><input type="range" id="beta" min=".1" max="2.5" step=".05" value="1">
+<label for="boost">Extra score for “rain”</label><output id="inc"></output><input type="range" id="boost" min="-1" max="3" step=".05" value="0">
+<div id="bars"></div><hr><p id="summary" aria-live="polite"></p>
+<div id="loss"><i id="floor"></i><i id="rest"></i></div>
+<div style="color:#305d88">Minimum loss at this rank <output id="minloss"></output></div><div style="color:#a25a1d">Remaining loss <output id="extra"></output></div>
+<p id="message"></p></section>
+<footer>For a word in position r, at least r words have probability as high as its own. Its probability can be at most 1/r. Taking negative logarithms gives a floor of log r nats. Remaining loss includes how scores are spaced. Equal scores follow the original vocabulary order. Bar scale for loss is fixed at 10 nats.</footer>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const b=+el('beta').value,x=+el('boost').value;
+ el('mult').value=b.toFixed(2);el('inc').value=x.toFixed(2);
+ const a=['sun','snow','rain','fog','hail'].map((word,i)=>({word,i,z:[2,1, x,-.5,-1][i]*b})).sort((a,b)=>b.z-a.z||a.i-b.i);
+ const norm=a.reduce((s,v)=>s+Math.exp(v.z),0);
+ const r=a.findIndex(v=>v.i===2)+1;
+ const loss=Math.log(norm)-a[r-1].z,low=Math.log(r);
+ el('bars').innerHTML=a.map(v=>{let p=Math.exp(v.z)/norm*100;return '<div>'+(v.i===2?'<b>rain</b>':v.word)+'<aside><i style="width:'+p+'%;background:'+(v.i===2?'#00695f':'#99b0c0')+'"></i></aside><span>'+p.toFixed(2)+'%</span></div>'}).join('');
+ el('summary').textContent='Rank '+r+' of 5  ·  Loss '+loss.toFixed(3)+' nats';
+ el('floor').style.width=10*low+'%';el('rest').style.width=10*(loss-low)+'%';
+ el('minloss').value=low.toFixed(3);el('extra').value=(loss-low).toFixed(3);
+ el('message').textContent=r===1?'Rain now leads. Increasing confidence can push its probability toward one.':'At this rank, rain cannot receive more than '+(100/r).toFixed(1)+'% probability. A positive confidence multiplier always keeps the same winner.';
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=draw);draw();
+</script></html>
