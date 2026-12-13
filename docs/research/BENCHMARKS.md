@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### What happens after two more training passes?
+
+On 153,600 held-out targets from 1,024 RFC abstracts, signed training beat both controls for both local scorers after two passes. At four passes, local dot still passed, while local radial’s rank advantage over plain attention was uncertain. No shared full-prefix win or change in the training effect was established. Four-pass local dot reached perplexity 155.42 with signed training versus 156.54 when clamped throughout. A two-token count reference had higher perplexity (162.44) but better top-one accuracy (14.64% versus 13.35%). [RFC scores, learning curves and checks](learning-geometry/radial-replication/rfc-budget/README.md)
+
 ### Does the training gain depend on the attention window?
 
 The improvement from signed training did not reliably carry over to full causal attention. On the same 1,024 PNNL descriptions, the estimated savings over clamped training fell from 4.79–6.95 to 0.48–2.77 millinats per target. All four full-prefix loss intervals included zero. Neither scorer cleared the joint loss and rank criteria at either width. The smaller point estimates suggest a role for attention range, but the joint test for a change in benefit remained unresolved. [Paired results and layer geometry](learning-geometry/radial-replication/full-causal/README.md)
