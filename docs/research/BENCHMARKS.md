@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does learning a key penalty improve pretraining on new works?
+
+**The fixed controls held up.** Across 16 paired blocks and 128 fits, the per-head penalty beat learned temperature by 10.30–11.22 millinats per target. It did not beat the fixed rules. Each fit used 512 updates, four passes over 614,400 target positions. The table gives perplexity on 256 previously unscored works per panel, 150 targets each.
+
+| Source and starting rule | Fixed | Learned head penalty | Learned temperature | Shared layer penalty |
+|---|---:|---:|---:|---:|
+| Books · dot | 745.68 | 747.12 | 755.37 | 747.44 |
+| Books · radial | 751.04 | 751.07 | 759.54 | 751.07 |
+| Abstracts · dot | 187.81 | 188.05 | 190.00 | 188.12 |
+| Abstracts · radial | 188.57 | 188.57 | 190.54 | 188.57 |
+
+Resetting learned penalties hurt the dot-start models, even though the separately trained fixed controls remained competitive. All book surnames appeared in earlier material and the abstracts span six journals. [Worked example, learning curves and intervals](learning-geometry/learned-rule/README.md) · [Course](../demo/results.html#learned-rule)
+
 ### How far does the trained scoring preference extend?
 
 A full swap hurt on manuals and projects. **On projects, the first small move toward the other rule pointed toward lower loss for both decoders.** The inward slopes were −5.41 [−9.83, −1.22] for dot and −4.28 [−7.87, −0.62] for radial in millinats per target per unit of movement. Neither manual slope resolved. The halfway setting failed to beat both endpoints.

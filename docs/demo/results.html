@@ -147,6 +147,17 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="learned-rule">
+      <h2>If removing a learned setting hurts, did learning it help?</h2>
+      <p>We trained 128 small models and compared them on new books and abstracts. Some learned how much to penalize long keys. Others learned how sharply to focus attention. The penalty beat sharpening, but fixed attention remained just as competitive.</p>
+      <figure><img loading="lazy" src="learned-rule.png" style="width:100%" alt="Learned penalties beat learned temperature in all four comparisons. The advantage over fixed attention was unresolved. Resetting the penalties exposed a deficit in dot-start models."><figcaption>On the left, values to the right of zero favor learning the penalty. On the right, the two effects add to its advantage over a fixed rule.</figcaption></figure>
+      <details><summary>Work through the dot model on abstracts</summary>
+        <p>Resetting six settings to zero cost 6.42 millinats per target. But after that reset, the rest of the network was 7.70 millinats behind a model trained with a fixed rule all along. Adding the two effects with unrounded values leaves the learned model 1.27 millinats behind, within the uncertainty of the test.</p>
+        <p>Removing a setting tells us how much the trained network uses it. Training another model without the setting tells us whether we needed it in the first place.</p>
+      </details>
+      <p><a href="rule-trajectories.png">See how all six heads moved during training</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/learned-rule">Read the comparisons and controls</a></p>
+    </section>
+
     <section id="rule-transfer">
       <h2>Could a small change help even when a full swap hurts?</h2>
       <p>Yes, locally on research projects. In the <a href="#attention-swap">key-length example</a>, moving the slider all the way replaces the scoring rule. We also measured the slope of prediction loss at the starting position, with every learned weight frozen.</p>
