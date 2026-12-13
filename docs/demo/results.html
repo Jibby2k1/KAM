@@ -137,6 +137,16 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="gradient-vector">
+      <h2>What happens when the gradient turns?</h2>
+      <p>The gradient tells a model which way to change a key and how strongly. Adding a length penalty can change both. We separated the two by exchanging the lengths of two arrows while keeping their directions fixed. A third test flipped just the component along the key.</p>
+      <p><a href="key-turn.html">Try turning a gradient without changing its length →</a></p>
+      <p>In the first layer, neither gradient direction nor length consistently improved prediction across text, speech and textbooks. Reversing the component along the key changed how the model learned. The two candidate gradients grew less aligned. Only one of 42 comparisons cleared the adjusted test, a rank advantage on text for the original gradient over reflection. The corresponding loss advantage remained uncertain.</p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="gradient-vector-path.png" alt="Under reflection the two candidate gradients become less aligned, and measured zero norms increase."></figure>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="gradient-vector-learning.png" alt="Loss and rank over training, compared with stopping the first layer’s key penalty derivative."></figure>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="gradient-vector-endpoints.png" alt="Seven contrasts in each evaluation panel. Hollow markers show unresolved comparisons."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/gradient-vector">Inspect the vectors, intervals and numerical checks</a></p>
+    </section>
     <section id="key-gradient">
       <h2>Can the same prediction rule teach two different lessons?</h2>
       <p>Imagine two identical readers. Both discount a long key when predicting the next token. During training, one also learns how changing the length would affect that discount. The other treats the discount as fixed for that update. They start with identical predictions. Watch them separate by update 128.</p>

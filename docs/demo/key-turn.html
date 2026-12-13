@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn a learning signal · KAM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#183647;font:17px/1.55 system-ui,sans-serif}main{max-width:990px;margin:auto;padding:4vw}a{color:#06685b}h1{font:clamp(34px,6vw,55px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:26px 0 12px}p{max-width:70ch}article{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center;background:white;border:1px solid #d6dfde;border-radius:18px;padding:18px;margin-top:24px}svg{width:100%;font-size:14px}input{width:100%;accent-color:#036957}output{float:right;font-weight:600}button{background:white;color:#15434b;border:1px solid #89a1a6;padding:8px 12px;border-radius:7px;cursor:pointer;font-size:15px;margin:4px 2px}strong{color:#006b58}aside{font-size:15px;border-top:1px solid #cad6d5;padding:14px 0}#read{font-variant-numeric:tabular-nums}label{display:block;margin:10px 0} @media(max-width:680px){article{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body><main><a href="results.html#key-gradient">← KAM results</a>
+<h1>Turn a learning signal</h1>
+<p>Can a gradient turn 90° without getting longer? Start with the blue arrow. The key points right, so differentiating the key penalty can only shift the tip horizontally. The green arrow shows the new gradient.</p>
+<article><svg viewBox="0 0 420 340" role="img" aria-label="Two gradients with the same vertical component. The dotted circle marks the starting length.">
+<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#e4ecea"/></pattern></defs>
+<rect width="420" height="315" fill="url(#grid)"/><path d="M0 210H418 M210 0V315" stroke="#98aeb1"/>
+<text x="408" y="233" text-anchor="end" fill="#526a72">key direction →</text>
+<text x="218" y="18" fill="#526a72">perpendicular</text>
+<circle id="ring" cx="210" cy="210" fill="none" stroke="#66859c" stroke-dasharray="3 4"/>
+<path id="change" stroke="#bb5426" stroke-width="3" stroke-dasharray="5 4"/>
+<g id="x" fill="#245fa9"></g><g id="y" fill="#006b58"></g>
+<text x="8" y="335" fill="#245fa9">● Stopped</text><text x="135" y="335" fill="#006b58">● Full</text><text x="242" y="335" fill="#bb5426">– – Penalty effect</text></svg>
+<div>
+<label>Horizontal shift <output id="shiftValue"></output><input id="shift" type="range" min="-3.5" max="1.5" step=".05" value="-2"></label>
+<label>Perpendicular component <output id="heightValue"></output><input id="height" type="range" min="0" max="2" step=".05" value="1"></label>
+<button id="turn">Quarter turn</button><button id="stretch">Stretch</button><button id="zero">Cancel</button>
+<p id="read" aria-live="polite"></p>
+<aside>Try moving only the shift. On the dotted circle the lengths match. At zero length the new direction is undefined.</aside>
+</div></article>
+<p>The starting vector is (1, h). Adding the penalty derivative gives (1 + shift, h). At h = 1 and shift = −2, the dot product is −1 + 1 = 0. Both lengths are √2. That is a right angle at constant length.</p>
+<p>This example isolates one key with fixed incoming derivatives. The arrows are gradients. A simple descent step moves in the opposite direction. Shared weights and an optimizer can change the actual update.</p>
+<a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/key-gradient/proof">Read the formal derivation</a>
+</main><script>
+const get=id=>document.getElementById(id)
+function arrow(id,a,h){
+ const size=Math.hypot(a,h)*64
+ const g=get(id)
+ g.setAttribute('transform','translate(210 210) rotate('+(-Math.atan2(h,a)*180/Math.PI)+')')
+ const head=Math.min(13,size*.55)
+ g.innerHTML=size?'<path d="M0 -2H'+(size-head)+'v-4L'+size+' 0l-'+head+' 6v-4H0Z"/>':'<circle r="4"/>'
+}
+function update(){
+ const h=+get('height').value,s=+get('shift').value,a=1+s
+ const x=Math.hypot(1,h),y=Math.hypot(a,h)
+ const angle=y?(Math.atan2(Math.abs(h*s),a+h*h)*180/Math.PI).toFixed(1)+'°':'undefined'
+ get('heightValue').textContent=h.toFixed(2)
+ get('shiftValue').textContent=s.toFixed(2)
+ get('ring').setAttribute('r',64*x)
+ get('change').setAttribute('d','M274 '+(210-h*64)+'h'+s*64)
+ arrow('x',1,h)
+ arrow('y',a,h)
+ get('read').textContent='Length '+x.toFixed(2)+' → '+y.toFixed(2)+' · Turn '+angle+(s===0?' · Arrows coincide':'')
+}
+for(const [id,s,h] of [['turn',-2,1],['stretch',1,0],['zero',-1,0]])get(id).onclick=()=>{get('shift').value=s;get('height').value=h;update()}
+get('height').oninput=get('shift').oninput=update
+update()
+</script></body></html>

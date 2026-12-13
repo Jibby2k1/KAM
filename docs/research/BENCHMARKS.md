@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### What happens when the gradient turns?
+
+In the first layer, neither gradient direction nor length consistently improved prediction across text, speech and textbooks. Reversing the component along the key changed how the model learned. The two candidate gradients grew less aligned. Only one of 42 comparisons cleared the adjusted test, a rank advantage on text for the original gradient over reflection. The corresponding loss advantage remained uncertain. [Scores, confidence intervals and sources](learning-geometry/radial-replication/gradient-vector/README.md)
+
 ### Which layer learns from the key penalty?
 
 On five text sources, training both layers with the key-length derivative lowered calibrated perplexity from 166.11 to 163.23. The second layer alone beat the first alone in all nine starts on loss and eight on rank. Neither municipal transcripts nor textbooks established a layer preference. None of the five comparisons passed across all three previously evaluated panels. [Scores, confidence intervals and sources](learning-geometry/radial-replication/key-gradient/README.md)
