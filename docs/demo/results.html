@@ -137,6 +137,17 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="reciprocal-edits">
+      <h2>Why do gains cancel across readers?</h2>
+      <p>On 1,024 previously studied PNNL reports, fitting a coordinate map helped one reader and hurt the other in 95 of 96 paired fits relative to swapping states directly. At full strength 91.5% of the combined absolute change canceled, versus 40.0% with scrambled axes. At the starting point the slopes predicted the opposite ordering. A local linear explanation failed the full test.</p>
+      <p>Give each model the other’s first-layer output. Now rotate or reflect those states to align them with the reader’s usual inputs. We fit the map using development examples and applied its inverse in the other direction. We measured both changes against directly exchanged states.</p>
+      <details open><summary>How to read the diagonal</summary>
+        <p>Each dot pairs two readers. If one saves 3 units and the other loses 2, the absolute changes add to 5 and the net change is 1. That gives 1 − 1/5 = 80% cancellation. The diagonal marks perfect cancellation. We add absolute net changes across pairs before dividing so different pairs cannot cancel each other out.</p>
+        <figure><img src="reciprocal-edits.png" style="max-width:100%;height:auto" alt="Paired loss changes concentrate near the cancellation diagonal for the fitted map. The slopes predict weaker cancellation." loading="lazy"></figure>
+      </details>
+      <p>At the starting point the scrambled map showed stronger cancellation. By the full step the fitted map did. This reversal matters for interpretation. Following a gradient at a single point would have led us to favor the wrong explanation for the full intervention.</p>
+      <p><a href="#state-alignment">Original alignment experiment</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/reciprocal-edits">Evidence and Lean counterexample</a></p>
+    </section>
     <section id="head-matching">
       <h2>What happens when both heads move the same distance?</h2>
       <p><a href="head-tracks.html">Explore how each head changes during training</a>. In layer two, the head that looked back most after 32 updates kept that distinction at the end in 23 of 24 dot fits and 16 of 24 radial fits. By update 512 the count was 24 of 24 for both. These numbers describe attention on eight development windows. The experiment below measures how predictions change when we intervene.</p>

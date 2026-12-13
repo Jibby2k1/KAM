@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Why do gains cancel across readers?
+
+On 1,024 previously studied PNNL reports, fitting a coordinate map helped one reader and hurt the other in 95 of 96 paired fits relative to swapping states directly. At full strength 91.5% of the combined absolute change canceled, versus 40.0% with scrambled axes. At the starting point the slopes predicted the opposite ordering. A local linear explanation failed the full test. [Interventions, scores and proof](learning-geometry/radial-replication/reciprocal-edits/README.md)
+
 ### What happens when both heads move the same distance?
 
 On 1,024 previously studied PNNL reports, swapping older values in the less local second-layer head cost 63.92 more millinats per target for dot and 72.02 more for radial than in the most local head. Equalizing the sizes of the changes reversed the dot gap to −6.70 and left radial unresolved at −1.78. Blocking older text still hurt the less local head more in both models. [Interventions, scores and proof](learning-geometry/radial-replication/head-matching/README.md)
