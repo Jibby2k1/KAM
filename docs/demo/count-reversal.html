@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When both gaps shrink and the winner changes</title>
+<style>
+body{background:#faf8f1;color:#153343;font:17px/1.55 system-ui;margin:4vh auto;padding:0 5%;max-width:820px}h1{font:clamp(2em,5vw,3em)/1.08 Georgia;max-width:730px}main{background:white;padding:3%;border:1px solid #dedbd2;border-radius:14px}small{letter-spacing:.12em;font-weight:bold;color:#08776c}svg,input{width:100%}button{border:1px solid #08776c;border-radius:8px;color:#055f56;background:white;padding:.5em .9em;cursor:pointer;font-size:inherit}input{accent-color:#08776c}output{display:block;font-variant-numeric:tabular-nums}a{color:#075f58}strong{color:#074e48}text{font:16px system-ui;fill:#203946}footer{margin:1.4em 0}
+</style>
+<small>KAM &nbsp; / &nbsp; CONSTRUCTED EXAMPLE</small>
+<h1>Both gaps shrink. Why does the winner change?</h1>
+<p>Two models predict the correct token with probabilities A = (0.90, 0.15) and B = (0.40, 0.40) on two different prompts. Mix each prediction with the same count model, which assigns 0.50 to each correct answer.</p>
+<main>
+<label for="w">Count weight <strong id="weight"></strong></label>
+<input id="w" type="range" min="0" max="600" value="300">
+<button data-w="0">Neural only</button> <button data-w="100">Tie at ⅙</button> <button data-w="300">Half mix</button>
+<svg viewBox="0 0 640 269" role="img" aria-label="Log probability advantage of B over A in nats. Orange bars favor A, teal bars favor B.">
+<path d="M345 37V248" stroke="#94a6af"/><text x="163" y="24">A wins ←</text><text x="451" y="24">→ B wins</text>
+<g id="bars"></g></svg>
+<output aria-live="polite" id="verdict"></output>
+</main>
+<p>The bars show log(B / A) for the correct token after mixing. The second prompt starts with a strong advantage for B. Adding 0.50 helps the weak 0.15 prediction proportionally more, erasing that advantage faster. Each prompt keeps its original winner until all neural weight is gone.</p>
+<details><summary>Work out the crossing</summary>
+<p>With count weight t, B wins on average log loss exactly when its two target probabilities have a larger product. Subtract A’s product from B’s to get</p>
+<p>(0.40 + 0.10t)² − (0.90 − 0.40t)(0.15 + 0.35t) = (1 − t)(1 − 6t) / 40.</p>
+<p>For t below ⅙, B wins. Above ⅙ and below 1, A wins. At 1 both models have become the count predictor.</p></details>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/count-mixture/proof">Read the derivation and Lean audit</a></footer>
+<script>
+function gaps(t){
+ const a=Math.log((.4+.1*t)/(.9-.4*t)),b=Math.log((.4+.1*t)/(.15+.35*t))
+ return [a,b,(a+b)/2].map(x=>Math.abs(x)<1e-12?0:x)
+}
+const el=id=>document.getElementById(id)
+function draw(){
+ const t=Number(el("w").value)/600, g=gaps(t)
+ el("weight").textContent=(100*t).toFixed(2)+"%"
+ el("bars").innerHTML=g.map((v,i)=>{
+ const y=69+i*72, x=345+200*v, color=v<0?"#b04725":"#08776c"
+ return '<text x="2" y="'+(y+5)+'">'+["Prompt 1","Prompt 2","Mean"][i]+'</text><rect x="'+Math.min(345,x)+'" y="'+(y-15)+'" width="'+Math.abs(v*200)+'" height="30" fill="'+color+'"/><text x="630" text-anchor="end" y="'+(y+5)+'">'+v.toFixed(4)+'</text>'
+ }).join("")
+ el("verdict").textContent=g[2]===0?"Equal average loss.":(g[2]>0?"B":"A")+" saves "+Math.abs(g[2]).toFixed(5)+" nats per target."
+}
+el("w").oninput=draw
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{el("w").value=b.dataset.w;draw()})
+draw()
+</script></html>

@@ -137,6 +137,15 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="count-mixture">
+      <h2>Does signed training still help after adding counts?</h2>
+      <p>On 1,024 RFC abstracts, all four equal-weight mixtures beat both ingredients on log loss, log rank and first-choice accuracy. Signed dot perplexity fell from 155.42 to 123.74 and accuracy rose from 13.35% to 15.04%. Counts alone scored 162.44 and 14.64%. Adding counts reduced the signed-training advantage for both scorers. The remaining difference was uncertain. These 153,600 targets were previously examined.</p>
+      <p>A simple count model predicted the most likely next token more accurately on RFC abstracts. The neural model had better perplexity. We gave both trained models the same count prediction and averaged their probabilities with equal weights. Every model kept its original development calibration.</p>
+      <figure><img src="count-mixture.png" style="max-width:100%;height:auto" loading="lazy" alt="Paired differences in loss, log rank and first-choice accuracy before and after mixing."><figcaption>The top row compares signed and clamped training. The bottom row compares each mixture with its ingredients. The same count model appears in every fit.</figcaption></figure>
+      <h3>Why can the average winner change?</h3>
+      <p>If one model gives the correct token more probability, adding the same positive count probability to both models and halving preserves that ordering. Each log-loss gap shrinks. The amount varies across tokens, so one model’s wins can shrink faster than its losses. This says nothing about which token ranks first.</p>
+      <p><a href="count-reversal.html">Move the count weight in a two-token example</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/count-mixture">Inspect all 42 tests and the proof</a></p>
+    </section>
     <section id="recent-prior">
       <h2>Why can more context hurt?</h2>
       <p>Giving the latest three positions priority reduced plain full-prefix perplexity from 145.36 to 136.32 for dot and 144.57 to 134.51 for radial on PNNL. Three-position attention still won at 125.98 and 125.67. Both scorers beat an equally sized spread control. The correction recovered part of the loss without establishing a shared signed-training gain.</p>
