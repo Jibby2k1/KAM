@@ -5,6 +5,18 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does radial attention benefit from longer context?
+
+Perplexity on 256 windows of 150 targets per source, pooled over 16 paired seeds. Each cell gives **dot / radial**, lower is better. Models trained separately for 512 steps with the same data, ABAB order, starts, learning rates, parameter count and dense tensor shapes. Width includes the current key. All panels were previously examined.
+
+| Visible keys per layer | Reuters | BillSum | Books | Abstracts |
+|---|---:|---:|---:|---:|
+| 3 | 24.05 / 23.93 | 22.89 / 22.65 | 714.11 / 718.91 | 182.95 / 183.32 |
+| 16 | 24.62 / 24.37 | 21.99 / 21.75 | 701.72 / 702.78 | 178.44 / 178.61 |
+| 150 | 24.04 / 23.82 | 23.68 / 23.45 | 764.12 / 753.86 | 175.70 / 175.73 |
+
+Radial reduced loss against dot on both primary sources at 16 and 150 keys. Neither width showed a confirmed increase in the radial advantage over three keys across both primary sources. Books and abstracts are descriptive. The books ranking flips at 150, where both models have worse perplexity than at 16. [Learning curves, controls and proofs](learning-geometry/local-history/README.md).
+
 ### What improves with a fixed training budget?
 
 Across 16 paired starts, both dot and radial decoders predicted held Reuters and BillSum text better when the last pass introduced new documents. In a separate test with identical document counts, alternating cohorts also helped. Both used 2,457,600 target exposures per fit.
