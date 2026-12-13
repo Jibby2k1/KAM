@@ -147,6 +147,13 @@
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
     </section>
+    <section id="shift-geometry">
+      <h2>Which scores should we correct?</h2>
+      <p>Changing the optimizer helped on research projects but hurt on software manuals. We grouped tokens by how often they appeared in training. Subtracting the average score change in each group recovered much of the manual loss. The corrected model still trailed ordinary training on manuals.</p>
+      <figure><img loading="lazy" src="shift-geometry.png" style="width:100%" alt="The group correction saved loss on both sources. Token-specific corrections alone had negative mean savings."><figcaption>Blue bars show the saving predicted from the initial slope. Orange marks the cost of redistributing probability. Dots show the actual saving.</figcaption></figure>
+      <p>Why does this matter? On projects, one token-specific correction looked promising at first. The estimated slope pointed toward improvement, though its interval included zero. The full correction redistributed enough probability to erase that gain. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/shift-geometry">Work through the numbers and proof</a>.</p>
+    </section>
+
     <section id="attention-swap">
       <h2>Can two models score alike and still learn different habits?</h2>
       <p>On research projects, dot and radial attention both reached a perplexity of about 251. Then we froze every learned weight and switched the scoring rule in both layers. Each model got worse. The same pattern appeared on software manuals.</p>

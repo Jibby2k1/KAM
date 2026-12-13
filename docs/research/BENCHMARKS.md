@@ -5,6 +5,10 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which part of the optimizer correction helped?
+
+Subtracting the mean score shift within each of 32 token frequency groups saved 54.72 / 56.43 millinats per target on manuals and 8.00 / 9.33 on projects, in dot / radial order, relative to the edited optimizer. On manuals the correction still cost 17.69 / 17.87 relative to ordinary training. These opened panels each contain 256 works with 150 targets, repeated at three endpoints. The correction needs an ordinary reference model. [Perplexity, paired intervals and derivation](learning-geometry/shift-geometry/README.md) · [Lean proof](learning-geometry/shift-geometry/proof/README.md)
+
 ### Can two models score similarly while depending on different computations?
 
 Yes on these opened panels. At step 128, we froze each decoder and changed how it scored keys in both attention layers. Each preferred its trained rule on both panels for log loss and mean log rank. The joint top-one accuracy test failed.
