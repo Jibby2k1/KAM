@@ -48,6 +48,7 @@
   <script src="trust.js" defer></script>
   <script src="centroid.js" defer></script>
   <script src="gradient-map.js" defer></script>
+  <script src="fisher.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -374,6 +375,26 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="gradient-metric">
+      <h2>How big is a change in a model’s predictions?</h2>
+      <p>Imagine a decoder choosing between two tokens. Adding one to both scores leaves the odds unchanged. Adding one to the first score and subtracting one from the second makes the first token much more likely. Both moves have the same length.</p>
+      <div id="fm-demo" hidden>
+        <h3>Rotate a fixed-length step</h3>
+        <label for="fm-base">First token’s starting probability</label>
+        <input type="range" min="5" max="95" step="5" value="50" id="fm-base">
+        <output id="fm-start" for="fm-base"></output><br>
+        <label for="fm-angle">Step angle</label>
+        <input type="range" min="-45" max="135" step="1" value="45" id="fm-angle">
+        <output id="fm-degrees" for="fm-angle"></output>
+        <svg id="fm-figure" role="img" aria-label="Two logit changes on a circle and the resulting probability of token one" viewBox="0 0 630 230" style="width:100%;display:block"></svg>
+        <p id="fm-text" aria-live="polite"></p>
+        <p>At 45 degrees the two scores move together. At −45 degrees they move in opposite directions. The Fisher estimate uses the local curvature of the loss. A large step can make it less accurate.</p>
+      </div>
+      <p>At equal parameter length, the update averaged over target pairings beat global temperature scaling. At equal KL cost on calibration text, temperature scaling won on both sets of windows for both decoders. Removing three confidence directions in Fisher geometry left an update that increased cross-source loss. Neither decoder passed the training criterion.</p>
+      <figure><a href="gradient-metric.png"><img loading="lazy" src="gradient-metric.png" alt="Cross-source prediction gains with equal parameter length and with equal probability change on calibration text."></a></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/gradient-metric">Read the controls, mathematical derivation and results</a>.</p>
     </section>
 
     <section id="gradient-parts">
