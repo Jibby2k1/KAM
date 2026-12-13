@@ -16,6 +16,7 @@
   <script src="coordinate-paths.js" defer></script>
   <script src="sensitivity-scale.js" defer></script>
   <script src="offset.js" defer></script>
+  <script src="gradient.js" defer></script>
   <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
@@ -364,6 +365,43 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="marker-gradient">
+      <h2>What does teaching the reader change?</h2>
+      <p>We gave every decoder the same correct marker. An internal reader also learned to predict it. We could let that reader change the decoder’s weights, or detach it so it only trained itself. Switching that connection after 256 updates gave us a way to separate early learning from later refinement.</p>
+      <figure><a href="gradient-timing.png"><img loading="lazy" src="gradient-timing.png" alt="Early supervision reduces the final size of the marker vector. Adding late supervision raises next-token loss consistently on XSum."></a>
+        <figcaption>The early connection left the vector roughly half as long in both architectures. The late connection hurt prediction in all four XSum comparisons. The corresponding arXiv intervals included zero. The bottom rows compare schedules at fixed training budgets.</figcaption>
+      </figure>
+      <p>The surprising control was a rotated gradient. Even though we made it perpendicular to both measured gradients at the injection point, its reader still recognized about 98% of markers. A right angle at one layer does not make a training signal uninformative.</p>
+      <div class="lab">
+        <h3>When can we guarantee the direction?</h3>
+        <p>A shared vector receives a push from each position. Subtract the mean gate so a constant prediction contributes nothing. Now compare the push from the learned probabilities with the one from the exact marker, holding downstream gradients fixed.</p>
+        <p>A positive projection means the pushes agree along the exact direction. One means they agree in size along that direction too. Each bar counts the share of 144 training batches where we observed agreement or could guarantee it from the reader’s errors.</p>
+        <label for="grad-arch">Attention</label>
+        <select id="grad-arch"><option value="dot">Dot</option><option value="radial">Radial</option></select>
+        <div class="control"><label for="grad-step">Training updates</label><output id="grad-interval" for="grad-step">113–128</output>
+        <input type="range" min="0" max="127" value="7" id="grad-step"></div>
+        <h4>Detached reader</h4><p id="grad-L" aria-live="polite"></p>
+        <svg viewBox="0 0 552 102" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="Detached reader, observed agreement and two lower bounds" fill="#17354a" font-size="16">
+          <text x="10" y="24">Observed</text><rect fill="#e2e6e7" x="145" y="8" width="300" height="20"/><rect id="grad-Lactual" fill="#15569a" x="145" y="8" width="0" height="20"/><text id="grad-Lactualv" x="458" y="24"></text>
+          <text x="10" y="56">Squared error</text><rect fill="#e2e6e7" x="145" y="40" width="300" height="20"/><rect id="grad-Lbrier" fill="#127458" x="145" y="40" width="0" height="20"/><text id="grad-Lbrierv" x="458" y="56"></text>
+          <text x="10" y="88">Log loss</text><rect fill="#e2e6e7" x="145" y="72" width="300" height="20"/><rect id="grad-Llog" fill="#b65925" x="145" y="72" width="0" height="20"/><text id="grad-Llogv" x="458" y="88"></text>
+        </svg>
+        <h4>Reader also trains the decoder</h4><p id="grad-H" aria-live="polite"></p>
+        <svg viewBox="0 0 552 102" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="Reader also trains the decoder, observed agreement and two lower bounds" fill="#17354a" font-size="16">
+          <text x="10" y="24">Observed</text><rect fill="#e2e6e7" x="145" y="8" width="300" height="20"/><rect id="grad-Hactual" fill="#15569a" x="145" y="8" width="0" height="20"/><text id="grad-Hactualv" x="458" y="24"></text>
+          <text x="10" y="56">Squared error</text><rect fill="#e2e6e7" x="145" y="40" width="300" height="20"/><rect id="grad-Hbrier" fill="#127458" x="145" y="40" width="0" height="20"/><text id="grad-Hbrierv" x="458" y="56"></text>
+          <text x="10" y="88">Log loss</text><rect fill="#e2e6e7" x="145" y="72" width="300" height="20"/><rect id="grad-Hlog" fill="#b65925" x="145" y="72" width="0" height="20"/><text id="grad-Hlogv" x="458" y="88"></text>
+        </svg>
+        <details><summary>Why can the guarantee lag behind?</summary>
+          <p>Multiply the size of the probability errors by the spread of the downstream gradients along the exact direction. If that product is smaller than the exact signal, even the worst alignment of those errors cannot reverse the sign. Actual errors need not line up with the most influential positions. Log loss gives a looser bound than squared error here.</p>
+        </details>
+        <p>Each step on the slider covers 16 updates across nine starts. Both models used the true marker in training. The bars measure a local calculation and cannot tell us how well a model trained with the predicted gate would perform.</p>
+      </div>
+      <figure><a href="gradient-sign.png"><img loading="lazy" src="gradient-sign.png" alt="Training curves compare the projection on the exact direction, two sign guarantees and learned vector length."></a>
+      <figcaption>These views separate what the reader can predict, which way its probabilities would push the vector, and how large the vector actually became.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/marker-gradient">Read the results, worked derivation, Lean proofs and audit</a>.</p>
     </section>
 
     <section id="late-gate">

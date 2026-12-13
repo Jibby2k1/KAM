@@ -43,6 +43,12 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### The marker gradient
+
+With the prefix marker exact throughout, adding supervision after update 256 increased XSum loss by 2.81–3.94 millinats per target in 4/4 matched dot and radial comparisons. On arXiv 0/4 passed. No early comparison passed across either source, although early-only supervision reduced the final marker vector length by 47–56% across the 18 paired starts. An equal-norm rotated control retained about 98% marker accuracy. No shared supervision penalty or radial advantage was established. Same previously scored 2,048 articles per source and 9.83 million training exposures per fit.
+
+In 36 exact replays, both readers agreed in sign with the centered marker gradient on every batch after step 512. Mean projection ratios were 0.996 under supervision and 0.331 when detached. The squared-error guarantee covered 27,648/27,648 and 0/27,648 respectively. This diagnostic holds incoming gradients fixed. [Timing, gradient bounds and audits](learning-geometry/radial-replication/marker-gradient/README.md)
+
 ### Learning to use a marker
 
 On 2,048 XSum and 2,048 arXiv articles already scored, supplying the exact prefix marker after block one reduced perplexity by 0.79–1.14% across dot and radial attention. Nine paired starts, 9.83 million training targets per fit. Exact access passed 12/12 comparisons. Predicted access passed 0/16 with a detached reader and 0/16 with backbone supervision. Early exact access more than doubled the final mean vector length versus predicting throughout but passed 0/12 prediction tests. Matched erasure retained 9,576/13,824 measurements and all 12 primary intervals included zero. No demonstrated radial advantage or fresh transfer. [Experiments, plots and audits](learning-geometry/radial-replication/late-gate/README.md)
