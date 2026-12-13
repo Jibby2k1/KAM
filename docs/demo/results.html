@@ -139,6 +139,7 @@
 
     <section id="head-matching">
       <h2>What happens when both heads move the same distance?</h2>
+      <p><a href="head-tracks.html">Explore how each head changes during training</a>. In layer two, the head that looked back most after 32 updates kept that distinction at the end in 23 of 24 dot fits and 16 of 24 radial fits. By update 512 the count was 24 of 24 for both. These numbers describe attention on eight development windows. The experiment below measures how predictions change when we intervene.</p>
       <p>On 1,024 previously studied PNNL reports, swapping older values in the less local second-layer head cost 63.92 more millinats per target for dot and 72.02 more for radial than in the most local head. Equalizing the sizes of the changes reversed the dot gap to −6.70 and left radial unresolved at −1.78. Blocking older text still hurt the less local head more in both models.</p>
       <p>Imagine changing a prediction by moving a point. One head moves it three units, another moves it one. A bigger loss from the first move could reflect the extra distance. To compare directions, shorten the longer arrow until the lengths match.</p>
       <figure><img src="head-geometry.png" style="max-width:100%;height:auto" alt="Illustration of shortening a displacement and scrambling both directions, with measured lengths by layer." loading="lazy"><figcaption>The calculation takes place in 192 dimensions at every token. The arrows illustrate the calculation. The table reports measured lengths and cosines.</figcaption></figure>
