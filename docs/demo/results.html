@@ -377,6 +377,15 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="smoothing-controls">
+      <h2>Can perplexity improve while the right word falls in rank?</h2>
+      <p>Suppose the right word goes from 1% probability in second place to 2% in fifth place. The model assigns it twice as much probability, but four other words now outrank it. This is why we measure both.</p>
+      <p>Uniform smoothing lowered perplexity on the five-source text panel but ranked the correct token worse than count guidance. On municipal transcripts it lost on both measures. With radial attention, perplexity for uniform versus count guidance was 160.43 versus 163.23 on text and 175.12 versus 166.85 on speech. Correctly pairing the advice with its input beat shuffled advice on both measures in both decoders and panels. Both panels were previously examined.</p>
+      <p><a href="smoothing.html">Experiment with the exact point where a teacher changes the preferred word</a></p>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="smoothing-comparison.png" alt="Paired changes in loss and log rank across text and speech. Uniform smoothing improves text loss while hurting rank compared with count advice."></figure>
+      <figure><img loading="lazy" style="max-width:100%;height:auto" src="smoothing-curves.png" alt="Seven training checkpoints show aligned counts improved rank most at the third checkpoint."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/smoothing">Paired estimates, mathematical derivation and verified proofs</a></p>
+    </section>
     <section id="token-ranking">
       <h2>Does the correct word move up the ranking?</h2>
       <p>If the right word ranks tenth, nine other words have at least as much probability. The right word can have at most 10%. This puts a floor under the loss. Changing confidence alone cannot move that floor.</p>

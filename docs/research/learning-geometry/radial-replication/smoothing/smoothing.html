@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can a teacher change the answer? · KAM</title>
+<style>
+body{font:17px/1.52 system-ui;color:#193346;background:#faf9f5;max-width:790px;margin:4vw auto;padding:0 5%}h1{font:clamp(2rem,5vw,3.2rem)/1.08 Georgia;margin:.4em 0}small{letter-spacing:.1em;color:#6b5941}section{background:#fff;border:1px solid #d8dcde;padding:5%;border-radius:12px}label{display:block;font-weight:600}input{width:100%;accent-color:#136781;margin:10px 0 20px}output{float:right;font-variant-numeric:tabular-nums}.bar{height:26px;background:#b44b25;margin:7px 0 14px;border-radius:4px;position:relative}.bar:after{content:"";position:absolute;left:50%;top:-4px;height:34px;border-right:2px solid #122b3f}.bar i{background:#18618b;height:100%;display:block;border-radius:4px 0 0 4px}#verdict{font-family:Georgia;font-size:1.25rem}.note{font-size:.9em}button{border:1px solid #bbb;background:#fff;color:#193346;padding:9px;border-radius:5px;margin:3px;cursor:pointer}b{color:#18618b}strong{color:#b44b25}output{font-weight:400}</style>
+<small>KAM / TOY EXAMPLE / TWO POSSIBLE WORDS</small>
+<h1>When can a teacher change the answer?</h1>
+<p>Suppose that after “a cup of” the next word is either <b>tea</b> or <strong>coffee</strong>. The full sentence favors tea. A teacher that only sees “of” favors coffee. Move the sliders to see when their mixture changes the preferred word.</p>
+<section>
+<label for="p">Tea given full context <output id="pv"></output></label><input type="range" id="p" min="51" max="95" value="53">
+<label for="q">Coffee according to teacher <output id="qv"></output></label><input type="range" id="q" min="50" max="99" value="85">
+<label for="a">Teacher weight <output id="av"></output></label><input type="range" id="a" min="0" max="50" value="10">
+<button id="uniform">Use uniform advice</button><button id="tie">Try an exact tie</button><button id="restore">Reset</button>
+<p><b>Tea</b> on the left, <strong>coffee</strong> on the right. The center line marks 50%.</p>
+<div id="chart"></div>
+<div aria-live="polite"><p id="verdict"></p><p id="math"></p></div>
+</section>
+<p>At 10% teacher weight, the context gets nine times as much weight. Coffee takes the lead only when the teacher’s advantage for coffee exceeds nine times the original advantage for tea. Uniform advice shrinks the gap while preserving its sign.</p>
+<p class="note">These probabilities are invented. This calculation describes the ideal prediction for one context under the mixed training objective. A finite model shares parameters across contexts, and ordinary training after teacher removal can change its predictions.</p>
+<script>
+const get=id=>document.getElementById(id);
+function draw(){
+ const [p,q,a]=['p','q','a'].map(id=>{let n=Number(get(id).value);get(id+'v').value=n+'%';return n});
+ const x=(100-a)*(2*p-100),y=a*(2*q-100),mix=(100-a)*p+a*(100-q);
+ get('chart').innerHTML=[['Full context',100*p],['Teacher',100*(100-q)],['Training target',mix]].map(([s,u])=>s+'<output>'+(u/100).toFixed(2)+'% / '+((10000-u)/100).toFixed(2)+'%</output><div class="bar"><i style="width:'+u/100+'%"></i></div>').join('');
+ get('verdict').textContent=x>y?'Tea stays ahead.':x<y?'Coffee takes the lead.':'Exact tie. A smaller token ID would win under our scoring rule.';
+ get('math').textContent='After weighting, the context gives tea a '+(x/100).toFixed(2)+' point advantage and the teacher gives coffee a '+(y/100).toFixed(2)+' point advantage. The gap is '+(Math.abs(x-y)/100).toFixed(2)+' percentage points.';
+ return [mix,Math.sign(x-y)]
+}
+function set(p,q,a){get('p').value=p;get('q').value=q;get('a').value=a;return draw()}
+get('tie').onclick=()=>set(53,77,10);get('restore').onclick=()=>set(53,85,10);get('uniform').onclick=()=>{get('q').value=50;draw()};
+document.querySelectorAll('input').forEach(v=>v.oninput=draw);draw();
+</script></html>
