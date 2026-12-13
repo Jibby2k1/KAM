@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### How quickly can a decoder learn to trust its state?
+
+On books, updating trust after each observed token beat both predictors individually and their fixed equal blend for both decoder families. Dot perplexity fell from 210.11 with fixed blending to 209.54 with updates. Across nine previously examined sources and two architectures, updating beat fixed blending in 12 of 18 comparisons. Six were unresolved. Neither architecture met the full rule. Reuters and reviews still lost ground to odds alone, and the advantage over fixed blending was uncertain on manuals and reports. [Training controls, scores and proof](learning-geometry/radial-replication/posterior-trust/README.md)
+
 ### Can causal centering recover the signal?
 
 For both dot and radial decoders, subtracting the state readout’s running average improved next-token predictions over the odds-only baseline on six of nine previously examined sources. It hurt on Reuters and reviews. BillSum was inconclusive. On manuals, dot perplexity fell from 620.71 to 612.77. Applying the same correction one token late erased enough of its value that the on-time version won 16 of 18 comparisons. Neither decoder passed the full transfer rule. [Training controls, scores and proof](learning-geometry/radial-replication/causal-centering/README.md)

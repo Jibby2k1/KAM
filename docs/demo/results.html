@@ -45,6 +45,7 @@
   <script src="training-mix.js" defer></script>
   <script src="combine.js" defer></script>
   <script src="prior-mean.js" defer></script>
+  <script src="trust.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -371,6 +372,24 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="posterior-trust">
+      <h2>Can a model learn which advice to trust before the document ends?</h2>
+      <p>One predictor uses the decoder’s odds. The other also listens to changes in the hidden state. Both start with half the vote. Each observed token then gives more weight to the predictor that assigned it more probability.</p>
+      <h3>Try changing the order of the evidence</h3>
+      <p>Imagine that a surprising event is four times as likely under the state predictor. A routine event is four times as likely under the odds predictor. Choose a sequence after their initial agreement. The chart shows the state predictor’s vote after each observation.</p>
+      <div id="trust-demo" hidden>
+        <button type="button" id="trust-surprise">Surprise</button>
+        <button type="button" id="trust-routine">Routine</button>
+        <button type="button" id="trust-clear">Reset</button>
+        <svg id="trust-line" role="img" aria-label="Posterior weight on the state predictor" viewBox="0 0 600 152" style="width:100%;display:block"></svg>
+        <p id="trust-text" aria-live="polite"></p>
+      </div>
+      <p>For a fixed number of surprises and routine events in this toy example, rearranging them changes the path but leaves the final weight and total prediction loss unchanged. In real text the predictors also depend on the preceding words.</p>
+      <p>On books, updating trust after each observed token beat both predictors individually and their fixed equal blend for both decoder families. Dot perplexity fell from 210.11 with fixed blending to 209.54 with updates. Across nine previously examined sources and two architectures, updating beat fixed blending in 12 of 18 comparisons. Six were unresolved. Neither architecture met the full rule. Reuters and reviews still lost ground to odds alone, and the advantage over fixed blending was uncertain on manuals and reports.</p>
+      <figure><a href="posterior-trust.png"><img loading="lazy" src="posterior-trust.png" alt="Probability assigned to the centered predictor and prediction savings under different reset rules for two decoder families across nine sources."></a></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/posterior-trust">Explore the results, derivation and Lean proof</a>.</p>
     </section>
 
     <section id="causal-centering">
