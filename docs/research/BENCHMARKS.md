@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the older-text effect repeat on new documents?
+
+Native perplexity and next-token accuracy use four fixed positions per window, averaged over 16 paired starts. Gains are millinats per target from keeping the original history over an unrelated prefix. The last column counts only better token discrimination within the group absent from both prefixes and the retained 16 inputs, averaged over all targets.
+
+| Source | Model | Targets | PPL | Accuracy | Gain | Absent contribution |
+|---|---|---:|---:|---:|---:|---:|
+| Reuters | Dot | 1,024 | 36.39 | 30.29% | 129.56 | 52.42 |
+| Reuters | Radial | 1,024 | 36.00 | 30.39% | 140.61 | 56.90 |
+| BillSum | Dot | 384 | 19.24 | 38.02% | 122.84 | 14.43 |
+| BillSum | Radial | 384 | 19.05 | 38.36% | 128.05 | 18.19 |
+
+The key–value interaction replicated for both models on both sources. The absent contribution passed the adjusted tests only on Reuters. Between-model differences are descriptive. These scores use fewer positions than full-window benchmarks. [Details, interval estimates and the conditional probability proof](learning-geometry/fresh-restoration/README.md).
+
 ### What does attention recover from older text?
 
 Each cell reports millinats saved per target relative to an unrelated prefix, higher is better. Keep the most recent 16 inputs and replace the older prefix. Restore the original keys or values at older positions in both layers. The last column instead supplies the original text shuffled in eight-token blocks.

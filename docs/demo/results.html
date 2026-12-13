@@ -165,6 +165,13 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="fresh-restoration">
+      <h2>What did the model learn about tokens it never saw in this passage?</h2>
+      <p>Take two possible next tokens. Neither appears in the passage. Their probabilities are 0.04 and 0.06. If copying visible text cuts both probabilities in half, the first token still gets 40% of the probability assigned to this pair. To choose between them more accurately, the model must change their relative odds.</p>
+      <figure><img src="fresh-restoration.png" loading="lazy" style="width:100%;height:auto" alt="On new articles and bills, restoring keys and values together helped more than the separate repairs added up. The effect among absent tokens was clear only for news."/><figcaption>Each row compares the same trained model on new documents with and without its original older text. The right panel measures how much joint repair adds beyond the individual repairs.</figcaption></figure>
+      <p>On 256 fresh Reuters articles, better choices among absent tokens accounted for about 40% of the benefit of the original history for both architectures. That rules out simply rescaling all absent tokens equally as a complete explanation on these examples. On 96 bills the estimates were uncertain. Both models showed a strong interaction between keys and values on both sources.</p>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/fresh-restoration">Read the replication, overlap checks and Lean proof</a>
+    </section>
     <section id="paired-restoration">
       <h2>What if a correct key points to the wrong value?</h2>
       <p>Keep the most recent 16 inputs. Replace everything earlier with text from another document. Now repair either the <strong>keys</strong>, which help decide where to look, or the <strong>values</strong>, which carry information forward. How much should each repair help?</p>
