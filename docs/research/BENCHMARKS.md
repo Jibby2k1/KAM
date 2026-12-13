@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does a first-layer state carry the gain?
+
+On 1,024 PNNL reports, allowing negative current-token weights only in the second layer during training improved next-token predictions in all four settings. Transplanting first-layer states into a model trained with nonnegative weights passed every transfer check only for width-192 dot attention. It saved 1.716 millinats per target (adjusted interval 0.363 to 3.384), compared with 6.220 for the whole model. Tests used 153,600 targets and 24 paired fits per setting on an already studied panel. [State swaps and paired tests](learning-geometry/radial-replication/state-transfer/README.md)
+
 ### What happens after two more training passes?
 
 On 153,600 held-out targets from 1,024 RFC abstracts, signed training beat both controls for both local scorers after two passes. At four passes, local dot still passed, while local radial’s rank advantage over plain attention was uncertain. No shared full-prefix win or change in the training effect was established. Four-pass local dot reached perplexity 155.42 with signed training versus 156.54 when clamped throughout. A two-token count reference had higher perplexity (162.44) but better top-one accuracy (14.64% versus 13.35%). [RFC scores, learning curves and checks](learning-geometry/radial-replication/rfc-budget/README.md)

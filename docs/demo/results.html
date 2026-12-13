@@ -137,6 +137,52 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="state-transfer">
+      <h2>Where did the gain come from?</h2>
+      <p>On 1,024 PNNL reports, allowing negative current-token weights only in the second layer during training improved next-token predictions in all four settings. Transplanting first-layer states into a model trained with nonnegative weights passed every transfer check only for width-192 dot attention. It saved 1.716 millinats per target (adjusted interval 0.363 to 3.384), compared with 6.220 for the whole model. Tests used 153,600 targets and 24 paired fits per setting on an already studied panel.</p>
+      <p>Think of the first layer as writing a message and the remaining network as reading it. Training changes both, because gradients travel back through the reader. To test the message, keep the reader fixed and swap only what it receives. Both networks use nonnegative current-token weights at evaluation.</p>
+      <h3>Open a model to follow the swap</h3>
+      <p>Each cell shows next-token loss in nats. Lower is better. The diagonal keeps each reader with its original writer. Read across a row to change just the writer. “Signed” describes how the second layer trained.</p>
+      <details open style="padding:.8rem 0;border-bottom:1px solid #8999aa66">
+        <summary style="cursor:pointer"><strong>Width 192 · Dot attention</strong></summary>
+        <div style="overflow-x:auto"><table style="width:100%;text-align:center;font-variant-numeric:tabular-nums">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Original clamped writer</th><th scope="col">Signed-run writer</th></tr></thead>
+          <tbody><tr><th scope="row">Clamped</th><td>4.835162</td><td style="background:#15999520">4.833446</td></tr>
+          <tr><th scope="row">Signed</th><td style="background:#15999520">4.831723</td><td>4.828941</td></tr></tbody>
+        </table></div>
+        <p>The clamped reader’s loss changed by -1.716 millinats per target after insertion. The signed reader’s loss changed by +2.782 after removal. The two changes need not cancel because the readers differ.</p>
+      </details>
+      <details style="padding:.8rem 0;border-bottom:1px solid #8999aa66">
+        <summary style="cursor:pointer"><strong>Width 192 · Radial attention</strong></summary>
+        <div style="overflow-x:auto"><table style="width:100%;text-align:center;font-variant-numeric:tabular-nums">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Original clamped writer</th><th scope="col">Signed-run writer</th></tr></thead>
+          <tbody><tr><th scope="row">Clamped</th><td>4.832687</td><td style="background:#15999520">4.831651</td></tr>
+          <tr><th scope="row">Signed</th><td style="background:#15999520">4.830242</td><td>4.828250</td></tr></tbody>
+        </table></div>
+        <p>The clamped reader’s loss changed by -1.036 millinats per target after insertion. The signed reader’s loss changed by +1.992 after removal. The two changes need not cancel because the readers differ.</p>
+      </details>
+      <details style="padding:.8rem 0;border-bottom:1px solid #8999aa66">
+        <summary style="cursor:pointer"><strong>Width 384 · Dot attention</strong></summary>
+        <div style="overflow-x:auto"><table style="width:100%;text-align:center;font-variant-numeric:tabular-nums">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Original clamped writer</th><th scope="col">Signed-run writer</th></tr></thead>
+          <tbody><tr><th scope="row">Clamped</th><td>4.587267</td><td style="background:#15999520">4.586883</td></tr>
+          <tr><th scope="row">Signed</th><td style="background:#15999520">4.582283</td><td>4.580975</td></tr></tbody>
+        </table></div>
+        <p>The clamped reader’s loss changed by -0.384 millinats per target after insertion. The signed reader’s loss changed by +1.308 after removal. The two changes need not cancel because the readers differ.</p>
+      </details>
+      <details style="padding:.8rem 0;border-bottom:1px solid #8999aa66">
+        <summary style="cursor:pointer"><strong>Width 384 · Radial attention</strong></summary>
+        <div style="overflow-x:auto"><table style="width:100%;text-align:center;font-variant-numeric:tabular-nums">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Original clamped writer</th><th scope="col">Signed-run writer</th></tr></thead>
+          <tbody><tr><th scope="row">Clamped</th><td>4.584720</td><td style="background:#15999520">4.585022</td></tr>
+          <tr><th scope="row">Signed</th><td style="background:#15999520">4.580195</td><td>4.579755</td></tr></tbody>
+        </table></div>
+        <p>The clamped reader’s loss changed by +0.302 millinats per target after insertion. The signed reader’s loss changed by +0.439 after removal. The two changes need not cancel because the readers differ.</p>
+      </details>
+      <p>For small dot attention, the clamped reader went from 4.835162 to 4.833446. Multiply the difference by 1,000 to get the 1.716 millinats saved. Two equally long changes in perpendicular directions did worse. This suggests that the direction of the message mattered. A failed swap in another model could also mean its reader uses different coordinates.</p>
+      <figure><img src="state-transfer.png" style="max-width:100%;height:auto" loading="lazy" alt="Paired intervals for the whole-model gain, insertion gain, removal cost and insertion advantage over rotated controls at two widths."><figcaption>Positive values favor the signed-trained states. Each panel has its own scale. The transfer rule also requires better log rank. These comparisons cannot establish that increasing width caused a change in transfer.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/state-transfer">Inspect the state swaps and uncertainty estimates</a></p>
+    </section>
     <section id="rfc-budget">
       <h2>What happens after two more training passes?</h2>
       <p>On 153,600 held-out targets from 1,024 RFC abstracts, signed training beat both controls for both local scorers after two passes. At four passes, local dot still passed, while local radial’s rank advantage over plain attention was uncertain. No shared full-prefix win or change in the training effect was established. Four-pass local dot reached perplexity 155.42 with signed training versus 156.54 when clamped throughout. A two-token count reference had higher perplexity (162.44) but better top-one accuracy (14.64% versus 13.35%).</p>
