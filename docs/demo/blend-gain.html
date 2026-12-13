@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When predictors share a forecast · KAM</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:auto;background:#f6f6f0;color:#112d40;font:17px/1.55 system-ui;padding:3vw}a{color:#126457}h1{font:clamp(2rem,5vw,3.6rem)/1.04 Georgia;margin:.5em 0}h2{font:1.6rem Georgia}p{max-width:79ch}main{display:flex;gap:20px;flex-wrap:wrap}aside,section{background:white;border:1px solid #dee5e1;border-radius:12px;padding:16px;flex:1 1 310px}label{display:grid;grid-template-columns:5em 1fr 2em;gap:.3em;margin:.7em 0}input{width:100%;accent-color:#176961}svg{width:100%;display:block}button{border:1px solid #b6c4c3;background:#fff;color:inherit;border-radius:6px;font:inherit;font-size:.9em;padding:.35em .6em;margin:.15em;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums}strong{color:#176961}b{color:#ac491d}
+</style>
+<style>label{grid-template-columns:7em 1fr 3em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.45em;text-align:right;border-bottom:1px solid #ddd}th:first-child,td:first-child{text-align:left}output{min-height:5em}small{color:#476073}svg text{font:14px system-ui;fill:#17384c}</style>
+<a href="results.html#web-transfer">← KAM results</a>
+<h1>Why two predictors can improve together</h1>
+<p>Imagine two sentences with different next words. A network starts with a 5% chance on each correct word. Give it a gain on the first word and an equal loss on the second in log probability. Its average log loss stays exactly the same. What happens when we average its probabilities with a fixed count model?</p>
+<main><aside>
+<h2>Change the predictions</h2>
+<label>Log gain Δ<input id="delta" type="range" min="0" max="150" value="60" oninput="draw()"><span id="d"></span></label>
+<label>Counts on A<input id="a" type="range" min="1" max="30" value="5" oninput="draw()"><span id="ca"></span></label>
+<label>Counts on B<input id="b" type="range" min="1" max="30" value="5" oninput="draw()"><span id="cb"></span></label>
+<button onclick="preset(5,5)">Equal partner</button><button onclick="preset(1,20)">Help where weak</button><button onclick="preset(20,1)">Help where strong</button>
+<table><thead><tr><th>Correct word</th><th>Before</th><th>After</th></tr></thead><tbody id="rows"></tbody></table>
+<small>Each row comes from a separate prediction. The remaining probability belongs to other words.</small>
+</aside><section>
+<h2>Where the blend gains</h2>
+<svg id="bars" viewBox="0 0 390 215" role="img" aria-label="Average contributions from initial neural shares and from changing those shares"></svg>
+<output id="answer" aria-live="polite"></output>
+<small>Bars show millinats saved per word on a shared scale within each setting. Positive means lower loss.</small>
+</section></main>
+<h2>Start with one word</h2>
+<p>Call the network’s probability <i>p</i> and the count model’s probability <i>c</i>. The network supplies a share <i>r = p/(p + c)</i> of the blend’s probability for that word. When the network multiplies its probability by exp(Δ), the blend saves</p>
+<p><strong>log(1 − r + r exp(Δ)) = r Δ + KL(r ‖ r′).</strong></p>
+<p>Here r′ is the new neural share. The KL divergence compares two possible sources of the observed word. It is the probability-weighted log change r log(r/r′) + (1 − r) log((1 − r)/(1 − r′)). It is always nonnegative and at most Δ²/8.</p>
+<p>With equal starting shares, the two first-order contributions cancel. At Δ = 0.6 the blend still saves log(cosh(0.3)), about 44 millinats per word. The count model cushions the loss on B. That arithmetic alone can produce a gain even without learned specialization.</p>
+<p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/blend-gain/README.md">Read the proof and its limits</a></p>
+<script>
+function el(id){return document.getElementById(id)}
+function preset(a,b){el('a').value=a;el('b').value=b;draw()}
+function draw(){
+ const x=+el('delta').value/100,cs=['a','b'].map(k=>+el(k).value/100)
+ const pct=p=>(p*100).toFixed(2)+'%'
+ el('d').textContent=x.toFixed(2)
+ let first=0,total=0,rows=''
+ cs.forEach((c,i)=>{
+  const d=i?-x:x,p=.05,q=p*Math.exp(d),r=p/(p+c)
+  el(i?'cb':'ca').textContent=Math.round(100*c)+'%'
+  first+=500*r*d
+  total+=500*Math.log((q+c)/(p+c))
+  for(let [name,u,v] of [['Network',p,q],['Blend',(p+c)/2,(q+c)/2]])
+   rows+='<tr><td>'+name+' '+(i?'B':'A')+'</td><td>'+pct(u)+'</td><td>'+pct(v)+'</td></tr>'
+ })
+ el('rows').innerHTML=rows
+ const values=[first,total-first,total],s=112/Math.max(1,...values.map(Math.abs))
+ el('bars').innerHTML='<path stroke="#708893" d="M195 0V211"/>'+values.map((v,i)=>{
+  const w=Math.abs(v*s),y=70*i+24
+  return '<text x="8" y="'+(y-7)+'">'+['Initial share × change','Change in shares','Total saving'][i]+'</text><rect x="'+(v<0?195-w:195)+'" y="'+y+'" width="'+w+'" height="23" fill="'+(v<0?'#ae461a':'#176961')+'"/><text text-anchor="'+(v<0?'end':'start')+'" x="'+(195+v*s+(v<0?-6:6))+'" y="'+(y+17)+'">'+v.toFixed(2)+'</text>'
+ }).join('')
+ el('answer').textContent='Network alone saves 0.00. The blend '+(Math.abs(total)<.005?'breaks even.':(total>0?'saves ':'loses ')+Math.abs(total).toFixed(2)+' millinats per word.')
+ return values
+}
+draw()
+</script></html>

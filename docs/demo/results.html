@@ -155,6 +155,25 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="web-transfer">
+      <h2>Does the right training context help on fresh web pages?</h2>
+      <p>Predict each next word by averaging a network’s forecast with a table of counts from training. We changed how much weight a training example gets depending on how well the count table predicts the observed word from its context.</p>
+      <figure><img src="web-transfer.png" loading="lazy" style="width:100%" alt="Full context wins on loss and log rank against all three controls in both blends. The isolated networks get worse than ordinary training."><figcaption>Positive values favor training with the correct phrase. The table at evaluation stays fixed. The controls train normally, use only word frequency, or shuffle the count scores between occurrences of the same word. Bars adjust for 60 comparisons.</figcaption></figure>
+      <p>Across 307,200 targets from 2,048 held web families, blend perplexity fell from 141.77 to 140.46 for dot and from 141.49 to 140.22 for radial. Top-one accuracy showed no clear gain over ordinary training. Both standalone networks got worse. These are new families within a previously used C4 shard.</p>
+      <p>Can an average improve even when the network fails to specialize? <a href="blend-gain.html">Try two predictions</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/web-transfer/RESULTS.md">Read the paired analysis</a></p>
+    </section>
+    <section id="length-exchange">
+      <h2>How much of the early gain travels with step length?</h2>
+      <p>At each update, let one model borrow only the length of another model’s adaptive step. It still chooses its own direction. Reverse the exchange to test the remaining effect of the optimizer’s history.</p>
+      <figure><img src="length-exchange.png" loading="lazy" style="width:100%" alt="Length alone recovers roughly 40 millinats per token while the history effect alone is uncertain."><figcaption>At step 128, borrowing lengths reproduced about 92% of the observed loss savings on previously studied RFCs. The donor trained alongside the recipient. This experiment leaves open whether a standalone schedule will work.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/length-exchange/RESULTS.md">Compare the four trajectories</a></p>
+    </section>
+    <section id="clock-test">
+      <h2>Which part of Adam’s memory leaves a trace?</h2>
+      <p>Starting with trained weights, restore the moving averages of gradients and squared gradients, the counter, both, or neither. Resetting the counter increased the first adaptive step by 2.24 to 2.31 times.</p>
+      <figure><img src="clock-test.png" loading="lazy" style="width:100%" alt="Restoring the averages lowers sensitivity to shuffle order at either counter setting."><figcaption>After 384 common updates, saved averages reduced sensitivity to batch order more than the counter did. The counter’s own effect was uncertain. These measurements describe differences in head contributions on 1,024 previously studied PNNL reports.</figcaption></figure>
+      <p><a href="adam-clock.html">Explore the step ratio</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/clock-test/RESULTS.md">See the matched comparisons</a></p>
+    </section>
     <section id="order-state">
       <h2>Where does the memory of earlier training live?</h2>
       <p>Pause after 512 updates. Keep the weights, keep Adam’s memory, keep both, or start over. For each combination, train twice on the same batches in different orders. Finish with 384 identical updates.</p>

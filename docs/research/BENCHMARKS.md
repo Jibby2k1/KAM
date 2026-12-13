@@ -5,6 +5,21 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the training context transfer to new web families?
+
+On 307,200 targets from 2,048 screened C4 families, context-dependent training improved equal blends on both loss and log rank against ordinary, frequency-only and shuffled controls for both scorers. Top-one accuracy did not clearly improve over ordinary training. These predictions used a fixed count table. Count alone reached 171.62 perplexity.
+
+| Scorer | Blend perplexity, ordinary → full | Standalone perplexity, ordinary → full | Blend loss saved in millinats |
+|---|---:|---:|---:|
+| Dot | 141.77 → 140.46 | 196.71 → 200.78 | 9.28 [8.19, 10.71] |
+| Radial | 141.49 → 140.22 | 196.58 → 200.95 | 9.02 [8.04, 10.18] |
+
+[All intervals and controls](learning-geometry/radial-replication/web-transfer/RESULTS.md) · [Why mixing can help without specialization](learning-geometry/radial-replication/blend-gain/README.md)
+
+### What carried the early optimizer effects?
+
+On RFCs, coupled step-length exchange saved 40.05 and 39.04 millinats per token at update 128 for dot and radial. On PNNL, restoring stored averages reduced sensitivity to batch order more than restoring the step counter did. Both experiments used previously studied panels. [Step lengths](learning-geometry/radial-replication/length-exchange/RESULTS.md) · [Counter and moments](learning-geometry/radial-replication/clock-test/RESULTS.md)
+
 ### Does training order matter less after a warm start?
 
 Trained weights reduced changes in head contributions more than restoring Adam history alone. On 1,024 previously studied PNNL reports, restoring history at initial weights reduced variance across two training orders by about two-thirds for both scorers. Average loss savings were uncertain. With trained weights, restoring history saved 1.08 and 1.24 millinats per target. These are paired diagnostics across 12 starts. [Head sensitivity](learning-geometry/radial-replication/order-state/RESULTS.md) · [Quality and perplexity](learning-geometry/radial-replication/order-state/quality.md) · [Step-counter proof](learning-geometry/radial-replication/adam-clock/README.md)
