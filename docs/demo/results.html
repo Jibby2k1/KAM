@@ -137,6 +137,19 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="journal-mixture">
+      <h2>Does the count blend transfer?</h2>
+      <p>On 153,600 targets from 1,024 new journal abstracts, a fixed equal blend reached 84.74–85.09 perplexity versus 104.31 for counts and 109.55–110.49 for the neural models. All four blends beat both inputs on loss, rank and top-one accuracy. Signed training improved neural loss and rank for both scorers. After blending, neither scorer passed the combined test for a signed advantage.</p>
+      <p>We kept training and calibration fixed and changed the reading material. Each of 1,024 journal abstracts contributes 150 predictions. Signed training lets an attention layer subtract information during learning. Both models use the same restriction against subtraction at evaluation.</p>
+      <figure><img src="joint.png" style="max-width:100%;height:auto" loading="lazy" alt="Pooled prediction results and matched differences on scientific abstracts."></figure>
+      <details open><summary>How can a blend change the size of a win?</summary>
+        <p>Suppose signed training doubles the probability of the correct token from 1% to 2%. With a count estimate of 1%, averaging gives 1% versus 1.5%. With a count estimate of 9%, averaging gives 5% versus 5.5%. The winner stays the same, but the second comparison carries a much smaller log gain.</p>
+        <p>The halfway point in log gain occurs when the count estimate equals the geometric mean of the two neural estimates, about 1.41% here. Above it, the blend retains less than half the change. That also softens losses on tokens where signed training hurts. We can measure this only after seeing the correct token.</p>
+        <figure><img src="joint_mechanism.png" style="max-width:100%;height:auto" loading="lazy" alt="Contribution of tokens where signed training helped or hurt, split by count support."></figure>
+      </details>
+      <figure><img src="joint_journals.png" style="max-width:100%;height:auto" loading="lazy" alt="Variation across six journals."><figcaption>Two journals contribute 697 of 1,024 abstracts. Each has only three months of data. Treat individual journal differences as descriptive.</figcaption></figure>
+      <p><a href="#count-mixture">Earlier RFC study</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/journal-mixture">Study, scores and Lean proof</a></p>
+    </section>
     <section id="mixture-training">
       <h2>What if the model trains for the mixture?</h2>
       <p>Training with a count table hurt the very blend it was meant to improve. On 153,600 targets from 1,024 previously studied RFC abstracts, dot perplexity rose from 123.89 to 137.50 and radial from 123.56 to 137.49. Both lost in every one of 24 paired fits per scorer. Keep ordinary training and combine predictions afterward.</p>
