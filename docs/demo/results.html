@@ -137,6 +137,14 @@
       <p>Dot attention passed on both sources. Radial attention passed on PubMed and missed on news. One start reversed at both budgets. The small effects describe a single update. <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/competing-tokens/positions.md">See how the local slope and the full step disagreed</a>.</p>
     </section>
 
+    <section id="batch-shuffle">
+      <h2>When does shuffling change the gap?</h2>
+      <p>Reordering 384 batches early changed the final loss gap between radial and dot 18.5 times as much as the same relative shuffle late on grants and 13.9 times as much on meetings, measured by root mean square displacement. The scheduled learning rate averaged 10.72 times higher early. The result measures sensitivity under this schedule.</p>
+      <figure><img src="batch-shuffle-split.png" loading="lazy" style="max-width:100%;height:auto" alt="Early shuffles spread farther from the diagonal. Late changes cluster near zero."></figure>
+      <p>Each dot or triangle compares the same two models. A point on the diagonal means the shuffle moved both losses equally. On grants, about 89% of the two models’ combined squared movement canceled in the late comparison.</p>
+      <p><a href="shuffle-lab.html">Track a training pair through seven checkpoints →</a></p>
+      <p>A larger response can help or hurt. The learning rate and remaining training time also changed between the two windows. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/batch-shuffle">Read the paired analysis and geometric proof</a>.</p>
+    </section>
     <section id="training-order">
       <h2>What changes when the batches are shuffled?</h2>
       <p>With ordinary next-token training, radial attention lowered calibrated perplexity from 147.99 to 146.69 on grant objectives and from 163.26 to 158.70 on city meetings. Both loss and correct-token rank improved on both panels in 20 of 24 pairs. Six new starts crossed with four batch orders passed the registered test on these previously evaluated texts.</p>

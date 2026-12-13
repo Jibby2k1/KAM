@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paired shuffle lab · KAM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:3vw;background:#f7f6f0;color:#143044;font:17px/1.5 system-ui}a{color:#00675c}h1{font:clamp(30px,5vw,52px)/1.05 Georgia;margin:.6em 0}section{background:white;border:1px solid #deded5;padding:3%;border-radius:14px}.controls,.display{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}select{font:inherit;color:inherit;padding:5px;border:1px solid #b4c5c6;border-radius:6px;background:white}label{font-size:15px;font-weight:600}input{width:100%;accent-color:#00675c}svg{width:100%;max-width:500px;flex:1 1 385px}aside{flex:1 1 220px}table{width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px 0;border-bottom:1px solid #deded5}td:first-child,th:first-child{text-align:left}small{font-size:14px}svg text{fill:#143044;font:14px system-ui}svg g[role=button]{cursor:pointer}svg g:focus{outline:2px solid #cd9824}
+</style>
+<a href="results.html#batch-shuffle">← KAM results</a>
+<h1>Do the two models move together?</h1>
+<p>Each point shows what happened when we reordered the same 384 batches in both models. Right means dot got worse. Up means radial got worse. Along the dashed diagonal, the two changes cancel in the comparison.</p>
+<section>
+<div class="controls"><label>Text <select id="panel"><option value="grants">Grant objectives</option><option value="meetings">City meetings</option></select></label>
+<label>Measure <select id="metric"><option value="cal">Loss in millinats</option><option value="logrank">Log rank × 1,000</option></select></label>
+<label for="step">Update <output id="time"></output> of 2,048</label></div>
+<input id="step" type="range" min="0" max="6" step="1" value="6">
+<small>Seven checkpoints. The early shuffle runs from updates 129 to 512. The late shuffle runs from 641 to 1,024. Overlapping points can hide one another.</small>
+<div class="display">
+<svg id="plot" viewBox="0 0 460 460" role="group" aria-label="Paired changes relative to unchanged training"></svg>
+<aside>
+<div class="controls"><label>Start <select id="start"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Order <select id="order"><option>0</option><option>1</option><option>2</option><option>3</option></select></label></div>
+<p>Select a point or use the menus. Rings mark the selected start and order.</p>
+<table><thead><tr><th>Change</th><th style="color:#007567">● Early</th><th style="color:#ae4218">▲ Late</th></tr></thead><tbody id="values"></tbody></table>
+<p id="rms" aria-live="polite"></p>
+<small>Gap change = dot change − radial change. A positive gap change favors radial relative to the original order.</small>
+</aside></div></section>
+<h2>Why the diagonal matters</h2>
+<p>If both models lose five millinats, the gap stays unchanged. If dot loses five and radial gains five, the gap changes by ten. Each point’s vertical distance from the diagonal measures the size of this change. Squaring those distances, averaging them and taking the square root gives the typical displacement shown above.</p>
+<p>These are the same trained models across both panels. The scales are fixed over time within each panel and metric. The early window also has a higher learning rate and leaves more training time to recover.</p>
+<script>
+const data=DATA_HERE,el=id=>document.getElementById(id),steps=[0,32,128,512,1024,1536,2048]
+function selectCell(s,o){el('start').value=s;el('order').value=o;draw()}
+function draw(){
+ const j=steps[+el('step').value],all=data.filter(r=>r[0]===el('panel').value&&r[1]===el('metric').value)
+ const cap=Math.max(...all.flatMap(r=>[Math.abs(r[6]),Math.abs(r[7])]))*1.07||1
+ const pts=all.filter(r=>r[3]===j),pick=r=>r[4]===+el('start').value&&r[5]===+el('order').value
+ const xy=v=>v*177/cap,fmt=v=>v.toFixed(2)
+ el('time').textContent=j
+ let svg='<path d="M55 212H409M232 35V389" stroke="#bbc9cb"/><path d="M55 389L409 35" stroke="#627681" stroke-dasharray="5 4"/><text x="232" y="445" text-anchor="middle">Dot change →</text><text x="14" y="212" transform="rotate(-90 14 212)" text-anchor="middle">Radial change →</text>'
+ for(let i=-1;i<=1;i++){
+  const label=(i*cap).toFixed(0)
+  svg+='<text x="'+(232+177*i)+'" y="412" text-anchor="middle">'+label+'</text><text x="45" y="'+(217-177*i)+'" text-anchor="end">'+label+'</text>'
+ }
+ for(const p of [...pts].sort((a,b)=>Number(pick(a))-Number(pick(b)))){
+  const [,,arm,,s,o,d,r]=p,x=232+xy(d),y=212-xy(r)
+  const label='Start '+s+', order '+o+', '+(arm==='E'?'early':'late')+', dot '+fmt(d)+', radial '+fmt(r)
+  svg+='<g role="button" tabindex="0" aria-label="'+label+'" onclick="selectCell('+s+','+o+')" onkeydown="if(event.key===\'Enter\')this.click ? this.click() : selectCell('+s+','+o+')" transform="translate('+x+','+y+')"><title>'+label+'</title>'
+  if(pick(p))svg+='<path d="M0 0V'+(212-xy(d)-y)+'" stroke="#143044"/><circle r="10" fill="none" stroke="#143044" stroke-width="2"/>'
+  svg+=(arm==='E'?'<circle r="5" fill="#007567" stroke="white"/>':'<path d="M0 -7L6 5H-6Z" fill="#ae4218" stroke="white"/>')+'</g>'
+ }
+ el('plot').innerHTML=svg
+ const groups=['E','L'].map(a=>pts.filter(r=>r[2]===a))
+ const vals=groups.map(g=>{const p=g.find(pick);return [p[6],p[7],p[6]-p[7]]})
+ el('values').innerHTML=['Dot','Radial','Gap'].map((m,i)=>'<tr><td>'+m+'</td>'+vals.map(v=>'<td>'+fmt(v[i])+'</td>').join('')+'</tr>').join('')
+ const rms=groups.map(g=>Math.sqrt(g.reduce((v,p)=>v+(p[6]-p[7])**2,0)/g.length))
+ el('rms').textContent='Across 24 pairs, the typical gap displacement is '+fmt(rms[0])+' early and '+fmt(rms[1])+' late.'
+ return rms
+}
+for(const n of ['start','order','panel','metric','step'])el(n).oninput=draw
+draw()
+</script></html>
