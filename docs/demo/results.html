@@ -376,6 +376,15 @@
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
+    <section id="gradient-parts">
+      <h2>Which part of a training step travels?</h2>
+      <p>Suppose we keep every word and every context but forget which word came next. We can calculate the average gradient across every possible pairing, then take one step of the same length as the original update.</p>
+      <p>Matching each next token to its own context helped on new windows from the same source. On other sources, a step using the average gradient over all target pairings saved more loss. The reversal appeared in both decoder families on two sets of windows. Updating only mean token frequencies explained part of the cross-source gain. The larger contribution came from how the model’s existing predictions varied with context.</p>
+      <figure><a href="gradient-parts.png"><img loading="lazy" src="gradient-parts.png" alt="Correct pairing helps most within sources, while averaging over pairings helps most across sources in both sets of windows."></a>
+      <figcaption>Compare teal with blue within each panel. The left and right scales differ. These are temporary changes to the vocabulary layer of a trained model. The experiment does not test training on shuffled text.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/gradient-parts">Explore the three terms, proof and uncertainty</a>.</p>
+    </section>
+
     <section id="gradient-map">
       <h2>When does learning on one source help another?</h2>
       <p>Freeze a decoder and make one small change to its vocabulary layer. Choose the direction using 128 windows from one source. Then score a separate 256 windows from each of five sources. Undo the change before trying the next direction.</p>

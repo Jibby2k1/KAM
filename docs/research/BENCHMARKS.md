@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Which part of a vocabulary update transfers?
+
+Matching each next token to its own context helped on new windows from the same source. On other sources, a step using the average gradient over all target pairings saved more loss. The reversal appeared in both decoder families on two sets of windows. Updating only mean token frequencies explained part of the cross-source gain. The larger contribution came from how the model’s existing predictions varied with context. [Training controls, scores and proof](learning-geometry/radial-replication/gradient-parts/README.md)
+
 ### When does learning on one source help another?
 
 At 2,048 updates, a small vocabulary-layer step on correctly paired text saved about twice as much loss on new windows from the same source as a step with shuffled targets. Across sources the ordering reversed on average for both dot and radial models. This exploratory result held across nine paired starts. Giving each donor gradient equal weight beat simple pooling only on Reuters with raw gradients. Neither balancing rule passed the transfer test. [Training controls, scores and proof](learning-geometry/radial-replication/gradient-map/README.md)
