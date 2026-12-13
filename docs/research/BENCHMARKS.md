@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Sensitivity and distance
+
+In six early CPU fits, supervision increased the KL effect of fully erasing the marker coordinate to 1.49–1.82× baseline. At the same physical distances along the whitening-defined axes, it produced only 0.51–0.54× the baseline response. The supervised states had farther to move. This compares output sensitivity, with no claim about accuracy. [Scale decomposition and proof](learning-geometry/radial-replication/sensitivity-scale/README.md)
+
 ### Coordinate paths
 
 On six early CPU fits, the second block’s shortcut carried most of the response to erasing a marker coordinate. Editing only that path produced 95.1–100.9% of the full output divergence. Editing attention alone produced 0.13–2.09%. These are ratios of means over 64 positions per condition. No accuracy gain follows from the path attribution. [Path effects, sign control and proofs](learning-geometry/radial-replication/coordinate-paths/README.md)

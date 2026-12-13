@@ -14,6 +14,7 @@
   <script src="divergence-lab.js" defer></script>
   <script src="reader-credit.js" defer></script>
   <script src="coordinate-paths.js" defer></script>
+  <script src="sensitivity-scale.js" defer></script>
   <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
@@ -332,6 +333,36 @@
       <figure><a href="coordinate-paths.png"><img loading="lazy" src="coordinate-paths.png" alt="The reader is a sensitive direction. The shortcut dominates responses along the reader and in the perpendicular complement."></a>
       <figcaption>One early training start. The linear reader detects combined word fragments. The left panel compares tiny moves along its direction with moves of equal length in the other directions. The right panel attributes their effects to the shortcut.</figcaption></figure>
       <p>We learned something about the route from the first block to the next prediction. Attention in the first block could still help create the feature. A large response also leaves open whether the model assigned a better probability to the correct token. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/coordinate-paths">Methods, controls and proof checks</a>.</p>
+    </section>
+
+    <section id="sensitivity-scale">
+      <h2>How far did we actually move?</h2>
+      <p>Suppose two radios react differently when we turn their volume knobs all the way down. One started louder. To compare how responsive the knobs are, we should also turn each by the same amount.</p>
+      <p>Our prediction experiment has the same issue. The marker was easier to read after supervision. Erasing it required a larger change to the state. When we held the distance fixed, the supervised decoder’s output distribution moved about half as much as the baseline’s.</p>
+      <figure><a href="sensitivity-scale.png"><img loading="lazy" src="sensitivity-scale.png" alt="Supervised sensitivity rises above baseline as we change the metric. Equal physical edits produce less change than baseline, while full erasure produces more."></a>
+      <figcaption>The left plot varies how much the metric accounts for the spread of the training states. The red band marks the crossover. The right plot holds the rule for choosing a direction fixed and varies the physical distance. Each result comes from the same six early fits.</figcaption></figure>
+      <div class="lab">
+        <h3>Make two readers trade places</h3>
+        <p>Here is a two-dimensional example with a fixed model. One reader measures 3x + 2y, the other measures y. Move the slider to change what counts as a unit step. The arrows show the corresponding physical edits from the origin.</p>
+        <div class="control"><label for="metric-t">Weight on the second geometry</label><output id="metric-value" for="metric-t">0%</output>
+        <input type="range" min="0" max="300" value="0" id="metric-t"></div>
+        <svg viewBox="0 0 620 320" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="An ellipse of allowed steps, two reader displacements and bars showing their sensitivity relative to the average.">
+          <ellipse id="metric-ellipse" cx="164" cy="160" rx="104" ry="104" fill="#e7eff2" stroke="#92a7b1" stroke-width="2"/>
+          <path d="M15 160H310M164 12V308" stroke="#8193a0"/>
+          <g fill="#19354d" font-size="16"><text x="292" y="182">x</text><text x="178" y="25">y</text>
+          <text x="327" y="61">Reader 1 · 3x + 2y</text><text x="327" y="181">Reader 2 · y</text>
+          <text x="327" y="121" id="metric-n1"></text><text x="327" y="241" id="metric-n2"></text></g>
+          <g stroke-linecap="round" stroke-width="5"><line id="metric-a1" x1="164" y1="160" stroke="#bb5624"/><line id="metric-a2" x1="164" y1="160" stroke="#00796c"/></g>
+          <circle id="metric-c1" r="5" fill="#bb5624"/><circle id="metric-c2" r="5" fill="#00796c"/>
+          <rect id="metric-bar1" x="327" y="75" rx="3" height="20" fill="#bb5624"/><rect id="metric-bar2" x="327" y="195" rx="3" height="20" fill="#00796c"/>
+        </svg>
+        <p id="metric-result" aria-live="polite"></p>
+        <details><summary>Work it out</summary>
+          <p>Write a = 1 − 0.6t and b = 1 + 0.6t for slider fraction t. The ellipse satisfies x²/a + y²/b = 1. The step that increases a reader ux + vy most on this ellipse is (au, bv) divided by √(au² + bv²). Our fixed model responds to a step by (x + y)² + y². Divide this by the average response (a + 2b)/2.</p>
+          <p>At t = 0 the two ratios are 58/39 and 4/3. At t = 1 they are 74/45 and 16/9. Both ratios rose. Their ordering reversed because the second grew faster. They tie at t = 1/3 in this example. The crossover for the actual trained models is different.</p>
+        </details>
+      </div>
+      <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
     </section>
 
     <section id="timing-gradient" aria-labelledby="timing-gradient-title">

@@ -1,0 +1,3 @@
+# Full probability displacement under fixed and natural step lengths
+
+Follow-up after observing the local reversal. Recover both the raw unit-normal reader w and the physical direction Cw/||Cw|| indicated by whitening. For each of the 768 sites evaluate symmetric positive and negative displacements of Euclidean length 0.1, 0.5, 1 and 2 along each unit direction. Treat all four distances equally in disclosure. Separately compare centered erasure under both metrics. Mean KL is measured from unedited next-token probabilities without y. Check that centered erasure removes the reader coordinate for both and the whitened one reproduces the original CPU pilot. These are opened diagnostics. No inference about optimal metric or correct answer.
