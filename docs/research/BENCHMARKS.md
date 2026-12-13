@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Spectral matching
+
+On six early CPU fits, random controls matched local output sensitivity within a factor of 1.25 on 1/768 measurements. Spectral construction reached 768/768 within tolerance and 754/768 exact local matches. Of those 754, 585 stayed within tolerance for full-edit KL. A separate 54-fit GPU replay found 1.5–5.9% final coverage for the original random controls. These are intervention diagnostics, with no claim of improved prediction. [Experiments and finite proof](learning-geometry/radial-replication/spectral-controls/README.md)
+
 ### Coordinate erasure controls
 
 One CPU start at 128 updates, 64 positions per source, dot and radial, three training conditions. Matching edit length and final radius succeeded for all 768 recipient measurements. Only one also matched local output sensitivity within a factor of 1.25. The causal comparison lacks coverage. [Proofs and CPU results](learning-geometry/radial-replication/coordinate-controls/README.md)

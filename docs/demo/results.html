@@ -300,6 +300,17 @@
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/coordinate-controls">Read the finite proofs and the small CPU comparison</a>.</p>
     </section>
 
+    <section id="spectral-controls">
+      <h2>Which of those moves actually changes the prediction?</h2>
+      <p>Imagine turning a knob in a direction the reader cannot see. The next layer might still respond strongly. A good control should match how much the output distribution moves, too.</p>
+      <p>In higher dimensions there are many moves like the two dots above. Find the least and most sensitive directions that obey the geometric rules. By mixing them, we can reach every intermediate value for the average local sensitivity of the pair. The search uses the model’s probabilities without looking up the correct next token.</p>
+      <figure><a href="spectral.png"><img loading="lazy" src="spectral.png" alt="The spectral construction finds many more sensitivity matches than 16 random pairs. Some local matches fail at full distance."></a>
+      <figcaption>One early training start. Read down from random search to the mathematical construction. The last row asks whether an exact local match still works when we move all the way.</figcaption></figure>
+      <figure><a href="spectral-paths.png"><img loading="lazy" src="spectral-paths.png" alt="Removing the readable coordinate costs more as training progresses. The next position is less affected."></a>
+      <figcaption>A separate nine-start GPU replay. Erasing the coordinate is most costly for the model trained to identify it. The effect at the following position is much smaller. These are raw intervention costs.</figcaption></figure>
+      <p>The supervised decoder became vulnerable to losing that coordinate. It did not reliably beat the baseline on ordinary next-token prediction. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/spectral-controls">See the two experiments and the algebra behind the controls</a>.</p>
+    </section>
+
     <section id="timing-gradient" aria-labelledby="timing-gradient-title">
       <h2 id="timing-gradient-title">Could the signal teach the model during training?</h2>
       <p>Instead of adding a marker to the input, ask the first block to predict when two pieces were combined. The extra question pushes the hidden state in a second direction. At inference we throw away the extra predictor.</p>
