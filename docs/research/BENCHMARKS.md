@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Learning to use a marker
+
+On 2,048 XSum and 2,048 arXiv articles already scored, supplying the exact prefix marker after block one reduced perplexity by 0.79–1.14% across dot and radial attention. Nine paired starts, 9.83 million training targets per fit. Exact access passed 12/12 comparisons. Predicted access passed 0/16 with a detached reader and 0/16 with backbone supervision. Early exact access more than doubled the final mean vector length versus predicting throughout but passed 0/12 prediction tests. Matched erasure retained 9,576/13,824 measurements and all 12 primary intervals included zero. No demonstrated radial advantage or fresh transfer. [Experiments, plots and audits](learning-geometry/radial-replication/late-gate/README.md)
+
 ### Sensitivity and distance
 
 In six early CPU fits, supervision increased the KL effect of fully erasing the marker coordinate to 1.49–1.82× baseline. At the same physical distances along the whitening-defined axes, it produced only 0.51–0.54× the baseline response. The supervised states had farther to move. This compares output sensitivity, with no claim about accuracy. [Scale decomposition and proof](learning-geometry/radial-replication/sensitivity-scale/README.md)

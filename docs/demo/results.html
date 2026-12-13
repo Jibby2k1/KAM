@@ -15,6 +15,7 @@
   <script src="reader-credit.js" defer></script>
   <script src="coordinate-paths.js" defer></script>
   <script src="sensitivity-scale.js" defer></script>
+  <script src="offset.js" defer></script>
   <script src="radius.js" defer></script>
   <script src="timing-gradient.js" defer></script>
   <script src="labs.js" defer></script>
@@ -363,6 +364,37 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="late-gate">
+      <h2>Can a model read something and still fail to use it?</h2>
+      <p>Imagine packing several small pieces of a word into one input. A one-bit marker says whether that happened at the current position. We can calculate it from the text already seen. We taught a reader inside the model to identify those positions and gave the decoder a new vector to add when the marker is on.</p>
+      <figure><a href="late-gate.png"><img loading="lazy" src="late-gate.png" alt="Loss savings for exact and predicted markers in dot and radial models on XSum and arXiv."></a>
+      <figcaption>The exact marker reduced perplexity about 1% in both architectures. The supervised reader classified 98.7–99.8% of positions correctly, yet the learned route failed the improvement test. Even correcting its predictions after training saved less than 0.1 millinat per target in each cell.</figcaption></figure>
+      <div class="lab">
+        <h3>Reverse a gradient without getting a label wrong</h3>
+        <p>Two positions push on the same parameter. Their incoming gradients are +1 and −9. Only the first has the marker. The exact gate keeps +1 and drops −9. Try changing the probabilities while keeping both classifications correct.</p>
+        <div class="control"><label for="offset-e">Predicted probabilities of a marker</label><output id="offset-value" for="offset-e">88% and 12%</output>
+        <input type="range" min="0" max="25" value="12" id="offset-e"></div>
+        <svg viewBox="0 0 540 122" style="width:100%;background:#fbfaf6;border-radius:10px" role="img" aria-label="The true gradient points right. The predicted gradient crosses zero when the second position gets ten percent weight.">
+          <g fill="#19354d" font-size="16"><text x="12" y="35">Exact</text><text x="12" y="77">Predicted</text><text x="325" y="115">0</text><text x="181" y="115">−1</text><text x="453" y="115">+1</text></g>
+          <rect x="330" y="18" width="135" height="23" fill="#15569a"/>
+          <rect id="offset-bar" x="303" y="60" width="27" height="23" fill="#ba5027"/>
+          <path d="M330 6V95" stroke="#19354d"/>
+        </svg>
+        <p id="offset-result" aria-live="polite"></p>
+        <details><summary>Where does the reversal come from?</summary>
+          <p>With error probability e at both positions, the gradient is (1 − e) × 1 + e × (−9) = 1 − 10e. At 10% the contributions cancel. Above 10% the sign flips. This example holds incoming gradients fixed. It shows what is possible, and does not establish what happened in training.</p>
+        </details>
+      </div>
+      <h3>What if we give the model a head start?</h3>
+      <figure><a href="marker-handoff.png"><img loading="lazy" src="marker-handoff.png" alt="Reader errors converge together while vector lengths separate according to which signal came first."></a>
+      <figcaption>The first 256 updates left a visible trace. Models given the exact marker first ended with more than twice the vector length of models that predicted it throughout. All 12 tests for a reliable prediction benefit failed. The curves average nine starts on each architecture.</figcaption></figure>
+      <details><summary>Does erasing the marker prove that the model needs it?</summary>
+        <p>Moving the internal state can damage predictions by itself. We found alternative moves that preserved the marker and closely matched the change in output probabilities for 9,576 of 13,824 measurements. All twelve primary intervals for extra damage from erasing the marker included zero.</p>
+        <a href="marker-replay.png"><img loading="lazy" style="max-width:100%" src="marker-replay.png" alt="Coverage and uncertainty for matched edits."></a>
+      </details>
+      <p>We reused previously scored articles. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/late-gate">Explore the experiments, derivation and verified examples</a>.</p>
     </section>
 
     <section id="timing-gradient" aria-labelledby="timing-gradient-title">
