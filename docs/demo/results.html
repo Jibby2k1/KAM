@@ -7,6 +7,7 @@
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
   <script src="attention-swap.js" defer></script>
+  <script src="confidence.js" defer></script>
   <script src="repetition.js" defer></script>
   <script src="probability.js" defer></script>
   <script src="byte-odds.js" defer></script>
@@ -147,6 +148,25 @@
       <details><summary>How far can a theoretical guarantee travel?</summary><p>Imagine two types of text. In one, the network assigns the right word 75% probability and counts assign it 25%. In the other, their roles reverse. Giving the stronger predictor 60% of the vote yields 55% probability in both types. A single fixed weight catches up as one type becomes much more common.</p>
       <img src="gate-shift.png" loading="lazy" style="width:100%" alt="In a constructed example, a conservative guarantee expires before the actual gain disappears."><p>This example illustrates the proof. We have no certified drift limits on the two real datasets.</p></details>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/prefix-gate/RESULTS.md">Read the measurements, worked example and Lean proofs</a></p>
+    </section>
+    <section id="confidence-and-rank">
+      <h2>Can a model predict worse while making the same choices?</h2>
+      <p>Suppose two words compete for the next slot. The first has a score of 1, the other 0. Multiply both scores by a positive number. The first word always wins. What changes is how much probability the model puts on it.</p>
+      <label for="kam-sharpness">Multiply the scores by <output id="kam-factor" for="kam-sharpness">1.00</output></label>
+      <input id="kam-sharpness" type="range" min="10" max="400" step="5" value="100" style="width:100%">
+      <div style="display:flex;height:1.25rem;border-radius:4px;overflow:hidden" aria-hidden="true"><span id="kam-first" style="width:73.1%;background:#007c73"></span><span style="flex:1;background:#c65a30"></span></div>
+      <table style="width:100%;font-variant-numeric:tabular-nums">
+        <thead><tr><th>Correct answer</th><th>Probability</th><th>Rank</th><th>Loss in nats</th></tr></thead>
+        <tbody><tr><th>First word</th><td id="kam-prob1">73.1%</td><td>1</td><td id="kam-cost1">0.313</td></tr>
+        <tr><th>Second word</th><td id="kam-prob2">26.9%</td><td>2</td><td id="kam-cost2">1.313</td></tr></tbody>
+      </table>
+      <p>Loss is the negative logarithm of the probability of the correct word. At a multiplier of 1, the first word gets e/(e + 1) ≈ 0.731. If it is correct, the loss is −log(0.731) ≈ 0.313. If the other word is correct, the loss is 1.313. Drag right to see how confidence helps one case and hurts the other.</p>
+      <h3>What happens inside the trained model?</h3>
+      <p>The slider changes final scores. In the experiment we changed attention over earlier words. We calculated how closely a single multiplier could mimic the resulting change in final predictions on a training sample. Then we divided the edited scores by that multiplier. This keeps the edited ranking intact.</p>
+      <p><strong>About 96% of the gap remained.</strong> On Reuters and BillSum, sharpening attention moved the correct token up in the ranking on average for familiar documents and down for excluded documents. A uniform change in confidence cannot do that. The effects were small. The top choice changed at fewer than 1% of positions.</p>
+      <figure><img loading="lazy" src="confidence-gap.png" style="width:100%;height:auto" alt="Effects on prediction loss and correct-token rank after adjusting attention and correcting for confidence."/><figcaption>Each gap compares the benefit on familiar and excluded texts. More than zero means the change helped familiar texts more.</figcaption></figure>
+      <figure><img loading="lazy" src="confidence-learning.png" style="width:100%;height:auto" alt="Change in prediction loss for familiar and excluded texts at initialization and after each of four training passes."/><figcaption>A separate experiment applies the same fixed edit at every checkpoint. Both experiments use the same 16 seeds.</figcaption></figure>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/confidence-and-rank">Explore the projection, proof and results</a>
     </section>
     <section id="exposure-crossover">
       <h2>Does a lesson help because the model has seen the text?</h2>

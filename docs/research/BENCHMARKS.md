@@ -5,6 +5,19 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a single confidence change explain the exposure gap?
+
+**About 96% of the gap remained** after correcting final scores by the best common multiplier fitted on a training probe. Sharpening attention helped the correct token’s mean log rank on familiar texts and hurt it on excluded texts. Multiplying all output scores by one positive number cannot change any rank. This rules out a uniform rescaling as a full explanation. The mechanism inside the decoder remains open.
+
+| Source | Start | Original gap | Corrected gap [adjusted 95%] | Corrected saving on excluded text |
+|---|---|---:|---:|---:|
+| Reuters | Dot | 0.999 | 0.964 [0.922, 1.008] | −0.342 |
+| Reuters | Radial | 1.082 | 1.047 [1.011, 1.082] | −0.353 |
+| BillSum | Dot | 0.655 | 0.628 [0.594, 0.658] | −0.270 |
+| BillSum | Radial | 0.738 | 0.712 [0.690, 0.737] | −0.300 |
+
+Gaps are familiar minus excluded savings in millinats per token, with two cohorts of 512 texts per source and 150 targets per text. The eight primary intervals are adjusted over 16 paired seeds, conditional on previously examined documents. A separate fixed edit on 128 texts per cohort helped excluded texts after one pass and hurt by pass three on both sources and starts. Every seed showed growth in the gap between passes one and four. The effects are small. These tests establish no quality advantage for radial attention. [Try the rank demo](../demo/results.html#confidence-and-rank) · [Curves, absolute scores and proofs](learning-geometry/confidence-and-rank/)
+
 ### Does the benefit follow the training documents?
 
 **Yes, for a small attention temperature adjustment.** We traded training cohorts between matched decoders and tested each version on both cohorts. On both sources and both starting rules, all 16 paired seeds favored the step on familiar texts and opposed it on excluded texts. Values below are reductions in next-token loss in millinats per token. Positive means better.
