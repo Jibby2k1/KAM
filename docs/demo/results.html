@@ -155,6 +155,13 @@
       <p>Adam tracks both the average gradient and the average squared gradient. A separate experiment swapped them independently. With both imported, the extra loss from continuing weighted training instead of returning to ordinary training grew by 72.65 millinats per token for dot and 70.90 for radial. Neither memory consistently dominated across both word rank and probability.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-history/RESULTS.md">Follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-moments/RESULTS.md">Inspect the 16 optimizer combinations</a></p>
     </section>
+    <section id="order-state">
+      <h2>Where does the memory of earlier training live?</h2>
+      <p>Pause after 512 updates. Keep the weights, keep Adam’s memory, keep both, or start over. For each combination, train twice on the same batches in different orders. Finish with 384 identical updates.</p>
+      <figure><img src="order-state.png" loading="lazy" style="width:100%" alt="Trained weights reduce head sensitivity to roughly two millinats per token. Prior Adam alone leaves it near ten."><figcaption>Block older context one head at a time and compare the resulting loss penalties across orders. After removing the average and matching the heads by rank, the two orders agree much more closely when the weights have already trained.</figcaption></figure>
+      <p>Does stability mean better predictions? With fresh weights, restoring Adam’s history cut the variance of report loss across orders by about two-thirds. We could not establish an improvement in average loss. Trained weights improved both measures, but carried 512 more batches of experience.</p>
+      <p><a href="adam-clock.html">Experiment with Adam’s step counter</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/order-state/quality.md">Compare loss and stability</a></p>
+    </section>
     <section id="moment-scale">
       <h2>What if Adam pays less attention to its first gradients?</h2>
       <p>After 32 updates, multiply Adam’s average gradient by 0.14 and its average squared gradient by 0.14². Before the next gradient arrives, the same factor roughly cancels above and below the fraction in Adam’s update. Once it arrives, the new gradient has more influence.</p>

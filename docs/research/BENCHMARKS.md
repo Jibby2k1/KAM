@@ -5,6 +5,10 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does training order matter less after a warm start?
+
+Trained weights reduced changes in head contributions more than restoring Adam history alone. On 1,024 previously studied PNNL reports, restoring history at initial weights reduced variance across two training orders by about two-thirds for both scorers. Average loss savings were uncertain. With trained weights, restoring history saved 1.08 and 1.24 millinats per target. These are paired diagnostics across 12 starts. [Head sensitivity](learning-geometry/radial-replication/order-state/RESULTS.md) · [Quality and perplexity](learning-geometry/radial-replication/order-state/quality.md) · [Step-counter proof](learning-geometry/radial-replication/adam-clock/README.md)
+
 ### Does shrinking Adam’s stored moments improve prediction?
 
 On 1,024 previously examined RFCs, the intervention after update 32 improved calibrated loss and log rank for both scorers at 128 and 512 updates. At 4,096 updates the evidence was inconclusive. The table shows ordinary → rescaled perplexity across six starts and four orders. [All scores and adjusted intervals](learning-geometry/radial-replication/moment-scale/RESULTS.md)

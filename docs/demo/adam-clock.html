@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adam’s clock · KAM</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:auto;background:#f6f6f0;color:#112d40;font:17px/1.55 system-ui;padding:3vw}a{color:#126457}h1{font:clamp(2rem,5vw,3.6rem)/1.04 Georgia;margin:.5em 0}h2{font:1.6rem Georgia}p{max-width:79ch}main{display:flex;gap:20px;flex-wrap:wrap}aside,section{background:white;border:1px solid #dee5e1;border-radius:12px;padding:16px;flex:1 1 310px}label{display:grid;grid-template-columns:5em 1fr 2em;gap:.3em;margin:.7em 0}input{width:100%;accent-color:#176961}svg{width:100%;display:block}button{border:1px solid #b6c4c3;background:#fff;color:inherit;border-radius:6px;font:inherit;font-size:.9em;padding:.35em .6em;margin:.15em;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums}strong{color:#176961}b{color:#ac491d}
+</style>
+<style>label{grid-template-columns:7em 1fr 3em}img{width:100%}.track{height:1em;background:#edf1f3;margin:4px 0 16px}.track div{height:100%;background:#16705e}#young{background:#ae461a}output{font-size:1.12em}.math{font-family:Georgia;font-size:1.2em}small{color:#456070}</style>
+<a href="results.html#order-state">← KAM results</a>
+<h1>Can an optimizer remember its age?</h1>
+<p>Two copies of Adam see the same gradient and have identical running averages. One has just had its step counter reset. Even though they agree on the data, they can disagree about how far to move.</p>
+<main><aside>
+<h2>One coordinate, two clocks</h2>
+<p>Compare update <i>t</i> with update <i>t</i> + 512. The second slider controls how large the gradient scale is compared with Adam’s small stabilizer ε.</p>
+<label>Update <input id="step" type="range" min="1" max="160" value="1" oninput="draw()"><span id="n"></span></label>
+<label>log₁₀(√v / ε) <input id="scale" type="range" min="-4" max="8" value="8" oninput="draw()"><span id="k"></span></label>
+<button onclick="setStep(1)">First</button><button onclick="setStep(32)">Step 32</button><button onclick="setStep(128)">Step 128</button>
+</aside><section>
+<h2>Adaptive step length</h2>
+<p>Older counter · reference 1×</p><div class="track"><div id="old"></div></div>
+<b>Reset counter</b><div class="track"><div id="young"></div></div>
+<output id="answer" aria-live="polite"></output>
+<p><small>Both bars share a scale within each setting. The longer bar fills the width. The comparison excludes weight decay.</small></p>
+</section></main>
+<h2>Two corrections pull in opposite directions</h2>
+<p>Adam tracks a moving average of gradients <i>m</i> and of squared gradients <i>v</i>. Both start at zero. To compensate, Adam divides them by the fractions of total weight accumulated so far. With the decay rates in our study these factors are</p>
+<p class="math">A(t) = 1 − 0.9<sup>t</sup> &nbsp; and &nbsp; B(t) = √(1 − 0.95<sup>t</sup>).</p>
+<p>Ignoring the common learning rate, each coordinate moves by</p>
+<p class="math">|m| / [A(t) (√v / B(t) + ε)].</p>
+<p>For the first update, A is 0.1, multiplying the numerator by ten. B is about 0.224, so the denominator also grows when √v dominates ε. The two factors then give roughly 10 × 0.224 = 2.24 times the older step. At step 32, the denominator can win. Try lowering the gradient scale to see when that conclusion reverses.</p>
+<img src="clock.png" alt="The younger-to-older ratio is bounded by two curves converging to one. The lower curve dips below one.">
+<p>The blue area covers every gradient scale at identical moments. The same bounds apply to vector lengths because we can square and sum the coordinate inequalities. By step 128, the direct difference is less than 0.071%. In actual training even one changed update can change all future gradients.</p>
+<p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/radial-replication/adam-clock/README.md">Derivation and verified Lean statements</a> · <a href="results.html#order-state">Training experiment</a></p>
+<script>
+function el(i){return document.getElementById(i)}
+function setStep(n){el('step').value=n;draw()}
+function draw(){
+ const n=+el('step').value,k=+el('scale').value,x=10**k
+ const a=n=>1-.9**n,b=n=>Math.sqrt(1-.95**n)
+ const u=a(n+512)/a(n),r=u*(1+x/b(n+512))/(1+x/b(n)),s=100/Math.max(1,r)
+ el('n').textContent=n;el('k').textContent=k
+ el('old').style.width=s+'%';el('young').style.width=Math.min(100,r*s)+'%'
+ el('answer').textContent=r.toFixed(8)+'× the older step at update '+(n+512)+'.'
+ return r
+}
+draw()
+</script></html>
