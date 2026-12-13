@@ -1,0 +1,36 @@
+(() => {
+  const $ = key => document.getElementById('gm-' + key);
+  if (!$('lab')) return;
+  const data = DATA;
+  const names = ['Reuters','Reviews','XSum','arXiv','C4'];
+  const steps = [0,32,128,512,1024,1536,2048];
+  function draw() {
+    const step = +$('step').value;
+    const mat = data[$('model').selectedIndex][step][$('scale').selectedIndex][$('mode').selectedIndex];
+    $('count').textContent = String(steps[step]);
+    const max = Math.max(1e-9,...mat.flat().map(Math.abs));
+    const txt = (x,y,s,col='currentColor',size=14) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${col}">${s}</text>`;
+    let svg = txt(364,19,'Evaluate on') + txt(51,48,'Learn on');
+    let cross = 0, same = 0, good = 0;
+    const format = v => (v > 0 ? '+' : '') + v.toFixed(3);
+    for (let i=0;i<5;i++) {
+      svg += txt(153+105*i,48,names[i]) + txt(51,88+57*i,names[i]);
+      for (let j=0;j<5;j++) {
+        const v = mat[i][j], alpha = Math.sqrt(Math.abs(v)/max);
+        const x = 103+j*105, y = 56+i*57;
+        const end = v<0 ? [180,68,25] : [0,107,113];
+        const rgb = end.map(c=>Math.round(245+(c-245)*alpha));
+        svg += `<rect x="${x}" y="${y}" width="100" height="52" rx="5" fill="rgb(${rgb.join(',')})"/>`;
+        svg += txt(x+50,y+32,format(v),alpha>.67?'white':'#10223b',15);
+        if (i===j) same += v;
+        else { cross += v; if(v>0) good++; }
+      }
+    }
+    $('plot').innerHTML = svg;
+    $('text').textContent = `Same-source mean ${format(same/5)}. Cross-source mean ${format(cross/20)}. Positive entries on ${good} of 20 cross-source pairs.`;
+  }
+  for(const id of ['model','scale','mode']) $(id).onchange=draw;
+  $('step').oninput=draw;
+  draw();
+  $('lab').hidden=false;
+})();

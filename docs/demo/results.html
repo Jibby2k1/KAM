@@ -47,6 +47,7 @@
   <script src="prior-mean.js" defer></script>
   <script src="trust.js" defer></script>
   <script src="centroid.js" defer></script>
+  <script src="gradient-map.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to results</a>
@@ -373,6 +374,29 @@
         </details>
       </div>
       <p>A mere change of coordinates leaves a fixed physical edit unchanged. Here we changed the rule for choosing the edit. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/sensitivity-scale">See the algebra, model measurements and limits</a>.</p>
+    </section>
+
+    <section id="gradient-map">
+      <h2>When does learning on one source help another?</h2>
+      <p>Freeze a decoder and make one small change to its vocabulary layer. Choose the direction using 128 windows from one source. Then score a separate 256 windows from each of five sources. Undo the change before trying the next direction.</p>
+      <p>At 2,048 updates, a small vocabulary-layer step on correctly paired text saved about twice as much loss on new windows from the same source as a step with shuffled targets. Across sources the ordering reversed on average for both dot and radial models. This exploratory result held across nine paired starts. Giving each donor gradient equal weight beat simple pooling only on Reuters with raw gradients. Neither balancing rule passed the transfer test.</p>
+      <div id="gm-lab" hidden>
+        <h3>Explore the transfer map</h3>
+        <label for="gm-model">Decoder</label>
+        <select id="gm-model"><option>Dot</option><option>Radial</option></select>
+        <label for="gm-scale">Direction</label>
+        <select id="gm-scale"><option>Raw gradient</option><option>Adam second-moment scaling</option></select>
+        <label for="gm-mode">Measurement</label>
+        <select id="gm-mode"><option>Actual saving</option><option>Reversed step</option><option>Shuffled targets</option><option>First-order prediction</option><option>Group contribution to slope</option><option>Within-group contribution to slope</option></select>
+        <p><label for="gm-step">Training updates</label>
+        <input type="range" min="0" max="6" step="1" value="6" id="gm-step">
+        <output for="gm-step" id="gm-count">2048</output></p>
+        <svg id="gm-plot" viewBox="0 0 630 353" role="img" aria-label="Five by five transfer matrix, donor source down the rows and evaluation source across columns" style="width:100%;display:block"></svg>
+        <p id="gm-text" aria-live="polite"></p>
+        <p>Numbers are millinats per target. Teal means loss fell, orange means it rose. Color intensity rescales to the largest magnitude in the displayed grid. Read the numbers to compare grids. The diagonal uses new windows from the same source.</p>
+      </div>
+      <figure><a href="gradient-map.png"><img loading="lazy" src="gradient-map.png" alt="Measured transfer between text sources over seven training checkpoints for dot and radial decoders."></a></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/radial-replication/gradient-map">Explore the derivation, Lean proofs and paired tests</a>.</p>
     </section>
 
     <section id="centroid-removal">

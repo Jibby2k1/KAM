@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### When does learning on one source help another?
+
+At 2,048 updates, a small vocabulary-layer step on correctly paired text saved about twice as much loss on new windows from the same source as a step with shuffled targets. Across sources the ordering reversed on average for both dot and radial models. This exploratory result held across nine paired starts. Giving each donor gradient equal weight beat simple pooling only on Reuters with raw gradients. Neither balancing rule passed the transfer test. [Training controls, scores and proof](learning-geometry/radial-replication/gradient-map/README.md)
+
 ### Can removing source differences improve transfer?
 
 Removing three of 192 hidden directions improved predictions on arXiv and hurt them on XSum across all nine starts for both decoder families. The removal equalized the four training sources’ hidden averages exactly in theory and to numerical precision in all 90 fits. Refitting after removal failed to beat simple controls consistently on omitted sources. Neither method qualified as a general correction. [Training controls, scores and proof](learning-geometry/radial-replication/centroid-removal/README.md)
