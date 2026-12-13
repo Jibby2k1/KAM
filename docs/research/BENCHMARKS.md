@@ -43,6 +43,10 @@ On the full 2,048 windows per panel (307,200 targets each), adding a learned ind
 
 On 2,048 additional arXiv articles, a learned marker for the existing two-piece mix reduced dot perplexity from 155.69 to 153.48 and radial from 155.22 to 153.13. Both beat the whole-pattern shuffle. Both passed the test of earlier context and remaining gain on inactive positions. Another 2,048 XSum articles failed the common consistency rule. Each source contributed 307,200 targets per start. The nine training starts were reused. [Full results](learning-geometry/radial-replication/piece-replication/README.md)
 
+### Does radial contribute beyond a second dot model?
+
+Combining counts, dot and radial lowered perplexity from 120.94 with counts alone to 98.48 on grants, and from 109.51 to 93.84 on meetings. Replacing radial with a second dot fit gave 98.60 and 94.18. The extra radial gain cleared the adjusted interval on meetings only. The joint test remains unresolved. [Scores, confidence intervals and sources](learning-geometry/radial-replication/increment/README.md)
+
 ### When does shuffling change the gap?
 
 Reordering 384 batches early changed the final loss gap between radial and dot 18.5 times as much as the same relative shuffle late on grants and 13.9 times as much on meetings, measured by root mean square displacement. The scheduled learning rate averaged 10.72 times higher early. The result measures sensitivity under this schedule. [Scores, confidence intervals and sources](learning-geometry/radial-replication/batch-shuffle/README.md)

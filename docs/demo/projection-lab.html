@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediction geometry · KAM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:3vw;background:#f7f6f0;color:#143044;font:17px/1.52 system-ui}a{color:#00685f}h1{font:clamp(32px,5vw,48px)/1.05 Georgia}section{background:white;border:1px solid #deded5;padding:3%;border-radius:14px}select{font:inherit;color:inherit;background:white;border:1px solid #b4c5c6;border-radius:5px;padding:4px}label{font-weight:650}input{width:100%;accent-color:#00675c}svg{width:100%;max-height:340px}svg text{font:15px system-ui;fill:#143044}table{width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px 0;border-bottom:1px solid #deded5}td:first-child,th:first-child{text-align:left}small{font-size:14px}#summary{font-weight:bold}
+</style>
+<a href="results.html#increment">← KAM results</a>
+<h1>Can a new model do more than change the mix?</h1>
+<p>Imagine a vocabulary with three words. A count model and a dot model disagree. Every possible blend of them lies on the blue line. A third prediction can move us off that line.</p>
+<section>
+<label for="signal">Candidate probability on word C · <output id="pct"></output></label>
+<input id="signal" type="range" min="5" max="90" value="60">
+<svg viewBox="0 0 560 285" role="img" aria-label="Fixed Fisher metric coordinates for three-word forecasts">
+<path d="M130 210H430" stroke="#31699a" stroke-width="4"/>
+<circle cx="130" cy="210" r="6" fill="#31699a"/><circle cx="430" cy="210" r="6" fill="#31699a"/>
+<text x="130" y="237" text-anchor="middle">Counts</text><text x="430" y="237" text-anchor="middle">Dot</text>
+<path id="drop" stroke="#b94c21" stroke-dasharray="5 4" stroke-width="2"/>
+<circle id="q" cy="210" r="6" fill="#143044"/>
+<circle id="p" r="7" fill="#c14a1d"/>
+<text id="plabel" text-anchor="middle">New blend</text><text id="qlabel" y="266" text-anchor="middle">Projection</text>
+</svg>
+<label>Correct next word <select id="truth"><option value="0">A</option><option value="1">B</option><option value="2" selected>C</option></select></label>
+<table><thead><tr><th>Forecast</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="values"></tbody></table>
+<p id="summary" aria-live="polite"></p>
+<small>Constructed example. The vertical distance measures movement away from the line. A positive saving means the new blend predicts the correct word better than its projection.</small>
+</section>
+<h2>Change the answer, keep the geometry</h2>
+<p>Try switching the correct word from C to A. The orange point stays put. The score can change sign because the same movement gives probability to one word at the expense of another.</p>
+<p>The starting forecast puts 40% weight on counts and 60% on dot. The new blend gives half of dot’s weight to the candidate. To measure distance we divide each squared probability change by that word’s starting probability and add the three terms. This is the Fisher metric fixed at the starting forecast. The black point is the closest blend on the line in that metric.</p>
+<script>
+const el=id=>document.getElementById(id)
+function update(){
+ const z=Number(el('signal').value)/100,i=Number(el('truth').value)
+ const c=[.6,.2,.2],d=[.2,.6,.2],b=[.36,.44,.20],candidate=[.65*(1-z),.35*(1-z),z]
+ const v=d.map((a,j)=>a-c[j]),p=c.map((a,j)=>.4*a+.3*d[j]+.3*candidate[j])
+ const ip=(a,h)=>a.reduce((s,x,j)=>s+x*h[j]/b[j],0)
+ const diff=(a,h)=>a.map((x,j)=>x-h[j])
+ const t=Math.max(0,Math.min(1,ip(diff(p,c),v)/ip(v,v)))
+ const q=c.map((x,j)=>x+t*v[j]),r=diff(p,q),dist=Math.sqrt(ip(r,r))
+ const x=130+300*t,y=210-Math.sign(r[2])*300*dist/Math.sqrt(ip(v,v))
+ for(const n of ['p','q'])el(n).setAttribute('cx',x)
+ el('p').setAttribute('cy',y)
+ el('drop').setAttribute('d','M'+x+' 210V'+y)
+ for(const n of ['plabel','qlabel'])el(n).setAttribute('x',x)
+ el('plabel').setAttribute('y',Math.min(y,210)-14)
+ el('pct').textContent=Math.round(z*100)+'%'
+ el('values').innerHTML=[c,d,candidate,q,p].map((a,k)=>'<tr><td>'+['Counts','Dot','Candidate','Projection','New blend'][k]+'</td>'+a.map((val,j)=>'<td style="font-weight:'+(i===j?700:400)+'">'+(100*val).toFixed(1)+'%</td>').join('')+'</tr>').join('')
+ const gain=Math.log(p[i]/q[i])
+ el('summary').textContent='Distance '+dist.toFixed(3)+' · Loss saved '+gain.toFixed(3)+' nats'
+ return {p,q,t,dist,x,y,gain}
+}
+el('truth').onchange=el('signal').oninput=update
+update()
+</script></html>
