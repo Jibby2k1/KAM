@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can calibration protect a useful update under source shift?
+
+A curvature bound saved 1.758 [0.276, 3.377] millinats per target on 128 abstracts and 0.250 [−0.847, 1.427] on 256 books against the original frequency helper. Both candidate rules failed the full comparison. Previously opened windows, 150 targets each, 16 training orders. [Metrics, controls and sensitivity](learning-geometry/step-bound/README.md).
+
 ### Does a useful gradient guarantee a better update?
 
 With a fixed token-frequency predictor, centering the helper and scaling its intercept cost 0.39 millinats per target on abstracts and 6.88 on books at 512 steps. The same correction saved 106.06 and 64.41 with uniform scores. These are fixed-predictor diagnostics on previously opened 128 and 256 windows of 150 targets. [Controlled comparison and exact loss decomposition](learning-geometry/binary-step/README.md).

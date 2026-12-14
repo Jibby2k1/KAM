@@ -165,6 +165,15 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="step-bound">
+      <h2>Would a smaller update travel better?</h2>
+      <p>We chose an update on 128 abstracts, then applied it unchanged to other texts. The direct fit helped on the remaining abstracts and hurt on books. A more cautious rule improved the average on books, yet only 94 of 256 books improved.</p>
+      <figure><img src="step-bound.png" loading="lazy" style="width:100%;height:auto" alt="The cautious update loses its average gain after shifting 1.56 percent of book weight, versus 12.09 percent on abstracts."><figcaption>Each curve gives more weight to texts where the update did poorly. The endpoint is the closest mix by KL divergence that erases the gain.</figcaption></figure>
+      <details><summary>Work through the cost of changing a prediction</summary>
+      <p>On abstracts, moving toward the observed tokens earned 4.515 millinats per prediction. Moving probability away from the original forecast cost 2.290. That left a saving of 2.225. On books the same rule earned only 1.825 and spent 2.482. With unrounded values the loss was 0.658.</p>
+      <p>We can bound the cost on the examples used to choose the update. New examples can change both terms. Neither cautious rule reliably beat all controls in this fixed-predictor study.</p></details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/step-bound">See the derivation, uncertainty and Lean checks</a></p>
+    </section>
     <section id="binary-step">
       <h2>How far should a useful update move?</h2>
       <p>Imagine predicting whether the next token has appeared before. A helper uses the prefix to adjust that prediction. We changed how it learns, then held both versions fixed. Move the slider to take a fraction of the change in log odds.</p>

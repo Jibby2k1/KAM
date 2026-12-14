@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Distribution shift** · [Where a calibration guarantee ends](learning-geometry/step-bound/README.md) · [Change the mix of texts](https://www.raulv.dev/KAM/results.html#step-bound)
+
 **Optimizer geometry** · [Why the right direction can still lose](learning-geometry/binary-step/README.md) · [Explore the measured steps](https://www.raulv.dev/KAM/results.html#binary-step)
 
 **Learning over time** · [When does the signal change direction?](learning-geometry/novelty-turn/README.md) · [Compare the two learning curves](https://www.raulv.dev/KAM/results.html#novelty-turn)
