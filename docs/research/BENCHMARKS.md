@@ -5,6 +5,43 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does transition training still help after calibrating confidence?
+
+On **260 additional Europe PMC papers from 64 journals**, fitting confidence reduced the transition training gain by about 60%. A smaller improvement remained on both attention rules. We fitted one positive logit multiplier per model and start using the original 256 development papers and scored 39,000 new targets per start. The fixed 0.88 control was chosen from earlier development work. Sixteen starts are paired. The loss comparisons resample starts and whole journals with intervals adjusted across 44 tests. The practical cutoff is ten millinats per target in the point estimate with a positive statistical decision.
+
+NLL, perplexity and Brier are lower when predictions improve. Top-1 and mean reciprocal rank are higher when rankings improve. The final column adds the same 1/8 conditional count mixture after scaling. The other columns use the neural predictions alone.
+
+| Attention | Training | Multiplier | NLL | PPL | Top-1 | MRR | Brier | PPL with counts |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| dot | Hard | 1 | 5.26355 | 193.17 | 13.22% | 0.21268 | 0.95714 | 178.69 |
+| dot | Hard | Fitted | 5.12788 | 168.66 | 13.22% | 0.21268 | 0.94441 | 161.36 |
+| dot | Hard | 0.88 | 5.15672 | 173.59 | 13.22% | 0.21268 | 0.94651 | 164.72 |
+| dot | Transition | 1 | 5.20976 | 183.05 | 13.28% | 0.21367 | 0.95320 | 173.31 |
+| dot | Transition | Fitted | 5.10684 | 165.15 | 13.28% | 0.21367 | 0.94444 | 159.96 |
+| dot | Unigram | 1 | 5.20195 | 181.63 | 13.33% | 0.21352 | 0.94972 | 172.33 |
+| dot | Unigram | Fitted | 5.15601 | 173.47 | 13.33% | 0.21352 | 0.94491 | 166.43 |
+| dot | Uniform | 1 | 5.20832 | 182.79 | 13.28% | 0.21298 | 0.95055 | 171.06 |
+| dot | Uniform | Fitted | 5.18489 | 178.55 | 13.28% | 0.21298 | 0.94563 | 168.41 |
+| radial | Hard | 1 | 5.26639 | 193.71 | 13.23% | 0.21266 | 0.95735 | 178.80 |
+| radial | Hard | Fitted | 5.13065 | 169.13 | 13.23% | 0.21266 | 0.94454 | 161.56 |
+| radial | Hard | 0.88 | 5.15959 | 174.09 | 13.23% | 0.21266 | 0.94670 | 164.89 |
+| radial | Transition | 1 | 5.21018 | 183.13 | 13.30% | 0.21376 | 0.95323 | 173.18 |
+| radial | Transition | Fitted | 5.10764 | 165.28 | 13.30% | 0.21376 | 0.94443 | 159.95 |
+| radial | Unigram | 1 | 5.20118 | 181.49 | 13.36% | 0.21386 | 0.94969 | 172.03 |
+| radial | Unigram | Fitted | 5.15527 | 173.34 | 13.36% | 0.21386 | 0.94485 | 166.19 |
+| radial | Uniform | 1 | 5.21232 | 183.52 | 13.25% | 0.21276 | 0.95066 | 171.44 |
+| radial | Uniform | Fitted | 5.18886 | 179.26 | 13.25% | 0.21276 | 0.94573 | 168.81 |
+
+**The result depends on which models get calibrated.** Multiplying only the hard-label model’s logits by 0.88 beat uncalibrated transition training by 53.04 millinats per target for dot and 50.59 for radial. With a separately fitted multiplier for each model, transition training beat hard labels by **21.04 [16.83, 25.25]** for dot and **23.01 [19.06, 27.04]** for radial. It also beat calibrated unigram by 49.17 and 47.62 and calibrated uniform by 78.05 and 81.21. Both rules cleared the practical threshold without counts.
+
+Before fitting, the transition advantage over hard labels was 53.79 and 56.20. Calibration reduced it by 32.75 [28.84, 36.67] and 33.20 [29.29, 37.08]. With the inference count table, the fitted advantages fell to 8.704 [5.31, 12.20] and 10.020 [6.84, 13.29]. Only the radial point estimate just cleared the ten-millinat cutoff there. Both beat both simpler smoothing controls with counts.
+
+None of four direct attention comparisons established a larger training response for radial. Without counts, the fitted radial minus dot gain was 1.97 [−0.27, 4.28] millinats. The earlier interaction on 194 different papers did not replicate in this sample. This result supports a benefit of the training procedure under both rules. It leaves superiority of either attention rule unresolved.
+
+The mean fitted multipliers for dot and radial respectively were 0.796 and 0.796 for hard labels, 0.821 and 0.821 for transition, 0.881 and 0.881 for unigram and 0.921 and 0.921 for uniform. No fit reached a boundary. All unblended top choices, ties and target ranks were unchanged by scaling. The highest unblended top-1 accuracy was from unigram training. Transition training achieved the lowest fitted log loss.
+
+[Full report and 31 Lean results](learning-geometry/temperature/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#temperature)
+
 ### Does conditional smoothing transfer across journals?
 
 On 194 new Europe PMC papers from 38 journals, both unigram and transition-based soft training improved next-token log loss over hard labels. **The extra benefit of using the preceding token during training remained uncertain.** We used 16 paired starts per rule, 512 updates, 150 targets per paper and 29,100 predictions per start. The table at inference mixes in 1/8 transition probabilities among IDs absent from the prefix. NLL and perplexity are lower when predictions improve. Top-1 is accuracy.
