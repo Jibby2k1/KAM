@@ -5,6 +5,14 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does optimizer history matter after matching the weights?
+
+Both decoder copies made identical predictions one step after the intervention. Three further steps later the full first-moment transplant saved **2.974 millinats per target** [2.014, 3.991] within the correct group over copying weights alone. The second feed-forward block by itself helped within-group prediction but gave up that gain on the new-versus-seen decision. These are local interventions on 32 opened development abstracts (4,800 targets), 16 paired starts and two attention rules under two target policies.
+
+Both copies preferred the same helper shift on average at lag 64. In books, lower-frequency competitors accounted for the net reciprocal rank loss. The fitted frequency correction passed 4 of 16 calibrated tests across books and development abstracts, below the requirement for fresh evaluation.
+
+[Study and controls](learning-geometry/delayed-update/README.md) · [Interactive comparison](https://www.raulv.dev/KAM/results.html#delayed-update) · [Formal derivation](learning-geometry/delayed-update/math/README.md)
+
 ### What survives one corrected training update?
 
 On 32 opened development abstracts, after four more training steps AdamW’s gradient average contributed **+2.119 millinats per target** within the correct group. Weights contributed −1.479 and the squared-gradient average −0.125. This eight-state follow-up used the same 16 starts, two queries and two target policies. At 64 further steps the own-helper advantage was +0.228 [0.076, 0.401], with the raw decoder unresolved at +0.089 [−0.057, 0.247]. A proposed gradient projection lost to both length-matched controls.

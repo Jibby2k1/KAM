@@ -165,6 +165,36 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="delayed-update">
+      <h2>Same weights today. Same model tomorrow?</h2>
+      <p>Copy every weight from one decoder into another. They give the same answer to every input. Now give them the same batch and train once more. If their optimizers remember different gradients, the copies can move apart.</p>
+      <p>Try a single weight. At the moment of copying, let the difference between the two running gradient averages be 0.9. Each future gradient is zero. With memory set to 90%, the next gap in the averages is 0.9 × 0.9 = 0.81. Subtracting that update from the weight puts the first copy 0.81 below the other.</p>
+      <label for="du-beta">Fraction of gradient history retained <output id="du-b"></output></label>
+      <input style="width:100%" id="du-beta" type="range" min="0" max="99" value="90">
+      <label for="du-decay">Fraction of each weight removed per step <output id="du-d"></output></label>
+      <input style="width:100%" id="du-decay" type="range" min="0" max="30" value="0">
+      <svg style="display:block;width:100%;max-width:880px" viewBox="0 0 690 340" role="img" aria-label="Analytic example over forty steps. The gradient average starts with a gap while the matched weights begin together.">
+        <g font-size="15" fill="currentColor">
+          <text x="82" y="24" fill="#b45313">Gradient average gap</text><text x="380" y="24" fill="#138078">Weight gap</text>
+          <text x="55" y="55">1</text><text x="55" y="79">0</text><text x="14" y="270" id="du-bottom"></text>
+          <text x="80" y="297">Copy</text><text x="343" y="297">20</text><text x="615" y="297">40</text><text x="266" y="326">Further training steps</text>
+        </g>
+        <path d="M80 49H625 M80 265H625" stroke="currentColor" opacity=".15"/>
+        <path d="M80 73H625" stroke="currentColor" opacity=".65"/>
+        <path id="du-m" fill="none" stroke="#b45313" stroke-width="3" stroke-dasharray="6 3"/>
+        <path id="du-w" fill="none" stroke="#138078" stroke-width="3"/>
+      </svg>
+      <p id="du-result" aria-live="polite"></p>
+      <p>This illustration uses a fixed effective step of one. The negative weight axis rescales with the controls. In real training, unequal weights can change the next gradients and AdamW adapts the effective step. The experiment below measured how the predictions actually changed.</p>
+      <label for="du-measure">Observed saving</label>
+      <select id="du-measure"><option value="within">Within group</option><option value="raw">Raw decoder</option><option value="binary">New versus seen</option><option value="own">With helper</option></select>
+      <label for="du-lag">Updates after transplant</label>
+      <select id="du-lag"><option>0</option><option>1</option><option>2</option><option selected>4</option><option>8</option></select>
+      <p id="du-observed" aria-live="polite"></p>
+      <p>The control receives the same weights after one update. Try step one, then step four. These are averages on 32 development abstracts. A positive value means the edit reduced loss relative to leaving the optimizer untouched.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/delayed-update">Read the controlled experiment and formal derivation</a></p>
+      <script defer src="delayed-update.js"></script>
+    </section>
     <section id="optimizer-memory">
       <h2>What does the optimizer remember from one update?</h2>
       <p>Here the intervention lasts one batch. Imagine two students reading the same pages. On just one page, only one student receives a hint. Both see the same material afterward. What remains of the hint?</p>

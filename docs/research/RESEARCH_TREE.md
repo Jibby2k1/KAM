@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Delayed effects** · [What remains after copying the weights?](learning-geometry/delayed-update/README.md) · [Change the optimizer memory and decay](https://www.raulv.dev/KAM/results.html#delayed-update). Three controls separate the effects of stored gradients, helper calibration and token frequency.
+
 **Optimizer memory** · [One step](learning-geometry/one-step/README.md) → [What survives 64 further steps?](learning-geometry/optimizer-memory/README.md) · [Swap the two states](https://www.raulv.dev/KAM/results.html#optimizer-memory). The initial effect can reverse in the weights while persisting in the optimizer.
 
 **Learning branch** · [One shift, nine weights](learning-geometry/scalar-feedback/README.md) → [Where the change enters the decoder](learning-geometry/one-step/README.md) → [Try the measured interventions](https://www.raulv.dev/KAM/results.html#one-step). The second feed-forward block recovered 48% of the conditional gain when restored alone at update 512. This is a local effect shared by both attention rules.

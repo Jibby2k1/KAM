@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [AdamW memory](learning-geometry/delayed-update/math/Delay.lean) · [audit](learning-geometry/delayed-update/math/Delay.log) | 18 | Matched weights can diverge on the next shared gradient. Persistent and vanishing gaps under specified dynamics, plus a feedback reversal example. |
 | [Projection and transfer](learning-geometry/optimizer-memory/math/Project.lean) · [audit](learning-geometry/optimizer-memory/math/Project.log) | 20 | A projected update protects the training loss to first order. Universal first-order transfer requires collinear gradients for nonzero training gradient. Includes a sharp bound and a counterexample for total loss. |
 | [AdamW reversal](learning-geometry/one-step/math/Step.lean) · [audit](learning-geometry/one-step/math/Step.log) | 11 | Aligned gradients can worsen conditional loss under AdamW. Block restoration and removal can have opposite signs even under convex loss. Exact examples and identities for one update. |
 | [Key gradient reassignment](learning-geometry/radial-replication/recipient/Recipient.lean) · [audit](learning-geometry/radial-replication/recipient/Recipient.audit) | 4 | Magnitude transfer for nonzero lengths, energy preservation and alignment loss under permutation of signed local pushes. |
