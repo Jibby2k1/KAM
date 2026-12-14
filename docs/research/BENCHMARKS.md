@@ -1,9 +1,17 @@
 # KAM benchmark scorecard
 
-Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Which part of the decoder learned from the novelty shift?
+
+On 32 opened development abstracts (4,800 targets), branching one AdamW update at step 512 saved **0.660 millinats per target within the correct group** [0.456, 0.869]. Restoring the second feed-forward block alone recovered 48% of that gain. Overall loss improved by **0.479** [0.236, 0.716] with the helper present. The raw effect was **0.155** [−0.112, 0.418]. Positive means lower loss. Each family uses four simultaneous paired 95% intervals over starts and documents. These are local effects averaged over both attention rules and both target policies.
+
+With matched group odds on three opened sources (38,400 targets each), the history helper beat constant features on the new-piece contribution in all four settings per source. On books it still lost 5.768 millinats on new pieces per original target against detached training. The history helper did not clear the comparison with position alone. No radial superiority or new publisher claim follows.
+
+[Block interventions and source results](learning-geometry/one-step/README.md) · [Interactive comparisons](https://www.raulv.dev/KAM/results.html#one-step) · [Formal counterexamples](learning-geometry/one-step/math/README.md)
 
 ### Can one independently trained weight reproduce nine?
 

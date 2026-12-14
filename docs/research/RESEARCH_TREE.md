@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Learning branch** · [One shift, nine weights](learning-geometry/scalar-feedback/README.md) → [Where the change enters the decoder](learning-geometry/one-step/README.md) → [Try the measured interventions](https://www.raulv.dev/KAM/results.html#one-step). The second feed-forward block recovered 48% of the conditional gain when restored alone at update 512. This is a local effect shared by both attention rules.
+
 ![Four linked research questions with the controlled ranking bound, two-candidate swap information, paired Fisher comparison and trust under changing facts](../demo/research-tree.png)
 
 The basketball ranges span two readers and two column orders. The learning row gives a paired 95% interval. The scales differ between rows. [Dataset scorecard](BENCHMARKS.md) · [First-principles course](https://www.raulv.dev/KAM/) · [Proof catalog](FORMAL_VERIFICATION.md)

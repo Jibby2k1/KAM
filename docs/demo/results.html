@@ -165,6 +165,35 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="one-step">
+      <h2>Where does the helper change what the model learns?</h2>
+      <p>Imagine the next word piece is “ing”. First ask whether it has appeared in the prefix. Then ask which piece it is among the candidates in that group. The probability of “ing” is the product of those two probabilities. Taking negative logs turns that product into a sum. An improvement on one question can cover up a loss on the other.</p>
+      <p>The helper shifts <em>every</em> new candidate by the same amount. If two new pieces have odds of 3 to 1, doubling both weights leaves them at 3 to 1. Yet training with this shift changes the decoder’s next update. Can that change help distinguish the two pieces?</p>
+      <p>We made two copies just before a training step. One learned with the shift. The other learned from the original predictions. The helper itself received the same update in both. We then moved selected parts of the first decoder’s update into the second and measured what changed on 32 separate abstracts.</p>
+      <label for="os-step">Training update</label>
+      <select id="os-step"><option>128</option><option>256</option><option>384</option><option selected>512</option></select>
+      <label for="os-edit">Update to restore</label>
+      <select id="os-edit">
+        <option value="full">Entire decoder</option><option value="ff2">Second feed-forward block</option>
+        <option value="other">Everything except that block</option><option value="shuffle">Shuffled second block</option>
+        <option value="ff1">First feed-forward block</option><option value="attention2">Second attention block</option>
+        <option value="projection">Output projection</option><option value="negative">Reverse the change</option><option value="double">Double the change</option>
+      </select>
+      <label><input type="checkbox" id="os-helper" checked> Use the same helper at prediction time</label>
+      <svg viewBox="0 0 660 205" style="max-width:850px;width:100%;display:block" role="img" aria-label="Savings in loss for each question and their sum. Values are listed below.">
+        <g fill="currentColor" font-size="16">
+          <text x="4" y="47">New or seen?</text><text x="4" y="97">Which piece?</text><text x="4" y="147">Overall</text>
+          <text x="154" y="191">Worse</text><text x="390" y="191" text-anchor="middle">0</text><text x="626" y="191" text-anchor="end">Better</text>
+        </g>
+        <path d="M390 18V165" stroke="currentColor"/>
+        <g id="os-bars"></g>
+      </svg>
+      <p id="os-summary" aria-live="polite"></p>
+      <p>Bars rescale together for each selection. These are measured averages over 16 paired starts, two attention rules and two training targets. At update 512 the second feed-forward block alone restored about 48% of the gain on the second question. Shuffling the same change within each tensor restored essentially none. Other layers also helped.</p>
+      <p>This isolates one update on previously studied examples. It cannot tell us how a full run without that block would learn, or which attention rule generalizes better.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/one-step">See the measurements, uncertainty and a proof that alignment can mislead</a></p>
+      <script defer src="one-step.js"></script>
+    </section>
     <section id="scalar-feedback">
       <h2>Can one weight learn like nine?</h2>
       <p>Suppose a reader has to decide whether the next word piece will be new. A helper can shift that forecast up or down. Nine weights multiplying fixed numbers still make just one shift. But when Adam changes all nine at once, their contributions add up.</p>
