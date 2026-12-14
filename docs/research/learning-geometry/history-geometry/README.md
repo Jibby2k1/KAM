@@ -1,5 +1,7 @@
 # How much of repetition can the decoder learn?
 
+[Independent replication on 114 additional Reuters stories](wire.md)
+
 [Try the geometric example](https://www.raulv.dev/KAM/results.html#history-geometry) · [Derivation and 17 Lean theorems](proof.md) · [Earlier group calibration study](../group-odds/README.md)
 
 ## One prediction, two questions

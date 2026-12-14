@@ -5,6 +5,21 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does training on repetition help on additional news stories?
+
+On 114 additional Reuters stories (17,100 targets), we removed the nine-parameter training head and fitted the same scalar odds adjustment separately for each model on 128 calibration abstracts. Each row averages losses over 16 paired starts before exponentiating. H uses hard labels and S uses transition smoothing.
+
+| Attention | Labels | Original PPL | Position PPL | History PPL | History top-1 |
+|---|---|---:|---:|---:|---:|
+| Dot | H | 29.577 | 29.379 | 29.101 | 31.17% |
+| Radial | H | 29.307 | 29.114 | 28.836 | 31.43% |
+| Dot | S | 30.070 | 29.827 | 29.542 | 31.16% |
+| Radial | S | 29.790 | 29.541 | 29.259 | 31.44% |
+
+History training beat the original and position controls with both prespecified readouts. The scalar adjustment beat the richer readout on every backbone here. The evidence covers additional stories from one service. Both attention rules benefited.
+
+[Replication and limitations](learning-geometry/history-geometry/wire.md) · [All 44 comparisons](learning-geometry/history-geometry/wire-tests.csv) · [Full metrics](learning-geometry/history-geometry/wire-scores.csv)
+
 ### Can a model learn to predict repetition during pretraining?
 
 On 128 **previously examined** development abstracts (19,200 targets, 16 paired starts, 512 updates), a nine-parameter history head improved the original outputs but lost to post-training calibration. Removing the head and applying the same calibration procedure separately to each backbone left a smaller gain in all four comparisons.
