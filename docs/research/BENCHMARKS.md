@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a common confidence scale preserve the history advantage?
+
+Across 256 previously examined book windows (38,400 targets, 16 paired starts), history training improved raw perplexity from **726.57 to 717.81**. With equal group probabilities it saved 21.95 millinats per target at unit scale and 8.78 [7.03, 10.55] at a common scale fitted on abstracts. Fitting the scales separately shifted that gap by 10.16 [9.56, 10.76] against history. With both group odds and temperature fitted separately, perplexity was 498.99 versus 499.59, an unresolved comparison. These settings pool dot and radial decoders. [Derivation, controls and uncertainty](learning-geometry/shared-scale/README.md) · [Move the scale](https://www.raulv.dev/KAM/results.html#shared-scale)
+
 ### Does the effect survive a change in batch order?
 
 On 64 previously unscored Europe PMC abstracts (9,600 targets, 23 recurring journals), the first-moment transplant beat the weight copy within the correct group after four steps in **6/6 settings**. By step eight the comparison had reversed in **4/6**. Both boundary orders showed reversals whether or not the training stream changed. The two mid-epoch comparisons at step eight were unresolved. All settings use the same documents and starts. Neither an overall perplexity advantage nor a difference between attention rules follows.
