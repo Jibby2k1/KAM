@@ -5,6 +5,28 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a smaller correction recover the loss?
+
+We replayed the conditional readout on 256 previously examined windows × 150 positions per source, with 16 starts per model. The slope is the instantaneous saving at zero strength. Both columns use millinats per target, with positive values favoring the correction.
+
+| Source | Dot slope | Dot full saving | Radial slope | Radial full saving |
+|---|---:|---:|---:|---:|
+| Reuters | 9.97 | 2.91 | 9.52 | 2.51 |
+| BillSum | 8.95 | 2.40 | 8.89 | 2.33 |
+| Books | −30.22 | −41.17 | −30.82 | −41.89 |
+| Abstracts | −10.66 | −20.13 | −11.58 | −21.06 |
+
+Every positive common strength worsens average loss on each of the last two panels for both frozen models at the final pass. [Derivation, mechanism and checked theorem](learning-geometry/conditional-direction/README.md) · [Training curves](https://www.raulv.dev/KAM/results.html#direction)
+
+#### Independent document check for the reweighted dot readout
+
+| Source | Targets per start | Base → W perplexity | Base → W accuracy | Saving in millinats with adjusted interval |
+|---|---:|---:|---:|---:|
+| Reuters | 38,400 | 27.802 → 27.781 | 31.77% → 31.74% | +0.772 [−0.131, 1.655] |
+| BillSum federal | 28,050 | 25.606 → 25.586 | 38.73% → 38.69% | +0.758 [−0.331, 1.805] |
+
+The gain failed the two-source replication rule. Each interval includes zero. [Screening, paired inference and caveats](learning-geometry/conditional-direction/README.md#separate-dot-validation-on-screened-works) · [Aggregate scores](learning-geometry/conditional-direction/confirmation.csv)
+
 ### Can training protect familiar tokens?
 
 Perplexity on previously inspected panels, 256 windows × 150 targets per source per fit, 16 starts. Each protected readout adds 35,808 parameters. O learns ordinary token loss, W upweights new targets and C learns their conditional distribution. Accuracy compares base to C. Lower perplexity is better.

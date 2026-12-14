@@ -165,6 +165,15 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="direction">
+      <h2>What if the model learns to move the wrong way?</h2>
+      <p>Suppose the model gives A a 75% chance and B a 25% chance. An extra layer wants to raise A’s score by one and leave B alone. On average the model expects a score increase of 0.75. If A and B are actually equally frequent, the correct token receives just 0.50 on average. That shortfall means even a tiny positive step hurts.</p>
+      <figure><img src="direction.png" loading="lazy" style="width:100%;height:auto" alt="On abstracts, the initial slope turns negative between the first and second training passes. On books it is negative throughout."><figcaption>Teal shows how loss savings start to change as we turn on the extra layer. Orange shows the full effect. The gap is the KL divergence, a cost for moving probability away from the original prediction.</figcaption></figure>
+      <p>On abstracts the first pass produced a useful direction and went too far. After the second pass every positive strength hurt on average. On books the direction was already wrong at the first measurement. This conclusion holds for these fixed predictions. A model that chooses different updates for different passages poses a separate question.</p>
+      <p>We also swapped updates between passages at matching positions. On news and bills, using the right passage helped. On books and abstracts, borrowing the other passage’s update did less damage. The average vocabulary preference alone explained little of this reversal.</p>
+      <p>A separate test of a simpler reweighted dot readout on 256 new articles and 187 new bills showed small perplexity gains. Both uncertainty intervals included zero, and top-1 accuracy slipped slightly.</p>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/conditional-direction">See the mechanism tests and the Lean proof</a>
+    </section>
     <section id="conditional-training">
       <h2>Can a model learn one distinction without disturbing another?</h2>
       <p>Imagine that familiar tokens have half the probability. Two tokens missing from the passage, A and B, split the other half 3 to 1. We want to favor A over B while leaving every familiar token alone.</p>
