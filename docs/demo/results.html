@@ -165,6 +165,29 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="output-geometry">
+      <h2>What can the existing output layer already express?</h2>
+      <p>Suppose a layer can raise A’s score and lower B’s by the same amount. It cannot move C relative to both of them together. The example below separates an extra prediction into a part the layer can reproduce and a perpendicular part.</p>
+      <svg viewBox="0 0 500 210" role="img" aria-label="A centered score edit split into an available horizontal component and a perpendicular vertical remainder" style="width:100%;max-width:640px;display:block">
+        <path d="M45 181 H460 M60 190 V14" stroke="currentColor" opacity=".38" fill="none"/>
+        <path d="M60 181 H151" stroke="#179e90" stroke-width="5"/>
+        <path id="ge-rem" d="M151 181 V102" stroke="#e28746" stroke-width="5" stroke-dasharray="7 4"/>
+        <path id="ge-sum" d="M60 181 L151 102" stroke="currentColor" stroke-width="2.4"/>
+        <circle id="ge-dot" cx="151" cy="102" r="5" fill="currentColor"/>
+        <g fill="currentColor" font-size="13"><text x="65" y="202">Available direction</text><text x="247" y="100">Perpendicular remainder</text><text id="ge-caption" x="246" y="125">57.1% reproducible</text></g>
+      </svg>
+      <label for="ge-factor">Remainder multiplier <output id="ge-number">1.0</output></label>
+      <input id="ge-factor" style="width:100%" type="range" min="0" max="2" step=".05" value="1">
+      <p>Centered score change for A, B and C <output id="ge-values">(3, −1, −2)</output></p>
+      <p>The green direction adds (2, −2, 0). The orange direction adds a multiple of (1, 1, −2). If only A and B are eligible, the orange part changes both by the same amount. Their score gap stays at four even as the fraction the layer can reproduce changes.</p>
+      <script defer src="geometry-edit.js"></script>
+      <figure><img src="output-geometry.png" loading="lazy" style="width:100%" alt="On previously examined abstracts, the full extra prediction hurt both models at pass four. The perpendicular part alone improved both."><figcaption>Development data from 256 abstracts. A large projected fraction tells us where the change points. We still have to measure whether it helps prediction.</figcaption></figure>
+      <h3>What happened on new papers?</h3>
+      <p>We fixed the rule and scored 119 additional papers from six familiar journals. Keeping only the perpendicular part cut perplexity from 180.15 to 178.49 for dot attention and from 180.63 to 178.96 for radial attention. Lower is better. Both improved in all 16 starts, by almost the same amount.</p>
+      <p>This is useful for both models. We have no evidence here of an extra benefit specific to radial attention. The result also depends on the source. On the original news and bill samples the full edit worked better.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/output-geometry">Work through the projection, proofs and paired results</a></p>
+    </section>
+
     <section id="timing-check">
       <h2>Did the training fix last?</h2>
       <p>After two passes, an extra prediction layer helped on scientific abstracts when it learned from a frozen checkpoint. After four passes, the original model did better without the extra layer. The choice of comparison matters. A change can improve an unsuccessful correction and still leave us behind the model we started with.</p>

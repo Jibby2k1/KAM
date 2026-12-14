@@ -5,6 +5,25 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can an extra readout improve prediction on new abstracts?
+
+Keeping only the change perpendicular to the existing output layer reduced perplexity by about 0.92% for each attention rule. The full change hurt both. We froze this rule after inspecting 256 earlier abstracts. The confirmation set contains 119 other papers from six familiar journals, 150 next-token targets each, 17,850 total. All rows use 16 starts at pass four. NLL is in nats per target. Perplexity is exp(mean NLL). Top-1 and MRR measure rank, and lower multiclass Brier is better.
+
+| Attention | Readout | NLL | Perplexity | Top-1 | MRR | Brier |
+|---|---|---:|---:|---:|---:|---:|
+| dot | base | 5.19380 | 180.15 | 13.64% | 0.21938 | 0.95144 |
+| dot | full | 5.21179 | 183.42 | 13.68% | 0.21973 | 0.95311 |
+| dot | perpendicular | 5.18451 | 178.49 | 13.72% | 0.22005 | 0.94953 |
+| dot | control | 5.20195 | 181.63 | 13.67% | 0.21966 | 0.95215 |
+| radial | base | 5.19646 | 180.63 | 13.72% | 0.21991 | 0.95138 |
+| radial | full | 5.21542 | 184.09 | 13.72% | 0.22004 | 0.95307 |
+| radial | perpendicular | 5.18718 | 178.96 | 13.79% | 0.22052 | 0.94947 |
+| radial | control | 5.20501 | 182.18 | 13.74% | 0.22015 | 0.95208 |
+
+The control permutes token rows within frequency bands and matches the remaining edit’s length. Both perpendicular edits beat base, full and control in every start. Loss savings versus base were 9.29 [7.11, 11.46] and 9.28 [7.06, 11.50] millinats per target for dot and radial. Radial gained −0.009 [−0.502, 0.519] more than dot, an unresolved difference. Intervals use paired start and paper resampling with a seven-comparison adjustment. Journal resampling preserved the decisions. Most papers share an author key with the prior frame.
+
+[Worked example and proof](learning-geometry/output-geometry/README.md) · [Interactive geometry](https://www.raulv.dev/KAM/results.html#output-geometry)
+
 ### Does delayed fitting still help at pass four?
 
 Perplexity on previously examined scientific abstracts, 16 starts and 38,400 targets per start. Lower is better. Each extra readout receives 512 updates. Delayed training requires replay.
