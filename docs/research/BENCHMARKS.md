@@ -5,6 +5,27 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can one independently trained weight reproduce nine?
+
+On 128 opened development abstracts (19,200 targets, 16 paired starts), both the projected scalar and a simpler fixed multiplier matched the nine-weight constant helper within ±1 millinat per target. Both saved 3.66–6.36 millinats over the calibrated baseline. Neither passed the raw improvement rule. Using the correct list of seen tokens beat both a shuffled list and a frequency-based substitute in all four calibrated settings. These gains apply to the training recipe across dot and radial attention.
+
+The fresh [Rust Project blogs](https://github.com/rust-lang/blog.rust-lang.org/tree/b852e3312d34ac1f417722b35783e4133fb57f2e) test used 128 articles (19,200 targets, 89 primary clusters). B is the original decoder, P uses position, C uses nine constant features, D is their scalar reduction and R uses example-specific history. All helpers were removed. H uses hard labels and S uses transition smoothing. Each model was recalibrated on the same separate abstracts. I is a constant odds adjustment and DR uses decoder odds and history.
+
+| Query | Labels | Readout | B PPL | P PPL | C PPL | D PPL | R PPL | D top-1 | D MRR | D Brier |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dot | H | DR | 213.429 | 212.422 | 212.145 | 212.145 | 211.981 | 11.55% | 0.1934 | 0.9525 |
+| radial | H | DR | 212.760 | 211.824 | 211.446 | 211.446 | 211.249 | 11.68% | 0.1944 | 0.9522 |
+| dot | S | DR | 211.053 | 209.812 | 209.540 | 209.540 | 209.333 | 11.60% | 0.1940 | 0.9523 |
+| radial | S | DR | 210.043 | 208.744 | 208.307 | 208.308 | 208.101 | 11.72% | 0.1951 | 0.9519 |
+| dot | H | I | 219.909 | 218.793 | 218.435 | 218.435 | 218.301 | 11.19% | 0.1897 | 0.9558 |
+| radial | H | I | 219.184 | 218.142 | 217.696 | 217.696 | 217.524 | 11.29% | 0.1906 | 0.9554 |
+| dot | S | I | 217.343 | 215.989 | 215.636 | 215.636 | 215.454 | 11.21% | 0.1903 | 0.9555 |
+| radial | S | I | 216.264 | 214.855 | 214.346 | 214.346 | 214.168 | 11.34% | 0.1914 | 0.9551 |
+
+The projected scalar cut perplexity by 0.60–0.89% versus B. It matched C under both readouts, but failed the consistent win rule against P. R beat D by 0.62–0.99 millinats in all eight primary settings. Seven remained resolved under expanded byline grouping. The results concern a single publisher and do not establish superiority of either attention type.
+
+[Experiments and controls](learning-geometry/scalar-feedback/README.md) · [Publisher scores](learning-geometry/scalar-feedback/rust/scores.csv) · [Formal reduction](learning-geometry/scalar-feedback/proof.md) · [Interactive lesson](https://www.raulv.dev/KAM/results.html#scalar-feedback)
+
 ### Does the helper need each example’s actual history?
 
 On **previously examined development data**, 128 abstracts supplied 19,200 next-token predictions per model, with 16 paired starts. We removed all helpers after training. The table compares mean log loss in millinats per target. Positive savings favor training with the correct history. Ranges span dot and radial queries with hard and smoothed targets.

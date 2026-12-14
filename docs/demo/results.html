@@ -165,6 +165,30 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="scalar-feedback">
+      <h2>Can one weight learn like nine?</h2>
+      <p>Suppose a reader has to decide whether the next word piece will be new. A helper can shift that forecast up or down. Nine weights multiplying fixed numbers still make just one shift. But when Adam changes all nine at once, their contributions add up.</p>
+      <p>Try this small example. The target rate changes halfway through. Every reader and helper learns from its own errors. Move the slider to change how often the second half introduces new pieces.</p>
+      <label for="fb-rate">Second target rate <output id="fb-label"></output></label>
+      <input type="range" min="10" max="90" step="1" value="70" style="width:100%" id="fb-rate">
+      <label><input type="checkbox" id="fb-epsilon"> Enlarge Adam’s denominator constant from 0.00000001 to 0.1</label>
+      <svg viewBox="0 0 660 338" style="max-width:850px;width:100%;display:block" role="img" aria-label="Predicted probability of a new piece over 160 updates. The projected scalar tracks the nine-weight system.">
+        <g stroke="currentColor" stroke-opacity=".14"><path d="M60 32H630 M60 144H630 M60 256H630 M345 32V256"/></g>
+        <g font-size="15" fill="currentColor"><text x="12" y="37">100%</text><text x="19" y="149">50%</text><text x="26" y="260">0%</text><text x="56" y="278">0</text><text x="303" y="278">80 updates</text><text x="605" y="278">160</text></g>
+        <g fill="none" stroke-width="3"><path id="fb-target" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="4 6"/><path id="fb-single" stroke="#c26224"/><path id="fb-gain" stroke="#8e61c1" stroke-dasharray="7 4"/><path id="fb-wide" stroke="#138078"/><g id="fb-project" stroke="#138078" fill="white" stroke-width="2"/></g>
+        <g font-size="15" fill="currentColor">
+          <path d="M60 300h30" stroke="#138078" stroke-width="3"/><text x="100" y="305">Nine weights</text>
+          <circle cx="360" cy="300" r="5" stroke="#138078" fill="white" stroke-width="2"/><text x="380" y="305">Projected scalar</text>
+          <path d="M60 326h30" stroke="#c26224" stroke-width="3"/><text x="100" y="331">Ordinary scalar</text>
+          <path d="M345 326h30" stroke="#8e61c1" stroke-width="3" stroke-dasharray="7 4"/><text x="380" y="331">Scalar with fixed multiplier</text>
+        </g>
+      </svg>
+      <p id="fb-summary" aria-live="polite"></p>
+      <p>The dotted line is the target. This illustration uses a single binary forecast and the nine constants from our study. The reader also updates its own log odds. The projected scalar accounts for each coordinate’s denominator. The fixed multiplier ignores that detail. The curves demonstrate the update rule, without claiming the same accuracy on new text.</p>
+      <p>On 128 articles from the Rust Project blogs, the projected scalar matched the nine constant weights and cut perplexity by about 0.6–0.9% against the original decoder. A different helper that followed the individual text’s history did slightly better still. Both attention rules showed this pattern.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/scalar-feedback/README.md">See the proof and independent training experiments</a></p>
+      <script defer src="scalar-feedback.js"></script>
+    </section>
     <section id="history-learning">
       <h2>Can two different gradients teach the same first lesson?</h2>
       <p>We gave one model the history of its own text and another the history of a different text at the same position. At the start, their helper gradients differed by about 28%. Adam made their first steps almost identical. How?</p>
