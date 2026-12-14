@@ -5,6 +5,17 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does delayed fitting still help at pass four?
+
+Perplexity on previously examined scientific abstracts, 16 starts and 38,400 targets per start. Lower is better. Each extra readout receives 512 updates. Delayed training requires replay.
+
+| Model | Base | Online | Delay final pass | Delay every pass |
+|---|---:|---:|---:|---:|
+| Dot | 175.70 | 179.27 | 179.01 | 179.57 |
+| Radial | 175.73 | 179.48 | 179.22 | 179.82 |
+
+Delaying the final pass beat online fitting but raised loss against the base by 18.67 [15.84, 21.54] millinats per target for dot and 19.65 [16.75, 22.63] for radial. Neither delay schedule passed. [Training controls and full metrics](learning-geometry/timing-check/README.md) · [Visual comparison](https://www.raulv.dev/KAM/results.html#timing-check)
+
 ### Does confidence explain the reversal on abstracts?
 
 Initial saving in millinats per target for a fixed second-pass edit. Each column identifies the source of the sorted probabilities and the ranking of token IDs. Higher is better. These are diagnostics on 256 previously examined abstracts with 150 targets per start per document.
