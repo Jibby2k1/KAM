@@ -2,6 +2,8 @@
 
 The Lean results describe the exact mathematical specifications used to reason about KAM. Each result records its assumptions so that empirical claims can be checked against the correct reference. [Worked examples](LEAN_READER_GUIDE.md)
 
+[Exchanging predictions at a fixed position](learning-geometry/novelty-turn/README.md) · Three checked identities connect binary log-loss swaps to within-position covariance. Their empirical sign depends on the learned scores.
+
 [Rank ceilings, confidence and the curvature of log loss](learning-geometry/shared-scale/README.md) · 16 checked statements. The sign of a gap between two models requires measurement.
 
 ## Information and learning

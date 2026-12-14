@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When did the history signal start helping?
+
+In a standalone binary test of next-token novelty, the joint helper went from costing 6.15 to saving 14.32 millinats per target on 128 abstract windows between updates 128 and 512. The same endpoints on 256 book windows went from costing 3.62 to saving 2.27. Fitting a multiplier on separate abstracts increased final savings to 31.79 on abstracts but cost 9.49 on books. All comparisons use position alone as the baseline. Detached training also changed sign. Both datasets were previously opened. [Learning curves, control results and exchange proof](learning-geometry/novelty-turn/README.md).
+
 ### Does a common confidence scale preserve the history advantage?
 
 Across 256 previously examined book windows (38,400 targets, 16 paired starts), history training improved raw perplexity from **726.57 to 717.81**. With equal group probabilities it saved 21.95 millinats per target at unit scale and 8.78 [7.03, 10.55] at a common scale fitted on abstracts. Fitting the scales separately shifted that gap by 10.16 [9.56, 10.76] against history. With both group odds and temperature fitted separately, perplexity was 498.99 versus 499.59, an unresolved comparison. These settings pool dot and radial decoders. [Derivation, controls and uncertainty](learning-geometry/shared-scale/README.md) · [Move the scale](https://www.raulv.dev/KAM/results.html#shared-scale)

@@ -165,6 +165,17 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="novelty-turn">
+      <h2>When does the model start recognizing repetition?</h2>
+      <p>Pause halfway through a sentence. Will the next token be one you have already seen? The farther you read, the more chances you have to see a repeat. We gave a simple predictor that advantage by telling it the position. Then we measured how much a learned helper added from the actual prefix.</p>
+      <figure><a href="novelty-turn.png"><img loading="lazy" src="novelty-turn.png" alt="The original helper moves from negative to positive savings on both panels. Scaling raises final abstract savings to 31.79 millinats but costs 9.49 on books."></a>
+      <figcaption>Each dot averages 16 starts, two attention rules and two training objectives. Positive values mean lower binary log loss. Both panels were previously examined.</figcaption></figure>
+      <p><strong>The signal and its strength travel differently.</strong> The original helper hurt at 128 updates and helped at 512 on both panels. Boosting its strength on separate abstracts made the book predictions worse. The detached control showed the same pattern.</p>
+      <details><summary>How can we tell whether the pairing matters?</summary>
+      <p>Take two prefixes of the same length. One is followed by a new token and the other by a repeat. Give the first a novelty score of 0.6 and the second 0.2, in log odds. Swap them. The probabilities still use the same two normalizing terms, so those cancel from the difference in loss. The swap costs 0.6 − 0.2 = 0.4 nats across the pair. Two identical labels would give zero change.</p>
+      <p>This test measures the helper in isolation. The training stream also changed between checkpoints, so the timing alone cannot tell us what triggered the reversal.</p></details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/novelty-turn">Inspect the controls, measured values and formal proof</a></p>
+    </section>
     <section id="shared-scale">
       <h2>Can confidence change which model wins?</h2>
       <p>Imagine a spelling test where two students write the same answers in the same order. One puts almost all the probability on the first guess. When that guess is wrong, the student has little probability left for the right word. Log loss measures that cost.</p>
