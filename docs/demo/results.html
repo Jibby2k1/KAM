@@ -165,6 +165,25 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="history-learning">
+      <h2>Can two different gradients teach the same first lesson?</h2>
+      <p>We gave one model the history of its own text and another the history of a different text at the same position. At the start, their helper gradients differed by about 28%. Adam made their first steps almost identical. How?</p>
+      <p>For a fresh weight at zero, Adam divides the gradient by its magnitude plus a tiny constant. Try moving the second gradient through zero. Each bar shows the direction and size of the change in the weight, in units of the learning rate.</p>
+      <label for="fs-grad">Second gradient <output id="fs-value"></output></label>
+      <input type="range" min="-30" max="30" value="20" id="fs-grad" style="width:100%">
+      <label><input id="fs-eps" type="checkbox"> Enlarge the constant from 0.00000001 to 0.1</label>
+      <svg viewBox="0 0 600 160" style="display:block;width:100%;max-width:780px" role="img" aria-label="First updates for a fixed positive gradient and a second adjustable gradient">
+        <g fill="currentColor" font-size="16"><text x="10" y="44">Fixed +0.30</text><text x="10" y="99">Adjustable</text><text x="150" y="142">−1</text><text x="355" y="142">0</text><text x="555" y="142">+1</text></g>
+        <rect id="fs-a" y="24" height="28" fill="#18847f" rx="4"/>
+        <rect id="fs-b" y="79" height="28" fill="#c96d33" rx="4"/>
+        <path d="M360 12V119" stroke="currentColor"/>
+      </svg>
+      <p id="fs-result" aria-live="polite"></p>
+      <script defer src="first-step.js"></script>
+      <p>All nine gradient signs agreed across every starting rotation we checked. Later the optimizer had a memory of past gradients and the learned weights diverged. After we removed the helpers and recalibrated both models, we could no longer establish an advantage for using the correct row on the 128 development abstracts.</p>
+      <figure><img src="helper-paths.png" alt="Nearly identical initial Adam updates followed by diverging first-occurrence and immediate-repeat coefficients" loading="lazy" style="max-width:100%;height:auto"><figcaption>Left, a calculation from the initial batches. Right, training measurements. Shading spans the 10th through 90th percentiles.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/history-learning/README.md">Follow the experiments and 22 formally checked results</a></p>
+    </section>
     <section id="wire-history">
       <h2>What survives when we remove the training head?</h2>
       <p>Imagine reading a story about a merger. As names recur, the chance of seeing a familiar token changes. We gave one model a small helper that tracks repetition, another a helper that knows only the position, and a third no helper. We removed the helpers after training and recalibrated all three the same way.</p>

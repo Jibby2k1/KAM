@@ -5,6 +5,21 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the helper need each example’s actual history?
+
+On **previously examined development data**, 128 abstracts supplied 19,200 next-token predictions per model, with 16 paired starts. We removed all helpers after training. The table compares mean log loss in millinats per target. Positive savings favor training with the correct history. Ranges span dot and radial queries with hard and smoothed targets.
+
+| Alternative training signal | Raw savings at 512 | After calibration | Calibrated wins meeting the rule |
+|---|---:|---:|---:|
+| History from another example | 1.23–1.31 | 0.09–0.14 | 0/4 |
+| Training-set mean at each position | 1.39–1.52 | 0.04–0.18 | 0/4 |
+
+The mean control itself saved 3.69–6.36 over baseline after calibration in all four settings. At 1,024 updates on repeated data, history training beat position training on calibrated loss in only one setting. Neither result establishes equivalence. The separate Reuters comparison below did not include these two controls.
+
+A nine-weight constant shift saved 3.66–6.36 millinats against the calibrated baseline. All four intervals for its difference from the position-dependent mean fit within the registered ±1 millinat margin. A one-weight intercept saved 2.52–4.01 against baseline but failed that equivalence test. Both still use the mask of new token IDs. On opened books, aligned training beat fixed means but still trailed baseline on three of four point estimates.
+
+[Experiments, geometry and interval tables](learning-geometry/history-learning/README.md) · [First-step derivation and initial Lean proofs](learning-geometry/history-learning/first-step.md) · [Interactive lesson](https://www.raulv.dev/KAM/results.html#history-learning)
+
 ### Does training on repetition help on additional news stories?
 
 On 114 additional Reuters stories (17,100 targets), we removed the nine-parameter training head and fitted the same scalar odds adjustment separately for each model on 128 calibration abstracts. Each row averages losses over 16 paired starts before exponentiating. H uses hard labels and S uses transition smoothing.
