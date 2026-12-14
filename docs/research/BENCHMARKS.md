@@ -5,6 +5,29 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a complementary readout transfer to other journals?
+
+The selection rule was frozen before scoring. Remove the part of the delayed readout’s score change that falls within the existing output layer’s centered column space. Preserve the probability of every token already in the prefix. Compare with the unmodified base, the full protected edit and a shuffled projection matched in edit length.
+
+We tested 294 new papers from 38 journals outside the prior journal panels. Each paper contributes one window of 150 next-token targets, 44,100 total. Metrics average over 16 paired starts at pass four. NLL is in nats per target. Perplexity is exp(mean NLL). Higher top-1 and reciprocal rank are better, lower multiclass Brier is better.
+
+| Attention | Readout | NLL | Perplexity | Top-1 | MRR | Brier |
+|---|---|---:|---:|---:|---:|---:|
+| dot | base | 5.20169 | 181.58 | 13.34% | 0.21600 | 0.95543 |
+| dot | full | 5.22207 | 185.32 | 13.34% | 0.21608 | 0.95725 |
+| dot | perpendicular | 5.19276 | 179.96 | 13.38% | 0.21635 | 0.95392 |
+| dot | control | 5.21077 | 183.24 | 13.35% | 0.21608 | 0.95621 |
+| radial | base | 5.20242 | 181.71 | 13.35% | 0.21605 | 0.95553 |
+| radial | full | 5.22358 | 185.60 | 13.32% | 0.21591 | 0.95733 |
+| radial | perpendicular | 5.19351 | 180.10 | 13.38% | 0.21637 | 0.95396 |
+| radial | control | 5.21182 | 183.43 | 13.33% | 0.21598 | 0.95629 |
+
+The perpendicular edit beat base, full and the matched control in every start for both rules. It saved 8.93 [7.46, 10.41] and 8.90 [7.45, 10.38] millinats per target versus the respective bases. Radial minus dot incremental gain was −0.023 [−0.449, 0.401]. The shared correction transferred. An attention-specific advantage remains unresolved. Top-1 accuracy changed by about 0.04 percentage points for each.
+
+Intervals use paired training starts and intact journals with a seven-test adjustment. The convenience sample is concentrated in March 2025. Context exchanges and factor tests were confined to earlier development papers.
+
+[Methods, scores and proofs](learning-geometry/context-credit/README.md) · [Interactive explanation](https://www.raulv.dev/KAM/results.html#context-credit)
+
 ### Can an extra readout improve prediction on new abstracts?
 
 Keeping only the change perpendicular to the existing output layer reduced perplexity by about 0.92% for each attention rule. The full change hurt both. We froze this rule after inspecting 256 earlier abstracts. The confirmation set contains 119 other papers from six familiar journals, 150 next-token targets each, 17,850 total. All rows use 16 starts at pass four. NLL is in nats per target. Perplexity is exp(mean NLL). Top-1 and MRR measure rank, and lower multiclass Brier is better.

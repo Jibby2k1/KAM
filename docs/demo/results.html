@@ -165,6 +165,27 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="context-credit">
+      <h2>Does the model use the right context?</h2>
+      <p>Imagine two papers offering opposite predictions for the next token. Flip a coin to choose a paper, or average their scores first. Both methods are symmetric. Why does averaging get a better log score?</p>
+      <label for="cc-p">First paper’s probability of token A <output id="cc-number">75%</output></label>
+      <input id="cc-p" type="range" min="50" max="99" value="75" step="1" style="width:100%">
+      <svg viewBox="0 0 480 134" role="img" aria-label="Two papers favor opposing tokens. Averaging logits gives equal probabilities." style="width:100%;max-width:640px;display:block">
+        <g font-size="13" fill="currentColor"><text x="0" y="24">First paper</text><text x="0" y="60">Second paper</text><text x="0" y="96">Mean scores</text></g>
+        <path d="M126 18H466 M126 54H466 M126 90H466" stroke="#c7692e" stroke-width="20"/>
+        <g stroke="#128476" stroke-width="20"><path id="cc-a" d="M126 18H381"/><path id="cc-b" d="M126 54H211"/><path d="M126 90H296"/></g>
+        <text x="126" y="126" fill="#128476" font-size="13">Token A</text><text x="416" y="126" fill="#c7692e" font-size="13">Token B</text>
+      </svg>
+      <p>For either target, choosing a random paper costs <output id="cc-loss">0.837</output> nats on average. Averaging the two sets of scores before softmax costs 0.693. The difference of <output id="cc-gap">0.144</output> nats comes entirely from disagreement. No one learned which paper to trust.</p>
+      <p>In real predictions, we keep the recipient’s base model and allowed tokens fixed. We can then ask how much the extra layer gains over both a random donor and the average of those donors’ scores.</p>
+      <script defer src="context-credit.js"></script>
+      <figure><img src="context-credit.png" style="width:100%" alt="Both models improve when projected after training and lose much of the benefit when borrowing predictions from other papers."><figcaption>On 256 development papers, the readout already helped before its last training pass. Keeping the model’s own score direction mattered more than keeping the size of the change.</figcaption></figure>
+      <p>Both models beat the average change from three other papers on 235 of 256 papers, after averaging training starts. Each won on about 52% of eligible token predictions across starts. A narrow majority of individual outcomes can coexist with a consistent gain over whole passages.</p>
+      <h3>Does the correction travel to new journals?</h3>
+      <p>On 294 papers from 38 new journals, perplexity fell from 181.58 to 179.96 for dot attention and from 181.71 to 180.10 for radial attention. Both improved in all 16 starts. The difference between their gains was too small to resolve. This test covers the prediction correction. We ran the swaps on the earlier papers only.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/context-credit">Open the worked example, proofs, trajectories and journal results</a></p>
+    </section>
+
     <section id="output-geometry">
       <h2>What can the existing output layer already express?</h2>
       <p>Suppose a layer can raise A’s score and lower B’s by the same amount. It cannot move C relative to both of them together. The example below separates an extra prediction into a part the layer can reproduce and a perpendicular part.</p>
