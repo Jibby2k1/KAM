@@ -5,6 +5,21 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How much history helps after adding a simple count baseline?
+
+These are development results on 256 previously examined abstracts, 38,400 next-token predictions per start, 16 paired starts. The base and protection rule always see the full prefix. We restrict only the extra rank-16 readout. Positive values are **millinats saved per target** relative to the unmodified base. The last column gives the gain from adding the readout to the count mixture.
+
+| Attention | Frozen, last ID and position | Retrained, last ID and position | Full readout | 1/8 bigram mixture | Both | Added over mixture |
+|---|---:|---:|---:|---:|---:|---:|
+| Dot | 4.33 | 5.12 | 8.64 | 72.44 | 78.69 | 6.25 [4.93, 7.57] |
+| Radial | 4.36 | 4.68 | 8.52 | 73.95 | 80.05 | 6.10 [4.79, 7.40] |
+
+The full readout beat its pointwise refit. A fixed probability mixture with training bigrams gave a larger improvement and required separate count storage. The combination beat both on abstracts. Adding the full readout to the mixture slightly hurt on news. The incremental estimates use paired starts and papers with ten comparisons in the combination study. We have no evidence here of a radial advantage or of count-mixture transfer on new journals.
+
+[History, controls and proofs](learning-geometry/history-path/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#history-path)
+
+Holding the weight at 1/8, the correct bigram rows beat unigram interpolation by 47.14 [41.01, 53.27] and 47.30 [41.18, 53.40] millinats. Uniform and row-shuffled controls also lost. [Smoothing controls](learning-geometry/history-path/backoff-tests.csv)
+
 ### Does a complementary readout transfer to other journals?
 
 The selection rule was frozen before scoring. Remove the part of the delayed readout’s score change that falls within the existing output layer’s centered column space. Preserve the probability of every token already in the prefix. Compare with the unmodified base, the full protected edit and a shuffled projection matched in edit length.
