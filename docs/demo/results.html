@@ -165,6 +165,16 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="kube-history">
+      <h2>Can a model learn from a hint we take away?</h2>
+      <p>We gave a small decoder a training hint about whether the next token would repeat something in the prefix. One version could learn through that hint. The other trained its predictor separately. We removed the hint and tested both on 100 new Kubernetes articles.</p>
+      <p><strong>Perplexity fell from 200.07 to 198.08.</strong> All 16 starts favored feedback on average. Top-choice accuracy rose from 11.89% to 12.02%. Dot and radial attention both benefited.</p>
+      <figure><img src="history-transfer.svg" style="width:100%;height:auto" loading="lazy" alt="Rescaling accounted for 15.68 percent of movement and recovered 27.10 of 27.91 millinats of raw conditional gain."><figcaption>We separated a change in confidence from changes that can reorder tokens. The shorter teal segment accounts for most of the raw gain.</figcaption></figure>
+      <details><summary>How can changing confidence improve prediction without changing the answer?</summary>
+      <p>Suppose two tokens have scores 2 and 0. The first gets 88% probability. Halve both scores and it still wins, now with 73%. When the second token is correct, its loss falls from 2.13 to 1.31 nats. Confidence changes the cost of a mistake.</p>
+      <p>Our diagnostic allowed a different scale for every prefix and token group, estimated using both models. The separate calibration test gave each model one scale per fit from abstracts. That stricter test still showed a benefit. It leaves open how much came from confidence varying by context.</p></details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/history-transfer">Explore the held test, geometric edits and proofs</a></p>
+    </section>
     <section id="step-bound">
       <h2>Would a smaller update travel better?</h2>
       <p>We chose an update on 128 abstracts, then applied it unchanged to other texts. The direct fit helped on the remaining abstracts and hurt on books. A more cautious rule improved the average on books, yet only 94 of 256 books improved.</p>

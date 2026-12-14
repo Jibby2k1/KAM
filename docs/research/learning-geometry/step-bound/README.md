@@ -42,3 +42,11 @@ The books reach zero at KL 0.000790 nats, versus 0.04784 on abstracts. The book 
 [Token metrics](metrics.csv) · [All comparisons](gates.csv) · [Zero crossings](radius.csv) · [Plot data](sensitivity.csv). For negative starting values the crossing measures a reversal toward zero.
 
 [Curvature proof](Bound.lean) · [Audit](Bound.log) · [Tilt proof](Radius.lean) · [Audit](Radius.log). Lean 4.23 and Mathlib. The tilt result assumes a positive normalized tilt satisfying the mean condition. The numerical root and empirical outcomes are checked separately.
+
+### Could a single unusual book explain this sensitivity?
+
+We checked two further definitions after seeing the KL result. The smallest total weight transfer that erases the book gain is 0.745%, allowing concentration on the worst case. Even if every book has to stay close to its original weight, relative changes of just **±5.38%** suffice. For abstracts the respective values are 7.56% and ±39.30%.
+
+To see the second result, let c be the median saving. Weight changes sum to zero, so shifting every saving by −c leaves the change in the average untouched. If every weight changes by at most a fraction d of its original value, the average can fall by at most d times the mean absolute distance from c. With our even, equally weighted samples the lower half can each gain that fraction of weight and the upper half lose it. This attains the bound. For books, 0.250 divided by 4.648 gives about 0.054. Linear programs independently matched both calculations.
+
+[All four cases](tv.csv) · [Finite lower bound](Mix.lean) · [Lean check](Mix.log). The proof covers the inequality for any center. The extremizing weights were checked numerically.

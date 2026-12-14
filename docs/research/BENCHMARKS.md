@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does training with prefix history transfer?
+
+On 15,000 targets from 100 new Kubernetes articles, history feedback reduced calibrated NLL from 5.29866 to 5.28869 and perplexity from 200.07 to 198.08. The paired saving was 9.97 [7.96, 11.98] millinats per token across 16 starts and 82 author or text components. Both dot and radial benefited. [Test, scores and interpretation](learning-geometry/history-transfer/README.md).
+
 ### Can calibration protect a useful update under source shift?
 
 A curvature bound saved 1.758 [0.276, 3.377] millinats per target on 128 abstracts and 0.250 [−0.847, 1.427] on 256 books against the original frequency helper. Both candidate rules failed the full comparison. Previously opened windows, 150 targets each, 16 training orders. [Metrics, controls and sensitivity](learning-geometry/step-bound/README.md).

@@ -2,6 +2,8 @@
 
 The Lean results describe the exact mathematical specifications used to reason about KAM. Each result records its assumptions so that empirical claims can be checked against the correct reference. [Worked examples](LEAN_READER_GUIDE.md)
 
+[Score geometry](learning-geometry/history-transfer/README.md) · Three local projection results and two finite KL identities. [Reweighting sensitivity](learning-geometry/step-bound/Mix.lean) bounds the change in an average under bounded relative weight changes.
+
 [Curvature and shift](learning-geometry/step-bound/README.md) · Seven results bound the loss of a finite logistic update. Three establish KL properties including optimality of a normalized zero-mean tilt under the stated assumptions.
 
 [Centering and binary log loss](learning-geometry/binary-step/README.md) · Seven checked identities and inequalities cover the coordinate change, common error term and exact cost of moving predicted probabilities.
