@@ -5,6 +5,14 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the effect survive a change in batch order?
+
+On 64 previously unscored Europe PMC abstracts (9,600 targets, 23 recurring journals), the first-moment transplant beat the weight copy within the correct group after four steps in **6/6 settings**. By step eight the comparison had reversed in **4/6**. Both boundary orders showed reversals whether or not the training stream changed. The two mid-epoch comparisons at step eight were unresolved. All settings use the same documents and starts. Neither an overall perplexity advantage nor a difference between attention rules follows.
+
+On the earlier training trajectories, the gradient response opposed inherited motion at an angle exceeding 120° in all 192 measured cases from lag four through lag eight. [Controls, geometric analysis and 29 formal statements](learning-geometry/gradient-feedback/README.md) · [Interactive explanation](https://www.raulv.dev/KAM/results.html#gradient-feedback)
+
+**Deleting a stored gradient hurt ordinary prediction.** On the same 64 abstracts, deleting the direct contribution after four updates increased raw loss by 0.828 and 0.528 millinats per target at steps eight and sixteen versus unchanged training. All eight adjusted intervals favored the controls across raw and calibrated scores, including a matched adaptive step length. [Exploratory results](learning-geometry/gradient-feedback/finite/tests.csv)
+
 ### Does optimizer history matter after matching the weights?
 
 Both decoder copies made identical predictions one step after the intervention. Three further steps later the full first-moment transplant saved **2.974 millinats per target** [2.014, 3.991] within the correct group over copying weights alone. The second feed-forward block by itself helped within-group prediction but gave up that gain on the new-versus-seen decision. These are local interventions on 32 opened development abstracts (4,800 targets), 16 paired starts and two attention rules under two target policies.

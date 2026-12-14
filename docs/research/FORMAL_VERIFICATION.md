@@ -6,6 +6,8 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Gradient feedback](learning-geometry/gradient-feedback/math/Transport.lean) · [audit](learning-geometry/gradient-feedback/math/Transport.log) | 17 | The AdamW displacement separates into inherited memory, subsequent gradient changes and adaptive scale changes under supplied trajectories, including decay, clipping and finite-step error. |
+| [Angle from lengths](learning-geometry/gradient-feedback/angle/Angle.lean) · [audit](learning-geometry/gradient-feedback/angle/Angle.log) | 12 | Bounds on the cosine from component lengths, including a sufficient condition for an angle exceeding 120 degrees. |
 | [AdamW memory](learning-geometry/delayed-update/math/Delay.lean) · [audit](learning-geometry/delayed-update/math/Delay.log) | 18 | Matched weights can diverge on the next shared gradient. Persistent and vanishing gaps under specified dynamics, plus a feedback reversal example. |
 | [Projection and transfer](learning-geometry/optimizer-memory/math/Project.lean) · [audit](learning-geometry/optimizer-memory/math/Project.log) | 20 | A projected update protects the training loss to first order. Universal first-order transfer requires collinear gradients for nonzero training gradient. Includes a sharp bound and a counterexample for total loss. |
 | [AdamW reversal](learning-geometry/one-step/math/Step.lean) · [audit](learning-geometry/one-step/math/Step.log) | 11 | Aligned gradients can worsen conditional loss under AdamW. Block restoration and removal can have opposite signs even under convex loss. Exact examples and identities for one update. |
