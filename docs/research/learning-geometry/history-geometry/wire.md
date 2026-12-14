@@ -15,7 +15,7 @@ For each of 16 paired starts, the original decoder (B), history model (R) and po
 
 Ranges are point estimates in millinats per target across dot and radial attention with hard labels and transition smoothing. All total-loss contrasts in the table favored R in 16 of 16 starts. I also beat DR on each backbone. This matters because the richer readout helped on journal abstracts in a different experiment.
 
-Under I, about 8.45–8.81 of the 9.49–9.62 millinats saved over P came from assigning mass between the new and familiar groups. The remaining 0.77–1.00 came from identifying the token within its group. This is a descriptive decomposition. The registered new-token contribution includes both terms, divided by all 17,100 targets. Of those targets, 11,194 were new within the prefix. The new-token contribution passed all comparisons, which alone cannot establish better ranking.
+Under I, about 8.45–8.81 of the 9.49–9.62 millinats saved over P came from assigning mass between the new and familiar groups. The remaining 0.78–1.15 came from identifying the token within its group. This is a descriptive decomposition. The registered new-token contribution includes both terms, divided by all 17,100 targets. Of those targets, 11,194 were new within the prefix. The new-token contribution passed all comparisons, which alone cannot establish better ranking.
 
 ## What did the test rule out?
 
