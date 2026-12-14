@@ -165,6 +165,36 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="soft-learning">
+      <h2>What changes when we soften the training labels?</h2>
+      <p>Suppose the next token has yet to appear in the text so far. The model has to judge how likely a new token is and which new token to expect. Giving a little credit to other plausible tokens changes the second part of the training loss. Since the two predictions share weights, either can change as the model learns.</p>
+      <p>Use the checkpoints to see where the predictions improve or get worse on 256 development abstracts. Each bar compares the selected training rule with ordinary labels at the same step. Right of center means less loss. The first three bars add up to the total, before rounding.</p>
+      <label>Attention <select id="sl-model"><option value="dot">Dot</option><option value="radial">Radial</option></select></label>
+      <label>Soft labels <select id="sl-teacher"><option value="S">Previous token counts</option><option value="G">Overall token frequencies</option></select></label>
+      <label for="sl-index">Training update <output id="sl-step">512</output></label>
+      <input id="sl-index" type="range" min="0" max="4" step="1" value="4" style="width:100%">
+      <svg viewBox="0 0 640 190" style="display:block;width:100%;max-width:810px" role="img" aria-label="Savings in millinats per prediction compared with ordinary training">
+        <g font-size="15" fill="currentColor"><text x="0" y="28">New token probability</text><text x="0" y="68">Choice among new tokens</text><text x="0" y="108">Previously seen targets</text><text x="0" y="148" font-weight="bold">Total savings</text><text x="380" y="181" text-anchor="middle">0</text></g>
+        <path d="M380 4V160" stroke="currentColor" opacity=".45"/>
+        <rect id="sl-bar0" y="12" x="380" width="0" height="20" rx="3"/><text id="sl-num0" x="633" y="28" text-anchor="end" fill="currentColor" font-size="15"></text>
+        <rect id="sl-bar1" y="52" x="380" width="0" height="20" rx="3"/><text id="sl-num1" x="633" y="68" text-anchor="end" fill="currentColor" font-size="15"></text>
+        <rect id="sl-bar2" y="92" x="380" width="0" height="20" rx="3"/><text id="sl-num2" x="633" y="108" text-anchor="end" fill="currentColor" font-size="15"></text>
+        <rect id="sl-bar3" y="132" x="380" width="0" height="20" rx="3"/><text id="sl-num3" x="633" y="148" text-anchor="end" fill="currentColor" font-size="15"></text>
+      </svg>
+      <p id="sl-result" aria-live="polite"></p>
+      <script defer src="soft-learning.js"></script>
+      <h3>Can the model learn something useful and still break even?</h3>
+      <p>At update 512, compare the two soft labels. The model trained with the preceding token made better choices among new tokens. Each prediction saved about 8 millinats on average through that channel. It lost about 9 on tokens already in the prefix. Both rules showed this tradeoff on the development text.</p>
+      <figure>
+        <img src="soft-learning.png" alt="The fraction of the change in log odds explained by the transition pattern grows to about eight percent. Opposing changes for new and familiar targets nearly cancel." loading="lazy" style="width:100%;height:auto">
+        <figcaption>The left plot measures whether the model’s probability shifts follow a pattern in the training text. The right measures whether those shifts helped it predict actual tokens. The dashed line uses randomly reassigned transition rows.</figcaption>
+      </figure>
+      <h3>A simpler explanation for a better score</h3>
+      <p>We joined the body trained on ordinary labels to the final normalization and classifier trained with token frequencies. On development papers this helped. Then we tried multiplying the original scores before softmax by a single positive number, fitted to imitate the combined model on training text. A multiplier near 0.88 did even better. It left the top guess unchanged at every position. The model improved by becoming less certain.</p>
+      <p>On 194 new papers, soft training lowered perplexity from 168.21 to 160.81 for dot attention and from 168.81 to 160.88 for radial attention. That test compared training rules. It did not include the confidence adjustment.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/soft-learning">Read the full analysis and proof audit</a></p>
+    </section>
+
     <section id="count-transfer">
       <h2>When can a weaker predictor help?</h2>
       <p>Imagine that the neural model gives the correct next token a 1% chance among the eligible tokens. A table counts how often it followed the preceding token in training. Give the table one eighth of the weight and see how its estimate changes the prediction.</p>

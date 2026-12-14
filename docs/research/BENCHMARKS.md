@@ -5,6 +5,29 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does conditional smoothing transfer across journals?
+
+On 194 new Europe PMC papers from 38 journals, both unigram and transition-based soft training improved next-token log loss over hard labels. **The extra benefit of using the preceding token during training remained uncertain.** We used 16 paired starts per rule, 512 updates, 150 targets per paper and 29,100 predictions per start. The table at inference mixes in 1/8 transition probabilities among IDs absent from the prefix. NLL and perplexity are lower when predictions improve. Top-1 is accuracy.
+
+| Attention | Training | NLL | PPL | Top-1 | NLL + table | PPL + table | Top-1 + table |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dot | Hard | 5.12524 | 168.21 | 13.95% | 5.05321 | 156.52 | 14.08% |
+| dot | Transition | 5.08020 | 160.81 | 14.00% | 5.03019 | 152.96 | 14.08% |
+| dot | Unigram | 5.08675 | 161.86 | 14.03% | 5.03810 | 154.18 | 14.14% |
+| dot | Uniform | 5.09935 | 163.92 | 13.98% | 5.03778 | 154.13 | 14.09% |
+| radial | Hard | 5.12879 | 168.81 | 13.92% | 5.05453 | 156.73 | 14.05% |
+| radial | Transition | 5.08067 | 160.88 | 13.99% | 5.02947 | 152.85 | 14.07% |
+| radial | Unigram | 5.08570 | 161.69 | 14.02% | 5.03641 | 153.92 | 14.13% |
+| radial | Uniform | 5.10314 | 164.54 | 13.94% | 5.03975 | 154.43 | 14.05% |
+
+Without the table, transition training saved 45.03 [37.52, 52.48] millinats per target for dot and 48.12 [40.50, 55.74] for radial over hard training. It beat uniform smoothing, yet its advantage over unigram was 6.55 [−5.14, 18.24] and 5.03 [−6.41, 17.13]. With the table, savings over hard training shrank to 23.01 and 25.07 and neither comparison with simple smoothing resolved. Both unigram and transition training exceeded the ten-millinat practical threshold versus hard labels with and without counts.
+
+Radial improved more from its own hard-label baseline. Its additional response was 3.09 [0.71, 5.73] millinats for transition training and 4.60 [1.17, 7.79] for unigram. Radial started 3.56 millinats behind dot. The interaction measures the change from baseline. It does not establish superior final predictions. Intervals use paired starts and whole journals adjusted over 22 comparisons.
+
+**Separate development checks.** On the original 256 papers, transition training improved the conditional choice among new tokens relative to unigram training. Loss on familiar tokens offset that gain. A scalar confidence adjustment on the ordinary model beat the combination of a hard-trained body with a unigram-trained normalization and classifier. Neither state swaps nor temperature corrections were part of the new-journal test.
+
+[Interactive checkpoints](https://www.raulv.dev/KAM/results.html#soft-learning) · [Methods, scores and Lean proof](learning-geometry/soft-learning/README.md)
+
 ### Can count interpolation and the geometric readout transfer together?
 
 **Yes on next-token log loss.** On 255 fresh Europe PMC abstracts from 38 additional journals, both attention rules benefited from the same two changes. A count table supplied most of the improvement. The geometric readout added almost the same amount to dot and radial. The difference in incremental gains was −0.010 [−0.445, 0.476] millinats per target for radial minus dot. This comparison does not establish equivalence.
