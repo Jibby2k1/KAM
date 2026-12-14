@@ -101,3 +101,23 @@ For calibration, fit a shared shift on the uninterrupted and edited copies using
 The tables below use the opposite sign convention to the cost table above. Positive savings favor deletion. C denotes uninterrupted training.
 
 [Adjusted intervals](finite/tests.csv) · [All controls](finite/effects.csv) · [Length checks](finite/lengths.csv) · [Breakdown by intervention, query and supervision](finite/setting.csv)
+
+### Why the angle cannot tell us which model wins
+
+![The same two updates reverse their ranking under a different readout](readout/readouts.png)
+
+The model turns a change in weights into a change in token probabilities. Reverse the sign of one readout and the exact same motion can change from helpful to harmful. The [worked two-token example](readout/README.md) includes formal proofs of both rankings and the length control.
+
+## Which part of the training schedule matters?
+
+At both step 128 and step 384, the training data change from stream A to stream B. The lag-eight result differed across those two boundaries. We replayed both transitions, changing three things independently.
+
+* **Parent** selects the early or late training state including weights, optimizer counters, moments and helper.
+* **Batch sequence** selects the final A batch and next eight B batches, including their teacher inputs.
+* **Learning rate** selects the early or late nine-step schedule for all trained components.
+
+The experiment crosses all eight combinations, averaging two batch orders, dot and radial queries and both training objectives. We compare within-group loss for the weight copy minus the first-moment transplant eight steps later. A positive value favors the transplant. Each factor must point the same way with adjusted intervals excluding zero in all four matched comparisons. A sign reversal requires all four early cells below and all four late cells above zero with the same adjustment. We used 50,000 paired resamples of 16 starts and 23 journals, seed 81348, tails 0.025/27 across eight cells, seven factorial contrasts and twelve matched comparisons. This diagnostic reuses the 64 abstracts. A parent effect would leave the contributions of weights and optimizer state unresolved.
+
+Changing the schedule while keeping the early parent helped by 2.291 [0.668, 4.136] and 2.025 [0.385, 3.838] millinats, depending on batch sequence. With the late parent, estimates were 0.837 [−1.059, 2.908] and 0.509 [−1.115, 2.384]. The marginal schedule effect was 1.416 [−0.114, 3.200]. All four late schedule cells favored the transplant, but no factor met the general direction or reversal criterion. These conditional results do not justify an optimizer change. Diagonal replays matched in both orders. [Results](boundary/tests.csv) · [Breakdown](boundary/effects.csv) · [All controls](boundary/means.csv)
+
+![Matched contrasts at two training boundaries](boundary/cross.png)

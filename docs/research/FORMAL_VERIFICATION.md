@@ -6,6 +6,7 @@ The Lean results describe the exact mathematical specifications used to reason a
 
 | Checked setting | Statements | Scope |
 | --- | ---: | --- |
+| [Matched length and readout](learning-geometry/gradient-feedback/readout/Finite.lean) · [audit](learning-geometry/gradient-feedback/readout/Finite.log) | 13 | Uniqueness of the positive adaptive length match, effect of weight decay and a two-token counterexample to inferring loss from opposition. |
 | [Gradient feedback](learning-geometry/gradient-feedback/math/Transport.lean) · [audit](learning-geometry/gradient-feedback/math/Transport.log) | 17 | The AdamW displacement separates into inherited memory, subsequent gradient changes and adaptive scale changes under supplied trajectories, including decay, clipping and finite-step error. |
 | [Angle from lengths](learning-geometry/gradient-feedback/angle/Angle.lean) · [audit](learning-geometry/gradient-feedback/angle/Angle.log) | 12 | Bounds on the cosine from component lengths, including a sufficient condition for an angle exceeding 120 degrees. |
 | [AdamW memory](learning-geometry/delayed-update/math/Delay.lean) · [audit](learning-geometry/delayed-update/math/Delay.log) | 18 | Matched weights can diverge on the next shared gradient. Persistent and vanishing gaps under specified dynamics, plus a feedback reversal example. |
