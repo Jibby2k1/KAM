@@ -5,6 +5,25 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does correcting repeat probability transfer to new sources?
+
+On **257 independent journal abstracts from 57 journals** (38,550 predictions, 16 paired starts), separately calibrating the chance of repetition and the probabilities within each group cut perplexity about 10% for both attention rules. We fit calibration only on the original 256 development papers. H uses observed labels and S uses transition smoothing. B uses one global multiplier and J combines an odds offset with two conditional multipliers. Scores below exclude inference counts.
+
+| Attention | Training | Calibration | NLL | PPL | Top-1 | MRR | Brier |
+|---|---|---|---:|---:|---:|---:|---:|
+| dot | H | B | 5.02788 | 152.609 | 13.58% | 0.2189 | 0.9410 |
+| dot | H | J | 4.91751 | 136.662 | 13.99% | 0.2261 | 0.9390 |
+| dot | S | B | 5.01015 | 149.926 | 13.63% | 0.2197 | 0.9410 |
+| dot | S | J | 4.90578 | 135.068 | 14.05% | 0.2269 | 0.9390 |
+| radial | H | B | 5.03019 | 152.961 | 13.50% | 0.2184 | 0.9411 |
+| radial | H | J | 4.91801 | 136.730 | 13.95% | 0.2258 | 0.9389 |
+| radial | S | B | 5.01013 | 149.925 | 13.61% | 0.2197 | 0.9409 |
+| radial | S | J | 4.90446 | 134.891 | 14.04% | 0.2269 | 0.9388 |
+
+With J fixed, S saved 11.74 [8.09, 15.67] millinats per token over H for dot and 13.54 [9.43, 17.81] for radial. The radial-minus-dot difference of 1.81 [−0.09, 3.71] remains unresolved. With the same inference count mixture the S gains were 0.07 [−2.78, 3.18] and 1.31 [−1.93, 4.69]. Intervals use paired starts and journal clusters with adjustment for 42 comparisons. The separate NLP panel retained only 51 of 80 required works and was never scored.
+
+[Report and methods](learning-geometry/group-odds/README.md) · [All scores](learning-geometry/group-odds/journal-scores.csv) · [Contrasts](learning-geometry/group-odds/journal-tests.csv) · [Interactive explanation](https://www.raulv.dev/KAM/results.html#group-odds)
+
 ### Does transition training still help after calibrating confidence?
 
 On **260 additional Europe PMC papers from 64 journals**, fitting confidence reduced the transition training gain by about 60%. A smaller improvement remained on both attention rules. We fitted one positive logit multiplier per model and start using the original 256 development papers and scored 39,000 new targets per start. The fixed 0.88 control was chosen from earlier development work. Sixteen starts are paired. The loss comparisons resample starts and whole journals with intervals adjusted across 44 tests. The practical cutoff is ten millinats per target in the point estimate with a positive statistical decision.

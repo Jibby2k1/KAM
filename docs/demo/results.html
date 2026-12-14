@@ -165,6 +165,37 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="group-odds">
+      <h2>Will the next token be a repeat?</h2>
+      <p>Imagine a tiny vocabulary. The prefix already contains “the” and “a”. It has yet to contain “cat” or “dog”. The decoder gives the two new tokens 80% of the probability together. Among them, it prefers “cat” by three to one. Among the familiar tokens, it prefers “the” by four to one.</p>
+      <p>Try changing just the odds that the next token is new. Watch how the top prediction can change even though the preferences inside each group stay fixed.</p>
+      <label for="go-offset">Log odds adjustment <output id="go-number">0.00</output></label>
+      <input type="range" min="-3" max="2" step="0.01" value="0" id="go-offset" style="width:100%">
+      <svg viewBox="0 0 580 215" role="img" aria-label="Probability shared among four possible tokens" style="width:100%;max-width:800px;display:block">
+        <rect x="12" y="8" id="go-new" width="444" height="17" fill="#11776b"/>
+        <rect x="456" y="8" id="go-old" width="112" height="17" fill="#b65529"/>
+        <g font-size="15" fill="currentColor">
+          <text x="12" y="50" id="go-p"></text><text x="568" y="50" id="go-q" text-anchor="end"></text>
+          <text x="12" y="88">cat</text><text x="12" y="125">dog</text><text x="12" y="162">the</text><text x="12" y="199">a</text>
+        </g>
+        <rect x="61" y="72" width="0" height="21" rx="3" fill="#11776b" id="go-bar0"/><text id="go-num0" x="568" y="88" text-anchor="end" fill="currentColor" font-size="15"></text>
+        <rect x="61" y="109" width="0" height="21" rx="3" fill="#11776b" id="go-bar1"/><text id="go-num1" x="568" y="125" text-anchor="end" fill="currentColor" font-size="15"></text>
+        <rect x="61" y="146" width="0" height="21" rx="3" fill="#b65529" id="go-bar2"/><text id="go-num2" x="568" y="162" text-anchor="end" fill="currentColor" font-size="15"></text>
+        <rect x="61" y="183" width="0" height="21" rx="3" fill="#b65529" id="go-bar3"/><text id="go-num3" x="568" y="199" text-anchor="end" fill="currentColor" font-size="15"></text>
+      </svg>
+      <p id="go-answer" aria-live="polite"></p>
+      <p>The starting odds of a new token are 4 to 1. An adjustment of −1 multiplies them by exp(−1), leaving about 1.47 to 1. The model uses the prefix alone to form both groups. The next token enters only when we measure the loss.</p>
+      <script defer src="group-odds.js"></script>
+      <h3>When can a better group prediction hurt?</h3>
+      <p>Start again with four equally likely choices. Suppose the model boosts only “cat” by 2 logit units. The probability of any new token climbs from 50% to 80.75%. But if the answer is “dog”, its probability falls from 25% to 9.63%. The slider above cannot do that because it keeps the odds of cat versus dog fixed.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/group-odds/fisher.md">Work through the geometry and the Lean proof</a></p>
+      <h3>What did the trained models learn?</h3>
+      <p>On 257 fresh abstracts from 57 journals, we kept each decoder frozen. We adjusted its odds of a repeat and calibrated its preferences within the two groups. With transition training, perplexity fell from 149.93 to 135.07 for dot attention and from 149.93 to 134.89 for radial attention. The benefit was shared. We could not establish an extra advantage for radial attention.</p>
+      <figure><img src="group-odds.png" loading="lazy" alt="The odds correction helps on all four sources. Conditional calibration helps on books and journals but hurts on news and bills." style="max-width:100%;height:auto"><figcaption>Green shows the benefit of changing the group odds. Orange shows what happens when we also change preferences within each group. Only the journal panel was new.</figcaption></figure>
+      <p>On previously examined development papers, the models learned to choose among new tokens more accurately with transition training. We could also move their repeat predictions by editing the hidden state. Most of the resulting change went into reshuffling preferences within each group.</p>
+      <p>We then matched the exact change in repeat probability using a simple output adjustment. Editing the hidden state instead cost 4.11–6.88 millinats per prediction. When the edit increased the probability of the correct group, it still lowered the probability of the actual answer about 31% of the time.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/group-odds">Explore the training curves, controls, proof and full score tables</a></p>
+    </section>
     <section id="temperature">
       <h2>Can a model improve without changing its mind?</h2>
       <p>Suppose the decoder gives two possible next tokens, A and B, scores of 1 and 0 before softmax. Multiply both scores by a positive number. A stays ahead. The probability assigned to A changes, so log loss and perplexity can change too.</p>
