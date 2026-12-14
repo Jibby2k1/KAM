@@ -165,6 +165,21 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="rank-shift">
+      <h2>Could two equally confident models need opposite edits?</h2>
+      <p>Imagine a test where A and B are each right half the time. The proposed edit raises A’s score by one unit. Drag the slider to change the larger probability. The bars show the probability given to A when we exchange which token is favored.</p>
+      <label for="rs-amount">Larger probability <output id="rs-percent">80%</output></label>
+      <input id="rs-amount" style="width:100%" type="range" min="50" max="99" step="1" value="80">
+      <p>Entropy of both predictions <output id="rs-entropy">0.5004 nats</output></p>
+      <p><progress id="rs-left-bar" value=".8" max="1" aria-label="Probability of A when A is favored"></progress> <span id="rs-left">80% on A · slope −0.30</span></p>
+      <p><progress id="rs-right-bar" value=".2" max="1" aria-label="Probability of A when B is favored"></progress> <span id="rs-right">20% on A · slope +0.30</span></p>
+      <script defer src="rank-shift.js"></script>
+      <p>The slope measures how quickly the edit starts to save log loss. At 80%, the first model already gives A too much probability. The other gives A too little. Entropy measures their shared uncertainty, so it cannot tell us which model the edit helps.</p>
+      <figure><img src="rank-shift.png" loading="lazy" style="width:100%;height:auto" alt="Only the combination of second-pass probability values and second-pass token ranking gives negative slope in both models."><figcaption>Each cell applies the same second-pass edit to a different base prediction on scientific abstracts. Within a row the entropy stays exactly the same.</figcaption></figure>
+      <p>On these abstracts the base model got better at picking tokens missing from the passage. The extra readout went from useful at low strength to harmful. Changing only the token ranking or only the probability values left the edit useful at low strength. Together they reversed its effect in both model families.</p>
+      <p>We then waited until the base finished its second pass and trained the extra readout on the same batches again from its first checkpoint. Each readout received the same number of updates. On these abstracts the full edit now improved both models. On books it still hurt. We need independent evidence before recommending this training change.</p>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/rank-shift">Read the proof and checkpoint experiments</a>
+    </section>
     <section id="direction">
       <h2>What if the model learns to move the wrong way?</h2>
       <p>Suppose the model gives A a 75% chance and B a 25% chance. An extra layer wants to raise A’s score by one and leave B alone. On average the model expects a score increase of 0.75. If A and B are actually equally frequent, the correct token receives just 0.50 on average. That shortfall means even a tiny positive step hurts.</p>

@@ -5,6 +5,30 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does confidence explain the reversal on abstracts?
+
+Initial saving in millinats per target for a fixed second-pass edit. Each column identifies the source of the sorted probabilities and the ranking of token IDs. Higher is better. These are diagnostics on 256 previously examined abstracts with 150 targets per start per document.
+
+| Model | Both first | Later values only | Later ranking only | Both later |
+|---|---:|---:|---:|---:|
+| Dot | +40.53 | +20.75 | +15.47 | −7.23 |
+| Radial | +39.96 | +20.19 | +14.91 | −7.74 |
+
+The base conditional loss contribution improved in both architectures. Either isolated replacement left a positive slope, while the joint replacement reversed it. [Proof and matched interventions](learning-geometry/rank-shift/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#rank-shift)
+
+#### Timing of conditional training
+
+Full-step saving against the second-pass base, millinats per target. Negative values mean worse predictions. Both versions saw identical second-pass batches and head update counts. Delayed fitting used the finished second checkpoint and required replay.
+
+| Source | Dot online → delayed | Radial online → delayed |
+|---|---:|---:|
+| Reuters | +3.49 → +24.38 | +3.23 → +23.68 |
+| BillSum | +3.90 → +23.68 | +4.04 → +23.56 |
+| Books | −36.50 → −15.93 | −36.61 → −15.16 |
+| Abstracts | −15.87 → +4.52 | −16.37 → +3.98 |
+
+The adjusted intervals for delayed savings on abstracts were [0.89, 8.06] for dot and [0.06, 7.78] for radial. Other panels are descriptive. Every panel had been examined before this study. [Training comparison and controls](learning-geometry/rank-shift/README.md#can-the-readout-catch-up)
+
 ### Can a smaller correction recover the loss?
 
 We replayed the conditional readout on 256 previously examined windows × 150 positions per source, with 16 starts per model. The slope is the instantaneous saving at zero strength. Both columns use millinats per target, with positive values favoring the correction.
