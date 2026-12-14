@@ -165,6 +165,47 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="history-geometry">
+      <h2>Can we change what a model expects without disturbing what it knows?</h2>
+      <p>Suppose two knobs both increase the model’s expectation that the next token will be new. Turning either can also change which individual tokens it prefers. We want a one-unit response, so the two turns must add to one. Every point on the dashed line achieves that response.</p>
+      <p>During fitting, the second knob costs nine times as much to turn as the first. The shortest step splits the turn equally. The learned step puts nearly 90% on the cheaper knob. Now freeze both steps and change the cost of each knob. The ellipse shows the combinations that cost as much as the shortest step or less.</p>
+      <label for="hg-shift">Exchange the two costs <output id="hg-percent">0%</output></label>
+      <input id="hg-shift" type="range" min="0" max="100" step="1" value="0" style="width:100%">
+      <svg viewBox="0 0 640 352" role="img" aria-label="Two fixed steps on a unit response line and their energy as the costs change" style="width:100%;max-width:850px;display:block">
+        <defs><clipPath id="hg-quadrant"><rect x="54" y="12" width="278" height="280"/></clipPath></defs>
+        <ellipse id="hg-budget" cx="54" cy="292" rx="360" ry="120" clip-path="url(#hg-quadrant)" fill="#6e9fcb" fill-opacity=".16" stroke="#5184ab" stroke-width="2"/>
+        <path d="M54 15 V292 H328" stroke="currentColor" fill="none" stroke-width="1.4"/>
+        <path d="M54 52 L294 292" stroke="currentColor" stroke-dasharray="5 5" fill="none"/>
+        <path d="M54 292 L174 172" stroke="#5487c9" stroke-width="4"/>
+        <path d="M54 292 L269.9041 267.9041" stroke="#139c83" stroke-width="4"/>
+        <circle cx="174" cy="172" r="6" fill="#5487c9"/><circle cx="269.9041" cy="267.9041" r="6" fill="#139c83"/>
+        <g fill="currentColor" font-size="16">
+          <text x="45" y="311">0</text><text x="290" y="311">1</text><text x="37" y="57">1</text>
+          <text x="163" y="339">Knob 1</text><text transform="translate(22 190) rotate(-90)">Knob 2</text>
+          <text x="189" y="165">Shortest</text><text x="265" y="247">Learned</text>
+          <text id="hg-costs" x="354" y="65"></text>
+          <text x="354" y="128">Shortest step</text><text x="614" y="128" text-anchor="end">2.50</text>
+          <text x="354" y="206">Learned step</text><text id="hg-q" x="614" y="206" text-anchor="end"></text>
+          <text x="354" y="290" font-size="14">Lower energy means less disruption.</text>
+        </g>
+        <rect x="354" y="140" width="87.5" height="23" fill="#5487c9" rx="4"/>
+        <rect id="hg-bar" x="354" y="218" width="31.5" height="23" fill="#139c83" rx="4"/>
+      </svg>
+      <p id="hg-readout" aria-live="polite"></p>
+      <p>For turns x and y, energy is the first cost times x² plus the second cost times y². The learned step minimizes that energy plus a small length penalty on the fitting data. The guarantee applies there. This illustration shows how a change in the data can reverse the result even if both edits still move the odds equally.</p>
+      <script defer src="history-geometry.js"></script>
+      <h3>What happened in the language model?</h3>
+      <p>The direction chosen using this geometry disturbed the other probabilities less than a direction trained to read out repetition. It also improved predictions. A simpler option still won. Adjusting the output directly lets us preserve every preference inside each group.</p>
+      <p>We also added a small head that estimates an odds correction from the recent history of the text. We trained it jointly with the decoder. Then we took the head away and gave both decoders the same opportunity to recalibrate on separate papers.</p>
+      <figure><img src="history-geometry.png" style="max-width:100%;height:auto" alt="The initial advantage of 76 to 78 millinats shrinks to 4 to 6 after the same readout procedure." loading="lazy"><figcaption>These are development results. The horizontal scale on the right zooms in tenfold. Much of the initial gain was available through calibration alone.</figcaption></figure>
+      <h3>Did the geometry predict which edit worked?</h3>
+      <p>On previously examined news, books and bills, the constrained direction had lower local cost in all 192 comparisons with the shortest direction. For actual predictions after calibration, it helped on average on books and hurt on news and bills. Imagine a model taking a small step away from the correct answer. It can cause very little disruption while still going the wrong way.</p>
+      <h3>What did transfer?</h3>
+      <p>On 292 new papers in 56 journals, the original frozen models benefited from a simple question. Has this passage been introducing new tokens or mostly repeating old ones? Combining the answer with the decoder’s own odds lowered perplexity about 3.3% versus a constant odds adjustment. Including training statistics helped a little more. Both dot and radial attention benefited.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/history-geometry">Explore the proof, experiments and scores</a></p>
+    </section>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/history-geometry">Explore the proof, training curves and independent test</a></p>
+    </section>
     <section id="group-odds">
       <h2>Will the next token be a repeat?</h2>
       <p>Imagine a tiny vocabulary. The prefix already contains “the” and “a”. It has yet to contain “cat” or “dog”. The decoder gives the two new tokens 80% of the probability together. Among them, it prefers “cat” by three to one. Among the familiar tokens, it prefers “the” by four to one.</p>

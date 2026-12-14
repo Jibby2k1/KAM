@@ -5,6 +5,34 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a model learn to predict repetition during pretraining?
+
+On 128 **previously examined** development abstracts (19,200 targets, 16 paired starts, 512 updates), a nine-parameter history head improved the original outputs but lost to post-training calibration. Removing the head and applying the same calibration procedure separately to each backbone left a smaller gain in all four comparisons.
+
+| Training | Attention | Baseline refit PPL | Joint refit PPL | Millinats saved per token |
+|---|---|---:|---:|---:|
+| Hard | Dot | 132.41 | 131.92 | 3.73 [1.05, 6.28] |
+| Hard | Radial | 132.27 | 131.60 | 5.02 [2.33, 7.72] |
+| Transition | Dot | 130.89 | 130.09 | 6.17 [3.47, 8.80] |
+| Transition | Radial | 130.52 | 129.69 | 6.41 [3.71, 9.08] |
+
+Paired start and paper intervals adjust for 36 tests. The matched position head also showed a small descriptive gain after refitting. A separate constrained state edit improved on two hidden-state controls but still lost to a direct odds offset. No attention-specific claim.
+
+#### Independent readout transfer
+
+On 292 new abstracts in 56 journal clusters (43,800 next-token targets), adding prefix history to calibrated decoder odds reduced perplexity about 3.3% versus a fitted offset. These are frozen original decoders. H uses hard labels and S uses transition smoothing. History denotes the compact predictor.
+
+| Attention | Labels | Offset PPL | History PPL | History NLL | Top-1 | MRR | Brier |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dot | H | 151.41 | 146.40 | 4.98633 | 13.75% | 0.2237 | 0.9416 |
+| dot | S | 149.19 | 144.34 | 4.97218 | 13.81% | 0.2245 | 0.9418 |
+| radial | H | 151.49 | 146.45 | 4.98666 | 13.74% | 0.2237 | 0.9416 |
+| radial | S | 148.97 | 144.12 | 4.97063 | 13.80% | 0.2246 | 0.9418 |
+
+History beat the offset and an affine calibration across all four settings. The full predictor including training statistics still saved 1.59–1.93 millinats over history. No radial-specific gain was tested. On separate opened news windows, joint training beat both the original and position-trained backbones after refitting. The same rule failed on books and bills.
+
+[Methods, plots and controls](learning-geometry/history-geometry/README.md) · [Journal intervals](learning-geometry/history-geometry/transfer-tests.csv) · [Interactive geometry](https://www.raulv.dev/KAM/results.html#history-geometry)
+
 ### Does correcting repeat probability transfer to new sources?
 
 On **257 independent journal abstracts from 57 journals** (38,550 predictions, 16 paired starts), separately calibrating the chance of repetition and the probabilities within each group cut perplexity about 10% for both attention rules. We fit calibration only on the original 256 development papers. H uses observed labels and S uses transition smoothing. B uses one global multiplier and J combines an odds offset with two conditional multipliers. Scores below exclude inference counts.
