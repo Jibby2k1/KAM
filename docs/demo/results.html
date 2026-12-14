@@ -204,8 +204,6 @@
       <p>On 292 new papers in 56 journals, the original frozen models benefited from a simple question. Has this passage been introducing new tokens or mostly repeating old ones? Combining the answer with the decoder’s own odds lowered perplexity about 3.3% versus a constant odds adjustment. Including training statistics helped a little more. Both dot and radial attention benefited.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/history-geometry">Explore the proof, experiments and scores</a></p>
     </section>
-      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/history-geometry">Explore the proof, training curves and independent test</a></p>
-    </section>
     <section id="group-odds">
       <h2>Will the next token be a repeat?</h2>
       <p>Imagine a tiny vocabulary. The prefix already contains “the” and “a”. It has yet to contain “cat” or “dog”. The decoder gives the two new tokens 80% of the probability together. Among them, it prefers “cat” by three to one. Among the familiar tokens, it prefers “the” by four to one.</p>
