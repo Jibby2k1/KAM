@@ -165,6 +165,31 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="optimizer-memory">
+      <h2>What does the optimizer remember from one update?</h2>
+      <p>Here the intervention lasts one batch. Imagine two students reading the same pages. On just one page, only one student receives a hint. Both see the same material afterward. What remains of the hint?</p>
+      <p>We can exchange two kinds of state between copies of a model. The weights determine its answers today. AdamW also keeps running averages of gradients and their squares. Those influence how the weights will change tomorrow.</p>
+      <label for="om-branch">Intervene at update</label>
+      <select id="om-branch"><option value="all">Average of three updates</option><option>128</option><option>256</option><option>384</option></select>
+      <label for="om-metric">Measure</label>
+      <select id="om-metric"><option>Within group</option><option>Raw</option><option>Common shift</option><option>Own shift</option></select>
+      <svg viewBox="0 0 690 345" style="width:100%;max-width:880px;display:block" role="img" aria-label="Loss saved immediately and after one, four, sixteen and sixty-four more updates. Each line compares with the copy that skipped the correction.">
+        <g font-size="15" fill="currentColor">
+          <text x="10" y="22">Loss saved in millinats per token</text>
+          <text x="82" y="278">0</text><text x="217" y="278">1</text><text x="352" y="278">4</text><text x="481" y="278">16</text><text x="616" y="278">64</text>
+          <text x="350" y="301" text-anchor="middle">Further updates (uneven spacing)</text>
+          <path d="M40 327h27" stroke="#a95018" stroke-width="3"/><text x="74" y="332">Weights alone</text>
+          <path d="M239 327h27" stroke="#7361be" stroke-width="3" stroke-dasharray="6 3"/><text x="273" y="332">Optimizer alone</text>
+          <path d="M476 327h27" stroke="#118478" stroke-width="4"/><text x="510" y="332">Both</text>
+        </g>
+        <g id="om-curves"></g>
+      </svg>
+      <p id="om-result" aria-live="polite"></p>
+      <p>Try “Within group” and look four updates ahead. Changing only the weights can make the answer worse. The optimizer’s memory can push the other way. The two effects can interact, so adding the separate curves need not give the joint curve.</p>
+      <p>“Raw” scores the decoder alone. “Common shift” gives each copy the same hint about how likely the next piece is to be new. “Own shift” lets each copy use the hint it subsequently learned. These are measured averages on 32 previously studied abstracts, with 16 starts, two query types and two training targets. Selecting a starting point is exploratory.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/optimizer-memory">Check the uncertainty, the optimizer interventions and the projection proof</a></p>
+      <script defer src="optimizer-memory.js"></script>
+    </section>
     <section id="one-step">
       <h2>Where does the helper change what the model learns?</h2>
       <p>Imagine the next word piece is “ing”. First ask whether it has appeared in the prefix. Then ask which piece it is among the candidates in that group. The probability of “ing” is the product of those two probabilities. Taking negative logs turns that product into a sum. An improvement on one question can cover up a loss on the other.</p>

@@ -5,6 +5,14 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What survives one corrected training update?
+
+On 32 opened development abstracts, after four more training steps AdamW’s gradient average contributed **+2.119 millinats per target** within the correct group. Weights contributed −1.479 and the squared-gradient average −0.125. This eight-state follow-up used the same 16 starts, two queries and two target policies. At 64 further steps the own-helper advantage was +0.228 [0.076, 0.401], with the raw decoder unresolved at +0.089 [−0.057, 0.247]. A proposed gradient projection lost to both length-matched controls.
+
+On 38,400 book targets (30,319 new pieces), history training saved 11.139 millinats per original target on new pieces at a shared raw scale versus detached training. It lowered reciprocal rank by 0.000517 per original target. The log-loss result reversed under the previous per-model calibration. The rank cost survives any common positive scale. No claim of attention superiority.
+
+[Interventions, scores and controls](learning-geometry/optimizer-memory/README.md) · [Interactive state swaps](https://www.raulv.dev/KAM/results.html#optimizer-memory) · [Projection proof](learning-geometry/optimizer-memory/math/README.md)
+
 ### Which part of the decoder learned from the novelty shift?
 
 On 32 opened development abstracts (4,800 targets), branching one AdamW update at step 512 saved **0.660 millinats per target within the correct group** [0.456, 0.869]. Restoring the second feed-forward block alone recovered 48% of that gain. Overall loss improved by **0.479** [0.236, 0.716] with the helper present. The raw effect was **0.155** [−0.112, 0.418]. Positive means lower loss. Each family uses four simultaneous paired 95% intervals over starts and documents. These are local effects averaged over both attention rules and both target policies.
