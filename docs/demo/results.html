@@ -165,6 +165,20 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="conditional-training">
+      <h2>Can a model learn one distinction without disturbing another?</h2>
+      <p>Imagine that familiar tokens have half the probability. Two tokens missing from the passage, A and B, split the other half 3 to 1. We want to favor A over B while leaving every familiar token alone.</p>
+      <p>Try moving the slider. An ordinary edit adds a quarter of the step to A’s score and subtracts the same amount from B’s. The scores cancel, but the probabilities don’t. Even an edit with zero initial slope eventually changes the total. The exact correction subtracts the same number from both edited scores, preserving their new odds.</p>
+      <label for="tilt-step">Step <output id="tilt-label">2.0</output></label>
+      <input id="tilt-step" type="range" min="-4" max="4" step="0.1" value="2" style="width:100%">
+      <p>Ordinary edit<br><progress aria-label="Ordinary new mass" id="bar-raw" max="1"></progress> <span id="tilt-raw"></span></p>
+      <p>Zero initial slope<br><progress aria-label="Tangent new mass" id="bar-flat" max="1"></progress> <span id="tilt-flat"></span></p>
+      <p>Exact correction<br><progress aria-label="Protected new mass" id="bar-fixed" max="1"></progress> <span id="tilt-fixed"></span></p>
+      <script defer src="conditional.js"></script>
+      <p>In the experiment, “new” means a token ID missing from the current prefix. Training the whole model to choose among those IDs hurt its predictions of familiar ones. On news, swapping parts between models after eight updates traced about 98% of that early cost to the layers before the vocabulary projection. On bills the early cost itself was uncertain.</p>
+      <figure><img src="conditional-training.png" loading="lazy" style="width:100%;height:auto" alt="Conditional training beats matched output controls on news. Bills are inconclusive. Books and abstracts lose substantially against the original model."><figcaption>The isolated readout keeps familiar probabilities fixed. Both model families benefit on the two development sources. Losses on other text are much larger than the gains.</figcaption></figure>
+      <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/conditional-training">Explore the experiments, derivations and checked proofs</a>
+    </section>
     <section id="fresh-restoration">
       <h2>What did the model learn about tokens it never saw in this passage?</h2>
       <p>Take two possible next tokens. Neither appears in the passage. Their probabilities are 0.04 and 0.06. If copying visible text cuts both probabilities in half, the first token still gets 40% of the probability assigned to this pair. To choose between them more accurately, the model must change their relative odds.</p>

@@ -5,6 +5,23 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can training protect familiar tokens?
+
+Perplexity on previously inspected panels, 256 windows × 150 targets per source per fit, 16 starts. Each protected readout adds 35,808 parameters. O learns ordinary token loss, W upweights new targets and C learns their conditional distribution. Accuracy compares base to C. Lower perplexity is better.
+
+| Source | Model | Base | O | W | C | Top-1 accuracy |
+|---|---|---:|---:|---:|---:|---:|
+| Reuters | Dot | 24.041 | 24.016 | 24.010 | 23.971 | 33.58 → 33.60% |
+| Reuters | Radial | 23.823 | 23.803 | 23.798 | 23.764 | 33.77 → 33.77% |
+| BillSum | Dot | 23.677 | 23.642 | 23.632 | 23.620 | 38.19 → 38.16% |
+| BillSum | Radial | 23.448 | 23.418 | 23.409 | 23.393 | 38.43 → 38.40% |
+| Books | Dot | 764.12 | 793.16 | 789.51 | 796.24 | 4.93 → 4.92% |
+| Books | Radial | 753.86 | 782.96 | 779.56 | 786.11 | 5.01 → 5.00% |
+| Abstracts | Dot | 175.70 | 178.46 | 178.18 | 179.27 | 13.82 → 13.80% |
+| Abstracts | Radial | 175.73 | 178.60 | 178.35 | 179.48 | 13.87 → 13.85% |
+
+C beat both matched controls on Reuters. Neither comparison cleared the adjusted threshold on BillSum. Books and abstracts worsened descriptively. Only dot W qualified for separate validation against its base. [Three linked studies and 32 Lean results](learning-geometry/conditional-training/README.md) · [Interactive explanation](https://www.raulv.dev/KAM/results.html#conditional-training)
+
 ### Does the older-text effect repeat on new documents?
 
 Native perplexity and next-token accuracy use four fixed positions per window, averaged over 16 paired starts. Gains are millinats per target from keeping the original history over an unrelated prefix. The last column counts only better token discrimination within the group absent from both prefixes and the retained 16 inputs, averaged over all targets.
