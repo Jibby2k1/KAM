@@ -5,6 +5,41 @@ Updated December 13, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can count interpolation and the geometric readout transfer together?
+
+**Yes on next-token log loss.** On 255 fresh Europe PMC abstracts from 38 additional journals, both attention rules benefited from the same two changes. A count table supplied most of the improvement. The geometric readout added almost the same amount to dot and radial. The difference in incremental gains was −0.010 [−0.445, 0.476] millinats per target for radial minus dot. This comparison does not establish equivalence.
+
+Each paper contributed 150 predictions, giving 38,250 targets per start. Scores average over 16 paired starts per rule. Lower NLL, perplexity and Brier are better. Higher top-1 and mean reciprocal rank are better. The counts apply only within the probability mass of tokens absent from the prefix. Dynamic uses the learned geometric readout. Both combines it with the 1/8 count mixture. Point mix and last mix use restricted readouts with counts, trained on the current token plus position or on the token alone. Unigram and uniform replace the count component with simpler distributions.
+
+| Attention | Readout | NLL | Perplexity | Top-1 | MRR | Brier |
+|---|---|---:|---:|---:|---:|---:|
+| dot | base | 5.29187 | 198.72 | 12.64% | 0.20752 | 0.96175 |
+| dot | dynamic | 5.28289 | 196.94 | 12.67% | 0.20779 | 0.96023 |
+| dot | count | 5.21517 | 184.04 | 12.76% | 0.20964 | 0.95744 |
+| dot | both | 5.20858 | 182.83 | 12.79% | 0.20997 | 0.95628 |
+| dot | point mix | 5.21112 | 183.30 | 12.78% | 0.20993 | 0.95658 |
+| dot | last mix | 5.21675 | 184.33 | 12.79% | 0.20995 | 0.95733 |
+| dot | unigram | 5.25236 | 191.02 | 12.73% | 0.20815 | 0.95503 |
+| dot | uniform | 5.25591 | 191.69 | 12.73% | 0.20884 | 0.95485 |
+| radial | base | 5.29545 | 199.43 | 12.59% | 0.20709 | 0.96223 |
+| radial | dynamic | 5.28638 | 197.63 | 12.60% | 0.20727 | 0.96064 |
+| radial | count | 5.21631 | 184.25 | 12.71% | 0.20927 | 0.95781 |
+| radial | both | 5.20972 | 183.04 | 12.75% | 0.20964 | 0.95660 |
+| radial | point mix | 5.21260 | 183.57 | 12.72% | 0.20953 | 0.95697 |
+| radial | last mix | 5.21801 | 184.57 | 12.74% | 0.20954 | 0.95770 |
+| radial | unigram | 5.25414 | 191.36 | 12.67% | 0.20771 | 0.95545 |
+| radial | uniform | 5.25899 | 192.29 | 12.67% | 0.20836 | 0.95527 |
+
+The count mixture saved **76.70 [68.19, 84.60]** millinats for dot and **79.15 [70.54, 87.15]** for radial against base. Adding the geometric readout saved a further **6.60 [5.10, 8.09]** and **6.59 [5.15, 8.03]** over counts. Both cleared the prespecified thresholds of 30 and 3, respectively. The combination beat the token-plus-position mixture by 2.55 [1.23, 3.82] and 2.88 [1.38, 4.26]. All fourteen within-rule tests passed across all sixteen starts. Intervals use paired journal and start resampling adjusted across fifteen contrasts.
+
+Top-1 improved by only about 0.15 percentage points from base to both. Uniform mixing had the lowest Brier score for both rules. These metrics capture different changes in the predictive distribution. A log-loss gain can come from giving a rare correct token more probability even if it never becomes the top guess.
+
+**Separate development experiments.** On 256 previously examined abstracts, training the entire decoder with soft targets for 512 updates lowered perplexity without a table from 175.70 to 167.67 for dot and 175.73 to 167.25 for radial. Training by mixture likelihood raised perplexity above 225 for both. The fresh papers tested inference changes only.
+
+[Methods, controls and proof audits](learning-geometry/count-transfer/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#count-transfer)
+
+Soft targets from unigram frequencies reached 167.47 and 166.98 perplexity on development text. Neither model showed a reliable training advantage for predecessor-specific labels over unigram or uniform smoothing. At inference, predecessor-specific counts beat both alternatives on the new journals.
+
 ### How much history helps after adding a simple count baseline?
 
 These are development results on 256 previously examined abstracts, 38,400 next-token predictions per start, 16 paired starts. The base and protection rule always see the full prefix. We restrict only the extra rank-16 readout. Positive values are **millinats saved per target** relative to the unmodified base. The last column gives the gain from adding the readout to the count mixture.

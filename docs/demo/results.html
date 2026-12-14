@@ -165,6 +165,32 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="count-transfer">
+      <h2>When can a weaker predictor help?</h2>
+      <p>Imagine that the neural model gives the correct next token a 1% chance among the eligible tokens. A table counts how often it followed the preceding token in training. Give the table one eighth of the weight and see how its estimate changes the prediction.</p>
+      <label for="ct-ratio">Count estimate <output id="ct-prob">9%</output></label>
+      <input type="range" id="ct-ratio" min="0" max="30" step=".1" value="9" style="width:100%">
+      <svg viewBox="0 0 560 144" role="img" aria-label="Probability assigned to the correct token by the base prediction, training counts and a mixture giving counts one eighth of the weight." style="width:100%;max-width:720px;display:block">
+        <g font-size="14" fill="currentColor"><text x="0" y="26">Neural model</text><text x="0" y="68">Count estimate</text><text x="0" y="110">Mixture</text></g>
+        <g fill="#dce4ea"><rect x="122" y="10" width="360" height="20"/><rect x="122" y="52" width="360" height="20"/><rect x="122" y="94" width="360" height="20"/></g>
+        <rect x="122" y="10" width="12" height="20" fill="#576b87"/>
+        <rect id="ct-count" x="122" y="52" width="108" height="20" fill="#b55b21"/>
+        <rect id="ct-mix" x="122" y="94" width="24" height="20" fill="#118272"/>
+        <g font-size="14" fill="currentColor"><text x="490" y="26">1%</text><text id="ct-p" x="490" y="68">9%</text><text id="ct-m" x="490" y="110">2%</text></g>
+      </svg>
+      <p id="ct-result" aria-live="polite"></p>
+      <p>At zero, the mixture keeps seven eighths of the original probability. The worst loss increase is about 0.134 nats. At 9%, the mixture doubles the original probability and saves about 0.693 nats. Occasional large gains can outweigh many small losses. This illustration fixes the answer so we can measure the change after prediction.</p>
+      <script defer src="count-transfer.js"></script>
+      <h3>What happened on new papers?</h3>
+      <p>On 255 papers from 38 new journals, adding counts lowered perplexity from 198.72 to 184.04 for dot attention and from 199.43 to 184.25 for radial attention. The geometric readout lowered it further to 182.83 and 183.04. Both models used the extra context. The difference in their gains was too small to distinguish from sampling variation.</p>
+      <figure>
+        <img src="count-transfer.png" style="width:100%;height:auto" loading="lazy" alt="Count mixing saves about 77 to 79 millinats over base. Geometry adds 6.6 for each attention rule. The right panel uses a finer scale.">
+        <figcaption>Each dot or diamond shows a gain over the named comparison. The bars account for uncertainty across journals and training starts. The right panel zooms in on the smaller gains.</figcaption>
+      </figure>
+      <p>First-choice accuracy changed by about 0.15 percentage points. The models can improve their odds on the correct word while another word stays in first place.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/count-transfer">See the scores, training experiments and checked proofs</a></p>
+    </section>
+
     <section id="history-path">
       <h2>How much history reaches the prediction?</h2>
       <p>Suppose we let each attention layer look back four tokens including the current one. A second layer can read earlier states that have already looked back. Even a short attention window can pass along information from outside the last four tokens.</p>
