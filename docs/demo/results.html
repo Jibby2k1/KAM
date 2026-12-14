@@ -165,6 +165,23 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="binary-step">
+      <h2>How far should a useful update move?</h2>
+      <p>Imagine predicting whether the next token has appeared before. A helper uses the prefix to adjust that prediction. We changed how it learns, then held both versions fixed. Move the slider to take a fraction of the change in log odds.</p>
+      <div class="controls">
+        <label>Fixed token scores <select id="bs-prior"><option value="frequency">Training frequency</option><option value="uniform">Uniform</option></select></label>
+        <label>Reading sample <select id="bs-source"><option value="books">Books</option><option value="abstract">Abstracts</option></select></label>
+      </div>
+      <label for="bs-index">Fraction of the correction <output id="bs-fraction" for="bs-index">1.00</output></label>
+      <input id="bs-index" type="range" min="0" max="30" step="1" value="20" style="width:100%">
+      <svg id="bs-plot" viewBox="0 0 640 260" role="img" aria-label="Mean savings in millinats per target versus fraction of log-odds change" style="width:100%;height:auto"></svg>
+      <p id="bs-value" aria-live="polite">On books with frequency scores, a quarter step saved 0.26 millinats per target. The full correction cost 6.88.</p>
+      <details><summary>Why does the curve bend?</summary>
+      <p>The saving equals the change in log odds times the original prediction error, minus a cost called KL divergence. On books, a full step toward the new helper earned 3.88 millinats for addressing errors but spent 10.77 moving probabilities. That left a loss of 6.88 after rounding.</p></details>
+      <p>Positive values mean better predictions. These are 31 measurements on previously examined samples with fixed token scores. The slider explores what happened after training. It cannot choose a step size for future data.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/binary-step">Read the example, control experiments and proofs</a></p>
+      <script src="binary-step.js" defer></script>
+    </section>
     <section id="novelty-turn">
       <h2>When does the model start recognizing repetition?</h2>
       <p>Pause halfway through a sentence. Will the next token be one you have already seen? The farther you read, the more chances you have to see a repeat. We gave a simple predictor that advantage by telling it the position. Then we measured how much a learned helper added from the actual prefix.</p>

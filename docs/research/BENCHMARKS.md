@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a useful gradient guarantee a better update?
+
+With a fixed token-frequency predictor, centering the helper and scaling its intercept cost 0.39 millinats per target on abstracts and 6.88 on books at 512 steps. The same correction saved 106.06 and 64.41 with uniform scores. These are fixed-predictor diagnostics on previously opened 128 and 256 windows of 150 targets. [Controlled comparison and exact loss decomposition](learning-geometry/binary-step/README.md).
+
 ### When did the history signal start helping?
 
 In a standalone binary test of next-token novelty, the joint helper went from costing 6.15 to saving 14.32 millinats per target on 128 abstract windows between updates 128 and 512. The same endpoints on 256 book windows went from costing 3.62 to saving 2.27. Fitting a multiplier on separate abstracts increased final savings to 31.79 on abstracts but cost 9.49 on books. All comparisons use position alone as the baseline. Detached training also changed sign. Both datasets were previously opened. [Learning curves, control results and exchange proof](learning-geometry/novelty-turn/README.md).
