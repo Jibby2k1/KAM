@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="reuse.js" defer></script>
   <script src="query-path.js" defer></script>
   <script src="step-cost.js" defer></script>
   <script src="shift-demo.js" defer></script>
@@ -197,6 +198,20 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="reuse-calibration">
+      <h2>Can the model order examples correctly and still lose?</h2>
+      <p>Suppose one passage repeats a token and another uses a new one. Give the first a 90% chance of repetition and the second an 80% chance. The order is right, but the second prediction is expensive. Try changing confidence while keeping the order.</p>
+      <div style="padding:1rem;border:1px solid #8b9998;border-radius:12px">
+        <label for="reuse-slider">Move from cautious to overconfident</label>
+        <input id="reuse-slider" type="range" min="0" max="100" value="100" style="width:100%">
+        <p id="reuse-output" aria-live="polite"></p>
+        <p>Mean loss = −log(first probability × (1 − second probability)) / 2. Guessing 50% twice costs 0.693 nats.</p>
+      </div>
+      <p>We tested a small frozen news decoder on 117,900 predictions. Each method knew how many distinct eligible pieces had appeared. We gave some methods the model’s own repetition score, its percentile among similar contexts, or a control with token identities swapped.</p>
+      <figure><img src="reuse-calibration.png" alt="After calibrating on 32 files, keeping the model’s log odds beats keeping the percentile on all three projects. Before calibration both lose to count on manual pages." style="width:100%;height:auto"><figcaption>Calibration files and test files came from separate groups. The toy slider illustrates the principle. The chart shows the measured results.</figcaption></figure>
+      <p>After 32 calibration files, the percentile beat counting clearly on both documentation projects. Manual pages remained uncertain. Keeping the original log odds worked better on all three. This tells us about confidence in a frozen model. It leaves the architecture comparison open.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/reuse-calibration">See the scorecard, uncertainty estimates and checked algebra</a></p>
     </section>
     <section id="query-path">
       <h2>Does a larger change make a better prediction?</h2>

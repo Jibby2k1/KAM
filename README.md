@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can good rankings make bad predictions?** A frozen decoder identified likely repeats but lost to counting on manual pages. Adjusting its confidence on 32 separate files reversed the average comparison. [Try the worked example](https://www.raulv.dev/KAM/results.html#reuse-calibration) · [See all 117,900 predictions summarized](docs/research/learning-geometry/reuse-calibration/README.md)
+
 **One rule traveled to a new genre.** On 40,640 next tokens in [historical messages to Congress](docs/research/learning-geometry/historical/README.md), a frozen lookup lowered perplexity from 17.101 to 16.770. It also beat a one-token vote and a rotated match. [See how the rule works](https://www.raulv.dev/KAM/results.html#historical).
 
 **Can a lookup pass a test the model never learned?** In a [four-edit test](https://www.raulv.dev/KAM/binding.html), a fixed lookup passed every case with an untrained decoder. The bare decoder never got all four right. On real text, [most of the log-loss gain](docs/research/learning-geometry/responsibility/README.md) came from using the lookup at prediction time. [Two-token counts](docs/research/learning-geometry/packed/README.md) beat both neural systems within their saved FP32 weight budget on these opened panels. Adding the [same lookup to counts](docs/research/learning-geometry/countread/README.md) brought perplexity down to **18.13 on Web and 21.86 on JOSS**.

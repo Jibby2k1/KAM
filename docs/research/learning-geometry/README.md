@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[When the order is right and confidence is wrong](reuse-calibration/README.md)
+
 [Fixed radial attention and a query-dependent penalty](radial-replication/README.md)
 
 [How competing tokens affect the next step](competing-tokens/README.md)
