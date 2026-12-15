@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What does a short count table add?
+
+[Fixed 50/50 probability blend](learning-geometry/short-count-blend/) · On the same opened crossover panels, perplexity fell from 32.31 to 19.73 on matched Reuters and from 15.03 to 10.62 on matched BillSum. Depth-two counts alone scored 24.20 and 12.64. The blend beat both ingredients under both source shifts as well. Extra storage, frozen decoders and separate count lookup. No demonstrated spline advantage.
+
 ### Does a weight swap reveal which collection a model learned from?
 
 [Exposure crossover](learning-geometry/training-crossover/) · [Architecture scores](learning-geometry/training-crossover/aggregate.csv) · [Geometry](learning-geometry/operator-traces/). Twelve small decoders, three paired starts, 76,800 next-token predictions per evaluation collection per fit. Each mixture also contains ACL abstracts. Both temporary branches were off for the final 256 updates. Perplexity uses mean loss across starts and architectures.

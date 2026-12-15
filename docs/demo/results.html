@@ -194,6 +194,17 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="short-count-blend">
+      <h2>What can two previous tokens teach us?</h2>
+      <p>Imagine one model gives the right token probabilities of 80% and 10% on two examples. A second model reverses those numbers. Each has perplexity 3.54. Average the two probabilities before scoring and the right token gets 45% both times. Perplexity drops to 2.22.</p>
+      <figure>
+        <img src="short-count-blend.png" alt="The equal blend has lower perplexity than either predictor in all four comparisons." style="width:100%;height:auto" loading="lazy">
+        <figcaption>A table looks up what came after the last two pieces in training. Each row uses a separate scale.</figcaption>
+      </figure>
+      <p>The simple blend beat both predictors in four comparisons on previously studied collections. The result was nearly identical with temporary spline and linear training. The table adds storage, and the mixed system still struggled when the test collection was missing from training.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/short-count-blend">Check the derivation and paired results</a></p>
+    </section>
+
     <section id="after-the-branch">
       <h2>What stays after a model loses a training branch?</h2>
       <p>Two decoders learn the same material. One has an extra linear map and the other has a bend. Halfway through training we switch both extras off. For another 256 updates both decoders use ordinary dot attention.</p>
