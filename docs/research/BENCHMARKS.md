@@ -5,6 +5,22 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can the early block train on its own?
+
+Perplexity, 16 paired starts per cell, 512 updates, 38,400 abstract and 15,000 Kubernetes targets. Copied and independent refer to the auxiliary vocabulary weights at initialization. Both blocks use separate clipping groups throughout this study.
+
+| Training | Dot abstracts | Paired abstracts | Dot Kubernetes | Paired Kubernetes |
+|---|---:|---:|---:|---:|
+| Final loss only | 255.72 | 255.60 | 411.60 | 411.80 |
+| Joint, copied | 259.01 | 258.79 | 416.14 | 415.95 |
+| Local, copied | 264.61 | 264.33 | 422.35 | 422.16 |
+| Staged, copied | 261.34 | 261.15 | 417.63 | 417.48 |
+| Joint, independent | 260.27 | 260.17 | 418.76 | 418.70 |
+| Local, independent | 271.03 | 270.93 | 436.33 | 436.26 |
+| Staged, independent | 266.24 | 266.15 | 429.06 | 429.00 |
+
+Staged training reconnected the final gradient after update 256. It beat staying local. No staged or local arm cleared the joint and final-only controls. [Accuracy, uncertainty, data audit and training curves](learning-geometry/local-training/)
+
 ### Did paired nonlinear queries help prediction?
 
 Six new arms, 16 paired starts each, 512 updates. Perplexity on previously opened data. Deletion keeps the trained backbone. The comparison of deletion against dot is descriptive.

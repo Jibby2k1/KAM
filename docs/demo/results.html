@@ -166,6 +166,16 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="local-training">
+      <h2>What did the early layer learn to predict?</h2>
+      <p>We moved just the first block in the direction suggested by its own vocabulary test. The next batch got easier. When we checked which tokens benefited, a single transition stood out. A space followed by another space accounted for 92.8% of the improvement.</p>
+      <figure><img src="block-credit.png" loading="lazy" style="width:100%;height:auto" alt="Consecutive space tokens made up 11.6% of the scored targets and accounted for 92.8% of a first-step gain."></figure>
+      <p>All these transitions occurred in the legislative training documents. We verified the spaces in the source text. Neither evaluation panel contained that exact token pair. The experiment tells us how this first update worked. Its effect over an entire training run remains unknown.</p>
+      <h3>What happened over 512 updates?</h3>
+      <figure><img src="block-local.png" loading="lazy" style="width:100%;height:auto" alt="The independently initialized early gradient became more aligned with the final gradient, but independent local training had the highest loss."></figure>
+      <p>We trained 224 models. Letting the final prediction error reach the early block halfway through helped in every paired start compared with keeping the blocks separate. Training both blocks together on the final loss alone still gave the lowest average perplexity for each architecture.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-training">Work through the gradient split and see all 70 training comparisons</a></p>
+    </section>
     <section id="initial-alignment">
       <h2>Can two layers agree before they learn?</h2>
       <p>Imagine giving an early layer its own vocabulary test. Would its mistakes suggest the same weight changes as the final layer’s mistakes? We compared the two gradient directions before the first training update.</p>
