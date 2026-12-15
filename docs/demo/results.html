@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="shrink.js" defer></script>
   <script src="key-metric.js" defer></script>
   <script src="query-turn.js" defer></script>
   <script src="query-centering.js" defer></script>
@@ -177,6 +178,21 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="fit-blend">
+      <h2>Can a useful change go too far?</h2>
+      <p>Slide from ordinary regression toward the attention fit. In this illustrative quadratic model, the reward grows with the fraction moved and the cost grows with its square. Try 5%, 10% and 100%.</p>
+      <label for="shrink-step">Fraction of the change <output id="shrink-amount" for="shrink-step">5%</output></label>
+      <input id="shrink-step" type="range" min="0" max="100" step="1" value="5" style="width:100%">
+      <svg viewBox="0 0 690 116" style="width:100%;background:#f7fafc" role="img" aria-label="Direction gain and quadratic movement cost in the worked example">
+        <g font-size="19" fill="#172e46"><text x="10" y="39">Direction gain</text><text x="10" y="90">Movement cost</text></g>
+        <rect x="175" y="17" id="shrink-linear" width="2.4" height="30" fill="#116d66"/>
+        <rect x="175" y="68" id="shrink-cost" width="1.2" height="30" fill="#b44d25"/>
+      </svg>
+      <p aria-live="polite" id="shrink-answer"></p>
+      <p>We chose a fraction on separate calibration windows. In the first head after one update, all 16 starts matched attention better with that fraction than with either endpoint. The gains were tiny.</p>
+      <figure><img loading="lazy" src="fit-blend.png" style="width:100%;height:auto" alt="Calibration chose around five percent for small samples and forty-four percent for the large sample."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/fit-blend">Work through the formula, proof and next-token check</a></p>
     </section>
     <section id="fit-variation">
       <h2>Why did the closer fit predict attention less accurately?</h2>

@@ -5,6 +5,11 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a partial step improve attention imitation?
+
+Calibration on separate windows beat both endpoint fits for all 16 starts in all three layouts. The largest sample saved 0.938 trillionths of a nat of attention KL over ordinary regression. A fraction averaged across the other starts saved 0.939. No convincing next-token benefit. [Scope, formulas and decoder checks](learning-geometry/fit-blend/)
+
+
 ### Why did the attention fit overfit after one update?
 
 With 240 prefixes, attention weighting added 37.80 trillionths of a nat of evaluation KL for 16 windows and 36.56 for 240 windows. With 3,600 prefixes the difference was −0.26 [−0.87, +0.29]. The pooled ordinary and attention fits retained 98.3% and 98.6% of the first head’s tiny mean next-token saving. [16 CPU starts, controls and exact decomposition](learning-geometry/fit-variation/)
