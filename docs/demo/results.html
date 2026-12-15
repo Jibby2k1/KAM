@@ -167,6 +167,13 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="space-specialist">
+      <h2>Can one small specialist improve the rest of the model?</h2>
+      <p>Ask a count model one question after each space. Will the next token be another space? The neural decoder divides the remaining probability among all other tokens. During training it still reads every space, but it can skip the loss on repeated spaces.</p>
+      <figure><img loading="lazy" src="space-specialist.png" style="width:100%;height:auto" alt="The specialist alone helps BillSum. On Reuters the gain comes from changing the training objective."></figure>
+      <p>BillSum perplexity fell from 17.17 to 16.14. Most of that improvement came from replacing the binary prediction. On Reuters there were no repeated spaces to predict. The gain there came from changing what the decoder practiced during training. The two less familiar sources remain inconclusive.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/space-specialist">Inspect accuracy, uncertainty and the matched random control</a></p>
+    </section>
     <section id="passage-exposure">
       <h2>Does the model have to see the passage first?</h2>
       <p>Give two models the same reading list except for 512 passages. Where one model reads a passage, the other reads a different passage from the same source. Now test both on both sets. Switch off the paired query transformation and see how much worse each prediction gets.</p>
