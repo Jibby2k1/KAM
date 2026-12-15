@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can we predict the effect on new text?
+
+[Forecasts and fresh results](learning-geometry/credit-forecast/) · 384 new windows across Reuters, ICML 2024 and The R Journal, 149 targets each. The sign held on all five available comparisons for both heads. The six-comparison test remains incomplete because fewer than 128 unused federal bills qualified. The spline's mean absolute forecast error on the available comparisons fell from 2.97 to 1.18 millinats per target using the new text's surprise frequencies. The count blend led on perplexity and top-one accuracy throughout.
+
 ### Why did surprise weighting help on outside text?
 
 [Count-based credit](learning-geometry/credit-composition/) · Weighting by bigram surprise saved 7.93–12.10 millinats per target vs ordinary adaptation in eight outside comparisons. Reweighting those evaluations to source surprise frequencies left four negative and four unresolved estimates. Reuters itself lost ground. Shared publishers, previously opened panels, 149 predictions per window.

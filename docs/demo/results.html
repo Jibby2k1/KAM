@@ -195,6 +195,15 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="credit-forecast">
+      <h2>Can we predict a learning effect before scoring the model?</h2>
+      <p>We counted how often the next word piece was surprising in fresh text. Then we used the measured effect of training on each surprise group in earlier collections. Both this method and repeating the old average called the direction correctly in every available comparison. The new frequencies helped estimate the size of the effect.</p>
+      <figure><img src="credit-forecast.png" alt="The frequency forecasts were closer to the measured changes than the old averages on the five available comparisons for each head." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Compare the green diamonds with the blue measurements. The spline’s average error fell from 2.97 to 1.18 millinats per target. Fresh federal bills were too scarce for the sixth comparison.</figcaption></figure>
+      <p>There are two separate questions here. We got better at forecasting how training would change the loss. The strongest predictor of the next token was still a simple count table mixed with the decoder.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/credit-forecast">See the forecasts, perplexity, top-one accuracy and missing comparison</a></p>
+    </section>
+
     <section id="credit-composition">
       <h2>Can we reverse a result without changing a single prediction?</h2>
       <p>We trained a short predictor to pay more attention to unexpected tokens. It did better on outside text. But that text contained nearly twice the share of surprising transitions. The lower plots show what each type of example gained or lost compared with ordinary training.</p>

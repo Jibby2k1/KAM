@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**A prospective test** · [Forecast new losses from the mix of transitions](learning-geometry/credit-forecast/) · [Compare estimates with observations](https://www.raulv.dev/KAM/results.html#credit-forecast)
+
 **Which examples matter?** · [How the test mix changes the conclusion](learning-geometry/credit-composition/) · [Change the mix interactively](https://www.raulv.dev/KAM/results.html#credit-composition)
 
 **Credit assignment** · [Separate head confidence from decoder difficulty](learning-geometry/credit-ranking/) · [View the experiment](https://www.raulv.dev/KAM/results.html#credit-ranking)
