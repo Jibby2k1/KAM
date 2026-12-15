@@ -5,6 +5,11 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When does a table improve next-token prediction?
+
+On 187 BillSum works, a table for the probability of continuing a run cut dot perplexity from 43.84 to 42.07 and spline perplexity from 43.80 to 42.03. Spaces supplied about 79% of the savings. On 114 Reuters works the intervals included zero. Calibration worsened on average in all four cells. Digit probes failed to establish a learned advantage over the table or untrained states. [Scores, controls and formal identities](learning-geometry/continuation/)
+
+
 ### What happens when we change direction and length separately?
 
 Each change alone raised mean prediction loss on all eight model and sample combinations. Together they reduced it on all eight. On Reuters, dot perplexity went from 38.84 to 39.53 with direction alone, 39.00 with length alone and 38.49 with both. Seven of eight adjusted interaction intervals excluded zero. Neither factor dominated consistently across shifted sources. Three starts on previously examined panels. [Perplexities, adjusted intervals and audit](learning-geometry/step-parts/)

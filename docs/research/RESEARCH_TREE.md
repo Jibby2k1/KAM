@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Learning by parts** · [When should a run end?](learning-geometry/continuation/) · [Worked probability example](https://www.raulv.dev/KAM/results.html#continuation)
+
 **Separating direction and length** · [Why two individually costly changes worked together](learning-geometry/step-parts/) · [Worked Reuters example](https://www.raulv.dev/KAM/results.html#step-parts)
 
 **Learning the update** · [Can identical predictions lead to different learning?](learning-geometry/relative-step/) · [Scores and geometry](https://www.raulv.dev/KAM/results.html#relative-step)

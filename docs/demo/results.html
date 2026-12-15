@@ -192,6 +192,15 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="continuation">
+      <h2>When should a run of digits end?</h2>
+      <p>Imagine reading a number one piece at a time. You can ask two questions. Will the next piece still be numeric? If so, which piece will it be? We changed the answer to the first question while preserving the model’s preferences within each group.</p>
+      <h3>Change one probability by hand</h3>
+      <p>Suppose the model gives numbers a 40% chance and one particular digit a quarter of that mass. That digit has a 10% chance. Raise the chance of another number to 60% and the digit now has a 15% chance. If that digit comes next, the saving is log(0.15 / 0.10), about 0.405 nats. If the number ends, the same edit costs 0.405 nats.</p>
+      <figure><img loading="lazy" src="continuation.png" style="width:100%;height:auto" alt="A token table has lower mean digit loss than trained states on both samples. Spaces contribute most of the full-text improvement on bills."><figcaption>Left, predict continuation from a frozen state or a table. Right, change the model’s probabilities and score every target. The table used run length, the token before the run and the current token.</figcaption></figure>
+      <p>On federal bills, spaces accounted for about 79% of the saving. The news sample had no repeated spaces, and its overall improvement was uncertain. Confidence calibration worsened on both samples.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/continuation">Review the scores, untrained controls and Lean proofs</a></p>
+    </section>
     <section id="step-parts">
       <h2>Can two changes help only when combined?</h2>
       <p>Each training step has a direction and a length. We tried changing where the model moves, how far it moves, and both. In both dot attention and learned splines, each change alone raised average prediction loss on all four samples. Combining them lowered it.</p>
