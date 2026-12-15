@@ -175,6 +175,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="spline-lift">
+      <h2>Did the spline just bend too far?</h2>
+      <p>Imagine turning a dial. At zero we remove the bends and keep the straight part of each query. At one we recover the original predictions. Between them we interpolate the final token scores. If the bends helped a little but went too far, turning the dial slightly above zero would improve predictions.</p>
+      <figure><img loading="lazy" src="spline-lift.png" style="width:100%;height:auto" alt="Restoring the bends hurts even at half strength. Reversing the change helps in three of four comparisons."></figure>
+      <p>On both panels the average loss rose immediately. The initial slope of savings is negative, and the curve can only bend downward. No positive setting of that shared dial helps on these samples. The effects are small and changing weights inside the network could trace a different curve.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/spline-lift">See the derivation, Lean proof and paired comparisons</a></p>
+    </section>
     <section id="optimizer-basis">
       <h2>Can the optimizer change what looks important?</h2>
       <p>Use exactly the same starting predictor. Turn the two feature axes by 45° so one axis is their sum and the other is their difference. Take one AdamW step and express it in the original coordinates again.</p>

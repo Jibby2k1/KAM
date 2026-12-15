@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Did the learned bends overshoot?
+
+Restoring the bends increased loss by 0.72–2.46 millinats per token across two spline designs and two opened panels. All four initial savings slopes were negative. Reversing the final score change beat deletion in three of four adjusted comparisons. [16-start replay, intervals and proof](learning-geometry/spline-lift/)
+
 ### Does a more balanced first update help?
 
 In the 16-start readout-only diagnostic, the first AdamW step saved 3.42 millionths of a nat per target on the next training batch, compared with 3.18 after rotating the random perpendicular features and 5.42 for a post hoc matched-length gradient step. [First-step geometry and proof](learning-geometry/optimizer-basis/)

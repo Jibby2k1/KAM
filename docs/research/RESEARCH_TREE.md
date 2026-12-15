@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Spline direction** · [Why weakening the bends cannot rescue these predictions](learning-geometry/spline-lift/)
+
 **Optimizer coordinates** · [Identical starting predictions, different learning directions](learning-geometry/optimizer-basis/)
 
 **First-update geometry** · [Shared magnitude and sign contrast](learning-geometry/paired-directions/)
