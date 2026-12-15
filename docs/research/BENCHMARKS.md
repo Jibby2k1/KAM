@@ -1,9 +1,13 @@
 # KAM benchmark scorecard
 
-Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Did changing the optimizer help both attention models?
+
+The relative query and key update lowered log loss on all four previously examined panels in each of three paired starts for both architectures. Mean savings for dot and spline respectively were 4.13 and 4.28 millinats on Europe PMC, 5.61 and 6.49 on Kubernetes, 8.97 and 8.35 on Reuters, and 11.85 and 12.45 on BillSum. The shifted-source rule failed and the architecture interaction was unresolved. [Perplexity, controls, intervals and Lean proofs](learning-geometry/relative-step/)
 
 ### Do exact training matches explain the familiar-source benefit?
 

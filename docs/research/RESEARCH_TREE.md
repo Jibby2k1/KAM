@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Learning the update** · [Can identical predictions lead to different learning?](learning-geometry/relative-step/) · [Scores and geometry](https://www.raulv.dev/KAM/results.html#relative-step)
+
 **Repeated phrases** · [Does the benefit survive a stricter overlap filter?](learning-geometry/span-check/)
 
 **Removing the correction** · [When passage choices help](learning-geometry/window-shift/) · [Choose the edits](https://www.raulv.dev/KAM/results.html#window-shift)

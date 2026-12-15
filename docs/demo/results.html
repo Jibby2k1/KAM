@@ -192,6 +192,16 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="relative-step">
+      <h2>Can identical predictions lead to different learning?</h2>
+      <p>Multiply every query by four and divide every key by four. Their dot products stay the same. Now give both copies the same training examples. AdamW moved them apart. When we tied each step to the size of its weight block and accounted for the scale during clipping, both copies followed the same path for 512 updates.</p>
+      <figure><img loading="lazy" src="relative-motion.png" style="width:100%;height:auto" alt="Balancing query and key norms preserves their product. In a separate rotation test the learning rates must also agree to preserve predictions."><figcaption>Try query and key lengths of 8 and 2. Changing both to 4 keeps the product at 16 and reduces the sum of squared lengths from 68 to 32. The right panel tests a rotation in a small dot model.</figcaption></figure>
+      <h3>Does preserving that path help prediction?</h3>
+      <p>In a separate comparison at normal scale, the relative step lowered log loss for both dot attention and learned splines in all three starts on four samples. We could not establish a larger benefit for splines. Our transfer test fell short. Europe PMC gains were below our threshold, and on Kubernetes the uncertainty included no gain.</p>
+      <figure><img loading="lazy" src="relative-held.png" style="width:100%;height:auto" alt="Loss fell most on Reuters and BillSum. Neither shifted sample met both the effect size and uncertainty requirements."><figcaption>The two training curves nearly overlap. On BillSum, average spline perplexity fell from 17.25 to 17.03. The samples had been examined in earlier studies.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/relative-step">See the paired scores, calibration results and formal assumptions</a></p>
+    </section>
+
     <section id="span-check">
       <h2>Was it just remembering repeated phrases?</h2>
       <p>We removed every evaluation passage containing a run of 20 tokens seen in a training window. That left 425 Reuters and 218 BillSum passages. In all 16 paired starts on both samples the model still did better with its correction enabled.</p>
