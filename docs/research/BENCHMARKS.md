@@ -5,6 +5,15 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How concentrated was attention sensitivity before training?
+
+At length 33 all 1,536 first-block head and prefix observations reached rank 32 with position embeddings. Average effective dimension under native attention was 9.44. Removing positions reduced mean rank to 22.21. [CPU initialization study and proof](learning-geometry/visible-directions/)
+
+### Did a fitted affine replacement match the trained curves?
+
+Keeping the learned curves saved 0.442–0.800 millinats per token against the primary affine fit on Reuters and BillSum. All eight familiar comparisons passed the three-control sign rule, none reached one millinat across controls and none of eight external comparisons passed. This is a frozen intervention. [Loss, perplexity, accuracy and adjusted intervals](learning-geometry/affine-query/)
+
+
 ### Which query changes moved attention after one readout update?
 
 CPU diagnostic on the same second minibatches. Centering raised the effect of removing the quarter-turn sign-changing component from 0.035 to 0.174 billionths of a nat of attention KL in the random perpendicular model. Full removal fell from 2.237 to 0.379. [16 starts, head means and derivation](learning-geometry/key-metric/)

@@ -178,6 +178,20 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="visible-directions">
+      <h2>How many directions can attention see?</h2>
+      <p>Choose one key as a reference. Two keys give one score difference. Three give two. A 32-dimensional query therefore needs at least 33 keys before every direction can change a relative score.</p>
+      <figure><img loading="lazy" src="visible-directions.png" style="width:100%;height:auto" alt="First-block numerical rank reaches 32 by token 33, while effective dimension with attention weights is about nine."></figure>
+      <p>At token 33 the untrained decoder could distinguish all 32 directions on every sampled prefix with positions. Yet the spread of attention sensitivity was equivalent to only 9.44 equally strong directions on average. We should measure this starting point before attributing concentration to training.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/visible-directions">Work through the proof and remove position information</a></p>
+    </section>
+    <section id="affine-query">
+      <h2>What if we straighten the learned curve?</h2>
+      <p>Freeze the decoder. Record the corrections it makes during training examples. Fit a matrix and bias to imitate those corrections, then replace the learned curve in both blocks. We can fold that matrix and bias into the original query projection.</p>
+      <figure><img loading="lazy" src="affine-query.png" style="width:100%;height:auto" alt="All fitted replacements lose slightly on Reuters and BillSum. The effects on Europe PMC and Kubernetes remain unresolved."></figure>
+      <p>Keeping the curve helped on familiar text in every start. Even the biggest mean improvement in the chart was below one millinat per token, about 0.1% in perplexity. A large change in geometry can have a small effect on prediction.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/affine-query">Check the fit, intervals and five Lean results</a></p>
+    </section>
     <section id="key-metric">
       <h2>Can a query move without changing attention?</h2>
       <p>Start with two equally likely keys A = (1, 1) and B = (1, −1). Rotate a query change of length two. A horizontal move adds the same score to both keys. A vertical move separates them. This example uses unscaled dot products.</p>
