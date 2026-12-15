@@ -175,6 +175,13 @@
       </details>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/teacher-targets">See the derivation and compare the training rules</a></p>
     </section>
+    <section id="teacher-directions">
+      <h2>Would a bigger step fix imitation?</h2>
+      <p>Imagine drawing two arrows from the same starting point. One points toward the update learned from actual tokens. The other shows the update learned from a teacher. Stretching an arrow can change its length, but it cannot turn it.</p>
+      <figure><img src="teacher-directions.png" loading="lazy" style="width:100%;height:auto" alt="The arrows agree more closely for repeated tokens than for candidates new to the prefix. Both teacher steps are short."></figure>
+      <p>For repeated tokens, the best stretch recovered 82% of the direct update’s squared length. For new tokens it recovered 11%. These percentages measure weight alignment. They tell us where a simple rescaling might help, without promising a particular improvement in prediction.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/teacher-directions">Work through the projection and inspect the partial check on text</a></p>
+    </section>
     <section id="ropensci-confidence">
       <h2>Can a better probability make a worse first guess?</h2>
       <p>Yes. On 89 new rOpenSci articles, the confidence reader improved perplexity from 230.92 to 230.21. Fitting the same inputs to real next tokens reached 225.94, but its first guess was correct less often. Accuracy dropped from 11.29% to 11.06%. Squared probability error also increased.</p>
