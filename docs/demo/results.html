@@ -166,6 +166,13 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="initial-alignment">
+      <h2>Can two layers agree before they learn?</h2>
+      <p>Imagine giving an early layer its own vocabulary test. Would its mistakes suggest the same weight changes as the final layer’s mistakes? We compared the two gradient directions before the first training update.</p>
+      <figure><img src="initial-alignment.png" loading="lazy" style="width:100%;height:auto" alt="Across 16 starts, copying the final readout gives a mean gradient cosine of 0.961. Independent and shuffled readouts cluster near zero."></figure>
+      <p>Even a random model showed strong agreement when the early test copied the final vocabulary weights. Shuffling which word each row represents erased most of the agreement. The starting point matters when we ask how much agreement develops during learning.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/initial-alignment">Read the derivation, gradient checks and limitations</a></p>
+    </section>
     <section id="reversible-attention">
       <h2>Can the winner change without losing information?</h2>
       <p>Imagine three queries on a horizontal line. Key A reads the height of each point. Key B always scores zero. Every point starts below zero, so B wins all three.</p>
