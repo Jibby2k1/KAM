@@ -205,6 +205,13 @@
       <figure><img loading="lazy" src="frame.png" style="width:100%;height:auto" alt="Fixing offsets sometimes requires an ill-conditioned transformation even when scores can be preserved."></figure>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/bend-coordinates">Follow the algebra and inspect the checks</a></p>
     </section>
+    <section id="gradient-balance">
+      <h2>Could we recover a gradient after discarding it?</h2>
+      <p>In the paired query model the direction weights can trade changes with the query, key and output maps. Their gradients leave enough information to reconstruct the direction gradient. We tested that prediction by erasing it and solving for it at every update.</p>
+      <figure><img loading="lazy" src="balance.png" style="width:100%;height:auto" alt="Reconstructed updates track ordinary training closely. Freezing the directions without compensation produces different logits and weights."></figure>
+      <p>Across 16 short runs, the reconstructed updates kept the largest weight difference below 2 × 10⁻¹³. We still maintained the original optimizer state. This tells us where the learning signal is available, without showing that training can be cheaper.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/gradient-balance">Work through the cancellation and numerical replay</a></p>
+    </section>
     <section id="boundary-crossing">
       <h2>What changes when a boundary passes a token?</h2>
       <p>Look at one coordinate of a query. The blue dot stays put. A bend returns its distance from the line. Take two snapshots. You can average the two distances, or first move the line halfway and then measure the distance. These answers differ only if the line passes the dot.</p>

@@ -4,6 +4,8 @@ A model may have room to express a better answer, discover which record matters,
 
 **Learning with fixed parts** · [Training comparison](learning-geometry/plasticity/) · [What can change coordinates?](learning-geometry/bend-coordinates/)
 
+**Gradient balance** · [Recover the discarded direction gradient](learning-geometry/gradient-balance/)
+
 **Crossings in text** · [Which inputs actually change sides?](learning-geometry/boundary-crossing/)
 
 **Boundary crossings** · [When a bend changes sides](learning-geometry/curve-sweep/)
