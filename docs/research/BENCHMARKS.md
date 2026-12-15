@@ -5,6 +5,16 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can learned directions guide weight transfer?
+
+Matching two input lines before transplanting their output weights improved local response similarity in 128/128 paired checks. It beat index, reversed and shuffled assignments in 5/8 familiar and 0/8 external comparisons. Only 3/8 familiar cases additionally beat tying the two columns. No practical interchangeability claim. [Curves and prediction controls](learning-geometry/readout-matching/)
+
+
+### Can confidence alone reproduce the length reset?
+
+Even with one positive multiplier per position, the full edit beat the confidence-only copy in 6/8 external comparisons. The broad criterion failed. On Kubernetes the reset lowered log loss by 0.2297 millinats per token but rescued 67 guesses and spoiled 74 across repeated evaluations. [Scores, controls and proof](learning-geometry/prefix-confidence/)
+
+
 ### Does the length reset survive calibration?
 
 The same replayed models gave 0/8 reliable external reset wins with separate temperatures fitted on training labels, 8/8 with separate fits on book labels, and 6/8 sharing the book multiplier. The broad test failed. Top-choice accuracy moved by less than 0.003 percentage points on every panel averaged across variants. [Scores, controls and proofs](learning-geometry/length-calibration/)

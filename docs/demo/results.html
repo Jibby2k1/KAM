@@ -186,6 +186,22 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="readout-matching">
+      <h2>Where does a borrowed weight belong?</h2>
+      <p>Imagine one model puts a nearly horizontal feature first, while another puts it second. We can copy their weights by column number or match the directions first. Both choices use exactly the same borrowed numbers.</p>
+      <figure><img loading="lazy" src="readout-pair.png" style="width:100%;height:auto" alt="A learned query coordinate traced around the circle and similarity after swapping its feature weights."></figure>
+      <p>Matching directions brought the response closer to the recipient’s own in all 128 local checks. That comparison uses a circle of artificial inputs. We then tested whether the words the models predict also benefited.</p>
+      <figure><img loading="lazy" src="readout-impact.png" style="width:100%;height:auto" alt="Matching helped some Reuters and BillSum variants, with no reliable improvement over the two assignment controls on external text."></figure>
+      <p>Matching beat the deliberately reversed pairing in all eight familiar comparisons. Five also beat both copying by index and shuffling. None passed on external text. We found a partial correspondence between the features, but no reason to replace an intact model’s weights.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/readout-matching">See the circle calculation, five Lean lemmas and transplant scores</a></p>
+    </section>
+    <section id="prefix-confidence">
+      <h2>What if each word gets its own adjustment?</h2>
+      <p>We let the original model imitate the length reset by changing its confidence separately at every word. It could see both sets of predictions, but never the answer. Multiplying all scores by a positive number keeps the same winner.</p>
+      <figure><img loading="lazy" src="prefix-confidence.png" style="width:100%;height:auto" alt="The full reset beat its confidence-only imitation on all four Kubernetes variants and two out of four Europe PMC variants."></figure>
+      <p>On Europe PMC the top choice changed 5,326 times. The edit rescued 230 guesses, spoiled 194 and exchanged one wrong word for another 4,902 times. The full edit still saved more log loss than adjusting confidence alone on six of eight external comparisons. Our rule required eight.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/prefix-confidence">See the counts, three Lean lemmas and worked example</a></p>
+    </section>
     <section id="temperature-geometry">
       <h2>Changing confidence versus changing the answer</h2>
       <p>Imagine three possible next words. The point inside the triangle describes their probabilities. A point near a corner favors that word. The center gives all three equal probability.</p>

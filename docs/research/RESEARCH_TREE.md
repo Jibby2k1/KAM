@@ -2,6 +2,10 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Weight transfer** · [Matching directions across models](learning-geometry/readout-matching/)
+
+**Context and confidence** · [What one multiplier per prediction can explain](learning-geometry/prefix-confidence/)
+
 **Calibration and geometry** · [Resetting lengths and changing confidence](learning-geometry/length-calibration/)
 
 **Testing the axes** · [Length, rotation and separation](learning-geometry/rotation/)
