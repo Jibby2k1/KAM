@@ -165,6 +165,15 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="calibrated-history">
+      <h2>Can one model learn when to change its confidence?</h2>
+      <p>We gave each decoder its own global confidence setting, chosen on abstracts. Then we asked how much more a reader could gain by changing confidence separately at every prefix.</p>
+      <figure><img src="calibrated-history.png" style="width:100%;height:auto" loading="lazy" alt="Feedback saved 9.18 millinats. Changing scale using both decoders saved 6.22. The baseline reader alone saved 4.41."><figcaption>All comparisons use the same 100 previously examined Kubernetes articles. The reader uses only the baseline at inference. Shifting its adjustments to different articles weakened the gain.</figcaption></figure>
+      <details><summary>Why did the earlier experiment report 97%?</summary>
+      <p>The earlier calculation started with raw scores and measured a local projection. Here we start with calibrated scores and find the closest distribution by KL divergence. This scale change recovered 6.22 of 9.18 millinats, about 68%. The reader learned from examples of those adjustments on abstracts. It recovered 4.41 of 9.18, about 48%.</p>
+      <p>Consider what happens if copying a model and predicting text reward different answers. A model predicts 12% for a token, while a weaker imitation assigns it 27%. If the token actually occurs, the imitation makes the better prediction. Our loss calculation separates these two effects.</p></details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/calibrated-history">Inspect the paired comparisons, derivation and proofs</a></p>
+    </section>
     <section id="rank-switch">
       <h2>Can the winner change if the rankings stay fixed?</h2>
       <p>Suppose previously seen tokens get 60% of the probability and new tokens get 40%. The two seen tokens split their share almost evenly. One new token takes nearly all of its group’s share. Move the slider to spread that share over more tokens.</p>

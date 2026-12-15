@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Context-dependent confidence** · [How much survives calibration?](learning-geometry/calibrated-history/README.md) · [Compare the edits](https://www.raulv.dev/KAM/results.html#calibrated-history)
+
 **Learning a history signal** · [Readers on the same decoder](learning-geometry/history-readers/README.md) · [Watch the learning curves](https://www.raulv.dev/KAM/results.html#history-readers)
 
 **History feedback** · [Fresh technical articles](learning-geometry/history-transfer/README.md) · [Separate confidence from preference](https://www.raulv.dev/KAM/results.html#kube-history)

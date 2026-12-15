@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does context-specific confidence help after global calibration?
+
+On 100 previously opened Kubernetes articles, the reader saved 4.409 [3.873, 4.980] millinats per target against the calibrated baseline with group probabilities fixed. The two-decoder projection saved 6.223 and feedback saved 9.175. The reader also beat constant and shifted adjustments. 15,000 targets, 82 components, 16 paired starts, four equally weighted settings. [All eight comparisons and caveats](learning-geometry/calibrated-history/README.md).
+
 ### Do prefix features add information beyond the average adjustment?
 
 Matching the raw reader's mean during training, centered slopes saved 24.27 [19.84, 29.08] millinats against the offset alone on 128 abstracts and 8.28 [6.17, 10.58] on 256 books. The gain over raw features on books was unresolved. Previously opened windows of 150 targets, 16 starts, 512 updates, no feedback into the decoder. [Learning curves and matched controls](learning-geometry/history-readers/README.md).
