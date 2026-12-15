@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Bend geometry** · [Strength, direction and location](learning-geometry/curve-factors/)
+
 **Learning dynamics** · [When the curves start helping](learning-geometry/curve-time/)
 
 **Shrinkage** · [How far to move toward attention weighting](learning-geometry/fit-blend/)

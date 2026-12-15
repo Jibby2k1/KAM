@@ -5,6 +5,11 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What moved in the curved response from 128 to 512 updates?
+
+A three-factor analysis on unit circles assigned 67.3–71.6% of the projected change to amplitude, 27.3–30.5% to output direction and 0.9–3.4% to bend direction and offset across eight block means. This is an exploratory function-space measurement. [Why a two-factor answer depends on normalization](learning-geometry/curve-factors/)
+
+
 ### When did the query curves start helping?
 
 By update 128 all four variants showed a sustained benefit over fitted affine queries on Reuters and BillSum. Savings grew from 128 to 512 on both. External effects remained unresolved at every checkpoint. In one original model, final Reuters perplexity was 38.647 with curves vs 38.664 with the affine fit. [Four checkpoints and direct gap tests](learning-geometry/curve-time/)

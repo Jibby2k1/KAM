@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="factors.js" defer></script>
   <script src="shrink.js" defer></script>
   <script src="key-metric.js" defer></script>
   <script src="query-turn.js" defer></script>
@@ -178,6 +179,23 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="curve-factors">
+      <h2>Which part of a bend actually changed?</h2>
+      <p>Suppose the response starts at |x| and ends at 2|x|. We can write the final response as c |v x|. Move some scale from the output weight c to the input weight v while keeping their product at two.</p>
+      <label for="cf-scale">Input weight v = <output for="cf-scale" id="cf-v">1.00</output>  ·  Output weight c = <span id="cf-c">2.00</span></label>
+      <input id="cf-scale" type="range" min="100" max="200" value="100" style="width:100%">
+      <svg viewBox="0 0 720 240" style="width:100%;background:#f5f8fb" role="img" aria-label="Two fixed V shapes and bars showing how the attributed change shifts between output and input weights.">
+        <path d="M20 210H280M150 20V220" stroke="#bac7d3"/>
+        <path d="M30 122L150 210L270 122" stroke="#8797a5" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+        <path d="M30 34L150 210L270 34" stroke="#117470" stroke-width="4" fill="none"/>
+        <g font-size="18" fill="#193148"><text x="116" y="36">2 |x|</text><text x="138" y="132">|x|</text><text x="340" y="60" id="cf-out">Output weight 100%</text><text x="340" y="151" id="cf-in">Input weight 0%</text></g>
+        <rect x="340" y="72" height="30" width="330" fill="#615099" id="cf-a"/>
+        <rect x="340" y="163" height="30" width="0" fill="#cb592a" id="cf-b"/>
+      </svg>
+      <p>Only the bookkeeping changes. Each bar averages the effect of changing that weight first and changing it last. To avoid this ambiguity we measured total amplitude separately from the two directions in the model.</p>
+      <figure><img loading="lazy" src="curve-factors.png" style="width:100%;height:auto" alt="In a three-part decomposition, amplitude carries about two thirds of the change on a unit circle. After overall size matching, relative amplitude and output direction make comparable contributions."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/curve-factors">See the three-factor derivation, grid checks and proof audit</a></p>
     </section>
     <section id="curve-time">
       <h2>When does a learned bend start earning its place?</h2>
