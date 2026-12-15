@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does mixing ordinary and specialist models help at the same model count?
+
+With different training starts, the mixed dot pair cost 2.94 / 6.04 / 7.83 / 17.90 millinats per token against two specialist models on Europe PMC / Kubernetes / Reuters / BillSum. Adjusted intervals excluded zero on Reuters and BillSum. Each predictor reset its weights after 150 targets. [Matched pairs and the one-bit bound](learning-geometry/sequence-trust/)
+
 ### Does a dedicated repeat predictor help?
 
 Ordinary training → targeted exclusion plus a count specialist. Direct perplexity over 16 starts.

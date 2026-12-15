@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Online trust and model count** · [One bit per window and the stronger control](learning-geometry/sequence-trust/)
+
 **Direct specialist scores** · [What improved on BillSum and Reuters](learning-geometry/space-specialist/)
 
 **Passage exposure** · [Changing which passages enter training](learning-geometry/passage-exposure/)
