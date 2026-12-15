@@ -21,6 +21,7 @@
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
   <script src="inverse.js" defer></script>
+  <script src="sequence-trust.js" defer></script>
   <script src="space-forecast.js" defer></script>
   <script src="reversible-query.js" defer></script>
   <script src="dispersion.js" defer></script>
@@ -170,6 +171,26 @@
     <section id="sequence-trust">
       <h2>How much can it cost to start undecided?</h2>
       <p>Give two models equal weight. As each token arrives, give more weight to whichever model predicted the passage so far more accurately. The resulting probability for the entire passage is the average of the two models’ probabilities. Even if one model fails completely, the average retains at least half of the other model’s probability. That costs at most one bit per passage.</p>
+      <div id="trust-lab" hidden>
+        <h3>Try changing the evidence</h3>
+        <p>In this toy example A predicts another space with probability 80% and B predicts it with probability 20%. Reveal a repeat (R) or a stop (S). Try four repeats followed by four stops. Watch the models return to equal weight.</p>
+        <label for="trust-sample">Example</label>
+        <select id="trust-sample"><option value="change">The pattern changes</option><option value="steady">Always repeat</option><option value="alternate">Alternating outcomes</option></select>
+        <p><label for="trust-step">Decisions revealed</label> <output id="trust-count"></output></p>
+        <input type="range" id="trust-step" value="4" min="0" max="12" step="1" style="width:100%">
+        <button id="trust-next" type="button">Reveal next</button>
+        <button id="trust-reset" type="button">Start over</button>
+        <p id="trust-sequence" style="font:600 1rem monospace"></p>
+        <p>Weight on A over time · top 100%, center 50%, bottom 0%</p>
+        <svg viewBox="-5 -5 370 110" style="display:block;width:100%;max-width:660px" role="img" aria-label="Posterior weight on A after each observation">
+          <path d="M0 0H360 M0 50H360 M0 100H360" fill="none" stroke="currentColor" opacity=".3" stroke-dasharray="3 3"/>
+          <polyline id="trust-curve" stroke="#0c9488" stroke-width="2.5" fill="none"/>
+          <circle id="trust-dot" r="4" fill="#d26030"/>
+        </svg>
+        <div aria-live="polite"><p id="trust-stats"></p><p id="trust-gap"></p></div>
+        <div style="background:rgba(128,128,128,.18);height:10px;border-radius:8px"><div id="trust-bar" style="height:100%;background:#d26030;border-radius:8px"></div></div>
+        <p>The reference is the better single model for the whole prefix. It must stay with that choice throughout.</p>
+      </div>
       <figure><img loading="lazy" src="sequence-trust.png" style="width:100%;height:auto" alt="Mixing an ordinary model and a specialist beats one ordinary model. Using two specialists gives a lower mean loss on all four panels."></figure>
       <p>The guarantee only covers the two models we chose. A pair of independently trained specialist models gave lower mean loss than pairing one specialist with one ordinary model. The advantage was clearest on Reuters and BillSum.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/sequence-trust">Derive the update and inspect the matched controls</a></p>
