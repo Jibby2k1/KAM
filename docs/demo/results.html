@@ -165,6 +165,15 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="ropensci-confidence">
+      <h2>Can a better probability make a worse first guess?</h2>
+      <p>Yes. On 89 new rOpenSci articles, the confidence reader improved perplexity from 230.92 to 230.21. Fitting the same inputs to real next tokens reached 225.94, but its first guess was correct less often. Accuracy dropped from 11.29% to 11.06%. Squared probability error also increased.</p>
+      <figure><img src="ropensci-confidence.png" loading="lazy" style="width:100%;height:auto" alt="The reader saved 3.11 millinats per token and direct fitting saved 21.81. Shifting reader outputs between articles erased part of the benefit."></figure>
+      <details><summary>Work through a two-token example</summary>
+        <p>Suppose the correct token gets probability 0.01 on one question and 0.51 on another. The model wins one of two. Change those probabilities to 0.10 and 0.49. It now wins neither, yet the product of the two probabilities has risen from 0.0051 to 0.049. That lowers average log loss. This example illustrates how a tradeoff can occur. It does not locate its cause in these articles.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/ropensci-confidence">Compare the nine frozen tests and the exploratory accuracy checks</a></p>
+    </section>
     <section id="reader-directions">
       <h2>Do different models learn the same adjustment?</h2>
       <p>Imagine predicting the next word in a paragraph. Some candidates have already appeared. Others are new to this paragraph. We fitted a small reader to adjust confidence separately within each group. A positive weight pushes the reader to favor the leading candidates more strongly, holding its other inputs fixed.</p>

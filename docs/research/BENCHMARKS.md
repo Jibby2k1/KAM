@@ -5,6 +5,20 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does learned confidence transfer to rOpenSci?
+
+89 new article prefixes, 13,350 targets, 74 author or text groups, 16 paired starts and four equally weighted settings. Group probabilities held fixed.
+
+| Method | NLL ↓ | Perplexity ↓ | Top-1 ↑ | Brier ↓ |
+|---|---:|---:|---:|---:|
+| Raw | 5.60951 | 273.011 | 11.182% | 0.96934 |
+| Calibrated | 5.44209 | 230.924 | 11.285% | 0.95583 |
+| Reader | 5.43898 | 230.206 | 11.287% | 0.95579 |
+| Direct labels | 5.42028 | 225.942 | 11.063% | 0.95819 |
+| Feedback | 5.43721 | 229.799 | 11.326% | 0.95543 |
+
+The reader passed all three context-specific transfer tests. Direct fitting saved 18.696 [8.066, 30.371] millinats per token over the reader but lost ground on accuracy and Brier. [Frozen tests, exploratory checks and sensitivity](learning-geometry/ropensci-confidence/README.md).
+
 ### Does context-specific confidence help after global calibration?
 
 On 100 previously opened Kubernetes articles, the reader saved 4.409 [3.873, 4.980] millinats per target against the calibrated baseline with group probabilities fixed. The two-decoder projection saved 6.223 and feedback saved 9.175. The reader also beat constant and shifted adjustments. 15,000 targets, 82 components, 16 paired starts, four equally weighted settings. [All eight comparisons and caveats](learning-geometry/calibrated-history/README.md).

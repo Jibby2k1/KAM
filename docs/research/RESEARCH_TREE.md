@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Publisher transfer** · [rOpenSci and direct label controls](learning-geometry/ropensci-confidence/) · [Compare predictions](https://www.raulv.dev/KAM/results.html#ropensci-confidence)
+
 **Sensitivity** · [When two weights cancel](learning-geometry/cancellation/) · [Rotate an edit](https://www.raulv.dev/KAM/results.html#cancellation)
 
 **Shared weights** · [What repeats across training starts?](learning-geometry/reader-directions/) · [Compare the fitted directions](https://www.raulv.dev/KAM/results.html#reader-directions)
