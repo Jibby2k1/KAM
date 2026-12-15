@@ -165,6 +165,24 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="confidence-midpoint">
+      <h2>When do two forecasts beat the better one?</h2>
+      <p>Two readers see the same two possible tokens. They agree about the winner and disagree about its probability. Average their scores before turning them into probabilities. How often does that help?</p>
+      <div class="controls">
+        <label>How often the second token occurs <output for="cm-freq" id="cm-label">73%</output>
+          <input type="range" id="cm-freq" min="45" max="100" step="1" value="73">
+        </label>
+        <label>Multiplier settings <select id="cm-mode"><option value="plain">0.5 and 1.5</option><option value="clip">−0.5 and 1.5 with bounds</option></select></label>
+      </div>
+      <svg id="cm-view" role="img" aria-label="Loss saved by blending relative to the stronger single reader across outcome frequencies" viewBox="0 0 680 284"></svg>
+      <p id="cm-read" aria-live="polite"></p>
+      <details><summary>Work through the crossing</summary>
+        <p>With scores 0 and 1, the unbounded example gives the second token probabilities of 62.2% and 81.8%. The blended forecast gives it 73.1%. The blend always saves 0.02448 nats against the average loss. To beat the better reader it must save more than half the gap between the readers.</p>
+        <p>Try the bounded example. Averaging the proposals and then applying the lower limit of 0.25 gives 0.5. Applying the limit first and averaging gives 0.875. Now the saving against average loss depends on which token occurs.</p>
+      </details>
+      <p>This example uses constructed forecasts. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/confidence-midpoint">See the derivation and checked statements</a>.</p>
+      <script src="confidence-midpoint.js" defer></script>
+    </section>
     <section id="calibrated-history">
       <h2>Can one model learn when to change its confidence?</h2>
       <p>We gave each decoder its own global confidence setting, chosen on abstracts. Then we asked how much more a reader could gain by changing confidence separately at every prefix.</p>
