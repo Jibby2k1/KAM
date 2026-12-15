@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Training a specialist and measuring a learned spline](conditional-trust/README.md) · [Interactive gradient](https://www.raulv.dev/KAM/results.html#conditional-trust)
+
 [When the order is right and confidence is wrong](reuse-calibration/README.md)
 
 [Fixed radial attention and a query-dependent penalty](radial-replication/README.md)

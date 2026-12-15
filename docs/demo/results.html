@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="conditional-trust.js" defer></script>
   <script src="reuse.js" defer></script>
   <script src="query-path.js" defer></script>
   <script src="step-cost.js" defer></script>
@@ -198,6 +199,22 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="conditional-trust">
+      <h2>Can identical predictions teach different lessons?</h2>
+      <p>Two predictors share a job. A neural decoder reads a passage. A table counts which tokens followed the current one in earlier documents. We average their probabilities. How much feedback does the decoder get when we train on that average?</p>
+      <div style="padding:1rem;border:1px solid #8b9998;border-radius:12px">
+        <label for="ct-slider">Decoder probability of the correct token</label>
+        <input id="ct-slider" type="range" min="1" max="9" value="1" step="1" style="width:100%">
+        <p id="ct-probs"></p>
+        <p>The gradient from direct supervision is the full bar. The blue part shows how much reaches the decoder through the mixture.</p>
+        <div style="height:18px;background:#dce5eb;border-radius:4px;overflow:hidden"><div id="ct-bar" style="height:100%;background:#1866aa;width:10%"></div></div>
+        <p id="ct-explain" aria-live="polite"></p>
+      </div>
+      <p>Write the decoder’s loss as <em>x</em>. Its probability is exp(−<em>x</em>). Add the fixed table probability, divide by two and take the negative logarithm. Differentiating gives the decoder’s probability divided by the sum of both probabilities. That multiplier affects the extra training term. Every model still gets ordinary next-token feedback.</p>
+      <figure><img src="conditional-trust.png" alt="The direct conditional objective improves average hybrid loss more than the mixture objective on Bokeh, scikit-image and Vim help. Affine and spline points nearly coincide." style="width:100%;height:auto"><figcaption>Twenty-one small training runs. Direct training helped the hybrid slightly while hurting the standalone decoder. Neither query shape won reliably.</figcaption></figure>
+      <p>On held text from the training corpus, the mixture objective did better. That ordering reversed on three technical collections. Changing how often the table had seen a pair could not fully explain the reversal.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/conditional-trust">See the learning curves, matched comparisons and Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/conditional-trust/trust.md">Can entropy choose the better predictor?</a></p>
     </section>
     <section id="reuse-calibration">
       <h2>Can the model order examples correctly and still lose?</h2>

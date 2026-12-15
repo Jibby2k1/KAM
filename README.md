@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can identical predictions teach different lessons?** [Move the slider](https://www.raulv.dev/KAM/results.html#conditional-trust) to change the gradient ninefold at fixed loss. In [21 small training runs](docs/research/learning-geometry/conditional-trust/), the spline bent but did not reliably outperform an affine query.
+
 **Can good rankings make bad predictions?** A frozen decoder identified likely repeats but lost to counting on manual pages. Adjusting its confidence on 32 separate files reversed the average comparison. [Try the worked example](https://www.raulv.dev/KAM/results.html#reuse-calibration) · [See all 117,900 predictions summarized](docs/research/learning-geometry/reuse-calibration/README.md)
 
 **One rule traveled to a new genre.** On 40,640 next tokens in [historical messages to Congress](docs/research/learning-geometry/historical/README.md), a frozen lookup lowered perplexity from 17.101 to 16.770. It also beat a one-token vote and a rotated match. [See how the rule works](https://www.raulv.dev/KAM/results.html#historical).
