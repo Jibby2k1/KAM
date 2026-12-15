@@ -165,6 +165,15 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="history-readers">
+      <h2>Did it learn the prefix or just the average?</h2>
+      <p>Imagine guessing how often a word will repeat. One reader can only adjust its average guess. A second starts with that same adjustment and can use clues from the text. We trained them alongside identical decoder predictions.</p>
+      <figure><img src="history-readers.svg" style="width:100%;height:auto" loading="lazy" alt="Matching the average rescued early book performance. The matched reader beat the offset alone by 8.28 millinats at the end."><figcaption>At 128 updates, ordinary centering lagged on books. By 512 updates the gap had nearly vanished. The offset alone still trailed.</figcaption></figure>
+      <details><summary>How do we separate a clue from the average?</summary>
+      <p>Suppose 60% of positions usually introduce a new token. A prefix at 70% is ten points above that average. Subtracting 60% turns the feature into a deviation. We let the centered reader respond to deviations while copying the original reader’s average training adjustment at every step.</p>
+      <p>The prefix features saved 24.27 millinats per target on abstracts and 8.28 on books against the offset alone. Centering itself had no clear advantage over the original reader on books. These were previously studied samples.</p></details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/history-readers">Inspect the trajectories, controls and gradient proof</a></p>
+    </section>
     <section id="kube-history">
       <h2>Can a model learn from a hint we take away?</h2>
       <p>We gave a small decoder a training hint about whether the next token would repeat something in the prefix. One version could learn through that hint. The other trained its predictor separately. We removed the hint and tested both on 100 new Kubernetes articles.</p>
