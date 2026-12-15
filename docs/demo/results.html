@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="cycles.js" defer></script>
   <script src="conditional-trust.js" defer></script>
   <script src="reuse.js" defer></script>
   <script src="query-path.js" defer></script>
@@ -199,6 +200,20 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="cycle-geometry">
+      <h2>Can three reasonable comparisons disagree?</h2>
+      <p>Suppose a memory reader gives A a lead of 3 over B and B a lead of 2 over C. A consistent forecast must give A a lead of 5 over C. Try changing the last comparison.</p>
+      <label for="cycle-control">Lead of C over A</label>
+      <input id="cycle-control" type="range" min="-5" max="5" step="0.5" value="1" style="width:100%">
+      <svg viewBox="0 0 400 160" role="img" aria-label="Gaps around a triangle from A to B to C and back to A" style="max-width:480px;width:100%;display:block;margin:auto">
+        <path d="M175 30 L97 117 M115 135 H285 M303 117 L225 30" stroke="currentColor" fill="none" stroke-width="2"/>
+        <g fill="currentColor" text-anchor="middle" font-size="17"><text x="200" y="24">A</text><text x="82" y="141">B</text><text x="318" y="141">C</text><text id="cycle-ab" x="91" y="66"></text><text id="cycle-bc" x="200" y="124"></text><text id="cycle-ca" x="310" y="66"></text></g>
+      </svg>
+      <p id="cycle-result" aria-live="polite"></p>
+      <p>Subtract one third of the loop sum from each comparison. This makes the gaps add to zero with the smallest possible sum of squared changes. At −5 the scores already agree. At −2 the ranking is consistent but the distances still disagree.</p>
+      <figure><img src="continuation-cycles.png" loading="lazy" alt="About nine in ten eligible histories contain a loop. Fewer than two in a hundred have a loop among the top three candidates." style="width:100%;height:auto"><figcaption>Across 262,592 predictions, correcting gaps saved about 0.3 millinats per token over using the most common candidate as a reference. Exact counts helped more.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/cycles">Read the proof, benchmark and limitations</a></p>
     </section>
     <section id="conditional-trust">
       <h2>Can identical predictions teach different lessons?</h2>

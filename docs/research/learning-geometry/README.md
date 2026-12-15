@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[When comparisons form a loop](cycles/README.md) · [Explore a triangle](https://www.raulv.dev/KAM/results.html#cycle-geometry)
+
 [Training a specialist and measuring a learned spline](conditional-trust/README.md) · [Interactive gradient](https://www.raulv.dev/KAM/results.html#conditional-trust)
 
 [When the order is right and confidence is wrong](reuse-calibration/README.md)
