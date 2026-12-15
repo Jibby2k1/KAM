@@ -19,3 +19,5 @@ Let Δ be the loss of the first expert minus the second. The best possible savin
 This follows by writing the minimum as half the sum minus half the absolute difference. Consistent one-sided dominance gives exactly zero. For one decision per passage, average Δ across starts before taking its absolute value. Opposite signs cancel. Choosing separately can only increase oracle savings. [Lean identities](Expert.lean) · [Axiom audit](Expert.log)
 
 These descriptive results use previously examined 150-target windows. Each panel has its own hindsight constant baseline. All 32 saved result files passed hash checks. We checked the expression against direct minima and recomputed held-start decisions with explicit deletions. [Scores in nats](screen.csv)
+
+[When a bend helps on new examples](BEND.md) derives a separate squared-error criterion for a frozen update.
