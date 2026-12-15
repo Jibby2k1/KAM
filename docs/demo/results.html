@@ -175,6 +175,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="local-formatting">
+      <h2>What can a model learn in one passage?</h2>
+      <p>After a space, will another follow? A predictor trained on legislative text often expects a long run. In mathematical source code those runs can end much earlier. Give a second predictor a blank memory at the start of each passage. Let each correct forecast increase the relative weight of the predictor that gave it more probability.</p>
+      <figure><img loading="lazy" src="local-formatting.png" style="width:100%;height:auto" alt="Learning from the current passage costs a little on four earlier sources but saves 51 millinats per token on Mathlib. Trust in local counts diverges between code and bills."></figure>
+      <p>On 384 Mathlib modules, the mixture reduced perplexity by 5% against fixed counts. Almost the entire story came from 943 places where a run ended. Skipping repeats during neural training failed the original transfer test. The memory result holds for both attention designs and concerns formatting, without testing mathematical reasoning.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-formatting">Inspect the outcome breakdown, proof and matched controls</a></p>
+    </section>
     <section id="spline-lift">
       <h2>Did the spline just bend too far?</h2>
       <p>Imagine turning a dial. At zero we remove the bends and keep the straight part of each query. At one we recover the original predictions. Between them we interpolate the final token scores. If the bends helped a little but went too far, turning the dial slightly above zero would improve predictions.</p>

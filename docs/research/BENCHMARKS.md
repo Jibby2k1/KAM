@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does formatting specialization transfer to Mathlib?
+
+On 57,600 targets in 384 modules, zero of eight primary tests passed. The secondary local mixture saved 51.26 [44.26, 57.12] millinats per target over fixed counts. On ordinary training, post hoc dot perplexity went from 3702.25 to 3477.51 and paired from 3699.66 to 3474.27. These are code token forecasts. [Full scorecard including accuracy, sham, intervals and two-model controls](learning-geometry/local-formatting/)
+
 ### Did the learned bends overshoot?
 
 Restoring the bends increased loss by 0.72–2.46 millinats per token across two spline designs and two opened panels. All four initial savings slopes were negative. Reversing the final score change beat deletion in three of four adjusted comparisons. [16-start replay, intervals and proof](learning-geometry/spline-lift/)
