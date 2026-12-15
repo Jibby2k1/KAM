@@ -194,6 +194,17 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="bend-removal">
+      <h2>Can a model learn a feature that hurts its predictions?</h2>
+      <p>Suppose two clues contribute 0.6 each. A straight line adds their effects. A bend that returns only the amount above 1 gives zero for either clue alone and 0.2 for both together. That makes it possible to respond specifically to a combination.</p>
+      <figure>
+        <img src="bend-removal.png" alt="The learned spline beats dot in five of nine cells. Switching off the trained bends improves seven of nine cells." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Read each row across three orders of the training data. Left compares two training runs. Right changes one part of the trained model.</figcaption>
+      </figure>
+      <p>When we exchanged punctuation between reports, removing the bends reduced the interaction between earlier text and punctuation by 3.13%. On intact reports, predictions got slightly better. The extra flexibility changed behavior. We found no clear prediction gain over dot on these 2,031 positions.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/bend-removal">Explore the evidence, proof and expert routing check</a></p>
+    </section>
+
     <section id="starting-weights">
       <h2>How much does a model remember about its starting point?</h2>
       <p>We trained nine small models using three sets of starting weights and three orders of the same examples. The starting weights accounted for 88% of final variation in their forecasts. Did the models simply keep their initial preferences?</p>

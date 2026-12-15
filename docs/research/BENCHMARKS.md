@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a learned query bend help?
+
+[Paired removal study](learning-geometry/bend-removal/) · 2,031 PNNL punctuation positions across 728 title families, three starts × three orders. Mean next-token NLL in nats was 5.77128 for dot, 5.77105 for learned spline and 5.76774 with trained bends disabled. The spline advantage over dot was unresolved. Removing the bends saved 3.309 millinats [2.335, 4.305] over native spline in the exploratory comparison. Previously opened panel, intervals conditional on fits.
+
 ### What changed forecasts more, initialization or example order?
 
 On 2,031 technical report prefixes, changing only starting weights produced 76.58 millinats of Jensen–Shannon divergence and changing only example order produced 10.36. The paired difference was 66.22 [62.34, 70.59] conditional on nine dot-attention runs. Initial weights explained 88.0% of final variation in square-root probabilities, yet only 1.78% of the between-start variation lay in the original plane. [Controlled experiment and limits](learning-geometry/starting-weights/)
