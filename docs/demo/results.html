@@ -175,6 +175,20 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="branch-transfer">
+      <h2>Does a learned query correction travel well?</h2>
+      <p>Freeze the model and switch off the extra query transformations in both blocks. Now restore them one at a time. Test on other passages from the training sources, then on scientific abstracts and software discussions.</p>
+      <figure><img loading="lazy" src="branch-transfer.png" style="width:100%;height:auto" alt="Both nonlinear and linear branches help on Reuters and BillSum but hurt on Europe PMC and Kubernetes."></figure>
+      <p>Both designs changed sign. For the nonlinear first block the result held whichever block we restored first. That makes source dependence a stronger explanation than blaming nonlinear attention alone. These comparisons measure what a trained component does inside its own network.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/branch-transfer">Work through the attribution and check both orders</a></p>
+    </section>
+    <section id="run-memory">
+      <h2>How much detail should a memory keep?</h2>
+      <p>A longer run of spaces might signal that indentation will continue. Separate counts for each length can explain more of the examples after we see them. When predicting in real time, each new category starts with less evidence.</p>
+      <figure><img loading="lazy" src="run-memory.png" style="width:100%;height:auto" alt="More precise duration improves Mathlib scores slightly and hurts on BillSum despite a larger hindsight gain there."></figure>
+      <p>On BillSum, tracking run length explained 29.9 millinats per token in hindsight. The extra cost of estimating the separate probabilities was 43.2. Subtract them and we lose 13.3. Remembering whether the previous run was long also hurt both sources.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/run-memory">See the entropy calculation and permutation test</a></p>
+    </section>
     <section id="local-formatting">
       <h2>What can a model learn in one passage?</h2>
       <p>After a space, will another follow? A predictor trained on legislative text often expects a long run. In mathematical source code those runs can end much earlier. Give a second predictor a blank memory at the start of each passage. Let each correct forecast increase the relative weight of the predictor that gave it more probability.</p>

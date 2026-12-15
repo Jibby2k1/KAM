@@ -5,6 +5,12 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What transfers across sources?
+
+Restoring paired nonlinear query branches saved 4.19 and 5.58 millinats per token on Reuters and BillSum but cost 2.11 and 4.33 on Europe PMC and Kubernetes. The linear control also reversed. [Both blocks, restoration orders and intervals](learning-geometry/branch-transfer/)
+
+Finer duration memory saved 4.13 millinats per token on Mathlib and cost 13.28 on BillSum. The separate neural training correction moved loss by less than one millinat on every panel. [Memory and information](learning-geometry/run-memory/) · [Conditional loss](learning-geometry/specialist-loss/)
+
 ### Does formatting specialization transfer to Mathlib?
 
 On 57,600 targets in 384 modules, zero of eight primary tests passed. The secondary local mixture saved 51.26 [44.26, 57.12] millinats per target over fixed counts. On ordinary training, post hoc dot perplexity went from 3702.25 to 3477.51 and paired from 3699.66 to 3474.27. These are code token forecasts. [Full scorecard including accuracy, sham, intervals and two-model controls](learning-geometry/local-formatting/)
