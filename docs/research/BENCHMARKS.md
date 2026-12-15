@@ -5,6 +5,11 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the length reset survive calibration?
+
+The same replayed models gave 0/8 reliable external reset wins with separate temperatures fitted on training labels, 8/8 with separate fits on book labels, and 6/8 sharing the book multiplier. The broad test failed. Top-choice accuracy moved by less than 0.003 percentage points on every panel averaged across variants. [Scores, controls and proofs](learning-geometry/length-calibration/)
+
+
 ### Did the learned angle help?
 
 Keeping the two input directions perpendicular stayed inside the ±0.1 millinat tolerance in 16/16 comparisons. Length received 79.2% of the small projection training gain on Reuters and 79.6% on BillSum. Restoring the starting lengths after training improved 7/8 comparisons on the opened external samples. [Scores, intervention and attribution](learning-geometry/rotation/)

@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="length-calibration.js" defer></script>
   <script src="corners.js" defer></script>
   <script src="prior.js" defer></script>
   <script src="frame.js" defer></script>
@@ -184,6 +185,30 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="temperature-geometry">
+      <h2>Changing confidence versus changing the answer</h2>
+      <p>Imagine three possible next words. The point inside the triangle describes their probabilities. A point near a corner favors that word. The center gives all three equal probability.</p>
+      <p>One way to adjust confidence is to multiply all scores by the same positive number before converting them to probabilities. The teal curve shows every such prediction for this example over the slider range. The orange point changes the relative evidence for two words instead.</p>
+      <label>Score multiplier <input type="range" min="5" max="300" value="100" data-scale></label>
+      <label>Evidence for B <input type="range" min="-90" max="90" value="55" data-edit></label>
+      <svg viewBox="0 0 420 340" role="img" aria-label="Three possible words. The teal marker moves with the confidence slider. The orange marker responds to evidence." style="display:block;width:min(100%,31rem);height:auto">
+        <path d="M210 30 L50 307 L370 307 Z" fill="#168370" fill-opacity=".06" stroke="currentColor" stroke-opacity=".5"/>
+        <path d="M210 307 L210 215 L130 168.5 M210 215 L290 168.5" fill="none" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".5"/>
+        <g fill="currentColor" text-anchor="middle" font-size="16"><text x="210" y="21">A</text><text x="50" y="328">B</text><text x="370" y="328">C</text></g>
+        <path data-path fill="none" stroke="#198c83" stroke-width="3"/>
+        <circle data-raw r="6" fill="#198c83" stroke="white"/>
+        <circle data-adjust r="8" fill="none" stroke="#db5822" stroke-width="3"/>
+      </svg>
+      <output aria-live="polite"></output>
+      <p>Try moving the orange marker into B’s region, then try to reach it with the teal marker. Multiplying by a positive number always preserves the order of the scores. An internal change can cross the boundary. This is a worked example. The measurements below use 2,046 possible tokens.</p>
+    </section>
+    <section id="length-calibration">
+      <h2>Did changing the lengths just change confidence?</h2>
+      <p>On Europe PMC the edit changed the winning word 5,326 times and produced a net gain of 36 correct guesses over 2.46 million repeated model-token evaluations. One confidence multiplier missed over 99.8% of the probability change on both external samples. That change was tiny.</p>
+      <figure><img loading="lazy" src="length-calibration.png" style="width:100%;height:auto" alt="No external reset gain cleared the test after separate training calibration. All eight did after separate book calibration."></figure>
+      <p>We tested the same models twice. Fitting each predictor on training labels left no reliable external wins for the reset. Using separate books instead gave eight out of eight. Sharing the book multiplier between predictors reduced that to six. The choice of calibration text mattered far more than the length change itself.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/length-calibration">See the derivations, scores, threshold audit and seven Lean theorems</a></p>
     </section>
     <section id="rotation">
       <h2>The directions moved. Did that help?</h2>

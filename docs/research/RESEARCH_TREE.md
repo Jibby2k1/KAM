@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Calibration and geometry** · [Resetting lengths and changing confidence](learning-geometry/length-calibration/)
+
 **Testing the axes** · [Length, rotation and separation](learning-geometry/rotation/)
 
 **Learned axes** · [Four-corner geometry](learning-geometry/angles/) · [Real attention and prediction](learning-geometry/native-cycles/)
