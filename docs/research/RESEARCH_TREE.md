@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Removing the correction** · [When passage choices help](learning-geometry/window-shift/) · [Choose the edits](https://www.raulv.dev/KAM/results.html#window-shift)
+
 **Reciprocal preference** · [Four scores for each pair](learning-geometry/reciprocal/) · [Why the wrong words matter](https://www.raulv.dev/KAM/results.html#reciprocal)
 
 **Layer placement** · [Swapping versus shuffling](learning-geometry/layer-placement/) · [Rotate a matched response](https://www.raulv.dev/KAM/results.html#layer-placement)

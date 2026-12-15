@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="window-decisions.js" defer></script>
   <script src="reciprocal-tilt.js" defer></script>
   <script src="placement.js" defer></script>
   <script src="alternative.js" defer></script>
@@ -190,6 +191,23 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="window-shift">
+      <h2>What if the curve helps during training but gets in the way later?</h2>
+      <p>Train with a learned query correction, then turn it off. Compared with training ordinary dot attention from the start, this reduced perplexity on Europe PMC by 0.24% and Kubernetes by 0.37%. It raised perplexity on Reuters and BillSum. All 16 starts showed that tradeoff on these previously examined samples.</p>
+      <p>We also replayed recorded corrections during training. Changing one layer helped most passages on the two external samples. Turning off both corrections helped even more there.</p>
+      <figure><img loading="lazy" src="window-shift.png" style="width:100%;height:auto" alt="Changing one layer reduced average loss on 196 of 256 Europe PMC passages and 94 of 100 Kubernetes passages. Fewer than a third benefited on Reuters or BillSum."></figure>
+      <div class="lab" id="window-decisions">
+        <h3>Try choosing which passages get an edit</h3>
+        <p>Each number shows how loss changes if you switch. Negative is good. Always switching saves 5 in total. Can you beat that?</p>
+        <label><input type="checkbox" checked> Passage A (−4)</label>
+        <label><input type="checkbox"> Passage B (−2)</label>
+        <label><input type="checkbox"> Passage C (+1)</label>
+        <p><output aria-live="polite"></output></p>
+      </div>
+      <p>When almost everything benefits, there is little room for better choices. On Kubernetes, even using answers from other fits to decide passage by passage lost to a single choice in every balanced split, averaging the two directions.</p>
+      <figure><img loading="lazy" src="window-choice.png" style="width:100%;height:auto" alt="Passage choice saved loss on both familiar samples, was mixed on Europe PMC and lost on Kubernetes across the same 16 fits repartitioned."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/window-shift">See scores, controls, split sensitivity and three Lean proofs</a></p>
     </section>
     <section id="reciprocal">
       <h2>Can a model learn to prefer a particular set of weights?</h2>

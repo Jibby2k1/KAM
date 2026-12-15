@@ -5,6 +5,17 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What happens if we train with a learned query correction and remove it at evaluation?
+
+| Perplexity ↓ | Trained dot | Joint training | Joint training, correction off |
+|---|---:|---:|---:|
+| Reuters | 38.696 | 38.649 | 38.792 |
+| BillSum | 17.144 | 17.117 | 17.203 |
+| Europe PMC | 255.297 | 255.199 | 254.680 |
+| Kubernetes | 410.729 | 410.880 | 409.193 |
+
+All 16 paired starts showed lower loss with the correction removed versus dot on both external samples and higher loss on familiar text. This exploratory comparison reuses opened samples. [Intervals, evidence and limits](learning-geometry/window-shift/) · [Try the passage choices](https://www.raulv.dev/KAM/results.html#window-shift)
+
 ### Do both models prefer the query weights they trained with?
 
 Reciprocal preference passed 8/8 Reuters, 6/8 BillSum, 0/8 Europe PMC and 0/8 Kubernetes comparisons. On Kubernetes both models preferred the replacement in all four first-layer tests. Across these four opened samples the original model’s switching cost fell by 3.777 millinats per target from familiar to external text in an exploratory comparison. The edited model’s change was unresolved. [Perplexities, scores and proof](learning-geometry/reciprocal/) · [Try the three-word example](https://www.raulv.dev/KAM/results.html#reciprocal)
