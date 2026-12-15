@@ -5,6 +5,11 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When did the query curves start helping?
+
+By update 128 all four variants showed a sustained benefit over fitted affine queries on Reuters and BillSum. Savings grew from 128 to 512 on both. External effects remained unresolved at every checkpoint. In one original model, final Reuters perplexity was 38.647 with curves vs 38.664 with the affine fit. [Four checkpoints and direct gap tests](learning-geometry/curve-time/)
+
+
 ### Can a partial step improve attention imitation?
 
 Calibration on separate windows beat both endpoint fits for all 16 starts in all three layouts. The largest sample saved 0.938 trillionths of a nat of attention KL over ordinary regression. A fraction averaged across the other starts saved 0.939. No convincing next-token benefit. [Scope, formulas and decoder checks](learning-geometry/fit-blend/)

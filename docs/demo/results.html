@@ -179,6 +179,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="curve-time">
+      <h2>When does a learned bend start earning its place?</h2>
+      <p>Stop at four checkpoints. Replace each curved query correction with a matrix and bias fitted to the same training examples. On familiar text the cost of this edit grows as the model learns.</p>
+      <figure><img loading="lazy" src="curve-time.png" style="width:100%;height:auto" alt="The curve advantage grows on Reuters and BillSum. Europe PMC and Kubernetes estimates stay close to zero with wider intervals."></figure>
+      <p>In one first block the straight approximation already missed 69% of the variation at step 32. At step 512 it missed 68%. Meanwhile the benefit of keeping both blocks curved grew from 0.005 to 0.460 millinats per token on Reuters. The shape alone tells us little about the value of that shape.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/curve-time">Compare checkpoints, source gaps and perplexity</a></p>
+    </section>
     <section id="fit-blend">
       <h2>Can a useful change go too far?</h2>
       <p>Slide from ordinary regression toward the attention fit. In this illustrative quadratic model, the reward grows with the fraction moved and the cost grows with its square. Try 5%, 10% and 100%.</p>
