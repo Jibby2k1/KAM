@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Sensitivity** · [When two weights cancel](learning-geometry/cancellation/) · [Rotate an edit](https://www.raulv.dev/KAM/results.html#cancellation)
+
 **Shared weights** · [What repeats across training starts?](learning-geometry/reader-directions/) · [Compare the fitted directions](https://www.raulv.dev/KAM/results.html#reader-directions)
 
 **Forecast geometry** · [The exact midpoint criterion](learning-geometry/confidence-midpoint/README.md) · [Change the outcome frequency](https://www.raulv.dev/KAM/results.html#confidence-midpoint)

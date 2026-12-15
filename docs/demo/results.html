@@ -172,6 +172,18 @@
       <p>Hide all four fits from one training start. For new tokens, the average direction from the other starts was only 10° away. For repeated tokens it was 24° away. Even using only the other attention type recovered much of the pattern. These angles measure agreement between auxiliary readers. The underlying attention circuits could still be different.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/reader-directions">See the calculation and how entropy couples to variance</a></p>
     </section>
+    <section id="cancellation">
+      <h2>How can a big edit do almost nothing?</h2>
+      <p>Imagine a vocabulary of 2,046 tokens. After seeing 30 different tokens, 2,016 remain. After 31, 2,015 remain. We gave the reader both the count so far and the logarithm of the count remaining. Over short prefixes, those inputs trace almost the same line in opposite directions.</p>
+      <figure><img src="cancellation.png" loading="lazy" style="width:100%;height:auto" alt="The two standardized features fall on a descending line. Magnifying their sum a hundredfold reveals a slight arch."></figure>
+      <p>Rotate a weight edit of length 0.01. At −45° the two changes reinforce each other. At +45° they nearly cancel. The bar shows the root-mean-square change in the confidence multiplier before clipping, calculated from 15,000 Kubernetes positions.</p>
+      <label for="cancel-angle">Direction of edit</label> <output id="cancel-output" for="cancel-angle"></output>
+      <input style="display:block;width:100%" id="cancel-angle" type="range" min="-45" max="45" step="1" value="-45">
+      <meter id="cancel-response" aria-label="RMS change" style="width:100%;height:2rem" min="0" max="0.0142" value="0.014133"></meter>
+      <p id="cancel-read" aria-live="polite"></p>
+      <p>The two endpoints differ by 261×. The feature design alone causes this effect. To interpret learning we also need to measure what the fitted weights do on real prefixes. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/cancellation">See the bound, proof and measurements</a>.</p>
+      <script src="cancellation.js" defer></script>
+    </section>
     <section id="confidence-midpoint">
       <h2>When do two forecasts beat the better one?</h2>
       <p>Two readers see the same two possible tokens. They agree about the winner and disagree about its probability. Average their scores before turning them into probabilities. How often does that help?</p>
