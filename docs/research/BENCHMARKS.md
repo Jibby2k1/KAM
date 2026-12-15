@@ -5,6 +5,18 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the paired branch help fit the training corpus?
+
+Replay only, 3,584 already trained windows, 537,600 scored targets. The separate 512-window scale fit also uses training data. Lower training perplexity means closer fit on those examples.
+
+| Arm | Native | Deleted | Scaled native | Scaled deleted |
+|---|---:|---:|---:|---:|
+| Dot | 30.018 | — | 30.014 | — |
+| Orthogonal | 29.966 | 30.120 | 29.962 | 30.056 |
+| Sum and difference | 29.966 | 30.119 | 29.962 | 30.056 |
+
+Removal hurt on each training source and helped on both previously examined evaluation panels. [Training and evaluation contrasted](learning-geometry/training-reversal/) · [Binary formatting diagnostic](learning-geometry/space-forecast/)
+
 ### Can the early block train on its own?
 
 Perplexity, 16 paired starts per cell, 512 updates, 38,400 abstract and 15,000 Kubernetes targets. Copied and independent refer to the auxiliary vocabulary weights at initialization. Both blocks use separate clipping groups throughout this study.

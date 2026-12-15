@@ -21,6 +21,7 @@
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
   <script src="inverse.js" defer></script>
+  <script src="space-forecast.js" defer></script>
   <script src="reversible-query.js" defer></script>
   <script src="dispersion.js" defer></script>
   <script src="article.js" defer></script>
@@ -165,6 +166,32 @@
       <figure><img src="local-curves.png" loading="lazy" style="width:100%;height:auto" alt="Radial leads on news and bills. On books its lead at 150 keys contrasts with a loss at three keys."/><figcaption>Each point compares separately trained models at the same width and update. Above zero means radial predicted better.</figcaption></figure>
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
+    </section>
+    <section id="training-reversal">
+      <h2>What happens if we switch off the learned query branch?</h2>
+      <p>We replayed 112 fits and switched off the extra transformation without changing the rest of the model. Predictions got worse on all three training sources and better on both evaluation sources. Every start showed the reversal for the two main paired query variants.</p>
+      <figure><img src="training-reversal.png" loading="lazy" style="width:100%;height:auto" alt="Deleting the branch costs more loss as training progresses. It helps prediction on Europe PMC and Kubernetes."></figure>
+      <p>Even among training windows with no repeated space tokens, the branch helped. Its usefulness on training data goes beyond that one formatting pattern. The evidence cannot separate memorization from differences between sources.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/training-reversal">Inspect the attention controls, source breakdown and journal sensitivity</a></p>
+    </section>
+    <section id="space-forecast">
+      <h2>Can a prediction improve for the wrong reason?</h2>
+      <p>Consider a smaller problem than language modeling. Will the next token be a standalone space? A constant forecast trained on our mixture says 13.02%. A rule that looks at the previous token says 83.26% after a space and 2.51% otherwise.</p>
+      <p>In the abstract evaluation, none of the 230 standalone spaces was followed by another. How can the rule still beat the constant? Try changing the constant forecast below. The conditional rule stays fixed.</p>
+      <label for="sf-panel">Text sample</label>
+      <select id="sf-panel"><option value="abs">Abstracts</option><option value="kube">Kubernetes</option><option value="fit">Training mixture</option></select>
+      <p><label for="sf-rate">Constant probability of a space <output id="sf-value"></output></label>
+      <input type="range" id="sf-rate" min="0.001" max="0.4" value="0.13022135416666666" step="any" style="width:100%"></p>
+      <button type="button" id="sf-base">Use training frequency</button>
+      <button type="button" id="sf-oracle">Use sample frequency (hindsight)</button>
+      <p id="sf-count"></p>
+      <div id="sf-bars" aria-live="polite"></div>
+      <p>Each bar shows millinats saved per target across the entire sample. Right helps. Left hurts. The last bar sums the first two.</p>
+      <details><summary>Where does the gain come from?</summary>
+        <p>On abstracts, the training constant vastly overpredicts spaces. The rule reduces that mistake on almost every position. It loses heavily after spaces, but there are very few of those. With the sample frequency as a reference, the same rule loses overall.</p>
+        <p>The gain equals information in the previous flag plus the constant’s mismatch with the sample, minus the rule’s conditional mismatch. This simple binary example uses measured counts. It does not measure the full model’s perplexity.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/space-forecast">Check the four counts, the derivation and Lean proofs</a></p>
     </section>
     <section id="local-training">
       <h2>What did the early layer learn to predict?</h2>

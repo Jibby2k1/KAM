@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Training and evaluation disagree** · [Query branch reversal](learning-geometry/training-reversal/) · [Information and base-rate errors](learning-geometry/space-forecast/) · [Change the reference forecast](https://www.raulv.dev/KAM/results.html#space-forecast)
+
 **Learning by parts over time** · [Local gradients, token pairing and 224 models](learning-geometry/local-training/) · [Explore the figures](https://www.raulv.dev/KAM/results.html#local-training)
 
 **Learning by parts** · [Agreement before training](learning-geometry/initial-alignment/) · [See all 16 starts](https://www.raulv.dev/KAM/results.html#initial-alignment)
