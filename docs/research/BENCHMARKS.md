@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which query changes moved attention after one readout update?
+
+CPU diagnostic on the same second minibatches. Centering raised the effect of removing the quarter-turn sign-changing component from 0.035 to 0.174 billionths of a nat of attention KL in the random perpendicular model. Full removal fell from 2.237 to 0.379. [16 starts, head means and derivation](learning-geometry/key-metric/)
+
 ### What did the query learn beyond a constant?
 
 After 512 updates, restoring input dependence above the training mean helped in 8/8 familiar comparisons and was unresolved in 8/8 external comparisons. [Two initializations and 64 contrasts](learning-geometry/mean-query/)

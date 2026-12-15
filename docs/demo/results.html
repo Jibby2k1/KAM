@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="key-metric.js" defer></script>
   <script src="query-turn.js" defer></script>
   <script src="query-centering.js" defer></script>
   <script src="attention-swap.js" defer></script>
@@ -176,6 +177,31 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="key-metric">
+      <h2>Can a query move without changing attention?</h2>
+      <p>Start with two equally likely keys A = (1, 1) and B = (1, −1). Rotate a query change of length two. A horizontal move adds the same score to both keys. A vertical move separates them. This example uses unscaled dot products.</p>
+      <div style="border:1px solid #94a8b4;border-radius:10px;padding:1rem">
+        <label for="km-angle">Query angle <output id="km-angle-label" for="km-angle">0°</output></label>
+        <input type="range" id="km-angle" min="-180" max="180" value="0" style="width:100%">
+        <svg viewBox="0 0 660 260" style="width:100%;background:#f7fafc" role="img" aria-label="The query arrow turns at fixed length. Bar widths show how the two keys divide attention.">
+          <circle cx="140" cy="130" r="100" stroke="#a0b3c5" fill="none"/>
+          <path d="M20 130H260 M140 10V250" stroke="#a0b3c5" fill="none"/>
+          <defs><marker id="km-tip" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#192f48"/></marker></defs>
+          <line x1="140" y1="130" x2="240" y2="130" id="km-arrow" stroke="#192f48" stroke-width="4" marker-end="url(#km-tip)"/>
+          <g font-size="22" fill="#192f48">
+            <text id="km-a" x="315" y="60">A   50%</text><text id="km-b" x="315" y="160">B   50%</text>
+          </g>
+          <path d="M315 90h300 M315 190h300" stroke="#dbe6ef" stroke-width="28"/>
+          <rect x="315" y="76" width="150" height="28" id="km-first" fill="#09756f"/>
+          <rect x="315" y="176" width="150" height="28" id="km-second" fill="#b54722"/>
+        </svg>
+        <p id="km-result" aria-live="polite"></p>
+      </div>
+      <p>KL measures how much the probability distribution changed. For small changes, half the variance of the score changes under the original attention approximates KL. Try 90° to see where the approximation breaks down.</p>
+      <figure><img loading="lazy" src="key-metric.png" style="width:100%;height:auto" alt="In the original model radius dominates attention movement. After centering, the quarter-turn component is comparable to radius."></figure>
+      <p>On the first CPU readout update, centering amplified the attention change from the component that flips after a quarter turn by about five times in the random perpendicular model. The full update moved attention less. This measures movement alone.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/key-metric">Derive the formula and check the decoder measurements</a></p>
     </section>
     <section id="mean-query">
       <h2>How much did the model need to see the input?</h2>
