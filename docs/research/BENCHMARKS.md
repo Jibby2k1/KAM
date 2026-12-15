@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Do exact training matches explain the familiar-source benefit?
+
+After excluding 20-token matches, the intact correction saved 1.140 millinats per token versus trained dot on 425 Reuters windows and 1.661 on 218 BillSum windows. Removing the correction raised loss versus intact in all 16 paired starts on both samples. [Exploratory intervals, filter sensitivity and limitations](learning-geometry/span-check/)
+
 ### What happens if we train with a learned query correction and remove it at evaluation?
 
 | Perplexity ↓ | Trained dot | Joint training | Joint training, correction off |

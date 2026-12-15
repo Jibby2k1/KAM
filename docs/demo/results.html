@@ -192,6 +192,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="span-check">
+      <h2>Was it just remembering repeated phrases?</h2>
+      <p>We removed every evaluation passage containing a run of 20 tokens seen in a training window. That left 425 Reuters and 218 BillSum passages. In all 16 paired starts on both samples the model still did better with its correction enabled.</p>
+      <figure><img loading="lazy" src="span-check.png" style="width:100%;height:auto" alt="The correction helped on both familiar samples even without an exact 20-token match. Whether it helped more with a match remains uncertain."></figure>
+      <p>Shorter matches are common. With a 10-token cutoff, only 10 of 512 BillSum passages remain and the estimate changes sign. A filter can dramatically change the population we measure.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/span-check">See the matched controls, uncertainty and five cutoffs</a></p>
+    </section>
     <section id="window-shift">
       <h2>What if the curve helps during training but gets in the way later?</h2>
       <p>Train with a learned query correction, then turn it off. Compared with training ordinary dot attention from the start, this reduced perplexity on Europe PMC by 0.24% and Kubernetes by 0.37%. It raised perplexity on Reuters and BillSum. All 16 starts showed that tradeoff on these previously examined samples.</p>
