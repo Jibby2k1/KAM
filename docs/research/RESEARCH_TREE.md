@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Output interpretation** · [Punctuation mass and conditional choice](learning-geometry/punctuation/) · [Combine two forecasts](https://www.raulv.dev/KAM/results.html#punctuation-split)
+
 **Learned query functions** · [Training with a bend and switching it off](learning-geometry/bend-removal/) · [See all nine comparisons](https://www.raulv.dev/KAM/results.html#bend-removal)
 
 **Learning dynamics** · [Starting weights and example order](learning-geometry/starting-weights/) · [Explore the initial plane](https://www.raulv.dev/KAM/results.html#starting-weights)

@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which part of the prediction improves?
+
+[Class and token choice](learning-geometry/punctuation/) · 207,000 targets per fit on four previously examined sources, three starts. Using active punctuation probabilities with disabled within-class predictions saved 0.108 millinats [0.029, 0.175] versus disabled and 0.636 [0.130, 1.116] versus active, weighting each source equally. Both fell short of the one-millinat minimum. Two forward passes.
+
 ### Does a learned query bend help?
 
 [Paired removal study](learning-geometry/bend-removal/) · 2,031 PNNL punctuation positions across 728 title families, three starts × three orders. Mean next-token NLL in nats was 5.77128 for dot, 5.77105 for learned spline and 5.76774 with trained bends disabled. The spline advantage over dot was unresolved. Removing the bends saved 3.309 millinats [2.335, 4.305] over native spline in the exploratory comparison. Previously opened panel, intervals conditional on fits.

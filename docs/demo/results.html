@@ -194,6 +194,21 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="punctuation-split">
+      <h2>Does the model know when a comma is coming?</h2>
+      <p>Imagine that one model is good at predicting when punctuation will occur. Another is good at choosing the mark. We can combine those skills by multiplying two probabilities. Try moving either slider.</p>
+      <p><label for="punct-mass">Chance of punctuation</label> <input type="range" min="1" max="99" value="10" id="punct-mass"></p>
+      <p><label for="comma-share">Comma’s share within punctuation</label> <input type="range" min="1" max="99" value="40" id="comma-share"></p>
+      <p><output for="punct-mass comma-share">10% × 40% gives the comma a 4% chance overall.</output></p>
+      <figure>
+        <img src="punctuation-split.png" alt="Keeping bends slightly improves the average class score on four sources. Within-class scores favor removal on technical text and active bends on news and bills." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Read the scales separately. Choosing a token within its class explains most of the difference between news and technical writing.</figcaption>
+      </figure>
+      <p>On previously examined sources, combining active class probabilities with the remaining decoder’s token choices gave a small average gain. The gain fell short of our threshold and required running both versions.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/punctuation">Check the calculation, paired comparisons and Lean proofs</a></p>
+    </section>
+    <script src="punctuation-split.js" defer></script>
+
     <section id="bend-removal">
       <h2>Can a model learn a feature that hurts its predictions?</h2>
       <p>Suppose two clues contribute 0.6 each. A straight line adds their effects. A bend that returns only the amount above 1 gives zero for either clue alone and 0.2 for both together. That makes it possible to respond specifically to a combination.</p>
