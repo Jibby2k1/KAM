@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When does learning the mixture hurt?
+
+[Routing by pair frequency](learning-geometry/support-routing/) · Same 88 opened articles. The spline gate raised perplexity from 271.39 to 283.51 and 304.54 to 312.32 versus equal weights. Exploratory within-group centering reached 269.45 and 303.49. The linear control nearly matched it. Neither decision rule passed in full.
+
 ### Do short counts transfer to a new publisher?
 
 [The Carpentries](learning-geometry/carp-count/) · 88 articles, 13,200 targets. Decoder / counts / equal blend perplexities were 449.52 / 509.39 / 271.39 after the Reuters mixture and 481.44 / 575.20 / 304.54 after BillSum. All 12 adjusted loss comparisons favored the blend. Counts alone led on first guesses. The table adds memory. No spline advantage established.

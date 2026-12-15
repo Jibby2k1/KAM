@@ -194,6 +194,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="support-routing">
+      <h2>Which forecasts should we trust?</h2>
+      <p>Suppose a table has never seen the last two tokens together. It can still make a guess using just the last one. The learned router gave that guess about a fifth of the weight. On a new publisher, these cases accounted for most of the loss against a simple 50/50 blend.</p>
+      <figure><img src="support-routing.png" alt="Missing pairs rose from around 10% to over 35% of targets and accounted for most of the loss." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Above zero, routing helped. Below zero, equal weights did better.</figcaption></figure>
+      <p>We tried preserving differences within each frequency group while resetting its average to 50%. That helped a little on these same articles. A linear gate came close. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/support-routing">Explore the correction and the proof</a>.</p>
+    </section>
     <section id="carp-count">
       <h2>Can a weaker predictor help on new text?</h2>
       <p>On 88 new articles, a table of what followed the last two tokens made the most correct first guesses. When it missed, it could give the right answer very little probability. The decoder helped cover those misses.</p>
