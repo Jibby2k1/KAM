@@ -47,3 +47,5 @@ These nine exploratory comparisons use a separate Bonferroni family on the same 
 [All metrics](metrics.csv) · [Raw geometry](geometry.csv) · [Exploratory intervals](explore.csv) · [Projection proof](proof/Tangent.lean) · [Audit](proof/Tangent.log) · [Finite KL identity](proof/Information.lean) · [Audit](proof/Information.log) · [Derivation](GEOMETRY.md)
 
 The metrics table reports derivatives before group adjustment. Exploration reports R minus B for losses, accuracy and reciprocal rank as fractions. All historical replay checks passed across 32 state files, 25 L4 jobs and 2,823 GPU seconds. One publisher and a small decoder constrain generalization. This does not establish a general pretraining advantage.
+
+[Article-level sensitivity checks](sensitivity/README.md) · The isolated raw scale edit helped on all 100 article averages. The recovery ratio was 97.09% [91.23%, 103.59%].
