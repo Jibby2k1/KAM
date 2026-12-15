@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Learning short addresses** · [When a weaker predictor makes a better partner](learning-geometry/learned-addresses/) · [See the reversal](https://www.raulv.dev/KAM/results.html#learned-addresses)
+
 **Continuation identity** · [What the count table contributes on separate documents](learning-geometry/continuation-identity/) · [Swap the labels](https://www.raulv.dev/KAM/results.html#continuation-identity)
 
 **Uncertainty** · [A controlled geometry that failed to carry over to natural text](learning-geometry/uncertainty-distance/) · [Step through training](https://www.raulv.dev/KAM/results.html#uncertainty-distance)

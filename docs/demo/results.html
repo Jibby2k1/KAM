@@ -194,6 +194,14 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="learned-addresses">
+      <h2>Can a weaker predictor make a better partner?</h2>
+      <p>We trained two small heads to predict from just the last two tokens. One adds their embeddings. The other learns a bend where two coordinates meet. Each head learned partly from continuations in other training documents. Neither needs the table when making a prediction.</p>
+      <figure><img src="learned-addresses.png" alt="Mixing a spline head with the decoder reduced loss more than mixing an additive head on Reuters and BillSum. The ordering reversed on two other publishers." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Above zero on the horizontal scale, the spline helped. The pattern reversed on other publishers even when we looked at identical two-token histories.</figcaption></figure>
+      <p>On Reuters, the spline head alone cost 32.14 extra millinats per target. In an equal blend, half that cost was outweighed by 21.04 millinats of extra benefit from combining different forecasts. At 75% weight on the short head, the advantage disappeared.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/learned-addresses">Work through the calculation, proofs and stronger table baseline</a></p>
+    </section>
     <section id="continuation-identity">
       <h2>Can the same uncertainty give a worse answer?</h2>
       <p>Suppose the correct next token is A. The decoder gives A and B equal chances. A separate table favors A. We average their probabilities. Swap the labels on the table and watch what changes.</p>

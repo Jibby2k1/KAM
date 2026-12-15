@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a small head learn the table's choices?
+
+[Learned two-token queries](learning-geometry/learned-addresses/) · Full passage evaluation on 38,400 targets per source. Frozen / taught additive blend / taught spline blend / full count blend perplexities were Reuters 36.22 / 35.99 / 35.81 / 22.96 and BillSum 35.31 / 34.28 / 34.13 / 21.88. Spline beat additive in the blend on both source panels, but lost in all four outside comparisons by point estimate. The full decision rule failed.
+
 ### Does a count table help because of its confidence or its token choices?
 
 [Separate document references](learning-geometry/continuation-identity/) · Repeated isolated two-token prefixes only. On 69,904 Reuters and 1,598,638 BillSum document-prefix observations, equal-blend macro perplexity was 68.58 and 54.61. Relabeling probabilities involving observed continuations preserved table entropy and raised perplexity to 191.72 and 100.48. Confidence calibration alone gave no clear improvement over a scalar. These are conditional diagnostics with an extra table.
