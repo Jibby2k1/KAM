@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the branch disappears · KAM</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#183348;max-width:995px;margin:auto;padding:30px 18px;font:16px/1.55 system-ui,sans-serif}
+small{font-size:12px;letter-spacing:2px;font-weight:750;color:#006c61}h1{font:normal clamp(34px,5.2vw,54px)/1.09 Georgia,serif;margin:.35em 0}p{max-width:80ch}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,1fr);gap:18px;margin:26px 0}
+figure,aside{margin:0;border:1px solid #d7dfdc;border-radius:12px;background:#fff;padding:16px}aside{display:flex;flex-direction:column;gap:12px}
+svg{display:block;width:100%;font:14px system-ui;overflow:visible}figcaption,footer{font-size:14px;color:#49616e}
+button,select{padding:7px 10px;border:1px solid #a5b7bb;background:#fff;color:#173245;font:inherit;border-radius:6px}button{cursor:pointer}button:disabled{opacity:.42}
+input{width:100%;accent-color:#006b63}label{display:block;font-weight:600}.row{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.bar{background:#ebeeed;height:9px;overflow:hidden;border-radius:6px;margin:5px 0 10px}.fill{height:100%}h2{font:normal 26px Georgia;line-height:1.12;margin:0}hr{border:0;border-top:1px solid #e1e5e4;width:100%;margin:4px 0}
+#readings{font-size:15px}#phase{font-size:15px;min-height:46px}a{color:#00685e}output{font-variant-numeric:tabular-nums}
+@media(max-width:705px){main{grid-template-columns:1fr}body{padding:18px 12px}figure{padding:9px}aside{gap:7px}#phase{min-height:0}}
+</style>
+<small>KAM &nbsp; / &nbsp; LEARNING BY PARTS</small>
+<h1>After the branch disappears</h1>
+<p>Two decoders start with identical predictions. One learns with a temporary spline and one with a temporary linear map. Both extra branches switch off after update 256. What difference survives in the attention weights that stay?</p>
+<main>
+<figure>
+<div class="row"><b style="color:#006e68">● Reuters training</b><b style="color:#a24822">◆ BillSum training</b></div>
+<svg id="map" role="img" aria-label="Projection of attention differences onto a plane fixed at the halfway checkpoint" viewBox="0 0 490 365"></svg>
+<figcaption>Each point is a spline-trained score matrix minus its linear-trained counterpart, with both branches turned off for the measurement. Faint lines connect measured checkpoints. The horizontal axis follows the directions the two training mixtures share at the switch.</figcaption>
+</figure>
+<aside>
+<div class="row"><label for="seed">Paired start</label><select id="seed"><option>71000</option><option>71001</option><option>71002</option></select></div>
+<div class="row"><button id="back" aria-label="Previous checkpoint">←</button><label for="stage">Update <output id="step"></output></label><button id="forward" aria-label="Next checkpoint">→</button></div>
+<input type="range" id="stage" value="2" min="0" max="4" step="1">
+<output id="phase"></output>
+<hr>
+<h2>Outside this plane</h2>
+<div id="readings" aria-live="polite"></div>
+<figcaption>Bars measure the percentage of squared length hidden by the projection. The cosine compares the full vectors. It equals 1 for the same direction and 0 for perpendicular directions.</figcaption>
+</aside>
+</main>
+<h2>Why freeze the view?</h2>
+<p>At update 256 the two difference vectors define a plane. Both lie in it by construction. Keeping those axes fixed lets us see whether later learning leaves that plane. Each start has its own axes. The paths show changes in how attention compares keys at fixed normalized inputs. Actual inputs also change over training.</p>
+<p>For each of six heads, we multiply its query and key projections together, including the query bias and the effect of normalization. The key bias cancels when comparing two positions. The result has 97 × 96 entries per head. We stack all 55,872 entries before projecting.</p>
+<footer>The training mixtures share 1,024 ACL abstracts. Their remaining slots contain two copies of 1,536 windows from the named collection. The figure compares paired runs, with no interpolation of learned checkpoints. <a href="results.html#weight-swaps">Back to the course</a></footer>
+<script>
+const records=[{"seed":71000,"step":0,"source":"wire","x":0,"y":0,"outside":null,"length":0,"cos":null},{"seed":71000,"step":0,"source":"bill","x":0,"y":0,"outside":null,"length":0,"cos":null},{"seed":71000,"step":128,"source":"wire","x":0.2768065964895748,"y":0.2729129593910971,"outside":0.5136983723497697,"length":0.5574221488494039,"cos":0.023738444903337767},{"seed":71000,"step":128,"source":"bill","x":0.25427752010167526,"y":-0.24272245958995708,"outside":0.6087927968850235,"length":0.5620245647184265,"cos":0.023738444903337767},{"seed":71000,"step":256,"source":"wire","x":0.6867453786652726,"y":0.6776471969479025,"outside":3.828757552381128e-31,"length":0.964792692058485,"cos":0.013336010963318502},{"seed":71000,"step":256,"source":"bill","x":0.7360141274766473,"y":-0.726263220537383,"outside":5.785324155842234e-31,"length":1.034009217246414,"cos":0.013336010963318502},{"seed":71000,"step":384,"source":"wire","x":0.6357694664368891,"y":0.6261010595872466,"outside":0.2752321847686881,"length":1.0481250396485462,"cos":0.013763071891743521},{"seed":71000,"step":384,"source":"bill","x":0.6912117954680439,"y":-0.6826707771394193,"outside":0.24186271598886863,"length":1.115755615468389,"cos":0.013763071891743521},{"seed":71000,"step":512,"source":"wire","x":0.639700672965275,"y":0.6314012420511292,"outside":0.3322273038560553,"length":1.0999179855860486,"cos":0.011958366118749899},{"seed":71000,"step":512,"source":"bill","x":0.6943444699328849,"y":-0.686473666408743,"outside":0.31559434634531097,"length":1.1802438493076963,"cos":0.011958366118749899},{"seed":71001,"step":0,"source":"wire","x":0,"y":0,"outside":null,"length":0,"cos":null},{"seed":71001,"step":0,"source":"bill","x":0,"y":0,"outside":null,"length":0,"cos":null},{"seed":71001,"step":128,"source":"wire","x":0.2736567221714159,"y":0.27228712691497553,"outside":0.47304007201024467,"length":0.5317965928909805,"cos":0.0021734708135474853},{"seed":71001,"step":128,"source":"bill","x":0.2641673804579111,"y":-0.2675784575755455,"outside":0.5636067960931708,"length":0.5691923412147348,"cos":0.0021734708135474853},{"seed":71001,"step":256,"source":"wire","x":0.6689352942007906,"y":0.6654221401462365,"outside":6.040419944607964e-32,"length":0.9435364605696469,"cos":0.005265650134794499},{"seed":71001,"step":256,"source":"bill","x":0.7468542175734795,"y":-0.7429318442955632,"outside":4.635425091705279e-31,"length":1.0534414780023156,"cos":0.005265650134794499},{"seed":71001,"step":384,"source":"wire","x":0.6277104887352541,"y":0.6232726072487149,"outside":0.2168087789137965,"length":0.9995517200406708,"cos":0.0038588564193203258},{"seed":71001,"step":384,"source":"bill","x":0.7186913199098297,"y":-0.7189977795453397,"outside":0.22677417156427643,"length":1.1561037654564041,"cos":0.0038588564193203258},{"seed":71001,"step":512,"source":"wire","x":0.620533390291336,"y":0.6160940436943019,"outside":0.28165344685591026,"length":1.0317148256410125,"cos":0.004717531281610841},{"seed":71001,"step":512,"source":"bill","x":0.7261206743387474,"y":-0.7259607939444284,"outside":0.2891895328129848,"length":1.2178648063347381,"cos":0.004717531281610841},{"seed":71002,"step":0,"source":"wire","x":0,"y":0,"outside":null,"length":0,"cos":null},{"seed":71002,"step":0,"source":"bill","x":0,"y":0,"outside":null,"length":0,"cos":null},{"seed":71002,"step":128,"source":"wire","x":0.24893684842073532,"y":0.2528629699300528,"outside":0.5329277770925038,"length":0.5192024992374065,"cos":-0.007737452464062431},{"seed":71002,"step":128,"source":"bill","x":0.20639799752241605,"y":-0.21448492019207127,"outside":0.6616186331167494,"length":0.5117092105353348,"cos":-0.007737452464062431},{"seed":71002,"step":256,"source":"wire","x":0.6565506976213661,"y":0.6542597327807702,"outside":2.785431055147055e-31,"length":0.926884359823526,"cos":0.0034954830835294843},{"seed":71002,"step":256,"source":"bill","x":0.7565954431110639,"y":-0.7539553826176357,"outside":2.5860262644465025e-31,"length":1.0681223635494823,"cos":0.0034954830835294843},{"seed":71002,"step":384,"source":"wire","x":0.6625241525764575,"y":0.6715976122002627,"outside":0.23841231365334026,"length":1.081012108331019,"cos":-0.0025975939760868342},{"seed":71002,"step":384,"source":"bill","x":0.7440548344047849,"y":-0.7489134842455984,"outside":0.28360990451650714,"length":1.2472775556734361,"cos":-0.0025975939760868342},{"seed":71002,"step":512,"source":"wire","x":0.6819186493678548,"y":0.6937712727055599,"outside":0.3139079364200571,"length":1.1744390381320375,"cos":-0.005677841010643956},{"seed":71002,"step":512,"source":"bill","x":0.7519173019939117,"y":-0.7613915048349005,"outside":0.35369255802668886,"length":1.3310718356601434,"cos":-0.005677841010643956}];
+const el=id=>document.getElementById(id);
+const slider=el('stage'),select=el('seed');
+const colors=['#006e68','#a24822'];
+const num=x=>x.toFixed(3);
+function paint(){
+ const data=records.filter(d=>d.seed===Number(select.value));
+ const index=Number(slider.value),step=index*128;
+ el('step').textContent=String(step);slider.setAttribute('aria-valuetext',step+' updates');
+ el('back').disabled=index===0;el('forward').disabled=index===4;
+ el('phase').textContent=['Both models begin together.','Both branches are still learning.','The branches switch off here. This checkpoint defines the plane.','128 ordinary updates since removal.','256 ordinary updates since removal.'][index];
+ const lo=Math.min(0,...data.map(d=>d.x)),hi=Math.max(1,...data.map(d=>d.x));
+ const height=Math.max(.1,...data.map(d=>Math.abs(d.y)));
+ const k=Math.min(385/(hi-lo),130/height);
+ const X=x=>260+k*(x-(lo+hi)/2),Y=y=>170-k*y;
+ let svg='<path stroke="#acbabe" d="M45 170 H470 M'+X(0)+' 23 V318"/>';
+ svg+='<text x="250" y="351" text-anchor="middle" fill="#415667">Shared direction at switch →</text><text x="16" y="174" text-anchor="middle" fill="#415667" transform="rotate(-90 16 174)">Source difference →</text>';
+ let reading='';
+ for(const [n,p] of ['wire','bill'].entries()){
+  const path=data.filter(d=>d.source===p),a=path[index],col=colors[n];
+  const pts=arr=>arr.map(d=>X(d.x)+','+Y(d.y)).join(' ');
+  svg+='<polyline fill="none" stroke="'+col+'" opacity=".22" stroke-width="2.4" points="'+pts(path)+'"/>';
+  svg+='<polyline fill="none" stroke="'+col+'" stroke-width="2.6" points="'+pts(path.slice(0,index+1))+'"/>';
+  path.forEach((d,i)=>{
+    const r=i===index?7:3.3,tag=n?'rect x="'+(-r*.8)+'" y="'+(-r*.8)+'" width="'+r*1.6+'" height="'+r*1.6+'" transform="rotate(45)"':'circle r="'+r+'"';
+    svg+='<g transform="translate('+X(d.x)+' '+Y(d.y)+')"><'+tag+' stroke="white" fill="'+col+'" opacity="'+(i>index?.32:1)+'"><title>Update '+d.step+'</title></'+(n?'rect':'circle')+'></g>';
+  });
+  const pct=100*(a.outside||0);
+  reading+='<div class="row"><strong style="color:'+col+'">'+(n?'BillSum':'Reuters')+'</strong><output>'+(index?pct.toFixed(2)+'%':'Undefined')+'</output></div><div class="bar"><div class="fill" style="background:'+col+';width:'+pct+'%"></div></div>';
+ }
+ el('map').innerHTML=svg;
+ el('readings').innerHTML=reading+'<div class="row"><strong>Full cosine</strong><output>'+(index?num(data[index*2].cos):'Undefined')+'</output></div>';
+}
+slider.oninput=select.onchange=paint;
+el('back').onclick=()=>{slider.value=Math.max(0,Number(slider.value)-1);paint()};
+el('forward').onclick=()=>{slider.value=Math.min(4,Number(slider.value)+1);paint()};
+paint();
+</script>
+</html>

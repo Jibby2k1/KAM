@@ -5,6 +5,19 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a weight swap reveal which collection a model learned from?
+
+[Exposure crossover](learning-geometry/training-crossover/) · [Architecture scores](learning-geometry/training-crossover/aggregate.csv) · [Geometry](learning-geometry/operator-traces/). Twelve small decoders, three paired starts, 76,800 next-token predictions per evaluation collection per fit. Each mixture also contains ACL abstracts. Both temporary branches were off for the final 256 updates. Perplexity uses mean loss across starts and architectures.
+
+| Evaluation | Added training collection | Perplexity | Top-one accuracy |
+|---|---|---:|---:|
+| Reuters | Reuters | 32.31 | 27.59% |
+| Reuters | BillSum | 259.40 | 7.00% |
+| BillSum | Reuters | 2737.65 | 5.08% |
+| BillSum | BillSum | 15.03 | 49.40% |
+
+Exposure improved prediction on both previously examined panels. The interaction test passed only for Reuters. No general spline advantage.
+
 ### Can a temporary spline teach a better dot decoder?
 
 [Training and transplant controls](learning-geometry/weight-swaps/) · 207,000 ordinary targets per start, three starts, four equally weighted sources. After removing both auxiliary branches halfway through training, temporary spline cost 0.105 millinats [−0.087, 0.305] vs plain dot and 0.263 [0.059, 0.467] vs temporary linear. The Reuters transplant penalty was similar across three model pairs when calibrated on training text. Previously opened panels.

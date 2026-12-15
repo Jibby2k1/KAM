@@ -194,6 +194,23 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="after-the-branch">
+      <h2>What stays after a model loses a training branch?</h2>
+      <p>Two decoders learn the same material. One has an extra linear map and the other has a bend. Halfway through training we switch both extras off. For another 256 updates both decoders use ordinary dot attention.</p>
+      <figure>
+        <img src="operator-traces.png" style="width:100%;height:auto" loading="lazy" alt="Six training paths appear to move little after the switch. About a third of the final squared difference falls outside this view.">
+        <figcaption>The top view is fixed at the switch. The bottom plots measure how much that view misses. Each start has its own axes.</figcaption>
+      </figure>
+      <p>Within a training mixture, the final difference still points largely along its original direction. Change the training text from news to bills and the two directions are almost perpendicular. This is a difference in the attention scoring rules. Does it help predict the next word?</p>
+      <p><a href="after-the-branch.html">Step through the saved weights</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/operator-traces">Inspect the full vectors’ projection checks and proofs</a></p>
+      <figure>
+        <img src="training-crossover.png" style="width:100%;height:auto" loading="lazy" alt="Training on text from the evaluation collection helps next-token prediction on both sources. The interaction test passes on news alone.">
+        <figcaption>Each line keeps the evaluation passages fixed while the training mixture changes. The last panel measures how exchanging query and key weights affects the actual next token relative to the models’ average prediction.</figcaption>
+      </figure>
+      <p>The training collection mattered far more to prediction than the temporary branch. The proposed measure of interaction tracked exposure on Reuters but failed on BillSum. For BillSum, most of the loss gap came from familiar pieces appearing in unfamiliar pairs.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/training-crossover">See the twelve runs and the reference forecast check</a></p>
+    </section>
+
     <section id="weight-swaps">
       <h2>Does a costly swap reveal a specialized circuit?</h2>
       <p>We let a decoder learn with a temporary spline, then switched it off halfway through training. Its query and key weights still worked better on Reuters with the other weights they had trained alongside. What did that tell us?</p>

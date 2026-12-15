@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Training exposure** · [Does an interaction follow the data?](learning-geometry/training-crossover/) · [Geometry after removal](learning-geometry/operator-traces/) · [Explore five checkpoints](https://www.raulv.dev/KAM/after-the-branch.html)
+
 **Learning by parts** · [Temporary branches and weight swaps](learning-geometry/weight-swaps/) · [Change the odds](https://www.raulv.dev/KAM/results.html#weight-swaps)
 
 **Output interpretation** · [Punctuation mass and conditional choice](learning-geometry/punctuation/) · [Combine two forecasts](https://www.raulv.dev/KAM/results.html#punctuation-split)
