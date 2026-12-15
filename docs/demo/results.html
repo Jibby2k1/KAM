@@ -165,6 +165,17 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="query-curves">
+      <h2>Did a language model learn to bend its queries?</h2>
+      <p>We gave each query coordinate a trainable piecewise linear curve. Every curve started as the identity, so step zero reproduced ordinary dot attention. We then trained 96 small language models across six architectures and 16 paired starts.</p>
+      <figure><img src="query-curves.png" style="width:100%;height:auto" loading="lazy" alt="The learned changes become steeper on the positive side. After subtracting a fitted straight line, a smaller curved residual remains."></figure>
+      <p>Each upper plot shows how much the model adds to a query coordinate. A straight line captured about 96% of the squared change over this grid. The lower plots magnify what remains. The full maps stayed increasing at every recorded checkpoint.</p>
+      <details><summary>Why can an increasing curve change the winning key?</summary>
+        <p>Try the query (2, 1) and keys (1, 0) and (0, 3). The scores are 2 and 3. Apply the increasing function x + 2 max(0, x − 1) to each query coordinate. The new query is (4, 1), so the scores are 4 and 3. The first key wins. Applying the same increasing function to the two final scores would preserve their order.</p>
+      </details>
+      <p>Removing the fixed bends changed about 13% of first-layer winners. Yet deletion slightly improved log loss in all 16 starts on both panels. The curves affected attention. The experiment found no predictive advantage over dot.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/query-splines">Read the pretraining comparison, interventions and uncertainty estimates</a></p>
+    </section>
     <section id="spline-binding">
       <h2>When do two bends beat one?</h2>
       <p>Choose the first address when two numbers have the same sign, and the second when they disagree. An easy shortcut is to check if the numbers are close. It works when both magnitudes are near one. It breaks down when they differ.</p>

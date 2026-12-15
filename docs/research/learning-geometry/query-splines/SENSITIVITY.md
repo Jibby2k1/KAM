@@ -1,0 +1,2 @@
+# Supplement before outcome access
+All exact windows distinct. The independent span recount detected 20 of 256 abstract windows with at least one exact run of eight training pieces and none with 16. No Kubernetes matches at eight. Preserve all primary windows, comparisons and thresholds. Separately repeat the original calculations on the remaining 236 abstract windows with unchanged seed and interval adjustment. Treat as sensitivity, not additional gates. Report changes of conclusion rather than selecting the best panel.

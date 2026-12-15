@@ -5,6 +5,17 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Do learned query splines help ordinary pretraining?
+
+Six architectures × 16 paired starts. Each small decoder trained for 512 updates on 2,457,600 target exposures. Both panels were previously examined. Lower perplexity is better.
+
+| Panel | Targets | Dot | Radial | Affine | Smooth SiLU | Fixed knots | Movable knots |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Abstracts | 38,400 | 255.30 | 254.75 | 255.32 | 255.30 | 255.28 | 255.28 |
+| Kubernetes | 15,000 | 410.73 | 411.81 | 410.91 | 410.95 | 410.95 | 410.88 |
+
+Neither spline advanced. Removing the hinge terms reduced held loss in every start on both panels. [Accuracy, learning curves, causal edits and all 24 comparisons](learning-geometry/query-splines/).
+
 ### Can learned curves recover sign binding?
 
 Synthetic diagnostic. Median fraction of 8,281 magnitude pairs with all four signs correct over ten starts. Separate bends 0%, one projected bend 78.4%, two soft experts 71.1%, explicit product 100%. Two trainable bends met the 95% threshold in 1/10 random starts and 9/10 starts with a random orthogonal frame and controlled scale. The grid and initialization follow-ups are exploratory. [Plots, proofs and controls](learning-geometry/spline-binding/).

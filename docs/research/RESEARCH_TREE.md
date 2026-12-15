@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Query curves on text** · [Six training arms and frozen edits](learning-geometry/query-splines/) · [See the curves develop](https://www.raulv.dev/KAM/results.html#query-curves)
+
 **Learned bends and experts** · [Binding geometry, shortcuts and initialization](learning-geometry/spline-binding/) · [Test the two-bend identity](https://www.raulv.dev/KAM/results.html#spline-binding)
 
 **Decision preservation** · [Which loss gains survive keeping the top choice?](learning-geometry/protected-confidence/)
