@@ -1,0 +1,2 @@
+# Follow-up after inspecting the decision surfaces
+The diagonal band suggests a failure when magnitudes differ. Test without refitting on 91 × 91 magnitude pairs in [0.10,1] at increments 0.01. Score all four signs. Compare equal magnitudes to cases separated by at least 0.6. Report the median over all ten fits, no selection. Verify predictions with independent NumPy formulas. Retain the original extrapolation metric.

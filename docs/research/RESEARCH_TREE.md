@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Learned bends and experts** · [Binding geometry, shortcuts and initialization](learning-geometry/spline-binding/) · [Test the two-bend identity](https://www.raulv.dev/KAM/results.html#spline-binding)
+
 **Supervision** · [Separating teacher signals from the fitting rule](learning-geometry/teacher-targets/) · [Trace the mixture](https://www.raulv.dev/KAM/results.html#teacher-targets)
 
 **Learning direction** · [How far rescaling can go](learning-geometry/teacher-directions/) · [See the paired fits](https://www.raulv.dev/KAM/results.html#teacher-directions)

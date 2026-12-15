@@ -165,6 +165,24 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="spline-binding">
+      <h2>When do two bends beat one?</h2>
+      <p>Choose the first address when two numbers have the same sign, and the second when they disagree. An easy shortcut is to check if the numbers are close. It works when both magnitudes are near one. It breaks down when they differ.</p>
+      <figure><img src="spline-surfaces.png" style="width:100%;height:auto" loading="lazy" alt="Decision regions learned in three synthetic tasks. A projected bend fits the binding examples with a diagonal band. The product finds the correct quadrants."></figure>
+      <p>In the bottom row, compare the diagonal band with the four quadrants. Both can fit every training point. Now try a solution built from two parts. One measures |x + y|. The other measures |x − y|.</p>
+      <label for="bind-a">First number x</label><input style="display:block;width:100%" id="bind-a" type="range" min="-100" max="100" value="90">
+      <label for="bind-b">Second number y</label><input style="display:block;width:100%" id="bind-b" type="range" min="-100" max="100" value="15">
+      <p id="bind-text" aria-live="polite"></p>
+      <label for="bind-plus">Magnitude of the sum</label><meter id="bind-plus" min="0" max="2" style="display:block;width:100%;height:1.6rem"></meter>
+      <label for="bind-minus">Magnitude of the difference</label><meter id="bind-minus" min="0" max="2" style="display:block;width:100%;height:1.6rem"></meter>
+      <p id="bind-values" aria-live="polite"></p>
+      <details><summary>Why does the rule work everywhere?</summary>
+        <p>Both magnitudes are nonnegative, so squaring preserves their order. Expanding (x + y)² − (x − y)² leaves 4xy. The signs agree precisely when the first magnitude is greater. If either input is zero, the scores tie.</p>
+        <p>Each absolute value is a piecewise linear function with one bend. The crucial step is mixing the two inputs before bending them. Adding separate functions of x and y cannot solve all four sign combinations.</p>
+      </details>
+      <p>On this synthetic problem, two trainable bends reached at least 95% complete sets across the magnitude grid in one of ten random starts and ten of ten starts initialized along the sum and difference. These are small, designed tasks. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/spline-binding">Inspect the controls and Lean proofs</a>.</p>
+      <script src="bind.js" defer></script>
+    </section>
     <section id="teacher-targets">
       <h2>What does the teacher leave out?</h2>
       <p>Imagine the next token surprised the model. We could train the confidence reader on that surprise, or we could ask a second model what it expected. We changed only that target, keeping the inputs and the size of the curvature correction fixed.</p>

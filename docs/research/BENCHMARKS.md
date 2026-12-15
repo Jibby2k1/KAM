@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can learned curves recover sign binding?
+
+Synthetic diagnostic. Median fraction of 8,281 magnitude pairs with all four signs correct over ten starts. Separate bends 0%, one projected bend 78.4%, two soft experts 71.1%, explicit product 100%. Two trainable bends met the 95% threshold in 1/10 random starts and 9/10 starts with a random orthogonal frame and controlled scale. The grid and initialization follow-ups are exploratory. [Plots, proofs and controls](learning-geometry/spline-binding/).
+
 ### What accounts for the teacher gap?
 
 Conditional loss saved against the calibrated baseline in millinats per total target. Higher is better. Both panels were previously examined. Each has 16 paired starts across four settings.
