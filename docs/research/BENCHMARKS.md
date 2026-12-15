@@ -5,6 +5,18 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Is the extra gradient necessary for the offset?
+
+Replaying a recorded query correction with its extra derivative blocked and its weights excluded from clipping preserved the opposing changes in 8/8 comparisons. That diagnostic depends on a donor model. The following models train without one. Perplexity uses 16 paired starts with random perpendicular directions at 512 updates.
+
+| Training | Reuters | BillSum | Europe PMC | Kubernetes |
+|---|---:|---:|---:|---:|
+| Dot | 38.696 | 17.144 | 255.297 | 410.729 |
+| Ordinary correction | 38.650 | 17.117 | 255.207 | 410.884 |
+| Block extra query gradient | 38.663 | 17.120 | 255.239 | 410.849 |
+
+Neither correction established a gain over dot on the two external samples. [All trials and comparisons](learning-geometry/gradient-coupling/) · [Interactive example](https://www.raulv.dev/KAM/results.html#gradient-coupling)
+
 ### What happens if the bend learns separately?
 
 Perplexity after 512 updates, random perpendicular axes, 16 paired starts. Lower is better. All samples previously examined.

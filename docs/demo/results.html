@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="tracking.js" defer></script>
   <script src="onset.js" defer></script>
   <script src="length-calibration.js" defer></script>
   <script src="corners.js" defer></script>
@@ -186,6 +187,28 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="gradient-coupling">
+      <h2>Why can a big correction make so little difference?</h2>
+      <p>A correction changes the error the rest of the model sees. Even if we stop the extra gradient through the correction, the rest of the model can learn to offset it.</p>
+      <div class="lab" id="tracking-demo">
+        <h3>Try a one-number model</h3>
+        <p>Give two learners the same target. Add a prescribed correction to the second learner’s prediction. Each learner adjusts its own number to reduce squared error. The correction itself receives no updates.</p>
+        <label>Update rate <input data-rate type="range" min="0" max="100" step="5" value="25"></label>
+        <label>Steps <input data-steps type="range" min="1" max="20" value="8"></label>
+        <label><input data-ramp type="checkbox"> Grow the correction steadily from step 1 to 20</label>
+        <div style="display:grid;grid-template-columns:7.5em 1fr;gap:.55em;align-items:center;margin:1.2rem 0">
+          <span>Correction</span><div style="position:relative;height:1em;border-bottom:1px solid var(--line)"><span data-extra style="position:absolute;height:100%;left:50%;background:#d67045"></span></div>
+          <span>Rest of model</span><div style="position:relative;height:1em;border-bottom:1px solid var(--line)"><span data-host style="position:absolute;height:100%;background:#447ddd"></span></div>
+          <span>Net change</span><div style="position:relative;height:1em;border-bottom:1px solid var(--line)"><span data-sum style="position:absolute;height:100%;left:50%;background:#159580"></span></div>
+        </div>
+        <p data-read aria-live="polite"></p>
+        <p>The center is zero. These are changes in a single prediction relative to the first learner. The chart below measures language model losses separately.</p>
+      </div>
+      <figure><img loading="lazy" src="coupling.png" style="width:100%;height:auto" alt="Switching off and restoring the correction produces opposing changes on all four samples, even with the extra query gradient blocked."></figure>
+      <p>We recorded weights during training, then replayed them without letting the correction send an extra gradient into the query. The opposing effects survived on all four samples with both choices of feature axes. The correction still changes the forward prediction and the training error.</p>
+      <figure><img loading="lazy" src="coupling-tests.png" style="width:100%;height:auto" alt="Exchanging recordings between layers weakens the offset. Neither intact training method establishes an external advantage over dot."></figure>
+      <p>Learning a correction from scratch with its extra gradient blocked did not improve on dot attention on either external sample. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/gradient-coupling">See the controlled comparisons, derivation and six Lean statements.</a></p>
     </section>
     <section id="query-onset">
       <h2>When does a learned correction start hurting?</h2>
