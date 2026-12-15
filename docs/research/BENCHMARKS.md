@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a more balanced first update help?
+
+In the 16-start readout-only diagnostic, the first AdamW step saved 3.42 millionths of a nat per target on the next training batch, compared with 3.18 after rotating the random perpendicular features and 5.42 for a post hoc matched-length gradient step. [First-step geometry and proof](learning-geometry/optimizer-basis/)
+
 ### Which direction did the paired query learn first?
 
 In two blocks and two initializations, 87–89% of the measured coefficient energy favored the sum on the first AdamW update. Centering the two features moved that share to 49–52% at identical initial predictions. These are first-step diagnostics. [Geometry, gradient decomposition and controls](learning-geometry/paired-directions/)

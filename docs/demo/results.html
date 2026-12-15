@@ -175,6 +175,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="optimizer-basis">
+      <h2>Can the optimizer change what looks important?</h2>
+      <p>Use exactly the same starting predictor. Turn the two feature axes by 45° so one axis is their sum and the other is their difference. Take one AdamW step and express it in the original coordinates again.</p>
+      <figure><img loading="lazy" src="optimizer-basis.png" style="width:100%;height:auto" alt="A 45 degree feature rotation reduces the share devoted to addition from 88 to 50 percent. The unrotated step saves slightly more loss on the next batch."></figure>
+      <p>The two directions now get almost equal weight. Did that help? On the next training batch, the original update did slightly better. The difference is measured in millionths of a nat per token. These are tiny first-step effects on the query readout alone.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/optimizer-basis">Calculate the rotation and inspect the controls</a></p>
+    </section>
     <section id="sequence-trust">
       <h2>How much can it cost to start undecided?</h2>
       <p>Give two models equal weight. As each token arrives, give more weight to whichever model predicted the passage so far more accurately. The resulting probability for the entire passage is the average of the two models’ probabilities. Even if one model fails completely, the average retains at least half of the other model’s probability. That costs at most one bit per passage.</p>

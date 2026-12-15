@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Optimizer coordinates** · [Identical starting predictions, different learning directions](learning-geometry/optimizer-basis/)
+
 **First-update geometry** · [Shared magnitude and sign contrast](learning-geometry/paired-directions/)
 
 **Strength and diversity** · [Every pairing of 16 starts](learning-geometry/pair-diversity/)
