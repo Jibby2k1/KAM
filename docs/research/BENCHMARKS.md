@@ -5,6 +5,11 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What changed forecasts more, initialization or example order?
+
+On 2,031 technical report prefixes, changing only starting weights produced 76.58 millinats of Jensen–Shannon divergence and changing only example order produced 10.36. The paired difference was 66.22 [62.34, 70.59] conditional on nine dot-attention runs. Initial weights explained 88.0% of final variation in square-root probabilities, yet only 1.78% of the between-start variation lay in the original plane. [Controlled experiment and limits](learning-geometry/starting-weights/)
+
+
 ### When do two forecasts beat one?
 
 After punctuation on PNNL technical reports, blending the decoder with forecasts from matching training prefixes saved 3.73 millinats per eligible event for dot and 3.77 for spline. Both adjusted intervals included zero. Matching four pieces beat matching just the last piece. Only 173 of 2,031 events had matches. [Score breakdown and proof](learning-geometry/forecast-pooling/)

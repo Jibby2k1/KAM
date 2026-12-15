@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="start-plane.js" defer></script>
   <script src="forecast-pooling.js" defer></script>
   <script src="window-decisions.js" defer></script>
   <script src="reciprocal-tilt.js" defer></script>
@@ -192,6 +193,26 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="starting-weights">
+      <h2>How much does a model remember about its starting point?</h2>
+      <p>We trained nine small models using three sets of starting weights and three orders of the same examples. The starting weights accounted for 88% of final variation in their forecasts. Did the models simply keep their initial preferences?</p>
+      <figure>
+        <svg role="img" aria-labelledby="start-title start-desc" viewBox="0 0 440 285" style="width:100%;max-width:560px;display:block;margin:auto">
+          <title id="start-title">Forecast differences projected onto the initial plane</title>
+          <desc id="start-desc">Three color-coded starts move toward the center in this fixed view. Differences outside these axes remain large.</desc>
+          <path d="M30 116H410M220 10V275" stroke="currentColor" opacity=".2"/>
+          <circle cx="343.023" cy="38.084" r="7" stroke="#087868" stroke-width="2" fill="none"/><text x="355.023" y="42.084" fill="#087868" font-size="15">A</text><line id="start-track-0" stroke="#087868" x1="343.023" y1="38.084" x2="237.178" y2="106.238" stroke-width="1.8"/><circle id="start-now-0" cx="237.178" cy="106.238" r="5" fill="#087868"/><circle cx="225.373" cy="262.445" r="7" stroke="#b25126" stroke-width="2" fill="none"/><text x="237.373" y="266.445" fill="#b25126" font-size="15">B</text><line id="start-track-1" stroke="#b25126" x1="225.373" y1="262.445" x2="218.695" y2="134.835" stroke-width="1.8"/><circle id="start-now-1" cx="218.695" cy="134.835" r="5" fill="#b25126"/><circle cx="91.604" cy="47.472" r="7" stroke="#7252a1" stroke-width="2" fill="none"/><text x="103.604" y="51.472" fill="#7252a1" font-size="15">C</text><line id="start-track-2" stroke="#7252a1" x1="91.604" y1="47.472" x2="204.127" y2="106.927" stroke-width="1.8"/><circle id="start-now-2" cx="204.127" cy="106.927" r="5" fill="#7252a1"/>
+        </svg>
+        <label for="start-update">Training update <output id="start-number" for="start-update">512</output></label>
+        <input type="range" min="0" max="4" step="1" value="4" id="start-update" style="width:100%" aria-valuetext="512 updates">
+        <p aria-live="polite" id="start-description">Between-start variation is 95.32% of its initial size. The initial plane shows 1.78% of the current variation between starts.</p>
+        <figcaption>Open circles show the three starting points. Each filled circle averages three orders. Slide back to update zero, then step forward. The forecasts appear to converge because this picture can only show the original two directions.</figcaption>
+      </figure>
+      <h3>Two percentages, two questions</h3>
+      <p>Of all variation across the nine final forecasts, 88% came from differences between starts. Of that between-start variation, only 1.78% pointed along the original plane. The starting weights continued to matter even as the models learned different preferences.</p>
+      <figure><img loading="lazy" src="start-plane.png" style="width:100%;height:auto" alt="Total between-start variation remains near its initial size, while the share visible in the initial plane falls sharply."><figcaption>We compared square roots of probabilities for every vocabulary piece on the same 2,031 technical report prefixes. The finding is specific to this small dot-attention experiment.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/starting-weights">Inspect the nine runs, information calculation and Lean proof</a></p>
     </section>
     <section id="forecast-pooling">
       <h2>Does a better average mean we found a better expert?</h2>
