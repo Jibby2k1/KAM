@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does distance reveal uncertainty?
+
+[Controlled assignments and natural pairs](learning-geometry/uncertainty-distance/) · Dot attention reached the controlled task's 75% ceiling. Distance from the group center ranked predictable cases above mixed cases 99.3% of the time in training. The analogous ranking on naturally occurring pairs was 50.6% and 50.5% on the two training mixtures. No spline advantage.
+
 ### When does learning the mixture hurt?
 
 [Routing by pair frequency](learning-geometry/support-routing/) · Same 88 opened articles. The spline gate raised perplexity from 271.39 to 283.51 and 304.54 to 312.32 versus equal weights. Exploratory within-group centering reached 269.45 and 303.49. The linear control nearly matched it. Neither decision rule passed in full.

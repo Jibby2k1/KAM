@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Uncertainty** · [A controlled geometry that failed to carry over to natural text](learning-geometry/uncertainty-distance/) · [Step through training](https://www.raulv.dev/KAM/results.html#uncertainty-distance)
+
 **Routing** · [Where the learned blend failed](learning-geometry/support-routing/) · [Worked example](https://www.raulv.dev/KAM/results.html#support-routing)
 
 **New publisher** · [Two imperfect forecasts on The Carpentries](learning-geometry/carp-count/) · [Why the blend works](https://www.raulv.dev/KAM/results.html#carp-count)

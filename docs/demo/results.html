@@ -194,6 +194,19 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="uncertainty-distance">
+      <h2>Where does certainty live?</h2>
+      <p>One input always means A. Another always means B. Two others give either answer with equal probability. The decoder can be certain in opposite directions. Can we tell which cases are certain by measuring distance?</p>
+      <figure><img src="uncertainty-distance.png" alt="On a controlled task, two clusters of predictable inputs flank uncertain cases. The local answer direction is different for each group." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Distance from each group’s center ranked cases correctly 99.3% of the time on this training task. On natural text it reached only 50.6% and 50.5%.</figcaption></figure>
+      <label for="uncertainty-step">Move through training on the controlled task</label>
+      <input type="range" min="0" max="4" step="1" value="3" id="uncertainty-step" style="width:100%">
+      <p><output id="uncertainty-summary" for="uncertainty-step"></output></p>
+      <label for="uncertainty-progress">Difference in uncertainty over the two answers</label>
+      <progress style="width:100%" id="uncertainty-progress" max="0.693147" value="0.378"></progress>
+      <p>Accuracy tops out at 75% because half the inputs are coin flips. Compare updates 256 and 512. Accuracy barely changes while the probabilities get much better. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/uncertainty-distance">See the geometry, controls and limits</a>.</p>
+      <script defer src="uncertainty-distance.js"></script>
+    </section>
     <section id="support-routing">
       <h2>Which forecasts should we trust?</h2>
       <p>Suppose a table has never seen the last two tokens together. It can still make a guess using just the last one. The learned router gave that guess about a fifth of the weight. On a new publisher, these cases accounted for most of the loss against a simple 50/50 blend.</p>
