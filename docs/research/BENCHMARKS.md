@@ -9,6 +9,10 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 
 Synthetic diagnostic. Median fraction of 8,281 magnitude pairs with all four signs correct over ten starts. Separate bends 0%, one projected bend 78.4%, two soft experts 71.1%, explicit product 100%. Two trainable bends met the 95% threshold in 1/10 random starts and 9/10 starts with a random orthogonal frame and controlled scale. The grid and initialization follow-ups are exploratory. [Plots, proofs and controls](learning-geometry/spline-binding/).
 
+### Can we preserve all top choices?
+
+The protected probability mixture left every first choice unchanged. Perplexity fell from 145.98 to 141.01 on 19,200 abstract targets and 226.93 to 214.86 on 15,000 Kubernetes targets. It failed the Brier tolerance on both previously opened panels. [Controls, intervals and margin proof](learning-geometry/protected-confidence/).
+
 ### What accounts for the teacher gap?
 
 Conditional loss saved against the calibrated baseline in millinats per total target. Higher is better. Both panels were previously examined. Each has 16 paired starts across four settings.
