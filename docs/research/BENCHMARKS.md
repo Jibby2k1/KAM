@@ -5,6 +5,17 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What accounts for the teacher gap?
+
+Conditional loss saved against the calibrated baseline in millinats per total target. Higher is better. Both panels were previously examined. Each has 16 paired starts across four settings.
+
+| Panel | Targets | Direct labels | 50% teacher | Teacher only | Rotated teacher |
+|---|---:|---:|---:|---:|---:|
+| Abstracts | 19,200 | 34.741 | 33.314 | 3.211 | 1.373 |
+| Kubernetes | 15,000 | 57.178 | 44.677 | 4.302 | 1.563 |
+
+Direct labels beat the teacher in every start with the same one-step fit. [All 20 contrasts, including coverage and objective controls](learning-geometry/teacher-targets/README.md).
+
 ### Does learned confidence transfer to rOpenSci?
 
 89 new article prefixes, 13,350 targets, 74 author or text groups, 16 paired starts and four equally weighted settings. Group probabilities held fixed.

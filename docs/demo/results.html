@@ -165,6 +165,16 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="teacher-targets">
+      <h2>What does the teacher leave out?</h2>
+      <p>Imagine the next token surprised the model. We could train the confidence reader on that surprise, or we could ask a second model what it expected. We changed only that target, keeping the inputs and the size of the curvature correction fixed.</p>
+      <figure><img src="teacher-targets.png" loading="lazy" style="width:100%;height:auto" alt="On Kubernetes, the gain falls from 57.18 to 4.30 millinats as the teacher replaces real tokens. The fitting rule has a much smaller effect."></figure>
+      <p>On both panels the teacher did better than a teacher signal borrowed from another article. Yet direct learning won in all 16 starts. Repeated tokens accounted for about three quarters of the gap on Kubernetes.</p>
+      <details><summary>Why is this a controlled comparison?</summary>
+        <p>A confidence adjustment multiplies the candidate scores. The slope of log loss at the starting point is the average score minus the score of the actual next token. Replace that last score with the teacher’s expectation. The slope changes, while the curvature is still the original score variance. We can now isolate the effect of the target in one update.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/teacher-targets">See the derivation and compare the training rules</a></p>
+    </section>
     <section id="ropensci-confidence">
       <h2>Can a better probability make a worse first guess?</h2>
       <p>Yes. On 89 new rOpenSci articles, the confidence reader improved perplexity from 230.92 to 230.21. Fitting the same inputs to real next tokens reached 225.94, but its first guess was correct less often. Accuracy dropped from 11.29% to 11.06%. Squared probability error also increased.</p>
