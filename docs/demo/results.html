@@ -185,6 +185,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="rotation">
+      <h2>The directions moved. Did that help?</h2>
+      <p>Picture two arrows at right angles. We let the model stretch them, turn them together, or change the angle between them. We trained all eight combinations. Even though the directions drifted away from 90° when free, keeping the right angle stayed inside the preset tolerance in all 16 comparisons.</p>
+      <figure><img loading="lazy" src="rotation.png" style="width:100%;height:auto" alt="Length received most of the measured projection gain on Reuters and BillSum. Keeping the directions perpendicular had a small effect."></figure>
+      <p>Stretching received about 79% of the small gain from learning these input projections on Reuters and 80% on BillSum. On previously examined scientific abstracts and Kubernetes text, restoring the original lengths <em>after</em> training actually improved seven of eight comparisons. The largest saving was under 0.03% in perplexity.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/rotation">See the worked example, scores and matched controls</a></p>
+    </section>
     <section id="four-corners">
       <h2>What can a learned direction see?</h2>
       <p>Try to light up two opposite corners of a square. Changing a function of x alone changes a whole column. Changing a function of y changes a row. Even if each curve has unlimited knots, adding their outputs cannot light up one diagonal alone.</p>

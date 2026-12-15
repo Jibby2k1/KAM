@@ -5,6 +5,11 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Did the learned angle help?
+
+Keeping the two input directions perpendicular stayed inside the ±0.1 millinat tolerance in 16/16 comparisons. Length received 79.2% of the small projection training gain on Reuters and 79.6% on BillSum. Restoring the starting lengths after training improved 7/8 comparisons on the opened external samples. [Scores, intervention and attribution](learning-geometry/rotation/)
+
+
 ### Did the offset help once learned?
 
 On the four opened text samples, 79.0% of the attention change at step 512 remained after the best shared key correction. A row shuffle left 83.2%. Deleting the offset improved Europe PMC by 0.0318–0.0376 millinats per token in four of four variants. None of the other 12 deletion comparisons passed at that step. [Scores and controls](learning-geometry/native-cycles/) · [Learned axes and spline limits](learning-geometry/angles/)
