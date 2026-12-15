@@ -176,6 +176,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="update-direction">
+      <h2>Would you pick the right optimizer after 32 updates?</h2>
+      <p>Keep the length of the step AdamW would take on the query readout, but point it along the current gradient. For the first 32 batches this saved a little training loss in every one of 16 starts for both initializations.</p>
+      <figure><img loading="lazy" src="update-direction.png" style="width:100%;height:auto" alt="The initial gradient advantage disappears before the second pass. AdamW steps align more closely with momentum than the current gradient."></figure>
+      <p>Over the whole first pass the advantage was uncertain. On the next three passes the gradient lost in every start, even though each pass contained the same passages. A locally good direction can be a poor guide to how training will unfold.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/update-direction">See the equal-length proof, controls and held predictions</a></p>
+    </section>
     <section id="query-centering">
       <h2>Same prediction, different explanation?</h2>
       <p>Take two keys, +1 and −1. The query starts at −1 and its learned correction adds 3. Move a constant from the correction into the starting query. Watch what happens to the probability of choosing the positive key.</p>
