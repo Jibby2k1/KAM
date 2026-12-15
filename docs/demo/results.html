@@ -168,6 +168,13 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="paired-directions">
+      <h2>Why did the model learn to add?</h2>
+      <p>Take the absolute values of x + y and x − y. At (2, 1) they are 3 and 1. At (2, −1) they switch places. Adding gives 4 either way. Subtracting gives +2 or −2, so the sign tells us whether the coordinates agree.</p>
+      <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
+      <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
     <section id="sequence-trust">
       <h2>How much can it cost to start undecided?</h2>
       <p>Give two models equal weight. As each token arrives, give more weight to whichever model predicted the passage so far more accurately. The resulting probability for the entire passage is the average of the two models’ probabilities. Even if one model fails completely, the average retains at least half of the other model’s probability. That costs at most one bit per passage.</p>

@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which direction did the paired query learn first?
+
+In two blocks and two initializations, 87–89% of the measured coefficient energy favored the sum on the first AdamW update. Centering the two features moved that share to 49–52% at identical initial predictions. These are first-step diagnostics. [Geometry, gradient decomposition and controls](learning-geometry/paired-directions/)
+
 ### What explains the advantage across all pairs?
 
 Two specialists saved 3.22 / 5.82 / 7.81 / 17.87 millinats per token for dot and 3.03 / 6.07 / 7.71 / 17.83 for paired queries over the mixed pair on Europe PMC / Kubernetes / Reuters / BillSum. This descriptive extension reuses the same 16 starts. [Individual quality and the benefit of mixing](learning-geometry/pair-diversity/)
