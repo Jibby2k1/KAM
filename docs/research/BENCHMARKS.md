@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can we keep the useful part of specialization?
+
+[Swift and Julia replication](learning-geometry/credit-replica/) · Removing the average score change lowered perplexity by 0.25–0.85% relative to ordinary adaptation across eight comparisons. Both heads retained more than 75% of their gains on news and legislative summaries. A simpler scale adjustment won on Swift. No clear spline advantage. The 184 new windows each contribute 149 targets.
+
 ### Can we predict the effect on new text?
 
 [Forecasts and fresh results](learning-geometry/credit-forecast/) · 384 new windows across Reuters, ICML 2024 and The R Journal, 149 targets each. The sign held on all five available comparisons for both heads. The six-comparison test remains incomplete because fewer than 128 unused federal bills qualified. The spline's mean absolute forecast error on the available comparisons fell from 2.97 to 1.18 millinats per target using the new text's surprise frequencies. The count blend led on perplexity and top-one accuracy throughout.

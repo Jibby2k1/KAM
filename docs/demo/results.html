@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="shift-demo.js" defer></script>
   <script src="credit-composition.js" defer></script>
   <script src="start-plane.js" defer></script>
   <script src="forecast-pooling.js" defer></script>
@@ -194,6 +195,27 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="credit-replica">
+      <h2>What should survive specialization?</h2>
+      <p>A news model might learn that a particular word is likely after a company name. It might also start expecting that word everywhere. Can we keep the first change while removing the second?</p>
+      <h3>Which part of learning survives the correction?</h3>
+      <p>Imagine the model is choosing between two tokens. At first they tie after either prefix. After training, the score gap favoring the first token is +3 after prefix A and +1 after prefix B. Their average is +2. Slide both gaps back together.</p>
+      <div style="padding:1.1rem;border:1px solid #8b9998;border-radius:12px">
+        <label for="drift-shift">Shared score removed &nbsp; <output id="drift-value" for="drift-shift">2.0</output></label>
+        <input type="range" id="drift-shift" min="0" max="2" step="0.05" value="2" style="width:100%;accent-color:#087864">
+        <div style="display:flex;justify-content:space-between;font-size:.85rem"><span>As trained</span><span>Mean removed</span></div>
+        <p>Probability of the first token</p>
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;font-variant-numeric:tabular-nums">
+          <span>Prefix A</span><div style="background:#e5eae7;border-radius:4px"><div id="drift-bar-a" style="width:73.1%;height:1rem;background:#087864;border-radius:4px"></div></div><span id="drift-prob-a">73.1%</span>
+          <span>Prefix B</span><div style="background:#e5eae7;border-radius:4px"><div id="drift-bar-b" style="width:26.9%;height:1rem;background:#ba562d;border-radius:4px"></div></div><span id="drift-prob-b">26.9%</span>
+        </div>
+        <p id="drift-readout" aria-live="polite">The gaps are +1.00 and −1.00. Their difference stays at 2.</p>
+      </div>
+      <p>In this example the preferred token can change, even though the model keeps exactly the same distinction between the two prefixes in score space. In the experiment we did this separately for each vocabulary score.</p>
+      <figure><img src="credit-replica.png" alt="The correction beats ordinary adaptation on all eight comparisons. Only Reuters to Julia clearly beats skipping adaptation." style="width:100%;height:auto" loading="lazy"><figcaption>Each short tick represents a different half of the training documents. The bars show uncertainty. Positive values favor subtracting the shared change.</figcaption></figure>
+      <p>On new Swift proposals and Julia posts, perplexity fell by 0.25–0.85% relative to ordinary adaptation. Both heads kept about 80% of their gains on legislative summaries and 87% on news. A simpler adjustment to confidence did better on Swift. The spline and additive versions were too close to call.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/credit-replica">Read the comparison, scores and checked algebra</a></p>
     </section>
     <section id="credit-forecast">
       <h2>Can we predict a learning effect before scoring the model?</h2>
