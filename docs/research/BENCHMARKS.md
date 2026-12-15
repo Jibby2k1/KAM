@@ -5,6 +5,11 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What happens when we change direction and length separately?
+
+Each change alone raised mean prediction loss on all eight model and sample combinations. Together they reduced it on all eight. On Reuters, dot perplexity went from 38.84 to 39.53 with direction alone, 39.00 with length alone and 38.49 with both. Seven of eight adjusted interaction intervals excluded zero. Neither factor dominated consistently across shifted sources. Three starts on previously examined panels. [Perplexities, adjusted intervals and audit](learning-geometry/step-parts/)
+
+
 ### Did changing the optimizer help both attention models?
 
 The relative query and key update lowered log loss on all four previously examined panels in each of three paired starts for both architectures. Mean savings for dot and spline respectively were 4.13 and 4.28 millinats on Europe PMC, 5.61 and 6.49 on Kubernetes, 8.97 and 8.35 on Reuters, and 11.85 and 12.45 on BillSum. The shifted-source rule failed and the architecture interaction was unresolved. [Perplexity, controls, intervals and Lean proofs](learning-geometry/relative-step/)

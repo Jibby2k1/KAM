@@ -192,6 +192,14 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="step-parts">
+      <h2>Can two changes help only when combined?</h2>
+      <p>Each training step has a direction and a length. We tried changing where the model moves, how far it moves, and both. In both dot attention and learned splines, each change alone raised average prediction loss on all four samples. Combining them lowered it.</p>
+      <figure><img loading="lazy" src="step-parts.png" style="width:100%;height:auto" alt="On every sample, direction and length separately cost prediction loss and together saved loss. Seven of eight adjusted interaction intervals exclude zero."><figcaption>Three starts per model. The right panel measures the gap between the joint effect and the sum of the two separate effects.</figcaption></figure>
+      <h3>Work it out on Reuters</h3>
+      <p>With dot attention the separate changes cost 17.66 and 3.95 millinats per target. Adding them predicts a cost of 21.61. Together they saved 8.97. The gap is 30.58, but the actual saving over AdamW is 8.97. We still cannot say that one factor consistently matters more on new sources.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/step-parts">Check the four training rules, scores and uncertainty</a></p>
+    </section>
     <section id="relative-step">
       <h2>Can identical predictions lead to different learning?</h2>
       <p>Multiply every query by four and divide every key by four. Their dot products stay the same. Now give both copies the same training examples. AdamW moved them apart. When we tied each step to the size of its weight block and accounted for the scale during clipping, both copies followed the same path for 512 updates.</p>
