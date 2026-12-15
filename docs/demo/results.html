@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="corners.js" defer></script>
   <script src="prior.js" defer></script>
   <script src="frame.js" defer></script>
   <script src="crossing.js" defer></script>
@@ -183,6 +184,25 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="four-corners">
+      <h2>What can a learned direction see?</h2>
+      <p>Try to light up two opposite corners of a square. Changing a function of x alone changes a whole column. Changing a function of y changes a row. Even if each curve has unlimited knots, adding their outputs cannot light up one diagonal alone.</p>
+      <p>Turn the direction of a single bend below. Its output is |x cos θ + y sin θ| / √2. Watch the four numbers. The best separate curves on these four points can always match the average. They cannot match the alternating part.</p>
+      <label>Direction <input type="range" min="-90" max="90" step="1" value="45" style="width:min(65%,25rem)"></label>
+      <figure><canvas width="480" height="480" style="width:min(100%,20rem);height:auto" role="img" aria-label="Intensity of a bend across the square with values at each corner"></canvas></figure>
+      <output aria-live="polite"></output>
+      <p>At 45° the best additive fit misses each corner by 0.5. At 0° the error vanishes. Now ask whether turning the axes could make two bends additive together. In our small models, pairs that started perpendicular drifted apart from a right angle. We found a positive lower bound on the remaining error under any rotation in all 6,144 measured pairs. A more general change of coordinates can still undo this effect.</p>
+      <figure><img loading="lazy" src="angles.png" style="width:100%;height:auto" alt="Four-corner interaction measured in trained models with bounds after an optimal rotation in each plane."></figure>
+      <p>These are artificial inputs to one operation inside the model. They show which patterns it can express. Predicting text better is a separate test.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/angles">Read the derivation, six Lean proofs and trained measurements</a></p>
+    </section>
+    <section id="native-cycles">
+      <h2>What changed on real text?</h2>
+      <p>We gave each key a single preference and let it use the whole passage to explain the offset’s effect. Even with hindsight it left 79% of the attention change unexplained at step 512. Shuffling the changes left 83% unexplained. A large fraction alone tells us little about useful learning.</p>
+      <figure><img loading="lazy" src="native-cycles.png" style="width:100%;height:auto" alt="At 512 updates, deleting offsets reliably improved only Europe PMC among four text samples. The change was below 0.004 percent in perplexity."></figure>
+      <p>For prediction, we removed the offset without looking ahead. All four variants improved slightly on scientific abstracts. The other samples showed no clear change. The attention effect grew during training, but its size alone did not tell us whether the model benefited.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/native-cycles">Inspect the real-text tests, controls and perplexity scores</a></p>
     </section>
     <section id="offsets">
       <h2>Do we need to learn where the bend starts?</h2>
