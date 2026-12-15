@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Does curvature reach the output?** · [Trace a query through attention](learning-geometry/query-path/) · [Change the control direction](https://www.raulv.dev/KAM/results.html#query-path)
+
 **The cost of moving a forecast** · [From score changes to exact loss bounds](learning-geometry/score-geometry/) · [Move three scores interactively](https://www.raulv.dev/KAM/results.html#step-cost)
 
 **What changes during adaptation?** · [Test a vocabulary correction on two new projects](learning-geometry/credit-replica/) · [Move the scores together](https://www.raulv.dev/KAM/results.html#credit-replica)

@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the nonlinear part of the query help?
+
+[Follow the query](learning-geometry/query-path/) · [Interactive comparison](https://www.raulv.dev/KAM/results.html#query-path). Across 24 small adapted decoders, restoring the learned nonlinear remainder moved output probabilities 2.87–5.49× as far as equal-length random rotations by mean KL. Random inputs passed through the learned output matrix narrowed that ratio to 1.08–1.14×. Savings versus a cross-project affine approximation were −0.143 and +0.074 millinats per target on Swift, then −1.295 and +0.447 on Julia, in Reuters and BillSum start order. All four adjusted intervals included zero. Previously opened panels, 128 and 56 windows respectively, 150 targets each.
+
 ### How much of a vocabulary shift should we undo?
 
 [Full decoder and verified loss identity](learning-geometry/score-geometry/) · Subtracting the average score change improved six means over ordinary adaptation, with five adjusted intervals above zero. BillSum → Swift remained unresolved. On that comparison, perplexity was 334.96 initially, 360.77 after adaptation and 357.96 after correction. The same previously opened collections were scored at 150 targets per window.

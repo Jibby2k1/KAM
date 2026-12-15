@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="query-path.js" defer></script>
   <script src="step-cost.js" defer></script>
   <script src="shift-demo.js" defer></script>
   <script src="credit-composition.js" defer></script>
@@ -196,6 +197,24 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="query-path">
+      <h2>Does a larger change make a better prediction?</h2>
+      <p>Take the part of a query that a linear map with a bias could not predict. Keep its length, but point it somewhere else. If the original direction carried useful information, where should we see the difference?</p>
+      <div style="padding:1rem;border:1px solid #8b9998;border-radius:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:1rem">
+          <label>Starting model → test text<br><select id="qp-source" style="max-width:100%;font:inherit"><option>Reuters → Swift</option><option>BillSum → Swift</option><option>Reuters → Julia</option><option>BillSum → Julia</option></select></label>
+          <label>Replacement direction<br><select id="qp-control" style="max-width:100%;font:inherit"><option>Random rotation</option><option>Uniform in the learned span</option><option>Through the learned matrix</option><option>From the other project</option></select></label>
+        </div>
+        <p>Each bar compares movement from the same affine prediction. The vertical mark means equal movement. The scale runs from 0 to 6×.</p>
+        <div style="margin:.7rem 0"><strong id="qp-r0" style="float:right"></strong>Key score variance<div style="height:14px;background:#dce5eb;position:relative;border-radius:3px;overflow:hidden"><div id="qp-b0" style="height:100%;background:#08766f"></div><div style="position:absolute;left:16.66667%;top:0;bottom:0;border-left:2px solid #1a3042"></div></div></div>
+        <div style="margin:.7rem 0"><strong id="qp-r1" style="float:right"></strong>Attention KL<div style="height:14px;background:#dce5eb;position:relative;border-radius:3px;overflow:hidden"><div id="qp-b1" style="height:100%;background:#08766f"></div><div style="position:absolute;left:16.66667%;top:0;bottom:0;border-left:2px solid #1a3042"></div></div></div>
+        <div style="margin:.7rem 0"><strong id="qp-r2" style="float:right"></strong>Retrieved value displacement squared<div style="height:14px;background:#dce5eb;position:relative;border-radius:3px;overflow:hidden"><div id="qp-b2" style="height:100%;background:#08766f"></div><div style="position:absolute;left:16.66667%;top:0;bottom:0;border-left:2px solid #1a3042"></div></div></div>
+        <div style="margin:.7rem 0"><strong id="qp-r3" style="float:right"></strong>Output KL<div style="height:14px;background:#dce5eb;position:relative;border-radius:3px;overflow:hidden"><div id="qp-b3" style="height:100%;background:#08766f"></div><div style="position:absolute;left:16.66667%;top:0;bottom:0;border-left:2px solid #1a3042"></div></div></div>
+        <p id="qp-answer" aria-live="polite"></p>
+      </div>
+      <p>Try switching from a random rotation to a random input passed through the learned matrix. The gap shrinks. The matrix already favors directions that move the output. Across these four comparisons we could not establish that restoring the original correction improved prediction loss over its affine approximation.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/query-path">See the controls, adjusted intervals and Lean proofs</a></p>
     </section>
     <section id="step-cost">
       <h2>When does a helpful correction go too far?</h2>
