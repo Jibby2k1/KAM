@@ -173,6 +173,13 @@
       <p>Even a random model showed strong agreement when the early test copied the final vocabulary weights. Shuffling which word each row represents erased most of the agreement. The starting point matters when we ask how much agreement develops during learning.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/initial-alignment">Read the derivation, gradient checks and limitations</a></p>
     </section>
+    <section id="first-adam-step">
+      <h2>Does a smaller gradient mean a smaller update?</h2>
+      <p>Clipping all gradients together can connect layers even when we cut the backward path between them. We changed the final layer’s targets and measured how much that changed the early layer’s first step through clipping alone.</p>
+      <figure><img src="first-adam-step.png" loading="lazy" style="width:100%;height:auto" alt="The median change in clipping scale was 0.3975 percent. The first block’s parameter update changed by 0.0017 percent."></figure>
+      <p>AdamW divides each gradient by a measure of its size. On the first step this cancels most of the change in scale. The exception is a narrow range of very small gradients. The most sensitive weight typically came within a tenth of a percent of the largest change the mathematics allows.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/first-adam-step">Work through the bound, its equality case and the 96 replays</a></p>
+    </section>
     <section id="reversible-attention">
       <h2>Can the winner change without losing information?</h2>
       <p>Imagine three queries on a horizontal line. Key A reads the height of each point. Key B always scores zero. Every point starts below zero, so B wins all three.</p>
@@ -191,6 +198,13 @@
         <p>For positive t the slope is negative whenever scores differ. A confident head can still choose the wrong evidence. A change to one layer can also change the scores in the next.</p>
       </details>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/reversible-attention">Check both Lean proofs and their scope</a></p>
+    </section>
+    <section id="paired-edits">
+      <h2>Did learning a new geometry help?</h2>
+      <p>We let the model learn how to bend pairs of query coordinates. All 36,864 recorded two-dimensional maps preserved distinct inputs in real arithmetic. Turning off the learned branch changed roughly one in five first-layer winners. Yet it also slightly improved prediction in all 16 starts for both main variants on both datasets.</p>
+      <figure><img src="paired-edits.png" loading="lazy" style="width:100%;height:auto" alt="Changing score spread helped both panels. Paired queries were close to dot, and removing the trained branch improved loss."></figure>
+      <p>In a separate spline experiment we kept the order of the scores at each layer input and changed only their spread. This recovered most of the deletion benefit on abstracts. On Kubernetes, changing relative score positions helped too. A head can point to the same evidence and still change how much it uses.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-queries">See the certificates, controls, paired intervals and perplexity</a></p>
     </section>
     <section id="query-curves">
       <h2>Did a language model learn to bend its queries?</h2>

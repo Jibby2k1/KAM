@@ -4,7 +4,11 @@ A model may have room to express a better answer, discover which record matters,
 
 **Learning by parts** · [Agreement before training](learning-geometry/initial-alignment/) · [See all 16 starts](https://www.raulv.dev/KAM/results.html#initial-alignment)
 
+**From gradients to steps** · [Sharp scalar bound and training replay](learning-geometry/first-adam-step/) · [See the sensitive range](https://www.raulv.dev/KAM/results.html#first-adam-step)
+
 **Two ways to change attention** · [Reversible reranking and entropy slope](learning-geometry/reversible-attention/) · [Move the query and scale separately](https://www.raulv.dev/KAM/results.html#reversible-attention)
+
+**Paired query geometry** · [What changed predictions?](learning-geometry/paired-queries/) · [See the interventions](https://www.raulv.dev/KAM/results.html#paired-edits)
 
 **Query curves on text** · [Six training arms and frozen edits](learning-geometry/query-splines/) · [See the curves develop](https://www.raulv.dev/KAM/results.html#query-curves)
 

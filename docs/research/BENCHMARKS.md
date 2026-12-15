@@ -5,6 +5,17 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Did paired nonlinear queries help prediction?
+
+Six new arms, 16 paired starts each, 512 updates. Perplexity on previously opened data. Deletion keeps the trained backbone. The comparison of deletion against dot is descriptive.
+
+| Panel | Targets | Dot | Orthogonal | After deletion | Sum and difference | After deletion |
+|---|---:|---:|---:|---:|---:|---:|
+| Abstracts | 38,400 | 255.30 | 255.20 | 254.66 | 255.19 | 254.64 |
+| Kubernetes | 15,000 | 410.73 | 410.89 | 409.12 | 410.88 | 409.11 |
+
+Neither main paired arm beat dot under the registered rule. Separately, changing score spread alone saved 0.629–1.491 millinats per target across the earlier spline families and panels. [Score decomposition, all 56 comparisons and geometric certificates](learning-geometry/paired-queries/)
+
 ### Do learned query splines help ordinary pretraining?
 
 Six architectures × 16 paired starts. Each small decoder trained for 512 updates on 2,457,600 target exposures. Both panels were previously examined. Lower perplexity is better.
