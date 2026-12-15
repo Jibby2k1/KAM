@@ -8,6 +8,8 @@ A model may have room to express a better answer, discover which record matters,
 
 **Supervision** · [Separating teacher signals from the fitting rule](learning-geometry/teacher-targets/) · [Trace the mixture](https://www.raulv.dev/KAM/results.html#teacher-targets)
 
+**Optimizer geometry** · [Which results survive rotating the axes?](learning-geometry/frame-rotation/) · [View paired starts](https://www.raulv.dev/KAM/results.html#frame-rotation)
+
 **Learning direction** · [How far rescaling can go](learning-geometry/teacher-directions/) · [See the paired fits](https://www.raulv.dev/KAM/results.html#teacher-directions)
 
 **Publisher transfer** · [rOpenSci and direct label controls](learning-geometry/ropensci-confidence/) · [Compare predictions](https://www.raulv.dev/KAM/results.html#ropensci-confidence)
