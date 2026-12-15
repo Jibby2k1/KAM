@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="reciprocal-tilt.js" defer></script>
   <script src="placement.js" defer></script>
   <script src="alternative.js" defer></script>
   <script src="tracking.js" defer></script>
@@ -189,6 +190,29 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="reciprocal">
+      <h2>Can a model learn to prefer a particular set of weights?</h2>
+      <p>We trained one model with the original query corrections and another with replacements. Then we gave both frozen models the same two choices. On Reuters and BillSum, each preferred its own in 14 of 16 comparisons. On Europe PMC and Kubernetes, none of 16 passed that test.</p>
+      <figure><img loading="lazy" src="reciprocal.png" style="width:100%;height:auto" alt="Both colors favor keeping the training assignment on familiar sources. On Kubernetes the original model favors changing first-layer weights."></figure>
+      <p>Look at the blue markers. The original model often benefited from the replacement on unfamiliar text. Orange shows why we missed this when we only tried restoring old weights in the edited model.</p>
+      <div class="lab" id="tilt-lab">
+        <h3>One edit, two opposite effects</h3>
+        <p>Both models start at 40% for the right word. They disagree on the other two. Give the amber word twice its weight and halve the purple word, leaving the correct word’s weight alone. Then make the weights sum to one again.</p>
+        <label>Amber multiplier <input data-factor type="range" min="50" max="300" step="5" value="200"></label>
+        <p data-rule></p>
+        <svg viewBox="0 0 480 164" style="display:block;width:100%;max-width:580px" role="img" aria-label="Before and after probabilities in two models. Teal marks the correct answer.">
+          <g font-size="13" fill="currentColor">
+            <text x="0" y="22">A before</text><text x="0" y="55">A after</text>
+            <text x="0" y="103">B before</text><text x="0" y="136">B after</text>
+          </g>
+          <g data-bars></g>
+        </svg>
+        <p data-output aria-live="polite"></p>
+        <p>The percentage at right is the probability of the correct word. This is a three-word mathematical example.</p>
+      </div>
+      <p>The edit can have opposite effects because the models disagree about the wrong words. Even a clear reversal in loss leaves open whether the edit itself changed the underlying scores differently.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/reciprocal">See the four-way comparison, intervals and six Lean statements</a></p>
     </section>
     <section id="layer-placement">
       <h2>Does a learned bend belong to one layer?</h2>

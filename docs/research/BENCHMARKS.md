@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Do both models prefer the query weights they trained with?
+
+Reciprocal preference passed 8/8 Reuters, 6/8 BillSum, 0/8 Europe PMC and 0/8 Kubernetes comparisons. On Kubernetes both models preferred the replacement in all four first-layer tests. Across these four opened samples the original model’s switching cost fell by 3.777 millinats per target from familiar to external text in an exploratory comparison. The edited model’s change was unresolved. [Perplexities, scores and proof](learning-geometry/reciprocal/) · [Try the three-word example](https://www.raulv.dev/KAM/results.html#reciprocal)
+
 ### Does a query correction belong to one layer?
 
 On BillSum with random perpendicular features, unchanged playback gave 17.1194 perplexity. First-layer borrowing gave 17.1337 and within-layer shuffling gave 17.1336. No extra borrowing cost cleared the direct test in 16 comparisons. In an exploratory follow-up, restoring the original readouts after training with replacements raised loss in 32 of 32 comparisons, 30 passing the adjusted rule. Four previously examined samples, two orientations, 16 paired starts. [Full metrics and limits](learning-geometry/layer-placement/) · [Interactive geometry](https://www.raulv.dev/KAM/results.html#layer-placement)
