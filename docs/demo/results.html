@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="crossing.js" defer></script>
   <script src="exchange.js" defer></script>
   <script src="factors.js" defer></script>
   <script src="shrink.js" defer></script>
@@ -180,6 +181,26 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="boundary-crossing">
+      <h2>What changes when a boundary passes a token?</h2>
+      <p>Look at one coordinate of a query. The blue dot stays put. A bend returns its distance from the line. Take two snapshots. You can average the two distances, or first move the line halfway and then measure the distance. These answers differ only if the line passes the dot.</p>
+      <figure>
+        <svg viewBox="0 0 400 106" role="img" aria-label="Move the orange boundary past the blue query. Shading marks the region swept between early and late boundaries." style="display:block;width:100%;max-width:560px;margin:auto">
+          <rect data-band="" x="120" y="21" width="160" height="60" fill="#f3b263" opacity=".26"></rect>
+          <path d="M16 51H384" stroke="currentColor" opacity=".6"></path>
+          <path d="M120 18V84" stroke="#13877c" stroke-width="3" stroke-dasharray="5 3"></path>
+          <line data-moving="" x1="280" x2="280" y1="18" y2="84" stroke="#d86029" stroke-width="3"></line>
+          <circle cx="200" cy="51" r="6" fill="#477ada"></circle>
+          <g text-anchor="middle" font-size="11" fill="currentColor"><text x="120" y="13">Early line</text><text x="200" y="100">Query</text></g>
+        </svg>
+        <label>Move the late line <input type="range" min="-40" max="40" step="1" value="-20" dir="rtl"></label>
+        <p><output aria-live="polite">The early signed distance is +0.20.</output></p>
+        <figcaption>The early signed distance is +0.20. Try −0.10. The distances average to 0.15, while the halfway line gives 0.05. Their difference equals the smaller distance. This example illustrates the formula.</figcaption>
+      </figure>
+      <p>Only about one in a hundred features crossed. Around six in ten token positions encountered at least one crossing. No individual midpoint comparison passed. The pooled exploratory benefit was tiny and became uncertain when we matched the linear response and intercept.</p>
+      <figure><img loading="lazy" src="crossing.png" style="width:100%;height:auto" alt="Rates for individual features and whole token positions alongside the loss comparison by text sample."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/boundary-crossing">Explore the proof, trained-model controls and uncertainty</a></p>
     </section>
     <section id="curve-exchange">
       <h2>Which part of a learned curve matters?</h2>
