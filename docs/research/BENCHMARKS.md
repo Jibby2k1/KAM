@@ -9,6 +9,8 @@ The archive contains direct evaluations of small KAM checkpoints, retrieval pipe
 
 [Paired removal study](learning-geometry/bend-removal/) · 2,031 PNNL punctuation positions across 728 title families, three starts × three orders. Mean next-token NLL in nats was 5.77128 for dot, 5.77105 for learned spline and 5.76774 with trained bends disabled. The spline advantage over dot was unresolved. Removing the bends saved 3.309 millinats [2.335, 4.305] over native spline in the exploratory comparison. Previously opened panel, intervals conditional on fits.
 
+Across 207,000 ordinary targets per fit, removal vs native saved 1.39 millinats on Europe PMC and 2.62 on Kubernetes, cost 1.19 on Reuters and was unresolved on BillSum. [Paired contrasts](learning-geometry/bend-removal/contrast.csv) across three diagonal runs.
+
 ### What changed forecasts more, initialization or example order?
 
 On 2,031 technical report prefixes, changing only starting weights produced 76.58 millinats of Jensen–Shannon divergence and changing only example order produced 10.36. The paired difference was 66.22 [62.34, 70.59] conditional on nine dot-attention runs. Initial weights explained 88.0% of final variation in square-root probabilities, yet only 1.78% of the between-start variation lay in the original plane. [Controlled experiment and limits](learning-geometry/starting-weights/)

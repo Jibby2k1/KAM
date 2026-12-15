@@ -31,3 +31,16 @@ For each prefix, average square-root forecasts over orders and subtract the mean
 An oracle that knows the answer and chooses between native and removed for every fit and position could save 10.47 millinats over the best constant. Requiring the same decision across fits reduces that to 6.04. Choosing on the four fits sharing neither starting weights nor order with the target fit saves only 0.84 [0.17, 1.54]. This still uses the true answer on the same event. An equal probability mixture lost 1.50. The vote missed the exploratory one-millinat threshold. Against dot, the corresponding vote saved 0.17 [−0.41, 0.56]. These checks concern frozen predictors and leave jointly trained experts open.
 
 [Cell losses in nats](cells.csv) · [Edit effects](effects.csv) · [Routing scores in millinats](route.log) · [Figure code](plot.py)
+
+## The effect reverses on news
+
+Would switching off the learned bends help on ordinary text? We evaluated every target in four previously opened panels, with the three original diagonal runs. **Removal helped in technical text and hurt on Reuters in all three runs.** BillSum was inconclusive. A universal switch-off rule failed.
+
+| Panel | Targets per fit | Savings from removal vs native | Savings from removal vs dot |
+|---|---:|---:|---:|
+| Europe PMC abstracts | 38,400 | +1.39 [0.14, 2.52] | +1.40 [0.53, 2.77] |
+| Kubernetes | 15,000 | +2.62 [1.78, 3.55] | +1.68 [0.40, 2.82] |
+| Reuters | 76,800 | −1.19 [−1.89, −0.45] | −0.02 [−0.77, 0.65] |
+| BillSum | 76,800 | −0.71 [−1.74, 0.61] | −0.42 [−1.63, 1.07] |
+
+Positive values mean lower loss after removal, in millinats per token. On Reuters the native spline saved 1.16 [0.81, 1.52] over dot. We verified every native window loss against archived scores. [All 12 contrasts in nats](contrast.csv) use 20,000 paired draws over three starts and journals, Kubernetes groups or individual news and bill windows, with Bonferroni adjustment. Only six journals, three starts, previously used calibration windows and possible dependence between windows limit inference. This secondary analysis cannot separate subject matter, training overlap in style, confidence and vocabulary. It does establish that the direction found after punctuation is unsafe to assume elsewhere.
