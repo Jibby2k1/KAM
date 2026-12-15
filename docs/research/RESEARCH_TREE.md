@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**The cost of moving a forecast** · [From score changes to exact loss bounds](learning-geometry/score-geometry/) · [Move three scores interactively](https://www.raulv.dev/KAM/results.html#step-cost)
+
 **What changes during adaptation?** · [Test a vocabulary correction on two new projects](learning-geometry/credit-replica/) · [Move the scores together](https://www.raulv.dev/KAM/results.html#credit-replica)
 
 **A prospective test** · [Forecast new losses from the mix of transitions](learning-geometry/credit-forecast/) · [Compare estimates with observations](https://www.raulv.dev/KAM/results.html#credit-forecast)

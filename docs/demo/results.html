@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="step-cost.js" defer></script>
   <script src="shift-demo.js" defer></script>
   <script src="credit-composition.js" defer></script>
   <script src="start-plane.js" defer></script>
@@ -195,6 +196,32 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="step-cost">
+      <h2>When does a helpful correction go too far?</h2>
+      <p>Suppose a model gives three tokens probabilities of 65%, 25% and 10%. The second token turns out to be correct. We lower the first token’s score by twice the step size and raise the third by the same amount. The second score stays fixed. What happens to its probability?</p>
+      <div style="padding:1rem;border:1px solid #8b9998;border-radius:12px">
+        <label for="step-cost-slider">Step size &nbsp; <output id="step-cost-value" for="step-cost-slider">0.50</output></label>
+        <input type="range" min="0" max="1.5" step="0.01" value="0.5" id="step-cost-slider" style="width:100%;accent-color:#087864">
+        <svg viewBox="0 0 560 320" role="img" aria-label="The initial benefit grows linearly. The information cost curves upward. The difference peaks near step 0.47 and turns negative after step 0.94." style="width:100%;max-width:680px;display:block;margin:auto;background:#fcfbf8;border-radius:8px">
+          <g stroke="#d6dbdd"><path d="M56 74 H536 M56 150 H536 M56 302 H536" fill="none"/></g>
+          <path d="M56 24 V315 M56 226 H536" fill="none" stroke="#697579"/>
+          <g font-size="14" fill="#34434b" text-anchor="end"><text x="45" y="79">2</text><text x="45" y="155">1</text><text x="45" y="231">0</text><text x="45" y="307">−1</text></g>
+          <g font-size="14" fill="#34434b" text-anchor="middle"><text x="56" y="252">0</text><text x="216" y="252">0.5</text><text x="376" y="252">1</text><text x="536" y="252">1.5</text></g>
+          <g fill="none" stroke-width="3.5"><polyline id="step-cost-benefit-line" stroke="#275c97"/><polyline id="step-cost-kl-line" stroke="#b54e22" stroke-dasharray="7 4"/><polyline id="step-cost-saving-line" stroke="#00735d"/></g>
+          <line id="step-cost-cursor" y1="24" y2="315" stroke="#555" stroke-dasharray="3 3"/>
+          <circle id="step-cost-benefit-dot" r="5" fill="#275c97"/><circle id="step-cost-kl-dot" r="5" fill="#b54e22"/><circle id="step-cost-saving-dot" r="5" fill="#00735d"/>
+        </svg>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;font-variant-numeric:tabular-nums;background:#fcfbf8;padding:.6rem">
+          <span style="color:#275c97">Linear benefit <b id="step-cost-benefit"></b></span>
+          <span style="color:#b54e22">KL cost <b id="step-cost-kl"></b></span>
+          <span style="color:#00735d">Net saving <b id="step-cost-saving"></b></span>
+        </div>
+        <p id="step-cost-summary" aria-live="polite"></p>
+      </div>
+      <p>At first, taking probability away from the first token helps. Eventually the third token takes too much. The green curve gives the exact reduction in log loss, in nats. It equals the blue line minus the dashed curve. The dashed curve measures how far the entire forecast moved, using KL divergence from the starting forecast.</p>
+      <p>We tested a related edit after updating every layer in a small language model. Subtracting the average change in each token’s score helped all six average losses compared with ordinary adaptation. One interval included zero. On Swift text the model adapted to legislative summaries still predicted worse than the original model.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/score-geometry">Follow the derivation, Lean proofs and full decoder results</a></p>
     </section>
     <section id="credit-replica">
       <h2>What should survive specialization?</h2>

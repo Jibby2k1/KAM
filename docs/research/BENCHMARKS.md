@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How much of a vocabulary shift should we undo?
+
+[Full decoder and verified loss identity](learning-geometry/score-geometry/) · Subtracting the average score change improved six means over ordinary adaptation, with five adjusted intervals above zero. BillSum → Swift remained unresolved. On that comparison, perplexity was 334.96 initially, 360.77 after adaptation and 357.96 after correction. The same previously opened collections were scored at 150 targets per window.
+
 ### Can we keep the useful part of specialization?
 
 [Swift and Julia replication](learning-geometry/credit-replica/) · Removing the average score change lowered perplexity by 0.25–0.85% relative to ordinary adaptation across eight comparisons. Both heads retained more than 75% of their gains on news and legislative summaries. A simpler scale adjustment won on Swift. No clear spline advantage. The 184 new windows each contribute 149 targets.
