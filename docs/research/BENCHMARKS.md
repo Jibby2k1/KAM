@@ -5,6 +5,22 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Repeated symbols in a standalone memory reader
+
+[Report and code](learning-geometry/exit-cost/README.md) · [Aggregate CSV](learning-geometry/exit-cost/capscores.csv) · [Interactive lesson](https://www.raulv.dev/KAM/results.html#exit-cost)
+
+All 554,560 predictions use a 2,046-symbol vocabulary. Lower perplexity is better within each panel. WB1 is the interpolated count baseline. Capping the memory correction helped on documentation. PubMed crossed the harm tolerance, so the overall test failed. Intervals resample hosts, documents or files with a 14-test adjustment. This evaluates a count-based memory reader independently of the neural checkpoints.
+
+|Additional panel|Groups|Targets|WB1 PPL|Uncapped PPL|Capped PPL|Savings vs uncapped, millinats per target|
+|---|---:|---:|---:|---:|---:|---:|
+|C4|384|98,304|103.36|101.79|101.60|1.95 [−0.10, 9.75]|
+|FineWeb-Edu|384|98,304|106.47|104.57|104.58|−0.03 [−0.09, 0.03]|
+|PubMed|384|98,304|84.33|81.94|81.97|−0.36 [−1.68, 0.77]|
+|arXiv|384|98,304|74.48|72.56|72.53|0.33 [−0.57, 1.31]|
+|SciPy|301|63,360|54.90|59.30|50.92|152.24 [117.72, 190.54]|
+|scikit-learn|207|44,928|62.26|64.10|57.59|107.03 [73.77, 146.32]|
+|pandas|177|53,056|49.17|56.37|45.44|215.58 [168.49, 267.61]|
+
 ### Does the nonlinear part of the query help?
 
 [Follow the query](learning-geometry/query-path/) · [Interactive comparison](https://www.raulv.dev/KAM/results.html#query-path). Across 24 small adapted decoders, restoring the learned nonlinear remainder moved output probabilities 2.87–5.49× as far as equal-length random rotations by mean KL. Random inputs passed through the learned output matrix narrowed that ratio to 1.08–1.14×. Savings versus a cross-project affine approximation were −0.143 and +0.074 millinats per target on Swift, then −1.295 and +0.447 on Julia, in Reuters and BillSum start order. All four adjusted intervals included zero. Previously opened panels, 128 and 56 windows respectively, 150 targets each.

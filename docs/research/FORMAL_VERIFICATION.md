@@ -1,5 +1,7 @@
 # Formal verification of KAM policies
 
+[Repetition](learning-geometry/exit-cost/Repetition.lean) · [Audit](learning-geometry/exit-cost/proof.log). Four statements cover a repeated score, a bound on its normalized contribution and the binary loss of leaving a run. [Triangle consistency](learning-geometry/cycles/Triangle.lean) · [Audit](learning-geometry/cycles/proof.log). Five statements cover reconstruction and squared-error projection.
+
 The Lean results describe the exact mathematical specifications used to reason about KAM. Each result records its assumptions so that empirical claims can be checked against the correct reference. [Worked examples](LEAN_READER_GUIDE.md)
 
 [When does a blend beat both forecasts?](learning-geometry/confidence-midpoint/README.md) · Five statements cover geometric means, the affinity bound, the loss gap and the correction for clipping. [Try the crossing](https://www.raulv.dev/KAM/results.html#confidence-midpoint).

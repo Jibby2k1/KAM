@@ -1,5 +1,7 @@
 # KAM research results
 
+[Repetition and partial matches](learning-geometry/exit-cost/README.md) · [Pairwise consistency](learning-geometry/cycles/README.md) · [Learning a specialist](learning-geometry/conditional-trust/README.md)
+
 [Follow the research tree](RESEARCH_TREE.md) · [Information in time labels](BALANCED_CHANNEL.md) · [Learning in different coordinates](ONLINE_FISHER.md)
 
 The [benchmark scorecard](BENCHMARKS.md) gathers conventional model metrics, matched scores by dataset, and general benchmark coverage.

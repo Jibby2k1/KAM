@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="exit-cost.js" defer></script>
   <script src="cycles.js" defer></script>
   <script src="conditional-trust.js" defer></script>
   <script src="reuse.js" defer></script>
@@ -200,6 +201,19 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="exit-cost">
+      <h2>How expensive is one wrong space?</h2>
+      <p>Imagine a two-symbol world where the next character is a space or a letter. Each previous space followed by a space adds one unit of evidence for another space. The base probabilities start equal.</p>
+      <label for="exit-count">Previous space-to-space transitions</label>
+      <input type="range" id="exit-count" min="1" max="16" value="8" step="1" style="width:100%">
+      <p id="exit-label" aria-live="polite"></p>
+      <div style="background:#dae3ea;height:16px"><div id="exit-raw" style="height:100%;background:#bc4923"></div></div>
+      <p id="exit-cap"></p>
+      <div style="background:#dae3ea;height:16px"><div id="exit-adjusted" style="height:100%;background:#147562"></div></div>
+      <p>Bars show the loss when a letter arrives, on a common scale of 0 to 16.1 nats. The capped rule divides the memory update by the number of earlier self-transitions. Here the difference between the cost of a letter and the cost of a space is exactly the logit gap. Try doubling the number of transitions.</p>
+      <figure><img loading="lazy" src="exit-cost.png" alt="Less confident forecasts improved exits from repetitions in three documentation samples. The PubMed interval crosses the harm tolerance." style="width:100%;height:auto"><figcaption>In the full test the reader used 2,046 possible symbols. The cap helped on documentation. PubMed remained too uncertain to recommend it across sources.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/exit-cost">Read the evidence and try the reference reader</a></p>
     </section>
     <section id="cycle-geometry">
       <h2>Can three reasonable comparisons disagree?</h2>

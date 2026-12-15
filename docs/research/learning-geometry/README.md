@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[The cost of overcounting repetition](exit-cost/README.md) · [Interactive lesson](https://www.raulv.dev/KAM/results.html#exit-cost)
+
 [When comparisons form a loop](cycles/README.md) · [Explore a triangle](https://www.raulv.dev/KAM/results.html#cycle-geometry)
 
 [Training a specialist and measuring a learned spline](conditional-trust/README.md) · [Interactive gradient](https://www.raulv.dev/KAM/results.html#conditional-trust)
