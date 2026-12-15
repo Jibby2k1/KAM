@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can independently trained models share a query correction?
+
+Across 16 paired starts, changing the initial backbone hurt transfer under both orders in 8/8 familiar comparisons. On Kubernetes it improved on the intact model in 4/4, but turning off the correction also helped in 4/4. No different-backbone donor reliably beat zero on any panel. These are interventions on previously examined samples. [All 320 contrasts and perplexities](learning-geometry/readout-factor/) · [Visual explanation](https://www.raulv.dev/KAM/results.html#readout-factor)
+
 ### Can learned directions guide weight transfer?
 
 Matching two input lines before transplanting their output weights improved local response similarity in 128/128 paired checks. It beat index, reversed and shuffled assignments in 5/8 familiar and 0/8 external comparisons. Only 3/8 familiar cases additionally beat tying the two columns. No practical interchangeability claim. [Curves and prediction controls](learning-geometry/readout-matching/)

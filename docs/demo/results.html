@@ -186,6 +186,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="readout-factor">
+      <h2>Did the borrowed weights help, or did we just remove a mistake?</h2>
+      <p>Train two models with the same initial weights and shuffle the examples. Their learned query corrections still look similar. Change the initial backbone and that resemblance almost disappears.</p>
+      <figure><img loading="lazy" src="readout-factor.png" style="width:100%;height:auto" alt="Sharing the starting backbone preserves some familiar gains while hurting external predictions. A new backbone gives no reliable savings over zero."></figure>
+      <p>On Kubernetes, replacing one model’s correction saved 4.44 millinats per token. Switching it off saved 4.32. We could not establish that the borrowed weights improved on switching it off in any of the four variants. On familiar text the intact correction helped instead.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/readout-factor">Work through the sign test, weight geometry and six Lean results</a></p>
+    </section>
     <section id="readout-matching">
       <h2>Where does a borrowed weight belong?</h2>
       <p>Imagine one model puts a nearly horizontal feature first, while another puts it second. We can copy their weights by column number or match the directions first. Both choices use exactly the same borrowed numbers.</p>
