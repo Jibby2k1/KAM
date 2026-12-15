@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="alternative.js" defer></script>
   <script src="tracking.js" defer></script>
   <script src="onset.js" defer></script>
   <script src="length-calibration.js" defer></script>
@@ -187,6 +188,24 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="fisher-offset">
+      <h2>What happens to the words the model didn’t choose?</h2>
+      <p>Two changes can offset each other on the correct word while sending probability toward different alternatives. We compared changes across all 2,046 scores, using separate training runs for the two arrows.</p>
+      <figure><img loading="lazy" src="fisher-vectors.png" style="width:100%;height:auto" alt="On all four samples the restored correction points partly back toward the start, with a larger backward component on Reuters and BillSum."></figure>
+      <p>The blue arrow measures the change in the rest of the model. Orange restores the correction from another fit. It points partly back even after we leave the correct word out and account for a shift in confidence. The diagrams preserve the lengths and angle of each pair.</p>
+      <div class="lab" id="alternative-lab">
+        <h3>Can the right word hide what happens to the others?</h3>
+        <p>In this invented five-word example, “river” is correct. Two changes cancel exactly on a confidence component and a correct-word component. The slider changes how strongly they oppose each other on the alternatives.</p>
+        <label>Reinforce <input data-amount type="range" min="-100" max="100" value="-50" step="5"> Oppose</label>
+        <label><input type="checkbox" data-hide> Remove scale and the correct word</label>
+        <p data-answer aria-live="polite"></p>
+        <div style="overflow:auto"><table><thead><tr><th>Word</th><th>Weight</th><th>Change 1</th><th>Change 2</th><th>Sum</th></tr></thead><tbody data-numbers></tbody></table></div>
+        <p>The numbers are centered changes to scores before softmax. Try the left end of the slider with the box unchecked, then check it. The fitted scale is recalculated on the four remaining words.</p>
+      </div>
+      <p>At update 512, the two changes canceled about 11–30% of their combined squared size on the alternatives. Pairing different passages reduced that number. These percentages describe the geometry of prediction changes. They do not measure a gain in accuracy.</p>
+      <figure><img loading="lazy" src="fisher-offset.png" style="width:100%;height:auto" alt="Independent training starts show positive cancellation on all four samples, with smaller estimates for shifted passages."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/fisher-offset">Read the worked calculation, reference checks and seven Lean results</a></p>
     </section>
     <section id="gradient-coupling">
       <h2>Why can a big correction make so little difference?</h2>

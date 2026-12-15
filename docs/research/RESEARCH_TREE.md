@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Vocabulary geometry** · [Opposition across independent starts](learning-geometry/fisher-offset/) · [Remove the correct word](https://www.raulv.dev/KAM/results.html#fisher-offset)
+
 **Gradient paths** · [Replaying the correction](learning-geometry/gradient-coupling/) · [Try the scalar model](https://www.raulv.dev/KAM/results.html#gradient-coupling)
 
 **Learning in parts** · [Separating the affine component and the bend](learning-geometry/query-onset/) · [Switch them on and off](https://www.raulv.dev/KAM/results.html#query-onset)
