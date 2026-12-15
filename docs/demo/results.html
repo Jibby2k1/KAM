@@ -194,6 +194,21 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="continuation-identity">
+      <h2>Can the same uncertainty give a worse answer?</h2>
+      <p>Suppose the correct next token is A. The decoder gives A and B equal chances. A separate table favors A. We average their probabilities. Swap the labels on the table and watch what changes.</p>
+      <label for="continuation-weight">Probability the table gives its favorite</label>
+      <input type="range" id="continuation-weight" min="50" max="99" step="1" value="90" style="width:100%">
+      <label><input type="checkbox" id="continuation-swap"> Swap A and B in the table</label>
+      <p><output id="continuation-output" for="continuation-weight continuation-swap"></output></p>
+      <label for="continuation-prob">Combined probability of the right answer</label>
+      <progress style="width:100%" id="continuation-prob" max="1" value="0.7"></progress>
+      <p>The table’s entropy stays fixed when the labels switch. On repeated two-token histories in Reuters and BillSum, changing which token received each probability also changed the loss substantially.</p>
+      <figure><img src="continuation-identity.png" alt="Distance separated controlled cases after repeated training, but only direct counts reliably ranked continuation agreement across documents on both natural sources." style="width:100%;height:auto" loading="lazy">
+        <figcaption>On the right, two separate sets of documents tell us which histories have more predictable continuations.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/continuation-identity">See the reference documents’ selection criteria, interventions and proofs</a></p>
+      <script defer src="continuation-identity.js"></script>
+    </section>
     <section id="uncertainty-distance">
       <h2>Where does certainty live?</h2>
       <p>One input always means A. Another always means B. Two others give either answer with equal probability. The decoder can be certain in opposite directions. Can we tell which cases are certain by measuring distance?</p>

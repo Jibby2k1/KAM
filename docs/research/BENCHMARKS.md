@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a count table help because of its confidence or its token choices?
+
+[Separate document references](learning-geometry/continuation-identity/) · Repeated isolated two-token prefixes only. On 69,904 Reuters and 1,598,638 BillSum document-prefix observations, equal-blend macro perplexity was 68.58 and 54.61. Relabeling probabilities involving observed continuations preserved table entropy and raised perplexity to 191.72 and 100.48. Confidence calibration alone gave no clear improvement over a scalar. These are conditional diagnostics with an extra table.
+
 ### Does distance reveal uncertainty?
 
 [Controlled assignments and natural pairs](learning-geometry/uncertainty-distance/) · Dot attention reached the controlled task's 75% ceiling. Distance from the group center ranked predictable cases above mixed cases 99.3% of the time in training. The analogous ranking on naturally occurring pairs was 50.6% and 50.5% on the two training mixtures. No spline advantage.
