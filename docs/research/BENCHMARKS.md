@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Why did surprise weighting help on outside text?
+
+[Count-based credit](learning-geometry/credit-composition/) · Weighting by bigram surprise saved 7.93–12.10 millinats per target vs ordinary adaptation in eight outside comparisons. Reweighting those evaluations to source surprise frequencies left four negative and four unresolved estimates. Reuters itself lost ground. Shared publishers, previously opened panels, 149 predictions per window.
+
 ### Which tokens should get extra training weight?
 
 [Credit assignment](learning-geometry/credit-ranking/) · Across four outside comparisons the spline saved 8.67–11.92 millinats per target by prioritizing decoder errors over random priority with identical weights. Against ordinary training only two outside intervals excluded zero, and Reuters lost 2.85 millinats on its own text. No promotion. Opened panels, 149 targets per window, three paired starts.

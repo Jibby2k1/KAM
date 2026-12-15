@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="credit-composition.js" defer></script>
   <script src="start-plane.js" defer></script>
   <script src="forecast-pooling.js" defer></script>
   <script src="window-decisions.js" defer></script>
@@ -194,6 +195,18 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="credit-composition">
+      <h2>Can we reverse a result without changing a single prediction?</h2>
+      <p>We trained a short predictor to pay more attention to unexpected tokens. It did better on outside text. But that text contained nearly twice the share of surprising transitions. The lower plots show what each type of example gained or lost compared with ordinary training.</p>
+      <figure><img src="credit-composition.png" alt="Surprise weighting helped at high surprise and hurt at low surprise. Outside publishers had more high-surprise targets." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Read across each column. The upper bars show how common each kind of prediction was. The lower points show how much the spline saved on that kind of prediction.</figcaption></figure>
+      <p>Try the Reuters-trained spline on rOpenSci. Keep its performance in each group fixed. Move the slider to change how much each group counts. The left end uses the Reuters frequencies, the right end uses the actual rOpenSci frequencies.</p>
+      <label for="credit-share">Share of the rOpenSci mix</label>
+      <input type="range" min="0" max="100" step="1" value="100" id="credit-share" style="width:100%">
+      <p><output for="credit-share" id="credit-saving">The gain changes from −3.52 to +7.93 millinats per target.</output></p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/credit-composition">Work through the weighted average, uncertainty and exact matches</a></p>
+    </section>
+
     <section id="credit-ranking">
       <h2>Which examples should teach the model most?</h2>
       <p>Two predictors share a task. If the short predictor gives the right answer a 20% chance and the decoder gives it 10%, training their average gives the short predictor two thirds of its usual learning weight. Drop those probabilities to 0.2% and 0.1%. The weight stays exactly the same.</p>
