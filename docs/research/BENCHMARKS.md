@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a query correction belong to one layer?
+
+On BillSum with random perpendicular features, unchanged playback gave 17.1194 perplexity. First-layer borrowing gave 17.1337 and within-layer shuffling gave 17.1336. No extra borrowing cost cleared the direct test in 16 comparisons. In an exploratory follow-up, restoring the original readouts after training with replacements raised loss in 32 of 32 comparisons, 30 passing the adjusted rule. Four previously examined samples, two orientations, 16 paired starts. [Full metrics and limits](learning-geometry/layer-placement/) · [Interactive geometry](https://www.raulv.dev/KAM/results.html#layer-placement)
+
 ### Do opposing loss changes extend to alternative words?
 
 With detached replay at update 512, the two changes canceled 29.5% of combined squared displacement on Reuters, 24.3% on BillSum, 17.3% on Europe PMC and 11.5% on Kubernetes. This geometry diagnostic pairs independent starts and removes the scale and observed-token directions. It measures neither accuracy nor perplexity. Both orientations passed all four adjusted direction checks. [Scores and definitions](learning-geometry/fisher-offset/) · [Explore a five-word example](https://www.raulv.dev/KAM/results.html#fisher-offset)

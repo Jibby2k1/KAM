@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="placement.js" defer></script>
   <script src="alternative.js" defer></script>
   <script src="tracking.js" defer></script>
   <script src="onset.js" defer></script>
@@ -188,6 +189,35 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="layer-placement">
+      <h2>Does a learned bend belong to one layer?</h2>
+      <p>A query helps decide where to look. We changed the weights that bend it in two ways. We borrowed weights from another layer or shuffled them within the same layer. We kept the total size of the correction fixed on a training batch.</p>
+      <div class="lab" id="placement-lab">
+        <h3>Hold size fixed and turn the arrow</h3>
+        <p>Blue is the original response. Orange is a replacement. Try a quarter turn while keeping both arrows the same length.</p>
+        <label>Angle <input data-angle type="range" min="0" max="180" step="5" value="90"></label>
+        <label>Replacement size before matching <input data-size type="range" min="25" max="150" step="5" value="125"></label>
+        <label><input data-match type="checkbox" checked> Match energy</label>
+        <svg viewBox="0 0 430 195" role="img" aria-label="Two response vectors, with a dotted line showing the distance between their ends" style="display:block;max-width:430px;width:100%;margin:auto">
+          <defs>
+            <marker id="lp-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#377ecc"/></marker>
+            <marker id="lp-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#db682e"/></marker>
+          </defs>
+          <path d="M115 167a100 100 0 0 1 200 0" stroke="currentColor" opacity=".25" fill="none"/>
+          <line data-distance x1="315" y1="167" x2="215" y2="67" stroke="currentColor" stroke-dasharray="4 4"/>
+          <line x1="215" y1="167" x2="315" y2="167" stroke="#377ecc" stroke-width="5" marker-end="url(#lp-blue)"/>
+          <line data-arrow x1="215" y1="167" x2="215" y2="67" stroke="#db682e" stroke-width="4" marker-end="url(#lp-orange)"/>
+        </svg>
+        <p data-answer aria-live="polite"></p>
+        <p>This is a geometric example. In the experiment the arrow contains the responses for a whole batch of text.</p>
+      </div>
+      <p>On BillSum, first-layer borrowing raised perplexity from 17.1194 to 17.1337 in one setting. Shuffling gave 17.1336. None of 16 comparisons showed a clear extra penalty for crossing layers.</p>
+      <figure><img loading="lazy" src="layer-placement.png" style="width:100%;height:auto" alt="Direct comparisons of borrowing and shuffling are unresolved for both layers across four text samples."></figure>
+      <h3>Would the model welcome the old weights back?</h3>
+      <p>We froze the rest of each model and put the original weights back. Predictions got slightly worse in all 32 comparisons. Thirty passed the exploratory threshold. This suggests the network adjusted to the replacements. We still need the reverse comparison to establish how much the training assignment matters.</p>
+      <figure><img loading="lazy" src="layer-restore.png" style="width:100%;height:auto" alt="All average restoration costs are positive. Two adjusted intervals cross zero."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/layer-placement">Scores, matching checks and five Lean proofs</a> · <a href="layer-response.png">See the measured angles and sizes</a></p>
     </section>
     <section id="fisher-offset">
       <h2>What happens to the words the model didn’t choose?</h2>
