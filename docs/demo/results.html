@@ -180,6 +180,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="curve-parts">
+      <h2>Which block learned to use its curves?</h2>
+      <p>Straighten both query corrections. Put the first curve back and measure the saving. Then repeat with the second curve already present. Averaging these two answers gives each block credit for its contribution in both orders.</p>
+      <figure><img loading="lazy" src="curve-parts.png" style="width:100%;height:auto" alt="Both blocks help on Reuters and BillSum by update 512. The larger point estimate switches blocks between samples."></figure>
+      <p>Both blocks helped on the two familiar samples. Neither clearly gained more than the other during training. The estimates on Europe PMC and Kubernetes remain uncertain.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/curve-parts">Calculate each block’s share and check the uncertainty</a></p>
+    </section>
     <section id="curve-factors">
       <h2>Which part of a bend actually changed?</h2>
       <p>Suppose the response starts at |x| and ends at 2|x|. We can write the final response as c |v x|. Move some scale from the output weight c to the input weight v while keeping their product at two.</p>
