@@ -21,6 +21,7 @@
   <script src="offset.js" defer></script>
   <script src="gradient.js" defer></script>
   <script src="inverse.js" defer></script>
+  <script src="reversible-query.js" defer></script>
   <script src="dispersion.js" defer></script>
   <script src="article.js" defer></script>
   <script src="tilt.js" defer></script>
@@ -164,6 +165,25 @@
       <figure><img src="local-curves.png" loading="lazy" style="width:100%;height:auto" alt="Radial leads on news and bills. On books its lead at 150 keys contrasts with a loss at three keys."/><figcaption>Each point compares separately trained models at the same width and update. Above zero means radial predicted better.</figcaption></figure>
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
+    </section>
+    <section id="reversible-attention">
+      <h2>Can the winner change without losing information?</h2>
+      <p>Imagine three queries on a horizontal line. Key A reads the height of each point. Key B always scores zero. Every point starts below zero, so B wins all three.</p>
+      <figure><img src="reversible-query.png" style="width:100%;height:auto" loading="lazy" alt="A V-shaped shift moves both outer points above zero. Subtracting the shift restores the original line."></figure>
+      <p>Keep the horizontal coordinate x and add b|x| to the height. At b = ½ the outer points switch to A. The middle one stays with B. A straight line cannot do that because its middle height equals the average of its two ends. We can undo the bend exactly because we kept x.</p>
+      <label for="rq-bend">Bend b <output id="rq-b">0.50</output></label>
+      <input id="rq-bend" type="range" min="0" max="1" value="0.5" step="0.05" style="width:100%">
+      <label for="rq-scale">Score multiplier t <output id="rq-t">4.0</output></label>
+      <input id="rq-scale" type="range" min="0.5" max="12" value="4" step="0.5" style="width:100%">
+      <p><strong>Attention on A</strong> · The rest goes to B. Entropy measures uncertainty in nats.</p>
+      <div id="rq-rows" aria-live="polite"></div>
+      <p>Hold the bend fixed and raise the multiplier. Both keys keep their order as attention concentrates on the winner. Now set b to 0.25. The outer points tie, so multiplying their scores does nothing.</p>
+      <details><summary>Why does sharpening work for any number of keys?</summary>
+        <p>For fixed scores z, let Z be the sum of exp(t zᵢ) and pᵢ = exp(t zᵢ)/Z. Taking logs gives log pᵢ = t zᵢ − log Z. Multiply by −pᵢ and sum to obtain entropy H = log Z − t Eₚ[z].</p>
+        <p>The derivative of log Z equals Eₚ[z]. Differentiating the weighted mean gives Eₚ[z²] − Eₚ[z]², the variance. The two mean terms cancel. What remains is <strong>dH/dt = −t Varₚ(z)</strong>.</p>
+        <p>For positive t the slope is negative whenever scores differ. A confident head can still choose the wrong evidence. A change to one layer can also change the scores in the next.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/reversible-attention">Check both Lean proofs and their scope</a></p>
     </section>
     <section id="query-curves">
       <h2>Did a language model learn to bend its queries?</h2>

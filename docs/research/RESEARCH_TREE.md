@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Two ways to change attention** · [Reversible reranking and entropy slope](learning-geometry/reversible-attention/) · [Move the query and scale separately](https://www.raulv.dev/KAM/results.html#reversible-attention)
+
 **Query curves on text** · [Six training arms and frozen edits](learning-geometry/query-splines/) · [See the curves develop](https://www.raulv.dev/KAM/results.html#query-curves)
 
 **Learned bends and experts** · [Binding geometry, shortcuts and initialization](learning-geometry/spline-binding/) · [Test the two-bend identity](https://www.raulv.dev/KAM/results.html#spline-binding)
