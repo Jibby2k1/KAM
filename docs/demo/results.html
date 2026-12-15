@@ -177,6 +177,20 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="matched-sources">
+      <h2>Can the test mix change what a model seems to learn?</h2>
+      <p>Imagine counting a token 90 times in one source and 30 in the other. Give each of the 90 examples one third of a vote. Both collections now give that token 30 votes. Repeat for every token and then match simple details of the preceding context too.</p>
+      <figure><img loading="lazy" src="matched-sources.png" style="width:100%;height:auto" alt="The familiar text benefit disappears with smaller-count weighting and returns with familiar proportions on shared cells."></figure>
+      <p>The query correction goes from helping familiar text to hurting it. Now keep the same shared categories and weight them as often as they occur in familiar text. The benefit returns. How we count predictions matters, even with every model parameter frozen.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/matched-sources">Check the balance proof and uncertainty</a></p>
+    </section>
+    <section id="branch-trust">
+      <h2>Can the passage tell us which model to trust?</h2>
+      <p>Start with equal odds. If one model gave the next observed word twice the probability of the other, its odds double. Use these new odds for the next prediction. Try this with a model and a copy with its extra query transformations turned off.</p>
+      <figure><img loading="lazy" src="branch-trust.png" style="width:100%;height:auto" alt="Final trust falls on external sources. Combining separate training starts yields larger savings across all four panels."></figure>
+      <p>On BillSum, updating those weights saved 1.29 millinats per token over a constant half-and-half mixture. Using two independently trained models instead saved over 22 more. That comparison holds the number of prediction paths fixed but requires more storage.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/branch-trust">Follow the likelihood calculation</a></p>
+    </section>
     <section id="query-turn">
       <h2>Why can the smaller weights control the shape?</h2>
       <p>Turn the query through a circle around the intersection of two learned bends. Remove the average response around the circle. In the first block, 91% of the coefficient energy favored addition. Yet 70% of the remaining variation repeated twice per turn. For perpendicular features this pattern comes from the difference between the weights.</p>
