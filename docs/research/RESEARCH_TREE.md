@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Equivalent predictors** · [Why removing the same named branch can give different answers](learning-geometry/query-centering/)
+
 **Query transfer** · [Why restoring the same weights can change sign](learning-geometry/branch-transfer/)
 
 **Memory detail** · [Information versus regret](learning-geometry/run-memory/) · [Training the deployed conditional loss](learning-geometry/specialist-loss/)

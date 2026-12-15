@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Did centering improve learned queries?
+
+At 512 updates the random first block’s coefficient share for addition fell from 90.7% to 56.7%. No cell met the prediction threshold against original, reflection and dot. [16-start geometry, held scores and the limits of deletion tests](learning-geometry/query-centering/)
+
 ### What transfers across sources?
 
 Restoring paired nonlinear query branches saved 4.19 and 5.58 millinats per token on Reuters and BillSum but cost 2.11 and 4.33 on Europe PMC and Kubernetes. The linear control also reversed. [Both blocks, restoration orders and intervals](learning-geometry/branch-transfer/)

@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="query-centering.js" defer></script>
   <script src="attention-swap.js" defer></script>
   <script src="confidence.js" defer></script>
   <script src="repetition.js" defer></script>
@@ -174,6 +175,24 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="query-centering">
+      <h2>Same prediction, different explanation?</h2>
+      <p>Take two keys, +1 and −1. The query starts at −1 and its learned correction adds 3. Move a constant from the correction into the starting query. Watch what happens to the probability of choosing the positive key.</p>
+      <div style="padding:1.2rem;border:1px solid #91a6b5;border-radius:12px">
+        <label for="qc-offset">Constant moved <strong id="qc-value">0.00</strong></label>
+        <input id="qc-offset" type="range" min="0" max="4" step="0.01" value="0" style="display:block;width:100%">
+        <p>Starting query + correction <strong id="qc-sum">−1.00 + (3.00) = 2.00</strong></p>
+        <div>Full model <strong id="qc-full-text">98.2%</strong></div>
+        <div style="background:#dfe6ed;margin:.4rem 0 1rem"><div id="qc-full" style="background:#04746e;height:14px;width:98.2%"></div></div>
+        <div>After deleting the correction <strong id="qc-off-text">11.9%</strong></div>
+        <div style="background:#dfe6ed;margin:.4rem 0"><div id="qc-off" style="background:#bc532a;height:14px;width:11.9%"></div></div>
+        <p id="qc-choice" aria-live="polite">After deletion the negative key wins.</p>
+      </div>
+      <p>This is possible in the actual query layer because two learned offsets can absorb the same change. The full predictor stays fixed for every input. What we call the correction depends on where we put that constant.</p>
+      <figure><img loading="lazy" src="query-centering.png" style="width:100%;height:auto" alt="Subtracting a fixed feature mean reduced the first block’s sum share from 91 to 57 percent at step 512. Prediction gains were small or negative."></figure>
+      <p>Training from scratch told a different part of the story. Subtracting the initial feature means changed how the weights developed. It did not clear the threshold for improving prediction.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/query-centering">Work through the bias shifts, proof and training comparison</a></p>
     </section>
     <section id="branch-transfer">
       <h2>Does a learned query correction travel well?</h2>
