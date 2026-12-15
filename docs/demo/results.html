@@ -178,6 +178,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="fit-variation">
+      <h2>Why did the closer fit predict attention less accurately?</h2>
+      <p>One fit tries to copy the query. The other puts more weight on directions that change attention. This second method copied attention better on the examples it saw. Yet it lost on other windows. Giving it 240 examples from 240 windows instead of 16 windows barely narrowed the gap.</p>
+      <figure><img loading="lazy" src="fit-variation.png" style="width:100%;height:auto" alt="On small samples attention weighting loses. Averaging the maps leaves nearly identical errors. The individual attention fits vary more."></figure>
+      <p>Average the 15 fitted matrices and biases before using them. The resulting maps have almost identical errors. What differs is the cost of variation around that average. For ordinary regression it was 44.7 trillionths of a nat. For attention weighting it was 82.4. This is a first-step experiment in one head.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/fit-variation">See why the two costs add exactly and check next-token loss</a></p>
+    </section>
     <section id="visible-directions">
       <h2>How many directions can attention see?</h2>
       <p>Choose one key as a reference. Two keys give one score difference. Three give two. A 32-dimensional query therefore needs at least 33 keys before every direction can change a relative score.</p>

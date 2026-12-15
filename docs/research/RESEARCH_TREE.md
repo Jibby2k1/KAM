@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Fitting attention** · [Sample size and variation across fits](learning-geometry/fit-variation/)
+
 **Query directions** · [Visibility before training](learning-geometry/visible-directions/) · [Replace a learned curve with an affine fit](learning-geometry/affine-query/)
 
 **Attention geometry** · [Which movements change routing?](learning-geometry/key-metric/) · [Rotate the query](https://www.raulv.dev/KAM/results.html#key-metric)

@@ -5,6 +5,11 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Why did the attention fit overfit after one update?
+
+With 240 prefixes, attention weighting added 37.80 trillionths of a nat of evaluation KL for 16 windows and 36.56 for 240 windows. With 3,600 prefixes the difference was −0.26 [−0.87, +0.29]. The pooled ordinary and attention fits retained 98.3% and 98.6% of the first head’s tiny mean next-token saving. [16 CPU starts, controls and exact decomposition](learning-geometry/fit-variation/)
+
+
 ### How concentrated was attention sensitivity before training?
 
 At length 33 all 1,536 first-block head and prefix observations reached rank 32 with position embeddings. Average effective dimension under native attention was 9.44. Removing positions reduced mean rank to 22.21. [CPU initialization study and proof](learning-geometry/visible-directions/)
