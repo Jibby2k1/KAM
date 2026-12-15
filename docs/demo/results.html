@@ -165,6 +165,13 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="reader-directions">
+      <h2>Do different models learn the same adjustment?</h2>
+      <p>Imagine predicting the next word in a paragraph. Some candidates have already appeared. Others are new to this paragraph. We fitted a small reader to adjust confidence separately within each group. A positive weight pushes the reader to favor the leading candidates more strongly, holding its other inputs fixed.</p>
+      <figure><img src="reader-directions.png" loading="lazy" style="width:100%;height:auto" alt="In 64 fits, entropy weights are negative and variance weights positive. Weights for tokens new to the prefix cluster more tightly across training starts."></figure>
+      <p>Hide all four fits from one training start. For new tokens, the average direction from the other starts was only 10° away. For repeated tokens it was 24° away. Even using only the other attention type recovered much of the pattern. These angles measure agreement between auxiliary readers. The underlying attention circuits could still be different.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/reader-directions">See the calculation and how entropy couples to variance</a></p>
+    </section>
     <section id="confidence-midpoint">
       <h2>When do two forecasts beat the better one?</h2>
       <p>Two readers see the same two possible tokens. They agree about the winner and disagree about its probability. Average their scores before turning them into probabilities. How often does that help?</p>
