@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="forecast-pooling.js" defer></script>
   <script src="window-decisions.js" defer></script>
   <script src="reciprocal-tilt.js" defer></script>
   <script src="placement.js" defer></script>
@@ -191,6 +192,26 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="forecast-pooling">
+      <h2>Does a better average mean we found a better expert?</h2>
+      <p>Two passages end with the same four pieces. Imagine that the next piece also happens to be the same. Move the sliders to change the probability each forecast assigned to that outcome.</p>
+      <figure>
+        <p><label for="forecast-first">First forecast</label> <output id="forecast-first-value" for="forecast-first">10%</output><br>
+          <input style="width:100%" type="range" min="1" max="99" value="10" id="forecast-first">
+          <progress style="width:100%" max="1" value=".1" aria-label="First probability" id="forecast-first-bar"></progress></p>
+        <p><label for="forecast-second">Second forecast</label> <output id="forecast-second-value" for="forecast-second">40%</output><br>
+          <input style="width:100%" type="range" min="1" max="99" value="40" id="forecast-second">
+          <progress style="width:100%" max="1" value=".4" aria-label="Second probability" id="forecast-second-bar"></progress></p>
+        <p>Average forecast <output id="forecast-average-value" for="forecast-first forecast-second">25%</output><br>
+          <progress style="width:100%" max="1" value=".25" aria-label="Average probability" id="forecast-average-bar"></progress></p>
+        <p id="forecast-loss" aria-live="polite">Mean loss falls from 1.609 to 1.386 nats. Averaging saves 0.223 nats per prediction.</p>
+        <figcaption>Swapping the two forecasts always preserves their total loss here. Averaging helps because log loss penalizes the low probability more heavily. Try setting the two probabilities equal.</figcaption>
+      </figure>
+      <h3>What happened on real text?</h3>
+      <p>We let the same model read other passages from training with matching endings. Unlike the example, the next pieces could differ. On federal bills a single partner was worse on average, yet blending the pool with the original forecast helped. On technical reports the gain was uncertain.</p>
+      <figure><img loading="lazy" src="forecast-pooling.png" style="width:100%;height:auto" alt="Training matches cover 59 percent of federal bill events and 8.5 percent of report events. A random partner hurts on all four panels."><figcaption>Each score includes eligible positions without matches. Those positions kept the original forecast.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/forecast-pooling">Read the proof, controls and paired scores</a></p>
     </section>
     <section id="continuation">
       <h2>When should a run of digits end?</h2>

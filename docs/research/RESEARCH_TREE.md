@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Forecast averaging** · [Separating partner quality from averaging](learning-geometry/forecast-pooling/) · [Change the forecasts](https://www.raulv.dev/KAM/results.html#forecast-pooling)
+
 **Learning by parts** · [When should a run end?](learning-geometry/continuation/) · [Worked probability example](https://www.raulv.dev/KAM/results.html#continuation)
 
 **Separating direction and length** · [Why two individually costly changes worked together](learning-geometry/step-parts/) · [Worked Reuters example](https://www.raulv.dev/KAM/results.html#step-parts)

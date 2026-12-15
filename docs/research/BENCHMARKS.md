@@ -5,6 +5,11 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When do two forecasts beat one?
+
+After punctuation on PNNL technical reports, blending the decoder with forecasts from matching training prefixes saved 3.73 millinats per eligible event for dot and 3.77 for spline. Both adjusted intervals included zero. Matching four pieces beat matching just the last piece. Only 173 of 2,031 events had matches. [Score breakdown and proof](learning-geometry/forecast-pooling/)
+
+
 ### When does a table improve next-token prediction?
 
 On 187 BillSum works, a table for the probability of continuing a run cut dot perplexity from 43.84 to 42.07 and spline perplexity from 43.80 to 42.03. Spaces supplied about 79% of the savings. On 114 Reuters works the intervals included zero. Calibration worsened on average in all four cells. Digit probes failed to establish a learned advantage over the table or untrained states. [Scores, controls and formal identities](learning-geometry/continuation/)
