@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which parameters needed to keep learning?
+
+The learned variants beat dot in seven of eight familiar comparisons, but only two cleared matched affine. No external test passed. The uncentered models with fixed lines from initialization retained 94.1–95.2% of their measured familiar gain over dot in an exploratory analysis. [Full perplexity and calibration tables](learning-geometry/plasticity/) · [Coordinate equivalence](learning-geometry/bend-coordinates/)
+
 ### How often do tokens encounter a moving boundary?
 
 0.925–1.067% of features crossed, reaching 59.09–64.22% of positions per block. All 16 joint midpoint estimates favored it over the endpoint mixture, with zero passing individually. The exploratory equal-sample saving of 0.212 millionths of a nat per target was uncertain after affine matching. [Controls, scores and derivation](learning-geometry/boundary-crossing/)

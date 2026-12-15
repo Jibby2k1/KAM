@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="frame.js" defer></script>
   <script src="crossing.js" defer></script>
   <script src="exchange.js" defer></script>
   <script src="factors.js" defer></script>
@@ -181,6 +182,28 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="plasticity">
+      <h2>Does the model need to move its bends?</h2>
+      <p>At update 128, copy the model and its optimizer. In one copy, freeze the lines where the query bends. In another, freeze the weights that decide how each bend affects the query. Let the rest of both models keep learning until update 512.</p>
+      <figure><img loading="lazy" src="plasticity.png" style="width:100%;height:auto" alt="Freezing output weights hurt familiar text more than freezing the input lines. The external comparisons were uncertain."></figure>
+      <p>On Reuters and BillSum it cost much more to freeze the output weights. Even starting with fixed lines preserved about 94–95% of the small gain over dot in the uncentered models. That percentage is exploratory. No external comparison passed.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/plasticity">Compare perplexity and follow the training experiment</a></p>
+    </section>
+    <section id="bend-coordinates">
+      <h2>Can the query turn while the score stays put?</h2>
+      <p>Move the slider to change the coordinates of a query and its key. Add the same number to the first query coordinate that you subtract from the second key coordinate. Watch what happens to the angle and the dot product.</p>
+      <svg role="img" aria-label="A green query and an orange key change their angle while keeping their dot product equal to 1.30." viewBox="0 0 360 215" style="width:100%;max-width:520px;display:block;margin:auto">
+        <path d="M10 140H350M135 10V200" stroke="currentColor" opacity=".32"></path>
+        <path d="M207 50L135 140 225 95" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".4"></path>
+        <line data-q="" x1="135" y1="140" x2="279" y2="50" stroke="#078578" stroke-linecap="round" stroke-width="5"></line>
+        <line data-k="" x1="135" y1="140" x2="225" y2="167" stroke="#c25721" stroke-linecap="round" stroke-width="5"></line>
+      </svg>
+      <label>Change of coordinates <input type="range" min="-80" max="100" step="1" value="80"></label>
+      <p><output aria-live="polite">Query (1.60, 1) · Key (1, −0.30) · Score 1.30</output></p>
+      <p>The dashed lines show the starting pair. In our paired heads we could replace all 6,144 learned direction pairs with their starting directions and preserve the scores by adjusting surrounding maps. Fixing the offsets as well changes the problem.</p>
+      <figure><img loading="lazy" src="frame.png" style="width:100%;height:auto" alt="Fixing offsets sometimes requires an ill-conditioned transformation even when scores can be preserved."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/bend-coordinates">Follow the algebra and inspect the checks</a></p>
     </section>
     <section id="boundary-crossing">
       <h2>What changes when a boundary passes a token?</h2>

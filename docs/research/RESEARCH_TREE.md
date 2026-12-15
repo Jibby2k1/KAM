@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Learning with fixed parts** · [Training comparison](learning-geometry/plasticity/) · [What can change coordinates?](learning-geometry/bend-coordinates/)
+
 **Crossings in text** · [Which inputs actually change sides?](learning-geometry/boundary-crossing/)
 
 **Boundary crossings** · [When a bend changes sides](learning-geometry/curve-sweep/)
