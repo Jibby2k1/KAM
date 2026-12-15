@@ -5,6 +5,18 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What happens if the bend learns separately?
+
+Perplexity after 512 updates, random perpendicular axes, 16 paired starts. Lower is better. All samples previously examined.
+
+| Model | Reuters | BillSum | Europe PMC | Kubernetes |
+|---|---:|---:|---:|---:|
+| Dot | 38.696 | 17.144 | 255.297 | 410.729 |
+| Full correction | 38.650 | 17.117 | 255.207 | 410.884 |
+| Bend only | 38.674 | 17.138 | 255.239 | 410.764 |
+
+The full model beat dot on the two familiar samples in both orientations. No external training comparison cleared the adjusted rule. [All comparisons and calibration metrics](learning-geometry/query-onset/) · [Switch components at five checkpoints](https://www.raulv.dev/KAM/results.html#query-onset)
+
 ### Can independently trained models share a query correction?
 
 Across 16 paired starts, changing the initial backbone hurt transfer under both orders in 8/8 familiar comparisons. On Kubernetes it improved on the intact model in 4/4, but turning off the correction also helped in 4/4. No different-backbone donor reliably beat zero on any panel. These are interventions on previously examined samples. [All 320 contrasts and perplexities](learning-geometry/readout-factor/) · [Visual explanation](https://www.raulv.dev/KAM/results.html#readout-factor)

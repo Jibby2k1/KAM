@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Learning in parts** · [Separating the affine component and the bend](learning-geometry/query-onset/) · [Switch them on and off](https://www.raulv.dev/KAM/results.html#query-onset)
+
 **Training order and initialization** · [Can models share a learned correction?](learning-geometry/readout-factor/)
 
 **Weight transfer** · [Matching directions across models](learning-geometry/readout-matching/)

@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="onset.js" defer></script>
   <script src="length-calibration.js" defer></script>
   <script src="corners.js" defer></script>
   <script src="prior.js" defer></script>
@@ -185,6 +186,27 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="query-onset">
+      <h2>When does a learned correction start hurting?</h2>
+      <p>We split a query correction into the best straight-line fit on the first batch and the bend left over. At update 8, restoring the whole correction helped on all four samples, by very little on unfamiliar writing. By update 512 both parts helped on Reuters and BillSum and hurt on Europe PMC and Kubernetes.</p>
+      <figure><img loading="lazy" src="onset.png" style="width:100%;height:auto" alt="At the final checkpoint, the two components save loss on news and legislation but cost loss on research abstracts and software text."></figure>
+      <div class="lab" id="onset-lab">
+        <h3>Switch the two parts back on</h3>
+        <p>Use the same trained model for every switch at a given step. Start with both parts on, then turn off the straight-line part. Compare the news and software samples.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <label>Training step <select data-step><option>1</option><option>8</option><option>32</option><option>128</option><option selected>512</option></select></label>
+          <label>Initial axes <select data-axis><option value="O">Random</option><option value="P">Diagonal</option></select></label>
+          <label><input data-aff type="checkbox" checked> Straight-line part</label>
+          <label><input data-bend type="checkbox" checked> Bend</label>
+        </div>
+        <p>Savings against both parts off, in millinats per target. A bar to the right means a better prediction on average.</p>
+        <div data-bars aria-live="polite"></div>
+        <p>Each value averages 16 starts. Small differences may be noise. These switches edit an existing model. Training each component from scratch is a separate experiment below.</p>
+      </div>
+      <p>Does the bend do better if trained alone? Neither the fixed split nor the comparison against a shuffled fit establishes a transferable advantage. On Kubernetes, even though removing the correction helped, the separately trained dot model and full model were too close to call.</p>
+      <figure><img loading="lazy" src="onset-models.png" style="width:100%;height:auto" alt="Full corrections beat dot on both familiar samples. No training contrast passed on external text."></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/query-onset">Read the derivation, see all losses and check the Lean proofs</a></p>
     </section>
     <section id="readout-factor">
       <h2>Did the borrowed weights help, or did we just remove a mistake?</h2>
