@@ -2,6 +2,10 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Boundary crossings** · [When a bend changes sides](learning-geometry/curve-sweep/)
+
+**Factor exchange** · [Which changes matter for loss](learning-geometry/curve-exchange/)
+
 **Layer attribution** · [Where the curve benefit grows](learning-geometry/curve-parts/)
 
 **Bend geometry** · [Strength, direction and location](learning-geometry/curve-factors/)

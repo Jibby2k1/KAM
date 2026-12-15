@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="exchange.js" defer></script>
   <script src="factors.js" defer></script>
   <script src="shrink.js" defer></script>
   <script src="key-metric.js" defer></script>
@@ -179,6 +180,28 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="curve-exchange">
+      <h2>Which part of a learned curve matters?</h2>
+      <p>Keep the decoder at update 512. Select parts of the query correction to borrow from update 128. We keep the later straight-line fit on training inputs. A positive change means the earlier parts made prediction worse.</p>
+      <fieldset>
+        <legend>Rewind both blocks together</legend>
+        <label>Text <select><option value="wire">Reuters</option><option value="bill">BillSum</option><option value="abstract">Europe PMC</option><option value="kube">Kubernetes</option></select></label>
+        <label>Training <select><option value="ON">Random, original</option><option value="OC">Random, centered</option><option value="PN">Diagonal, original</option><option value="PC">Diagonal, centered</option></select></label>
+        <p><label><input type="checkbox" checked> Strength</label> <label><input type="checkbox" checked> Output direction</label> <label><input type="checkbox" checked> Bend location and angle</label></p>
+        <output aria-live="polite">Select factors to compare measured loss changes.</output>
+      </fieldset>
+      <p>These are means over 16 starts. Try two edits together. If their effects add perfectly, the last number will be zero. The figure tests uncertainty and compares the earlier factors with randomized changes.</p>
+      <figure><img loading="lazy" src="curve-exchange.png" style="width:100%;height:auto" alt="Loss changes by factor and source, with intervals for the comparison against matched random changes."></figure>
+      <p>Strength contributed most on familiar text. Rewinding the boundary cost more than both matched random changes in six of eight familiar cases. No external comparison cleared the test. Even the largest whole rewind increased perplexity by less than 0.04% on the primary reference.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/curve-exchange">Check the scores, controls and proofs</a></p>
+    </section>
+    <section id="curve-sweep">
+      <h2>When does a bend change its rule?</h2>
+      <p>Walk around a circle of possible inputs. Each bend takes the distance to a line. Move that line a little. Most distances change, yet very few inputs cross to the other side.</p>
+      <figure><img loading="lazy" src="curve-sweep.png" style="width:100%;height:auto" alt="A magnified crossing of two learned boundaries. Fewer than one percent of unit-circle angles switch sides on average."></figure>
+      <p>Keep using the old sign. If the signed distance goes from 0.03 to −0.01, this approximation predicts −0.01 instead of 0.01. Its error is twice the distance past the boundary. On the same side the error is zero.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/curve-sweep">Explore the proof, angular measurements and limits of this analogy</a></p>
     </section>
     <section id="curve-parts">
       <h2>Which block learned to use its curves?</h2>

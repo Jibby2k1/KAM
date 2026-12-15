@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which part of a bend mattered?
+
+Rewinding all three factors together from update 512 to 128 cost 0.181–0.363 millinats per target on Reuters and 0.199–0.340 on BillSum. Strength contributed most. Boundary rewinds exceeded both matched controls in six of eight familiar comparisons. No external contrast cleared the rule. [Score tables and 192 tests](learning-geometry/curve-exchange/) · [Boundary geometry](learning-geometry/curve-sweep/)
+
 ### Which block contributed the growth?
 
 At update 512 both blocks helped in all four variants on Reuters and BillSum. Growth since update 128 favored neither block reliably in direct comparisons. Neither block showed a reliable contribution on external panels. [Restoration orders, scores and intervals](learning-geometry/curve-parts/)
