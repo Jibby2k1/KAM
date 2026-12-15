@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Angular geometry** · [When the smaller weights explain most directional variation](learning-geometry/query-turn/)
+
 **Optimizer trajectories** · [When the early advantage disappears](learning-geometry/update-direction/)
 
 **Equivalent predictors** · [Why removing the same named branch can give different answers](learning-geometry/query-centering/)

@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="query-turn.js" defer></script>
   <script src="query-centering.js" defer></script>
   <script src="attention-swap.js" defer></script>
   <script src="confidence.js" defer></script>
@@ -175,6 +176,27 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="query-turn">
+      <h2>Why can the smaller weights control the shape?</h2>
+      <p>Turn the query through a circle around the intersection of two learned bends. Remove the average response around the circle. In the first block, 91% of the coefficient energy favored addition. Yet 70% of the remaining variation repeated twice per turn. For perpendicular features this pattern comes from the difference between the weights.</p>
+      <figure><img loading="lazy" src="query-turn.png" style="width:100%;height:auto" alt="The model’s first block gives negatively correlated changes after a quarter turn. Centered training strengthens the twice-per-turn pattern."></figure>
+      <h3>Try two perpendicular features</h3>
+      <p>This one-dimensional output is a worked example. Move the slider to change how strongly the weights favor addition. A two-cycle wave starts with five times the amplitude of the four-cycle wave for equal coefficient strength. Look for the crossover near 96.15%.</p>
+      <div style="border:1px solid #94a8b4;border-radius:10px;padding:1rem">
+        <label for="qt-share">Coefficient energy in addition <strong id="qt-s">90%</strong></label>
+        <input type="range" id="qt-share" min="0" max="100" step="0.05" value="90" style="width:100%;display:block">
+        <svg viewBox="0 0 760 288" role="img" aria-label="Mean-subtracted response and its two-cycle and four-cycle components over one rotation" style="display:block;width:100%;background:#f7fafc;border-radius:6px">
+          <path d="M20 134 H740 M200 8 V264 M380 8 V264 M560 8 V264" fill="none" stroke="#cedae5"/>
+          <g fill="none" stroke-width="3"><path id="qt-wave2" stroke="#00756f"/><path id="qt-wave4" stroke="#bd5027"/><path id="qt-full" stroke="#192f48" stroke-dasharray="7 5"/></g>
+          <g fill="#192f48" text-anchor="middle" font-size="17"><text x="20" y="282">0°</text><text x="200" y="282">90°</text><text x="380" y="282">180°</text><text x="560" y="282">270°</text><text x="735" y="282">360°</text></g>
+        </svg>
+        <p>Dashed line, full response. Teal, two cycles. Orange, four cycles. The bar compares only those two components.</p>
+        <div style="display:flex;height:14px"><div id="qt-two" style="background:#00756f"></div><div id="qt-four" style="background:#bd5027"></div></div>
+        <p id="qt-result" aria-live="polite"></p>
+      </div>
+      <p>These circles sample every angle equally. Real text may use a much smaller range. A strong directional pattern alone cannot tell us whether a token prediction improved.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/query-turn">Derive the crossover and inspect the measurements</a></p>
     </section>
     <section id="update-direction">
       <h2>Would you pick the right optimizer after 32 updates?</h2>

@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What changed when the query rotated?
+
+On 16 random perpendicular starts at step 512, the first block devoted 90.7% of coefficient energy to addition. The twice-per-turn component accounted for 70.3% of angular variance after subtracting the mean response. These are geometry diagnostics on synthetic circles. [Measurements, derivation and checked threshold](learning-geometry/query-turn/)
+
 ### Did the better first step last?
 
 Changing the query readout to follow the current gradient saved 0.069 millinats per token over updates 1–32 for random perpendicular queries. It cost 0.873 over updates 257–512. Neither the gradient nor momentum intervention met the prediction threshold against AdamW and dot. [16-start trajectories, held scores and checked derivation](learning-geometry/update-direction/)
