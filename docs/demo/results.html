@@ -170,7 +170,7 @@
     <section id="formatting-loss">
       <h2>Who should learn to predict the next space?</h2>
       <p>One transition accounted for 10.8% of our training targets. A space followed a space. We kept the text intact and stopped rewarding the model for predicting that transition. Abstract perplexity improved slightly. Neither evaluation panel contained the transition we removed.</p>
-      <figure><img src="spacing.png" loading="lazy" style="width:100%;height:auto" alt="Training tradeoff and change in evaluation loss after masking repeated spaces versus full training and randomized masks."></figure>
+      <figure><img src="formatting-loss.png" loading="lazy" style="width:100%;height:auto" alt="Training tradeoff and change in evaluation loss after masking repeated spaces versus full training and randomized masks."></figure>
       <p>On the original training stream, the price was steep. Loss on repeated spaces jumped from 0.104 to 9.165 nats. We can give this single decision to a small specialist. If it assigns 2% to another space, even in the worst case a different token costs at most an extra −log(0.98), about 0.0202 nats. The decoder divides the remaining 98% among the other tokens.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/run-head">Work through the bound and Lean proof</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/formatting-loss">Inspect the training intervention</a></p>
     </section>
