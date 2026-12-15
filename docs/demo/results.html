@@ -194,6 +194,15 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="credit-ranking">
+      <h2>Which examples should teach the model most?</h2>
+      <p>Two predictors share a task. If the short predictor gives the right answer a 20% chance and the decoder gives it 10%, training their average gives the short predictor two thirds of its usual learning weight. Drop those probabilities to 0.2% and 0.1%. The weight stays exactly the same.</p>
+      <p>We kept the same collection of weights and changed which examples received them. Red favors what the short predictor already knows. Green favors what surprises the decoder. Each is compared with random assignment.</p>
+      <figure><img src="credit-ranking.png" alt="On both outside publishers, prioritizing decoder mistakes beat random assignment while prioritizing short-head confidence hurt both architectures." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Right of zero means lower loss. Blue shows the harder comparison with ordinary training. The spline improved clearly on two outside tests and lost ground on Reuters itself.</figcaption></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/credit-ranking">Explore the derivation, gradient measurements and Lean proofs</a></p>
+    </section>
+
     <section id="learned-addresses">
       <h2>Can a weaker predictor make a better partner?</h2>
       <p>We trained two small heads to predict from just the last two tokens. One adds their embeddings. The other learns a bend where two coordinates meet. Each head learned partly from continuations in other training documents. Neither needs the table when making a prediction.</p>

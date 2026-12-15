@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which tokens should get extra training weight?
+
+[Credit assignment](learning-geometry/credit-ranking/) · Across four outside comparisons the spline saved 8.67–11.92 millinats per target by prioritizing decoder errors over random priority with identical weights. Against ordinary training only two outside intervals excluded zero, and Reuters lost 2.85 millinats on its own text. No promotion. Opened panels, 149 targets per window, three paired starts.
+
 ### Can a small head learn the table's choices?
 
 [Learned two-token queries](learning-geometry/learned-addresses/) · Full passage evaluation on 38,400 targets per source. Frozen / taught additive blend / taught spline blend / full count blend perplexities were Reuters 36.22 / 35.99 / 35.81 / 22.96 and BillSum 35.31 / 34.28 / 34.13 / 21.88. Spline beat additive in the blend on both source panels, but lost in all four outside comparisons by point estimate. The full decision rule failed.
