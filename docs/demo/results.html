@@ -167,6 +167,12 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="spline-experts">
+      <h2>Would the same passage pick the same expert twice?</h2>
+      <p>Imagine knowing the answer before choosing between a learned curve and a radial score. On Kubernetes that saves 12.18 millinats per token with fixed knots. Require the same choice across all 16 fits and the saving shrinks to 2.95. Let 15 fits choose for the last one and the saving disappears.</p>
+      <figure><img loading="lazy" src="spline-experts.png" style="width:100%;height:auto" alt="The opportunity to choose the better expert shrinks when the decision must survive retraining."></figure>
+      <p>Even the orange crosses use the answers on the same passage. This measures repeatability. A real router would also have to predict the choice before seeing the answers. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/expert-choice">Derive the oracle bound</a>.</p>
+    </section>
     <section id="formatting-loss">
       <h2>Who should learn to predict the next space?</h2>
       <p>One transition accounted for 10.8% of our training targets. A space followed a space. We kept the text intact and stopped rewarding the model for predicting that transition. Abstract perplexity improved slightly. Neither evaluation panel contained the transition we removed.</p>

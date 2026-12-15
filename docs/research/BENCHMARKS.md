@@ -5,6 +5,17 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can expert selection survive retraining?
+
+Fixed-knot spline versus radial, millinats saved per token against the better fixed model. These choices use passage labels. Each window contains 150 targets.
+
+| Panel | Windows | Oracle per fit | One oracle across fits | Choice from 15 other fits |
+|---|---:|---:|---:|---:|
+| Europe PMC | 256 | 11.07 | 2.60 | 0.56 |
+| Kubernetes | 100 | 12.18 | 2.95 | −0.21 |
+
+No common oracle reached 5 among the six frozen pairs. [All pairs, interpretation and proof](learning-geometry/expert-choice/)
+
 ### What does the model learn from repeated spaces?
 
 Perplexity over 16 starts, end-to-end training. Each pair shows dot / paired orthogonal queries. Lower is better.
