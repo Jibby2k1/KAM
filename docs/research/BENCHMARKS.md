@@ -5,6 +5,17 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What does the model learn from repeated spaces?
+
+Perplexity over 16 starts, end-to-end training. Each pair shows dot / paired orthogonal queries. Lower is better.
+
+| Evaluation | Targets | Full objective | Repeats excluded | Random exclusion |
+|---|---:|---:|---:|---:|
+| Europe PMC | 38,400 | 255.72 / 255.60 | 253.89 / 253.87 | 257.53 / 257.47 |
+| Kubernetes | 15,000 | 411.60 / 411.80 | 405.92 / 405.84 | 413.45 / 413.57 |
+
+The two-panel criterion failed. Neither evaluation set tests repeated spaces. Full training-stream dot loss rose from 3.404 to 4.341 nats. A count specialist gives an estimated upper bound of 3.367 on that same training stream. [Mask controls](learning-geometry/formatting-loss/) · [Proof and bound](learning-geometry/run-head/)
+
 ### Does the paired branch help fit the training corpus?
 
 Replay only, 3,584 already trained windows, 537,600 scored targets. The separate 512-window scale fit also uses training data. Lower training perplexity means closer fit on those examples.
