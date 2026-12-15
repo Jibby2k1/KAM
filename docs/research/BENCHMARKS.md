@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the query branch help on unseen passages from familiar sources?
+
+Across 16 paired starts and 76,800 unseen targets per start, dot / orthogonal / sum-and-difference / linear control scored 3.60049 / 3.59897 / 3.59896 / 3.60005 nats per token. Removing the orthogonal branch cost 3.667 millinats on unseen text. Its advantage over separately trained dot was 1.523, below the 5 millinat criterion. [Accuracy, learning curves and matched assignments](learning-geometry/passage-exposure/)
+
 ### Can expert selection survive retraining?
 
 Fixed-knot spline versus radial, millinats saved per token against the better fixed model. These choices use passage labels. Each window contains 150 targets.

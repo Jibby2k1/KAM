@@ -167,6 +167,13 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="passage-exposure">
+      <h2>Does the model have to see the passage first?</h2>
+      <p>Give two models the same reading list except for 512 passages. Where one model reads a passage, the other reads a different passage from the same source. Now test both on both sets. Switch off the paired query transformation and see how much worse each prediction gets.</p>
+      <figure><img loading="lazy" src="exposure.png" style="width:100%;height:auto" alt="The branch saves 4.29 millinats per token on seen passages and 3.67 on unseen passages from the same sources."></figure>
+      <p>About 86% of the average benefit survived on unseen text. Training a plain dot model from scratch closed much of the gap. Removing a component tells us how much the trained model uses it. Comparing two independently trained models tells us how much we gained by building it in.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/passage-exposure">Inspect the controls and derive the four-way comparison</a></p>
+    </section>
     <section id="spline-experts">
       <h2>Would the same passage pick the same expert twice?</h2>
       <p>Imagine knowing the answer before choosing between a learned curve and a radial score. On Kubernetes that saves 12.18 millinats per token with fixed knots. Require the same choice across all 16 fits and the saving shrinks to 2.95. Let 15 fits choose for the last one and the saving disappears.</p>

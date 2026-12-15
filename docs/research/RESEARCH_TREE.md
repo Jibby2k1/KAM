@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Passage exposure** · [Changing which passages enter training](learning-geometry/passage-exposure/)
+
 **Is specialization stable?** · [Expert choice across 16 fits](learning-geometry/expert-choice/)
 
 **Dividing the prediction task** · [Repeated spaces](learning-geometry/formatting-loss/) · [A specialist with a loss bound](learning-geometry/run-head/)
