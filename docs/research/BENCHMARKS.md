@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Do short counts transfer to a new publisher?
+
+[The Carpentries](learning-geometry/carp-count/) · 88 articles, 13,200 targets. Decoder / counts / equal blend perplexities were 449.52 / 509.39 / 271.39 after the Reuters mixture and 481.44 / 575.20 / 304.54 after BillSum. All 12 adjusted loss comparisons favored the blend. Counts alone led on first guesses. The table adds memory. No spline advantage established.
+
 ### What does a short count table add?
 
 [Fixed 50/50 probability blend](learning-geometry/short-count-blend/) · On the same opened crossover panels, perplexity fell from 32.31 to 19.73 on matched Reuters and from 15.03 to 10.62 on matched BillSum. Depth-two counts alone scored 24.20 and 12.64. The blend beat both ingredients under both source shifts as well. Extra storage, frozen decoders and separate count lookup. No demonstrated spline advantage.

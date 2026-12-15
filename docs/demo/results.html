@@ -194,6 +194,13 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="carp-count">
+      <h2>Can a weaker predictor help on new text?</h2>
+      <p>On 88 new articles, a table of what followed the last two tokens made the most correct first guesses. When it missed, it could give the right answer very little probability. The decoder helped cover those misses.</p>
+      <figure><img src="carp-count.png" alt="Blending reduced perplexity from 450 to 271 and from 481 to 305." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Each blend gives half the weight to each forecast. Dropping the second token or shifting the lookup back one step raised loss.</figcaption></figure>
+      <p>This took extra storage. The improvement was almost identical after temporary linear and spline training. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/carp-count">See the accuracy tradeoff and worked calculation</a>.</p>
+    </section>
     <section id="short-count-blend">
       <h2>What can two previous tokens teach us?</h2>
       <p>Imagine one model gives the right token probabilities of 80% and 10% on two examples. A second model reverses those numbers. Each has perplexity 3.54. Average the two probabilities before scoring and the right token gets 45% both times. Perplexity drops to 2.22.</p>
