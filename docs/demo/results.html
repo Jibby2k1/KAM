@@ -194,6 +194,21 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="weight-swaps">
+      <h2>Does a costly swap reveal a specialized circuit?</h2>
+      <p>We let a decoder learn with a temporary spline, then switched it off halfway through training. Its query and key weights still worked better on Reuters with the other weights they had trained alongside. What did that tell us?</p>
+      <p>Imagine two possible next tokens, each with a 50% chance. Change the model’s forecast. The answer could get easier or harder to predict. Even if the original model was exactly right about the odds, the edit raises average loss whenever it moves away from 50%.</p>
+      <p><label for="swap-odds">New probability of the first token</label> <input id="swap-odds" min="1" max="99" value="60" type="range"></p>
+      <p><output for="swap-odds">At 60% the first token costs 0.1823 fewer nats and the second costs 0.2231 more. Average cost rises by 0.0204 nats.</output></p>
+      <figure>
+        <img src="weight-swaps.png" alt="On Reuters, costs for three pairs converge after controlling how far swaps move forecasts." style="width:100%;height:auto" loading="lazy">
+        <figcaption>Each bar adds the costs of exchanging weights in both directions. Dark lines measure how much the edits moved the forecasts.</figcaption>
+      </figure>
+      <p>When we matched movement on training text, the three pairs cost about 0.23 millinats each on Reuters. This weakens the case that the spline created an unusually specialized circuit.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/weight-swaps">Explore the transplant controls, training results and Lean proofs</a></p>
+    </section>
+    <script src="weight-swaps.js" defer></script>
+
     <section id="punctuation-split">
       <h2>Does the model know when a comma is coming?</h2>
       <p>Imagine that one model is good at predicting when punctuation will occur. Another is good at choosing the mark. We can combine those skills by multiplying two probabilities. Try moving either slider.</p>

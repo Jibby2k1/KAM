@@ -5,6 +5,10 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a temporary spline teach a better dot decoder?
+
+[Training and transplant controls](learning-geometry/weight-swaps/) · 207,000 ordinary targets per start, three starts, four equally weighted sources. After removing both auxiliary branches halfway through training, temporary spline cost 0.105 millinats [−0.087, 0.305] vs plain dot and 0.263 [0.059, 0.467] vs temporary linear. The Reuters transplant penalty was similar across three model pairs when calibrated on training text. Previously opened panels.
+
 ### Which part of the prediction improves?
 
 [Class and token choice](learning-geometry/punctuation/) · 207,000 targets per fit on four previously examined sources, three starts. Using active punctuation probabilities with disabled within-class predictions saved 0.108 millinats [0.029, 0.175] versus disabled and 0.636 [0.130, 1.116] versus active, weighting each source equally. Both fell short of the one-millinat minimum. Two forward passes.
