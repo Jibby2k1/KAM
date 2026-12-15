@@ -195,6 +195,12 @@
       <p>The guarantee only covers the two models we chose. A pair of independently trained specialist models gave lower mean loss than pairing one specialist with one ordinary model. The advantage was clearest on Reuters and BillSum.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/sequence-trust">Derive the update and inspect the matched controls</a></p>
     </section>
+    <section id="pair-diversity">
+      <h2>Did the specialists make better partners?</h2>
+      <p>We compared all 240 ways to pair an ordinary model with a specialist from a different training start. Then we compared all 120 ways to pair two specialists. A better pair can have stronger individual models, benefit more from combining their predictions, or both.</p>
+      <figure><img loading="lazy" src="pair-diversity.png" style="width:100%;height:auto" alt="On BillSum stronger individual models save 30.84 millinats per token. A smaller mixing benefit costs 12.97. Together they save 17.87."></figure>
+      <p>The individual specialists were strong enough to win even where they gained less from being combined. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/pair-diversity">Work through the calculation</a>.</p>
+    </section>
     <section id="space-specialist">
       <h2>Can one small specialist improve the rest of the model?</h2>
       <p>Ask a count model one question after each space. Will the next token be another space? The neural decoder divides the remaining probability among all other tokens. During training it still reads every space, but it can skip the loss on repeated spaces.</p>
