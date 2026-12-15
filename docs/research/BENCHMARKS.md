@@ -5,6 +5,10 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Do the offsets need to learn?
+
+Learning projections with fixed offsets stayed inside the ±0.1 millinat tolerance in 32/32 comparisons against full training. Learning projections beat learning offsets alone on all 16 familiar comparisons. No external superiority test passed. [Full scores and controls](learning-geometry/offsets/) · [The offset as a key preference](learning-geometry/key-preference/) · [Four-cycle test](learning-geometry/attention-cycles/)
+
 ### Which parameters needed to keep learning?
 
 The learned variants beat dot in seven of eight familiar comparisons, but only two cleared matched affine. No external test passed. The uncentered models with fixed lines from initialization retained 94.1–95.2% of their measured familiar gain over dot in an exploratory analysis. [Full perplexity and calibration tables](learning-geometry/plasticity/) · [Coordinate equivalence](learning-geometry/bend-coordinates/)

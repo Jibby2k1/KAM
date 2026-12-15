@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="prior.js" defer></script>
   <script src="frame.js" defer></script>
   <script src="crossing.js" defer></script>
   <script src="exchange.js" defer></script>
@@ -182,6 +183,46 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="offsets">
+      <h2>Do we need to learn where the bend starts?</h2>
+      <p>A projection chooses a direction and scale. An offset moves the bend away from zero. We trained copies that could change either one, both or neither. The weights using the features kept learning in every copy.</p>
+      <figure><img loading="lazy" src="equivalence.png" style="width:100%;height:auto" alt="All 32 adjusted intervals for fixing offsets lie within the preset tolerance of roughly 0.01% in perplexity."></figure>
+      <p>Fixing the offsets stayed within the tolerance every time. In five Reuters comparisons a small cost was still detectable. A difference can be real and small enough to accept. The small models did not establish a predictive advantage over dot and matched affine on external text.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/offsets">See the matched comparison, perplexity scores and optimizer control</a></p>
+    </section>
+    <section id="key-preference">
+      <h2>Did the bend move, or did a key become more attractive?</h2>
+      <p>A query starts at −0.4 and adds 0.8 times its distance from a bend. In the middle column we move the offset into the query itself. That can reverse the winning key. In the last column we subtract the offset times each key from its score.</p>
+      <label>Offset <input type="range" min="-100" max="100" step="1" value="60"></label>
+      <svg viewBox="0 0 692 170" role="img" aria-label="Three distributions over keys. The original and corrected probabilities agree at every offset." style="width:100%;height:auto">
+        <text x="3" y="62" fill="currentColor" font-size="14">Key −1</text>
+        <text x="3" y="102" fill="currentColor" font-size="14">Key 0</text>
+        <text x="3" y="142" fill="currentColor" font-size="14">Key +1</text>
+        <text x="66" y="24" fill="currentColor" font-size="15" font-weight="600">Original bend</text>
+        <rect x="66" y="46" height="19" width="0" fill="#14887d"></rect><text data-value="" x="214" y="61" fill="currentColor" font-size="14"></text>
+        <rect x="66" y="86" height="19" width="0" fill="#14887d"></rect><text data-value="" x="214" y="101" fill="currentColor" font-size="14"></text>
+        <rect x="66" y="126" height="19" width="0" fill="#14887d"></rect><text data-value="" x="214" y="141" fill="currentColor" font-size="14"></text>
+        <text x="276" y="24" fill="currentColor" font-size="15" font-weight="600">Shift alone</text>
+        <rect x="276" y="46" height="19" width="0" fill="#c35823"></rect><text data-value="" x="424" y="61" fill="currentColor" font-size="14"></text>
+        <rect x="276" y="86" height="19" width="0" fill="#c35823"></rect><text data-value="" x="424" y="101" fill="currentColor" font-size="14"></text>
+        <rect x="276" y="126" height="19" width="0" fill="#c35823"></rect><text data-value="" x="424" y="141" fill="currentColor" font-size="14"></text>
+        <text x="486" y="24" fill="currentColor" font-size="15" font-weight="600">Shift + correction</text>
+        <rect x="486" y="46" height="19" width="0" fill="#14887d"></rect><text data-value="" x="634" y="61" fill="currentColor" font-size="14"></text>
+        <rect x="486" y="86" height="19" width="0" fill="#14887d"></rect><text data-value="" x="634" y="101" fill="currentColor" font-size="14"></text>
+        <rect x="486" y="126" height="19" width="0" fill="#14887d"></rect><text data-value="" x="634" y="141" fill="currentColor" font-size="14"></text>
+
+      </svg>
+      <p><output aria-live="polite">Move the slider to compare the three probabilities.</output></p>
+      <p>The first and last columns agree for every offset. In a full head this works whenever we can solve for a matching query shift. The correction depends on the keys available to that query.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/key-preference">Derive the score correction and see how it changes the odds</a></p>
+    </section>
+    <section id="attention-cycles">
+      <h2>Can four scores reveal an interaction?</h2>
+      <p>Pick two queries that can both see keys A and B. If an edit gives B a fixed advantage over A, the change in their score difference should be the same for both queries. Four entries suffice to find a violation.</p>
+      <figure><img loading="lazy" src="cycles.png" style="width:100%;height:auto" alt="Two causal score triangles show equal and unequal differences across rows. A shared key preference leaves about 88% of simulated divergence unexplained."></figure>
+      <p>Here we delete the offset and hold the query fixed. A preference over keys alone left about 88% of the change unexplained on synthetic inputs. Randomly reversing the changes in individual rows left about 90%. A high percentage alone gives little evidence of specialization.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/attention-cycles">Derive the four-cycle criterion and split the information loss</a></p>
     </section>
     <section id="plasticity">
       <h2>Does the model need to move its bends?</h2>
