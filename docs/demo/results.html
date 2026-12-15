@@ -165,6 +165,25 @@
       <p>On books, the green curve favors radial at 150 keys. Check the actual perplexity before choosing a model. At 150 keys radial scored 753.86 against dot’s 764.12. With only 16 keys both scored close to 702. Lower is better. Winning a comparison at one width can still leave a model behind a simpler baseline.</p>
       <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-history">Explore the controls, scores and Lean proofs</a>
     </section>
+    <section id="rank-switch">
+      <h2>Can the winner change if the rankings stay fixed?</h2>
+      <p>Suppose previously seen tokens get 60% of the probability and new tokens get 40%. The two seen tokens split their share almost evenly. One new token takes nearly all of its group’s share. Move the slider to spread that share over more tokens.</p>
+      <div class="controls">
+        <label>New-token score multiplier <output id="rs-factor" for="rs-slide">1.00</output>
+          <input id="rs-slide" aria-describedby="rs-result" type="range" min="25" max="150" value="100" step="1">
+        </label>
+        <button id="rs-reset" type="button">Reset example</button>
+      </div>
+      <svg id="rs-chart" viewBox="0 0 640 222" role="img" aria-label="Probability by token and combined tail"></svg>
+      <p id="rs-result" aria-live="polite"></p>
+      <details><summary>Calculate the crossing</summary>
+        <p>At multiplier 1, new token C has probability 0.36. Each of the 2,043 other new tokens has probability 0.04 / 2,043. Raise those probabilities to a positive power b and normalize them back to a total of 0.40.</p>
+        <p>Token C now has probability 0.40 / (1 + 2,043 × (1 / 18,387)<sup>b</sup>). It ties seen token A at 0.31 when b is about 0.90. C stays first among new tokens. A stays first among seen tokens. The most likely token overall changes.</p>
+        <p>This is a constructed example using the decoder’s vocabulary size. The combined tail bar represents many individual tokens and cannot win as a single token.</p>
+      </details>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/stream-reader">Read the derivation, code and tests</a></p>
+      <script src="rank-switch.js" defer></script>
+    </section>
     <section id="history-readers">
       <h2>Did it learn the prefix or just the average?</h2>
       <p>Imagine guessing how often a word will repeat. One reader can only adjust its average guess. A second starts with that same adjustment and can use clues from the text. We trained them alongside identical decoder predictions.</p>

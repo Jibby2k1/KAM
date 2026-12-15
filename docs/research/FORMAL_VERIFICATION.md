@@ -2,6 +2,8 @@
 
 The Lean results describe the exact mathematical specifications used to reason about KAM. Each result records its assumptions so that empirical claims can be checked against the correct reference. [Worked examples](LEAN_READER_GUIDE.md)
 
+[Conditional confidence](learning-geometry/stream-reader/README.md) · Five checks for probability mass, ranking and loss. [Try the global winner change](https://www.raulv.dev/KAM/results.html#rank-switch).
+
 [History and gradient direction](learning-geometry/history-readers/mechanism/README.md) · Four finite mixture statements explain which score directions can see a change in group probability. Includes a numerical cross-entropy check.
 
 [Score geometry](learning-geometry/history-transfer/README.md) · Three local projection results and two finite KL identities. [Reweighting sensitivity](learning-geometry/step-bound/Mix.lean) bounds the change in an average under bounded relative weight changes.
