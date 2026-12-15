@@ -5,6 +5,12 @@ Updated December 14, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What did the query learn beyond a constant?
+
+After 512 updates, restoring input dependence above the training mean helped in 8/8 familiar comparisons and was unresolved in 8/8 external comparisons. [Two initializations and 64 contrasts](learning-geometry/mean-query/)
+
+Separate CPU replication after one readout step on the next training batch. Centering moved the random perpendicular directional contribution from 0.093 to 0.783 millionths of a nat per token while total savings fell from 3.420 to 1.355. Initialization differed from HPG. [Intervention and proof](learning-geometry/quarter-step/)
+
 ### Does the familiar-source advantage survive matching?
 
 Restoring nonlinear query corrections saved 4.89 millinats per token on pooled Reuters and BillSum. Matching tokens and context by the smaller count changed this to losses of 6.13 against Europe PMC and 6.59 against Kubernetes. Familiar weights on shared cells brought the benefit back in a descriptive check. [16 starts and matched intervals](learning-geometry/matched-sources/)

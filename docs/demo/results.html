@@ -177,6 +177,20 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="mean-query">
+      <h2>How much did the model need to see the input?</h2>
+      <p>Replace each block’s learned query correction with its average on training text. On Kubernetes, this constant alone reproduced 4.16 of the 4.33 millinats of extra loss per token for the original random perpendicular model.</p>
+      <figure><img loading="lazy" src="mean-query.png" style="width:100%;height:auto" alt="Input dependence helps on Reuters and BillSum and is uncertain on Europe PMC and Kubernetes."></figure>
+      <p>Restoring the part that reacts to the input helped on familiar text. It could still be a straight-line response. This test leaves the value of curvature open.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/mean-query">See the two steps and the change of coordinates</a></p>
+    </section>
+    <section id="quarter-step">
+      <h2>What does one learning step buy?</h2>
+      <p>Rotate a pair of inputs by a quarter turn. Two perpendicular absolute projections swap places. Half the difference between the original and rotated responses isolates the part that changes sign.</p>
+      <figure><img loading="lazy" src="quarter-step.png" style="width:100%;height:auto" alt="Centering increases the directional contribution but reduces the total first-step saving."></figure>
+      <p>After one readout update, centering made this part more useful while shrinking the total benefit. These are tiny effects on the next training batch in a separate CPU replication. The CPU initialization did not match the GPU checksum.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/quarter-step">Work through the swap and four Lean results</a></p>
+    </section>
     <section id="matched-sources">
       <h2>Can the test mix change what a model seems to learn?</h2>
       <p>Imagine counting a token 90 times in one source and 30 in the other. Give each of the 90 examples one third of a vote. Both collections now give that token 30 votes. Repeat for every token and then match simple details of the preceding context too.</p>
