@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="motion.js" defer></script>
   <script src="neural-counts.js" defer></script>
   <script src="exit-cost.js" defer></script>
   <script src="cycles.js" defer></script>
@@ -202,6 +203,16 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="motion-symmetry">
+      <h2>When does a name carry information?</h2>
+      <p>We grouped changes in phone acceleration into 16 bins, from the most negative to the most positive. Suppose you know the current bin. How likely is the next reading to stay in it?</p>
+      <label for="motion-bin">Choose the current bin</label>
+      <input id="motion-bin" type="range" min="0" max="15" value="0" step="1">
+      <p><output id="motion-out" for="motion-bin" aria-live="polite"></output></p>
+      <p>A rule that treats every cyclic shift as equivalent must give the same probability to staying put in every bin. Compare bins 0 and 8. This constraint erases some of the information in the starting point.</p>
+      <figure><img loading="lazy" src="motion.png" alt="A transition heatmap loses bright corners after pooling by displacement. Cyclic training hurts prediction on nine held-out people." style="max-width:100%;height:auto"></figure>
+      <p>Training a small decoder with random cyclic shifts raised perplexity from 7.66 to 9.17. <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/motion-symmetry">Read the experiment, proofs, data attribution and limitations</a>.</p>
     </section>
     <section id="neural-counts">
       <h2>When can a gate learn from repetition?</h2>

@@ -5,6 +5,16 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Smartphone motion and symmetry
+
+[Recorded motion study](learning-geometry/motion-symmetry/README.md) · [Interactive example](https://www.raulv.dev/KAM/results.html#motion-symmetry). UCI HAR next-bin prediction on nine held-out participants, 94,400 targets per fit, equal participant weighting.
+
+| Frozen separate memory | Trained table | Original dot | Reversal training | Cyclic training |
+|---:|---:|---:|---:|---:|
+| 13.64 | 9.01 | 7.66 | 7.83 | 9.17 |
+
+Lower perplexity is better. Direct transfer failed. Neural training results are exploratory on the same participants.
+
 ### Memory in a small dot decoder
 
 [27 fits and controls](learning-geometry/neural-counts/README.md) on previously examined panels. Perplexity uses equal panel weights in log space across three paired starts.

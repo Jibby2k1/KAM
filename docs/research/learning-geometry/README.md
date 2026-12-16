@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[When the starting point matters](motion-symmetry/README.md) · [Explore motion bins](https://www.raulv.dev/KAM/results.html#motion-symmetry)
+
 [The first match did most of the work](neural-counts/README.md) · [Move the gate](https://www.raulv.dev/KAM/results.html#neural-counts)
 
 [The cost of overcounting repetition](exit-cost/README.md) · [Interactive lesson](https://www.raulv.dev/KAM/results.html#exit-cost)
