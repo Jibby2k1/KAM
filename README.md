@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**What does a decoder learn from a repeat?** [Move the gate](https://www.raulv.dev/KAM/results.html#neural-counts) or [inspect all 27 fits](docs/research/learning-geometry/neural-counts/README.md). A logarithmic memory reduced software documentation perplexity from 75.60 to 60.47 in a small pilot.
+
 **How expensive is one wrong space?** [Try the repetition experiment](https://www.raulv.dev/KAM/results.html#exit-cost). The [memory reader](docs/research/learning-geometry/exit-cost/) improved on documentation and missed its cross-source criterion.
 
 **Do ranking loops hurt prediction?** [Change one comparison](https://www.raulv.dev/KAM/results.html#cycle-geometry) and see why a common inconsistency had a small effect across [262,592 forecasts](docs/research/learning-geometry/cycles/).

@@ -5,6 +5,17 @@ Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Memory in a small dot decoder
+
+[27 fits and controls](learning-geometry/neural-counts/README.md) on previously examined panels. Perplexity uses equal panel weights in log space across three paired starts.
+
+| Text | Targets per fit | Dot | Log count | Learned gate | Split gate | Split donor |
+|---|---:|---:|---:|---:|---:|---:|
+| Web and science | 98,304 | 104.18 | 94.83 | 95.46 | 94.57 | 94.58 |
+| Software docs | 43,840 | 75.60 | 60.47 | 62.14 | 61.38 | 61.31 |
+
+Separating first and later matches helped the gate. Neither gate established an advantage over its unrelated-passage control.
+
 ### Repeated symbols in a standalone memory reader
 
 [Report and code](learning-geometry/exit-cost/README.md) · [Aggregate CSV](learning-geometry/exit-cost/capscores.csv) · [Interactive lesson](https://www.raulv.dev/KAM/results.html#exit-cost)

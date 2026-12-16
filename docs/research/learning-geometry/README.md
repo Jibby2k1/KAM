@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[The first match did most of the work](neural-counts/README.md) · [Move the gate](https://www.raulv.dev/KAM/results.html#neural-counts)
+
 [The cost of overcounting repetition](exit-cost/README.md) · [Interactive lesson](https://www.raulv.dev/KAM/results.html#exit-cost)
 
 [When comparisons form a loop](cycles/README.md) · [Explore a triangle](https://www.raulv.dev/KAM/results.html#cycle-geometry)

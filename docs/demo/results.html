@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="neural-counts.js" defer></script>
   <script src="exit-cost.js" defer></script>
   <script src="cycles.js" defer></script>
   <script src="conditional-trust.js" defer></script>
@@ -201,6 +202,16 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="neural-counts">
+      <h2>When can a gate learn from repetition?</h2>
+      <p>Imagine seeing the same two words again. What followed them before? Give each possible continuation a bonus equal to its count raised to the power 1 − g. Here we fix the scale at one.</p>
+      <label for="memory-g">Move the gate g</label>
+      <input id="memory-g" type="range" min="0" max="1" step="0.01" value="0.5">
+      <p><output id="memory-out" for="memory-g" aria-live="polite"></output></p>
+      <p>The first match always earns one. The gate cannot change that score, so this example alone gives it no gradient if every candidate appears at most once. Giving the first match its own learned weight improved the gate in both text groups.</p>
+      <figure><img loading="lazy" src="neural-counts.png" alt="Spaces dominated local gate gradients. Logarithmic counts beat the original gate on both text groups." style="max-width:100%;height:auto"></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/neural-counts">Check the experiment, donor controls and Lean proofs</a></p>
     </section>
     <section id="exit-cost">
       <h2>How expensive is one wrong space?</h2>
