@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Can the simpler model learn from the joint one?](student/README.md) · [Projection geometry](trained-control/Projection.md) · [Who benefits from memory?](memory-coverage/README.md) · [Online trust](memory-online/README.md)
+
 [What a model uses and what it needs](trained-control/README.md) · [Interactive example](../../demo/results.html#trained-control) · [Memory for prose](prose-memory/README.md)
 
 [When longer training context helps](motion-context/README.md) · [Try pooling predictions](../../demo/results.html#motion-context)

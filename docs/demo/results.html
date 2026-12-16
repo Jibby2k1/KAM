@@ -219,12 +219,25 @@
       <p>The break-even frequency is log(2) / log(3), about 63.1%. A pattern can point in the right direction and still move probability too far. This two-outcome example illustrates the mathematics. The sensor study used 16 outcomes.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/trained-control">Read the results, derivation and Lean proof</a></p>
     </section>
+    <section id="student-motion">
+      <h2>Could we teach the simpler model instead?</h2>
+      <p>Keep the two halves separate. Train the simpler predictor to copy the full model’s probabilities on real histories. The simpler model beats its label-trained twin on two external sensors and loses on the original phone data. Training a teacher adds work.</p>
+      <figure><img loading="lazy" src="memory-student.png" alt="The student learns to copy the teacher, saving 2.63 and 4.25 millinats on external sensors relative to label training and costing 4.25 on phone." style="width:100%;height:auto"></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/student">Compare teachers and follow the learning curves</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/learning-geometry/trained-control/Projection.md">See the four-corner derivation</a></p>
+    </section>
     <section id="prose-memory">
       <h2>What did remembering a repeated cue buy us?</h2>
       <p>Imagine reading “we tested the sensor” and then reaching “we tested” again. A small memory can put extra probability on “the.” In the experiment the cues were pairs of tokenizer symbols, which may be much shorter than words.</p>
       <figure><img loading="lazy" src="prose-memory.png" alt="Correct cue and continuation pairings improve predictions on APNIC and DataCite. Shuffling the same continuations makes both worse." style="width:100%;height:auto"></figure>
       <p>The decoder stayed frozen. The gain survived excluding whitespace-only cues and continuations. Shuffling which cue led to each continuation reversed the gain. That isolates a useful association in the added memory.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/prose-memory">Explore the perplexity results and controls</a></p>
+    </section>
+    <section id="memory-online">
+      <h2>Why can memory help on average and hurt most passages?</h2>
+      <p>Memory can rescue a surprising word by giving it much more probability. A few large wins pay for many smaller losses. Try starting each passage with equal trust in two predictors, one with memory and one without. After each word, give more weight to whichever predicted the words so far better.</p>
+      <figure><img loading="lazy" src="memory-bayes.png" alt="Online weighting limits losses when memory fails. Almost all of the average improvement is also available from a fixed half weight." style="width:100%;height:auto"></figure>
+      <p>That update cut the total damage on losing cases by about 70%. The losing passages stayed the same. Just halving the memory weight got close on average.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/memory-coverage">Inspect the distribution of wins</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/memory-online">Derive the loss bound</a></p>
     </section>
     <section id="motion-context">
       <h2>Can a model use history more carefully?</h2>

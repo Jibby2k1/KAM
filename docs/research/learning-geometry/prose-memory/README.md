@@ -4,6 +4,8 @@ A small Web-trained dot decoder benefited from an inference-time memory rule on 
 
 ![Measured change in log loss for each cache variant](prose.png)
 
+[Where the gains concentrate](../memory-coverage/README.md) · [A causal memory gate](../memory-online/README.md)
+
 ## What transferred
 
 [Scores](scores.csv) · [Paired contrasts](tests.csv)

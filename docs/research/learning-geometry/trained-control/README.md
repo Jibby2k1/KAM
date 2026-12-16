@@ -4,6 +4,8 @@ On MHEALTH, a motion predictor lost 21.83 millinats per prediction when we recon
 
 ![Joint attention compared with a reconstructed baseline and a trained split model across datasets, with training trajectories](comparison.png)
 
+[Why a single reference can exaggerate the error](Projection.md) · [Teach an additive model on intact histories](../student/README.md)
+
 ## Two questions, two controls
 
 1. **Does the trained model use a relationship between the two halves of a history?** Replace the joint scores by an [additive reconstruction](Trajectory.md) from the same weights. The reconstruction leaves every already additive score function unchanged. The joint model beats this replacement on both external sensors.

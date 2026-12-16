@@ -5,6 +5,25 @@ Updated December 16, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Teaching a split model on intact histories
+
+[Study](learning-geometry/student/README.md) · [Four-point geometry and proof](learning-geometry/trained-control/Projection.md). At update 128 the student trained on joint dot probabilities recovered more than half the reconstruction deficit on both external sensors. It missed the secondary rule of a five-millinat gain over learning from a split teacher on Sports. Calibrated NLL in nats, same participants and starts as the trained controls below. Teacher training adds compute.
+
+| Sensor | Split learned from labels | Split learned from joint | Split learned from split |
+|---|---:|---:|---:|
+| MHEALTH | 2.5209 | 2.5183 | 2.5240 |
+| Daily and Sports | 2.2681 | 2.2639 | 2.2688 |
+| Phone | 1.9947 | 1.9989 | 1.9999 |
+
+### How often memory hurts
+
+[Concentration](learning-geometry/memory-coverage/README.md) · [Bayesian update and uncertainty](learning-geometry/memory-online/README.md). The same frozen prose models and three starts as below. Online weighting reduced total harm on losing seed-window pairs by about 70%. The extra gain over a static half weight missed the two-millinat rule on both publishers.
+
+| Publisher | Targets | Worse windows, fixed and online | Plain PPL | Fixed PPL | Half weight PPL | Online PPL |
+|---|---:|---:|---:|---:|---:|---:|
+| APNIC | 36,800 | 345 / 575 | 69.72 | 67.01 | 66.64 | 66.56 |
+| DataCite | 20,480 | 193 / 320 | 79.07 | 76.06 | 75.55 | 75.50 |
+
 ### When a simpler model learns the same task
 
 [Study and learning curves](learning-geometry/trained-control/README.md) · [Interaction proof](learning-geometry/trained-control/Theory.md) · [Interactive example](../demo/results.html#trained-control). At 128 updates, trained joint dot beats its own additive reconstruction on both external sensors. Training the additive model directly changes the conclusion. Positive savings favor joint. Calibrated NLL in nats, equal participant weights, three paired starts. Reused panels.
