@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[When longer training context helps](motion-context/README.md) · [Try pooling predictions](../../demo/results.html#motion-context)
+
 [Why repeated phrases deserve different bonuses](memory-odds/README.md) · [Try a probability cache](https://www.raulv.dev/KAM/results.html#memory-odds)
 
 [When the starting point matters](motion-symmetry/README.md) · [Explore motion bins](https://www.raulv.dev/KAM/results.html#motion-symmetry)

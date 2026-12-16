@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="motion-context.js" defer></script>
   <script src="memory-odds.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="neural-counts.js" defer></script>
@@ -204,6 +205,17 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="motion-context">
+      <h2>Can a model use history more carefully?</h2>
+      <p>Two motion models see nine recent readings. One trained with longer histories. It predicts better on two new sensors but worse on the original phone data. Giving it a mismatched history hurts slightly less on the new sensors. How can both be true?</p>
+      <p>Consider two replacement histories. Together they assign an average probability of 50% to the actual next reading. Move the slider to change how much they disagree.</p>
+      <label for="motion-spread">Distance from 50% in percentage points</label>
+      <input id="motion-spread" type="range" min="0" max="49" value="40" step="1">
+      <p><output id="motion-cost" for="motion-spread" aria-live="polite"></output></p>
+      <p>Picking one history at random makes a very low probability costly. Averaging the probabilities first protects against that risk. In the experiment, the model trained with longer histories paid a smaller penalty for disagreement.</p>
+      <figure><img loading="lazy" src="motion-context.png" alt="Longer training context saves 18.56 and 20.92 millinats on two external sensors after calibration and costs 37.64 on the original phone data." style="width:100%;height:auto"></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/motion-context">Explore the score swaps, failed spline correction and Lean proofs</a></p>
     </section>
     <section id="memory-odds">
       <h2>How much should a repeat change a prediction?</h2>

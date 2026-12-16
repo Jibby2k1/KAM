@@ -5,6 +5,18 @@ Updated December 16, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Motion forecasts across sensors
+
+[Study, interventions and proofs](learning-geometry/motion-context/README.md) · [Course exercise](../demo/results.html#motion-context). Mean next-symbol loss in nats after fitting confidence and class offsets on separate people. Both dot models see nine symbols at test time. Lower is better.
+
+| Source | People | Targets per start | Transition table | Short training context | Long training context |
+|---|---:|---:|---:|---:|---:|
+| MHEALTH | 8 | 111,960 | 2.5098 | 2.5203 | 2.5017 |
+| Daily and Sports | 6 | 53,760 | 2.2912 | 2.2658 | 2.2449 |
+| Phone HAR | 6 | 8,168 | 2.2064 | 1.9776 | 2.0152 |
+
+Longer training context helped on both external sensors and hurt on held phone users. The test for stronger reliance on history failed. In the separate MHEALTH test without score calibration, a phone-trained spline correction raised perplexity from 16.19 to 17.81.
+
 ### Repeated evidence in software documentation
 
 [Read the comparison](learning-geometry/memory-odds/README.md) · [Explore the probability correction](https://www.raulv.dev/KAM/results.html#memory-odds). Perplexity on 64 next-token targets per file, averaged in log space across three frozen dot models.
