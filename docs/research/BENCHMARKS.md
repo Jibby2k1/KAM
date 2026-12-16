@@ -5,6 +5,46 @@ Updated December 16, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Phone to watch prediction on new wearers
+
+[WISDM study and implementation](learning-geometry/watch/README.md) · [Source checks](learning-geometry/watch/Source.md) · [CPU audit](learning-geometry/watch/Audit.md) · [Course example](../demo/results.html#count-motion). Predict the next acceleration change among 16 bins. The combined model starts with watch transition counts over four symbols and adjusts them with frozen phone scores centered on the latest symbol. Two separate wearers supplied all watch calibration data. Each of three starts scored 182,208 targets from 45 other wearers.
+
+| WISDM forecast | Perplexity ↓ | Top-one accuracy ↑ | Millinats saved by combined model [adjusted interval] |
+|---|---:|---:|---:|
+| Combined model | **10.54** | **17.91%** | Reference |
+| Four-symbol counts | 11.33 | 16.86% | 72.57 [69.13, 76.24] |
+| Globally calibrated phone model | 11.17 | 16.36% | 58.25 [50.62, 66.67] |
+| One-symbol counts and centering | 10.72 | 17.26% | 17.09 [14.86, 19.39] |
+| Four-symbol counts and centering | 11.20 | 16.87% | 61.52 [58.79, 64.42] |
+| Four-symbol counts with uncentered scores | 10.97 | 17.41% | 40.12 [35.88, 44.36] |
+
+All five comparisons favored the combined model for every test wearer at each start. The 95% intervals resample wearers, adjusting separately for three primary and two secondary tests. This confirms the prediction rule for one new sensor and a frozen dot model. The study gives no evidence that KAM outperforms dot attention.
+
+### How much motion history helps?
+
+[Count controls](learning-geometry/motion-counts/README.md) · [Centering study](learning-geometry/motion-depth/README.md). On these five previously examined panels, calibration selected a count depth of two or four symbols. Centering on just the latest symbol with those longer counts was an exploratory choice before the WISDM test. All scores below are perplexities. Lower is better.
+
+| Sensor | Wearers / targets per start | Calibrated phone model | Selected counts | Center at count depth | Center at one symbol |
+|---|---:|---:|---:|---:|---:|
+| HAR70+ | 16 / 89,584 | 8.25 | 6.46 | 6.45 | **6.29** |
+| MotionSense | 22 / 135,168 | 8.84 | 8.52 | 8.33 | **8.13** |
+| MHEALTH | 8 / 111,960 | 12.41 | 11.81 | 11.71 | **11.45** |
+| Daily and Sports | 6 / 53,760 | 9.62 | 8.99 | 8.77 | **8.69** |
+| Original phone | 6 / 8,168 | **7.38** | 8.65 | 8.19 | 7.76 |
+
+The one-symbol centering rule lost to the calibrated model on all six original phone wearers. The planned depth-matched rule passed both comparisons only on MotionSense and Daily and Sports.
+
+### Short-term memory on two new publishers
+
+[Study and sensitivity checks](learning-geometry/memory-blogs/README.md) · [Course example](../demo/results.html#memory-blogs). Three frozen dot decoders used the original two-symbol cache without retuning. Half uses half the calibrated weight. Online starts at half and updates the weight using earlier predictions in each 64-target passage. Lower perplexity is better.
+
+| Source | Dates / targets per start | Plain PPL | Fixed PPL | Half PPL | Online PPL | Online savings over half, millinats [adjusted interval] |
+|---|---:|---:|---:|---:|---:|---:|
+| Elixir | 62 / 28,672 | 65.25 | 60.13 | 60.02 | **59.89** | 2.13 [0.69, 3.67] |
+| Jekyll | 77 / 16,704 | 81.76 | 76.13 | 75.77 | **75.73** | 0.48 [−1.98, 3.04] |
+
+Both fixed weights beat plain decoding on both sources. Online weighting cut total harm on losing passage and start pairs by 70.0% and 72.1%. Only Elixir cleared the two-millinat rule for online updating over half. The intervals resample publication dates. These gains concern inference on technical prose.
+
 ### Replacing local transition rates
 
 [Method and controls](learning-geometry/local-transition/README.md) · [Frozen phone test](learning-geometry/local-transition/confirmation/README.md) · [History length](learning-geometry/local-transition/history/README.md) · [Interactive example](../demo/results.html#local-transition). Perplexity uses equal participant weights and three paired starts. Each model has separate calibration participants. The table counts the next symbol given the latest. The correction adds neural scores after removing their average at that latest symbol.

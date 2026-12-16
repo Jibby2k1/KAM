@@ -1,5 +1,9 @@
 # What survives a change of coordinates?
 
+[What transfers from phone to watch?](watch/README.md) · [Stronger counts](motion-counts/README.md) · [How much history to keep](motion-depth/README.md) · [Worked example](../../demo/results.html#count-motion)
+
+[Memory on two new blogs](memory-blogs/README.md) · [Updating trust after each word](../../demo/results.html#memory-blogs) · [Teacher audit](teacher-information/Audit.md)
+
 [Which parts of a teacher matter?](teacher-information/README.md) · [Correcting local odds](local-transition/README.md) · [Independent transfer](local-transition/confirmation/README.md) · [How far back does history help?](local-transition/history/README.md)
 
 [Can the simpler model learn from the joint one?](student/README.md) · [Projection geometry](trained-control/Projection.md) · [Who benefits from memory?](memory-coverage/README.md) · [Online trust](memory-online/README.md)

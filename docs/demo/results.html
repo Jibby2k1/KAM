@@ -208,6 +208,28 @@
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
     </section>
+    <section id="count-motion">
+      <h2>What can a phone teach a watch?</h2>
+      <p>Imagine a watch has just recorded a small rise. The last four readings could show a steady climb or a rebound after a drop. A table can count what usually happens next in each pattern. A phone model sees nine readings, but its usual predictions can be wrong for a watch.</p>
+      <p>Keep the watch’s local counts. Ask how much more strongly the phone model favors a rise on this particular history than it usually does after the same last reading. Subtracting that average is called centering. Two separate watch wearers supplied the local estimates.</p>
+      <h3>Work through one prediction</h3>
+      <p>Suppose a rise has local odds of 1 to 3, a 25% chance. The phone model gives this history an extra 0.8 in log odds. Give that difference a weight of 0.4. Multiply the original odds by exp(0.4 × 0.8) to get about 0.459. Converting back to a probability gives 0.459 / 1.459, or about 31.5%. The actual experiment used 16 possible changes.</p>
+      <figure><img loading="lazy" src="count-motion.png" alt="Four symbols set the count forecast, nine feed the network and one sets the average to subtract. The combination improves log loss against five controls on 45 new watch wearers." style="width:100%;height:auto"></figure>
+      <p>On the WISDM watch test, perplexity fell from 11.17 to 10.54 compared with the calibrated phone model. The combination improved log loss for all 45 test wearers at each of three starts. It lost to the calibrated model on all six original phone wearers.</p>
+      <h3>Where did the improvement come from?</h3>
+      <p>Separate what the network knows about short patterns ending alike from what it adds within a particular pattern. The contribution of each part depends on which one we add first. Averaging the two orders assigns about 80% of the gain over counts to differences between short patterns. That describes this test and leaves the role of longer histories open.</p>
+      <figure><img loading="lazy" src="count-motion-allocation.png" alt="Averaging both orders assigns 58.16 of 72.57 millinats to differences between short patterns and 14.42 to variation within a pattern." style="width:100%;height:auto"></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/watch">Read the watch study and try the NumPy implementation</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/motion-depth">Compare history lengths on five sensors</a></p>
+    </section>
+    <section id="memory-blogs">
+      <h2>How much should a reader trust a repeated phrase?</h2>
+      <p>Suppose you just read “the next release.” When “the next” appears again, a memory of earlier continuations can raise the probability of “release.” Sometimes the author writes “step” instead. The experiment uses pairs of tokenizer symbols, which may be shorter than words.</p>
+      <h3>Update trust one prediction at a time</h3>
+      <p>Start with equal trust in two forecasts, one plain and one using memory. Suppose the actual next symbol had probability 0.1 under the plain forecast and 0.4 under the memory forecast. The mixture predicted it with probability 0.25. Only after observing that symbol does the memory forecast’s share rise to 0.4 / (0.1 + 0.4) = 80% for the following prediction. Trust resets for each passage.</p>
+      <figure><img loading="lazy" src="memory-blogs.png" alt="Memory improves predictions on Elixir and Jekyll. Online adjustment saves a further 2.13 and 0.48 millinats over a fixed half weight, respectively." style="width:100%;height:auto"></figure>
+      <p>On these two new blogs, simply halving the memory weight captured most of the average gain. Updating trust online cut the total damage on losing cases by about 70% relative to the original fixed cache. The counts of losing passages stayed at 229 of 448 on Elixir and 140 of 261 on Jekyll.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/memory-blogs">See the source checks and results</a> · <a href="#memory-online">Why the update limits losses</a></p>
+    </section>
     <section id="local-transition">
       <h2>Which odds should travel to a new sensor?</h2>
       <p>Suppose a reading is followed by a rise about one time in four. A phone-trained model expects rises more often. Its earlier readings can still tell us when a rise is unusually likely. Can we keep that signal and replace its usual odds?</p>

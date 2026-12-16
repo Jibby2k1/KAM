@@ -6,6 +6,8 @@ Imagine two teachers giving 60% probability to the same answer. The first assign
 
 [Worked example and 25 checked results](assignments/README.md) · [Why averaging over neighboring bins is optimal for a fixed partition](groups/README.md)
 
+[Independent CPU replay and decision audit](Audit.md) · The calibrated accuracy counts matched exactly. For one uncalibrated model, the CPU run had one extra correct prediction. The audit details a possible tie.
+
 ## What actually transferred?
 
 A phone-trained teacher sees nine symbols together. A split student processes the earlier and later halves separately, appending the same most recent symbol to each half. It learns to copy the teacher's probabilities. We changed only those training probabilities. Temperature, training examples, initial weights and schedule stayed fixed. Each altered target uses the actual **training** symbol to decide which mass to protect. No test answers enter a forecast.

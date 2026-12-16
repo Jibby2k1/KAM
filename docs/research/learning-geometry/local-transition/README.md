@@ -6,6 +6,8 @@ A phone-trained model learned something useful about which reading comes next. I
 
 ![Paired effects across five sources and detailed results on MotionSense](local.png)
 
+**Follow-up with stronger counts.** A [longer count history](../motion-counts/README.md) beat the one-symbol table on every sensor panel. We then [varied the history used for centering](../motion-depth/README.md). Keeping the longer table while centering the network on just the latest symbol gave the best results on the four external panels, but the calibrated network still led on its original phone data. We froze that recipe and [tested it on a new watch dataset](../watch/README.md).
+
 ## Derive the correction
 
 Take histories that end with the same reading c. For each candidate y, let z be the model's score on a particular history. Use separate calibration people to compute its average score μ among histories ending in c. From these same people, count how often c leads to y and add half a count to every possible outcome. Call the resulting probabilities b.
