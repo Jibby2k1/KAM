@@ -1,9 +1,22 @@
 # KAM benchmark scorecard
 
-Updated December 15, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 16, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Repeated evidence in software documentation
+
+[Read the comparison](learning-geometry/memory-odds/README.md) · [Explore the probability correction](https://www.raulv.dev/KAM/results.html#memory-odds). Perplexity on 64 next-token targets per file, averaged in log space across three frozen dot models.
+
+| Library | Files | Plain | Count spline | Fixed probability cache |
+|---|---:|---:|---:|---:|
+| Python stdlib |457|152.45|96.60|90.60|
+| PyTorch |1,115|167.72|93.36|85.27|
+| NumPy |107|177.24|90.55|83.59|
+| SymPy |578|213.15|104.36|93.81|
+
+The fixed cache beat the spline in both initial libraries. On the two follow-up libraries the adaptive gate failed to establish a reliable advantage. These are inference comparisons.
 
 ### Smartphone motion and symmetry
 

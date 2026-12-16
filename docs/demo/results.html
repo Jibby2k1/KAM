@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="memory-odds.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="neural-counts.js" defer></script>
   <script src="exit-cost.js" defer></script>
@@ -203,6 +204,16 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="memory-odds">
+      <h2>How much should a repeat change a prediction?</h2>
+      <p>Imagine the last two words appeared twice earlier in the passage. Once, the next word was “blue.” The local memory gives blue a 50% chance. Mix that forecast equally with the decoder’s.</p>
+      <label for="prior-blue">Decoder probability of blue</label>
+      <input id="prior-blue" type="range" min="1" max="99" value="1" step="1">
+      <p><output id="posterior-blue" for="prior-blue" aria-live="polite"></output></p>
+      <p>Move the slider to 50%. The two forecasts agree. Above 50%, mixing in memory lowers the final probability of blue even though its logit receives a positive bonus. The other candidates also compete for probability.</p>
+      <figure><img loading="lazy" src="credit.png" alt="The same memory evidence gives a larger score bonus to a less probable continuation. Probability mixing lowered documentation perplexity." style="max-width:100%;height:auto"></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/memory-odds">Read the proof, experiment and limits</a></p>
     </section>
     <section id="motion-symmetry">
       <h2>When does a name carry information?</h2>

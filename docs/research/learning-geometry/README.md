@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Why repeated phrases deserve different bonuses](memory-odds/README.md) · [Try a probability cache](https://www.raulv.dev/KAM/results.html#memory-odds)
+
 [When the starting point matters](motion-symmetry/README.md) · [Explore motion bins](https://www.raulv.dev/KAM/results.html#motion-symmetry)
 
 [The first match did most of the work](neural-counts/README.md) · [Move the gate](https://www.raulv.dev/KAM/results.html#neural-counts)
