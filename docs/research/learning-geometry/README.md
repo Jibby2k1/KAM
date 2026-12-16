@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[What a model uses and what it needs](trained-control/README.md) · [Interactive example](../../demo/results.html#trained-control) · [Memory for prose](prose-memory/README.md)
+
 [When longer training context helps](motion-context/README.md) · [Try pooling predictions](../../demo/results.html#motion-context)
 
 [Why repeated phrases deserve different bonuses](memory-odds/README.md) · [Try a probability cache](https://www.raulv.dev/KAM/results.html#memory-odds)

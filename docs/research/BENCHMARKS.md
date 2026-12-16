@@ -5,6 +5,29 @@ Updated December 16, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When a simpler model learns the same task
+
+[Study and learning curves](learning-geometry/trained-control/README.md) · [Interaction proof](learning-geometry/trained-control/Theory.md) · [Interactive example](../demo/results.html#trained-control). At 128 updates, trained joint dot beats its own additive reconstruction on both external sensors. Training the additive model directly changes the conclusion. Positive savings favor joint. Calibrated NLL in nats, equal participant weights, three paired starts. Reused panels.
+
+| Source | People / targets per start | Joint NLL | Trained additive NLL | Joint savings vs reconstruction, 8 references (millinats) | Joint savings vs trained additive (millinats) |
+|---|---:|---:|---:|---:|---:|
+| MHEALTH | 8 / 111,960 | 2.5234 | 2.5209 | +23.45 | −2.49 |
+| Daily and Sports | 6 / 53,760 | 2.2644 | 2.2681 | +23.11 | +3.69 |
+| Phone | 6 / 8,168 | 1.9744 | 1.9947 | +46.66 | +20.25 |
+
+Neither joint processing nor the radial score change met the five-millinat transfer rule on both external datasets. The architectures match parameter counts and targets. Their compute differs.
+
+### Frozen decoder with two-symbol memory
+
+[Full results and controls](learning-geometry/prose-memory/README.md) · [Course figure](../demo/results.html#prose-memory). One mix weight per model fitted on separate calibration data. Perplexity and top-one accuracy on all targets across three frozen starts. The shuffled control preserves the visible payloads and breaks the association with their cues. Positive savings favor the cache over plain decoding.
+
+| Source | Dates / targets per start | Plain → cache PPL | Plain → cache top one | Saved millinats | Shuffled savings |
+|---|---:|---:|---:|---:|---:|
+| APNIC | 44 / 36,800 | 69.72 → 67.01 | 34.58 → 35.41% | +39.68 | −37.32 |
+| DataCite | 31 / 20,480 | 79.07 → 76.06 | 32.95 → 33.71% | +38.92 | −38.82 |
+
+This is a gain from explicit memory during inference on previously examined publishers. The two-symbol method led on average. Differences from a calibrated one-symbol cache and a learned count spline were inconclusive on at least one source each.
+
 ### Motion forecasts across sensors
 
 [Study, interventions and proofs](learning-geometry/motion-context/README.md) · [Course exercise](../demo/results.html#motion-context). Mean next-symbol loss in nats after fitting confidence and class offsets on separate people. Both dot models see nine symbols at test time. Lower is better.

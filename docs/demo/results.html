@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="trained-control.js" defer></script>
   <script src="motion-context.js" defer></script>
   <script src="memory-odds.js" defer></script>
   <script src="motion.js" defer></script>
@@ -205,6 +206,25 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="trained-control">
+      <h2>Does the model need every pattern it learns?</h2>
+      <p>A motion predictor reads two halves of a history together. We can measure what it loses when we remove how the halves interact, or train a second predictor that must score them separately from day one. Those experiments give different answers.</p>
+      <figure><img loading="lazy" src="trained-control.png" alt="On MHEALTH, joint attention beats reconstructed scores by 23.45 millinats and loses to a trained additive model by 2.49. Its measured interaction grows during training." style="width:100%;height:auto"></figure>
+      <h3>When does an interaction pay for itself?</h3>
+      <p>Suppose a simple predictor gives two possible outcomes equal odds. A learned pattern moves its forecast to 75% for the first outcome and 25% for the second. On a first outcome it saves log(1.5) in loss. On a second outcome it costs log(2). Change how often the first outcome occurs and watch the average.</p>
+      <label for="interaction-frequency">First outcome per 100 trials</label>
+      <input id="interaction-frequency" type="range" min="0" max="100" value="60" step="1">
+      <p><output id="interaction-gain" for="interaction-frequency" aria-live="polite"></output></p>
+      <p>The break-even frequency is log(2) / log(3), about 63.1%. A pattern can point in the right direction and still move probability too far. This two-outcome example illustrates the mathematics. The sensor study used 16 outcomes.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/trained-control">Read the results, derivation and Lean proof</a></p>
+    </section>
+    <section id="prose-memory">
+      <h2>What did remembering a repeated cue buy us?</h2>
+      <p>Imagine reading “we tested the sensor” and then reaching “we tested” again. A small memory can put extra probability on “the.” In the experiment the cues were pairs of tokenizer symbols, which may be much shorter than words.</p>
+      <figure><img loading="lazy" src="prose-memory.png" alt="Correct cue and continuation pairings improve predictions on APNIC and DataCite. Shuffling the same continuations makes both worse." style="width:100%;height:auto"></figure>
+      <p>The decoder stayed frozen. The gain survived excluding whitespace-only cues and continuations. Shuffling which cue led to each continuation reversed the gain. That isolates a useful association in the added memory.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/prose-memory">Explore the perplexity results and controls</a></p>
     </section>
     <section id="motion-context">
       <h2>Can a model use history more carefully?</h2>
