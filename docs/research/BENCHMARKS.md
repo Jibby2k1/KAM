@@ -5,6 +5,24 @@ Updated December 16, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Replacing local transition rates
+
+[Method and controls](learning-geometry/local-transition/README.md) · [Frozen phone test](learning-geometry/local-transition/confirmation/README.md) · [History length](learning-geometry/local-transition/history/README.md) · [Interactive example](../demo/results.html#local-transition). Perplexity uses equal participant weights and three paired starts. Each model has separate calibration participants. The table counts the next symbol given the latest. The correction adds neural scores after removing their average at that latest symbol.
+
+| Source | Test people | Targets per start | Original student PPL | Table PPL | Corrected PPL | Original → corrected accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| MotionSense, independent | 22 | 135,168 | 8.84 | 9.28 | **8.45** | 22.09 → 22.46% |
+| HAR70+, development | 16 | 89,584 | 8.25 | 7.70 | **7.19** | 29.97 → 33.82% |
+| MHEALTH, development | 8 | 111,960 | 12.41 | 12.31 | **11.65** | 16.23 → 18.36% |
+| Daily and Sports, development | 6 | 53,760 | 9.62 | 9.89 | **9.04** | 21.87 → 23.59% |
+| Original phone, development | 6 | 8,168 | **7.38** | 9.08 | 7.79 | 26.43 → 25.96% |
+
+On MotionSense, the centered forecast saved 45.54 [34.76, 55.26] millinats per target over the original globally calibrated student and 20.28 [15.92, 24.30] over probability mixing. The original phone reversal limits transfer. Both radial and dot models benefit on MotionSense. The data support supervised calibration for this source shift, with no general attention or pretraining win.
+
+### Teacher information on HAR70+
+
+[Study, trajectory and Lean proofs](learning-geometry/teacher-information/README.md). On the initial HAR70+ test, the student trained with all teacher probabilities reached 8.25 perplexity. Permuting alternatives while preserving entropy and target confidence gave 10.37. Borrowing their order from a similar example gave 8.22. Adjacent pairs gave 8.18 and adjacent fours 8.82. The primary test for needing the precise order failed. These results preceded the transition correction, for which HAR70+ was already open.
+
 ### Teaching a split model on intact histories
 
 [Study](learning-geometry/student/README.md) · [Four-point geometry and proof](learning-geometry/trained-control/Projection.md). At update 128 the student trained on joint dot probabilities recovered more than half the reconstruction deficit on both external sensors. It missed the secondary rule of a five-millinat gain over learning from a split teacher on Sports. Calibrated NLL in nats, same participants and starts as the trained controls below. Teacher training adds compute.

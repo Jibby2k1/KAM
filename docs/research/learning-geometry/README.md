@@ -1,5 +1,7 @@
 # What survives a change of coordinates?
 
+[Which parts of a teacher matter?](teacher-information/README.md) · [Correcting local odds](local-transition/README.md) · [Independent transfer](local-transition/confirmation/README.md) · [How far back does history help?](local-transition/history/README.md)
+
 [Can the simpler model learn from the joint one?](student/README.md) · [Projection geometry](trained-control/Projection.md) · [Who benefits from memory?](memory-coverage/README.md) · [Online trust](memory-online/README.md)
 
 [What a model uses and what it needs](trained-control/README.md) · [Interactive example](../../demo/results.html#trained-control) · [Memory for prose](prose-memory/README.md)

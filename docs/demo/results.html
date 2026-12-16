@@ -6,6 +6,7 @@
   <meta name="description" content="A plain-English guide to the strengths, limitations, and matched benchmark results of Kernel Adaptive Memory.">
   <title>KAM results in plain English</title>
   <link rel="stylesheet" href="course.css">
+  <script src="local-transition.js" defer></script>
   <script src="trained-control.js" defer></script>
   <script src="motion-context.js" defer></script>
   <script src="memory-odds.js" defer></script>
@@ -206,6 +207,37 @@
       <figure><img loading="lazy" src="paired-directions.png" style="width:100%;height:auto" alt="The two input maps measure magnitude and sign agreement. The sum receives about 89 percent of the coefficient energy after one update, falling near half when the features are centered."></figure>
       <p>Almost nine tenths of the first update’s measured coefficient energy went toward the sum. Both absolute values have positive averages. Subtracting those averages before the first update brought the share near half while leaving the initial predictions unchanged. We can change the first learning direction. Its effect on later prediction quality remains open.</p>
       <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/paired-directions">See the gradient calculation, controls and Lean checks</a></p>
+    </section>
+    <section id="local-transition">
+      <h2>Which odds should travel to a new sensor?</h2>
+      <p>Suppose a reading is followed by a rise about one time in four. A phone-trained model expects rises more often. Its earlier readings can still tell us when a rise is unusually likely. Can we keep that signal and replace its usual odds?</p>
+      <p>Start with the local odds of 1 to 3. The model gives this history a log-odds score of 1.4. It averages 0.6 for histories ending in the same reading. Add half the difference to the local log odds. The predicted probability becomes 33.2%.</p>
+      <h3>Try changing the model’s bias</h3>
+      <p>The first slider moves the current score and the typical score by the same amount. The second controls how strongly we trust the neural adjustment. The two forecasts below use the same local counts.</p>
+      <label for="local-bias">Shared change in the model’s log odds</label>
+      <input type="range" id="local-bias" min="-2" max="2" step="0.1" value="0">
+      <label for="local-weight">Weight on the neural adjustment</label>
+      <input type="range" id="local-weight" min="0" max="2" step="0.05" value="0.5">
+      <p><output id="local-math" for="local-bias local-weight" aria-live="polite"></output></p>
+      <p><label for="local-original">Add the whole score</label> <progress id="local-original" max="1" style="accent-color:#45628f"></progress> <output id="local-original-pct"></output></p>
+      <p><label for="local-centered">Add the difference from typical</label> <progress id="local-centered" max="1" style="accent-color:#007665"></progress> <output id="local-centered-pct"></output></p>
+      <p>Subtracting the usual score cancels the shared bias. In the real experiment we fitted the weight on separate calibration people and forecast 16 outcomes.</p>
+      <figure><img loading="lazy" src="local-transition.png" alt="Centered scores lowered MotionSense perplexity from 8.84 to 8.45 and worsened it from 7.38 to 7.79 on the original phone." style="width:100%;height:auto"></figure>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-transition">Explore the derivation, Lean proof and NumPy implementation</a></p>
+    </section>
+    <section id="history-extent">
+      <h2>How far back does the useful history go?</h2>
+      <p>Find histories from the same wearer with the same ending. Swapping their forecasts hurts. But swapping also preserves every overconfident guess. We can try giving all those histories the same average scores instead.</p>
+      <figure><img loading="lazy" src="matched-histories.png" alt="With the last three readings fixed, exchanging histories costs about 23 millinats but pooling their scores costs less than one on each matched subset." style="width:100%;height:auto"></figure>
+      <p>The extra benefit of older readings was uncertain on histories with a repeated three-symbol ending. Pooling uses other evaluation histories, so this is an experiment about the model, not a prediction algorithm.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/local-transition/history">See why the two comparisons differ</a></p>
+    </section>
+    <section id="teacher-information">
+      <h2>What does the teacher say about the other answers?</h2>
+      <p>Two teachers give the right answer 60%. One splits the rest 30% and 10%, the other 10% and 30%. If their student is tied between those options, the teachers give it exactly the same loss and push it in opposite directions.</p>
+      <figure><img loading="lazy" src="teacher-alternatives.png" alt="Scrambling teacher probabilities hurt HAR70+ predictions. Borrowing the order from a similar example worked about as well as using the original." style="width:100%;height:auto"></figure>
+      <p>What mattered here was preserving structure among the alternatives. We could not show the need for every example’s exact ranking.</p>
+      <p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/teacher-information">Follow the training curves and proofs</a></p>
     </section>
     <section id="trained-control">
       <h2>Does the model need every pattern it learns?</h2>
