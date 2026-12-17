@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can a head change its mind without changing its top choice?** [Move the weights](https://www.raulv.dev/KAM/attention-shape.html) and [try the four-key counterexample](https://www.raulv.dev/KAM/attention-dose.html). A learned bend changed how attention was distributed. Plain dot attention still gave the lowest mean loss on two new publishers. [See the measurements and math](docs/research/learning-geometry/attention-shape/README.md).
+
 **What does a decoder learn from a repeat?** [Move the gate](https://www.raulv.dev/KAM/results.html#neural-counts) or [inspect all 27 fits](docs/research/learning-geometry/neural-counts/README.md). A logarithmic memory reduced software documentation perplexity from 75.60 to 60.47 in a small pilot.
 
 **How expensive is one wrong space?** [Try the repetition experiment](https://www.raulv.dev/KAM/results.html#exit-cost). The [memory reader](docs/research/learning-geometry/exit-cost/) improved on documentation and missed its cross-source criterion.

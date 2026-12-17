@@ -1,9 +1,24 @@
 # KAM benchmark scorecard
 
-Updated December 16, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 17, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Does a new shape for attention improve prediction?
+
+[Interactive shape lesson](../demo/attention-shape.html) · [Moving parts](../demo/attention-partners.html) · [Matched changes](../demo/attention-dose.html) · [Study, derivation and aggregate tables](learning-geometry/attention-shape/README.md)
+
+Each of the six starts used 1,048,576 Web training targets in a 261,246-parameter dot decoder. Four variants added six trainable numbers apiece. A projected hinge removes the direction that locally acts like a temperature change. Positive savings below mean the projected hinge predicted better. Each publisher was new to this comparison. All six starts shared the same target positions.
+
+| Publisher | Dates | Targets per start | Perplexity, dot / projected hinge | Hinge vs dot, millinats saved [adjusted interval] | Hinge vs learned temperature |
+|---|---:|---:|---:|---:|---:|
+| Node.js | 84 | 18,880 | 67.9065 / 67.9105 | −0.059 [−0.091, −0.027] | +0.709 [0.535, 0.876] |
+| Apache Arrow | 104 | 25,536 | 76.4618 / 76.4668 | −0.066 [−0.098, −0.034] | +0.776 [0.638, 0.910] |
+
+The hinge recovered most of the temperature deficit. Plain dot still had the lowest mean loss. No primary effect reached the required five millinats. Intervals use 50,000 paired publication-day draws with a Bonferroni adjustment over four comparisons, conditional on the six starts. This was a publisher shift inside technical prose. We did not hold out a future time period.
+
+In a separate experiment on previously examined React and Tidyverse text, copying the entire first attention sublayer increased the mean cost of copying queries and keys alone in both directions on both sites. Keeping the donor’s values and output map together with its normalization failed the rescue criterion.
 
 ### Phone to watch prediction on new wearers
 

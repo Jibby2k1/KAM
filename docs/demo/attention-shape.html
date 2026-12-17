@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive three-key attention example and six matched training starts show how changing the shape of a score affects entropy and next-token prediction.">
+<title>Can attention change shape without changing focus? · Kernel Adaptive Memory</title>
+<style>:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="#main">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav><a href="#explore">1. Move the probability</a><a href="#derive">2. Work out the slope</a><a href="#learn">3. Inspect learned heads</a><a href="#results">4. Compare predictions</a><a href="#limits">5. Read the limits</a></nav>
+<div class="theme" id="appearance" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1"><header>
+<p class="kicker">Learning dynamics · PC-13</p>
+<h1>Can attention change shape without changing focus?</h1>
+<p class="lead">Suppose the best match stays the same. An attention head could still take weight from the second match and give some to both the first and the last. How much can that change the prediction?</p>
+<p>We taught six heads to bend their scores. One rule could move probability while barely changing entropy, a measure of how spread out the attention was. On two new publishers, plain dot attention still had the lowest average prediction loss.</p>
+</header>
+<section id="explore"><h2>1. Move the probability</h2>
+<p>One query can read three keys. Each key gets a score. Softmax exponentiates those scores and divides by their sum, giving weights that add to one. A weighted average of the three values becomes the head’s output.</p>
+<p>Try both signs of the coefficient. <strong>Temperature</strong> multiplies all scores by the same positive factor. A <strong>hinge</strong> changes the slope on just one side of a cutoff. The <strong>projected hinge</strong> subtracts the part of that bend that acts like temperature near zero.</p>
+<div class="box" id="lab" hidden>
+<p class="kicker">Illustrative scores · separate from training results</p>
+<div class="controls">
+<label>Score adjustment<select id="rule"><option value="T">Temperature</option><option value="H">Raw hinge</option><option value="C">Centered hinge</option><option value="P" selected>Projected hinge</option></select></label>
+<label>Coefficient <i>t</i> <output for="amp" id="amplitude">+0.80</output><input id="amp" type="range" min="-0.95" max="0.95" step="0.01" value="0.8"></label>
+<label>Shift all scores <output for="shift" id="offset">0.00</output><input id="shift" type="range" min="-1.5" max="1.5" step="0.05" value="0"></label>
+</div>
+<div class="switches"><label><input id="tie" type="checkbox"> Give A and B the same score</label><button id="reset" type="button">Restore example</button></div>
+<div class="graphs">
+<figure><svg viewBox="0 0 360 311" role="img" aria-label="Triangle of attention distributions. The dashed curve has the starting entropy. The solid curve traces the selected adjustment.">
+<path d="M31 272 L329 272 L180 14Z" stroke="var(--silver)" fill="var(--page)" stroke-width="1.5"/>
+<text x="17" y="296">A</text><text x="329" y="296">B</text><text x="197" y="20">C</text>
+<path id="level" stroke="var(--orange)" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<path id="trace" stroke="var(--teal)" stroke-linecap="round" stroke-width="3.5" fill="none"/>
+<circle id="start" cx="0" cy="0" r="6" fill="var(--page)" stroke="var(--ink)" stroke-width="2.5"/>
+<circle id="end" cx="0" cy="0" r="4.5" fill="var(--teal)" stroke="var(--page)" stroke-width="1.2"/>
+</svg>
+<figcaption>Each corner puts all weight on one key. The ring marks the start. The <strong class="teal">solid path</strong> follows the slider and the dot shows its current value. The <strong class="orange">dashed curve</strong> keeps entropy fixed.</figcaption></figure>
+<figure><svg viewBox="0 0 328 272" role="img" aria-labelledby="bar-desc">
+<desc id="bar-desc">Attention on each key before and after the edit.</desc>
+<g transform="translate(0 0)"><text x="3" y="18" font-weight="700">A</text><text x="42" y="18" id="score0"></text><rect x="4" y="27" width="220" height="15" rx="3" fill="var(--line)"/><rect id="p0" x="4" y="27" width="0" height="15" rx="3" fill="var(--silver)"/><text x="320" y="40" text-anchor="end" id="plab0"></text><rect x="4" y="50" width="220" height="15" rx="3" fill="var(--line)"/><rect id="q0" x="4" y="50" width="0" height="15" rx="3" fill="var(--teal)"/><text x="320" y="63" text-anchor="end" id="qlab0"></text></g><g transform="translate(0 90)"><text x="3" y="18" font-weight="700">B</text><text x="42" y="18" id="score1"></text><rect x="4" y="27" width="220" height="15" rx="3" fill="var(--line)"/><rect id="p1" x="4" y="27" width="0" height="15" rx="3" fill="var(--silver)"/><text x="320" y="40" text-anchor="end" id="plab1"></text><rect x="4" y="50" width="220" height="15" rx="3" fill="var(--line)"/><rect id="q1" x="4" y="50" width="0" height="15" rx="3" fill="var(--teal)"/><text x="320" y="63" text-anchor="end" id="qlab1"></text></g><g transform="translate(0 180)"><text x="3" y="18" font-weight="700">C</text><text x="42" y="18" id="score2"></text><rect x="4" y="27" width="220" height="15" rx="3" fill="var(--line)"/><rect id="p2" x="4" y="27" width="0" height="15" rx="3" fill="var(--silver)"/><text x="320" y="40" text-anchor="end" id="plab2"></text><rect x="4" y="50" width="220" height="15" rx="3" fill="var(--line)"/><rect id="q2" x="4" y="50" width="0" height="15" rx="3" fill="var(--teal)"/><text x="320" y="63" text-anchor="end" id="qlab2"></text></g>
+</svg><figcaption>Each bar runs from 0% to 100%. The upper bar shows plain attention and the <strong class="teal">lower bar</strong> shows the edited weight.</figcaption></figure>
+</div>
+<div class="stat"><div>Probability moved <b id="moved"></b></div><div>Entropy change, nats <b id="entropy"></b></div><div>Slope at zero <b id="slope"></b></div></div>
+<p id="feedback" aria-live="polite" aria-atomic="true"></p>
+</div>
+<noscript>The interactive example requires JavaScript. The default three-key example is worked out below, and all experimental scores are readable without scripts.</noscript>
+<p>Try changing the common shift. Plain softmax cannot see a shift because every exponential gets the same multiplier. A raw hinge has a cutoff at zero, so the shift can put different keys on either side. A centered hinge moves its cutoff with the scores.</p>
+</section>
+<section id="derive"><h2>2. Work out the slope</h2>
+<p>Write the original scores as <i>z</i> and their probabilities as <i>p</i>. Take a weighted mean μ using <i>p</i>, then measure each score relative to it. The hinge keeps only positive differences.</p>
+<div class="eq">μ = Σᵢ pᵢ zᵢ &nbsp; · &nbsp; xᵢ = zᵢ − μ &nbsp; · &nbsp; hᵢ = max(0, xᵢ)</div>
+<p>For a score change <i>t g</i> the probabilities become softmax(<i>z + t g</i>). At zero, differentiating the numerator and denominator gives <i>pᵢ′ = pᵢ (gᵢ − Eₚ[g])</i>. Entropy is <i>S = −Σᵢ pᵢ log pᵢ</i>. Since probabilities sum to one, their derivatives sum to zero. That cancels all constant terms in log <i>pᵢ</i>, leaving</p>
+<div class="eq">S′(0) = −Σᵢ pᵢ′ log pᵢ = −Σᵢ pᵢ xᵢ gᵢ.</div>
+<p>We want the right side to vanish. Try <i>g = h − b x</i>. The product <i>xᵢ hᵢ</i> always equals <i>hᵢ²</i>, so we can solve for the one slope to subtract.</p>
+<div class="eq">b = Eₚ[h²] / Eₚ[x²] &nbsp; · &nbsp; S′(0) = −Eₚ[h²] + b Eₚ[x²] = 0.</div>
+<p>The best weighted straight line through the hinge has this slope. Removing it makes the edit perpendicular to the temperature direction under probability weighting. An additive constant has no effect on softmax. If every score is equal, take <i>b = 0</i>.</p>
+<h3>Three keys by hand</h3>
+<p>Start with scores (−1, 0, 1) times ln 2. Their exponentials are (½, 1, 2), so <i>p = (1, 2, 4) / 7</i>. Subtract the mean, 3 ln 2 / 7. In units of ln 2 / 7, the centered scores are (−10, −3, 4) and the hinge is (0, 0, 4).</p>
+<div class="eq">b = (4 × 4²) / (1 × 10² + 2 × 3² + 4 × 4²) = 64 / 182 = 32 / 91.</div>
+<p>At <i>t = +0.80</i>, the projected weights become <strong>15.71%, 25.86%, 58.42%</strong>. About 2.71% of the probability moves, while entropy falls by only 0.00115 nats. The derivative is zero at the origin. A finite step can still change entropy.</p>
+<details><summary>Why can’t the projected edit reverse a ranking?</summary>
+<p>For this fixed score row, 0 ≤ b ≤ 1. The slopes below and above the mean are 1 − t b and 1 + t(1 − b). Both are positive for −1 &lt; t &lt; 1. The edited scores keep their original ordering. With just two distinct scores, the hinge agrees with a straight line at those two points. Subtracting its slope leaves a constant, so the projected change disappears after softmax.</p>
+<p>The actual model learns <i>t = tanh(a)</i>. Gradients pass through both the weighted mean and the fitted slope. A numerical guard sets the slope to zero for variance at or below 10<sup>−20</sup>. The derivation assumes exact arithmetic and fixed original scores.</p></details>
+</section>
+<section id="learn"><h2>3. Inspect the learned heads</h2>
+<p>The slider exaggerates the change to make the geometry visible. During training, the projected edit learned a slightly larger average absolute coefficient than temperature. Yet it moved only about a quarter as much probability. The direction of the edit matters as much as its coefficient.</p>
+<figure class="box"><strong>Probability moved by the projected hinge</strong><div style="margin:.4rem 0">Step 1 · <b>0.0060%</b><div style="background:var(--line);height:.7rem;border-radius:.12rem"><div style="height:100%;background:var(--teal);width:1.5015893067303479%"></div></div></div><div style="margin:.4rem 0">Step 64 · <b>0.0964%</b><div style="background:var(--line);height:.7rem;border-radius:.12rem"><div style="height:100%;background:var(--teal);width:24.109201462879515%"></div></div></div><div style="margin:.4rem 0">Step 256 · <b>0.3745%</b><div style="background:var(--line);height:.7rem;border-radius:.12rem"><div style="height:100%;background:var(--teal);width:93.6304782316585%"></div></div></div><figcaption>The scale runs from 0 to 0.40% of the original probability mass. Each bar compares a head with its own edit switched off on 64 fixed training windows.</figcaption></figure>
+<p>To measure how much attention moved, add the absolute changes in all key weights and divide by two. This counts the weight that left one key and reached another only once. The entropy column averages the <em>magnitude</em> of each change so positive and negative shifts cannot cancel.</p><div class="overflow" role="region" aria-label="Training diagnostic at update 256" tabindex="0"><table><caption>Training diagnostic at update 256</caption><thead><tr><th scope="col">Edit</th><th scope="col">Mean |t|</th><th scope="col">Mass moved</th><th scope="col">Mean |ΔS| in nats</th><th scope="col">Top key differs from T</th></tr></thead><tbody><tr><th scope="row">Temperature</th><td>0.06407</td><td>1.464%</td><td>0.0356422</td><td>0.000%</td></tr><tr><th scope="row">Raw hinge</th><td>0.06151</td><td>1.227%</td><td>0.0284398</td><td>3.132%</td></tr><tr><th scope="row">Centered hinge</th><td>0.03218</td><td>0.325%</td><td>0.0051846</td><td>3.717%</td></tr><tr class="focus"><th scope="row">Projected hinge</th><td>0.06914</td><td>0.375%</td><td>0.0000555</td><td>4.617%</td></tr></tbody></table></div>
+<p>How could the top key change if a hinge preserves rankings? The last column compares <em>separately trained</em> models to the temperature model (T). They learned different queries and keys. At the final checkpoint the projected and temperature models selected different top keys on 6,808 of 147,456 head queries. Applying just the scalar edit to fixed scores produced no reversals in the audit.</p>
+<p class="small">These measurements describe training examples. A change in where a head looks does not establish a gain on new text.</p></section>
+<section id="results"><h2>4. Compare next-token predictions</h2>
+<p>All five models saw the same 1,048,576 training targets over 256 updates. The plain model had 261,246 parameters. Each learned version added six scalars across two blocks. We paired six starting points and used the last update for every comparison. Training tokens and updates were matched. The projected rule requires more arithmetic.</p>
+<p>We tested two new technical blogs. Node.js had <strong>18,880 target tokens over 84 days</strong> and Apache Arrow had <strong>25,536 over 104 days</strong>. Every 65-token window contributed 64 next-token predictions using the same vocabulary of 2,046 symbols.</p>
+<p class="note"><strong>Plain dot had the lowest average loss on both publishers.</strong> The projected hinge closed about 92% of the gap between learned temperature and plain dot. The remaining difference favored plain dot by about 0.06 millinats per token on each publisher.</p>
+<p>Log loss averages the surprise of the correct token, measured in nats. Perplexity is the exponential of that six-start mean loss. Lower is better for both. Top one is the percentage of predictions that put the correct token first.</p><div class="overflow" role="region" aria-label="Node.js · predictions at update 256" tabindex="0"><table><caption>Node.js · predictions at update 256</caption><thead><tr><th scope="col">Model</th><th scope="col">Log loss</th><th scope="col">Perplexity</th><th scope="col">Top one</th></tr></thead><tbody><tr class="focus"><th scope="row">Plain dot</th><td>4.218132</td><td>67.9065</td><td>35.5606%</td></tr><tr><th scope="row">Temperature</th><td>4.218900</td><td>67.9587</td><td>35.5659%</td></tr><tr><th scope="row">Raw hinge</th><td>4.218629</td><td>67.9403</td><td>35.5561%</td></tr><tr><th scope="row">Centered hinge</th><td>4.218284</td><td>67.9168</td><td>35.5614%</td></tr><tr class="focus"><th scope="row">Projected hinge</th><td>4.218191</td><td>67.9105</td><td>35.5614%</td></tr></tbody></table></div><div class="overflow" role="region" aria-label="Apache Arrow · predictions at update 256" tabindex="0"><table><caption>Apache Arrow · predictions at update 256</caption><thead><tr><th scope="col">Model</th><th scope="col">Log loss</th><th scope="col">Perplexity</th><th scope="col">Top one</th></tr></thead><tbody><tr class="focus"><th scope="row">Plain dot</th><td>4.336791</td><td>76.4618</td><td>33.3229%</td></tr><tr><th scope="row">Temperature</th><td>4.337633</td><td>76.5262</td><td>33.3164%</td></tr><tr><th scope="row">Raw hinge</th><td>4.337286</td><td>76.4996</td><td>33.3118%</td></tr><tr><th scope="row">Centered hinge</th><td>4.336919</td><td>76.4716</td><td>33.3222%</td></tr><tr class="focus"><th scope="row">Projected hinge</th><td>4.336857</td><td>76.4668</td><td>33.3209%</td></tr></tbody></table></div>
+<h3>How stable was the difference?</h3>
+<p>Positive savings mean the first model lowered loss. A millinat is one thousandth of a nat. Wins count starts with lower loss. The last column gives the range of averages after removing each publication day in turn.</p><div class="overflow" role="region" aria-label="Node.js · primary comparisons" tabindex="0"><table><caption>Node.js · primary comparisons</caption><thead><tr><th scope="col">First model vs control</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Wins</th><th scope="col">Omit one date</th></tr></thead><tbody><tr class="focus"><th scope="row">Projected hinge vs temperature</th><td>+0.709</td><td>[+0.535, +0.876]</td><td>5/6</td><td>[+0.693, +0.730]</td></tr><tr class="focus"><th scope="row">Projected hinge vs plain dot</th><td>−0.059</td><td>[−0.091, −0.027]</td><td>3/6</td><td>[−0.063, −0.055]</td></tr></tbody></table></div><div class="overflow" role="region" aria-label="Apache Arrow · primary comparisons" tabindex="0"><table><caption>Apache Arrow · primary comparisons</caption><thead><tr><th scope="col">First model vs control</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Wins</th><th scope="col">Omit one date</th></tr></thead><tbody><tr class="focus"><th scope="row">Projected hinge vs temperature</th><td>+0.776</td><td>[+0.638, +0.910]</td><td>5/6</td><td>[+0.764, +0.789]</td></tr><tr class="focus"><th scope="row">Projected hinge vs plain dot</th><td>−0.066</td><td>[−0.098, −0.034]</td><td>2/6</td><td>[−0.070, −0.060]</td></tr></tbody></table></div>
+<p>The projected hinge beat temperature in five of six starts on both publishers. Its savings stayed below one millinat, well short of the required five. Against plain dot, the direction varied by start. The intervals below zero reflect uncertainty across publication dates conditional on these six fits.</p>
+<details><summary>Secondary comparisons and frozen controls</summary>
+<p>Turning off all six scalars in an already trained model isolates the effect of applying them at inference. The remaining weights still reflect their training history. For the projected hinge, keeping the edit cost 0.014 millinats on Node.js and 0.009 on Apache Arrow. Both intervals include zero.</p><div class="overflow" role="region" aria-label="Node.js · secondary comparisons" tabindex="0"><table><caption>Node.js · secondary comparisons</caption><thead><tr><th scope="col">First model vs control</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Wins</th><th scope="col">Omit one date</th></tr></thead><tbody><tr class="focus"><th scope="row">Projected hinge vs raw hinge</th><td>+0.438</td><td>[+0.279, +0.596]</td><td>5/6</td><td>[+0.425, +0.457]</td></tr><tr class="focus"><th scope="row">Projected hinge vs centered hinge</th><td>+0.093</td><td>[+0.030, +0.155]</td><td>4/6</td><td>[+0.086, +0.101]</td></tr><tr><th scope="row">Centered hinge vs raw hinge</th><td>+0.345</td><td>[+0.227, +0.469]</td><td>5/6</td><td>[+0.333, +0.358]</td></tr><tr><th scope="row">Temperature vs plain dot</th><td>−0.768</td><td>[−0.965, −0.561]</td><td>1/6</td><td>[−0.790, −0.747]</td></tr></tbody></table></div><div class="overflow" role="region" aria-label="Node.js · keeping vs removing each scalar edit" tabindex="0"><table><caption>Node.js · keeping vs removing each scalar edit</caption><thead><tr><th scope="col">First model vs control</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Wins</th><th scope="col">Omit one date</th></tr></thead><tbody><tr><th scope="row">Temperature vs off</th><td>−0.252</td><td>[−0.368, −0.137]</td><td>1/6</td><td>[−0.262, −0.241]</td></tr><tr><th scope="row">Raw hinge vs off</th><td>−0.183</td><td>[−0.281, −0.086]</td><td>3/6</td><td>[−0.190, −0.174]</td></tr><tr><th scope="row">Centered hinge vs off</th><td>−0.052</td><td>[−0.075, −0.029]</td><td>1/6</td><td>[−0.054, −0.050]</td></tr><tr class="focus"><th scope="row">Projected hinge vs off</th><td>−0.014</td><td>[−0.034, +0.006]</td><td>3/6</td><td>[−0.016, −0.012]</td></tr></tbody></table></div><div class="overflow" role="region" aria-label="Node.js · scalars removed after training" tabindex="0"><table><caption>Node.js · scalars removed after training</caption><thead><tr><th scope="col">Model</th><th scope="col">Log loss</th><th scope="col">Perplexity</th><th scope="col">Top one</th></tr></thead><tbody><tr><th scope="row">Temperature off</th><td>4.218648</td><td>67.9415</td><td>35.5641%</td></tr><tr><th scope="row">Raw hinge off</th><td>4.218447</td><td>67.9279</td><td>35.5614%</td></tr><tr><th scope="row">Centered hinge off</th><td>4.218232</td><td>67.9133</td><td>35.5606%</td></tr><tr class="focus"><th scope="row">Projected hinge off</th><td>4.218177</td><td>67.9096</td><td>35.5632%</td></tr></tbody></table></div><div class="overflow" role="region" aria-label="Apache Arrow · secondary comparisons" tabindex="0"><table><caption>Apache Arrow · secondary comparisons</caption><thead><tr><th scope="col">First model vs control</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Wins</th><th scope="col">Omit one date</th></tr></thead><tbody><tr class="focus"><th scope="row">Projected hinge vs raw hinge</th><td>+0.429</td><td>[+0.314, +0.540]</td><td>5/6</td><td>[+0.420, +0.440]</td></tr><tr class="focus"><th scope="row">Projected hinge vs centered hinge</th><td>+0.063</td><td>[+0.013, +0.111]</td><td>3/6</td><td>[+0.058, +0.068]</td></tr><tr><th scope="row">Centered hinge vs raw hinge</th><td>+0.366</td><td>[+0.272, +0.459]</td><td>6/6</td><td>[+0.356, +0.375]</td></tr><tr><th scope="row">Temperature vs plain dot</th><td>−0.842</td><td>[−0.994, −0.688]</td><td>0/6</td><td>[−0.856, −0.827]</td></tr></tbody></table></div><div class="overflow" role="region" aria-label="Apache Arrow · keeping vs removing each scalar edit" tabindex="0"><table><caption>Apache Arrow · keeping vs removing each scalar edit</caption><thead><tr><th scope="col">First model vs control</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Wins</th><th scope="col">Omit one date</th></tr></thead><tbody><tr><th scope="row">Temperature vs off</th><td>−0.030</td><td>[−0.151, +0.092]</td><td>3/6</td><td>[−0.040, −0.017]</td></tr><tr><th scope="row">Raw hinge vs off</th><td>+0.060</td><td>[−0.046, +0.167]</td><td>2/6</td><td>[+0.052, +0.072]</td></tr><tr><th scope="row">Centered hinge vs off</th><td>+0.019</td><td>[−0.005, +0.043]</td><td>3/6</td><td>[+0.016, +0.021]</td></tr><tr class="focus"><th scope="row">Projected hinge vs off</th><td>−0.009</td><td>[−0.027, +0.010]</td><td>2/6</td><td>[−0.011, −0.007]</td></tr></tbody></table></div><div class="overflow" role="region" aria-label="Apache Arrow · scalars removed after training" tabindex="0"><table><caption>Apache Arrow · scalars removed after training</caption><thead><tr><th scope="col">Model</th><th scope="col">Log loss</th><th scope="col">Perplexity</th><th scope="col">Top one</th></tr></thead><tbody><tr><th scope="row">Temperature off</th><td>4.337603</td><td>76.5239</td><td>33.3196%</td></tr><tr><th scope="row">Raw hinge off</th><td>4.337346</td><td>76.5043</td><td>33.3144%</td></tr><tr><th scope="row">Centered hinge off</th><td>4.336938</td><td>76.4730</td><td>33.3196%</td></tr><tr class="focus"><th scope="row">Projected hinge off</th><td>4.336848</td><td>76.4662</td><td>33.3229%</td></tr></tbody></table></div>
+</details>
+<details><summary>How the decision rules and intervals work</summary>
+<p>The primary rule required savings of at least five millinats per token in each of the four primary comparisons, an adjusted lower bound above zero, at least five agreeing starts and a positive average after removing any one date. The secondary and removal comparisons used one millinat. The same rules with signs reversed applied to harm. All 20 estimates missed their respective magnitude thresholds.</p>
+<p>We resampled whole publication days with replacement 50,000 times within each publisher. The same draws paired every model and start. We weighted each sampled day by its number of targets. Two-sided Bonferroni percentile intervals target 95% coverage within each family of four primary, eight secondary or eight removal tests. They condition on the six fits. Topics and authors can recur across dates.</p>
+</details></section>
+<section id="limits"><h2>5. What the experiment tells us</h2>
+<p>It is possible to change the allocation of attention while eliminating its first-order entropy change. That mathematical property held in the worked example and in the trained-head audit. Neither the projected edit nor the simpler alternatives cleared the required improvement on held text. <strong>Keep plain dot for this setting.</strong></p>
+<p>The test covers a small dot decoder, a single hinge per head and two technical publishers. It leaves other spline families, larger models and smaller effects unresolved. The articles can predate the training data. The study measures transfer across publishers within a genre, with no claim about predicting the future.</p>
+<p class="small">The intake screened 26 host aliases and exact 32-token spans against 72 reference entries. It cannot exclude paraphrases. Sources were English posts from the Node.js Website WG contributors under the repository MIT license and the Apache Arrow website under Apache License 2.0. Only aggregate results appear here.</p></section>
+<footer>Kernel Adaptive Memory · Learning the geometry of retrieval · <a href="#main">Back to top</a></footer>
+<p><a href="index.html">Course home</a> · <a href="attention-partners.html">How parts travel</a> · <a href="attention-dose.html">Try the four-key example →</a></p></main></div>
+<script>'use strict';
+const elem=id=>document.getElementById(id);
+const soft=z=>{const m=Math.max(...z),v=z.map(x=>Math.exp(x-m)),s=v.reduce((a,b)=>a+b);return v.map(x=>x/s)};
+const entropy=p=>-p.reduce((s,x)=>x>0?s+x*Math.log(x):s,0);
+const center=p=>[31*p[0]+329*p[1]+180*p[2],272*(p[0]+p[1])+14*p[2]];
+function change(rule,t,shift,tie){
+  const L=Math.LN2,z=[-L,tie?-L:0,L].map(x=>x+shift),p=soft(z);
+  const E=f=>p.reduce((s,v,i)=>s+v*f(i),0);
+  const mu=E(i=>z[i]),x=z.map(v=>v-mu),h=x.map(v=>Math.max(0,v));
+  const v=E(i=>x[i]**2), b=v>1e-20?E(i=>h[i]**2)/v:0;
+  const g={T:z,H:z.map(a=>Math.max(0,a)),C:h,P:h.map((a,i)=>a-b*x[i])}[rule];
+  const q=soft(z.map((a,i)=>a+t*g[i]));
+  const moved=p.reduce((s,a,i)=>s+Math.abs(a-q[i])*.5,0);
+  return {p,q,z,b,moved,delta:entropy(q)-entropy(p),slope:-E(i=>x[i]*g[i])};
+}
+function isoEntropy(p){
+  // For the two illustrative rows S exceeds log(2), so each ray from
+  // uniform to an edge crosses the desired entropy exactly once.
+  const target=entropy(p),points=[];
+  for(let e=0;e<3;e++)for(let i=0;i<64;i++){
+    const edge=[0,0,0];edge[e]=1-i/64;edge[(e+1)%3]=i/64;
+    const at=t=>edge.map(u=>(1-t)/3+t*u);
+    let lo=0,hi=1;
+    for(let j=0;j<36;j++){const m=(lo+hi)*.5;if(entropy(at(m))>target)lo=m;else hi=m}
+    points.push(at((lo+hi)/2));
+  }
+  return points;
+}
+const line=rows=>'M'+rows.map(p=>center(p).map(x=>x.toFixed(3)).join(',')).join(' L');
+const sign=(x,n)=>Math.abs(x)<.5*10**(-n)?(0).toFixed(n):(x>0?'+':'−')+Math.abs(x).toFixed(n);
+const pct=x=>(100*x).toFixed(2)+'%';
+const contours=[false,true].map(tie=>line(isoEntropy(change('P',0,0,tie).p))+' Z');
+function refresh(){
+  const rule=elem('rule').value,t=Number(elem('amp').value),s=Number(elem('shift').value),tie=elem('tie').checked;
+  const r=change(rule,t,s,tie);
+  elem('amplitude').textContent=sign(t,2);elem('offset').textContent=sign(s,2);
+  elem('level').setAttribute('d',contours[Number(tie)]);
+  elem('trace').setAttribute('d',line(Array.from({length:97},(_,i)=>change(rule,-.95+1.9*i/96,s,tie).q)));
+  for(const [name,v] of [['start',r.p],['end',r.q]]){
+    const [x,y]=center(v);elem(name).setAttribute('cx',x);elem(name).setAttribute('cy',y);
+  }
+  for(let i=0;i<3;i++){
+    elem('score'+i).textContent='Score '+sign(r.z[i],3);
+    for(const k of ['p','q']){
+      elem(k+i).setAttribute('width',220*r[k][i]);elem(k+'lab'+i).textContent=pct(r[k][i]);
+    }
+  }
+  elem('bar-desc').textContent='Original A, B, C weights '+r.p.map(pct).join(', ')+'. Edited weights '+r.q.map(pct).join(', ')+'.';
+  elem('moved').textContent=pct(r.moved);elem('entropy').textContent=sign(r.delta,5);elem('slope').textContent=sign(r.slope,5);
+  let reason='';
+  if(t===0)reason='At zero, every rule gives the original weights.';
+  else if(rule==='P'&&tie)reason='Two distinct scores suffice to fit a straight line through the hinge. Removing the slope cancels the entire probability change.';
+  else if(rule==='P')reason='The projected path touches the equal-entropy curve at the start. A finite step can leave that curve.';
+  else if(rule==='H')reason=r.z[2]<=0?'Every score is nonpositive, so the raw hinge does nothing.':r.z[0]>=0?'All scores are nonnegative, so the raw hinge agrees with temperature.':'The raw hinge bends at zero. Shift all scores to move the cutoff relative to the keys.';
+  else if(rule==='C')reason='The cutoff follows the probability-weighted mean. A common shift leaves these weights unchanged.';
+  else reason=t>0?'A positive temperature coefficient widens every score gap.':'A negative temperature coefficient narrows every score gap.';
+  elem('feedback').textContent=reason+' C stays first at '+pct(r.q[2])+'.';
+}
+for(const id of ['rule','amp','shift','tie'])elem(id).addEventListener('input',refresh);
+elem('reset').addEventListener('click',()=>{elem('rule').value='P';elem('amp').value='.8';elem('shift').value='0';elem('tie').checked=false;refresh()});
+elem('theme').addEventListener('change',()=>{const t=elem('theme').value;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme});
+refresh();elem('lab').hidden=false;elem('appearance').hidden=false;
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a single bend miss? · Kernel Adaptive Memory</title>
+<style>:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+
+#curve{background:#faf9f5;max-width:100%;height:auto;border-radius:8px} .key{display:grid;grid-template-columns:3rem 1fr 4.5rem;gap:1rem;align-items:center;margin:.55rem 0;font-variant-numeric:tabular-nums}
+.track{background:var(--note);height:1.3rem;position:relative}.track span{background:var(--teal);height:100%;display:block}.track i{position:absolute;top:-.2rem;height:1.7rem;width:2px;background:var(--ink)}
+.choices{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.choices select{max-width:100%}#step{width:100%} output{font-variant-numeric:tabular-nums} img{max-width:100%} .stat b{overflow-wrap:anywhere}
+</style></head><body><a href="#main" class="skip">Skip to lesson</a><div class="book">
+<aside><a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p><strong>Learning the geometry of retrieval</strong>
+<nav><a href="#question">1. Change the weights</a><a href="#blind">2. Find the blind direction</a><a href="#sharing">3. Share one coefficient</a><a href="#size">4. Double the move</a></nav>
+<p><a href="attention-shape.html">Previous lab · Shape</a></p><p><a href="attention-partners.html">Related lab · Swaps</a></p></aside>
+<main id="main"><header><p>Learning dynamics · PC-14</p><h1>What does a single bend miss?</h1>
+<p class="lead">Imagine a head can change how it divides attention among four words. A change is useful only if it puts more weight on information that helps predict the next word. The direction that matters can be invisible to a learned bend.</p></header>
+<section id="question"><h2>1. Make a useful move</h2>
+<p>Start with scores 0, log 2, log 4 and log 8. Exponentiating gives 1, 2, 4 and 8. Dividing by 15 gives the four attention probabilities. Suppose the benefit of sending weight to each key is +1, −1, +¼ and 0. This is a constructed example. No model or text is needed to try it.</p>
+<div class="box"><div class="choices"><label for="direction">Direction</label><select id="direction"><option value="bend">Projected bend</option><option value="sharp">Temperature</option><option value="use">Useful direction</option></select><button id="reset" type="button">Reset</button></div>
+<label for="step">Step in score space <output id="amount">+0.00</output></label><input type="range" id="step" min="-0.60" max="0.60" step=".01" value="0">
+<div id="bars"><div class="key"><span>Key 1</span><div class="track"><span id="bar0" style="width:6.666666666666667%"></span><i style="left:6.666666666666667%"></i></div><span id="pct0">6.67%</span></div><div class="key"><span>Key 2</span><div class="track"><span id="bar1" style="width:13.333333333333334%"></span><i style="left:13.333333333333334%"></i></div><span id="pct1">13.33%</span></div><div class="key"><span>Key 3</span><div class="track"><span id="bar2" style="width:26.666666666666668%"></span><i style="left:26.666666666666668%"></i></div><span id="pct2">26.67%</span></div><div class="key"><span>Key 4</span><div class="track"><span id="bar3" style="width:53.333333333333336%"></span><i style="left:53.333333333333336%"></i></div><span id="pct3">53.33%</span></div></div>
+<p>Black marks show starting probabilities. Bars show the result of the step.</p>
+<div class="stat" aria-live="polite"><div>Weight moved<b id="moved">0%</b></div><div>Benefit<b id="benefit">0</b></div><div>Initial slope<b id="slope">0</b></div></div></div>
+<p>Choose the useful direction and increase the step. The first and third keys gain probability at the expense of the second. A temperature change can move much more probability and still have zero initial benefit. The three directions have different scales, so compare the sign of the initial slope. The actual training test below holds movement fixed.</p>
+</section>
+<section id="blind"><h2>2. Find the blind direction</h2>
+<p>Write p for attention, u for benefit per key and f for a change in scores. The softmax derivative on key i is pᵢ(fᵢ − Eₚ f). Summing the changes multiplied by u gives the slope of the expected benefit.</p>
+<div class="eq">Slope = Eₚ[uf] − Eₚ[u] Eₚ[f]</div>
+<p>Here Eₚ[u] = (1 − 2 + 1 + 0) / 15 = 0. The slope reduces to a weighted dot product. For a temperature change f is the score. Express scores in units of log 2. The numerator is 0 − 2 + 2 + 0 = 0. The mean score is 34/15 in those units. Only the fourth score sits above that mean. A bend positive only on that key cannot help at first order because its benefit is zero. Removing the temperature component leaves that slope unchanged.</p>
+<p>Now choose f = u. Its initial slope is (1 + 2 + 4/16) / 15 = <strong>13/60</strong>. This direction has zero first-order entropy change too. Under unit weighted variance its slope is √(13/60). An edit proportional to the useful direction assumes we know what the downstream model needs. It gives a mathematical ceiling.</p>
+<p class="note">The proof concerns infinitesimal changes. A zero derivative can coexist with a visible response to a finite step. Compare small positive and negative steps with the temperature control.</p>
+</section>
+<section id="sharing"><h2>3. What did the trained heads miss?</h2>
+<p>We asked how much of the gradient for the actual correct tokens each kind of change could follow. After removing temperature, 52.02% of the original squared gradient remained at the final checkpoint. That remainder is the denominator in this table.</p>
+<div class="overflow"><table><thead><tr><th>Update</th><th>Own slope per query</th><th>One size per head, own signs</th><th>One slope per head</th></tr></thead><tbody>
+<tr><td>1</td><td>11.98%</td><td>5.97%</td><td>0.0881%</td></tr>
+<tr><td>64</td><td>20.51%</td><td>3.04%</td><td>0.0084%</td></tr>
+<tr><td>256</td><td>19.30%</td><td>4.51%</td><td>0.0128%</td></tr></tbody></table></div>
+<p>All three columns grant access to the answers. At the last step, the single bend missed about 81% of the remaining direction even with a separate slope for every query. Requiring the queries to agree on a single size and sign erased nearly all of what was left. This calculation measures squared alignment with a local gradient. It does not tell us how many more answers would be correct.</p>
+</section>
+<section id="size"><h2>4. What if the bend were stronger?</h2>
+<p>We kept the trained keys and values, turned off the bend in one layer and moved the same amount of attention along each direction in turn. The other layer ran normally. Every thin line traces one training start. The horizontal axis follows the learned bend from negative to positive. For the temperature control the left side softens attention and the right side sharpens it.</p>
+<figure><a href="attention-dose.svg"><img id="curve" src="attention-dose.svg" alt="At the original size, the learned bend helped two of six starts in layer one and three in layer two. The dashed temperature response differs across layers." width="1170" height="776"></a><figcaption>Positive means a gain in next-token log probability. Each panel has a different vertical scale. Open the figure to zoom.</figcaption></figure>
+<p>In layer one, doubling the learned direction increased mean loss by 0.00981 millinats per token relative to turning it off. In layer two the tiny mean gain was 0.00010. Neither layer met the prespecified five-of-six requirement. Leaving out one window could change the sign of either mean.</p>
+<p>All head and intervention measurements used the same 64 Web training windows, 4,096 targets per start and six trained decoders. The <a href="attention-shape.html#results">new-publisher test</a> answers the separate question of whether the trained models generalize.</p>
+</section>
+<p><a href="index.html">Course home</a> · <a href="results.html">Results in plain English</a></p></main></div>
+<script>
+const at=id=>document.getElementById(id),sum=a=>a.reduce((s,x)=>s+x,0);
+const p=[1,2,4,8].map(x=>x/15), z=[1,2,4,8].map(Math.log), u=[1,-1,.25,0];
+const avg=a=>sum(a.map((v,i)=>p[i]*v)), x=z.map(v=>v-avg(z)), h=x.map(v=>Math.max(0,v));
+const b=avg(h.map(v=>v*v))/avg(x.map(v=>v*v)), bend=h.map((v,i)=>v-b*x[i]);
+function render(){
+ const step=Number(at('step').value), f={bend,sharp:x,use:u}[at('direction').value];
+ const w=z.map((v,i)=>Math.exp(v+step*f[i])),q=w.map(v=>v/sum(w));
+ const show=v=>Math.abs(v)<.0000005?'0.000000':v.toFixed(6);
+ at('amount').textContent=(step>=0?'+':'')+step.toFixed(2);
+ q.forEach((v,i)=>{at('bar'+i).style.width=(100*v)+'%';at('pct'+i).textContent=(100*v).toFixed(2)+'%'});
+ at('moved').textContent=(50*sum(q.map((v,i)=>Math.abs(v-p[i])))).toFixed(3)+'%';
+ at('benefit').textContent=show(sum(q.map((v,i)=>v*u[i]))-avg(u));
+ at('slope').textContent=show(avg(u.map((v,i)=>v*f[i]))-avg(u)*avg(f));
+}
+at('direction').onchange=at('step').oninput=render;
+at('reset').onclick=()=>{at('step').value='0';at('direction').value='bend';render()};render();
+</script></body></html>
