@@ -5,6 +5,23 @@ Updated December 18, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### When does a word fragment change the next-byte forecast?
+
+[Interactive lab](../demo/bytes.html) · [Methods, code and Lean proofs](learning-geometry/bytes/README.md) · [Readout comparisons](learning-geometry/bytes/readout-contrasts.csv) · [Count comparisons](learning-geometry/bytes/count-contrasts.csv)
+
+The same small dot model can give very different next-byte forecasts depending on whether it considers unfinished tokens. We used the tokenizer that can join a leading space, six starts and eight probes per 64-byte window. Each cell reports **bits per probed byte / accuracy**. Lower bits and higher accuracy are better.
+
+| Previously examined text | Probes | Assume a boundary | Allow unfinished tokens | Witten–Bell byte counts |
+|---|---:|---:|---:|---:|
+| Web | 12,288 | 4.524 / 20.15% | 2.660 / 47.96% | **2.251 / 56.43%** |
+| Godot | 4,000 | 4.543 / 20.23% | 2.748 / 47.60% | **2.523 / 55.50%** |
+| OpenTelemetry | 3,328 | 4.591 / 19.30% | 2.813 / 46.92% | **2.536 / 55.74%** |
+
+The correction helped most when later text changed the tokenization of the visible prefix. It cost log loss when that encoding stayed intact. We used later text only to diagnose the difference. The correction uses extra computation with frozen weights. The count model used the same training text and a different storage budget. It led on all three sources.
+
+Across 36 fits, none of the projected-hinge versus dot or temperature comparisons cleared the 0.002 bit per byte requirement for whole-passage encoding. [Tokenizer comparisons](learning-geometry/bytes/tokenizer-contrasts.csv) and [all prefix scores](learning-geometry/bytes/forecast.csv) cover both ways of handling whitespace.
+
+
 ### Can an objective help by changing confidence alone?
 
 [Interactive lesson](../demo/confidence.html) · [Worked derivation and proof](learning-geometry/calibration/README.md) · [All comparisons](learning-geometry/calibration/contrasts.csv)
