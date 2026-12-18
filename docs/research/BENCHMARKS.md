@@ -5,6 +5,19 @@ Updated December 17, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can the prefix predict which bend helps?
+
+[Interactive two-bend lesson](../demo/attention-splines.html) · [Worked example, proof and tables](learning-geometry/attention-shape/splines.md)
+
+A frozen decoder received a new controller that could adjust one bend in each head from the prefix. A second controller adjusted temperature using the same 59 inputs and 360 coefficients. Both trained on 512 Web windows previously seen by the decoder. Both tests used the same six starts and 64 targets per window. The single-bend controller did worse than adaptive temperature on both publishers. Its difference from separately trained dot attention was unresolved.
+
+| Publisher | Targets per start | Perplexity, dot / bend / temperature | Bend vs dot | Bend vs temperature |
+|---|---:|---:|---:|---:|
+| Godot Engine | 32,000 | 62.2821 / 62.2823 / 62.2781 | −0.0038 [−0.0295, +0.0221] | −0.0680 [−0.0880, −0.0470] |
+| OpenTelemetry | 26,624 | 73.9308 / 73.9307 / 73.9244 | +0.0010 [−0.0269, +0.0289] | −0.0860 [−0.1121, −0.0575] |
+
+Differences are millinats saved per target. Positive favors the bend. Paired publication-day intervals adjust for eight comparisons and condition on six fits. None met the full decision rule for benefit or harm. The [spline study](learning-geometry/attention-shape/splines.md) measured local derivatives on training windows. Multiple bends have no publisher score here.
+
 ### Does a new shape for attention improve prediction?
 
 [Interactive shape lesson](../demo/attention-shape.html) · [Moving parts](../demo/attention-partners.html) · [Matched changes](../demo/attention-dose.html) · [Study, derivation and aggregate tables](learning-geometry/attention-shape/README.md)

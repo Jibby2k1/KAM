@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Move a spline knot, see why a bend with zero response can complete a pair, and compare the geometry with next-token prediction on two new technical blogs.">
+<title>What can two bends do together? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+
+.spline{margin-top:1rem}.toolrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-bottom:.9rem}.toolrow label{font-weight:600}.toolrow button:last-child{margin-left:auto}.toolrow select{max-width:100%}
+.range input{display:block;width:100%;accent-color:var(--link);height:1.6rem;margin:.4rem 0}.range label{font-weight:600}.range output{font-variant-numeric:tabular-nums}.range button{font-size:.88rem}.range .toolrow{margin-bottom:.5rem}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem}.plots figure{margin:.65rem 0}.plots h3{font-size:1.02rem;margin:.2rem 0 .6rem}svg{background:var(--page);border:1px solid var(--line);border-radius:.45rem}.plots figcaption{padding-top:.55rem}.plots svg text{font-size:14px;font-variant-numeric:tabular-nums}
+.stat b{font-size:1.1rem}.stat{margin:.6rem 0}.keyline{padding:.1rem 0 .2rem;margin:0;min-height:3.6rem}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}.strip{display:grid;grid-template-columns:1.3rem minmax(0,1fr) 5.7rem;align-items:center;gap:.4rem;margin:.55rem 0;font-variant-numeric:tabular-nums}.strip b{text-align:right;font-size:.88rem}.back{background:var(--line);height:.9rem;border-radius:.18rem}.back span{display:block;background:var(--teal);height:100%;border-radius:.18rem}.mini>div+div .back span{background:var(--link)}.big{font-size:1.2rem}.note strong{color:var(--ink)}aside nav{margin:1rem 0}.prose p{max-width:72ch}.orange{color:var(--orange)}
+@media(max-width:740px){.plots,.mini{grid-template-columns:1fr}.plots figure{max-width:27rem;margin:.5rem auto}.plots{gap:.4rem}.mini{gap:.45rem}.toolrow button:last-child{margin-left:0}.stat>div{min-width:0}.stat b{float:none;display:block}.keyline{min-height:0}.plots svg text{font-size:15px}}
+@media print{.toolrow,.range{display:none}details>*{display:block} .plots,.mini{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><a href="#main" class="skip">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation"><a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p><strong>Learning the geometry of retrieval</strong>
+<nav><a href="#play">1. Move the knot</a><a href="#why">2. Derive the two bends</a><a href="#heads">3. Share a curve</a><a href="#prefix">4. Learn from the prefix</a><a href="#transfer">5. Test new publishers</a></nav>
+<a href="attention-dose.html">Previous lab · Four keys</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme</label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></aside>
+<main id="main" tabindex="-1"><header>
+<p class="kicker">Learning dynamics · PC-15 to PC-17</p>
+<h1>What can two bends do together?</h1>
+<p class="lead">One bend in an attention score can appear useless on its own. Pair it with another and it can cancel exactly the error the first one leaves behind.</p>
+<p>That happens in the four-key example below. In a trained model, a harder question remains. Can the head choose the right curve from the words it has seen so far?</p>
+</header>
+<section id="play"><h2>1. Move the knot</h2>
+<p>Imagine a query reading four keys. Their scores are 0, 1, 2 and 3 in units of ln 2. Softmax gives them weights proportional to 1, 2, 4 and 8. Suppose we know how slightly increasing the weight on each key would affect the correct answer’s log probability.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Four-key example"><table><caption>One constructed attention row</caption><thead><tr><th scope="col">Key</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody>
+<tr><th scope="row">Score in ln 2 units</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row">Weight p</th><td>1/15</td><td>2/15</td><td>4/15</td><td>8/15</td></tr>
+<tr><th scope="row">Local benefit u</th><td>+1</td><td>−1</td><td>+¼</td><td>0</td></tr>
+</tbody></table></div>
+<p>The target falls, rises and falls again. A <strong>knot</strong> is the score where a straight line changes slope. Try fitting the four values with one knot, then combine two knots with opposite signs.</p>
+<div id="lab" class="box spline" hidden>
+<div class="toolrow"><label for="mode">Fit</label><select id="mode"><option value="one">One movable knot</option><option value="two">Two knots at 1 and 2</option></select><button id="reset" type="button">Reset</button></div>
+<div id="single" class="range">
+<label for="knot">Knot position <output id="where" for="knot">1.000</output></label>
+<input id="knot" type="range" min="0" max="900" step="1" value="300">
+<div class="toolrow"><button id="best" type="button">Knot at 1</button><button id="blind" type="button">Knot at 2</button><button id="mean" type="button">Weighted mean</button><button id="pair" type="button">Use both knots</button></div>
+</div>
+<div id="double" class="range" hidden>
+<label for="mix">Second bend’s share of the exact correction <output id="share" for="mix">100%</output></label>
+<input id="mix" type="range" min="0" max="100" step="1" value="100">
+<div class="toolrow"><button id="off" type="button">Remove second bend</button><button id="on" type="button">Complete the pair</button></div>
+</div>
+<div class="plots">
+<figure><h3>Fit at the four scores</h3>
+<svg viewBox="0 0 360 248" role="img" aria-labelledby="descA"><desc id="descA">The dashed target and solid fitted curve at scores zero through three.</desc>
+<path d="M52.0 18 V212" stroke="var(--line)"/><text x="52.0" y="235" text-anchor="middle">0</text><path d="M146.33333333333331 18 V212" stroke="var(--line)"/><text x="146.33333333333331" y="235" text-anchor="middle">1</text><path d="M240.66666666666666 18 V212" stroke="var(--line)"/><text x="240.66666666666666" y="235" text-anchor="middle">2</text><path d="M335.0 18 V212" stroke="var(--line)"/><text x="335.0" y="235" text-anchor="middle">3</text><path d="M52 194 H335" stroke="var(--line)"/><text x="42" y="199" text-anchor="end">−1</text><path d="M52 115 H335" stroke="var(--silver)"/><text x="42" y="120" text-anchor="end">0</text><path d="M52 36 H335" stroke="var(--line)"/><text x="42" y="41" text-anchor="end">1</text>
+<path id="knots" fill="none" stroke="var(--orange)" stroke-dasharray="3 5" stroke-width="1.7"/>
+<path id="error" fill="none" stroke="var(--orange)" stroke-width="3"/>
+<path id="target" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="fit" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="52.0" cy="36" r="7.2" fill="var(--page)" stroke="var(--ink)" stroke-width="1.8"/><circle id="mark0" r="4.5" cx="52.0" cy="0" fill="var(--teal)"/><circle cx="146.33333333333331" cy="194" r="7.2" fill="var(--page)" stroke="var(--ink)" stroke-width="1.8"/><circle id="mark1" r="4.5" cx="146.33333333333331" cy="0" fill="var(--teal)"/><circle cx="240.66666666666666" cy="95.25" r="7.2" fill="var(--page)" stroke="var(--ink)" stroke-width="1.8"/><circle id="mark2" r="4.5" cx="240.66666666666666" cy="0" fill="var(--teal)"/><circle cx="335.0" cy="115" r="7.2" fill="var(--page)" stroke="var(--ink)" stroke-width="1.8"/><circle id="mark3" r="4.5" cx="335.0" cy="0" fill="var(--teal)"/>
+</svg>
+<figcaption>Hollow rings mark the target pattern. Solid dots show the best scaled fit. Orange segments show what it missed.</figcaption></figure>
+<figure><h3>Share of squared local signal</h3>
+<svg viewBox="0 0 360 248" role="img" aria-labelledby="descB"><desc id="descB">A single bend reaches at most 57.4 percent of the squared signal.</desc>
+<path d="M52 212.0 H335" stroke="var(--line)"/><text x="45" y="217.0" text-anchor="end">0%</text><path d="M52 163.5 H335" stroke="var(--line)"/><text x="45" y="168.5" text-anchor="end">25%</text><path d="M52 115.0 H335" stroke="var(--line)"/><text x="45" y="120.0" text-anchor="end">50%</text><path d="M52 66.5 H335" stroke="var(--line)"/><text x="45" y="71.5" text-anchor="end">75%</text><path d="M52 18.0 H335" stroke="var(--line)"/><text x="45" y="23.0" text-anchor="end">100%</text>
+<path id="ceiling" d="M52 100.651 H335" stroke="var(--orange)" stroke-dasharray="4 4" fill="none" stroke-width="1.5"/>
+<path id="sweep" fill="none" stroke="var(--link)" stroke-width="3.5" stroke-linecap="round"/>
+<path id="guide" stroke="var(--link)" stroke-dasharray="3 4" fill="none"/>
+<circle id="marker" cx="0" cy="0" r="5.6" fill="var(--link)" stroke="var(--page)" stroke-width="1.8"/>
+<g id="ticks"></g><circle id="open" cx="52" cy="100.651" r="4" stroke="var(--link)" stroke-width="2" fill="var(--page)"/>
+</svg>
+<figcaption id="caption">The dashed line marks the best one-knot fit. The blue point follows the slider.</figcaption></figure>
+</div>
+<div class="stat"><div>Captured<b id="captured">57.40%</b></div><div>Missed<b id="missed">42.60%</b></div><div id="coeffLabel">Fitted coefficients<b id="weights"></b></div></div>
+<p class="keyline" id="feedback" aria-live="polite" aria-atomic="true"></p>
+<details><summary>Read the plotted values</summary><p id="numbers" class="number"></p><p>At each setting we remove the constant and temperature components and choose the best overall scale by weighted least squares. The two-knot slider varies the ratio of the coefficients, with the best overall scale refitted at each step.</p></details>
+</div>
+<noscript>The demonstration requires JavaScript. A single knot at 1 captures 57.40% of the squared local signal. A knot at 2 captures zero. Together they can capture 100%. The derivation and empirical tables below are available without scripts.</noscript>
+<p>Try the knot at 2, then choose both knots. Why does adding a direction that captures zero by itself change the answer?</p>
+</section>
+<section id="why"><h2>2. Derive the two bends</h2>
+<p>A constant added to every score cancels in softmax. A straight slope applied across all scores changes sharpness, as a temperature adjustment would. We remove both effects to isolate changes of shape that leave entropy unchanged to first order.</p>
+<p>Let <i>t</i> run over the four scores. Call the operation of subtracting the best weighted straight line <i>Π</i>. Weight each squared error by the original probability <i>p</i>. A hinge is zero up to its knot, then rises with slope one. Its remaining shape is</p>
+<div class="eq">g<sub>c</sub>(t) = Π max(0, t − c).</div>
+<p>Connect the four target values. The first slope takes 1 down to −1, the next takes −1 up to ¼, and the last takes ¼ down to zero. Those slopes are <strong>−2, +5/4 and −1/4</strong>. Their successive changes tell us the coefficients of the two hinges.</p>
+<div class="eq">At 1, &nbsp; 5/4 − (−2) = +13/4.<br>At 2, &nbsp; −1/4 − 5/4 = −3/2.</div>
+<p>Start with the line 1 − 2t. Add the first hinge and subtract the second. At t = 3 the result is −5 + 13/2 − 3/2 = 0. At t = 2 it is −3 + 13/4 = ¼. The two earlier values still equal 1 and −1.</p>
+<p>The target already has zero weighted mean and zero weighted product with the score. In the numerators, 1 − 2 + 1 + 0 = 0 and 0 − 2 + 2 + 0 = 0. Projecting therefore removes the starting line and leaves the target unchanged.</p>
+<div class="eq"><strong>u = (13/4) g₁ − (3/2) g₂.</strong></div>
+<p class="note"><strong>The second bend cancels a mistake.</strong> The first bend points partly along the second. The second has zero weighted overlap with the target, so that part of the first bend is wasted. Subtract it and the rest lines up exactly.</p>
+<details><summary>How is the percentage calculated?</summary>
+<p>For a small score edit d, the attention changes at rate pᵢ(dᵢ − Eₚ[d]). This makes the benefit slope the weighted covariance of u and d. For centered vectors write ⟨u,d⟩ = Σᵢ pᵢ uᵢ dᵢ. The local Fisher length of the centered edit is √⟨d,d⟩. At equal length the squared fraction of the optimal slope is</p>
+<div class="eq">⟨u,d⟩² / (⟨u,u⟩ ⟨d,d⟩).</div>
+<p>We count a zero direction as zero. For all other directions the displayed fit is d multiplied by ⟨u,d⟩ / ⟨d,d⟩. Here ⟨u,u⟩ = 13/60. A finite step can still change entropy. These local fractions have no direct conversion to prediction accuracy.</p>
+</details>
+<details><summary>Why no single knot can pass 97/169</summary>
+<p>Let v be a projected unit hinge and b = (52, −28, −11, 6). Its two second differences are nonnegative because the hinge is convex and subtracting a line preserves both. Using the same probability weights,</p>
+<div class="eq">15⟨u,v⟩ = v₀ − 2v₁ + v₂ ≥ 0,<br>15(⟨b,v⟩ − 52⟨u,v⟩) = 48(v₁ − 2v₂ + v₃) ≥ 0.</div>
+<p>So 52⟨u,v⟩ ≤ ⟨b,v⟩ ≤ √(⟨b,b⟩⟨v,v⟩) by Cauchy–Schwarz. Substitute ⟨b,b⟩ = 5044/15 and ⟨u,u⟩ = 13/60. The squared fraction is at most 97/169. At knot 1, g₁ = b/97, so equality holds. Squaring permits either coefficient sign. Outside the range of scores the hinge is affine and disappears.</p>
+<p>Lean 4.23.0 verified this bound for every real knot, its attainment and the two-knot identity. The axiom audit found only standard axioms. The plotted sweep illustrates that proof. It uses one constructed score row, with a known target direction.</p>
+</details></section>
+<section id="heads"><h2>3. Can many queries share a curve?</h2>
+<p>Now replace the four invented benefits with derivatives from a small language model. We can ask how closely a spline, a line with several bends, could match what would help the correct token. We measured this on 64 previously used Web training windows, 4,096 target positions per start, across six trained decoders.</p>
+<p>In PC-17 we removed the constant and temperature directions from each query. We then fit the remaining direction using one, three or seven knots. We compared two ways to use the answers. An oracle could choose a different set of coefficients for every query. A shared fit had to use the same coefficients throughout a head.</p>
+<figure class="box"><h3>Fraction of remaining squared signal at update 256</h3>
+<p class="small">Rows give the number of knots. The shared-fit scale is magnified 1,000 times.</p><div class="mini"><div><b>Different curve per query</b><div class="small">Scale from 0 to 50%</div><div class="strip"><span>1</span><div class="back" aria-hidden="true"><span style="width:38.5973%"></span></div><b>19.299%</b></div><div class="strip"><span>3</span><div class="back" aria-hidden="true"><span style="width:70.3010%"></span></div><b>35.151%</b></div><div class="strip"><span>7</span><div class="back" aria-hidden="true"><span style="width:99.5028%"></span></div><b>49.751%</b></div></div><div><b>One curve per head</b><div class="small">Scale from 0 to 0.05%</div><div class="strip"><span>1</span><div class="back" aria-hidden="true"><span style="width:25.5179%"></span></div><b>0.01276%</b></div><div class="strip"><span>3</span><div class="back" aria-hidden="true"><span style="width:52.2640%"></span></div><b>0.02613%</b></div><div class="strip"><span>7</span><div class="back" aria-hidden="true"><span style="width:97.5502%"></span></div><b>0.04878%</b></div></div></div><figcaption>Both fits use the correct answers. Each percentage divides summed captured energy by summed remaining energy across the two layers and six starts.</figcaption></figure>
+<p>Seven knots captured almost half the local signal when each query could have its own curve. Sharing a curve left only about one part in two thousand. Opposite requests from different queries can cancel when a head must reuse the same coefficients.</p><div tabindex="0" role="region" class="overflow" aria-label="Seven knots over training · both layers"><table><caption>Seven knots over training · both layers</caption><thead><tr><th scope="col">Update</th><th scope="col">Per query</th><th scope="col">Shared</th><th scope="col">Random signs</th></tr></thead><tbody><tr><th scope="row">1</th><td>38.983%</td><td>0.18469%</td><td>0.01365%</td></tr><tr><th scope="row">64</th><td>48.708%</td><td>0.02594%</td><td>0.02889%</td></tr><tr><th scope="row">256</th><td>49.751%</td><td>0.04878%</td><td>0.03555%</td></tr></tbody></table></div><p>A random-sign control flips each query’s request independently. The table shows the expected shared capture under those flips. The denominator changes at each checkpoint, so the trend alone cannot tell us why the queries disagree.</p>
+<details><summary>Geometry, layer differences and numerical stability</summary>
+<p>We took a separate snapshot with one layer’s trained bend disabled at a time. Each knot was located relative to the query’s attention-weighted mean score, in units of its weighted standard deviation. The seven offsets were 0, −1, +1, −2, −½, +½ and +2. Additional directions give an oracle more room even by chance. A random subspace with matching rank would capture 23.183% on average, compared with the observed 49.751%.</p><div tabindex="0" role="region" class="overflow" aria-label="Shared fit at update 256 · seven knots"><table><caption>Shared fit at update 256 · seven knots</caption><thead><tr><th scope="col">Layer</th><th scope="col">Captured</th><th scope="col">Random signs</th><th scope="col">Starts above signs</th></tr></thead><tbody><tr><th scope="row">First</th><td>0.02885%</td><td>0.02679%</td><td>3/6</td></tr><tr><th scope="row">Second</th><td>0.14005%</td><td>0.07567%</td><td>6/6</td></tr></tbody></table></div><p>The first layer missed the registered minimum of 0.1% shared capture and the requirement to beat random signs in at least five starts. The second layer passed all four checks. The joint rule required both layers. A separate direct matrix decomposition reproduced the decisions. Removing more nearly redundant directions changed the oracle estimate to 49.635% and left those decisions intact.</p>
+<p>These percentages describe local directions. They give no measured next-token gain from a seven-knot controller. No such controller was evaluated on new publishers.</p></details></section>
+<section id="prefix"><h2>4. How much can the prefix tell us?</h2>
+<p>To make an edit before the answer is known, a controller must estimate the coefficient from the text so far. PC-15 tested this with <strong>one projected bend</strong>. It used 512 Web windows in eight host folds, with 32,768 targets per start. The controller learned on seven folds and predicted the eighth. The underlying decoder had already seen those hosts.</p>
+<p>We first scored how well the chosen coefficient followed the local signal. This percentage has a different denominator from the spline experiment. It compares a predicted coefficient with the best answer-informed coefficient <em>for the single bend already chosen</em>.</p><div tabindex="0" role="region" class="overflow" aria-label="Local score as a share of the one-bend optimum"><table><caption>Local score as a share of the one-bend optimum</caption><thead><tr><th scope="col">Available information</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Constant per head</th><td>0.0263%</td></tr><tr><th scope="row">Score and prefix summaries</th><td>0.0648%</td></tr><tr><th scope="row">Add query vectors</th><td>0.1064%</td></tr><tr><th scope="row">Add value information</th><td>0.2669%</td></tr><tr><th scope="row">Full features, labels shuffled</th><td>−0.0027%</td></tr></tbody></table></div><details><summary>What does the local score measure?</summary><p>Call the derivative of the correct log score G, the weighted squared size of the direction S and the proposed coefficient a. The score 2Ga − Sa² rewards movement in the useful direction and penalizes excessive size. For positive S, completing the square gives G²/S − S(a − G/S)². The oracle can use the answer to choose G/S. We divide the sum of proposed scores by the sum of those oracle optima. Unsupported directions contribute zero.</p></details>
+<p>Then we applied the edit in both layers and measured the full next-token loss. Positive numbers below mean the full controller reduced loss. One millinat is one thousandth of a nat.</p><div tabindex="0" role="region" class="overflow" aria-label="Web probe · loss saved per target in millinats"><table><caption>Web probe · loss saved per target in millinats</caption><thead><tr><th scope="col">Compared with</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Starts won</th></tr></thead><tbody><tr><th scope="row">Bend off</th><td>+0.02491</td><td>[+0.02088, +0.02913]</td><td>6/6</td></tr><tr><th scope="row">Fixed coefficient</th><td>+0.02189</td><td>[+0.01820, +0.02568]</td><td>6/6</td></tr><tr><th scope="row">Score summaries</th><td>+0.01827</td><td>[+0.01506, +0.02160]</td><td>6/6</td></tr><tr><th scope="row">Shuffled labels</th><td>+0.02181</td><td>[+0.01808, +0.02573]</td><td>6/6</td></tr><tr><th scope="row">Original trained bend</th><td>+0.01111</td><td>[−0.00397, +0.02599]</td><td>4/6</td></tr></tbody></table></div><p>The controller beat the shuffled version on all six starts. Against the decoder’s original trained bend the interval crossed zero. The full comparison failed.</p>
+<p class="small">The intervals use 20,000 paired host resamples with Bonferroni adjustment over 15 contrasts, conditional on six starts and the overlapping fitted probes.</p></section>
+<section id="transfer"><h2>5. Does the improvement travel?</h2>
+<p>PC-16 fit two controllers using the same 59 prefix features and 360 coefficients each. One changed the projected bend. The other changed sharpness through temperature. They were fitted on the 512 Web windows. We froze them and tested them on two new publishers, without adjusting to either blog.</p>
+<p>Godot Engine contributed 32,000 targets across 138 publication days. OpenTelemetry contributed 26,624 targets across 108 days. We compared the adaptive bend with each control on the same 58,624 targets across six starts.</p><div tabindex="0" role="region" class="overflow" aria-label="Godot Engine · adaptive bend savings in millinats per token"><table><caption>Godot Engine · adaptive bend savings in millinats per token</caption><thead><tr><th scope="col">Compared with</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Starts won</th></tr></thead><tbody><tr><th scope="row">Plain dot</th><td>−0.0038</td><td>[−0.0295, +0.0221]</td><td>3/6</td></tr><tr><th scope="row">Original trained bend</th><td>+0.0411</td><td>[+0.0273, +0.0549]</td><td>4/6</td></tr><tr><th scope="row">Adaptive temperature</th><td>−0.0680</td><td>[−0.0880, −0.0470]</td><td>1/6</td></tr><tr><th scope="row">Shuffled training signal</th><td>+0.0204</td><td>[+0.0176, +0.0232]</td><td>6/6</td></tr></tbody></table></div><div tabindex="0" role="region" class="overflow" aria-label="OpenTelemetry · adaptive bend savings in millinats per token"><table><caption>OpenTelemetry · adaptive bend savings in millinats per token</caption><thead><tr><th scope="col">Compared with</th><th scope="col">Saved</th><th scope="col">Adjusted 95% interval</th><th scope="col">Starts won</th></tr></thead><tbody><tr><th scope="row">Plain dot</th><td>+0.0010</td><td>[−0.0269, +0.0289]</td><td>4/6</td></tr><tr><th scope="row">Original trained bend</th><td>+0.0325</td><td>[+0.0163, +0.0486]</td><td>3/6</td></tr><tr><th scope="row">Adaptive temperature</th><td>−0.0860</td><td>[−0.1121, −0.0575]</td><td>1/6</td></tr><tr><th scope="row">Shuffled training signal</th><td>+0.0266</td><td>[+0.0230, +0.0303]</td><td>6/6</td></tr></tbody></table></div><p class="note"><strong>The adaptive bend beat its shuffled control in all six starts on both blogs.</strong> Adaptive temperature had lower mean loss on both. The comparisons with plain dot changed sign between publishers and both intervals included zero.</p>
+<p>The largest saving was 0.0411 millinats per token, about 4.1% of the required gain against the original bend. No comparison met the full rule for benefit or harm. The evidence supports keeping plain dot as the baseline for this setting.</p>
+<details><summary>Absolute prediction scores and decision rules</summary><div tabindex="0" role="region" class="overflow" aria-label="Godot Engine · final checkpoint"><table><caption>Godot Engine · final checkpoint</caption><thead><tr><th scope="col">Model</th><th scope="col">Log loss</th><th scope="col">Perplexity</th><th scope="col">Top one</th></tr></thead><tbody><tr><th scope="row">Plain dot</th><td>4.131674</td><td>62.2821</td><td>37.0344%</td></tr><tr><th scope="row">Original trained bend</th><td>4.131719</td><td>62.2849</td><td>37.0333%</td></tr><tr><th scope="row">Adaptive bend</th><td>4.131678</td><td>62.2823</td><td>37.0349%</td></tr><tr><th scope="row">Adaptive temperature</th><td>4.131610</td><td>62.2781</td><td>37.0354%</td></tr></tbody></table></div><div tabindex="0" role="region" class="overflow" aria-label="OpenTelemetry · final checkpoint"><table><caption>OpenTelemetry · final checkpoint</caption><thead><tr><th scope="col">Model</th><th scope="col">Log loss</th><th scope="col">Perplexity</th><th scope="col">Top one</th></tr></thead><tbody><tr><th scope="row">Plain dot</th><td>4.303130</td><td>73.9308</td><td>33.8379%</td></tr><tr><th scope="row">Original trained bend</th><td>4.303161</td><td>73.9331</td><td>33.8341%</td></tr><tr><th scope="row">Adaptive bend</th><td>4.303128</td><td>73.9307</td><td>33.8348%</td></tr><tr><th scope="row">Adaptive temperature</th><td>4.303042</td><td>73.9244</td><td>33.8335%</td></tr></tbody></table></div><p>Lower loss and perplexity are better. Top one counts exact next-token choices. Perplexity is the exponential of mean log loss. The plain dot decoder was trained separately. The adaptive controls used the same frozen bend decoder and changed attention by different amounts. Temperature moved about twice as much probability. We did not test temperature against plain dot under a separate decision rule.</p>
+<p>The adaptive bend needed to save five millinats against dot and one against each other reference, with a positive adjusted lower bound, at least five agreeing starts and positive savings after removing any one date. The harm rule reversed the signs. Intervals use 50,000 paired publication-day resamples per publisher, weighted by target count, with 95% family coverage targeted across eight contrasts using Bonferroni adjustment. They condition on the six fits and two publishers.</p></details>
+<h3>What can we conclude?</h3>
+<p>The four-key proof explains why a second bend can matter. The trained heads expose a different limitation. Even when a flexible curve can closely follow an individual request, sharing the same coefficients across queries can erase most of that advantage. The prefix contained a small predictable signal for one bend. That signal did not produce a demonstrated improvement over plain dot on new technical prose.</p>
+<p class="small">This study covers a small two-layer decoder and publisher transfer within one genre. Article dates can precede training. Broader language modeling, end-to-end training with a controller and other spline families remain outside these results.</p></section>
+<footer><a href="attention-dose.html">Previous lab · The four-key example</a> · <a href="attention-shape.html">Score shapes and entropy</a> · <a href="index.html">Course home</a></footer>
+</main></div>
+<script>'use strict';
+const at=id=>document.getElementById(id);
+const keys=[0,1,2,3], p=[1/15,2/15,4/15,8/15],u=[1,-1,.25,0];
+const mean=v=>v.reduce((a,x,i)=>a+p[i]*x,0);
+const dot=(v,w)=>mean(v.map((x,i)=>x*w[i]));
+const average=mean(keys),x=keys.map(t=>t-average);
+function projected(c) {
+ const r=t=>Math.max(0,t-c),raw=keys.map(r),m=mean(raw),b=dot(x,raw)/dot(x,x);
+ return t=>r(t)-m-b*(t-average);
+}
+function solve(two,a){
+ const left=projected(two?1:a),right=projected(2);
+ const ratio=two?-6*a/13:0;
+ const d=t=>left(t)+ratio*right(t),v=keys.map(d);
+ const norm=dot(v,v),cross=dot(u,v);
+ let w=norm<1e-20||Math.abs(cross)<1e-14?0:cross/norm;
+ const fitted=t=>w*d(t);
+ const fraction=Math.min(1,Math.max(0,w*cross/dot(u,u)));
+ return {w,other:w*ratio,fraction,fitted,samples:keys.map(fitted)};
+}
+function point(v){return v.map(n=>n.toFixed(3)).join(',')}
+function line(v){return 'M'+v.map(point).join(' L')}
+const xx=t=>52+t*283/3,yy=x=>115-79*x;
+const num=v=>Math.abs(v)<5e-5?'0.000':(v<0?'−':'+')+Math.abs(v).toFixed(3);
+const pos=v=>v.toFixed(3);
+const pct=v=>(v*100).toFixed(2)+'%';
+const set=(id,name,v)=>at(id).setAttribute(name,v);
+const txt=(id,v)=>at(id).textContent=v;
+const curves=[false,true].map(two=>{
+ const data=[];
+ // At c=0 the projected vector vanishes. Its right limit is a different point.
+ if(!two)data.push([52,212-194*97/169]);
+ for(let i=two?0:1;i<=300;i++){
+   const y=solve(two,two?i/300:i/100).fraction;
+   data.push([52+283*i/300,212-194*y]);
+ }
+ return line(data);
+});
+function render(){
+ const two=at('mode').value==='two',c=Number(at('knot').value)/300,m=Number(at('mix').value)/100;
+ const a=two?m:c,res=solve(two,a);
+ at('single').hidden=two;at('double').hidden=!two;
+ txt('where',Math.abs(c-average)<1e-10?'34/15 ≈ 2.267':pos(c));txt('share',Math.round(m*100)+'%');
+ set('knot','aria-valuetext',pos(c)+' score units');set('mix','aria-valuetext',Math.round(m*100)+' percent');
+ const bends=two?[1,2]:[c];
+ const ticks=[...new Set([...keys,...bends])].sort((x,y)=>x-y);
+ set('fit','d',line(ticks.map(t=>[xx(t),yy(res.fitted(t))])));
+ set('error','d',keys.map(i=>'M'+point([xx(i),yy(u[i])])+' V'+yy(res.samples[i])).join(' '));
+ set('knots','d',bends.map(t=>'M'+xx(t)+' 18 V212').join(' '));
+ keys.forEach(i=>set('mark'+i,'cy',yy(res.samples[i])));
+ set('sweep','d',curves[Number(two)]);
+ const position=52+283*(two?m:c/3),height=212-194*res.fraction;
+ set('guide','d','M'+position+' 212 V'+height);
+ set('marker','cx',position);set('marker','cy',height);
+ set('open','visibility',two?'hidden':'visible');
+ at('ticks').innerHTML=(two?['0%','50%','100%']:['0','1','2','3']).map((t,i,arr)=>'<text y="235" x="'+(52+i*283/(arr.length-1))+'" text-anchor="middle">'+t+'</text>').join('');
+ txt('caption',two?'Horizontal axis shows how much of the second correction is used. The dashed line is the one-knot limit.':'Horizontal axis shows knot position. At exactly zero the hinge is a line. The open circle shows the limit from above.');
+ txt('captured',pct(res.fraction));txt('missed',pct(1-res.fraction));txt('weights',num(res.w)+(two?' and '+num(res.other):''));
+ const words=res.samples.map(num).join(', ');
+ txt('numbers','Fitted values at A, B, C and D are '+words+'.');
+ txt('descA','The four target benefits are 1, −1, 0.25 and 0. The fitted values are '+words+'.');
+ txt('descB','The current fit captures '+pct(res.fraction)+'. The one-knot ceiling is 57.40%.');
+ let note;
+ if(two)note=m===1?'The second bend removes the entire unwanted component. The solid line now passes through all four targets.':m===0?'This is the best one-knot fit. Add some of the second bend to cancel the unwanted component.':'The first bend is being rescaled while the second cancels its error.';
+ else if(c===0||c===3)note='At this endpoint the hinge is affine on all four scores. Removing a line leaves no direction to fit.';
+ else if(c>=2)note='Only the last key lies above the knot. Its target benefit is zero. The best coefficient is therefore zero.';
+ else if(c<=1)note='Every knot above 0 and up to 1 gives the same direction after rescaling. Near zero, the coefficient must grow to compensate.';
+ else note='As the knot approaches 2, the direction loses its overlap with the target.';
+ txt('feedback',pct(res.fraction)+' captured. '+note);
+}
+function single(i){at('mode').value='one';at('knot').value=String(i);render()}
+function pair(i){at('mode').value='two';at('mix').value=String(i);render()}
+at('knot').oninput=at('mix').oninput=render;
+at('mode').onchange=render;
+at('reset').onclick=()=>{at('mix').value='100';single(300)};
+at('best').onclick=()=>single(300);at('mean').onclick=()=>single(680);at('blind').onclick=()=>single(600);
+at('pair').onclick=()=>{pair(100);at('mix').focus()};
+at('off').onclick=()=>pair(0);at('on').onclick=()=>pair(100);
+at('theme').onchange=()=>{const v=at('theme').value;if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme};
+set('target','d',line(keys.map(i=>[xx(i),yy(u[i])])));
+render();at('lab').hidden=false;at('themebox').hidden=false;
+</script>
+</body></html>

@@ -1,5 +1,7 @@
 # Can a bend in attention help prediction?
 
+[Follow-up · What can two bends do together?](splines.md) · [Interactive lesson](https://www.raulv.dev/KAM/attention-splines.html)
+
 A head can preserve its most likely key while changing how much each key contributes. We tested whether that extra freedom helps a small decoder predict technical writing. **Plain dot attention kept the lowest average loss on both new publishers.** A shape change that barely alters entropy is mathematically possible. Learning when to apply it remains a separate question.
 
 [Move the probabilities](https://www.raulv.dev/KAM/attention-shape.html) · [Find the four-key counterexample](https://www.raulv.dev/KAM/attention-dose.html) · [Swap the parts](https://www.raulv.dev/KAM/attention-partners.html)
