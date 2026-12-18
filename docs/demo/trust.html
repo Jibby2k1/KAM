@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose how much to trust a second forecast. Explore two outcomes, derive the Brier score and see why a noisy clue can favor a partial correction.">
+<title>When should a model change its mind? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.97fr);gap:1.25rem;align-items:center}.box figure{margin:0 auto;width:100%;max-width:25rem}.lab section{margin:0}.box h3{font-size:1.05rem;margin:0 0 .5rem}.box,.check{font-variant-numeric:tabular-nums}.box figcaption{margin-top:.4rem}.axis{stroke:var(--silver);fill:none}.grid{stroke:var(--line);fill:none}.map{fill:var(--page)}.plot{fill:none;stroke:var(--link);stroke-width:3;stroke-linecap:round}.spot{fill:var(--ink);stroke:var(--page);stroke-width:2.5}.anchor{fill:var(--page);stroke:var(--teal);stroke-width:2.5}.guide{stroke:var(--ink);stroke-dasharray:4 5;opacity:.72}.good{fill:var(--teal)}.poor{fill:var(--orange)}.limit{stroke:var(--ink);stroke-width:1.25;fill:none}.hint{font-size:.92rem;color:var(--muted)}
+.act{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 .3rem}.act button{font-size:.92rem;min-height:2.5rem}.toggle{display:flex;align-items:center;gap:.55rem}.toggle input{width:1.15rem;height:1.15rem;accent-color:var(--link);margin:0}.drag{margin:.8rem 0}.drag label{display:flex;justify-content:space-between;gap:.35rem;font-weight:600}.drag output{white-space:nowrap}input[type=range]{display:block;width:100%;height:2rem;margin:.1rem 0;accent-color:var(--link);cursor:pointer}input[disabled]{cursor:default}.meter{display:flex;gap:.45rem;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line);padding-top:.65rem;margin:.5rem 0 .2rem;justify-content:space-between}.meter b{font-size:1.38rem;font-weight:650;letter-spacing:-.015em}.lab .hint{margin:.25rem 0}.box .readout{margin:.5rem 0;border-top:1px solid var(--line);padding-top:.7rem}
+.formula{font:1.15rem/1.6 Georgia,serif;overflow-wrap:anywhere}.formula p{margin:.25rem 0}.eq{margin:.9rem 0;overflow-wrap:normal}.score{font-weight:650}.calc thead th{white-space:normal}.calc tbody th{white-space:normal}.calc{margin:1rem 0}.calc td,.calc th{vertical-align:middle}.calc tr:last-child td,.calc tr:last-child th{border-bottom:0}.box .focus{background:var(--page)}.muted{fill:var(--muted)}.chart-label{font-size:14px}.readout{min-height:3.5rem}
+@media(max-width:740px){.lab{grid-template-columns:1fr;gap:.9rem}.lab figure{max-width:22rem}.lab .actions{order:-1}.box figure{max-width:23rem}.readout{min-height:0}.box{padding:.8rem}.eq{padding:.55rem .7rem}.act button{padding:.35rem .48rem}.calc th,.calc td{padding:.35rem .25rem}.theme{float:none;margin-top:.6rem}aside nav{margin:.55rem 0}}
+@media(max-width:410px){.box{padding:.7rem .6rem}.eq,.formula{font-size:1rem}.calc td,.calc th{font-size:.81rem}.drag label{font-size:.95rem}details{padding:.75rem}.box .hint{font-size:.88rem}.meter b{font-size:1.2rem}.box .act button{font-size:.87rem}}
+@media print{.act,.toggle,.drag,.theme{display:none}.lab{display:block}.box{break-inside:avoid}.box figure{max-width:18rem}.box svg{print-color-adjust:exact}}
+</style>
+</head>
+<body><a href="#main" class="skip">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation"><a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p><strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page"><a href="#choice">1. Choose a weight</a><a href="#derive">2. See what cancels</a><a href="#noise">3. Try a noisy clue</a><a href="#signals">4. Read the signals</a></nav>
+<a href="bytes.html">Previous lab · Next-byte prediction</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></aside>
+<main id="main" tabindex="-1">
+<header><p class="kicker">Learning dynamics · Combining predictions</p>
+<h1>When should a model change its mind?</h1>
+<p class="lead">A model is split evenly between two possible next bytes. A second model favors <code>x</code> three to one. Should we follow it?</p>
+<p>Imagine this happens twice. Both models make exactly the same forecasts as before. The first time <code>x</code> comes next. The second time it’s <code>y</code>. There’s a reason to listen on one occasion and a reason to hold back on the other. Can we tell which is which in time?</p></header>
+<section id="choice"><h2>1. Choose how much to trust the proposal</h2>
+<p>Start with the baseline, which gives <code>x</code> a 50% chance. The proposal gives it 75%. A <strong>gate</strong> chooses how far to move from the baseline toward the proposal. A weight of zero keeps the baseline. At 100% we take the proposal in full.</p>
+<p>For each possible byte, square the distance between its predicted probability and the outcome, which is 1 for the observed byte and 0 for the other. Add both squares. This is the full <strong>Brier score</strong>. A smaller score is better. The baseline costs 0.5 per case.</p>
+<p class="note" id="offline">The figures show the starting example. Enable JavaScript to change the weights and the reliability of the clue.</p>
+<div class="box">
+<div class="lab">
+<figure>
+<svg viewBox="0 0 346 334" role="img" aria-labelledby="maptitle mapdesc">
+<title id="maptitle">Savings for every pair of trust weights</title>
+<desc id="mapdesc">The current weights are both 50%. This costs 0.0625 extra over two cases. Moving right helps the first case. Moving up hurts the second.</desc>
+<defs><clipPath id="mask"><rect x="57" y="18" width="252" height="252"/></clipPath></defs>
+<g transform="translate(10 0)"><g clip-path="url(#mask)">
+<rect x="57" y="18" width="252" height="252" class="map"/>
+<rect x="57" y="18" width="252" height="252" class="poor" fill-opacity=".36"/>
+<!-- The savings contours are circles centered on the unconstrained optimum (2, -2). -->
+<g transform="translate(561 774) scale(252)">
+<circle r="3.464101615" class="map"/><circle r="3.464101615" class="poor" opacity=".27"/>
+<circle r="3.316624790" class="map"/><circle r="3.316624790" class="poor" opacity=".19"/>
+<circle r="3.162277660" class="map"/><circle r="3.162277660" class="poor" opacity=".125"/>
+<circle r="3" class="map"/><circle r="3" class="poor" opacity=".06"/>
+<circle r="2.828427125" class="map"/><circle r="2.828427125" class="good" opacity=".08"/>
+<circle r="2.645751311" class="map"/><circle r="2.645751311" class="good" opacity=".19"/>
+<circle r="2.449489743" class="map"/><circle r="2.449489743" class="good" opacity=".31"/>
+<circle r="2.828427125" class="limit" style="stroke-width:.005"/>
+</g>
+<path d="M57 270L309 18" class="plot" stroke-dasharray="7 6"/>
+<path id="cross" class="guide" d="M57 144H183V270"/>
+</g>
+<rect x="57" y="18" width="252" height="252" class="axis"/>
+<g text-anchor="end" class="muted"><text x="50" y="23">100%</text><text x="50" y="149">50%</text><text x="50" y="274">0</text></g>
+<g text-anchor="middle"><text x="57" y="290">0</text><text x="183" y="290">50%</text><text x="309" y="290">100%</text><text x="183" y="317">Weight in case 1 →</text></g>
+<text transform="translate(4 144) rotate(-90)" text-anchor="middle">Weight in case 2 →</text>
+<text x="76" y="48" style="fill:var(--orange);font-weight:650">Costs more</text>
+<text x="296" y="249" text-anchor="end" style="fill:var(--teal);font-weight:650">Saves</text>
+<circle cx="309" cy="270" r="5.5" class="anchor"/>
+<circle id="spot" cx="183" cy="144" r="6.5" class="spot"/></g>
+</svg>
+<figcaption>The dashed diagonal uses one weight twice. The curved boundary breaks even with the baseline. The open circle marks the best choice in hindsight.</figcaption>
+</figure>
+<div class="actions">
+<div id="controls" hidden>
+<label class="toggle"><input type="checkbox" id="same" checked>Use one weight for both cases</label>
+<div class="drag"><label for="first">Case 1 · <span>Observed <code>x</code></span> <output id="w1" for="first">50%</output></label><input type="range" min="0" max="100" step="1" value="50" id="first"></div>
+<div class="drag"><label for="second">Case 2 · <span>Observed <code>y</code></span> <output id="w2" for="second">50%</output></label><input type="range" min="0" max="100" step="1" value="50" id="second" disabled></div>
+<div class="act"><button type="button" id="best">Best constant</button><button type="button" id="oracle">Hindsight</button><button type="button" id="wrong">Reverse</button><button type="button" id="reset">Reset</button></div>
+</div>
+<table class="calc"><caption>Two forecasts after mixing</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">P(x)</th><th scope="col">P(y)</th><th scope="col">Score</th></tr></thead>
+<tbody><tr><th scope="row">1 · x</th><td id="p1">62.5%</td><td id="q1">37.5%</td><td id="s1">0.2813</td></tr>
+<tr><th scope="row">2 · y</th><td id="p2">62.5%</td><td id="q2">37.5%</td><td id="s2">0.7813</td></tr></tbody></table>
+<div class="meter"><strong>Two-case saving</strong><b id="total" class="orange">−0.0625</b></div>
+<p class="hint">Positive saves. Negative costs more. Totals use unrounded scores.</p>
+</div></div>
+<p class="readout" id="story" aria-live="polite" aria-atomic="true">At equal weights, the second mistake costs more than the first improvement saves. Setting both weights to zero is the best shared choice.</p>
+</div>
+<p>Try <strong>Hindsight</strong>. We improve one case and leave the other alone. The catch is that the gate has to choose before the next byte arrives. How much is a clue worth if it sometimes points the wrong way?</p></section>
+<section id="derive"><h2>2. See what cancels</h2>
+<p>With weight <i>w</i> between 0 and 1, the probability of <code>x</code> is ½ + ¼<i>w</i>. In the first case <code>x</code> occurs. The forecast falls short by ½ − ¼<i>w</i> on <code>x</code> and overshoots by that same amount on <code>y</code>. Both errors count.</p>
+<div class="eq">Case 1 loss = 2(½ − ¼<i>w</i>)²<br>= ½ − ½<i>w</i> + ⅛<i>w</i>².</div>
+<p>In the second case <code>y</code> occurs. Giving more weight to <code>x</code> now pushes both probabilities the wrong way.</p>
+<div class="eq">Case 2 loss = 2(½ + ¼<i>w</i>)²<br>= ½ + ½<i>w</i> + ⅛<i>w</i>².</div>
+<p>Use the same weight twice and the two linear terms cancel. Both squared terms remain. The total loss becomes 1 + ¼<i>w</i>², so the best shared weight is zero. Use the proposal only for case 1 and the losses become ⅛ and ½. Together they cost ⅝. <strong>That saves ⅜ over the two cases.</strong></p>
+<details><summary>Why this works for any number of possible bytes</summary>
+<p>Write <i>P</i> and <i>Q</i> for the two probability vectors. The outcome vector <i>Y</i> places a 1 at the byte that happened and zeros elsewhere. Draw an arrow <i>D</i> = <i>Q</i> − <i>P</i> for the proposed move and an arrow <i>E</i> = <i>Y</i> − <i>P</i> for the correction the baseline needed.</p>
+<p>The score after moving is the squared length of the remaining error, ‖<i>E</i> − <i>wD</i>‖². Subtract it from the original squared length to find the saving.</p>
+<div class="eq">‖<i>E</i>‖² − ‖<i>E</i> − <i>wD</i>‖²<br>= 2<i>w</i> ⟨<i>E</i>, <i>D</i>⟩ − <i>w</i>² ‖<i>D</i>‖².</div>
+<p>The dot product measures how well the move points toward the outcome. In our two cases it is +¼ and −¼. Each move has squared length ⅛.</p>
+<p>Suppose a visible clue groups cases together. Within a group, let <i>A</i> be the sum of dot products and <i>B</i> the sum of squared lengths. The group saves 2<i>wA</i> − <i>w</i>²<i>B</i>. When <i>B</i> is positive, completing the square gives</p>
+<div class="eq"><i>A</i>² / <i>B</i> − <i>B</i> (<i>w</i> − <i>A</i> / <i>B</i>)².</div>
+<p>The best weight in hindsight is <i>A</i> / <i>B</i> clipped to the interval [0, 1]. When <i>B</i> is zero, the forecasts agree everywhere in the group. Every weight ties.</p>
+<p>Let <i>t</i> be that clipped optimum. Compared with a fixed weight <i>a</i>, the group saves at least <i>B</i>(<i>t</i> − <i>a</i>)² by switching to <i>t</i>. Clipping can make the gain larger because the unconstrained best weight lies even farther from <i>a</i>. Add these bounds over groups to measure how much the shared weight leaves behind.</p>
+<p>The <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/trust">formal derivation and proofs</a> also bound what can be lost when we estimate these quantities. The outcome is needed to compute <i>A</i> exactly. A deployed gate must estimate it using earlier examples.</p></details>
+</section>
+<section id="noise"><h2>3. Try a noisy clue</h2>
+<p>Imagine a clue in the visible text that tells the gate which of the two cases should get the proposal. Across repeated pairs, assume the clue picks the right case with probability <i>r</i>. Give its chosen case weight <i>w</i> and leave the other case alone.</p>
+<p>If we always take the full step, a correct choice saves ⅜. A wrong one costs ⅝. To break even the clue must be right <strong>62.5% of the time</strong>.</p>
+<div class="eq">Expected saving at full weight<br>= ⅜<i>r</i> − ⅝(1 − <i>r</i>) = <i>r</i> − ⅝.</div>
+<div class="box">
+<div class="lab">
+<figure>
+<svg viewBox="0 0 338 278" role="img" aria-labelledby="curvetitle curvedesc">
+<title id="curvetitle">Expected savings as the clue improves</title>
+<desc id="curvedesc">At 60% reliability, taking the full step costs 0.025 extra. Reducing the weight to 40% saves 0.020. The two rules coincide from 75% reliability.</desc>
+<rect x="58" y="16" width="250" height="200" class="map"/>
+<path class="grid" d="M58 16H308M58 66H308M58 116H308M58 216H308M120.5 16V216M183 16V216M245.5 16V216M308 16V216"/>
+<path class="axis" d="M58 16V216M58 166H308"/>
+<path d="M58 216L183 116Q120.5 166 58 166Z" class="good" opacity=".14"/>
+<path d="M58 166Q120.5 166 183 116L308 16" fill="none" stroke="var(--teal)" stroke-width="4.5"/>
+<path d="M58 216L308 16" class="plot" stroke-dasharray="7 5" style="stroke-width:2.5"/>
+<g text-anchor="end" class="chart-label"><text x="50" y="21">0.375</text><text x="50" y="71">0.250</text><text x="50" y="121">0.125</text><text x="50" y="171">0</text><text x="50" y="221">−0.125</text></g>
+<g text-anchor="middle" class="chart-label"><text x="58" y="243">50%</text><text x="120.5" y="243">62.5%</text><text x="183" y="243">75%</text><text x="308" y="243">100%</text><text x="183" y="266">Chance the clue is right →</text></g>
+<text x="69" y="39" class="chart-label" style="fill:var(--teal);font-weight:650">Best weight</text>
+<text x="297" y="197" text-anchor="end" class="chart-label" style="fill:var(--link);font-weight:650">Full step</text>
+<path id="marker" class="guide" d="M108 16V216"/>
+<circle id="optPoint" class="anchor" cx="108" cy="158" r="5.5"/>
+<circle id="fullPoint" fill="var(--link)" cx="108" cy="176" r="3"/>
+</svg>
+<figcaption>Height is the expected Brier saving per pair. The solid curve uses the best weight for the stated reliability. The dashed line always takes a full step.</figcaption>
+</figure>
+<div class="actions">
+<div class="drag" id="cueControls" hidden>
+<label for="cue">Chance the clue is right <output for="cue" id="reliability">60%</output></label>
+<input type="range" id="cue" min="50" max="100" step="0.5" value="60">
+<div class="act"><button type="button" id="chance">50%</button><button type="button" id="even">62.5%</button><button type="button" id="certain">75%</button><button type="button" id="restore">Reset</button></div>
+</div>
+<div class="meter">Best weight <b id="opt">40%</b></div>
+<div class="meter">Saving at full weight <b id="full" class="orange">−0.0250</b></div>
+<div class="meter">Saving at best weight <b id="gain" class="teal">+0.0200</b></div>
+</div></div>
+<p class="readout" id="advice" aria-live="polite" aria-atomic="true">At 60%, the clue is useful. A full step loses ground. A 40% step moves the probability of x from 50% to 60% in the selected case.</p>
+</div>
+<details><summary>Derive the best weight for this clue</summary>
+<p>A correct choice saves ½<i>w</i> − ⅛<i>w</i>². A wrong choice saves −½<i>w</i> − ⅛<i>w</i>². Average them using the probabilities <i>r</i> and 1 − <i>r</i>.</p>
+<div class="eq">Expected saving = (<i>r</i> − ½)<i>w</i> − ⅛<i>w</i>²<br>= 2(<i>r</i> − ½)² − ⅛(<i>w</i> − (4<i>r</i> − 2))².</div>
+<p>Set the squared term to zero when possible. Otherwise use the nearest allowed endpoint. That gives <i>w</i> = 4<i>r</i> − 2 clipped to [0, 1]. A full step is optimal from 75% onward. At chance the best weight is zero.</p>
+<p>This extension assumes we know how reliable the clue is and that exactly one case per pair gets the proposal. It is a calculation about the toy forecast. Real next-byte predictions arrive one at a time.</p></details>
+</section>
+<section id="signals"><h2>4. What can the gate see?</h2>
+<p><strong>Entropy</strong> measures how spread out a prediction is. Under the baseline, both bytes are equally likely and the entropy is one bit. The proposal puts 75% on <code>x</code>, so its entropy is about 0.811 bits. Swap the probabilities of <code>x</code> and <code>y</code> and the entropy stays the same.</p>
+<p><strong>Agreement</strong> asks whether two models put weight on the same possibilities. Two forecasts can both have entropy 0.811 bits and either agree exactly or favor opposite bytes. Comparing the full distributions preserves that distinction.</p>
+<p>In our first two cases, <em>both forecasts are identical from case to case</em>. Even a gate that sees every probability has no way to separate the two from these inputs alone. A useful clue would have to come from somewhere else, such as a pattern in the preceding text.</p>
+<p class="note"><strong>What would count as evidence?</strong> Learn the gate on separate text, fix it, then compare its predictions with a fixed mixture on unseen passages. The next-byte experiment measures −log₂ of the probability assigned to the observed byte, averaged over sampled positions. That gives bits per sampled byte. The squared-score savings above use different units and do not establish a gain in bits.</p></section>
+<footer><a href="bytes.html">Previous lab · Next-byte prediction</a> · <a href="index.html">Course index</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/trust">Derivation and proofs</a></footer>
+</main></div>
+<script>
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const write = (id,value) => { get(id).textContent=value; };
+  const pct = x => +(100*x).toFixed(2)+'%';
+  function saving(id,x){
+    const rounded=Math.round(x*1e4)/1e4;
+    const label=(rounded>0?'+':rounded<0?'−':'')+Math.abs(rounded).toFixed(4);
+    write(id,label);
+    get(id).className=rounded>0?'teal':rounded<0?'orange':'';
+    return label;
+  }
+  function point(id,x,y){
+    get(id).setAttribute('cx',x);
+    get(id).setAttribute('cy',y);
+  }
+  function mix(){
+    const a=get('first').valueAsNumber/100;
+    const shared=get('same').checked;
+    get('second').disabled=shared;
+    if(shared)get('second').value=get('first').value;
+    const b=get('second').valueAsNumber/100;
+    const scores=[a,b].map((w,i)=>{
+      const p=.5+.25*w;
+      const score=2*Math.pow(i===0?1-p:p,2);
+      write('w'+(i+1),pct(w));
+      write('p'+(i+1),pct(p));
+      write('q'+(i+1),pct(1-p));
+      write('s'+(i+1),score.toFixed(4));
+      return score;
+    });
+    const gain=1-scores[0]-scores[1];
+    const amount=saving('total',gain);
+    const x=57+a*252,y=270-b*252;
+    point('spot',x,y);
+    get('cross').setAttribute('d','M57 '+y+'H'+x+'V270');
+    const summary='Weights of '+pct(a)+' and '+pct(b)+' give a two-case saving of '+amount+'.';
+    write('mapdesc',summary+' Moving right helps the first case. Moving up hurts the second.');
+    let message;
+    if(a===0&&b===0)message='The baseline is the best constant choice. Every positive shared weight raises the total loss.';
+    else if(a===b)message='The second mistake costs more than the first improvement saves. Setting both weights to zero is the best shared choice.';
+    else if(a===1&&b===0)message='This is the best result in hindsight. A gate would need a clue to choose correctly before seeing the next byte.';
+    else if(a===0&&b===1)message='The gate chose the wrong case. This error costs more than a correct choice saves.';
+    else if(Math.abs(gain)<1e-10)message='The improvement and the extra cost cancel exactly.';
+    else message=gain>0?'The first improvement outweighs the extra cost in the second case.':'The second mistake costs more than the first improvement saves.';
+    write('story',summary+' '+message);
+  }
+  for(const id of ['first','second'])get(id).addEventListener('input',mix);
+  get('same').addEventListener('change',mix);
+  for(const [id,a,b] of [['best',0,0],['oracle',100,0],['wrong',0,100],['reset',50,50]]){
+    get(id).onclick=()=>{get('same').checked=a===b;get('first').value=a;get('second').value=b;mix();};
+  }
+  function reliability(){
+    const r=get('cue').valueAsNumber/100;
+    const w=Math.min(1,Math.max(0,4*r-2));
+    const full=r-.625, best=(r-.5)*w-w*w/8;
+    const x=58+500*(r-.5);
+    get('marker').setAttribute('d','M'+x+' 16V216');
+    point('fullPoint',x,166-400*full);
+    point('optPoint',x,166-400*best);
+    write('reliability',pct(r));
+    write('opt',pct(w));
+    const sf=saving('full',full), sb=saving('gain',best);
+    write('curvedesc','At '+pct(r)+' reliability, expected savings are '+sf+' with the full step and '+sb+' with weight '+pct(w)+'.');
+    let message;
+    if(r===.5)message='the clue is a coin flip. Keeping the baseline avoids the cost of a guess.';
+    else if(r<.625)message='the clue is useful, but a full step loses ground.';
+    else if(r===.625)message='a full step breaks even. A partial step still helps.';
+    else if(r<.75)message='both choices help. A partial step saves more.';
+    else message='the full step is optimal. The two rules now agree.';
+    if(w>0&&w<1)message+=' A '+pct(w)+' step moves the probability of x from 50% to '+pct(.5+.25*w)+' in the selected case.';
+    write('advice','At '+pct(r)+', '+message);
+  }
+  get('cue').addEventListener('input',reliability);
+  for(const [id,v] of [['chance',50],['even',62.5],['certain',75],['restore',60]]){
+    get(id).onclick=()=>{get('cue').value=v;reliability();};
+  }
+  get('theme').onchange=e=>{
+    if(e.target.value)document.documentElement.dataset.theme=e.target.value;
+    else delete document.documentElement.dataset.theme;
+  };
+  mix(); reliability();
+  for(const id of ['controls','cueControls','themebox'])get(id).hidden=false;
+  get('offline').hidden=true;
+})();
+</script></body></html>

@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can a weaker predictor help a stronger one?** [Try two trust decisions](https://www.raulv.dev/KAM/trust.html). A small neural reader improved a count-based forecast on two new sites. The extra value of entropy was clear on only one. [Evidence and Lean proofs](docs/research/learning-geometry/trust/README.md)
+
 **What if a prompt ends inside a token?** [Move the boundary in a worked example](https://www.raulv.dev/KAM/bytes.html). On three short-text panels, allowing unfinished tokens more than doubled dot-model next-byte accuracy. A five-byte count model still led. [Results, code and Lean proofs](docs/research/learning-geometry/bytes/README.md)
 
 **Can every decision stay the same while log loss improves?** [Change the noise in a binary forecast](https://www.raulv.dev/KAM/confidence.html). A [Lean proof](docs/research/learning-geometry/calibration/README.md) gives the conditions. In a copy task, a small gain from correntropy faded when both readers could calibrate.

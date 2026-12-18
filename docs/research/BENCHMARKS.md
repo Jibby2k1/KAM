@@ -5,6 +5,22 @@ Updated December 18, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a weaker model make a stronger forecast better?
+
+[Interactive lesson](../demo/trust.html) · [Figure, protocol and Lean proofs](learning-geometry/trust/README.md) · [All 20 comparisons](learning-geometry/trust/contrasts.csv)
+
+Six small dot models made next-byte predictions on two previously unseen project sites. We froze the readers, tokenizer and mixing rules before scoring. Cells show **bits per sampled byte / top-one accuracy**. Lower bits are better. Each scored position counts once across starts.
+
+| Source | Predictions | Neural alone | Smoothed counts and frequencies | Basic blend | Quadratic blend | Entropy blend |
+|---|---:|---:|---:|---:|---:|---:|
+| Electron | 2,264 | 2.76291 / 48.23% | 2.24526 / 56.54% | 2.23131 / 56.63% | 2.23026 / 56.63% | **2.22963** / 56.46% |
+| Creative Commons Open Source | 3,248 | 2.54638 / 49.78% | 2.12579 / 57.20% | 2.10652 / 57.55% | 2.10418 / 57.57% | **2.10273** / 57.60% |
+
+**What transferred.** Adding a neural correction using the entropy blend reduced surprise against the smoother on both sites. Savings were 15.62 [1.92, 30.44] and 23.06 [9.48, 39.78] bits per 1,000 probes, respectively. Replacing earlier text while keeping the first byte and final five bytes fixed cost the trained model more than a token-frequency reader on both matched subsets.
+
+**What remains open.** Only on Creative Commons did the entropy and quadratic features each show a clear improvement over basic cues. The two families were indistinguishable within uncertainty on both sites. The table shows selected controls. The alignment rule had a slightly lower mean loss on Creative Commons. Intervals resample publication days and adjust across 20 comparisons. These are short-prefix forecasts with a dot reader. The test cannot establish improved full-text pretraining or a KAM advantage.
+
+
 ### When does a word fragment change the next-byte forecast?
 
 [Interactive lab](../demo/bytes.html) · [Methods, code and Lean proofs](learning-geometry/bytes/README.md) · [Readout comparisons](learning-geometry/bytes/readout-contrasts.csv) · [Count comparisons](learning-geometry/bytes/count-contrasts.csv)
