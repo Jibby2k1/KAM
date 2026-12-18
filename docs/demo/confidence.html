@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try symmetric label noise, derive the effect of correntropy and compare independently calibrated language readers.">
+<title>Can a better forecast keep every answer the same? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+
+.spline{margin-top:1rem}.toolrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-bottom:.9rem}.toolrow label{font-weight:600}.toolrow button:last-child{margin-left:auto}.toolrow select{max-width:100%}
+.range input{display:block;width:100%;accent-color:var(--link);height:1.6rem;margin:.4rem 0}.range label{font-weight:600}.range output{font-variant-numeric:tabular-nums}.range button{font-size:.88rem}.range .toolrow{margin-bottom:.5rem}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem}.plots figure{margin:.65rem 0}.plots h3{font-size:1.02rem;margin:.2rem 0 .6rem}svg{background:var(--page);border:1px solid var(--line);border-radius:.45rem}.plots figcaption{padding-top:.55rem}.plots svg text{font-size:14px;font-variant-numeric:tabular-nums}
+.stat b{font-size:1.1rem}.stat{margin:.6rem 0}.keyline{padding:.1rem 0 .2rem;margin:0;min-height:3.6rem}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}.strip{display:grid;grid-template-columns:1.3rem minmax(0,1fr) 5.7rem;align-items:center;gap:.4rem;margin:.55rem 0;font-variant-numeric:tabular-nums}.strip b{text-align:right;font-size:.88rem}.back{background:var(--line);height:.9rem;border-radius:.18rem}.back span{display:block;background:var(--teal);height:100%;border-radius:.18rem}.mini>div+div .back span{background:var(--link)}.big{font-size:1.2rem}.note strong{color:var(--ink)}aside nav{margin:1rem 0}.prose p{max-width:72ch}.orange{color:var(--orange)}
+@media(max-width:740px){.plots,.mini{grid-template-columns:1fr}.plots figure{max-width:27rem;margin:.5rem auto}.plots{gap:.4rem}.mini{gap:.45rem}.toolrow button:last-child{margin-left:0}.stat>div{min-width:0}.stat b{float:none;display:block}.keyline{min-height:0}.plots svg text{font-size:15px}}
+@media print{.toolrow,.range{display:none}details>*{display:block} .plots,.mini{grid-template-columns:1fr 1fr}}
+#plot{display:block;width:100%;height:auto;margin:.9rem auto 1.1rem}#lab output{float:right;color:var(--teal)}.controls{grid-template-columns:1fr 1fr}.fine{font-size:.88rem;color:var(--muted)}details{padding:1rem;border:1px solid var(--line);border-radius:.5rem}summary{cursor:pointer;font-weight:600}#lab input{display:block;width:100%}@media(max-width:620px){.controls{grid-template-columns:1fr}}[hidden]{display:none!important}</style></head>
+<body><a href="#main" class="skip">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation"><a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p><strong>Learning the geometry of retrieval</strong>
+<nav><a href="#noise">1. Change the noise</a><a href="#kernel">2. Reward nearby forecasts</a><a href="#bound">3. Check the proof</a><a href="#test">4. Test a reader</a></nav>
+<a href="attention-splines.html">Previous lab · Two bends</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme</label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></aside>
+<main id="main" tabindex="-1"><header><p class="kicker">Learning dynamics · Information theoretic learning</p>
+<h1>Can a better forecast keep every answer the same?</h1>
+<p class="lead">Imagine that 80 out of 100 words continue a familiar pattern. You predict “repeat.” You would give the same answer if you expected 68 repeats. The difference matters every time you assign a probability.</p>
+<p>In this experiment we control how often training labels are wrong. A change to the learning objective improves the probability estimates in one regime and hurts them in another. We can prove why, then look for the effect in a small language reader.</p></header>
+<section id="noise"><h2>1. What a noisy teacher shows you</h2>
+<p>Suppose the real probability of a repeat is <i>r</i>. Each training answer flips independently with probability <i>η</i>. A positive label can come from a real repeat that survived, or from a nonrepeat that flipped.</p>
+<div class="eq">Observed rate &nbsp; q = (1 − η) r + η (1 − r).</div>
+<p>At 80% true repeats and 20% flips, training shows 64% surviving positives plus 4% false positives. Ordinary binary cross-entropy is minimized at the observed rate, 68%.</p>
+<noscript><p class="note">The worked example and measurements are available below. Enable JavaScript to change the rates.</p></noscript>
+<div id="lab" class="box" hidden>
+<div class="controls"><label for="truth">True repeat rate <output id="tn"></output><input id="truth" type="range" min="1" max="99" value="80"></label>
+<label for="flip">Label flip rate <output id="fn"></output><input id="flip" type="range" min="0" max="49" value="20" step=".1"></label></div>
+<svg id="plot" viewBox="0 0 560 234" role="img" aria-label="Forecasts on a zero to one probability scale"></svg>
+<div class="toolrow"><button id="clean">Clean labels</button> <button id="tie">At a tie</button> <button id="reset">Reset</button></div>
+<p aria-live="polite" id="explain"></p><p class="fine">A positive saving means the auxiliary moved the forecast closer in true log loss. The labels above are rounded. The calculation uses the unrounded probabilities.</p>
+</div>
+</section>
+<section id="kernel"><h2>2. Add a reward for nearby predictions</h2>
+<p>What if small errors deserve extra credit? Take the difference between a probability and its label. At zero error, a Gaussian bell has height one. Farther away, it rapidly approaches zero. Averaging that height over labels gives a similarity called <a href="https://doi.org/10.1109/TSP.2007.896065">correntropy</a>, studied by Liu, Pokharel and Príncipe.</p>
+<div class="eq">k(e) = exp(−2 e²)<br>Similarity at forecast p = (1 − q) k(p) + q k(1 − p).</div>
+<p>Add 0.1 times one minus this similarity to cross-entropy. The result rewards nearby forecasts. The best forecast shifts away from a tie. For the example above it moves from 68% to 68.77%. With perfectly clean labels, it would move from 80% to 80.62% and overshoot.</p>
+<details><summary>Work through the derivative</summary>
+<p>The derivative of cross-entropy with respect to p is (p − q) / [p(1 − p)]. The extra derivative is</p>
+<div class="eq">0.4 [(1 − q)p k(p) − q(1 − p) k(1 − p)].</div>
+<p>At p = q, the first derivative term vanishes. The sign of the remaining term is the sign of k(q) − k(1 − q). Above a half this is negative. Increasing p reduces the loss. Below a half the argument reverses.</p>
+<p>To establish a unique minimum, multiply the complete derivative by p(1 − p). This positive factor preserves the sign inside the interval. Write a(p) = p²(1 − p)k(p). The resulting expression is</p>
+<div class="eq">G = p − q + 0.4 [(1 − q)a(p) − q a(1 − p)].</div>
+<p>The bound a′ ≥ −2 gives a slope of at least 0.2 in p. At the endpoints G is −q and 1 − q, so there is a unique zero. Increasing q decreases G at fixed p, so the minimizing forecast increases with q. This is why a forecast can move without changing the order of any two examples.</p></details>
+</section>
+<section id="bound"><h2>3. What the proof covers</h2>
+<p>Give each input its own freely adjustable probability. Assume an interior true probability, an exact population optimum, the particular Gaussian width and coefficient above, and a common symmetric flip rate.</p>
+<p class="note"><strong>Between 5% inclusive and 50% exclusive flips,</strong> the new forecast lies strictly between the observed and true rates, except at a tie. True log loss improves. Every pairwise ranking and every most likely class stays the same.</p>
+<p>Five percent is a sufficient condition. With clean labels and a true probability other than a half, this extra sharpening strictly hurts. At each such probability there is also a range of very low noise where it still hurts. This conclusion does not cover a network sharing a finite set of parameters across examples.</p>
+<p><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/calibration">Read the derivation, 56 Lean theorems and verification instructions</a>.</p></section>
+<section id="test"><h2>4. Make confidence a fair comparison</h2>
+<p>We used a small reader with one job. A token has appeared exactly once earlier in the same window. What probability should go to the token that followed it then? We supplied that earlier position. Many tokens are pieces of words.</p>
+<p>Both readers trained on 16,309 decisions. We flipped 20% of training labels in expectation using six paired random masks. Each reader then fitted one number on the same 3,021 clean examples from separate Web hosts. This number multiplies its log odds and leaves the yes or no answer unchanged.</p>
+<div class="overflow" role="region" aria-label="Correntropy comparison" tabindex="0"><table><caption>Log loss saved by correntropy, millinats per copy decision</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Decisions</th><th scope="col">Raw</th><th scope="col">Both calibrated</th></tr></thead>
+<tbody><tr><th scope="row">Web</th><td>1,728</td><td>+2.959</td><td>−0.009</td></tr>
+<tr><th scope="row">Godot</th><td>459</td><td>+2.097</td><td>−0.303</td></tr>
+<tr><th scope="row">OpenTelemetry</th><td>560</td><td>+4.388</td><td>+0.218</td></tr></tbody></table></div>
+<p>All three adjusted intervals for the calibrated differences included zero and excluded our target of one millinat. These previously examined sources support a diagnostic conclusion. In this setting, fitting confidence independently accounted for most of the gain. The data leave open smaller differences between the learned rules.</p>
+<p><strong>What to check in another model.</strong> When a learning objective improves log loss, test what happens to rankings, choices and calibration separately. They tell you different things about what changed.</p></section>
+<footer><a href="attention-splines.html">Previous lab · Two bends</a> · <a href="index.html">Course index</a> · <a href="https://github.com/Jibby2k1/KAM/blob/main/docs/research/BENCHMARKS.md">Scorecard</a></footer></main></div>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+function update(){
+ const r=get('truth').valueAsNumber/100,f=get('flip').valueAsNumber/100,q=f+(1-2*f)*r;
+ const k=e=>Math.exp(-2*e*e),pct=x=>(100*x).toFixed(2)+'%';
+ let lo=0,hi=1;
+ for(let i=0;i<60;i++){
+  const p=(lo+hi)/2,grad=p-q+.4*p*(1-p)*((1-q)*p*k(p)-q*(1-p)*k(1-p));
+  if(grad<0)lo=p;else hi=p;
+ }
+ const p=(lo+hi)/2,loss=x=>-r*Math.log(x)-(1-r)*Math.log1p(-x),delta=1000*(loss(q)-loss(p));
+ get('tn').textContent=pct(r);get('fn').textContent=pct(f);
+ const rows=[['True rate',r,'var(--ink)'],['Cross-entropy',q,'var(--link)'],['With correntropy',p,'var(--teal)']];
+ const x=t=>26+508*t;
+ let drawing='<path d="M280 8V209" stroke="var(--muted)" stroke-dasharray="3 4"/>';
+ rows.forEach(([label,u,color],j)=>{
+  const y=29+66*j;
+  drawing+='<text x="26" y="'+y+'" font-size="18" fill="var(--ink)">'+label+'</text><text x="534" y="'+y+'" text-anchor="end" fill="'+color+'" font-size="18">'+pct(u)+'</text><path d="M26 '+(y+20)+'H534" stroke="var(--line)" stroke-width="8"/><path d="M26 '+(y+20)+'H'+x(u)+'" stroke="'+color+'" stroke-width="8"/><circle cx="'+x(u)+'" cy="'+(y+20)+'" r="6" fill="'+color+'"/>';
+ });
+ for(const t of [0,.5,1])drawing+='<text x="'+x(t)+'" y="226" text-anchor="middle" fill="var(--muted)" font-size="16">'+(100*t)+'%</text>';
+ get('plot').innerHTML=drawing;
+ get('plot').setAttribute('aria-label',rows.map(a=>a[0]+' '+pct(a[1])).join(', '));
+ get('explain').textContent=(r===.5?'Both methods predict a tie.':r>.5?'Both predict a repeat.':'Both predict a different next token.')+' True log loss saved by adding correntropy is '+(Math.abs(delta)<.0005?'0.000':delta.toFixed(3))+' millinats per example.';
+}
+for(const key of ['truth','flip'])get(key).oninput=update;
+get('reset').onclick=()=>{get('truth').value=80;get('flip').value=20;update()};
+get('clean').onclick=()=>{get('flip').value=0;update()};
+get('tie').onclick=()=>{get('truth').value=50;update()};
+get('theme').onchange=event=>{document.documentElement.dataset.theme=event.target.value};
+update();get('lab').hidden=false;get('themebox').hidden=false;
+</script></body></html>

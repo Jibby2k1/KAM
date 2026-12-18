@@ -1,9 +1,23 @@
 # KAM benchmark scorecard
 
-Updated December 17, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 18, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Can an objective help by changing confidence alone?
+
+[Interactive lesson](../demo/confidence.html) · [Worked derivation and proof](learning-geometry/calibration/README.md) · [All comparisons](learning-geometry/calibration/contrasts.csv)
+
+A logistic reader estimated whether a supplied earlier token would repeat. We compared binary cross-entropy with the same objective plus a Gaussian correntropy term. Six paired masks flipped fitting labels with probability 20%. Each reader fitted its own log-odds multiplier on 3,021 separate clean Web examples. Evaluation used previously examined panels and clean labels. Positive differences favor correntropy.
+
+| Evaluation | Decisions | Raw savings | Both calibrated |
+|---|---:|---:|---:|
+| Web | 1,728 | +2.959 [2.085, 3.785] | −0.009 [−0.178, 0.164] |
+| Godot | 459 | +2.097 [0.343, 3.722] | −0.303 [−0.641, 0.019] |
+| OpenTelemetry | 560 | +4.388 [2.976, 5.658] | +0.218 [−0.050, 0.493] |
+
+Savings are millinats per copy decision. Paired 95% intervals resample hosts or publication dates and adjust for 24 contrasts. Every calibrated upper bound fell below the target of one millinat. This diagnostic tests a learning objective on a supplied candidate. It does not measure retrieval or establish a backbone advantage.
 
 ### Can the prefix predict which bend helps?
 

@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can every decision stay the same while log loss improves?** [Change the noise in a binary forecast](https://www.raulv.dev/KAM/confidence.html). A [Lean proof](docs/research/learning-geometry/calibration/README.md) gives the conditions. In a copy task, a small gain from correntropy faded when both readers could calibrate.
+
 **What do two bends buy?** [Move the knot in a four-key example](https://www.raulv.dev/KAM/attention-splines.html). One adjustable bend captures at most 57.4% of the squared local signal in this example. Two recover it all. On fresh text, the tested single-bend controller failed to improve reliably on dot attention. [Proof and measurements](docs/research/learning-geometry/attention-shape/splines.md).
 
 **Can a head change its mind without changing its top choice?** [Move the weights](https://www.raulv.dev/KAM/attention-shape.html) and [try the four-key counterexample](https://www.raulv.dev/KAM/attention-dose.html). A learned bend changed how attention was distributed. Plain dot attention still gave the lowest mean loss on two new publishers. [See the measurements and math](docs/research/learning-geometry/attention-shape/README.md).
