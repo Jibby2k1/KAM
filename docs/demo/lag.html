@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Read a previous token from a frozen state, swap two neighbors and try one relative attention preference. See measured next-token outcomes and uncertainty.">
+<title>What does one step back buy? · Kernel Adaptive Memory</title>
+<style>
+
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.97fr);gap:1.25rem;align-items:center}.box figure{margin:0 auto;width:100%;max-width:25rem}.lab section{margin:0}.box h3{font-size:1.05rem;margin:0 0 .5rem}.box,.check{font-variant-numeric:tabular-nums}.box figcaption{margin-top:.4rem}.axis{stroke:var(--silver);fill:none}.grid{stroke:var(--line);fill:none}.map{fill:var(--page)}.plot{fill:none;stroke:var(--link);stroke-width:3;stroke-linecap:round}.spot{fill:var(--ink);stroke:var(--page);stroke-width:2.5}.anchor{fill:var(--page);stroke:var(--teal);stroke-width:2.5}.guide{stroke:var(--ink);stroke-dasharray:4 5;opacity:.72}.good{fill:var(--teal)}.poor{fill:var(--orange)}.limit{stroke:var(--ink);stroke-width:1.25;fill:none}.hint{font-size:.92rem;color:var(--muted)}
+.act{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 .3rem}.act button{font-size:.92rem;min-height:2.5rem}.toggle{display:flex;align-items:center;gap:.55rem}.toggle input{width:1.15rem;height:1.15rem;accent-color:var(--link);margin:0}.drag{margin:.8rem 0}.drag label{display:flex;justify-content:space-between;gap:.35rem;font-weight:600}.drag output{white-space:nowrap}input[type=range]{display:block;width:100%;height:2rem;margin:.1rem 0;accent-color:var(--link);cursor:pointer}input[disabled]{cursor:default}.meter{display:flex;gap:.45rem;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line);padding-top:.65rem;margin:.5rem 0 .2rem;justify-content:space-between}.meter b{font-size:1.38rem;font-weight:650;letter-spacing:-.015em}.lab .hint{margin:.25rem 0}.box .readout{margin:.5rem 0;border-top:1px solid var(--line);padding-top:.7rem}
+.formula{font:1.15rem/1.6 Georgia,serif;overflow-wrap:anywhere}.formula p{margin:.25rem 0}.eq{margin:.9rem 0;overflow-wrap:normal}.score{font-weight:650}.calc thead th{white-space:normal}.calc tbody th{white-space:normal}.calc{margin:1rem 0}.calc td,.calc th{vertical-align:middle}.calc tr:last-child td,.calc tr:last-child th{border-bottom:0}.box .focus{background:var(--page)}.muted{fill:var(--muted)}.chart-label{font-size:14px}.readout{min-height:3.5rem}
+@media(max-width:740px){.lab{grid-template-columns:1fr;gap:.9rem}.lab figure{max-width:22rem}.lab .actions{order:-1}.box figure{max-width:23rem}.readout{min-height:0}.box{padding:.8rem}.eq{padding:.55rem .7rem}.act button{padding:.35rem .48rem}.calc th,.calc td{padding:.35rem .25rem}.theme{float:none;margin-top:.6rem}aside nav{margin:.55rem 0}}
+@media(max-width:410px){.box{padding:.7rem .6rem}.eq,.formula{font-size:1rem}.calc td,.calc th{font-size:.81rem}.drag label{font-size:.95rem}details{padding:.75rem}.box .hint{font-size:.88rem}.meter b{font-size:1.2rem}.box .act button{font-size:.87rem}}
+@media print{.act,.toggle,.drag,.theme{display:none}.lab{display:block}.box{break-inside:avoid}.box figure{max-width:18rem}.box svg{print-color-adjust:exact}}
+
+.lab{grid-template-columns:minmax(0,1.23fr) minmax(16rem,1fr);gap:1.6rem}
+.lab .actions{min-width:0}.lab figure{max-width:28rem}
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}
+.box .minor,.minor{font-size:.88rem;color:var(--muted);margin:0 0 .7rem;font-weight:640}
+.choices{display:flex;flex-wrap:wrap;gap:.42rem;margin:.5rem 0}
+button{min-height:2.55rem;touch-action:manipulation}
+.choices button{font-size:.94rem}
+button[aria-pressed=true]{background:var(--link);color:var(--page);border-color:var(--link)}
+.box figcaption{line-height:1.48}
+.drag label{flex-wrap:wrap}
+.eq{overflow-wrap:anywhere}
+.lab svg text{font-size:16px;font-weight:550}
+.lab .key text.letter{font:650 23px system-ui,sans-serif}
+.key .block{fill:var(--page);stroke:var(--silver);stroke-width:1.3}
+.bar{fill:var(--silver)}
+.key.pick .bar{fill:var(--teal)}
+.key.pick text{fill:var(--teal);font-weight:740}
+.key.pick .block{fill:var(--page);stroke:var(--teal);stroke-width:3}
+.key.pick .barlabel{font-weight:700}
+.outside{font-size:.91rem;color:var(--muted)}
+.swapline{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;padding:.65rem .8rem;background:var(--panel);border-radius:.3rem;line-height:1.5}
+.swapline code{font:600 1.25rem ui-monospace,Menlo,monospace;white-space:nowrap}
+.pairname{font-size:.94rem;font-weight:640}
+.pairunit{display:flex;align-items:center;gap:.7rem}
+.spark{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.3rem}
+.spark h3{font-size:1.03rem;line-height:1.3}
+.spark p{font-size:.93rem;line-height:1.5;margin:0}
+.compare{display:grid;gap:.15rem;margin:.5rem 0}
+.compare span{display:flex;flex-wrap:wrap;gap:.15rem .48rem;justify-content:space-between;font-size:.925rem}
+.compare i{height:.5rem;display:block;border-radius:1rem;background:var(--line)}
+.compare i em{height:100%;display:block;border-radius:1rem;background:var(--silver)}
+.compare .mark em{background:var(--teal)}
+.bars{margin:.6rem 0 .2rem;font-size:.93rem}
+.row{display:grid;align-items:center;grid-template-columns:8.6rem 1fr 4.8rem;gap:.7rem;min-height:2.35rem}
+.row b{text-align:right}
+.rail{background:var(--page);height:1.85rem;position:relative}
+.rail::before{content:"";position:absolute;left:33.33333%;top:0;bottom:0;width:1px;background:var(--orange)}
+.line{height:.17rem;background:var(--link);position:absolute;top:calc(50% - .085rem)}
+.line::before,.line::after{content:"";position:absolute;width:.11rem;height:.67rem;top:-.25rem;background:inherit}
+.line::after{right:0}
+.point{width:.84rem;height:.84rem;position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid var(--page);border-radius:50%;background:var(--link)}
+.scale{color:var(--muted);font-size:.82rem;min-height:1.5rem}
+.scale div{display:flex;justify-content:space-between}
+.scale div span:nth-child(2){color:var(--orange);font-weight:700}
+#verdict{margin:.64rem 0 .4rem}
+table th,table td{padding:.43rem .28rem;white-space:normal;vertical-align:middle}
+table td{white-space:nowrap}table th:first-child{overflow-wrap:anywhere}
+table{margin-top:.9rem}
+@media(max-width:960px){.theme{float:none;margin:.6rem 0 0}aside nav{margin:.4rem 0}}
+@media(max-width:740px){.lab,.spark{grid-template-columns:1fr;gap:.8rem}.lab .actions{order:initial}.lab figure{max-width:25rem}.drag input{max-width:100%}.box .hint{line-height:1.45}}
+@media(max-width:550px){
+ main{padding-left:1rem;padding-right:1rem}
+ .row{grid-template-columns:minmax(0,1fr) auto;gap:.18rem .3rem;margin:.56rem 0}
+ .rail,.scale div{grid-column:1/-1;grid-row:2}
+ .rail{height:1.4rem}
+ .choices{gap:.28rem}.choices button,.box .act button{font-size:.89rem;padding:.35rem .46rem}
+ table th,table td{font-size:.81rem;padding:.4rem .2rem}
+ .compactnum td span{display:block}
+ .swapline code{font-size:1.1rem}
+}
+@media(max-width:380px){details{padding:.6rem}.box{padding:.7rem .56rem}.choices button{font-size:.85rem}table th,table td{font-size:.76rem;padding:.42rem .1rem}}
+@media print{.interactive{display:none!important}.box,.row,.compare,.rail,.line,.point{print-color-adjust:exact}.row{break-inside:avoid}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="./index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#probe">1. Read the previous token</a>
+<a href="#order">2. Swap the order</a>
+<a href="#lab">3. Steer one head</a>
+<a href="#measured">4. Test the prediction</a>
+<a href="#paths">5. Find the path</a>
+</nav>
+<a href="bias.html">Previous lab · Calibration</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning dynamics · Local attention</p>
+<h1>What does one step back buy?</h1>
+<p class="lead">If we can read the previous token from a model’s hidden state, does the model use it to predict what comes next?</p>
+<p>We read the state, swapped two neighbors, then trained a reader with one attention head that favors the previous position.</p>
+</header>
+<section id="probe">
+<h2>1. Can we read the previous token?</h2>
+<p>Suppose the last visible token is <strong>X</strong>. First collect passages that also have X at this position. Count which token came immediately before X in those passages. That gives a baseline guess.</p>
+<p>We let a <strong>probe</strong>, a linear decoder trained on frozen states, adjust those counts using the state at X. It chose among all 2,046 token IDs. A control shuffled the labels inside each group before fitting.</p>
+<div class="box">
+<p class="minor">Measured · 5,498 queries on 164 development hosts</p>
+<div class="spark"><div><h3>Guessing from counts</h3><div class="compare"><span>Group counts<b>7.53%</b></span><i aria-hidden="true" class=""><em style="width:50.2000728%"></em></i></div><div class="compare"><span>Shuffled labels<b>7.21%</b></span><i aria-hidden="true" class=""><em style="width:48.0578796%"></em></i></div></div><div><h3>Counts plus the state</h3><div class="compare"><span>Untrained<b>12.52%</b></span><i aria-hidden="true" class=""><em style="width:83.4646942%"></em></i></div><div class="compare"><span>216 updates<b>10.64%</b></span><i aria-hidden="true" class="mark"><em style="width:70.9146760%"></em></i></div></div><p style="grid-column:1/-1" class="hint">Previous-token accuracy. Each bar runs from 0 to 15%.</p></div>
+</div>
+<p>The final probe beat counts by <strong>3.11 percentage points</strong> [2.50, 3.74]. But a probe fitted to the untrained reader did even better. The presence of a readable signal alone tells us little about what training added.</p>
+<details>
+<summary>Where did the successful guesses come from?</summary>
+<p>We fitted the decoder on 18,590 examples from 480 separate hosts. Each group shared a current token and position, with at least four distinct hosts. We subtracted each group’s average state, fitted a linear map to deviations from its previous-token frequencies, and added those frequencies back for prediction.</p>
+<p>On the 1,189 queries where the actual previous ID appeared among the group’s examples, the final probe reached 49.00% accuracy. On the other 4,309 it reached 0.05%. This decoder depends heavily on which IDs the group has already seen.</p>
+<p>Comparing the final probe with the initial probe gave a change of −1.88 points [−2.34, −1.44]. Against shuffled labels, the final probe gained 3.43 points [2.89, 3.99]. An ID here can represent part of a word.</p>
+</details>
+</section>
+<section id="order">
+<h2>2. Does the state distinguish order?</h2>
+<p>Recognizing a token in the prefix could help even if its position were unclear. To test order, we gave a second probe the difference between states from two versions of each passage. Only A and B traded places.</p>
+<div class="swapline" aria-label="The token immediately before X changes from A to B.">
+<span class="pairunit"><span class="pairname">Original</span><code>C B <span class="teal">A</span> X</code></span>
+<span class="pairunit"><span class="pairname">Swapped</span><code>C A <span class="orange">B</span> X</code></span>
+</div>
+<p>The new probe knew the two candidates and had to match each one to the passage where it came just before X. This is an easier question than naming an unknown token from the full vocabulary.</p>
+<table class=""><caption>Order accuracy · 4,513 paired swaps</caption><thead><tr><th scope="col">Probe</th><th scope="col">Untrained</th><th scope="col">216 updates</th></tr></thead><tbody><tr><th scope="row">Ordinary decoder</th><td>52.24%</td><td>51.48%</td></tr><tr><th scope="row">Fitted on swaps</th><td>71.90%</td><td>60.71%</td></tr><tr><th scope="row">Reversed labels at random</th><td>50.83%</td><td>50.20%</td></tr></tbody></table>
+<p>Now ask the reader itself to predict the observed next token in both versions. Swapping the neighbors increased its average log loss by <strong>0.000051 nats</strong> per query. The adjusted interval [−0.000128, +0.000229] spans zero. We could decode order, yet the prediction test was inconclusive.</p>
+<details>
+<summary>Why give the probe two states?</summary>
+<p>Let <i>h</i> and <i>h′</i> be the states at X and <i>w</i> the probe’s token vectors. Subtracting the score of the opposite assignment from that of the original pairing cancels every fixed token preference.</p>
+<div class="eq">Margin = (h − h′) · (w<sub>A</sub> − w<sub>B</sub>)</div>
+<p>A positive margin favors the original assignment. We gave half credit to ties. The ordinary decoder scored 51.48%, below our required two-point lead over chance. The specialized probe learned from 15,449 paired swaps. It beat a control trained with random label reversals by 10.51 points [9.19, 11.82]. Its change from initialization was −11.19 points [−12.22, −10.17].</p>
+<p>We also moved token and position vectors together. This leaves the current token’s first attention calculation unchanged because it sees the same key and value pairs. The earlier tokens see different histories, so the second layer can still change. The specialized probe reached 86.13% on this artificial edit. The edits can disrupt syntax and token boundaries.</p>
+</details>
+</section>
+<section id="lab">
+<h2>3. Give one head a preference</h2>
+<p>An attention head divides a fixed amount of weight among visible positions. We added a fixed bonus to one score in the first layer. Try switching positions, then swap A and B. The bonus stays at the chosen position as the token moves.</p>
+<p id="offline" class="note">The illustration shows the training setting with 33 visible positions. Enable JavaScript to change it. The tables include both measured comparisons.</p>
+<div class="box">
+<p class="minor">Illustration · Equal starting scores, one attention head</p>
+<div class="lab">
+<figure>
+<svg id="weights" viewBox="0 0 408 282" role="img" aria-labelledby="title desc">
+<title id="title">How one head divides its attention at X</title>
+<desc id="desc">The token A just before X receives 50 percent. The 30 earlier positions share 46.875 percent. B and X get 1.5625 percent each.</desc>
+<g class="grid"><path d="M4 34H404M4 100H404M4 166H404"/></g>
+<g id="col0" class="key" text-anchor="middle" transform="translate(51,0)"><text class="barlabel" id="pct0" y="22">46.9%</text><rect id="bar0" class="bar" x="-28" y="104.125" width="56" height="61.875" rx="2"/><rect class="block" x="-32" y="179" width="64" height="46" rx="7"/><text class="letter" id="token0" y="210">30</text><text y="250">Earlier</text><text y="273">keys</text></g><g id="col1" class="key" text-anchor="middle" transform="translate(153,0)"><text class="barlabel" id="pct1" y="22">1.6%</text><rect id="bar1" class="bar" x="-28" y="163.9375" width="56" height="2.0625" rx="2"/><rect class="block" x="-32" y="179" width="64" height="46" rx="7"/><text class="letter" id="token1" y="210">B</text><text y="250">Two back</text><text y="273">t − 2</text></g><g id="col2" class="key pick" text-anchor="middle" transform="translate(255,0)"><text class="barlabel" id="pct2" y="22">50.0%</text><rect id="bar2" class="bar" x="-28" y="100.0" width="56" height="66.0" rx="2"/><rect class="block" x="-32" y="179" width="64" height="46" rx="7"/><text class="letter" id="token2" y="210">A</text><text y="250">Previous</text><text y="273">t − 1</text></g><g id="col3" class="key" text-anchor="middle" transform="translate(357,0)"><text class="barlabel" id="pct3" y="22">1.6%</text><rect id="bar3" class="bar" x="-28" y="163.9375" width="56" height="2.0625" rx="2"/><rect class="block" x="-32" y="179" width="64" height="46" rx="7"/><text class="letter" id="token3" y="210">X</text><text y="250">Current</text><text y="273">t</text></g>
+</svg>
+<figcaption>Read left to right. The bars show attention shares, rounded to one decimal place. The left bar combines all positions before the displayed pair. X is the current token.</figcaption>
+</figure>
+<div class="actions">
+<div class="interactive" id="controls" hidden>
+<div class="choices" role="group" aria-label="Position receiving the bonus">
+<button data-pick="1" aria-pressed="false">Two back</button>
+<button data-pick="2" aria-pressed="true">Previous</button>
+<button data-pick="3" aria-pressed="false">Current</button>
+</div>
+<div class="drag"><label for="bonus">Odds multiplier <output id="odds" for="bonus">32×</output></label>
+<input id="bonus" type="range" min="0" max="6" step="1" value="5" aria-describedby="hint"></div>
+<div class="drag"><label for="keys">Visible positions <output id="count" for="keys">33</output></label>
+<input id="keys" type="range" min="3" max="65" step="1" value="33" aria-describedby="hint"></div>
+<p id="hint" class="hint">Each multiplier step doubles the odds. At 1× there’s no bonus. The model can attend to X itself.</p>
+<div class="act"><button id="swap" aria-pressed="false">Swap A and B</button><button id="reset">Reset</button></div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="meter"><span id="target">A · Previous</span><b class="teal" id="share">50.0%</b></div>
+<p id="formula" class="hint">32 / (32 + 32) = 50.0%</p>
+</div>
+</div>
+</div>
+</div>
+<h3>Why 32 times the odds?</h3>
+<p>Softmax turns a score <i>s</i> into a weight proportional to e<sup><i>s</i></sup>. Adding ln 32 multiplies the chosen weight by 32 before normalization. At the default setting the 32 other positions each keep a weight of one.</p>
+<div class="eq">Before · 1 / 33 ≈ 3.03%<br>After · 32 / (32 + 32) = 50%</div>
+<p>The odds of the chosen position against all the others improve from 1∶32 to 1∶1. With unequal scores, changing an initial attention share <i>p</i> gives</p>
+<div class="eq">New share = 32p / (32p + 1 − p).</div>
+<p>The resulting share depends on the starting scores. In the training experiment, the bonus was fixed at 32× and applied from the third token onward. The other two heads in the first layer and all heads in the second layer were unchanged by this rule.</p>
+</section>
+<section id="measured">
+<h2>4. Did the preference help prediction?</h2>
+<p>We trained matched readers for 216 updates. The control had no bonus. The other readers favored the current position, one step back or two steps back. Each received the same training text and frequency initialization. The bonus added no trainable parameters.</p>
+<p>Our main score was bits per byte (BPB). It measures how much probability the reader gave the observed text. Lower is better.</p>
+<div class="box">
+<p class="minor">Measured · Dot attention at 216 updates · Six paired starts</p>
+<div class="choices" role="group" aria-label="Evaluation panel" id="panels" hidden>
+<button data-panel="Web" aria-pressed="true">Web</button>
+<button data-panel="Technical" aria-pressed="false">Four projects</button>
+</div>
+<h3 id="metric">Web · Bits saved per 1,000 bytes</h3>
+<p class="hint">Each point compares training and reading with the previous-position bonus against the named alternative. Farther right means larger savings.</p>
+<div class="bars"><div class="row scale" aria-hidden="true"><span>Alternative</span><div><span>0</span><span>2</span><span>4</span><span>6</span></div><b>Saved</b></div><div class="row"><span>No bonus</span><div aria-hidden="true" class="rail"><i id="line0" class="line" style="left:25.417083260839018%;width:24.066542955067007%"></i><i id="point0" class="point" style="left:37.27858939582476%"></i></div><b id="value0">2.237</b></div><div class="row"><span>Current</span><div aria-hidden="true" class="rail"><i id="line1" class="line" style="left:30.05060232432028%;width:29.44365721615361%"></i><i id="point1" class="point" style="left:44.61706786638109%"></i></div><b id="value1">2.677</b></div><div class="row"><span>Two back</span><div aria-hidden="true" class="rail"><i id="line2" class="line" style="left:37.46463931153527%;width:24.285305671504982%"></i><i id="point2" class="point" style="left:49.52627726866698%"></i></div><b id="value2">2.972</b></div><div class="row"><span>Removed</span><div aria-hidden="true" class="rail"><i id="line3" class="line" style="left:67.33300450852411%;width:24.43645991621571%"></i><i id="point3" class="point" style="left:79.52088959996047%"></i></div><b id="value3">4.771</b></div><div class="row"><span>Added late</span><div aria-hidden="true" class="rail"><i id="line4" class="line" style="left:70.28595959954616%;width:24.360503562914534%"></i><i id="point4" class="point" style="left:82.14556869415371%"></i></div><b id="value4">4.929</b></div></div>
+<p id="verdict" aria-live="polite">Web · 2.237 bits saved per 1,000 bytes against no bonus. The gain passed the rule.</p>
+<p class="hint">Lines show adjusted 95% intervals. The orange mark is our minimum effect of 2 bits per 1,000 bytes. The estimate had to reach that mark and its interval had to clear zero.</p>
+</div>
+<p class="note"><strong>The gain cleared our rule on Web alone.</strong> The previous-position bonus saved 0.002237 BPB on Web and 0.001788 on the four-project mean. Both were positive in all six starts. The technical mean fell short of the 0.002 BPB threshold, so the combined claim failed.</p>
+<p>Favoring the previous position beat favoring either the current position or two steps back on both evaluations. Removing the bonus after training or adding it only at evaluation made the dot reader worse than the model trained and evaluated with it.</p>
+<details>
+<summary>Check perplexity, accuracy and the attention controls</summary>
+<p>“Hinge” uses projected hinge attention. “Removed” took the previous-position bonus away at evaluation. “Added late” gave it only at evaluation. The latter two rows use dot attention.</p>
+<table class=""><caption>Web · 216 updates</caption><thead><tr><th scope="col">Reader</th><th scope="col">BPB</th><th scope="col">PPL</th><th scope="col">Top one</th></tr></thead><tbody><tr><th scope="row">Dot · None</th><td>2.63570</td><td>228.54</td><td>9.55%</td></tr><tr><th scope="row">Dot · Previous</th><td>2.63346</td><td>227.49</td><td>9.59%</td></tr><tr><th scope="row">Dot · Current</th><td>2.63614</td><td>228.75</td><td>9.55%</td></tr><tr><th scope="row">Dot · Two back</th><td>2.63643</td><td>228.89</td><td>9.51%</td></tr><tr><th scope="row">Hinge · None</th><td>2.63568</td><td>228.53</td><td>9.55%</td></tr><tr><th scope="row">Hinge · Previous</th><td>2.63343</td><td>227.48</td><td>9.59%</td></tr><tr><th scope="row">Dot · Removed</th><td>2.63823</td><td>229.74</td><td>9.48%</td></tr><tr><th scope="row">Dot · Added late</th><td>2.63839</td><td>229.81</td><td>9.56%</td></tr></tbody></table><table class=""><caption>Four projects · 216 updates</caption><thead><tr><th scope="col">Reader</th><th scope="col">BPB</th><th scope="col">PPL</th><th scope="col">Top one</th></tr></thead><tbody><tr><th scope="row">Dot · None</th><td>2.68556</td><td>239.41</td><td>9.62%</td></tr><tr><th scope="row">Dot · Previous</th><td>2.68377</td><td>238.54</td><td>9.54%</td></tr><tr><th scope="row">Dot · Current</th><td>2.68592</td><td>239.60</td><td>9.67%</td></tr><tr><th scope="row">Dot · Two back</th><td>2.68590</td><td>239.58</td><td>9.60%</td></tr><tr><th scope="row">Hinge · None</th><td>2.68553</td><td>239.40</td><td>9.61%</td></tr><tr><th scope="row">Hinge · Previous</th><td>2.68374</td><td>238.52</td><td>9.54%</td></tr><tr><th scope="row">Dot · Removed</th><td>2.68790</td><td>240.56</td><td>9.53%</td></tr><tr><th scope="row">Dot · Added late</th><td>2.68849</td><td>240.85</td><td>9.57%</td></tr></tbody></table>
+<p>Web perplexity fell from 228.54 to 227.49 with the previous-position bonus. The technical mean also fell, but its top-one accuracy slipped from 9.62% to 9.54%. A better log score can come from assigning more probability to the true token even when another token still ranks first.</p>
+<p>Projected hinge showed a similar pattern. With the bonus, it saved just 0.000025 BPB over dot on Web and 0.000037 on the technical mean. Neither reached the size criterion.</p>
+</details>
+<details>
+<summary>Inspect all comparisons, including the earlier checkpoint</summary>
+<p>At 64 updates the dot reader with the bonus was slightly worse in both evaluations. The tables give the estimated savings of the second alternative over the first. A positive value favors the second. Only the early row uses step 64.</p>
+<table class="compactnum"><caption>Web · Savings in BPB</caption><thead><tr><th scope="col">First → second</th><th scope="col">Mean</th><th scope="col">Adjusted interval</th></tr></thead><tbody><tr><th scope="row">None → previous at 64</th><td>−0.000433</td><td><span>[−0.000729, </span><span>−0.000138]</span></td></tr><tr><th scope="row">None → previous</th><td>+0.002237</td><td><span>[+0.001525, </span><span>+0.002969]</span></td></tr><tr><th scope="row">Current → previous</th><td>+0.002677</td><td><span>[+0.001803, </span><span>+0.003570]</span></td></tr><tr><th scope="row">Two back → previous</th><td>+0.002972</td><td><span>[+0.002248, </span><span>+0.003705]</span></td></tr><tr><th scope="row">Hinge · None → previous</th><td>+0.002241</td><td><span>[+0.001528, </span><span>+0.002970]</span></td></tr><tr><th scope="row">Previous · Dot → hinge</th><td>+0.000025</td><td><span>[+0.000008, </span><span>+0.000042]</span></td></tr><tr><th scope="row">Removed → previous</th><td>+0.004771</td><td><span>[+0.004040, </span><span>+0.005506]</span></td></tr><tr><th scope="row">Added late → previous</th><td>+0.004929</td><td><span>[+0.004217, </span><span>+0.005679]</span></td></tr></tbody></table><table class="compactnum"><caption>Four projects · Savings in BPB</caption><thead><tr><th scope="col">First → second</th><th scope="col">Mean</th><th scope="col">Adjusted interval</th></tr></thead><tbody><tr><th scope="row">None → previous at 64</th><td>−0.001103</td><td><span>[−0.001394, </span><span>−0.000808]</span></td></tr><tr><th scope="row">None → previous</th><td>+0.001788</td><td><span>[+0.000968, </span><span>+0.002587]</span></td></tr><tr><th scope="row">Current → previous</th><td>+0.002151</td><td><span>[+0.001145, </span><span>+0.003150]</span></td></tr><tr><th scope="row">Two back → previous</th><td>+0.002128</td><td><span>[+0.001353, </span><span>+0.002908]</span></td></tr><tr><th scope="row">Hinge · None → previous</th><td>+0.001797</td><td><span>[+0.000984, </span><span>+0.002595]</span></td></tr><tr><th scope="row">Previous · Dot → hinge</th><td>+0.000037</td><td><span>[+0.000017, </span><span>+0.000057]</span></td></tr><tr><th scope="row">Removed → previous</th><td>+0.004125</td><td><span>[+0.003536, </span><span>+0.004728]</span></td></tr><tr><th scope="row">Added late → previous</th><td>+0.004713</td><td><span>[+0.003942, </span><span>+0.005484]</span></td></tr></tbody></table>
+<p>Each evaluation reports the average across six starts. Intervals resample whole hosts or publication days within each source 30,000 times. We adjusted for 16 comparisons, requiring at least five positive starts and a positive gain after dropping any one group. We used symmetric rules for harm. The two probe studies each adjusted separately for ten comparisons. Their brackets give 95% intervals over development hosts.</p>
+</details>
+<details>
+<summary>What data do these measurements cover?</summary>
+<p>Training covered 1,161,289 next-token targets per reader. Dot had 261,246 parameters and hinge 261,252. We used the joined vocabulary, 27,548 training windows and the same data order within each start. Every reader was evaluated on every canonical next-token position, 67,927 in total over 201,024 bytes.</p>
+<p>Web covered 384 hosts. The four-project result gives equal weight to Godot, OpenTelemetry, Electron and Creative Commons Open Source. Probe development examples and prediction benchmarks were separate. All these sources had already been examined.</p>
+<p>We replayed the no-bonus controls against the earlier readers. The largest discrepancy in a panel’s mean BPB for one start was below 0.0000004. Eleven top guesses changed across 120 replay comparisons, with no change in correctness. The small numerical differences prevent a claim of exact replay.</p>
+</details>
+<p>This small experiment supports a local position preference at one training budget on Web. It leaves open why the reader benefited. It does not establish a KAM advantage, better long-range retrieval or transfer to new sources.</p>
+</section>
+<section id="paths">
+<h2>5. Where did the model use the extra weight?</h2>
+<p>The model builds a row of numbers for each visible token. The second layer can use the current row directly. It can also look back at earlier rows. Which route carried the effect?</p>
+<div class="box">
+<p class="minor">A test at each prediction step</p>
+<p><strong>Remove the bonus from the current row only.</strong> Keep the earlier rows as trained. This cost 4.80 and 4.12 bits per 1,000 bytes on Web and the technical mean, respectively.</p>
+<p><strong>Remove it from the earlier rows only.</strong> Keep the current row intact. The changes were −0.03 and 0.00 in the same units. Neither difference was resolved.</p>
+<p><strong>Keep the weights, swap the messages.</strong> At the current row of the head with the bonus, exchange the values from one and two tokens back. This cost 10.88 and 6.48 bits per 1,000 bytes. Swapping those values in another head or swapping the two content scores had much smaller effects.</p>
+</div>
+<p>Most of the damage from removing the bonus came through the current row. This tells us how the trained reader used the shortcut. The smaller training gains in section 4 tell us how useful it was to give the model that shortcut in the first place.</p>
+</section>
+<footer><a href="bias.html">Previous lab · Calibration</a> · <a href="./index.html">Course index</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/order">Measurements and checks</a></footer>
+</main></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const put=(id,text)=>$(id).textContent=text;
+const buttons=(name,sel)=>document.querySelectorAll('[data-'+name+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[name]===String(sel))));
+let swap=false,target=2;
+const positions=['Earlier','Two back','Previous','Current'];
+function draw(){
+ const n=Number($('keys').value),m=2**Number($('bonus').value);
+ const tokens=[String(n-3),swap?'A':'B',swap?'B':'A','X'];
+ const weights=[n-3,1,1,1];weights[target]=m;
+ const fmt=v=>(100*v/(m+n-1)).toFixed(1)+'%';
+ const shares=weights.map(fmt);
+ weights.forEach((v,i)=>{
+  const height=132*v/(m+n-1);
+  const bar=$('bar'+i);
+  bar.setAttribute('y',166-height);bar.setAttribute('height',height);
+  $('col'+i).classList.toggle('pick',i===target);
+  put('token'+i,tokens[i]);put('pct'+i,shares[i]);
+ });
+ buttons('pick',target);
+ $('swap').setAttribute('aria-pressed',String(swap));
+ put('odds',m+'×');put('count',String(n));
+ $('bonus').setAttribute('aria-valuetext',m+' times the original odds');
+ put('target',tokens[target]+' · '+positions[target]);
+ put('share',shares[target]);
+ put('formula',m+' / ('+m+' + '+(n-1)+') = '+shares[target]);
+ put('desc',tokens.map((token,i)=>positions[i]+' · '+token+' · '+shares[i]).join('. '));
+}
+for(const el of document.querySelectorAll('[data-pick]'))el.addEventListener('click',()=>{target=Number(el.dataset.pick);draw()});
+for(const id of ['keys','bonus'])$(id).addEventListener('input',draw);
+$('swap').addEventListener('click',()=>{swap=!swap;draw()});
+$('reset').addEventListener('click',()=>{swap=false;target=2;$('keys').value='33';$('bonus').value='5';draw()});
+const data={"Web": {"title": "Web", "rows": [[1.525024995650341, 2.236715363749486, 2.9690175729543613], [1.803036139459217, 2.6770240719828657, 3.5696555724284336], [2.247878358692116, 2.971576636120019, 3.704996698982415], [4.039980270511447, 4.771253375997628, 5.5061678654843895], [4.217157575972769, 4.928734121649223, 5.678787789747641]], "note": "Web · 2.237 bits saved per 1,000 bytes against no bonus. The gain passed the rule."}, "Technical": {"title": "Four projects", "rows": [[0.9681225832351806, 1.7880013271480424, 2.586744999823522], [1.1449580852614327, 2.150966949997211, 3.1502932477393477], [1.3532699688501006, 2.127768743298767, 2.9075143914998907], [3.5356866504509448, 4.125191890135151, 4.727562441634396], [3.9419973827244528, 4.712878893323137, 5.484351896523984]], "note": "Four projects · 1.788 bits saved per 1,000 bytes against no bonus. The gain fell below the minimum effect."}};
+function panel(key){
+ buttons('panel',key);
+ const p=data[key];
+ put('metric',p.title+' · Bits saved per 1,000 bytes');
+ p.rows.forEach(([left,mean,right],i)=>{
+  const pct=x=>x/6*100+'%';
+  const line=$('line'+i),point=$('point'+i);
+  line.style.left=pct(left);line.style.width=pct(right-left);point.style.left=pct(mean);
+  put('value'+i,mean.toFixed(3));
+ });
+ put('verdict',p.note);
+}
+for(const b of document.querySelectorAll('[data-panel]'))b.addEventListener('click',()=>panel(b.dataset.panel));
+$('theme').addEventListener('change',()=>{
+ if($('theme').value)document.documentElement.dataset.theme=$('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+draw();panel('Web');
+for(const id of ['controls','panels','themebox'])$(id).hidden=false;
+$('offline').hidden=true;
+
+})();
+</script></body></html>

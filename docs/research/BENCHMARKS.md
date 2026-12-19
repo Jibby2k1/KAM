@@ -5,6 +5,19 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### How much does one head gain from reading the previous token?
+
+[Interactive experiment](https://www.raulv.dev/KAM/lag.html) · [Design, code, controls and proofs](learning-geometry/order/) · [All site and seed scores](learning-geometry/order/training/scores.csv)
+
+A two-block dot decoder used the same frequency initialization with and without a fixed log(32) preference in one head for the preceding input. Six paired starts, 216 updates, 1,161,289 training targets per fit. All evaluation panels were previously examined.
+
+| Panel | Targets | Token perplexity | Top-1 accuracy | Bits per byte saved with adjusted interval |
+| --- | ---: | ---: | ---: | ---: |
+| Web | 33,064 | 228.54 → 227.49 | 9.55% → 9.59% | .002237 [.001525, .002969] |
+| Equal mean of four technical sites | 34,863 total | 239.41 → 238.54 | 9.62% → 9.54% | .001788 [.000968, .002587] |
+
+Both means improved across all six starts. The technical mean missed the .002 minimum, so the joint test failed. A projected hinge added less than .00004 BPB over dot on either family. Removing the preference from the current position after training cost .004796 and .004120 BPB. Removing it only from earlier positions had no resolved effect. [Frozen path comparisons](learning-geometry/order/paths/contrasts.csv)
+
 ### Can frequency adjustment after training explain the improvement?
 
 [Interactive calibration](https://www.raulv.dev/KAM/bias.html) · [Match two continuations](https://www.raulv.dev/KAM/assignment.html) · [Experiment, arithmetic and Lean proofs](learning-geometry/axis/calibration/) · [All scores](learning-geometry/axis/calibration/scores.csv)

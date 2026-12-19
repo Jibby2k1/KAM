@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**What does a useful memory have in common with the question?** · [Select equally many past errors](learning-geometry/order/#why-try-one-token-back) · [Give the previous token more weight](https://www.raulv.dev/KAM/lag.html) · [Find where the model uses it](learning-geometry/order/#where-did-the-dependence-arise)
+
 **What survives a vocabulary adjustment?** · [Cancel the bias with a pair of passages](learning-geometry/axis/assignment/) · [Find the best possible adjustment](learning-geometry/axis/calibration/) · [Try a shared table](https://www.raulv.dev/KAM/bias.html)
 
 **What changes if we start with token frequencies?** · [Matched training, geometry and controls](learning-geometry/axis/frequency.md) · [The key translation symmetry](learning-geometry/axis/keys/)
