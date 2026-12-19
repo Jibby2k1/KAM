@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**What does a useful memory have to store?** · [Measure three votes](learning-geometry/mean/) · [Follow learning](learning-geometry/mean/roles.svg) · [Bound predictable gains](learning-geometry/mean/conditional/) · [Test agreement](learning-geometry/mean/centering/) · [Interactive lesson](https://www.raulv.dev/KAM/mean.html)
+
 **Whose mistakes did the model learn to fix?** · [Reverse query and reference](learning-geometry/symmetry/proof/) · [Change training exposure](learning-geometry/symmetry/) · [Bound the gain with hindsight](learning-geometry/symmetry/bound/) · [Interactive counterexample](https://www.raulv.dev/KAM/roles.html)
 
 **Did learning from errors help on new examples?** · [Follow the learning curves](learning-geometry/partners/learning.svg) · [Hold out matching groups](learning-geometry/partners/) · [Verify the four-point kernel](learning-geometry/partners/kernel/)

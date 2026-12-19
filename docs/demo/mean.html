@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Move between split and agreeing memories. See how cancellation limits prediction and why subtracting pairs removes common evidence.">
+<title>What does subtraction erase? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}.minor{font-weight:620;color:var(--muted);font-size:.9rem;line-height:1.44}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.lab figure{margin:0}.lab figcaption{line-height:1.46}.lab h3{margin:0}
+.lab svg{max-width:24rem;margin:0 auto .3rem}.lab svg text{font-size:16px}
+.box .controls{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:.35rem 0 .9rem;margin-bottom:1.2rem}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.bar{height:.72rem;background:var(--line);border-radius:.18rem;position:relative;margin:.18rem 0 1rem}
+.bar span{height:100%;position:absolute;background:currentColor;border-radius:.15rem}
+.bar:after{content:"";position:absolute;top:-.16rem;bottom:-.16rem;left:50%;border-left:1px solid var(--ink)}
+.key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.key b{font-variant-numeric:tabular-nums}.bar .orange{right:50%}.bar .teal{left:50%}
+.rowdata th,.rowdata td{white-space:normal;padding:.42rem .35rem}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);gap:1.25rem}.box .controls{grid-template-columns:1fr;justify-items:stretch}.box .controls button{justify-self:start}.rowdata{font-size:.85rem}}
+@media(max-width:500px){.box{padding:.8rem}.stat b{float:none}.stat{grid-template-columns:1fr}.key{font-size:.89rem}}
+@media print{.bar,.box{print-color-adjust:exact}}
+.experiment .controls{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem}.experiment select{min-width:0;max-width:100%;font-size:.96rem}figure h3{font-size:1rem;text-align:center}svg .axis{stroke:var(--silver)}svg .data{fill:var(--teal)}svg .point{fill:var(--orange)}svg .tick{font-size:13px;fill:var(--muted)}svg .pos{stroke:var(--teal)}svg .neg{stroke:var(--orange)}.experiment .bar:after{display:none}.experiment .bar{height:1rem;display:flex;overflow:hidden}.experiment .bar span{position:static;border-radius:0}.buttons{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}.buttons button{font-size:.92rem}.experiment .note{font-size:.96rem}.experiment .rowdata{line-height:1.25}.experiment .stat>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}.experiment .stat b{font-size:1.09rem}a.button{display:inline-block}.experiment .bar{margin-top:.5rem}.experiment figure{align-self:start}.experiment figcaption{text-align:left}.experiment .summary{line-height:1.5}.experiment button{min-height:2.5rem}.experiment th,.experiment td{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.experiment .controls{grid-template-columns:minmax(0,1fr);gap:.55rem}.experiment .stat{grid-template-columns:minmax(0,1fr)}.experiment .lab svg{max-width:21rem}.experiment .lab figure{margin-inline:auto;max-width:26rem}}
+@media(max-width:410px){.experiment .rowdata{font-size:.8rem}.experiment .rowdata td,.experiment .rowdata th{padding:.48rem .2rem}.experiment .key{display:block}}
+@media print{.buttons{display:none}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+
+<a href="#mistakes">1. Read a memory</a>
+<a href="#lab">2. Explore the geometry</a>
+<a href="#hindsight">3. Know when to move</a>
+<a href="#mean">4. Recover the shared shift</a>
+</nav>
+<a href="roles.html">Previous lab · Whose prediction improved?</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Worked example</p>
+<h1>What does subtraction erase?</h1>
+<p class="lead">Three memories can all point toward the right answer. Subtract one from another and the evidence they share disappears. Even a perfect choice between pairs can then lose to a simple average.</p>
+<p><a href="#lab">Try the interactive example</a> or follow the calculation below. These are constructed cases with exact proofs.</p>
+</header>
+<section id="mistakes">
+<h2>1. Read a memory</h2>
+<p>A reader gives the next answer equal chances of A and B. Each memory contains an earlier forecast and the answer that followed. Suppose one forecast gave A a 60% chance and A occurred. The difference between what happened and what was forecast is (1 − 0.6, 0 − 0.4) = (+0.4, −0.4).</p>
+<p>The two coordinates always sum to zero. That puts every such error on <strong>one line</strong>. We can draw just the first number. A positive value pushes toward A and a negative one pushes toward B.</p>
+<p>A centered router compares memories in pairs. For each pair it can take up to half their difference, in either direction. It averages all three changes. A second rule simply averages the three errors and scales the result by ⅔. This gives both rules the same maximum total absolute weight on memories.</p>
+</section>
+<section id="lab">
+<h2>2. Explore the geometry</h2>
+<p>Start with mixed answers and move the chance of A away from 50%. Then give every memory the same error. Watch the range of moves available to the centered router.</p>
+<div class="box experiment">
+<div id="controls" class="controls" hidden>
+<div><label for="bank">Earlier answers</label>
+<select id="bank"><option value="split">A, B, B · Split</option><option value="identical">A, A, A · Identical errors</option><option value="distinct">A, A, A · Unequal errors</option></select></div>
+<div><label for="chance">True chance of A &nbsp;<output id="setting" for="chance">50%</output></label>
+<input id="chance" type="range" min="0" max="100" step="1" value="50" aria-describedby="slider-help">
+<div class="scale"><span>Always B</span><span>Always A</span></div></div>
+</div>
+<noscript><p>This example uses split answers and a true chance of A of 50%. Enable JavaScript to vary them.</p></noscript>
+<p class="small" id="slider-help">The slider sets how often A occurs given everything visible before the next answer. The original reader stays at 50%. We let the best advance choice know this true chance.</p>
+<div class="lab">
+<figure>
+<h3>Errors in memory</h3>
+<svg viewBox="0 0 340 184" role="img" aria-labelledby="donor-title donor-desc">
+<title id="donor-title">Three past forecasts and their errors</title>
+<desc id="donor-desc">All three forecasts were 50% for A. The first error is +0.5. The other two are −0.5.</desc>
+<text x="0" y="18" class="tick">P(A) → answer</text><text x="122" y="18" class="tick">Toward B</text><text x="331" y="18" text-anchor="end" class="tick">Toward A</text>
+<path class="axis" stroke-width="1" d="M125 47H325M125 93H325M125 139H325M225 30V150" opacity=".8"/>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path id="d0" class="pos" d="M225 47H325"/><path id="d1" class="neg" d="M225 93H125"/><path id="d2" class="neg" d="M225 139H125"/>
+</g>
+<g><circle id="dot0" class="data" cx="325" cy="47" r="6"/><circle id="dot1" class="point" cx="125" cy="93" r="6"/><circle id="dot2" class="point" cx="125" cy="139" r="6"/></g>
+<text x="0" y="52" id="row0">50% → A</text><text x="0" y="98" id="row1">50% → B</text><text x="0" y="144" id="row2">50% → B</text>
+<g text-anchor="middle"><text class="tick" x="125" y="170">−0.5</text><text class="tick" x="225" y="170">0</text><text class="tick" x="325" y="170">+0.5</text></g>
+</svg>
+<figcaption id="donors">One memory points right. Two point left.</figcaption>
+</figure>
+<figure>
+<h3>Possible edits to A’s score</h3>
+<svg viewBox="0 0 340 184" role="img" aria-labelledby="range-title range-desc">
+<title id="range-title">Centered choices compared with averaging</title>
+<desc id="range-desc">The centered range runs from −0.3333 to +0.3333. The scaled mean is −0.1111.</desc>
+<path class="axis" d="M20 66H320M20 125H320M170 42V150"/>
+<text x="10" y="22">Centered range</text><text x="330" y="22" id="bounds" text-anchor="end">±0.3333</text>
+<path id="span" d="M45 66H295" stroke="var(--link)" stroke-width="12" stroke-linecap="round" opacity=".52"/>
+<circle id="choice" cx="170" cy="66" r="7" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>
+<text x="10" y="103">Scaled mean</text><text id="average" x="330" y="103" text-anchor="end">−0.1111</text>
+<path id="mean-line" d="M170 125H128.3333333333" stroke-width="3" stroke="var(--link)"/>
+<rect id="mean-point" x="122.3333333333" y="119" width="12" height="12" fill="var(--link)"/>
+<g text-anchor="middle"><text class="tick" x="20" y="170">−0.4</text><text class="tick" x="170" y="170">0</text><text class="tick" x="320" y="170">+0.4</text></g>
+</svg>
+<figcaption>The dot gives the best centered edit for expected log probability. The square shows the scaled mean.</figcaption>
+</figure>
+</div>
+<div class="stat" aria-live="polite">
+<div>Hindsight alignment<b id="h">0.3333</b></div>
+<div>Predictable alignment<b id="b">0.0000</b></div>
+<div>Lost to cancellation<b id="gap">0.3333</b></div>
+</div>
+<div class="bar" aria-hidden="true"><span class="teal" id="kept" style="width:0%"></span><span class="orange" id="lost" style="width:100%"></span></div>
+<div class="key"><span class="teal">Predictable portion</span><span class="orange">Canceled portion</span></div>
+<p class="small">The full bar represents ⅓, the largest hindsight alignment in these examples. Alignment measures the initial direction of improvement. The table below includes the cost of changing the forecast.</p>
+<table class="rowdata"><caption>What the reader would predict</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">New chance of A</th><th scope="col">Expected log gain, nats</th></tr></thead>
+<tbody>
+<tr><th scope="row">No edit</th><td>50.00%</td><td>0.0000</td></tr>
+<tr><th scope="row">Best centered</th><td id="cp">50.00%</td><td id="cg">0.0000</td></tr>
+<tr><th scope="row">Scaled mean</th><td id="mp">44.47%</td><td id="mg">−0.0062</td></tr>
+</tbody></table>
+<p class="small">Positive gain means lower expected log loss than the original reader.</p>
+<p id="interpret" class="note summary" aria-live="polite">The reader already has the correct chances. Knowing the next answer would help, but any advance change to the forecast makes it worse on average.</p>
+<div id="presets" class="buttons" hidden><button type="button" id="reset">Reset to split</button><button type="button" id="agree">Try identical errors</button><button type="button" id="worked">Try unequal errors</button></div>
+</div>
+</section>
+<section id="hindsight">
+<h2>3. Know when to move</h2>
+<p>With split answers, the three errors are +½, −½ and −½. Each unlike pair contributes up to ⅙ to the edit after averaging. The like pair contributes zero. Together they allow any edit from −⅓ to +⅓.</p>
+<p>If we could peek at the answer, we would move right for A and left for B. The initial improvement would be ⅓ either way. Before seeing the answer we have to choose one direction. At a true chance of 75% for A, we gain a third three quarters of the time and lose a third one quarter of the time.</p>
+<p class="eq">Predictable alignment = ¾ × ⅓ − ¼ × ⅓ = ⅙.</p>
+<p>At 50% the two forces cancel completely. For any pair, the gap between hindsight and advance alignment is twice the smaller of the positive and negative contributions. This is why a high hindsight score alone says little about what the router can learn.</p>
+<details><summary>How does the dot choose a move?</summary>
+<p>An edit x adds x to A’s score and subtracts x from B’s. The reader’s new probability of A is p = 1 / (1 + exp(−2x)). If the true chance of A is q, the expected log gain over a 50% forecast is</p>
+<p class="eq">G(x) = q log(2p) + (1 − q) log(2 − 2p).</p>
+<p>The derivative is 2(q − p). The best change makes p equal q if possible, otherwise it moves to the nearest endpoint. At q = 0 or 1 it takes the corresponding endpoint. The dot shows this choice. The predictable alignment above instead measures the largest initial slope starting from zero.</p>
+</details>
+</section>
+<section id="mean">
+<h2>4. Recover the shared shift</h2>
+<p>Try identical errors with A certain. Every memory says +½. Each pair difference is zero. Averaging retains the common direction and the scaled mean raises the chance of A to 66.08%. Now keep A certain and try unequal errors.</p>
+<p>All three memories observed A after forecasting 50%, 60% and 70%. Their errors are +0.5, +0.4 and +0.3. Each pair can move by at most one sixth of its difference after averaging.</p>
+<p class="eq">Best centered edit = (0.1 + 0.2 + 0.1) / 6 = 1/15.<br>Scaled mean = ⅔ × (0.5 + 0.4 + 0.3) / 3 = 4/15.</p>
+<p>These give A probabilities of <strong>53.33%</strong> and <strong>63.03%</strong>. Even knowing that A is correct cannot make a centered rule reach the square. The shared shift lies outside its range.</p>
+<details><summary>Why multiply the mean by two thirds?</summary>
+<p>Write each pair preference as a number between −1 and 1. Call the preferences for pairs 12, 13 and 23 respectively u, v and w. Expanding the centered edit gives the three memory weights</p>
+<p class="eq">((u + v) / 6, (w − u) / 6, (−v − w) / 6).</p>
+<p>They sum to zero. Each has magnitude at most ⅓, so the sum of their absolute values is at most ⅔. The preferences (+1, +1, +1) attain that limit. The scaled mean gives each memory weight 2/9. This uses the same total absolute weight. The actual edits can still differ in size.</p>
+</details>
+<p class="note"><strong>Try reversing the odds.</strong> Set the true chance of A to zero and keep the three memories pointing toward A. The mean now hurts. Averaging helps only when the shared component predicts what the new query needs. These examples establish possibilities. How often each occurs requires new observations.</p>
+</section>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/mean">Proof and derivation</a> · <a href="roles.html">Whose prediction improved?</a> · <a href="index.html">Course index</a></footer>
+</main></div>
+<script>
+'use strict';
+function evaluateMean(bank,q){
+  const base=bank==='distinct'?[.5,.6,.7]:[.5,.5,.5];
+  const y=bank==='split'?[1,0,0]:[1,1,1];
+  const errors=base.map((p,k)=>y[k]-p);
+  const [a,b,c]=errors;
+  const range=(Math.abs(a-b)+Math.abs(a-c)+Math.abs(b-c))/6;
+  const mean=2*(a+b+c)/9;
+  const predictable=Math.abs(2*q-1)*range;
+  const best=q===0?-range:q===1?range:Math.min(range,Math.max(-range,Math.log(q/(1-q))/2));
+  function forecast(x){
+    const p=1/(1+Math.exp(-2*x));
+    return {p,gain:q*Math.log(2*p)+(1-q)*Math.log(2*(1-p))};
+  }
+  return {base,y,errors,range,mean,predictable,gap:range-predictable,best,centered:forecast(best),pooled:forecast(mean)};
+}
+const el=id=>document.getElementById(id);
+const pct=p=>(p*100).toFixed(2)+'%';
+function signed(x){
+  return (Math.abs(x)<.00005?'':x>0?'+':'−')+Math.abs(x).toFixed(4);
+}
+function render(){
+  const q=Number(el('chance').value)/100;
+  const bank=el('bank').value;
+  const r=evaluateMean(bank,q);
+  el('setting').textContent=Math.round(q*100)+'%';
+  r.errors.forEach((x,i)=>{
+    const end=225+x*200;
+    el('row'+i).textContent=Math.round(r.base[i]*100)+'% → '+(r.y[i]?'A':'B');
+    el('dot'+i).setAttribute('cx',end);
+    el('dot'+i).setAttribute('class',x<0?'point':'data');
+    el('d'+i).setAttribute('d','M225 '+(47+46*i)+'H'+end);
+    el('d'+i).setAttribute('class',x<0?'neg':'pos');
+  });
+  el('donor-desc').textContent='Errors for A in order are '+r.errors.map(signed).join(', ')+'.';
+  el('donors').textContent=bank==='split'?'One memory points right. Two point left.':
+    bank==='identical'?'Every error points right by exactly the same amount.':'All three errors point right, by different amounts.';
+  const position=x=>170+375*x;
+  el('span').setAttribute('d','M'+position(-r.range)+' 66H'+position(r.range));
+  el('choice').setAttribute('cx',position(r.best));
+  el('mean-line').setAttribute('d','M170 125H'+position(r.mean));
+  el('mean-point').setAttribute('x',position(r.mean)-6);
+  el('bounds').textContent=(r.range?'±':'')+r.range.toFixed(4);
+  el('average').textContent=signed(r.mean);
+  el('range-desc').textContent='The centered range runs from '+signed(-r.range)+' to '+signed(r.range)+'. The best edit is '+signed(r.best)+' and the scaled mean is '+signed(r.mean)+'.';
+  el('h').textContent=r.range.toFixed(4);
+  el('b').textContent=r.predictable.toFixed(4);
+  el('gap').textContent=r.gap.toFixed(4);
+  el('kept').style.width=pct(r.predictable*3);
+  el('lost').style.width=pct(r.gap*3);
+  el('cp').textContent=pct(r.centered.p);
+  el('cg').textContent=signed(r.centered.gain);
+  el('mp').textContent=pct(r.pooled.p);
+  el('mg').textContent=signed(r.pooled.gain);
+  const result=q===.5?'The reader already has the correct chances. Knowing the next answer would help, but any advance change to the forecast makes it worse on average.':
+    r.pooled.gain>r.centered.gain+1e-12?'The scaled mean beats every centered choice here. The shared shift moves the forecast closer in log loss to the true chances.':
+    r.pooled.gain<0?'The scaled mean moves too far or in the wrong direction. Keeping the original forecast would be better.':
+    'The best centered move matches or improves on the scaled mean in expected log probability.';
+  el('interpret').textContent=bank==='identical'?'Every centered edit is zero, even with the answer in hand. '+(q===.5?'The reader already has the correct chances. Shifting toward A hurts.':result):result;
+}
+el('theme').addEventListener('change',()=>{
+  if(el('theme').value) document.documentElement.dataset.theme=el('theme').value;
+  else delete document.documentElement.dataset.theme;
+});
+el('bank').addEventListener('change',render);
+el('chance').addEventListener('input',render);
+for(const [id,bank,q] of [['reset','split',50],['agree','identical',100],['worked','distinct',100]]){
+  el(id).addEventListener('click',()=>{el('bank').value=bank;el('chance').value=String(q);render();});
+}
+render();
+el('themebox').hidden=el('controls').hidden=el('presets').hidden=false;
+</script>
+</body></html>

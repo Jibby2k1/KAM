@@ -5,6 +5,19 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can three past tokens improve a frozen reader?
+
+[Study and worked calculation](learning-geometry/mean/) · [Interactive example](https://www.raulv.dev/KAM/mean.html) · [All 12 vote rules](learning-geometry/mean/votes.csv) · [Learned comparisons](learning-geometry/mean/routing.csv)
+
+A vote after matching the last two tokens at any position reached 16,973 of 67,927 predictions. Matching position too reached 1,199. Each of three earlier passages adds one third to the logit of its observed continuation. The two-token rule beat both the unchanged reader and a one-token rule with identical coverage on both families in two adjusted checks.
+
+| Opened text, six starts | Eligible / all | Base perplexity | Vote perplexity | Mean error perplexity | Top-one, base → vote | Vote saving, bits per byte |
+|---|---:|---:|---:|---:|---:|---:|
+| Web | 8,587 / 33,064 | 228.54 | 223.79 | 223.75 | 9.55% → 10.14% | .010198 |
+| Four technical sites | 8,386 / 34,863 | 239.41 | 235.67 | 235.62 | 9.62% → 10.08% | .007708 |
+
+Technical means weight the four sites equally. All positions count. Subtracting the three earlier forecasts as well produced a small, unresolved change. A separate 108-fit experiment found no qualifying improvement from learned centered routing. A hindsight oracle could exceed the mean at matched update budgets. The useful vote requires a separate bank and leaves reader weights unchanged. These diagnostics establish no neural pretraining advantage.
+
 ### Which prediction benefits from a familiar reference?
 
 [Worked proof and controlled comparison](learning-geometry/symmetry/) · [Interactive example](https://www.raulv.dev/KAM/roles.html) · [32 decisions](learning-geometry/symmetry/contrasts.csv) · [Full score table](learning-geometry/symmetry/summary.csv)
