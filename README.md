@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can a late correction catch an early start?** [Give the model the answers](https://www.raulv.dev/KAM/bias.html) or [match two continuations](https://www.raulv.dev/KAM/assignment.html). Even a perfect choice of one fixed token table left a gap on Web. The result changed on smaller panels. [Derivation and limits](docs/research/learning-geometry/axis/calibration/)
+
 **A small pretraining improvement shared by both heads.** [Starting with token frequencies](docs/research/learning-geometry/axis/frequency.md) lowered Web token perplexity from 276.6 to 228.5 for dot attention. The nonlinear head gained about as much. Six starts on previously examined text.
 
 **What changes inside a model as it learns?** [Watch the states line up and spread apart](https://www.raulv.dev/KAM/axis.html). A last-token lookup recovered nearly all the measured benefit of one changing coordinate. [Plot, controls and proofs](docs/research/learning-geometry/axis/README.md)

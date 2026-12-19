@@ -1,5 +1,7 @@
 # What is a shared direction good for?
 
+[Which ending belongs to which passage?](assignment/) · [Can a late correction catch up?](calibration/)
+
 [Explore the angles](https://www.raulv.dev/KAM/axis.html) · [When similar examples mislead](neighbors.md) · [Scorecard](../../BENCHMARKS.md) · [Research tree](../../RESEARCH_TREE.md)
 
 By update 64 the states in a small language model pointed mostly the same way. At update 216 they had spread out again. **The shared direction mattered more for predicting the next token after the states had spread out**, in one specific sense. By then, forcing the amount of that direction to be identical for every prefix hurt predictions on all five panels. Keeping a small table with one value per last visible token recovered nearly the entire measured loss.

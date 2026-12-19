@@ -1,5 +1,7 @@
 # Can the model start with what counting already tells us?
 
+[Which ending belongs to which passage?](assignment/) · [Can a late correction catch up?](calibration/)
+
 [Watch the original states move](https://www.raulv.dev/KAM/axis.html) · [The readout intervention](README.md) · [Numbers by site](prior-scores.csv) · [Paired tests](prior-contrasts.csv)
 
 **Yes, in this small training run.** We gave the model a list of how often each token occurred in the training text. Before it had learned any context, it could already favor common tokens. After one pass, both models still predicted better. The benefit was about the same for dot attention and the nonlinear projected hinge.

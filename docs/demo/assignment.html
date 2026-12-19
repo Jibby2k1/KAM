@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Match two endings to two passages. Try changing word frequency and context, then see how two trained readers did on 5,188 pairs.">
+<title>Which ending belongs to which passage? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.97fr);gap:1.25rem;align-items:center}.box figure{margin:0 auto;width:100%;max-width:25rem}.lab section{margin:0}.box h3{font-size:1.05rem;margin:0 0 .5rem}.box,.check{font-variant-numeric:tabular-nums}.box figcaption{margin-top:.4rem}.axis{stroke:var(--silver);fill:none}.grid{stroke:var(--line);fill:none}.map{fill:var(--page)}.plot{fill:none;stroke:var(--link);stroke-width:3;stroke-linecap:round}.spot{fill:var(--ink);stroke:var(--page);stroke-width:2.5}.anchor{fill:var(--page);stroke:var(--teal);stroke-width:2.5}.guide{stroke:var(--ink);stroke-dasharray:4 5;opacity:.72}.good{fill:var(--teal)}.poor{fill:var(--orange)}.limit{stroke:var(--ink);stroke-width:1.25;fill:none}.hint{font-size:.92rem;color:var(--muted)}
+.act{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 .3rem}.act button{font-size:.92rem;min-height:2.5rem}.toggle{display:flex;align-items:center;gap:.55rem}.toggle input{width:1.15rem;height:1.15rem;accent-color:var(--link);margin:0}.drag{margin:.8rem 0}.drag label{display:flex;justify-content:space-between;gap:.35rem;font-weight:600}.drag output{white-space:nowrap}input[type=range]{display:block;width:100%;height:2rem;margin:.1rem 0;accent-color:var(--link);cursor:pointer}input[disabled]{cursor:default}.meter{display:flex;gap:.45rem;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line);padding-top:.65rem;margin:.5rem 0 .2rem;justify-content:space-between}.meter b{font-size:1.38rem;font-weight:650;letter-spacing:-.015em}.lab .hint{margin:.25rem 0}.box .readout{margin:.5rem 0;border-top:1px solid var(--line);padding-top:.7rem}
+.formula{font:1.15rem/1.6 Georgia,serif;overflow-wrap:anywhere}.formula p{margin:.25rem 0}.eq{margin:.9rem 0;overflow-wrap:normal}.score{font-weight:650}.calc thead th{white-space:normal}.calc tbody th{white-space:normal}.calc{margin:1rem 0}.calc td,.calc th{vertical-align:middle}.calc tr:last-child td,.calc tr:last-child th{border-bottom:0}.box .focus{background:var(--page)}.muted{fill:var(--muted)}.chart-label{font-size:14px}.readout{min-height:3.5rem}
+@media(max-width:740px){.lab{grid-template-columns:1fr;gap:.9rem}.lab figure{max-width:22rem}.lab .actions{order:-1}.box figure{max-width:23rem}.readout{min-height:0}.box{padding:.8rem}.eq{padding:.55rem .7rem}.act button{padding:.35rem .48rem}.calc th,.calc td{padding:.35rem .25rem}.theme{float:none;margin-top:.6rem}aside nav{margin:.55rem 0}}
+@media(max-width:410px){.box{padding:.7rem .6rem}.eq,.formula{font-size:1rem}.calc td,.calc th{font-size:.81rem}.drag label{font-size:.95rem}details{padding:.75rem}.box .hint{font-size:.88rem}.meter b{font-size:1.2rem}.box .act button{font-size:.87rem}}
+@media print{.act,.toggle,.drag,.theme{display:none}.lab{display:block}.box{break-inside:avoid}.box figure{max-width:18rem}.box svg{print-color-adjust:exact}}
+
+
+.map text,.interval text{font-size:17px;font-weight:590}
+.map .right{fill:var(--teal)}.map .swap{fill:var(--orange)}
+.map .lbl{fill:var(--ink);font-size:19px;font-weight:630}
+.lab{grid-template-columns:minmax(0,1.2fr) minmax(16rem,1fr);gap:1.5rem}
+.lab .actions{min-width:0}
+.example{display:flex;gap:.55em 1.8em;flex-wrap:wrap;margin:1rem 0 1.25rem}
+.example span{font:1.18rem/1.45 Georgia,serif}
+.example b{color:var(--teal);font-family:system-ui,sans-serif;font-size:.98em}
+.box,.change{font-variant-numeric:tabular-nums}
+.box p,.note{max-width:none}
+.drag{margin:.3rem 0 .55rem}.drag label{flex-wrap:wrap}
+.hint,.minor{font-size:.9rem;line-height:1.5;color:var(--muted)}
+.minor{font-weight:650;margin:0 0 .35rem}
+.split{display:flex;height:.72rem;margin:.6rem 0 .4rem;background:var(--orange);border-radius:.6rem;overflow:hidden}
+.split span{background:var(--teal)}
+.sides{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35rem;font-size:.91rem}
+.sides strong{font-weight:650}
+.sides strong:last-child{text-align:right}
+.pair{min-height:6.2rem;font-variant-numeric:tabular-nums}
+.box .pair p{margin:.7rem 0 0;line-height:1.5}
+.box figcaption{line-height:1.46}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5em}
+.work p{margin:0}
+.work span{display:block;font-family:Georgia,serif;font-size:1.12rem}
+.work>div{padding:.72rem 1rem;background:var(--panel);border-radius:.35rem}
+.box .intervalfig{width:100%;max-width:34rem}
+.interval .tick{fill:var(--muted);font-size:16px;font-weight:450}
+.pick{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.pick button[aria-pressed=true]{color:var(--page);background:var(--link);border-color:var(--link)}
+button{min-height:2.5rem;touch-action:manipulation}
+.num{font-variant-numeric:tabular-nums}
+table th,table td{white-space:normal;vertical-align:middle;padding:.48rem .32rem}
+table td{white-space:nowrap}
+.subtle{font-size:.9rem;color:var(--muted)}
+.eq{overflow-wrap:anywhere}
+body main .range{margin:1rem 0 .45rem}
+@media(max-width:960px){.theme{float:none;margin:.6rem 0 0}aside nav{margin:.4rem 0}}
+@media(max-width:740px){
+ .lab{grid-template-columns:minmax(0,1fr);gap:.9rem}.lab .actions{order:initial}.lab figure{max-width:24rem}
+ .pair{min-height:0}.lab .drag input{max-width:100%}.lab .act button{min-height:2.6rem}
+ .example span{font-size:1.08rem}
+}
+@media(max-width:510px){
+ main{padding-left:1.05rem;padding-right:1.05rem}
+ .work{grid-template-columns:1fr}.work>div{padding:.5rem .8rem}
+ .work span{display:inline-block;margin-left:.45rem}
+ .pick button{min-height:2.6rem;font-size:.92rem}.pick{gap:.27rem}
+ .scorebox{padding:.6rem .5rem}.sides{font-size:.87rem}
+ table{font-size:.81rem}table td,table th{padding:.43rem .19rem}
+ .sites th,.sites td{text-align:right}.sites th:first-child{text-align:left;overflow-wrap:anywhere}
+ .sites td span{display:block}.sites td .arrow{display:none}
+}
+@media(max-width:370px){table{font-size:.765rem}table td,table th{padding:.41rem .11rem}.sides{font-size:.83rem}}
+@media print{.interactive,aside,.skip{display:none!important}.split{print-color-adjust:exact}.lab figure{max-width:20rem}details table{break-inside:avoid}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#lab">1. Match the endings</a>
+<a href="#why">2. Cancel the bias</a>
+<a href="#measure">3. Read the evidence</a>
+<a href="#information">4. Count the bits</a>
+</nav>
+<a href="axis.html">Previous lab · Hidden states</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning dynamics · Prediction and context</p>
+<h1>Which ending belongs to which passage?</h1>
+<p class="lead">A model can improve its predictions by learning how often words occur. How could we tell if it also got better at using the words around them?</p>
+<p>Give it two passages and two endings. Require it to use each ending exactly once. Even a strong preference for one word helps both arrangements equally.</p>
+</header>
+<section id="lab">
+<h2>1. Match the endings</h2>
+<p>Imagine a model with just two possible next words. These are the original sentences in our example.</p>
+<div class="example"><span>“The violinist tuned the <b>violin</b>.”</span><span>“The keeper caught the <b>ball</b>.”</span></div>
+<p>Both passages stop at <em>the</em>. Increase the preference for <em>ball</em> until the model favors it in both passages. Watch the chance of the original pairing. Then change the strength of the context.</p>
+<p id="offline" class="note">The example is set to the starting values. The chart shows bits saved per 1,000 pairs. Enable JavaScript to adjust the example and switch metrics.</p>
+<div class="box">
+<p class="minor">Illustration · Two words, two possible orders</p>
+<div class="lab">
+<figure>
+<svg id="paths" class="map" viewBox="0 0 370 217" role="img" aria-labelledby="maptitle mapdesc">
+<title id="maptitle">Predicted next words for the two passages</title>
+<desc id="mapdesc">The violinist passage gets 66.7% violin and 33.3% ball. The keeper passage gets 33.3% violin and 66.7% ball.</desc>
+<g fill="none">
+<g stroke="var(--orange)" stroke-dasharray="9 6.8">
+<path id="ib" d="M95 42L292 175" stroke-width="4.5"/>
+<path id="jv" d="M95 175L292 42" stroke-width="4.5"/>
+</g>
+<g stroke="var(--teal)">
+<path id="iv" d="M95 42H292" stroke-width="7.5"/>
+<path id="jb" d="M95 175H292" stroke-width="7.5"/>
+</g>
+</g>
+<g fill="var(--ink)"><circle cx="95" cy="42" r="6"/><circle cx="95" cy="175" r="6"/><circle cx="292" cy="42" r="6"/><circle cx="292" cy="175" r="6"/></g>
+<text class="lbl" x="1" y="48">Violinist</text><text class="lbl" x="1" y="181">Keeper</text>
+<text class="lbl" x="306" y="48">violin</text><text class="lbl" x="306" y="181">ball</text>
+<g text-anchor="middle">
+<text class="right" id="ivp" x="194" y="24">66.7%</text>
+<text class="right" id="jbp" x="194" y="207">66.7%</text>
+<g fill="var(--panel)"><rect x="112" y="62" width="68" height="29" rx="5"/><rect x="112" y="126" width="68" height="29" rx="5"/></g>
+<text class="swap" id="ibp" x="146" y="82">33.3%</text>
+<text class="swap" id="jvp" x="146" y="146">33.3%</text>
+</g>
+</svg>
+<figcaption>Read each line from left to right. Thicker lines mean higher next-word probabilities. The solid lines give the original endings. The dashed lines exchange them.</figcaption>
+</figure>
+<div class="actions">
+<div class="interactive" id="sliders" hidden>
+<div class="drag"><label for="bias">Preference for “ball” <output for="bias" id="biasval">0 bits</output></label>
+<input id="bias" type="range" min="-5" max="5" step=".25" value="0" aria-describedby="bithelp">
+</div>
+<div class="drag"><label for="context">Context strength <output id="contextval" for="context">1 bit</output></label>
+<input id="context" type="range" min="-3" max="3" step=".25" value="1" aria-describedby="bithelp"></div>
+<p id="bithelp" class="hint">Each extra bit doubles the odds for the favored word. Positive context favors the original ending in each passage.</p>
+<div class="act"><button id="strong">Favor “ball”</button><button id="neutral">No context</button><button id="reset">Reset</button></div>
+</div>
+<div class="pair" aria-live="polite" aria-atomic="true">
+<div class="meter">Original pairing <b id="chance" class="teal">80.0%</b></div>
+<div class="split" aria-hidden="true"><span id="fill" style="width:80%"></span></div>
+<div class="sides"><strong class="teal" id="right">Original 80.0%</strong><strong class="orange" id="wrong">Swapped 20.0%</strong></div>
+<p id="interpret" class="hint">Each passage favors its original word. The original pairing has 4 times the weight of the swap.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="why">
+<h2>2. Why a fixed preference cancels</h2>
+<p>Start at the default settings. The model gives the original word a probability of ⅔ in each passage. Multiply the two probabilities to score each possible order.</p>
+<div class="work">
+<div><strong class="teal">Original order</strong><span>⅔ × ⅔ = 4/9</span></div>
+<div><strong class="orange">Swapped order</strong><span>⅓ × ⅓ = 1/9</span></div>
+</div>
+<p>The two assignments use each word once. We rule out the other outcomes, such as using <em>ball</em> twice. Divide the weight of the original by the sum of the two remaining weights.</p>
+<div class="eq">P(original order) = (4/9) / (4/9 + 1/9) = 4/5 = 80%</div>
+<p>Now add three bits to the score of <em>ball</em>. Its odds rise eightfold in <em>both</em> passages. Even the violinist passage now gives <em>ball</em> an 80% chance. But the original order contains one <em>ball</em>, and so does the swap. The factor of eight cancels, leaving the same four-to-one odds for the original order.</p>
+<details>
+<summary>Work through the scores at the current settings</summary>
+<p>A score of <i>s</i> bits gives a word weight of 2<sup><i>s</i></sup>. Divide by the sum of the two weights in its row to get the probabilities in the diagram. Write <i>b</i> for the preference for <em>ball</em> and <i>c</i> for the context strength.</p>
+<table><caption>Illustrative scores in bits</caption>
+<thead><tr><th scope="col">Passage</th><th scope="col">violin</th><th scope="col">ball</th></tr></thead>
+<tbody><tr><th scope="row">Violinist</th><td id="sc">c = 1</td><td id="sb">b = 0</td></tr>
+<tr><th scope="row">Keeper</th><td>0</td><td id="sbc">b + c = 1</td></tr></tbody></table>
+<p>Each assignment uses one score from each row. The two row totals in the probability denominators therefore cancel. Subtract the sum of swapped scores from the original sum to get the log odds in bits.</p>
+<div class="eq">Margin = c + (b + c) − b − 0 = 2c<br>
+<span id="calc">P(original) = 1 / (1 + 2⁻²) = 80.0%</span></div>
+<p>The trained models use natural logarithms for their raw scores. Divide a raw score by ln 2 to express it in bits.</p>
+</details>
+<details>
+<summary>What survives in a real language model?</summary>
+<p>For two passages <i>i</i> and <i>j</i>, let <i>a</i> and <i>b</i> be their actual next tokens. For a linear output layer, the score of a token is a dot product of a hidden state <i>h</i> and a token vector <i>w</i>, plus a fixed token bias. Subtracting the two assignment scores gives</p>
+<div class="eq">m = s(i,a) + s(j,b) − s(i,b) − s(j,a)<br>= (h<sub>i</sub> − h<sub>j</sub>) · (w<sub>a</sub> − w<sub>b</sub>).</div>
+<p>The difference between the two passages has to point toward the difference between the candidate tokens for the original order to win. A constant added to every occurrence of a token drops out. Any score depending only on the last visible token and the candidate also drops out when the last visible tokens match.</p>
+<p>This calculation holds with the weights frozen. Giving the model token frequencies <em>before training</em> can change the hidden states and token vectors themselves. That is why a gain in the matching test is still possible.</p>
+</details>
+</section>
+<section id="measure">
+<h2>3. Did training change the match?</h2>
+<p>We trained each of two small readers with and without a head start. The head start added log token frequencies from the training text to the initial output bias. We call it the <strong>frequency prior</strong>. All parameters could still learn.</p>
+<p>At 216 updates, the prior improved ordinary next-token prediction in both readers. For example, the dot reader’s Web perplexity fell from <strong>276.6</strong> to <strong>228.5</strong>. We then froze the models and tested <strong>5,188 pairs</strong> of passages ending in the same visible token. The question was whether the models could match each observed next token to its own passage.</p>
+<div class="box scorebox">
+<p class="minor">Measured results · Six paired training starts</p>
+<div class="pick interactive" role="group" aria-label="Metric for the measured comparison" id="metric" hidden>
+<button aria-pressed="true" data-metric="bits">Log score</button>
+<button aria-pressed="false" data-metric="accuracy">Accuracy</button>
+</div>
+<h3 id="units">Bits saved per 1,000 pairs</h3>
+<figure class="intervalfig">
+<svg viewBox="0 0 432 225" class="interval" role="img" id="forest"><title>Bits saved per 1,000 pairs</title><desc>Web · Dot +2.98, interval −2.56 to +8.69. Web · Hinge +2.95, interval −2.60 to +8.67. 4 sites · Dot +5.20, interval −0.36 to +10.91. 4 sites · Hinge +5.24, interval −0.31 to +10.96.</desc><path d="M140 12V184" fill="none" stroke="var(--line)" stroke-width="1.2"/><text x="140" y="209" class="tick" text-anchor="middle">−4</text><path d="M206.75 12V184" fill="none" stroke="var(--silver)" stroke-width="2"/><text x="206.75" y="209" class="tick" text-anchor="middle">0</text><path d="M273.5 12V184" fill="none" stroke="var(--line)" stroke-width="1.2"/><text x="273.5" y="209" class="tick" text-anchor="middle">+4</text><path d="M340.25 12V184" fill="none" stroke="var(--line)" stroke-width="1.2"/><text x="340.25" y="209" class="tick" text-anchor="middle">+8</text><path d="M407 12V184" fill="none" stroke="var(--line)" stroke-width="1.2"/><text x="407" y="209" class="tick" text-anchor="middle">+12</text><text x="2" y="39">Web · Dot</text><g fill="var(--link)" stroke="var(--link)" stroke-width="2.5"><path d="M163.98306571686874 33H351.8337573727282 M163.98306571686874 27v12 M351.8337573727282 27v12" fill="none"/><circle cx="256.52290407012003" cy="33" r="6"/></g><text x="2" y="82">Web · Hinge</text><g fill="var(--link)" stroke="var(--link)" stroke-width="2.5"><path d="M163.41956254249848 76H351.4530743291607 M163.41956254249848 70v12 M351.4530743291607 70v12" fill="none"/><circle cx="255.9748553682458" cy="76" r="6"/></g><text x="2" y="125">4 sites · Dot</text><g fill="var(--teal)" stroke="var(--teal)" stroke-width="2.5"><path d="M200.7742186458072 119H388.86487546629655 M200.7742186458072 113v12 M388.86487546629655 113v12" fill="none"/><circle cx="293.4692451845942" cy="119" r="6"/></g><text x="2" y="168">4 sites · Hinge</text><g fill="var(--teal)" stroke="var(--teal)" stroke-width="2.5"><path d="M201.51458447951728 162H389.6696555748596 M201.51458447951728 156v12 M389.6696555748596 156v12" fill="none"/><circle cx="294.18508434659634" cy="162" r="6"/></g></svg>
+<figcaption>A point to the right of zero favors the frequency prior. Each line is a 95% interval adjusted for eight comparisons. “Hinge” denotes the projected hinge variant of attention.</figcaption>
+</figure>
+<p class="hint" id="metricText" aria-live="polite">Each log score moved slightly in favor of the prior. Every interval extends to both sides of zero.</p>
+</div>
+<p class="note"><strong>The matching result is unresolved.</strong> The estimates allow a small benefit or a small cost. We cannot say the readers learned to match endings better, or that the entire prediction gain came from token frequency.</p>
+<details>
+<summary>See both measures and their intervals</summary>
+<p>Log loss is −log₂ of the probability assigned to the observed order. We subtract the loss with the prior from the loss without it. For accuracy we subtract ordinary accuracy from accuracy with the prior, with half credit for ties.</p>
+<table><caption>Bits saved per 1,000 pairs</caption><thead><tr><th scope="col">Sample</th><th scope="col">Gain</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Web · Dot</th><td>+2.98</td><td>−2.56 to +8.69</td></tr><tr><th scope="row">Web · Hinge</th><td>+2.95</td><td>−2.60 to +8.67</td></tr><tr><th scope="row">4 sites · Dot</th><td>+5.20</td><td>−0.36 to +10.91</td></tr><tr><th scope="row">4 sites · Hinge</th><td>+5.24</td><td>−0.31 to +10.96</td></tr></tbody></table><table><caption>Accuracy gain in percentage points</caption><thead><tr><th scope="col">Sample</th><th scope="col">Gain</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Web · Dot</th><td>−0.07</td><td>−1.40 to +1.26</td></tr><tr><th scope="row">Web · Hinge</th><td>−0.23</td><td>−1.56 to +1.12</td></tr><tr><th scope="row">4 sites · Dot</th><td>+0.82</td><td>−0.25 to +1.89</td></tr><tr><th scope="row">4 sites · Hinge</th><td>+0.81</td><td>−0.28 to +1.86</td></tr></tbody></table>
+<p>The differences use the full precision of each estimate. The ordinary prediction score per byte and the assignment score per pair have different units.</p>
+</details>
+<details>
+<summary>Inspect the five sources separately</summary>
+<table class="sites"><caption>Bits per pair, lower is better · Usual then prior</caption><thead><tr><th scope="col">Source</th><th scope="col">Pairs</th><th scope="col">Dot</th><th scope="col">Hinge</th></tr></thead><tbody><tr><th scope="row">Web</th><td>2,345</td><td><span>0.9768</span><span class="arrow"> → </span><span>0.9738</span></td><td><span>0.9768</span><span class="arrow"> → </span><span>0.9739</span></td></tr><tr><th scope="row">Godot</th><td>840</td><td><span>0.9944</span><span class="arrow"> → </span><span>0.9929</span></td><td><span>0.9944</span><span class="arrow"> → </span><span>0.9930</span></td></tr><tr><th scope="row">Open<wbr>Telemetry</th><td>832</td><td><span>0.9899</span><span class="arrow"> → </span><span>0.9817</span></td><td><span>0.9900</span><span class="arrow"> → </span><span>0.9817</span></td></tr><tr><th scope="row">Electron</th><td>485</td><td><span>0.9848</span><span class="arrow"> → </span><span>0.9827</span></td><td><span>0.9849</span><span class="arrow"> → </span><span>0.9828</span></td></tr><tr><th scope="row">CCOS</th><td>686</td><td><span>0.9893</span><span class="arrow"> → </span><span>0.9803</span></td><td><span>0.9895</span><span class="arrow"> → </span><span>0.9804</span></td></tr></tbody></table><table class="sites"><caption>Accuracy, higher is better · Usual then prior</caption><thead><tr><th scope="col">Source</th><th scope="col">Pairs</th><th scope="col">Dot</th><th scope="col">Hinge</th></tr></thead><tbody><tr><th scope="row">Web</th><td>2,345</td><td><span>55.20%</span><span class="arrow"> → </span><span>55.13%</span></td><td><span>55.32%</span><span class="arrow"> → </span><span>55.09%</span></td></tr><tr><th scope="row">Godot</th><td>840</td><td><span>53.27%</span><span class="arrow"> → </span><span>53.83%</span></td><td><span>53.31%</span><span class="arrow"> → </span><span>53.83%</span></td></tr><tr><th scope="row">Open<wbr>Telemetry</th><td>832</td><td><span>52.46%</span><span class="arrow"> → </span><span>53.25%</span></td><td><span>52.38%</span><span class="arrow"> → </span><span>53.04%</span></td></tr><tr><th scope="row">Electron</th><td>485</td><td><span>54.23%</span><span class="arrow"> → </span><span>54.71%</span></td><td><span>54.26%</span><span class="arrow"> → </span><span>54.60%</span></td></tr><tr><th scope="row">CCOS</th><td>686</td><td><span>52.70%</span><span class="arrow"> → </span><span>54.15%</span></td><td><span>52.43%</span><span class="arrow"> → </span><span>54.13%</span></td></tr></tbody></table>
+<p>Each column shows the usual start followed by the frequency prior. CCOS stands for Creative Commons Open Source. We average the four technical sites equally. Web is a separate comparison.</p>
+<p>We kept ties, including cases where both passages had the same next token. Also requiring the same token position left just 484 pairs. In that smaller set, dot accuracy decreased by 2.06 percentage points on Web and increased by 3.53 points in the four-site average. These are descriptive checks.</p>
+</details>
+<details>
+<summary>How much evidence do these intervals cover?</summary>
+<p>We paired Web hosts or publication days within each site, without reusing a group. We matched passages from the two groups by last visible token, without using their next tokens to choose partners. Web contributed 2,345 matches in 192 host pairs. The four project sites contributed 2,843 matches in 212 pairs of publication days.</p>
+<p>We averaged the differences over six training starts and resampled whole group pairs 30,000 times. The interval tails allow for eight tests. Our rule also required a material difference of at least 0.002 bit per pair or 0.2 percentage point, agreement in five or more starts and agreement after dropping any one group pair. None of the eight intervals excluded zero.</p>
+<p>All five sources had been examined before. The uncertainty reflects these matched groups and runs. Shared authors, formatting and token position can still matter. The test cannot isolate semantic understanding.</p>
+</details>
+</section>
+<section id="information">
+<h2>4. What does one bit buy us?</h2>
+<p>Imagine flipping a fair coin to decide which order to display the two candidate endings in. A reader that always gives each order a 50% chance spends one bit per answer, since −log₂(½) = 1. A lower average cost tells us how far the reader got beyond that guess.</p>
+<div class="eq">Web dot reader, bits saved against a fair guess<br>
+Ordinary start · 1 − 0.97683 = 0.02317<br>
+Frequency prior · 1 − 0.97384 = 0.02616</div>
+<p>Both sample averages beat one bit. Their small difference is uncertain. The number of bits saved describes a reader making predictions. It does not tell us exactly how much information the passages contain.</p>
+<details>
+<summary>How does that connect to mutual information?</summary>
+<p>Let <i>B</i> be the fair coin and <i>X</i> the two passages plus the candidates in their displayed order. For any reader assigning positive probabilities <i>q</i>, expected log loss <i>L</i> in bits obeys</p>
+<div class="eq">1 − L(q) = I(B; X) − E<sub>X</sub> D<sub>KL</sub>(p(B | X) ∥ q(B | X)).</div>
+<p>Here, <i>p</i> denotes the true conditional probabilities. The last term measures how far the reader’s probabilities are from the true conditional probabilities. It is nonnegative. With the same observations, a better reader can close that gap while the information in the input stays constant. This identity concerns an expectation over the population. The finite sample averages above carry uncertainty.</p>
+</details>
+<p>Try the <a href="axis.html">hidden-state lab</a> to see how the directions in a reader change during training. Here we tested one specific use of those directions by taking away the advantage of a fixed word preference.</p>
+</section>
+<footer><a href="axis.html">Previous lab · Hidden states</a> · <a href="index.html">Course index</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/axis/assignment">Scores and Lean proofs</a></footer>
+</main></div>
+<script>
+(()=>{
+const effects={"bits":[["Web · Dot",0.0029826459367862206,-0.002562812541311237,0.008694157745182214],["Web · Hinge",0.0029498040670109843,-0.002596580521797843,0.008671345278151952],["4 sites · Dot",0.005196658887466316,-0.0003580992571800935,0.010913250964272453],["4 sites · Hinge",0.005239555616275437,-0.0003137327652723718,0.010961477487632036]],"accuracy":[["Web · Dot",-0.0007107320540156357,-0.01402466607238269,0.012582278708663505],["Web · Hinge",-0.0023454157782515994,-0.01558225650254031,0.011217599653875275],["4 sites · Dot",0.008189077898587025,-0.0024901270234325423,0.018854226412262177],["4 sites · Hinge",0.008053133979933501,-0.0027664484818851745,0.018632630874061744]]};
+const signed = (v,n=2) => (v<0?'−':v>0?'+':'') + Math.abs(v).toFixed(n);
+function forest(key){
+ const bits=key==='bits',scale=bits?1000:100;
+ const ticks=bits?[-4,0,4,8,12]:[-2,-1,0,1,2];
+ const x=v=>140+(v-ticks[0])*267/(ticks[4]-ticks[0]);
+ const rows=effects[key].map(([label,d,l,h])=>[label,d*scale,l*scale,h*scale]);
+ const desc=rows.map(([label,d,l,h])=>label+' '+signed(d)+', interval '+signed(l)+' to '+signed(h)).join('. ');
+ let out='<title>'+(bits?'Bits saved per 1,000 pairs':'Accuracy gain in percentage points')+'</title><desc>'+desc+'.</desc>';
+ for(const tick of ticks){
+   const t=x(tick);
+   out+='<path d="M'+t+' 12V184" fill="none" stroke="var(--'+(tick?'line':'silver')+')" stroke-width="'+(tick?1.2:2)+'"/>';
+   out+='<text x="'+t+'" y="209" class="tick" text-anchor="middle">'+signed(tick,0)+'</text>';
+ }
+ for(const [i,[label,d,l,h]] of rows.entries()){
+   const y=33+43*i;
+   const color=i<2?'var(--link)':'var(--teal)';
+   out+='<text x="2" y="'+(y+6)+'">'+label+'</text>';
+   out+='<g fill="'+color+'" stroke="'+color+'" stroke-width="2.5">';
+   out+='<path d="M'+x(l)+' '+y+'H'+x(h)+' M'+x(l)+' '+(y-6)+'v12 M'+x(h)+' '+(y-6)+'v12" fill="none"/>';
+   out+='<circle cx="'+x(d)+'" cy="'+y+'" r="6"/></g>';
+ }
+ return out;
+}
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).textContent=s};
+const pct=p=>(100*p).toFixed(1)+'%';
+const val=x=>String(x).replace('-','−');
+const bits=x=>val(x)+(Math.abs(x)===1?' bit':' bits');
+const odds=(n)=>Number((2**Math.abs(n)).toFixed(2)).toString();
+function draw(){
+ const b=Number($('bias').value),c=Number($('context').value);
+ const model={iv:1/(1+2**(b-c)),jb:1/(1+2**(-b-c))};
+ model.ib=1-model.iv;model.jv=1-model.jb;
+ const probability=1/(1+2**(-2*c));
+ for(const [k,v] of Object.entries(model)){
+   $(k).setAttribute('stroke-width',1.5+9*v);
+   put(k+'p',pct(v));
+ }
+ put('mapdesc','The violinist passage gets '+pct(model.iv)+' violin and '+pct(model.ib)+' ball. The keeper passage gets '+pct(model.jv)+' violin and '+pct(model.jb)+' ball.');
+ for(const [id,n] of [['bias',b],['context',c]]){
+  put(id+'val',bits(n));$(id).setAttribute('aria-valuetext',bits(n));
+ }
+ put('sc','c = '+val(c));put('sb','b = '+val(b));put('sbc','b + c = '+val(b+c));
+ $('calc').innerHTML='P(original) = 1 / (1 + 2<sup>'+val(-2*c)+'</sup>) = '+pct(probability);
+ put('chance',pct(probability));put('right','Original '+pct(probability));put('wrong','Swapped '+pct(1-probability));
+ $('fill').style.width=(100*probability)+'%';
+ const individual=b>Math.abs(c)?'Both passages favor “ball”. ':b< -Math.abs(c)?'Both passages favor “violin”. ':!b&&!c?'Both words are equally likely in both passages. ': Math.abs(b)===Math.abs(c)?'One passage gives a tie. ':c>0?'Each passage favors its original word. ':'Each passage favors the other word. ';
+ const pairing=!c?'The two orders tie.':c>0?'The original pairing has '+odds(2*c)+' times the weight of the swap.':'The swap has '+odds(2*c)+' times the weight of the original pairing.';
+ put('interpret',individual+pairing);
+}
+for(const key of ['bias','context'])$(key).addEventListener('input',draw);
+$('strong').addEventListener('click',()=>{$('bias').value='3';draw()});
+$('neutral').addEventListener('click',()=>{$('context').value='0';draw()});
+$('reset').addEventListener('click',()=>{$('bias').value='0';$('context').value='1';draw()});
+for(const button of document.querySelectorAll('[data-metric]'))button.addEventListener('click',()=>{
+ const key=button.dataset.metric;
+ for(const el of document.querySelectorAll('[data-metric]'))el.setAttribute('aria-pressed',String(el===button));
+ put('units',key==='bits'?'Bits saved per 1,000 pairs':'Accuracy gain in percentage points');
+ put('metricText',key==='bits'?'Each log score moved slightly in favor of the prior. Every interval extends to both sides of zero.':'On Web the point estimates favor the usual start. On the four technical sites they favor the prior. Every interval includes zero.');
+ $('forest').innerHTML=forest(key);
+});
+$('theme').addEventListener('change',()=>{
+ const v=$('theme').value;
+ if(v)document.documentElement.dataset.theme=v;
+ else delete document.documentElement.dataset.theme;
+});
+draw();
+for(const id of ['sliders','metric','themebox'])$(id).hidden=false;
+$('offline').hidden=true;
+
+})();
+</script></body></html>

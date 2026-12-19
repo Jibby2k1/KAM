@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shift one shared bias across two audiences. Then see why the best correction with the answers can change when five publishers share a table.">
+<title>Can a late correction catch an early start? · Kernel Adaptive Memory</title>
+<style>
+
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.97fr);gap:1.25rem;align-items:center}.box figure{margin:0 auto;width:100%;max-width:25rem}.lab section{margin:0}.box h3{font-size:1.05rem;margin:0 0 .5rem}.box,.check{font-variant-numeric:tabular-nums}.box figcaption{margin-top:.4rem}.axis{stroke:var(--silver);fill:none}.grid{stroke:var(--line);fill:none}.map{fill:var(--page)}.plot{fill:none;stroke:var(--link);stroke-width:3;stroke-linecap:round}.spot{fill:var(--ink);stroke:var(--page);stroke-width:2.5}.anchor{fill:var(--page);stroke:var(--teal);stroke-width:2.5}.guide{stroke:var(--ink);stroke-dasharray:4 5;opacity:.72}.good{fill:var(--teal)}.poor{fill:var(--orange)}.limit{stroke:var(--ink);stroke-width:1.25;fill:none}.hint{font-size:.92rem;color:var(--muted)}
+.act{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 .3rem}.act button{font-size:.92rem;min-height:2.5rem}.toggle{display:flex;align-items:center;gap:.55rem}.toggle input{width:1.15rem;height:1.15rem;accent-color:var(--link);margin:0}.drag{margin:.8rem 0}.drag label{display:flex;justify-content:space-between;gap:.35rem;font-weight:600}.drag output{white-space:nowrap}input[type=range]{display:block;width:100%;height:2rem;margin:.1rem 0;accent-color:var(--link);cursor:pointer}input[disabled]{cursor:default}.meter{display:flex;gap:.45rem;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line);padding-top:.65rem;margin:.5rem 0 .2rem;justify-content:space-between}.meter b{font-size:1.38rem;font-weight:650;letter-spacing:-.015em}.lab .hint{margin:.25rem 0}.box .readout{margin:.5rem 0;border-top:1px solid var(--line);padding-top:.7rem}
+.formula{font:1.15rem/1.6 Georgia,serif;overflow-wrap:anywhere}.formula p{margin:.25rem 0}.eq{margin:.9rem 0;overflow-wrap:normal}.score{font-weight:650}.calc thead th{white-space:normal}.calc tbody th{white-space:normal}.calc{margin:1rem 0}.calc td,.calc th{vertical-align:middle}.calc tr:last-child td,.calc tr:last-child th{border-bottom:0}.box .focus{background:var(--page)}.muted{fill:var(--muted)}.chart-label{font-size:14px}.readout{min-height:3.5rem}
+@media(max-width:740px){.lab{grid-template-columns:1fr;gap:.9rem}.lab figure{max-width:22rem}.lab .actions{order:-1}.box figure{max-width:23rem}.readout{min-height:0}.box{padding:.8rem}.eq{padding:.55rem .7rem}.act button{padding:.35rem .48rem}.calc th,.calc td{padding:.35rem .25rem}.theme{float:none;margin-top:.6rem}aside nav{margin:.55rem 0}}
+@media(max-width:410px){.box{padding:.7rem .6rem}.eq,.formula{font-size:1rem}.calc td,.calc th{font-size:.81rem}.drag label{font-size:.95rem}details{padding:.75rem}.box .hint{font-size:.88rem}.meter b{font-size:1.2rem}.box .act button{font-size:.87rem}}
+@media print{.act,.toggle,.drag,.theme{display:none}.lab{display:block}.box{break-inside:avoid}.box figure{max-width:18rem}.box svg{print-color-adjust:exact}}
+.lab{grid-template-columns:minmax(0,1.22fr) minmax(16rem,1fr)}
+.lab figure{max-width:29rem}
+.lab .actions{min-width:0}
+.box .minor,.minor{margin:0 0 .55rem;font-size:.88rem;color:var(--muted);font-weight:630}
+.box p{max-width:none}.box figcaption{line-height:1.5}
+svg text{font-size:16px}
+svg .label{font-weight:620}
+.key{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.3rem 0 .8rem;font-weight:600;font-size:.93rem}
+.drag label{flex-wrap:wrap}
+.act button,.switch button{min-height:2.6rem;touch-action:manipulation}
+.switch{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 1rem}
+button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--page)}
+.decimal{font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:8.6rem 1fr 5.6rem;gap:.7rem;align-items:center;padding:.22rem 0;line-height:1.45;font-size:.935rem}
+.row b{text-align:right}
+.rail{height:1.65rem;position:relative;background:var(--page);border-radius:.17rem}
+.rail:before{content:"";position:absolute;top:-.17rem;bottom:-.17rem;left:50%;width:1px;background:var(--silver)}
+.rail i{position:absolute;top:.32rem;bottom:.32rem;border-radius:.15rem}
+.rail .down{right:50%;background:var(--orange)}.rail .up{left:50%;background:var(--teal)}
+.charthead{display:flex;gap:.4rem;justify-content:space-between;flex-wrap:wrap;font-size:.9rem;font-weight:650}
+.box .chart{margin:.6rem 0;border-top:1px solid var(--line);padding-top:.7rem}
+.box .chart h3{font-size:1rem;margin:.2rem 0 .4rem}
+.box .railtitle{display:flex;justify-content:space-between;gap:.35rem;flex-wrap:wrap}
+.box .railtitle span{font-size:.86rem;color:var(--muted);font-weight:450}
+.tablewrap{margin:1rem 0}
+table th,table td{white-space:normal;padding:.45rem .33rem}
+table th:first-child{overflow-wrap:anywhere}
+table td{white-space:nowrap}
+.eq{overflow-wrap:anywhere}
+@media(max-width:960px){.theme{float:none;margin:.6rem 0 0}aside nav{margin:.4rem 0}}
+@media(max-width:740px){.lab{grid-template-columns:1fr;gap:.65rem}.lab .actions{order:initial}.lab figure{max-width:26rem}.drag input{max-width:100%}}
+@media(max-width:550px){
+ main{padding-left:1rem;padding-right:1rem}
+ .row{grid-template-columns:1fr auto;gap:.2rem .36rem;padding:.25rem 0}
+ .rail{grid-column:1 / -1;grid-row:2;height:1.25rem}
+ .rail i{top:.2rem;bottom:.2rem}
+ .box .chart{padding-top:.5rem}.box .chart h3{margin-bottom:.15rem}
+ .switch button{font-size:.91rem}.charthead{font-size:.83rem}
+ table th,table td{font-size:.8rem;padding:.45rem .2rem}
+ .spans td span{display:block}
+}
+@media(max-width:380px){details{padding:.58rem}.box{padding:.65rem .55rem}table th,table td{font-size:.76rem;padding:.4rem .11rem}.key{gap:.6rem}}
+@media print{.interactive{display:none!important}.rail,.rail i{print-color-adjust:exact}.row{break-inside:avoid}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#lab">1. Share a bias</a>
+<a href="#fit">2. Fit on other text</a>
+<a href="#oracle">3. Give away the answers</a>
+<a href="#proof">4. Bound the best fit</a>
+</nav>
+<a href="assignment.html">Previous lab · Matching endings</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning dynamics · Calibration</p>
+<h1>Can a late correction catch an early start?</h1>
+<p class="lead">Two readers see the same training text. We tell one how often each token occurs before it starts learning. Can we give the other that knowledge after training and close the gap?</p>
+<p>On Web text, even a late correction chosen with the test answers fell short. Across all five panels combined, changing who shared a correction reversed the result.</p>
+</header>
+<section id="lab">
+<h2>1. One word, two audiences</h2>
+<p>Imagine a reader choosing between <em>ball</em> and <em>violin</em> with equal odds. In ten music passages, <em>ball</em> is correct twice. In ten sports passages, it’s correct eight times. A <strong>bias</strong> adds the same amount to a word’s score everywhere.</p>
+<p>Move the slider to +2 bits for sports, then choose <strong>Fit separately</strong>. What happens to the cost of predicting the same twenty answers?</p>
+<p class="note" id="offline">The example shows the best shared setting. Enable JavaScript to adjust the bias and switch readers. Tables below give both readers’ results.</p>
+<div class="box">
+<p class="minor">Illustration · Invented passages</p>
+<div class="lab">
+<figure>
+<svg id="curve" viewBox="0 0 394 258" role="img" aria-labelledby="title desc">
+<title id="title">Prediction cost as the preference for ball changes</title>
+<desc id="desc">A shared bias of zero costs one bit per answer on both sets. Music reaches its minimum at minus two bits, sports at plus two.</desc>
+<text x="7" y="18" class="label">Cost in bits per answer</text><path d="M38 180H374" class="grid"/><text x="23" y="185" text-anchor="end">1</text><path d="M38 120H374" class="grid"/><text x="23" y="125" text-anchor="end">2</text><path d="M38 60H374" class="grid"/><text x="23" y="65" text-anchor="end">3</text><path d="M38 210v6" class="axis"/><text x="38" y="233" text-anchor="middle">−4</text><path d="M122 210v6" class="axis"/><text x="122" y="233" text-anchor="middle">−2</text><path d="M206 210v6" class="axis"/><text x="206" y="233" text-anchor="middle">0</text><path d="M290 210v6" class="axis"/><text x="290" y="233" text-anchor="middle">2</text><path d="M374 210v6" class="axis"/><text x="374" y="233" text-anchor="middle">4</text><path d="M38 29V210H374" class="axis"/><text x="206" y="254" text-anchor="middle">Bias for “ball” in bits</text><polyline points="38,186.752 40.625,187.277 43.25,187.793 45.875,188.298 48.5,188.794 51.125,189.279 53.75,189.754 56.375,190.217 59,190.668 61.625,191.108 64.25,191.534 66.875,191.948 69.5,192.348 72.125,192.735 74.75,193.106 77.375,193.463 80,193.804 82.625,194.130 85.25,194.438 87.875,194.730 90.5,195.004 93.125,195.259 95.75,195.496 98.375,195.713 101,195.910 103.625,196.086 106.25,196.241 108.875,196.373 111.5,196.484 114.125,196.570 116.75,196.633 119.375,196.671 122,196.684 124.625,196.671 127.25,196.631 129.875,196.564 132.5,196.469 135.125,196.345 137.75,196.192 140.375,196.009 143,195.795 145.625,195.550 148.25,195.272 150.875,194.962 153.5,194.619 156.125,194.242 158.75,193.831 161.375,193.384 164,192.902 166.625,192.384 169.25,191.829 171.875,191.238 174.5,190.608 177.125,189.941 179.75,189.235 182.375,188.490 185,187.707 187.625,186.884 190.25,186.021 192.875,185.118 195.5,184.175 198.125,183.192 200.75,182.169 203.375,181.105 206,180.000 208.625,178.855 211.25,177.669 213.875,176.442 216.5,175.175 219.125,173.868 221.75,172.521 224.375,171.134 227,169.707 229.625,168.240 232.25,166.735 234.875,165.191 237.5,163.608 240.125,161.988 242.75,160.329 245.375,158.634 248,156.902 250.625,155.134 253.25,153.331 255.875,151.492 258.5,149.619 261.125,147.712 263.75,145.772 266.375,143.800 269,141.795 271.625,139.759 274.25,137.692 276.875,135.595 279.5,133.469 282.125,131.314 284.75,129.131 287.375,126.921 290,124.684 292.625,122.421 295.25,120.133 297.875,117.820 300.5,115.484 303.125,113.123 305.75,110.741 308.375,108.336 311,105.910 313.625,103.463 316.25,100.996 318.875,98.509 321.5,96.004 324.125,93.480 326.75,90.938 329.375,88.380 332,85.804 334.625,83.213 337.25,80.606 339.875,77.985 342.5,75.348 345.125,72.698 347.75,70.034 350.375,67.358 353,64.668 355.625,61.967 358.25,59.254 360.875,56.529 363.5,53.794 366.125,51.048 368.75,48.293 371.375,45.527 374,42.752" fill="none" stroke="var(--teal)" stroke-width="2.7" /><polyline points="38,42.752 40.625,45.527 43.25,48.293 45.875,51.048 48.5,53.794 51.125,56.529 53.75,59.254 56.375,61.967 59,64.668 61.625,67.358 64.25,70.034 66.875,72.698 69.5,75.348 72.125,77.985 74.75,80.606 77.375,83.213 80,85.804 82.625,88.380 85.25,90.938 87.875,93.480 90.5,96.004 93.125,98.509 95.75,100.996 98.375,103.463 101,105.910 103.625,108.336 106.25,110.741 108.875,113.123 111.5,115.484 114.125,117.820 116.75,120.133 119.375,122.421 122,124.684 124.625,126.921 127.25,129.131 129.875,131.314 132.5,133.469 135.125,135.595 137.75,137.692 140.375,139.759 143,141.795 145.625,143.800 148.25,145.772 150.875,147.712 153.5,149.619 156.125,151.492 158.75,153.331 161.375,155.134 164,156.902 166.625,158.634 169.25,160.329 171.875,161.988 174.5,163.608 177.125,165.191 179.75,166.735 182.375,168.240 185,169.707 187.625,171.134 190.25,172.521 192.875,173.868 195.5,175.175 198.125,176.442 200.75,177.669 203.375,178.855 206,180.000 208.625,181.105 211.25,182.169 213.875,183.192 216.5,184.175 219.125,185.118 221.75,186.021 224.375,186.884 227,187.707 229.625,188.490 232.25,189.235 234.875,189.941 237.5,190.608 240.125,191.238 242.75,191.829 245.375,192.384 248,192.902 250.625,193.384 253.25,193.831 255.875,194.242 258.5,194.619 261.125,194.962 263.75,195.272 266.375,195.550 269,195.795 271.625,196.009 274.25,196.192 276.875,196.345 279.5,196.469 282.125,196.564 284.75,196.631 287.375,196.671 290,196.684 292.625,196.671 295.25,196.633 297.875,196.570 300.5,196.484 303.125,196.373 305.75,196.241 308.375,196.086 311,195.910 313.625,195.713 316.25,195.496 318.875,195.259 321.5,195.004 324.125,194.730 326.75,194.438 329.375,194.130 332,193.804 334.625,193.463 337.25,193.106 339.875,192.735 342.5,192.348 345.125,191.948 347.75,191.534 350.375,191.108 353,190.668 355.625,190.217 358.25,189.754 360.875,189.279 363.5,188.794 366.125,188.298 368.75,187.793 371.375,187.277 374,186.752" fill="none" stroke="var(--orange)" stroke-width="2.7" /><polyline points="38,114.752 40.625,116.402 43.25,118.043 45.875,119.673 48.5,121.294 51.125,122.904 53.75,124.504 56.375,126.092 59,127.668 61.625,129.233 64.25,130.784 66.875,132.323 69.5,133.848 72.125,135.360 74.75,136.856 77.375,138.338 80,139.804 82.625,141.255 85.25,142.688 87.875,144.105 90.5,145.504 93.125,146.884 95.75,148.246 98.375,149.588 101,150.910 103.625,152.211 106.25,153.491 108.875,154.748 111.5,155.984 114.125,157.195 116.75,158.383 119.375,159.546 122,160.684 124.625,161.796 127.25,162.881 129.875,163.939 132.5,164.969 135.125,165.970 137.75,166.942 140.375,167.884 143,168.795 145.625,169.675 148.25,170.522 150.875,171.337 153.5,172.119 156.125,172.867 158.75,173.581 161.375,174.259 164,174.902 166.625,175.509 169.25,176.079 171.875,176.613 174.5,177.108 177.125,177.566 179.75,177.985 182.375,178.365 185,178.707 187.625,179.009 190.25,179.271 192.875,179.493 195.5,179.675 198.125,179.817 200.75,179.919 203.375,179.980 206,180.000 208.625,179.980 211.25,179.919 213.875,179.817 216.5,179.675 219.125,179.493 221.75,179.271 224.375,179.009 227,178.707 229.625,178.365 232.25,177.985 234.875,177.566 237.5,177.108 240.125,176.613 242.75,176.079 245.375,175.509 248,174.902 250.625,174.259 253.25,173.581 255.875,172.867 258.5,172.119 261.125,171.337 263.75,170.522 266.375,169.675 269,168.795 271.625,167.884 274.25,166.942 276.875,165.970 279.5,164.969 282.125,163.939 284.75,162.881 287.375,161.796 290,160.684 292.625,159.546 295.25,158.383 297.875,157.195 300.5,155.984 303.125,154.748 305.75,153.491 308.375,152.211 311,150.910 313.625,149.588 316.25,148.246 318.875,146.884 321.5,145.504 324.125,144.105 326.75,142.688 329.375,141.255 332,139.804 334.625,138.338 337.25,136.856 339.875,135.360 342.5,133.848 345.125,132.323 347.75,130.784 350.375,129.233 353,127.668 355.625,126.092 358.25,124.504 360.875,122.904 363.5,121.294 366.125,119.673 368.75,118.043 371.375,116.402 374,114.752" fill="none" stroke="var(--ink)" stroke-width="2.7" stroke-dasharray="6 5"/>
+<g id="points" stroke="var(--page)" stroke-width="2.3">
+<path id="track" d="M206 29V210" class="guide" fill="none"/>
+<circle id="music" fill="var(--teal)" cx="206" cy="180" r="7"/>
+<rect id="sports" fill="var(--orange)" x="200" y="174" width="12" height="12"/>
+<circle id="mean" fill="var(--ink)" cx="206" cy="180" r="5"/>
+</g>
+</svg>
+<div class="key"><span class="teal">● Music</span><span class="orange">■ Sports</span><span>┄ Shared mean</span></div>
+<figcaption>Lower costs mean better predictions. The dashed curve averages the two costs at each shared setting.</figcaption>
+</figure>
+<div class="actions">
+<div class="interactive" id="controls" hidden>
+<div class="drag"><label for="bias">Bias for “ball” <output id="value" for="bias">0 bits</output></label>
+<input id="bias" type="range" min="-4" max="4" step=".25" value="0" aria-describedby="hint"></div>
+<p class="hint" id="hint">Each extra bit doubles the odds of “ball”. Dragging the slider applies one bias to both audiences.</p>
+<div class="act"><button id="best">Best shared</button><button id="apart">Fit separately</button></div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="meter">Mean cost <b id="loss">1.000 bits</b></div>
+<div class="hint" id="mode">One shared bias · P(ball) = 50.0%</div>
+<p id="tip">Half the answers are “ball”. This is the best shared prediction.</p>
+</div>
+</div>
+</div>
+</div>
+<details>
+<summary>Calculate the two minima</summary>
+<p>At zero bias either word costs −log₂(½) = 1 bit. Adding two bits to <em>ball</em> multiplies its odds by four, giving 4/(1 + 4) = 80%. Subtracting two bits gives 20%.</p>
+<p>With a separate choice for each audience, we put 80% probability on the more frequent word eight times and 20% on the other twice. The mean cost in each audience is</p>
+<div class="eq">−0.8 log₂(0.8) − 0.2 log₂(0.2) ≈ 0.722 bits.</div>
+<p>We saved 0.278 bits per answer using only the audience label and its observed counts. In this example the saving equals the empirical mutual information between audience and answer. The real readers below already use context, so this interpretation may no longer hold.</p>
+</details>
+</section>
+<section id="fit">
+<h2>2. Fit the correction on other text</h2>
+<p>We trained two small readers with different attention mechanisms, dot and projected hinge. For each of six starts we compared ordinary training with a <strong>frequency prior</strong> that initialized the output bias using log token frequencies. Both could learn for 216 updates.</p>
+<p>We then froze each reader and fitted a correction on 480 Web hosts. We used a separate 164 hosts to choose the correction. All 24 readers chose one offset per token, shared across contexts. We scored the actual next tokens in bits per byte (BPB). Lower is better.</p>
+<div class="tablewrap"><table class=""><caption>Measured dot reader · BPB</caption><thead><tr><th scope="col">Training and fit</th><th scope="col">Web</th><th scope="col">4-site mean</th></tr></thead><tbody><tr><th scope="row">Ordinary</th><td>2.72833</td><td>2.78842</td></tr><tr><th scope="row">Ordinary + correction</th><td>2.72371</td><td>2.78463</td></tr><tr><th scope="row">Early prior</th><td>2.63570</td><td>2.68556</td></tr><tr><th scope="row">Early prior + correction</th><td>2.63022</td><td>2.68234</td></tr></tbody></table></div>
+<p>On Web, the ordinary dot reader saved 0.00462 BPB after correction. The reader with the early prior saved 0.00547. <strong>Almost all of the original lead remained.</strong></p>
+<details>
+<summary>How precise are the remaining leads?</summary>
+<p>Each lead subtracts the calibrated prior reader’s loss from the calibrated ordinary reader’s loss. The technical score gives equal weight to each of four sites.</p>
+<table class="spans"><caption>Prior lead after correction · BPB</caption><thead><tr><th scope="col">Reader</th><th scope="col">Lead</th><th scope="col">Adjusted interval</th></tr></thead><tbody><tr><th scope="row">Web · Dot</th><td>0.093488</td><td><span>[0.089707, </span><span>0.097402]</span></td></tr><tr><th scope="row">Web · Hinge</th><td>0.093483</td><td><span>[0.089704, </span><span>0.097400]</span></td></tr><tr><th scope="row">4 sites · Dot</th><td>0.102284</td><td><span>[0.098761, </span><span>0.105859]</span></td></tr><tr><th scope="row">4 sites · Hinge</th><td>0.102257</td><td><span>[0.098746, </span><span>0.105818]</span></td></tr></tbody></table>
+<p>We resampled whole Web hosts or publication days within each site 30,000 times, pairing both models. The 95% intervals adjust for 22 comparisons and condition on the six starts and the chosen fits. The correction used 42,672 fit positions and 14,651 development positions. Each chosen fit targeted an equal mix of observed token frequencies and the reader’s mean prediction.</p>
+</details>
+</section>
+<section id="oracle">
+<h2>3. Give away the answers</h2>
+<p>How much could <em>any</em> fixed vocabulary correction achieve? Give the ordinary reader all the evaluation answers to choose its 2,046 offsets. Leave the prior reader unchanged. <strong>This hindsight test measures a limit.</strong> It would be invalid as a prediction method.</p>
+<p>First allow one table of offsets per panel. Then require one table for the whole pool. Both comparisons count every target byte equally. The only change is which predictions have to share a table.</p>
+<div class="box">
+<p class="minor">Measured results · Six starts per reader</p>
+<div class="switch interactive" id="heads" role="group" aria-label="Reader for the results chart" hidden>
+<button data-head="D" aria-pressed="true">Dot</button><button data-head="P" aria-pressed="false">Projected hinge</button>
+</div>
+<h3 id="charttitle" aria-live="polite">Dot · Hindsight loss minus prior loss in BPB</h3>
+<div class="charthead"><span class="orange">← Hindsight wins</span><span class="teal">Prior wins →</span></div>
+<div class="chart"><h3 class="railtitle">One table per panel<span></span></h3><div class="row" data-d="0.0659324892" data-p="0.0659317488"><span>Web</span><span class="rail" aria-hidden="true"><i class="up" style="width:21.97749640%"></i></span><b class="teal">+0.065932</b></div><div class="row" data-d="-0.0806371429" data-p="-0.0806592292"><span>Godot</span><span class="rail" aria-hidden="true"><i class="down" style="width:26.87904763%"></i></span><b class="orange">−0.080637</b></div><div class="row" data-d="-0.0837859488" data-p="-0.0838122524"><span>OpenTelemetry</span><span class="rail" aria-hidden="true"><i class="down" style="width:27.92864960%"></i></span><b class="orange">−0.083786</b></div><div class="row" data-d="-0.1388312105" data-p="-0.1388638545"><span>Electron</span><span class="rail" aria-hidden="true"><i class="down" style="width:46.27707017%"></i></span><b class="orange">−0.138831</b></div><div class="row" data-d="-0.0612161336" data-p="-0.0612070909"><span>CCOS</span><span class="rail" aria-hidden="true"><i class="down" style="width:20.40537787%"></i></span><b class="orange">−0.061216</b></div></div><div class="chart"><h3 class="railtitle">All five panels<span>201,024 bytes</span></h3><div class="row" data-d="-0.0121121317" data-p="-0.0121212656"><span>Five tables</span><span class="rail" aria-hidden="true"><i class="down" style="width:4.03737723%"></i></span><b class="orange">−0.012112</b></div><div class="row" data-d="0.0562305423" data-p="0.056221174"><span>One table</span><span class="rail" aria-hidden="true"><i class="up" style="width:18.74351410%"></i></span><b class="teal">+0.056231</b></div></div><div class="chart"><h3 class="railtitle">Four projects only<span>102,720 bytes</span></h3><div class="row" data-d="-0.0868015632" data-p="-0.0868187298"><span>Four tables</span><span class="rail" aria-hidden="true"><i class="down" style="width:28.93385440%"></i></span><b class="orange">−0.086802</b></div><div class="row" data-d="-0.0077499859" data-p="-0.0077670332"><span>One table</span><span class="rail" aria-hidden="true"><i class="down" style="width:2.58332863%"></i></span><b class="orange">−0.007750</b></div></div>
+<p class="hint">The center mark is zero. Each side spans 0.15 BPB. The labels show estimated mean differences. CCOS is Creative Commons Open Source.</p>
+</div>
+<p class="note"><strong>Same 201,024 bytes, opposite conclusions.</strong> With five separate tables, hindsight won all 12 comparisons across two readers and six starts. With one shared table, the early prior won all 12. Web alone favored the prior every time. All four project sites individually favored hindsight every time.</p>
+<p>Sharing only across the four projects gave hindsight 10 wins out of 12. The other two, both from the same start, favored the prior by less than the 0.002 BPB threshold. The shared tests followed the individual results. All five panels had already been examined.</p>
+<details>
+<summary>Check the byte weights and both readers</summary>
+<table class=""><caption>Separate fits · Mean gaps in BPB</caption><thead><tr><th scope="col">Panel</th><th scope="col">Bytes</th><th scope="col">Dot</th><th scope="col">Hinge</th></tr></thead><tbody><tr><th scope="row">Web</th><td>98,304</td><td>+0.065932</td><td>+0.065932</td></tr><tr><th scope="row">Godot</th><td>32,000</td><td>−0.080637</td><td>−0.080659</td></tr><tr><th scope="row">OpenTelemetry</th><td>26,624</td><td>−0.083786</td><td>−0.083812</td></tr><tr><th scope="row">Electron</th><td>18,112</td><td>−0.138831</td><td>−0.138864</td></tr><tr><th scope="row">CCOS</th><td>25,984</td><td>−0.061216</td><td>−0.061207</td></tr></tbody></table>
+<table class=""><caption>Byte-weighted means · Gaps in BPB</caption><thead><tr><th scope="col">Pool and fit</th><th scope="col">Dot</th><th scope="col">Hinge</th></tr></thead><tbody><tr><th scope="row">All · five tables</th><td>−0.012112</td><td>−0.012121</td></tr><tr><th scope="row">All · one table</th><td>+0.056231</td><td>+0.056221</td></tr><tr><th scope="row">Projects · four tables</th><td>−0.086802</td><td>−0.086819</td></tr><tr><th scope="row">Projects · one table</th><td>−0.007750</td><td>−0.007767</td></tr></tbody></table>
+<p>The five-panel mean with separate tables weights each panel’s gap by its target bytes and adds them. The shared fit optimizes one table on those same bytes. It cannot beat the separate optima because separate tables can always imitate one common table. The four-site mean in section 2 used equal site weights instead.</p>
+<p>There were 67,927 token predictions overall and 34,863 for the four projects. A table can have one entry per token type regardless of the number of observed targets. These results cannot separate differences in token frequencies from the effect of fitting more offsets per observation.</p>
+</details>
+</section>
+<section id="proof">
+<h2>4. How do we know a better bias won’t work?</h2>
+<p>A search can miss a better setting. To rule that out, we need a floor on the loss of <em>every</em> possible bias. Imagine a grid with one row per prediction and one column per token. Fill each row with probabilities. Make each column sum to the number of times that token was the answer.</p>
+<p>Now each token’s bias appears with exactly the same total weight in the grid as in the real answers. Subtract the totals and the bias cancels. The remaining error is a sum of nonnegative divergences.</p>
+<details>
+<summary>Derive the lower and upper bounds</summary>
+<p>Write <i>r</i> for the balanced grid, <i>z</i> for the original scores, <i>y</i> for the answers and <i>q</i> for the softmax probabilities after adding a bias. With natural logarithms, define a floor from the row entropies and the original scores.</p>
+<div class="eq">B = Σᵢ H(rᵢ) + Σᵢᵥ rᵢ(v) zᵢ(v) − Σᵢ zᵢ(yᵢ)</div>
+<p>Expand the divergence of each row from the model. The row sums give one copy of each log normalizer. The column totals cancel the bias terms exactly, leaving</p>
+<div class="eq">Total log loss − B = Σᵢ D<sub>KL</sub>(rᵢ ∥ qᵢ) ≥ 0.</div>
+<p>A candidate bias on observed tokens supplies an upper bound on the best limiting loss. Unseen tokens can approach zero probability as their biases decrease without bound. Divide both bounds by the byte count and ln 2 to convert nats to BPB.</p>
+<p>Lean checks the mathematical inequalities under exact balance. Separate numerical checks used integer counts to enforce that balance and bounded the calculations on the frozen scores. The formal proof does not verify the software or the scores.</p>
+</details>
+<p>All 84 individual and shared comparisons had numerical bounds narrower than 0.0000841 BPB and a definite sign. These bounds quantify computation on fixed data. They tell us nothing about sampling uncertainty on new text.</p>
+<p><strong>What survives?</strong> On Web, the early lead went beyond what any fixed vocabulary bias could reproduce. Even a change driven by the last token could suffice. We have no evidence here for better long-range retrieval, a KAM advantage over dot attention or transfer to fresh sources. The <a href="assignment.html">matching lab</a> found no clear improvement in contextual discrimination.</p>
+</section>
+<footer><a href="assignment.html">Previous lab · Matching endings</a> · <a href="index.html">Course index</a> · <a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/axis/calibration">Scores and Lean proofs</a></footer>
+</main></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const put=(id,s)=>$(id).textContent=s;
+const x=b=>206+42*b, y=c=>240-60*c;
+function draw(split=false) {
+  const b=Number($('bias').value), p=1/(1+2**(-b));
+  const m=split?-2:b, s=split?2:b;
+  const cost=(u,r)=>Math.log2(1+2**u)-r*u;
+  const a=cost(m,.2), c=cost(s,.8), total=(a+c)/2;
+  const percent=(p*100).toFixed(1)+'%';
+  const bias=split?'−2 / +2 bits':String(b).replace('-','−')+(Math.abs(b)===1?' bit':' bits');
+  const mode=split?'P(ball) · Music 20% · Sports 80%':'One shared bias · P(ball) = '+percent;
+  const point=(id,attrs)=>Object.entries(attrs).forEach(([k,v])=>$(id).setAttribute(k,v));
+  point('music',{cx:x(m),cy:y(a)});
+  point('sports',{x:x(s)-6,y:y(c)-6});
+  point('mean',{cx:x(b),cy:y(total),visibility:split?'hidden':'visible'});
+  point('track',{d:'M'+x(b)+' 29V210',visibility:split?'hidden':'visible'});
+  put('desc',mode+'. Music costs '+a.toFixed(3)+' bits and sports costs '+c.toFixed(3)+' bits on average.');
+  put('value',bias);put('mode',mode);put('loss',total.toFixed(3)+' bits');
+  put('tip',split?'Both audiences get their own best fit. The savings are 0.278 bits per answer.':
+    b===0?'Half the answers are “ball”. This is the best shared prediction.':
+    (b>0?'Sports':'Music')+(Math.abs(b)===2?' is at its minimum. ':' has the lower cost. ')+
+    'Sharing this bias costs '+(total-1).toFixed(3)+' extra bits per answer.');
+  $('bias').setAttribute('aria-valuetext',split?'Separate fits. Move to set a shared bias.':bias);
+  $('apart').setAttribute('aria-pressed',String(split));
+  $('best').setAttribute('aria-pressed',String(!split&&b===0));
+}
+$('bias').addEventListener('input',()=>draw());
+$('best').addEventListener('click',()=>{$('bias').value='0';draw()});
+$('apart').addEventListener('click',()=>draw(true));
+const buttons=document.querySelectorAll('[data-head]');
+for(const button of buttons)button.addEventListener('click',()=>{
+  const head=button.dataset.head;
+  for(const el of buttons)el.setAttribute('aria-pressed',String(el===button));
+  put('charttitle',button.textContent+' · Hindsight loss minus prior loss in BPB');
+  for(const el of document.querySelectorAll('.row')){
+    const gap=Number(el.getAttribute('data-'+head));
+    const fill=el.querySelector('i'), label=el.querySelector('b');
+    fill.className=gap<0?'down':'up';fill.style.width=(Math.abs(gap)*50/.15)+'%';
+    label.className=gap<0?'orange':'teal';
+    label.textContent=(gap<0?'−':'+')+Math.abs(gap).toFixed(6);
+  }
+});
+$('theme').addEventListener('change',()=>{
+ if($('theme').value)document.documentElement.dataset.theme=$('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+draw();
+for(const id of ['controls','heads','themebox'])$(id).hidden=false;
+$('offline').hidden=true;
+
+})();
+</script></body></html>

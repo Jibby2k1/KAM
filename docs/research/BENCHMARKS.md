@@ -1,9 +1,28 @@
 # KAM benchmark scorecard
 
-Updated December 18, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Can frequency adjustment after training explain the improvement?
+
+[Interactive calibration](https://www.raulv.dev/KAM/bias.html) · [Match two continuations](https://www.raulv.dev/KAM/assignment.html) · [Experiment, arithmetic and Lean proofs](learning-geometry/axis/calibration/) · [All scores](learning-geometry/axis/calibration/scores.csv)
+
+We froze the two-block models at update 216. Each model could adjust the starting odds of its 2,046 tokens using the same 480 fitting hosts and 164 development hosts. After calibration the model initialized with training frequencies retained almost its entire lead. Neither attention mechanism showed a material advantage over the other. These five panels had already been examined.
+
+| Calibrated readers | Usual → frequency BPB | Token PPL | Top-1 | BPB saved [adjusted interval] |
+|---|---:|---:|---:|---:|
+| Dot, Web | 2.72371 → 2.63022 | 273.99 → 225.98 | 8.14% → 9.59% | 0.09349 [0.08971, 0.09740] |
+| Hinge, Web | 2.72369 → 2.63021 | 273.98 → 225.97 | 8.14% → 9.58% | 0.09348 [0.08970, 0.09740] |
+| Dot, four sites | 2.78463 → 2.68234 | 293.02 → 237.86 | 8.15% → 9.66% | 0.10228 [0.09876, 0.10586] |
+| Hinge, four sites | 2.78458 → 2.68232 | 292.99 → 237.85 | 8.16% → 9.66% | 0.10226 [0.09875, 0.10582] |
+
+Means over six starts. Lower bits per byte (BPB) and token perplexity (PPL) are better. Top-1 is token accuracy. Technical means weight the four project sites equally. Same 67,927 canonical targets in 3,141 windows as below. Intervals use host or publication-day resampling with adjustment for 22 tests. [Calibrated comparisons](learning-geometry/axis/calibration/contrasts.csv)
+
+**How much could a fixed correction ever do?** In a separate diagnostic the ordinary model could see the evaluation answers and the prior-trained model received no correction. The best single vocabulary table shared across all five panels still left a positive gap above .04729 BPB for every start and head. Fitting five separate tables to the answers reversed the sign on the same bytes. These are finite bounds using hindsight. They are excluded from the predictive scores above. [Compare all 84 cases](learning-geometry/axis/calibration/bounds.csv)
+
+**Did the models get better at matching continuations?** On 5,188 matched pairs the ordinary vocabulary intercept cancels. The estimated gains in assigning the two continuations to the right passages remained unresolved on Web and the four-site average. All eight adjusted intervals included zero. [Assignment analysis](learning-geometry/axis/assignment/)
 
 ### Does a training-frequency prior help pretraining?
 
