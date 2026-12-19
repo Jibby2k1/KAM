@@ -2,6 +2,10 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Which errors show us what the model has yet to learn?** · [Interactive example](https://www.raulv.dev/KAM/errors.html) · [Proof and tests](learning-geometry/errors/)
+
+The same error distribution can conceal opposite rules. Measuring errors against pairs of clues helps reveal them, but a shortcut can fool that measurement. Separating interactions from linear cues improved early learning on generated data. The [optimizer experiment](learning-geometry/errors/steps/) also found that identical predictions after one update can lead to very different learning curves.
+
 **Can the reader use information already in its state?** · [Bend a query](https://www.raulv.dev/KAM/levels.html) · [Learning curves, proofs and controls](learning-geometry/levels/)
 
 One branch holds the reader fixed and changes what evidence contains. Another holds the evidence fixed and changes which interactions the reader can learn. A spline and ReLU recovered every address in the paired task. Their learning paths differed. On text, every measured gain fell below the practical threshold.

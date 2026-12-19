@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Use two fair signs to see when an unchanged error histogram hides a predictable interaction. Compare collision probability, a signed moment and expected log gain.">
+<title>What can an error histogram hide? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}.minor{font-weight:620;color:var(--muted);font-size:.9rem;line-height:1.44}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.lab figure{margin:0}.lab figcaption{line-height:1.46}.lab h3{margin:0}
+.lab svg{max-width:24rem;margin:0 auto .3rem}.lab svg text{font-size:16px}
+.box .controls{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:.35rem 0 .9rem;margin-bottom:1.2rem}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.bar{height:.72rem;background:var(--line);border-radius:.18rem;position:relative;margin:.18rem 0 1rem}
+.bar span{height:100%;position:absolute;background:currentColor;border-radius:.15rem}
+.bar:after{content:"";position:absolute;top:-.16rem;bottom:-.16rem;left:50%;border-left:1px solid var(--ink)}
+.key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.key b{font-variant-numeric:tabular-nums}.bar .orange{right:50%}.bar .teal{left:50%}
+.rowdata th,.rowdata td{white-space:normal;padding:.42rem .35rem}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);gap:1.25rem}.box .controls{grid-template-columns:1fr;justify-items:stretch}.box .controls button{justify-self:start}.rowdata{font-size:.85rem}}
+@media(max-width:500px){.box{padding:.8rem}.stat b{float:none}.stat{grid-template-columns:1fr}.key{font-size:.89rem}}
+@media print{.bar,.box{print-color-adjust:exact}}
+
+.box .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;align-items:start}
+.controls .setting{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;align-items:baseline}
+.controls output{font-weight:650}.controls label{font-size:.94rem}.controls input{height:1.6rem}
+.box .buttons{display:flex;gap:.45rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.box .buttons button{font-size:.9rem;min-height:2.52rem}
+.lab{align-items:start}.lab figure{min-width:0}.lab figure h3{font-size:1.02rem;text-align:left;margin-bottom:.55rem}
+.lab svg{max-width:25rem}.lab .minor-label{fill:var(--muted);font-size:14px}.lab .strong{font-weight:650}
+.tick{stroke:var(--silver);stroke-width:1}.guide{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 4}
+.endpoint{fill:var(--page);stroke:var(--ink);stroke-width:2}.start{fill:var(--ink)}
+.arc{stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.blue{color:var(--link)}.arc.blue{stroke:var(--link)}.arc.orange{stroke:var(--orange)}
+.legend{display:inline-block;width:1.3em;vertical-align:.2em;border-top:3px solid currentColor;margin-right:.22em}
+.lab figcaption{font-size:.87rem}.rowdata{margin:1rem 0}.rowdata caption{font-size:1rem}
+#metrics{grid-template-columns:1fr 1fr;gap:.65rem}
+#metrics>div{display:grid;gap:.15rem}#metrics span{line-height:1.35;font-size:.91rem}
+#metrics b{font-size:1.42rem;float:none}#metrics .small{font-size:.84rem}
+.in-context{font-size:.96rem;line-height:1.55}.inline-nav{font-size:.93rem}.compact-formula{font-size:1.03rem}
+@media(max-width:840px){.box .controls{gap:.8rem}.lab figure{max-width:26rem;margin-inline:auto}}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr);gap:.65rem}.box .controls .scale{font-size:.8rem}.controls input[type=range]{margin:.15rem 0}.rowdata{font-size:.86rem}}
+@media(max-width:520px){#metrics{grid-template-columns:minmax(0,1fr)}#metrics>div{grid-template-columns:1fr auto;align-items:baseline}#metrics .small{grid-column:1/-1}#metrics b{font-size:1.1rem}.rowdata th,.rowdata td{padding:.44rem .22rem}.rowdata{font-size:.8rem}.box .buttons{gap:.38rem}.box .buttons button{font-size:.84rem}.box{padding:.73rem}.lab svg text{font-size:16px}}
+@media print{.buttons{display:none!important}.lab{grid-template-columns:1fr 1fr}.box{break-inside:avoid}.controls{display:none!important}}
+
+.lab svg .axis{font-size:14px;fill:var(--muted)}
+.lab svg .value{font-size:15px;font-weight:650}
+.legend.raw{border-top-style:dashed}.legend.key{width:.75rem;height:.75rem;display:inline-block;border:0;background:currentColor;vertical-align:-.05em}
+.slate{color:var(--muted)}.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+select#shape{font-size:.95rem;min-height:2.5rem;max-width:100%;margin-top:.55rem}.box .controls{grid-template-columns:1.12fr 1fr 1fr}
+.paired{background:var(--page);border:1px solid var(--line);border-radius:.45rem;padding:.85rem;margin:.7rem 0}
+.paired p{line-height:1.48;margin:.25rem 0}.paired .eq{font-family:Georgia,serif;font-size:1rem}
+.lab .pairtitle{font-size:1.08rem}.pairresult{font-weight:650}.rowdata th,.rowdata td{padding:.46rem .33rem}
+.grid-note{font-size:.88rem;color:var(--muted)}.number{font-variant-numeric:tabular-nums}
+#dots{margin-top:1.35rem}.lab .entropy{font-variant-numeric:tabular-nums}.dash{stroke-dasharray:6 4}
+.lab .tag{font-size:14px;font-weight:650;fill:var(--page)}
+.controls .setting{font-size:.93rem}.small{line-height:1.5}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr)}select#shape{margin-top:.3rem}.lab figure{width:100%}.box .rowdata{font-size:.85rem}}
+@media(max-width:440px){.box .rowdata{font-size:.78rem}.box .rowdata th,.box .rowdata td{padding:.42rem .13rem}.lab svg text.axis{font-size:15px}main{padding-inline:.85rem}.pairresult{font-size:.93rem}}
+.box .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scenario{margin-top:1.1rem}.scenario p{margin-bottom:.45rem}
+.collision .prob{fill:var(--ink);font-size:16px;font-weight:650}.collision .mass{fill:var(--teal)}
+.collision .tray{fill:var(--page);stroke:var(--line)}.collision .eqrow{fill:var(--note)}
+.legend-dot{display:inline-block;width:.74rem;height:.74rem;background:var(--teal);border-radius:50%;vertical-align:baseline;margin-right:.3em}
+.legend-dot.outline{background:none;border:2px solid var(--orange);width:.88rem;height:.88rem}
+.lab .footline{font-size:.94rem;line-height:1.45;margin-top:.4rem}
+#status{margin-top:.5rem}.box .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.cards>div{background:var(--page);border:1px solid var(--line);border-radius:.35rem;padding:.58rem .8rem}
+.cards b{display:block;font-size:1.3rem}.cards span{display:block;font-size:.86rem}
+.pairtable{margin-top:1.5rem}.pairtable td,.pairtable th{white-space:normal}
+@media(max-width:760px){.box .controls,.box .cards{grid-template-columns:minmax(0,1fr)}.cards>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem}.cards b{font-size:1.05rem}.box .buttons{gap:.4rem}.lab{gap:1.7rem}}
+@media(max-width:440px){.pairtable{font-size:.83rem}.pairtable th,.pairtable td{padding:.42rem .2rem}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#errors">1. Find the hidden pattern</a>
+<a href="#collision">2. Count matching pairs</a>
+<a href="#direction">3. Choose a direction</a>
+<a href="#gain">4. Check the forecast</a>
+</nav>
+<a href="levels.html">Previous lab · Where should a nonlinear map go?</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive proof</p>
+<h1>What can an error histogram hide?</h1>
+<p class="lead">A reader says “50%” every time. Half its errors are positive and half are negative. How can we tell if it has missed a useful clue?</p>
+<p>We can answer that question exactly in a world with two fair signs. <a href="#experiment">Try the experiment</a>, then follow the calculation. Every number comes from the eight possible outcomes.</p>
+</header>
+<section id="errors">
+<h2>1. Find the hidden pattern</h2>
+<p>Imagine two independent coin tosses, A and B. Write +1 for heads and −1 for tails. We want to predict a separate binary answer Y. A yes counts as 1 and a no counts as 0.</p>
+<p>When the signs agree, the chance of yes is ½ + δ. When they differ, it is ½ − δ. The product AB tells us which case we are in.</p>
+<p class="eq">True chance of yes = ½ + δ AB<br>Our forecast = ½ + a AB</p>
+<p>We control two things. <strong>δ changes the world.</strong> The signed adjustment <strong>a changes only our forecast.</strong> The original reader always predicts one half. Its residual, or signed error, is e = Y − ½.</p>
+<div class="box" id="experiment">
+<div class="controls" id="controls" hidden>
+<div><div class="setting"><label for="delta">True signal δ</label><output for="delta" id="delta-read">+0.30</output></div>
+<input id="delta" type="range" min="-0.4" max="0.4" step="0.01" value="0.3" aria-describedby="delta-help">
+<div class="scale" id="delta-help"><span>−0.40</span><span>0</span><span>+0.40</span></div></div>
+<div><div class="setting"><label for="adjust">Forecast adjustment a</label><output for="adjust" id="adjust-read">+0.30</output></div>
+<input id="adjust" type="range" min="-0.4" max="0.4" step="0.01" value="0.3" aria-describedby="adjust-help">
+<div class="scale" id="adjust-help"><span>−0.40</span><span>0</span><span>+0.40</span></div></div>
+</div>
+<div class="buttons" id="presets" hidden>
+<button type="button" id="reverse">Flip the signal</button>
+<button type="button" id="null">Remove the signal</button>
+<button type="button" id="match">Use the best adjustment</button>
+<button type="button" id="wrong">Try the wrong sign</button>
+<button type="button" id="zero">Leave forecast at 50%</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<noscript><p>The worked example uses δ = +0.30 and a = +0.30. Enable JavaScript to adjust the two values.</p></noscript>
+<div class="lab">
+<figure class="collision">
+<h3>Where do the errors occur?</h3>
+<svg viewBox="0 0 360 302" role="img" aria-labelledby="cells-title cells-desc">
+<title id="cells-title">Joint probabilities of the two signs and the original signed error</title>
+<desc id="cells-desc">For signs ++, +−, −+, −− the no and yes cell probabilities are 5.00% and 20.00%, 20.00% and 5.00%, 20.00% and 5.00%, 5.00% and 20.00%. Totals are 50% for each error.</desc>
+<g text-anchor="middle">
+<text x="52" y="24" class="value">A, B</text>
+<text x="157" y="24" class="value">e = −½</text>
+<text x="290" y="24" class="value">e = +½</text>
+<text x="157" y="45" class="axis">No</text><text x="290" y="45" class="axis">Yes</text>
+<text x="52" y="82">+1, +1</text>
+<rect class="tray" x="99" y="56" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar00" x="103" y="86" width="21.6" height="6" rx="2"/>
+<text class="prob" id="mass00" x="157" y="79">5.00%</text>
+<rect class="tray" x="232" y="56" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar01" x="236" y="86" width="86.4" height="6" rx="2"/>
+<text class="prob" id="mass01" x="290" y="79">20.00%</text>
+<text x="52" y="129">+1, −1</text>
+<rect class="tray" x="99" y="103" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar10" x="103" y="133" width="86.4" height="6" rx="2"/>
+<text class="prob" id="mass10" x="157" y="126">20.00%</text>
+<rect class="tray" x="232" y="103" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar11" x="236" y="133" width="21.6" height="6" rx="2"/>
+<text class="prob" id="mass11" x="290" y="126">5.00%</text>
+<text x="52" y="176">−1, +1</text>
+<rect class="tray" x="99" y="150" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar20" x="103" y="180" width="86.4" height="6" rx="2"/>
+<text class="prob" id="mass20" x="157" y="173">20.00%</text>
+<rect class="tray" x="232" y="150" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar21" x="236" y="180" width="21.6" height="6" rx="2"/>
+<text class="prob" id="mass21" x="290" y="173">5.00%</text>
+<text x="52" y="223">−1, −1</text>
+<rect class="tray" x="99" y="197" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar30" x="103" y="227" width="21.6" height="6" rx="2"/>
+<text class="prob" id="mass30" x="157" y="220">5.00%</text>
+<rect class="tray" x="232" y="197" width="116" height="40" rx="3"/>
+<rect class="mass" id="bar31" x="236" y="227" width="86.4" height="6" rx="2"/>
+<text class="prob" id="mass31" x="290" y="220">20.00%</text>
+<path fill="none" class="tick" d="M10 250H350"/>
+<text class="value" x="52" y="275">Total</text>
+<text class="value" id="no-total" x="157" y="275">50.0%</text>
+<text class="value" id="yes-total" x="290" y="275">50.0%</text>
+</g>
+</svg>
+<figcaption>Every cell is a share of all examples. Each row holds 25% in total. Its two bars divide that share between no and yes. The bottom totals are the original error histogram.</figcaption>
+</figure>
+<figure>
+<h3>Which adjustment helps?</h3>
+<svg viewBox="0 0 360 302" role="img" aria-labelledby="curve-title curve-desc">
+<title id="curve-title">Expected change in log score as we adjust the forecast</title>
+<desc id="curve-desc">Adjustment +0.30 gives +0.192745 nats. The best adjustment is +0.30 with gain +0.192745 nats.</desc>
+<text class="axis" x="53" y="16">Gain in nats per answer</text>
+<path fill="none" class="tick" d="M55 33V255H335"/>
+<path fill="none" class="guide" d="M55 82H335M195 33V255"/>
+<g text-anchor="end"><text class="axis" x="47" y="39">+0.4</text>
+<text class="axis" x="47" y="87">0</text>
+<text class="axis" x="47" y="159">−0.6</text>
+<text class="axis" x="47" y="231">−1.2</text></g>
+<g text-anchor="middle">
+<text class="axis" x="55" y="276">−0.4</text><text class="axis" x="195" y="276">0</text>
+<text class="axis" x="335" y="276">+0.4</text><text class="axis" x="195" y="296">Adjustment a</text>
+</g>
+<path class="arc blue" id="gain-line" d="M55.00 222.399L58.50 213.518L62.00 205.436L65.50 198.026L69.00 191.189L72.50 184.846L76.00 178.935L79.50 173.402L83.00 168.206L86.50 163.310L90.00 158.684L93.50 154.302L97.00 150.142L100.50 146.184L104.00 142.412L107.50 138.811L111.00 135.368L114.50 132.071L118.00 128.911L121.50 125.878L125.00 122.964L128.50 120.161L132.00 117.464L135.50 114.865L139.00 112.360L142.50 109.944L146.00 107.612L149.50 105.359L153.00 103.183L156.50 101.080L160.00 99.046L163.50 97.079L167.00 95.176L170.50 93.334L174.00 91.552L177.50 89.827L181.00 88.158L184.50 86.542L188.00 84.978L191.50 83.464L195.00 82.000L198.50 80.584L202.00 79.215L205.50 77.891L209.00 76.613L212.50 75.379L216.00 74.188L219.50 73.041L223.00 71.936L226.50 70.873L230.00 69.853L233.50 68.873L237.00 67.936L240.50 67.040L244.00 66.186L247.50 65.373L251.00 64.603L254.50 63.876L258.00 63.192L261.50 62.553L265.00 61.958L268.50 61.410L272.00 60.910L275.50 60.459L279.00 60.058L282.50 59.711L286.00 59.419L289.50 59.186L293.00 59.014L296.50 58.907L300.00 58.871L303.50 58.909L307.00 59.029L310.50 59.237L314.00 59.542L317.50 59.955L321.00 60.488L324.50 61.157L328.00 61.981L331.50 62.984L335.00 64.199"/>
+<circle id="best-point" cx="300" cy="58.87063" r="9" fill="none" stroke="var(--orange)" stroke-width="2.5"/>
+<circle id="your-point" cx="300" cy="58.87063" r="4.8" fill="var(--teal)" stroke="var(--page)" stroke-width="1.5"/>
+</svg>
+<figcaption><span class="legend-dot"></span>Your adjustment &nbsp; <span class="legend-dot outline"></span>Best adjustment. Above zero, the new forecast assigns better probabilities on average. Below zero, the original 50% forecast does better.</figcaption>
+</figure>
+</div>
+<div class="cards scenario">
+<div><span>Joint collision probability</span><b id="joint">17.000%</b></div>
+<div><span>Signed signal E[eAB]</span><b id="direction-read">+0.30</b></div>
+<div><span>Your gain in nats</span><b id="gain-read">+0.192745</b></div>
+</div>
+<p id="status" class="note in-context" aria-live="polite">Raise the chance of yes when the signs agree. Your forecast matches both true probabilities.</p>
+<table class="rowdata"><caption>Chance of yes given the two signs</caption>
+<thead><tr><th scope="col">Clues</th><th scope="col">Truth</th><th scope="col">Original</th><th scope="col">Yours</th></tr></thead>
+<tbody>
+<tr><th scope="row">Agree</th><td id="truth-plus">80%</td><td>50%</td><td id="forecast-plus">80%</td></tr>
+<tr><th scope="row">Differ</th><td id="truth-minus">20%</td><td>50%</td><td id="forecast-minus">20%</td></tr>
+</tbody></table>
+<div class="small">For the current signal, the best adjustment gains <b id="best-read">+0.192745</b> nats. Reversing that adjustment gives <b id="wrong-read">−0.639032</b> nats.</div>
+</div>
+<p><strong>Try flipping the signal while keeping the adjustment fixed.</strong> The original errors still split evenly. The collision probability stays the same. A forecast that was optimal in the first world can become harmful in the second.</p>
+</section>
+<section id="collision">
+<h2>2. Count matching pairs</h2>
+<p>Half the time the signs agree and half the time they differ. When we pool all examples, the chance of yes is</p>
+<p class="eq">½(½ + δ) + ½(½ − δ) = ½.</p>
+<p>The original residual therefore has the same distribution for every signal strength. This pooled distribution is called the marginal distribution. Its mean is zero. Its mean square is ¼. Even knowing its entire histogram cannot distinguish a strong signal from no signal.</p>
+<p>A <strong>collision</strong> means two independent draws land in the same cell. A cell with probability p contributes p², since both draws must land there. Counting only the two possible errors gives (½)² + (½)² = ½, whatever δ is.</p>
+<p>Now include the signs. When δ = +0.30, the chance of seeing two positive signs and a yes is ¼ × 0.80 = 0.20. Four cells have that much mass and four have 0.05. The chance of matching the full triple is</p>
+<p class="eq">4 × 0.20² + 4 × 0.05² = 0.17.</p>
+<p>With no signal each cell holds ⅛, so the same calculation gives 0.125. The extra 0.045 reveals that the errors depend on the clues. Reversing the signal simply exchanges which cells are heavy.</p>
+<details><summary>Derive the collision formula for any δ</summary>
+<p>Each of the four sign pairs occurs with probability ¼. The two possible answers split this into p = ⅛ + δ/4 and q = ⅛ − δ/4, in one order or the other. Squaring and summing gives</p>
+<p class="eq">C = 4p² + 4q² = ⅛ + δ²/2.</p>
+<p>Because δ appears only through its square, C cannot tell the two directions apart. The chance of matching the full triple is smaller than the chance of matching only the error. We compare each probability to its own independence benchmark.</p>
+</details>
+<details><summary>How does this connect to information theoretic learning?</summary>
+<p>For a discrete distribution its order-two Rényi entropy is the negative logarithm of its collision probability. For the original residual this is log 2 nats in every world. A smooth comparison gives the same lesson. For independent errors e and e′, the Gaussian similarity exp(−(e − e′)²/(2σ²)) is 1 for a match and exp(−1/(2σ²)) otherwise. Its average is fixed for any chosen positive width σ.</p>
+<p>Including the clues changes the question. In this example every cell under independent clues and answers has mass ⅛. The order-two Rényi divergence from that independent distribution is log(8C) = log(1 + 4δ²). At δ = 0.30 this is 0.307485 nats. It measures dependence differently from the best forecast gain of 0.192745 nats. The simple ratio uses the uniform reference specific to this example.</p>
+</details>
+</section>
+<section id="direction">
+<h2>3. Choose a direction</h2>
+<p>The first clue alone tells us nothing. For a fixed A, averaging over B cancels the two signs of the effect. The same holds with A and B interchanged. The product AB keeps the pattern.</p>
+<p>Multiply each residual by AB before averaging. When the clues agree, the mean residual is δ and the product is +1. When they differ, the mean residual is −δ and the product is −1. Both groups contribute in the same direction.</p>
+<p class="eq">E[e] = E[eA] = E[eB] = 0<br>E[eAB] = ½(+1)δ + ½(−1)(−δ) = δ.</p>
+<p class="note"><strong>The joint collision tells us something is missing.</strong> The signed product tells us which way to move. We chose AB because we know how this example works. In a learned model, finding such a feature is part of the problem.</p>
+</section>
+<section id="gain">
+<h2>4. Check the forecast</h2>
+<p>To grade an adjustment, take the logarithm of the probability it gives the observed answer divided by the probability the original reader gave it. Positive average gain means lower log loss. We use natural logarithms, so the unit is a nat.</p>
+<p>The answer follows the product if it is yes when AB = +1 or no when AB = −1. This happens with probability ½ + δ. Our reader gives that answer probability ½ + a. When the answer goes against the product, the reader gives it ½ − a.</p>
+<p class="eq">G(a) = (½ + δ) log(1 + 2a) + (½ − δ) log(1 − 2a).</p>
+<p>At δ = 0.30, choosing a = 0.30 gives 0.8 log(1.6) + 0.2 log(0.4) = 0.192745 nats. Reversing the edit gives −0.639032 nats. The extra confidence can be expensive when it goes the wrong way.</p>
+<details><summary>Why is the best adjustment exactly δ?</summary>
+<p>Differentiate the gain with respect to a. On the interval −½ &lt; a &lt; ½, its slope is</p>
+<p class="eq">G′(a) = 4(δ − a) / (1 − 4a²).</p>
+<p>The denominator is positive. The score rises up to a = δ and falls after it. In particular G′(0) = 4δ, so the signed product moment gives the direction of improvement from the original forecast. Following that direction too far can still hurt.</p>
+<p>The best adjustment recovers the true conditional probabilities. Since the original reader uses the true overall probability of yes, the expected log gain at this optimum equals the Shannon mutual information between the pair of clues and the answer.</p>
+</details>
+<p><a href="#experiment">Return to the sliders</a> and set a small positive signal. Increase the adjustment past it. Watch where the blue curve crosses zero.</p>
+<p class="small">The example concerns errors from one fixed forecast. An optimizer can still use information about inputs while learning from a loss based on errors. The linked formal proof checks the finite probabilities, moments and collisions. The interactive calculation separately checks how an adjustment changes log loss.</p>
+</section>
+<section id="outcomes">
+<h2>5. How can a shortcut hide the error?</h2>
+<p>Imagine that a third clue usually agrees with the product of A and B. A learner can use this shortcut to make the average error along the product vanish. It can do so while paying no attention to A or B. If the shortcut starts pointing the wrong way, predictions get worse.</p>
+<p><strong>A way to test the explanation.</strong> Estimate how much of each pair of clues can be predicted from single clues. Subtract that part first. Ask whether the forecast errors still follow the remainder. This is the idea behind the projected penalty.</p>
+<p>We trained readers on simulated examples in which the shortcut was reliable seven times out of eight. On a test where it was reliable just once in eight, the original penalty gave 51.5% correct addresses at update 32. Ordinary spline training gave 73.1% and the projected penalty gave 83.5%. A bilinear dot product reached 91.0%.</p>
+<p>By update 96, both spline readers with and without the correction found about 96% of the right addresses. The early advantage shrank. A simple regression using all clue pairs did better still. These numbers describe the positive rule in the simulation. The linked study also covers the opposite rule, corrupted labels, and the original shortcut frequency.</p>
+<p>We then tried the penalty in the bilinear reader on fresh simulations. It also learned a little faster early on. At the end the forecasts were nearly unchanged.</p>
+</section>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/errors">Proof and worked example</a> · <a href="levels.html">Where should a nonlinear map go?</a> · <a href="index.html">Course index</a></footer>
+</main></div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const put=(id,t)=>{el(id).textContent=t;};
+const attr=(id,name,val)=>el(id).setAttribute(name,val);
+const pct=(p,n=0)=>(p*100).toFixed(n)+'%';
+const signed=(x,n=2)=>(Math.abs(x)<1e-12?'':x<0?'−':'+')+Math.abs(x).toFixed(n);
+function gain(d,a){
+ return (.5+d)*Math.log1p(2*a)+(.5-d)*Math.log1p(-2*a);
+}
+function calc(d,a){
+ const cells=[1,-1,-1,1].map(s=>[(.5-s*d)/4,(.5+s*d)/4]);
+ const sums=[0,1].map(i=>cells.reduce((v,row)=>v+row[i],0));
+ const score=gain(d,a);
+ const best=gain(d,d),wrong=gain(d,-d);
+ const joint=.125+d*d/2;
+ const moment=cells.reduce((v,row,i)=>v+.5*(row[1]-row[0])*[1,-1,-1,1][i],0);
+ return {cells,sums,score,best,wrong,joint,moment};
+}
+const X=a=>195+350*a;
+const Y=g=>82-120*g;
+function render(){
+ const d=+el('delta').value,a=+el('adjust').value;
+ const r=calc(d,a);
+ put('delta-read',signed(d));put('adjust-read',signed(a));
+ for(const [id,n] of [['delta',d],['adjust',a]])attr(id,'aria-valuetext',signed(n));
+ r.cells.forEach((row,i)=>row.forEach((p,j)=>{
+   put('mass'+i+j,pct(p,2));
+   attr('bar'+i+j,'width',Number((432*p).toFixed(6)));
+ }));
+ put('no-total',pct(r.sums[0],1));put('yes-total',pct(r.sums[1],1));
+ put('cells-desc','For signs ++, +−, −+, −− the no and yes cell probabilities are '+r.cells.map(row=>row.map(p=>pct(p,2)).join(' and ')).join(', ')+'. Totals are 50% for each error.');
+ const path=Array.from({length:81},(_,i)=>{
+  const x=(i-40)/100;
+  return (i?'L':'M')+X(x).toFixed(2)+' '+Y(gain(d,x)).toFixed(3);
+ }).join('');
+ attr('gain-line','d',path);
+ for(const [id,x] of [['your-point',a],['best-point',d]]){
+  attr(id,'cx',Number(X(x).toFixed(4)));
+  attr(id,'cy',Number(Y(gain(d,x)).toFixed(5)));
+ }
+ put('curve-desc','Adjustment '+signed(a)+' gives '+signed(r.score,6)+' nats. The best adjustment is '+signed(d)+' with gain '+signed(r.best,6)+' nats.');
+ put('joint',pct(r.joint,3));put('direction-read',signed(r.moment));
+ for(const [name,num] of [['gain',r.score],['best',r.best],['wrong',r.wrong]])put(name+'-read',signed(num,6));
+ for(const [kind,n] of [['truth',d],['forecast',a]]){
+  put(kind+'-plus',pct(.5+n));put(kind+'-minus',pct(.5-n));
+ }
+ const rule=d>0?'Raise the chance of yes when the signs agree.':d<0?'Raise the chance of yes when the signs differ.':'The clues carry no signal.';
+ const advice=a===d?'Your forecast matches both true probabilities.':d===0?'Moving away from 50% increases the loss.':a===0?'You have kept the original forecast.':a*d<0?'Your adjustment goes the wrong way.':r.score<0?'You moved in the right direction but went too far. The original forecast does better.':Math.abs(a)>Math.abs(d)?'You overshot the best adjustment, though you still improve on the original forecast.':'The adjustment helps. A larger change in this direction can help more.';
+ put('status',rule+' '+advice);
+}
+for(const id of ['delta','adjust'])el(id).addEventListener('input',render);
+for(const id of ['reverse','null','match','wrong','zero','reset']){
+ el(id).addEventListener('click',()=>{
+  const d=+el('delta').value;
+  if(id==='reverse')el('delta').value=String(-d);
+  if(id==='null')el('delta').value='0';
+  if(id==='match')el('adjust').value=String(d);
+  if(id==='wrong')el('adjust').value=String(-d);
+  if(id==='zero')el('adjust').value='0';
+  if(id==='reset'){el('delta').value='0.3';el('adjust').value='0.3';}
+  render();
+ });
+}
+el('theme').addEventListener('change',()=>{
+ if(el('theme').value)document.documentElement.dataset.theme=el('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+render();
+for(const id of ['themebox','controls','presets'])el(id).hidden=false;
+</script>
+</body></html>

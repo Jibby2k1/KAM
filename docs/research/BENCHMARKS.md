@@ -5,6 +5,25 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Can a training penalty help a reader ignore a shortcut?
+
+[Interactive calculation](https://www.raulv.dev/KAM/errors.html) · [Derivations and all controls](learning-geometry/errors/) · [Reversed tests](learning-geometry/errors/projected/decisions.csv) · [Familiar tests](learning-geometry/errors/projected/familiar.csv)
+
+These are simulated two-slot memories. A rule selects the more likely address. Answers are noisy even at the correct address. Each row gives mean expected nats per answer under a reversed shortcut, lower is better. Each training block uses 48 fit, 32 calibration and 128 new test sources of 16 examples, with three paired starts. The follow-up uses 24 independent blocks.
+
+| Signal | Update | Ordinary spline | Original penalty | Projected penalty | Bilinear dot | Pairwise ridge |
+|---|---:|---:|---:|---:|---:|---:|
+| Agreement | 32 | 0.63868 | 0.71258 | 0.60307 | 0.57190 | 0.51587 |
+| Agreement | 96 | 0.54751 | 0.54631 | 0.54583 | 0.53768 | 0.51587 |
+| Disagreement | 32 | 0.63375 | 0.70983 | 0.60249 | 0.57443 | 0.51731 |
+| Disagreement | 96 | 0.55199 | 0.55024 | 0.54928 | 0.54259 | 0.51731 |
+| Noisy training labels | 32 | 0.76358 | 0.86321 | 0.71695 | 0.62185 | 0.53665 |
+| Noisy training labels | 96 | 0.57530 | 0.57710 | 0.57436 | 0.56867 | 0.53665 |
+
+Projected versus ordinary spline passed all three early gain checks under reversal. Under the familiar distribution the improvements were positive and smaller than .01 nat. None of the six required final gains over ordinary spline or bilinear dot passed in either analysis. The original wording allowed two readings of the test condition. Both are reported on the same draws with adjustments within each reading. The [first study](learning-geometry/errors/direct/decisions.csv) used 16 different blocks and found no predictive advantage on any of its 15 required comparisons. These comparisons measure synthetic learning dynamics, with no text or general pretraining claim.
+
+A [fresh bilinear replication](learning-geometry/errors/bilinear/decisions.csv) used 24 additional independent blocks and explicitly tested reversal. At update 32 the projected penalty saved .00904, .01019 and .02045 nats versus ordinary bilinear training across the three signals. The first saving missed the .01 minimum. All three gains were below .00005 nats in absolute value at update 96. Eight of nine early comparisons, zero of three persistence checks and all eleven safety checks passed. The penalty has an early effect in this generator. No lasting improvement was demonstrated.
+
 ### Does bending a query help the model learn?
 
 [Worked example](https://www.raulv.dev/KAM/levels.html) · [Proofs and training curves](learning-geometry/levels/) · [All scores](learning-geometry/levels/text/scores.csv) · [Paired differences](learning-geometry/levels/text/contrast.csv)
