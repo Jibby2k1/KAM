@@ -5,6 +5,19 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Do better error matches make predictions better?
+
+[Matched learning curves, methods and proof](learning-geometry/partners/) · [All 32 forecast comparisons](learning-geometry/partners/contrasts.csv) · [All 16 group-inclusion comparisons](learning-geometry/partners/inclusion.csv)
+
+A frozen dot reader supplied the same predictions and states to six paired sets of small projections. We tested log likelihood, error alignment and two widths of a conditional matrix entropy criterion. Each fit used 1,052 rows and 32 updates. No method cleared the prediction rule on both families. All five panels were previously examined.
+
+| Narrow entropy correction | Eligible / total targets | Token perplexity | Top-1 accuracy | Millinats saved per eligible query, adjusted interval |
+| --- | ---: | ---: | ---: | ---: |
+| Web | 573 / 33,064 | 228.5401 → 228.5389 | 9.5522% → 9.5552% | +0.302 [−1.574, 2.307] |
+| Equal mean of four technical sites | 626 / 34,863 | 239.4148 → 239.4201 | 9.6171% → 9.6178% | −1.226 [−3.043, 0.254] |
+
+Perplexity and accuracy include all targets. A separate 48-fit check found that exposure to a matching group helped the model align with an example from the memory bank more than it helped with the new query. This happened under both log and entropy training. No query log-loss gain cleared the rule. The check held out groups with a particular suffix and position. Other examples from the same hosts could remain in fitting.
+
 **Diagnostic · four synthetic forecasts.** [Changing the error kernel width](https://www.raulv.dev/KAM/width.html) reversed the entropy ranking at width 0.54349. The two fixed corrections still saved 0.24436 and 0.17791 nats per forecast. These are calculated examples with known partner answers. [Derivation and checks](learning-geometry/width/entropy/)
 
 ### How much does one head gain from reading the previous token?

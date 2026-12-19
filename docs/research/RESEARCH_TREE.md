@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Did learning from errors help on new examples?** · [Follow the learning curves](learning-geometry/partners/learning.svg) · [Hold out matching groups](learning-geometry/partners/) · [Verify the four-point kernel](learning-geometry/partners/kernel/)
+
 **Which errors belong together?** · [Compare two pairings](https://www.raulv.dev/KAM/width.html) · [Derive when entropy measures alignment](learning-geometry/width/entropy/) · [Check the cost of changing a prediction](learning-geometry/order/correction/)
 
 **What does a useful memory have in common with the question?** · [Select equally many past errors](learning-geometry/order/#why-try-one-token-back) · [Give the previous token more weight](https://www.raulv.dev/KAM/lag.html) · [Find where the model uses it](learning-geometry/order/#where-did-the-dependence-arise)
