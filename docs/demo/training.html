@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore how a model can learn to cancel a fixed memory vote. Compare four predictions, the interaction and the end-to-end improvement in expected log loss.">
+<title>Can a model learn to undo memory? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}.minor{font-weight:620;color:var(--muted);font-size:.9rem;line-height:1.44}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.lab figure{margin:0}.lab figcaption{line-height:1.46}.lab h3{margin:0}
+.lab svg{max-width:24rem;margin:0 auto .3rem}.lab svg text{font-size:16px}
+.box .controls{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:.35rem 0 .9rem;margin-bottom:1.2rem}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.bar{height:.72rem;background:var(--line);border-radius:.18rem;position:relative;margin:.18rem 0 1rem}
+.bar span{height:100%;position:absolute;background:currentColor;border-radius:.15rem}
+.bar:after{content:"";position:absolute;top:-.16rem;bottom:-.16rem;left:50%;border-left:1px solid var(--ink)}
+.key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.key b{font-variant-numeric:tabular-nums}.bar .orange{right:50%}.bar .teal{left:50%}
+.rowdata th,.rowdata td{white-space:normal;padding:.42rem .35rem}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);gap:1.25rem}.box .controls{grid-template-columns:1fr;justify-items:stretch}.box .controls button{justify-self:start}.rowdata{font-size:.85rem}}
+@media(max-width:500px){.box{padding:.8rem}.stat b{float:none}.stat{grid-template-columns:1fr}.key{font-size:.89rem}}
+@media print{.bar,.box{print-color-adjust:exact}}
+
+.box .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;align-items:start}
+.controls .setting{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;align-items:baseline}
+.controls output{font-weight:650}.controls label{font-size:.94rem}.controls input{height:1.6rem}
+.box .buttons{display:flex;gap:.45rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.box .buttons button{font-size:.9rem;min-height:2.52rem}
+.lab{align-items:start}.lab figure{min-width:0}.lab figure h3{font-size:1.02rem;text-align:left;margin-bottom:.55rem}
+.lab svg{max-width:25rem}.lab .minor-label{fill:var(--muted);font-size:14px}.lab .strong{font-weight:650}
+.tick{stroke:var(--silver);stroke-width:1}.guide{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 4}
+.endpoint{fill:var(--page);stroke:var(--ink);stroke-width:2}.start{fill:var(--ink)}
+.arc{stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.blue{color:var(--link)}.arc.blue{stroke:var(--link)}.arc.orange{stroke:var(--orange)}
+.legend{display:inline-block;width:1.3em;vertical-align:.2em;border-top:3px solid currentColor;margin-right:.22em}
+.lab figcaption{font-size:.87rem}.rowdata{margin:1rem 0}.rowdata caption{font-size:1rem}
+#metrics{grid-template-columns:1fr 1fr;gap:.65rem}
+#metrics>div{display:grid;gap:.15rem}#metrics span{line-height:1.35;font-size:.91rem}
+#metrics b{font-size:1.42rem;float:none}#metrics .small{font-size:.84rem}
+.in-context{font-size:.96rem;line-height:1.55}.inline-nav{font-size:.93rem}.compact-formula{font-size:1.03rem}
+@media(max-width:840px){.box .controls{gap:.8rem}.lab figure{max-width:26rem;margin-inline:auto}}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr);gap:.65rem}.box .controls .scale{font-size:.8rem}.controls input[type=range]{margin:.15rem 0}.rowdata{font-size:.86rem}}
+@media(max-width:520px){#metrics{grid-template-columns:minmax(0,1fr)}#metrics>div{grid-template-columns:1fr auto;align-items:baseline}#metrics .small{grid-column:1/-1}#metrics b{font-size:1.1rem}.rowdata th,.rowdata td{padding:.44rem .22rem}.rowdata{font-size:.8rem}.box .buttons{gap:.38rem}.box .buttons button{font-size:.84rem}.box{padding:.73rem}.lab svg text{font-size:16px}}
+@media print{.buttons{display:none!important}.lab{grid-template-columns:1fr 1fr}.box{break-inside:avoid}.controls{display:none!important}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+
+<a href="#experiment">1. Move the vote</a>
+<a href="#subtract">2. Subtract the gains</a>
+<a href="#cancel">3. Find the optimum</a>
+<a href="#evaluate">4. Test the claim</a>
+</nav>
+<a href="mean.html">Previous lab · What does subtraction erase?</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Worked example</p>
+<h1>Can a model learn to undo memory?</h1>
+<p class="lead">Suppose a memory always pushes a prediction to the right. A model trained with it might learn to start farther left. Turning memory on can then look useful even when the final forecast ties the one made by a reader trained without it.</p>
+<p>Here is a two-answer thought experiment. It isolates one possible explanation for a training effect. All numbers in the lab come from the equations below.</p>
+</header>
+<section id="experiment">
+<h2>1. Move the vote</h2>
+<p>For a given context the next answer is X or Y. <strong>Reader A</strong> learned the true chances without memory. <strong>Reader B</strong> trained with a predictable vote for X. We control how much B anticipates that vote. Both readers get exactly the same push when we turn memory on.</p>
+<div class="box">
+<div class="controls" id="controls" hidden>
+<div><div class="setting"><label for="truth">True chance of X</label><output for="truth" id="truth-read">50%</output></div>
+<input id="truth" type="range" min="5" max="95" step="5" value="50" aria-describedby="truth-help">
+<div id="truth-help" class="scale"><span>5% · Mostly Y</span><span>95% · Mostly X</span></div></div>
+<div><div class="setting"><label for="strength">Vote strength</label><output for="strength" id="strength-read">1.00</output></div>
+<input id="strength" type="range" min="0" max="2" step="0.05" value="1" aria-describedby="strength-help">
+<div id="strength-help" class="scale"><span>0 · No push</span><span>2 · Strong</span></div></div>
+<div><div class="setting"><label for="offset">Compensation</label><output for="offset" id="offset-read">100%</output></div>
+<input id="offset" type="range" min="0" max="100" step="5" value="100" aria-describedby="offset-help">
+<div id="offset-help" class="scale"><span>0% · None</span><span>100% · Full</span></div></div>
+</div>
+<noscript><p>The fixed example shows a 50% true chance of X, a vote strength of 1 and full compensation. Enable JavaScript to change them.</p></noscript>
+<div class="lab">
+<figure>
+<h3>Where each forecast goes</h3>
+<svg viewBox="0 0 360 205" role="img" aria-labelledby="positions-title positions-description">
+<title id="positions-title">Probability of X before and after the vote</title>
+<desc id="positions-description">Reader A moves from 50.00% to 73.11%. Reader B moves from 26.89% to 50.00%. The true chance is 50%.</desc>
+<path class="tick" d="M20 60H340M20 130H340M20 167H340M20 164V171M180 164V171M340 164V171"/>
+<path id="truth-mark" class="guide" d="M180 36V72M180 107V154"/>
+<text x="8" y="21" class="strong">Reader A</text><text text-anchor="end" id="row-a" x="351" y="21">50.00% → 73.11%</text>
+<text x="8" y="91" class="strong">Reader B</text><text text-anchor="end" id="row-b" x="351" y="91">26.89% → 50.00%</text>
+<g stroke="var(--link)" stroke-width="5" stroke-linecap="round">
+<path id="a-travel" d="M180 60H253.938745"/>
+<path id="b-travel" d="M106.061255 130H180"/>
+</g>
+<rect id="a-finish" class="endpoint" x="246.938745" y="53" width="14" height="14" rx="2"/>
+<rect id="b-finish" class="endpoint" x="173" y="123" width="14" height="14" rx="2"/>
+<circle id="a-start" class="start" cx="180" cy="60" r="4.6"/>
+<circle id="b-start" class="start" cx="106.061255" cy="130" r="4.6"/>
+<text class="minor-label" x="20" y="190" text-anchor="middle">0%</text>
+<text class="minor-label" x="180" y="190" text-anchor="middle">50%</text>
+<text class="minor-label" x="340" y="190" text-anchor="middle">100%</text>
+</svg>
+<figcaption>The filled dot shows memory off. The square shows memory on. The dashed line marks the true chance of X.</figcaption>
+</figure>
+<figure>
+<h3>What changes as B compensates?</h3>
+<svg viewBox="0 0 360 205" role="img" aria-labelledby="curves-title curves-description">
+<title id="curves-title">Interaction and expected end-to-end gain in nats</title>
+<desc id="curves-description">Full compensation gives a positive interaction of 0.24023 nats and an end-to-end gain of zero.</desc>
+<path class="tick" d="M75 20H338M75 90H338M75 160H338" opacity=".66"/>
+<text x="67" y="25" class="minor-label" id="top" text-anchor="end">+0.25</text>
+<text x="67" y="95" class="minor-label" text-anchor="end">0</text>
+<text x="67" y="165" class="minor-label" id="bottom" text-anchor="end">−0.25</text>
+<path class="guide" id="cursor" d="M338 13V167"/>
+<path class="arc blue" id="blue-path" d="M75.00 90.000L77.63 89.352L80.26 88.703L82.89 88.052L85.52 87.400L88.15 86.747L90.78 86.092L93.41 85.436L96.04 84.779L98.67 84.120L101.30 83.460L103.93 82.799L106.56 82.136L109.19 81.473L111.82 80.808L114.45 80.142L117.08 79.475L119.71 78.807L122.34 78.138L124.97 77.468L127.60 76.797L130.23 76.125L132.86 75.452L135.49 74.779L138.12 74.104L140.75 73.429L143.38 72.753L146.01 72.076L148.64 71.398L151.27 70.720L153.90 70.041L156.53 69.361L159.16 68.681L161.79 68.000L164.42 67.318L167.05 66.636L169.68 65.954L172.31 65.271L174.94 64.588L177.57 63.904L180.20 63.220L182.83 62.536L185.46 61.851L188.09 61.167L190.72 60.481L193.35 59.796L195.98 59.111L198.61 58.425L201.24 57.739L203.87 57.054L206.50 56.368L209.13 55.682L211.76 54.996L214.39 54.311L217.02 53.625L219.65 52.940L222.28 52.254L224.91 51.569L227.54 50.885L230.17 50.200L232.80 49.516L235.43 48.832L238.06 48.148L240.69 47.465L243.32 46.782L245.95 46.099L248.58 45.418L251.21 44.736L253.84 44.055L256.47 43.375L259.10 42.695L261.73 42.016L264.36 41.338L266.99 40.660L269.62 39.983L272.25 39.307L274.88 38.632L277.51 37.957L280.14 37.283L282.77 36.611L285.40 35.939L288.03 35.268L290.66 34.598L293.29 33.929L295.92 33.261L298.55 32.594L301.18 31.928L303.81 31.263L306.44 30.600L309.07 29.937L311.70 29.276L314.33 28.616L316.96 27.957L319.59 27.300L322.22 26.644L324.85 25.989L327.48 25.335L330.11 24.683L332.74 24.033L335.37 23.384L338.00 22.736"/>
+<path class="arc orange" id="orange-path" d="M75.00 123.632L77.63 122.988L80.26 122.349L82.89 121.716L85.52 121.089L88.15 120.467L90.78 119.850L93.41 119.240L96.04 118.635L98.67 118.035L101.30 117.442L103.93 116.854L106.56 116.272L109.19 115.696L111.82 115.126L114.45 114.561L117.08 114.002L119.71 113.450L122.34 112.903L124.97 112.362L127.60 111.827L130.23 111.298L132.86 110.775L135.49 110.258L138.12 109.747L140.75 109.243L143.38 108.744L146.01 108.252L148.64 107.765L151.27 107.285L153.90 106.811L156.53 106.343L159.16 105.881L161.79 105.426L164.42 104.977L167.05 104.534L169.68 104.098L172.31 103.668L174.94 103.244L177.57 102.826L180.20 102.415L182.83 102.011L185.46 101.613L188.09 101.221L190.72 100.836L193.35 100.457L195.98 100.084L198.61 99.719L201.24 99.359L203.87 99.007L206.50 98.660L209.13 98.321L211.76 97.988L214.39 97.661L217.02 97.342L219.65 97.028L222.28 96.722L224.91 96.422L227.54 96.129L230.17 95.843L232.80 95.563L235.43 95.290L238.06 95.024L240.69 94.764L243.32 94.512L245.95 94.266L248.58 94.027L251.21 93.794L253.84 93.569L256.47 93.350L259.10 93.138L261.73 92.933L264.36 92.735L266.99 92.544L269.62 92.359L272.25 92.182L274.88 92.011L277.51 91.847L280.14 91.691L282.77 91.541L285.40 91.398L288.03 91.262L290.66 91.132L293.29 91.010L295.92 90.895L298.55 90.787L301.18 90.685L303.81 90.591L306.44 90.504L309.07 90.423L311.70 90.350L314.33 90.283L316.96 90.224L319.59 90.171L322.22 90.126L324.85 90.087L327.48 90.056L330.11 90.031L332.74 90.014L335.37 90.003L338.00 90.000"/>
+<circle id="blue-marker" cx="338" cy="22.735876103364575" r="5" fill="var(--link)"/>
+<rect id="orange-marker" x="333" y="85" width="10" height="10" fill="var(--orange)"/>
+<text class="minor-label" x="75" y="190" text-anchor="middle">0%</text>
+<text class="minor-label" x="206.5" y="190" text-anchor="middle">50%</text>
+<text class="minor-label" x="338" y="190" text-anchor="middle">100%</text>
+</svg>
+<figcaption><span class="blue"><span class="legend"></span>Interaction</span> compares the two responses to memory. <span class="orange"><span class="legend"></span>End-to-end gain</span> compares the two forecasts used as trained. The dashed line tracks compensation.</figcaption>
+</figure>
+</div>
+<div id="metrics" class="stat" aria-live="polite" aria-atomic="true">
+<div><span>Interaction</span><b class="blue" id="interaction">+0.24023</b><span class="small">B’s gain minus A’s gain, in nats</span></div>
+<div><span>End-to-end gain</span><b class="orange" id="deployed">0.00000</b><span class="small">B on versus A off, in nats</span></div>
+</div>
+<p id="reading" class="note in-context">B starts too low. The vote restores the correct chance of X. The two readers finish tied when each is used as trained.</p>
+<div class="buttons" id="presets" hidden>
+<button id="none" type="button">No compensation</button>
+<button id="half" type="button">Half compensation</button>
+<button id="full" type="button">Full compensation</button>
+<button id="reset" type="button">Reset example</button>
+</div>
+<table class="rowdata">
+<caption>Four forecasts of X and the effect of switching on memory</caption>
+<thead><tr><th scope="col">Reader</th><th scope="col">Off</th><th scope="col">On</th><th scope="col">Expected log gain, nats</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td id="a0" class="focus">50.00%</td><td id="a1">73.11%</td><td id="ga">−0.12011</td></tr>
+<tr><th scope="row">B</th><td id="b0">26.89%</td><td id="b1" class="focus">50.00%</td><td id="gb">+0.12011</td></tr>
+</tbody></table>
+<p class="small">The shaded cells show the comparison at deployment. Higher log gain means lower expected log loss. Differences use full precision before rounding.</p>
+</div>
+<p>Try moving compensation from zero to full. B’s response to memory grows, but its final prediction can only catch up with A. That ceiling follows from giving A the true chances at the start. Real readers can make errors that leave room to improve.</p>
+</section>
+<section id="subtract">
+<h2>2. Subtract the gains</h2>
+<p>Imagine that three memories all vote for X. Each adds ⅓ to its score, so the total vote strength is 1. A reader that started at 50% for X now gives X a probability of 73.11%. This is what a one-unit push means in a two-answer softmax.</p>
+<p>Let p be a reader’s chance of X before the vote and s its strength. The vote multiplies the weight of X by exp(s) and leaves the weight of Y alone. Dividing by their new sum turns the two weights back into probabilities.</p>
+<p class="eq">Z(p) = p exp(s) + (1 − p)<br>New chance of X = p exp(s) / Z(p).</p>
+<p>When X happens, the reader gains s − log Z(p) in log probability. When Y happens, it gains −log Z(p). Both readers receive the same vote, so the extra s cancels when we subtract the two gains.</p>
+<p class="eq">Interaction = log Z(p<sub>A</sub>) − log Z(p<sub>B</sub>).</p>
+<table class="rowdata">
+<caption>Switching on memory, by possible answer at the current settings</caption>
+<thead><tr><th scope="col">Answer</th><th scope="col">Gain on A</th><th scope="col">Gain on B</th><th scope="col">Interaction</th></tr></thead>
+<tbody>
+<tr><th scope="row">X</th><td id="gx-a">+0.37989</td><td id="gx-b">+0.62011</td><td id="ix">+0.24023</td></tr>
+<tr><th scope="row">Y</th><td id="gy-a">−0.62011</td><td id="gy-b">−0.37989</td><td id="iy">+0.24023</td></tr>
+</tbody></table>
+<p>The last column is identical for both answers. Even if the vote hurts both readers on Y, the interaction can be positive. This identity requires the same fixed edit and the same forecasts before revealing the answer.</p>
+<details><summary>Why does this hold for a whole vocabulary?</summary>
+<p>For a forecast P and fixed score changes d, the new normalizing sum is Z(P) = Σᵢ Pᵢ exp(dᵢ). Every reader gains dᵧ − log Z(P) on the observed token y. Taking the difference cancels dᵧ again.</p>
+<p>When three votes each add ⅓, group tokens by whether they received one, two or three votes. Write Mₖ for the total probability originally assigned to tokens with k votes. Then</p>
+<p class="eq compact-formula">Z(P) = 1 + M₁ [exp(⅓) − 1] + M₂ [exp(⅔) − 1] + M₃ [exp(1) − 1].</p>
+<p>The interaction is zero if the readers have the same weighted sum. Reallocating probability within any one group leaves that sum unchanged.</p>
+</details>
+</section>
+<section id="cancel">
+<h2>3. Find the optimum</h2>
+<p>At the default settings X and Y are equally likely. Suppose B knows it will always get a push of one unit toward X. It can learn to subtract exactly one unit beforehand. Its starting chance of X becomes 1 / (1 + exp(1)), or 26.89%. Once the vote arrives it returns to 50%.</p>
+<p>A loses 0.12011 nats on average when the vote pushes it away from the truth. B gains the same amount when the vote takes it back. The interaction is +0.24023 nats. <strong>Both readers give the right forecast when used as trained.</strong></p>
+<details><summary>Work through partial compensation</summary>
+<p>Let r be the true chance of X and L = log(r / (1 − r)) its log odds. Let c be the fraction B subtracts and s the strength of the vote. The four log odds are</p>
+<p class="eq">A off = L &nbsp; · &nbsp; A on = L + s<br>B off = L − cs &nbsp; · &nbsp; B on = L + (1 − c)s.</p>
+<p>Convert any log odds z to a probability p = 1 / (1 + exp(−z)). The expected log score of that forecast is r log p + (1 − r) log(1 − p). Its derivative with respect to z is r − p, so the score peaks at p = r. This is why the orange line ends at zero when c = 1.</p>
+<p>For the blue line, the interaction derivative with respect to c is s times the difference between B’s probabilities with the vote on and off. It is positive for every positive vote strength. This tells us how compensation alone can generate a larger interaction.</p>
+</details>
+</section>
+<section id="evaluate">
+<h2>4. Test the claim</h2>
+<p>A real reader may lack the capacity or the information to anticipate the vote. Memory may also reveal useful evidence missing from the context. The sliders describe hypothetical forecasts. They do not estimate what training learned.</p>
+<p class="note"><strong>Keep all four predictions.</strong> Compare B on with A off to test whether the full system improves predictions. Compare B on with A on to isolate the advantage of training with the same memory. Report the interaction separately to show how the response changed.</p>
+</section>
+<section id="outcomes">
+<h2>5. What happened in training?</h2>
+<p>We trained 36 small language models and scored 67,927 tokens in previously examined texts. Lower perplexity means better prediction. On Web, the ordinary dot reader went from <strong>228.54 to 223.79</strong> when we turned on three memory votes. Training with those votes too gave <strong>223.85</strong>. Removing the votes from that reader gave <strong>228.68</strong>.</p>
+<p>On four technical sites the same four figures were 239.41, 235.67, 235.63 and 239.45. The small training difference went the other way. The nonlinear reader followed the same pattern. Neither showed the required gain of .001 bits per byte from training with memory.</p>
+<p class="note">These experiments show the value of making the vote available. They leave open how much of the vote the reader could anticipate. The exact cancellation above is one possible mechanism.</p>
+</section>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/training">Proof and derivation</a> · <a href="mean.html">What does subtraction erase?</a> · <a href="index.html">Course index</a></footer>
+</main></div>
+<script>
+'use strict';
+function evaluateTraining(r,s,c){
+  const initial=Math.log(r/(1-r));
+  const prob=z=>1/(1+Math.exp(-z));
+  const a0=r, a1=prob(initial+s), b0=prob(initial-c*s), b1=prob(initial+(1-c)*s);
+  const logZ=p=>Math.log1p(p*Math.expm1(s));
+  const za=logZ(a0),zb=logZ(b0);
+  const interaction=za-zb;
+  const ga=r*s-za,gb=r*s-zb;
+  const deployed=r*Math.log(b1/r)+(1-r)*Math.log((1-b1)/(1-r));
+  return {a0,a1,b0,b1,ga,gb,xa:s-za,xb:s-zb,ya:-za,yb:-zb,interaction,deployed};
+}
+function curves(r,s,c){
+  const envelope=evaluateTraining(r,s,1).interaction;
+  const step=envelope>0?Math.pow(10,Math.floor(Math.log10(envelope)))/2:.05;
+  const extent=envelope>0?Math.ceil(envelope/step)*step:.25;
+  const decimals=Math.max(2,1-Math.floor(Math.log10(extent)));
+  const y=value=>90-70*value/extent;
+  const x=a=>75+263*a;
+  const lines=[[],[]];
+  for(let i=0;i<=100;i++){
+    const point=evaluateTraining(r,s,i/100);
+    [point.interaction,point.deployed].forEach((v,k)=>lines[k].push((i?'L':'M')+x(i/100).toFixed(2)+' '+y(v).toFixed(3)));
+  }
+  const point=evaluateTraining(r,s,c);
+  return {max:extent.toFixed(decimals),blue:lines[0].join(''),orange:lines[1].join(''),
+    x:x(c),yi:y(point.interaction),yd:y(point.deployed)};
+}
+const el=id=>document.getElementById(id);
+const put=(id,t)=>{el(id).textContent=t;};
+const attr=(id,name,v)=>el(id).setAttribute(name,v);
+const pct=p=>(p*100).toFixed(2)+'%';
+const sign=v=>Math.abs(v)<1e-12?'0.00000':(v>0?'+':'−')+Math.abs(v).toFixed(Math.abs(v)<.000005?8:5);
+function render(){
+  const r=Number(el('truth').value)/100;
+  const s=Number(el('strength').value);
+  const c=Number(el('offset').value)/100;
+  const d=evaluateTraining(r,s,c);
+  put('truth-read',Math.round(r*100)+'%');
+  put('strength-read',s.toFixed(2));
+  put('offset-read',Math.round(c*100)+'%');
+  for(const id of ['a0','a1','b0','b1'])put(id,pct(d[id]));
+  for(const id of ['ga','gb','interaction','deployed'])put(id,sign(d[id]));
+  for(const [id,v] of Object.entries({'gx-a':d.xa,'gx-b':d.xb,'gy-a':d.ya,'gy-b':d.yb,ix:d.interaction,iy:d.interaction}))put(id,sign(v));
+  const x=p=>20+320*p;
+  for(const [name,y] of [['a',60],['b',130]]){
+    const from=d[name+'0'],to=d[name+'1'];
+    put('row-'+name,pct(from)+' → '+pct(to));
+    attr(name+'-start','cx',x(from));
+    attr(name+'-finish','x',x(to)-7);
+    attr(name+'-travel','d','M'+x(from)+' '+y+'H'+x(to));
+  }
+  attr('truth-mark','d','M'+x(r)+' 36V72M'+x(r)+' 107V154');
+  put('positions-description','Reader A moves from '+pct(d.a0)+' to '+pct(d.a1)+'. Reader B moves from '+pct(d.b0)+' to '+pct(d.b1)+'. The true chance is '+pct(r)+'.');
+  const g=curves(r,s,c);
+  put('top','+'+g.max);put('bottom','−'+g.max);
+  attr('cursor','d','M'+g.x+' 13V167');
+  attr('blue-path','d',g.blue);attr('orange-path','d',g.orange);
+  attr('blue-marker','cx',g.x);attr('blue-marker','cy',g.yi);
+  attr('orange-marker','x',g.x-5);attr('orange-marker','y',g.yd-5);
+  put('curves-description','At '+Math.round(100*c)+'% compensation, the interaction is '+sign(d.interaction)+' nats and the end-to-end gain is '+sign(d.deployed)+' nats.');
+  put('reading',s===0?'The vote is zero. All four forecasts agree, whatever compensation you choose.':
+    c===1?'B starts too low. The vote restores the correct chance of X. The two readers finish tied when each is used as trained.':
+    c===0?'The readers start together. Both overshoot by the same amount when the vote arrives. Only B uses that vote at deployment.':
+    'B anticipates part of the vote. Its forecast with memory is still too high by '+(100*(d.b1-r)).toFixed(2)+' percentage points. A positive interaction coexists with a worse final forecast.');
+}
+el('theme').addEventListener('change',()=>{
+  if(el('theme').value)document.documentElement.dataset.theme=el('theme').value;
+  else delete document.documentElement.dataset.theme;
+});
+for(const id of ['truth','strength','offset'])el(id).addEventListener('input',render);
+for(const [id,c] of [['none',0],['half',50],['full',100]]){
+  el(id).addEventListener('click',()=>{el('offset').value=String(c);render();});
+}
+el('reset').addEventListener('click',()=>{
+  el('truth').value='50';el('strength').value='1';el('offset').value='100';render();
+});
+render();
+el('themebox').hidden=el('controls').hidden=el('presets').hidden=false;
+</script>
+</body></html>

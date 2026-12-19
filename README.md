@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Does training with memory help?** [Compare four forecasts](https://www.raulv.dev/KAM/training.html) from the same two readers. Adding three votes improved prediction on five previously examined datasets. Training with the same votes did not clear the gain threshold. [Results, information-theoretic diagnostics and proof](docs/research/learning-geometry/training/)
+
 **Three votes improved a frozen reader.** [Follow the evidence](docs/research/learning-geometry/mean/) from a two-token lookup to a matched-budget oracle. [Try the interactive lesson](https://www.raulv.dev/KAM/mean.html) to see what comparing memories can erase.
 
 **Whose prediction gets better?** [Move one feature](https://www.raulv.dev/KAM/roles.html) and watch the correct answer lose probability while an entropy score stays flat. [Two proofs and a controlled experiment](docs/research/learning-geometry/symmetry/) explain why the familiar example can benefit more than the new one.

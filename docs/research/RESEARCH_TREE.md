@@ -2,6 +2,10 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**If a vote helps at prediction time, does it teach the weights?** · [Run the cancellation example](https://www.raulv.dev/KAM/training.html) · [Compare training and test access](learning-geometry/training/) · [Proof](learning-geometry/training/proof/)
+
+The three-vote result led to 36 new fits. We switched memory on and off independently during training and evaluation. With the same lookup at evaluation the training advantage was small and changed sign across text families. Withdrawing the vote exposed no improvement in the weights. A learned change in sensitivity can appear even when the two deployed forecasts agree exactly.
+
 **What does a useful memory have to store?** · [Measure three votes](learning-geometry/mean/) · [Follow learning](learning-geometry/mean/roles.svg) · [Bound predictable gains](learning-geometry/mean/conditional/) · [Test agreement](learning-geometry/mean/centering/) · [Interactive lesson](https://www.raulv.dev/KAM/mean.html)
 
 **Whose mistakes did the model learn to fix?** · [Reverse query and reference](learning-geometry/symmetry/proof/) · [Change training exposure](learning-geometry/symmetry/) · [Bound the gain with hindsight](learning-geometry/symmetry/bound/) · [Interactive counterexample](https://www.raulv.dev/KAM/roles.html)

@@ -5,6 +5,21 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does training with a fixed memory improve the reader?
+
+[Training study](learning-geometry/training/) · [All arms](learning-geometry/training/summary.csv) · [Paired intervals](learning-geometry/training/contrast.csv) · [Interactive proof](https://www.raulv.dev/KAM/training.html)
+
+All-target token perplexity on previously examined text, six starts and 216 updates. Each model saw 1,161,289 training targets. The memory bank is extra information from 644 separate hosts. Votes add the observed frequencies from three hosts to the corresponding logits. Lower is better.
+
+| Reader and evaluation family | Neither | At test only | Train and test | Train only | Extra training saving at fixed test access, BPB |
+|---|---:|---:|---:|---:|---:|
+| Dot, Web | 228.54 | 223.79 | 223.85 | 228.68 | −.000143 |
+| Dot, four technical sites | 239.41 | 235.67 | 235.63 | 239.45 | +.000097 |
+| Projected hinge, Web | 228.53 | 223.78 | 223.84 | 228.68 | −.000145 |
+| Projected hinge, four technical sites | 239.40 | 235.66 | 235.61 | 239.44 | +.000096 |
+
+Both text families include every target, 33,064 Web and 34,863 technical. Average token loss across the four technical sites with equal weights before exponentiating. No primary comparison cleared .001 bits per byte, including the one-token training control and the removed-memory test. This does not establish equivalence or a general pretraining advantage.
+
 ### Can three past tokens improve a frozen reader?
 
 [Study and worked calculation](learning-geometry/mean/) · [Interactive example](https://www.raulv.dev/KAM/mean.html) · [All 12 vote rules](learning-geometry/mean/votes.csv) · [Learned comparisons](learning-geometry/mean/routing.csv)
