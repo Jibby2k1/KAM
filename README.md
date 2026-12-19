@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Where should attention bend?** [Try the two-key puzzle](https://www.raulv.dev/KAM/levels.html). On a controlled assignment task, a spline and a ReLU each learned the missing interaction perfectly. In a separate test the spline learned the rule earlier. In a small language model the spline changed attention often and improved perplexity only slightly. [See what changed during training](docs/research/learning-geometry/levels/).
+
 **Does training with memory help?** [Compare four forecasts](https://www.raulv.dev/KAM/training.html) from the same two readers. Adding three votes improved prediction on five previously examined datasets. Training with the same votes did not clear the gain threshold. [Results, information-theoretic diagnostics and proof](docs/research/learning-geometry/training/)
 
 **Three votes improved a frozen reader.** [Follow the evidence](docs/research/learning-geometry/mean/) from a two-token lookup to a matched-budget oracle. [Try the interactive lesson](https://www.raulv.dev/KAM/mean.html) to see what comparing memories can erase.

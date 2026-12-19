@@ -2,6 +2,10 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Can the reader use information already in its state?** · [Bend a query](https://www.raulv.dev/KAM/levels.html) · [Learning curves, proofs and controls](learning-geometry/levels/)
+
+One branch holds the reader fixed and changes what evidence contains. Another holds the evidence fixed and changes which interactions the reader can learn. A spline and ReLU recovered every address in the paired task. Their learning paths differed. On text, every measured gain fell below the practical threshold.
+
 **If a vote helps at prediction time, does it teach the weights?** · [Run the cancellation example](https://www.raulv.dev/KAM/training.html) · [Compare training and test access](learning-geometry/training/) · [Proof](learning-geometry/training/proof/)
 
 The three-vote result led to 36 new fits. We switched memory on and off independently during training and evaluation. With the same lookup at evaluation the training advantage was small and changed sign across text families. Withdrawing the vote exposed no improvement in the weights. A learned change in sensitivity can appear even when the two deployed forecasts agree exactly.

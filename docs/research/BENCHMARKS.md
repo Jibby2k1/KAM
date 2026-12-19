@@ -5,6 +5,23 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does bending a query help the model learn?
+
+[Worked example](https://www.raulv.dev/KAM/levels.html) · [Proofs and training curves](learning-geometry/levels/) · [All scores](learning-geometry/levels/text/scores.csv) · [Paired differences](learning-geometry/levels/text/contrast.csv)
+
+The Web test and four technical collections were previously opened. Six starts per reader, 216 updates, 1,161,289 training targets and 67,927 evaluation targets per start. Lower bits per byte (BPB) and perplexity are better. Technical averages site losses equally before exponentiating token loss. The original dot reader was replayed. The other three each learned 96 extra coefficients.
+
+| Query | Web BPB | Web perplexity | Technical BPB | Technical perplexity |
+|---|---:|---:|---:|---:|
+| Original dot | 2.635697 | 228.54 | 2.685561 | 239.41 |
+| Linear gain | 2.635651 | 228.52 | 2.685543 | 239.41 |
+| Smooth bend | 2.635611 | 228.50 | 2.685509 | 239.39 |
+| One-knot spline | 2.635547 | 228.47 | 2.685483 | 239.38 |
+
+The spline improved the mean slightly against all three readers and both frozen edits. None of ten comparisons reached the prespecified 0.001 BPB threshold. In a separate paired synthetic task, spline and ReLU each recovered every address in all eight challenge conditions. The synthetic result measures rule learning with two simultaneous requests. Only the text results measure next-token prediction.
+
+In a [separate training experiment](learning-geometry/levels/dynamics/) with 24 independent panels, rotations and sets of six starts, we computed address accuracy across all 256 input patterns with a reversed shortcut. At the prespecified update 32, the spline led ReLU by 68.30 percentage points [62.92, 73.17]. At update 128 it trailed by 0.29 points [−0.72, −0.01 for spline minus ReLU]. The adjusted interval lies entirely within the prespecified five-point agreement range at the end. This evaluation includes both seen and withheld noise patterns.
+
 ### Does training with a fixed memory improve the reader?
 
 [Training study](learning-geometry/training/) · [All arms](learning-geometry/training/summary.csv) · [Paired intervals](learning-geometry/training/contrast.csv) · [Interactive proof](https://www.raulv.dev/KAM/training.html)

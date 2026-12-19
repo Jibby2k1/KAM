@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two and three distinct attention scores. See why a projected hinge preserves rank, how entropy changes and how an earlier spline can represent interacting signs.">
+<title>Where should a nonlinear map go? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}.minor{font-weight:620;color:var(--muted);font-size:.9rem;line-height:1.44}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.lab figure{margin:0}.lab figcaption{line-height:1.46}.lab h3{margin:0}
+.lab svg{max-width:24rem;margin:0 auto .3rem}.lab svg text{font-size:16px}
+.box .controls{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:.35rem 0 .9rem;margin-bottom:1.2rem}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.bar{height:.72rem;background:var(--line);border-radius:.18rem;position:relative;margin:.18rem 0 1rem}
+.bar span{height:100%;position:absolute;background:currentColor;border-radius:.15rem}
+.bar:after{content:"";position:absolute;top:-.16rem;bottom:-.16rem;left:50%;border-left:1px solid var(--ink)}
+.key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.key b{font-variant-numeric:tabular-nums}.bar .orange{right:50%}.bar .teal{left:50%}
+.rowdata th,.rowdata td{white-space:normal;padding:.42rem .35rem}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);gap:1.25rem}.box .controls{grid-template-columns:1fr;justify-items:stretch}.box .controls button{justify-self:start}.rowdata{font-size:.85rem}}
+@media(max-width:500px){.box{padding:.8rem}.stat b{float:none}.stat{grid-template-columns:1fr}.key{font-size:.89rem}}
+@media print{.bar,.box{print-color-adjust:exact}}
+
+.box .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;align-items:start}
+.controls .setting{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;align-items:baseline}
+.controls output{font-weight:650}.controls label{font-size:.94rem}.controls input{height:1.6rem}
+.box .buttons{display:flex;gap:.45rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.box .buttons button{font-size:.9rem;min-height:2.52rem}
+.lab{align-items:start}.lab figure{min-width:0}.lab figure h3{font-size:1.02rem;text-align:left;margin-bottom:.55rem}
+.lab svg{max-width:25rem}.lab .minor-label{fill:var(--muted);font-size:14px}.lab .strong{font-weight:650}
+.tick{stroke:var(--silver);stroke-width:1}.guide{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 4}
+.endpoint{fill:var(--page);stroke:var(--ink);stroke-width:2}.start{fill:var(--ink)}
+.arc{stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.blue{color:var(--link)}.arc.blue{stroke:var(--link)}.arc.orange{stroke:var(--orange)}
+.legend{display:inline-block;width:1.3em;vertical-align:.2em;border-top:3px solid currentColor;margin-right:.22em}
+.lab figcaption{font-size:.87rem}.rowdata{margin:1rem 0}.rowdata caption{font-size:1rem}
+#metrics{grid-template-columns:1fr 1fr;gap:.65rem}
+#metrics>div{display:grid;gap:.15rem}#metrics span{line-height:1.35;font-size:.91rem}
+#metrics b{font-size:1.42rem;float:none}#metrics .small{font-size:.84rem}
+.in-context{font-size:.96rem;line-height:1.55}.inline-nav{font-size:.93rem}.compact-formula{font-size:1.03rem}
+@media(max-width:840px){.box .controls{gap:.8rem}.lab figure{max-width:26rem;margin-inline:auto}}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr);gap:.65rem}.box .controls .scale{font-size:.8rem}.controls input[type=range]{margin:.15rem 0}.rowdata{font-size:.86rem}}
+@media(max-width:520px){#metrics{grid-template-columns:minmax(0,1fr)}#metrics>div{grid-template-columns:1fr auto;align-items:baseline}#metrics .small{grid-column:1/-1}#metrics b{font-size:1.1rem}.rowdata th,.rowdata td{padding:.44rem .22rem}.rowdata{font-size:.8rem}.box .buttons{gap:.38rem}.box .buttons button{font-size:.84rem}.box{padding:.73rem}.lab svg text{font-size:16px}}
+@media print{.buttons{display:none!important}.lab{grid-template-columns:1fr 1fr}.box{break-inside:avoid}.controls{display:none!important}}
+
+.lab svg .axis{font-size:14px;fill:var(--muted)}
+.lab svg .value{font-size:15px;font-weight:650}
+.legend.raw{border-top-style:dashed}.legend.key{width:.75rem;height:.75rem;display:inline-block;border:0;background:currentColor;vertical-align:-.05em}
+.slate{color:var(--muted)}.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+select#shape{font-size:.95rem;min-height:2.5rem;max-width:100%;margin-top:.55rem}.box .controls{grid-template-columns:1.12fr 1fr 1fr}
+.paired{background:var(--page);border:1px solid var(--line);border-radius:.45rem;padding:.85rem;margin:.7rem 0}
+.paired p{line-height:1.48;margin:.25rem 0}.paired .eq{font-family:Georgia,serif;font-size:1rem}
+.lab .pairtitle{font-size:1.08rem}.pairresult{font-weight:650}.rowdata th,.rowdata td{padding:.46rem .33rem}
+.grid-note{font-size:.88rem;color:var(--muted)}.number{font-variant-numeric:tabular-nums}
+#dots{margin-top:1.35rem}.lab .entropy{font-variant-numeric:tabular-nums}.dash{stroke-dasharray:6 4}
+.lab .tag{font-size:14px;font-weight:650;fill:var(--page)}
+.controls .setting{font-size:.93rem}.small{line-height:1.5}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr)}select#shape{margin-top:.3rem}.lab figure{width:100%}.box .rowdata{font-size:.85rem}}
+@media(max-width:440px){.box .rowdata{font-size:.78rem}.box .rowdata th,.box .rowdata td{padding:.42rem .13rem}.lab svg text.axis{font-size:15px}main{padding-inline:.85rem}.pairresult{font-size:.93rem}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+
+<a href="#scores">1. Bend the scores</a>
+<a href="#derive">2. Count distinct levels</a>
+<a href="#entropy">3. Follow the entropy</a>
+<a href="#query">4. Move the bend earlier</a>
+</nav>
+<a href="training.html">Previous lab · Can a model learn to undo memory?</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive proof</p>
+<h1>Where should a nonlinear map go?</h1>
+<p class="lead">A bend in the attention scores can redistribute probability while leaving the winner untouched. Put a bend earlier, when building the query, and it can change which memory wins.</p>
+<p><a href="#scores">Explore the attention row</a> or <a href="#query">try the two-sign puzzle</a>. The controls illustrate mathematical examples. No model was fitted to produce these numbers.</p>
+</header>
+<section id="scores">
+<h2>1. Bend the scores</h2>
+<p>One query compares three keys. The reader turns their scores into probabilities using softmax. A larger score gets more probability. We compare two ways of changing those scores.</p>
+<p><strong>Temperature</strong> divides every score by one positive number. It scales every gap equally. A <strong>projected hinge</strong> bends the score line at its attention-weighted mean, then subtracts a fitted straight line. This can shrink one gap while widening another.</p>
+<div class="box">
+<div class="controls" id="controls" hidden>
+<div><label for="shape">Score pattern</label>
+<select id="shape"><option value="three">Three levels · 0, d, 2d</option><option value="low">Two levels · 0, 0, d</option><option value="high">Two levels · 0, d, d</option></select>
+</div>
+<div><div class="setting"><label for="gap">Raw gap d</label><output id="gap-read" for="gap">0.693</output></div>
+<input id="gap" type="range" min="0" max="2" step="0.05" value="1" aria-describedby="gap-help">
+<div class="scale" id="gap-help"><span>0</span><span>2 × log 2</span></div></div>
+<div><div class="setting"><label for="amplitude">Amplitude</label><output id="amplitude-read" for="amplitude">+0.50</output></div>
+<input id="amplitude" type="range" min="-0.9" max="0.9" step="0.05" value="0.5" aria-describedby="amplitude-help">
+<div class="scale" id="amplitude-help"><span>−0.9</span><span>0</span><span>+0.9</span></div></div>
+</div>
+<noscript><p>The worked example uses three levels with d = log 2 and amplitude +0.5. Enable JavaScript to try other settings.</p></noscript>
+<div class="lab">
+<figure>
+<h3>Can one straight line match the scores?</h3>
+<svg viewBox="0 0 360 238" role="img" aria-labelledby="score-title score-desc">
+<title id="score-title">Raw versus adjusted scores, with the minimum subtracted</title>
+<desc id="score-desc">Relative raw scores 0.0000, 0.6931, 1.3863. Hinge scores 0.0000, 0.5713, 1.3406. Temperature scores 0.0000, 0.6703, 1.3406.</desc>
+<path class="tick" d="M40 25V193H332" fill="none"/>
+<text class="axis" x="9" y="17">Adjusted gap from lowest</text>
+<text class="axis" x="40" y="215" text-anchor="middle">0</text>
+<text class="axis" x="178" y="231" text-anchor="middle">Raw gap from lowest</text>
+<text class="axis" x="326" y="215" text-anchor="end" id="raw-max">1.39</text>
+<text class="axis" x="27" y="198" text-anchor="end">0</text>
+<text class="axis" x="34" y="44" text-anchor="end" id="new-max">1.34</text>
+<path id="hinge-line" class="arc blue" d="M40 193L183 127.37500000000001L326 39"/>
+<path id="temp-line" d="M40 193L326 39" class="dash" stroke="var(--orange)" stroke-width="2.6" fill="none"/>
+<circle cx="40" cy="193" r="5.7" fill="var(--link)"/>
+<circle id="hinge-end" cx="326" cy="39" r="5.7" fill="var(--link)"/>
+<rect id="temp-mid" x="177" y="110.00000000000001" width="12" height="12" stroke="var(--orange)" stroke-width="2.5" fill="var(--panel)"/>
+<circle id="hinge-mid" cx="183" cy="127.37500000000001" r="4.5" fill="var(--link)"/>
+</svg>
+<figcaption><span class="blue"><span class="legend"></span>Hinge</span> and <span class="orange"><span class="legend raw"></span>temperature</span> match at both endpoints. The lines join the sampled keys. A gap between the middle dot and square rules out an exact temperature match. Tied keys overlap.</figcaption>
+</figure>
+<figure>
+<h3>Where does the probability go?</h3>
+<svg viewBox="0 0 360 238" role="img" aria-labelledby="bars-title bars-desc">
+<title id="bars-title">Share of attention assigned to each key</title>
+<desc id="bars-desc">Original 14.29%, 28.57%, 57.14%. Hinge 15.17%, 26.86%, 57.97%. Temperature 14.76%, 28.85%, 56.39%.</desc>
+<text x="12" y="20" class="value">Original</text>
+<rect id="b00" x="12" width="48" y="30" height="25" fill="var(--teal)" stroke="var(--panel)" stroke-width="1.3"/>
+<rect id="b01" x="60" width="96" y="30" height="25" fill="var(--link)" stroke="var(--panel)" stroke-width="1.3"/>
+<rect id="b02" x="156" width="192" y="30" height="25" fill="var(--orange)" stroke="var(--panel)" stroke-width="1.3"/>
+<text x="12" y="90" class="value">Projected hinge</text>
+<rect id="b10" x="12" width="50.972190803500595" y="100" height="25" fill="var(--teal)" stroke="var(--panel)" stroke-width="1.3"/>
+<rect id="b11" x="62.972190803500595" width="90.24745112721358" y="100" height="25" fill="var(--link)" stroke="var(--panel)" stroke-width="1.3"/>
+<rect id="b12" x="153.21964193071418" width="194.78035806928582" y="100" height="25" fill="var(--orange)" stroke="var(--panel)" stroke-width="1.3"/>
+<text x="12" y="160" class="value">Matched temperature</text>
+<rect id="b20" x="12" width="49.58587980032238" y="170" height="25" fill="var(--teal)" stroke="var(--panel)" stroke-width="1.3"/>
+<rect id="b21" x="61.58587980032238" width="96.93128121556131" y="170" height="25" fill="var(--link)" stroke="var(--panel)" stroke-width="1.3"/>
+<rect id="b22" x="158.5171610158837" width="189.4828389841163" y="170" height="25" fill="var(--orange)" stroke="var(--panel)" stroke-width="1.3"/>
+<text x="12" y="225" class="axis">0%</text><text x="348" y="225" text-anchor="end" class="axis">100%</text>
+</svg>
+<figcaption>Each bar sums to 100%. Read the segments from left to right as <span class="teal"><span class="legend key"></span>key 1</span>, <span class="blue"><span class="legend key"></span>key 2</span> and <span class="orange"><span class="legend key"></span>key 3</span>. The order stays fixed.</figcaption>
+</figure>
+</div>
+<table class="rowdata">
+<caption>Attention probabilities at the current settings</caption>
+<thead><tr><th scope="col">Key</th><th scope="col">Original</th><th scope="col">Hinge</th><th scope="col">Temperature</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td id="p00">14.29%</td><td id="p10">15.17%</td><td id="p20">14.76%</td></tr>
+<tr><th scope="row">2</th><td id="p01">28.57%</td><td id="p11">26.86%</td><td id="p21">28.85%</td></tr>
+<tr><th scope="row">3</th><td id="p02">57.14%</td><td id="p12">57.97%</td><td id="p22">56.39%</td></tr>
+</tbody></table>
+<p class="small number" id="gaps">Edited gaps 0.5713 and 0.7693. Matched temperature 1.0341. Projected slope b = 0.3516.</p>
+<p id="insight" class="note in-context" aria-live="polite">The middle key falls below the straight line. No single temperature can match all three probabilities. The highest key stays highest.</p>
+<div class="buttons" id="presets" hidden>
+<button id="repeat" type="button">Tie two keys</button>
+<button id="wide" type="button">Widen the gaps</button>
+<button id="reverse" type="button">Reverse the bend</button>
+<button id="reset" type="button">Reset example</button>
+</div>
+<p class="small">The temperature is chosen to reproduce the hinge’s total score range. It is the only possible match when the range is positive. If all scores coincide we use temperature 1.</p>
+</div>
+</section>
+<section id="derive">
+<h2>2. Count distinct levels</h2>
+<p>Let each raw score z have its original softmax probability w. Subtract the weighted mean μ to get x = z − μ. The hinge keeps only positive x, giving g = max(x, 0). Now remove the part of g that points along x.</p>
+<p class="eq">V = Σ w x² &nbsp; and &nbsp; b = Σ w g² / V<br>Residual r = g − bx<br>Adjusted score = z + a r</p>
+<p>Here a is the amplitude. We use the formula for b when the variance V exceeds 10⁻²⁰. Below that threshold, or at equality, the code sets b to zero.</p>
+<h3>Why two levels give the same attention</h3>
+<p>Pool the probabilities of all keys at the low score into p. The high score has the remaining mass q = 1 − p. If the scores differ by d, their centered values are −qd and pd. Only the high score survives the hinge.</p>
+<table class="rowdata">
+<caption>Two levels above the variance cutoff</caption>
+<thead><tr><th scope="col">Level</th><th scope="col">Mass</th><th scope="col">Centered x</th><th scope="col">Hinge g</th><th scope="col">Residual r</th></tr></thead>
+<tbody>
+<tr><th scope="row">Low</th><td>p</td><td>−qd</td><td>0</td><td>pqd</td></tr>
+<tr><th scope="row">High</th><td>q</td><td>pd</td><td>pd</td><td>pqd</td></tr>
+</tbody></table>
+<p>The variance is pqd² and the positive-part energy is qp²d². Dividing gives b = p. Both levels get the same shift a p q d. Softmax divides out that common factor, so every probability stays fixed. Repeating a key changes the pooled mass but leaves this argument intact.</p>
+<details><summary>What if the variance is tiny?</summary>
+<p>When every score is identical, all centered values vanish and the edit is zero. With two distinct scores and 0 &lt; V ≤ 10⁻²⁰, the code skips the projection. The gap then changes by a p d. For example, scores 0 and 10⁻¹⁰ have positive variance below the threshold. These real-valued predictions can change by less than floating-point precision. The slider includes the flat case but skips such tiny positive gaps.</p>
+</details>
+<h3>Why three levels can bend</h3>
+<p>The weighted mean lies strictly between the lowest and highest scores. With a third level between them, the average slope of the hinge on the right interval exceeds its average slope on the left. Subtracting one straight line shifts both slopes equally. A nonzero amplitude therefore leaves different gap multipliers. Temperature must use the same multiplier for both.</p>
+<details><summary>Work out the default example</summary>
+<p>Take d = log 2 and scores (0, d, 2d). Exponentiating gives (1, 2, 4), hence probabilities (1, 2, 4) / 7. The mean is 10d / 7. The centered scores are (−10, −3, 4) × d / 7.</p>
+<p class="eq">b = (4 × 4²) / (10² + 2 × 3² + 4 × 4²) = 32 / 91.</p>
+<p>At amplitude ½ the first gap shrinks to 75d / 91 and the second grows to 101d / 91. A temperature of 91 / 88 gives both gaps 88d / 91. It matches the overall range and misses the middle point.</p>
+</details>
+<p class="note"><strong>The winner cannot change here.</strong> For any raw gap d ≥ 0, both the hinge increment and b d lie between 0 and d. Their difference has magnitude at most d. The edited gap is at least (1 − |a|)d. For |a| &lt; 1, strict rankings and ties are preserved at fixed raw scores.</p>
+</section>
+<section id="entropy">
+<h2>3. Follow the entropy</h2>
+<p>Shannon entropy measures how evenly attention spreads over keys. Moving probability between keys need not change entropy to first order. The projection was chosen to remove exactly this initial slope.</p>
+<div class="box">
+<div class="lab">
+<figure>
+<h3>Change in Shannon entropy</h3>
+<svg viewBox="0 0 360 238" role="img" aria-labelledby="entropy-title entropy-desc">
+<title id="entropy-title">Change in Shannon entropy in thousandths of a nat versus amplitude</title>
+<desc id="entropy-desc">Shannon entropy change at amplitude +0.50 is −0.4558 thousandths of a nat.</desc>
+<path d="M61 25H339M61 107H339M61 189H339" class="tick" opacity=".7"/>
+<text x="54" y="30" class="axis" text-anchor="end" id="etop">+1.59</text>
+<text x="54" y="112" class="axis" text-anchor="end">0</text>
+<text x="54" y="194" class="axis" text-anchor="end" id="ebottom">−1.59</text>
+<path class="guide" d="M200 18V195"/>
+<path id="entropy-curve" d="M61.00 188.747L64.09 185.082L67.18 181.503L70.27 178.011L73.36 174.607L76.44 171.288L79.53 168.056L82.62 164.911L85.71 161.851L88.80 158.876L91.89 155.988L94.98 153.184L98.07 150.466L101.16 147.832L104.24 145.283L107.33 142.818L110.42 140.438L113.51 138.141L116.60 135.929L119.69 133.799L122.78 131.753L125.87 129.790L128.96 127.910L132.04 126.113L135.13 124.397L138.22 122.764L141.31 121.213L144.40 119.744L147.49 118.356L150.58 117.049L153.67 115.823L156.76 114.678L159.84 113.614L162.93 112.630L166.02 111.726L169.11 110.902L172.20 110.157L175.29 109.492L178.38 108.906L181.47 108.399L184.56 107.971L187.64 107.620L190.73 107.349L193.82 107.155L196.91 107.039L200.00 107.000L203.09 107.039L206.18 107.154L209.27 107.347L212.36 107.615L215.44 107.961L218.53 108.382L221.62 108.879L224.71 109.451L227.80 110.099L230.89 110.822L233.98 111.620L237.07 112.492L240.16 113.439L243.24 114.459L246.33 115.554L249.42 116.722L252.51 117.964L255.60 119.278L258.69 120.666L261.78 122.126L264.87 123.658L267.96 125.263L271.04 126.939L274.13 128.687L277.22 130.506L280.31 132.397L283.40 134.358L286.49 136.390L289.58 138.492L292.67 140.665L295.76 142.907L298.84 145.219L301.93 147.600L305.02 150.050L308.11 152.570L311.20 155.157L314.29 157.814L317.38 160.538L320.47 163.330L323.56 166.189L326.64 169.116L329.73 172.110L332.82 175.171L335.91 178.299L339.00 181.492" class="arc blue"/>
+<circle cx="200" cy="107" r="4" fill="var(--ink)"/>
+<circle id="entropy-dot" cx="277.22222222222223" cy="130.50633513559674" r="6" stroke="var(--panel)" stroke-width="1.5" fill="var(--orange)"/>
+<text class="axis" x="61" y="213" text-anchor="middle">−0.9</text>
+<text class="axis" x="200" y="213" text-anchor="middle">0</text>
+<text class="axis" x="339" y="213" text-anchor="middle">+0.9</text>
+<text class="axis" x="200" y="235" text-anchor="middle">Amplitude</text>
+</svg>
+<figcaption>Vertical values are thousandths of a nat relative to the original row. The dot tracks the current amplitude. The vertical scale adapts to the selected gaps.</figcaption>
+</figure>
+<div>
+<h3>Same row, different amplitudes</h3>
+<table class="rowdata"><caption>Shannon entropy in nats</caption>
+<tbody>
+<tr><th scope="row">Original</th><td id="h0">0.9556999</td></tr>
+<tr><th scope="row">Projected hinge</th><td id="h1">0.9552441</td></tr>
+<tr><th scope="row">Matched temperature</th><td id="h2">0.9640244</td></tr>
+</tbody></table>
+<p id="entropy-read" class="small entropy">Hinge change at amplitude +0.50 is −0.4558 thousandths of a nat. The initial derivative is zero.</p>
+</div>
+</div>
+<div class="buttons" id="ent-presets" hidden>
+<button id="regular-ent" type="button">Default gaps</button>
+<button id="wide-ent" type="button">Double the gaps</button>
+<button id="two-ent" type="button">Tie two keys</button>
+</div>
+</div>
+<p>Compare the default and doubled gaps. The same nonzero amplitude can decrease entropy in one row and increase it in the other. The tangent at zero is horizontal in both.</p>
+<details><summary>Derive the flat tangent</summary>
+<p>For fixed scores z and direction r, the probability after moving by a is proportional to exp(z + a r). Differentiating its normalized probability at zero gives w′ = w(r − Σ w r). Substituting in H = −Σ w log w yields</p>
+<p class="eq">H′(0) = −Σ w (z − μ) r = −Σ w x (g − b x).</p>
+<p>Because x g = g², this equals −Σ w g² + bV. Above the cutoff the two terms cancel. When the variance guard sets b to zero the slope is −Σ w g². This calculation holds the original scores fixed. It says nothing about whether a prediction-loss gradient is zero.</p>
+</details>
+</section>
+<section id="query">
+<h2>4. Move the bend earlier</h2>
+<p>Suppose the correct key depends on two signs. A tells us how to read B. If A is positive, follow B. If A is negative, reverse B. The desired key is their product AB.</p>
+<p>Give the reader two queries together. The first is (A, B), the partner is (A, −B), and they must choose opposite keys. Compare their margins by subtraction. A positive difference sends the first query to key +1. A negative difference sends it to key −1.</p>
+<div class="box" id="dots">
+<div class="buttons" id="sign-controls" hidden>
+<button type="button" id="flip-a">Flip A</button><button type="button" id="flip-b">Flip B</button><button type="button" id="sign-reset">Reset signs</button>
+</div>
+<div class="lab">
+<figure>
+<h3>Which corner needs which key?</h3>
+<svg viewBox="0 0 360 307" role="img" aria-labelledby="corners-title corners-desc">
+<title id="corners-title">The two signs form four corners with opposite corners sharing a key</title>
+<desc id="corners-desc">First query at A −1, B +1 requires key −1. The partner switches B and requires the opposite key.</desc>
+<path d="M180 19V273M43 147H315" class="tick"/>
+<path d="M60 27L300 267M60 267L300 27" class="guide"/>
+<text class="value" x="326" y="152">A</text><text class="value" x="194" y="20">B</text>
+<text class="axis" x="54" y="169" text-anchor="middle">−1</text><text class="axis" x="306" y="169" text-anchor="middle">+1</text>
+<text class="axis" x="169" y="49" text-anchor="end">+1</text><text class="axis" x="169" y="255" text-anchor="end">−1</text>
+<path id="partners" d="M77 65V229" class="arc blue"/>
+<g text-anchor="middle">
+<circle cx="77" cy="44" r="20" fill="var(--orange)"/><text x="77" y="49" class="tag">−1</text>
+<circle cx="283" cy="44" r="20" fill="var(--teal)"/><text x="283" y="49" class="tag">+1</text>
+<circle cx="77" cy="250" r="20" fill="var(--teal)"/><text x="77" y="255" class="tag">+1</text>
+<circle cx="283" cy="250" r="20" fill="var(--orange)"/><text x="283" y="255" class="tag">−1</text>
+</g>
+<circle id="first-ring" cx="77" cy="44" r="26" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<rect id="partner-box" x="52" y="225" width="50" height="50" rx="4" stroke="var(--ink)" stroke-width="1.7" fill="none"/>
+<text class="axis" x="180" y="300" text-anchor="middle">Ring · first query   /   Square · partner</text>
+</svg>
+<figcaption>Each corner shows its required key. The two diagonals are where the absolute-value functions bend. Flipping A moves the pair horizontally.</figcaption>
+</figure>
+<div>
+<h3 id="signs" class="pairtitle">A = −1 and B = +1</h3>
+<p class="small" id="goal">First query wants key −1. Partner wants key +1.</p>
+<div class="paired">
+<strong>Linear query</strong>
+<p class="eq">m = A + B</p>
+<p class="small number" id="linear">Pair difference 0 − (−2) = +2</p>
+<p class="pairresult" id="linear-out">Key +1 · wrong</p>
+</div>
+<div class="paired">
+<strong>Two spline features</strong>
+<p class="eq">m = (|A + B| − |A − B|) / 2</p>
+<p class="small number" id="spline">Pair difference −1 − (+1) = −2</p>
+<p class="pairresult" id="spline-out">Key −1 · correct</p>
+</div>
+</div>
+</div>
+<p class="note in-context" aria-live="polite" id="explain">Here A reverses the meaning of B. The linear difference still follows B, so it chooses the wrong key. The spline reverses the choice.</p>
+</div>
+<p>Any affine margin uA + vB + c gives a paired difference of 2vB. The A term cancels. With scores (m/2, −m/2), applying the projected hinge afterward cannot restore A in this example. Each row either has two distinct scores with variance above the cutoff or is an exact tie.</p>
+<p>Instead, use the piecewise-linear spline |x| on two projected queries A + B and A − B. Equal signs give magnitudes 2 and 0. Opposite signs give 0 and 2. Their half difference is exactly AB at these four corners. The partner gives −AB, so the paired margin difference is 2AB.</p>
+<p class="note"><strong>Placement determines which interactions are available.</strong> This hand-built example shows representational capacity. It does not show that a learned spline will find these features or that it will outperform a simpler product feature. A reader that already sees interactions has different limits.</p>
+</section>
+<section id="outcomes">
+<h2>5. What did the models learn?</h2>
+<p>We trained readers on two requests at a time. A shortcut pointed to the right key seven times in eight during one training condition. On the hardest test it pointed the right way just once in eight. The linear reader followed the shortcut and found only 13.4% of keys. The spline found all of them. Even perfect retrieval predicted only 80% of answers in expectation because we deliberately flipped one answer in five on average.</p>
+<p><strong>Could a simpler bend do it?</strong> With new sources, a ReLU and a spline both found every key, even after mixing the input axes. The two readers can express the same functions. Their learning speeds differed. Across 24 further simulated datasets, after 32 updates the spline found 89% of keys and ReLU found 21%. By update 128 both exceeded 99.7%. Doubling the strength of the absolute-value term explained most of the early difference.</p>
+<p><strong>Did it help on ordinary text?</strong> A small language model already learns both queries and keys. On Web text the spline changed which position got the most attention in about 5% of first-layer and 7% of second-layer decisions. Perplexity fell from 228.54 to 228.47. All ten comparisons fell short of the improvement we chose in advance. A change in attention by itself tells us little about prediction quality.</p>
+</section>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/levels">Proof and derivation</a> · <a href="training.html">Can a model learn to undo memory?</a> · <a href="index.html">Course index</a></footer>
+</main></div>
+<script>
+'use strict';
+const softmax=xs=>{
+  const ex=xs.map(x=>Math.exp(x-Math.max(...xs)));
+  const sum=ex.reduce((s,x)=>s+x,0);
+  return ex.map(x=>x/sum);
+};
+const entropy=ps=>-ps.reduce((s,p)=>s+p*Math.log(p),0);
+function levels(shape,d,a){
+  const z=shape==='three'?[0,d,2*d]:shape==='low'?[0,0,d]:[0,d,d];
+  const p=softmax(z);
+  const avg=xs=>xs.reduce((s,v,i)=>s+p[i]*v,0);
+  const mu=avg(z);
+  const centered=z.map(x=>x-mu);
+  const variance=avg(centered.map(x=>x*x));
+  const energy=avg(centered.map(x=>Math.max(x,0)**2));
+  const b=variance>1e-20?energy/variance:0;
+  const residual=centered.map(x=>Math.max(x,0)-b*x);
+  const edit=z.map((x,i)=>x+a*residual[i]);
+  const relative=edit.map(x=>x-edit[0]);
+  const t=d===0?1:z[2]/relative[2];
+  const matched=z.map(x=>x/t);
+  const distributions=[p,softmax(edit),softmax(matched)];
+  return {z,mu,b,residual,edit,variance,energy,relative,t,matched,distributions,h:distributions.map(entropy)};
+}
+function curve(r,a){
+  const shift=t=>1000*(entropy(softmax(r.z.map((x,i)=>x+t*r.residual[i])))-r.h[0]);
+  const values=Array.from({length:91},(_,j)=>shift((j-45)/50));
+  const extent=Math.max(.01,Math.ceil(Math.max(...values.map(Math.abs))*100)/100);
+  const x=t=>200+139*t/.9,y=delta=>107-82*delta/extent;
+  const path=values.map((v,j)=>(j?'L':'M')+x((j-45)/50).toFixed(2)+' '+y(v).toFixed(3)).join('');
+  return {extent,path,x:x(a),y:y(shift(a)),delta:shift(a)};
+}
+const el=id=>document.getElementById(id);
+const put=(id,t)=>{el(id).textContent=t;};
+const attr=(id,name,val)=>el(id).setAttribute(name,val);
+const pct=p=>(p*100).toFixed(2)+'%';
+const fmt=(v,n)=>Math.abs(v)<1e-10?(0).toFixed(n):(v<0?'−':'+')+Math.abs(v).toFixed(n);
+function render(){
+  const shape=el('shape').value;
+  const k=Number(el('gap').value);
+  const d=k*Math.LN2,a=Number(el('amplitude').value);
+  const r=levels(shape,d,a);
+  put('gap-read',d.toFixed(3));
+  el('gap').setAttribute('aria-valuetext',k.toFixed(2)+' times log 2, equal to '+d.toFixed(3));
+  put('amplitude-read',fmt(a,2));
+  const high=r.relative[2];
+  const x=raw=>d===0?40:40+286*raw/r.z[2];
+  const y=score=>d===0?193:193-154*score/high;
+  put('raw-max',d?r.z[2].toFixed(2):'');
+  put('new-max',d?high.toFixed(2):'');
+  attr('hinge-line','d',r.relative.map((v,i)=>(i?'L':'M')+x(r.z[i])+' '+y(v)).join(''));
+  attr('temp-line','d','M40 193L'+x(r.z[2])+' '+y(high));
+  attr('hinge-end','cx',x(r.z[2]));attr('hinge-end','cy',y(high));
+  attr('hinge-mid','cx',x(r.z[1]));attr('hinge-mid','cy',y(r.relative[1]));
+  attr('temp-mid','x',x(r.z[1])-6);attr('temp-mid','y',y(r.matched[1])-6);
+  put('score-desc','Relative raw scores '+r.z.map(x=>x.toFixed(4)).join(', ')+
+    '. Hinge scores '+r.relative.map(x=>x.toFixed(4)).join(', ')+'. Temperature scores '+r.matched.map(x=>x.toFixed(4)).join(', ')+'.');
+  r.distributions.forEach((row,j)=>{
+    let left=12;
+    row.forEach((p,i)=>{
+      attr('b'+j+i,'x',left);attr('b'+j+i,'width',p*336);
+      put('p'+j+i,pct(p));left+=p*336;
+    });
+    put('h'+j,r.h[j].toFixed(7));
+  });
+  put('bars-desc',r.distributions.map((ps,j)=>['Original','Hinge','Temperature'][j]+' '+ps.map(pct).join(', ')).join('. ')+'.');
+  put('gaps','Edited gaps '+r.relative[1].toFixed(4)+' and '+(high-r.relative[1]).toFixed(4)+
+    '. Matched temperature '+r.t.toFixed(4)+'. Projected slope b = '+r.b.toFixed(4)+'.');
+  put('insight',!d?'The scores are all equal. The hinge contributes zero and all three keys receive one third of the attention.':
+    shape!=='three'?'There are only two distinct scores. Both receive the same shift. The probabilities are unchanged, even as you adjust the amplitude.':
+    !a?'At zero amplitude the projected hinge is switched off. Try moving it in either direction.':
+    (a>0?'The middle key falls below':'The middle key rises above')+' the straight line. No single temperature can match all three probabilities. The highest key stays highest.');
+  const graph=curve(r,a);
+  put('etop','+'+graph.extent.toFixed(2));put('ebottom','−'+graph.extent.toFixed(2));
+  attr('entropy-curve','d',graph.path);
+  attr('entropy-dot','cx',graph.x);attr('entropy-dot','cy',graph.y);
+  const delta=fmt(graph.delta,Math.abs(graph.delta)<.001?6:4);
+  put('entropy-read','Hinge change at amplitude '+fmt(a,2)+' is '+delta+
+      ' thousandths of a nat. '+(!d||shape!=='three'?'The entire curve is flat.':'The initial derivative is zero.'));
+  put('entropy-desc','Shannon entropy change at amplitude '+fmt(a,2)+' is '+delta+' thousandths of a nat.');
+}
+function pair(a,b){
+  const spline=(x,y)=>(Math.abs(x+y)-Math.abs(x-y))/2;
+  const l=[a+b,a-b],s=[spline(a,b),spline(a,-b)];
+  return {target:a*b,linear:l,spline:s};
+}
+let A=-1,B=1;
+const signed=n=>n===0?'0':(n<0?'−':'+')+Math.abs(n);
+function renderSigns(){
+  const r=pair(A,B);
+  const x=180+103*A,y=147-103*B;
+  attr('first-ring','cx',x);attr('first-ring','cy',y);
+  attr('partner-box','x',x-25);attr('partner-box','y',294-y-25);
+  attr('partners','d','M'+x+' 65V229');
+  put('signs','A = '+signed(A)+' and B = '+signed(B));
+  put('goal','First query wants key '+signed(r.target)+'. Partner wants key '+signed(-r.target)+'.');
+  put('corners-desc','First query at A '+signed(A)+', B '+signed(B)+' requires key '+signed(r.target)+'. The partner switches B and requires the opposite key.');
+  for(const name of ['linear','spline']){
+    const [u,v]=r[name],diff=u-v;
+    put(name,'Pair difference '+signed(u)+' − ('+signed(v)+') = '+signed(diff));
+    put(name+'-out','Key '+signed(Math.sign(diff))+' · '+(Math.sign(diff)===r.target?'correct':'wrong'));
+    attr(name+'-out','class','pairresult '+(Math.sign(diff)===r.target?'teal':'orange'));
+  }
+  put('explain',A<0?'Here A reverses the meaning of B. The linear difference still follows B, so it chooses the wrong key. The spline reverses the choice.':
+    'Here A says to follow B. Both rules succeed. Flip A while leaving B alone and watch which rule can change its answer.');
+}
+el('theme').addEventListener('change',()=>{
+  if(el('theme').value)document.documentElement.dataset.theme=el('theme').value;
+  else delete document.documentElement.dataset.theme;
+});
+el('shape').addEventListener('change',render);
+for(const id of ['gap','amplitude'])el(id).addEventListener('input',render);
+for(const [id,shape,gap] of [['repeat','low',1],['wide','three',2],['reset','three',1],
+  ['regular-ent','three',1],['wide-ent','three',2],['two-ent','low',1]]){
+  el(id).addEventListener('click',()=>{
+    el('shape').value=shape;el('gap').value=String(gap);el('amplitude').value='0.5';render();
+  });
+}
+el('reverse').addEventListener('click',()=>{
+  el('amplitude').value=String(-Number(el('amplitude').value)||-.5);render();
+});
+el('flip-a').addEventListener('click',()=>{A=-A;renderSigns();});
+el('flip-b').addEventListener('click',()=>{B=-B;renderSigns();});
+el('sign-reset').addEventListener('click',()=>{A=-1;B=1;renderSigns();});
+render();renderSigns();
+for(const id of ['themebox','controls','presets','sign-controls','ent-presets'])el(id).hidden=false;
+</script>
+</body></html>
