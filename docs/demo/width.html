@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pair four forecast errors in two ways. Vary a Gaussian kernel and watch a conditional matrix entropy reverse its ranking while both forecasts stay fixed.">
+<title>Can entropy pick the better memory? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}.minor{font-weight:620;color:var(--muted);font-size:.9rem;line-height:1.44}
+.even{color:var(--teal)}.split{color:var(--orange)}
+.pairs,.lab,.knobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.3rem}
+.pairs{gap:.85rem;margin:1rem 0}.pairs figure{margin:0;padding:.9rem;border:1px solid var(--line);border-radius:.55rem}
+.pairs h3{margin:0;font-size:1.16rem}.pairs figcaption{line-height:1.45}
+.diagram{max-width:22rem;margin:-.2rem auto .25rem}
+.diagram circle{fill:var(--panel);stroke:currentColor;stroke-width:2}
+.diagram text{font-size:18px;text-anchor:middle;font-weight:700;fill:currentColor}
+.diagram text.val{font-size:17px;font-weight:520;fill:var(--ink)}
+.trace{stroke:currentColor;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.split .trace{stroke-dasharray:7 6}
+.knobs,.lab{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:center}
+.knobs{margin-bottom:.65rem;padding-bottom:.85rem;border-bottom:1px solid var(--line);gap:.7rem}
+.knobs label,.scale,.choices,.barlabel{display:flex;align-items:center;justify-content:space-between;gap:.25rem;flex-wrap:wrap}
+.knobs label{font-size:1.04rem;font-weight:640}
+.knobs output{font-size:1.1rem}
+input[type=range]{display:block;width:100%;height:2rem;cursor:pointer;margin:0;accent-color:var(--link)}
+.scale{line-height:1.2;font-size:.82rem;color:var(--muted)}
+.choices{justify-content:center;gap:.45rem}
+.choices button{padding:.4rem .64rem;min-height:2.7rem;font-size:.94rem}
+button[aria-pressed=true]{background:var(--link);color:var(--page);border-color:var(--link)}
+.lab figure{margin:0 auto;max-width:27rem;width:100%}.lab figcaption{font-size:.88rem;line-height:1.45;margin-top:.6rem}
+.plot text{font-size:16px;fill:var(--muted)}
+.plot .ticks{stroke:var(--line);fill:none}
+.plot .tie{stroke:var(--silver);stroke-width:1.4;stroke-dasharray:2 4}
+.plot .marker{stroke:var(--ink);stroke-width:1.55}
+.plot .dot{fill:currentColor;stroke:var(--page);stroke-width:1.2}
+.plot .cross{fill:var(--ink);stroke:var(--panel);stroke-width:2}
+.legend{display:flex;align-items:center;justify-content:center;gap:1rem;font-size:.92rem}
+.legend b{display:flex;align-items:center;gap:.34rem}
+.legend i{display:inline-block;width:1.6rem;border-top:3px solid}
+.legend .split i{border-top-style:dashed}
+.notes{border-top:1px solid var(--line);padding-top:.85rem;margin:.7rem 0 0;line-height:1.52}
+.notes strong{display:block;font-size:1.1rem;margin-bottom:.15rem}
+.box .calc{margin:0;width:100%}
+.calc th,.calc td{text-align:right;padding:.55rem .32rem;white-space:normal;line-height:1.38}
+.calc th:first-child{text-align:left;padding-left:0}
+.calc thead th{font-size:.86rem}.calc tbody th{font-size:1rem;font-weight:630}
+.calc td{font-size:1.08rem;font-weight:640}
+.calc .winner{background:var(--page);box-shadow:inset 0 -2px var(--teal)}
+.calc .split .winner{box-shadow:inset 0 -2px var(--orange)}
+.calc .fixed{color:var(--ink)}
+.mini{font-size:.86rem;color:var(--muted);line-height:1.5}
+.bars{display:grid;gap:.52rem;margin-top:.7rem}
+.bars .minor{margin:0 0 -.1rem}.barlabel{font-size:.85rem;font-weight:550}
+.track,.track span{display:block;height:.5rem;background:var(--line);border-radius:1rem}
+.track span{background:currentColor}
+.eq{font-size:1.12rem;overflow-wrap:anywhere}
+.focus th,.focus td{font-weight:650}
+details p{line-height:1.56}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}aside nav{margin:.4rem 0}}
+@media(max-width:740px){
+ .lab,.knobs{grid-template-columns:minmax(0,1fr);gap:.7rem}.lab figcaption{text-align:center}
+ .pairs figure{padding:.7rem}.lab figure{max-width:24rem}.box{padding:.85rem}.lab .calc{max-width:26rem;margin:auto}.bars{max-width:25rem;margin:1rem auto 0}
+ .knobs{max-width:26rem;margin:0 auto .7rem}.choices{justify-content:space-around}
+}
+@media(max-width:570px){
+ .pairs{grid-template-columns:1fr}.pairs figure{max-width:24rem;width:100%;margin:auto}
+ .pairs .diagram{max-width:19rem}.pairs figcaption{text-align:center}
+ main{padding-left:1rem;padding-right:1rem}table th,table td{font-size:.81rem;padding:.4rem .18rem}
+ .eq{padding:.5rem .7rem;font-size:1.03rem}
+ details{padding:.7rem}.box{padding:.72rem .65rem}.calc th,.calc td{padding:.5rem .18rem}
+ .calc td{font-size:1.04rem}.choices button{padding:.35rem .44rem}
+}
+@media(max-width:380px){.choices button{font-size:.85rem}.barlabel{font-size:.78rem}.calc td{font-size:.96rem}.calc thead th{font-size:.8rem}table th,table td{font-size:.77rem;padding:.42rem .12rem}.plot text{font-size:17px}}
+@media print{.knobs,.theme{display:none!important}.box,.pairs,.track,.calc{print-color-adjust:exact;break-inside:avoid}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="./index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+
+<a href="#pairs">1. Pair the mistakes</a>
+<a href="#width">2. Move the width</a>
+<a href="#gain">3. Check the forecasts</a>
+<a href="#slope">4. Explain the reversal</a>
+</nav>
+<a href="lag.html">Previous lab · One step back</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+
+<header>
+<p class="kicker">Information theoretic learning · Worked example</p>
+<h1>Can entropy pick the better memory?</h1>
+<p class="lead">Two memories suggest different corrections to the same four forecasts. One gives better predictions on average. A change in how we measure similarity can make the other look better.</p>
+<p>This is a constructed example with known answers. <a href="#width">Try the width slider</a> or start with the four mistakes.</p>
+</header>
+<section id="pairs">
+<h2>1. Pair the mistakes</h2>
+<p>Imagine four forecasts for a yes-or-no question. All four answers turned out to be <strong>yes</strong>. A gave “yes” 90% probability, so it put <strong>0.10</strong> on the wrong answer. The numbers below show this missed probability for each forecast.</p>
+<div class="pairs">
+<figure class="even"><h3>Even · two moderate gaps</h3>
+<svg viewBox="0 0 350 146" class="diagram" role="img" aria-labelledby="Etitle Edesc"><title id="Etitle">Even pairing</title><desc id="Edesc">A joins B. C joins D. Each pair differs by 0.30 in missed probability.</desc>
+    <path class="trace" d="M40 89 C40 13 130 13 130 89 M220 89 C220 13 310 13 310 89"/><g transform="translate(40 0)"><circle cy="89" r="18"/><text y="95">A</text><text class="val" y="134">0.10</text></g><g transform="translate(130 0)"><circle cy="89" r="18"/><text y="95">B</text><text class="val" y="134">0.40</text></g><g transform="translate(220 0)"><circle cy="89" r="18"/><text y="95">C</text><text class="val" y="134">0.40</text></g><g transform="translate(310 0)"><circle cy="89" r="18"/><text y="95">D</text><text class="val" y="134">0.70</text></g></svg>
+<figcaption>A ↔ B and C ↔ D. Each pair differs by 0.30.</figcaption>
+</figure>
+<figure class="split"><h3>Split · one perfect match</h3>
+<svg viewBox="0 0 350 146" class="diagram" role="img" aria-labelledby="Stitle Sdesc"><title id="Stitle">Split pairing</title><desc id="Sdesc">A joins D. B joins C, whose errors are identical.</desc>
+    <path class="trace" d="M40 89 C40 -16 310 -16 310 89 M130 89 C130 33 220 33 220 89"/><g transform="translate(40 0)"><circle cy="89" r="18"/><text y="95">A</text><text class="val" y="134">0.10</text></g><g transform="translate(130 0)"><circle cy="89" r="18"/><text y="95">B</text><text class="val" y="134">0.40</text></g><g transform="translate(220 0)"><circle cy="89" r="18"/><text y="95">C</text><text class="val" y="134">0.40</text></g><g transform="translate(310 0)"><circle cy="89" r="18"/><text y="95">D</text><text class="val" y="134">0.70</text></g></svg>
+<figcaption>A ↔ D differ by 0.60. B ↔ C agree exactly.</figcaption>
+</figure>
+</div>
+<p>Each forecast borrows its partner’s correction. The links stay fixed. We can judge the pairings by how similar the linked errors look, or by how much the corrections improve predictions.</p>
+</section>
+<section id="width">
+<h2>2. How close counts as similar?</h2>
+<p>A <strong>kernel</strong> turns distance into a similarity between zero and one. A broad kernel gives partial credit for moderate gaps. A narrow one gives almost all the credit to exact matches. <span id="prompt" hidden>Choose <strong>Narrow</strong> and follow the two scores.</span></p>
+<div class="box">
+<div class="knobs" id="controls" hidden>
+<div><label for="sigma">Kernel width σ <output id="widthval" for="sigma">1.16103</output></label>
+<input id="sigma" type="range" min="0.15" max="1.50" step="any" value="1.161032998710782" aria-describedby="explain">
+<div class="scale"><span>Narrow · 0.15</span><span>Broad · 1.50</span></div></div>
+<div class="choices" role="group" aria-label="Example widths">
+<button type="button" data-preset="narrow" aria-pressed="false">Narrow</button>
+<button type="button" data-preset="cross" aria-pressed="false">Crossing</button>
+<button type="button" data-preset="broad" aria-pressed="true">Broad</button>
+</div></div>
+<p id="offline" class="minor">Fixed view at width 1.16103. The curve shows the full range. Compare the three widths in the table below.</p>
+<div class="lab">
+<figure>
+<div class="legend"><b class="even"><i></i>Even</b><b class="split"><i></i>Split</b></div>
+<svg viewBox="0 0 362 258" role="img" class="plot" aria-labelledby="plotTitle plotDesc">
+<title id="plotTitle">Conditional matrix entropy against error kernel width</title>
+<desc id="plotDesc">Lower is favored. Split is lower for narrow widths. At width 0.54349 the two scores cross. Even is lower at broader widths. The vertical cursor marks the chosen width.</desc>
+<path class="ticks" d="M44 48H341 M44 123H341 M44 198H341 M44 26V198"/>
+<g text-anchor="end"><text x="36" y="53">0.2</text><text x="36" y="128">0.1</text><text x="36" y="203">0</text></g>
+<g text-anchor="middle"><text x="44" y="228">0.15</text><text x="143" y="228">0.60</text><text x="242" y="228">1.05</text><text x="341" y="228">1.50</text>
+<text x="191" y="252">Kernel width σ</text></g>
+<path d="M130.56817 32V198" class="tie"/>
+<text x="131" y="19" text-anchor="middle">Tie at 0.54349</text>
+<g class="even"><path d="M44.0,30.71 46.2,30.81 48.4,31.01 50.6,31.37 52.8,31.92 55.0,32.72 57.2,33.80 59.4,35.18 61.6,36.86 63.8,38.84 66.0,41.09 68.2,43.61 70.4,46.35 72.6,49.28 74.8,52.38 77.0,55.60 79.2,58.91 81.4,62.29 83.6,65.71 85.8,69.15 88.0,72.58 90.2,76.00 92.4,79.37 94.6,82.70 96.8,85.97 99.0,89.17 101.2,92.30 103.4,95.35 105.6,98.32 107.8,101.21 110.0,104.02 112.2,106.74 114.4,109.37 116.6,111.92 118.8,114.38 121.0,116.77 123.2,119.07 125.4,121.30 127.6,123.44 129.8,125.52 132.0,127.52 134.2,129.45 136.4,131.32 138.6,133.12 140.8,134.85 143.0,136.53 145.2,138.14 147.4,139.71 149.6,141.21 151.8,142.67 154.0,144.07 156.2,145.43 158.4,146.74 160.6,148.00 162.8,149.23 165.0,150.41 167.2,151.55 169.4,152.65 171.6,153.72 173.8,154.75 176.0,155.75 178.2,156.72 180.4,157.66 182.6,158.57 184.8,159.44 187.0,160.29 189.2,161.12 191.4,161.92 193.6,162.69 195.8,163.44 198.0,164.17 200.2,164.88 202.4,165.56 204.6,166.23 206.8,166.87 209.0,167.50 211.2,168.11 213.4,168.70 215.6,169.27 217.8,169.83 220.0,170.38 222.2,170.90 224.4,171.42 226.6,171.92 228.8,172.40 231.0,172.87 233.2,173.33 235.4,173.78 237.6,174.22 239.8,174.64 242.0,175.06 244.2,175.46 246.4,175.85 248.6,176.24 250.8,176.61 253.0,176.97 255.2,177.33 257.4,177.68 259.6,178.01 261.8,178.34 264.0,178.67 266.2,178.98 268.4,179.29 270.6,179.59 272.8,179.88 275.0,180.16 277.2,180.44 279.4,180.72 281.6,180.98 283.8,181.24 286.0,181.50 288.2,181.75 290.4,181.99 292.6,182.23 294.8,182.46 297.0,182.69 299.2,182.91 301.4,183.13 303.6,183.34 305.8,183.55 308.0,183.76 310.2,183.96 312.4,184.16 314.6,184.35 316.8,184.54 319.0,184.72 321.2,184.90 323.4,185.08 325.6,185.25 327.8,185.42 330.0,185.59 332.2,185.75 334.4,185.91 336.6,186.07 338.8,186.23 341.0,186.38" id="curveE" class="trace"/></g>
+<g class="split"><path d="M44.0,118.98 46.2,118.98 48.4,118.98 50.6,118.98 52.8,118.98 55.0,118.98 57.2,118.98 59.4,118.98 61.6,118.98 63.8,118.98 66.0,118.98 68.2,118.98 70.4,118.98 72.6,118.99 74.8,119.00 77.0,119.01 79.2,119.03 81.4,119.05 83.6,119.09 85.8,119.14 88.0,119.21 90.2,119.30 92.4,119.41 94.6,119.55 96.8,119.71 99.0,119.90 101.2,120.13 103.4,120.38 105.6,120.67 107.8,121.00 110.0,121.36 112.2,121.75 114.4,122.17 116.6,122.63 118.8,123.12 121.0,123.64 123.2,124.19 125.4,124.77 127.6,125.37 129.8,126.00 132.0,126.65 134.2,127.32 136.4,128.01 138.6,128.72 140.8,129.44 143.0,130.17 145.2,130.92 147.4,131.68 149.6,132.44 151.8,133.21 154.0,133.99 156.2,134.77 158.4,135.55 160.6,136.34 162.8,137.13 165.0,137.91 167.2,138.69 169.4,139.48 171.6,140.25 173.8,141.03 176.0,141.80 178.2,142.56 180.4,143.32 182.6,144.07 184.8,144.82 187.0,145.56 189.2,146.29 191.4,147.01 193.6,147.73 195.8,148.43 198.0,149.13 200.2,149.82 202.4,150.50 204.6,151.17 206.8,151.83 209.0,152.48 211.2,153.12 213.4,153.76 215.6,154.38 217.8,154.99 220.0,155.60 222.2,156.19 224.4,156.78 226.6,157.36 228.8,157.92 231.0,158.48 233.2,159.03 235.4,159.57 237.6,160.11 239.8,160.63 242.0,161.14 244.2,161.65 246.4,162.15 248.6,162.63 250.8,163.12 253.0,163.59 255.2,164.05 257.4,164.51 259.6,164.96 261.8,165.40 264.0,165.83 266.2,166.26 268.4,166.68 270.6,167.09 272.8,167.50 275.0,167.89 277.2,168.28 279.4,168.67 281.6,169.05 283.8,169.42 286.0,169.78 288.2,170.14 290.4,170.50 292.6,170.84 294.8,171.18 297.0,171.52 299.2,171.85 301.4,172.17 303.6,172.49 305.8,172.81 308.0,173.11 310.2,173.42 312.4,173.72 314.6,174.01 316.8,174.30 319.0,174.58 321.2,174.86 323.4,175.13 325.6,175.40 327.8,175.67 330.0,175.93 332.2,176.19 334.4,176.44 336.6,176.69 338.8,176.93 341.0,177.17" id="curveS" class="trace"/></g>
+<path class="marker" id="cursor" d="M0 31V198" transform="translate(266.42726 0)"/>
+<circle class="cross" cx="130.56817" cy="126.225996" r="4.6"/>
+<g class="even"><circle id="markE" transform="translate(266.42725972 179.01164401)" class="dot" r="5.8"/></g>
+<g class="split"><rect id="markS" transform="translate(266.42725972 166.30316707)" class="dot" x="-5" y="-5" width="10" height="10"/></g>
+</svg>
+<figcaption id="explain">Conditional matrix entropy in nats. Lower scores mean greater overlap of paired errors at this width.</figcaption>
+</figure>
+<div>
+<table class="calc"><caption>Two ways to judge each memory</caption>
+<thead><tr><th scope="col">Pairing</th><th scope="col">Entropy ↓</th><th scope="col">Log gain ↑</th></tr></thead>
+<tbody>
+<tr class="even"><th scope="row">Even</th><td class="winner" id="scoreE">0.02532</td><td id="gainE" class="fixed">0.24436</td></tr>
+<tr class="split"><th scope="row">Split</th><td id="scoreS">0.04226</td><td id="gainS" class="fixed">0.17791</td></tr>
+</tbody></table>
+<p class="mini">Both columns use nats. Log gain is the mean improvement per forecast. Higher is better.</p>
+<div class="bars" aria-label="Squared error kernel by pair">
+<p class="minor">Similarity credit per pair</p>
+<div class="even"><div class="barlabel">A ↔ B and C ↔ D <b id="same">87.5%</b></div><i class="track"><span id="samebar" style="width:87.5%"></span></i></div>
+<div class="split"><div class="barlabel">B ↔ C · identical <b>100%</b></div><i class="track"><span style="width:100%"></span></i></div>
+<div class="split"><div class="barlabel">A ↔ D · far apart <b id="far">58.6%</b></div><i class="track"><span id="farbar" style="width:58.6181640625%"></span></i></div>
+</div>
+</div>
+</div>
+<div class="notes" aria-live="polite" aria-atomic="true">
+<strong id="winner">Even has lower entropy and better forecasts.</strong>
+<span id="why">Both moderate matches earn enough credit to beat the average of a perfect and a distant match.</span>
+</div>
+</div>
+<p>Moving the slider changes the <strong>score</strong>. It leaves the partners, the size of each correction and every corrected probability fixed.</p>
+<details><summary>Read the three widths as numbers</summary>
+<table><caption>Conditional matrix entropy in nats</caption>
+<thead><tr><th scope="col">Width σ</th><th scope="col">Even</th><th scope="col">Split</th></tr></thead>
+<tbody><tr><th scope="row">0.36034</th><td>0.16252</td><td>0.10493</td></tr>
+<tr class="focus"><th scope="row">0.54349</th><td>0.09570</td><td>0.09570</td></tr>
+<tr><th scope="row">1.16103</th><td>0.02532</td><td>0.04226</td></tr></tbody></table>
+<p class="mini">Widths and scores rounded to five decimal places.</p>
+</details>
+</section>
+<section id="gain">
+<h2>3. What happens to a forecast?</h2>
+<p>Take D. Its original odds for “yes” were 0.30 to 0.70. We add its partner’s error to the two logits, the scores a model converts into probabilities. A partner that missed probability <em>x</em> adds <em>x</em> to “yes” and subtracts <em>x</em> from “no”. This multiplies the odds by <strong>exp(2<em>x</em>)</strong>.</p>
+<p>Even gives D a partner with error 0.40, raising its “yes” probability to <strong>48.82%</strong>. Split gives it a partner with error 0.10, reaching <strong>34.36%</strong>. Both help. The larger correction helps D more.</p>
+<table id="forecasts"><caption>Probability assigned to the correct answer</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Before</th><th scope="col" class="even">Even</th><th scope="col" class="split">Split</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>90%</td><td>95.24%</td><td>97.33%</td></tr>
+<tr><th scope="row">B</th><td>60%</td><td>64.69%</td><td>76.95%</td></tr>
+<tr><th scope="row">C</th><td>60%</td><td>85.88%</td><td>76.95%</td></tr>
+<tr class="focus"><th scope="row">D</th><td>30%</td><td>48.82%</td><td>34.36%</td></tr></tbody>
+</table>
+<p>Each pairing does better on two cases. What matters for log loss is <strong>how much</strong> the probability improves. Average the natural log of each after-to-before ratio. Even gains 0.24436 nats per case, Split 0.17791.</p>
+<details><summary>Work through D’s gain</summary>
+<p>With original “yes” probability <em>p</em> and partner error <em>x</em>, the new probability is</p>
+<p class="eq">q = p / [p + (1 − p) exp(−2x)].</p>
+<p>The log gain is log(q/p). For Even, D gains −log(0.30 + 0.70 exp(−0.80)) ≈ 0.48690 nats. For Split, D gains −log(0.30 + 0.70 exp(−0.20)) ≈ 0.13569. Neither expression uses the kernel width.</p>
+</details>
+</section>
+<section id="slope">
+<h2>4. Why the score can reverse</h2>
+<p>In information theoretic learning, one way to study errors is to ask how tightly they cluster. We apply Sánchez Giraldo and Príncipe’s <strong>conditional matrix entropy</strong> to errors given a fixed pattern of links. This finite score depends on the chosen kernel. It does not tell us the uncertainty of the next token.</p>
+<h3>From a gap to a score</h3>
+<p>Write each error as a vector <em>r</em> = (x, −x). A gap of 0.30 in <em>x</em> gives squared distance 0.30² + 0.30² = 0.18. Doubling the gap quadruples that distance. With width σ, a pair at squared distance <em>d</em>² earns credit exp(−<em>d</em>²/σ²).</p>
+<p>Call a moderate pair’s credit <em>k</em> = exp(−0.18/σ²). Even earns <em>k</em> twice. Split earns 1 and <em>k</em>⁴. The score gives four fifths of its weight to self comparisons, each worth 1, and one fifth to the mean partner credit.</p>
+<p class="eq">Even &nbsp; −log[(4 + k) / 5]<br>Split &nbsp; −log[(4 + (1 + k⁴)/2) / 5]</p>
+<p>At the crossing, 2<em>k</em> = 1 + <em>k</em>⁴. The unique solution with 0 &lt; <em>k</em> &lt; 1 is about 0.543689, giving <strong>σ ≈ 0.543492</strong>. Above this width, Even has lower entropy. Below it, Split does.</p>
+<details><summary>Derive the weights and the crossing</summary>
+<p>Let P swap each case with its partner. Our state kernel K = I + P/2 has diagonal entries 1 and partner entries 1/2. The two symmetric blocks have eigenvalues 1.5 and 0.5. Set the error kernel L<sub>ij</sub> = exp(−‖r<sub>i</sub> − r<sub>j</sub>‖² / (2σ²)).</p>
+<p>For a trace-one positive semidefinite matrix M, its order-two matrix entropy is S₂(M) = −log tr(M²). With ∘ meaning entrywise multiplication, define</p>
+<p class="eq">H = S₂((K ∘ L) / 4) − S₂(K / 4).</p>
+<p>The trace of the square of a symmetric matrix is the sum of its squared entries. The factors of 1/16 cancel. This gives H = −log Σ<sub>ij</sub> W<sub>ij</sub> L<sub>ij</sub>², where W is K squared entry by entry and divided by 4 + 4 × ¼ = 5. Each self comparison weighs 1/5 and each directed partner comparison weighs 1/20.</p>
+<p>The equality of scores reduces to (k − 1)(k³ + k² + k − 1) = 0. The cubic increases strictly from −1 to 2 on [0,1], giving one interior root. The other equality, k = 1, occurs only in the infinite-width limit.</p>
+</details>
+<h3>Where alignment enters</h3>
+<p>Start with infinite width. Every pair earns full credit and the two entropies are zero. Now increase the precision <em>t</em> = 1/σ² a little. The initial rise in entropy equals the weighted mean squared distance. Even rises at <strong>0.036</strong> and Split at <strong>0.072</strong>.</p>
+<p>Both pairings give every case the same total weight as a query and as a partner. Under this condition, a smaller initial rise means a larger weighted average dot product. We call this <strong>alignment</strong>. Here all four errors already point in the same direction. The entire difference comes from which error lengths we pair. At narrower widths, an exact match can outweigh that advantage.</p>
+<details><summary>Check the slope and its link to prediction</summary>
+<p>Write A(W) = Σ<sub>ij</sub> W<sub>ij</sub> ⟨r<sub>i</sub>, r<sub>j</sub>⟩ for weighted alignment. Differentiating the negative log at zero precision yields</p>
+<p class="eq">H′(0) = Σ<sub>ij</sub> W<sub>ij</sub> ‖r<sub>i</sub> − r<sub>j</sub>‖².</p>
+<p>Expand each square. When both row and column totals of W match between pairings, the two squared-norm terms cancel in the difference. The slope difference is −2 times the alignment difference. Here each row and column sums to ¼, self weights match, and</p>
+<p class="eq">0.036 − 0.072 = −2(0.392 − 0.374).</p>
+<p>The gradient of the correct answer’s log probability with respect to the logits is its error vector. Thus A(W) is also the initial rate of mean log gain if we sample queries by their row totals and use each row’s weighted mean error as the correction. That calculation includes self weight. The forecast table uses only the partner and a full step. Its gains require a separate calculation.</p>
+<p>Lean checked the weighted sum identities, the derivatives, the cancellation with matched totals and the two strict score comparisons at k = ⅞ and k = ¼. The matrix reduction and prediction interpretation are written derivations.</p>
+</details>
+<p class="note"><strong>What the example establishes.</strong> At the broad end, the initial slope has a precise connection to alignment under matched weights. One finite-width score can still favor the worse correction. This example uses known partner answers. It offers no estimate of a trained model’s performance or of population mutual information.</p>
+</section>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/width/entropy">Derivation, numerical checks and Lean results</a> · <a href="./index.html">Course index</a></footer>
+</main></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const presets={narrow:Math.sqrt(.18/Math.log(4)),cross:.543491699464792,broad:Math.sqrt(.18/Math.log(8/7))};
+const choices=document.querySelectorAll('[data-preset]');
+const range=$('sigma');
+const draw=()=>{
+ const s=Number(range.value),k=Math.exp(-.18/s**2),x=44+220*(s-.15);
+ const even=-Math.log((4+k)/5),split=-Math.log((4+(1+k**4)/2)/5);
+ const tie=Math.abs(even-split)<1e-12;
+ $('widthval').textContent=s.toFixed(5);
+ range.setAttribute('aria-valuetext',s.toFixed(5)+' kernel width');
+ $('cursor').setAttribute('transform','translate('+x+' 0)');
+ for(const [key,score] of [['E',even],['S',split]]){
+  $('mark'+key).setAttribute('transform','translate('+x+' '+(198-750*score)+')');
+  const cell=$('score'+key);
+  cell.textContent=score.toFixed(5);
+  cell.classList.toggle('winner',!tie&&score===Math.min(even,split));
+ }
+ for(const [id,v] of [['same',k],['far',k**4]]){
+  $(id).textContent=v<.0005?'<0.1%':(100*v).toFixed(1)+'%';
+  $(id+'bar').style.width=100*v+'%';
+ }
+ for(const b of choices)b.setAttribute('aria-pressed',String(Math.abs(s-presets[b.dataset.preset])<1e-12));
+ $('winner').textContent=tie?'Entropy ties. Even still gives better forecasts.':even<split?'Even has lower entropy and better forecasts.':'Split has lower entropy. Even gives better forecasts.';
+ $('why').textContent=tie?'The two moderate matches earn exactly as much total credit as the perfect and distant matches.':even<split?'Both moderate matches earn enough credit to beat the average of a perfect and a distant match.':'The perfect match keeps full credit as the moderate matches fade. The two errors that match exactly decide the ranking.';
+};
+for(const b of choices)b.addEventListener('click',()=>{range.value=String(presets[b.dataset.preset]);draw()});
+range.addEventListener('input',draw);
+$('theme').addEventListener('change',()=>{
+ if($('theme').value)document.documentElement.dataset.theme=$('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+draw();
+$('prompt').hidden=false;$('controls').hidden=false;$('themebox').hidden=false;$('offline').hidden=true;
+})();
+</script>
+</body>
+</html>

@@ -5,6 +5,8 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+**Diagnostic · four synthetic forecasts.** [Changing the error kernel width](https://www.raulv.dev/KAM/width.html) reversed the entropy ranking at width 0.54349. The two fixed corrections still saved 0.24436 and 0.17791 nats per forecast. These are calculated examples with known partner answers. [Derivation and checks](learning-geometry/width/entropy/)
+
 ### How much does one head gain from reading the previous token?
 
 [Interactive experiment](https://www.raulv.dev/KAM/lag.html) · [Design, code, controls and proofs](learning-geometry/order/) · [All site and seed scores](learning-geometry/order/training/scores.csv)
