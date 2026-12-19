@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Whose prediction gets better?** [Move one feature](https://www.raulv.dev/KAM/roles.html) and watch the correct answer lose probability while an entropy score stays flat. [Two proofs and a controlled experiment](docs/research/learning-geometry/symmetry/) explain why the familiar example can benefit more than the new one.
+
 **A memory can score better for the wrong reason.** [Follow an error through training](docs/research/learning-geometry/partners/). Including a group of examples helped the model match familiar errors. Across six starts the effect on new predictions remained uncertain.
 
 **Can entropy pick the better memory?** [Move one slider](https://www.raulv.dev/KAM/width.html) to reverse the ranking of two ways to pair four forecast errors. The predictions stay fixed. [Worked example and proof](docs/research/learning-geometry/width/entropy/)

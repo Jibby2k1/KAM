@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Whose mistakes did the model learn to fix?** · [Reverse query and reference](learning-geometry/symmetry/proof/) · [Change training exposure](learning-geometry/symmetry/) · [Bound the gain with hindsight](learning-geometry/symmetry/bound/) · [Interactive counterexample](https://www.raulv.dev/KAM/roles.html)
+
 **Did learning from errors help on new examples?** · [Follow the learning curves](learning-geometry/partners/learning.svg) · [Hold out matching groups](learning-geometry/partners/) · [Verify the four-point kernel](learning-geometry/partners/kernel/)
 
 **Which errors belong together?** · [Compare two pairings](https://www.raulv.dev/KAM/width.html) · [Derive when entropy measures alignment](learning-geometry/width/entropy/) · [Check the cost of changing a prediction](learning-geometry/order/correction/)

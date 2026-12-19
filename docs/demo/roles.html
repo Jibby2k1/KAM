@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See why a conditional matrix entropy score can stay fixed as the forecast for a new query gets worse. Explore a four-row example and its proof.">
+<title>Whose prediction improved? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}.minor{font-weight:620;color:var(--muted);font-size:.9rem;line-height:1.44}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.lab figure{margin:0}.lab figcaption{line-height:1.46}.lab h3{margin:0}
+.lab svg{max-width:24rem;margin:0 auto .3rem}.lab svg text{font-size:16px}
+.box .controls{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:.35rem 0 .9rem;margin-bottom:1.2rem}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.bar{height:.72rem;background:var(--line);border-radius:.18rem;position:relative;margin:.18rem 0 1rem}
+.bar span{height:100%;position:absolute;background:currentColor;border-radius:.15rem}
+.bar:after{content:"";position:absolute;top:-.16rem;bottom:-.16rem;left:50%;border-left:1px solid var(--ink)}
+.key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.key b{font-variant-numeric:tabular-nums}.bar .orange{right:50%}.bar .teal{left:50%}
+.rowdata th,.rowdata td{white-space:normal;padding:.42rem .35rem}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);gap:1.25rem}.box .controls{grid-template-columns:1fr;justify-items:stretch}.box .controls button{justify-self:start}.rowdata{font-size:.85rem}}
+@media(max-width:500px){.box{padding:.8rem}.stat b{float:none}.stat{grid-template-columns:1fr}.key{font-size:.89rem}}
+@media print{.bar,.box{print-color-adjust:exact}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="./index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+
+<a href="#roles">1. Borrow a correction</a>
+<a href="#move">2. Move the feature</a>
+<a href="#cancel">3. Find the cancellation</a>
+<a href="#lesson">4. Check the learning signal</a>
+</nav>
+<a href="width.html">Previous lab · Kernel width</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+
+<header>
+<p class="kicker">Information theoretic learning · Worked example</p>
+<h1>Whose prediction improved?</h1>
+<p class="lead">A memory system can make a worse prediction for a new query while its entropy score stays perfectly still. In this example, the score counts two roles. Only one of them gets the prediction we care about.</p>
+<p><a href="#move">Try the slider</a> or start with the four rows below. This is a constructed example with a proof.</p>
+</header>
+<section id="roles">
+<h2>1. Borrow a correction</h2>
+<p>Imagine a reader choosing between A and B. It gives both a 50% chance every time. For three past examples in memory, we know which answer was right. Can their mistakes help us correct a new prediction?</p>
+<table class="rowdata">
+<caption>Four rows and one adjustable feature</caption>
+<thead><tr><th scope="col">Row</th><th scope="col">Answer</th><th scope="col">Feature</th><th scope="col">Correction favors</th></tr></thead>
+<tbody>
+<tr class="focus"><th scope="row">New query</th><td>A</td><td>θ</td><td>A</td></tr>
+<tr><th scope="row">Memory 1</th><td>A</td><td>0</td><td>A</td></tr>
+<tr><th scope="row">Memory 2</th><td>A</td><td>0</td><td>A</td></tr>
+<tr><th scope="row">Memory 3</th><td>B</td><td>θ</td><td>B</td></tr>
+</tbody></table>
+<p>We reveal the query’s answer here to check the prediction. The router only sees features. It sets one memory aside as a <strong>reference</strong>, gives one remaining memory to the query and the other to the reference. Each memory takes a turn as reference.</p>
+<p>Two rows score highly as a pair when the product of their features is large. The query and memory 3 share the feature θ, yet need opposite corrections. Increasing θ makes the tempting mistake more likely.</p>
+</section>
+<section id="move">
+<h2>2. Move the feature</h2>
+<p>Start at zero for an even choice. Increase the feature and watch who gets the useful match. The diagram shows the turn with memory 1 as reference. The bars and forecasts average over all three turns.</p>
+<div class="box">
+<div id="controls" class="controls" hidden>
+<div><label for="theta">Shared feature θ &nbsp;<output id="setting" for="theta">1.00</output></label>
+<input id="theta" type="range" min="0" max="3" step="0.05" value="1" aria-describedby="guide">
+<div class="scale" id="guide"><span>0 · Even choice</span><span>3 · Strong preference</span></div></div>
+<button id="reset" type="button">Reset to 1</button>
+</div>
+<noscript><p>The worked example is shown at θ = 1. Enable JavaScript to change it.</p></noscript>
+<div class="lab">
+<figure>
+<svg viewBox="0 0 330 174" role="img" aria-labelledby="diagram-title diagram-detail">
+<title id="diagram-title">Two ways to assign the same memories</title>
+<desc id="diagram-detail">Straight lines give the query memory 2. Crossing lines give it memory 3. Thicker lines mark a more likely pairing.</desc>
+<g fill="none" stroke-linecap="round">
+<path id="same" d="M80 45H236 M80 129H236" stroke="var(--silver)" stroke-width="3.15" stroke-dasharray="6 6"/>
+<path id="cross" d="M80 45L236 129 M80 129L236 45" stroke="var(--link)" stroke-width="6.85"/>
+</g>
+<g fill="var(--page)" stroke="var(--line)">
+<rect x="1" y="14" width="79" height="62" rx="8"/><rect x="1" y="98" width="79" height="62" rx="8"/>
+<rect x="236" y="14" width="93" height="62" rx="8"/><rect x="236" y="98" width="93" height="62" rx="8"/>
+</g>
+<g text-anchor="middle"><text x="40" y="39">Query</text><text x="40" y="61" font-weight="700">A</text>
+<text x="40" y="123">Ref. 1</text><text x="40" y="145" font-weight="700">A</text>
+<text x="282" y="39">Memory 2</text><text x="282" y="61" font-weight="700">A</text>
+<text x="282" y="123">Memory 3</text><text x="282" y="145" font-weight="700">B</text></g>
+</svg>
+<figcaption>Thicker lines are more likely. The solid crossing pairs the query with B and the reference with A. Its chance is <strong id="pair">73.11%</strong>.</figcaption>
+</figure>
+<div>
+<h3>Who benefits?</h3>
+<p class="small">Alignment measures how well an update points toward the right answer. Zero means no net push.</p>
+<div class="key"><span>Query alignment</span><b class="orange" id="query">−0.1540</b></div>
+<div class="bar" aria-hidden="true"><span id="left" class="orange" style="width:23.106%"></span></div>
+<div class="key"><span>Reference alignment</span><b class="teal" id="ref">+0.1540</b></div>
+<div class="bar" aria-hidden="true"><span id="right" class="teal" style="width:23.106%"></span></div>
+<div class="scale"><span>−⅓</span><span>0</span><span>+⅓</span></div>
+</div></div>
+<div class="stat" role="status" aria-atomic="true">
+<div>Entropy saving, nats<b id="entropy">0.0000</b></div>
+<div>Query chance of A<b id="chance">42.36%</b></div>
+<div>Extra log loss, nats<b id="loss">0.1659</b></div>
+</div>
+<p class="small">A higher log loss means a worse forecast. The bars measure direction. The last two numbers use the actual corrected probabilities.</p>
+</div>
+</section>
+<section id="cancel">
+<h2>3. Find the cancellation</h2>
+<p>Look at the answers on either end of each line. The straight pairing gives the query a match and the reference a mismatch. The crossing reverses who wins. Both pairings contain exactly <strong>one match and one mismatch</strong>.</p>
+<p>The order-two conditional matrix entropy score here adds the similarities of both pairs. It cannot tell which role received the useful one. The same argument holds with memory 2 as the reference. With memory 3 as the reference, the two candidates are identical in their errors. All three turns tie at every kernel width.</p>
+<details><summary>Calculate the entropy saving</summary>
+<p>The error is the observed one-hot answer minus the forecast. A gives (½, −½) and B gives (−½, ½). Equal errors have squared distance zero, opposite errors have squared distance two. At precision t the Gaussian similarities are 1 and exp(−2t).</p>
+<p>Let p be the probability of the crossing. Both pairings sum to the same value S = 1 + exp(−2t). With the fixed normalization of this four-row score, the ratio inside its logarithm is</p>
+<p class="eq">R(p) = 0.8 + 0.1 [p S + (1 − p) S].</p>
+<p>Its entropy saving against an even choice is log R(p) − log R(½) = 0. The <em>saving</em> is zero. The entropy itself can vary with precision.</p>
+</details>
+<details><summary>Work out the prediction at θ = 1</summary>
+<p>For the first two references the crossing wins by θ² in the sum of pair scores. Converting this difference to a probability gives p = 1 / (1 + exp(−θ²)). The third reference has identical candidate errors and contributes zero change.</p>
+<p>Compared with an even choice, the query shifts by p − ½ toward the B correction in two of three turns. The B correction minus the A correction is (−1, 1). Averaging gives the following change to the reader’s two scores before softmax.</p>
+<p class="eq">c = ⅔ (p − ½) &nbsp; and &nbsp; Δ = (−c, c)</p>
+<p>The query alignment is its error dotted with Δ, giving −c. The reference gets the opposite alignment, +c. Since the initial scores are equal, the new chance of A is</p>
+<p class="eq">P(A) = exp(−c) / [exp(−c) + exp(c)].</p>
+<p>At θ = 1, p ≈ 0.7311 and c ≈ 0.1540. This leaves 42.36% for A. The extra loss is log(0.5 / P(A)), about 0.1659 nats.</p>
+</details>
+</section>
+<section id="lesson">
+<h2>4. Check the learning signal</h2>
+<p>During training, every row can take both roles. If we include each arrangement and its role reversal with equal weight, the query and reference alignments agree on average. Swapping the roles simply exchanges their contributions.</p>
+<p>At prediction time the new query is outside the bank. The reverse arrangement is missing. At θ = 1 even the slopes of the two alignments point in opposite directions, while the entropy saving stays flat.</p>
+<p class="note"><strong>Track the prediction you will actually use.</strong> Test on queries outside the memory bank. Report their log loss alongside the entropy score. This example proves a disagreement is possible. How often it occurs in real data needs measurement.</p>
+</section>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/symmetry">Proof and derivation</a> · <a href="width.html">Kernel width lab</a> · <a href="index.html">Course index</a></footer>
+</main></div>
+<script>
+'use strict';
+function evaluateRoles(theta) {
+  const crossing = 1 / (1 + Math.exp(-theta * theta));
+  const c = (2 / 3) * (crossing - .5);
+  const answer = 1 / (1 + Math.exp(2 * c));
+  // The two assignment sums coincide for all three references and every precision.
+  return {crossing, query:-c, reference:c, entropy:0, answer, extra:-Math.log(2 * answer)};
+}
+const el = id => document.getElementById(id);
+function render() {
+  const theta = Number(el('theta').value);
+  const r = evaluateRoles(theta);
+  const pct = x => (100*x).toFixed(2)+'%';
+  const signed = x => (x < 0 ? '−' : x > 0 ? '+' : '') + Math.abs(x).toFixed(4);
+  el('setting').textContent=theta.toFixed(2);
+  el('pair').textContent=pct(r.crossing);
+  el('same').setAttribute('stroke-width',1+8*(1-r.crossing));
+  el('cross').setAttribute('stroke-width',1+8*r.crossing);
+  el('left').style.width=el('right').style.width=pct(1.5*r.reference);
+  el('query').textContent=signed(r.query);
+  el('ref').textContent=signed(r.reference);
+  el('entropy').textContent=r.entropy.toFixed(4);
+  el('chance').textContent=pct(r.answer);
+  el('loss').textContent=r.extra.toFixed(4);
+}
+el('theme').addEventListener('change',()=>{
+  if(el('theme').value) document.documentElement.dataset.theme=el('theme').value;
+  else delete document.documentElement.dataset.theme;
+});
+el('theta').addEventListener('input',render);
+el('reset').addEventListener('click',()=>{el('theta').value='1';render();});
+render();
+el('themebox').hidden=el('controls').hidden=false;
+</script>
+</body></html>

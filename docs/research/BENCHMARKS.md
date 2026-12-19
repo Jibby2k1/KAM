@@ -5,6 +5,21 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which prediction benefits from a familiar reference?
+
+[Worked proof and controlled comparison](learning-geometry/symmetry/) · [Interactive example](https://www.raulv.dev/KAM/roles.html) · [32 decisions](learning-geometry/symmetry/contrasts.csv) · [Full score table](learning-geometry/symmetry/summary.csv)
+
+Six paired starts and 1,008 small fits tested a frozen reader on previously examined text. Reference and query columns report millinats saved per match when the projection saw the scoring reference during fitting, relative to alternative references. Positive means better. The last two columns instead compare the original reader with a correction fitted without the selected groups and hosts. They include every token.
+
+| Training and family | Eligible / all | Reference | New query | Token perplexity | Top-1 accuracy |
+|---|---:|---:|---:|---:|---:|
+| Narrow entropy, Web | 244 / 33,064 | +7.446 | −0.676 | 228.5401 → 228.5420 | 9.5522% → 9.5518% |
+| Narrow entropy, technical | 285 / 34,863 | +9.368 | −0.106 | 239.4148 → 239.4187 | 9.6171% → 9.6172% |
+| Log likelihood, Web | 244 / 33,064 | +7.265 | −0.615 | 228.5401 → 228.5421 | 9.5522% → 9.5525% |
+| Log likelihood, technical | 285 / 34,863 | +9.853 | −0.032 | 239.4148 → 239.4184 | 9.6171% → 9.6170% |
+
+Both objectives helped the reference. Neither showed reliable gains on a new query. Technical means weight four sites equally. Separate adjusted checks resampled sources and suffix groups. The broader three-host test below had 1,199 eligible positions and 90 with a matching answer. Its [hindsight upper bound](learning-geometry/symmetry/bound/) allowed at most 0.000185 bits per byte saved under the fixed update rule. Pooled token perplexity could fall from 233.950 to about 233.861 at best.
+
 ### Do better error matches make predictions better?
 
 [Matched learning curves, methods and proof](learning-geometry/partners/) · [All 32 forecast comparisons](learning-geometry/partners/contrasts.csv) · [All 16 group-inclusion comparisons](learning-geometry/partners/inclusion.csv)
