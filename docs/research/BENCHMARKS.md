@@ -5,6 +5,22 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does the total learning weight explain the cost of memory?
+
+[Interactive experiment](https://www.raulv.dev/KAM/compensation.html) · [Evidence and proofs](learning-geometry/compensation/) · [Complete scores](learning-geometry/compensation/training/means.csv) · [All 36 comparisons](learning-geometry/compensation/training/decisions.csv)
+
+Dot reader token perplexity at update 216. Each column uses the same six starts. Web has 128 evaluation hosts and 10,920 targets. Technical has 34,863 targets from four sites, with equal site weights in log loss. Smaller is better. Fixed memory means 15% probability from the two-token lookup on covered rows. These are the same opened sources as in the earlier memory study.
+
+| Training | Web alone | Web with memory | Technical alone | Technical with memory |
+|---|---:|---:|---:|---:|
+| Ordinary | 229.60 | 215.02 | 239.41 | 229.33 |
+| Mixed | 239.61 | 216.26 | 248.29 | 230.53 |
+| Uniform weight per eligible batch subset | 229.57 | 214.29 | 239.13 | 228.41 |
+| Reassigned within frequency and difficulty bins | 231.55 | 215.86 | 241.01 | 229.96 |
+| Half ordinary loss | 232.26 | 214.53 | 241.74 | 228.92 |
+
+Holding total weight fixed while changing its assignment recovered most of the standalone loss. The uniform and reassigned rows use an offline reference trajectory. Their memory-assisted results are descriptive. Half ordinary loss improved over mixed training, yet it hurt standalone predictions compared with ordinary training. Neither projected hinge comparison passed the predeclared thresholds. No fresh publisher or general pretraining claim.
+
 ### Does training with a memory improve the reader?
 
 [Interactive example](https://www.raulv.dev/KAM/votes.html) · [Study, proofs and code](learning-geometry/votes/) · [All metrics](learning-geometry/votes/training/means.csv) · [Paired intervals](learning-geometry/votes/training/decisions.csv)

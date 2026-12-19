@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try a two-word prediction problem. See why a reader can learn to favor the wrong answer when memory is removed and how to change its training objective.">
+<title>What happens when memory disappears? · Kernel Adaptive Memory</title>
+<style>
+
+
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+
+
+.box,.sample{font-variant-numeric:tabular-nums}.box .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.setting{display:flex;flex-wrap:wrap;gap:.2rem .5rem;justify-content:space-between;align-items:baseline}
+.controls output{font-weight:650}.controls input{height:1.8rem}.switches{justify-content:flex-start;gap:.6rem;padding:.4rem 0 .9rem;border-bottom:1px solid var(--line)}.switches button{font-size:.91rem}
+.lab{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1.4rem;align-items:center;margin:1rem 0}
+.lab figure{margin:0;min-width:0}.lab svg{max-width:26rem;margin:0 auto .45rem}.lab svg text{font-size:14.5px}
+.lab .tick{fill:var(--muted)}.lab .axis{stroke:var(--line);stroke-width:1}.lab .curve{fill:none;stroke-width:3.25;stroke-linejoin:round;stroke-linecap:round}
+.labelrow{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.91rem;font-weight:650;margin:0 0 .55rem}
+.lab figcaption,.small{line-height:1.48}.lab .card{background:var(--page);border:1px solid var(--line);border-radius:.45rem;padding:.8rem 1rem}
+.panel{display:grid;gap:1rem}.pair{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.1rem .65rem;font-size:.95rem;font-weight:650}
+.meter{position:relative;height:.86rem;border-radius:.18rem;background:var(--panel);margin:.36rem 0 .44rem;box-shadow:inset 0 0 0 1px var(--line)}
+.meter:after{position:absolute;display:block;top:-.18rem;bottom:-.18rem;content:"";left:50%;border-left:1.5px dashed var(--ink)}
+.meter span{display:block;background:currentColor;height:100%;border-radius:.18rem}
+.pick{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.84rem;gap:.25rem .65rem;color:var(--muted)}
+.pick strong{color:var(--ink)}.combine{font-weight:650}.message{margin-bottom:0}.message p{margin:.35rem 0}
+.formula{font-variant-numeric:tabular-nums}.eq{font-family:Georgia,serif;overflow-wrap:break-word}
+aside nav{margin:.9rem 0}.inline{display:block;margin:.45rem 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}.steps button{font-size:.92rem}.steps button[aria-pressed=true]{font-weight:650;border:1px solid var(--link);color:var(--link);background:var(--note)}
+.sample table{margin-top:.75rem}.sample th,.sample td{white-space:normal;line-height:1.4;padding:.45rem .6rem}.sample td{font-variant-numeric:tabular-nums}
+.sample th:first-child{width:48%}.sample tr:last-child{font-weight:650}.sample tbody th:last-child{width:25%}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.box .controls,.lab{grid-template-columns:minmax(0,1fr);gap:.55rem}.lab{gap:1rem}.lab .card{padding:.75rem .9rem}.pair{font-size:.96rem}.lab .panel{gap:.83rem}}
+@media(max-width:520px){main{padding-inline:.85rem}.box{padding:.75rem}.sample td,.sample th{font-size:.82rem;padding:.42rem .14rem}.sample th:first-child{width:42%}.eq{font-size:1.03rem}.controls input{margin:.1rem 0}.steps button{padding:.37rem .24rem;font-size:.85rem}}
+@media print{.steps,.controls{display:none}.meter,.box{print-color-adjust:exact}.lab{grid-template-columns:1fr 1fr}.lab figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#budget">1. Split the prediction</a>
+<a href="#lab">2. Remove the memory</a>
+<a href="#turn">3. Find the tipping point</a>
+<a href="#shared">4. Change the evidence</a>
+</nav>
+<a href="votes.html">Previous lab · Three votes</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive experiment</p>
+<h1>What happens when memory disappears?</h1>
+<p class="lead">A reader with help can predict the exact word frequencies. Take away that help and it can favor the less likely word, even after learning the best possible answer to its training problem.</p>
+<p><a href="#lab">Try removing memory</a> or <a href="#shared">see what changes when the vote varies</a>. This experiment uses two words and known probabilities so we can solve the learning problem exactly.</p>
+</header>
+<section id="budget">
+<h2>1. Split the prediction</h2>
+<p>Imagine the same sentence beginning 100 times. It ends in <strong>A</strong> 55 times and <strong>B</strong> 45 times. The best forecast gives A a 55% chance. A separate memory always suggests A. We assign it 15% of the final prediction and give the reader the other 85%.</p>
+<p>Memory has already supplied 15 of the 55 percentage points we need. The reader has to supply 40 more from its share of 85.</p>
+<p class="eq">Reader’s chance of A = (55 − 15) / 85 = 8/17 ≈ 47.06%<br>Combined chance of A = 85% × 47.06% + 15% ≈ 55%</p>
+<p>The reader on its own now favors <strong>B</strong>. This is a learned correction for a memory that is too confident. Training longer can make it better at compensating.</p>
+</section>
+<section id="lab">
+<h2>2. Remove the memory</h2>
+<p>The <strong>restoration weight</strong> sets how often we score the reader on its own during training. At 0% we score only the combined forecast. At 100% we score only the reader. Memory always contributes 15% whenever it is present.</p>
+<div class="box">
+<div id="controls" hidden>
+<div class="controls">
+<div><div class="setting"><label for="truth">True chance of A</label><output id="qt" for="truth">55%</output></div>
+<input type="range" id="truth" aria-valuetext="55%" min="5" max="95" step="1" value="55"></div>
+<div><div class="setting"><label for="bank">Memory’s chance of A</label><output id="vt" for="bank">100%</output></div>
+<input type="range" id="bank" aria-valuetext="100%" min="0" max="100" step="1" value="100"></div>
+<div><div class="setting"><label for="restore">Restoration weight</label><output id="tt" for="restore">0%</output></div>
+<input type="range" id="restore" aria-valuetext="0%" min="0" max="100" step="1" value="0"></div>
+</div>
+<div class="switches"><button type="button" id="half">Split the loss equally</button><button type="button" id="reverse">Reverse the vote</button><button type="button" id="match">Match the truth</button><button type="button" id="floor">Try a rare word</button><button type="button" id="reset">Reset example</button></div>
+</div>
+<noscript><p>The figure shows the 55% example at zero restoration. Turn on scripting to adjust the controls.</p></noscript>
+<div class="lab">
+<figure>
+<div class="labelrow"><span class="orange">● Reader alone</span><span class="teal">◆ Combined</span><span>┄ Truth</span></div>
+<svg viewBox="0 0 358 268" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Probability of A at each training optimum</title>
+<desc id="chart-desc">The reader moves from 47.06% to 55.00% as restoration increases. The combination moves from 55.00% to 61.75%. At 0.00% restoration they give A 47.06% and 55.00%.</desc>
+<rect x="50" y="22" width="286" height="182" fill="var(--page)"/>
+<path class="axis" d="M50 22H336 M50 67.5H336 M50 113H336 M50 158.5H336 M50 204H336"/>
+<g text-anchor="end">
+<text class="tick" id="tick0" x="41" y="209">45%</text>
+<text class="tick" id="tick1" x="41" y="163.5">50%</text>
+<text class="tick" id="tick2" x="41" y="118">55%</text>
+<text class="tick" id="tick3" x="41" y="72.5">60%</text>
+<text class="tick" id="tick4" x="41" y="27">65%</text>
+</g>
+<text x="50" y="12">Chance of A</text>
+<path id="truth-line" stroke="var(--ink)" stroke-width="1.65" stroke-dasharray="6 4" d="M50 113.000H336"/>
+<path id="reader-path" class="curve" stroke="var(--orange)" d="M50.000 185.265L52.860 184.275L55.720 183.295L58.580 182.322L61.440 181.358L64.300 180.402L67.160 179.454L70.020 178.513L72.880 177.580L75.740 176.655L78.600 175.737L81.460 174.826L84.320 173.922L87.180 173.025L90.040 172.135L92.900 171.252L95.760 170.375L98.620 169.505L101.480 168.642L104.340 167.784L107.200 166.933L110.060 166.088L112.920 165.248L115.780 164.415L118.640 163.588L121.500 162.766L124.360 161.950L127.220 161.139L130.080 160.334L132.940 159.534L135.800 158.740L138.660 157.950L141.520 157.166L144.380 156.387L147.240 155.613L150.100 154.844L152.960 154.080L155.820 153.321L158.680 152.566L161.540 151.816L164.400 151.071L167.260 150.330L170.120 149.593L172.980 148.861L175.840 148.134L178.700 147.410L181.560 146.691L184.420 145.977L187.280 145.266L190.140 144.559L193.000 143.857L195.860 143.158L198.720 142.464L201.580 141.773L204.440 141.086L207.300 140.403L210.160 139.724L213.020 139.048L215.880 138.376L218.740 137.708L221.600 137.044L224.460 136.382L227.320 135.725L230.180 135.071L233.040 134.420L235.900 133.773L238.760 133.129L241.620 132.488L244.480 131.851L247.340 131.217L250.200 130.586L253.060 129.958L255.920 129.334L258.780 128.712L261.640 128.094L264.500 127.478L267.360 126.866L270.220 126.257L273.080 125.650L275.940 125.047L278.800 124.446L281.660 123.848L284.520 123.254L287.380 122.661L290.240 122.072L293.100 121.486L295.960 120.902L298.820 120.321L301.680 119.742L304.540 119.166L307.400 118.593L310.260 118.022L313.120 117.454L315.980 116.889L318.840 116.326L321.700 115.766L324.560 115.208L327.420 114.652L330.280 114.099L333.140 113.548L336.000 113.000"/>
+<path id="mix-path" class="curve" stroke="var(--teal)" d="M50.000 113.000L52.860 112.159L55.720 111.325L58.580 110.499L61.440 109.679L64.300 108.867L67.160 108.061L70.020 107.261L72.880 106.468L75.740 105.682L78.600 104.901L81.460 104.127L84.320 103.359L87.180 102.597L90.040 101.840L92.900 101.089L95.760 100.344L98.620 99.605L101.480 98.870L104.340 98.142L107.200 97.418L110.060 96.700L112.920 95.986L115.780 95.278L118.640 94.575L121.500 93.876L124.360 93.182L127.220 92.493L130.080 91.809L132.940 91.129L135.800 90.454L138.660 89.783L141.520 89.116L144.380 88.454L147.240 87.796L150.100 87.143L152.960 86.493L155.820 85.848L158.680 85.206L161.540 84.569L164.400 83.935L167.260 83.305L170.120 82.679L172.980 82.057L175.840 81.439L178.700 80.824L181.560 80.213L184.420 79.605L187.280 79.001L190.140 78.400L193.000 77.803L195.860 77.210L198.720 76.619L201.580 76.032L204.440 75.448L207.300 74.868L210.160 74.290L213.020 73.716L215.880 73.145L218.740 72.577L221.600 72.012L224.460 71.450L227.320 70.891L230.180 70.335L233.040 69.782L235.900 69.232L238.760 68.684L241.620 68.140L244.480 67.598L247.340 67.059L250.200 66.523L253.060 65.989L255.920 65.458L258.780 64.930L261.640 64.405L264.500 63.882L267.360 63.361L270.220 62.843L273.080 62.328L275.940 61.815L278.800 61.304L281.660 60.796L284.520 60.290L287.380 59.787L290.240 59.286L293.100 58.788L295.960 58.291L298.820 57.797L301.680 57.306L304.540 56.816L307.400 56.329L310.260 55.844L313.120 55.361L315.980 54.881L318.840 54.402L321.700 53.926L324.560 53.451L327.420 52.979L330.280 52.509L333.140 52.041L336.000 51.575"/>
+<path id="cursor" stroke="var(--silver)" stroke-width="1.6" d="M50.000 22V204"/>
+<circle id="reader" cx="50.000" cy="185.265" r="7.5" fill="var(--orange)" stroke="var(--page)" stroke-width="1.7"/>
+<path id="mixed" d="M50.000 113.000m0 -5.5l5.5 5.5 -5.5 5.5 -5.5 -5.5Z" fill="var(--teal)" stroke="var(--page)" stroke-width="1.4"/>
+<g text-anchor="middle">
+<text class="tick" x="50" y="226">0%</text><text class="tick" x="121.5" y="226">25%</text>
+<text class="tick" x="193" y="226">50%</text><text class="tick" x="264.5" y="226">75%</text><text class="tick" x="336" y="226">100%</text>
+<text x="193" y="254">Restoration weight</text></g>
+</svg>
+<figcaption>Each point is the best forecast after learning at that weight. The vertical line marks your setting. The probability scale adjusts when you change the problem.</figcaption>
+</figure>
+<div class="card">
+<div class="panel" aria-live="polite" aria-atomic="true">
+<div>
+<div class="pair"><span>True frequency</span><b id="truth-value">55.00%</b></div>
+<div class="meter" aria-hidden="true"><span id="truth-bar" style="width:55.0000000%"></span></div>
+<div class="pick"><strong id="truth-choice">Favors A</strong><span>Halfway mark at 50%</span></div>
+</div>
+<div>
+<div class="pair orange"><span>Reader alone</span><b id="reader-value">47.06%</b></div>
+<div class="meter orange" aria-hidden="true"><span id="reader-bar" style="width:47.0588235%"></span></div>
+<div class="pick"><strong id="reader-choice">Favors B</strong><span id="reader-cost">0.0126 extra nats</span></div>
+</div>
+<div>
+<div class="pair teal"><span>Combined</span><b id="mixed-value">55.00%</b></div>
+<div class="meter teal" aria-hidden="true"><span id="mixed-bar" style="width:55.0000000%"></span></div>
+<div class="pick"><strong id="mixed-choice">Favors A</strong><span id="mixed-cost">Zero extra loss</span></div>
+</div>
+</div>
+<p class="small">Bars show the chance of A on a 0–100% scale. Choices use unrounded probabilities. Extra loss compares each forecast to the truth, in nats per prediction. Less is better.</p>
+</div></div>
+<div class="message note"><p id="decision">Removing memory changes the top choice. The combined forecast gives A 55.00% and the reader alone gives it 47.06%.</p><p id="tipping">Reader ties at 30.30% restoration.</p></div>
+</div>
+<p><strong>Try changing just one thing.</strong> Start at 55% truth and press “Split the loss equally.” The reader regains the correct first choice. Reset, then reverse the vote. The reader now gives A more than its real chance to offset a memory that leans toward B.</p>
+<details><summary>Why can the extra loss become infinite?</summary>
+<p>Try a 10% chance of A with memory always voting A. The combined system cannot go below 15%, even if the reader assigns A zero. Scoring only the combination pushes the reader toward zero. At that limit a real occurrence of A would cost the reader infinite log loss on its own. A model with finite logits can approach this limit without reaching it.</p>
+<p>For a true chance <i>q</i> and a forecast <i>x</i>, the extra loss is the KL divergence between the two binary distributions. It measures the average price of using the forecast instead of the true probability.</p>
+<p class="eq">q ln(q/x) + (1 − q) ln[(1 − q)/(1 − x)]</p>
+</details>
+</section>
+<section id="turn">
+<h2>3. Find the tipping point</h2>
+<p>Call the true chance of A <i>q</i>, the reader’s chance <i>p</i> and memory’s chance <i>v</i>. The combined forecast is <i>r</i> = 0.85<i>p</i> + 0.15<i>v</i>. If we score only the combination, solve for the reader forecast that makes <i>r</i> equal to <i>q</i>.</p>
+<p class="eq">p = (q − 0.15v) / 0.85</p>
+<p>Limit the answer to the interval from zero to one. A forecast outside that range is impossible. If we always score the reader by itself, its best forecast is simply <i>q</i>. What if we score both?</p>
+<p>For any forecast <i>x</i>, the expected log loss <i>C</i>(<i>x</i>) counts the price of A and B in proportion to how often they occur. Write <i>t</i> for the restoration weight.</p>
+<p class="eq">C(x) = −q ln x − (1 − q) ln(1 − x)<br>L(p) = t C(p) + (1 − t) C(r)</p>
+<p>To locate the best reader probability, find where a small change in <i>p</i> stops improving the score. Each term curves upward, so there is just one best answer. At an interior optimum the two slopes balance.</p>
+<p class="eq">L′(p) = t (p − q) / [p(1 − p)]<br>+ (1 − t) 0.85 (r − q) / [r(1 − r)] = 0</p>
+<details open><summary>How much restoration makes A and B tie?</summary>
+<p>In the original example set <i>p</i> = 0.5, <i>q</i> = 0.55 and <i>v</i> = 1. This puts the combined forecast at 0.575. The reader loss has slope −0.2. The combined loss has slope 0.85 × 0.025 / (0.575 × 0.425) = 2/23.</p>
+<p class="eq">−t / 5 + (1 − t) 2/23 = 0<br>t = 10/33 ≈ 30.30%</p>
+<p>At 30% restoration the reader still leans toward B. At 31% it leans toward A. The halfway objective averages two losses. Its optimum, 51.61%, differs from averaging the two endpoint probabilities, which would give about 51.03%.</p>
+</details>
+<p>We checked this by training on the full two-word distribution at every step, from 17 starting points. At step 216, ordinary training gave A 55% and mixed training gave it 47.06%. Simply giving both labels the same smaller learning weight still produced 55%. The change came from which examples received less weight.</p>
+</section>
+<section id="shared">
+<h2>4. Change the evidence</h2>
+<p>Now A occurs 80% of the time. Memory also votes A 80% of the time. Its current vote can be A or B. We vary only the relationship between that vote and the answer. Here <strong>reliability</strong> is how many percentage points the chance of A rises when the vote switches from B to A.</p>
+<p>A reader that sees the vote can learn two forecasts. A reader without that access must share one number across both cases. The external memory still contributes 15% at prediction in either system. Both learn by scoring the combination alone.</p>
+<div class="box sample">
+<div id="modes" hidden>
+<div class="steps" role="group" aria-label="Vote reliability">
+<button type="button" id="low" aria-pressed="true">0 points</button>
+<button type="button" id="same" aria-pressed="false">15 points</button>
+<button type="button" id="high" aria-pressed="false">30 points</button>
+</div></div>
+<table aria-live="polite" aria-atomic="true">
+<caption id="reliability">Reliability of 0 points</caption>
+<thead><tr><th scope="col">Chance of A</th><th scope="col">Vote B</th><th scope="col">Vote A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Truth</th><td id="y0">80.00%</td><td id="y1">80.00%</td></tr>
+<tr><th scope="row">Reader sees vote</th><td id="see0">94.12%</td><td id="see1">76.47%</td></tr>
+<tr><th scope="row">Reader plus memory</th><td id="saw0">80.00%</td><td id="saw1">80.00%</td></tr>
+<tr><th scope="row">Shared reader</th><td id="ind0">78.99%</td><td id="ind1">78.99%</td></tr>
+<tr><th scope="row">Shared plus memory</th><td id="hid0">67.14%</td><td id="hid1">82.14%</td></tr>
+</tbody></table>
+<p id="lesson">The vote is independent of the answer. A reader that sees the vote learns to predict A more often after B. That cancels the vote and restores 80% in both combinations.</p>
+</div>
+<details><summary>Why can the reader learn to oppose the vote?</summary>
+<p>Write <i>V</i> as one for a vote for A and zero for B. Set <i>q</i> = 0.8 and let <i>ρ</i> be the reliability in probability units. The true probability is <i>q</i> + <i>ρ</i>(<i>V</i> − <i>q</i>). It averages to <i>q</i> because the vote’s own average is <i>q</i>. Solving for the reader with access to the vote gives</p>
+<p class="eq">p(V) = q + [(ρ − 0.15) / 0.85] (V − q).</p>
+<p>Below 15 points of reliability the reader offsets the vote. At 15 points it can ignore it. Above 15 points the reader reinforces it. The shared reader has no way to respond to the current vote, so it minimizes the average loss over both cases.</p>
+</details>
+<p class="note">These are exact solutions in small, invented worlds. The <a href="votes.html">earlier lesson</a> shows how memory changes predictions on text. A real reader shares many parameters across contexts. The calculation here shows one reason it might compensate, without measuring how much it did.</p>
+</section>
+<footer><a href="votes.html">Previous lab · Three votes</a> · <a href="index.html">Course index</a>
+<a class="inline" href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/compensation">Research notes, proofs and tests</a></footer>
+</main>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const text=(id,v)=>{el(id).textContent=String(v)};
+const attr=(id,key,v)=>el(id).setAttribute(key,String(v));
+const probability=(p,v)=>.85*p+.15*v;
+const slope=(x,y)=>(x-y)/(x*(1-x));
+const pct=x=>(100*x).toFixed(2)+'%';
+const close=(x,y)=>Math.abs(x-y)<1e-11;
+const choice=x=>close(x,.5)?'Tie':(x>.5?'A':'B');
+const clamp=x=>Math.min(1,Math.max(0,x));
+function root(f){
+ let l=0,h=1;
+ for(let i=0;i<52;i++){
+  const mid=(l+h)/2;
+  if(f(mid)>0)h=mid;else l=mid;
+ }
+ return (l+h)/2;
+}
+function best(q,v,t){
+ if(q===v||t===1)return q;
+ if(t===0){
+  const raw=(q-.15*v)/.85;
+  return close(raw,0)?0:close(raw,1)?1:clamp(raw);
+ }
+ return root(p=>t*slope(p,q)+(1-t)*.85*slope(probability(p,v),q));
+}
+function cost(q,x){
+ if(x<=0||x>=1)return 'Infinite extra loss';
+ const k=q*Math.log(q/x)+(1-q)*Math.log((1-q)/(1-x));
+ if(close(q,x))return 'Zero extra loss';
+ return (k<.00005?'Under 0.0001':k.toFixed(4))+' extra nats';
+}
+function show(name,x,q){
+ text(name+'-value',pct(x));
+ text(name+'-choice',choice(x)==='Tie'?'Tie':'Favors '+choice(x));
+ if(name!=='truth')text(name+'-cost',cost(q,x));
+ attr(name+'-bar','style','width:'+(100*x).toFixed(7)+'%');
+}
+function tie(q,v,combined){
+ const p=combined?(.5-.15*v)/.85:.5;
+ const a=slope(p,q),b=.85*slope(probability(p,v),q);
+ if(close(a,0)&&close(b,0))return null;
+ if(a*b>0&&!close(a,0)&&!close(b,0))return null;
+ return clamp(b/(b-a));
+}
+function explain(q,v,t,p,r){
+ let note;
+ if(q===v)note='Memory matches the true frequency. Both forecasts coincide at every restoration weight.';
+ else if(close(p,0)||close(p,1))note='The best reader is at the probability boundary. The reader alone gives one possible word no chance at all.';
+ else if(choice(p)!==choice(r))note='Removing memory changes the top choice. The combined forecast gives A '+pct(r)+' and the reader alone gives it '+pct(p)+'.';
+ else if(t===1)note='Scoring the reader alone brings it back to the true frequency. Adding memory now moves the combined forecast away from it.';
+ else if(t===0)note='The combined forecast matches the truth. The reader shifts '+(p<q?'down':'up')+' to compensate for memory.';
+ else note='The best reader is between the two endpoint solutions. Greater restoration pulls the reader toward the truth.';
+ const labels=[];
+ for(const [name,flag] of [['Reader',false],['Combined forecast',true]]){
+  const at=tie(q,v,flag);
+  if(at!==null)labels.push(name+' ties at '+pct(at)+' restoration.');
+ }
+ text('decision',note);
+ text('tipping',labels.length?labels.join(' '):(q===v&&q===.5?'Both forecasts stay tied.':'No 50% crossing as restoration changes.'));
+}
+const X=t=>50+286*t;
+const coord=x=>x.toFixed(3);
+function chart(q,v,t,p,r){
+ const bare=Array.from({length:101},(_,k)=>best(q,v,k/100));
+ const mix=bare.map(b=>probability(b,v));
+ const limit=Math.min(...bare,...mix,q), upper=Math.max(...bare,...mix,q);
+ let jump=5;
+ let lo=5*Math.floor((100*limit-.3)/5),hi=5*Math.ceil((100*upper+.3)/5);
+ if(hi-lo>20)jump=10;
+ lo=Math.max(0,Math.min(100-4*jump,5*Math.floor((lo+hi-4*jump)/10)));
+ if(upper*100>lo+4*jump+1e-10)lo+=5;
+ const Y=x=>204-182*(100*x-lo)/(4*jump);
+ for(let i=0;i<=4;i++)text('tick'+i,(lo+i*jump)+'%');
+ function draw(array){return array.map((vals,i)=>(i?'L':'M')+coord(X(i/100))+' '+coord(Y(vals))).join('')}
+ const x=coord(X(t));
+ attr('reader-path','d',draw(bare));attr('mix-path','d',draw(mix));
+ attr('truth-line','d','M50 '+coord(Y(q))+'H336');
+ attr('cursor','d','M'+x+' 22V204');
+ attr('reader','cx',x);attr('reader','cy',coord(Y(p)));
+ attr('mixed','d','M'+x+' '+coord(Y(r))+'m0 -5.5l5.5 5.5 -5.5 5.5 -5.5 -5.5Z');
+ text('chart-desc','The reader moves from '+pct(bare[0])+' to '+pct(q)+' as restoration increases. The combination moves from '+pct(mix[0])+' to '+pct(mix[100])+'. At '+pct(t)+' restoration they give A '+pct(p)+' and '+pct(r)+'.');
+}
+function update(){
+ const q=el('truth').value/100,v=el('bank').value/100,t=el('restore').value/100;
+ const p=best(q,v,t), r=probability(p,v);
+ for(const [name,id] of [['truth','qt'],['bank','vt'],['restore','tt']]){
+  const val=el(name).value+'%';
+  text(id,val);attr(name,'aria-valuetext',val);
+ }
+ show('truth',q,q);show('reader',p,q);show('mixed',r,q);
+ explain(q,v,t,p,r);chart(q,v,t,p,r);
+}
+function demo(q,v,t){
+ for(const [id,value] of [['truth',q],['bank',v],['restore',t]])el(id).value=String(value);
+ update();
+}
+function shared(rho){
+ const answer=[.8-.8*rho,.8+.2*rho];
+ const common=root(p=>.2*slope(probability(p,0),answer[0])+.8*slope(probability(p,1),answer[1]));
+ for(let i=0;i<2;i++){
+  const p=best(answer[i],i,0);
+  for(const [id,value] of [['y',answer[i]],['see',p],['saw',probability(p,i)],['ind',common],['hid',probability(common,i)]])text(id+i,pct(value));
+ }
+ for(const [id,value] of [['low',0],['same',.15],['high',.30]])attr(id,'aria-pressed',value===rho);
+ text('reliability','Reliability of '+Math.round(100*rho)+' points');
+ text('lesson',rho===0?'The vote is independent of the answer. A reader that sees the vote learns to predict A more often after B. That cancels the vote and restores 80% in both combinations.':rho===.15?'The vote adds just the right amount. Both readers can predict 80% on their own, and the mixture supplies the rest.':'The vote carries more information than its fixed share allows. The reader that sees it learns to reinforce it. The shared reader still has to compromise.');
+}
+for(const id of ['truth','bank','restore'])el(id).addEventListener('input',update);
+el('reset').addEventListener('click',()=>demo(55,100,0));
+el('half').addEventListener('click',()=>demo(el('truth').value,el('bank').value,50));
+el('match').addEventListener('click',()=>demo(el('truth').value,el('truth').value,el('restore').value));
+el('reverse').addEventListener('click',()=>demo(el('truth').value,100-el('bank').value,el('restore').value));
+el('floor').addEventListener('click',()=>demo(10,100,0));
+for(const [id,rho] of [['low',0],['same',.15],['high',.30]])el(id).addEventListener('click',()=>shared(rho));
+el('theme').addEventListener('change',()=>{
+ if(el('theme').value)document.documentElement.dataset.theme=el('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+update();shared(0);
+for(const id of ['controls','modes','themebox'])el(id).hidden=false;
+</script>
+</body>
+</html>

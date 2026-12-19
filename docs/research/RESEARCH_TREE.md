@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Does memory slow learning or change what gets learned?** Known word frequencies let us measure the destination of training. A second test changes which tokens teach the model while keeping the total learning weight constant. A third changes the lookup key with the memory disconnected. [Training dynamics, proofs and edited prefixes](learning-geometry/compensation/) · [Interactive example](https://www.raulv.dev/KAM/compensation.html)
+
 **What happens when memory supplies the right word?** A learned rule predicted when to trust three votes. A separate test showed that training with a fixed mixture reduced the standalone reader’s learning signal on correct suggestions. They accounted for 97% of the Web deficit and 95% on technical writing. No projected hinge advantage passed. [Evidence, derivation and controls](learning-geometry/votes/) · [Interactive example](https://www.raulv.dev/KAM/votes.html)
 
 **How much of a rule can a simple reader use?** · [Interactive lesson](https://www.raulv.dev/KAM/decoding.html) · [Study and proofs](learning-geometry/decoding/)

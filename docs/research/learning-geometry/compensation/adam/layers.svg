@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="628" viewBox="0 0 1140 628" role="img"><title>Where are the parameter differences?</title><desc>Input embeddings and positions contribute less than one percent of the squared gradient difference at initialization. At step 216 they contribute nearly two thirds of the squared weight difference. These are differences in model parameters, not causal measurements.</desc>
+<rect x="0" y="0" width="1140" height="628" fill="white"/>
+<text x="28" y="35" font-size="15" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#006d64">KAM    /    LEARNING THE GEOMETRY OF RETRIEVAL</text>
+<text x="1112" y="35" font-size="15" font-family="Arial, sans-serif" font-weight="700" text-anchor="end" fill="#485f73">DOT ATTENTION    /    SIX PAIRED STARTS</text>
+<text x="28" y="86" font-size="39" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Where do the two training paths differ?</text>
+<text x="30" y="122" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#485f73">Compare ordinary training and training with memory. Each bar divides their squared difference by model region.</text>
+<rect x="35" y="162" width="16" height="16" fill="#006d64"/>
+<text x="63" y="177" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#006d64">Input and position</text>
+<rect x="322" y="162" width="16" height="16" fill="#41679a"/>
+<text x="350" y="177" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#41679a">Block 1</text>
+<rect x="510" y="162" width="16" height="16" fill="#624992"/>
+<text x="538" y="177" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#624992">Block 2</text>
+<rect x="732" y="162" width="16" height="16" fill="#a33e18"/>
+<text x="760" y="177" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#a33e18">Final norm and classifier</text>
+<text x="31" y="245" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Gradients</text>
+<rect x="215" y="214" width="6.368435164743132" height="48" fill="#006d64"/>
+<text x="207" y="244" font-size="16" font-family="Arial, sans-serif" font-weight="700" text-anchor="end" fill="#006d64">0.7%</text>
+<rect x="221.36843516474312" y="214" width="131.13369503902155" height="48" fill="#41679a"/>
+<text x="286.9352826842539" y="244" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">15.0%</text>
+<rect x="352.50213020376464" y="214" width="125.54413938303551" height="48" fill="#624992"/>
+<text x="415.2741998952824" y="244" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">14.3%</text>
+<rect x="478.0462695868001" y="214" width="611.9537304131998" height="48" fill="#a33e18"/>
+<text x="784.0231347934" y="244" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">69.9%</text>
+<text x="31" y="321" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Step 1</text>
+<rect x="215" y="290" width="207.65305540160458" height="48" fill="#006d64"/>
+<text x="318.8265277008023" y="320" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">23.7%</text>
+<rect x="422.65305540160455" y="290" width="226.84116138728422" height="48" fill="#41679a"/>
+<text x="536.0736360952467" y="320" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">25.9%</text>
+<rect x="649.4942167888887" y="290" width="227.0642858031104" height="48" fill="#624992"/>
+<text x="763.0263596904439" y="320" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">26.0%</text>
+<rect x="876.5585025919991" y="290" width="213.44149740800086" height="48" fill="#a33e18"/>
+<text x="983.2792512959995" y="320" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">24.4%</text>
+<text x="31" y="397" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Step 64</text>
+<rect x="215" y="366" width="350.29652093271216" height="48" fill="#006d64"/>
+<text x="390.1482604663561" y="396" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">40.0%</text>
+<rect x="565.2965209327122" y="366" width="67.39704821688024" height="48" fill="#41679a"/>
+<text x="598.9950450411523" y="396" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">7.7%</text>
+<rect x="632.6935691495923" y="366" width="68.3553069785202" height="48" fill="#624992"/>
+<text x="666.8712226388525" y="396" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">7.8%</text>
+<rect x="701.0488761281125" y="366" width="388.95112387188743" height="48" fill="#a33e18"/>
+<text x="895.5244380640562" y="396" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">44.5%</text>
+<text x="31" y="473" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Step 216</text>
+<rect x="215" y="442" width="548.7087508688124" height="48" fill="#006d64"/>
+<text x="489.3543754344062" y="472" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">62.7%</text>
+<rect x="763.7087508688124" y="442" width="42.1541543964275" height="48" fill="#41679a"/>
+<text x="784.7858280670262" y="471" font-size="13" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">4.8%</text>
+<rect x="805.86290526524" y="442" width="54.96475743676035" height="48" fill="#624992"/>
+<text x="833.3452839836202" y="471" font-size="13" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">6.3%</text>
+<rect x="860.8276627020003" y="442" width="229.17233729799958" height="48" fill="#a33e18"/>
+<text x="975.4138313510001" y="472" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">26.2%</text>
+<rect x="30" y="518" width="1065" height="1" fill="#cddbe5"/>
+<text x="30" y="554" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#142f47">The first bar compares gradients at the shared start. The remaining bars compare saved parameter vectors.</text>
+<text x="30" y="586" font-size="17" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#485f73">Each bar shows average shares at that stage. Reparameterization can change the shares. Establishing a causal</text>
+<text x="30" y="611" font-size="17" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#485f73">effect on predictions requires an intervention.</text>
+</svg>

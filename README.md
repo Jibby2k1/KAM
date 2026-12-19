@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**When can a good forecast hide a wrong first choice?** A reader and its memory can give the exact 55% probability together while the reader alone learns 47%. [Change the balance yourself](https://www.raulv.dev/KAM/compensation.html) or [follow the math from the learning target to a neural network](docs/research/learning-geometry/compensation/).
+
 **Can a correct suggestion make learning harder?** Three memory votes improved Web perplexity from 229.60 to 215.02 for an ordinary dot reader. When we also trained with those votes and then removed them, perplexity rose to 239.61. [Try the probability triangle](https://www.raulv.dev/KAM/votes.html) or [see the paired training results and proofs](docs/research/learning-geometry/votes/).
 
 **Can a model learn without gaining information about the answer?** [Change the hidden coordinates](https://www.raulv.dev/KAM/decoding.html). In a small two-clue task, the reader kept all the clues from initialization. The share of the rule available to a linear combination of its features rose from 29% to 93%. [Study, controls and proofs](docs/research/learning-geometry/decoding/).
