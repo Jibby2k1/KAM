@@ -5,6 +5,39 @@ Updated December 18, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a training-frequency prior help pretraining?
+
+[Experiment and figure](learning-geometry/axis/frequency.md) · [Every site and checkpoint](learning-geometry/axis/prior-scores.csv) · [Paired effects](learning-geometry/axis/prior-contrasts.csv) · [Key-bias theorem](learning-geometry/axis/keys/)
+
+Giving both readers the log frequencies of training tokens in their existing output bias helped after 64 and 216 updates. Shuffling the same values across tokens made both readers worse at the final budget. The nonlinear head showed no practically meaningful advantage. Results below use 36 fits, six paired starts, 3,526,144 training bytes and the same previously examined 201,024 evaluation bytes as the readout study. The prior gets an extra count pass over the full training set. Accuracy is token top-1.
+
+| Model and update 216 panel | Usual BPB → prior | Usual token PPL → prior | Usual accuracy → prior | BPB saved [adjusted interval] |
+|---|---:|---:|---:|---:|
+| Dot, Web | 2.72833 → 2.63570 | 276.61 → 228.54 | 8.14% → 9.55% | .09263 [.08571, .09758] |
+| Hinge, Web | 2.72831 → 2.63568 | 276.60 → 228.53 | 8.15% → 9.55% | .09263 [.08571, .09757] |
+| Dot, four sites | 2.78842 → 2.68556 | 295.28 → 239.41 | 8.17% → 9.62% | .10286 [.09914, .10651] |
+| Hinge, four sites | 2.78836 → 2.68553 | 295.25 → 239.40 | 8.18% → 9.61% | .10283 [.09911, .10648] |
+
+A strict parameter replay check failed. The functional checks fixed before treatment passed, including unchanged decisions with the original controls. Three top predictions changed and remained incorrect. The four-site average weights each technical site equally. The 24 paired comparisons use host or publication-day resampling.
+
+### Which part of the hidden state changes predictions?
+
+[Interactive chapter](https://www.raulv.dev/KAM/axis.html) · [Mechanism, plot and Lean proofs](learning-geometry/axis/) · [All edits and scores](learning-geometry/axis/component-scores.csv) · [When agreement misleads](learning-geometry/axis/neighbors.md)
+
+A two-block reader first learned a strong common direction and later spread out. By update 216, replacing its coefficient with a constant hurt every panel. A lookup indexed by the last visible token recovered almost the entire point difference. Other coordinates still used the prefix. These are six-start diagnostics on previously examined sources. The projected hinge behaved almost identically to dot.
+
+| Panel | Windows × 64 bytes | Tokens | Dot BPB | Dot token PPL | Top-1 | Hinge BPB | Hinge token PPL | Top-1 | Dot cost of constant | Dot cost of lookup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Web | 1,536 | 33,064 | 2.72833 | 276.61 | 8.14% | 2.72831 | 276.60 | 8.15% | +0.053361 | +0.000064 |
+| Godot | 500 | 10,812 | 2.79288 | 307.83 | 8.15% | 2.79283 | 307.81 | 8.16% | +0.042125 | -0.000355 |
+| OpenTelemetry | 416 | 9,301 | 2.84852 | 284.81 | 8.08% | 2.84846 | 284.77 | 8.09% | +0.041507 | -0.000265 |
+| Electron | 283 | 6,230 | 2.85656 | 316.19 | 7.99% | 2.85650 | 316.15 | 8.00% | +0.039739 | +0.000251 |
+| CCOS | 406 | 8,520 | 2.65571 | 274.24 | 8.44% | 2.65565 | 274.21 | 8.45% | +0.058528 | -0.000096 |
+
+All canonical token positions, one anchor byte. BPB is bits per target byte, PPL is geometric mean token perplexity. The last two columns give changes in BPB against the intact dot model at 216. A positive cost means worse. The lookup cost was +.000064 [−.000561, .000721] on Web and −.000116 [−.000763, .000491] on the four-site mean. The intervals account for all 30 component comparisons. No equivalence margin was tested.
+
+A separate test covered 4,078 of 25,128 next-byte probes with matches on at least three fitting hosts. Hidden-state weighting raised single-vote agreement by .59 and .68 percentage points on Web and the technical mean. It **worsened** the corresponding squared probability errors by .00539 and .00542. No clear additional text prediction gain over visible cues. Both basic and entropy-based forecast blends beat a constant with the same mean neural share on all five panels. [Control scores and uncertainty](learning-geometry/axis/blend/contrasts.csv)
+
 ### Can a weaker model make a stronger forecast better?
 
 [Interactive lesson](../demo/trust.html) · [Figure, protocol and Lean proofs](learning-geometry/trust/README.md) · [All 20 comparisons](learning-geometry/trust/contrasts.csv)
