@@ -5,6 +5,27 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does training with a memory improve the reader?
+
+[Interactive example](https://www.raulv.dev/KAM/votes.html) · [Study, proofs and code](learning-geometry/votes/) · [All metrics](learning-geometry/votes/training/means.csv) · [Paired intervals](learning-geometry/votes/training/decisions.csv)
+
+Token perplexity at update 216, lower is better. Six paired starts, 1,161,289 training targets each. Web uses 128 evaluation hosts and 10,920 tokens. Technical uses 34,863 tokens across four sites with equal site weight in log loss. Both panels were previously opened. These rows are distinct from the earlier 384-host Web evaluation. Fixed memory mixes 15% of three votes from different hosts when the last two tokens have support.
+
+| Reader | Training | Prediction | Web | Technical |
+|---|---|---|---:|---:|
+| Dot | Ordinary | Alone | 229.60 | 239.41 |
+| Dot | Ordinary | Fixed memory | 215.02 | 229.33 |
+| Dot | Fixed memory | Alone | 239.61 | 248.29 |
+| Dot | Fixed memory | Fixed memory | 216.26 | 230.53 |
+| Projected hinge | Ordinary | Alone | 229.59 | 239.40 |
+| Projected hinge | Ordinary | Fixed memory | 215.02 | 229.32 |
+| Projected hinge | Fixed memory | Alone | 239.60 | 248.28 |
+| Projected hinge | Fixed memory | Fixed memory | 216.26 | 230.51 |
+| Dot | Ordinary | Learned logit adjustment | 212.49 | 226.83 |
+| Dot | Ordinary | Learned probability mixture | 211.09 | 226.16 |
+
+Training with the fixed bank hurt both standalone readers. Restoring the bank left an unresolved difference on Web and a smaller significant cost on technical text. No architecture gain passed. The final two rows fit prediction rules on 192 separate Web hosts and calibrate on 64. Both improved over their constant controls. The learned mixture did not reliably beat the strongest separate-curve adjustment. [Controls, calibration and limitations](learning-geometry/votes/METHODS.md)
+
 ### What changes when every clue survives training?
 
 [Explore the scores](https://www.raulv.dev/KAM/decoding.html) · [Study and proofs](learning-geometry/decoding/) · [All means](learning-geometry/decoding/reader/means.csv) · [Paired comparisons](learning-geometry/decoding/reader/contrasts.csv)

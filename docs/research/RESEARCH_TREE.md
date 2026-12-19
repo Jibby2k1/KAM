@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**What happens when memory supplies the right word?** A learned rule predicted when to trust three votes. A separate test showed that training with a fixed mixture reduced the standalone reader’s learning signal on correct suggestions. They accounted for 97% of the Web deficit and 95% on technical writing. No projected hinge advantage passed. [Evidence, derivation and controls](learning-geometry/votes/) · [Interactive example](https://www.raulv.dev/KAM/votes.html)
+
 **How much of a rule can a simple reader use?** · [Interactive lesson](https://www.raulv.dev/KAM/decoding.html) · [Study and proofs](learning-geometry/decoding/)
 
 Freeze the bilinear reader at five stages. Every stage preserves the input. The useful interaction becomes easier to read as training proceeds. A reversible change of units moves a kernel score without changing a single forecast. Whitening removes that ambiguity in this experiment. A broad Gaussian connects the matrix score to a projection of the rule.

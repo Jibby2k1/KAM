@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trace three retrieval votes through a tiny reader. See how a forecast changes and why a correct hint can reduce the training gradient.">
+<title>How much should a reader trust three votes? · Kernel Adaptive Memory</title>
+<style>
+
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+
+.box{font-variant-numeric:tabular-nums}.box .controls{grid-template-columns:1fr 1fr 1fr;gap:1.3rem}
+.controls output{font-weight:650}.setting{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem}
+.controls select{min-height:2.56rem}.controls input{height:1.8rem}.switches{border-bottom:1px solid var(--line);padding:.4rem 0 .85rem;font-size:.94rem;gap:.55rem}
+input:disabled{opacity:.52}.switches input{width:1.1rem;height:1.1rem;vertical-align:middle;margin-left:0}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:center;margin:1rem 0}
+.lab figure{margin:0}.lab figcaption,.small{line-height:1.48}.lab svg{max-width:24rem;margin:0 auto .45rem}
+.lab svg text{font-size:16px}.lab .caption{font-size:14px;fill:var(--muted)}.lab .hull{fill:var(--page);stroke:var(--silver);stroke-width:1.4}
+.lab .guide{stroke:var(--line);stroke-width:1}.lab .ray{stroke-linecap:round;stroke-linejoin:round;stroke-width:3.5;fill:none}
+.labelrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.15rem;font-size:.92rem;font-weight:650;margin:0 0 .35rem}
+.lab th,.lab td{padding:.48rem .3rem;white-space:normal}.lab thead th{background:transparent}.lab table{margin:.25rem 0 .85rem}
+.lab section{margin:0}.lab p{margin:.4rem 0;line-height:1.55}.lab h3{margin:.3rem 0 .65rem;font-size:1.08rem}
+.panel{padding:.75rem .9rem;background:var(--page);border:1px solid var(--line);border-radius:.38rem}.panel b{font-variant-numeric:tabular-nums}
+.foot{font-size:.93rem}.eq{font-family:Georgia,serif;font-size:1.13rem;line-height:1.58;overflow-wrap:break-word}
+.stat{gap:.6rem;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}.stat b{font-size:1.27rem}.stat span{font-size:.93rem}
+.bar{width:100%;height:1.1rem;border-radius:.28rem;overflow:hidden;background:var(--line);margin:.5rem 0 .65rem}.bar div{height:100%;background:var(--teal)}
+.callout{margin:1rem 0 0}.barlabel{display:flex;gap:.65rem;justify-content:space-between;flex-wrap:wrap}.tablewide{margin:.9rem 0 1rem}
+.tablewide th,.tablewide td{white-space:normal;padding:.48rem .4rem}.tablewide td{white-space:nowrap}
+.tablewide th[scope=colgroup]{text-align:center}.tablewide tbody tr>*:nth-child(2),.tablewide tbody tr>*:nth-child(4),.tablewide tr:first-child th[scope=colgroup],.tablewide thead tr:last-child th:nth-child(odd){border-left:1px solid var(--line)}
+.tablewide tr[data-score=linear],.tablewide tr[data-score=M1]{background:var(--note)}
+aside nav{margin:.9rem 0}.inline{display:block;margin:.45rem 0 0}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.box .controls,.lab{grid-template-columns:minmax(0,1fr);gap:.55rem}.box .controls label{font-size:.95rem}.lab{gap:1rem}.lab table{font-size:.96rem}.lab .panel{max-width:none}.lab th,.lab td{padding:.43rem .3rem}.stat b{font-size:1.05rem;float:none}.stat{gap:.38rem;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding-inline:.85rem}.box{padding:.75rem}.lab table{font-size:.87rem}.tablewide{font-size:.775rem;line-height:1.37}.tablewide th,.tablewide td{padding:.5rem .17rem}.lab th,.lab td{padding:.42rem .14rem}.eq{font-size:1.02rem}.tablewide th:first-child{overflow-wrap:anywhere}}
+@media print{.bar,.box{print-color-adjust:exact}.lab{grid-template-columns:1fr 1fr}.lab figure{break-inside:avoid}}
+.intervals{padding:.9rem 0 .4rem;border-top:1px solid var(--line)}
+.intervals figcaption{line-height:1.45;margin:0 0 .65rem;color:var(--ink)}
+.interval{display:grid;grid-template-columns:10rem 1fr 11rem;gap:.6rem;align-items:center;font-size:.91rem;margin:.45rem 0}
+.track{position:relative;display:block;background:var(--panel);height:1.22rem;border-block:1px solid var(--line)}
+.track:after{content:"";position:absolute;left:12.5%;top:-.24rem;bottom:-.24rem;border-left:1px dashed var(--ink)}
+.track i{position:absolute;display:block;top:calc(50% - 1.5px);height:3px;background:currentColor}
+.track b{position:absolute;display:block;top:50%;width:.65rem;height:.65rem;transform:translate(-50%,-50%);border-radius:50%;background:currentColor}
+.track.orange b{border-radius:0}.amount{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.interval{grid-template-columns:1fr auto;gap:.35rem;margin:.75rem 0;font-size:.85rem}
+.track{grid-column:1/-1;grid-row:2;height:.93rem}}
+@media print{.track{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#two">1. Combine two forecasts</a>
+<a href="#lab">2. Move the probability</a>
+<a href="#learning">3. Trace a gradient</a>
+<a href="#text">4. Check the text results</a>
+</nav>
+<a href="decoding.html">Previous lab · Decoding</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive experiment</p>
+<h1>How much should a reader trust three votes?</h1>
+<p class="lead">A reader gives “fox” half a percent. Two of three earlier examples predict it. How much should that change the odds? If the right word is fox, how much of the learning signal still reaches the reader?</p>
+<p><a href="#lab">Try the three-word example</a> or <a href="#text">see the measured results</a>. The example uses invented probabilities. The measurements come from six small readers on real text.</p>
+</header>
+<section id="two">
+<h2>1. Combine two forecasts</h2>
+<p>Imagine a tiny vocabulary of three words. After “I saw a,” the reader gives <strong>fox</strong> 0.5%, <strong>dog</strong> 29.5% and <strong>cat</strong> 70%. We look up “saw a” in three different documents. Two continue with fox and one with dog.</p>
+<p>Call the reader’s probabilities <i>p</i> and the vote shares <i>v</i>. In the order fox, dog, cat, the vote shares are (⅔, ⅓, 0). There are two simple ways to listen to them.</p>
+<p><strong class="orange">Tilt the scores.</strong> Add a fixed strength <i>a</i> times each vote share to the reader’s scores before converting them into probabilities. This multiplies the original probabilities by factors, then divides by the new total.</p>
+<p class="eq">Tᵢ = pᵢ exp(a vᵢ) / ∑ⱼ pⱼ exp(a vⱼ)</p>
+<p><strong class="teal">Mix the probabilities.</strong> Give a fraction <i>b</i> of the forecast to the three examples. This assigns fox some probability even when the reader gives it almost none.</p>
+<p class="eq">Mᵢ = (1 − b) pᵢ + b vᵢ</p>
+<p>For example, at a 15% mixture, fox receives 85% × 0.5% + 15% × ⅔ = <strong>10.425%</strong>. A fixed tilt still has to multiply the tiny starting probability.</p>
+</section>
+<section id="lab">
+<h2>2. Move the probability</h2>
+<p>Each corner of the triangle gives one word 100%. The mixture moves straight toward the votes, marked by a plus sign. The tilt follows a curve because the words gain probability at different rates. Try matching the total probability of fox and dog. The two rules can agree on that total while disagreeing about which word to pick.</p>
+<div class="box">
+<div id="controls" hidden>
+<div class="controls">
+<div><div class="setting"><label for="alpha">Tilt strength</label><output id="av" for="alpha">3.00</output></div>
+<input type="range" id="alpha" min="0" max="6" step=".25" value="3"></div>
+<div><div class="setting"><label for="beta">Mixture share</label><output id="bv" for="beta">15.0%</output></div>
+<input type="range" id="beta" min="0" max="80" step=".1" value="15" aria-describedby="matchlabel"></div>
+<div><label for="answer">Observed word</label><select id="answer"><option value="0">fox · two votes</option><option value="1">dog · one vote</option><option value="2">cat · no votes</option></select></div>
+</div>
+<div class="switches"><label id="matchlabel"><input type="checkbox" id="match"> Match the total on fox and dog</label><button type="button" id="reset">Reset example</button></div>
+</div>
+<noscript><p>Worked example with strength 3, mixture 15% and fox as the answer. Enable JavaScript to change the values.</p></noscript>
+<div class="lab">
+<figure>
+<svg viewBox="0 0 356 282" role="img" aria-labelledby="tri-title tri-summary">
+<title id="tri-title">Two paths through a triangle of probabilities</title>
+<desc id="tri-summary">Tilt gives fox 2.4%, dog 52.1% and cat 45.5%. The mixture gives them 10.4%, 30.1% and 59.5%.</desc>
+<path class="hull" d="M30 235 L326 235 L178 29 Z"/>
+<path class="guide" d="M141 80.5H215 M104 132H252 M67 183.5H289"/>
+<path d="M135.08 90.8 L227.33 235" stroke="var(--teal)" stroke-dasharray="4 5" stroke-width="1.4" fill="none"/>
+<path id="tiltPath" class="ray" stroke="var(--orange)" d="M135.08 90.80L134.50 91.68L133.91 92.57L133.32 93.47L132.72 94.38L132.13 95.29L131.53 96.21L130.92 97.13L130.31 98.07L129.70 99.01L129.09 99.95L128.48 100.90L127.86 101.86L127.24 102.83L126.62 103.80L125.99 104.78L125.37 105.76L124.74 106.75L124.11 107.74L123.48 108.74L122.85 109.74L122.22 110.75L121.59 111.76L120.96 112.78L120.32 113.80L119.69 114.83L119.06 115.86L118.42 116.89L117.79 117.93L117.16 118.97L116.53 120.02L115.90 121.07L115.27 122.12L114.64 123.17L114.01 124.23L113.39 125.29L112.77 126.35L112.15 127.41L111.53 128.47L110.92 129.54L110.31 130.61L109.70 131.67L109.10 132.74L108.50 133.81L107.90 134.88L107.31 135.95L106.73 137.02L106.14 138.09L105.57 139.16L105.00 140.23L104.43 141.29"/>
+<path id="mixPath" class="ray" stroke="var(--teal)" d="M135.08 90.80L148.92 112.43"/>
+<path d="M221.3 235H233.3 M227.3 229V241" stroke="var(--ink)" stroke-width="2.25"/>
+<circle id="mixMark" cx="148.92" cy="112.43" r="7" fill="var(--teal)" stroke="var(--page)" stroke-width="1.8"/>
+<path id="tiltMark" d="M104.43 141.29m0 -7l7 7 -7 7 -7 -7Z" fill="var(--orange)" stroke="var(--page)" stroke-width="1.65"/>
+<rect x="131.08" y="86.8" width="8" height="8" fill="var(--ink)" stroke="var(--page)" stroke-width="1"/>
+<text x="178" y="19" text-anchor="middle">cat</text>
+<text x="30" y="258" text-anchor="middle">dog</text>
+<text x="326" y="258" text-anchor="middle">fox</text>
+<text x="227.3" y="258" text-anchor="middle" class="caption">three votes</text>
+<text x="178" y="278" text-anchor="middle" class="caption">all probability on dog or fox</text>
+</svg>
+<figcaption><div class="labelrow"><span>■ Reader</span><span class="orange">◆ Tilt</span><span class="teal">● Mixture</span></div>Moving down adds probability to the voted set. Moving right along a horizontal line shifts it from dog to fox.</figcaption>
+</figure>
+<div>
+<table aria-label="Probability of each word">
+<thead><tr><th scope="col">Word</th><th scope="col">Reader</th><th scope="col" class="orange">Tilt</th><th scope="col" class="teal">Mixture</th></tr></thead>
+<tbody>
+<tr><th scope="row">fox</th><td>0.5%</td><td id="t0">2.4%</td><td id="m0">10.4%</td></tr>
+<tr><th scope="row">dog</th><td>29.5%</td><td id="t1">52.1%</td><td id="m1">30.1%</td></tr>
+<tr><th scope="row">cat</th><td>70.0%</td><td id="t2">45.5%</td><td id="m2">59.5%</td></tr>
+</tbody></table>
+<div class="panel"><h3>Two separate bets</h3>
+<p><b>Membership.</b> The chance of fox or dog is <b id="ts" class="orange">54.5%</b> with the tilt and <b id="ms" class="teal">40.5%</b> with the mixture.</p>
+<p><b>Choice.</b> Given fox or dog, the chance of fox is <b id="tc" class="orange">4.4%</b> with the tilt and <b id="mc" class="teal">25.7%</b> with the mixture.</p></div>
+</div></div>
+<p class="small">The first three values show bits saved by the mixture over the tilt for the observed word. The last gives the <a href="#learning">fraction of the usual training gradient</a> left for this reader.</p>
+<div class="stat" aria-live="polite" aria-atomic="true">
+<div><span>Membership</span><b id="member">−0.429</b></div>
+<div><span>Choice</span><b id="choice">+2.547</b></div>
+<div><span>Total for <span id="word">fox</span></span><b id="total">+2.118</b></div>
+<div><span>Gradient kept</span><b id="quick">4.1%</b></div>
+</div>
+<p class="callout" id="interpret">The mixture gives fox more probability. The two bets pull in opposite directions.</p>
+</div>
+<details><summary>Why the two gains add</summary>
+<p>For fox, multiply the chance of landing in the voted set by the chance of picking fox within it. Divide those two factors for the mixture by the corresponding factors for the tilt. Taking the base-two logarithm turns the product of the ratios into a sum.</p>
+<p class="eq">log₂(M<sub>fox</sub> / T<sub>fox</sub>) = log₂(M<sub>set</sub> / T<sub>set</sub>) + log₂[(M<sub>fox</sub> / M<sub>set</sub>) / (T<sub>fox</sub> / T<sub>set</sub>)]</p>
+<p>For cat, only the probability outside the set matters. The choice term is zero. The displayed numbers round separately.</p>
+</details>
+</section>
+<section id="learning">
+<h2>3. Trace a gradient</h2>
+<p>Suppose we train the reader through the mixture while treating the votes and mixture share as constants. The ordinary training signal tells the reader to assign more probability to the observed word. What fraction of that signal reaches it?</p>
+<div class="box">
+<div class="barlabel"><b id="gradWord">Reader gradient for fox</b><b id="grad" class="teal">4.1% retained</b></div>
+<div class="bar" aria-hidden="true"><div id="kept" style="width:4.07674%"></div></div>
+<p id="why">The reader contributes 0.425 percentage points and the votes contribute 10.000 to the forecast for fox.</p>
+</div>
+<p>In the initial example fox gets 0.425 percentage points from the reader and 10 from the votes. The reader supplies only 0.425 / 10.425 ≈ <strong>4.1%</strong> of the forecast for fox, so it gets about 4.1% of its usual gradient. <a href="#lab">Change the observed word to cat</a> to see why a miss keeps the entire gradient.</p>
+<details><summary>Derive the fraction by the chain rule</summary>
+<p>Let <i>y</i> be the observed word. For fixed mixture share <i>b</i>, only <i>p</i> depends on the reader’s weights. Differentiating the negative log probability gives</p>
+<p class="eq">∇[−ln M<sub>y</sub>] = −(1 − b) ∇p<sub>y</sub> / M<sub>y</sub><br>= [(1 − b) p<sub>y</sub> / M<sub>y</sub>] ∇[−ln p<sub>y</sub>].</p>
+<p>If no vote names the answer, M<sub>y</sub> = (1 − b) p<sub>y</sub> and the factor equals one. A gate that also changes with the reader’s weights introduces an extra derivative. The bar holds the gate fixed. It describes a single example before any optimizer step.</p>
+</details>
+<p class="note">A better prediction today can give the reader less reason to change on that example. The calculation leaves open what the reader will learn over many training steps.</p>
+</section>
+<section id="text">
+<h2>4. Check the text results</h2>
+<p>We froze six tiny dot-attention readers with 261,246 parameters each. We looked up the last two visible tokens in a separate bank of 644 host families. Each eligible prefix received one vote from each of three distinct hosts. Every other prediction stayed unchanged.</p>
+<p>The fixed rules used one calibrated strength per reader. The linear tilt and the learned mixture used the same 13 clues, including agreement, how common the prefix was and the reader’s confidence. The mixture transformed its linear score into a probability. A stronger tilt control let each clue follow its own curve. The half-and-half rule averaged the linear tilt and learned mixture probabilities.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Evaluation table">
+<table class="tablewide">
+<caption>Lower perplexity and fewer bits per byte are better</caption>
+<thead>
+<tr><th scope="col" rowspan="2">Rule</th><th scope="colgroup" colspan="2">Web</th><th scope="colgroup" colspan="2">Technical</th></tr>
+<tr><th scope="col"><abbr title="Perplexity">PPL</abbr></th><th scope="col"><abbr title="Bits per byte">BPB</abbr></th><th scope="col"><abbr title="Perplexity">PPL</abbr></th><th scope="col"><abbr title="Bits per byte">BPB</abbr></th></tr>
+</thead>
+<tbody>
+<tr data-score="none"><th scope="row">Reader alone</th><td>229.60</td><td>2.61368</td><td>239.41</td><td>2.68556</td></tr>
+<tr data-score="constant"><th scope="row">Fixed tilt</th><td>216.81</td><td>2.58613</td><td>230.78</td><td>2.66762</td></tr>
+<tr data-score="linear"><th scope="row">Linear tilt</th><td>212.49</td><td>2.57646</td><td>226.83</td><td>2.65920</td></tr>
+<tr data-score="additive"><th scope="row">Tilt with separate curves</th><td>212.23</td><td>2.57586</td><td>226.50</td><td>2.65847</td></tr>
+<tr data-score="M0"><th scope="row">Fixed mixture</th><td>215.02</td><td>2.58216</td><td>229.40</td><td>2.66465</td></tr>
+<tr data-score="M1"><th scope="row">Learned mixture</th><td>211.09</td><td>2.57327</td><td>226.16</td><td>2.65774</td></tr>
+<tr data-score="HALF"><th scope="row">Half tilt, half mixture</th><td>210.81</td><td>2.57264</td><td>225.77</td><td>2.65690</td></tr>
+<tr data-score="M1short"><th scope="row">Learned, shorter lookup</th><td>232.75</td><td>2.62024</td><td>244.53</td><td>2.69593</td></tr>
+</tbody></table>
+</div>
+<p class="small">PPL is the exponential of average token log loss. BPB divides total loss in bits by all target bytes. Each result averages loss across six starts. Technical gives each site equal weight before exponentiating. “Shorter lookup” keeps the same mixture shares and positions but substitutes votes from a one-token lookup.</p>
+<p><strong>Matching the right evidence mattered.</strong> With the shorter lookup, the learned mixture was worse than reading alone on both panels. Using two tokens, the learned mixture saved 3.19 bits per 1,000 Web bytes and 1.45 per 1,000 technical bytes over the linear tilt.</p>
+<p><strong>Its advantage depended on the control.</strong> Against the tilt with separate curves, the savings fell to 2.59 and 0.73 bits per 1,000 bytes. Both adjusted intervals included zero. The half-and-half average had the lowest point estimates, but its gain over the learned mixture fell below the required one bit per 1,000 bytes in both panels.</p>
+<details><summary>Where did the gain come from?</summary>
+<p>Changing a fixed mixture to a learned one saved 8.89 bits per 1,000 Web bytes. Membership contributed 8.55 and choice contributed 0.34. On technical text the split was 6.72 and 0.19. In both cases most of the gain came from knowing how much probability to give the whole set.</p>
+<p>To test whether the new ratios inside the set helped, we kept the learned mixture’s total on that set and restored the reader’s original proportions. The intervals for the advantage of the learned ratios included zero on both panels.</p>
+</details>
+<details><summary>What did we count, and how certain are we?</summary>
+<p>The base readers trained on 3,243 other host families. We fit the rules on 192 Web hosts and calibrated them on 64 more. The 128 remaining Web hosts supplied 32,768 bytes and 10,920 targets, including 2,823 with votes. Technical text supplied 102,720 bytes and 34,863 targets, including 8,386 with votes, from 428 publication days across Godot, OpenTelemetry, Electron and Creative Commons Open Source.</p>
+<p>We used 50,000 paired resamples of hosts or publication days within site, correcting the 95% intervals for 24 comparisons. The estimates condition on these readers, bank and sites.</p>
+<figure class="intervals">
+<figcaption><strong>Bits saved per 1,000 bytes by the learned mixture.</strong> Compare it with each tilt rule. The dashed line marks zero on a common scale from −1 to 7. Each marker gives the average and the line shows its adjusted interval.</figcaption>
+<div class="interval"><span>Web vs linear</span><span class="track teal" aria-hidden="true"><i style="left:16.5840%;width:76.8250%"></i><b style="left:52.3733%"></b></span><span class="amount">3.19 [0.33 to 6.47]</span></div>
+<div class="interval"><span>Technical vs linear</span><span class="track orange" aria-hidden="true"><i style="left:13.6054%;width:34.5228%"></i><b style="left:30.6514%"></b></span><span class="amount">1.45 [0.09 to 2.85]</span></div>
+<div class="interval"><span>Web vs curves</span><span class="track teal" aria-hidden="true"><i style="left:8.8208%;width:77.4308%"></i><b style="left:44.8995%"></b></span><span class="amount">2.59 [−0.29 to 5.90]</span></div>
+<div class="interval"><span>Technical vs curves</span><span class="track orange" aria-hidden="true"><i style="left:4.0783%;width:35.5856%"></i><b style="left:21.6202%"></b></span><span class="amount">0.73 [−0.67 to 2.17]</span></div>
+</figure>
+</details>
+<p class="note">All six readers kept their original weights for these measurements. The evaluation panels had been studied before. This tells us how a retrieval rule changed predictions on these texts. Better pretraining and transfer to new sources remain separate questions.</p>
+</section>
+<footer><a href="decoding.html">Previous lab · Decoding</a> · <a href="index.html">Course index</a>
+<a class="inline" href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/votes">Research notes and measured results</a></footer>
+</main>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const text=(id,v)=>{el(id).textContent=String(v)};
+const attr=(id,key,v)=>el(id).setAttribute(key,String(v));
+const P=[.005,.295,.7], V=[2/3,1/3,0], words=['fox','dog','cat'];
+const pct=x=>(100*x).toFixed(1)+'%';
+const bits=x=>Math.abs(x)<.0005?'0.000':(x>0?'+':'−')+Math.abs(x).toFixed(3);
+function tilted(a){
+ const raw=P.map((p,i)=>p*Math.exp(a*V[i]));
+ const z=raw.reduce((x,y)=>x+y,0);
+ return raw.map(p=>p/z);
+}
+function point(q){return [(326*q[0]+30*q[1]+178*q[2]).toFixed(2),(235-206*q[2]).toFixed(2)]}
+let manual=15;
+function update(){
+ const a=+el('alpha').value, y=+el('answer').value;
+ const t=tilted(a), ts=t[0]+t[1];
+ const match=el('match').checked;
+ const b=match?Math.max(0,(ts-.30)/.70):manual/100;
+ el('beta').disabled=match;
+ el('beta').value=(100*b).toFixed(1);
+ const m=P.map((p,i)=>(1-b)*p+b*V[i]);
+ const ms=m[0]+m[1];
+ text('av',a.toFixed(2));text('bv',pct(b));
+ for(let k=0;k<3;k++){text('t'+k,pct(t[k]));text('m'+k,pct(m[k]))}
+ text('ts',pct(ts));text('ms',pct(ms));text('tc',pct(t[0]/ts));text('mc',pct(m[0]/ms));
+ const path=Array.from({length:51},(_,i)=>point(tilted(a*i/50)).join(' '));
+ attr('tiltPath','d','M'+path.join('L'));
+ attr('mixPath','d','M'+point(P).join(' ')+'L'+point(m).join(' '));
+ const [x,h]=point(t),[cx,cy]=point(m);
+ attr('mixMark','cx',cx);attr('mixMark','cy',cy);
+ attr('tiltMark','d','M'+x+' '+h+'m0 -7l7 7 -7 7 -7 -7Z');
+ text('tri-summary','Tilt gives fox '+pct(t[0])+', dog '+pct(t[1])+' and cat '+pct(t[2])+'. The mixture gives them '+pct(m[0])+', '+pct(m[1])+' and '+pct(m[2])+'.');
+ const total=Math.log2(m[y]/t[y]), member=y===2?total:Math.log2(ms/ts), choice=total-member;
+ text('member',bits(member));text('choice',bits(choice));text('total',bits(total));text('word',words[y]);
+ const same=Math.abs(total)<.0005;
+ const sentence=same?'The two rules give this word nearly the same probability.':(total>0?'The mixture':'The tilt')+' gives '+words[y]+' more probability.';
+ const why=y===2?'Only the probability outside the voted set matters here.':
+    Math.abs(member)<.0005?'The totals on the voted set agree to this precision. Compare the split within it.':
+    member*choice<0?'The two bets pull in opposite directions.':'The two bets favor the same rule.';
+ text('interpret',sentence+' '+why);
+ const g=(1-b)*P[y]/m[y];
+ text('quick',pct(g));text('gradWord','Reader gradient for '+words[y]);text('grad',pct(g)+' retained');
+ attr('kept','style','width:'+(100*g).toFixed(5)+'%');
+ const caption=y===2?'No example voted for cat. All of its forecast probability comes from the reader.':
+  b===0?'The mixture gives the votes zero weight, so the reader receives its usual gradient.':
+  'The reader contributes '+((1-b)*P[y]*100).toFixed(3)+' percentage points and the votes contribute '+(b*V[y]*100).toFixed(3)+' to the forecast for '+words[y]+'.';
+ text('why',caption);
+}
+el('alpha').addEventListener('input',update);
+el('beta').addEventListener('input',()=>{manual=+el('beta').value;update()});
+for(const id of ['match','answer'])el(id).addEventListener('change',update);
+el('reset').addEventListener('click',()=>{
+ el('match').checked=false;el('alpha').value='3';manual=15;el('answer').value='0';update();
+});
+el('theme').addEventListener('change',()=>{
+ if(el('theme').value)document.documentElement.dataset.theme=el('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+update();
+for(const id of ['controls','themebox'])el(id).hidden=false;
+</script>
+</body>
+</html>
