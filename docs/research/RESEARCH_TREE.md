@@ -2,6 +2,10 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**How much of a rule can a simple reader use?** · [Interactive lesson](https://www.raulv.dev/KAM/decoding.html) · [Study and proofs](learning-geometry/decoding/)
+
+Freeze the bilinear reader at five stages. Every stage preserves the input. The useful interaction becomes easier to read as training proceeds. A reversible change of units moves a kernel score without changing a single forecast. Whitening removes that ambiguity in this experiment. A broad Gaussian connects the matrix score to a projection of the rule.
+
 **Which errors show us what the model has yet to learn?** · [Interactive example](https://www.raulv.dev/KAM/errors.html) · [Proof and tests](learning-geometry/errors/)
 
 The same error distribution can conceal opposite rules. Measuring errors against pairs of clues helps reveal them, but a shortcut can fool that measurement. Separating interactions from linear cues improved early learning on generated data. The [optimizer experiment](learning-geometry/errors/steps/) also found that identical predictions after one update can lead to very different learning curves.

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore five checkpoints of a trained reader. Change the feature coordinates and the kernel width while keeping the forecasts fixed.">
+<title>What does a reader learn if the information stays the same? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+.box{font-variant-numeric:tabular-nums}.box p{max-width:none}.minor{font-weight:620;color:var(--muted);font-size:.9rem;line-height:1.44}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.lab figure{margin:0}.lab figcaption{line-height:1.46}.lab h3{margin:0}
+.lab svg{max-width:24rem;margin:0 auto .3rem}.lab svg text{font-size:16px}
+.box .controls{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:.35rem 0 .9rem;margin-bottom:1.2rem}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.bar{height:.72rem;background:var(--line);border-radius:.18rem;position:relative;margin:.18rem 0 1rem}
+.bar span{height:100%;position:absolute;background:currentColor;border-radius:.15rem}
+.bar:after{content:"";position:absolute;top:-.16rem;bottom:-.16rem;left:50%;border-left:1px solid var(--ink)}
+.key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.key b{font-variant-numeric:tabular-nums}.bar .orange{right:50%}.bar .teal{left:50%}
+.rowdata th,.rowdata td{white-space:normal;padding:.42rem .35rem}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);gap:1.25rem}.box .controls{grid-template-columns:1fr;justify-items:stretch}.box .controls button{justify-self:start}.rowdata{font-size:.85rem}}
+@media(max-width:500px){.box{padding:.8rem}.stat b{float:none}.stat{grid-template-columns:1fr}.key{font-size:.89rem}}
+@media print{.bar,.box{print-color-adjust:exact}}
+
+.box .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;align-items:start}
+.controls .setting{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;align-items:baseline}
+.controls output{font-weight:650}.controls label{font-size:.94rem}.controls input{height:1.6rem}
+.box .buttons{display:flex;gap:.45rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.box .buttons button{font-size:.9rem;min-height:2.52rem}
+.lab{align-items:start}.lab figure{min-width:0}.lab figure h3{font-size:1.02rem;text-align:left;margin-bottom:.55rem}
+.lab svg{max-width:25rem}.lab .minor-label{fill:var(--muted);font-size:14px}.lab .strong{font-weight:650}
+.tick{stroke:var(--silver);stroke-width:1}.guide{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 4}
+.endpoint{fill:var(--page);stroke:var(--ink);stroke-width:2}.start{fill:var(--ink)}
+.arc{stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.blue{color:var(--link)}.arc.blue{stroke:var(--link)}.arc.orange{stroke:var(--orange)}
+.legend{display:inline-block;width:1.3em;vertical-align:.2em;border-top:3px solid currentColor;margin-right:.22em}
+.lab figcaption{font-size:.87rem}.rowdata{margin:1rem 0}.rowdata caption{font-size:1rem}
+#metrics{grid-template-columns:1fr 1fr;gap:.65rem}
+#metrics>div{display:grid;gap:.15rem}#metrics span{line-height:1.35;font-size:.91rem}
+#metrics b{font-size:1.42rem;float:none}#metrics .small{font-size:.84rem}
+.in-context{font-size:.96rem;line-height:1.55}.inline-nav{font-size:.93rem}.compact-formula{font-size:1.03rem}
+@media(max-width:840px){.box .controls{gap:.8rem}.lab figure{max-width:26rem;margin-inline:auto}}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr);gap:.65rem}.box .controls .scale{font-size:.8rem}.controls input[type=range]{margin:.15rem 0}.rowdata{font-size:.86rem}}
+@media(max-width:520px){#metrics{grid-template-columns:minmax(0,1fr)}#metrics>div{grid-template-columns:1fr auto;align-items:baseline}#metrics .small{grid-column:1/-1}#metrics b{font-size:1.1rem}.rowdata th,.rowdata td{padding:.44rem .22rem}.rowdata{font-size:.8rem}.box .buttons{gap:.38rem}.box .buttons button{font-size:.84rem}.box{padding:.73rem}.lab svg text{font-size:16px}}
+@media print{.buttons{display:none!important}.lab{grid-template-columns:1fr 1fr}.box{break-inside:avoid}.controls{display:none!important}}
+
+.lab svg .axis{font-size:14px;fill:var(--muted)}
+.lab svg .value{font-size:15px;font-weight:650}
+.legend.raw{border-top-style:dashed}.legend.key{width:.75rem;height:.75rem;display:inline-block;border:0;background:currentColor;vertical-align:-.05em}
+.slate{color:var(--muted)}.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+select#shape{font-size:.95rem;min-height:2.5rem;max-width:100%;margin-top:.55rem}.box .controls{grid-template-columns:1.12fr 1fr 1fr}
+.paired{background:var(--page);border:1px solid var(--line);border-radius:.45rem;padding:.85rem;margin:.7rem 0}
+.paired p{line-height:1.48;margin:.25rem 0}.paired .eq{font-family:Georgia,serif;font-size:1rem}
+.lab .pairtitle{font-size:1.08rem}.pairresult{font-weight:650}.rowdata th,.rowdata td{padding:.46rem .33rem}
+.grid-note{font-size:.88rem;color:var(--muted)}.number{font-variant-numeric:tabular-nums}
+#dots{margin-top:1.35rem}.lab .entropy{font-variant-numeric:tabular-nums}.dash{stroke-dasharray:6 4}
+.lab .tag{font-size:14px;font-weight:650;fill:var(--page)}
+.controls .setting{font-size:.93rem}.small{line-height:1.5}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr)}select#shape{margin-top:.3rem}.lab figure{width:100%}.box .rowdata{font-size:.85rem}}
+@media(max-width:440px){.box .rowdata{font-size:.78rem}.box .rowdata th,.box .rowdata td{padding:.42rem .13rem}.lab svg text.axis{font-size:15px}main{padding-inline:.85rem}.pairresult{font-size:.93rem}}
+.box .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:.65rem}
+.controls select{font-size:1rem;min-height:2.7rem}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.65rem 0 1rem}
+.readings>div{padding:.55rem .68rem;border-radius:.42rem;background:var(--page);border:1px solid var(--line)}
+.readings b{font-size:1.18rem;display:block}.readings span{font-size:.87rem}
+.lab .gain{font-size:.95rem}.lab .caption{margin:.25rem 0 .45rem;line-height:1.4}
+.lab .axis,.lab svg .axis{fill:var(--muted);font-size:14px}
+.lab svg .tick,.lab svg .guide{fill:none}
+.labels{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.88rem;margin:.25rem 0 .6rem}
+.labels strong:before{content:"";display:inline-block;width:1.2em;border-top:3px solid currentColor;vertical-align:.24em;margin-right:.28em}
+.labels .dots:before{border-top-style:dotted}.labels .dash:before{border-top-style:dashed}
+.lab .series{fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.lab .chosen{stroke-width:3.8}.panel-note{margin:1.1rem 0 0;line-height:1.55}
+.rowdata th,.rowdata td{white-space:normal}.rowdata .target{box-shadow:inset 0 0 0 2px var(--link);font-weight:700}
+.lab figure{margin-top:.45rem}.lab svg{margin-bottom:0}
+@media(max-width:860px){.readings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.box .controls{grid-template-columns:minmax(0,1fr);gap:.45rem}.lab{gap:1.4rem}.box .controls select{margin:.2rem 0}}
+@media(max-width:440px){.readings>div{padding:.47rem}.readings b{font-size:1.05rem}.readings span{font-size:.81rem}.box .rowdata td,.box .rowdata th{font-size:.78rem;padding:.5rem .15rem}.box .rowdata{line-height:1.4}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="#main">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#question">1. Follow a reader</a>
+<a href="#lab">2. Move the measuring stick</a>
+<a href="#coordinates">3. Keep predictions fixed</a>
+<a href="#derivation">4. Work out the scores</a>
+</nav>
+<a href="errors.html">Previous lab · What can an error histogram hide?</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive experiment</p>
+<h1>What does a reader learn if the information stays the same?</h1>
+<p class="lead">The clues were there from the start. Training changed how easily the reader could combine them. A second change, as simple as changing units, moves a measure of dependence while leaving every forecast intact.</p>
+<p><a href="#lab">Explore five checkpoints</a> or <a href="#derivation">work through the arithmetic</a>. This lesson uses saved results from a small trained model on generated data.</p>
+</header>
+<section id="question">
+<h2>1. Follow a reader</h2>
+<p>Imagine eight fair signs. Two of them, A and B, determine the odds of a yes. When they agree, the chance is 80%. When they differ, it is 20%. In our evaluation all 256 patterns are equally likely. The reader can use their product AB to predict the answer.</p>
+<p>The model mixes the eight signs into eight new coordinates. It also multiplies each coordinate by its neighbor, wrapping the last back to the first. This gives a reader 16 features. In this experiment the first eight alone preserve all the original clues at every checkpoint. The extra eight can make the product easier to read.</p>
+<p>To see what changes during training, compare three numbers. Each uses natural logarithms. A gain of zero means the forecast ties a reader that always says 50%.</p>
+<ul>
+<li><strong>Shannon information</strong> measures the best possible gain from the clues when you know the true rule.</li>
+<li><strong>Best logistic gain</strong> asks what a weighted sum of the 16 features and an intercept could achieve. We solve for the weights using the true probabilities of all 256 patterns.</li>
+<li><strong>Reader gain</strong> measures how well the actual fitted and calibrated model predicts. It can be negative.</li>
+</ul>
+</section>
+<section id="lab">
+<h2>2. Move the measuring stick</h2>
+<p>Now add a fourth number. A Gaussian kernel gives nearby examples more weight. Our <strong>matrix score</strong> asks how often examples close together in feature space share an answer. A wider kernel counts more distant examples as similar.</p>
+<div class="box">
+<div class="controls" id="controls" hidden>
+<div><label for="checkpoint">Training checkpoint</label>
+<select id="checkpoint"><option value="0">0 · Initial</option><option value="1">1 update</option><option value="16">16 updates</option><option value="32" selected>32 updates</option><option value="96">96 updates</option></select></div>
+<div><label for="width">Kernel width</label>
+<select id="width" aria-describedby="width-help"><option value="0.25">0.25 × RMS</option><option value="0.5" selected>0.5 × RMS</option><option value="1">1 × RMS</option><option value="2">2 × RMS</option></select></div>
+<div><label for="features">Feature coordinates</label>
+<select id="features"><option value="joint" selected>Original</option><option value="joint_scaled">Rescaled</option><option value="joint_white">Whitened</option></select></div>
+</div>
+<div class="buttons" id="presets" hidden>
+<button type="button" id="advance">Next checkpoint</button>
+<button type="button" id="rescale">Rescale the axes</button>
+<button type="button" id="white">Whiten the features</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<noscript><p>The static example shows update 32 with the original features and width 0.5 times RMS. Enable JavaScript to try the other settings.</p></noscript>
+<p id="width-help" class="small">RMS is the root mean square distance between two independently drawn examples. We recompute it for each feature set and checkpoint. All four readings use nats.</p>
+<div class="readings">
+<div><span>Shannon information</span><b id="shannon">0.192745</b></div>
+<div><span>Best logistic gain</span><b class="teal" id="ideal">0.176745</b></div>
+<div><span>Reader gain</span><b class="orange" id="net">0.144467</b></div>
+<div><span>Matrix score</span><b class="blue" id="measure">0.197403</b></div>
+</div>
+<div class="lab">
+<figure>
+<h3>How much can the reader use?</h3>
+<div class="labels"><strong class="dash">Shannon</strong><strong class="teal">Best logistic</strong><strong class="orange">Reader</strong></div>
+<svg viewBox="0 0 360 276" role="img" aria-labelledby="prediction-title prediction-desc">
+<title id="prediction-title">Log gain over a fair forecast across training</title>
+<desc id="prediction-desc">Update 32. Shannon information 0.192745, best logistic gain 0.176745, fitted reader gain 0.144467 nats.</desc>
+<text class="axis" x="51" y="17">Nats per answer</text>
+<path class="tick" d="M51 30V231H341M51 213H341"/>
+<path class="guide" d="M51 123H341"/>
+<g text-anchor="end"><text class="axis" x="45" y="38">0.20</text><text class="axis" x="45" y="128">0.10</text><text class="axis" x="45" y="218">0</text></g>
+<path class="tick" id="prediction-cursor" d="M265 30V231"/>
+<path class="series" stroke="var(--ink)" stroke-dasharray="6 5" id="shannon-path" d="M55 39.52972L125 39.52972L195 39.52972L265 39.52972L335 39.52972"/>
+<path class="series chosen" stroke="var(--teal)" id="ideal-path" d="M55 163.06688L125 164.10778L195 76.37898L265 53.92949L335 50.2785"/>
+<path class="series chosen" stroke="var(--orange)" id="net-path" d="M55 219.09934L125 220.88952L195 170.19863L265 82.97984L335 68.63847"/>
+<circle fill="var(--teal)" stroke="var(--page)" stroke-width="1.5" r="5.5" id="ideal-dot" cx="265" cy="53.92949"/>
+<circle fill="var(--orange)" stroke="var(--page)" stroke-width="1.5" r="5.5" id="net-dot" cx="265" cy="82.97984"/>
+<g text-anchor="middle"><text class="axis" x="55" y="249">0</text><text class="axis" x="125" y="249">1</text><text class="axis" x="195" y="249">16</text><text class="axis" x="265" y="249">32</text><text class="axis" x="335" y="249">96</text><text class="axis" x="195" y="271">Saved updates</text></g>
+</svg>
+<figcaption>These values stay fixed when you change the units or width. The vertical line marks the selected update. Checkpoints are spaced equally for display.</figcaption>
+</figure>
+<figure>
+<h3>What does the kernel see?</h3>
+<div class="labels"><strong class="blue">Original</strong><strong class="orange dash">Rescaled</strong><strong class="teal dots">Whitened</strong></div>
+<svg viewBox="0 0 360 276" role="img" aria-labelledby="kernel-title kernel-desc">
+<title id="kernel-title">Order-two matrix dependence across training for three feature representations</title>
+<desc id="kernel-desc">At update 32 and width 0.5 times RMS, Original 0.197403, Rescaled 0.124293, Whitened 0.126030 nats.</desc>
+<text class="axis" x="51" y="17">Matrix score in nats</text>
+<path class="tick" d="M51 30V231H341"/>
+<path class="guide" d="M51 132H341"/>
+<g text-anchor="end"><text class="axis" id="max-tick" x="45" y="38">0.220</text><text class="axis" id="mid-tick" x="45" y="137">0.110</text><text class="axis" x="45" y="236">0</text></g>
+<path class="tick" id="kernel-cursor" d="M265 30V231"/>
+<path class="series" stroke="var(--orange)" stroke-dasharray="7 5" id="joint_scaled-path" d="M55 210.83606L125 211.25533L195 149.61432L265 119.13665L335 117.23178"/>
+<path class="series" stroke="var(--teal)" stroke-dasharray="2 5" id="joint_white-path" d="M55 174.89595L125 175.31559L195 130.01755L265 117.57269L335 114.21095"/>
+<path class="series chosen" stroke="var(--link)" id="joint-path" d="M55 200.96245L125 201.24633L195 105.45355L265 53.33753L335 50.14657"/>
+<circle fill="var(--page)" stroke="var(--link)" stroke-width="3" r="6.5" id="kernel-dot" cx="265" cy="53.33753"/>
+<g text-anchor="middle"><text class="axis" x="55" y="249">0</text><text class="axis" x="125" y="249">1</text><text class="axis" x="195" y="249">16</text><text class="axis" x="265" y="249">32</text><text class="axis" x="335" y="249">96</text><text class="axis" x="195" y="271">Saved updates</text></g>
+</svg>
+<figcaption>The ring marks the chosen features. This vertical scale adapts to the kernel width. Compare numerical readings across charts, since their axes and meanings differ.</figcaption>
+</figure>
+</div>
+<p class="note panel-note" id="status" aria-live="polite">Update 32 at width 0.5 × RMS. Try rescaling the coordinates while keeping this checkpoint fixed. The calibrated reader gains 0.144467 nats per answer relative to a fair forecast.</p>
+<table class="rowdata">
+<caption id="caption">Matrix scores in nats at update 32</caption>
+<thead><tr><th scope="col">Width</th><th scope="col">Original</th><th scope="col">Rescaled</th><th scope="col">Whitened</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.25×</th><td id="cell00">0.303185</td><td id="cell01">0.247532</td><td id="cell02">0.305105</td></tr>
+<tr><th scope="row">0.5×</th><td class="target focus" id="cell10">0.197403</td><td id="cell11">0.124293</td><td id="cell12">0.126030</td></tr>
+<tr><th scope="row">1×</th><td id="cell20">0.060562</td><td id="cell21">0.024061</td><td id="cell22">0.023284</td></tr>
+<tr><th scope="row">2×</th><td id="cell30">0.015360</td><td id="cell31">0.002708</td><td id="cell32">0.005257</td></tr>
+</tbody>
+</table>
+<p class="small" id="restore">Whitening after rescaling gives 0.126030 nats at this width. Whitening the original coordinates gives 0.126030 nats.</p>
+</div>
+<p><strong>Try these two changes.</strong> At update 32 and width 0.5, switch between original and rescaled coordinates. Only the dependence reading changes. Then set the width to 0.25. The matrix score can now exceed the information in the clues. It answers a different question.</p>
+</section>
+<section id="coordinates">
+<h2>3. Keep predictions fixed</h2>
+<p>Imagine measuring one length in centimeters and another in meters. Coordinates can change a great deal while the underlying example stays the same. A reader can compensate for that change. A distance formula can respond quite differently.</p>
+<p>We multiply alternate coordinates by 10 and 0.1. If a coordinate z becomes 10z, dividing its linear weight w by 10 preserves its contribution. Every adjacent product contains one of each multiplier, including the last and first coordinates.</p>
+<p class="eq">(w / 10)(10z) = wz<br>(10z₁)(0.1z₂) = z₁z₂</p>
+<p>The adjusted weights produce the same forecasts. Every possible logistic fit also has an equivalent fit in the new coordinates. But a distance along one axis now counts much more than a distance along another. Dividing distances by a single RMS number cannot generally undo unequal changes across axes.</p>
+<p><strong>Whitening</strong> centers the features, removes linear correlations and puts directions on a common variance scale. On this full-rank population it gives the same pair distances whether we start from the original or rescaled features. The measurement uses whitened coordinates. An equivalent reader can compensate for the change of basis and the centering offset through weights and an intercept.</p>
+<details><summary>Why does whitening remove the rescaling here?</summary>
+<p>Place one example in each row of a centered matrix F. With n equally weighted examples and linearly independent columns, a whitened matrix has orthogonal columns of length √n. Its row dot products equal the entries of</p>
+<p class="eq">n F (Fᵀ F)⁻¹ Fᵀ.</p>
+<p>This is n times the projection onto the column space of F. Multiplying F on the right by any invertible matrix preserves that space. Row lengths and pairwise distances therefore agree. The result concerns the exact population whitening used here. Regularization and dropping dimensions can change it.</p>
+</details>
+</section>
+<section id="derivation">
+<h2>4. Work out the scores</h2>
+<p>Without a clue, an answer has probability ½. Knowing the product lets us give the more likely answer probability 0.8. Averaging its log gain over both outcomes gives the Shannon mutual information.</p>
+<p class="eq">0.8 log(0.8 / 0.5) + 0.2 log(0.2 / 0.5) = 0.192745 nats.</p>
+<p>Every saved feature map separates all 256 inputs, so it preserves that information in exact arithmetic. The best logistic and actual reader gains are each log(2) minus the corresponding mean log loss. At initialization the best logistic reader can already gain 0.055481 nats using the available features. The actual reader loses 0.006777 nats. At update 96 those gains reach 0.180802 and 0.160402 nats.</p>
+<p>The best logistic reader is an <strong>oracle</strong>. It knows the true probabilities throughout this evaluation population. The actual reader saw samples, learned with a shortcut and calibrated its scores where the shortcut was still useful. The remaining gap includes those differences in training and evaluation.</p>
+<h3>How to calculate the matrix score</h3>
+<p>Draw two independent examples. Let K be the Gaussian similarity of their 16 features. Look at how often their answers match, giving each pair weight K². Divide that weighted agreement rate by the ordinary agreement rate, which is ½ here. Take the natural logarithm.</p>
+<p class="eq">Matrix score = log(2 E[K² × 1<sub>same answer</sub>] / E[K²]).</p>
+<p>The indicator is one for matching answers and zero otherwise. All pairs count, including drawing the same input twice. With a very narrow kernel, nearly all the weight falls on identical inputs. Their answers match with probability 0.8² + 0.2² = 0.68. The limiting score is log(1.36) = 0.307485 nats. A very broad kernel weights everyone almost equally, so the score goes to zero.</p>
+<p class="note"><strong>Similarity loses the direction of the rule.</strong> Exchange yes and no throughout the population. The same pairs still agree, so the matrix score is unchanged. Which answer to favor for a given product reverses. A reader trained for one rule can fail on the other.</p>
+<details><summary>Where does the order-two formula come from?</summary>
+<p>Repeat each of the 256 patterns five times with four likely answers and one unlikely answer. This gives 1,280 equally weighted labeled examples. The Gaussian kernel is K = exp(−distance² / (2σ²)), with σ equal to the selected width times the RMS pair distance.</p>
+<p>Divide each kernel matrix by the example count so its diagonal sums to one. Its order-two matrix entropy is minus the log of the sum of squared entries. For the features this sum is E[K²]. For the label agreement matrix it is ½. For the normalized joint matrix it is E[K² × 1<sub>same answer</sub>]. Adding the first two entropies and subtracting the joint entropy gives the displayed score.</p>
+<p>Equivalently, let U = AB and U′ be the second example’s product. The probability of matching labels is 0.68 when U = U′ and 0.32 otherwise. The score becomes</p>
+<p class="eq">log(1 + 0.36 E[K² U U′] / E[K²]).</p>
+<p>The matrix score alone cannot tell us the accuracy of the trained logistic reader.</p>
+</details>
+<h3>What was measured?</h3>
+<p class="small">Each reading averages 24 generated training panels and three starts per panel. The model is the bilinear reader trained with the projected, whitened residual penalty, labeled BW. That training penalty is separate from the matrix score shown here. Training and calibration use a shortcut that agrees with AB 87.5% of the time. In this positive-rule, neutral evaluation, the shortcut is independent. We integrate the true answer probabilities on the entire binary cube, including inputs that may have appeared during training.</p>
+<p class="small">The rescaling and kernel comparisons use existing checkpoints. They illustrate a property of this finite task. They cannot establish performance on natural language or select a universally useful kernel width.</p>
+</section>
+<footer><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/decoding">Derivation and evidence</a> · <a href="errors.html">What can an error histogram hide?</a> · <a href="index.html">Course index</a></footer>
+</main></div>
+<script>
+'use strict';
+const readings=[{"step":0,"info":0.19274475702175786,"free":0.6376659381992126,"net":0.6999242210348451,"joint":[0.19864634608814294,0.03337505232437724,0.0057979220394741154,0.0012295652657461145],"joint_scaled":[0.0966688296970804,0.022404375250969284,0.003909918179134195,0.00041177246953477404],"joint_white":[0.2922844087570323,0.0623378350352005,0.008054641323517495,0.0017015150873253252],"scaled_white":[0.2922844087570323,0.0623378350352005,0.008054641323517495,0.0017015150873253343]},{"step":1,"info":0.19274475702175786,"free":0.6388224912160911,"net":0.7019133187934854,"joint":[0.1980164851827866,0.033059634394758106,0.0057629897114616175,0.001227108532700893],"joint_scaled":[0.09585214218105106,0.021938516691613955,0.0038466724634445898,0.0004075200579701488],"joint_white":[0.29210435087888287,0.061871562926728844,0.00792705157427667,0.0016701266101479884],"scaled_white":[0.2921043508788829,0.061871562926728844,0.007927051574276667,0.001670126610147984]},{"step":16,"info":0.19274475702175786,"free":0.5413460514852667,"net":0.6455901045256627,"joint":[0.2855968466723048,0.13949605431999015,0.03743378207139375,0.009236529037559192],"joint_scaled":[0.21881350289609525,0.09042853806984241,0.017080166992156736,0.0018871572145669109],"joint_white":[0.30360231998195747,0.11220271990864515,0.019954236532295624,0.004486951885884106],"scaled_white":[0.30360231998195747,0.11220271990864515,0.019954236532295624,0.004486951885884095]},{"step":32,"info":0.19274475702175786,"free":0.516402168332902,"net":0.5486803325347247,"joint":[0.30318487409905787,0.19740274891466766,0.06056247340485937,0.01535987942991419],"joint_scaled":[0.24753199812692273,0.12429261565171304,0.024060866575539068,0.002707952443582918],"joint_white":[0.30510541993394835,0.12603034445725914,0.023283831078085272,0.005256886359643083],"scaled_white":[0.30510541993394835,0.1260303444572592,0.023283831078085276,0.0052568863596430876]},{"step":96,"info":0.19274475702175786,"free":0.5123455124515794,"net":0.5327454770370679,"joint":[0.3041135268139596,0.2009482575147778,0.061720889237048535,0.015587196344382274],"joint_scaled":[0.25688619373667315,0.12640913450935182,0.02336966721017348,0.0026864947219486257],"joint_white":[0.30541107078289476,0.1297656157939694,0.02399509329206987,0.005403802573722347],"scaled_white":[0.30541107078289476,0.1297656157939694,0.023995093292069877,0.005403802573722345]}];
+const widths=[.25,.5,1,2],modes=['joint','joint_scaled','joint_white'];
+const colnames=['Original','Rescaled','Whitened'];
+const el=id=>document.getElementById(id);
+const put=(id,x)=>{el(id).textContent=x;};
+const attr=(id,key,value)=>el(id).setAttribute(key,value);
+const fmt=z=>z.toFixed(6).replace('-','−');
+const steps=readings.map(v=>v.step);
+const X=i=>55+i*70;
+const scale=y=>Number(y.toFixed(5));
+const path=(vs,f)=>vs.map((v,i)=>(i?'L':'M')+X(i)+' '+scale(f(v))).join('');
+function state(step,width,mode){
+ const i=steps.indexOf(step),w=widths.indexOf(width),m=modes.indexOf(mode);
+ const row=readings[i];
+ const info=row.info,ideal=Math.LN2-row.free,net=Math.LN2-row.net;
+ return {i,w,m,row,info,ideal,net,score:row[mode][w],axis:[.32,.22,.08,.018][w]};
+}
+function render(){
+ const step=+el('checkpoint').value,width=+el('width').value,mode=el('features').value;
+ const {i,w,m,row,info,ideal,net,score,axis}=state(step,width,mode);
+ const chart1=g=>213-900*g;
+ const chart2=g=>231-198*g/axis;
+ for(const [name,value] of [['shannon',info],['ideal',ideal],['net',net],['measure',score]])put(name,fmt(value));
+ for(const [name,get] of [['shannon',v=>v.info],['ideal',v=>Math.LN2-v.free],['net',v=>Math.LN2-v.net]]){
+  attr(name+'-path','d',path(readings.map(get),chart1));
+  if(name!=='shannon'){
+   attr(name+'-dot','cx',X(i));attr(name+'-dot','cy',scale(chart1(get(row))));
+  }
+ }
+ for(const key of modes){
+  attr(key+'-path','d',path(readings.map(v=>v[key][w]),chart2));
+  attr(key+'-path','class',key===mode?'series chosen':'series');
+ }
+ attr('kernel-dot','cx',X(i));attr('kernel-dot','cy',scale(chart2(score)));
+ attr('kernel-dot','stroke',['var(--link)','var(--orange)','var(--teal)'][m]);
+ for(const kind of ['prediction','kernel'])attr(kind+'-cursor','d','M'+X(i)+' 30V231');
+ put('max-tick',axis.toFixed(3));put('mid-tick',(axis/2).toFixed(3));
+ put('prediction-desc','Update '+step+'. Shannon information '+fmt(info)+', best logistic gain '+fmt(ideal)+', fitted reader gain '+fmt(net)+' nats.');
+ put('kernel-desc','At update '+step+' and width '+width+' times RMS, '+modes.map((k,j)=>colnames[j]+' '+fmt(row[k][w])).join(', ')+' nats.');
+ put('caption','Matrix scores in nats at update '+step);
+ widths.forEach((v,j)=>modes.forEach((k,c)=>{
+  put('cell'+j+c,fmt(row[k][j]));
+  attr('cell'+j+c,'class',j===w&&c===m?'target focus':'');
+ }));
+ const difference=score-row.joint[w];
+ const note=m===0?'Try rescaling the coordinates while keeping this checkpoint fixed.':
+  colnames[m]+' coordinates '+(difference<0?'lower':'raise')+' the matrix score by '+fmt(Math.abs(difference))+' nats relative to the original coordinates.';
+ put('status','Update '+step+' at width '+width+' × RMS. '+note+' The calibrated reader '+(net<0?'loses ':'gains ')+fmt(Math.abs(net))+' nats per answer relative to a fair forecast.');
+ put('restore','Whitening after rescaling gives '+fmt(row.scaled_white[w])+' nats at this width. Whitening the original coordinates gives '+fmt(row.joint_white[w])+' nats.');
+}
+for(const id of ['checkpoint','width','features'])el(id).addEventListener('change',render);
+for(const id of ['advance','rescale','white','reset'])el(id).addEventListener('click',()=>{
+ if(id==='advance')el('checkpoint').value=String(steps[(steps.indexOf(+el('checkpoint').value)+1)%steps.length]);
+ if(id==='rescale')el('features').value='joint_scaled';
+ if(id==='white')el('features').value='joint_white';
+ if(id==='reset'){el('checkpoint').value='32';el('width').value='0.5';el('features').value='joint';}
+ render();
+});
+el('theme').addEventListener('change',()=>{
+ if(el('theme').value)document.documentElement.dataset.theme=el('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+render();
+for(const id of ['controls','themebox','presets'])el(id).hidden=false;
+</script>
+</body></html>

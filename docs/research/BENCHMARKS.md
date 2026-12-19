@@ -5,6 +5,20 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### What changes when every clue survives training?
+
+[Explore the scores](https://www.raulv.dev/KAM/decoding.html) · [Study and proofs](learning-geometry/decoding/) · [All means](learning-geometry/decoding/reader/means.csv) · [Paired comparisons](learning-geometry/decoding/reader/contrasts.csv)
+
+On the existing synthetic blocks, the projected bilinear reader preserved every input at every checkpoint. For uniform inputs and a positive interaction, the best logistic reader improved its gain over a coin from .05548 to .18080 nats per answer. Available Shannon information stayed at .19274 nats. At step 96 rescaling the features while restoring prediction weights changed the raw matrix score from .20095 to .12641 at half the root mean square pair distance. Both whitened scores were .12977.
+
+| Reversed shortcut at step 96 | Trained | Refit on learned interactions | Refit with linear terms too | All 28 pairs | Best logistic on frozen features |
+|---|---:|---:|---:|---:|---:|
+| Positive rule | .53821 | .51974 | .56980 | .51537 | .51050 |
+| Negative rule | .53184 | .51745 | .56465 | .51348 | .50949 |
+| Noisy training | .56308 | .53919 | .59386 | .53450 | .51896 |
+
+Lower expected log loss is better. Average over 24 blocks and three starts, evaluated using all 256 inputs and the exact label law. Refits used the original training and calibration sets. The final column is an oracle with access to true test probabilities. Pair-only heads exploit a symmetry of this task. The comparison reuses the original simulations and supplies no further transfer result.
+
 ### Can a training penalty help a reader ignore a shortcut?
 
 [Interactive calculation](https://www.raulv.dev/KAM/errors.html) · [Derivations and all controls](learning-geometry/errors/) · [Reversed tests](learning-geometry/errors/projected/decisions.csv) · [Familiar tests](learning-geometry/errors/projected/familiar.csv)

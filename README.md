@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can a model learn without gaining information about the answer?** [Change the hidden coordinates](https://www.raulv.dev/KAM/decoding.html). In a small two-clue task, the reader kept all the clues from initialization. The share of the rule available to a linear combination of its features rose from 29% to 93%. [Study, controls and proofs](docs/research/learning-geometry/decoding/).
+
 **Can errors hide an unlearned rule?** [Change the rule yourself](https://www.raulv.dev/KAM/errors.html). A shortcut can erase an error signal while making predictions worse on new data. Removing its influence from a training penalty helped a spline reader learn sooner. A bilinear reader still finished ahead. [Read the proof and comparisons](docs/research/learning-geometry/errors/).
 
 **Where should attention bend?** [Try the two-key puzzle](https://www.raulv.dev/KAM/levels.html). On a controlled assignment task, a spline and a ReLU each learned the missing interaction perfectly. In a separate test the spline learned the rule earlier. In a small language model the spline changed attention often and improved perplexity only slightly. [See what changed during training](docs/research/learning-geometry/levels/).
