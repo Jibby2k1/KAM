@@ -5,6 +5,19 @@ Updated December 20, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Does a readable memory signal improve learning?
+
+[Worked example and component swaps](learning-geometry/teaching/) · [Interactive gradient experiment](https://www.raulv.dev/KAM/teaching.html) · [Methods](learning-geometry/teaching/METHODS.md)
+
+Six small dot readers, previously examined data. Only the extra classifier excludes the last token identity during fitting and calibration. Perplexity covers every target, with equal site weights for the technical family.
+
+| Text | Eligible / total targets | Adaptive memory | Equal blend | Calibrated two-token state | Bits saved per 1,000 bytes vs blend, adjusted 95% band |
+|---|---:|---:|---:|---:|---:|
+| Web, 128 hosts | 2,823 / 10,920 | 211.09 | 210.81 | 210.35 | +1.047 [−1.163, 3.467] |
+| Technical, four sites | 8,386 / 34,863 | 226.16 | 225.77 | 225.76 | +0.033 [−1.444, 1.413] |
+
+The trained layers helped on Web. Neither family showed a clear gain over the equal blend. In a separate one-step training diagnostic, a memory-hit classifier beat an identity lookup on 48/48 update groups across fits and checkpoints. Turning toward its gradient cleared 0/12 comparisons on separate diagnostic examples. No training or forecast change adopted.
+
 ### Can nearby examples predict when memory is wrong?
 
 [Swap the errors](https://www.raulv.dev/KAM/error-neighbors.html) · [Study and worked proof](learning-geometry/error-neighbors/) · [Accuracy and loss](learning-geometry/error-neighbors/neighbors/means.csv) · [Checkpoint controls](learning-geometry/error-neighbors/origin/means.csv)

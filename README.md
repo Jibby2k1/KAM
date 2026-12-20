@@ -6,6 +6,8 @@
 
 Kernel Adaptive Memory (KAM) studies how attention reads from the current context and from persistent learned supports. The research repository also contains separate experiments on one-pass evidence retrieval and temporal revision memory.
 
+**Can a model teach itself what it already knows?** [Turn a training step](https://www.raulv.dev/KAM/teaching.html) and see why reading a useful signal can be easier than learning from it. [Component swaps, scores and proofs](docs/research/learning-geometry/teaching/).
+
 **Can two identical sets of mistakes teach opposite lessons?** [Exchange eight errors](https://www.raulv.dev/KAM/error-neighbors.html) and see how the same advice becomes harmful. On real text, short suffixes were competitive with a full hidden state for this extra correction. [See the tests and proofs](docs/research/learning-geometry/error-neighbors/).
 
 **Where does the cost of learning with memory show up?** A large change to an embedding can matter less than a small change in how the model scores a word. [Swap the output weights](https://www.raulv.dev/KAM/readout.html) or [follow the experiment from geometry to retraining](docs/research/learning-geometry/readout/).

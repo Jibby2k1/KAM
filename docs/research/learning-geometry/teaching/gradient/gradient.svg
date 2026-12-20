@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="762" viewBox="0 0 1080 762" role="img" aria-labelledby="title description">
+<title id="title">A useful predictor can still give a weak training signal</title>
+<desc id="description">At update 216 the state improved hit forecast loss from 0.43993 to 0.42056. Relative to ordinary training, rotating the update saved -13.03 micro-nats per byte with adjusted interval -31.41 to 5.01. The sign remains uncertain.</desc>
+<rect width="1080" height="762" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="30" text-anchor="start" font-weight="700" font-size="14" fill="#006D64">KAM / LEARNING THE GEOMETRY OF RETRIEVAL</text>
+<text x="1048" y="30" text-anchor="end" font-weight="700" font-size="14" fill="#465D70">DOT ATTENTION    /    UPDATE 216    /    SIX STARTS</text>
+<text x="32" y="79" text-anchor="start" font-weight="700" font-size="37" fill="#132D45">A useful predictor can still give a weak training signal</text>
+<text x="32" y="112" text-anchor="start" font-weight="400" font-size="20" fill="#465D70">A hit means the correct next token was among the three suggestions from memory.</text>
+<line x1="32.000" y1="136.000" x2="1048.000" y2="136.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="32" y="172" text-anchor="start" font-weight="700" font-size="23" fill="#132D45">1   Can we predict a hit?</text>
+<text x="32" y="203" text-anchor="start" font-weight="400" font-size="17" fill="#465D70">Log loss per eligible prediction in nats. Lower is better.</text>
+<text x="32" y="244" text-anchor="start" font-weight="700" font-size="17" fill="#465D70">Lookup ID</text>
+<rect x="153.000" y="228" width="267.478" height="20" fill="#465D70"/>
+<text x="508" y="244" text-anchor="end" font-weight="700" font-size="18" fill="#465D70">0.43993</text>
+<text x="32" y="287" text-anchor="start" font-weight="700" font-size="17" fill="#006D64">ID + state</text>
+<rect x="153.000" y="271" width="255.699" height="20" fill="#006D64"/>
+<text x="508" y="287" text-anchor="end" font-weight="700" font-size="18" fill="#006D64">0.42056</text>
+<line x1="153.000" y1="219.000" x2="153.000" y2="300.000" stroke="#465D70" stroke-width="1"/>
+<text x="32" y="334" text-anchor="start" font-weight="700" font-size="19" fill="#006D64">The hidden state cut hit loss by 4.4%.</text>
+<line x1="537.000" y1="156.000" x2="537.000" y2="345.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="568" y="172" text-anchor="start" font-weight="700" font-size="23" fill="#132D45">2   Does it help the next token?</text>
+<text x="568" y="203" text-anchor="start" font-weight="400" font-size="17" fill="#465D70">Turn the usual step slightly toward the hit objective.</text>
+<path transform="translate(590 281) rotate(0.000000)" d="M0,-2 H311 V-7 L326,0 L311,7 V2 H0Z" fill="#132D45"/>
+<path transform="translate(590 281) rotate(-5.710593)" d="M0,-2 H311 V-7 L326,0 L311,7 V2 H0Z" fill="#006D64"/>
+<text x="935" y="254" text-anchor="start" font-weight="700" font-size="17" fill="#006D64">Rotated</text>
+<text x="935" y="287" text-anchor="start" font-weight="700" font-size="17" fill="#132D45">Ordinary</text>
+<text x="610" y="234" text-anchor="start" font-weight="400" font-size="16" fill="#465D70">Both steps have length 0.05.</text>
+<text x="568" y="318" text-anchor="start" font-weight="400" font-size="17" fill="#465D70">A 5.71° turn keeps the length fixed and gives up</text>
+<text x="568" y="340" text-anchor="start" font-weight="400" font-size="17" fill="#465D70">a small fraction of the ordinary direction.</text>
+<rect x="32.000" y="370" width="1016.000" height="44" fill="#EDF4F7"/>
+<text x="47" y="399" text-anchor="start" font-weight="700" font-size="21" fill="#132D45">3   What changed in the language model?</text>
+<text x="1032" y="399" text-anchor="end" font-weight="400" font-size="17" fill="#465D70">Micro-nats saved per byte. Positive favors rotation.</text>
+<line x1="396.000" y1="452.000" x2="396.000" y2="641.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="396.0" y="442" text-anchor="middle" font-weight="400" font-size="15" fill="#465D70">−30</text>
+<line x1="518.000" y1="452.000" x2="518.000" y2="641.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="518.0" y="442" text-anchor="middle" font-weight="400" font-size="15" fill="#465D70">−20</text>
+<line x1="640.000" y1="452.000" x2="640.000" y2="641.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="640.0" y="442" text-anchor="middle" font-weight="400" font-size="15" fill="#465D70">−10</text>
+<line x1="762.000" y1="452.000" x2="762.000" y2="641.000" stroke="#465D70" stroke-width="1.5"/>
+<text x="762.0" y="442" text-anchor="middle" font-weight="400" font-size="15" fill="#465D70">0</text>
+<line x1="884.000" y1="452.000" x2="884.000" y2="641.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="884.0" y="442" text-anchor="middle" font-weight="400" font-size="15" fill="#465D70">+10</text>
+<text x="42" y="477" text-anchor="start" font-weight="400" font-size="18" fill="#132D45">Extra direction</text>
+<rect x="762.000" y="461" width="29.969" height="20" fill="#006D64"/>
+<text x="1016" y="477" text-anchor="end" font-weight="700" font-size="20" fill="#006D64">+2.46</text>
+<text x="42" y="518" text-anchor="start" font-weight="400" font-size="18" fill="#132D45">Less ordinary direction</text>
+<rect x="616.996" y="502" width="145.004" height="20" fill="#AB421A"/>
+<text x="1016" y="518" text-anchor="end" font-weight="700" font-size="20" fill="#AB421A">−11.89</text>
+<text x="42" y="559" text-anchor="start" font-weight="400" font-size="18" fill="#132D45">Remaining finite-step effect</text>
+<rect x="718.049" y="543" width="43.951" height="20" fill="#AB421A"/>
+<text x="1016" y="559" text-anchor="end" font-weight="700" font-size="20" fill="#AB421A">−3.60</text>
+<line x1="32.000" y1="579.000" x2="1048.000" y2="579.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="42" y="612" text-anchor="start" font-weight="700" font-size="19" fill="#132D45">Net change vs ordinary</text>
+<line x1="378.769" y1="606.000" x2="823.075" y2="606.000" stroke="#132D45" stroke-width="3"/>
+<line x1="378.769" y1="598.000" x2="378.769" y2="614.000" stroke="#132D45" stroke-width="2"/>
+<line x1="823.075" y1="598.000" x2="823.075" y2="614.000" stroke="#132D45" stroke-width="2"/>
+<circle cx="603.015" cy="606" r="8" fill="#132D45" stroke="white" stroke-width="2"/>
+<text x="1016" y="612" text-anchor="end" font-weight="700" font-size="21" fill="#132D45">−13.03</text>
+<text x="42" y="659" text-anchor="start" font-weight="700" font-size="19" fill="#132D45">Adjusted 95% interval  [−31.41, +5.01].   The data do not resolve whether the turn helps or hurts.</text>
+<line x1="32.000" y1="677.000" x2="1048.000" y2="677.000" stroke="#D4E1E9" stroke-width="1"/>
+<text x="32" y="707" text-anchor="start" font-weight="400" font-size="17" fill="#465D70">The first two bars show the gradient prediction. The third accounts for the difference after taking the actual step.</text>
+<text x="32" y="733" text-anchor="start" font-weight="400" font-size="17" fill="#465D70">Paired resampling on 192 training hosts, adjusted across 12 tests. This measures one step on previously seen data.</text>
+</g></svg>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn a learning step toward an extra prediction task. Compare a first-order calculation with measured changes in next-token loss.">
+<title>Can a good predictor teach the model? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+aside nav{margin:.9rem 0}.theme{float:none;margin:.9rem 0 0}
+.box{font-variant-numeric:tabular-nums}.box p:last-child{margin-bottom:0}.lab{margin:1.25rem 0}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 .9rem}
+.actions button{flex:1 1 auto;min-height:2.65rem;font-size:.92rem;padding:.4rem .6rem}
+button[aria-pressed=true]{background:var(--note);border-color:var(--link);color:var(--link);font-weight:650}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1.4rem}.controls output{float:right}
+.controls input{height:1.85rem}.controls label{font-size:.92rem}
+#demo .graphs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+.graphs figure{background:var(--page);border:1px solid var(--line);border-radius:.46rem;min-width:0;padding:.8rem .9rem;margin:.35rem 0}
+.graphs h3{font-size:1rem;margin:.1rem 0 .6rem}.graphs figcaption{line-height:1.45;margin:.5rem 0 0;font-size:.86rem}
+.gridline{stroke:var(--line);stroke-width:1.4}.guide{stroke:var(--muted);stroke-dasharray:4 5;stroke-width:1.2}
+.flow{fill:none;stroke-width:3.6;opacity:.68;stroke-linecap:round}
+svg .key{font-size:15px;font-weight:600}svg .hint{font-size:14px;fill:var(--muted)}svg .white{font-size:17px;fill:var(--page);font-weight:700}
+.visual{max-width:24rem;margin:auto}.keyline{font-size:.92rem;margin:0 0 .4rem;display:flex;gap:.35rem 1rem;flex-wrap:wrap;font-weight:650}
+#message{line-height:1.5}.stat b{line-height:1.4;margin:.2rem 0}.dark{color:var(--link)}.eq{font-size:1.13rem}
+#effect{max-width:38rem;margin:0 auto}.fine{line-height:1.5}.resultbox figure{margin:.5rem 0}.resultbox .actions{max-width:25rem;margin:0 auto .75rem}.resultbox figcaption{line-height:1.5}
+.rule{display:inline-block;vertical-align:middle;width:1.7rem;border-bottom:3px solid var(--teal);position:relative;margin-right:.3rem}
+.rule:after{position:absolute;content:'';top:-.22rem;left:.58rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--teal)}.dash{display:inline-block;border-bottom:2px dashed var(--muted);width:1.4rem;margin-right:.4rem;vertical-align:middle}
+#plot{max-width:39rem;margin:auto}.inner{background:var(--page);border:1px solid var(--line);padding:1rem;border-radius:.45rem}
+#summary{margin-bottom:.4rem}footer a{display:inline-block;margin-right:.75rem}
+.rates{line-height:1.45}.rates th,.rates td{white-space:normal}.rates .focus th{font-weight:700}.rates td{font-variant-numeric:tabular-nums}
+#net{font-size:1.2rem}.readout{font-weight:650}
+@media(max-width:760px){.controls,#demo .graphs{grid-template-columns:minmax(0,1fr)}#demo .graphs{gap:.45rem}#demo .graphs figure{margin:.2rem auto;width:100%;max-width:27rem}.stat{grid-template-columns:1fr}.stat b,#net{font-size:1rem;float:right;margin:0}.actions{gap:.35rem}.box{padding:.8rem}.actions button{font-size:.86rem}.controls{gap:0}main{padding-inline:1rem}}
+@media(max-width:490px){#plot .key{font-size:17px}.resultbox .inner{padding:.7rem .35rem}.rates th,.rates td{font-size:.82rem;padding:.5rem .21rem}.rates th:first-child{width:49%}main{padding-inline:.8rem}.theme{margin:.35rem 0}.graphs figure{padding:.68rem}.graphs svg text{font-size:15.7px}.keyline{font-size:.86rem}.actions button{padding:.3rem .46rem}.note{padding:.68rem .85rem}}
+@media print{.actions{display:none}.graphs{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}.inner{break-inside:avoid}}
+.compare{margin:.45rem 0 .8rem}.pair{display:flex;gap:.5rem;align-items:baseline;justify-content:space-between;font-size:.95rem;font-weight:550}.pair b{color:var(--teal)}.axis{height:1.32rem;position:relative}.axis:before{content:"";height:100%;position:absolute;left:33.333333%;border-left:1.8px dashed var(--muted)}.axis:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.interval,.point{position:absolute;top:50%;background:var(--teal);z-index:1}.interval{height:3px;transform:translateY(-50%)}.interval:before,.interval:after{content:"";position:absolute;top:-4px;width:2px;height:11px;background:inherit}.interval:before{left:0}.interval:after{right:0}.point{height:.83rem;width:.83rem;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px var(--page)}
+.range,.ticks{font-size:.81rem;color:var(--muted);text-align:right}.ticks{display:flex;justify-content:space-between;padding-top:.28rem;margin-top:.9rem;border-top:1px solid var(--line);font-size:.9rem}.axis,.ticks{margin-inline:.9rem}.ticks{position:relative;height:2rem}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:nth-child(1){left:0}.ticks span:nth-child(2){left:33.3333%}.ticks span:nth-child(3){left:66.6667%}.ticks span:nth-child(4){left:100%}
+@media(max-width:500px){.pair{font-size:.84rem}.axis,.ticks{margin-inline:.75rem}.resultbox .inner{padding:.65rem}.resultbox .keyline{font-size:.8rem}}
+</style>
+
+<style>
+#turn .controls {grid-template-columns:1.05fr 1fr;gap:.9rem}
+#turn .graphs{grid-template-columns:1fr 1fr;align-items:center}
+#turn svg{max-width:32rem;margin:auto}
+#turn output{font-variant-numeric:tabular-nums}
+#turn .tick{height:10px;background:var(--teal);display:block}
+#turn .insight{background:var(--page);padding:1rem;border:1px solid var(--line);border-radius:.4rem}
+#turn .labrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;font-variant-numeric:tabular-nums}
+#turn .labrow strong{font-size:1.1rem}
+#turn .rangebox{font-size:.9rem;color:var(--muted)}
+#turn .demohead{color:var(--muted);font-size:.83rem;letter-spacing:.03em;font-weight:bold}
+#turn h3{margin-top:.2rem}
+#turn #uncertainty{max-width:34rem}
+#turn .knob{width:100%;accent-color:var(--teal)}
+#turn .insight p{margin:.2rem 0}
+#turn .insight hr{border:0;border-top:1px solid var(--line)}
+@media(max-width:760px){#turn .graphs,#turn .controls{grid-template-columns:minmax(0,1fr)}#turn .graphs{gap:.2rem}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#task">1. Predict a hit</a>
+<a href="#turn">2. Turn the step</a>
+<a href="#derive">3. Derive the tradeoff</a>
+<a href="#limits">4. Read the uncertainty</a>
+</nav>
+<a href="error-neighbors.html">Earlier lab · Where errors belong</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive experiment</p>
+<h1>Can a good predictor teach the model?</h1>
+<p class="lead">A model can learn to tell when its memory will help. Should we train the model to get better at that task if what we really care about is predicting the next word?</p>
+</header>
+<section id="task">
+<h2>1. Predict a hit</h2>
+<p>Memory offers three possible next tokens. If any of them is right, we call that a <strong>hit</strong>. A small classifier can estimate the chance of a hit from the last two tokens, the lookup key. Giving it the model’s internal state makes that prediction more accurate.</p>
+<p>With dot attention after 216 updates, adding the state lowered this classifier’s average log loss from 0.43993 to 0.42056 nats per eligible prediction. That is a 4.4% reduction. Lower log loss means the classifier put more probability on what actually happened, on a geometric average.</p>
+<p>Now let that second task influence one training step. Put memory and the classifier away, then measure how well the model itself predicts ordinary text.</p>
+</section>
+<section id="turn">
+<h2>2. Turn the step</h2>
+<p>The ordinary update points to the right in this drawing. We can turn it slightly toward a direction suggested by the hit classifier. Both arrows have the same length. A turn spends some of the step on the new direction and leaves less for the original one.</p>
+<noscript>The controls require JavaScript. The calculation and measured results below work without it.</noscript>
+<div class="box" id="lab" hidden>
+<div class="controls">
+<label>Reader<select id="reader"><option value="D">Dot attention</option><option value="P">Projected hinge</option></select></label>
+<label>Training updates<select id="step"><option>64</option><option selected>216</option></select></label>
+</div>
+<hr style="border:0;border-top:1px solid var(--line)">
+<div class="demohead">FIRST-ORDER MODEL · EXPLORE THE ANGLE</div>
+<p class="small">Only the 5.71° turn was tested against ordinary training. The slider changes the calculation alone.</p>
+<div class="switches"><label for="angle">Turn by <output id="degrees" for="angle"></output></label>
+<button id="flat" type="button">No turn</button><button type="button" id="tested">Tested angle</button><button type="button" id="larger">Larger turn</button></div>
+<input class="knob" type="range" id="angle" min="0" max="300" step="1" value="100" aria-describedby="status">
+<div class="graphs">
+<figure><svg id="plane" role="img" aria-label="Equal-length directions" viewBox="0 0 336 185"></svg>
+<figcaption>Only the direction changes. The two tips coincide at zero. The dashed projection shows the ordinary portion left after the turn.</figcaption></figure>
+<div class="insight">
+<h3>Predicted change</h3>
+<p class="labrow">Extra direction <b id="side"></b></p>
+<p class="labrow">Less ordinary direction <b id="cost"></b></p>
+<hr>
+<p class="labrow"><strong>Local estimate</strong><strong id="local"></strong></p>
+<p class="rangebox">Micro-nats saved per byte relative to an ordinary step. Positive favors the turn.</p>
+</div>
+</div>
+<p id="status" class="note" aria-live="polite"></p>
+<div class="demohead">MEASURED EXPERIMENT · FIXED ANGLE OF 5.71°</div>
+<p id="setting"></p>
+<div class="stat"><div>First-order estimate<b id="first"></b></div><div>Finite-step remainder<b id="residual"></b></div><div>Observed difference<b id="actual"></b></div></div>
+<figure>
+<svg id="uncertainty" role="img" aria-label="Adjusted uncertainty interval" viewBox="0 0 390 102"></svg>
+<figcaption id="range"></figcaption>
+</figure>
+<p class="small" id="detail"></p>
+</div>
+</section>
+<section id="derive">
+<h2>3. Derive the tradeoff</h2>
+<p>A gradient tells us how quickly loss increases in each direction. A training step moves the other way. Call the unit ordinary gradient <i>u</i>. Remove the part of the hit gradient parallel to <i>u</i> and normalize the rest to get a perpendicular unit vector <i>v</i>.</p>
+<p class="eq">Ordinary change in weights = −s u<br>Rotated change = −s (cos θ u + sin θ v)</p>
+<p>Each change has length <i>s</i>, since cos² θ + sin² θ = 1. Let <i>d</i> be the ordinary loss gradient on a different group of training examples. For a tiny change in weights, the predicted change in loss is its dot product with <i>d</i>. Subtract the two predicted losses to get the rotated step’s advantage.</p>
+<p class="eq">First-order saving = s sin θ ⟨d, v⟩ − s (1 − cos θ) ⟨d, u⟩</p>
+<p>The first term measures how much the new direction helps. The second measures what the turn gives up. The new task can be easy to predict even when its gradient points almost perpendicular to what the language model needs on other examples.</p>
+<h3>Worked example at 216 updates</h3>
+<p>For dot attention, use a step length of 0.05 and a turn with tangent 0.1, about 5.71°. The extra direction contributed 2.46 micro-nats per byte. Less movement in the ordinary direction cost 11.89. The local estimate was therefore −9.43.</p>
+<p>Taking the step changed the result by another −3.60, giving <strong>−13.03 micro-nats per byte</strong>. Both steps improved on standing still. The ordinary step saved 1,822.21, while the turned step saved 1,809.18. The difference concerns which one helped more.</p>
+</section>
+<section id="limits">
+<h2>4. Read the uncertainty</h2>
+<p>The data leave the sign unresolved. Every adjusted interval spans zero. A smaller turn might look appealing in the first-order model. We have no measured result at that alternative angle.</p>
+<div class="overflow">
+<table><caption>Measured change relative to ordinary training in micro-nats per byte</caption>
+<thead><tr><th>Reader</th><th>Update</th><th>Saving</th><th>Adjusted 95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Dot</th><td>64</td><td>−1.69</td><td>[−7.98, +4.51]</td></tr>
+<tr><th scope="row">Dot</th><td>216</td><td>−13.03</td><td>[−31.41, +5.01]</td></tr>
+<tr><th scope="row">Projected hinge</th><td>64</td><td>−1.69</td><td>[−7.98, +4.51]</td></tr>
+<tr><th scope="row">Projected hinge</th><td>216</td><td>−12.97</td><td>[−31.35, +5.08]</td></tr>
+</tbody></table>
+</div>
+<details><summary>How the test was controlled</summary>
+<p>Each reader had six paired starts. The extra classifier learned from 192 website hosts. In each of two separate groups we computed a gradient on 64 hosts and checked the resulting step on 96 others. The memory bank had 644 separate hosts. All 512 classifier, update and diagnostic hosts were available during the reader’s original training.</p>
+<p>The intervals use 60,000 paired resamples of diagnostic hosts within each group, adjusted across twelve comparisons. They condition on the trained models, classifier and two update groups. A classifier disconnected from the model’s weights produced the ordinary gradient exactly. We also shuffled hit labels within identical keys, or replaced them with each key’s observed hit rate. Only 128 of 2,868 eligible labels changed in the shuffle, limiting the strength of this control.</p></details>
+<p class="note"><strong>Takeaway.</strong> To justify an extra training objective, check what its update does to the main task. Here we found useful predictions, but no reliable advantage for the tested turn. A single step on familiar data cannot establish the effect of a full training run or of another optimizer.</p>
+</section>
+<footer><a href="error-neighbors.html">Where do the errors belong?</a><a href="readout.html">The last layer</a><a href="index.html">Course index</a><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/teaching">Study and checks</a></footer>
+</main>
+</div>
+<script>
+"use strict";
+const data={"D64":{"along":367.89134236618634,"across":-0.7019278195560945,"net":-1.688165458056089,"lower":-7.979254188093492,"upper":4.507762180422787,"count":2,"ordinary":342.4209539071654,"extra":340.73278844910925,"identity":0.43993027902830734,"state":0.43272133303370036},"D216":{"along":2394.9200881429806,"across":24.687235632471857,"net":-13.031593059469934,"lower":-31.412342318439872,"upper":5.006140920163615,"count":1,"ordinary":1822.2085821544283,"extra":1809.1769890949586,"identity":0.43993027902830734,"state":0.4205576449161022},"P64":{"along":367.91090918008484,"across":-0.6967705198538137,"net":-1.687646283622322,"lower":-7.978194595961998,"upper":4.508851528450295,"count":2,"ordinary":342.4414396927951,"extra":340.7537934091728,"identity":0.43993027902830734,"state":0.4327215375951065},"P216":{"along":2385.7700074513214,"across":25.14001869024492,"net":-12.972467392735615,"lower":-31.3507601130751,"upper":5.075393287622451,"count":1,"ordinary":1816.6703401600837,"extra":1803.6978727673481,"identity":0.43993027902830734,"state":0.4205672851440066}};
+const by=id=>document.getElementById(id);
+const write=(id,value)=>by(id).textContent=value;
+const signed=v=>Math.abs(v)<.005?"0.00":(v<0?"−":"+")+Math.abs(v).toFixed(2);
+function predict(d,t){
+ const angle=Math.atan(t),side=d.across*Math.sin(angle),cost=d.along*(Math.cos(angle)-1);
+ return {angle,side,cost,net:side+cost};
+}
+function line(x,y,a,b,color='line',width=1,style=''){
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="var(--'+color+')" stroke-width="'+width+'" '+style+'/>';
+}
+function text(x,y,v,a='middle'){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>';
+}
+function draw(angle){
+ const deg=angle*180/Math.PI,dist=265,X=32,Y=134,x=X+dist*Math.cos(angle),y=Y-dist*Math.sin(angle);
+ function arrow(rot,color){
+  return '<path d="M0,-2H249V-7L265,0L249,7V2H0Z" fill="var(--'+color+')" transform="translate(32 134) rotate('+rot+')"/>';
+ }
+ const projection=line(x,y,x,Y,'muted',1.8,'stroke-dasharray="3 3"');
+ by('plane').innerHTML='<circle cx="32" cy="134" r="4" fill="var(--ink)"/>'+
+ '<path d="M 260.624 0 A 265 265 0 0 1 297 134" stroke="var(--line)" fill="none" stroke-width="1.6"/>'+
+ line(32,134,x,134,'silver',9)+projection+arrow(0,'ink')+arrow(-deg,'teal')+
+ text(30,23,'Step length 0.05','start')+text(303,y-16,angle?'Turned':'Both steps','end')+
+ text(298,165,'Ordinary','end')+text(32,165,'Start','middle');
+ by('plane').setAttribute('aria-label','Two arrows of length 0.05, separated by '+deg.toFixed(2)+' degrees.');
+}
+function estimate(){
+ const d=data[by('reader').value+by('step').value],value=Number(by('angle').value),p=predict(d,value/1000);
+ const degrees=(180/Math.PI*p.angle).toFixed(2)+'°';
+ write('degrees',degrees);by('angle').setAttribute('aria-valuetext',degrees);
+ draw(p.angle);write('side',signed(p.side));write('cost',signed(p.cost));write('local',signed(p.net));
+ write('status',value===100?'This is the angle used in the experiment. The measured change below includes the additional effect of taking a finite step.':value===0?'The arrows coincide. There is no difference by construction. The measurements below stay at the tested angle.':'This angle is hypothetical. The calculation uses the original gradients. The measured results below stay at 5.71°.');
+}
+function render(){
+ const k=by('reader').value,step=by('step').value,d=data[k+step],a=predict(d,.1);
+ estimate();
+ write('setting',(k==='D'?'Dot attention':'Projected hinge')+' at '+step+' updates. The extra state changed hit prediction loss from '+d.identity.toFixed(5)+' to '+d.state.toFixed(5)+' nats per eligible prediction.');
+ write('first',signed(a.net));write('residual',signed(d.net-a.net));write('actual',signed(d.net));
+ const x=v=>30+(v+35)*330/45;
+ const desc='Adjusted 95% interval ['+signed(d.lower)+', '+signed(d.upper)+'] micro-nats per byte. It includes zero.';
+ by('uncertainty').setAttribute('aria-label',desc);
+ by('uncertainty').innerHTML=line(30,53,360,53,'line',2)+line(x(0),12,x(0),72,'muted',1.6,'stroke-dasharray="4 4"')+
+ [-30,-20,-10,0,10].map(v=>text(x(v),93,String(v).replace('-','−'))).join('')+
+ line(x(d.lower),53,x(d.upper),53,'link',3)+[d.lower,d.upper].map(v=>line(x(v),44,x(v),62,'link',2)).join('')+
+ '<circle cx="'+x(d.net)+'" cy="53" r="7" stroke="var(--page)" stroke-width="2" fill="var(--link)"/>'+
+ text(13,21,'Ordinary better','start')+text(379,21,'Turn better','end');
+ write('range',desc);
+ write('detail','Compared with no change, the ordinary step saved '+d.ordinary.toFixed(2)+' and the turned step saved '+d.extra.toFixed(2)+' micro-nats per byte. The turn was better in '+d.count+' of six starts.');
+}
+for(const id of ['reader','step'])by(id).addEventListener('change',render);
+by('angle').addEventListener('input',estimate);
+for(const [id,v] of [['flat',0],['tested',100],['larger',300]])by(id).addEventListener('click',()=>{by('angle').value=v;estimate();});
+by('theme').addEventListener('change',()=>{if(by('theme').value)document.documentElement.dataset.theme=by('theme').value;else delete document.documentElement.dataset.theme;});
+render();
+by('lab').hidden=false;by('themebox').hidden=false;
+</script>
+</body>
+</html>
