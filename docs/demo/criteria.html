@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Change the width of a Gaussian kernel. See how error entropy and similarity to zero can favor worse forecasts on the same labels.">
+<title>When does a wrong answer look more certain? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+aside nav{margin:.9rem 0}.theme{float:none;margin:.9rem 0 0}
+.box{font-variant-numeric:tabular-nums}.box p:last-child{margin-bottom:0}.lab{margin:1.25rem 0}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 .9rem}
+.actions button{flex:1 1 auto;min-height:2.65rem;font-size:.92rem;padding:.4rem .6rem}
+button[aria-pressed=true]{background:var(--note);border-color:var(--link);color:var(--link);font-weight:650}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1.4rem}.controls output{float:right}
+.controls input{height:1.85rem}.controls label{font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{padding:.75rem;background:var(--page);border:1px solid var(--line);border-radius:.45rem;min-width:0}
+.card h3{margin:.15rem 0 .4rem}.card p{margin:.5rem 0}.card svg{max-width:23rem;margin:auto}
+#lab .actions{margin:.65rem 0 1rem}#lab label{display:block;font-weight:600}
+input[type=range]{display:block;width:100%;accent-color:var(--link);margin:.55rem 0 0;height:1.6rem}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.84rem}
+#lab{margin-top:1.3rem}#lab output{font-weight:650}#lab .small{line-height:1.5}
+.dynamic{font-variant-numeric:tabular-nums;line-height:1.45}.dynamic th,.dynamic td{white-space:normal;padding:.55rem .45rem}
+.dynamic th[scope=row]{width:48%}.dynamic th span{font-weight:400}
+.overview{max-width:70ch}.shape{margin-right:.3rem}.box .note{font-size:.95rem}
+.card .shape{vertical-align:baseline}.static p{max-width:68ch}.italic{font-family:Georgia,serif;font-style:italic}
+footer a{display:inline-block;margin-right:.6rem}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.actions button{font-size:.87rem}.theme{margin-top:.25rem}.card{padding:.55rem}.box{padding:.8rem}.actions{gap:.35rem}main{padding-inline:.8rem}}
+@media(max-width:470px){.dynamic th[scope=row]{width:46%}.dynamic th,.dynamic td{padding:.45rem .15rem;font-size:.81rem}.note{padding:.6rem .75rem}.card{padding:.4rem}.actions button{padding:.28rem .5rem}}
+@media print{.actions,input,.ends{display:none}.card,table{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#errors">1. Measure an error</a>
+<a href="#compare">2. Change the width</a>
+<a href="#count">3. Count the pairs</a>
+<a href="#bias">4. Try a different anchor</a>
+</nav>
+<a href="teaching.html">Earlier lab · Learning from memory</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive experiment</p>
+<h1>When does a wrong answer look more certain?</h1>
+<p class="lead">Two forecasters watch the same four events. One gives the right answer more probability every time. The other makes very predictable mistakes. Which one wins if we reward errors for clustering together?</p>
+</header>
+<section id="errors">
+<h2>1. Measure an error</h2>
+<p>Imagine a language model whose memory suggests three possible next words. A hit means one of them is correct. Write <i>y</i> = 1 for a hit and 0 for a miss. The model assigns the set a probability <i>p</i>. Its signed error is <b>r = y − p</b>.</p>
+<p>If memory hits and the forecast was 90%, the error is +0.1. If it misses with the same forecast, the error is −0.9. Small errors live near zero. Repeated errors can cluster anywhere.</p>
+<p class="note">These are constructed examples. We can keep every prediction fixed and change how we measure similarity. Watch what happens to the ranking.</p>
+</section>
+<section id="compare">
+<h2>2. Change the width</h2>
+<p>A Gaussian kernel gives equal errors a similarity of 1. The similarity falls as the errors move apart. Its <strong>width</strong> sets the distance at which similarity falls to 1/e, about 0.37.</p>
+<div class="box" id="lab" hidden>
+<div class="actions" role="group" aria-label="Choose an example">
+<button type="button" id="repeat" aria-pressed="true">Four events · Repeated errors</button>
+<button type="button" id="shift" aria-pressed="false">Two events · Shared bias</button>
+</div>
+<p id="case"></p>
+<label for="width">Kernel width <i>w</i> &nbsp; <output for="width" id="widthValue">0.10</output></label>
+<input type="range" min="4" max="200" step="1" value="10" id="width" aria-describedby="scale">
+<div class="ends"><span>Narrow</span><span>Broad</span></div>
+<div class="actions" role="group" aria-label="Set the kernel width">
+<button type="button" id="narrow">Narrow · 0.05</button>
+<button type="button" id="tested">Worked example · 0.10</button>
+<button type="button" id="broad">Broad · 1.00</button>
+</div>
+<p class="small" id="scale">Dots and squares mark the errors. The band marks one width on either side of zero, clipped to the axis. Below, every row compares its error to each labeled event and, separately, to zero. Darker cells indicate greater similarity in light mode. Values are rounded.</p>
+<div class="grid">
+<div class="card">
+<h3 class="teal"><span class="shape" aria-hidden="true">●</span>Forecaster A</h3>
+<p class="small" id="predA"></p>
+<svg role="img" id="mapA" viewBox="0 0 320 312" aria-label="Forecaster A errors and similarities"></svg>
+</div>
+<div class="card">
+<h3 class="orange"><span class="shape" aria-hidden="true">■</span>Forecaster B</h3>
+<p class="small" id="predB"></p>
+<svg role="img" id="mapB" viewBox="0 0 320 312" aria-label="Forecaster B errors and similarities"></svg>
+</div>
+</div>
+<table class="dynamic">
+<caption>Which forecast does each criterion favor?</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col" class="teal">A</th><th scope="col" class="orange">B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mean error</th><td id="biasA"></td><td id="biasB"></td></tr>
+<tr><th scope="row">Error entropy ↓ <span>(nats)</span></th><td id="entA"></td><td id="entB"></td></tr>
+<tr><th scope="row">Similarity to zero ↑</th><td id="zeroA"></td><td id="zeroB"></td></tr>
+<tr class="focus"><th scope="row">Log loss ↓ <span>(nats)</span></th><td id="lossA"></td><td id="lossB"></td></tr>
+</tbody>
+</table>
+<p class="small">↓ Lower is better. ↑ Higher is better. The ranking uses unrounded values.</p>
+<p class="note" id="summary" aria-live="polite"></p>
+</div>
+<noscript><p>Enable JavaScript to explore the slider. Both worked examples follow below.</p></noscript>
+<details>
+<summary>How the three scores work</summary>
+<p>Take the average over all ordered pairs of events, including self-pairs, to get the information potential <i>V</i>. The error entropy used here is its negative natural logarithm.</p>
+<p class="eq">K(d) = exp(−d² / w²)<br>V = mean<sub>i,j</sub> K(r<sub>i</sub> − r<sub>j</sub>)<br>H = −ln V</p>
+<p>We omit any common kernel normalization. Compare A with B at the same width. This finite-sample measure describes the errors. It differs from the entropy of a model’s next-word distribution.</p>
+<p>For zero-centered similarity, also called correntropy here, average the last column alone. Log loss measures the probability assigned to what happened. A hit receives <i>p</i>, a miss receives 1 − <i>p</i>.</p>
+<p class="eq">C = mean<sub>i</sub> K(r<sub>i</sub>)<br>Log loss = mean<sub>i</sub> [−ln(1 − |r<sub>i</sub>|)]</p>
+<p>The last equality uses binary labels. A prediction assigning zero probability to an observed outcome would incur infinite log loss. Both examples use probabilities strictly between zero and one.</p>
+</details>
+</section>
+<section id="count">
+<h2>3. Count the pairs</h2>
+<p>The four events are two hits followed by two misses. A predicts 90%, 70%, 10% and 30%. B predicts 20%, 20%, 80% and 80%. Both average exactly 50%, the observed hit rate.</p>
+<p class="eq">A &nbsp; (+0.1, +0.3, −0.1, −0.3)<br>B &nbsp; (+0.8, +0.8, −0.8, −0.8)</p>
+<p>At width 0.10 or narrower, B has a decisive advantage in repeated errors. It has two copies of +0.8 and two copies of −0.8. That gives 2² + 2² = 8 exact matches among 16 cells. Its average similarity is at least 8/16.</p>
+<p>A has four exact matches on the diagonal. Its other errors differ by at least 0.2, twice the chosen width or more. Each remaining cell has similarity at most exp(−4), below 1/5.</p>
+<p class="eq">V<sub>A</sub> ≤ (4 + 12/5) / 16 = 0.4<br>V<sub>B</sub> ≥ 8 / 16 = 0.5</p>
+<p>Taking the negative logarithm reverses the inequality. At width 0.10, B wins on error entropy, 0.693 versus 1.359 nats. A wins on actual predictions, with log loss 0.231 versus 1.609 nats. In fact A assigned more probability to <em>every</em> correct outcome.</p>
+<p>Try a width of 1.00. A’s four errors now look close to one another. Its entropy becomes lower than B’s. The log losses stay fixed.</p>
+</section>
+<section id="bias">
+<h2>4. Try a different anchor</h2>
+<p>Switch to two events, a hit and a miss. A always predicts 50%. B always predicts 90%. Their pairs of errors have identical spacing.</p>
+<p class="eq">A &nbsp; (+0.5, −0.5)<br>B &nbsp; (+0.1, −0.9)</p>
+<p>Moving every error by −0.4 leaves every pairwise difference unchanged. Error entropy ties at every width. A wins on log loss, 0.693 versus 1.204 nats.</p>
+<p>Measuring similarity to zero fixes the four-event ranking at every width. But in this two-event case, a narrow kernel rewards B heavily for its one small error and gives almost no credit to either of A’s errors. At width 0.10 it prefers B. A peaked reward can make a large mistake cheap.</p>
+<details>
+<summary>What happens at the limits?</summary>
+<p>As width shrinks toward zero, each cell tends to 1 for exact matches and 0 otherwise. The four-event entropy tends to ln 4 for A and ln 2 for B. In the two-event case both approach ln 2. All similarities to zero approach zero because neither example has an exactly correct forecast.</p>
+<p>As width grows without bound, every cell approaches 1. Both entropies tend to zero, and both similarities to zero tend to one. The forecasts and log losses never change.</p>
+</details>
+<details>
+<summary>When does adding a bias term work exactly?</summary>
+<p>For squared error, expand each paired distance. If rows carry equal weight, half the average squared distance is exactly the variance. Adding the square of the mean restores the mean squared error.</p>
+<p class="eq">mean(r²) = ½ mean<sub>i,j</sub>[(r<sub>i</sub> − r<sub>j</sub>)²] + mean(r)²</p>
+<p>The Gaussian similarity is nonlinear. The four-event reversal survives a penalty on mean error because both means are zero.</p>
+</details>
+<p class="note"><strong>What this tells us about memory.</strong> Similar errors can reveal a pattern worth investigating. To decide whether a correction helps, check how much probability the reader assigns to the right answer. These examples establish possible failures of a criterion. They do not estimate how frequently those failures occur during training.</p>
+<details>
+<summary>How can we check the memory model itself?</summary>
+<p>Use a comparison with a known outcome. If attention has just one visible key, its weight is exp(<i>s</i>) / exp(<i>s</i>) = 1 at every finite score. Changing only query and key scores should leave the result unchanged when the scores enter only through that weight. The value vector can still change the result.</p>
+<p>There is a second control. Swap two hidden channels carrying values <i>a</i> and <i>b</i> and also swap their outgoing weights 2 and 3. The readout 2<i>a</i> + 3<i>b</i> becomes 3<i>b</i> + 2<i>a</i>. Swap the channels alone and it becomes 2<i>b</i> + 3<i>a</i>. The second intervention changes the output by <i>a</i> − <i>b</i>. These identities help separate changes to the model from changes to how we measure its errors.</p>
+</details>
+</section>
+<footer><a href="teaching.html">Training a reader</a><a href="width.html">Kernel width and retrieval</a><a href="index.html">All lessons</a><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/criteria">Derivations and Lean proofs</a></footer>
+</main>
+</div>
+<script>
+'use strict';
+const by = id => document.getElementById(id);
+const samples = [
+  {y:[1,1,0,0], A:[.9,.7,.1,.3], B:[.2,.2,.8,.8]},
+  {y:[1,0], A:[.5,.5], B:[.9,.9]}
+];
+let current = 0;
+const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
+const signed = x => (x<0?'−':'+')+Math.abs(x).toFixed(1);
+const fmt = x => x>0 && x<.001 ? '<0.001' : x.toFixed(3);
+function metric(p,w){
+  const e=p.map((v,i)=>Math.round(10*(samples[current].y[i]-v))/10);
+  const k=d=>Math.exp(-((d/w)**2));
+  const M=e.map(x=>e.map(y=>k(x-y)));
+  const Z=e.map(k);
+  return {e,M,Z,bias:mean(e),ent:-Math.log(mean(M.flat())),zero:mean(Z),loss:-mean(e.map(x=>Math.log(1-Math.abs(x))))};
+}
+function draw(side,m,w){
+  const svg=by('map'+side),a=side==='A',ink=a?'var(--teal)':'var(--orange)';
+  const n=m.e.length,pix=132*Math.min(1,w);
+  const text=(x,y,s,anchor='middle',sz=15)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="font-size:'+sz+'px;font-variant-numeric:tabular-nums">'+s+'</text>';
+  const line=(x,y,X,Y)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="var(--muted)" stroke-width="1"/>';
+  let g='<rect x="'+(160-pix)+'" y="5" width="'+(2*pix)+'" height="44" fill="'+ink+'" opacity=".1"/>';
+  g+=line(28,47,292,47)+line(160,5,160,51);
+  for(const [x,label] of [[28,'−1'],[160,'0'],[292,'+1']])g+=line(x,43,x,51)+text(x,68,label);
+  const tally=new Map();
+  for(const e of m.e){
+    const depth=tally.get(e)||0,X=160+132*e,Y=34-depth*18;
+    tally.set(e,depth+1);
+    g+=a?'<circle cx="'+X+'" cy="'+Y+'" r="7" fill="'+ink+'"/>':'<rect x="'+(X-7)+'" y="'+(Y-7)+'" width="14" height="14" fill="'+ink+'"/>';
+  }
+  const cols = j=>n===4?102+42*j:123+84*j, extra=287;
+  g+=text(152,91,'Compare with event','middle',14);
+  g+=text(8,113,'Error','start')+text(extra,113,'Zero');
+  for(let j=0;j<n;j++)g+=text(cols(j),113,j+1);
+  g+=line(257,100,257,123+42*n);
+  const cell=(cx,cy,x)=>{
+    const size=39;
+    const label=x===1?'1':x<.005?'≈0':x.toFixed(2);
+    return '<rect x="'+(cx-size/2)+'" y="'+(cy-19)+'" width="'+size+'" height="38" rx="4" fill="'+ink+'" opacity="'+(.055+.26*x)+'"/>'+text(cx,cy+5,label,'middle',14);
+  };
+  for(let i=0;i<n;i++){
+    const cy=143+42*i;
+    g+=text(10,cy+5,i+1,'start')+text(65,cy+5,signed(m.e[i]),'end');
+    for(let j=0;j<n;j++)g+=cell(cols(j),cy,m.M[i][j]);
+    g+=cell(extra,cy,m.Z[i]);
+  }
+  svg.setAttribute('viewBox','0 0 320 '+(128+42*n));
+  svg.setAttribute('aria-label','Forecaster '+side+'. Errors '+m.e.map(signed).join(', ')+'. Pair similarities by row '+m.M.map(row=>row.map(fmt).join(', ')).join('. ')+'. Similarity to zero '+m.Z.map(fmt).join(', ')+'.');
+  svg.innerHTML=g;
+}
+function render(){
+  const data=samples[current],w=Number(by('width').value)/100;
+  by('widthValue').textContent=w.toFixed(2);
+  by('width').setAttribute('aria-valuetext','Width '+w.toFixed(2));
+  by('repeat').setAttribute('aria-pressed',String(current===0));
+  by('shift').setAttribute('aria-pressed',String(current===1));
+  by('case').textContent=current===0?'Events 1 and 2 are hits. Events 3 and 4 are misses. Both forecasts have zero mean error.':'Event 1 is a hit. Event 2 is a miss. B shifts both errors by −0.4.';
+  const scores={};
+  for(const side of ['A','B']){
+    const m=metric(data[side],w);
+    scores[side]=m;
+    by('pred'+side).textContent='Hit forecasts · '+data[side].map(x=>Math.round(x*100)+'%').join(', ');
+    for(const k of ['bias','ent','zero','loss'])by(k+side).textContent=k==='bias'?Math.abs(m.bias)<1e-10?'0.000':m.bias.toFixed(3).replace('-','−'):fmt(m[k]);
+    draw(side,m,w);
+  }
+  const a=scores.A,b=scores.B;
+  const h=current===1?'Error entropy ties at every width.':'Error entropy favors '+(a.ent<b.ent?'A':'B')+'.';
+  const z=' Similarity to zero favors '+(a.zero>b.zero?'A':'B')+'.';
+  by('summary').textContent=h+z+' Log loss always favors A.';
+}
+for(const [name,index] of [['repeat',0],['shift',1]])by(name).addEventListener('click',()=>{current=index;render()});
+for(const [name,v] of [['narrow',5],['tested',10],['broad',100]])by(name).addEventListener('click',()=>{by('width').value=v;render()});
+by('width').addEventListener('input',render);
+by('theme').addEventListener('change',()=>{if(by('theme').value)document.documentElement.dataset.theme=by('theme').value;else delete document.documentElement.dataset.theme;});
+render();
+by('lab').hidden=false;by('themebox').hidden=false;
+</script>
+</body>
+</html>

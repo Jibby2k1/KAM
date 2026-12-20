@@ -5,6 +5,24 @@ Updated December 20, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which layers help predict memory errors?
+
+[Proofs, figures and aggregate results](learning-geometry/criteria/) · [Interactive error entropy](https://www.raulv.dev/KAM/criteria.html) · [Methods](learning-geometry/criteria/METHODS.md)
+
+Perplexity ↓ on previously examined text. Six ordinary dot readers, same eligible targets and byte denominators as the preceding memory study. The first three supplementary predictors exclude last-token identities during fitting and calibration. The next two allow address reuse. Compare forecasts within each identity policy.
+
+| Forecast | Web, 10,920 targets | Technical, 34,863 targets |
+|---|---:|---:|
+| Adaptive memory | 211.09 | 226.16 |
+| Equal blend | 210.81 | 225.77 |
+| One token, both feed-forward responses replaced by affine fits | 211.08 | 226.18 |
+| One token, first response replaced | 211.03 | 226.13 |
+| One token, both original responses | 210.40 | 225.76 |
+| Address and confidence calibration | 209.797 | 225.787 |
+| Same calibration plus neighbors at the same pair | 209.793 | 225.786 |
+
+Replacing the first learned response cost 1.433 [0.185, 2.697] Web and 0.796 [−0.128, 1.635] technical bits per 1,000 bytes after dev calibration. Neighbors added 0.010 and 0.0008 over address calibration with both intervals crossing zero. No replacement cleared the controls on both families.
+
 ### Does a readable memory signal improve learning?
 
 [Worked example and component swaps](learning-geometry/teaching/) · [Interactive gradient experiment](https://www.raulv.dev/KAM/teaching.html) · [Methods](learning-geometry/teaching/METHODS.md)

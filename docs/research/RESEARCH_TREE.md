@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**What does error entropy miss?** Compare two forecasts, trace the learned correction through five groups of weights, and test whether neighbors improve predictions. [Proofs and scores](learning-geometry/criteria/) · [Change the width](https://www.raulv.dev/KAM/criteria.html)
+
 **Does a useful clue make a useful training signal?** Swap embeddings and layers, then compare two training steps of equal length. [Results and proofs](learning-geometry/teaching/) · [Interactive training step](https://www.raulv.dev/KAM/teaching.html)
 
 **Where do the useful errors occur?** Keep the error histogram fixed and change which contexts receive those errors. Then compare learned states with a two-token correction and a direct lookup. [Predictions, controls and proofs](learning-geometry/error-neighbors/) · [Interactive experiment](https://www.raulv.dev/KAM/error-neighbors.html)
