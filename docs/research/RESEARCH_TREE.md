@@ -2,6 +2,8 @@
 
 A model may have room to express a better answer, discover which record matters, and still learn an update that barely changes its predictions. We followed the original one-pass retrieval question down four branches. Each branch pairs a positive result with the control that limits its interpretation.
 
+**Where do the useful errors occur?** Keep the error histogram fixed and change which contexts receive those errors. Then compare learned states with a two-token correction and a direct lookup. [Predictions, controls and proofs](learning-geometry/error-neighbors/) · [Interactive experiment](https://www.raulv.dev/KAM/error-neighbors.html)
+
 **Which parts need to learn from the answer?** We mapped the loss to model components, checked what confidence and vocabulary biases can repair, then trained the output matrix and the other parameters with different signals. [Readout study, controls and proofs](learning-geometry/readout/) · [Interactive swaps](https://www.raulv.dev/KAM/readout.html)
 
 **Does memory slow learning or change what gets learned?** Known word frequencies let us measure the destination of training. A second test changes which tokens teach the model while keeping the total learning weight constant. A third changes the lookup key with the memory disconnected. [Training dynamics, proofs and edited prefixes](learning-geometry/compensation/) · [Interactive example](https://www.raulv.dev/KAM/compensation.html)

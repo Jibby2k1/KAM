@@ -1,9 +1,27 @@
 # KAM benchmark scorecard
 
-Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
+Updated December 20, 2026 · [Research tree](RESEARCH_TREE.md) · [Research handoff](../../reports/learning_geometry_dec03/HANDOFF.md) · [Experiment index](RESULTS.md) · [Dataset sources and splits](DATASET_PORTFOLIO.md)
 
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
+
+### Can nearby examples predict when memory is wrong?
+
+[Swap the errors](https://www.raulv.dev/KAM/error-neighbors.html) · [Study and worked proof](learning-geometry/error-neighbors/) · [Accuracy and loss](learning-geometry/error-neighbors/neighbors/means.csv) · [Checkpoint controls](learning-geometry/error-neighbors/origin/means.csv)
+
+Token perplexity, lower is better. Each correction changes the predicted probability that the right answer is among the suggestions. The dot reader and the original 14 inputs to the correction retain the complete prefix. Only the extra features change. Six fixed readers at update 216. Web has 10,920 targets from 128 hosts. Technical has 34,863 from four sites, with equal site weight in log loss. All panels were studied before.
+
+| Forecast or extra features | Web | Technical |
+|---|---:|---:|
+| Adaptive mixture | 211.09 | 226.16 |
+| Earlier blend of two forecasts | 210.81 | 225.77 |
+| Similar contexts, excluding matching two-token keys | 210.31 | 225.79 |
+| Linear correction with untrained state | 210.94 | 226.18 |
+| Linear correction with learned state | 210.07 | 225.75 |
+| Refit with only the last two tokens in that state | 210.02 | 225.71 |
+| Latest token identity alongside the same cues | 209.84 | 225.83 |
+
+Keeping errors attached to the right examples beat shuffling them within confidence and frequency bands. The learned state beat its untrained counterpart on Web. The comparison with simple suffix features was unresolved. Neither study supports a long-context or pretraining improvement. [28 paired comparisons](learning-geometry/error-neighbors/neighbors/decisions.csv) · [38 state comparisons](learning-geometry/error-neighbors/origin/decisions.csv)
 
 ### Which parameters should learn from memory?
 

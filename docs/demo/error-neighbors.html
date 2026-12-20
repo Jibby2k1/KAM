@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Move the same eight prediction errors between two contexts. See why their locations can turn a useful correction into a harmful one.">
+<title>Where do the errors belong? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+aside nav{margin:.9rem 0}.theme{float:none;margin:.9rem 0 0}
+.box{font-variant-numeric:tabular-nums}.box p:last-child{margin-bottom:0}.lab{margin:1.25rem 0}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 .9rem}
+.actions button{flex:1 1 auto;min-height:2.65rem;font-size:.92rem;padding:.4rem .6rem}
+button[aria-pressed=true]{background:var(--note);border-color:var(--link);color:var(--link);font-weight:650}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1.4rem}.controls output{float:right}
+.controls input{height:1.85rem}.controls label{font-size:.92rem}
+#demo .graphs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+.graphs figure{background:var(--page);border:1px solid var(--line);border-radius:.46rem;min-width:0;padding:.8rem .9rem;margin:.35rem 0}
+.graphs h3{font-size:1rem;margin:.1rem 0 .6rem}.graphs figcaption{line-height:1.45;margin:.5rem 0 0;font-size:.86rem}
+.gridline{stroke:var(--line);stroke-width:1.4}.guide{stroke:var(--muted);stroke-dasharray:4 5;stroke-width:1.2}
+.flow{fill:none;stroke-width:3.6;opacity:.68;stroke-linecap:round}
+svg .key{font-size:15px;font-weight:600}svg .hint{font-size:14px;fill:var(--muted)}svg .white{font-size:17px;fill:var(--page);font-weight:700}
+.visual{max-width:24rem;margin:auto}.keyline{font-size:.92rem;margin:0 0 .4rem;display:flex;gap:.35rem 1rem;flex-wrap:wrap;font-weight:650}
+#message{line-height:1.5}.stat b{line-height:1.4;margin:.2rem 0}.dark{color:var(--link)}.eq{font-size:1.13rem}
+#effect{max-width:38rem;margin:0 auto}.fine{line-height:1.5}.resultbox figure{margin:.5rem 0}.resultbox .actions{max-width:25rem;margin:0 auto .75rem}.resultbox figcaption{line-height:1.5}
+.rule{display:inline-block;vertical-align:middle;width:1.7rem;border-bottom:3px solid var(--teal);position:relative;margin-right:.3rem}
+.rule:after{position:absolute;content:'';top:-.22rem;left:.58rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--teal)}.dash{display:inline-block;border-bottom:2px dashed var(--muted);width:1.4rem;margin-right:.4rem;vertical-align:middle}
+#plot{max-width:39rem;margin:auto}.inner{background:var(--page);border:1px solid var(--line);padding:1rem;border-radius:.45rem}
+#summary{margin-bottom:.4rem}footer a{display:inline-block;margin-right:.75rem}
+.rates{line-height:1.45}.rates th,.rates td{white-space:normal}.rates .focus th{font-weight:700}.rates td{font-variant-numeric:tabular-nums}
+#net{font-size:1.2rem}.readout{font-weight:650}
+@media(max-width:760px){.controls,#demo .graphs{grid-template-columns:minmax(0,1fr)}#demo .graphs{gap:.45rem}#demo .graphs figure{margin:.2rem auto;width:100%;max-width:27rem}.stat{grid-template-columns:1fr}.stat b,#net{font-size:1rem;float:right;margin:0}.actions{gap:.35rem}.box{padding:.8rem}.actions button{font-size:.86rem}.controls{gap:0}main{padding-inline:1rem}}
+@media(max-width:490px){#plot .key{font-size:17px}.resultbox .inner{padding:.7rem .35rem}.rates th,.rates td{font-size:.82rem;padding:.5rem .21rem}.rates th:first-child{width:49%}main{padding-inline:.8rem}.theme{margin:.35rem 0}.graphs figure{padding:.68rem}.graphs svg text{font-size:15.7px}.keyline{font-size:.86rem}.actions button{padding:.3rem .46rem}.note{padding:.68rem .85rem}}
+@media print{.actions{display:none}.graphs{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}.inner{break-inside:avoid}}
+.compare{margin:.45rem 0 .8rem}.pair{display:flex;gap:.5rem;align-items:baseline;justify-content:space-between;font-size:.95rem;font-weight:550}.pair b{color:var(--teal)}.axis{height:1.32rem;position:relative}.axis:before{content:"";height:100%;position:absolute;left:33.333333%;border-left:1.8px dashed var(--muted)}.axis:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.interval,.point{position:absolute;top:50%;background:var(--teal);z-index:1}.interval{height:3px;transform:translateY(-50%)}.interval:before,.interval:after{content:"";position:absolute;top:-4px;width:2px;height:11px;background:inherit}.interval:before{left:0}.interval:after{right:0}.point{height:.83rem;width:.83rem;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px var(--page)}
+.range,.ticks{font-size:.81rem;color:var(--muted);text-align:right}.ticks{display:flex;justify-content:space-between;padding-top:.28rem;margin-top:.9rem;border-top:1px solid var(--line);font-size:.9rem}.axis,.ticks{margin-inline:.9rem}.ticks{position:relative;height:2rem}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:nth-child(1){left:0}.ticks span:nth-child(2){left:33.3333%}.ticks span:nth-child(3){left:66.6667%}.ticks span:nth-child(4){left:100%}
+@media(max-width:500px){.pair{font-size:.84rem}.axis,.ticks{margin-inline:.75rem}.resultbox .inner{padding:.65rem}.resultbox .keyline{font-size:.8rem}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#sign">1. Read the error</a>
+<a href="#exchange">2. Exchange the errors</a>
+<a href="#derive">3. Calculate the gain</a>
+<a href="#real">4. Test on text</a>
+<a href="#limit">5. Check the alternatives</a>
+</nav>
+<a href="readout.html">Previous lab · The last layer</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive experiment</p>
+<h1>Where do the errors belong?</h1>
+<p class="lead">A model makes four errors in one direction and four in the other. Which way should it change its next prediction? Try moving those same eight errors between two contexts.</p>
+<p><a href="#exchange">Try the exchange</a> or <a href="#real">jump to the text experiment</a>.</p>
+</header>
+<section id="sign">
+<h2>1. Read the error</h2>
+<p>Suppose memory suggests two possible next words, <strong>rain</strong> and <strong>snow</strong>. Together they carry half the reader’s probability. We can ask a simpler question before choosing between them. Will either suggestion be right?</p>
+<p>If the next word is rain, the answer is 1. If it is sun, the answer is 0. Subtract the reader’s forecast from the answer to get the <strong>signed error</strong>.</p>
+<p class="eq"><strong class="teal">Hit</strong> &nbsp; 1 − 0.5 = +0.5 &nbsp; · &nbsp; raise the probability<br><strong class="orange">Miss</strong> &nbsp; 0 − 0.5 = −0.5 &nbsp; · &nbsp; lower the probability</p>
+<p>The two errors have the same size. One says memory was underestimated. The other says it was overestimated.</p>
+</section>
+<section id="exchange">
+<h2>2. Exchange the errors</h2>
+<p>Imagine two new forecasts. It rains under clouds and the sun appears under clear skies. Each forecast borrows four errors from earlier examples. At first every hit goes to the cloudy forecast. Choose <strong>Exchange all</strong> and watch where the probabilities move.</p>
+<div class="box lab" id="demo" hidden>
+<div class="actions" role="group" aria-label="Error assignment presets">
+<button type="button" id="matched" aria-pressed="true">Match contexts</button>
+<button type="button" id="balanced" aria-pressed="false">Split evenly</button>
+<button type="button" id="swapped" aria-pressed="false">Exchange all</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<div class="controls">
+<label for="exchangeN"><output for="exchangeN" id="count">0 of 4</output>Pairs exchanged<input id="exchangeN" type="range" min="0" max="4" step="1" value="0"></label>
+<label for="strength"><output for="strength" id="factor">1.00×</output>Correction strength<input id="strength" type="range" min="0" max="2" step="0.05" value="1"></label>
+</div>
+<div class="graphs">
+<figure>
+<h3>Which past errors go where?</h3>
+<svg class="visual" id="flow" viewBox="0 0 336 242" role="img" aria-label="Two groups of four observation errors, assigned to the cloudy and clear forecasts."></svg>
+<figcaption>Each line carries one earlier error. The left column always contains four <strong class="teal">positive hits</strong> and four <strong class="orange">negative misses</strong>.</figcaption>
+</figure>
+<figure>
+<h3>How likely is a memory hit?</h3>
+<svg class="visual" id="bars" viewBox="0 0 336 242" role="img" aria-label="Memory probabilities before and after the edit."></svg>
+<figcaption>The dashed line marks the original 50%. Rain and snow share the colored probability in the same 3 to 2 ratio throughout.</figcaption>
+</figure>
+</div>
+<div class="stat" aria-live="polite" aria-atomic="true">
+<div>Pair similarity<b id="similarity">0.803265</b></div>
+<div>Signed contribution<b id="contribution">+0.800000</b></div>
+<div>Mean nats saved<b id="net">+0.509246</b></div>
+</div>
+<p id="message" class="note"></p>
+<details><summary>Why does the similarity stay fixed?</summary>
+<p>Choose two of the eight past errors independently with replacement. Half the time they agree and their Gaussian similarity is 1. Otherwise they differ by one and their similarity is exp(−½). The average is <strong>0.803265</strong> under every exchange. Any statistic of the error histogram stays fixed.</p>
+<p>This illustrates the difference between the distribution of errors and how errors relate to context. The Gaussian pair average is an ingredient in kernel estimates of quadratic error entropy. It is a similarity score in this example.</p>
+</details>
+</div>
+<p>The best way to see the contrast is to set the strength to 1. With matching contexts the correction saves <strong>0.509246 nats</strong> per prediction. Exchanging all four pairs costs <strong>1.090754 nats</strong>. An even split cancels the correction.</p>
+</section>
+<section id="derive">
+<h2>3. Calculate the gain</h2>
+<p>Start with rain at 30%, snow at 20%, sun at 15% and wind at 35%. The memory set contains rain and snow. Their combined chance <i>q</i> is 50%. Let <i>d</i> be the change we make to the log odds of this set.</p>
+<p>With four earlier hits, add the four errors and divide by the sum of their forecast variances plus a small stabilizer. Each forecast variance is ½ × ½ = ¼.</p>
+<p class="eq">d = (4 × ½) / (4 × ¼ + ¼) = 1.6</p>
+<p>Multiply both suggested probabilities by exp(<i>d</i>). The probabilities now sum to <i>Z</i> = 1 − <i>q</i> + <i>q</i> exp(<i>d</i>). Divide all four by <i>Z</i> to get a valid forecast. The combined chance rises to <strong>83.20%</strong>. Rain takes 60% of that total, so its chance rises from 30% to 49.92%.</p>
+<p>Log loss is the negative natural logarithm of the probability assigned to the observed word. For a hit we gain <i>d</i> from the multiplier. Every word pays the same normalization term. Writing <i>H</i> for the hit indicator gives an exact formula.</p>
+<p class="eq">Nats saved = H d − log Z<br>= (H − q) d − (log Z − q d)</p>
+<p>The first term in the second line rewards moving in the right direction. The second is a nonnegative cost for moving the forecast. This identity holds even for a vocabulary of thousands of tokens because the relative probabilities within each side stay fixed.</p>
+<details><summary>When is any positive step useful?</summary>
+<p>Fix a proposed direction <i>h</i> for each context. Scale it by a positive number <i>t</i>, so <i>d</i> = <i>th</i>. Let <i>M</i> be the mean of (<i>H</i> − <i>q</i>)<i>h</i> and let <i>B</i> be the mean of <i>h</i>². The curvature of binary log loss in log odds is at most ¼. The mean saving lies between the following bounds.</p>
+<p class="eq">tM − t²B/8 ≤ mean saving ≤ tM</p>
+<p>Some positive strength helps exactly when <i>M</i> is positive. A step that is too large can still lose. These statements apply to a fixed collection of predictions. The labels needed to measure <i>M</i> become available only after we make the forecasts.</p>
+</details>
+</section>
+<section id="real">
+<h2>4. Test on text</h2>
+<p>A small language model looked up three possible next tokens from earlier text. Repeated suggestions counted once when we calculated the probability of a hit. We adjusted this probability using confidence and token frequency, then asked whether errors in similar contexts could improve it further.</p>
+<p>We compared each new context with earlier examples using the model’s hidden state and clues about its prediction. Closer examples received more weight. This is a <strong>kernel</strong> estimate of the correction. We excluded neighbors with exactly the same two-token lookup key.</p>
+<p>For the control, we shuffled the errors among examples with similar forecast probabilities and token frequencies. Both methods had the same choices of neighborhood width and correction strength. We selected the settings separately on development text.</p>
+<div class="box resultbox" id="results" hidden>
+<div class="actions" role="group" aria-label="Evaluation text">
+<button id="Web" type="button" aria-pressed="true">Web</button>
+<button id="Technical" type="button" aria-pressed="false">Technical</button>
+</div>
+<figure class="inner">
+<p class="readout" id="plot-title">Bits saved by the kernel per 1,000 bytes</p>
+<div class="keyline small"><span><i class="rule"></i>Paired estimate and interval</span><span><i class="dash"></i>No change</span></div>
+<div id="plot"></div>
+<figcaption id="legend">Each comparison uses the same text. A point to the right of zero favors the kernel. The horizontal lines show adjusted 95% intervals. The left and right endpoints of the scale are −1.5 and +3.</figcaption>
+</figure>
+<p class="note" id="summary" aria-live="polite" aria-atomic="true"></p>
+<p id="parts" class="fine"></p>
+</div>
+<p>Using errors at their original locations saved <strong>1.784 bits per 1,000 bytes on Web</strong> and <strong>1.027 on technical text</strong> compared with the shuffle. All six paired starts favored the original assignment on each panel.</p>
+<details><summary>How were the comparisons made?</summary>
+<p>We used 192 Web hosts for fitting, 64 for selecting settings and a separate 128 for evaluation. Four groups of fitting hosts took turns supplying errors from a model fitted on the other groups. The correction used those errors with Gaussian weights. We divided by the weighted sum of forecast variances plus ¼ and capped the result between −2 and +2 before multiplying by the selected strength.</p>
+<p>Web had 10,920 targets, of which 2,823 had memory proposals. Technical text had 34,863 targets, of which 8,386 had proposals. All bytes count in the savings. The technical panel gives equal weight to Godot, OpenTelemetry, Electron and CCOS.</p>
+<p>The estimates average six paired starts. We resampled Web hosts and 405 shared calendar dates in the technical panel for 60,000 paired draws. The intervals use a Bonferroni adjustment for 28 comparisons and are conditional on the fitted models. We required at least one bit saved per 1,000 bytes, a positive lower bound, at least five positive starts and a positive mean after deleting any one host or date.</p>
+</details>
+</section>
+<section id="limit">
+<h2>5. Check the alternatives</h2>
+<p>Beating shuffled errors shows that their assignment matters. A harder test asks whether the model needs a neighborhood search to use the signal. A linear predictor can take the same hidden state and forecast clues and estimate the change directly.</p>
+<table class="rates">
+<caption>Token perplexity across the entire evaluation text. Lower is better.</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Web</th><th scope="col">Technical</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adaptive mixture</th><td>211.09</td><td>226.16</td></tr>
+<tr><th scope="row">Earlier blend</th><td>210.81</td><td>225.77</td></tr>
+<tr><th scope="row">Confidence and frequency</th><td>211.10</td><td>226.21</td></tr>
+<tr><th scope="row">Shuffled neighbors</th><td>211.09</td><td>226.27</td></tr>
+<tr class="focus"><th scope="row">Signed neighbors</th><td>210.31</td><td>225.79</td></tr>
+<tr><th scope="row">Direct linear predictor</th><td>210.07</td><td>225.75</td></tr>
+</tbody></table>
+<p class="small">The adaptive mixture learns how strongly to trust memory. The earlier blend averages its probabilities with those of a linear adjustment to token scores. The other methods change the chance of a memory hit while preserving both conditional distributions.</p>
+<p>The kernel’s advantage over confidence and frequency fell to 0.909 bits per 1,000 bytes on technical text, below our practical threshold. Its comparisons with the earlier blend and the linear predictor remained inconclusive on both panels.</p>
+<p class="note"><strong>What we learned.</strong> How errors line up with contexts carried useful information in this experiment. A direct linear predictor remained competitive. These texts had been examined before, and we used one prespecified shuffle. This result leaves open whether the pattern extends to new sources or improves pretraining.</p>
+</section>
+<footer><a href="readout.html">Previous lab · The last layer</a><a href="index.html">Course index</a><a href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/error-neighbors">Study, proofs and checks</a></footer>
+</main>
+</div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const write=(id,s)=>by(id).textContent=s;
+const press=(keys,id)=>keys.forEach(k=>by(k).setAttribute('aria-pressed',String(k===id)));
+const signed=(v,n=6)=>Math.abs(v)<.5*10**(-n)?(0).toFixed(n):(v>0?'+':'−')+Math.abs(v).toFixed(n);
+const percent=v=>(100*v).toFixed(2)+'%';
+const txt=(x,y,s,k='key',a='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" class="'+k+'">'+s+'</text>';
+const rect=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="var(--'+c+')"/>';
+function drawFlow(n){
+ const errors=Array.from({length:8},(_,j)=>j<4 ? .5 : -.5);
+ let svg=txt(13,18,'Errors')+txt(322,18,'Assigned to','key','end');
+ for(let g=0;g<2;g++){
+  const y=29+g*108;
+  svg+=rect(187,y,145,91,'panel',8);
+  svg+=txt(226,y+27,g?'Clear':'Cloudy')+txt(226,y+51,g?'Sun · miss':'Rain · hit','hint');
+  let plus=g?n:4-n;
+  svg+=txt(226,y+75,plus+' (+)  '+(4-plus)+' (−)','key');
+  svg+=txt(12,y+40,g?'−½':'+½')+txt(12,y+62,'×4','hint');
+ }
+ for(let j=0;j<8;j++){
+  const g=Math.floor(j/4), i=j%4, flip=i<n;
+  const start=42+22*i+108*g, end=42+22*i+108*(flip?1-g:g);
+  const col=g?'orange':'teal',sign=g?'−':'+';
+  svg+='<path class="flow" stroke="var(--'+col+')" d="M59 '+start+' C123 '+start+' 132 '+end+' 202 '+end+'"/>';
+  for(const [x,y] of [[59,start],[202,end]])svg+='<circle cx="'+x+'" cy="'+y+'" r="9.9" fill="var(--'+col+')"/>'+txt(x,y+5.5,sign,'white','middle');
+ }
+ by('flow').innerHTML=svg;
+ by('flow').setAttribute('aria-label','Cloudy receives '+(4-n)+' positive and '+n+' negative errors. Clear receives '+n+' positive and '+(4-n)+' negative errors.');
+ const similarity=errors.reduce((acc,a)=>acc+errors.reduce((s,b)=>s+Math.exp(-.5*(a-b)**2),0),0)/64;
+ write('similarity',similarity.toFixed(6));
+}
+function drawBars(q){
+ let svg=txt(12,18,'Hit probability')+txt(324,18,'Before 50%','hint','end');
+ for(let i=0;i<2;i++){
+  const p=i?1-q:q,y=33+108*i,c='link';
+  svg+=txt(12,y+17,i?'Clear · sun':'Cloudy · rain')+txt(324,y+17,percent(p),'key','end');
+  svg+=rect(12,y+30,312,22,'panel')+rect(12,y+30,312*p,22,c);
+  svg+='<path d="M168 '+(y+24)+'v34" class="guide" style="stroke:var(--ink)"/>';
+  svg+=txt(12,y+77,'True word','hint')+txt(324,y+77,(i?'Sun  ':'Rain  ')+percent(i ? .30*(1-p) : .60*p),'key','end');
+ }
+ by('bars').innerHTML=svg;
+ by('bars').setAttribute('aria-label','Memory hit forecasts, cloudy '+percent(q)+' and clear '+percent(1-q)+'.');
+}
+function refresh(){
+ const n=Number(by('exchangeN').value), t=Number(by('strength').value);
+ const d=(2-n)/1.25*t, q=1/(1+Math.exp(-d)), signal=d/2;
+ const gain=Math.log(2*q), cost=signal-gain;
+ write('count',n+' of 4');write('factor',t.toFixed(2)+'×');
+ press(['matched','balanced','swapped'],['matched','','balanced','','swapped'][n]);
+ drawFlow(n);drawBars(q);
+ write('contribution',signed(signal));write('net',signed(gain));
+ by('net').className=d>0?'teal':d<0?'orange':'';
+ const first=t===0?'With no correction both forecasts stay at 50%.':n===2?'Each forecast receives two hits and two misses. The errors cancel.':d>0?'Both observed words became more likely.':'Both observed words became less likely.';
+ write('message',first+' Signed contribution '+signed(signal)+' minus a cost of '+Math.max(0,cost).toFixed(6)+' gives '+signed(gain)+' nats saved per word.');
+}
+const reports={"Web":{"effects":{"M1":[1.765423084,0.726377997,2.819272294],"HALF":[1.135810597,-0.419862692,2.700024295],"C":[1.787984242,0.772474709,2.798129846],"D":[-0.553993301,-1.37663719,0.253875167],"S":[1.783515372,0.927353316,2.630276821]},"contribution":{"K":[3.049508296,1.261524054,1.787984242],"S":[0.192345224,0.187876354,0.00446887]}},"Technical":{"effects":{"M1":[0.795097309,0.294939075,1.298654805],"HALF":[-0.044784065,-0.77390335,0.684959755],"C":[0.908887868,0.413923894,1.394525612],"D":[-0.080007393,-0.509110471,0.352285457],"S":[1.026960691,0.611678222,1.430855051]},"contribution":{"K":[2.122155436,1.213267567,0.908887868],"S":[0.058689603,0.176762426,-0.118072823]}}};
+const comparisons=[['S','Shuffled neighbors'],['C','Confidence and frequency'],['M1','Adaptive mixture'],['HALF','Earlier blend'],['D','Direct linear predictor']];
+function show(panel){
+ press(['Web','Technical'],panel);
+ const {effects,contribution}=reports[panel];
+ const x=v=>100*(v+1.5)/4.5;
+ const fmt=v=>signed(v,3);
+ const plot=comparisons.map(([k,label])=>{
+  const [value,a,b]=effects[k];
+  return '<div class="compare"><div class="pair"><span>'+label+'</span><b>'+fmt(value)+'</b></div><div class="axis" aria-hidden="true"><div class="interval" style="left:'+x(a)+'%;width:'+(x(b)-x(a))+'%"></div><div class="point" style="left:'+x(value)+'%"></div></div><div class="range">Interval '+fmt(a)+' to '+fmt(b)+'</div></div>';
+ }).join('');
+ by('plot').innerHTML=plot+'<div class="ticks" aria-hidden="true"><span>−1.5</span><span>0</span><span>+1.5</span><span>+3</span></div>';
+ write('plot-title',panel+' · Bits saved by the kernel per 1,000 bytes');
+ write('summary','Against shuffled neighbors the kernel saved '+effects.S[0].toFixed(3)+' bits per 1,000 bytes. Against the direct linear predictor it cost '+Math.abs(effects.D[0]).toFixed(3)+' bits, with an interval spanning zero.');
+ const k=contribution.K,s=contribution.S;
+ write('parts','Relative to confidence and frequency alone, the signed contribution was '+fmt(k[0])+' and the movement cost was '+k[1].toFixed(3)+'. The shuffle gave '+fmt(s[0])+' and cost '+s[1].toFixed(3)+' in the same units.');
+}
+by('theme').addEventListener('change',()=>{
+ if(by('theme').value)document.documentElement.dataset.theme=by('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+for(const id of ['exchangeN','strength'])by(id).addEventListener('input',refresh);
+for(const [id,n] of [['matched',0],['balanced',2],['swapped',4],['reset',0]])by(id).addEventListener('click',()=>{
+ by('exchangeN').value=n;if(id==='reset')by('strength').value=1;refresh();
+});
+for(const name of ['Web','Technical'])by(name).addEventListener('click',()=>show(name));
+refresh();show('Web');
+for(const id of ['themebox','demo','results'])by(id).hidden=false;
+</script>
+</body>
+</html>

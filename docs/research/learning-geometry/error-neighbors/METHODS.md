@@ -1,0 +1,39 @@
+# What stayed fixed and what changed
+
+[Findings](README.md) · [Algebra and verification](proof/README.md) · [Additional geometry experiment](distance/README.md)
+
+## Prediction and samples
+
+Use the six ordinary dot readers of the [memory training experiment](../readout/) at 216 updates, seeds 7311 to 7316. Their 2,046-token vocabulary and training order stay fixed. For the observed prefix, the three continuations come from distinct reference hosts under the two-token key. They may name the same token. A bank of 644 hosts supplies the suggestions. Let their frequencies divided by three be the vote distribution. The adaptive forecast M1 is the convex mixture of the reader and those votes, with a weight predicted by a logistic model. HALF averages M1 with a forecast that shifts logits in proportion to vote fractions. See [the earlier experiment](../votes/). We checked both against the original grouped forecasts.
+
+The existing split permutes 384 Web hosts with NumPy default_rng(81001). Use the first 192 for fitting, 64 for selecting scales, and the remaining 128 for evaluation. They supply 4,331, 1,433 and 2,823 eligible predictions. The four technical sites contribute 8,386 eligible evaluation predictions. The reader sees the fixed tokenized prefix. These are conditional predictions under a supplied segmentation. No raw-stream or prospective publisher result is implied. Keys can repeat across sources.
+
+## Neighbor comparison
+
+**Base inputs.** The 13 features are log prefix length, log key count, mean log one plus token frequency among votes, indicators for two and one distinct choices, vote share seen in the prefix, log one plus past occurrences, vote share repeating the last token, the mean reader probability of the suggestions, its logarithm, log maximum probability, reader entropy and vote share agreeing with the reader’s top token. Add the log odds of the M1 set mass as input 14. Center by fitting means, divide by fitting standard deviations with floor 0.02, then clip to ±4. Hidden state features are the 48 coordinates before the vocabulary matrix.
+
+**Donor errors.** In each of four groups of 48 fitting hosts, predict using M1 refitted on the other three groups. The M1 fit minimizes mean token log loss plus 0.001 times squared slope norm. Three Adam starts differ by intercept (−4, −2, 0), with 400 iterations at 0.03. The intercept calibration in the original full M1 is zero and the selected slope is one for all starts. C then adjusts M1's set log odds linearly using those same log odds and mean log frequency with logistic loss. Both fits, including scaling, exclude the predicted host block. Record membership minus C probability. Fit final M1 and C on all fitting hosts. The donor log odds feature uses out-of-fold M1. Query features use the final predictor.
+
+**Correction.** For each of the two blocks, cues and state, compute the mean squared distance across its standardized coordinates, then average the two distances to get $d^2$. For width $s$ set $w_i=\exp(-d_i^2/(2s^2))$, with zero for any donor matching the current two-token key. For donor probabilities $q_i$ and signed errors $e_i$, the predicted adjustment to C is
+
+$$h=a\,\mathrm{clip}\left(\frac{\sum_i w_i e_i}{0.25+\sum_i w_i q_i(1-q_i)},-2,2\right).$$
+
+Choose width in 0.25, 0.5, 1 and 2 and multiplier in 0, 0.25, 0.5, 1 and 2 by development log loss per eligible token, ties to smaller multiplier then width. Refit no coefficients after development. K uses both blocks. X uses only cues, Z only state, U permits exact repeats. S permutes only the errors in the numerator within joint empirical quartiles of predicted probability and frequency, NumPy default_rng(95008), separately per start. The single permutation is a control, not a randomization test. The denominator stays attached to donor contexts.
+
+**Direct fits.** The M1 set log odds are the fixed offset. L uses 14 cues, A adds positive parts and squares, D adds the hidden state to L. Minimize mean binary logistic loss plus half the squared coefficient norm times 0.002, with 0.006 on A’s extra terms, no intercept penalty. C uses the same penalty on its two slopes. Choose multipliers for L, A and D using the grid above. The distribution outside and inside the set retains its relative probabilities. Score changes against all 2,046 tokens agreed with the binary identity to within 2×10⁻¹⁴ nats.
+
+## Representation comparison
+
+This was a separate follow-up after seeing the neighbor result. Only the provider of D's extra 48 features changes. No stage of language modeling is retrained. Keep the same reader and 14 cues throughout. Refit each probe on the original 192 fitting hosts with its own scaling and development choice. F0, F1, F64 and F216 use full states at initialization and after 1, 64 and 216 updates. One and two retain the final one or two tokens at their original absolute positions, then run both attention layers on those tokens. Frozen uses the original F216 correction and normalization with the two-token input. Selected complete prefixes were independently re-evaluated. Last, pair and position add a categorical intercept to L with one unit of ridge curvature in summed loss, zero for unseen groups. These controls differ in capacity. They isolate simple identity signals without claiming a unique decomposition of representation.
+
+## Reporting and checks
+
+Within each site divide totals by all targets for token loss, or all bytes for bits per byte. Compute technical means over the four site rates, average starts in loss space and exponentiate token loss once. The tables use natural logarithms for token loss. Savings in CSV are bits per byte, scaled by 1,000 in the article. Positive favors the first arm. Seen and new contributions use the same all-byte denominator.
+
+Average starts before 60,000 paired bootstrap draws of whole Web hosts or shared dates across the four technical sites. The 428 site-days map to 405 dates. Recompute site denominators each draw. Seeds 95171 and 96133, Web first. Adjust the 95% percentile intervals within each study using tail probabilities 0.025/28 and 0.025/38. Require a mean gain of at least one bit per thousand bytes, lower limit above zero, five of six positive starts and positive gain after every single-group deletion. Harm is symmetric. Intervals condition on the six fits, bank and source panels. The two studies overlap. No individual time window counts as a separate host.
+
+The neighbor study required K to clear M1, HALF, C, L, A, D, S, X and Z in both families. The more limited test against C and S also missed the technical threshold against C. The later study required F216 to beat F0, one216, two216, last, pair and L in both families to support a claim about learning to use the longer prefix.
+
+Independent arithmetic recovered the 25,986 held-fold donor predictions, 690 candidate development losses, all 48 selections and 36,696 grouped comparisons of gains and winner counts. A second formula initially exceeded a 10⁻⁹ logit tolerance, with maximum discrepancy 1.48×10⁻⁷. Original arithmetic reproduced the held-fold logits exactly. The state comparison independently recovered 72 scale selections and all 38 decisions. Nine independent optimizer refits on one start agreed within 8×10⁻⁷ logit units. Aggregate checks are available in [verify.py](verify.py). They do not refit the private readers or recover the group bootstrap from public rows.
+
+Run `python3 verify.py` in this folder, then `python3 proof/check.py`. To repeat the proof audit from this folder with Mathlib on LEAN_PATH, run `(cd proof && PC80=../../votes/moments bash proof.sh)`. To reproduce the graph, run `python3 plot.py neighbors/means.csv origin/means.csv origin/decisions.csv chart.svg`. The public files exclude model states, article text and per-source predictions.
