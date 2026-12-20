@@ -5,6 +5,22 @@ Updated December 19, 2026 · [Research tree](RESEARCH_TREE.md) · [Research hand
 The archive contains direct evaluations of small KAM checkpoints, retrieval pipelines with frozen pretrained encoders and readers, and deterministic controls. Each row identifies the comparison and evaluation slice. Scores are paired within rows and cover different systems and splits across rows.
 
 
+### Which parameters should learn from memory?
+
+[Swap the output matrix](https://www.raulv.dev/KAM/readout.html) · [Study and proofs](learning-geometry/readout/) · [Complete scores and accuracy](learning-geometry/readout/learning/means.csv) · [80 paired tests](learning-geometry/readout/learning/decisions.csv)
+
+Token perplexity at 216 updates with dot attention. Lower is better. Each row uses the same six starts and 1,161,289 training targets per start. Web has 10,920 evaluation targets on 128 hosts. Technical has 34,863 targets on four sites averaged in log loss. “With memory” uses 15% from the same bank on covered tokens. All sources were previously examined.
+
+| Training signal for vocabulary matrix / rest | Web alone | Web with memory | Technical alone | Technical with memory |
+|---|---:|---:|---:|---:|
+| Ordinary / ordinary | 229.60 | 215.02 | 239.41 | 229.33 |
+| Ordinary / mixture | 234.84 | 216.61 | 244.06 | 230.94 |
+| Mixture / ordinary | 234.18 | 215.31 | 243.25 | 229.18 |
+| Mixture / mixture | 239.61 | 216.26 | 248.29 | 230.53 |
+| Half of each loss throughout | 232.26 | 214.53 | 241.74 | 228.92 |
+
+Both split updates were worse than ordinary training without memory. With the bank attached, the third row beat the second on both panels, with no decisive advantage over ordinary training. The projected hinge reader gave the same decision. The half-loss row is a reused reference. Its earlier comparison against ordinary training with memory did not clear the joint rule. Retain ordinary training and evaluate the optional lookup separately.
+
 ### Does the total learning weight explain the cost of memory?
 
 [Interactive experiment](https://www.raulv.dev/KAM/compensation.html) · [Evidence and proofs](learning-geometry/compensation/) · [Complete scores](learning-geometry/compensation/training/means.csv) · [All 36 comparisons](learning-geometry/compensation/training/decisions.csv)

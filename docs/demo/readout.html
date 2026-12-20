@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Move a reader’s predictions in two dimensions, solve for a bias and a temperature, then swap vocabulary weights between matched language models.">
+<title>Can we fix the last layer? · Kernel Adaptive Memory</title>
+<style>
+:root {color-scheme:light;--page:#fff;--panel:#f5f7fa;--ink:#222832;--muted:#505a69;--line:#d7dde6;--link:#285c9e;--note:#eef5fd;--teal:#006f61;--orange:#9a491b;--silver:#788596;font:16px/1.65 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}}
+:root[data-theme=dark]{color-scheme:dark;--page:#14181e;--panel:#1e242d;--ink:#f0f2f6;--muted:#b4bfce;--line:#414b58;--link:#9ec6fc;--note:#202f44;--teal:#72e5ce;--orange:#ffb88e;--silver:#97a7b9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page)}a{color:var(--link);text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--link);outline-offset:4px}.skip{position:absolute;left:1rem;top:-20rem}.skip:focus{top:.5rem;background:var(--page);padding:1rem;z-index:2}
+.book{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:auto}
+aside{border-right:1px solid var(--line);font-size:.88rem;min-height:100vh;align-self:start;position:sticky;top:0;padding:2.4rem 1.5rem;max-height:100vh;overflow:auto}
+.brand{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+aside p{margin:.3rem 0 1.5rem;color:var(--muted)}
+nav a{display:block;padding:.35rem 0;color:var(--muted);text-decoration:none}nav a:hover{text-decoration:underline;color:var(--link)}
+.theme{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}select,button{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--silver);border-radius:.35rem;padding:.34rem .55rem}button{cursor:pointer}button:hover{border-color:var(--link);color:var(--link)}
+main{padding:2.6rem clamp(1.2rem,4vw,3.6rem) 4rem;min-width:0}h1,h2,h3{line-height:1.2;font-weight:650;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em;margin:0 0 1rem}h2{font-size:clamp(1.55rem,2.6vw,2.1rem);margin:0 0 .95rem;letter-spacing:-.025em}h3{font-size:1.23rem;margin:1.25rem 0 .6rem}p{margin:.7rem 0 1rem}section{margin-top:2.5rem;scroll-margin-top:1rem}header p,.read{max-width:74ch}.lead{font-size:1.15rem;color:var(--muted)}.kicker{color:var(--link);font-size:.83rem;font-weight:700;margin:0 0 .7rem;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--note);border-left:.24rem solid var(--link);padding:.9rem 1.2rem}.box{background:var(--panel);border:1px solid var(--line);padding:1rem clamp(.75rem,2vw,1.35rem);border-radius:.6rem}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1rem}.controls label{font-weight:600}.controls select,.controls input[type=range]{display:block;width:100%;margin:.4rem 0;accent-color:var(--link)}output{font-variant-numeric:tabular-nums;color:var(--link)}.switches{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.switches input{accent-color:var(--link)}.graphs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center}figure{margin:1rem 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:15px}figcaption,.small,footer{font-size:.91rem;color:var(--muted)}.teal{color:var(--teal)}.orange{color:var(--orange)}.number{font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1rem}.stat>div{background:var(--page);padding:.6rem .8rem;border-radius:.35rem;border:1px solid var(--line);font-size:.84rem}.stat b{font-size:1.22rem;display:block;font-variant-numeric:tabular-nums}
+.eq{display:block;padding:.55rem 1rem;overflow-wrap:anywhere;background:var(--panel);font:1.12rem/1.55 Georgia,serif}
+.overflow{overflow:auto;margin:1rem 0 1.35rem}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.45}caption{text-align:left;padding:0 0 .55rem;font-weight:650;color:var(--ink)}th,td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);color:var(--muted)}tbody th{font-weight:550}.focus{background:var(--note)}summary{cursor:pointer;color:var(--link);font-weight:600}details{margin:1.15rem 0}.compact{max-width:67rem;margin:0 auto}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.compact main{padding-top:1.7rem}
+@media(max-width:960px){.book{display:block}aside{position:static;min-height:0;padding:1rem 1.2rem;border-right:none;border-bottom:1px solid var(--line)}aside p,aside strong{display:none}nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}.theme{border:0;padding:0;margin:0;float:right}nav a{padding:.18rem 0}main{padding-top:1.6rem}}
+@media(max-width:680px){.controls,.graphs{grid-template-columns:1fr}.controls{gap:.35rem}.stat{grid-template-columns:1fr}.stat b{float:right;font-size:1rem}.graphs figure{max-width:27rem;margin:.5rem auto}.graphs{gap:0}th,td{padding:.45rem .38rem}table{font-size:.85rem}input[type=range]{min-height:1.6rem}.theme{float:none;margin-bottom:.5rem}.controls select{max-width:100%}}
+@media print{aside,.skip,.controls,.switches,button{display:none}.book{display:block}.overflow{overflow:visible}table{font-size:.72rem}th,td{padding:.2rem}main{padding:0}section{break-before:auto}figure,table{break-inside:avoid}}
+[hidden]{display:none!important}aside nav{margin:1rem 0}p,li{max-width:74ch}code{font:1em ui-monospace,Menlo,monospace}details{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}summary{line-height:1.45}.box p:last-child,details p:last-child{margin-bottom:0}
+
+
+
+.box,.sample{font-variant-numeric:tabular-nums}.box .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.setting{display:flex;flex-wrap:wrap;gap:.2rem .5rem;justify-content:space-between;align-items:baseline}
+.controls output{font-weight:650}.controls input{height:1.8rem}.switches{justify-content:flex-start;gap:.6rem;padding:.4rem 0 .9rem;border-bottom:1px solid var(--line)}.switches button{font-size:.91rem}
+.lab{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1.4rem;align-items:center;margin:1rem 0}
+.lab figure{margin:0;min-width:0}.lab svg{max-width:26rem;margin:0 auto .45rem}.lab svg text{font-size:14.5px}
+.lab .tick{fill:var(--muted)}.lab .axis{stroke:var(--line);stroke-width:1}.lab .curve{fill:none;stroke-width:3.25;stroke-linejoin:round;stroke-linecap:round}
+.labelrow{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.91rem;font-weight:650;margin:0 0 .55rem}
+.lab figcaption,.small{line-height:1.48}.lab .card{background:var(--page);border:1px solid var(--line);border-radius:.45rem;padding:.8rem 1rem}
+.panel{display:grid;gap:1rem}.pair{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.1rem .65rem;font-size:.95rem;font-weight:650}
+.meter{position:relative;height:.86rem;border-radius:.18rem;background:var(--panel);margin:.36rem 0 .44rem;box-shadow:inset 0 0 0 1px var(--line)}
+.meter:after{position:absolute;display:block;top:-.18rem;bottom:-.18rem;content:"";left:50%;border-left:1.5px dashed var(--ink)}
+.meter span{display:block;background:currentColor;height:100%;border-radius:.18rem}
+.pick{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.84rem;gap:.25rem .65rem;color:var(--muted)}
+.pick strong{color:var(--ink)}.combine{font-weight:650}.message{margin-bottom:0}.message p{margin:.35rem 0}
+.formula{font-variant-numeric:tabular-nums}.eq{font-family:Georgia,serif;overflow-wrap:break-word}
+aside nav{margin:.9rem 0}.inline{display:block;margin:.45rem 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}.steps button{font-size:.92rem}.steps button[aria-pressed=true]{font-weight:650;border:1px solid var(--link);color:var(--link);background:var(--note)}
+.sample table{margin-top:.75rem}.sample th,.sample td{white-space:normal;line-height:1.4;padding:.45rem .6rem}.sample td{font-variant-numeric:tabular-nums}
+.sample th:first-child{width:48%}.sample tr:last-child{font-weight:650}.sample tbody th:last-child{width:25%}
+@media(max-width:960px){.theme{float:none;margin:.4rem 0 0}}
+@media(max-width:760px){.box .controls,.lab{grid-template-columns:minmax(0,1fr);gap:.55rem}.lab{gap:1rem}.lab .card{padding:.75rem .9rem}.pair{font-size:.96rem}.lab .panel{gap:.83rem}}
+@media(max-width:520px){main{padding-inline:.85rem}.box{padding:.75rem}.sample td,.sample th{font-size:.82rem;padding:.42rem .14rem}.sample th:first-child{width:42%}.eq{font-size:1.03rem}.controls input{margin:.1rem 0}.steps button{padding:.37rem .24rem;font-size:.85rem}}
+@media print{.steps,.controls{display:none}.meter,.box{print-color-adjust:exact}.lab{grid-template-columns:1fr 1fr}.lab figure{break-inside:avoid}}
+.lab{align-items:start}.lab .panel{gap:.78rem}.lab svg{max-width:23rem}.lab .legend{margin-bottom:.6rem}
+.demo{font-variant-numeric:tabular-nums}.demo .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.2rem}
+.paths{display:flex;gap:.42rem;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);margin-top:.6rem;padding-top:.75rem}
+.paths button{font-size:.92rem;min-height:2.45rem;flex:1 1 auto}
+.demo button[aria-pressed=true]{color:var(--link);background:var(--note);border-color:var(--link);font-weight:650}
+.prob{height:.78rem;border-radius:.22rem;background:var(--panel);position:relative;margin:.45rem 0;box-shadow:inset 0 0 0 1px var(--line)}
+.prob span,.trace span{display:block;height:100%;border-radius:.22rem;background:var(--orange)}
+.prob i{width:.19rem;background:var(--teal);position:absolute;top:-.21rem;bottom:-.21rem;box-shadow:0 0 0 1px var(--page);transform:translateX(-50%)}
+.prob i:after{content:"";position:absolute;background:inherit;width:.46rem;height:.46rem;transform:rotate(45deg);top:0;left:-.13rem}
+.mini{padding-top:.65rem;margin-top:.15rem;border-top:1px solid var(--line)}
+.lab .note{padding:.7rem .82rem;margin:0;line-height:1.5}
+.results table{font-size:.94rem;margin:.8rem 0}
+.results th,.results td{padding:.52rem .38rem;line-height:1.4;white-space:normal}
+.results tr:last-child td,.results th{font-weight:550}.results .thin{max-width:9rem}
+.trace{height:.48rem;margin:.28rem 0;background:var(--line);border-radius:.22rem}
+.trace span{background:var(--link)}
+#gap3bar{background:var(--orange)}#gap2bar{background:var(--teal)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.choice button{min-height:2.8rem;padding:.34rem .55rem;font-size:.94rem}
+.choice span{grid-column:1/-1;font-weight:600;font-size:.9rem}
+.hero-num{font-size:1.32rem;font-weight:650;color:var(--link)}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.65rem 0 .4rem}
+.rates div{background:var(--page);border:1px solid var(--line);border-radius:.4rem;padding:.7rem .85rem}
+.rates b,.rates span{display:block}.rates .small{font-size:.86rem}.fine{font-size:.94rem}
+@media(max-width:760px){.lab .panel{width:100%;max-width:29rem;margin:auto}.choices,.demo .controls{grid-template-columns:minmax(0,1fr);gap:.5rem}.rates div{padding:.6rem}.choice button{min-height:2.6rem}}
+@media(max-width:500px){.results th,.results td{font-size:.81rem;padding:.48rem .18rem}.rates{grid-template-columns:minmax(0,1fr)}.rates div{display:grid;grid-template-columns:1fr auto;align-items:baseline}.rates span.small{grid-column:1/-1}.paths button{font-size:.86rem}.lab .card{padding:.8rem}.hero-num{font-size:1.16rem}}
+@media print{.paths,.choices,.lab .switches{display:none}.results table{font-size:.83rem}.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="book">
+<aside aria-label="Lesson navigation">
+<a class="brand" href="index.html">Kernel Adaptive Memory</a><p>Raul Valle</p>
+<strong>Learning the geometry of retrieval</strong>
+<nav aria-label="On this page">
+<a href="#words">1. Read the scores</a>
+<a href="#plane">2. Move two predictions</a>
+<a href="#contrast">3. Find the limit</a>
+<a href="#swap">4. Swap the matrix</a>
+<a href="#order">5. Change the order</a>
+</nav>
+<a href="compensation.html">Previous lab · Removing memory</a>
+<div class="theme" id="themebox" hidden><label for="theme">Theme </label><select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<p class="kicker">Learning the geometry of retrieval · Interactive experiment</p>
+<h1>Can we fix the last layer?</h1>
+<p class="lead">A model predicts rain too often. Should we lower its score for “rain” everywhere? Try fixing two forecasts at once, then see what happened when we exchanged the last layer of two trained readers.</p>
+<p><a href="#plane">Try the two forecasts</a> or <a href="#swap">jump to the language models</a>.</p>
+</header>
+<section id="words">
+<h2>1. Read the scores</h2>
+<p>Suppose a reader finishes “Tomorrow we expect…” with just two possible words, <strong>rain</strong> and <strong>sun</strong>. Each word gets a score. The difference between them gives the log odds of rain.</p>
+<p class="eq">r = score(rain) − score(sun)<br>Odds of rain = exp(r)<br>Chance of rain = exp(r) / (1 + exp(r))</p>
+<p>When <i>r</i> is zero, either word has a 50% chance. A reference reader gives rain a score advantage of <strong>+1</strong> under thick clouds and <strong>−1</strong> under clear skies. That means a 73.1% chance of rain in the first context and 26.9% in the second.</p>
+<p>Another reader gives <strong>+3</strong> and <strong>+1</strong>. We can recover both reference predictions by subtracting two from the rain score everywhere. That shared adjustment is a <strong>bias</strong>.</p>
+</section>
+<section id="plane">
+<h2>2. Move two predictions</h2>
+<p>One dot represents both contexts. Its horizontal position is the log odds of rain under clouds. Its height is the log odds under clear skies. Move the orange dot onto the teal diamond to reproduce the reference.</p>
+<div class="box demo">
+<div id="adjust" hidden>
+<div class="switches" role="group" aria-label="Reader to adjust">
+<button type="button" id="shift" aria-pressed="true">Shared offset</button>
+<button type="button" id="stretch" aria-pressed="false">Too confident</button>
+<button type="button" id="collapse" aria-pressed="false">Same forecast</button>
+<button type="button" id="reverse" aria-pressed="false">Reversed skies</button>
+</div>
+<div class="controls">
+<div><div class="setting"><label for="bias">Rain bias</label><output id="bt" for="bias">0.00</output></div>
+<input type="range" id="bias" min="-6" max="6" step="0.05" value="0" aria-valuetext="0.00"></div>
+<div><div class="setting"><label for="scale">Inverse temperature</label><output id="tt" for="scale">1.00×</output></div>
+<input type="range" id="scale" min="0.25" max="2" step="0.05" value="1" aria-valuetext="1.00×"></div>
+</div>
+<div class="paths">
+<button type="button" id="project">Best bias at this scale</button>
+<button type="button" id="match">Try to match both</button>
+<button type="button" id="reset">Reset example</button>
+</div>
+</div>
+<noscript><p>This page shows the default forecast and the measured Web comparison. Enable scripting to change examples.</p></noscript>
+<div class="lab">
+<figure>
+<div class="labelrow legend"><span class="orange">● Edited reader</span><span class="teal">◆ Reference</span></div>
+<svg viewBox="0 0 358 338" role="img" aria-labelledby="axes-title axes-desc">
+<title id="axes-title">Log odds of rain in two contexts</title>
+<desc id="axes-desc">Edited log odds of rain under clouds and clear skies are +3.00 and +1.00. Reference log odds are +1 and −1. The dashed line has a fixed context gap of +2.00.</desc>
+<rect x="60" y="18" width="268" height="268" fill="var(--page)" stroke="var(--line)"/>
+<path class="axis" d="M127 18V286 M261 18V286 M60 85H328 M60 219H328"/>
+<path stroke="var(--silver)" stroke-width="1.35" d="M194 18V286 M60 152H328"/>
+<path id="line" d="M127.00000 286.00000L328.00000 85.00000" stroke="var(--link)" stroke-width="2.3" stroke-dasharray="7 5"/>
+<path id="distance" d="M294.50000 118.50000L227.50000 185.50000" stroke="var(--ink)" stroke-width="1.45"/>
+<circle id="point" cx="294.50000" cy="118.50000" r="9" fill="var(--orange)" stroke="var(--page)" stroke-width="1.5"/>
+<path id="target" d="M227.50000 185.50000m0 -6l6 6 -6 6 -6 -6Z" fill="var(--teal)" stroke="var(--page)" stroke-width="1.35"/>
+<g text-anchor="middle">
+<text class="tick" x="60" y="306" id="xm">−4</text>
+<text class="tick" x="194" y="306">0</text>
+<text class="tick" x="328" y="306" id="xp">4</text>
+<text x="194" y="329">Under clouds</text>
+<text transform="translate(16 152) rotate(-90)">Under clear skies</text>
+</g>
+<g text-anchor="end">
+<text class="tick" x="50" y="23" id="yp">4</text>
+<text class="tick" x="50" y="157">0</text>
+<text class="tick" x="50" y="291" id="ym">−4</text>
+</g>
+</svg>
+<figcaption>Changing the bias moves the dot along the dashed line. Changing the scale can move the line. The solid segment shows the remaining error. The axes expand for large scores.</figcaption>
+</figure>
+<div class="card">
+<div class="panel" aria-live="polite" aria-atomic="true">
+<div class="fine"><strong>Edited log odds</strong><br><span id="edit">(+3.00, +1.00) → (+3.00, +1.00)</span></div>
+<div>
+<div class="pair"><span>Under clouds</span><b class="orange" id="p0">95.3%</b></div>
+<div class="prob" aria-hidden="true"><span id="bar0" style="width:95.2574127%"></span><i style="left:73.105858%"></i></div>
+<div class="pick"><span>Reference 73.1%</span><span id="r0">Log odds +3.00</span></div>
+</div>
+<div>
+<div class="pair"><span>Clear skies</span><b class="orange" id="p1">73.1%</b></div>
+<div class="prob" aria-hidden="true"><span id="bar1" style="width:73.1058579%"></span><i style="left:26.894142%"></i></div>
+<div class="pick"><span>Reference 26.9%</span><span id="r1">Log odds +1.00</span></div>
+</div>
+<div class="mini"><div class="pair"><span>Context gap</span><b id="delta">+2.00</b></div>
+<div class="pick"><span>Reference gap +2.00</span></div></div>
+<p class="note" id="status">The gap already matches. The best bias will move the dot onto the diamond.</p>
+</div></div></div>
+</div>
+<p><strong>Try “Same forecast” and then “Best bias at this scale.”</strong> Both contexts now have the right average log odds, zero. The reader gives each a 50% chance of rain. The reference separates the two forecasts by 46.2 percentage points.</p>
+</section>
+<section id="contrast">
+<h2>3. Find the limit</h2>
+<p>The inverse temperature <i>t</i> multiplies both log odds before we add the bias <i>b</i>. It must be positive. Values above one sharpen the original forecasts and values between zero and one soften them.</p>
+<p>Call the original log odds <i>x</i> and <i>y</i>. To hit the diamond we need two equations. Subtract them and the shared bias cancels. Add them and we get the required bias.</p>
+<p class="eq">tx + b = 1 &nbsp; and &nbsp; ty + b = −1<br>t(x − y) = 2<br>b = −t(x + y) / 2</p>
+<p>For the overconfident reader, <i>x</i> = 2 and <i>y</i> = −2. Its gap is four, so a scale of ½ and zero bias recover the reference. Now give the reader <i>x</i> = <i>y</i> = 3. Every scale leaves its gap at zero. A positive scale also preserves a reversed ordering.</p>
+<details><summary>Why is the displayed bias the best one?</summary>
+<p>For equally weighted contexts, take the mean squared difference from the two reference log odds. Expand the squares and collect terms.</p>
+<p class="eq">[(tx + b − 1)² + (ty + b + 1)²] / 2<br>= [b + t(x + y) / 2]² + [t(x − y) / 2 − 1]²</p>
+<p>The first square disappears when the average is right. The second remains unless the scaled gap matches. This also explains the picture. The closest point on the dashed line is the perpendicular projection of the diamond onto that line.</p>
+<p>In a larger vocabulary, one scale must work for every pair of tokens and every pair of contexts. A shared offset for each token can then match the means. The proof concerns exact reproduction of a fixed reader on a finite set. A better match to that reader can still be a worse prediction of the actual word.</p>
+</details>
+</section>
+<section id="swap">
+<h2>4. Swap the matrix</h2>
+<p>A language model turns a sentence into a vector <i>h</i>. Its final layer gives each word a score by taking a dot product with that word’s row of a matrix <i>W</i> and adding a bias. Each coordinate of <i>h</i> is a number that can change with the sentence.</p>
+<p class="eq">score(word) = W<sub>word</sub> · h + b<sub>word</sub></p>
+<p>Changing a bias adds the same amount to that word’s score everywhere. Changing a row of <i>W</i> can add different amounts in different sentences. We tested how much this distinction mattered in two small language models.</p>
+<p>We trained an <strong>ordinary reader</strong> and a <strong>memory-trained reader</strong> from the same starting weights on the same text in the same order. The second reader used memory for 15% of its prediction wherever a lookup was available. We then removed the memory, froze both models and exchanged just the vocabulary matrix.</p>
+<div class="box demo results">
+<div id="experiments" hidden>
+<div class="choices">
+<div class="choice" role="group" aria-labelledby="panelLabel">
+<span id="panelLabel">Evaluation text</span>
+<button type="button" id="Web" aria-pressed="true">Web</button>
+<button type="button" id="Technical" aria-pressed="false">Technical</button>
+</div>
+<div class="choice" role="group" aria-labelledby="modelLabel">
+<span id="modelLabel">Attention rule</span>
+<button type="button" id="D" aria-pressed="true">Dot</button>
+<button type="button" id="P" aria-pressed="false">Projected hinge</button>
+</div></div>
+</div>
+<table>
+<caption id="variant">Web · Dot attention</caption>
+<thead><tr><th scope="col">Other layers</th><th scope="col">Matrix</th><th scope="col">Bits per byte</th><th scope="col" class="thin">Extra bits per 1,000 bytes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ordinary</th><td>Ordinary</td><td id="bpb0">2.613679</td><td><span id="gap0">0.00</span><div class="trace" aria-hidden="true"><span id="gap0bar" style="width:0.000000%"></span></div></td></tr>
+<tr><th scope="row">Ordinary</th><td>Memory</td><td id="bpb1">2.628006</td><td><span id="gap1">14.33</span><div class="trace" aria-hidden="true"><span id="gap1bar" style="width:65.123920%"></span></div></td></tr>
+<tr><th scope="row">Memory</th><td>Ordinary</td><td id="bpb2">2.629645</td><td><span id="gap2">15.97</span><div class="trace" aria-hidden="true"><span id="gap2bar" style="width:72.572284%"></span></div></td></tr>
+<tr><th scope="row">Memory</th><td>Memory</td><td id="bpb3">2.634200</td><td><span id="gap3">20.52</span><div class="trace" aria-hidden="true"><span id="gap3bar" style="width:93.277017%"></span></div></td></tr>
+</tbody></table>
+<p class="small">Lower is better. Each bar runs from 0 to 22 extra bits per 1,000 bytes relative to the first row. “Memory” identifies the training run that supplied the weights. All four readers predict without the lookup.</p>
+<div class="rates" aria-live="polite" aria-atomic="true">
+<div><b>Insert matrix</b><span class="hero-num" id="ins">14.33 added</span><span class="small" id="ins-ci">Interval 10.89 to 18.09</span></div>
+<div><b>Restore matrix</b><span class="hero-num" id="fix">4.56 saved</span><span class="small" id="fix-ci">Interval 1.44 to 7.92</span></div>
+</div>
+<p class="small">Effects and paired simultaneous 95% intervals are in bits per 1,000 bytes. Compare rows 1 and 2 for insertion and rows 4 and 3 for restoration. Both effects use unrounded values.</p>
+<p class="note" id="recovery">The full gap is 20.52 bits per 1,000 bytes. Restoring just the ordinary matrix closes 22.2% of that gap.</p>
+<details><summary>What was held fixed?</summary>
+<p>For each comparison we used six paired starts at update 216. The models share a vocabulary of 2,046 tokens and have two transformer blocks. Dot uses the usual query and key dot product. Projected hinge adds a learned bend to the attention scores. Each swap uses two readers with the same attention rule and start.</p>
+<p>There are 10,920 predictions from 128 Web hosts and 34,863 from four technical sites. We averaged the technical results equally over Godot, OpenTelemetry, Electron and CCOS. Both sets had already been studied. The intervals use 60,000 paired bootstrap draws of whole hosts or days within each site, with a Bonferroni adjustment across 52 comparisons. Averaging the paired starts before resampling keeps the intervals conditional on those starts.</p>
+<p>Resampling common calendar days across the four sites left every technical decision unchanged. Repeating the analysis with a reader that distributed the same eligible learning weight uniformly gave a smaller matrix contribution. The two attention rules gave very similar results here.</p>
+</details>
+</div>
+</section>
+<section id="order">
+<h2>5. Change the order</h2>
+<p>Why do insertion and restoration give different numbers? The matrix acts on the hidden state supplied by the rest of the network. Swapping the matrix first and swapping it last give it different inputs.</p>
+<p>To allocate the change in loss, we exchanged three groups of parameters in every order. The groups were the inputs, the transformer blocks and the output layer. Within the output layer we tried every order for the final normalization, the vocabulary matrix and the vocabulary bias. That makes 6 × 6 = 36 orders.</p>
+<div class="box demo">
+<div class="pair"><strong id="which">Web · Dot attention</strong><a href="#swap">Change reader or text</a></div>
+<div class="overflow">
+<table>
+<caption>Average extra bits per 1,000 bytes over the 36 orders</caption>
+<tbody>
+<tr><th scope="row">Final normalization</th><td id="norm">0.60</td></tr>
+<tr class="focus"><th scope="row">Vocabulary matrix</th><td id="matrix">9.48</td></tr>
+<tr><th scope="row">Vocabulary bias</th><td id="offset">0.18</td></tr>
+<tr><th scope="row">Whole output layer</th><td id="head">10.26</td></tr>
+</tbody></table>
+</div>
+<p id="share" aria-live="polite">The matrix accounts for 92.4% of the output layer’s contribution, or 46.2% of the entire loss gap. Replacing the matrix alone in the memory-trained reader closes 22.2% of the gap. The other layers influence the effect of the swap.</p>
+<p class="small">The three components may differ from the displayed total by rounding. The 36 orders reuse the same predictions. They allocate the contribution of interactions and provide no extra independent evidence.</p>
+</div>
+<p>The matrix had the largest cost among the three output components even when we tried all 120 orders of the five individual changes. The final normalization and bias fell below our minimum effect of one bit per 1,000 bytes in the registered comparison.</p>
+<p class="note"><strong>Keep the two questions separate.</strong> The weather example tells us when one reader can exactly imitate another. The text experiment measures the cost of swapping learned weights. A large matrix effect alone cannot tell us how much a simple confidence adjustment could recover, or whether either reader will perform better on a new source.</p>
+</section>
+<footer><a href="compensation.html">Previous lab · Removing memory</a> · <a href="index.html">Course index</a>
+<a class="inline" href="https://github.com/Jibby2k1/KAM/tree/main/docs/research/learning-geometry/readout">Research notes, proofs and tests</a></footer>
+</main>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const text=(id,value)=>{el(id).textContent=String(value)};
+const attr=(id,k,value)=>el(id).setAttribute(k,String(value));
+const click=(id,f)=>el(id).addEventListener('click',f);
+const format=x=>Math.abs(x)<1e-9?'0.00':(x<0?'−':'+')+Math.abs(x).toFixed(2);
+const pct=x=>x<.0005?'Under 0.1%':x>.9995?'Over 99.9%':(100*x).toFixed(1)+'%';
+function press(keys,chosen){for(const key of keys)attr(key,'aria-pressed',key===chosen)}
+const readers={shift:[3,1],stretch:[2,-2],collapse:[3,3],reverse:[-1,1]};
+let example='shift';
+function plot(x,y){
+ const gap=x-y;
+ const extent=Math.max(4,Math.ceil(Math.max(Math.abs(x),Math.abs(y)))+1);
+ const xOf=v=>(194+134*v/extent).toFixed(5);
+ const yOf=v=>(152-134*v/extent).toFixed(5);
+ const point=(u,v)=>xOf(u)+' '+yOf(v);
+ const lo=Math.max(-extent,gap-extent),hi=Math.min(extent,gap+extent);
+ attr('line','d','M'+point(lo,lo-gap)+'L'+point(hi,hi-gap));
+ attr('distance','d','M'+point(x,y)+'L'+point(1,-1));
+ attr('point','cx',xOf(x));attr('point','cy',yOf(y));
+ attr('target','d','M'+point(1,-1)+'m0 -6l6 6 -6 6 -6 -6Z');
+ for(const d of ['x','y']){text(d+'m','−'+extent);text(d+'p',extent)}
+ text('axes-desc','Edited log odds of rain under clouds and clear skies are '+format(x)+' and '+format(y)+'. Reference log odds are +1 and −1. The dashed line has a fixed context gap of '+format(gap)+'.');
+}
+function sky(){
+ const [u,v]=readers[example],b=Number(el('bias').value),t=Number(el('scale').value);
+ const x=t*u+b,y=t*v+b;
+ const delta=x-y,midpoint=(x+y)/2;
+ press(Object.keys(readers),example);
+ for(const [id,output,label] of [['bias','bt',format(b)],['scale','tt',t.toFixed(2)+'×']]){
+  attr(id,'aria-valuetext',label);text(output,label);
+ }
+ text('edit','('+format(u)+', '+format(v)+') → ('+format(x)+', '+format(y)+')');
+ text('delta',format(delta));
+ for(const [i,r] of [x,y].entries()){
+  const p=1/(1+Math.exp(-r));
+  text('p'+i,pct(p));text('r'+i,'Log odds '+format(r));
+  attr('bar'+i,'style','width:'+(100*p).toFixed(7)+'%');
+ }
+ let message;
+ if(Math.abs(delta-2)<1e-9)message=Math.abs(midpoint)<1e-9?'Both forecasts match. The dot is on the diamond.':'The gap already matches. The best bias will move the dot onto the diamond.';
+ else if(delta===0)message='The reader treats both skies alike. A shared shift or a change of scale leaves the gap at zero.';
+ else if(delta<0)message='The forecasts run in reverse. A positive scale cannot change which sky gets more rain.';
+ else message='The gap must be +2.00. Set the scale to '+(2/(u-v)).toFixed(2)+'×, then match the average with a bias.';
+ text('status',message);
+ plot(x,y);
+}
+function choose(key){
+ example=key;el('bias').value='0';el('scale').value='1';sky();
+}
+function adjust(changeScale){
+ const [u,v]=readers[example];
+ if(changeScale)el('scale').value=String(u>v?2/(u-v):u===v?1:.25);
+ el('bias').value=(-Number(el('scale').value)*(u+v)/2).toFixed(2);
+ sky();
+ if(changeScale&&u<v)text('status','At the smallest scale on this slider, the order is still reversed. No positive scale can recover the reference gap.');
+}
+for(const id of Object.keys(readers))click(id,()=>choose(id));
+for(const id of ['bias','scale'])el(id).addEventListener('input',sky);
+click('project',()=>adjust(false));click('match',()=>adjust(true));click('reset',()=>choose('shift'));
+// One array of 32 bare scores per panel and architecture. Index bits in increasing order are inputs, blocks, normalization, vocabulary matrix, bias.
+const cases={"WebD":{"values":[2.6136787483321418,2.617912340128029,2.626662858224126,2.6290949812338913,2.6143181384271377,2.618533180409834,2.6271581752945674,2.6295736405798356,2.6280060107572845,2.63119386455804,2.6322072100738674,2.633407340553704,2.6287055145451457,2.6318689300137903,2.6327601305478012,2.633944172355204,2.613761329590694,2.6180024423565205,2.6267012515846315,2.6291387022014088,2.6144285742294673,2.618650873587455,2.627224027971683,2.629644650917194,2.628314271102047,2.6315009279035864,2.6324404233353254,2.633640636972648,2.6290356540935718,2.6321978554570573,2.633015605477326,2.6341996921768724],"ins":[0.010893915269352296,0.01808542089998639],"fix":[0.0014415697137382946,0.007920185036089551]},"WebP":{"values":[2.613660019260934,2.6178880526708244,2.6266505668231583,2.629080885080926,2.6142994476676455,2.618508968437148,2.6271461937222056,2.6295598340742625,2.6279864812980493,2.6311692035008143,2.6321952432432636,2.63339369040345,2.628686079723863,2.631844398187836,2.6327484174020235,2.6339307599503945,2.6137425897102697,2.617978137588755,2.6266890671386687,2.629124687411083,2.6144098785843464,2.6186266503108335,2.6272121589213047,2.6296309316461493,2.6282947423293765,2.631476263284798,2.6324285739321773,2.6336270815905625,2.6290162236425947,2.6321733239110334,2.6330040129404533,2.634186378022124],"ins":[0.010830601387919475,0.01790532079260557],"fix":[0.0013487010806431303,0.007913580974716328]},"TechnicalD":{"values":[2.685560902254137,2.6891609140297303,2.6968275002987574,2.698677416260173,2.6857518573518235,2.6893363375763624,2.6968926930055774,2.6987277426207097,2.699474476881461,2.7020167509059854,2.7024854407550007,2.703116483996358,2.699749934813221,2.7022717083603105,2.7026296658910307,2.7032466578912606,2.685494506383295,2.6891022781173337,2.6967181948591654,2.6985736457741236,2.6857136311882366,2.689305592680304,2.696811098505579,2.698651502623712,2.6996372113927527,2.7021789148720607,2.7025758014054015,2.7032072736549395,2.6999346899228325,2.7024558630079207,2.7027423949434435,2.7033597670345446],"ins":[0.011800283844620629,0.016134331611877138],"fix":[0.0027216459211249723,0.00678813226018228]},"TechnicalP":{"values":[2.685533035842575,2.689129552117259,2.6967989130250425,2.6986503429217095,2.6857240429215286,2.689305049288674,2.6968644521641254,2.698700986758822,2.6994463256549732,2.7019853056739693,2.7024580458901735,2.7030903876229075,2.699721874194908,2.702240375060981,2.70260254263946,2.7032208106245745,2.685466711303432,2.6890709820623617,2.696689831479494,2.698546777158074,2.6856858962013623,2.6892743785130295,2.696783087932543,2.698624958166308,2.6996091447950246,2.702147550323877,2.702548638390004,2.703181393797099,2.6999067191496535,2.7024246157870193,2.7027155074456957,2.7033341404600435],"ins":[0.01179642789890835,0.016167063725193793],"fix":[0.0027576064100675317,0.006753696440154114]}};
+const order=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+function account(values){
+ const shares=[0,0,0];
+ for(const outer of order){
+  let start=0;
+  for(const feature of outer){if(feature===2)break;start+=1<<feature}
+  for(const inner of order){
+   let k=start;
+   for(const i of inner){
+    const next=k+(1<<(i+2));
+    shares[i]+=(values[next]-values[k])/36;
+    k=next;
+   }
+  }
+ }
+ return shares;
+}
+let family='Web',kind='D';
+function swap(){
+ press(['Web','Technical'],family);press(['D','P'],kind);
+ const data=cases[family+kind];
+ const v=data.values;
+ const b=[v[0],v[8],v[23],v[31]];
+ const name=family+' · '+(kind==='D'?'Dot attention':'Projected hinge');
+ text('variant',name);text('which',name);
+ const effect=x=>(1000*x).toFixed(2);
+ const gap=b[3]-b[0],ins=b[1]-b[0],fix=b[3]-b[2];
+ for(const [i,n] of b.entries()){
+  text('bpb'+i,n.toFixed(6));
+  text('gap'+i,effect(n-b[0]));
+  attr('gap'+i+'bar','style','width:'+((n-b[0])*100000/22).toFixed(6)+'%');
+ }
+ for(const [id,cost] of [['ins',ins],['fix',fix]]){
+  text(id,effect(cost)+(id==='ins'?' added':' saved'));
+  text(id+'-ci','Interval '+data[id].map(effect).join(' to '));
+ }
+ const [l,w,c]=account(v),head=l+w+c;
+ for(const [id,value] of [['norm',l],['matrix',w],['offset',c],['head',head]])text(id,effect(value));
+ text('recovery','The full gap is '+effect(gap)+' bits per 1,000 bytes. Restoring just the ordinary matrix closes '+pct(fix/gap)+' of that gap.');
+ text('share','The matrix accounts for '+pct(w/head)+' of the output layer’s contribution, or '+pct(w/gap)+' of the entire loss gap. Replacing the matrix alone in the memory-trained reader closes '+pct(fix/gap)+' of the gap. The other layers influence the effect of the swap.');
+}
+for(const id of ['Web','Technical'])click(id,()=>{family=id;swap()});
+for(const id of ['D','P'])click(id,()=>{kind=id;swap()});
+el('theme').addEventListener('change',()=>{
+ if(el('theme').value)document.documentElement.dataset.theme=el('theme').value;
+ else delete document.documentElement.dataset.theme;
+});
+sky();swap();
+for(const id of ['adjust','experiments','themebox'])el(id).hidden=false;
+</script>
+</body>
+</html>

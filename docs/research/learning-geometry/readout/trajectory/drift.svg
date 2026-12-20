@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="800" viewBox="0 0 1180 800" role="img"><title>How does the readout change?</title><desc>At 216 updates a vocabulary offset and scale leave 91.8 percent of the squared logit difference. The remaining differences concentrate at step 64 and spread out again by step 216. The uniform control also shows this pattern, with smaller changes.</desc>
+<rect x="0" y="0" width="1180" height="800" fill="white"/>
+<text x="32" y="36" font-size="15" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">KAM    /    LEARNING THE GEOMETRY OF RETRIEVAL</text>
+<text x="1148" y="36" font-size="15" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="end">DOT ATTENTION    /    SIX PAIRED STARTS</text>
+<text x="31" y="87" font-size="40" font-family="Arial, sans-serif" fill="#132e45" font-weight="700" text-anchor="start">How much can a bias and a scale explain?</text>
+<text x="32" y="124" font-size="20" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">Fix the ordinary hidden states. Fit one offset per token and a global scale to match ordinary next-token scores.</text>
+<text x="32" y="153" font-size="20" font-family="Arial, sans-serif" fill="#132e45" font-weight="700" text-anchor="start">After 216 updates, 91.8% of the squared difference remains for the reader trained with memory.</text>
+<rect x="32" y="185" width="15" height="15" fill="#006d64"/>
+<text x="56" y="199" font-size="17" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">Memory mixture</text>
+<rect x="226" y="185" width="15" height="15" fill="#657a9d"/>
+<text x="250" y="199" font-size="17" font-family="Arial, sans-serif" fill="#657a9d" font-weight="700" text-anchor="start">Uniform control</text>
+<text x="1148" y="199" font-size="16" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="end">Black marks span the six starts</text>
+<line x1="32" x2="1148" y1="217" y2="217" stroke="#d7e2ec" stroke-width="1" />
+<text x="32" y="252" font-size="25" font-family="Arial, sans-serif" fill="#132e45" font-weight="700" text-anchor="start">How large is the remaining change?</text>
+<text x="32" y="277" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">Root mean square change in logits</text>
+<text x="105" y="327" font-size="16" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="end">Step 1</text>
+<rect x="121" y="301" width="355" height="18" fill="#eff5f8"/>
+<rect x="121" y="301" width="6.4918753399145865" height="18" fill="#006d64"/>
+<line x1="127.09161087434632" x2="127.92562955144511" y1="310" y2="310" stroke="#132e45" stroke-width="2" />
+<line x1="127.09161087434632" x2="127.09161087434632" y1="305" y2="315" stroke="#132e45" stroke-width="1.75" />
+<line x1="127.92562955144511" x2="127.92562955144511" y1="305" y2="315" stroke="#132e45" stroke-width="1.75" />
+<text x="490" y="316" font-size="17" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">0.0037</text>
+<rect x="121" y="324" width="355" height="18" fill="#eff5f8"/>
+<rect x="121" y="324" width="4.809610670570498" height="18" fill="#657a9d"/>
+<line x1="125.60307265475176" x2="126.04319226887007" y1="333" y2="333" stroke="#132e45" stroke-width="2" />
+<line x1="125.60307265475176" x2="125.60307265475176" y1="328" y2="338" stroke="#132e45" stroke-width="1.75" />
+<line x1="126.04319226887007" x2="126.04319226887007" y1="328" y2="338" stroke="#132e45" stroke-width="1.75" />
+<text x="490" y="339" font-size="17" font-family="Arial, sans-serif" fill="#657a9d" font-weight="700" text-anchor="start">0.0027</text>
+<text x="105" y="395" font-size="16" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="end">Step 64</text>
+<rect x="121" y="369" width="355" height="18" fill="#eff5f8"/>
+<rect x="121" y="369" width="116.57952355891454" height="18" fill="#006d64"/>
+<line x1="232.96764128796607" x2="243.32673486253094" y1="378" y2="378" stroke="#132e45" stroke-width="2" />
+<line x1="232.96764128796607" x2="232.96764128796607" y1="373" y2="383" stroke="#132e45" stroke-width="1.75" />
+<line x1="243.32673486253094" x2="243.32673486253094" y1="373" y2="383" stroke="#132e45" stroke-width="1.75" />
+<text x="490" y="384" font-size="17" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">0.0657</text>
+<rect x="121" y="392" width="355" height="18" fill="#eff5f8"/>
+<rect x="121" y="392" width="33.6173297003839" height="18" fill="#657a9d"/>
+<line x1="153.65711394623648" x2="155.76689016018915" y1="401" y2="401" stroke="#132e45" stroke-width="2" />
+<line x1="153.65711394623648" x2="153.65711394623648" y1="396" y2="406" stroke="#132e45" stroke-width="1.75" />
+<line x1="155.76689016018915" x2="155.76689016018915" y1="396" y2="406" stroke="#132e45" stroke-width="1.75" />
+<text x="490" y="407" font-size="17" font-family="Arial, sans-serif" fill="#657a9d" font-weight="700" text-anchor="start">0.0189</text>
+<text x="105" y="463" font-size="16" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="end">Step 216</text>
+<rect x="121" y="437" width="355" height="18" fill="#eff5f8"/>
+<rect x="121" y="437" width="313.8378085131239" height="18" fill="#006d64"/>
+<line x1="429.340406142675" x2="443.24786872597724" y1="446" y2="446" stroke="#132e45" stroke-width="2" />
+<line x1="429.340406142675" x2="429.340406142675" y1="441" y2="451" stroke="#132e45" stroke-width="1.75" />
+<line x1="443.24786872597724" x2="443.24786872597724" y1="441" y2="451" stroke="#132e45" stroke-width="1.75" />
+<text x="490" y="452" font-size="17" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">0.1768</text>
+<rect x="121" y="460" width="355" height="18" fill="#eff5f8"/>
+<rect x="121" y="460" width="80.57139225558721" height="18" fill="#657a9d"/>
+<line x1="196.66496056464348" x2="210.13773123541097" y1="469" y2="469" stroke="#132e45" stroke-width="2" />
+<line x1="196.66496056464348" x2="196.66496056464348" y1="464" y2="474" stroke="#132e45" stroke-width="1.75" />
+<line x1="210.13773123541097" x2="210.13773123541097" y1="464" y2="474" stroke="#132e45" stroke-width="1.75" />
+<text x="490" y="475" font-size="17" font-family="Arial, sans-serif" fill="#657a9d" font-weight="700" text-anchor="start">0.0454</text>
+<text x="620" y="252" font-size="25" font-family="Arial, sans-serif" fill="#132e45" font-weight="700" text-anchor="start">How many directions carry it?</text>
+<text x="620" y="277" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">Effective rank from the singular spectrum</text>
+<text x="693" y="327" font-size="16" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="end">Step 1</text>
+<rect x="709" y="301" width="355" height="18" fill="#eff5f8"/>
+<rect x="709" y="301" width="247.33246818033547" height="18" fill="#006d64"/>
+<line x1="947.0948224184997" x2="963.1081547502765" y1="310" y2="310" stroke="#132e45" stroke-width="2" />
+<line x1="947.0948224184997" x2="947.0948224184997" y1="305" y2="315" stroke="#132e45" stroke-width="1.75" />
+<line x1="963.1081547502765" x2="963.1081547502765" y1="305" y2="315" stroke="#132e45" stroke-width="1.75" />
+<text x="1078" y="316" font-size="17" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">32.7</text>
+<rect x="709" y="324" width="355" height="18" fill="#eff5f8"/>
+<rect x="709" y="324" width="292.9635061900521" height="18" fill="#657a9d"/>
+<line x1="999.8975251974825" x2="1006.7523077948063" y1="333" y2="333" stroke="#132e45" stroke-width="2" />
+<line x1="999.8975251974825" x2="999.8975251974825" y1="328" y2="338" stroke="#132e45" stroke-width="1.75" />
+<line x1="1006.7523077948063" x2="1006.7523077948063" y1="328" y2="338" stroke="#132e45" stroke-width="1.75" />
+<text x="1078" y="339" font-size="17" font-family="Arial, sans-serif" fill="#657a9d" font-weight="700" text-anchor="start">38.8</text>
+<text x="693" y="395" font-size="16" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="end">Step 64</text>
+<rect x="709" y="369" width="355" height="18" fill="#eff5f8"/>
+<rect x="709" y="369" width="93.90743773898281" height="18" fill="#006d64"/>
+<line x1="792.3900682934932" x2="810.9222519514032" y1="378" y2="378" stroke="#132e45" stroke-width="2" />
+<line x1="792.3900682934932" x2="792.3900682934932" y1="373" y2="383" stroke="#132e45" stroke-width="1.75" />
+<line x1="810.9222519514032" x2="810.9222519514032" y1="373" y2="383" stroke="#132e45" stroke-width="1.75" />
+<text x="1078" y="384" font-size="17" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">12.4</text>
+<rect x="709" y="392" width="355" height="18" fill="#eff5f8"/>
+<rect x="709" y="392" width="80.13130932571966" height="18" fill="#657a9d"/>
+<line x1="779.2166033604933" x2="797.6949711633257" y1="401" y2="401" stroke="#132e45" stroke-width="2" />
+<line x1="779.2166033604933" x2="779.2166033604933" y1="396" y2="406" stroke="#132e45" stroke-width="1.75" />
+<line x1="797.6949711633257" x2="797.6949711633257" y1="396" y2="406" stroke="#132e45" stroke-width="1.75" />
+<text x="1078" y="407" font-size="17" font-family="Arial, sans-serif" fill="#657a9d" font-weight="700" text-anchor="start">10.6</text>
+<text x="693" y="463" font-size="16" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="end">Step 216</text>
+<rect x="709" y="437" width="355" height="18" fill="#eff5f8"/>
+<rect x="709" y="437" width="169.05329169471236" height="18" fill="#006d64"/>
+<line x1="870.9091297225262" x2="891.7050101965692" y1="446" y2="446" stroke="#132e45" stroke-width="2" />
+<line x1="870.9091297225262" x2="870.9091297225262" y1="441" y2="451" stroke="#132e45" stroke-width="1.75" />
+<line x1="891.7050101965692" x2="891.7050101965692" y1="441" y2="451" stroke="#132e45" stroke-width="1.75" />
+<text x="1078" y="452" font-size="17" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">22.4</text>
+<rect x="709" y="460" width="355" height="18" fill="#eff5f8"/>
+<rect x="709" y="460" width="138.7308006855212" height="18" fill="#657a9d"/>
+<line x1="816.8350564482322" x2="872.7493756863422" y1="469" y2="469" stroke="#132e45" stroke-width="2" />
+<line x1="816.8350564482322" x2="816.8350564482322" y1="464" y2="474" stroke="#132e45" stroke-width="1.75" />
+<line x1="872.7493756863422" x2="872.7493756863422" y1="464" y2="474" stroke="#132e45" stroke-width="1.75" />
+<text x="1078" y="475" font-size="17" font-family="Arial, sans-serif" fill="#657a9d" font-weight="700" text-anchor="start">18.4</text>
+<line x1="32" x2="1148" y1="500" y2="500" stroke="#d7e2ec" stroke-width="1" />
+<text x="32" y="536" font-size="25" font-family="Arial, sans-serif" fill="#132e45" font-weight="700" text-anchor="start">How much do the first four directions explain?</text>
+<text x="32" y="563" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">Each curve adds one direction at a time for the memory reader. Orange dots mark the first four together.</text>
+<text x="34" y="610" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="start">Step 1</text>
+<text x="34" y="646" font-size="27" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">29.6%</text>
+<line x1="135" x2="360" y1="598" y2="598" stroke="#d7e2ec" stroke-width="1" />
+<line x1="135" x2="360" y1="645.0" y2="645.0" stroke="#d7e2ec" stroke-width="1" />
+<line x1="135" x2="360" y1="692" y2="692" stroke="#d7e2ec" stroke-width="1" />
+<text x="135.0" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">1</text>
+<text x="247.5" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">24</text>
+<text x="360.0" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">47</text>
+<line x1="135.0" x2="139.8913043478261" y1="681.3802910798067" y2="674.6203189088986" stroke="#006d64" stroke-width="2.25" />
+<line x1="139.8913043478261" x2="144.7826086956522" y1="674.6203189088986" y2="669.0648555273679" stroke="#006d64" stroke-width="2.25" />
+<line x1="144.7826086956522" x2="149.67391304347825" y1="669.0648555273679" y2="664.2049046567971" stroke="#006d64" stroke-width="2.25" />
+<line x1="149.67391304347825" x2="154.56521739130434" y1="664.2049046567971" y2="659.7756647990898" stroke="#006d64" stroke-width="2.25" />
+<line x1="154.56521739130434" x2="159.45652173913044" y1="659.7756647990898" y2="655.6945975844956" stroke="#006d64" stroke-width="2.25" />
+<line x1="159.45652173913044" x2="164.34782608695653" y1="655.6945975844956" y2="651.9263272788478" stroke="#006d64" stroke-width="2.25" />
+<line x1="164.34782608695653" x2="169.23913043478262" y1="651.9263272788478" y2="648.3977856900408" stroke="#006d64" stroke-width="2.25" />
+<line x1="169.23913043478262" x2="174.1304347826087" y1="648.3977856900408" y2="645.0252121749566" stroke="#006d64" stroke-width="2.25" />
+<line x1="174.1304347826087" x2="179.02173913043478" y1="645.0252121749566" y2="641.9809481515246" stroke="#006d64" stroke-width="2.25" />
+<line x1="179.02173913043478" x2="183.91304347826087" y1="641.9809481515246" y2="639.223050755058" stroke="#006d64" stroke-width="2.25" />
+<line x1="183.91304347826087" x2="188.80434782608694" y1="639.223050755058" y2="636.6211297019543" stroke="#006d64" stroke-width="2.25" />
+<line x1="188.80434782608694" x2="193.69565217391306" y1="636.6211297019543" y2="634.157501463582" stroke="#006d64" stroke-width="2.25" />
+<line x1="193.69565217391306" x2="198.58695652173913" y1="634.157501463582" y2="631.9087938688679" stroke="#006d64" stroke-width="2.25" />
+<line x1="198.58695652173913" x2="203.47826086956522" y1="631.9087938688679" y2="629.7478718152762" stroke="#006d64" stroke-width="2.25" />
+<line x1="203.47826086956522" x2="208.3695652173913" y1="629.7478718152762" y2="627.717753696699" stroke="#006d64" stroke-width="2.25" />
+<line x1="208.3695652173913" x2="213.26086956521738" y1="627.717753696699" y2="625.7642018132826" stroke="#006d64" stroke-width="2.25" />
+<line x1="213.26086956521738" x2="218.1521739130435" y1="625.7642018132826" y2="623.9484489508064" stroke="#006d64" stroke-width="2.25" />
+<line x1="218.1521739130435" x2="223.04347826086956" y1="623.9484489508064" y2="622.2144587212325" stroke="#006d64" stroke-width="2.25" />
+<line x1="223.04347826086956" x2="227.93478260869566" y1="622.2144587212325" y2="620.5924624464603" stroke="#006d64" stroke-width="2.25" />
+<line x1="227.93478260869566" x2="232.82608695652175" y1="620.5924624464603" y2="619.0617759673789" stroke="#006d64" stroke-width="2.25" />
+<line x1="232.82608695652175" x2="237.7173913043478" y1="619.0617759673789" y2="617.5971802873253" stroke="#006d64" stroke-width="2.25" />
+<line x1="237.7173913043478" x2="242.6086956521739" y1="617.5971802873253" y2="616.200001130449" stroke="#006d64" stroke-width="2.25" />
+<line x1="242.6086956521739" x2="247.5" y1="616.200001130449" y2="614.8774471286204" stroke="#006d64" stroke-width="2.25" />
+<line x1="247.5" x2="252.3913043478261" y1="614.8774471286204" y2="613.6127841240085" stroke="#006d64" stroke-width="2.25" />
+<line x1="252.3913043478261" x2="257.2826086956522" y1="613.6127841240085" y2="612.4356247567825" stroke="#006d64" stroke-width="2.25" />
+<line x1="257.2826086956522" x2="262.17391304347825" y1="612.4356247567825" y2="611.320266386003" stroke="#006d64" stroke-width="2.25" />
+<line x1="262.17391304347825" x2="267.0652173913044" y1="611.320266386003" y2="610.2602539741132" stroke="#006d64" stroke-width="2.25" />
+<line x1="267.0652173913044" x2="271.95652173913044" y1="610.2602539741132" y2="609.2546819795675" stroke="#006d64" stroke-width="2.25" />
+<line x1="271.95652173913044" x2="276.8478260869565" y1="609.2546819795675" y2="608.3007756573443" stroke="#006d64" stroke-width="2.25" />
+<line x1="276.8478260869565" x2="281.7391304347826" y1="608.3007756573443" y2="607.3814550591984" stroke="#006d64" stroke-width="2.25" />
+<line x1="281.7391304347826" x2="286.6304347826087" y1="607.3814550591984" y2="606.5102759797877" stroke="#006d64" stroke-width="2.25" />
+<line x1="286.6304347826087" x2="291.52173913043475" y1="606.5102759797877" y2="605.674107751647" stroke="#006d64" stroke-width="2.25" />
+<line x1="291.52173913043475" x2="296.4130434782609" y1="605.674107751647" y2="604.8864972865101" stroke="#006d64" stroke-width="2.25" />
+<line x1="296.4130434782609" x2="301.304347826087" y1="604.8864972865101" y2="604.1404591565547" stroke="#006d64" stroke-width="2.25" />
+<line x1="301.304347826087" x2="306.195652173913" y1="604.1404591565547" y2="603.4415361242889" stroke="#006d64" stroke-width="2.25" />
+<line x1="306.195652173913" x2="311.0869565217391" y1="603.4415361242889" y2="602.7674763972144" stroke="#006d64" stroke-width="2.25" />
+<line x1="311.0869565217391" x2="315.97826086956525" y1="602.7674763972144" y2="602.1293518233842" stroke="#006d64" stroke-width="2.25" />
+<line x1="315.97826086956525" x2="320.8695652173913" y1="602.1293518233842" y2="601.5327956671565" stroke="#006d64" stroke-width="2.25" />
+<line x1="320.8695652173913" x2="325.7608695652174" y1="601.5327956671565" y2="600.964431512876" stroke="#006d64" stroke-width="2.25" />
+<line x1="325.7608695652174" x2="330.6521739130435" y1="600.964431512876" y2="600.4338575363704" stroke="#006d64" stroke-width="2.25" />
+<line x1="330.6521739130435" x2="335.54347826086956" y1="600.4338575363704" y2="599.935827761885" stroke="#006d64" stroke-width="2.25" />
+<line x1="335.54347826086956" x2="340.4347826086956" y1="599.935827761885" y2="599.4725905424497" stroke="#006d64" stroke-width="2.25" />
+<line x1="340.4347826086956" x2="345.32608695652175" y1="599.4725905424497" y2="599.0447841175671" stroke="#006d64" stroke-width="2.25" />
+<line x1="345.32608695652175" x2="350.2173913043478" y1="599.0447841175671" y2="598.65730782213" stroke="#006d64" stroke-width="2.25" />
+<line x1="350.2173913043478" x2="355.1086956521739" y1="598.65730782213" y2="598.3099946046851" stroke="#006d64" stroke-width="2.25" />
+<line x1="355.1086956521739" x2="360.0" y1="598.3099946046851" y2="598.0" stroke="#006d64" stroke-width="2.25" />
+<circle cx="149.67391304347825" cy="664.2049046567971" r="4.25" fill="#a33e18"/>
+<circle cx="135.0" cy="681.3802910798067" r="2" fill="#006d64"/>
+<text x="366" y="603" font-size="13" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">100%</text>
+<text x="366" y="696" font-size="13" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">0%</text>
+<text x="416" y="610" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="start">Step 64</text>
+<text x="416" y="646" font-size="27" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">63.9%</text>
+<line x1="517" x2="742" y1="598" y2="598" stroke="#d7e2ec" stroke-width="1" />
+<line x1="517" x2="742" y1="645.0" y2="645.0" stroke="#d7e2ec" stroke-width="1" />
+<line x1="517" x2="742" y1="692" y2="692" stroke="#d7e2ec" stroke-width="1" />
+<text x="517.0" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">1</text>
+<text x="629.5" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">24</text>
+<text x="742.0" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">47</text>
+<line x1="517.0" x2="521.8913043478261" y1="660.2884204090933" y2="646.3457901382504" stroke="#006d64" stroke-width="2.25" />
+<line x1="521.8913043478261" x2="526.7826086956521" y1="646.3457901382504" y2="637.6062233454779" stroke="#006d64" stroke-width="2.25" />
+<line x1="526.7826086956521" x2="531.6739130434783" y1="637.6062233454779" y2="631.8983348394102" stroke="#006d64" stroke-width="2.25" />
+<line x1="531.6739130434783" x2="536.5652173913044" y1="631.8983348394102" y2="627.5046393009418" stroke="#006d64" stroke-width="2.25" />
+<line x1="536.5652173913044" x2="541.4565217391304" y1="627.5046393009418" y2="623.805181544016" stroke="#006d64" stroke-width="2.25" />
+<line x1="541.4565217391304" x2="546.3478260869565" y1="623.805181544016" y2="620.8329645226356" stroke="#006d64" stroke-width="2.25" />
+<line x1="546.3478260869565" x2="551.2391304347826" y1="620.8329645226356" y2="618.2993047606877" stroke="#006d64" stroke-width="2.25" />
+<line x1="551.2391304347826" x2="556.1304347826087" y1="618.2993047606877" y2="616.0988552684763" stroke="#006d64" stroke-width="2.25" />
+<line x1="556.1304347826087" x2="561.0217391304348" y1="616.0988552684763" y2="614.1588242558341" stroke="#006d64" stroke-width="2.25" />
+<line x1="561.0217391304348" x2="565.9130434782609" y1="614.1588242558341" y2="612.3818086851744" stroke="#006d64" stroke-width="2.25" />
+<line x1="565.9130434782609" x2="570.804347826087" y1="612.3818086851744" y2="610.8480576156234" stroke="#006d64" stroke-width="2.25" />
+<line x1="570.804347826087" x2="575.695652173913" y1="610.8480576156234" y2="609.4309286563516" stroke="#006d64" stroke-width="2.25" />
+<line x1="575.695652173913" x2="580.5869565217391" y1="609.4309286563516" y2="608.1829126503484" stroke="#006d64" stroke-width="2.25" />
+<line x1="580.5869565217391" x2="585.4782608695652" y1="608.1829126503484" y2="607.0987098218071" stroke="#006d64" stroke-width="2.25" />
+<line x1="585.4782608695652" x2="590.3695652173913" y1="607.0987098218071" y2="606.1015353584231" stroke="#006d64" stroke-width="2.25" />
+<line x1="590.3695652173913" x2="595.2608695652174" y1="606.1015353584231" y2="605.2501012877732" stroke="#006d64" stroke-width="2.25" />
+<line x1="595.2608695652174" x2="600.1521739130435" y1="605.2501012877732" y2="604.4794710037555" stroke="#006d64" stroke-width="2.25" />
+<line x1="600.1521739130435" x2="605.0434782608695" y1="604.4794710037555" y2="603.790883025898" stroke="#006d64" stroke-width="2.25" />
+<line x1="605.0434782608695" x2="609.9347826086956" y1="603.790883025898" y2="603.1772351828565" stroke="#006d64" stroke-width="2.25" />
+<line x1="609.9347826086956" x2="614.8260869565217" y1="603.1772351828565" y2="602.618983839738" stroke="#006d64" stroke-width="2.25" />
+<line x1="614.8260869565217" x2="619.7173913043479" y1="602.618983839738" y2="602.1149949866344" stroke="#006d64" stroke-width="2.25" />
+<line x1="619.7173913043479" x2="624.6086956521739" y1="602.1149949866344" y2="601.6559862427403" stroke="#006d64" stroke-width="2.25" />
+<line x1="624.6086956521739" x2="629.5" y1="601.6559862427403" y2="601.2510078685302" stroke="#006d64" stroke-width="2.25" />
+<line x1="629.5" x2="634.3913043478261" y1="601.2510078685302" y2="600.8895599062158" stroke="#006d64" stroke-width="2.25" />
+<line x1="634.3913043478261" x2="639.2826086956521" y1="600.8895599062158" y2="600.5581378115133" stroke="#006d64" stroke-width="2.25" />
+<line x1="639.2826086956521" x2="644.1739130434783" y1="600.5581378115133" y2="600.2638840873198" stroke="#006d64" stroke-width="2.25" />
+<line x1="644.1739130434783" x2="649.0652173913044" y1="600.2638840873198" y2="599.9903984624736" stroke="#006d64" stroke-width="2.25" />
+<line x1="649.0652173913044" x2="653.9565217391305" y1="599.9903984624736" y2="599.7474598964931" stroke="#006d64" stroke-width="2.25" />
+<line x1="653.9565217391305" x2="658.8478260869565" y1="599.7474598964931" y2="599.5299127781632" stroke="#006d64" stroke-width="2.25" />
+<line x1="658.8478260869565" x2="663.7391304347826" y1="599.5299127781632" y2="599.3362432575117" stroke="#006d64" stroke-width="2.25" />
+<line x1="663.7391304347826" x2="668.6304347826087" y1="599.3362432575117" y2="599.1585174867292" stroke="#006d64" stroke-width="2.25" />
+<line x1="668.6304347826087" x2="673.5217391304348" y1="599.1585174867292" y2="598.9959579866289" stroke="#006d64" stroke-width="2.25" />
+<line x1="673.5217391304348" x2="678.4130434782609" y1="598.9959579866289" y2="598.8563682241988" stroke="#006d64" stroke-width="2.25" />
+<line x1="678.4130434782609" x2="683.304347826087" y1="598.8563682241988" y2="598.7314863627745" stroke="#006d64" stroke-width="2.25" />
+<line x1="683.304347826087" x2="688.195652173913" y1="598.7314863627745" y2="598.6191506037204" stroke="#006d64" stroke-width="2.25" />
+<line x1="688.195652173913" x2="693.0869565217391" y1="598.6191506037204" y2="598.5154940871195" stroke="#006d64" stroke-width="2.25" />
+<line x1="693.0869565217391" x2="697.9782608695652" y1="598.5154940871195" y2="598.4249066697818" stroke="#006d64" stroke-width="2.25" />
+<line x1="697.9782608695652" x2="702.8695652173913" y1="598.4249066697818" y2="598.3429877974598" stroke="#006d64" stroke-width="2.25" />
+<line x1="702.8695652173913" x2="707.7608695652174" y1="598.3429877974598" y2="598.2732413767169" stroke="#006d64" stroke-width="2.25" />
+<line x1="707.7608695652174" x2="712.6521739130435" y1="598.2732413767169" y2="598.2126338911517" stroke="#006d64" stroke-width="2.25" />
+<line x1="712.6521739130435" x2="717.5434782608695" y1="598.2126338911517" y2="598.1597267225811" stroke="#006d64" stroke-width="2.25" />
+<line x1="717.5434782608695" x2="722.4347826086956" y1="598.1597267225811" y2="598.1139848987451" stroke="#006d64" stroke-width="2.25" />
+<line x1="722.4347826086956" x2="727.3260869565217" y1="598.1139848987451" y2="598.076778973738" stroke="#006d64" stroke-width="2.25" />
+<line x1="727.3260869565217" x2="732.2173913043478" y1="598.076778973738" y2="598.0449128794434" stroke="#006d64" stroke-width="2.25" />
+<line x1="732.2173913043478" x2="737.1086956521739" y1="598.0449128794434" y2="598.0193950796174" stroke="#006d64" stroke-width="2.25" />
+<line x1="737.1086956521739" x2="742.0" y1="598.0193950796174" y2="598.0" stroke="#006d64" stroke-width="2.25" />
+<circle cx="531.6739130434783" cy="631.8983348394102" r="4.25" fill="#a33e18"/>
+<circle cx="517.0" cy="660.2884204090933" r="2" fill="#006d64"/>
+<text x="748" y="603" font-size="13" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">100%</text>
+<text x="748" y="696" font-size="13" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">0%</text>
+<text x="798" y="610" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="700" text-anchor="start">Step 216</text>
+<text x="798" y="646" font-size="27" font-family="Arial, sans-serif" fill="#006d64" font-weight="700" text-anchor="start">43.7%</text>
+<line x1="899" x2="1124" y1="598" y2="598" stroke="#d7e2ec" stroke-width="1" />
+<line x1="899" x2="1124" y1="645.0" y2="645.0" stroke="#d7e2ec" stroke-width="1" />
+<line x1="899" x2="1124" y1="692" y2="692" stroke="#d7e2ec" stroke-width="1" />
+<text x="899.0" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">1</text>
+<text x="1011.5" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">24</text>
+<text x="1124.0" y="712" font-size="14" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="middle">47</text>
+<line x1="899.0" x2="903.8913043478261" y1="674.319027969629" y2="663.7104514742334" stroke="#006d64" stroke-width="2.25" />
+<line x1="903.8913043478261" x2="908.7826086956521" y1="663.7104514742334" y2="656.5999675716828" stroke="#006d64" stroke-width="2.25" />
+<line x1="908.7826086956521" x2="913.6739130434783" y1="656.5999675716828" y2="650.9679915711878" stroke="#006d64" stroke-width="2.25" />
+<line x1="913.6739130434783" x2="918.5652173913044" y1="650.9679915711878" y2="645.8892046959584" stroke="#006d64" stroke-width="2.25" />
+<line x1="918.5652173913044" x2="923.4565217391304" y1="645.8892046959584" y2="641.3546076928179" stroke="#006d64" stroke-width="2.25" />
+<line x1="923.4565217391304" x2="928.3478260869565" y1="641.3546076928179" y2="637.5268557088879" stroke="#006d64" stroke-width="2.25" />
+<line x1="928.3478260869565" x2="933.2391304347826" y1="637.5268557088879" y2="634.0599356832226" stroke="#006d64" stroke-width="2.25" />
+<line x1="933.2391304347826" x2="938.1304347826087" y1="634.0599356832226" y2="630.989659009899" stroke="#006d64" stroke-width="2.25" />
+<line x1="938.1304347826087" x2="943.0217391304348" y1="630.989659009899" y2="628.1914575092063" stroke="#006d64" stroke-width="2.25" />
+<line x1="943.0217391304348" x2="947.9130434782609" y1="628.1914575092063" y2="625.6162894736233" stroke="#006d64" stroke-width="2.25" />
+<line x1="947.9130434782609" x2="952.804347826087" y1="625.6162894736233" y2="623.2804103555087" stroke="#006d64" stroke-width="2.25" />
+<line x1="952.804347826087" x2="957.695652173913" y1="623.2804103555087" y2="621.0818943242665" stroke="#006d64" stroke-width="2.25" />
+<line x1="957.695652173913" x2="962.5869565217391" y1="621.0818943242665" y2="619.0726568342326" stroke="#006d64" stroke-width="2.25" />
+<line x1="962.5869565217391" x2="967.4782608695652" y1="619.0726568342326" y2="617.2559301474095" stroke="#006d64" stroke-width="2.25" />
+<line x1="967.4782608695652" x2="972.3695652173913" y1="617.2559301474095" y2="615.595054333947" stroke="#006d64" stroke-width="2.25" />
+<line x1="972.3695652173913" x2="977.2608695652174" y1="615.595054333947" y2="614.040520744201" stroke="#006d64" stroke-width="2.25" />
+<line x1="977.2608695652174" x2="982.1521739130435" y1="614.040520744201" y2="612.6161504097895" stroke="#006d64" stroke-width="2.25" />
+<line x1="982.1521739130435" x2="987.0434782608695" y1="612.6161504097895" y2="611.3231840124973" stroke="#006d64" stroke-width="2.25" />
+<line x1="987.0434782608695" x2="991.9347826086956" y1="611.3231840124973" y2="610.1007803908254" stroke="#006d64" stroke-width="2.25" />
+<line x1="991.9347826086956" x2="996.8260869565217" y1="610.1007803908254" y2="608.9854751606092" stroke="#006d64" stroke-width="2.25" />
+<line x1="996.8260869565217" x2="1001.7173913043479" y1="608.9854751606092" y2="607.9461171715019" stroke="#006d64" stroke-width="2.25" />
+<line x1="1001.7173913043479" x2="1006.6086956521739" y1="607.9461171715019" y2="606.9889736095331" stroke="#006d64" stroke-width="2.25" />
+<line x1="1006.6086956521739" x2="1011.5" y1="606.9889736095331" y2="606.1042355957417" stroke="#006d64" stroke-width="2.25" />
+<line x1="1011.5" x2="1016.3913043478261" y1="606.1042355957417" y2="605.3042633570241" stroke="#006d64" stroke-width="2.25" />
+<line x1="1016.3913043478261" x2="1021.2826086956521" y1="605.3042633570241" y2="604.5720246525959" stroke="#006d64" stroke-width="2.25" />
+<line x1="1021.2826086956521" x2="1026.1739130434783" y1="604.5720246525959" y2="603.902177703303" stroke="#006d64" stroke-width="2.25" />
+<line x1="1026.1739130434783" x2="1031.0652173913043" y1="603.902177703303" y2="603.2875898181237" stroke="#006d64" stroke-width="2.25" />
+<line x1="1031.0652173913043" x2="1035.9565217391305" y1="603.2875898181237" y2="602.7101637369886" stroke="#006d64" stroke-width="2.25" />
+<line x1="1035.9565217391305" x2="1040.8478260869565" y1="602.7101637369886" y2="602.1766713448076" stroke="#006d64" stroke-width="2.25" />
+<line x1="1040.8478260869565" x2="1045.7391304347825" y1="602.1766713448076" y2="601.6917188545848" stroke="#006d64" stroke-width="2.25" />
+<line x1="1045.7391304347825" x2="1050.6304347826087" y1="601.6917188545848" y2="601.2487333974063" stroke="#006d64" stroke-width="2.25" />
+<line x1="1050.6304347826087" x2="1055.5217391304348" y1="601.2487333974063" y2="600.8483424422664" stroke="#006d64" stroke-width="2.25" />
+<line x1="1055.5217391304348" x2="1060.413043478261" y1="600.8483424422664" y2="600.4854771841682" stroke="#006d64" stroke-width="2.25" />
+<line x1="1060.413043478261" x2="1065.304347826087" y1="600.4854771841682" y2="600.1539644427031" stroke="#006d64" stroke-width="2.25" />
+<line x1="1065.304347826087" x2="1070.195652173913" y1="600.1539644427031" y2="599.841052846437" stroke="#006d64" stroke-width="2.25" />
+<line x1="1070.195652173913" x2="1075.086956521739" y1="599.841052846437" y2="599.5655925444189" stroke="#006d64" stroke-width="2.25" />
+<line x1="1075.086956521739" x2="1079.9782608695652" y1="599.5655925444189" y2="599.3222708990858" stroke="#006d64" stroke-width="2.25" />
+<line x1="1079.9782608695652" x2="1084.8695652173913" y1="599.3222708990858" y2="599.0973754010681" stroke="#006d64" stroke-width="2.25" />
+<line x1="1084.8695652173913" x2="1089.7608695652175" y1="599.0973754010681" y2="598.8944799925808" stroke="#006d64" stroke-width="2.25" />
+<line x1="1089.7608695652175" x2="1094.6521739130435" y1="598.8944799925808" y2="598.7140948716586" stroke="#006d64" stroke-width="2.25" />
+<line x1="1094.6521739130435" x2="1099.5434782608695" y1="598.7140948716586" y2="598.5453655918553" stroke="#006d64" stroke-width="2.25" />
+<line x1="1099.5434782608695" x2="1104.4347826086957" y1="598.5453655918553" y2="598.4002226428034" stroke="#006d64" stroke-width="2.25" />
+<line x1="1104.4347826086957" x2="1109.3260869565217" y1="598.4002226428034" y2="598.2741258046516" stroke="#006d64" stroke-width="2.25" />
+<line x1="1109.3260869565217" x2="1114.2173913043478" y1="598.2741258046516" y2="598.1668089658326" stroke="#006d64" stroke-width="2.25" />
+<line x1="1114.2173913043478" x2="1119.108695652174" y1="598.1668089658326" y2="598.0730345294754" stroke="#006d64" stroke-width="2.25" />
+<line x1="1119.108695652174" x2="1124.0" y1="598.0730345294754" y2="598.0" stroke="#006d64" stroke-width="2.25" />
+<circle cx="913.6739130434783" cy="650.9679915711878" r="4.25" fill="#a33e18"/>
+<circle cx="899.0" cy="674.319027969629" r="2" fill="#006d64"/>
+<text x="1130" y="603" font-size="13" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">100%</text>
+<text x="1130" y="696" font-size="13" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">0%</text>
+<line x1="32" x2="1148" y1="731" y2="731" stroke="#d7e2ec" stroke-width="1" />
+<text x="32" y="758" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">5,258 training prefixes. Each vocabulary entry has equal weight. Predictive loss requires a separate test.</text>
+<text x="32" y="783" font-size="17" font-family="Arial, sans-serif" fill="#495e71" font-weight="400" text-anchor="start">All readers began identically. The control spreads the same weight evenly across eligible examples in each update.</text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="864" viewBox="0 0 1220 864" role="img" aria-labelledby="title desc">
+<title id="title">DOT ATTENTION    /    SIX PAIRED STARTS · Which weights should learn with memory?</title><desc id="desc">Rows set the ordinary or mixture loss for the other weights. Columns choose the loss for the vocabulary matrix. N uses the ordinary loss throughout. R uses mixture on the matrix alone. C uses mixture on all other weights. M uses mixture throughout. N gives perplexity alone and with memory of 229.60, 215.02 on Web and 239.41, 229.33 on Technical. R gives perplexity alone and with memory of 234.18, 215.31 on Web and 243.25, 229.18 on Technical. C gives perplexity alone and with memory of 234.84, 216.61 on Web and 244.06, 230.94 on Technical. M gives perplexity alone and with memory of 239.61, 216.26 on Web and 248.29, 230.53 on Technical. </desc>
+<rect x="0.000" y="0" width="1220.000" height="864" fill="white"/>
+<text x="30" y="34" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#006d64">KAM    /    LEARNING THE GEOMETRY OF RETRIEVAL</text>
+<text x="1190" y="34" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#485f73">DOT ATTENTION    /    SIX PAIRED STARTS</text>
+<text x="29" y="84" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#142f47">Which weights should learn with memory?</text>
+<text x="31" y="121" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#485f73">Suppose the reader gives the correct word a 1% chance and one of three memory votes is right.</text>
+<rect x="30.000" y="146" width="1160.000" height="107" fill="#f1f5f8"/>
+<text x="49" y="184" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#006d64">Ordinary</text>
+<text x="177" y="184" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#142f47">Score the reader alone at 1%.</text>
+<rect x="607.000" y="168" width="292.000" height="16" fill="#cddbe5"/>
+<rect x="607.000" y="168" width="292.000" height="16" fill="#006d64"/>
+<text x="920" y="184" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#006d64">100% of the gradient</text>
+<text x="49" y="231" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#a33e18">Mixture</text>
+<text x="177" y="231" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#142f47">Score 85% × 1% + 15% × ⅓ = 5.85%.</text>
+<rect x="607.000" y="215" width="292.000" height="16" fill="#cddbe5"/>
+<rect x="607.000" y="215" width="42.427" height="16" fill="#a33e18"/>
+<text x="920" y="231" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#a33e18">14.5% of the gradient</text>
+<text x="31" y="284" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#485f73">Both losses share one reader forecast. For this word the mixture scales the ordinary gradient by 0.85% / 5.85%.</text>
+<text x="31" y="337" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#142f47">Choose a training signal for each group of weights</text>
+<rect x="216.000" y="365" width="481.000" height="4" fill="#006d64"/>
+<text x="456" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#006d64">Vocabulary matrix   /   Ordinary loss</text>
+<rect x="708.000" y="365" width="481.000" height="4" fill="#a33e18"/>
+<text x="948" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#a33e18">Vocabulary matrix   /   Mixture loss</text>
+<rect x="30.000" y="418" width="4.000" height="133" fill="#006d64"/>
+<text x="50" y="467" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#006d64">Other weights</text>
+<text x="50" y="497" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#006d64">Ordinary loss</text>
+<rect x="216.000" y="418" width="481.000" height="133" fill="#f1f5f8"/>
+<text x="230" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">N</text>
+<circle cx="329.000" cy="442" r="6" fill="#142f47"/>
+<text x="342" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#142f47">Alone</text>
+<path d="M563.000 434l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="576" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#41679a">With memory</text>
+<rect x="230.000" y="460" width="451.000" height="1" fill="#cddbe5"/>
+<text x="230" y="492" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Web</text>
+<text x="381" y="492" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">229.60</text>
+<text x="644" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">215.02</text>
+<rect x="407.000" y="485" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="426.471" y="484.5" width="56.462" height="3" fill="#7e96ab"/>
+<circle cx="482.933" cy="486" r="6" fill="#142f47"/>
+<path d="M426.471 478l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="230" y="531" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Technical</text>
+<text x="381" y="531" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">239.41</text>
+<text x="644" y="531" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">229.33</text>
+<rect x="407.000" y="524" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="481.913" y="523.5" width="39.070" height="3" fill="#7e96ab"/>
+<circle cx="520.983" cy="525" r="6" fill="#142f47"/>
+<path d="M481.913 517l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<rect x="708.000" y="418" width="481.000" height="133" fill="#f1f5f8"/>
+<text x="722" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">R</text>
+<circle cx="821.000" cy="442" r="6" fill="#142f47"/>
+<text x="834" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#142f47">Alone</text>
+<path d="M1055.000 434l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="1068" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#41679a">With memory</text>
+<rect x="722.000" y="460" width="451.000" height="1" fill="#cddbe5"/>
+<text x="722" y="492" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Web</text>
+<text x="873" y="492" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">234.18</text>
+<text x="1136" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">215.31</text>
+<rect x="899.000" y="485" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="919.590" y="484.5" width="73.103" height="3" fill="#7e96ab"/>
+<circle cx="992.693" cy="486" r="6" fill="#142f47"/>
+<path d="M919.590 478l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="722" y="531" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Technical</text>
+<text x="873" y="531" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">243.25</text>
+<text x="1136" y="531" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">229.18</text>
+<rect x="899.000" y="524" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="973.325" y="523.5" width="54.535" height="3" fill="#7e96ab"/>
+<circle cx="1027.860" cy="525" r="6" fill="#142f47"/>
+<path d="M973.325 517l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<rect x="30.000" y="562" width="4.000" height="133" fill="#a33e18"/>
+<text x="50" y="611" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#a33e18">Other weights</text>
+<text x="50" y="641" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#a33e18">Mixture loss</text>
+<rect x="216.000" y="562" width="481.000" height="133" fill="#f1f5f8"/>
+<text x="230" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">C</text>
+<circle cx="329.000" cy="586" r="6" fill="#142f47"/>
+<text x="342" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#142f47">Alone</text>
+<path d="M563.000 578l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="576" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#41679a">With memory</text>
+<rect x="230.000" y="604" width="451.000" height="1" fill="#cddbe5"/>
+<text x="230" y="636" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Web</text>
+<text x="381" y="636" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">234.84</text>
+<text x="644" y="636" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">216.61</text>
+<rect x="407.000" y="629" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="432.607" y="628.5" width="70.646" height="3" fill="#7e96ab"/>
+<circle cx="503.253" cy="630" r="6" fill="#142f47"/>
+<path d="M432.607 622l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="230" y="675" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Technical</text>
+<text x="381" y="675" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">244.06</text>
+<text x="644" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">230.94</text>
+<rect x="407.000" y="668" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="488.145" y="667.5" width="50.837" height="3" fill="#7e96ab"/>
+<circle cx="538.982" cy="669" r="6" fill="#142f47"/>
+<path d="M488.145 661l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<rect x="708.000" y="562" width="481.000" height="133" fill="#f1f5f8"/>
+<text x="722" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">M</text>
+<circle cx="821.000" cy="586" r="6" fill="#142f47"/>
+<text x="834" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#142f47">Alone</text>
+<path d="M1055.000 578l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="1068" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#41679a">With memory</text>
+<rect x="722.000" y="604" width="451.000" height="1" fill="#cddbe5"/>
+<text x="722" y="636" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Web</text>
+<text x="873" y="636" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">239.61</text>
+<text x="1136" y="636" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">216.26</text>
+<rect x="899.000" y="629" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="923.270" y="628.5" width="90.459" height="3" fill="#7e96ab"/>
+<circle cx="1013.729" cy="630" r="6" fill="#142f47"/>
+<path d="M923.270 622l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<text x="722" y="675" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#485f73">Technical</text>
+<text x="873" y="675" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#142f47">248.29</text>
+<text x="1136" y="675" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#41679a">230.53</text>
+<rect x="899.000" y="668" width="155.000" height="2" fill="#cddbe5"/>
+<rect x="978.542" y="667.5" width="68.825" height="3" fill="#7e96ab"/>
+<circle cx="1047.368" cy="669" r="6" fill="#142f47"/>
+<path d="M978.542 661l8 8 -8 8 -8 -8Z" fill="#41679a" stroke="white" stroke-width="1"/>
+<rect x="30.000" y="715" width="1160.000" height="1" fill="#cddbe5"/>
+<text x="31" y="748" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#142f47">Held-out perplexity after 216 updates</text>
+<text x="1190" y="748" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#485f73">All lines run from 210 to 250. Lower is better.</text>
+<text x="31" y="781" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#485f73">Each model predicts twice, alone and with 15% memory where available. Other weights include the final</text>
+<text x="31" y="807" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#485f73">normalization and vocabulary bias. We average log loss over six paired starts and give each technical site equal</text>
+<text x="31" y="833" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#485f73">weight before computing perplexity. These are descriptive means on previously studied text.</text>
+</svg>

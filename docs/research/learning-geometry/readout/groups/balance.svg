@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="568" viewBox="0 0 1140 568" role="img"><title>Where do the differences matter?</title><desc>The input accounts for almost two thirds of the weight gap but only about one eighth of the prediction cost in reciprocal swaps. The readout accounts for about half the cost.</desc>
+<rect x="0" y="0" width="1140" height="568" fill="white"/>
+<text x="28" y="35" font-size="15" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#006d64">KAM    /    LEARNING THE GEOMETRY OF RETRIEVAL</text>
+<text x="1112" y="35" font-size="15" font-family="Arial, sans-serif" font-weight="700" text-anchor="end" fill="#485f73">DOT ATTENTION    /    SIX PAIRED STARTS</text>
+<text x="28" y="86" font-size="39" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Which changes matter to predictions?</text>
+<text x="30" y="122" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#485f73">Training with memory weakens the model on its own. Swap modules to measure each share of the extra loss.</text>
+<rect x="35" y="162" width="16" height="16" fill="#006d64"/>
+<text x="63" y="177" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#006d64">Input and position</text>
+<rect x="352" y="162" width="16" height="16" fill="#41679a"/>
+<text x="380" y="177" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#41679a">Both transformer blocks</text>
+<rect x="732" y="162" width="16" height="16" fill="#a33e18"/>
+<text x="760" y="177" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#a33e18">Final norm and classifier</text>
+<text x="31" y="245" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Weight gap</text>
+<rect x="215" y="214" width="548.7087508688124" height="48" fill="#006d64"/>
+<text x="489.3543754344062" y="244" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">62.7%</text>
+<rect x="763.7087508688124" y="214" width="97.11891183318785" height="48" fill="#41679a"/>
+<text x="812.2682067854064" y="244" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">11.1%</text>
+<rect x="860.8276627020003" y="214" width="229.17233729799958" height="48" fill="#a33e18"/>
+<text x="975.4138313510001" y="244" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">26.2%</text>
+<text x="31" y="321" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Web loss</text>
+<rect x="215" y="290" width="116.75852811950018" height="48" fill="#006d64"/>
+<text x="273.3792640597501" y="320" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">13.3%</text>
+<rect x="331.75852811950017" y="290" width="320.7509629989102" height="48" fill="#41679a"/>
+<text x="492.13400961895525" y="320" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">36.7%</text>
+<rect x="652.5094911184103" y="290" width="437.49050888158973" height="48" fill="#a33e18"/>
+<text x="871.2547455592052" y="320" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">50.0%</text>
+<text x="31" y="397" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start" fill="#142f47">Technical loss</text>
+<rect x="215" y="366" width="104.92358942221003" height="48" fill="#006d64"/>
+<text x="267.46179471110503" y="396" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">12.0%</text>
+<rect x="319.92358942221006" y="366" width="300.41297919052863" height="48" fill="#41679a"/>
+<text x="470.1300790174744" y="396" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">34.3%</text>
+<rect x="620.3365686127387" y="366" width="469.6634313872613" height="48" fill="#a33e18"/>
+<text x="855.1682843063693" y="396" font-size="17" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="white">53.7%</text>
+<rect x="30" y="449" width="1065" height="1" fill="#cddbe5"/>
+<text x="30" y="482" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#142f47">The first bar shows mean shares of squared parameter distance after 216 updates in the saved coordinates.</text>
+<text x="30" y="516" font-size="17" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#485f73">The other bars divide extra bits per byte by the total increase. We averaged each module’s effect across all six</text>
+<text x="30" y="541" font-size="17" font-family="Arial, sans-serif" font-weight="400" text-anchor="start" fill="#485f73">swap orders at the same checkpoint. These descriptive shares depend on the chosen modules.</text>
+</svg>
